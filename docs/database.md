@@ -87,7 +87,7 @@ Rules: a **client** is a company. An **SM project** (`sm_projects`) is one socia
 | `production_plans` | Shoot plan per client + `share_token` |
 | `production_plan_items` | Content in a plan: shoot date, context, content pillar, script, reference link, three approvals, shoot completed + optional notes |
 | `production_plan_team_members` | Extra people on a plan. All `admin` team members are auto-assigned on create/update (unless they are already manager or shoot incharge). |
-| `shoot_bookings` | Client-booked shoot slot: `shoot_date`, `start_time`, `end_time`, optional plan + notes, `status` (`booked` / `completed` / `cancelled`). Exclusion constraint: active bookings never overlap. |
+| `shoot_bookings` | Client-booked shoot slot: `shoot_date`, `start_time`, `end_time`, optional plan + notes, `status` (`booked` / `completed` / `cancelled`). Exclusion constraint: active bookings never overlap, and each one reserves 30 min after its end for travel (migration 099). |
 | `growth_organic_*` | Connected IG/Page + post metrics + daily followers (`last_synced_at` on accounts) |
 | `growth_ad_*` | Connected ad accounts + campaign / ad set / ad daily metrics (`last_synced_at` on accounts) |
 | `campaign_kpi_config` / `campaign_benchmarks` | Learning Tab targets per **ad account + campaign** (`values` jsonb; frequency uses `frequency_min` / `frequency_max`) |

@@ -6,6 +6,7 @@ import {
   SHOOT_DAY_START,
   SHOOT_MIN_DURATION_MINUTES,
   SHOOT_STEP_MINUTES,
+  SHOOT_TRAVEL_BUFFER_MINUTES,
 } from "@/features/shoot-bookings/constants/shootBookings";
 import type {
   ShootBusySlot,
@@ -33,10 +34,14 @@ function blocksOverlap(a: Block, b: Block): boolean {
   return a[0] < b[1] && b[0] < a[1];
 }
 
+/** Each booking also blocks the travel time after it. */
 function busyBlocks(date: string, busy: ShootBusySlot[]): Block[] {
   return busy
     .filter((slot) => slot.date === date)
-    .map((slot) => [toMinutes(slot.start), toMinutes(slot.end)]);
+    .map((slot) => [
+      toMinutes(slot.start),
+      toMinutes(slot.end) + SHOOT_TRAVEL_BUFFER_MINUTES,
+    ]);
 }
 
 function earliestStart(date: string, now: Date): number {
@@ -64,7 +69,11 @@ export function getStartOptions(
   const from = earliestStart(date, now);
   const options: string[] = [];
   for (let t = DAY_START; t + SHOOT_MIN_DURATION_MINUTES <= DAY_END; t += SHOOT_STEP_MINUTES) {
-    const slot: Block = [t, t + SHOOT_MIN_DURATION_MINUTES];
+    // Shortest shoot plus the travel buffer after it must fit before the next booking.
+    const slot: Block = [
+      t,
+      t + SHOOT_MIN_DURATION_MINUTES + SHOOT_TRAVEL_BUFFER_MINUTES,
+    ];
     if (t >= from && !blocks.some((block) => blocksOverlap(slot, block))) {
       options.push(toClock(t));
     }
@@ -83,7 +92,11 @@ export function getEndOptions(
   const nextBusyStarts = busyBlocks(date, busy)
     .filter((block) => block[0] >= startMinutes)
     .map((block) => block[0]);
-  const limit = Math.min(DAY_END, ...nextBusyStarts);
+  // The new shoot must end early enough to leave travel time before the next booking.
+  const limit = Math.min(
+    DAY_END,
+    ...nextBusyStarts.map((start) => start - SHOOT_TRAVEL_BUFFER_MINUTES),
+  );
   const options: string[] = [];
   for (let t = startMinutes + SHOOT_MIN_DURATION_MINUTES; t <= limit; t += SHOOT_STEP_MINUTES) {
     options.push(toClock(t));

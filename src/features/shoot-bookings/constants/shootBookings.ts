@@ -9,6 +9,8 @@ export const SHOOT_DAY_END = "22:00";
 /** Start/end times move in these steps. */
 export const SHOOT_STEP_MINUTES = 30;
 export const SHOOT_MIN_DURATION_MINUTES = 30;
+/** Travel time the team needs after each shoot before the next one can start. Keep in sync with migration 099. */
+export const SHOOT_TRAVEL_BUFFER_MINUTES = 30;
 /** How far ahead (days, including today) a client can book. */
 export const SHOOT_BOOKING_DAYS_AHEAD = 60;
 

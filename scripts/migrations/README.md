@@ -78,6 +78,7 @@ Run only migrations you have **not** applied yet, in order:
 | `096_production_plans_client_scoped_rls.sql` | Production plans + items: team full access; clients read own plans/items and update items (client approval) |
 | `097_shoot_bookings.sql` | `shoot_bookings` (client-picked date + start/end), no-overlap exclusion constraint, RLS, `fetch_shoot_busy_slots` |
 | `098_shoot_booking_team_edit.sql` | Team can read shoot bookings; only admin/manager (`is_shoot_booking_editor`) can update them |
+| `099_shoot_booking_travel_buffer.sql` | Overlap rule now reserves 30 min after each booking for travel |
 
 Also rename `team_members.admin_team_role` → `team_role` in Supabase (Table Editor or SQL) before running app code that expects `team_role`.
 
