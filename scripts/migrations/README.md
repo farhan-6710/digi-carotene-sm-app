@@ -79,6 +79,9 @@ Run only migrations you have **not** applied yet, in order:
 | `097_shoot_bookings.sql` | `shoot_bookings` (client-picked date + start/end), no-overlap exclusion constraint, RLS, `fetch_shoot_busy_slots` |
 | `098_shoot_booking_team_edit.sql` | Team can read shoot bookings; only admin/manager (`is_shoot_booking_editor`) can update them |
 | `099_shoot_booking_travel_buffer.sql` | Overlap rule now reserves 30 min after each booking for travel |
+| `100_end_seats_on_inactive_projects.sql` | Ends team seats on SM, dev and other projects that are already inactive |
+| `101_rename_sm_project_team_members.sql` | `project_team_members` → `sm_project_team_members` (matches dev/other) |
+| `102_end_seats_on_completed_dev_projects.sql` | Ends team seats on dev projects that are already completed |
 
 Also rename `team_members.admin_team_role` → `team_role` in Supabase (Table Editor or SQL) before running app code that expects `team_role`.
 

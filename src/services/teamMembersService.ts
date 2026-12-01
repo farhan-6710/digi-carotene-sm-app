@@ -230,7 +230,7 @@ async function endTeamMemberAssignments(memberId: string): Promise<void> {
   const endedAt = new Date().toISOString();
 
   for (const table of [
-    DB.PROJECT_TEAM_MEMBERS.TABLE,
+    DB.SM_PROJECT_TEAM_MEMBERS.TABLE,
     DB.DEV_PROJECT_TEAM_MEMBERS.TABLE,
     DB.OTHER_PROJECT_TEAM_MEMBERS.TABLE,
     DB.PRODUCTION_PLAN_TEAM_MEMBERS.TABLE,

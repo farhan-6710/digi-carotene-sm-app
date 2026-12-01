@@ -389,8 +389,8 @@ export const DB = {
     TABLE: "other_projects",
     SELECT: OTHER_PROJECT_SELECT,
   },
-  PROJECT_TEAM_MEMBERS: {
-    TABLE: "project_team_members",
+  SM_PROJECT_TEAM_MEMBERS: {
+    TABLE: "sm_project_team_members",
     SELECT: ASSIGNMENT_SELECT,
   },
   DEV_PROJECT_TEAM_MEMBERS: {

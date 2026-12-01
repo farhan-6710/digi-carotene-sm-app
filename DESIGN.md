@@ -40,7 +40,7 @@ Query hooks use `useFetch(load, fallback)` (`src/shared/hooks/useFetch.ts`). Wra
 
 ## Domain
 
-`clients` → `projects` → `posts`. Extra project team: `project_team_members` (`ended_at IS NULL`). Production plans hang off **clients**. Schema: [docs/database.md](docs/database.md).
+`clients` → `projects` → `posts`. Extra project team: `sm_project_team_members` (`ended_at IS NULL`). Production plans hang off **clients**. Schema: [docs/database.md](docs/database.md).
 
 ## Conventions (summary)
 

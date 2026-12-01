@@ -74,7 +74,7 @@ function fetchOnTeamProjectIds(array $config, string $memberId): array
     $rows = supabaseRequest(
         $config,
         'GET',
-        'project_team_members?select=project_id&member_id=eq.'
+        'sm_project_team_members?select=project_id&member_id=eq.'
             . rawurlencode($memberId)
             . '&ended_at=is.null',
     );

@@ -282,11 +282,21 @@ export async function updateOtherProject(
     .eq("id", projectId);
 
   if (error) throw error;
-  await syncOtherProjectTeamMembers(
-    projectId,
-    input.managerId,
-    await withAdminTeamMemberIds(input.teamMemberIds ?? []),
-  );
+  // Inactive projects keep no team seats, so skip the sync that would re-add them.
+  if (input.isActive === false) {
+    const { error: endError } = await supabase
+      .from(DB.OTHER_PROJECT_TEAM_MEMBERS.TABLE)
+      .update({ ended_at: new Date().toISOString() })
+      .eq("project_id", projectId)
+      .is("ended_at", null);
+    if (endError) throw endError;
+  } else {
+    await syncOtherProjectTeamMembers(
+      projectId,
+      input.managerId,
+      await withAdminTeamMemberIds(input.teamMemberIds ?? []),
+    );
+  }
   return (await fetchOtherProjectById(projectId))!;
 }
 

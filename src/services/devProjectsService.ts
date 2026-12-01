@@ -295,11 +295,21 @@ export async function updateDevProject(
     .eq("id", projectId);
 
   if (error) throw error;
-  await syncDevProjectTeamMembers(
-    projectId,
-    input.managerId,
-    await withAdminTeamMemberIds(input.teamMemberIds ?? []),
-  );
+  // Inactive and completed projects keep no team seats, so skip the sync that would re-add them.
+  if (input.status === "inactive" || input.status === "completed") {
+    const { error: endError } = await supabase
+      .from(DB.DEV_PROJECT_TEAM_MEMBERS.TABLE)
+      .update({ ended_at: new Date().toISOString() })
+      .eq("project_id", projectId)
+      .is("ended_at", null);
+    if (endError) throw endError;
+  } else {
+    await syncDevProjectTeamMembers(
+      projectId,
+      input.managerId,
+      await withAdminTeamMemberIds(input.teamMemberIds ?? []),
+    );
+  }
   return (await fetchDevProjectById(projectId))!;
 }
 

@@ -20,9 +20,9 @@ import {
   fetchMemberOtherProjectAssignments,
 } from "@/services/otherProjectTeamMembersService";
 import {
-  fetchManagedProjects,
-  fetchMemberProjectAssignments,
-} from "@/services/projectTeamMembersService";
+  fetchManagedSmProjects,
+  fetchMemberSmProjectAssignments,
+} from "@/services/smProjectTeamMembersService";
 import {
   fetchMemberPlanAssignments,
   fetchMemberPlanRoleAssignments,
@@ -78,8 +78,8 @@ export function useTeamMemberDetailQuery(memberId: string) {
       roleAssignedPlans,
     ] = await Promise.all([
       fetchTeamMemberById(memberId),
-      fetchMemberProjectAssignments(memberId),
-      fetchManagedProjects(memberId),
+      fetchMemberSmProjectAssignments(memberId),
+      fetchManagedSmProjects(memberId),
       fetchMemberDevProjectAssignments(memberId),
       fetchManagedDevProjects(memberId),
       fetchMemberOtherProjectAssignments(memberId),

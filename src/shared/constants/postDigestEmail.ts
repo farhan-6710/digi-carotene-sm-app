@@ -5,13 +5,13 @@ import type { StatusKey } from "@/features/posts-management/types/types";
  * Midnight post digest email — which sections each `team_members.team_role` receives.
  *
  * Domain: posts.to_be_posted_date, posts.status, projects.manager_id,
- * active project_team_members (ended_at IS NULL). See docs/auth-and-features.md.
+ * active sm_project_team_members (ended_at IS NULL). See docs/auth-and-features.md.
  *
  * - Schedule day  → `posts.to_be_posted_date` (“To be posted on”)
  * - Status        → `posts.status` (`StatusKey`: editing | sent_for_approval |
  *                   changes_suggested | approved | scheduled | posted)
  * - Managed       → `projects.manager_id` = recipient’s `team_members.id`
- * - On team       → active `project_team_members` row (`ended_at IS NULL`);
+ * - On team       → active `sm_project_team_members` row (`ended_at IS NULL`);
  *                   manager is NOT duplicated there
  *
  * Distinct from `PROJECT_DATA_SCOPE_BY_ROLE.assigned` (manager_id OR team),
@@ -33,7 +33,7 @@ export const POST_DIGEST_EXCLUDE_STATUS: StatusKey = "posted";
  * IDs encode: day window + status filter (if any) + project relationship.
  */
 export const POST_DIGEST_SECTIONS = [
-  /** Today’s `to_be_posted_date`, recipient on active project_team_members. */
+  /** Today’s `to_be_posted_date`, recipient on active sm_project_team_members. */
   "today_to_be_posted_on_team",
   /** Today’s `to_be_posted_date`, recipient is projects.manager_id. */
   "today_to_be_posted_managed",

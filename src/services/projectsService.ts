@@ -88,7 +88,7 @@ async function fetchActiveMemberIdsByProject(
   }
 
   const { data, error } = await supabase
-    .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+    .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
     .select("project_id, member_id")
     .in("project_id", projectIds)
     .is("ended_at", null);
@@ -132,7 +132,7 @@ export async function fetchAssignedProjectIds(
       .select("id")
       .eq("manager_id", teamMemberId),
     supabase
-      .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+      .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
       .select("project_id")
       .eq("member_id", teamMemberId)
       .is("ended_at", null),
@@ -248,8 +248,8 @@ export async function fetchProjectById(
   return normalizeProjectRow(data as unknown as ProjectRow, teamMap.get(projectId) ?? []);
 }
 
-// Adds, removes, or reactivates project_team_members rows to match the desired list.
-async function syncProjectTeamMembers(
+// Adds, removes, or reactivates sm_project_team_members rows to match the desired list.
+async function syncSmProjectTeamMembers(
   projectId: string,
   managerId: string,
   teamMemberIds: string[],
@@ -259,7 +259,7 @@ async function syncProjectTeamMembers(
   );
 
   const { data: existingRows, error } = await supabase
-    .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+    .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
     .select("id, member_id, ended_at")
     .eq("project_id", projectId);
 
@@ -276,7 +276,7 @@ async function syncProjectTeamMembers(
   for (const row of activeRows) {
     if (!desiredSet.has(row.member_id)) {
       await supabase
-        .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+        .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
         .update({ ended_at: new Date().toISOString() })
         .eq("id", row.id);
     }
@@ -294,12 +294,12 @@ async function syncProjectTeamMembers(
 
     if (endedRow) {
       await supabase
-        .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+        .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
         .update({ ended_at: null, started_at: new Date().toISOString() })
         .eq("id", endedRow.id);
     } else {
       await supabase
-        .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+        .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
         .insert({ project_id: projectId, member_id: memberId });
     }
   }
@@ -330,7 +330,7 @@ export async function createProject(
     throw error;
   }
 
-  await syncProjectTeamMembers(
+  await syncSmProjectTeamMembers(
     data.id,
     input.managerId,
     await withAdminTeamMemberIds(input.teamMemberIds ?? []),
@@ -365,11 +365,23 @@ export async function updateProject(
     throw error;
   }
 
-  await syncProjectTeamMembers(
-    projectId,
-    input.managerId,
-    await withAdminTeamMemberIds(input.teamMemberIds ?? []),
-  );
+  // Inactive projects keep no team seats, so skip the sync that would re-add them.
+  if (input.isActive === false) {
+    const { error: endError } = await supabase
+      .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
+      .update({ ended_at: new Date().toISOString() })
+      .eq("project_id", projectId)
+      .is("ended_at", null);
+    if (endError) {
+      throw endError;
+    }
+  } else {
+    await syncSmProjectTeamMembers(
+      projectId,
+      input.managerId,
+      await withAdminTeamMemberIds(input.teamMemberIds ?? []),
+    );
+  }
 
   return (await fetchProjectById(projectId))!;
 }

@@ -22,7 +22,7 @@ profiles.team_member_id ──► team_members (team portal)
 clients
   ├── sm_projects
   │     ├── manager_id ──► team_members
-  │     ├── project_team_members ──► team_members   (active when ended_at IS NULL)
+  │     ├── sm_project_team_members ──► team_members   (active when ended_at IS NULL)
   │     ├── posts
   │     └── tasks (sm_project_id) ──► …            XOR with Dev/Other
   ├── dev_projects
@@ -64,7 +64,7 @@ Rules: a **client** is a company. An **SM project** (`sm_projects`) is one socia
 | `sm_projects` | Social media work + `socials` jsonb + `manager_id` + `start_date` / `eta_date` + `is_active` + `share_token` |
 | `dev_projects` | Development work: description, repo/staging/prod URLs, `start_date` / `eta_date`, `is_active` |
 | `other_projects` | Other client work: description, `start_date` / `eta_date`, `is_active` (no tech/URL fields) |
-| `project_team_members` | Extra people on an SM project; `ended_at` null = active. All `admin` team members are auto-assigned on create/update. |
+| `sm_project_team_members` | Extra people on an SM project; `ended_at` null = active. All `admin` team members are auto-assigned on create/update. |
 | `dev_project_team_members` | Extra people on a development project; `ended_at` null = active. All `admin` team members are auto-assigned on create/update. |
 | `other_project_team_members` | Extra people on an other project; `ended_at` null = active. All `admin` team members are auto-assigned on create/update. |
 | `posts` | Calendar row (`to_be_posted_*`, `status`, `socials[]`, `post_links`) |

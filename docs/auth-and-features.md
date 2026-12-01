@@ -38,7 +38,9 @@ Deleting a team member resets linked profiles to `role = user`.
 | `sm_executive` | posts, tasks (+ **SM project social links only**) | Assigned projects / plans only |
 | `editor` | posts, production plans | Assigned projects / plans only |
 
-**Assigned project** = SM: `sm_projects.manager_id` **or** active `project_team_members`; Dev: `dev_projects.manager_id` **or** active `dev_project_team_members`; Other: `other_projects.manager_id` **or** active `other_project_team_members`.  
+**Closed projects** — saving an SM or other project as inactive, or a dev project as `inactive` or `completed`, ends all its active team seats (`ended_at` is set, history is kept). Reopening does not restore them; re-assign people. Team member pages therefore show only live work.
+
+**Assigned project** = SM: `sm_projects.manager_id` **or** active `sm_project_team_members`; Dev: `dev_projects.manager_id` **or** active `dev_project_team_members`; Other: `other_projects.manager_id` **or** active `other_project_team_members`.  
 **Assigned plan** = plan manager, shoot incharge, **or** active `production_plan_team_members`. Assigned people can add/edit **content** on that plan; creating/editing the plan record stays **admin**.
 
 UI labels: `sm_executive` → **SM Executive**; `editor` → **Editor/Designer**.

@@ -10,9 +10,9 @@ import {
   endOtherProjectTeamAssignment,
 } from "@/services/otherProjectTeamMembersService";
 import {
-  assignMemberToProject,
-  endProjectTeamAssignment,
-} from "@/services/projectTeamMembersService";
+  assignMemberToSmProject,
+  endSmProjectTeamAssignment,
+} from "@/services/smProjectTeamMembersService";
 import { showToast } from "@/shared/utils/showToast";
 
 type UseTeamMemberProjectActionsOptions = {
@@ -44,7 +44,7 @@ export function useTeamMemberProjectActions({
             throw new Error("Invalid project selection.");
           }
           if (parsed.kind === "sm") {
-            await assignMemberToProject(memberId, parsed.id);
+            await assignMemberToSmProject(memberId, parsed.id);
           } else if (parsed.kind === "dev") {
             await assignMemberToDevProject(memberId, parsed.id);
           } else {
@@ -88,7 +88,7 @@ export function useTeamMemberProjectActions({
 
       try {
         if (parsed.kind === "sm") {
-          await endProjectTeamAssignment(parsed.id);
+          await endSmProjectTeamAssignment(parsed.id);
         } else if (parsed.kind === "dev") {
           await endDevProjectTeamAssignment(parsed.id);
         } else {

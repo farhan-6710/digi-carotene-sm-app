@@ -14,12 +14,12 @@ function normalizeAssignment(row: AssignmentRow): ProjectTeamAssignment {
   return { ...row, projects: project };
 }
 
-export async function fetchMemberProjectAssignments(
+export async function fetchMemberSmProjectAssignments(
   memberId: string,
 ): Promise<ProjectTeamAssignment[]> {
   const { data, error } = await supabase
-    .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
-    .select(DB.PROJECT_TEAM_MEMBERS.SELECT)
+    .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
+    .select(DB.SM_PROJECT_TEAM_MEMBERS.SELECT)
     .eq("member_id", memberId)
     .order("started_at", { ascending: false });
 
@@ -30,7 +30,7 @@ export async function fetchMemberProjectAssignments(
   return (data ?? []).map((row) => normalizeAssignment(row as unknown as AssignmentRow));
 }
 
-export async function fetchManagedProjects(
+export async function fetchManagedSmProjects(
   memberId: string,
 ): Promise<ManagedProject[]> {
   const { data, error } = await supabase
@@ -55,7 +55,7 @@ export async function fetchManagedProjects(
   }) as ManagedProject[];
 }
 
-export async function assignMemberToProject(
+export async function assignMemberToSmProject(
   memberId: string,
   projectId: string,
 ): Promise<ProjectTeamAssignment> {
@@ -78,9 +78,9 @@ export async function assignMemberToProject(
   }
 
   const { data, error } = await supabase
-    .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+    .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
     .insert({ project_id: projectId, member_id: memberId })
-    .select(DB.PROJECT_TEAM_MEMBERS.SELECT)
+    .select(DB.SM_PROJECT_TEAM_MEMBERS.SELECT)
     .single();
 
   if (error) {
@@ -93,9 +93,9 @@ export async function assignMemberToProject(
   return normalizeAssignment(data as unknown as AssignmentRow);
 }
 
-export async function endProjectTeamAssignment(assignmentId: string): Promise<void> {
+export async function endSmProjectTeamAssignment(assignmentId: string): Promise<void> {
   const { error } = await supabase
-    .from(DB.PROJECT_TEAM_MEMBERS.TABLE)
+    .from(DB.SM_PROJECT_TEAM_MEMBERS.TABLE)
     .update({ ended_at: new Date().toISOString() })
     .eq("id", assignmentId)
     .is("ended_at", null);
