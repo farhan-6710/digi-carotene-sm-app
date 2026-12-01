@@ -139,7 +139,7 @@ export function formatClock(clock: string): string {
 
 export function formatShootDate(date: string): string {
   const [year, month, day] = date.split("-").map(Number);
-  return format(new Date(year, month - 1, day), "EEE, d MMM yyyy");
+  return format(new Date(year, month - 1, day), "MMM d, yyyy");
 }
 
 export function formatDuration(start: string, end: string): string {

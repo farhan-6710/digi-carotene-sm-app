@@ -1,3 +1,5 @@
+import { CheckCircle2, Pencil, XCircle } from "lucide-react";
+
 import { ShootBookingStatusBadge } from "@/features/shoot-bookings/components/ShootBookingStatusBadge";
 import {
   shootBookingsDirectoryConfig,
@@ -13,6 +15,8 @@ import {
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+
+const actionButtonClassName = "size-8 rounded-lg text-muted-foreground hover:text-foreground";
 
 export function ShootBookingsTable({
   title,
@@ -54,7 +58,7 @@ export function ShootBookingsTable({
               </p>
             ) : null}
             <div className="min-w-0">
-              <p className={cn("text-sm text-foreground", !showClient && "font-medium")}>
+              <p className={cn("text-sm", showClient ? "text-muted-foreground" : "font-medium text-foreground")}>
                 {formatShootDate(booking.shoot_date)}
               </p>
               {booking.notes ? (
@@ -75,28 +79,38 @@ export function ShootBookingsTable({
               {booking.plan_name ?? "—"}
             </p>
             <ShootBookingStatusBadge status={booking.status} />
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-1">
               {isOpen && onEdit && !started ? (
-                <Button size="sm" variant="outline" onClick={() => onEdit(booking)}>
-                  Edit
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className={actionButtonClassName}
+                  onClick={() => onEdit(booking)}
+                >
+                  <Pencil className="size-3.5" />
+                  <span className="sr-only">Edit shoot time</span>
                 </Button>
               ) : null}
               {isOpen && canComplete ? (
                 <Button
-                  size="sm"
-                  variant="outline"
+                  variant="ghost"
+                  size="icon"
+                  className={actionButtonClassName}
                   onClick={() => onStatusChange({ booking, status: "completed" })}
                 >
-                  Complete
+                  <CheckCircle2 className="size-3.5" />
+                  <span className="sr-only">Mark completed</span>
                 </Button>
               ) : null}
               {isOpen && canCancel && (canComplete || !started) ? (
                 <Button
-                  size="sm"
-                  variant="destructive-outline"
+                  variant="ghost"
+                  size="icon"
+                  className={cn(actionButtonClassName, "hover:text-destructive")}
                   onClick={() => onStatusChange({ booking, status: "cancelled" })}
                 >
-                  Cancel
+                  <XCircle className="size-3.5" />
+                  <span className="sr-only">Cancel shoot</span>
                 </Button>
               ) : null}
             </div>

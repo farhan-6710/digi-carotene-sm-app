@@ -44,7 +44,7 @@ export const SHOOT_SLOT_TAKEN_MESSAGE =
 
 export const shootBookingsDirectoryConfig = {
   gridClass:
-    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_7rem]",
+    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_5rem]",
   columns: [
     { label: "DATE" },
     { label: "TIME" },
@@ -57,7 +57,7 @@ export const shootBookingsDirectoryConfig = {
 
 export const teamShootBookingsDirectoryConfig = {
   gridClass:
-    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_13rem]",
+    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_8rem]",
   columns: [
     { label: "CLIENT" },
     { label: "DATE" },

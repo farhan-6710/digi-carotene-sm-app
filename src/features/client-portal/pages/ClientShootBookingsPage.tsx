@@ -34,7 +34,11 @@ export function ClientShootBookingsPage() {
       description="Book a date and time for your next shoot. You choose when it starts and ends."
       error={error && !isLoading ? error : null}
       actions={
-        <Button onClick={dialog.openDialog} disabled={!clientId}>
+        <Button
+          onClick={dialog.openDialog}
+          disabled={!clientId}
+          className="cursor-pointer rounded-full shadow-sm"
+        >
           <CalendarPlus className="size-4" aria-hidden="true" />
           Book a shoot
         </Button>

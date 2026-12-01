@@ -1,13 +1,7 @@
 import { shootBookingStatusFilterOptions } from "@/features/shoot-bookings/constants/shootBookings";
 import type { ShootBookingStatusFilterProps } from "@/features/shoot-bookings/types/components";
 import type { ShootBookingStatusFilter as StatusFilter } from "@/features/shoot-bookings/types/types";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
+import { ComboBox } from "@/shared/ui/ComboBox";
 
 export function ShootBookingStatusFilter({
   value,
@@ -15,21 +9,21 @@ export function ShootBookingStatusFilter({
   disabled = false,
 }: ShootBookingStatusFilterProps) {
   return (
-    <Select
-      value={value}
-      onValueChange={(next) => onChange(next as StatusFilter)}
-      disabled={disabled}
-    >
-      <SelectTrigger className="w-full sm:w-[160px]" aria-label="Filter by status">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {shootBookingStatusFilterOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <div className="w-full sm:w-[220px]">
+      <ComboBox
+        value={value}
+        onChange={(next) => {
+          if (next) {
+            onChange(next as StatusFilter);
+          }
+        }}
+        options={shootBookingStatusFilterOptions}
+        disabled={disabled}
+        placeholder="Filter by status"
+        listTitle="Filter by status"
+        emptyMessage="No statuses available."
+        mode="value"
+      />
+    </div>
   );
 }
