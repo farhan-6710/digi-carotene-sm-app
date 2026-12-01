@@ -137,7 +137,7 @@ The brand sees only their own data (`profiles.client_id`). No team CRUD, no Mana
 | Growth | `/client-portal/growth-and-analytics` | Same charts as team, scoped to linked accounts; page-level account dropdown |
 | Account | `/client-portal/account` | Brand details, password |
 
-**Shoot bookings** — the client opens **Book a shoot**, picks a highlighted date, a start time, then an end time (30-minute steps, 08:00–22:00, minimum 30 minutes, up to 60 days ahead; rules in `shoot-bookings/constants/shootBookings.ts`). Times already booked by any client are hidden, and the database rejects overlaps (back-to-back is fine). Optional link to one of their production plans + notes. Team sees every booking at `/team-portal/shoot-bookings` (Projects Management → Shoot Bookings); anyone with `productionPlans.update` can mark a shoot completed or cancel it.
+**Shoot bookings** — the client opens **Book a shoot**, picks a highlighted date, a start time, then an end time (30-minute steps, 08:00–22:00, minimum 30 minutes, up to 60 days ahead; rules in `shoot-bookings/constants/shootBookings.ts`). Times already booked by any client are hidden, and the database rejects overlaps (back-to-back is fine). Optional link to one of their production plans + notes. Team sees every booking at `/team-portal/shoot-bookings` (Projects Management → Shoot Bookings). Only **admin** and **manager** (`team_role`) can edit an upcoming shoot's date and times (same slot picker, own current slot not counted as taken), mark it completed, or cancel it. Enforced in the UI and by migration 098.
 
 Forgot / reset password uses the shared `/auth` flow (email magic link → new + confirm password) for team and client.
 

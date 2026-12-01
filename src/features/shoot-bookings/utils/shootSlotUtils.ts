@@ -91,6 +91,16 @@ export function getEndOptions(
   return options;
 }
 
+/** Drops one booking's own slot so editing it doesn't count as taken (active bookings never overlap, so only it matches). */
+export function busyWithout(
+  busy: ShootBusySlot[],
+  own: ShootSlotSelection,
+): ShootBusySlot[] {
+  return busy.filter(
+    (slot) => !(slot.date === own.date && slot.start === own.start && slot.end === own.end),
+  );
+}
+
 export function isDateBookable(date: string, busy: ShootBusySlot[], now = new Date()) {
   const { first, last } = getBookableRange(now);
   if (date < first || date > last) return false;

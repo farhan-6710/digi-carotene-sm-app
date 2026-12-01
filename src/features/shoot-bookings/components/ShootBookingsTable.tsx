@@ -23,6 +23,7 @@ export function ShootBookingsTable({
   showClient = false,
   canComplete = false,
   canCancel = true,
+  onEdit,
   onStatusChange,
   filters,
 }: ShootBookingsTableProps) {
@@ -75,6 +76,11 @@ export function ShootBookingsTable({
             </p>
             <ShootBookingStatusBadge status={booking.status} />
             <div className="flex justify-end gap-2">
+              {isOpen && onEdit && !started ? (
+                <Button size="sm" variant="outline" onClick={() => onEdit(booking)}>
+                  Edit
+                </Button>
+              ) : null}
               {isOpen && canComplete ? (
                 <Button
                   size="sm"

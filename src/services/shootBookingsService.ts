@@ -4,6 +4,7 @@ import type {
   ShootBooking,
   ShootBookingStatus,
   ShootBusySlot,
+  ShootSlotSelection,
 } from "@/features/shoot-bookings/types/types";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
@@ -73,6 +74,18 @@ export async function createShootBooking(input: CreateShootBookingInput): Promis
     end_time: input.endTime,
     notes: input.notes.trim() || null,
   });
+  if (error?.code === OVERLAP_ERROR_CODE) throw new Error(SHOOT_SLOT_TAKEN_MESSAGE);
+  if (error) throw error;
+}
+
+export async function updateShootBookingTime(
+  id: string,
+  slot: ShootSlotSelection,
+): Promise<void> {
+  const { error } = await supabase
+    .from(DB.SHOOT_BOOKINGS.TABLE)
+    .update({ shoot_date: slot.date, start_time: slot.start, end_time: slot.end })
+    .eq("id", id);
   if (error?.code === OVERLAP_ERROR_CODE) throw new Error(SHOOT_SLOT_TAKEN_MESSAGE);
   if (error) throw error;
 }

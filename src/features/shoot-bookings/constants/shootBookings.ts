@@ -57,7 +57,7 @@ export const shootBookingsDirectoryConfig = {
 
 export const teamShootBookingsDirectoryConfig = {
   gridClass:
-    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_9rem]",
+    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_13rem]",
   columns: [
     { label: "CLIENT" },
     { label: "DATE" },

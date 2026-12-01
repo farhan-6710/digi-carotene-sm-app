@@ -1,16 +1,9 @@
-import { ShootTimeGrid } from "@/features/shoot-bookings/components/ShootTimeGrid";
+import { ShootSlotPicker } from "@/features/shoot-bookings/components/ShootSlotPicker";
 import type { ShootSlotDialogProps } from "@/features/shoot-bookings/types/components";
-import {
-  formatClock,
-  formatDuration,
-  formatShootDate,
-  getBookableRange,
-  isDateBookable,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { formatClock, formatDuration } from "@/features/shoot-bookings/utils/shootSlotUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { ComboBox } from "@/shared/ui/ComboBox";
 import { Button } from "@/shared/ui/button";
-import { Calendar } from "@/shared/ui/calendar";
 import {
   Dialog,
   DialogClose,
@@ -20,7 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
-import { parseUrlDateParam, serializeUrlDate } from "@/shared/utils/urlDateParams";
 
 export function ShootSlotDialog({
   open,
@@ -36,7 +28,6 @@ export function ShootSlotDialog({
   isSaving,
   onConfirm,
 }: ShootSlotDialogProps) {
-  const { first, last } = getBookableRange();
   const canConfirm = values.date && values.start && values.end && !isLoadingSlots;
 
   return (
@@ -50,53 +41,16 @@ export function ShootSlotDialog({
         </DialogHeader>
 
         <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
-          <div className="flex justify-center rounded-xl border border-border/60">
-            <Calendar
-              mode="single"
-              selected={parseUrlDateParam(values.date)}
-              onSelect={(date) => date && onFieldChange("date", serializeUrlDate(date))}
-              startMonth={parseUrlDateParam(first)}
-              endMonth={parseUrlDateParam(last)}
-              disabled={(date) => isSaving || !isDateBookable(serializeUrlDate(date), busy)}
-            />
-          </div>
-
-          {slotsError ? (
-            <p className="text-xs text-destructive">Slots could not load: {slotsError}</p>
-          ) : null}
-
-          {values.date ? (
-            <div className="space-y-4">
-              <p className="text-sm font-semibold text-foreground">
-                {formatShootDate(values.date)}
-                {isLoadingSlots ? (
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">Loading…</span>
-                ) : null}
-              </p>
-              <ShootTimeGrid
-                label="Start time *"
-                times={startOptions}
-                selected={values.start}
-                onSelect={(time) => onFieldChange("start", time)}
-                emptyMessage="No open start times on this date. Pick another date."
-                disabled={isSaving}
-              />
-              {values.start ? (
-                <ShootTimeGrid
-                  label="End time *"
-                  times={endOptions}
-                  selected={values.end}
-                  onSelect={(time) => onFieldChange("end", time)}
-                  emptyMessage="No end time fits before the next booking."
-                  disabled={isSaving}
-                />
-              ) : null}
-            </div>
-          ) : (
-            <p className="text-center text-xs text-muted-foreground">
-              Select a highlighted date to see open times.
-            </p>
-          )}
+          <ShootSlotPicker
+            values={values}
+            onFieldChange={onFieldChange}
+            startOptions={startOptions}
+            endOptions={endOptions}
+            busy={busy}
+            isLoadingSlots={isLoadingSlots}
+            slotsError={slotsError}
+            disabled={isSaving}
+          />
 
           {planOptions.length > 0 ? (
             <div className="space-y-2">

@@ -6,6 +6,7 @@ import type {
   ShootBookingStatusFilter,
   ShootBusySlot,
   ShootSlotFormValues,
+  ShootSlotSelection,
   ShootStatusChange,
 } from "@/features/shoot-bookings/types/types";
 
@@ -18,17 +19,34 @@ export type ShootTimeGridProps = {
   disabled?: boolean;
 };
 
-export type ShootSlotDialogProps = {
+/** Calendar + start/end grids shared by the client booking dialog and the team edit dialog. */
+export type ShootSlotPickerProps = {
+  values: ShootSlotSelection;
+  onFieldChange: (field: keyof ShootSlotSelection, value: string) => void;
+  startOptions: string[];
+  endOptions: string[];
+  busy: ShootBusySlot[];
+  isLoadingSlots: boolean;
+  slotsError: string;
+  disabled: boolean;
+};
+
+export type ShootSlotDialogProps = Omit<
+  ShootSlotPickerProps,
+  "values" | "disabled" | "onFieldChange"
+> & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   values: ShootSlotFormValues;
   onFieldChange: (field: keyof ShootSlotFormValues, value: string) => void;
-  startOptions: string[];
-  endOptions: string[];
-  busy: ShootBusySlot[];
   planOptions: { value: string; label: string }[];
-  isLoadingSlots: boolean;
-  slotsError: string;
+  isSaving: boolean;
+  onConfirm: () => void;
+};
+
+export type ShootTimeEditDialogProps = Omit<ShootSlotPickerProps, "disabled"> & {
+  booking: ShootBooking | null;
+  onOpenChange: (open: boolean) => void;
   isSaving: boolean;
   onConfirm: () => void;
 };
@@ -48,6 +66,8 @@ export type ShootBookingsTableProps = {
   /** Team view can mark a booking completed. */
   canComplete?: boolean;
   canCancel?: boolean;
+  /** Team view can change the time of upcoming shoots. */
+  onEdit?: (booking: ShootBooking) => void;
   onStatusChange: (change: ShootStatusChange) => void;
   filters?: ReactNode;
 };
