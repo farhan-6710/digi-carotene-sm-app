@@ -1,21 +1,36 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDialogs";
+import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
 import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
 import { MyDaySections } from "@/features/crm/components/MyDaySection";
+import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
+import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useMyDayQuery } from "@/features/crm/hooks/useMyDayQuery";
-import type { MyDayFollowUp, MyDayMeeting } from "@/features/crm/types/types";
+import type { LeadLogPrompt, MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/types";
 import { setNextFollowUp } from "@/services/leadFollowUpsService";
 import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 import { showToast } from "@/shared/utils/showToast";
 
+const FIRST_CONTACT_PROMPT: LeadLogPrompt = {
+  title: "Log first contact?",
+  description: "Save the call or WhatsApp so this lead leaves New.",
+  callTitle: "Call",
+};
+
 /** Default landing for sales roles: what to do today (E4-S2). */
 export function MyDayPage() {
+  const navigate = useNavigate();
+  const { teamMemberId } = useAuth();
   const day = useMyDayQuery();
   const flow = useLeadCloseFlow(day.reload);
   const [rescheduleLeadId, setRescheduleLeadId] = useState<string | null>(null);
+  const [firstContactLead, setFirstContactLead] = useState<MyDayNewLead | null>(null);
+  const composer = useLeadComposer(firstContactLead?.id ?? "", day.reload);
 
   const log = (row: MyDayFollowUp | MyDayMeeting) => {
     const isMeeting = "from_time" in row;
@@ -49,6 +64,24 @@ export function MyDayPage() {
       dialog={
         <>
           <LeadCloseFlowDialogs flow={flow} />
+          <LeadLogCallDialog
+            prompt={firstContactLead ? FIRST_CONTACT_PROMPT : null}
+            onSkip={() => setFirstContactLead(null)}
+            onLog={async (outcome, note) => {
+              if (!firstContactLead) return;
+              const saved = await composer.logCall({
+                title: "Call",
+                outcome,
+                note: note.trim(),
+                durationMinutes: 5,
+                ownerId: firstContactLead.owner_id ?? teamMemberId,
+              });
+              if (!saved) return;
+              const leadId = firstContactLead.id;
+              setFirstContactLead(null);
+              navigate(buildLeadDetailPath(leadId));
+            }}
+          />
           <LeadNextStepDialog
             open={rescheduleLeadId !== null}
             title="Reschedule follow-up"
@@ -75,6 +108,7 @@ export function MyDayPage() {
         newLeads={day.data.newLeads}
         meetings={day.data.meetings}
         onLog={log}
+        onLogNew={setFirstContactLead}
         onReschedule={setRescheduleLeadId}
       />
     </PageShell>

@@ -22,6 +22,8 @@ export function LeadBoardColumn({
   onDragEnd,
   onDropLead,
   fullWidth = false,
+  stageOptions,
+  onStageChange,
 }: LeadBoardColumnProps) {
   const [isOver, setIsOver] = useState(false);
 
@@ -64,9 +66,16 @@ export function LeadBoardColumn({
           <div className="pr-0.5 pb-2">
             <LeadCard
               lead={lead}
-              draggable={canDrag(lead)}
+              // Mobile passes stageOptions instead of HTML5 drag (poor on touch).
+              draggable={canDrag(lead) && !stageOptions}
               onDragStart={onDragStart}
               onDragEnd={onDragEnd}
+              stageOptions={stageOptions && canDrag(lead) ? stageOptions : undefined}
+              onStageChange={
+                onStageChange && canDrag(lead)
+                  ? (next) => onStageChange(lead.id, next)
+                  : undefined
+              }
             />
           </div>
         )}

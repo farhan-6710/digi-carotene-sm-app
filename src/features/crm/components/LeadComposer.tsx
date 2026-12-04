@@ -17,7 +17,13 @@ export function LeadComposer({ composer, defaultOwnerId, ownerOptions, memberOpt
   const shared = { defaultOwnerId, ownerOptions, isSaving: composer.isSaving };
 
   return (
-    <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
+    <section className="rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5">
+      <div className="mb-3 space-y-1">
+        <h2 className="text-sm font-semibold text-foreground">Log activity</h2>
+        <p className="text-xs text-muted-foreground">
+          {notesOnly ? "Add a note to this converted lead." : "Capture what happened, then keep working the lead."}
+        </p>
+      </div>
       <div role="tablist" className="mb-4 flex gap-1 overflow-x-auto">
         {tabs.map((item) => (
           <button
@@ -27,7 +33,7 @@ export function LeadComposer({ composer, defaultOwnerId, ownerOptions, memberOpt
             aria-selected={active === item.id}
             onClick={() => setTab(item.id)}
             className={cn(
-              "min-h-9 shrink-0 rounded-full px-3 text-sm font-medium transition-colors",
+              "h-8 shrink-0 rounded-full px-3 text-sm font-medium transition-colors",
               active === item.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted",
             )}
           >

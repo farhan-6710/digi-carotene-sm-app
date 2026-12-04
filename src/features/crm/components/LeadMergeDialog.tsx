@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+import {
+  LEAD_MERGE_FIELD_LABELS,
+  LEAD_MERGE_FIELDS,
+} from "@/features/crm/constants/leadMergeFields";
 import { useLeadMergeSearch } from "@/features/crm/hooks/useLeadMergeSearch";
 import type { Lead } from "@/features/crm/types/types";
 import { mergeLeads } from "@/services/leadActionsService";
@@ -22,8 +26,6 @@ import {
 import { Input } from "@/shared/ui/input";
 import { showToast } from "@/shared/utils/showToast";
 
-const FIELDS = ["name", "company", "phone", "email", "source", "city", "industry"] as const;
-
 /** Pick another lead and choose which value wins for each field (E5-S6). */
 export function LeadMergeDialog({
   lead,
@@ -44,7 +46,7 @@ export function LeadMergeDialog({
   const save = async () => {
     if (!other) return;
     const fields: Record<string, string | null> = {};
-    for (const field of FIELDS) {
+    for (const field of LEAD_MERGE_FIELDS) {
       const choice = picked[field] === "other" ? other[field] : lead[field];
       fields[field] = typeof choice === "string" ? choice : null;
     }
@@ -97,14 +99,17 @@ export function LeadMergeDialog({
           ))}
         </ul>
         {other
-          ? FIELDS.map((field) => (
+          ? LEAD_MERGE_FIELDS.map((field) => (
               <label key={field} className="flex items-center justify-between gap-3 text-sm">
-                <span className="capitalize">{field}</span>
+                <span>{LEAD_MERGE_FIELD_LABELS[field]}</span>
                 <Select
                   value={picked[field] ?? "keep"}
                   onValueChange={(value) => setPicked((current) => ({ ...current, [field]: value }))}
                 >
-                  <SelectTrigger className="h-9 w-56" aria-label={`Keep ${field} from`}>
+                  <SelectTrigger
+                    className="h-9 w-56"
+                    aria-label={`Keep ${LEAD_MERGE_FIELD_LABELS[field]} from`}
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="z-[90]">

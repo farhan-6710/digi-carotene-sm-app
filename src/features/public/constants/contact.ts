@@ -59,6 +59,4 @@ export const contactSubjectOptions = [
 ] as const;
 
 export const CONTACT_FORM_SUCCESS_MESSAGE =
-  "Thank you! Your message has been sent successfully.";
-
-export const CONTACT_FORM_SUBMIT_DELAY_MS = 1200;
+  "Opening your email app to send the message to Digi Carotene…";

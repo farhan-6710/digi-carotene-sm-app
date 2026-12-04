@@ -75,9 +75,9 @@ Content approvals on a plan item:
 | Clients | `/team-portal/clients-management` | Brands, `is_active`; detail lists projects and plans |
 | Projects Management | `/team-portal/projects-management` (SM) · `/team-portal/dev-projects-management` (dev) · `/team-portal/other-projects-management` (other) | Sidebar dropdown: Social Media, Development, Other Projects. All use optional `start_date` + `eta_date`. |
 | Postings calendar | `/team-portal/posts-management` | Month grid; client/project filters in the URL; day page reuses them |
-| Task Management | `/team-portal/tasks-management` | Project-scoped tasks; assign + dependencies; tabs All · Raised by me · Raised for me; filters: client, status, sort, search; detail + chat |
+| Tasks | `/team-portal/tasks-management` | Project-scoped tasks; assign + dependencies; tabs All · Raised by me · Raised for me; filters: client, status, sort, search; detail + chat |
 | Production planner | `/team-portal/production-planner` | Plans per client (`?client=` filter); detail = shoot date, context, content pillar, script, reference link, approvals; shoot completed (admin / manager / plan manager / shoot incharge, after all approvals) |
-| CRM | `/team-portal/crm` | Leads management (sort, month filter, follow-ups filter); Contact (score 5); lead detail notes, follow-ups (date + optional time, pending / no response / done), link attachments, open/closed activities (tasks, meetings, calls) |
+| Sales CRM | `/team-portal/crm` → My Day | Sales roles land on My Day. Nav: My Day, Leads (list/board/Won/Deleted), Dashboard, Audit. Lead detail (stage/owner/follow-up, timeline, convert/merge). Settings → CRM for pipeline/picklists. See [sales-crm.md](./sales-crm.md). |
 | Notifications | `/team-portal/notifications` | Inbox + SM executive **approval queue** |
 | Analytics | `/team-portal/analytics` | Agency activity |
 | Growth | `/team-portal/growth-and-analytics` | Meta organic + Meta/Google ads; account dropdown; Manage Accounts — see [growth-integrations.md](./growth-integrations.md) |

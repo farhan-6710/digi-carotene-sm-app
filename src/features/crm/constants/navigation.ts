@@ -8,6 +8,6 @@ import {
 
 export const crmNav: ShellNavSubItem[] = [
   { label: "My Day", to: MY_DAY_PATH },
-  { label: "Leads Management", to: LEADS_MANAGEMENT_PATH },
+  { label: "Leads", to: LEADS_MANAGEMENT_PATH },
   { label: "Won", to: WON_LEADS_PATH },
 ];

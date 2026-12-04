@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Trash2, Upload } from "lucide-react";
+import { Download, Plus, Trash2, Upload } from "lucide-react";
 
 import { LeadColumnsChooser } from "@/features/crm/components/LeadColumnsChooser";
 import { LeadDialog } from "@/features/crm/components/LeadDialog";
@@ -60,10 +60,22 @@ export function LeadsManagementPage() {
             </Button>
           ) : null}
           {canCrm("importExportLeads") && !page.showDeleted ? (
-            <Button type="button" variant="outline" className="rounded-full" onClick={() => setImportOpen(true)}>
-              <Upload className="size-4" aria-hidden="true" />
-              Import
-            </Button>
+            <>
+              <Button type="button" variant="outline" className="rounded-full" onClick={() => setImportOpen(true)}>
+                <Upload className="size-4" aria-hidden="true" />
+                Import
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="rounded-full"
+                disabled={exporter.isExporting || page.filtered.length === 0}
+                onClick={() => void exporter.exportLeads(page.filtered, page.columns)}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Export
+              </Button>
+            </>
           ) : null}
           {!page.showDeleted ? (
             <Button type="button" className="rounded-full" onClick={form.openAddDialog}>

@@ -16,6 +16,8 @@ type Row = {
   overdue?: boolean;
   onLog?: () => void;
   onReschedule?: () => void;
+  /** Primary CTA label when onLog is set (defaults to "Log outcome"). */
+  logLabel?: string;
 };
 
 function toRows(
@@ -54,6 +56,7 @@ function toRows(
         name: lead.name,
         phone: lead.phone_e164,
         meta: "Never contacted",
+        logLabel: "Log first contact",
       })),
     },
     {
@@ -76,6 +79,7 @@ export function MyDaySections({
   newLeads,
   meetings,
   onLog,
+  onLogNew,
   onReschedule,
 }: {
   overdue: MyDayFollowUp[];
@@ -83,6 +87,7 @@ export function MyDaySections({
   newLeads: MyDayNewLead[];
   meetings: MyDayMeeting[];
   onLog: (row: MyDayFollowUp | MyDayMeeting) => void;
+  onLogNew: (lead: MyDayNewLead) => void;
   onReschedule: (leadId: string) => void;
 }) {
   const sections = toRows(overdue, dueToday, newLeads, meetings);
@@ -93,6 +98,9 @@ export function MyDaySections({
   sections[1].rows.forEach((row, index) => {
     row.onLog = () => onLog(dueToday[index]);
     row.onReschedule = () => onReschedule(dueToday[index].lead_id);
+  });
+  sections[2].rows.forEach((row, index) => {
+    row.onLog = () => onLogNew(newLeads[index]);
   });
   sections[3].rows.forEach((row, index) => {
     row.onLog = () => onLog(meetings[index]);
@@ -119,22 +127,24 @@ export function MyDaySections({
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {row.phone ? (
-                      <Button asChild type="button" size="sm" variant="outline" className="min-h-10">
-                        <a href={`tel:${row.phone}`}><Phone className="size-4" /> Call</a>
+                      <Button asChild type="button" size="sm" variant="outline">
+                        <a href={`tel:${row.phone}`}><Phone className="size-3.5" /> Call</a>
                       </Button>
                     ) : null}
                     {row.phone ? (
-                      <Button asChild type="button" size="sm" variant="outline" className="min-h-10">
+                      <Button asChild type="button" size="sm" variant="outline">
                         <a href={whatsAppUrl(row.phone)} target="_blank" rel="noreferrer">
-                          <MessageCircle className="size-4" /> WhatsApp
+                          <MessageCircle className="size-3.5" /> WhatsApp
                         </a>
                       </Button>
                     ) : null}
                     {row.onLog ? (
-                      <Button type="button" size="sm" className="min-h-10" onClick={row.onLog}>Log outcome</Button>
+                      <Button type="button" size="sm" onClick={row.onLog}>
+                        {row.logLabel ?? "Log outcome"}
+                      </Button>
                     ) : null}
                     {row.onReschedule ? (
-                      <Button type="button" size="sm" variant="outline" className="min-h-10" onClick={row.onReschedule}>
+                      <Button type="button" size="sm" variant="outline" onClick={row.onReschedule}>
                         Reschedule
                       </Button>
                     ) : null}

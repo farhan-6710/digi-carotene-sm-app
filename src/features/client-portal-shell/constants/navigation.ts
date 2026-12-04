@@ -26,7 +26,7 @@ export const clientNav: ClientNavItem[] = [
   { label: "Projects", to: "/client-portal/projects", icon: "projects" },
   { label: "Posts", to: "/client-portal/posts", icon: "posts" },
   {
-    label: "Task Management",
+    label: "Tasks",
     to: "/client-portal/tasks-management",
     icon: "tasks",
   },

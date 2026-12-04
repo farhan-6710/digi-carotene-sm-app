@@ -17,6 +17,7 @@ The team runs clients, projects, scheduled posts, production shoots, and Growth 
 | [auth-and-features.md](./auth-and-features.md) | Auth, roles, portals, every feature |
 | [deploy.md](./deploy.md) | Hostinger / GitHub Actions deploy |
 | [growth-integrations.md](./growth-integrations.md) | Meta + Google Ads setup, connect, on-demand refetch |
+| [sales-crm.md](./sales-crm.md) | Sales CRM phases, setup, UX polish |
 
 ---
 
@@ -24,7 +25,7 @@ The team runs clients, projects, scheduled posts, production shoots, and Growth 
 
 Digi Carotene plans and publishes social content for client brands, then reports on organic and ads performance.
 
-- **Team portal** (`/team-portal`) — day-to-day work: roster, clients, projects, calendar, production plans, notifications, analytics, Growth.
+- **Team portal** (`/team-portal`) — day-to-day work: roster, clients, projects, calendar, production plans, notifications, analytics, Growth, and Sales CRM (My Day / leads).
 - **Client portal** (`/client-portal`) — the brand sees their projects, posts, production plans (client approval), and Growth dashboards.
 - **Public site** — home / about / contact plus `/auth`.
 - **Pending users** (`/user-portal`) — signed up but not yet linked to a team member or client row.

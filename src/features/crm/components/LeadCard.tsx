@@ -5,11 +5,19 @@ import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadCardProps } from "@/features/crm/types/components";
+import type { LeadStage } from "@/features/crm/types/types";
 import { formatIstDate, formatIstDateTime, isPastDue } from "@/features/crm/utils/leadListFormatUtils";
 import { daysInStage, isClosedStage } from "@/features/crm/utils/leadStageUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { cn } from "@/shared/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
 
 /** Lead summary card for the board and the mobile list. */
 export function LeadCard({
@@ -22,11 +30,14 @@ export function LeadCard({
   onDragEnd,
   showDeleted = false,
   showStage = false,
+  stageOptions,
+  onStageChange,
 }: LeadCardProps) {
   const navigate = useNavigate();
   const { picklistLabel } = useCrmConfig();
   const overdue = !isClosedStage(lead.stage) && isPastDue(lead.next_follow_up_at);
   const days = daysInStage(lead.stage_changed_at);
+  const canPickStage = Boolean(stageOptions?.length && onStageChange);
 
   return (
     <div
@@ -49,7 +60,7 @@ export function LeadCard({
     >
       <div className="flex items-start gap-2">
         {selectable && onToggle ? (
-          <div className="pt-0.5">
+          <div className="pt-0.5" onClick={(event) => event.stopPropagation()}>
             <DirectoryBulkCheckbox checked={selected} onCheckedChange={() => onToggle(lead.id)} ariaLabel={`Select ${lead.name}`} />
           </div>
         ) : null}
@@ -60,7 +71,27 @@ export function LeadCard({
         {lead.owner ? <MemberInitialsAvatar name={lead.owner.member_name} className="size-7 text-[10px]" /> : null}
       </div>
 
-      {showStage ? <LeadStageBadge stage={lead.stage} /> : null}
+      {canPickStage ? (
+        <div onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+          <Select
+            value={lead.stage}
+            onValueChange={(value) => onStageChange?.(value as LeadStage)}
+          >
+            <SelectTrigger className="h-8 w-full" aria-label="Move to stage">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="z-[90]">
+              {stageOptions?.map((stage) => (
+                <SelectItem key={stage.key} value={stage.key}>
+                  {stage.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ) : showStage ? (
+        <LeadStageBadge stage={lead.stage} />
+      ) : null}
 
       {lead.service_interest.length > 0 ? (
         <div className="flex flex-wrap gap-1">

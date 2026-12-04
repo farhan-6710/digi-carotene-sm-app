@@ -65,8 +65,10 @@ export function LeadsBoard({ leads, isLoading, showClosed, onShowClosedChange, c
                 stage={mobileColumn}
                 leads={grouped.get(mobileColumn.key) ?? []}
                 {...columnProps}
-                canDrag={() => false}
+                canDrag={canDrag}
                 fullWidth
+                stageOptions={columns}
+                onStageChange={onMove}
               />
             </div>
           ) : null}

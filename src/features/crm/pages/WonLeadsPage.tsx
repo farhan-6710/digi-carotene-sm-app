@@ -2,21 +2,27 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router";
 
 import { buildClientDetailPath } from "@/features/clients-management/constants/routes";
+import { LeadConvertDialog } from "@/features/crm/components/LeadConvertDialog";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { formatInr, formatIstDate } from "@/features/crm/utils/leadListFormatUtils";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { fetchWonLeads } from "@/services/leadListService";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
 import { PageShell } from "@/shared/components/PageShell";
 import { useFetch } from "@/shared/hooks/useFetch";
+import { Button } from "@/shared/ui/button";
+import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 import type { Lead } from "@/features/crm/types/types";
 
 const EMPTY: Lead[] = [];
 
 /** Won deals. Replaces the old Contact page (E1-S3). */
 export function WonLeadsPage() {
+  const { teamRole } = useAuth();
   const load = useCallback(() => fetchWonLeads(), []);
   const { data, isLoading, error, reload } = useFetch(load, EMPTY);
   const [query, setQuery] = useState("");
+  const [convertLead, setConvertLead] = useState<Lead | null>(null);
   const needle = query.trim().toLowerCase();
   const leads = needle
     ? data.filter((lead) =>
@@ -29,10 +35,10 @@ export function WonLeadsPage() {
   return (
     <PageShell
       heading="Won"
-      description="Deals moved to Won. Convert one from its lead page."
+      description="Deals moved to Won. Convert a deal to create or link a client."
       error={error}
       onRetry={() => void reload()}
-        actions={<ListingSearchInput value={query} onChange={setQuery} placeholder="Search won deals" />}
+      actions={<ListingSearchInput value={query} onChange={setQuery} placeholder="Search won deals" />}
     >
       {isLoading ? <p className="text-sm text-muted-foreground">Loading won deals…</p> : null}
       {!isLoading && leads.length === 0 ? (
@@ -53,19 +59,38 @@ export function WonLeadsPage() {
                   .join(" · ")}
               </p>
             </div>
-            <div className="flex items-center gap-3 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <span>{formatInr(lead.expected_value_monthly)}</span>
               {lead.converted_client ? (
-                <Link to={buildClientDetailPath(lead.converted_client.id)} className="text-primary hover:underline">
-                  {lead.converted_client.client_name}
-                </Link>
+                isSalesRole(teamRole) ? (
+                  <span className="text-muted-foreground">{lead.converted_client.client_name}</span>
+                ) : (
+                  <Link
+                    to={buildClientDetailPath(lead.converted_client.id)}
+                    className="text-primary hover:underline"
+                  >
+                    {lead.converted_client.client_name}
+                  </Link>
+                )
               ) : (
-                <span className="text-muted-foreground">Not converted</span>
+                <Button type="button" size="sm" onClick={() => setConvertLead(lead)}>
+                  Convert
+                </Button>
               )}
             </div>
           </li>
         ))}
       </ul>
+      {convertLead ? (
+        <LeadConvertDialog
+          lead={convertLead}
+          open
+          onOpenChange={(open) => {
+            if (!open) setConvertLead(null);
+          }}
+          onConverted={reload}
+        />
+      ) : null}
     </PageShell>
   );
 }

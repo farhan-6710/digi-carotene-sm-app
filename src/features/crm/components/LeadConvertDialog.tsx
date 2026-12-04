@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { buildClientDetailPath } from "@/features/clients-management/constants/routes";
+import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import type { ClientMatch, ConvertProjectType, Lead } from "@/features/crm/types/types";
 import { sendPortalInvite } from "@/services/authService";
@@ -30,6 +32,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
+import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 import { showToast } from "@/shared/utils/showToast";
 
 const NO_OWNER = "none";
@@ -46,12 +49,16 @@ export function LeadConvertDialog({
   lead,
   open,
   onOpenChange,
+  onConverted,
 }: {
   lead: Lead;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Called after a successful convert (before navigation). */
+  onConverted?: () => void | Promise<void>;
 }) {
   const navigate = useNavigate();
+  const { teamRole } = useAuth();
   const { memberOptions } = useCrmMembers();
   const [name, setName] = useState(lead.company || lead.name);
   const [email, setEmail] = useState(lead.email ?? "");
@@ -107,9 +114,18 @@ export function LeadConvertDialog({
       });
       await updateClientContractDates(clientId, null, null);
       if (invite && email.trim()) await sendPortalInvite(email);
-      showToast("success", existingId ? "Linked to the existing client." : "Lead converted to a client.");
+      showToast(
+        "success",
+        existingId ? "Linked to the existing client." : "Lead converted to a client.",
+      );
       onOpenChange(false);
-      navigate(buildClientDetailPath(clientId));
+      await onConverted?.();
+      // Sales roles are bounced off Clients by TeamLayout — stay on the lead instead.
+      if (isSalesRole(teamRole)) {
+        navigate(buildLeadDetailPath(lead.id), { replace: true });
+      } else {
+        navigate(buildClientDetailPath(clientId));
+      }
     } catch (err) {
       showToast("error", err instanceof Error ? err.message : "Conversion failed.");
     } finally {

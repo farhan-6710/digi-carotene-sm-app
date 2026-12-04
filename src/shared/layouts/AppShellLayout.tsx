@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import { motion } from "framer-motion";
 
+import { readCompactSidebarPreference } from "@/features/settings/hooks/useSettingsPreferences";
 import { PortalUserHeaderMenu } from "@/shared/components/PortalUserHeaderMenu";
 import {
   ShellMobileNavSheet,
@@ -25,7 +26,7 @@ export function AppShellLayout({
   headerActions,
   mobileNavDescription,
 }: AppShellLayoutProps) {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(readCompactSidebarPreference);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 

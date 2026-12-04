@@ -10,19 +10,18 @@ export function LeadComposerNoteForm({ isSaving = false, onSubmit }: LeadCompose
 
   return (
     <div className="space-y-3">
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Note
-        <textarea
-          value={body}
-          onChange={(event) => setBody(event.target.value)}
-          placeholder="What happened? What did they ask for?"
-          disabled={isSaving}
-          className={cn(formFieldClassName, "min-h-24 resize-none")}
-        />
-      </label>
+      <textarea
+        value={body}
+        onChange={(event) => setBody(event.target.value)}
+        placeholder="What happened? What did they ask for?"
+        disabled={isSaving}
+        aria-label="Note"
+        className={cn(formFieldClassName, "min-h-24 resize-none")}
+      />
       <div className="flex justify-end">
         <Button
           type="button"
+          size="sm"
           disabled={isSaving || !body.trim()}
           onClick={async () => {
             if (await onSubmit(body)) setBody("");

@@ -27,8 +27,12 @@ export function LeadTimeline({
     entry.kind === "note" ? isAuthor(entry) : canEdit && entry.group === "activities";
 
   return (
-    <section className="rounded-xl border border-border bg-card p-4 shadow-xs">
-      <div className="flex flex-wrap gap-2">
+    <section className="rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5">
+      <div className="mb-3 space-y-1">
+        <h2 className="text-sm font-semibold text-foreground">Timeline</h2>
+        <p className="text-xs text-muted-foreground">Notes, calls, meetings, and system changes on this lead.</p>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
         {TIMELINE_FILTERS.map((item) => (
           <button
             key={item.id}
@@ -36,7 +40,7 @@ export function LeadTimeline({
             aria-pressed={filter === item.id}
             onClick={() => setFilter(item.id)}
             className={cn(
-              "min-h-9 rounded-full border px-3 text-sm font-medium transition-colors",
+              "h-8 rounded-full border px-3 text-sm font-medium transition-colors",
               filter === item.id ? "border-primary bg-primary/15 text-primary" : "border-border hover:bg-muted",
             )}
           >

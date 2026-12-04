@@ -456,7 +456,7 @@ export const router = createBrowserRouter([
             path: "crm",
             element: <CrmAccessGate />,
             children: [
-              { index: true, element: <Navigate to="leads" replace /> },
+              { index: true, element: <Navigate to="my-day" replace /> },
               { path: "leads", element: <LeadsManagementPage /> },
               { path: "leads/:leadId", element: <LeadDetailPage /> },
               { path: "won", element: <WonLeadsPage /> },

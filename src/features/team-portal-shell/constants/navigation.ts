@@ -1,6 +1,6 @@
 import type { ShellNavIconKey } from "@/shared/constants/shellNavIcons";
 import { crmNav } from "@/features/crm/constants/navigation";
-import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
+import { MY_DAY_PATH } from "@/features/crm/constants/routes";
 import { growthNav } from "@/features/growth-and-analytics/constants/shared/navigation";
 import { projectsNav } from "@/features/projects-management/constants/navigation";
 import { PROJECTS_MANAGEMENT_PATH } from "@/features/projects-management/constants/routes";
@@ -21,20 +21,20 @@ export const primaryNav: NavItem[] = [
   { label: "Team", to: `${teamBasePath}/team-management`, icon: "team" },
   { label: "Clients", to: `${teamBasePath}/clients-management`, icon: "clients" },
   {
-    label: "Projects Management",
+    label: "Projects",
     to: PROJECTS_MANAGEMENT_PATH,
     icon: "projects",
     children: projectsNav,
   },
-  { label: "Postings Calendar", to: `${teamBasePath}/posts-management`, icon: "posts" },
+  { label: "Posts", to: `${teamBasePath}/posts-management`, icon: "posts" },
   {
-    label: "Task Management",
+    label: "Tasks",
     to: `${teamBasePath}/tasks-management`,
     icon: "tasks",
   },
   {
     label: "CRM",
-    to: LEADS_MANAGEMENT_PATH,
+    to: MY_DAY_PATH,
     icon: "crm",
     children: crmNav,
   },

@@ -249,6 +249,9 @@ export type LeadCardProps = {
   showDeleted?: boolean;
   /** List cards show the stage; board columns already do. */
   showStage?: boolean;
+  /** Mobile board: change stage without drag. */
+  stageOptions?: import("@/features/crm/types/types").StageConfigItem[];
+  onStageChange?: (stage: import("@/features/crm/types/types").LeadStage) => void;
 };
 
 export type LeadsBulkBarProps = {
@@ -299,6 +302,9 @@ export type LeadBoardColumnProps = {
   onDropLead: (leadId: string, stage: LeadStage) => void;
   /** Mobile shows one column full width. */
   fullWidth?: boolean;
+  /** Mobile: per-card stage picker (drag is off). */
+  stageOptions?: import("@/features/crm/types/types").StageConfigItem[];
+  onStageChange?: (leadId: string, stage: LeadStage) => void;
 };
 
 export type LeadImportDialogProps = {

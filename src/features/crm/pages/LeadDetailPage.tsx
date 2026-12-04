@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDialogs";
@@ -14,6 +14,7 @@ import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog
 import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
 import { LeadTimeline } from "@/features/crm/components/LeadTimeline";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
+import { setNextFollowUp } from "@/services/leadFollowUpsService";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
@@ -38,6 +39,7 @@ import { showToast } from "@/shared/utils/showToast";
 
 export function LeadDetailPage() {
   const { leadId = "" } = useParams();
+  const navigate = useNavigate();
   const { teamMemberId } = useAuth();
   const { canCrm } = usePermissions();
   const { stageLabel } = useCrmConfig();
@@ -59,6 +61,7 @@ export function LeadDetailPage() {
   const [mergeOpen, setMergeOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [followUpOpen, setFollowUpOpen] = useState(false);
 
   const lead = detail.lead;
   const converted = Boolean(lead?.converted_client_id);
@@ -126,6 +129,7 @@ export function LeadDetailPage() {
         onDelete={() => setDeleteOpen(true)}
         onConvert={() => setConvertOpen(true)}
         onQuickAction={prompt.armQuickAction}
+        onEditFollowUp={() => setFollowUpOpen(true)}
       />
       <LeadComposer
         composer={composer}
@@ -146,11 +150,26 @@ export function LeadDetailPage() {
       <LeadDialog {...form.dialog} />
       <LeadStageChangeDialog {...stage.dialog} />
       <LeadNextStepDialog open={stage.needsNextStep} isSaving={stage.isSaving} onSave={stage.saveNextStep} />
+      <LeadNextStepDialog
+        open={followUpOpen}
+        title="Set next follow-up"
+        onCancel={() => setFollowUpOpen(false)}
+        onSave={async (value) => {
+          try {
+            await setNextFollowUp(lead.id, value.date, value.time);
+            showToast("success", "Follow-up updated.");
+            setFollowUpOpen(false);
+            await detail.reload();
+          } catch (err) {
+            showToast("error", err instanceof Error ? err.message : "Could not update follow-up.");
+          }
+        }}
+      />
       <LeadLogCallDialog prompt={prompt.prompt} onSkip={prompt.skip} onLog={prompt.log} />
       <LeadCloseFlowDialogs flow={closeFlow} />
       <LeadHistorySheet open={historyOpen} onOpenChange={setHistoryOpen} entries={detail.audit} />
       <LeadMergeDialog lead={lead} open={mergeOpen} onOpenChange={setMergeOpen} onMerged={detail.reload} />
-      <LeadConvertDialog lead={lead} open={convertOpen} onOpenChange={setConvertOpen} />
+      <LeadConvertDialog lead={lead} open={convertOpen} onOpenChange={setConvertOpen} onConverted={detail.reload} />
       <ConfirmationModal
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
@@ -162,7 +181,7 @@ export function LeadDetailPage() {
           await bulkUpdateLeads([lead.id], "delete");
           showToast("success", "Lead removed.");
           setDeleteOpen(false);
-          await detail.reload();
+          navigate(`${LEADS_MANAGEMENT_PATH}?deleted=1`);
         }}
       />
     </PageContent>

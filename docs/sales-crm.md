@@ -30,6 +30,21 @@ Picklist values (source, industry, service, lost reason) are stored as stable `k
 
 Completion criteria per phase: matches spec acceptance criteria, permissions enforced in RLS, loading/empty/error states, works at 375 px, lint + build pass.
 
+## UX polish (post-launch)
+
+Journey fixes shipped after the first CRM cut:
+
+- Sales roles land on **My Day**; `/team-portal/crm` redirects there. Parent CRM nav points at My Day; child label is **Leads** (not “Leads Management”).
+- Convert stays on the lead for sales roles (Clients is outside their shell). Won list has a **Convert** CTA. Soft-delete leaves the detail page for the Deleted view.
+- Lead detail: labeled Stage / Owner / Next follow-up (editable) / Days in stage; Log activity + Timeline section titles.
+- Leads list: Directory pagination (30/page); **Export** next to Import (exports the filtered set); merge field labels are human-readable.
+- Mobile board: per-card stage picker (no HTML5 drag). Desktop keeps drag-and-drop.
+- My Day new leads: **Log first contact** opens the call outcome dialog.
+
+Public contact form opens `mailto:info@digicarotene.com` with the form fields (no fake success toast). Settings → General toggles (except theme) persist in `localStorage`; **Compact sidebar** seeds the shell collapsed state.
+
+Analytics / Reports / Growth remain separate routes (different products). Nav labels for Posts / Tasks / Projects match page titles.
+
 ## Manual setup
 
 Migrations `103`–`109` are already applied. Remaining steps before sales people use it:

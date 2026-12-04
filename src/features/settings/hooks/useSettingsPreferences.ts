@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { SETTINGS_PREFS_STORAGE_KEY } from "@/features/settings/constants/preferencesStorage";
 import { settingsSections } from "@/features/settings/constants/settings";
-import { useTheme } from "@/shared/providers/ThemeProvider";
 import type { SettingsToggleId } from "@/features/settings/types/types";
+import { useTheme } from "@/shared/providers/ThemeProvider";
 
-function buildInitialToggleState() {
+function buildInitialToggleState(): Record<SettingsToggleId, boolean> {
   const initialState: Record<SettingsToggleId, boolean> = {
     "appointment-reminders": false,
     "no-show-alerts": false,
@@ -22,7 +23,30 @@ function buildInitialToggleState() {
     }
   }
 
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_PREFS_STORAGE_KEY);
+    if (!raw) return initialState;
+    const saved = JSON.parse(raw) as Partial<Record<SettingsToggleId, boolean>>;
+    for (const id of Object.keys(initialState) as SettingsToggleId[]) {
+      if (id === "dark-theme") continue;
+      if (typeof saved[id] === "boolean") initialState[id] = saved[id];
+    }
+  } catch {
+    // Ignore bad localStorage — defaults still apply.
+  }
+
   return initialState;
+}
+
+function persistToggles(state: Record<SettingsToggleId, boolean>) {
+  const payload = Object.fromEntries(
+    Object.entries(state).filter(([id]) => id !== "dark-theme"),
+  );
+  try {
+    window.localStorage.setItem(SETTINGS_PREFS_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Quota / private mode — preference still applies for this session.
+  }
 }
 
 export function useSettingsPreferences() {
@@ -44,7 +68,11 @@ export function useSettingsPreferences() {
         return;
       }
 
-      setToggleState((current) => ({ ...current, [id]: enabled }));
+      setToggleState((current) => {
+        const next = { ...current, [id]: enabled };
+        persistToggles(next);
+        return next;
+      });
     },
     [setDarkMode],
   );
@@ -57,4 +85,16 @@ export function useSettingsPreferences() {
     }),
     [isToggleEnabled, setToggleEnabled],
   );
+}
+
+/** Read compact-sidebar preference for shell initial state. */
+export function readCompactSidebarPreference(): boolean {
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_PREFS_STORAGE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw) as Partial<Record<SettingsToggleId, boolean>>;
+    return saved["compact-sidebar"] === true;
+  } catch {
+    return false;
+  }
 }
