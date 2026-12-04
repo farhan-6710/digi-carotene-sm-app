@@ -58,6 +58,8 @@ export function mapPostRow(row: PostRow): Post {
   };
 }
 
+const POSTS_PAGE_SIZE = 1000;
+
 function mapPostRows(rows: unknown[]): Post[] {
   return rows.map((row) => mapPostRow(row as PostRow));
 }
@@ -92,18 +94,28 @@ export type CreatePostInput = {
 
 export type UpdatePostInput = CreatePostInput;
 
+/**
+ * Every post, paged past Supabase's 1,000-row cap. Dashboard and Analytics both
+ * count from this list by `to_be_posted_date` (filterPostsByDateRange).
+ */
 export async function fetchAllPosts(): Promise<Post[]> {
-  const { data, error } = await supabase
-    .from(DB.POSTS.TABLE)
-    .select(DB.POSTS.SELECT)
-    .order("to_be_posted_date", { ascending: true })
-    .order("to_be_posted_time", { ascending: true });
+  const posts: Post[] = [];
+  for (let from = 0; ; from += POSTS_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from(DB.POSTS.TABLE)
+      .select(DB.POSTS.SELECT)
+      .order("to_be_posted_date", { ascending: true })
+      .order("to_be_posted_time", { ascending: true })
+      .order("id", { ascending: true })
+      .range(from, from + POSTS_PAGE_SIZE - 1);
 
-  if (error) {
-    throw error;
+    if (error) {
+      throw error;
+    }
+
+    posts.push(...mapPostRows(data ?? []));
+    if (!data || data.length < POSTS_PAGE_SIZE) return posts;
   }
-
-  return mapPostRows(data ?? []);
 }
 
 export async function fetchPostsForMonth(

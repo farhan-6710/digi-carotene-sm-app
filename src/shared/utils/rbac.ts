@@ -97,6 +97,33 @@ const ROLE_ACCESS: Record<TeamMemberRole, RoleAccess> = {
     seeAllProductionPlans: false,
     socialsOnly: false,
   },
+  // Sales roles: CRM only. Row-level limits (own leads for executives) live in RLS.
+  sales_manager: {
+    team: "none",
+    clients: "none",
+    projects: "none",
+    posts: "none",
+    productionPlans: "none",
+    tasks: "full",
+    leads: "full",
+    crm: "full",
+    seeAllProjects: false,
+    seeAllProductionPlans: false,
+    socialsOnly: false,
+  },
+  sales_executive: {
+    team: "none",
+    clients: "none",
+    projects: "none",
+    posts: "none",
+    productionPlans: "none",
+    tasks: "full",
+    leads: "full",
+    crm: "full",
+    seeAllProjects: false,
+    seeAllProductionPlans: false,
+    socialsOnly: false,
+  },
 };
 
 function accessFor(role: TeamMemberRole | string | null): RoleAccess | null {
@@ -175,6 +202,8 @@ export const PROJECT_DATA_SCOPE_BY_ROLE: Record<TeamMemberRole, ProjectDataScope
     manager: projectDataScopeForRole("manager"),
     sm_executive: projectDataScopeForRole("sm_executive"),
     editor: projectDataScopeForRole("editor"),
+    sales_manager: projectDataScopeForRole("sales_manager"),
+    sales_executive: projectDataScopeForRole("sales_executive"),
   };
 
 export const PRODUCTION_PLAN_DATA_SCOPE_BY_ROLE: Record<
@@ -185,4 +214,48 @@ export const PRODUCTION_PLAN_DATA_SCOPE_BY_ROLE: Record<
   manager: productionPlanDataScopeForRole("manager"),
   sm_executive: productionPlanDataScopeForRole("sm_executive"),
   editor: productionPlanDataScopeForRole("editor"),
+  sales_manager: productionPlanDataScopeForRole("sales_manager"),
+  sales_executive: productionPlanDataScopeForRole("sales_executive"),
 };
+
+/**
+ * Sales CRM permission matrix (spec E7-S1). Mirrors RLS in migration 108 —
+ * the UI uses these only to show/hide actions; the database enforces them.
+ */
+export type CrmPermission =
+  | "viewAllLeads"
+  | "reassignLeads"
+  | "deleteLeads"
+  | "importExportLeads"
+  | "mergeLeads"
+  | "editCrmSettings"
+  | "viewCrmSettings"
+  | "viewAuditLog"
+  | "viewTeamSalesNumbers";
+
+const CRM_MATRIX: Record<CrmPermission, TeamMemberRole[]> = {
+  viewAllLeads: ["admin", "sales_manager"],
+  reassignLeads: ["admin", "sales_manager"],
+  deleteLeads: ["admin"],
+  importExportLeads: ["admin", "sales_manager"],
+  mergeLeads: ["admin", "sales_manager"],
+  editCrmSettings: ["admin"],
+  viewCrmSettings: ["admin", "sales_manager"],
+  viewAuditLog: ["admin"],
+  viewTeamSalesNumbers: ["admin", "sales_manager"],
+};
+
+export function canCrm(
+  role: TeamMemberRole | string | null,
+  permission: CrmPermission,
+): boolean {
+  const resolved = normalizeTeamMemberRole(role);
+  return resolved ? CRM_MATRIX[permission].includes(resolved) : false;
+}
+
+/** Roles that can own leads (owner dropdowns, assignment rules). */
+export const LEAD_OWNER_ROLES: TeamMemberRole[] = [
+  "admin",
+  "sales_manager",
+  "sales_executive",
+];

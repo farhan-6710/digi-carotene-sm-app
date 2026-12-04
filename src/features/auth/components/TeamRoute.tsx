@@ -5,6 +5,7 @@ import {
   USER_HOME,
 } from "@/features/auth/constants/routes";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { buildLoginRedirect } from "@/features/auth/utils/authUrlParams";
 import { CenteredLoading } from "@/shared/components/LoadingSpinner";
 
 export function TeamRoute() {
@@ -15,12 +16,10 @@ export function TeamRoute() {
     return <CenteredLoading />;
   }
 
-  if (!user) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
-  }
-
-  if (!profile) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
+  if (!user || !profile) {
+    return (
+      <Navigate to={buildLoginRedirect(location.pathname, location.search)} replace />
+    );
   }
 
   if (isPending || !isTeam) {

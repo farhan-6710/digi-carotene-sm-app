@@ -4,7 +4,9 @@ import { lazyRoutePage } from "@/app/lazyRoute";
 import { TeamRoute } from "@/features/auth/components/TeamRoute";
 import { ClientRoute } from "@/features/auth/components/ClientRoute";
 import { UserRoute } from "@/features/auth/components/UserRoute";
+import { TeamIndexRedirect } from "@/features/auth/components/TeamIndexRedirect";
 import { CrmAccessGate } from "@/features/crm/components/CrmAccessGate";
+import { NotFoundPage } from "@/shared/pages/NotFoundPage";
 import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
 
 const PublicLayout = lazyRoutePage(
@@ -240,9 +242,13 @@ const LeadDetailPage = lazyRoutePage(
   () => import("@/features/crm/pages/LeadDetailPage"),
   "LeadDetailPage",
 );
-const ContactManagementPage = lazyRoutePage(
-  () => import("@/features/crm/pages/ContactManagementPage"),
-  "ContactManagementPage",
+const WonLeadsPage = lazyRoutePage(
+  () => import("@/features/crm/pages/WonLeadsPage"),
+  "WonLeadsPage",
+);
+const MyDayPage = lazyRoutePage(
+  () => import("@/features/crm/pages/MyDayPage"),
+  "MyDayPage",
 );
 const ProductionPlanDetailPage = lazyRoutePage(
   () =>
@@ -352,6 +358,7 @@ export const router = createBrowserRouter([
       {
         element: <TeamLayout />,
         children: [
+          { index: true, element: <TeamIndexRedirect /> },
           { path: "dashboard", element: <TeamDashboardPage /> },
           {
             path: "growth-and-analytics",
@@ -452,7 +459,9 @@ export const router = createBrowserRouter([
               { index: true, element: <Navigate to="leads" replace /> },
               { path: "leads", element: <LeadsManagementPage /> },
               { path: "leads/:leadId", element: <LeadDetailPage /> },
-              { path: "contact", element: <ContactManagementPage /> },
+              { path: "won", element: <WonLeadsPage /> },
+              { path: "my-day", element: <MyDayPage /> },
+              { path: "contact", element: <Navigate to="/team-portal/crm/won" replace /> },
             ],
           },
           { path: "production-planner", element: <ProductionPlannerPage /> },
@@ -612,4 +621,5 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  { path: "*", element: <NotFoundPage /> },
 ]);

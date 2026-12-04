@@ -1,0 +1,117 @@
+import { LeadFollowUpPicker } from "@/features/crm/components/LeadFollowUpPicker";
+import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
+import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
+import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
+import type { LeadStage } from "@/features/crm/types/types";
+import { isOpenStage, needsLostReason } from "@/features/crm/utils/leadStageUtils";
+import { formFieldClassName } from "@/shared/constants/formStyles";
+import { cn } from "@/shared/lib/utils";
+import { ComboBox } from "@/shared/ui/ComboBox";
+
+const fieldLabel = "block text-xs font-semibold text-muted-foreground";
+
+/** Source · Campaign · Stage · Owner · Next follow-up · Lost reason. */
+export function LeadDialogPipelineFields({
+  values,
+  onFieldChange,
+  ownerOptions,
+  canChangeOwner,
+  disabled = false,
+}: LeadDialogFieldsProps) {
+  const { stages, picklistOptions } = useCrmConfig();
+  const toOptions = (type: "source" | "lost_reason") =>
+    picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
+
+  return (
+    <>
+      <div className={fieldLabel}>
+        <span>Source *</span>
+        <div className="mt-2">
+          <ComboBox
+            value={values.source}
+            onChange={(source) => onFieldChange("source", source)}
+            options={toOptions("source")}
+            placeholder="Pick a source"
+            listTitle="Source"
+            disabled={disabled}
+            openDownward
+          />
+        </div>
+      </div>
+      <label className={fieldLabel}>
+        Campaign
+        <input
+          value={values.campaign}
+          onChange={(event) => onFieldChange("campaign", event.target.value)}
+          placeholder="e.g. Diwali offer – Hyderabad"
+          className={formFieldClassName}
+          disabled={disabled}
+        />
+      </label>
+      <div className={fieldLabel}>
+        <span>Stage *</span>
+        <div className="mt-2">
+          <ComboBox
+            value={values.stage}
+            onChange={(stage) => stage && onFieldChange("stage", stage as LeadStage)}
+            options={stages.map((item) => ({ value: item.key, label: item.label }))}
+            listTitle="Stage"
+            disabled={disabled}
+            openDownward
+          />
+        </div>
+      </div>
+      <div className={fieldLabel}>
+        <span>Owner *</span>
+        <div className="mt-2">
+          <ComboBox
+            value={values.ownerId}
+            onChange={(ownerId) => onFieldChange("ownerId", ownerId)}
+            options={ownerOptions}
+            placeholder="Pick an owner"
+            listTitle="Owner"
+            disabled={disabled || !canChangeOwner}
+            openDownward
+          />
+        </div>
+      </div>
+      {isOpenStage(values.stage) ? (
+        <div className="sm:col-span-2">
+          <LeadFollowUpPicker
+            value={values.followUp}
+            onChange={(followUp) => onFieldChange("followUp", followUp)}
+            disabled={disabled}
+          />
+        </div>
+      ) : null}
+      {needsLostReason(values.stage) ? (
+        <div className={cn(fieldLabel, "sm:col-span-2")}>
+          <span>Lost reason *</span>
+          <div className="mt-2">
+            <ComboBox
+              value={values.lostReason}
+              onChange={(reason) => onFieldChange("lostReason", reason)}
+              options={toOptions("lost_reason")}
+              placeholder="Pick a reason"
+              listTitle="Lost reason"
+              disabled={disabled}
+              openDownward
+            />
+          </div>
+        </div>
+      ) : null}
+      {needsLostReason(values.stage) && values.lostReason === OTHER_LOST_REASON ? (
+        <label className={cn(fieldLabel, "sm:col-span-2")}>
+          Lost note
+          <input
+            value={values.lostNote}
+            onChange={(event) => onFieldChange("lostNote", event.target.value)}
+            placeholder="What happened?"
+            className={formFieldClassName}
+            disabled={disabled}
+          />
+        </label>
+      ) : null}
+    </>
+  );
+}

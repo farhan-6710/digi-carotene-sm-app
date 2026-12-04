@@ -1,4 +1,5 @@
 import type { ContactDetailItem } from "@/features/public/types/types";
+import { companyContact } from "@/shared/constants/companyContact";
 
 export const contactSectionContent = {
   badge: "Get In Touch",
@@ -11,22 +12,35 @@ export const contactDetails: ContactDetailItem[] = [
   {
     id: "email",
     label: "Email Us",
-    value: "hello@digicarotene.com",
-    href: "mailto:hello@digicarotene.com",
+    value: companyContact.email,
+    href: companyContact.emailHref,
     icon: "Mail",
   },
   {
     id: "phone",
     label: "Call Us",
-    value: "+1 (555) 0199",
-    href: "tel:+15550199",
+    value: companyContact.phone,
+    href: companyContact.phoneHref,
     icon: "Phone",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    value: companyContact.whatsApp,
+    href: companyContact.whatsAppHref,
+    icon: "MessageCircle",
   },
   {
     id: "office",
     label: "Our Office",
-    value: "100 Creative Way, Suite 400, San Francisco, CA",
+    value: companyContact.address,
     icon: "MapPin",
+  },
+  {
+    id: "hours",
+    label: "Office Hours",
+    value: companyContact.hours,
+    icon: "Clock",
   },
 ];
 

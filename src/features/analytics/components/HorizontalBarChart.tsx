@@ -9,23 +9,23 @@ import {
   type ChartConfig,
 } from "@/shared/ui/chart";
 
-const chartConfig: ChartConfig = {
-  value: { label: "Posts", color: "var(--primary)" },
-};
-
 export function HorizontalBarChart({
   title,
   description,
   data,
   color = "var(--primary)",
   emptyMessage,
+  valueLabel = "Posts",
+  action,
 }: HorizontalBarChartProps) {
   const chartHeight = Math.max(data.length * 44, 160);
+  const chartConfig: ChartConfig = { value: { label: valueLabel, color } };
 
   return (
     <ChartCard
       title={title}
       description={description}
+      action={action}
       isEmpty={data.length === 0}
       emptyMessage={emptyMessage}
     >

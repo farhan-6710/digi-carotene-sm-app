@@ -1,6 +1,13 @@
 import { useMemo, useState } from "react";
 
 import { Button } from "@/shared/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
@@ -65,9 +72,6 @@ const MODE_OPTIONS: Array<{ value: BenchmarkMode; label: string }> = [
   { value: "manual", label: "Manual" },
   { value: "client_target", label: "Client target" },
 ];
-
-const selectClassName =
-  "h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 function Field({
   label,
@@ -258,45 +262,45 @@ function SetBenchmarkForm({
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Method" htmlFor="bench-method">
-                <select
-                  id="bench-method"
-                  className={selectClassName}
-                  value={method}
-                  onChange={(e) => setMethod(e.target.value as BenchmarkMethod)}
-                >
-                  <option value="top3">Average of top 3</option>
-                  <option value="best">Single best window</option>
-                  <option value="p80">80th percentile</option>
-                </select>
+              <Field label="Method">
+                <Select value={method} onValueChange={(value) => setMethod(value as BenchmarkMethod)}>
+                  <SelectTrigger className="h-9 w-full" aria-label="Method">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="z-[90]">
+                    <SelectItem value="top3">Average of top 3</SelectItem>
+                    <SelectItem value="best">Single best window</SelectItem>
+                    <SelectItem value="p80">80th percentile</SelectItem>
+                  </SelectContent>
+                </Select>
               </Field>
-              <Field label="Window length" htmlFor="bench-window">
-                <select
-                  id="bench-window"
-                  className={selectClassName}
-                  value={windowDays}
-                  onChange={(e) => setWindowDays(Number(e.target.value))}
-                >
-                  {BENCHMARK_WINDOW_DAYS.map((d) => (
-                    <option key={d} value={d}>
-                      {d} days
-                    </option>
-                  ))}
-                </select>
+              <Field label="Window length">
+                <Select value={String(windowDays)} onValueChange={(value) => setWindowDays(Number(value))}>
+                  <SelectTrigger className="h-9 w-full" aria-label="Window length">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="z-[90]">
+                    {BENCHMARK_WINDOW_DAYS.map((days) => (
+                      <SelectItem key={days} value={String(days)}>
+                        {days} days
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </Field>
-              <Field label="Look back" htmlFor="bench-lookback">
-                <select
-                  id="bench-lookback"
-                  className={selectClassName}
-                  value={lookbackDays}
-                  onChange={(e) => setLookbackDays(Number(e.target.value))}
-                >
-                  {BENCHMARK_LOOKBACK_DAYS.map((d) => (
-                    <option key={d} value={d}>
-                      Last {d} days
-                    </option>
-                  ))}
-                </select>
+              <Field label="Look back">
+                <Select value={String(lookbackDays)} onValueChange={(value) => setLookbackDays(Number(value))}>
+                  <SelectTrigger className="h-9 w-full" aria-label="Look back">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="z-[90]">
+                    {BENCHMARK_LOOKBACK_DAYS.map((days) => (
+                      <SelectItem key={days} value={String(days)}>
+                        Last {days} days
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </Field>
               <Field label="Min results / window" htmlFor="bench-min">
                 <Input

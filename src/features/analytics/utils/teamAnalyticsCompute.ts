@@ -20,6 +20,8 @@ const ROLE_COLORS: Record<TeamMemberRole, string> = {
   editor: "var(--chart-2)",
   manager: "var(--chart-3)",
   admin: "var(--chart-4)",
+  sales_manager: "var(--chart-5)",
+  sales_executive: "var(--chart-1)",
 };
 
 export function buildRoleDistribution(members: TeamMember[]): CategoryDatum[] {

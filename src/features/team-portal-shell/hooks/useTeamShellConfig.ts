@@ -1,16 +1,31 @@
 import { useMemo } from "react";
 
-import { CRM_BASE_PATH } from "@/features/crm/constants/routes";
+import { CRM_BASE_PATH, MY_DAY_PATH } from "@/features/crm/constants/routes";
 import { PRODUCTION_PLANNER_PATH } from "@/features/production-planner/constants/routes";
 import { SHOOT_BOOKINGS_PATH } from "@/features/shoot-bookings/constants/shootBookings";
 import { teamBasePath } from "@/features/team-portal-shell/constants/navigation";
 import { teamShellConfig } from "@/features/team-portal-shell/constants/shellConfig";
+import { useMyDayOverdueCount } from "@/features/team-portal-shell/hooks/useMyDayOverdueCount";
 import { usePermissions } from "@/shared/hooks/usePermissions";
-import type { ShellSidebarConfig } from "@/shared/types/components";
+import type { ShellNavItem, ShellSidebarConfig } from "@/shared/types/components";
+import { isPathAllowedForSalesRole, isSalesRole } from "@/shared/utils/salesRoleAccess";
 
-/** Team sidebar filtered by RBAC (e.g. CRM admin-only; editors hide posts). */
+/** CRM group with the overdue badge on the group and on its My Day link (once that link exists). */
+function withMyDayBadge(item: ShellNavItem, overdue: number): ShellNavItem {
+  return {
+    ...item,
+    badge: overdue,
+    children: item.children?.map((child) =>
+      child.to === MY_DAY_PATH ? { ...child, badge: overdue } : child,
+    ),
+  };
+}
+
+/** Team sidebar filtered by RBAC (e.g. CRM admin-only; editors hide posts; sales roles CRM-only). */
 export function useTeamShellConfig(): ShellSidebarConfig {
-  const { can } = usePermissions();
+  const { can, role } = usePermissions();
+  const salesRole = isSalesRole(role);
+  const overdue = useMyDayOverdueCount();
   const canReadCrm = can("crm.read");
   const canReadPosts = can("posts.read");
   const canReadTeam = can("team.read");
@@ -22,7 +37,10 @@ export function useTeamShellConfig(): ShellSidebarConfig {
   return useMemo(() => {
     const nav = teamShellConfig.nav
       .map((item) => {
-        if (item.to.startsWith(CRM_BASE_PATH) && !canReadCrm) return null;
+        if (salesRole && !isPathAllowedForSalesRole(item.to)) return null;
+        if (item.to.startsWith(CRM_BASE_PATH)) {
+          return canReadCrm ? withMyDayBadge(item, overdue) : null;
+        }
         if (item.to === `${teamBasePath}/team-management` && !canReadTeam) {
           return null;
         }
@@ -66,5 +84,7 @@ export function useTeamShellConfig(): ShellSidebarConfig {
     canReadProjects,
     canReadTasks,
     canReadTeam,
+    overdue,
+    salesRole,
   ]);
 }

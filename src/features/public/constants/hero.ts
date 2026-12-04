@@ -1,4 +1,5 @@
 import type { HeroChartPoint } from "@/features/public/types/types";
+import { companyContact } from "@/shared/constants/companyContact";
 
 export const heroContent = {
   eyebrow: "Digital Marketing Agency",
@@ -22,7 +23,7 @@ export const heroChartData: HeroChartPoint[] = [
 export const heroDashboardMeta = {
   eyebrow: "Service Management",
   title: "Digi Carotene",
-  url: "digicarotene.vercel.app",
+  url: companyContact.domain,
   performanceLabel: "Publishing Performance",
   performanceDelta: "+18.5%",
   stats: [

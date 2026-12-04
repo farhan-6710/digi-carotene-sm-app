@@ -1,0 +1,43 @@
+# Sales CRM — implementation plan & progress
+
+Source: `docs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1a + R1b). R2 is out of scope; the data model leaves room for it.
+
+## Decisions taken (spec "open decisions")
+
+| ID | Decision used | Change it in |
+|----|---------------|--------------|
+| D1 | All 11 stages from the spec, Meeting stays a stage. Admins can rename/reorder/hide on board. | Settings → CRM → Pipeline |
+| D2 | Fallback owner = `crm_settings.fallback_owner_id`; if empty, the oldest admin. Migrated leads have no creator, so they all go to the fallback owner. | Set it before running `106` |
+| D3 | `advertisement` → Meta Ads. Old value copied to `campaign`. | Edit `106` before running |
+| D4 | Score kept as optional 1–5 rating. Nulled if every lead has score 1. | — |
+| D5 | Sign-up stays open but new accounts land in `/user-portal` with no access until an admin links them (already the case). | — |
+| D6 | Admin assigns Sales Manager / Sales Executive in Team Management. | Team Management |
+
+Picklist values (source, industry, service, lost reason) are stored as stable `key` text, not uuid FKs, so renaming a label never breaks reports (same idea the spec uses for stage keys).
+
+## Phases
+
+| Phase | Scope | Status |
+|-------|-------|--------|
+| 0 | Plan, migrations `103`–`109`, types, constants, services, RBAC | Done (SQL verified in PGlite: 60 checks) |
+| 1 | E1 stages + Kanban + Won page, E2 ownership | Done |
+| 2 | E4 follow-ups, outcomes, My Day, reminders | Done |
+| 3 | E6 lead form + detail (quick actions, timeline, history, merge), E3 convert to client | Done |
+| 4 | E5 filters, saved views, columns, bulk, import, export, duplicates | Done |
+| 5 | E7 settings (pipeline, picklists, rules, defaults), audit log page, roles | Done |
+| 6 | E8 Sales dashboard + main dashboard tiles | Done |
+| 7 | Bugs BUG-1…9, docs, typecheck, lint, tests, build | Done |
+
+Completion criteria per phase: matches spec acceptance criteria, permissions enforced in RLS, loading/empty/error states, works at 375 px, lint + build pass.
+
+## Manual setup
+
+Migrations `103`–`109` are already applied. Remaining steps before sales people use it:
+
+1. In Team Management, set people to Sales Manager or Sales Executive. Turn on **On leave** when someone should be skipped by round-robin.
+2. Settings → CRM: set the fallback owner, then rename stages or edit the dropdown lists if the seeded ones are not enough.
+3. Deploy the frontend. Migration `108` changed who can read `clients`, so the old build should not stay live.
+4. On Hostinger, add three crons (see `docs/deploy.md`): reminders every 5 minutes, the overdue digest at 10:00 IST, and the daily purge.
+5. Meeting invite emails need `VITE_GROWTH_PHP_BASE_URL` pointing at the `php/` folder, and `send_meeting_invite.php` deployed with the other PHP scripts.
+6. Admins should use a `@digicarotene.com` email and turn on 2FA in Supabase. The app can only see the signed-in user's own MFA.
+7. Review `select * from crm_migration_review;` and fix any lead that landed in the wrong stage.

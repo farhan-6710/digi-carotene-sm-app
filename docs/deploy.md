@@ -54,5 +54,8 @@ Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./grow
 | --- | --- |
 | Post digest | `public_html/php/send_midnight_post_digest.php` |
 | Task digest | `public_html/php/send_midnight_task_digest.php` |
+| Sales reminders (every 5 min) | `public_html/php/send_sales_reminders.php` |
+| Sales overdue digest (10:00 IST) | `public_html/php/send_sales_digest.php` |
+| CRM purge (daily) | `public_html/php/purge_crm_expired.php` |
 
 Growth Meta/Google sync is **browser TypeScript** (connect + Refetch). PHP is email-only (`send_custom_report.php` is app-triggered).

@@ -1,11 +1,10 @@
-import { ANALYTICS_TABS } from "@/features/analytics/constants/analyticsTabs";
 import type { AnalyticsTabNavProps } from "@/features/analytics/types/components";
 import { cn } from "@/shared/lib/utils";
 
-export function AnalyticsTabNav({ activeTab, onTabChange }: AnalyticsTabNavProps) {
+export function AnalyticsTabNav({ tabs, activeTab, onTabChange }: AnalyticsTabNavProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-      {ANALYTICS_TABS.map((tab) => {
+      {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
 
         return (

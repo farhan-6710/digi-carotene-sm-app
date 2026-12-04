@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import { TEAM_HOME, USER_HOME } from "@/features/auth/constants/routes";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { buildLoginRedirect } from "@/features/auth/utils/authUrlParams";
 import { CenteredLoading } from "@/shared/components/LoadingSpinner";
 
 export function ClientRoute() {
@@ -12,12 +13,10 @@ export function ClientRoute() {
     return <CenteredLoading />;
   }
 
-  if (!user) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
-  }
-
-  if (!profile) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
+  if (!user || !profile) {
+    return (
+      <Navigate to={buildLoginRedirect(location.pathname, location.search)} replace />
+    );
   }
 
   if (isTeam) {

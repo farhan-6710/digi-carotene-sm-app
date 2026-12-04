@@ -31,7 +31,7 @@ export function GrowthReportsPage() {
   return (
     <PageContent>
       <PageHeader
-        heading="Reports"
+        heading="Growth Reports"
         description="Browse generated Instagram, Facebook, campaign, and content reports."
         actions={hasMetaAccounts ? <GrowthReportsAccountComboBox /> : null}
       />

@@ -47,8 +47,10 @@ export type ContactDetailItem = {
   label: string;
   value: string;
   href?: string;
-  icon: "Mail" | "Phone" | "MapPin";
+  icon: ContactDetailIcon;
 };
+
+export type ContactDetailIcon = "Mail" | "Phone" | "MessageCircle" | "MapPin" | "Clock";
 
 export type SocialPlatform = "facebook" | "instagram" | "linkedin" | "youtube";
 

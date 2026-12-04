@@ -1,42 +1,33 @@
-import { useMemo } from "react";
-
+import { AgencyAnalyticsSection } from "@/features/analytics/components/AgencyAnalyticsSection";
 import { AnalyticsTabNav } from "@/features/analytics/components/AnalyticsTabNav";
-import { AnalyticsTabPanel } from "@/features/analytics/components/AnalyticsTabPanel";
-import { useAnalyticsData } from "@/features/analytics/hooks/useAnalyticsData";
+import { SalesDashboardPanel } from "@/features/analytics/components/sales/SalesDashboardPanel";
+import { SALES_ANALYTICS_TAB } from "@/features/analytics/constants/analyticsTabs";
 import { useAnalyticsTab } from "@/features/analytics/hooks/useAnalyticsTab";
-import { filterPostsByDateRange } from "@/features/analytics/utils/analyticsFilterUtils";
+import { CrmConfigProvider } from "@/features/crm/providers/CrmConfigProvider";
 import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { PageContent } from "@/shared/components/PageContent";
-import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { useDateFiltersTwo } from "@/shared/hooks/useDateFiltersTwo";
-import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
 
 export function AnalyticsPage() {
-  const { activeTab, setActiveTab } = useAnalyticsTab();
-  const { data, isLoading, error } = useAnalyticsData();
+  const { tabs, activeTab, setActiveTab } = useAnalyticsTab();
   const { filter, periodLabel, dateFilterProps } = useDateFiltersTwo();
-
-  const filteredPosts = useMemo(() => {
-    const range = resolveDateFiltersTwoRange(filter);
-    if (!range) {
-      return data.posts;
-    }
-    return filterPostsByDateRange(data.posts, range);
-  }, [data.posts, filter]);
+  const isSales = activeTab === SALES_ANALYTICS_TAB;
 
   return (
     <PageContent>
       <PageHeader
         heading="Analytics"
-        description="Explore posts, clients, team members, and agency-wide publishing performance."
+        description={
+          isSales
+            ? "Leads by stage, which sources produce clients, who is doing the work, and what is overdue."
+            : "Explore posts, clients, team members, and agency-wide publishing performance."
+        }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
-
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <AnalyticsTabNav activeTab={activeTab} onTabChange={setActiveTab} />
+        <AnalyticsTabNav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
         <ListingFiltersChrome
           title="Date filters"
           activeCount={1}
@@ -46,14 +37,13 @@ export function AnalyticsPage() {
         </ListingFiltersChrome>
       </div>
 
-      <AnalyticsTabPanel
-        activeTab={activeTab}
-        data={data}
-        filteredPosts={filteredPosts}
-        filter={filter}
-        periodLabel={periodLabel}
-        isLoading={isLoading}
-      />
+      {isSales ? (
+        <CrmConfigProvider>
+          <SalesDashboardPanel filter={filter} periodLabel={periodLabel} />
+        </CrmConfigProvider>
+      ) : (
+        <AgencyAnalyticsSection activeTab={activeTab} filter={filter} periodLabel={periodLabel} />
+      )}
     </PageContent>
   );
 }

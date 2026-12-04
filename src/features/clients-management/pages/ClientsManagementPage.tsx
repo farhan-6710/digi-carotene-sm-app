@@ -5,6 +5,9 @@ import { ClientDialog } from "@/features/clients-management/components/ClientDia
 import { ClientsTable } from "@/features/clients-management/components/ClientsTable";
 import { useClientDialog } from "@/features/clients-management/hooks/useClientDialog";
 import { useClientsQuery } from "@/features/clients-management/hooks/useClientsQuery";
+import { useClientsRenewalFilter } from "@/features/clients-management/hooks/useClientsRenewalFilter";
+import { isRenewalDueSoon } from "@/features/clients-management/utils/clientAccountUtils";
+import { CrmConfigProvider } from "@/features/crm/providers/CrmConfigProvider";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 import { useDirectoryBulkDelete } from "@/shared/hooks/useDirectoryBulkDelete";
 import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelection";
@@ -16,7 +19,16 @@ import { matchesListingSearch } from "@/shared/utils/listingSearch";
 import { deleteClientsByIds } from "@/services/clientsService";
 
 export function ClientsManagementPage() {
+  return (
+    <CrmConfigProvider>
+      <ClientsManagementContent />
+    </CrmConfigProvider>
+  );
+}
+
+function ClientsManagementContent() {
   const { can } = usePermissions();
+  const { renewalOnly, setRenewalOnly } = useClientsRenewalFilter();
   const { clients, isLoading, error, setError, reload } = useClientsQuery();
   const { openAddDialog, openEditDialog, dialog } = useClientDialog({
     reload,
@@ -27,16 +39,19 @@ export function ClientsManagementPage() {
   const canDelete = can("clients.delete");
 
   const filteredClients = useMemo(() => {
-    return filterByActiveStatus(clients, statusFilter).filter((client) =>
-      matchesListingSearch(searchQuery, [
-        client.client_name,
-        client.email,
-        client.primary_contact_name,
-        client.mobile_number,
-        client.website_name,
-      ]),
+    return filterByActiveStatus(clients, statusFilter).filter(
+      (client) =>
+        (!renewalOnly || isRenewalDueSoon(client)) &&
+        matchesListingSearch(searchQuery, [
+          client.client_name,
+          client.email,
+          client.primary_contact_name,
+          client.mobile_number,
+          client.website_name,
+          client.account_owner?.member_name,
+        ]),
     );
-  }, [clients, searchQuery, statusFilter]);
+  }, [clients, renewalOnly, searchQuery, statusFilter]);
 
   const filteredIds = useMemo(
     () => filteredClients.map((client) => client.id),
@@ -59,6 +74,7 @@ export function ClientsManagementPage() {
       heading="Clients Management"
       description="Manage client companies and contact details. Create projects under each client for social accounts and posts."
       error={error}
+      onRetry={() => void reload()}
       actions={
         can("clients.create") ? (
           <Button onClick={openAddDialog} className="rounded-full shadow-sm">
@@ -90,6 +106,8 @@ export function ClientsManagementPage() {
         onStatusFilterChange={setStatusFilter}
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
+        renewalOnly={renewalOnly}
+        onRenewalOnlyChange={setRenewalOnly}
       />
     </PageShell>
   );

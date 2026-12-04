@@ -1,5 +1,5 @@
 import type {
-  ClientFormField,
+  ClientFieldChange,
   ClientFormValues,
 } from "@/features/clients-management/utils/clientFormUtils";
 
@@ -22,7 +22,7 @@ export type ClientDialogProps = {
   isEditing: boolean;
   isSaving?: boolean;
   values: ClientFormValues;
-  onFieldChange: (field: ClientFormField, value: string) => void;
+  onFieldChange: ClientFieldChange;
   onActiveChange: (isActive: boolean) => void;
   onSave: () => void;
   onDelete?: () => void | Promise<void>;
@@ -47,6 +47,8 @@ export type ClientsTableProps = {
   ) => void;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
+  renewalOnly: boolean;
+  onRenewalOnlyChange: (enabled: boolean) => void;
   onDeleteClientClick?: (
     client: import("@/features/clients-management/types/types").Client,
   ) => void;
@@ -54,12 +56,34 @@ export type ClientsTableProps = {
 
 export type ClientDialogBasicFieldsProps = {
   values: ClientFormValues;
-  onFieldChange: (field: ClientFormField, value: string) => void;
+  onFieldChange: ClientFieldChange;
   disabled?: boolean;
 };
 
 export type ClientProfileCardProps = {
   client: import("@/features/clients-management/types/types").Client;
+};
+
+export type ClientSalesHistoryPanelProps = {
+  lead: { id: string; name: string };
+};
+
+export type ClientDetailActionsProps = {
+  canEdit: boolean;
+  onEdit: () => void;
+  onOpenHistory: () => void;
+};
+
+export type ClientHistorySheetProps = {
+  clientId: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
+
+export type ClientsRenewalFilterProps = {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  disabled?: boolean;
 };
 
 export type ClientComboboxProps = {

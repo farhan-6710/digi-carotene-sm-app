@@ -37,7 +37,7 @@ export function TeamMemberDialogFormFields({
         <input
           value={values.mobileNumber}
           onChange={(event) => onFieldChange("mobileNumber", event.target.value)}
-          placeholder="e.g. +1 555 0100"
+          placeholder="e.g. 98765 43210"
           className={formFieldClassName}
           disabled={disabled}
         />

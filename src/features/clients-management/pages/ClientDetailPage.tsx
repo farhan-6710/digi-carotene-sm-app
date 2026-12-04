@@ -1,11 +1,17 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
+import { ClientAccountCard } from "@/features/clients-management/components/ClientAccountCard";
+import { ClientDetailActions } from "@/features/clients-management/components/ClientDetailActions";
 import { ClientDialog } from "@/features/clients-management/components/ClientDialog";
+import { ClientHistorySheet } from "@/features/clients-management/components/ClientHistorySheet";
 import { ClientProfileCard } from "@/features/clients-management/components/ClientProfileCard";
+import { ClientSalesHistoryPanel } from "@/features/clients-management/components/ClientSalesHistoryPanel";
 import { CLIENTS_MANAGEMENT_PATH } from "@/features/clients-management/constants/routes";
 import { useClientDetailQuery } from "@/features/clients-management/hooks/useClientDetailQuery";
 import { useClientDialog } from "@/features/clients-management/hooks/useClientDialog";
+import { CrmConfigProvider } from "@/features/crm/providers/CrmConfigProvider";
 import { ClientProductionPlansSection } from "@/features/production-planner/components/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/features/projects-management/components/ClientProjectsSection";
 import { PageContent } from "@/shared/components/PageContent";
@@ -26,9 +32,10 @@ function ClientDetailBackButton() {
   );
 }
 
-export function ClientDetailPage() {
+function ClientDetailContent() {
   const { clientId = "" } = useParams();
   const { can } = usePermissions();
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const {
     client,
     projects,
@@ -53,7 +60,7 @@ export function ClientDetailPage() {
     return (
       <section className="space-y-4">
         <PageHeader backButton={<ClientDetailBackButton />} />
-        <ErrorBanner message={error ?? "Client not found."} />
+        <ErrorBanner message={error ?? "Client not found."} onRetry={() => void reload()} />
       </section>
     );
   }
@@ -63,22 +70,22 @@ export function ClientDetailPage() {
       <PageHeader
         backButton={<ClientDetailBackButton />}
         actions={
-          can("clients.update") ? (
-            <Button
-              type="button"
-              className="rounded-full shadow-sm"
-              onClick={() => openEditDialog(client)}
-            >
-              <Pencil className="mr-2 size-4" />
-              Edit Client
-            </Button>
-          ) : null
+          <ClientDetailActions
+            canEdit={can("clients.update")}
+            onEdit={() => openEditDialog(client)}
+            onOpenHistory={() => setIsHistoryOpen(true)}
+          />
         }
       />
 
       {error ? <ErrorBanner message={error} /> : null}
 
-      <ClientProfileCard client={client} />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <ClientProfileCard client={client} />
+        <ClientAccountCard client={client} />
+      </div>
+
+      {client.source_lead ? <ClientSalesHistoryPanel lead={client.source_lead} /> : null}
 
       <ClientProjectsSection
         projects={projects}
@@ -93,6 +100,19 @@ export function ClientDetailPage() {
       />
 
       {can("clients.update") ? <ClientDialog {...dialog} /> : null}
+      <ClientHistorySheet
+        clientId={client.id}
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+      />
     </PageContent>
+  );
+}
+
+export function ClientDetailPage() {
+  return (
+    <CrmConfigProvider>
+      <ClientDetailContent />
+    </CrmConfigProvider>
   );
 }

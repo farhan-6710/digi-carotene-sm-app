@@ -57,6 +57,8 @@ export type TableLoadingStateProps = {
 
 export type ErrorBannerProps = {
   message: string;
+  /** Shows a Retry button when set. */
+  onRetry?: () => void;
 };
 
 export type DirectoryTableColumn = {
@@ -124,6 +126,7 @@ export type PageShellProps = {
   description: string;
   actions?: ReactNode;
   error?: string | null;
+  onRetry?: () => void;
   children: ReactNode;
   dialog?: ReactNode;
 };
@@ -136,6 +139,8 @@ export type PageContentProps = {
 export type ShellNavSubItem = {
   label: string;
   to: string;
+  /** Red count pill (hidden when 0 / undefined). */
+  badge?: number;
 };
 
 export type ShellNavItem = {
@@ -144,6 +149,13 @@ export type ShellNavItem = {
   icon: import("@/shared/constants/shellNavIcons").ShellNavIconKey;
   /** When present, the item renders as an expandable group with sub-links. */
   children?: ShellNavSubItem[];
+  /** Red count pill (hidden when 0 / undefined). */
+  badge?: number;
+};
+
+export type ShellNavBadgeProps = {
+  count?: number;
+  collapsed?: boolean;
 };
 
 export type ShellQuickAction = {
@@ -318,6 +330,22 @@ export type DirectoryTableRowProps = {
   to: string;
   className?: string;
   children: import("react").ReactNode;
+};
+
+/**
+ * Scroll window for tall card/column lists. Tables should keep using
+ * DirectoryTable pagination instead.
+ */
+export type VirtualizedListProps<T> = {
+  items: T[];
+  /** Estimated row height in px, used only until a row is measured. */
+  estimateSize: number;
+  getItemKey: (item: T, index: number) => string;
+  children: (item: T, index: number) => import("react").ReactNode;
+  className?: string;
+  overscan?: number;
+  empty?: import("react").ReactNode;
+  onWheel?: import("react").WheelEventHandler<HTMLDivElement>;
 };
 
 export type ShellNavSearchProps = {

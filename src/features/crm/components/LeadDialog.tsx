@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react";
-
 import { LeadDialogFields } from "@/features/crm/components/LeadDialogFields";
 import type { LeadDialogProps } from "@/features/crm/types/components";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -19,82 +16,34 @@ export function LeadDialog({
   onOpenChange,
   isEditing,
   isSaving = false,
-  values,
-  onFieldChange,
   onSave,
-  onDelete,
+  ...fieldProps
 }: LeadDialogProps) {
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) {
-      // eslint-disable-next-line
-      setIsConfirmOpen(false);
-    }
-  }, [open]);
-
-  const canSave = values.name.trim().length > 0;
-
   return (
-    <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[85vh] max-w-lg! flex-col overflow-hidden">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>{isEditing ? "Edit Lead" : "Create Lead"}</DialogTitle>
-            <DialogDescription>
-              Capture a lead with contact details, status, and source. Keep fields
-              short and update status as you progress.
-            </DialogDescription>
-          </DialogHeader>
+    <Dialog open={open} onOpenChange={(next) => !isSaving && onOpenChange(next)}>
+      <DialogContent className="flex max-h-[90vh] max-w-lg! flex-col overflow-hidden">
+        <DialogHeader className="shrink-0">
+          <DialogTitle>{isEditing ? "Edit Lead" : "Create Lead"}</DialogTitle>
+          <DialogDescription>
+            Fields marked * are required. Open leads always need a next follow-up.
+          </DialogDescription>
+        </DialogHeader>
 
-          <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
-            <LeadDialogFields
-              values={values}
-              onFieldChange={onFieldChange}
-              disabled={isSaving}
-            />
-          </div>
+        <div className="flex-1 overflow-y-auto py-1 pr-1">
+          <LeadDialogFields {...fieldProps} isEditing={isEditing} disabled={isSaving} />
+        </div>
 
-          <DialogFooter className="shrink-0 border-t border-border/60 pt-4">
-            {isEditing && onDelete ? (
-              <Button
-                variant="destructive-outline"
-                onClick={() => setIsConfirmOpen(true)}
-                className="mr-auto"
-                disabled={isSaving}
-              >
-                Remove Lead
-              </Button>
-            ) : null}
-            <DialogClose asChild>
-              <Button variant="outline" disabled={isSaving}>
-                Cancel
-              </Button>
-            </DialogClose>
-            <Button onClick={onSave} disabled={!canSave || isSaving}>
-              {isSaving
-                ? "Saving..."
-                : isEditing
-                  ? "Save Changes"
-                  : "Create Lead"}
+        <DialogFooter className="shrink-0 border-t border-border/60 pt-4">
+          <DialogClose asChild>
+            <Button variant="outline" disabled={isSaving}>
+              Cancel
             </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Remove lead?"
-        description="This permanently deletes the lead. This cannot be undone."
-        confirmLabel="Remove lead"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          await onDelete?.();
-          setIsConfirmOpen(false);
-        }}
-      />
-    </>
+          </DialogClose>
+          <Button onClick={() => void onSave()} disabled={isSaving || !fieldProps.values.name.trim()}>
+            {isSaving ? "Saving..." : isEditing ? "Save Changes" : "Create Lead"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

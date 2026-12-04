@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
+import { AdminSecurityNotice } from "@/features/team-management/components/AdminSecurityNotice";
 import { TeamMemberDialog } from "@/features/team-management/components/TeamMemberDialog";
 import { TeamMembersTable } from "@/features/team-management/components/TeamMembersTable";
 import { useTeamMemberDialog } from "@/features/team-management/hooks/useTeamMemberDialog";
@@ -55,7 +56,7 @@ export function TeamManagementPage() {
   return (
     <PageShell
       heading="Team Management"
-      description="Manage Digi Carotene specialists — SM executives, editors/designers, managers, and admins — with roles and contact details."
+      description="Manage Digi Carotene specialists — SM executives, editors/designers, managers, sales managers/executives, and admins — with roles and contact details."
       error={error}
       actions={
         can("team.create") ? (
@@ -71,6 +72,8 @@ export function TeamManagementPage() {
         ) : null
       }
     >
+      {!isLoading && !error ? <AdminSecurityNotice members={members} /> : null}
+
       <TeamMembersTable
         members={filteredMembers}
         isLoading={isLoading}

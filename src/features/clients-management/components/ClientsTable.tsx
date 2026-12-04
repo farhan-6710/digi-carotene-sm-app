@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 
+import { ClientsRenewalFilter } from "@/features/clients-management/components/ClientsRenewalFilter";
 import { ClientsTableRow } from "@/features/clients-management/components/ClientsTableRow";
 import {
   CLIENTS_DIRECTORY_BULK_GRID_CLASS,
+  CLIENTS_DIRECTORY_MIN_WIDTH_PX,
   clientsDirectoryColumns,
   clientsDirectoryConfig,
 } from "@/features/clients-management/constants/clientsDirectory";
@@ -33,6 +35,8 @@ export function ClientsTable({
   onStatusFilterChange,
   searchQuery,
   onSearchQueryChange,
+  renewalOnly,
+  onRenewalOnlyChange,
 }: ClientsTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -73,9 +77,10 @@ export function ClientsTable({
           : clientsDirectoryConfig.gridClass
       }
       columns={columns}
+      contentMinWidthPx={CLIENTS_DIRECTORY_MIN_WIDTH_PX}
       emptyMessage={
-        searchQuery.trim()
-          ? "No clients match that search."
+        searchQuery.trim() || renewalOnly
+          ? "No clients match these filters. Clear the search or the renewal filter."
           : clientsDirectoryConfig.emptyMessage
       }
       isLoading={isLoading}
@@ -83,7 +88,7 @@ export function ClientsTable({
       headerAside={
         <ListingFiltersChrome
           title="Client filters"
-          activeCount={statusFilter !== "active" ? 1 : 0}
+          activeCount={(statusFilter !== "active" ? 1 : 0) + (renewalOnly ? 1 : 0)}
           leading={
             canDelete && onClearSelection && onBulkDelete ? (
               <DirectoryBulkDeleteBar
@@ -113,6 +118,11 @@ export function ClientsTable({
             options={ACTIVE_STATUS_FILTER_OPTIONS}
             disabled={isLoading}
             placeholder="Filter clients"
+          />
+          <ClientsRenewalFilter
+            checked={renewalOnly}
+            onCheckedChange={onRenewalOnlyChange}
+            disabled={isLoading}
           />
         </ListingFiltersChrome>
       }

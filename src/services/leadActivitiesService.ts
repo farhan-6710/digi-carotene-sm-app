@@ -8,11 +8,27 @@ import type {
   LeadAttachment,
   LeadCall,
   LeadMeeting,
+  LeadOutcome,
   LeadTask,
   UpdateLeadCallInput,
   UpdateLeadMeetingInput,
   UpdateLeadTaskInput,
 } from "@/features/crm/types/types";
+
+type SharedActivityInput = {
+  ownerId?: string | null;
+  reminderMinutes?: number | null;
+  outcome?: LeadOutcome | null;
+};
+
+/** Assignee / reminder / outcome columns every activity update may change. */
+function sharedActivityColumns(input: SharedActivityInput): Record<string, unknown> {
+  const cols: Record<string, unknown> = {};
+  if (input.ownerId !== undefined) cols.owner_id = input.ownerId;
+  if (input.reminderMinutes !== undefined) cols.reminder_minutes = input.reminderMinutes;
+  if (input.outcome !== undefined) cols.outcome = input.outcome;
+  return cols;
+}
 
 export async function fetchLeadAttachments(
   leadId: string,
@@ -95,6 +111,9 @@ export async function createLeadTask(
       status: input.status,
       eta_date: input.etaDate,
       eta_time: input.etaTime,
+      owner_id: input.ownerId ?? null,
+      reminder_minutes: input.reminderMinutes ?? null,
+      outcome: input.outcome ?? null,
     })
     .select(DB.LEAD_TASKS.SELECT)
     .single();
@@ -120,6 +139,7 @@ export async function updateLeadTask(
   if (input.status !== undefined) cols.status = input.status;
   if (input.etaDate !== undefined) cols.eta_date = input.etaDate;
   if (input.etaTime !== undefined) cols.eta_time = input.etaTime;
+  Object.assign(cols, sharedActivityColumns(input));
 
   const { data, error } = await supabase
     .from(DB.LEAD_TASKS.TABLE)
@@ -183,6 +203,11 @@ export async function createLeadMeeting(
       to_date: input.toDate,
       to_time: input.toTime,
       venue: input.venue,
+      owner_id: input.ownerId ?? null,
+      attendee_ids: input.attendeeIds ?? [],
+      reminder_minutes: input.reminderMinutes ?? null,
+      meeting_link: input.meetingLink?.trim() || null,
+      outcome: input.outcome ?? null,
     })
     .select(DB.LEAD_MEETINGS.SELECT)
     .single();
@@ -210,6 +235,9 @@ export async function updateLeadMeeting(
   if (input.toDate !== undefined) cols.to_date = input.toDate;
   if (input.toTime !== undefined) cols.to_time = input.toTime;
   if (input.venue !== undefined) cols.venue = input.venue;
+  if (input.attendeeIds !== undefined) cols.attendee_ids = input.attendeeIds;
+  if (input.meetingLink !== undefined) cols.meeting_link = input.meetingLink?.trim() || null;
+  Object.assign(cols, sharedActivityColumns(input));
 
   const { data, error } = await supabase
     .from(DB.LEAD_MEETINGS.TABLE)
@@ -272,6 +300,9 @@ export async function createLeadCall(
       start_date: input.startDate,
       start_time: input.startTime,
       duration_minutes: input.durationMinutes,
+      owner_id: input.ownerId ?? null,
+      reminder_minutes: input.reminderMinutes ?? null,
+      outcome: input.outcome ?? null,
     })
     .select(DB.LEAD_CALLS.SELECT)
     .single();
@@ -302,6 +333,7 @@ export async function updateLeadCall(
     }
     cols.duration_minutes = input.durationMinutes;
   }
+  Object.assign(cols, sharedActivityColumns(input));
 
   const { data, error } = await supabase
     .from(DB.LEAD_CALLS.TABLE)

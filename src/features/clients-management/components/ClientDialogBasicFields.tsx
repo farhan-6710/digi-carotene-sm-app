@@ -50,7 +50,7 @@ export function ClientDialogBasicFields({
         <input
           value={values.mobileNumber}
           onChange={(event) => onFieldChange("mobileNumber", event.target.value)}
-          placeholder="e.g. +1 555-0199"
+          placeholder="e.g. 98765 43210"
           className={formFieldClassName}
           disabled={disabled}
         />
@@ -82,7 +82,7 @@ export function ClientDialogBasicFields({
           onChange={(event) =>
             onFieldChange("secondaryMobileNumber", event.target.value)
           }
-          placeholder="e.g. +1 555-0188"
+          placeholder="e.g. 91234 56789"
           className={formFieldClassName}
           disabled={disabled}
         />

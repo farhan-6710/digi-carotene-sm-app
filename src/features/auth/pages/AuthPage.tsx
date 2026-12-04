@@ -13,7 +13,7 @@ import {
 import { isTeamPath, isClientPath } from "@/features/auth/constants/routes";
 import { agencyMeta } from "@/features/public/constants/agency";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
+import { buildAuthUrl, safeNextPath } from "@/features/auth/utils/authUrlParams";
 import { CenteredLoading } from "@/shared/components/LoadingSpinner";
 
 function isAuthFormType(value: string | null): value is AuthFormType {
@@ -43,10 +43,12 @@ export function AuthPage() {
 
   const needsRedirect = !isAuthFormType(rawFormType);
   const canonicalPath = buildAuthUrl(formType);
+  const nextParam = searchParams.get("next");
 
   const requestedPath =
-    (location.state as { from?: { pathname?: string } } | null)?.from
-      ?.pathname ?? undefined;
+    safeNextPath(nextParam) ??
+    (location.state as { from?: { pathname?: string; search?: string } } | null)?.from
+      ?.pathname;
 
   let redirectPath = homePath;
   if (requestedPath) {
@@ -58,10 +60,15 @@ export function AuthPage() {
   }
 
   if (needsRedirect) {
-    return <Navigate to={canonicalPath} replace />;
+    const target = nextParam
+      ? `${canonicalPath}&next=${encodeURIComponent(nextParam)}`
+      : canonicalPath;
+    return <Navigate to={target} replace />;
   }
 
-  if (loading || (user && !profile && !isPasswordRecovery)) {
+  // Keep the form on screen while the session is still resolving (BUG-6).
+  // Only hold for a user we already know about, until their profile arrives.
+  if (user && (loading || !profile) && !isPasswordRecovery) {
     return <CenteredLoading />;
   }
 

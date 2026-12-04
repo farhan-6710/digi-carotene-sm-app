@@ -1,4 +1,9 @@
-import type { Client } from "@/features/clients-management/types/types";
+import { DEFAULT_CLIENT_LIFECYCLE } from "@/features/clients-management/constants/clientAccount";
+import type {
+  Client,
+  ClientAccountInput,
+  ClientLifecycle,
+} from "@/features/clients-management/types/types";
 
 export type ClientFormValues = {
   clientName: string;
@@ -9,9 +14,20 @@ export type ClientFormValues = {
   secondaryMobileNumber: string;
   websiteName: string;
   isActive: boolean;
+  accountOwnerId: string;
+  services: string[];
+  retainerMonthly: string;
+  contractStart: string;
+  renewalDate: string;
+  lifecycle: ClientLifecycle;
 };
 
 export type ClientFormField = keyof Omit<ClientFormValues, "isActive">;
+
+export type ClientFieldChange = <K extends ClientFormField>(
+  field: K,
+  value: ClientFormValues[K],
+) => void;
 
 export const emptyClientFormValues = (): ClientFormValues => ({
   clientName: "",
@@ -22,6 +38,12 @@ export const emptyClientFormValues = (): ClientFormValues => ({
   secondaryMobileNumber: "",
   websiteName: "",
   isActive: true,
+  accountOwnerId: "",
+  services: [],
+  retainerMonthly: "",
+  contractStart: "",
+  renewalDate: "",
+  lifecycle: DEFAULT_CLIENT_LIFECYCLE,
 });
 
 export function clientToFormValues(client: Client): ClientFormValues {
@@ -34,6 +56,12 @@ export function clientToFormValues(client: Client): ClientFormValues {
     secondaryMobileNumber: client.secondary_mobile_number ?? "",
     websiteName: client.website_name ?? "",
     isActive: client.is_active ?? true,
+    accountOwnerId: client.account_owner_id ?? "",
+    services: client.services ?? [],
+    retainerMonthly: client.retainer_monthly === null ? "" : String(client.retainer_monthly),
+    contractStart: client.contract_start ?? "",
+    renewalDate: client.renewal_date ?? "",
+    lifecycle: client.lifecycle ?? DEFAULT_CLIENT_LIFECYCLE,
   };
 }
 
@@ -47,10 +75,31 @@ export function validateClientForm(values: ClientFormValues): string | null {
     return "Enter a valid portal user email.";
   }
 
+  const retainer = values.retainerMonthly.trim();
+  if (retainer && !(Number(retainer) >= 0)) {
+    return "Monthly retainer must be a positive amount.";
+  }
+
+  if (values.contractStart && values.renewalDate && values.renewalDate < values.contractStart) {
+    return "Renewal date can't be before the contract start.";
+  }
+
   return null;
 }
 
 export function normalizeClientEmail(email: string): string | null {
   const trimmed = email.trim().toLowerCase();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+export function toClientAccountInput(values: ClientFormValues): ClientAccountInput {
+  const retainer = values.retainerMonthly.trim();
+  return {
+    accountOwnerId: values.accountOwnerId || null,
+    services: values.services,
+    retainerMonthly: retainer ? Number(retainer) : null,
+    contractStart: values.contractStart || null,
+    renewalDate: values.renewalDate || null,
+    lifecycle: values.lifecycle,
+  };
 }

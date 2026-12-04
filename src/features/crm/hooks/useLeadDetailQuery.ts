@@ -1,14 +1,7 @@
 import { useCallback } from "react";
 
-import type {
-  Lead,
-  LeadAttachment,
-  LeadCall,
-  LeadFollowUp,
-  LeadMeeting,
-  LeadNote,
-  LeadTask,
-} from "@/features/crm/types/types";
+import type { LeadDetail } from "@/features/crm/types/types";
+import { fetchEntityAuditLog } from "@/services/auditLogService";
 import {
   fetchLeadAttachments,
   fetchLeadCalls,
@@ -16,18 +9,8 @@ import {
   fetchLeadTasks,
 } from "@/services/leadActivitiesService";
 import { fetchLeadFollowUps } from "@/services/leadFollowUpsService";
-import { fetchLeadById, fetchLeadNotes } from "@/services/leadsService";
+import { fetchLeadById, fetchLeadNotes, fetchLeadStageHistory } from "@/services/leadsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-type LeadDetail = {
-  lead: Lead | null;
-  notes: LeadNote[];
-  attachments: LeadAttachment[];
-  followUps: LeadFollowUp[];
-  tasks: LeadTask[];
-  meetings: LeadMeeting[];
-  calls: LeadCall[];
-};
 
 const EMPTY: LeadDetail = {
   lead: null,
@@ -37,15 +20,18 @@ const EMPTY: LeadDetail = {
   tasks: [],
   meetings: [],
   calls: [],
+  stageHistory: [],
+  audit: [],
 };
 
+/** Lead + everything shown on its timeline. RLS returns null for leads the user cannot see. */
 export function useLeadDetailQuery(leadId: string) {
   const load = useCallback(async (): Promise<LeadDetail> => {
     if (!leadId) return EMPTY;
     const lead = await fetchLeadById(leadId);
     if (!lead) return EMPTY;
 
-    const [notes, attachments, followUps, tasks, meetings, calls] =
+    const [notes, attachments, followUps, tasks, meetings, calls, stageHistory, audit] =
       await Promise.all([
         fetchLeadNotes(leadId),
         fetchLeadAttachments(leadId),
@@ -53,24 +39,12 @@ export function useLeadDetailQuery(leadId: string) {
         fetchLeadTasks(leadId),
         fetchLeadMeetings(leadId),
         fetchLeadCalls(leadId),
+        fetchLeadStageHistory(leadId),
+        fetchEntityAuditLog("lead", leadId),
       ]);
-
-    return { lead, notes, attachments, followUps, tasks, meetings, calls };
+    return { lead, notes, attachments, followUps, tasks, meetings, calls, stageHistory, audit };
   }, [leadId]);
 
   const { data, isLoading, error, setError, reload } = useFetch(load, EMPTY);
-
-  return {
-    lead: data.lead,
-    notes: data.notes,
-    attachments: data.attachments,
-    followUps: data.followUps,
-    tasks: data.tasks,
-    meetings: data.meetings,
-    calls: data.calls,
-    isLoading,
-    error,
-    setError,
-    reload,
-  };
+  return { ...data, isLoading, error, setError, reload };
 }

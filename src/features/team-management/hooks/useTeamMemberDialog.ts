@@ -46,6 +46,10 @@ export function useTeamMemberDialog({
     [],
   );
 
+  const onOnLeaveChange = useCallback((onLeave: boolean) => {
+    setValues((current) => ({ ...current, onLeave }));
+  }, []);
+
   const handleDialogOpenChange = useCallback(
     (open: boolean) => {
       setIsDialogOpen(open);
@@ -87,6 +91,7 @@ export function useTeamMemberDialog({
         email: values.email.trim(),
         mobileNumber: values.mobileNumber.trim() || null,
         teamRole: values.teamRole,
+        onLeave: values.onLeave,
       };
 
       const memberName = values.memberName.trim();
@@ -165,6 +170,7 @@ export function useTeamMemberDialog({
       isSaving,
       values,
       onFieldChange,
+      onOnLeaveChange,
       onSave: saveMember,
       onDelete: editingMemberId ? removeMember : undefined,
     },

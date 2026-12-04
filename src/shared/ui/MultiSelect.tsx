@@ -221,7 +221,8 @@ export function MultiSelect({
       <PopoverContent
         align="start"
         side="bottom"
-        className="z-100 flex max-h-80 w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-2xl"
+        collisionPadding={8}
+        className="z-100 flex max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-2xl"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onWheel={(event) => event.stopPropagation()}
       >

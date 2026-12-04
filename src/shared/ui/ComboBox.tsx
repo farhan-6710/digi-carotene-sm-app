@@ -35,6 +35,8 @@ export type ComboBoxProps = {
    */
   mode?: "text" | "value";
   onOpenChange?: (open: boolean) => void;
+  /** Always open below the input and shrink to fit (forms inside modals). */
+  openDownward?: boolean;
 };
 
 const inputClassName = cn(
@@ -64,6 +66,7 @@ export function ComboBox({
   noMatchMessage = "No matching options found.",
   mode = "value",
   onOpenChange,
+  openDownward = false,
 }: ComboBoxProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -169,7 +172,9 @@ export function ComboBox({
       <PopoverContent
         align="start"
         side="bottom"
-        className="z-100 flex max-h-80 w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-2xl"
+        avoidCollisions={!openDownward}
+        collisionPadding={8}
+        className="z-100 flex max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-2xl"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onWheel={(event) => event.stopPropagation()}
       >

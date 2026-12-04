@@ -41,7 +41,7 @@ export function GrowthDashboardPage() {
   return (
     <PageContent>
       <PageHeader
-        heading="Dashboard"
+        heading="Growth Overview"
         description={
           isFacebook
             ? "Page followers, media views, and engagements for the selected Facebook Page."

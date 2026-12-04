@@ -7,6 +7,8 @@ export type TeamMember = {
   email: string;
   mobile_number: string | null;
   team_role: TeamMemberRole;
+  /** Round-robin assignment skips members on leave (migration 103). */
+  on_leave: boolean;
   created_at: string;
   updated_at: string;
 };

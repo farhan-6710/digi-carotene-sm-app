@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
+import { ShellNavBadge } from "@/shared/components/ShellNavBadge";
 import { TransitionLink } from "@/shared/components/TransitionLink";
 import { SHELL_SIDEBAR_MOTION } from "@/shared/constants/pageMotion";
 import { shellNavIcons } from "@/shared/constants/shellNavIcons";
@@ -30,7 +31,7 @@ import {
 
 const navLinkClass = (isActive: boolean, collapsed: boolean) =>
   cn(
-    "flex items-center rounded-2xl text-sm font-medium transition gap-3",
+    "relative flex items-center rounded-2xl text-sm font-medium transition gap-3",
     collapsed ? "justify-center px-4 py-4" : "px-4 py-2.5",
     isActive
       ? "bg-primary text-primary-foreground shadow-sm"
@@ -67,8 +68,9 @@ function ShellNavLink({
       {collapsed ? (
         <span className="sr-only">{item.label}</span>
       ) : (
-        <span>{item.label}</span>
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
       )}
+      <ShellNavBadge count={item.badge} collapsed={collapsed} />
     </TransitionLink>
   );
 
@@ -132,6 +134,7 @@ function ShellNavGroup({
       >
         <Icon className="size-4 shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate text-left">{item.label}</span>
+        <ShellNavBadge count={item.badge} />
         <ChevronDown
           className={cn(
             "size-4 shrink-0 text-muted-foreground transition-transform",
@@ -153,7 +156,8 @@ function ShellNavGroup({
                 onClick={onNavigate}
                 className={subLinkClass(childActive)}
               >
-                <span className="truncate">{child.label}</span>
+                <span className="min-w-0 flex-1 truncate">{child.label}</span>
+                <ShellNavBadge count={child.badge} />
               </TransitionLink>
             );
           })}

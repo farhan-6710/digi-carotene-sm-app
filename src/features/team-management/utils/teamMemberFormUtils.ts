@@ -9,15 +9,17 @@ export type TeamMemberFormValues = {
   email: string;
   mobileNumber: string;
   teamRole: TeamMemberRole;
+  onLeave: boolean;
 };
 
-export type TeamMemberFormField = keyof TeamMemberFormValues;
+export type TeamMemberFormField = keyof Omit<TeamMemberFormValues, "onLeave">;
 
 export const emptyTeamMemberFormValues = (): TeamMemberFormValues => ({
   memberName: "",
   email: "",
   mobileNumber: "",
   teamRole: DEFAULT_TEAM_MEMBER_ROLE,
+  onLeave: false,
 });
 
 export function teamMemberToFormValues(member: TeamMember): TeamMemberFormValues {
@@ -26,6 +28,7 @@ export function teamMemberToFormValues(member: TeamMember): TeamMemberFormValues
     email: member.email,
     mobileNumber: member.mobile_number ?? "",
     teamRole: member.team_role,
+    onLeave: member.on_leave,
   };
 }
 

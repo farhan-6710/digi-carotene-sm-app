@@ -5,6 +5,11 @@ import {
   CLIENTS_DIRECTORY_BULK_ROW_GRID_CLASS,
   CLIENTS_DIRECTORY_ROW_GRID_CLASS,
 } from "@/features/clients-management/constants/clientsDirectory";
+import {
+  formatClientDate,
+  isRenewalDueSoon,
+} from "@/features/clients-management/utils/clientAccountUtils";
+import { formatRupees } from "@/features/settings/utils/auditLogUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import type { ClientsTableRowProps } from "@/features/clients-management/types/components";
 import { ActiveStatusLabel } from "@/shared/components/ActiveStatusSwitchField";
@@ -65,6 +70,33 @@ export function ClientsTableRow({
           >
             {website}
           </a>
+        ) : (
+          <span className="text-muted-foreground/50">—</span>
+        )}
+      </div>
+
+      <div className="truncate text-sm text-muted-foreground">
+        {client.account_owner?.member_name ?? <span className="text-muted-foreground/50">—</span>}
+      </div>
+
+      <div className="text-sm text-muted-foreground tabular-nums">
+        {client.retainer_monthly === null ? (
+          <span className="text-muted-foreground/50">—</span>
+        ) : (
+          formatRupees(client.retainer_monthly)
+        )}
+      </div>
+
+      <div
+        className={cn(
+          "text-sm",
+          isRenewalDueSoon(client)
+            ? "font-medium text-amber-700 dark:text-amber-300"
+            : "text-muted-foreground",
+        )}
+      >
+        {client.renewal_date ? (
+          formatClientDate(client.renewal_date)
         ) : (
           <span className="text-muted-foreground/50">—</span>
         )}

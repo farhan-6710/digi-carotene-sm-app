@@ -1,3 +1,5 @@
+export type ClientLifecycle = "onboarding" | "active" | "at_risk" | "paused" | "churned";
+
 export type Client = {
   id: string;
   client_name: string;
@@ -9,4 +11,24 @@ export type Client = {
   website_name: string | null;
   is_active: boolean;
   created_at: string;
+  account_owner_id: string | null;
+  account_owner: { id: string; member_name: string } | null;
+  source_lead_id: string | null;
+  /** Null when the source lead is not visible to the viewer (RLS) or was deleted. */
+  source_lead: { id: string; name: string } | null;
+  services: string[];
+  retainer_monthly: number | null;
+  contract_start: string | null;
+  renewal_date: string | null;
+  lifecycle: ClientLifecycle;
+};
+
+/** Account fields saved from the Add/Edit Client form (E3-S3). */
+export type ClientAccountInput = {
+  accountOwnerId: string | null;
+  services: string[];
+  retainerMonthly: number | null;
+  contractStart: string | null;
+  renewalDate: string | null;
+  lifecycle: ClientLifecycle;
 };

@@ -1,62 +1,112 @@
-import { DEFAULT_LEAD_SCORE } from "@/features/crm/constants/leadScores";
-import { DEFAULT_LEAD_SOURCE } from "@/features/crm/constants/leadSources";
-import { DEFAULT_LEAD_STATUS } from "@/features/crm/constants/leadStatuses";
-import type {
-  Lead,
-  LeadScore,
-  LeadSource,
-  LeadStatus,
-} from "@/features/crm/types/types";
+import { DEFAULT_LEAD_STAGE } from "@/features/crm/constants/leadStages";
+import type { Lead, LeadFormValues, LeadInput } from "@/features/crm/types/types";
+import { isoToIstDateTime } from "@/features/crm/utils/istDateUtils";
+import { defaultFollowUp } from "@/features/crm/utils/leadFollowUpPickUtils";
+import { DEFAULT_PHONE_COUNTRY, isValidEmail, isValidPhone } from "@/features/crm/utils/leadPhoneUtils";
+import {
+  isOpenStage,
+  needsExpectedValue,
+  needsLostReason,
+} from "@/features/crm/utils/leadStageUtils";
+import { joinPhone, splitPhone } from "@/features/crm/utils/phoneCountryUtils";
 
-export type LeadFormValues = {
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  industry: string;
-  leadScore: LeadScore;
-  status: LeadStatus;
-  leadSource: LeadSource;
-  tags: string[];
-};
-
-export type LeadFormField = keyof LeadFormValues;
-
-export const emptyLeadFormValues = (): LeadFormValues => ({
-  name: "",
-  company: "",
-  email: "",
-  phone: "",
-  industry: "",
-  leadScore: DEFAULT_LEAD_SCORE,
-  status: DEFAULT_LEAD_STATUS,
-  leadSource: DEFAULT_LEAD_SOURCE,
-  tags: [],
-});
-
-export function leadToFormValues(lead: Lead): LeadFormValues {
+export function emptyLeadFormValues(ownerId: string, followUpOffsetDays: number): LeadFormValues {
   return {
-    name: lead.name,
-    company: lead.company ?? "",
-    email: lead.email ?? "",
-    phone: lead.phone ?? "",
-    industry: lead.industry ?? "",
-    leadScore: lead.lead_score,
-    status: lead.status,
-    leadSource: lead.lead_source,
-    tags: lead.tags ?? [],
+    name: "",
+    company: "",
+    phoneCountry: DEFAULT_PHONE_COUNTRY,
+    phone: "",
+    email: "",
+    source: "",
+    campaign: "",
+    stage: DEFAULT_LEAD_STAGE,
+    ownerId,
+    followUp: defaultFollowUp(followUpOffsetDays),
+    serviceInterest: [],
+    expectedValue: "",
+    industry: "",
+    city: "",
+    leadScore: null,
+    tags: [],
+    firstNote: "",
+    lostReason: "",
+    lostNote: "",
   };
 }
 
+export function leadToFormValues(lead: Lead): LeadFormValues {
+  const phone = splitPhone(lead.phone);
+  return {
+    name: lead.name,
+    company: lead.company ?? "",
+    phoneCountry: phone.country,
+    phone: phone.national,
+    email: lead.email ?? "",
+    source: lead.source ?? "",
+    campaign: lead.campaign ?? "",
+    stage: lead.stage,
+    ownerId: lead.owner_id ?? "",
+    followUp: lead.next_follow_up_at ? isoToIstDateTime(lead.next_follow_up_at) : null,
+    serviceInterest: lead.service_interest ?? [],
+    expectedValue: lead.expected_value_monthly === null ? "" : String(lead.expected_value_monthly),
+    industry: lead.industry ?? "",
+    city: lead.city ?? "",
+    leadScore: lead.lead_score,
+    tags: lead.tags ?? [],
+    firstNote: "",
+    lostReason: lead.lost_reason ?? "",
+    lostNote: lead.lost_note ?? "",
+  };
+}
+
+function parseAmount(text: string): number | null {
+  const trimmed = text.trim();
+  return trimmed === "" ? null : Number(trimmed);
+}
+
+/** First problem found, or null when the form can be saved. */
 export function validateLeadForm(values: LeadFormValues): string | null {
-  if (!values.name.trim()) {
-    return "Lead name is required.";
-  }
-
+  if (!values.name.trim()) return "Lead name is required.";
+  const phone = values.phone.trim();
   const email = values.email.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return "Enter a valid email address.";
+  if (!phone && !email) return "Add a phone number or an email.";
+  if (phone && !isValidPhone(phone, values.phoneCountry)) return "Enter a valid phone number.";
+  if (email && !isValidEmail(email)) return "Enter a valid email address.";
+  if (!values.source) return "Source is required.";
+  if (!values.ownerId) return "Owner is required.";
+  if (isOpenStage(values.stage) && !values.followUp?.date) {
+    return "Pick the next follow-up date.";
   }
+  if (needsLostReason(values.stage) && !values.lostReason) return "Lost reason is required.";
 
+  const amount = parseAmount(values.expectedValue);
+  if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
+    return "Expected monthly value must be a positive number.";
+  }
+  if (needsExpectedValue(values.stage) && amount === null) {
+    return "Expected monthly value is required from Proposal Sent onward.";
+  }
   return null;
+}
+
+export function toLeadInput(values: LeadFormValues): LeadInput {
+  const lost = needsLostReason(values.stage);
+  return {
+    name: values.name,
+    company: values.company,
+    phone: joinPhone(values.phoneCountry, values.phone),
+    email: values.email,
+    source: values.source || null,
+    campaign: values.campaign,
+    stage: values.stage,
+    ownerId: values.ownerId || null,
+    serviceInterest: values.serviceInterest,
+    expectedValueMonthly: parseAmount(values.expectedValue),
+    industry: values.industry || null,
+    city: values.city,
+    leadScore: values.leadScore,
+    tags: values.tags,
+    lostReason: lost ? values.lostReason : null,
+    lostNote: lost ? values.lostNote : null,
+  };
 }

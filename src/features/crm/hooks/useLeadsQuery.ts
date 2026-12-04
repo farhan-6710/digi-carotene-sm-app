@@ -4,15 +4,17 @@ import type { Lead } from "@/features/crm/types/types";
 import { fetchLeads } from "@/services/leadsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
-export function useLeadsQuery() {
-  const load = useCallback(() => fetchLeads(), []);
+/** All visible leads, or soft-deleted ones (admin "Deleted" view). */
+export function useLeadsQuery(deleted = false) {
+  const load = useCallback(() => fetchLeads({ deleted }), [deleted]);
   const {
     data: leads,
+    setData: setLeads,
     isLoading,
     error,
     setError,
     reload,
   } = useFetch<Lead[]>(load, []);
 
-  return { leads, isLoading, error, setError, reload };
+  return { leads, setLeads, isLoading, error, setError, reload };
 }

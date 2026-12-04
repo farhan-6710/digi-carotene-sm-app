@@ -27,6 +27,13 @@ export async function getCurrentUser(): Promise<User | null> {
   return data.session?.user ?? null;
 }
 
+/** True when the signed-in user has at least one verified MFA factor. */
+export async function fetchOwnMfaEnabled(): Promise<boolean> {
+  const { data, error } = await supabase.auth.mfa.listFactors();
+  if (error) throw error;
+  return data.all.some((factor) => factor.status === "verified");
+}
+
 // Runs the callback whenever the user signs in or out (ignores the first replay).
 export function onAuthChange(
   callback: (user: User | null, event: AuthChangeEvent) => void,
@@ -136,6 +143,16 @@ export async function requestPasswordReset(
     redirectTo: redirectUrl(AUTH_FORM_TYPES.resetPassword),
   });
   return error;
+}
+
+// Emails a one-time sign-in link; a new account is created and linked to the
+// client row with the same email on first sign-in (client portal invite).
+export async function sendPortalInvite(email: string): Promise<void> {
+  const { error } = await supabase.auth.signInWithOtp({
+    email: email.trim().toLowerCase(),
+    options: { shouldCreateUser: true, emailRedirectTo: redirectUrl(AUTH_FORM_TYPES.login) },
+  });
+  if (error) throw new Error(error.message ?? "Failed to send the portal invite.");
 }
 
 // Removes email/password login when the user still has another identity (e.g. Google).

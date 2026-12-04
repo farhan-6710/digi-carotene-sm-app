@@ -16,6 +16,7 @@ export type CreateTeamMemberInput = {
   email: string;
   mobileNumber?: string | null;
   teamRole: TeamMemberRole;
+  onLeave?: boolean;
 };
 
 export type UpdateTeamMemberInput = CreateTeamMemberInput;
@@ -33,6 +34,7 @@ function toTeamMemberColumns(input: CreateTeamMemberInput) {
     email: input.email.trim().toLowerCase(),
     mobile_number: input.mobileNumber || null,
     team_role: input.teamRole,
+    ...(input.onLeave !== undefined ? { on_leave: input.onLeave } : {}),
   };
 }
 
@@ -273,6 +275,9 @@ async function endTeamMemberAssignments(memberId: string): Promise<void> {
     "shoot_incharge_id",
     memberId,
   );
+
+  // leads.owner_id is required (FK restrict), so hand the leads over.
+  await runUpdate(DB.LEADS.TABLE, { owner_id: fallbackId }, "owner_id", memberId);
 
   await runUpdate(
     DB.TASKS.TABLE,

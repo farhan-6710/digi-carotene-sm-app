@@ -7,6 +7,7 @@ import {
   Layers,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -14,7 +15,11 @@ import {
   Users,
 } from "lucide-react";
 
-import type { PortalFeatureIcon, ServiceIconName } from "@/features/public/types/types";
+import type {
+  ContactDetailIcon,
+  PortalFeatureIcon,
+  ServiceIconName,
+} from "@/features/public/types/types";
 
 export function getServiceIcon(iconName: ServiceIconName) {
   switch (iconName) {
@@ -64,13 +69,17 @@ export function getDashboardStatIcon(icon: "UserRound" | "Users") {
   return icon === "UserRound" ? UserRound : Users;
 }
 
-export function getContactDetailIcon(icon: "Mail" | "Phone" | "MapPin") {
+export function getContactDetailIcon(icon: ContactDetailIcon) {
   switch (icon) {
     case "Mail":
       return Mail;
     case "Phone":
       return Phone;
+    case "MessageCircle":
+      return MessageCircle;
     case "MapPin":
       return MapPin;
+    case "Clock":
+      return Clock;
   }
 }

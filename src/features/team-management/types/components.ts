@@ -17,6 +17,7 @@ export type TeamMemberDialogProps = {
   isSaving?: boolean;
   values: TeamMemberFormValues;
   onFieldChange: (field: TeamMemberFormField, value: string) => void;
+  onOnLeaveChange: (onLeave: boolean) => void;
   onSave: () => void;
   /** Soft delete first; pass `{ force: true }` after the linked-work confirm. */
   onDelete?: (options?: { force?: boolean }) => void | Promise<void>;
@@ -58,6 +59,10 @@ export type TeamMembersTableRowProps = {
   selected?: boolean;
   onToggleSelect?: (memberId: string) => void;
   onEditMember: (member: TeamMember) => void;
+};
+
+export type AdminSecurityNoticeProps = {
+  members: TeamMember[];
 };
 
 export type TeamMemberProfileCardProps = {

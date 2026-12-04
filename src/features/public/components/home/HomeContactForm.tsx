@@ -7,6 +7,13 @@ import {
 import { contactSubjectOptions } from "@/features/public/constants/contact";
 import type { HomeContactFormProps } from "@/features/public/types/components";
 import { Button } from "@/shared/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
 
 export function HomeContactForm({
   formData,
@@ -48,18 +55,25 @@ export function HomeContactForm({
 
           <label className="block text-xs font-semibold text-muted-foreground">
             Subject
-            <select
-              name="subject"
+            <Select
               value={formData.subject}
-              onChange={onFieldChange}
-              className={PUBLIC_INPUT_CLASS}
+              onValueChange={(value) =>
+                onFieldChange({
+                  target: { name: "subject", value },
+                } as React.ChangeEvent<HTMLSelectElement>)
+              }
             >
-              {contactSubjectOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger className="mt-2 h-10 w-full" aria-label="Subject">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {contactSubjectOptions.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </label>
 
           <label className="block text-xs font-semibold text-muted-foreground">

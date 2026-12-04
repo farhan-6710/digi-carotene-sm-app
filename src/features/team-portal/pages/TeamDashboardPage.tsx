@@ -12,6 +12,7 @@ import { useTeamDashboardQuery } from "@/features/team-portal/hooks/useTeamDashb
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
+import { TeamCrmStatCards } from "@/features/team-portal/components/TeamCrmStatCards";
 import { StatsCards } from "@/shared/components/StatsCards";
 
 export function TeamDashboardPage() {
@@ -47,6 +48,7 @@ export function TeamDashboardPage() {
 
       {error ? <ErrorBanner message={error} /> : null}
 
+      <TeamCrmStatCards />
       <StatsCards cards={statCards} isLoading={isStatsLoading} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

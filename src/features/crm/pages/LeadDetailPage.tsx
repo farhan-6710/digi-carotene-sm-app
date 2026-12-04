@@ -1,236 +1,170 @@
-import { useMemo } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link, useParams } from "react-router";
+import { ArrowLeft } from "lucide-react";
 
-import { LeadAddressCard } from "@/features/crm/components/LeadAddressCard";
-import { LeadAttachmentsSection } from "@/features/crm/components/LeadAttachmentsSection";
-import { LeadClosedActivitiesSection } from "@/features/crm/components/LeadClosedActivitiesSection";
+import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDialogs";
+import { LeadComposer } from "@/features/crm/components/LeadComposer";
+import { LeadConvertDialog } from "@/features/crm/components/LeadConvertDialog";
+import { LeadDetailHeader } from "@/features/crm/components/LeadDetailHeader";
 import { LeadDialog } from "@/features/crm/components/LeadDialog";
-import { LeadFollowUpsSection } from "@/features/crm/components/LeadFollowUpsSection";
-import { LeadNotesSection } from "@/features/crm/components/LeadNotesSection";
-import { LeadOpenActivitiesSection } from "@/features/crm/components/LeadOpenActivitiesSection";
-import { LeadProfileCard } from "@/features/crm/components/LeadProfileCard";
+import { LeadHistorySheet } from "@/features/crm/components/LeadHistorySheet";
+import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
+import { LeadMergeDialog } from "@/features/crm/components/LeadMergeDialog";
+import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
+import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
+import { LeadTimeline } from "@/features/crm/components/LeadTimeline";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
-import { useLeadDetailActions } from "@/features/crm/hooks/useLeadDetailActions";
+import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
+import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
+import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useLeadDetailQuery } from "@/features/crm/hooks/useLeadDetailQuery";
 import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
-import { useLeadFollowUpActions } from "@/features/crm/hooks/useLeadFollowUpActions";
-import { isLeadActivityOpen } from "@/features/crm/utils/leadActivityFormUtils";
+import { useLeadLogCallPrompt } from "@/features/crm/hooks/useLeadLogCallPrompt";
+import { useLeadStageChange } from "@/features/crm/hooks/useLeadStageChange";
+import { useLeadTimelineActions } from "@/features/crm/hooks/useLeadTimelineActions";
+import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
+import type { LeadTimelineEntry } from "@/features/crm/types/types";
+import { buildLeadTimeline } from "@/features/crm/utils/leadTimelineUtils";
+import { bulkUpdateLeads } from "@/services/leadActionsService";
+import { patchLead } from "@/services/leadsService";
+import { ConfirmationModal } from "@/shared/ConfirmationModal";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
-import { PageHeader } from "@/shared/components/PageHeader";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { usePermissions } from "@/shared/hooks/usePermissions";
-import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 import { Button } from "@/shared/ui/button";
-
-function LeadDetailBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={LEADS_MANAGEMENT_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to leads
-      </Link>
-    </Button>
-  );
-}
+import { showToast } from "@/shared/utils/showToast";
 
 export function LeadDetailPage() {
   const { leadId = "" } = useParams();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { can } = usePermissions();
-  const canUpdate = can("leads.update");
-  const {
-    lead,
-    notes,
-    attachments,
-    followUps,
-    tasks,
-    meetings,
-    calls,
-    isLoading,
-    error,
-    setError,
-    reload,
-  } = useLeadDetailQuery(leadId);
-  const { openEditDialog, dialog } = useLeadDialog({
-    reload,
-    setError,
+  const { teamMemberId } = useAuth();
+  const { canCrm } = usePermissions();
+  const { stageLabel } = useCrmConfig();
+  const members = useCrmMembers();
+  const detail = useLeadDetailQuery(leadId);
+  const form = useLeadDialog({ reload: detail.reload, setError: detail.setError });
+  const composer = useLeadComposer(leadId, detail.reload);
+  const prompt = useLeadLogCallPrompt(detail.lead?.owner_id ?? teamMemberId, composer.logCall);
+  const hasContact = detail.calls.some((call) => call.status === "completed") || detail.meetings.length > 0;
+  const stage = useLeadStageChange({
+    lead: detail.lead,
+    hasContactActivity: hasContact,
+    reload: detail.reload,
+    onNeedsCallLog: prompt.askAfterStageMove,
   });
-  const actions = useLeadDetailActions({
-    leadId,
-    reload,
-    setError,
-  });
-  const followUpActions = useLeadFollowUpActions({
-    leadId,
-    reload,
-    setError,
-  });
+  const timelineActions = useLeadTimelineActions(detail.reload);
+  const closeFlow = useLeadCloseFlow(detail.reload);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [mergeOpen, setMergeOpen] = useState(false);
+  const [convertOpen, setConvertOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
-  const openTasks = useMemo(
-    () => tasks.filter((task) => isLeadActivityOpen(task.status)),
-    [tasks],
-  );
-  const closedTasks = useMemo(
-    () => tasks.filter((task) => !isLeadActivityOpen(task.status)),
-    [tasks],
-  );
-  const openMeetings = useMemo(
-    () => meetings.filter((meeting) => isLeadActivityOpen(meeting.status)),
-    [meetings],
-  );
-  const closedMeetings = useMemo(
-    () => meetings.filter((meeting) => !isLeadActivityOpen(meeting.status)),
-    [meetings],
-  );
-  const openCalls = useMemo(
-    () => calls.filter((call) => isLeadActivityOpen(call.status)),
-    [calls],
-  );
-  const closedCalls = useMemo(
-    () => calls.filter((call) => !isLeadActivityOpen(call.status)),
-    [calls],
+  const lead = detail.lead;
+  const converted = Boolean(lead?.converted_client_id);
+  const entries = useMemo(
+    () => (lead ? buildLeadTimeline(detail, { stageLabel, memberName: members.memberName }) : []),
+    [detail, lead, members.memberName, stageLabel],
   );
 
-  const activityHandlers = {
-    isSaving: actions.isSavingActivity,
-    onSaveTask: async (
-      taskId: string | null,
-      input: Parameters<typeof actions.addTask>[0],
-    ) => {
-      if (taskId) await actions.saveTask(taskId, input);
-      else await actions.addTask(input);
-    },
-    onDeleteTask: actions.removeTask,
-    onSaveMeeting: async (
-      meetingId: string | null,
-      input: Parameters<typeof actions.addMeeting>[0],
-    ) => {
-      if (meetingId) await actions.saveMeeting(meetingId, input);
-      else await actions.addMeeting(input);
-    },
-    onDeleteMeeting: actions.removeMeeting,
-    onSaveCall: async (
-      callId: string | null,
-      input: Parameters<typeof actions.addCall>[0],
-    ) => {
-      if (callId) await actions.saveCall(callId, input);
-      else await actions.addCall(input);
-    },
-    onDeleteCall: actions.removeCall,
+  const closeEntry = (entry: LeadTimelineEntry) => {
+    if (!lead || entry.kind === "note" || entry.kind === "attachment" || entry.kind === "stage" || entry.kind === "audit") return;
+    closeFlow.startClose({
+      kind: entry.kind,
+      id: entry.refId,
+      leadId: lead.id,
+      leadStage: lead.stage,
+      label: entry.title,
+    });
   };
 
-  if (isLoading && !lead) {
-    return <DetailPageLoading backButton={<LeadDetailBackButton />} />;
-  }
+  const changeOwner = async (ownerId: string) => {
+    if (!lead) return;
+    try {
+      await patchLead(lead.id, { owner_id: ownerId });
+      showToast("success", "Owner updated.");
+      await detail.reload();
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Could not reassign.");
+    }
+  };
 
+  if (detail.isLoading) return <DetailPageLoading />;
+  if (detail.error) {
+    return (
+      <PageContent>
+        <ErrorBanner message={detail.error} onRetry={() => void detail.reload()} />
+      </PageContent>
+    );
+  }
   if (!lead) {
     return (
-      <section className="space-y-4">
-        <PageHeader
-          heading="Lead"
-          description="Lead details."
-          backButton={<LeadDetailBackButton />}
-        />
-        <ErrorBanner message={error ?? "Lead not found."} />
-      </section>
+      <PageContent>
+        <p className="text-sm text-muted-foreground">This lead is not available.</p>
+        <Button asChild variant="outline"><Link to={LEADS_MANAGEMENT_PATH}>Back to leads</Link></Button>
+      </PageContent>
     );
   }
 
   return (
     <PageContent>
-      <PageHeader
-        heading={lead.name}
-        description="Review lead details, notes, attachments, and activities."
-        backButton={<LeadDetailBackButton />}
-        actions={
-          canUpdate ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-full"
-              onClick={() => openEditDialog(lead)}
-            >
-              <Pencil className="mr-2 size-4" />
-              Edit
-            </Button>
-          ) : null
-        }
+      <Button asChild variant="outline" className="rounded-full">
+        <Link to={LEADS_MANAGEMENT_PATH}><ArrowLeft className="size-4" /> Back to leads</Link>
+      </Button>
+      <LeadDetailHeader
+        lead={lead}
+        canReassign={canCrm("reassignLeads")}
+        canConvert={lead.stage === "won" && !converted}
+        canMerge={canCrm("mergeLeads") && !converted}
+        canDelete={canCrm("deleteLeads")}
+        ownerOptions={members.ownerOptions}
+        onStage={stage.requestStage}
+        onOwner={(ownerId) => void changeOwner(ownerId)}
+        onEdit={() => form.openEditDialog(lead)}
+        onMerge={() => setMergeOpen(true)}
+        onHistory={() => setHistoryOpen(true)}
+        onDelete={() => setDeleteOpen(true)}
+        onConvert={() => setConvertOpen(true)}
+        onQuickAction={prompt.armQuickAction}
       />
-
-      {error ? <ErrorBanner message={error} /> : null}
-
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <LeadProfileCard lead={lead} />
-        <div className="space-y-4">
-          <LeadAddressCard
-            address={lead.address}
-            canEdit={canUpdate}
-            isSaving={actions.isSavingAddress}
-            onSave={actions.saveAddress}
-          />
-          <LeadFollowUpsSection
-            followUps={followUps}
-            canEdit={canUpdate}
-            isSaving={followUpActions.isSaving}
-            onSave={followUpActions.saveFollowUp}
-            onDelete={followUpActions.removeFollowUp}
-          />
-        </div>
-      </div>
-
-      <LeadNotesSection
-        notes={notes}
-        canEdit={canUpdate}
-        isSaving={actions.isSavingNote}
-        onAdd={actions.addNote}
-        onSave={actions.saveNote}
-        onDelete={actions.removeNote}
+      <LeadComposer
+        composer={composer}
+        defaultOwnerId={lead.owner_id ?? teamMemberId ?? ""}
+        ownerOptions={members.ownerOptions}
+        memberOptions={members.memberOptions}
+        notesOnly={converted}
       />
-
-      <LeadAttachmentsSection
-        attachments={attachments}
-        canEdit={canUpdate}
-        isSaving={actions.isSavingAttachment}
-        onAdd={actions.addAttachment}
-        onDelete={actions.removeAttachment}
+      <LeadTimeline
+        entries={entries}
+        memberName={members.memberName}
+        currentMemberId={teamMemberId}
+        isAdmin={canCrm("deleteLeads")}
+        canEdit={!converted}
+        actions={timelineActions}
+        onCloseEntry={closeEntry}
       />
-
-      <LeadOpenActivitiesSection
-        tasks={openTasks}
-        meetings={openMeetings}
-        calls={openCalls}
-        canEdit={canUpdate}
-        {...activityHandlers}
+      <LeadDialog {...form.dialog} />
+      <LeadStageChangeDialog {...stage.dialog} />
+      <LeadNextStepDialog open={stage.needsNextStep} isSaving={stage.isSaving} onSave={stage.saveNextStep} />
+      <LeadLogCallDialog prompt={prompt.prompt} onSkip={prompt.skip} onLog={prompt.log} />
+      <LeadCloseFlowDialogs flow={closeFlow} />
+      <LeadHistorySheet open={historyOpen} onOpenChange={setHistoryOpen} entries={detail.audit} />
+      <LeadMergeDialog lead={lead} open={mergeOpen} onOpenChange={setMergeOpen} onMerged={detail.reload} />
+      <LeadConvertDialog lead={lead} open={convertOpen} onOpenChange={setConvertOpen} />
+      <ConfirmationModal
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title="Remove this lead?"
+        description="It moves to Deleted and can be restored for 30 days."
+        confirmLabel="Remove"
+        confirmVariant="destructive"
+        onConfirm={async () => {
+          await bulkUpdateLeads([lead.id], "delete");
+          showToast("success", "Lead removed.");
+          setDeleteOpen(false);
+          await detail.reload();
+        }}
       />
-
-      <LeadClosedActivitiesSection
-        tasks={closedTasks}
-        meetings={closedMeetings}
-        calls={closedCalls}
-        canEdit={canUpdate}
-        {...activityHandlers}
-      />
-
-      {canUpdate ? (
-        <LeadDialog
-          {...dialog}
-          onDelete={
-            dialog.onDelete
-              ? async () => {
-                  await dialog.onDelete?.();
-                  navigateBackOrFallback(
-                    navigate,
-                    location,
-                    LEADS_MANAGEMENT_PATH,
-                  );
-                }
-              : undefined
-          }
-        />
-      ) : null}
     </PageContent>
   );
 }

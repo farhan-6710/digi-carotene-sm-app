@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { ClientDialogAccountFields } from "@/features/clients-management/components/ClientDialogAccountFields";
 import { ClientDialogBasicFields } from "@/features/clients-management/components/ClientDialogBasicFields";
 import type { ClientDialogProps } from "@/features/clients-management/types/components";
 import { ConfirmationModal } from "@/shared/ConfirmationModal";
@@ -51,6 +52,11 @@ export function ClientDialog({
 
           <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
             <ClientDialogBasicFields
+              values={values}
+              onFieldChange={onFieldChange}
+              disabled={isSaving}
+            />
+            <ClientDialogAccountFields
               values={values}
               onFieldChange={onFieldChange}
               disabled={isSaving}

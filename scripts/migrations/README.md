@@ -82,6 +82,25 @@ Run only migrations you have **not** applied yet, in order:
 | `100_end_seats_on_inactive_projects.sql` | Ends team seats on SM, dev and other projects that are already inactive |
 | `101_rename_sm_project_team_members.sql` | `project_team_members` → `sm_project_team_members` (matches dev/other) |
 | `102_end_seats_on_completed_dev_projects.sql` | Ends team seats on dev projects that are already completed |
+| `103_sales_roles.sql` | Sales CRM: `sales_manager` / `sales_executive` roles, `team_members.on_leave`, CRM role helper functions |
+| `104_crm_settings_and_picklists.sql` | Sales CRM: picklists (seeded), `crm_settings`, `assignment_rules`, saved views, user preferences |
+| `105_sales_crm_schema.sql` | Sales CRM: lead stage/owner/follow-up columns, client account fields, `lead_stage_history`, `audit_log`, activity columns |
+| `106_sales_crm_data_migration.sql` | Sales CRM: maps old status/score/source to stages (backs up first, re-runnable) |
+| `107_sales_crm_triggers.sql` | Sales CRM: owner + assignment rules, stage rules, history, audit, notifications, follow-up sync |
+| `108_sales_crm_rls.sql` | Sales CRM: role-based RLS for leads and children, settings, audit; tightens `clients` RLS |
+| `109_sales_crm_functions.sql` | Sales CRM: duplicates, bulk update, merge, convert-to-client, reminder/digest/purge cron functions |
+
+### Sales CRM (103–109) — run order and manual steps
+
+Full checklist: [`docs/sales-crm.md`](../docs/sales-crm.md#manual-setup). In short:
+
+1. Take a database backup (Supabase → Database → Backups).
+2. Run `103` → `104` → `105` in order.
+3. Make sure at least one admin team member exists (106 uses the oldest admin as the fallback owner),
+   or set `crm_settings.fallback_owner_id` now.
+4. Run `106`, then the commented verify queries at its bottom. Review `crm_migration_review`.
+5. Run `107` → `108` → `109`.
+6. Deploy the frontend right away — `108` changes `clients` RLS and the old app expects lead `status`.
 
 Also rename `team_members.admin_team_role` → `team_role` in Supabase (Table Editor or SQL) before running app code that expects `team_role`.
 

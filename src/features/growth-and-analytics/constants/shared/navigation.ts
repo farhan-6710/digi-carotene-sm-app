@@ -34,7 +34,7 @@ export function buildGrowthNav(
   } = options;
 
   const items: ShellNavItem[] = [
-    { label: "Dashboard", to: basePath, icon: "dashboard" },
+    { label: "Growth Overview", to: basePath, icon: "dashboard" },
   ];
 
   if (includeContentPerformance) {
@@ -62,7 +62,7 @@ export function buildGrowthNav(
   }
 
   items.push({
-    label: "Reports",
+    label: "Growth Reports",
     to: `${basePath}/reports`,
     icon: "reportLibrary",
   });

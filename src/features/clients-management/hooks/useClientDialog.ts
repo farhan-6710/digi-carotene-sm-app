@@ -9,6 +9,7 @@ import {
   clientToFormValues,
   emptyClientFormValues,
   normalizeClientEmail,
+  toClientAccountInput,
   validateClientForm,
 } from "@/features/clients-management/utils/clientFormUtils";
 import {
@@ -34,9 +35,12 @@ export function useClientDialog({ reload, setError }: UseClientDialogOptions) {
     setEditingClientId(null);
   }, []);
 
-  const onFieldChange = useCallback((field: ClientFormField, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-  }, []);
+  const onFieldChange = useCallback(
+    <K extends ClientFormField>(field: K, value: ClientFormValues[K]) => {
+      setValues((current) => ({ ...current, [field]: value }));
+    },
+    [],
+  );
 
   const handleDialogOpenChange = useCallback(
     (open: boolean) => {
@@ -86,6 +90,7 @@ export function useClientDialog({ reload, setError }: UseClientDialogOptions) {
         secondaryContactName: values.secondaryContactName.trim() || null,
         secondaryMobileNumber: values.secondaryMobileNumber.trim() || null,
         websiteName: values.websiteName.trim() || null,
+        account: toClientAccountInput(values),
       };
 
       const clientName = values.clientName.trim();

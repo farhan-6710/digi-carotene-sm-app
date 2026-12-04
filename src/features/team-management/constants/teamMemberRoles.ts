@@ -3,6 +3,8 @@ export const TEAM_MEMBER_ROLES = [
   "editor",
   "manager",
   "admin",
+  "sales_manager",
+  "sales_executive",
 ] as const;
 
 export type TeamMemberRole = (typeof TEAM_MEMBER_ROLES)[number];
@@ -12,6 +14,8 @@ export const TEAM_MEMBER_ROLE_LABELS: Record<TeamMemberRole, string> = {
   editor: "Editor/Designer",
   manager: "Manager",
   admin: "Admin",
+  sales_manager: "Sales Manager",
+  sales_executive: "Sales Executive",
 };
 
 export const TEAM_MEMBER_ROLE_BADGE_CLASS: Record<TeamMemberRole, string> = {
@@ -19,6 +23,8 @@ export const TEAM_MEMBER_ROLE_BADGE_CLASS: Record<TeamMemberRole, string> = {
   editor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   manager: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
   admin: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  sales_manager: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  sales_executive: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
 };
 
 export const DEFAULT_TEAM_MEMBER_ROLE: TeamMemberRole = "sm_executive";

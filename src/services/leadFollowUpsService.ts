@@ -43,6 +43,7 @@ export async function createLeadFollowUp(
       follow_up_time: input.followUpTime ?? "",
       status: input.status,
       note: input.note?.trim() || null,
+      outcome: input.outcome ?? null,
     })
     .select(DB.LEAD_FOLLOW_UPS.SELECT)
     .single();
@@ -65,6 +66,7 @@ export async function updateLeadFollowUp(
   }
   if (input.status !== undefined) cols.status = input.status;
   if (input.note !== undefined) cols.note = input.note?.trim() || null;
+  if (input.outcome !== undefined) cols.outcome = input.outcome;
 
   const { data, error } = await supabase
     .from(DB.LEAD_FOLLOW_UPS.TABLE)
@@ -84,4 +86,27 @@ export async function deleteLeadFollowUp(followUpId: string): Promise<void> {
     .eq("id", followUpId);
 
   if (error) throw new Error(error.message ?? "Failed to delete follow-up.");
+}
+
+/** Moves the earliest pending follow-up to the given IST date/time, or creates one (E4-S1). */
+export async function setNextFollowUp(
+  leadId: string,
+  followUpDate: string,
+  followUpTime: string,
+): Promise<void> {
+  const { data, error } = await supabase
+    .from(DB.LEAD_FOLLOW_UPS.TABLE)
+    .select("id")
+    .eq("lead_id", leadId)
+    .eq("status", "pending")
+    .order("due_at", { ascending: true })
+    .limit(1);
+  if (error) throw error;
+
+  const pendingId = (data?.[0] as { id: string } | undefined)?.id;
+  if (pendingId) {
+    await updateLeadFollowUp(pendingId, { followUpDate, followUpTime });
+  } else {
+    await createLeadFollowUp(leadId, { followUpDate, followUpTime, status: "pending" });
+  }
 }

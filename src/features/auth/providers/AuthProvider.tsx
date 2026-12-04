@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import type { User } from "@supabase/supabase-js";
 
 import { getHomePathForProfile } from "@/features/auth/constants/routes";
+import { MY_DAY_PATH } from "@/features/crm/constants/routes";
 import {
   AuthContext,
   type AuthContextValue,
@@ -22,6 +23,7 @@ import {
   signUpWithEmail,
 } from "@/services/authService";
 import { fetchProfile, fetchTeamRole } from "@/services/profilesService";
+import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -110,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isTeam: hasTeamPortalAccess(profile),
       isClient: hasClientPortalAccess(profile),
       isPending: isPendingAccess(profile),
-      homePath: getHomePathForProfile(profile),
+      homePath: isSalesRole(teamRole) ? MY_DAY_PATH : getHomePathForProfile(profile),
       loading,
       isPasswordRecovery,
       clearPasswordRecovery,

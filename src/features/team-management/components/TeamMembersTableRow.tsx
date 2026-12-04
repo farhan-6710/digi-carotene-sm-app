@@ -13,7 +13,8 @@ import {
   TEAM_DIRECTORY_ROW_GRID_CLASS,
 } from "@/features/team-management/constants/teamDirectory";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
-import { Pencil } from "lucide-react";
+import { Pencil, ShieldAlert } from "lucide-react";
+import { isFlaggedAdmin } from "@/features/team-management/utils/adminSecurityUtils";
 
 export function TeamMembersTableRow({
   member,
@@ -60,7 +61,7 @@ export function TeamMembersTableRow({
         )}
       </div>
 
-      <div className="text-sm text-muted-foreground">
+      <div className="flex flex-wrap gap-1 text-sm text-muted-foreground">
         <span
           className={cn(
             "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
@@ -69,6 +70,20 @@ export function TeamMembersTableRow({
         >
           {teamMemberRoleLabel(member.team_role)}
         </span>
+        {member.on_leave ? (
+          <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">
+            On leave
+          </span>
+        ) : null}
+        {isFlaggedAdmin(member) ? (
+          <span
+            className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300"
+            title="Admin email is not on the company domain"
+          >
+            <ShieldAlert className="size-3" />
+            Email domain
+          </span>
+        ) : null}
       </div>
 
       <div className="flex justify-end gap-2 text-right">

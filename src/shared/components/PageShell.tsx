@@ -8,6 +8,7 @@ export function PageShell({
   description,
   actions,
   error = null,
+  onRetry,
   children,
   dialog,
 }: PageShellProps) {
@@ -19,7 +20,7 @@ export function PageShell({
         actions={actions}
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={onRetry} /> : null}
 
       {children}
 

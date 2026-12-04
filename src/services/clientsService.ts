@@ -4,7 +4,7 @@ import {
   linkProfileByEmail,
   resetProfilesForClient,
 } from "@/services/profilesService";
-import type { Client } from "@/features/clients-management/types/types";
+import type { Client, ClientAccountInput } from "@/features/clients-management/types/types";
 
 export type CreateClientInput = {
   clientName: string;
@@ -14,6 +14,8 @@ export type CreateClientInput = {
   secondaryContactName?: string | null;
   secondaryMobileNumber?: string | null;
   websiteName?: string | null;
+  /** Omitted = account columns are left unchanged. */
+  account?: ClientAccountInput;
 };
 
 export type UpdateClientInput = CreateClientInput & {
@@ -37,6 +39,18 @@ function toClientColumns(input: CreateClientInput) {
     secondary_contact_name: input.secondaryContactName?.trim() || null,
     secondary_mobile_number: input.secondaryMobileNumber?.trim() || null,
     website_name: input.websiteName || null,
+    ...(input.account ? toAccountColumns(input.account) : {}),
+  };
+}
+
+function toAccountColumns(account: ClientAccountInput) {
+  return {
+    account_owner_id: account.accountOwnerId,
+    services: account.services,
+    retainer_monthly: account.retainerMonthly,
+    contract_start: account.contractStart,
+    renewal_date: account.renewalDate,
+    lifecycle: account.lifecycle,
   };
 }
 
