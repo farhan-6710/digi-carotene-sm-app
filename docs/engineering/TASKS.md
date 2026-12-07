@@ -9,10 +9,10 @@ Current work. Plan and per-phase checklists: [REFACTOR_PLAN.md](../refactor/REFA
 | 0 | Audit, cleanup, docs, refactor plan | Done, committed |
 | 1 | Phase 1 — Foundation and patterns | Done, committed |
 | 2 | Phase 2 — Reference features | Done, committed |
-| 3 | Phase 3 — Team operations and delivery | Done, uncommitted. Owner review |
-| 4 | Phase 4 — Growth & analytics | Done, uncommitted. Owner review |
-| 5 | Phase 5 — Client portal, CRM, PHP, final sweep | Not started |
-| 6 | Sales CRM feature work | After Phase 5 |
+| 3 | Phase 3 — Team operations and delivery | Done, committed |
+| 4 | Phase 4 — Growth & analytics | Done, committed |
+| 5 | Phase 5 — Client portal, CRM, PHP, final sweep | Done 2026-12-08, uncommitted. Owner review |
+| 6 | Sales CRM feature work | Next |
 
 ## Brand strings not yet on the manifest (outside `src/`)
 
@@ -35,9 +35,11 @@ Owner decision needed before changing these (Step A left them alone):
   - Shoot bookings: client booking dialog (date / start / end), team edit time, complete, cancel
   - Analytics: Employees, Clients and Sales tabs
   - Reports: date range, status filter, client report page and back link
+  - CRM: leads list and board (filters, saved views, columns, bulk stage / reassign / tag / delete / restore, import, export), lead detail (stage, owner, follow-up, call / WhatsApp prompt, composer, timeline, merge, convert, history, remove), My Day
   - Growth (both portals): Manage Accounts (connect / edit / remove organic + ads, cancel a sync), Refetch data, dashboard, content performance, campaign analytics and detail pages (campaign / ad set / ad, Prev / Next, demographic breakdowns, column picker), learning tabs (set / approve / reject benchmark, explain / log change drawers), custom report (generate, download, email), Pulse assistant (ask, tools, toasts)
-- [ ] Commit the work done after the first push (planner, docs reorganisation).
-- [ ] "Needs attention" on the team dashboard lists **low** priority first. Existing behaviour; confirm whether it is a bug.
+- [ ] Review and commit Phase 5 (CRM, client portal, PHP, edge function, lint rule, docs).
+- [ ] **PHP crons and the assistant edge function were split but not run against real services.** Output was compared with the old code on sample data (identical), PHP passes `php -l`, and the edge function type-checks with a Deno shim. After deploy: run each cron once and ask Pulse one question.
+- [ ] "Needs attention" on the team dashboard lists **low** priority first. Likely a bug: the PHP task digest sorts the same items **high** first. Existing behaviour kept; confirm before fixing.
 - [ ] Reports count only `editing` as "not posted" (label "editing"); posts in `sent_for_approval`, `changes_suggested` etc. are in the total but in no bucket. Existing behaviour; confirm.
 - [ ] Dead export `buildClientStatCards` in `features/analytics/utils/clientsAnalyticsCompute.ts` (the live one is in `client-portal`). Remove?
 - [ ] Growth bugs found (kept as is): ad set learning back button reads literally "Back to {entityLabel}" (`GrowthAdsetLearningPage`); Meta spend is rounded to whole units (`parseSpend`) while Google keeps 2 decimals; "Generate Report" on Content / Campaign pages only shows a demo toast (`saveGrowthReport`); custom report file names hard-code "digi-carotene" instead of `BRAND`.
@@ -51,6 +53,8 @@ Owner decision needed before changing these (Step A left them alone):
 - [ ] `CLAUDE.md` (new) and the shortened `AGENTS.md` drafts.
 
 ## Done
+
+- 2026-12-08 — Phase 5 complete: CRM pages and dialogs split (page hooks, `LeadsPageActions` / `LeadsPageToolbar` / `LeadsPageDialogs`, `LeadDetailDialogs`, `MyDayRowItem` without mutation, `LeadFilterSelect`, `LeadSortControl`, owner / follow-up fields, `useStageChangeForm`); PHP digests split into query / HTML files with shared `idsFromRows`, custom report helpers in `lib/customReport.php`; assistant edge function split (`request.ts`, `geminiStream.ts`, paid / organic tool files) with tests; `max-lines` is an error; `scripts/refactor/` deleted. Gates: tsc, lint 0 problems, 325 tests, build.
 
 - 2026-12-07 — Phase 4 complete: every Growth & analytics file ≤ 120 lines. Gates: tsc, lint 0 errors / 19 `max-lines` (all Phase 5), 312 tests, build.
 - 2026-12-07 — Phase 3 complete: shoot bookings (`shootClockUtils` / `shootSlotUtils` / `shootSlotChecks`, `ShootBookingActions`), analytics (sales types and props in `types/sales.ts` / `salesComponents.ts`; `salesPipelineMetrics` / `salesActivityMetrics`), reports (`reportsPaths`, `reportStatCards`, `ReportsTableRow`, URL param constants). Removed dead `buildTeamStatCards` (analytics) and deprecated `parseReportStatusesFromSearchParams`. Gates: tsc, lint 0 errors / 96 `max-lines`, 185 tests, build.

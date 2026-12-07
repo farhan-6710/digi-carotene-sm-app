@@ -1,14 +1,8 @@
+import type { LeadCallFormValues, LeadMeetingFormValues, LeadTaskFormValues } from "@/features/crm/types/activityFormTypes";
 import type { PostDateTimeValue } from "@/features/posts-management/types/types";
 import { parsePostDate, toPostDateString } from "@/features/posts-management/utils/postScheduleUtils";
 import { isValidPostTime, normalizePostTime } from "@/features/posts-management/utils/postTimeUtils";
-import type {
-  LeadActivityPriority,
-  LeadActivityStatus,
-  LeadCall,
-  LeadMeeting,
-  LeadMeetingVenue,
-  LeadTask,
-} from "@/features/crm/types/types";
+import type { LeadActivityStatus, LeadCall, LeadMeeting, LeadTask } from "@/features/crm/types/activityTypes";
 
 /** CRM activities: date required, time optional. */
 export function toLeadActivityDateTimeValue(
@@ -39,66 +33,6 @@ export function toLeadActivityRepositoryDateTime(
     time: time && isValidPostTime(time) ? normalizePostTime(time) : "",
   };
 }
-
-export type LeadTaskFormValues = {
-  title: string;
-  description: string;
-  priority: LeadActivityPriority;
-  status: LeadActivityStatus;
-  eta: PostDateTimeValue | null;
-};
-
-export type LeadMeetingFormValues = {
-  title: string;
-  description: string;
-  status: LeadActivityStatus;
-  from: PostDateTimeValue | null;
-  to: PostDateTimeValue | null;
-  venue: LeadMeetingVenue;
-};
-
-export type LeadCallFormValues = {
-  title: string;
-  description: string;
-  status: LeadActivityStatus;
-  start: PostDateTimeValue | null;
-  durationMinutes: string;
-};
-
-export type LeadAttachmentFormValues = {
-  url: string;
-  label: string;
-};
-
-export const EMPTY_LEAD_TASK_FORM: LeadTaskFormValues = {
-  title: "",
-  description: "",
-  priority: "medium",
-  status: "pending",
-  eta: null,
-};
-
-export const EMPTY_LEAD_MEETING_FORM: LeadMeetingFormValues = {
-  title: "",
-  description: "",
-  status: "pending",
-  from: null,
-  to: null,
-  venue: "online",
-};
-
-export const EMPTY_LEAD_CALL_FORM: LeadCallFormValues = {
-  title: "",
-  description: "",
-  status: "pending",
-  start: null,
-  durationMinutes: "30",
-};
-
-export const EMPTY_LEAD_ATTACHMENT_FORM: LeadAttachmentFormValues = {
-  url: "",
-  label: "",
-};
 
 export function leadTaskToFormValues(task: LeadTask): LeadTaskFormValues {
   return {

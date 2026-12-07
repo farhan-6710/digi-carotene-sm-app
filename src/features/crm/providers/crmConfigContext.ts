@@ -1,12 +1,7 @@
 import { createContext, useContext } from "react";
 
-import type {
-  CrmPicklistItem,
-  CrmPicklistType,
-  CrmSettings,
-  LeadStage,
-  StageConfigItem,
-} from "@/features/crm/types/types";
+import type { CrmPicklistItem, CrmPicklistType, CrmSettings, StageConfigItem } from "@/features/crm/types/settingsTypes";
+import type { LeadStage } from "@/features/crm/types/types";
 
 export type CrmConfigContextValue = {
   picklists: CrmPicklistItem[];

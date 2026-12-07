@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 import { LeadOutcomePicker } from "@/features/crm/components/LeadOutcomePicker";
-import type { LeadLogCallDialogProps } from "@/features/crm/types/components";
-import type { LeadOutcome } from "@/features/crm/types/types";
+import type { LeadLogCallDialogProps } from "@/features/crm/types/timelineComponents";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { LeadBoardColumn } from "@/features/crm/components/LeadBoardColumn";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadsBoardProps } from "@/features/crm/types/components";
+import type { LeadsBoardProps } from "@/features/crm/types/boardImportComponents";
 import type { LeadStage } from "@/features/crm/types/types";
 import { boardStages, groupLeadsByStage } from "@/features/crm/utils/leadBoardUtils";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";

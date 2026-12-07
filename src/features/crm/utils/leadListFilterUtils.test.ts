@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { DEFAULT_LEAD_FILTERS } from "@/features/crm/constants/leadList";
-import type { LeadListFilters } from "@/features/crm/types/types";
+import type { LeadListFilters } from "@/features/crm/types/leadListTypes";
 import {
   datePresetStart,
   filterLeads,

@@ -5,7 +5,7 @@ import { CrmActivitySheetGroup } from "@/features/crm/components/CrmActivityShee
 import { crmActivitySheetConfig } from "@/features/crm/constants/crmActivitySheet";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmActivitiesSheet } from "@/features/crm/hooks/useCrmActivitiesSheet";
-import type { CrmActivitiesSheetListProps } from "@/features/crm/types/components";
+import type { CrmActivitiesSheetListProps } from "@/features/crm/types/activityComponents";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { TransitionLink } from "@/shared/components/TransitionLink";
 import { Input } from "@/shared/ui/input";

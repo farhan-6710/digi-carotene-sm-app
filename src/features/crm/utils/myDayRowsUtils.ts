@@ -1,0 +1,59 @@
+import type { MyDayFollowUp } from "@/features/crm/types/timelineTypes";
+import type { MyDayRow, MyDaySectionData, MyDaySectionsProps } from "@/features/crm/types/myDayComponents";
+import { formatIstDateTime, isPastDue } from "@/features/crm/utils/leadListFormatUtils";
+
+/** Overdue, due today, new uncontacted and meetings, each row with its own actions. */
+export function buildMyDaySections({
+  overdue,
+  dueToday,
+  newLeads,
+  meetings,
+  onLog,
+  onLogNew,
+  onReschedule,
+}: MyDaySectionsProps): MyDaySectionData[] {
+  const followUp = (row: MyDayFollowUp, isOverdue: boolean): MyDayRow => ({
+    id: row.id,
+    leadId: row.lead_id,
+    name: row.lead?.name ?? "Lead",
+    phone: row.lead?.phone_e164 ?? null,
+    meta: formatIstDateTime(row.due_at) || "No time",
+    overdue: isOverdue,
+    onLog: () => onLog(row),
+    onReschedule: () => onReschedule(row.lead_id),
+  });
+
+  return [
+    { title: "Overdue", empty: "Nothing overdue.", rows: overdue.map((row) => followUp(row, true)) },
+    {
+      title: "Due today",
+      empty: "Nothing due today.",
+      rows: dueToday.map((row) => followUp(row, isPastDue(row.due_at))),
+    },
+    {
+      title: "New uncontacted",
+      empty: "No new leads waiting for a first call.",
+      rows: newLeads.map((lead) => ({
+        id: lead.id,
+        leadId: lead.id,
+        name: lead.name,
+        phone: lead.phone_e164,
+        meta: "Never contacted",
+        logLabel: "Log first contact",
+        onLog: () => onLogNew(lead),
+      })),
+    },
+    {
+      title: "Meetings today",
+      empty: "No meetings today.",
+      rows: meetings.map((meeting) => ({
+        id: meeting.id,
+        leadId: meeting.lead_id,
+        name: meeting.lead?.name ?? meeting.title,
+        phone: meeting.lead?.phone_e164 ?? null,
+        meta: `${meeting.title} · ${meeting.from_time}`,
+        onLog: () => onLog(meeting),
+      })),
+    },
+  ];
+}

@@ -8,7 +8,8 @@ import { useLeadListPreferences } from "@/features/crm/hooks/useLeadListPreferen
 import { useLeadSelection } from "@/features/crm/hooks/useLeadSelection";
 import { useLeadsQuery } from "@/features/crm/hooks/useLeadsQuery";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { Lead, LeadsViewMode } from "@/features/crm/types/types";
+import type { Lead } from "@/features/crm/types/types";
+import type { LeadsViewMode } from "@/features/crm/types/settingsTypes";
 import { filterLeads } from "@/features/crm/utils/leadListFilterUtils";
 import { countActiveLeadFilters } from "@/features/crm/utils/leadListParams";
 import { sortLeads } from "@/features/crm/utils/leadListSortUtils";

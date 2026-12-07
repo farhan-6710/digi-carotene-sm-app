@@ -1,6 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
 
-import type { LeadFilterMenuProps } from "@/features/crm/types/components";
+import type { LeadFilterMenuProps } from "@/features/crm/types/listComponents";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";

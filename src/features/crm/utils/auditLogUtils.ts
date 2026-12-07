@@ -1,5 +1,6 @@
 import { AUDIT_FIELD_LABELS } from "@/features/crm/constants/auditLog";
-import type { AuditLogEntry, CrmLabelHelpers, LeadStage } from "@/features/crm/types/types";
+import type { AuditLogEntry, LeadStage } from "@/features/crm/types/types";
+import type { CrmLabelHelpers } from "@/features/crm/types/leadFlowTypes";
 
 function displayValue(entry: AuditLogEntry, value: string | null, helpers: CrmLabelHelpers): string {
   if (value === null || value === "") return "—";

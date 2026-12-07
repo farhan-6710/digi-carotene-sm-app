@@ -1,5 +1,5 @@
 import { DEFAULT_FOLLOW_UP_TIME } from "@/features/crm/constants/leadFollowUpPicks";
-import type { FollowUpQuickPick, IstDateTime } from "@/features/crm/types/types";
+import type { FollowUpQuickPick, IstDateTime } from "@/features/crm/types/timelineTypes";
 import {
   addDaysToDate,
   istDateString,

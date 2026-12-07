@@ -5,7 +5,7 @@ import { LeadImportPreviewStep } from "@/features/crm/components/LeadImportPrevi
 import { LeadImportSummaryStep } from "@/features/crm/components/LeadImportSummaryStep";
 import { LEAD_IMPORT_ACCEPT, LEAD_IMPORT_MAX_ROWS } from "@/features/crm/constants/leadImport";
 import { useLeadImport } from "@/features/crm/hooks/useLeadImport";
-import type { LeadImportDialogProps } from "@/features/crm/types/components";
+import type { LeadImportDialogProps } from "@/features/crm/types/boardImportComponents";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

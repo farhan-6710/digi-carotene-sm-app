@@ -4,13 +4,8 @@ import {
   LEAD_ACTIVITY_STATUS_LABELS,
 } from "@/features/crm/constants/leadActivityStatuses";
 import { LEAD_MEETING_VENUE_LABELS } from "@/features/crm/constants/leadMeetingVenues";
-import type {
-  CrmSheetActivity,
-  Lead,
-  LeadCall,
-  LeadMeeting,
-  LeadTask,
-} from "@/features/crm/types/types";
+import type { CrmSheetActivity, LeadCall, LeadMeeting, LeadTask } from "@/features/crm/types/activityTypes";
+import type { Lead } from "@/features/crm/types/types";
 import { formatLeadDateTime } from "@/features/crm/utils/leadActivityDisplayUtils";
 import { isLeadActivityOpen } from "@/features/crm/utils/leadActivityFormUtils";
 

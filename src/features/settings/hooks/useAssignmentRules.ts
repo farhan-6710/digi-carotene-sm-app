@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { AssignmentRule } from "@/features/crm/types/types";
+import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
 import {
   deleteAssignmentRule,
   fetchAssignmentRules,

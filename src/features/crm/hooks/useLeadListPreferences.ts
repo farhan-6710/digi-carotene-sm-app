@@ -5,16 +5,10 @@ import {
   DEFAULT_LEAD_COLUMNS,
   LEAD_COLUMN_IDS,
 } from "@/features/crm/constants/leadColumns";
-import { DEFAULT_CRM_USER_PREFERENCES } from "@/features/crm/constants/leadList";
-import type {
-  CrmUserPreferences,
-  LeadColumnId,
-  LeadsViewMode,
-} from "@/features/crm/types/types";
-import {
-  fetchCrmUserPreferences,
-  saveCrmUserPreferences,
-} from "@/services/crm/crmSettingsService";
+import { DEFAULT_CRM_USER_PREFERENCES } from "@/features/crm/constants/leadViews";
+import type { CrmUserPreferences, LeadsViewMode } from "@/features/crm/types/settingsTypes";
+import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
+import { fetchCrmUserPreferences, saveCrmUserPreferences } from "@/services/crm/crmPreferencesService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";
 

@@ -2,10 +2,12 @@ import { useState } from "react";
 
 import type { LeadStageChangeExtras } from "@/features/crm/types/components";
 import { CONTACT_IMPLIED_STAGES } from "@/features/crm/constants/leadStages";
-import type { IstDateTime, Lead, LeadStage } from "@/features/crm/types/types";
+import type { IstDateTime } from "@/features/crm/types/timelineTypes";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
 import { canLeaveStage, isOpenStage, missingStageFields } from "@/features/crm/utils/leadStageUtils";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
-import { patchLead, type LeadPatch } from "@/services/crm/leadsService";
+import { patchLead } from "@/services/crm/leadsService";
+import type { LeadPatch } from "@/features/crm/types/leadActionTypes";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = {

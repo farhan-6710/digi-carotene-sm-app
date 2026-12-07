@@ -51,7 +51,7 @@ export function useGrowthAdEntityBreakdown(
       breakdownKey,
       metaBreakdownParam,
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ordered` is rebuilt each render; `breakdownKey` is its stable form
   }, [scope, accountId, activeAccount, metaRange, breakdownKey]);
 
   const { data, isLoading, error, reload } = useFetch(load, EMPTY_DEMOGRAPHIC_VIEW);

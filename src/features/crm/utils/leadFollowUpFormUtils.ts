@@ -1,8 +1,5 @@
 import type { PostDateTimeValue } from "@/features/posts-management/types/types";
-import type {
-  LeadFollowUp,
-  LeadFollowUpStatus,
-} from "@/features/crm/types/types";
+import type { LeadFollowUp, LeadFollowUpStatus } from "@/features/crm/types/followUpTypes";
 import {
   toLeadActivityDateTimeValue,
   toLeadActivityRepositoryDateTime,

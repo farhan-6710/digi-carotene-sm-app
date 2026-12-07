@@ -27,7 +27,7 @@ export function useShootBusySlots(open: boolean) {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load busy slots each time the picker opens
     if (open) void reload();
   }, [open, reload]);
 

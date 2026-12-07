@@ -30,7 +30,7 @@ export function useFetch<T>(load: () => Promise<T>, fallback: T) {
   }, [load]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load on mount and whenever `load` changes
     void reload();
   }, [reload]);
 

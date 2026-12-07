@@ -1,13 +1,12 @@
 import { useCallback, useState } from "react";
 
-import type {
-  CreateLeadMeetingInput,
-  CreateLeadTaskInput,
-  LeadLogCallInput,
-} from "@/features/crm/types/types";
+import type { CreateLeadMeetingInput, CreateLeadTaskInput } from "@/features/crm/types/activityInputTypes";
+import type { LeadLogCallInput } from "@/features/crm/types/leadFlowTypes";
 import { istNow } from "@/features/crm/utils/istDateUtils";
-import { createLeadCall, createLeadMeeting, createLeadTask } from "@/services/crm/leadActivitiesService";
-import { createLeadNote } from "@/services/crm/leadsService";
+import { createLeadCall } from "@/services/crm/leadCallsService";
+import { createLeadMeeting } from "@/services/crm/leadMeetingsService";
+import { createLeadTask } from "@/services/crm/leadTasksService";
+import { createLeadNote } from "@/services/crm/leadNotesService";
 import { sendMeetingInvite } from "@/services/crm/meetingInviteService";
 import { showToast } from "@/shared/utils/showToast";
 

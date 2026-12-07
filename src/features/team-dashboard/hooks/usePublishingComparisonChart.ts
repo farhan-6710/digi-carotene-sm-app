@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 import { getPostsAnalyticsMonthRange } from "@/features/analytics/utils/postsAnalyticsUtils";
 import type { PublishingComparisonChart, PublishingMonthSelection } from "@/features/team-dashboard/types/types";
 import { buildPublishingComparisonChart } from "@/features/team-dashboard/utils/publishingComparisonUtils";
 import { fetchPostedPostsForMonth } from "@/services/posts/postsService";
+import { useFetch } from "@/shared/hooks/useFetch";
 
 function defaultSelections(): {
   primary: PublishingMonthSelection;
@@ -24,46 +25,22 @@ export function usePublishingComparisonChart() {
   const [compare, setCompare] = useState<PublishingMonthSelection>(
     defaults.compare,
   );
-  const [chart, setChart] = useState<PublishingComparisonChart | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  const reload = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const [primaryPosts, comparePosts] = await Promise.all([
-        fetchPostedPostsForMonth(primary.year, primary.month),
-        fetchPostedPostsForMonth(compare.year, compare.month),
-      ]);
-
-      setChart(
-        buildPublishingComparisonChart({
-          currentYear: primary.year,
-          currentMonth: primary.month,
-          previousYear: compare.year,
-          previousMonth: compare.month,
-          currentMonthPosts: primaryPosts,
-          previousMonthPosts: comparePosts,
-        }),
-      );
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Failed to load publishing comparison.",
-      );
-      setChart(null);
-    } finally {
-      setIsLoading(false);
-    }
+  const load = useCallback(async (): Promise<PublishingComparisonChart | null> => {
+    const [primaryPosts, comparePosts] = await Promise.all([
+      fetchPostedPostsForMonth(primary.year, primary.month),
+      fetchPostedPostsForMonth(compare.year, compare.month),
+    ]);
+    return buildPublishingComparisonChart({
+      currentYear: primary.year,
+      currentMonth: primary.month,
+      previousYear: compare.year,
+      previousMonth: compare.month,
+      currentMonthPosts: primaryPosts,
+      previousMonthPosts: comparePosts,
+    });
   }, [compare.month, compare.year, primary.month, primary.year]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void reload();
-  }, [reload]);
+  const { data: chart, isLoading, error } = useFetch(load, null);
 
   return {
     primary,

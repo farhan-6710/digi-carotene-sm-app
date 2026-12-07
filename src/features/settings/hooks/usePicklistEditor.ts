@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/types";
+import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import { moveItem, toPicklistKey } from "@/features/settings/utils/crmSettingsUtils";
 import { createPicklistItem, updatePicklistItem } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";

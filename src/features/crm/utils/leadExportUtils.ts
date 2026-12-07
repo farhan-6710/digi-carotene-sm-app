@@ -1,12 +1,7 @@
 import { LEAD_COLUMN_LABELS } from "@/features/crm/constants/leadColumns";
-import type {
-  CrmPicklistType,
-  Lead,
-  LeadColumnId,
-  LeadStage,
-  LeadStageHistoryEntry,
-  StageConfigItem,
-} from "@/features/crm/types/types";
+import type { CrmPicklistType, StageConfigItem } from "@/features/crm/types/settingsTypes";
+import type { Lead, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
+import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 import { formatIstDate, formatIstDateTime } from "@/features/crm/utils/leadListFormatUtils";
 import { maskPhone } from "@/features/crm/utils/leadPhoneUtils";
 

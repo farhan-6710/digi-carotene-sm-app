@@ -1,5 +1,5 @@
 import { BUSINESS_TIMEZONE } from "@/features/crm/constants/leadOutcomes";
-import type { IstDateTime } from "@/features/crm/types/types";
+import type { IstDateTime } from "@/features/crm/types/timelineTypes";
 
 const IST_OFFSET_MS = 330 * 60_000;
 

@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
-import type { AssignmentRule } from "@/features/crm/types/types";
+import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
 import { AssignmentRuleDialog } from "@/features/settings/components/crm/AssignmentRuleDialog";
 import { AssignmentRuleRow } from "@/features/settings/components/crm/AssignmentRuleRow";
 import { CrmSettingsCard } from "@/features/settings/components/crm/CrmSettingsCard";

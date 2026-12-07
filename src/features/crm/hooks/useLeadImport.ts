@@ -3,14 +3,9 @@ import { useMemo, useState } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { runLeadImport } from "@/features/crm/utils/leadImportRunner";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type {
-  Lead,
-  LeadImportDuplicateMode,
-  LeadImportField,
-  LeadImportMapping,
-  LeadImportStep,
-  LeadImportSummary,
-} from "@/features/crm/types/types";
+import type { Lead } from "@/features/crm/types/types";
+import type { LeadImportDuplicateMode, LeadImportField, LeadImportMapping, LeadImportSummary } from "@/features/crm/types/leadImportTypes";
+import type { LeadImportStep } from "@/features/crm/types/leadFlowTypes";
 import { downloadCsv } from "@/features/crm/utils/csvUtils";
 import { readLeadImportFile, type LeadImportFile } from "@/features/crm/utils/leadImportFileUtils";
 import {

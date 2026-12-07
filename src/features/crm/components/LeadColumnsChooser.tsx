@@ -3,7 +3,7 @@ import {
   LEAD_COLUMN_CHOOSER_OPTIONS,
   LEAD_COLUMN_IDS,
 } from "@/features/crm/constants/leadColumns";
-import type { LeadColumnsChooserProps } from "@/features/crm/types/components";
+import type { LeadColumnsChooserProps } from "@/features/crm/types/listComponents";
 
 /** Column picker for the list (Name is always shown). Desktop only — mobile uses cards. */
 export function LeadColumnsChooser({ columns, onChange }: LeadColumnsChooserProps) {

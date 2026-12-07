@@ -1,5 +1,5 @@
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
-import type { CrmActivitySheetRowProps } from "@/features/crm/types/components";
+import type { CrmActivitySheetRowProps } from "@/features/crm/types/activityComponents";
 import { crmActivityKindLabel } from "@/features/crm/utils/crmActivitySheetUtils";
 import { TransitionLink } from "@/shared/components/TransitionLink";
 

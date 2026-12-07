@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { LeadCard } from "@/features/crm/components/LeadCard";
 import { LeadsTableRow } from "@/features/crm/components/LeadsTableRow";
 import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/features/crm/constants/leadColumns";
-import type { LeadsListViewProps } from "@/features/crm/types/components";
+import type { LeadsListViewProps } from "@/features/crm/types/listComponents";
 import { leadGridStyle } from "@/features/crm/utils/leadColumnUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";

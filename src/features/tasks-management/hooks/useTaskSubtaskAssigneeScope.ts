@@ -19,7 +19,7 @@ export function useTaskSubtaskAssigneeScope(parentTask: Task | null) {
 
   useEffect(() => {
     if (!parentTask) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clear the scope when there is no parent task
       setProject(null);
       return;
     }

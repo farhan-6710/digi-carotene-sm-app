@@ -1,4 +1,4 @@
-import type { LeadOutcome } from "@/features/crm/types/types";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 
 export const LEAD_OUTCOMES: LeadOutcome[] = [
   "connected",

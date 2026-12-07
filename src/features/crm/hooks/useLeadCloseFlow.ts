@@ -1,28 +1,17 @@
 import { useCallback, useState } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type {
-  IstDateTime,
-  LeadCloseStep,
-  LeadCloseTarget,
-  LeadNudgeKind,
-  LeadOutcome,
-  LeadStage,
-} from "@/features/crm/types/types";
-import { countConsecutiveNoAnswers, followUpStatusForOutcome } from "@/features/crm/utils/leadOutcomeUtils";
+import type { IstDateTime } from "@/features/crm/types/timelineTypes";
+import type { LeadCloseStep, LeadCloseTarget, LeadNudgeKind } from "@/features/crm/types/leadFlowTypes";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
+import type { LeadStage } from "@/features/crm/types/types";
+import { countConsecutiveNoAnswers } from "@/features/crm/utils/leadOutcomeUtils";
 import { isOpenStage } from "@/features/crm/utils/leadStageUtils";
-import { fetchLeadCalls, updateLeadCall, updateLeadMeeting, updateLeadTask } from "@/services/crm/leadActivitiesService";
-import { fetchLeadFollowUps, setNextFollowUp, updateLeadFollowUp } from "@/services/crm/leadFollowUpsService";
+import { fetchLeadCalls } from "@/services/crm/leadCallsService";
+import { closeLeadTarget } from "@/services/crm/leadCloseService";
+import { fetchLeadFollowUps, setNextFollowUp } from "@/services/crm/leadFollowUpsService";
 import { patchLead } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
-
-function closeTarget(target: LeadCloseTarget, outcome: LeadOutcome) {
-  const done = { status: "completed" as const, outcome };
-  if (target.kind === "call") return updateLeadCall(target.id, done);
-  if (target.kind === "meeting") return updateLeadMeeting(target.id, done);
-  if (target.kind === "task") return updateLeadTask(target.id, done);
-  return updateLeadFollowUp(target.id, { status: followUpStatusForOutcome(outcome), outcome });
-}
 
 /** Close with outcome → "Not interested"/no-answer nudge → require a next step for open leads. */
 export function useLeadCloseFlow(reload: () => Promise<void>) {
@@ -64,7 +53,7 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
   const submitOutcome = (outcome: LeadOutcome) =>
     run(async () => {
       if (!target) return;
-      await closeTarget(target, outcome);
+      await closeLeadTarget(target, outcome);
       showToast("success", `${target.label} closed.`);
       const [followUps, calls] = await Promise.all([fetchLeadFollowUps(target.leadId), fetchLeadCalls(target.leadId)]);
       const noAnswers = countConsecutiveNoAnswers(followUps, calls);

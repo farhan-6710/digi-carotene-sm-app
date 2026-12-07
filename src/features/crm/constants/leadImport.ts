@@ -1,4 +1,4 @@
-import type { LeadImportDuplicateMode, LeadImportField } from "@/features/crm/types/types";
+import type { LeadImportDuplicateMode, LeadImportField } from "@/features/crm/types/leadImportTypes";
 
 export const LEAD_IMPORT_MAX_ROWS = 5000;
 export const LEAD_IMPORT_CHUNK_SIZE = 200;

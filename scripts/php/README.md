@@ -14,6 +14,17 @@ PHP sends Resend emails and runs CRM cron jobs. Growth sync is browser TypeScrip
 | `send_sales_digest.php` | CRM overdue digest |
 | `purge_crm_expired.php` | Hard-deletes leads soft-deleted 30+ days ago and audit rows older than 2 years |
 
+Shared code in `lib/`:
+
+| File | Holds |
+|------|-------|
+| `bootstrap.php` | Config loading, HTTP helper, cron access check |
+| `supabase.php` | `supabaseRequest`, `fetchTeamMembers`, `idsFromRows` |
+| `postDigestQueries.php` · `digest.php` · `digestHtml.php` | Post digest: data, sections by role, email body |
+| `taskDigestQueries.php` · `taskDigest.php` · `taskDigestHtml.php` | Task digest: data, items and sort, email body |
+| `customReport.php` | Custom report recipients, file name and email body |
+| `resend.php` · `crmCron.php` | Resend email, CRM cron setup |
+
 Copy `config.example.php` → `config.php` (gitignored). Do not overwrite production `config.php` on upload.
 
 Cron schedule and paths: [docs/engineering/deploy.md](../../docs/engineering/deploy.md#hostinger-cron-commands).

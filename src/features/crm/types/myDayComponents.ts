@@ -1,0 +1,35 @@
+import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
+
+/** One line in a My Day section. */
+export type MyDayRow = {
+  id: string;
+  leadId: string;
+  name: string;
+  phone: string | null;
+  meta: string;
+  overdue?: boolean;
+  onLog?: () => void;
+  onReschedule?: () => void;
+  /** Primary button label when `onLog` is set (default "Log outcome"). */
+  logLabel?: string;
+};
+
+export type MyDaySectionData = {
+  title: string;
+  rows: MyDayRow[];
+  empty: string;
+};
+
+export type MyDaySectionsProps = {
+  overdue: MyDayFollowUp[];
+  dueToday: MyDayFollowUp[];
+  newLeads: MyDayNewLead[];
+  meetings: MyDayMeeting[];
+  onLog: (row: MyDayFollowUp | MyDayMeeting) => void;
+  onLogNew: (lead: MyDayNewLead) => void;
+  onReschedule: (leadId: string) => void;
+};
+
+export type MyDayRowItemProps = {
+  row: MyDayRow;
+};

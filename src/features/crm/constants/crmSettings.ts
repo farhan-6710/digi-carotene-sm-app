@@ -1,6 +1,6 @@
 import { DEFAULT_NO_ANSWER_NUDGE } from "@/features/crm/constants/leadOutcomes";
 import { DEFAULT_STAGE_CONFIG } from "@/features/crm/constants/leadStages";
-import type { CrmPicklistType, CrmSettings } from "@/features/crm/types/types";
+import type { CrmPicklistType, CrmSettings } from "@/features/crm/types/settingsTypes";
 
 /** Used until `crm_settings` loads (or if migration 104 has not run yet). */
 export const DEFAULT_CRM_SETTINGS: CrmSettings = {

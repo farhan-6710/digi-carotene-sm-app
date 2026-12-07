@@ -1,4 +1,4 @@
-import type { AssignmentRule } from "@/features/crm/types/types";
+import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
 
 export const ASSIGNMENT_STRATEGY_LABELS: Record<AssignmentRule["strategy"], string> = {
   round_robin: "Round-robin",

@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 import type { LeadStageChangeExtras } from "@/features/crm/types/components";
-import type { Lead, LeadBulkAction, LeadStage } from "@/features/crm/types/types";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
+import type { LeadBulkAction } from "@/features/crm/types/leadActionTypes";
 import { needsExpectedValue, needsLostReason } from "@/features/crm/utils/leadStageUtils";
 import { bulkUpdateLeads } from "@/services/crm/leadActionsService";
 import { setMissingExpectedValue } from "@/services/crm/leadListService";

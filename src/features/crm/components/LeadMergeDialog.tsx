@@ -1,20 +1,7 @@
-import { useState } from "react";
-
-import {
-  LEAD_MERGE_FIELD_LABELS,
-  LEAD_MERGE_FIELDS,
-} from "@/features/crm/constants/leadMergeFields";
-import { useLeadMergeSearch } from "@/features/crm/hooks/useLeadMergeSearch";
-import type { Lead } from "@/features/crm/types/types";
-import { mergeLeads } from "@/services/crm/leadActionsService";
+import { LeadMergeFieldRows } from "@/features/crm/components/LeadMergeFieldRows";
+import { useLeadMerge } from "@/features/crm/hooks/useLeadMerge";
+import type { LeadMergeDialogProps } from "@/features/crm/types/dialogComponents";
 import { Button } from "@/shared/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -24,46 +11,11 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { Input } from "@/shared/ui/input";
-import { showToast } from "@/shared/utils/showToast";
 
 /** Pick another lead and choose which value wins for each field (E5-S6). */
-export function LeadMergeDialog({
-  lead,
-  open,
-  onOpenChange,
-  onMerged,
-}: {
-  lead: Lead;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onMerged: () => Promise<void>;
-}) {
-  const search = useLeadMergeSearch(open, lead.id);
-  const [other, setOther] = useState<Lead | null>(null);
-  const [picked, setPicked] = useState<Record<string, string>>({});
-  const [isSaving, setIsSaving] = useState(false);
-
-  const save = async () => {
-    if (!other) return;
-    const fields: Record<string, string | null> = {};
-    for (const field of LEAD_MERGE_FIELDS) {
-      const choice = picked[field] === "other" ? other[field] : lead[field];
-      fields[field] = typeof choice === "string" ? choice : null;
-    }
-    if (other.phone_e164 && picked.phone === "other") fields.phone_e164 = other.phone_e164;
-    setIsSaving(true);
-    try {
-      await mergeLeads(lead.id, other.id, fields);
-      showToast("success", `Merged ${other.name} into ${lead.name}.`);
-      setOther(null);
-      onOpenChange(false);
-      await onMerged();
-    } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Merge failed.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
+export function LeadMergeDialog(props: LeadMergeDialogProps) {
+  const { lead, open, onOpenChange } = props;
+  const { search, other, setOther, picked, pick, isSaving, save } = useLeadMerge(props);
 
   return (
     <Dialog open={open} onOpenChange={(next) => !isSaving && onOpenChange(next)}>
@@ -98,28 +50,7 @@ export function LeadMergeDialog({
             </li>
           ))}
         </ul>
-        {other
-          ? LEAD_MERGE_FIELDS.map((field) => (
-              <label key={field} className="flex items-center justify-between gap-3 text-sm">
-                <span>{LEAD_MERGE_FIELD_LABELS[field]}</span>
-                <Select
-                  value={picked[field] ?? "keep"}
-                  onValueChange={(value) => setPicked((current) => ({ ...current, [field]: value }))}
-                >
-                  <SelectTrigger
-                    className="h-9 w-56"
-                    aria-label={`Keep ${LEAD_MERGE_FIELD_LABELS[field]} from`}
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="z-[90]">
-                    <SelectItem value="keep">{lead[field] || "Keep current (empty)"}</SelectItem>
-                    <SelectItem value="other">{other[field] || "Other is empty"}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </label>
-            ))
-          : null}
+        {other ? <LeadMergeFieldRows lead={lead} other={other} picked={picked} onPick={pick} /> : null}
         <DialogFooter>
           <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOpenChange(false)}>
             Cancel

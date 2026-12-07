@@ -1,4 +1,5 @@
-import type { Lead, LeadSortDir, LeadSortKey, LeadStage } from "@/features/crm/types/types";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
+import type { LeadSortDir, LeadSortKey } from "@/features/crm/types/leadListTypes";
 
 function time(iso: string | null): number | null {
   return iso ? new Date(iso).getTime() : null;

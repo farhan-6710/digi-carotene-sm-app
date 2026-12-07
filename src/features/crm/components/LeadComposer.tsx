@@ -5,8 +5,8 @@ import { LeadComposerMeetingForm } from "@/features/crm/components/LeadComposerM
 import { LeadComposerNoteForm } from "@/features/crm/components/LeadComposerNoteForm";
 import { LeadComposerTaskForm } from "@/features/crm/components/LeadComposerTaskForm";
 import { COMPOSER_TABS } from "@/features/crm/constants/leadFormOptions";
-import type { LeadComposerProps } from "@/features/crm/types/components";
-import type { LeadComposerTab } from "@/features/crm/types/types";
+import type { LeadComposerProps } from "@/features/crm/types/timelineComponents";
+import type { LeadComposerTab } from "@/features/crm/types/timelineTypes";
 import { cn } from "@/shared/lib/utils";
 
 /** Note | Log call | Schedule meeting | Task. Converted leads only take notes (E3-S2). */

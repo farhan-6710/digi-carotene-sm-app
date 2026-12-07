@@ -20,9 +20,9 @@ export default defineConfig([
     },
   },
   {
-    // docs/RULES.md §2: hard limit 120 lines (warn until the refactor ends).
+    // docs/engineering/RULES.md §2: hard limit of 120 lines per source file.
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/shared/ui/[a-z]*.tsx', 'src/**/*.test.ts'],
-    rules: { 'max-lines': ['warn', { max: 120 }] },
+    rules: { 'max-lines': ['error', { max: 120 }] },
   },
 ])

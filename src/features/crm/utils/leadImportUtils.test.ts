@@ -1,12 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
-import type { CrmPicklistItem } from "@/features/crm/types/types";
-import {
-  autoMapHeaders,
-  buildImportRows,
-  buildPicklistLookup,
-  titleCase,
-} from "@/features/crm/utils/leadImportUtils";
+import type { CrmPicklistItem } from "@/features/crm/types/settingsTypes";
+import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/features/crm/utils/leadImportUtils";
+import { titleCase } from "@/features/crm/utils/leadImportRowUtils";
 import { parseCsv } from "@/features/crm/utils/csvUtils";
 
 const picklists: CrmPicklistItem[] = [

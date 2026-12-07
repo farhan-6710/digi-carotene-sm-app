@@ -1,4 +1,4 @@
-import type { LeadColumnId } from "@/features/crm/types/types";
+import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 
 /** Display order in the table. "name" is always shown. */
 export const LEAD_COLUMN_IDS: LeadColumnId[] = [

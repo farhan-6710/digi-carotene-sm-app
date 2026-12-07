@@ -2,7 +2,8 @@ import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { LEAD_PARAM } from "@/features/crm/constants/leadList";
-import type { LeadListFilters, LeadsViewMode } from "@/features/crm/types/types";
+import type { LeadListFilters } from "@/features/crm/types/leadListTypes";
+import type { LeadsViewMode } from "@/features/crm/types/settingsTypes";
 import {
   applyViewQuery,
   parseLeadFilters,

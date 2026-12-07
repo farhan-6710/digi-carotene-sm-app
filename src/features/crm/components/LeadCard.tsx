@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadCardProps } from "@/features/crm/types/components";
+import type { LeadCardProps } from "@/features/crm/types/listComponents";
 import type { LeadStage } from "@/features/crm/types/types";
 import { formatIstDate, formatIstDateTime, isPastDue } from "@/features/crm/utils/leadListFormatUtils";
 import { daysInStage, isClosedStage } from "@/features/crm/utils/leadStageUtils";

@@ -1,5 +1,6 @@
 import { DEFAULT_LEAD_STAGE } from "@/features/crm/constants/leadStages";
-import type { Lead, LeadFormValues, LeadInput } from "@/features/crm/types/types";
+import type { Lead, LeadInput } from "@/features/crm/types/types";
+import type { LeadFormValues } from "@/features/crm/types/leadFlowTypes";
 import { isoToIstDateTime } from "@/features/crm/utils/istDateUtils";
 import { defaultFollowUp } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { DEFAULT_PHONE_COUNTRY, isValidEmail, isValidPhone } from "@/features/crm/utils/leadPhoneUtils";

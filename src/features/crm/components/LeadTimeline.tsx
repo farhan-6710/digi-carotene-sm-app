@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import { LeadTimelineItem } from "@/features/crm/components/LeadTimelineItem";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/features/crm/constants/leadTimeline";
-import type { LeadTimelineProps } from "@/features/crm/types/components";
-import type { LeadTimelineEntry, LeadTimelineFilter } from "@/features/crm/types/types";
+import type { LeadTimelineProps } from "@/features/crm/types/timelineComponents";
+import type { LeadTimelineEntry, LeadTimelineFilter } from "@/features/crm/types/timelineTypes";
 import { filterTimeline } from "@/features/crm/utils/leadTimelineUtils";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { cn } from "@/shared/lib/utils";

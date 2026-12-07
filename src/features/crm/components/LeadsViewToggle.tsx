@@ -1,5 +1,5 @@
 import { LEADS_VIEW_OPTIONS as OPTIONS } from "@/features/crm/constants/leadList";
-import type { LeadsViewToggleProps } from "@/features/crm/types/components";
+import type { LeadsViewToggleProps } from "@/features/crm/types/listComponents";
 import { cn } from "@/shared/lib/utils";
 
 export function LeadsViewToggle({ view, onChange }: LeadsViewToggleProps) {

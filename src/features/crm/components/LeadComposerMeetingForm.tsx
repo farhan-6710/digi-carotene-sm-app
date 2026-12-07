@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import { LeadSelectField } from "@/features/crm/components/LeadSelectField";
 import { REMINDER_SELECT_OPTIONS, VENUE_SELECT_OPTIONS } from "@/features/crm/constants/leadFormOptions";
-import type { LeadComposerMeetingFormProps } from "@/features/crm/types/components";
-import type { LeadMeetingVenue } from "@/features/crm/types/types";
+import type { LeadComposerMeetingFormProps } from "@/features/crm/types/timelineComponents";
+import type { LeadMeetingVenue } from "@/features/crm/types/activityTypes";
 import { defaultMeetingSlot, isValidUrl, reminderFromKey } from "@/features/crm/utils/leadComposerUtils";
 import { fromPickerValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";

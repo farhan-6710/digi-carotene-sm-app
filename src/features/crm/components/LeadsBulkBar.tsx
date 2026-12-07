@@ -1,7 +1,7 @@
 import { ChevronDown, Download, RotateCcw, Tag, Trash2 } from "lucide-react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadsBulkBarProps } from "@/features/crm/types/components";
+import type { LeadsBulkBarProps } from "@/features/crm/types/boardImportComponents";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,

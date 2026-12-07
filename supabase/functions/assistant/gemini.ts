@@ -1,21 +1,7 @@
 import { ASSISTANT_TOOLS } from "./assistantTools.ts";
+import { appendPart, readEvents, type AssistantContent, type AssistantPart, type GeminiChunk } from "./geminiStream.ts";
 
-export interface AssistantPart {
-  text?: string;
-  thought?: boolean;
-  thoughtSignature?: string;
-  functionCall?: { id?: string; name: string; args?: Record<string, unknown> };
-  functionResponse?: {
-    id?: string;
-    name: string;
-    response: Record<string, unknown>;
-  };
-}
-
-export interface AssistantContent {
-  role: "user" | "model";
-  parts: AssistantPart[];
-}
+export type { AssistantContent, AssistantPart } from "./geminiStream.ts";
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models";
 /**
@@ -25,45 +11,6 @@ const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL = "gemini-3.5-flash-lite";
 /** Analysis replies may need longer; 90s still fails closed on hang. */
 const TIMEOUT_MS = 90_000;
-
-interface GeminiChunk {
-  candidates?: { content?: { parts?: AssistantPart[] } }[];
-  promptFeedback?: { blockReason?: string };
-  error?: { message?: string };
-}
-
-function isPlainText(part: AssistantPart): boolean {
-  return typeof part.text === "string" && !part.functionCall && !part.thought;
-}
-
-function appendPart(parts: AssistantPart[], part: AssistantPart): AssistantPart[] {
-  const last = parts.at(-1);
-  if (last && isPlainText(last) && !last.thoughtSignature && isPlainText(part)) {
-    return [
-      ...parts.slice(0, -1),
-      { ...last, ...part, text: `${last.text}${part.text}` },
-    ];
-  }
-  return [...parts, part];
-}
-
-async function* readEvents(
-  body: ReadableStream<Uint8Array>,
-): AsyncGenerator<GeminiChunk> {
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    buffer += decoder.decode(value, { stream: !done });
-    const lines = buffer.split(/\r?\n/);
-    buffer = done ? "" : (lines.pop() ?? "");
-    for (const line of lines) {
-      if (line.startsWith("data:")) yield JSON.parse(line.slice(5)) as GeminiChunk;
-    }
-    if (done) return;
-  }
-}
 
 /**
  * One streamed generateContent call. `onText` receives each piece of answer text as Gemini sends

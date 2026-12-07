@@ -1,5 +1,5 @@
 import { LEAD_OUTCOME_LABELS, LEAD_OUTCOMES } from "@/features/crm/constants/leadOutcomes";
-import type { LeadOutcomePickerProps } from "@/features/crm/types/components";
+import type { LeadOutcomePickerProps } from "@/features/crm/types/formComponents";
 import { cn } from "@/shared/lib/utils";
 
 /** Outcome chips: Connected · No answer · Busy/Call back · Wrong number · Not interested. */

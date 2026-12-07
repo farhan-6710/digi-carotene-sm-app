@@ -7,8 +7,8 @@ import {
   LEAD_IMPORT_PREVIEW_LIMIT as PREVIEW_LIMIT,
 } from "@/features/crm/constants/leadImport";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadImportPreviewStepProps } from "@/features/crm/types/components";
-import type { LeadImportDuplicateMode } from "@/features/crm/types/types";
+import type { LeadImportPreviewStepProps } from "@/features/crm/types/boardImportComponents";
+import type { LeadImportDuplicateMode } from "@/features/crm/types/leadImportTypes";
 import { cn } from "@/shared/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 

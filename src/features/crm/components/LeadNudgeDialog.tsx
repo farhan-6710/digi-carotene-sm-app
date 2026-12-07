@@ -1,4 +1,4 @@
-import type { LeadNudgeDialogProps } from "@/features/crm/types/components";
+import type { LeadNudgeDialogProps } from "@/features/crm/types/formComponents";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

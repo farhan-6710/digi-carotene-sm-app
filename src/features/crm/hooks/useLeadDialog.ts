@@ -4,7 +4,8 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import { useLeadDuplicateCheck } from "@/features/crm/hooks/useLeadDuplicateCheck";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { Lead, LeadFormField, LeadFormValues } from "@/features/crm/types/types";
+import type { Lead } from "@/features/crm/types/types";
+import type { LeadFormField, LeadFormValues } from "@/features/crm/types/leadFlowTypes";
 import {
   emptyLeadFormValues,
   leadToFormValues,
@@ -13,7 +14,8 @@ import {
 } from "@/features/crm/utils/leadFormUtils";
 import { isOpenStage } from "@/features/crm/utils/leadStageUtils";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
-import { createLead, createLeadNote, updateLead } from "@/services/crm/leadsService";
+import { createLead, updateLead } from "@/services/crm/leadsService";
+import { createLeadNote } from "@/services/crm/leadNotesService";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { showToast } from "@/shared/utils/showToast";
 

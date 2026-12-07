@@ -4,7 +4,8 @@ import {
   LOST_STAGES,
   VALUE_REQUIRED_STAGES,
 } from "@/features/crm/constants/leadStages";
-import type { Lead, LeadStage, StageConfigItem } from "@/features/crm/types/types";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
+import type { StageConfigItem } from "@/features/crm/types/settingsTypes";
 
 export function isClosedStage(stage: LeadStage): boolean {
   return CLOSED_STAGES.includes(stage);

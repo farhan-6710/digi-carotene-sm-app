@@ -1,6 +1,6 @@
 # Refactor plan — simplicity first
 
-Status: **Phases 1–4 done. Phase 5 not started.** 19 files over 120 lines (from 221). Next session: [HANDOFF.md](./HANDOFF.md).
+Status: **Complete (2026-12-08).** All five phases done. 0 files over 120 lines (from 221); `max-lines` is now an ESLint error. Open owner items are in [TASKS.md](../engineering/TASKS.md).
 
 ## Scope
 
@@ -53,7 +53,8 @@ Plus a manual smoke test of every page the phase touched, in both portals (sign 
 | Phase 2 | 157 | 88 | 0 errors | Brand manifest + corrections; tasks components/hooks/pages ≤120; `useFormDialogState`; PLAYBOOK v2. |
 | Phase 3 (partial) | 105 | 140 | 0 errors | Clients, team, notifications, approvals, dashboard, chat, posts, production planner done. Shared hooks and components. Committed to `main` up to the content card (`f04cfe6`); later work uncommitted. |
 | Phase 3 | 96 | 185 | 0 errors | Shoot bookings, analytics, reports done. Tests added before each util split. Two dead utils removed. |
-| Phase 4 | 19 | 312 | 0 errors | Growth & analytics: types, services (Meta / Google code moved unchanged), accounts, dashboard, content, campaigns, learning, reports, assistant. Near-copies merged (backfill modal, learning mappers and actions, spend neighbours, backfill save, detail pager/header, report save). All `src` imports use `@/`. Uncommitted. |
+| Phase 4 | 19 | 312 | 0 errors | Growth & analytics: types, services (Meta / Google code moved unchanged), accounts, dashboard, content, campaigns, learning, reports, assistant. Near-copies merged (backfill modal, learning mappers and actions, spend neighbours, backfill save, detail pager/header, report save). All `src` imports use `@/`. |
+| Phase 5 | 0 | 325 | 0 problems | CRM, client portal, PHP digests and custom report, assistant edge function. `max-lines` → error. Two loaders moved to `useFetch`; every remaining lint disable has a reason. Refactor helper script deleted. |
 
 Cleanup done before this plan: 42 unreachable files removed (old CRM lead-activity UI, unused date filters, `useWindowedList`, `TaskAssigneePicker`, Growth mock constants, etc.), 5 dead helpers and 2 dead prop types removed, unused deps `next-themes` and `@fontsource-variable/geist` removed, docs consolidated.
 
@@ -92,7 +93,7 @@ Found at the start of the refactor. Paths and line counts are the baseline ones;
 |---|----------|--------|
 | D1 | Brand: `brandManifest.json` + `BRAND` (`src/shared/constants/brand.ts`). CSS tokens remain visual-only. Owner override 2026-12-07. | Decided (override) |
 | D2 | No DB, RLS or migration change inside the phases. Security findings are separate owner-approved tasks. | Decided |
-| D3 | Add ESLint `max-lines` (120, warn) in Phase 1 for `src/**` except `src/shared/ui/[a-z]*` and tests; switch to `error` at the end of Phase 5. | Decided (Phase 1 go-ahead, 2026-12-07) |
+| D3 | Add ESLint `max-lines` (120, warn) in Phase 1 for `src/**` except `src/shared/ui/[a-z]*` and tests; switch to `error` at the end of Phase 5. Done 2026-12-08. | Decided (Phase 1 go-ahead, 2026-12-07) |
 | D4 | Routes split per portal: `app/routes/publicRoutes.tsx` (public, auth, share, user portal), `teamRoutes.tsx` + `teamPages.ts`, `clientRoutes.tsx`, `growthRoutes.tsx` (shared by both portals); `router.tsx` only assembles them. | Done in Phase 1 |
 | D5 | `db.ts` split into per-domain maps under `services/db/` (e.g. `coreTables.ts`, `growthTables.ts`, `crmTables.ts`); `DB` keeps its current shape so call sites do not change. | Decided (Phase 1 go-ahead, 2026-12-07) |
 | D6 | Services live in one folder per domain, one level deep: `services/<domain>/<name>Service.ts` (`auth`, `share`, `clients`, `team`, `projects`, `posts`, `production`, `tasks`, `chat`, `dashboard`, `notifications`, `analytics`, `crm`, `growth`). `supabaseClient.ts`, `db.ts` and `db/` stay at the top. Large services split into sibling files in the same folder. No sub-folders, no barrel `index.ts`. | Decided by owner 2026-12-07; all services moved in Phase 1 |
@@ -156,14 +157,14 @@ Follow PLAYBOOK. Sub-area by sub-area: `accounts` → `dashboard` → `content` 
 
 ## Phase 5 — Client portal, CRM, final sweep (lighter model)
 
-- [ ] `client-portal`: pages follow `Client*Page`; reuse shared feature components; split anything over 120.
-- [ ] `crm`: split `types/types.ts` (600), `types/components.ts` (476), pages, dialogs and the lead services. CRM tests stay green; the folder is ready for feature work.
-- [ ] PHP: split `lib/taskDigest.php`, `lib/digest.php`, `lib/supabase.php`, `send_custom_report.php`. Edge function: split `assistantTools.ts`, `index.ts`, `gemini.ts`.
-- [ ] Remove dead service functions from complexity item 12 (only if approved).
-- [ ] D3: `max-lines` → `error`. Files over 120 = 0. No `any`. No Supabase outside services.
-- [ ] Delete `scripts/refactor/` (refactor-only helpers).
-- [ ] Full docs pass; [TASKS.md](../engineering/TASKS.md) moves on to CRM work.
+- [x] `client-portal`: pages follow `Client*Page`; reuse shared feature components; split anything over 120.
+- [x] `crm`: split `types/types.ts` (600), `types/components.ts` (476), pages, dialogs and the lead services. CRM tests stay green; the folder is ready for feature work.
+- [x] PHP: split `lib/taskDigest.php`, `lib/digest.php`, `lib/supabase.php`, `send_custom_report.php`. Edge function: split `assistantTools.ts`, `index.ts`, `gemini.ts`.
+- [ ] Remove dead service functions from complexity item 12 — **waiting on owner approval** (see TASKS).
+- [x] D3: `max-lines` → `error`. Files over 120 = 0. No `any`. No Supabase outside services.
+- [x] Delete `scripts/refactor/` (refactor-only helpers).
+- [x] Full docs pass; [TASKS.md](../engineering/TASKS.md) moves on to CRM work.
 
-## Files still over 120 lines
+## Files over 120 lines
 
-Do not keep a list here. Generate it with the command in [PLAYBOOK §0](./PLAYBOOK.md#0-the-check-loop-after-every-file-or-small-group).
+None. ESLint fails the lint run if a file passes 120 lines.

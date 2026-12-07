@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 import { LeadFollowUpPicker } from "@/features/crm/components/LeadFollowUpPicker";
-import type { LeadNextStepDialogProps } from "@/features/crm/types/components";
-import type { IstDateTime } from "@/features/crm/types/types";
+import type { LeadNextStepDialogProps } from "@/features/crm/types/formComponents";
+import type { IstDateTime } from "@/features/crm/types/timelineTypes";
 import { quickPickValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { Button } from "@/shared/ui/button";
 import {

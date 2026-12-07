@@ -1,8 +1,4 @@
-import type {
-  CreateLeadFollowUpInput,
-  LeadFollowUp,
-  UpdateLeadFollowUpInput,
-} from "@/features/crm/types/types";
+import type { CreateLeadFollowUpInput, LeadFollowUp, UpdateLeadFollowUpInput } from "@/features/crm/types/followUpTypes";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

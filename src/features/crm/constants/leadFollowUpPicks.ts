@@ -1,4 +1,4 @@
-import type { FollowUpQuickPick } from "@/features/crm/types/types";
+import type { FollowUpQuickPick } from "@/features/crm/types/timelineTypes";
 
 export const FOLLOW_UP_QUICK_PICKS: { id: FollowUpQuickPick; label: string }[] = [
   { id: "tomorrow", label: "Tomorrow 11 AM" },

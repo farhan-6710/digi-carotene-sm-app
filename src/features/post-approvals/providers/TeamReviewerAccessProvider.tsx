@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useMemo } from "react";
 
 import { canAccessApprovalsSection } from "@/features/post-approvals/utils/postApprovalRules";
 import { TeamReviewerAccessContext } from "@/features/post-approvals/providers/teamReviewerAccessContext";
@@ -14,61 +8,31 @@ import {
   managesAnyProject,
 } from "@/services/posts/postApprovalsService";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useFetch } from "@/shared/hooks/useFetch";
 import { useWindowEvents } from "@/shared/hooks/useWindowEvents";
+import type { ReviewerAccess, TeamReviewerAccessProviderProps } from "@/features/post-approvals/types/types";
 
 const RELOAD_EVENTS = [POST_APPROVALS_UPDATED_EVENT];
+const NO_ACCESS: ReviewerAccess = { managesProject: false, canReview: false, pendingCount: 0 };
 
-export function TeamReviewerAccessProvider({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export function TeamReviewerAccessProvider({ children }: TeamReviewerAccessProviderProps) {
   const { teamMemberId, teamRole } = useAuth();
-  const [managesProject, setManagesProject] = useState(false);
-  const [canReview, setCanReview] = useState(false);
-  const [pendingCount, setPendingCount] = useState(0);
-
-  const reload = useCallback(async () => {
-    if (!teamMemberId || !teamRole) {
-      setManagesProject(false);
-      setCanReview(false);
-      setPendingCount(0);
-      return;
-    }
-
+  const load = useCallback(async (): Promise<ReviewerAccess> => {
+    if (!teamMemberId || !teamRole) return NO_ACCESS;
     try {
-      const manages = await managesAnyProject(teamMemberId);
-      const hasAccess = canAccessApprovalsSection(teamRole, manages);
-
-      setManagesProject(manages);
-      setCanReview(hasAccess);
-
-      if (!hasAccess) {
-        setPendingCount(0);
-        return;
-      }
-
-      setPendingCount(
-        await countPendingApprovalsForReviewer(teamMemberId, teamRole),
-      );
+      const managesProject = await managesAnyProject(teamMemberId);
+      const canReview = canAccessApprovalsSection(teamRole, managesProject);
+      const pendingCount = canReview ? await countPendingApprovalsForReviewer(teamMemberId, teamRole) : 0;
+      return { managesProject, canReview, pendingCount };
     } catch {
-      setManagesProject(false);
-      setCanReview(false);
-      setPendingCount(0);
+      return NO_ACCESS;
     }
   }, [teamMemberId, teamRole]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void reload();
-  }, [reload]);
+  const { data: access, reload } = useFetch(load, NO_ACCESS);
   const reloadOnEvent = useCallback(() => void reload(), [reload]);
   useWindowEvents(RELOAD_EVENTS, reloadOnEvent);
 
-  const value = useMemo(
-    () => ({ managesProject, canReview, pendingCount, reload }),
-    [canReview, managesProject, pendingCount, reload],
-  );
+  const value = useMemo(() => ({ ...access, reload }), [access, reload]);
 
   return (
     <TeamReviewerAccessContext.Provider value={value}>

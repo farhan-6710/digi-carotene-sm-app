@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { CountryCode } from "libphonenumber-js";
 
-import type { LeadPhoneInputProps } from "@/features/crm/types/components";
+import type { LeadPhoneInputProps } from "@/features/crm/types/formComponents";
 import { phoneCountryOptions } from "@/features/crm/utils/phoneCountryUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";

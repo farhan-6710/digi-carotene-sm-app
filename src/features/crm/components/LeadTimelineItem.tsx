@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { TIMELINE_ICONS } from "@/features/crm/constants/leadTimeline";
-import type { LeadTimelineItemProps } from "@/features/crm/types/components";
+import type { LeadTimelineItemProps } from "@/features/crm/types/timelineComponents";
 import { timelineTimeLabel } from "@/features/crm/utils/leadTimelineUtils";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { formFieldClassName } from "@/shared/constants/formStyles";

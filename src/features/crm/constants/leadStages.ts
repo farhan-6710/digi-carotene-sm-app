@@ -1,4 +1,5 @@
-import type { LeadStage, StageConfigItem } from "@/features/crm/types/types";
+import type { LeadStage } from "@/features/crm/types/types";
+import type { StageConfigItem } from "@/features/crm/types/settingsTypes";
 
 /** Pipeline order (spec "Lead lifecycle"). Keys never change; labels are editable in CRM settings. */
 export const LEAD_STAGES: LeadStage[] = [

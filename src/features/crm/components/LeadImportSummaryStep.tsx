@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 
-import type { LeadImportSummaryStepProps } from "@/features/crm/types/components";
+import type { LeadImportSummaryStepProps } from "@/features/crm/types/boardImportComponents";
 import { Button } from "@/shared/ui/button";
 
 export function LeadImportSummaryStep({ summary, onDownloadFailed }: LeadImportSummaryStepProps) {

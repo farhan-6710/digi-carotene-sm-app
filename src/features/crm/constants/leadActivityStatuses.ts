@@ -1,7 +1,4 @@
-import type {
-  LeadActivityPriority,
-  LeadActivityStatus,
-} from "@/features/crm/types/types";
+import type { LeadActivityPriority, LeadActivityStatus } from "@/features/crm/types/activityTypes";
 
 export const LEAD_ACTIVITY_STATUSES: LeadActivityStatus[] = [
   "pending",
