@@ -10,12 +10,10 @@ import {
 } from "@/shared/components/ShellSidebar";
 import { ShellNavSearch } from "@/shared/components/ShellNavSearch";
 import { ThemeModeToggle } from "@/shared/components/ThemeModeToggle";
-import {
-  PageTransitionMain,
-  PageTransitionProvider,
-} from "@/shared/providers/PageTransitionProvider";
+import { PageTransitionMain } from "@/shared/components/PageTransitionMain";
+import { PageTransitionProvider } from "@/shared/providers/PageTransitionProvider";
 import { SHELL_HEADER_MOTION } from "@/shared/constants/pageMotion";
-import type { AppShellLayoutProps } from "@/shared/types/components";
+import type { AppShellLayoutProps } from "@/shared/types/shell";
 import { Button } from "@/shared/ui/button";
 
 export function AppShellLayout({

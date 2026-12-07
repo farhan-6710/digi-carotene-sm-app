@@ -6,7 +6,7 @@ import {
   type ContentApprovalFilterId,
 } from "@/features/production-planner/constants/contentApprovalFilters";
 import type { ProductionPlanContentApprovalFilterProps } from "@/features/production-planner/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ProductionPlanContentApprovalFilter({
   value,

@@ -6,9 +6,9 @@ import type {
   LeadLogCallInput,
 } from "@/features/crm/types/types";
 import { istNow } from "@/features/crm/utils/istDateUtils";
-import { createLeadCall, createLeadMeeting, createLeadTask } from "@/services/leadActivitiesService";
-import { createLeadNote } from "@/services/leadsService";
-import { sendMeetingInvite } from "@/services/meetingInviteService";
+import { createLeadCall, createLeadMeeting, createLeadTask } from "@/services/crm/leadActivitiesService";
+import { createLeadNote } from "@/services/crm/leadsService";
+import { sendMeetingInvite } from "@/services/crm/meetingInviteService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Note / Log call / Schedule meeting / Task from the timeline composer (E6-S3, E4-S3). */

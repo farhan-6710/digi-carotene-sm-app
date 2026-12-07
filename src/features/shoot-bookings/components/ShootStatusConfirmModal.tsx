@@ -3,7 +3,7 @@ import {
   formatClock,
   formatShootDate,
 } from "@/features/shoot-bookings/utils/shootSlotUtils";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
 export function ShootStatusConfirmModal({
   pending,

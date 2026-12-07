@@ -5,7 +5,7 @@ import {
   formatOptionalPostScheduleLabel,
   formatPostScheduleLabel,
 } from "@/features/posts-management/utils/postScheduleUtils";
-import type { PostDateTimePickerProps } from "@/features/posts-management/types/components";
+import type { PostDateTimePickerProps } from "@/features/posts-management/types/postDialog";
 import { cn } from "@/shared/lib/utils";
 import { parseUrlDateParam, serializeUrlDate } from "@/shared/utils/urlDateParams";
 import { X } from "lucide-react";

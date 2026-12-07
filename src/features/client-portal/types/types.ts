@@ -1,5 +1,4 @@
-import type { ProjectSocials } from "@/features/projects-management/types/types";
-import type { ProjectKind } from "@/features/projects-management/utils/projectKindUtils";
+import type { ProjectSocials, ProjectKind } from "@/features/sm-projects/types/types";
 
 export type ClientPortalProjectRow = {
   id: string;

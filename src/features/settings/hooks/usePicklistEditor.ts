@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/types";
 import { moveItem, toPicklistKey } from "@/features/settings/utils/crmSettingsUtils";
-import { createPicklistItem, updatePicklistItem } from "@/services/crmSettingsService";
+import { createPicklistItem, updatePicklistItem } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Add / rename / reorder / (de)activate values of one picklist. Values are never deleted. */

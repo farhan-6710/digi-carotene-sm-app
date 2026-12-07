@@ -1,15 +1,14 @@
-import { Link } from "react-router";
-import { ArrowLeft } from "lucide-react";
 
 import { AddPostsDayList } from "@/features/posts-management/components/AddPostsDayList";
 import { PostDialogFormFields } from "@/features/posts-management/components/PostDialogFormFields";
 import { useAddPostsPage } from "@/features/posts-management/hooks/useAddPostsPage";
 import { formatPostScheduleLabel } from "@/features/posts-management/utils/postScheduleUtils";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function AddPostsPage() {
   const {
@@ -50,12 +49,7 @@ export function AddPostsPage() {
         heading={pageHeading}
         description={pageDescription}
         backButton={
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to={backPath}>
-              <ArrowLeft className="mr-2 size-4" />
-              {backLabel}
-            </Link>
-          </Button>
+          <BackLinkButton to={backPath} label={backLabel} />
         }
         actions={
           <Button

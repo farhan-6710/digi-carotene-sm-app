@@ -7,10 +7,10 @@ import {
   canMoveContentToPosts,
   getContentPostScheduleDate,
 } from "@/features/production-planner/utils/moveContentsToPostsUtils";
-import { getProjectDisplayLabel } from "@/features/projects-management/utils/projectFormUtils";
-import { createPost } from "@/services/postsService";
-import { updateProductionPlanItem } from "@/services/productionPlanItemsService";
-import { fetchProjectsByClientId } from "@/services/projectsService";
+import { getProjectDisplayLabel } from "@/features/sm-projects/utils/projectFormUtils";
+import { createPost } from "@/services/posts/postMutationsService";
+import { updateProductionPlanItem } from "@/services/production/productionPlanItemsService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { showToast } from "@/shared/utils/showToast";
 
 type UseMoveContentsToPostsOptions = {

@@ -1,7 +1,7 @@
 import { type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 
-import type { DirectoryTableRowProps } from "@/shared/types/components";
+import type { DirectoryTableRowProps } from "@/shared/types/directory";
 import { cn } from "@/shared/lib/utils";
 
 /**

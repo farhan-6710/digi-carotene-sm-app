@@ -2,7 +2,7 @@
 
 Agency credentials once → client assets linked → connect in **Manage Accounts** with the same Digi Carotene secrets + that client’s Account / Customer ID.
 
-Growth sync runs in the **browser (TypeScript)**. PHP on Hostinger is **email only** (digests + custom report). See [deploy.md](./deploy.md).
+Growth sync runs in the **browser (TypeScript)**. Growth does not use PHP except `send_custom_report.php` for report email. See [deploy.md](./deploy.md).
 
 ---
 
@@ -132,4 +132,4 @@ Google sync follows the campaign-type matrix (`googleCampaignTypeMatrix.ts`): un
 | Manage Accounts UI | `features/growth-and-analytics` (accounts hooks/components) |
 | Organic / ads selection | URL `account` / `adAccount` + session storage |
 | Schema | `growth_organic_*`, `growth_ad_*` — [database.md](./database.md) |
-| Email PHP | `scripts/php/` — digests + `send_custom_report.php` only |
+| Report email | `scripts/php/send_custom_report.php` |

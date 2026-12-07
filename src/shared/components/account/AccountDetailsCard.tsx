@@ -1,4 +1,4 @@
-import type { AccountDetailsCardProps } from "@/shared/components/account/types";
+import type { AccountDetailsCardProps } from "@/shared/types/account";
 
 export function AccountDetailsCard({ title, details }: AccountDetailsCardProps) {
   return (

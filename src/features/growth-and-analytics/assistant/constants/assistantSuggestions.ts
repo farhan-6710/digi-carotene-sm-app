@@ -6,6 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { BRAND } from "@/shared/constants/brand";
+
 export type AssistantSuggestion = {
   label: string;
   icon: LucideIcon;
@@ -20,5 +22,5 @@ export const ASSISTANT_SUGGESTIONS: AssistantSuggestion[] = [
 ];
 
 /** Matches ASSISTANT_NAME in supabase/functions/assistant/assistantInstructions.ts. */
-export const ASSISTANT_NAME = "Pulse";
+export const ASSISTANT_NAME = BRAND.assistant.name;
 export const ASSISTANT_SHORTCUT_KEY = "j";

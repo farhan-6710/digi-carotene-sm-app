@@ -6,7 +6,7 @@ import {
 } from "@/features/crm/constants/leadMergeFields";
 import { useLeadMergeSearch } from "@/features/crm/hooks/useLeadMergeSearch";
 import type { Lead } from "@/features/crm/types/types";
-import { mergeLeads } from "@/services/leadActionsService";
+import { mergeLeads } from "@/services/crm/leadActionsService";
 import { Button } from "@/shared/ui/button";
 import {
   Select,

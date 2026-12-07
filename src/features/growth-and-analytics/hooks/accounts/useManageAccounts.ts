@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { notifyGrowthAccountsUpdated } from "../../constants/shared/growthAccountsEvents";
-import type { BackfillProgress } from "../../types/types";
+import type { BackfillProgress, AdAccount, AdAccountForm, OrganicAccount, OrganicAccountForm } from "../../types/types";
 import {
   connectAdAccount,
   connectOrganicAccount,
@@ -11,17 +11,11 @@ import {
   fetchOrganicAccounts,
   updateAdAccount,
   updateOrganicAccount,
-} from "@/services/growthAccountsService";
+} from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";
 
 import { emptyAdForm, emptyOrganicForm } from "../../constants/accounts/accountsData";
-import type {
-  AdAccount,
-  AdAccountForm,
-  OrganicAccount,
-  OrganicAccountForm,
-} from "../../types/types";
 
 const NO_ORGANIC: OrganicAccount[] = [];
 const NO_ADS: AdAccount[] = [];
@@ -70,28 +64,31 @@ export function useManageAccounts() {
   const [backfillFootnote, setBackfillFootnote] = useState<string | undefined>();
   const abortRef = useRef<AbortController | null>(null);
 
-  function beginBackfillModal(footnote?: string) {
+  const beginBackfillModal = useCallback((footnote?: string) => {
     abortRef.current?.abort();
     abortRef.current = new AbortController();
     setBackfillPercent(0);
     setBackfillLabel("Starting…");
     setBackfillFootnote(footnote);
     setBackfillOpen(true);
-  }
+  }, []);
 
-  function handleBackfillProgress(progress: BackfillProgress) {
+  const handleBackfillProgress = useCallback((progress: BackfillProgress) => {
     setBackfillPercent(percentFromProgress(progress));
     setBackfillLabel(progress.label);
-  }
+  }, []);
 
   function cancelBackfill() {
     abortRef.current?.abort();
   }
 
-  const backfillOptions = () => ({
-    signal: abortRef.current?.signal,
-    onProgress: handleBackfillProgress,
-  });
+  const backfillOptions = useCallback(
+    () => ({
+      signal: abortRef.current?.signal,
+      onProgress: handleBackfillProgress,
+    }),
+    [handleBackfillProgress],
+  );
 
   const openOrganicCreate = useCallback(() => {
     setOrganicForm(emptyOrganicForm);
@@ -175,7 +172,7 @@ export function useManageAccounts() {
     } finally {
       setIsOrganicSaving(false);
     }
-  }, [organicEditId, organicForm, reloadOrganic]);
+  }, [organicEditId, organicForm, reloadOrganic, backfillOptions, beginBackfillModal]);
 
   const deleteOrganic = useCallback(async () => {
     if (!organicEditId) return;
@@ -275,7 +272,7 @@ export function useManageAccounts() {
     } finally {
       setIsAdSaving(false);
     }
-  }, [adEditId, adForm, reloadAds]);
+  }, [adEditId, adForm, reloadAds, backfillOptions, beginBackfillModal]);
 
   const deleteAd = useCallback(async () => {
     if (!adEditId) return;

@@ -6,7 +6,7 @@ import type { SalesNotificationKey } from "@/features/settings/types/types";
 import {
   fetchCrmUserPreferences,
   saveCrmUserPreferences,
-} from "@/services/crmSettingsService";
+} from "@/services/crm/crmSettingsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";
 

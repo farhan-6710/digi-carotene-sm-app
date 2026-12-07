@@ -2,58 +2,36 @@ import { useMemo, useState } from "react";
 
 import { ClientTasksTable } from "@/features/client-portal/components/ClientTasksTable";
 import { useClientTasksQuery } from "@/features/client-portal/hooks/useClientTasksQuery";
+import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/features/tasks-management/constants/taskSort";
 import {
-  useTaskSort,
-  useTaskStatusFilter,
-} from "@/features/tasks-management/hooks/useTaskTabFilter";
-import { formatAssigneeLabels } from "@/features/tasks-management/utils/taskAssigneeListUtils";
-import { sortTasks } from "@/features/tasks-management/utils/taskSortUtils";
-import { filterTasksByStatus } from "@/features/tasks-management/utils/taskStatusFilterUtils";
+  DEFAULT_TASK_STATUS_FILTER,
+  TASK_STATUS_FILTER_PARAM,
+  TASK_STATUS_FILTERS,
+} from "@/features/tasks-management/constants/taskStatusFilter";
+import { filterClientTasks } from "@/features/tasks-management/utils/taskListUtils";
 import { PageShell } from "@/shared/components/PageShell";
-import { matchesListingSearch } from "@/shared/utils/listingSearch";
+import { BRAND } from "@/shared/constants/brand";
+import { useUrlParam } from "@/shared/hooks/useUrlParam";
 
 export function ClientTasksPage() {
   const { tasks, isLoading, error } = useClientTasksQuery();
   const [searchQuery, setSearchQuery] = useState("");
-  const { sort, setSort } = useTaskSort();
-  const { statusFilter, setStatusFilter } = useTaskStatusFilter();
+  const [sort, setSort] = useUrlParam(TASK_SORT_PARAM, DEFAULT_TASK_SORT, TASK_SORTS);
+  const [statusFilter, setStatusFilter] = useUrlParam(
+    TASK_STATUS_FILTER_PARAM,
+    DEFAULT_TASK_STATUS_FILTER,
+    TASK_STATUS_FILTERS,
+  );
 
-  const filteredTasks = useMemo(() => {
-    const filtered = filterTasksByStatus(tasks, statusFilter).filter(
-      (task) => {
-        const assigneeMembers = task.assignees
-          .filter((row) => row.team_member)
-          .map((row) => row.team_member!);
-        const assigneeClients = task.assignees
-          .filter((row) => row.client)
-          .map((row) => row.client!);
-        const assigneeLabel =
-          assigneeMembers.length > 0 || assigneeClients.length > 0
-            ? formatAssigneeLabels({
-                members: assigneeMembers,
-                clients: assigneeClients,
-              })
-            : (task.assigned_to?.member_name ?? task.client?.client_name ?? "");
-
-        return matchesListingSearch(searchQuery, [
-          task.title,
-          task.description,
-          task.projects?.project_name,
-          assigneeLabel,
-          task.priority,
-          task.status,
-          task.eta_date,
-          task.eta_time,
-        ]);
-      },
-    );
-    return sortTasks(filtered, sort);
-  }, [searchQuery, sort, statusFilter, tasks]);
+  const filteredTasks = useMemo(
+    () => filterClientTasks(tasks, { statusFilter, searchQuery, sort }),
+    [searchQuery, sort, statusFilter, tasks],
+  );
 
   return (
     <PageShell
       heading="Task Management"
-      description="See requests from the Digi Carotene team and reply in chat."
+      description={`See requests from the ${BRAND.name} team and reply in chat.`}
       error={error && !isLoading ? error : null}
     >
       <ClientTasksTable

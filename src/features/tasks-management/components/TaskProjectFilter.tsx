@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
 import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
-import type { TaskProjectFilterProps } from "@/features/tasks-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { TaskProjectFilterProps } from "@/features/tasks-management/types/taskFilters";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TaskProjectFilter({
   value,

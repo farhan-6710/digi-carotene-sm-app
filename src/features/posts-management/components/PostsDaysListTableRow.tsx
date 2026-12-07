@@ -4,7 +4,7 @@ import {
   statusLabels,
   statusText,
 } from "@/features/posts-management/constants/postsManagement";
-import type { PostsDaysListTableRowProps } from "@/features/posts-management/types/components";
+import type { PostsDaysListTableRowProps } from "@/features/posts-management/types/postCalendar";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { cn } from "@/shared/lib/utils";
 

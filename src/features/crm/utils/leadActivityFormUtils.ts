@@ -1,10 +1,6 @@
 import type { PostDateTimeValue } from "@/features/posts-management/types/types";
-import {
-  isValidPostTime,
-  normalizePostTime,
-  parsePostDate,
-  toPostDateString,
-} from "@/features/posts-management/utils/postScheduleUtils";
+import { parsePostDate, toPostDateString } from "@/features/posts-management/utils/postScheduleUtils";
+import { isValidPostTime, normalizePostTime } from "@/features/posts-management/utils/postTimeUtils";
 import type {
   LeadActivityPriority,
   LeadActivityStatus,

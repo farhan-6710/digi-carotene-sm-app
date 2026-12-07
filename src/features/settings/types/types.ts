@@ -1,3 +1,5 @@
+import type { AuditLogEntry } from "@/features/crm/types/types";
+
 export type SettingsToggleId =
   | "appointment-reminders"
   | "no-show-alerts"
@@ -46,7 +48,7 @@ export type AuditLogFilters = {
 };
 
 export type AuditLogPage = {
-  rows: import("@/features/crm/types/types").AuditLogEntry[];
+  rows: AuditLogEntry[];
   total: number;
 };
 

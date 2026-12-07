@@ -1,6 +1,7 @@
 import { createContext } from "react";
 
-import type { ChatTabId } from "../constants/chatConfig";
+import type { ChatTabId } from "@/features/chat/constants/chatConfig";
+import type { ChatDismissedSets } from "@/features/chat/types/types";
 
 export type ChatPanelContextValue = {
   isOpen: boolean;
@@ -10,11 +11,7 @@ export type ChatPanelContextValue = {
   activeTab: ChatTabId;
   setActiveTab: (tab: ChatTabId) => void;
   dismissalsEnabled: boolean;
-  dismissedSets: {
-    projects: Set<string>;
-    tasks: Set<string>;
-    mentions: Set<string>;
-  };
+  dismissedSets: ChatDismissedSets;
   dismissItem: (kind: ChatTabId, itemId: string) => void;
 };
 

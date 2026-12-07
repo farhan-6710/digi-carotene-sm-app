@@ -1,4 +1,3 @@
-import { Pencil } from "lucide-react";
 
 import {
   OTHER_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS,
@@ -9,8 +8,8 @@ import { buildOtherProjectDetailPath } from "@/features/other-projects/constants
 import type { OtherProjectsTableRowProps } from "@/features/other-projects/types/components";
 import { ActiveStatusLabel } from "@/shared/components/ActiveStatusSwitchField";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
-import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
 import { cn } from "@/shared/lib/utils";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 
 export function OtherProjectsTableRow({
   project,
@@ -67,17 +66,7 @@ export function OtherProjectsTableRow({
 
       <div className="flex justify-end">
         {canEdit ? (
-          <button
-            type="button"
-            onClick={(event) => {
-              stopDirectoryRowNav(event);
-              onEditProject(project);
-            }}
-            className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
-          >
-            <Pencil className="size-3.5" />
-            <span className="sr-only">Edit project</span>
-          </button>
+          <DirectoryRowEditButton label="Edit project" onClick={() => onEditProject(project)} />
         ) : null}
       </div>
     </DirectoryTableRow>

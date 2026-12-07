@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { LeadStageChangeExtras } from "@/features/crm/types/components";
 import type { Lead, LeadBulkAction, LeadStage } from "@/features/crm/types/types";
 import { needsExpectedValue, needsLostReason } from "@/features/crm/utils/leadStageUtils";
-import { bulkUpdateLeads } from "@/services/leadActionsService";
-import { setMissingExpectedValue } from "@/services/leadListService";
+import { bulkUpdateLeads } from "@/services/crm/leadActionsService";
+import { setMissingExpectedValue } from "@/services/crm/leadListService";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = {

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchPastPostsForProfile } from "@/services/pastPostsMetricsService";
+import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import {

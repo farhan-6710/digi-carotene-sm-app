@@ -10,6 +10,7 @@ import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
+import { BRAND } from "@/shared/constants/brand";
 import { cn } from "@/shared/lib/utils";
 
 export function SignupForm() {
@@ -90,7 +91,7 @@ export function SignupForm() {
       />
 
       <p className="text-center text-xs text-muted-foreground">
-        After sign-up you may need to wait until Digi Carotene Management grants
+        After sign-up you may need to wait until {BRAND.name} Management grants
         team or client portal access.
       </p>
     </div>

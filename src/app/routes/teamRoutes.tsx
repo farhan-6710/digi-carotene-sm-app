@@ -1,0 +1,62 @@
+import { Navigate, type RouteObject } from "react-router";
+
+import * as P from "@/app/routes/teamPages";
+import { teamGrowthChildRoutes } from "@/app/routes/growthRoutes";
+import { TeamIndexRedirect } from "@/features/auth/components/TeamIndexRedirect";
+import { TeamRoute } from "@/features/auth/components/TeamRoute";
+import { CrmAccessGate } from "@/features/crm/components/CrmAccessGate";
+import { TEAM_PORTAL_BASE_PATH } from "@/shared/constants/routes";
+import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+
+const crmRoutes: RouteObject[] = [
+  { index: true, element: <Navigate to="my-day" replace /> },
+  { path: "leads", element: <P.LeadsManagementPage /> },
+  { path: "leads/:leadId", element: <P.LeadDetailPage /> },
+  { path: "won", element: <P.WonLeadsPage /> },
+  { path: "my-day", element: <P.MyDayPage /> },
+  { path: "contact", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/crm/won`} replace /> },
+];
+
+const teamPageRoutes: RouteObject[] = [
+  { index: true, element: <TeamIndexRedirect /> },
+  { path: "dashboard", element: <P.TeamDashboardPage /> },
+  { path: "growth-and-analytics", element: <P.GrowthAnalyticsOutlet />, children: teamGrowthChildRoutes },
+  { path: "posts-management", element: <P.PostsManagementPage /> },
+  { path: "posts-management/day/:date", element: <P.PostsDayPage /> },
+  { path: "posts-management/add-post", element: <P.AddPostsPage /> },
+  { path: "posts-management/:postId", element: <P.PostDetailPage /> },
+  { path: "notifications", element: <P.NotificationsPage /> },
+  { path: "post-approvals", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/notifications`} replace /> },
+  { path: "tasks-management", element: <P.TasksManagementPage /> },
+  { path: "tasks-management/:taskId/subtasks/:subtaskId", element: <P.SubtaskDetailPage /> },
+  { path: "tasks-management/:taskId", element: <P.TaskDetailPage /> },
+  { path: "crm", element: <CrmAccessGate />, children: crmRoutes },
+  { path: "production-planner", element: <P.ProductionPlannerPage /> },
+  { path: "production-planner/:planId", element: <P.ProductionPlanDetailPage /> },
+  { path: "shoot-bookings", element: <P.ShootBookingsPage /> },
+  { path: "projects-management", element: <P.ProjectsManagementPage /> },
+  { path: "projects-management/:projectId", element: <P.ProjectDetailPage /> },
+  { path: "project-commitments", element: <P.ProjectCommitmentsPage /> },
+  { path: "other-projects-management", element: <P.OtherProjectsManagementPage /> },
+  { path: "other-projects-management/:projectId", element: <P.OtherProjectDetailPage /> },
+  { path: "dev-projects-management", element: <P.DevProjectsManagementPage /> },
+  { path: "dev-projects-management/:projectId", element: <P.DevProjectDetailPage /> },
+  { path: "clients-management", element: <P.ClientsManagementPage /> },
+  { path: "clients-management/:clientId", element: <P.ClientDetailPage /> },
+  { path: "team-management", element: <P.TeamManagementPage /> },
+  { path: "team-management/:memberId", element: <P.TeamMemberDetailPage /> },
+  { path: "analytics", element: <P.AnalyticsPage /> },
+  { path: "reports", element: <P.ReportsPage /> },
+  { path: "reports/:clientName", element: <P.ClientReportPage /> },
+  { path: "account", element: <P.AccountPage /> },
+  { path: "profile", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/account`} replace /> },
+  { path: "settings", element: <P.SettingsPage /> },
+];
+
+/** Team portal (`/team-portal/*`). */
+export const teamRoutes: RouteObject = {
+  path: TEAM_PORTAL_BASE_PATH,
+  element: <TeamRoute />,
+  errorElement: <RouteErrorPage />,
+  children: [{ element: <P.TeamLayout />, children: teamPageRoutes }],
+};

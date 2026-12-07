@@ -5,7 +5,7 @@ import type {
   LeadImportSummary,
 } from "@/features/crm/types/types";
 import { importUpdatePatch } from "@/features/crm/utils/leadImportUtils";
-import { insertImportedLeads, updateImportedLead } from "@/services/leadImportService";
+import { insertImportedLeads, updateImportedLead } from "@/services/crm/leadImportService";
 
 const message = (err: unknown) => (err instanceof Error ? err.message : "Unknown error");
 

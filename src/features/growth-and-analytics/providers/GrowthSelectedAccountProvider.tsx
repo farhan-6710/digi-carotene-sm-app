@@ -9,8 +9,8 @@ import { useSearchParams } from "react-router";
 import {
   fetchOrganicAccounts,
   fetchOrganicAccountsByClientId,
-} from "@/services/growthAccountsService";
-import { fetchInstagramProfiles } from "@/services/instagramProfilesService";
+} from "@/services/growth/growthAccountsService";
+import { fetchInstagramProfiles } from "@/services/growth/instagramProfilesService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import {

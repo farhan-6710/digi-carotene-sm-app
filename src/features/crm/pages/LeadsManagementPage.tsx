@@ -18,7 +18,7 @@ import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
 import { useLeadExport } from "@/features/crm/hooks/useLeadExport";
 import { useLeadSavedViews } from "@/features/crm/hooks/useLeadSavedViews";
 import { useLeadsManagement } from "@/features/crm/hooks/useLeadsManagement";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { PageShell } from "@/shared/components/PageShell";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { Button } from "@/shared/ui/button";

@@ -1,47 +1,23 @@
-import { Pencil } from "lucide-react";
 
-import { TASK_PRIORITY_LABELS } from "@/features/tasks-management/constants/taskPriorities";
-import { TASK_STATUS_LABELS } from "@/features/tasks-management/constants/taskStatuses";
 import {
   TASKS_BULK_ROW_GRID_CLASS,
   TASKS_ROW_GRID_CLASS,
 } from "@/features/tasks-management/constants/tasksDirectory";
-import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { buildTaskDetailPath } from "@/features/tasks-management/constants/routes";
 import type { TasksTableRowProps } from "@/features/tasks-management/types/components";
-import { formatAssigneeLabels } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
+import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
-import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
 import { cn } from "@/shared/lib/utils";
+import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
+import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
+import { formatAssigneeLabel } from "@/features/tasks-management/utils/taskAssigneeListUtils";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 
 export function TasksTableRow({
-  task,
-  canEdit,
-  canDelete = false,
-  selected = false,
-  onToggleSelect,
-  onEdit,
-  detailPath,
+  task, canEdit, canDelete = false, selected = false, onToggleSelect, onEdit, detailPath,
 }: TasksTableRowProps) {
-  const projectLabel = task.projects?.project_name ?? "—";
-  const assigneeMembers = task.assignees
-    .filter((row) => row.team_member)
-    .map((row) => row.team_member!);
-  const assigneeClients = task.assignees
-    .filter((row) => row.client)
-    .map((row) => row.client!);
-  const assigneeLabel =
-    assigneeMembers.length > 0 || assigneeClients.length > 0
-      ? formatAssigneeLabels({
-          members: assigneeMembers,
-          clients: assigneeClients,
-        })
-      : (task.assigned_to?.member_name ??
-        task.client?.client_name ??
-        "—");
   const href = detailPath ?? buildTaskDetailPath(task.id);
-  const etaFull = formatTaskEta(task.eta_date, task.eta_time);
 
   return (
     <DirectoryTableRow
@@ -61,64 +37,30 @@ export function TasksTableRow({
       <div className="min-w-0">
         <p className="text-sm font-medium text-foreground">{task.title}</p>
         {task.description ? (
-          <p className="mt-0.5 truncate text-xs text-muted-foreground">
-            {task.description}
-          </p>
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">{task.description}</p>
         ) : null}
       </div>
-
       <div className="min-w-0">
-        <p className="truncate text-sm text-muted-foreground">{projectLabel}</p>
+        <p className="truncate text-sm text-muted-foreground">{task.projects?.project_name ?? "—"}</p>
       </div>
-
       <div className="min-w-0">
-        <p className="truncate text-sm text-muted-foreground">
-          {task.created_by?.member_name ?? "—"}
-        </p>
+        <p className="truncate text-sm text-muted-foreground">{task.created_by?.member_name ?? "—"}</p>
       </div>
-
       <div className="min-w-0">
-        <p className="truncate text-sm text-muted-foreground">{assigneeLabel}</p>
+        <p className="truncate text-sm text-muted-foreground">{formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client })}</p>
       </div>
-
       <div>
-        <span
-          className={cn(
-            "inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold",
-            task.priority === "high"
-              ? "bg-destructive/10 text-destructive"
-              : task.priority === "medium"
-                ? "bg-primary/10 text-primary"
-                : "bg-muted text-muted-foreground",
-          )}
-        >
-          {TASK_PRIORITY_LABELS[task.priority]}
-        </span>
+        <TaskPriorityBadge priority={task.priority} className="w-fit" />
       </div>
-
       <div className="min-w-0">
-        <p className="truncate text-sm text-muted-foreground">{etaFull}</p>
+        <p className="truncate text-sm text-muted-foreground">{formatTaskEta(task.eta_date, task.eta_time)}</p>
       </div>
-
       <div>
-        <span className="inline-flex w-fit rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
-          {TASK_STATUS_LABELS[task.status]}
-        </span>
+        <TaskStatusBadge status={task.status} className="w-fit" />
       </div>
-
       <div className="flex justify-end">
         {canEdit ? (
-          <button
-            type="button"
-            onClick={(event) => {
-              stopDirectoryRowNav(event);
-              onEdit(task);
-            }}
-            className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
-          >
-            <Pencil className="size-3.5" />
-            <span className="sr-only">Edit task</span>
-          </button>
+          <DirectoryRowEditButton label="Edit task" onClick={() => onEdit(task)} />
         ) : null}
       </div>
     </DirectoryTableRow>

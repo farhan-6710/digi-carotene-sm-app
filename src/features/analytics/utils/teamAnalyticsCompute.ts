@@ -6,7 +6,7 @@ import type {
   LabeledValue,
 } from "@/features/analytics/types/types";
 import type { Post } from "@/features/posts-management/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import {
   TEAM_MEMBER_ROLES,
   TEAM_MEMBER_ROLE_LABELS,

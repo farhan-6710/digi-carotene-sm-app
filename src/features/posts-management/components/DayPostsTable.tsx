@@ -9,16 +9,15 @@ import {
   dayPostsDirectoryConfig,
 } from "@/features/posts-management/constants/dayPostsDirectory";
 import type { DayPostsTableProps } from "@/features/posts-management/types/components";
-import { useProjectPostsFilters } from "@/features/projects-management/hooks/useProjectPostsFilters";
+import { useProjectPostsFilters } from "@/features/sm-projects/hooks/useProjectPostsFilters";
 import { POST_STATUS_SELECT_ALL } from "@/features/posts-management/constants/postStatusSelect";
-import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryBulkDeleteBar } from "@/shared/components/DirectoryBulkDeleteBar";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { useDirectoryBulkDelete } from "@/shared/hooks/useDirectoryBulkDelete";
 import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelection";
-import type { DirectoryTableColumn } from "@/shared/types/components";
-import { deletePostsByIds } from "@/services/postsService";
+import { deletePostsByIds } from "@/services/posts/postMutationsService";
+import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
 export function DayPostsTable({
   posts,
@@ -52,32 +51,13 @@ export function DayPostsTable({
     successMessage: "Selected posts deleted.",
   });
 
-  const columns = useMemo((): DirectoryTableColumn[] => {
-    if (!showBulk) {
-      return dayPostsColumns;
-    }
-    return [
-      {
-        id: "bulk",
-        label: "Select",
-        header: (
-          <DirectoryBulkCheckbox
-            checked={bulk.allVisibleSelected}
-            onCheckedChange={bulk.toggleAllVisible}
-            ariaLabel="Select all posts"
-            disabled={isLoading || filteredPosts.length === 0}
-          />
-        ),
-      },
-      ...dayPostsColumns,
-    ];
-  }, [
-    bulk.allVisibleSelected,
-    bulk.toggleAllVisible,
-    filteredPosts.length,
-    isLoading,
-    showBulk,
-  ]);
+  const columns = useBulkSelectColumns(dayPostsColumns, {
+    enabled: showBulk,
+    allVisibleSelected: bulk.allVisibleSelected,
+    onToggleAllVisible: bulk.toggleAllVisible,
+    ariaLabel: "Select all posts",
+    disabled: isLoading || filteredPosts.length === 0,
+  });
 
   return (
     <DirectoryTable

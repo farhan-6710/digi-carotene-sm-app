@@ -2,7 +2,6 @@ import {
   SOCIAL_PLATFORM_BUTTON_BASE_CLASS,
   SOCIAL_PLATFORM_INACTIVE_CLASS,
   SOCIAL_PLATFORMS,
-  type SocialLinkMap,
 } from "@/shared/constants/socialPlatforms";
 import type { SocialPlatformButtonsProps } from "@/shared/types/components";
 import { cn } from "@/shared/lib/utils";
@@ -55,5 +54,3 @@ export function SocialPlatformButtons({
     </div>
   );
 }
-
-export type { SocialLinkMap };

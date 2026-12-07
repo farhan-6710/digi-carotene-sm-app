@@ -1,18 +1,6 @@
-import {
-  DEFAULT_TEAM_MEMBER_ROLE,
-  type TeamMemberRole,
-} from "@/features/team-management/constants/teamMemberRoles";
-import type { TeamMember } from "@/features/team-management/types/types";
-
-export type TeamMemberFormValues = {
-  memberName: string;
-  email: string;
-  mobileNumber: string;
-  teamRole: TeamMemberRole;
-  onLeave: boolean;
-};
-
-export type TeamMemberFormField = keyof Omit<TeamMemberFormValues, "onLeave">;
+import { DEFAULT_TEAM_MEMBER_ROLE } from "@/features/team-management/constants/teamMemberRoles";
+import type { TeamMember, CreateTeamMemberInput } from "@/features/team-management/types/types";
+import type { TeamMemberFormValues } from "@/features/team-management/types/teamMemberForm";
 
 export const emptyTeamMemberFormValues = (): TeamMemberFormValues => ({
   memberName: "",
@@ -42,4 +30,14 @@ export function validateTeamMemberForm(values: TeamMemberFormValues): string | n
   }
 
   return null;
+}
+
+export function toTeamMemberInput(values: TeamMemberFormValues): CreateTeamMemberInput {
+  return {
+    memberName: values.memberName.trim(),
+    email: values.email.trim(),
+    mobileNumber: values.mobileNumber.trim() || null,
+    teamRole: values.teamRole,
+    onLeave: values.onLeave,
+  };
 }

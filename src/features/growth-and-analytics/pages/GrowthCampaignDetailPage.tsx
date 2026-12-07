@@ -21,6 +21,7 @@ import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 function GrowthCampaignDetailBackButton({ adAccountId }: { adAccountId: string }) {
   const { campaignAnalyticsPath } = useGrowthPaths();
@@ -29,12 +30,7 @@ function GrowthCampaignDetailBackButton({ adAccountId }: { adAccountId: string }
     : campaignAnalyticsPath;
 
   return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={backPath}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to campaign analytics
-      </Link>
-    </Button>
+    <BackLinkButton to={backPath} label="Back to campaign analytics" />
   );
 }
 
@@ -52,12 +48,7 @@ function GrowthCampaignPager({
   return (
     <div className="flex items-center gap-2">
       {previousCampaignId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link to={buildCampaignDetailPath(previousCampaignId, adAccountId)}>
-            <ArrowLeft className="mr-2 size-4" />
-            Prev campaign
-          </Link>
-        </Button>
+        <BackLinkButton to={buildCampaignDetailPath(previousCampaignId, adAccountId)} label="Prev campaign" />
       ) : (
         <Button variant="outline" className="rounded-full" disabled>
           <ArrowLeft className="mr-2 size-4" />

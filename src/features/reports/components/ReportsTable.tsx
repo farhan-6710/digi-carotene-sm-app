@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router";
 
-import { PostStatusFilter } from "@/shared/ui/PostStatusFilter";
+import { PostStatusFilter } from "@/shared/components/PostStatusFilter";
 import {
   statusColors,
   statusLabels,

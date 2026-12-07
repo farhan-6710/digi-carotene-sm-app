@@ -6,7 +6,7 @@ import { SocialsSelect } from "@/features/posts-management/components/SocialsSel
 import { StatusSelect } from "@/features/posts-management/components/StatusSelect";
 import type { SocialPlatform } from "@/features/posts-management/constants/postsManagement";
 import { formFieldClassName } from "@/shared/constants/formStyles";
-import type { PostDialogFormFieldsProps } from "@/features/posts-management/types/components";
+import type { PostDialogFormFieldsProps } from "@/features/posts-management/types/postDialog";
 
 export function PostDialogFormFields({
   values,

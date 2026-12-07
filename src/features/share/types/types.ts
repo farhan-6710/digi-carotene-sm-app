@@ -3,7 +3,7 @@ import type {
   ProductionPlan,
   ProductionPlanContent,
 } from "@/features/production-planner/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 
 export type SharedProjectView = {
   project: ProjectListItem;

@@ -14,7 +14,7 @@ import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog
 import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
 import { LeadTimeline } from "@/features/crm/components/LeadTimeline";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
-import { setNextFollowUp } from "@/services/leadFollowUpsService";
+import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
@@ -26,9 +26,9 @@ import { useLeadTimelineActions } from "@/features/crm/hooks/useLeadTimelineActi
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadTimelineEntry } from "@/features/crm/types/types";
 import { buildLeadTimeline } from "@/features/crm/utils/leadTimelineUtils";
-import { bulkUpdateLeads } from "@/services/leadActionsService";
-import { patchLead } from "@/services/leadsService";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { bulkUpdateLeads } from "@/services/crm/leadActionsService";
+import { patchLead } from "@/services/crm/leadsService";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";

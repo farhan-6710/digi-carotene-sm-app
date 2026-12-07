@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useParams } from "react-router";
 
-import { ProjectPostsTable } from "@/features/projects-management/components/ProjectPostsTable";
-import { ProjectProfileCard } from "@/features/projects-management/components/ProjectProfileCard";
-import { buildProjectPostStats } from "@/features/projects-management/utils/projectPostStatsUtils";
+import { ProjectPostsTable } from "@/features/sm-projects/components/ProjectPostsTable";
+import { ProjectProfileCard } from "@/features/sm-projects/components/ProjectProfileCard";
+import { buildProjectPostStats } from "@/features/sm-projects/utils/projectPostStatsUtils";
 import { useSharedProjectQuery } from "@/features/share/hooks/useSharedProjectQuery";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";

@@ -1,0 +1,37 @@
+import { lazyRoutePage } from "@/app/lazyRoute";
+
+/** Lazy page components for the team portal (route table: teamRoutes.tsx). */
+export const TeamLayout = lazyRoutePage(() => import("@/shared/layouts/TeamLayout"), "TeamLayout");
+export const TeamDashboardPage = lazyRoutePage(() => import("@/features/team-dashboard/pages/TeamDashboardPage"), "TeamDashboardPage");
+export const GrowthAnalyticsOutlet = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAnalyticsOutlet"), "GrowthAnalyticsOutlet");
+export const PostsManagementPage = lazyRoutePage(() => import("@/features/posts-management/pages/PostsManagementPage"), "PostsManagementPage");
+export const AddPostsPage = lazyRoutePage(() => import("@/features/posts-management/pages/AddPostsPage"), "AddPostsPage");
+export const PostsDayPage = lazyRoutePage(() => import("@/features/posts-management/pages/PostsDayPage"), "PostsDayPage");
+export const PostDetailPage = lazyRoutePage(() => import("@/features/posts-management/pages/PostDetailPage"), "PostDetailPage");
+export const NotificationsPage = lazyRoutePage(() => import("@/features/notifications/pages/NotificationsPage"), "NotificationsPage");
+export const TasksManagementPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TasksManagementPage"), "TasksManagementPage");
+export const TaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TaskDetailPage"), "TaskDetailPage");
+export const SubtaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/SubtaskDetailPage"), "SubtaskDetailPage");
+export const LeadsManagementPage = lazyRoutePage(() => import("@/features/crm/pages/LeadsManagementPage"), "LeadsManagementPage");
+export const LeadDetailPage = lazyRoutePage(() => import("@/features/crm/pages/LeadDetailPage"), "LeadDetailPage");
+export const WonLeadsPage = lazyRoutePage(() => import("@/features/crm/pages/WonLeadsPage"), "WonLeadsPage");
+export const MyDayPage = lazyRoutePage(() => import("@/features/crm/pages/MyDayPage"), "MyDayPage");
+export const ProductionPlannerPage = lazyRoutePage(() => import("@/features/production-planner/pages/ProductionPlannerPage"), "ProductionPlannerPage");
+export const ProductionPlanDetailPage = lazyRoutePage(() => import("@/features/production-planner/pages/ProductionPlanDetailPage"), "ProductionPlanDetailPage");
+export const ShootBookingsPage = lazyRoutePage(() => import("@/features/shoot-bookings/pages/ShootBookingsPage"), "ShootBookingsPage");
+export const ProjectsManagementPage = lazyRoutePage(() => import("@/features/sm-projects/pages/ProjectsManagementPage"), "ProjectsManagementPage");
+export const ProjectDetailPage = lazyRoutePage(() => import("@/features/sm-projects/pages/ProjectDetailPage"), "ProjectDetailPage");
+export const ProjectCommitmentsPage = lazyRoutePage(() => import("@/features/sm-projects/pages/ProjectCommitmentsPage"), "ProjectCommitmentsPage");
+export const OtherProjectsManagementPage = lazyRoutePage(() => import("@/features/other-projects/pages/OtherProjectsManagementPage"), "OtherProjectsManagementPage");
+export const OtherProjectDetailPage = lazyRoutePage(() => import("@/features/other-projects/pages/OtherProjectDetailPage"), "OtherProjectDetailPage");
+export const DevProjectsManagementPage = lazyRoutePage(() => import("@/features/dev-projects/pages/DevProjectsManagementPage"), "DevProjectsManagementPage");
+export const DevProjectDetailPage = lazyRoutePage(() => import("@/features/dev-projects/pages/DevProjectDetailPage"), "DevProjectDetailPage");
+export const ClientsManagementPage = lazyRoutePage(() => import("@/features/clients-management/pages/ClientsManagementPage"), "ClientsManagementPage");
+export const ClientDetailPage = lazyRoutePage(() => import("@/features/clients-management/pages/ClientDetailPage"), "ClientDetailPage");
+export const TeamManagementPage = lazyRoutePage(() => import("@/features/team-management/pages/TeamManagementPage"), "TeamManagementPage");
+export const TeamMemberDetailPage = lazyRoutePage(() => import("@/features/team-management/pages/TeamMemberDetailPage"), "TeamMemberDetailPage");
+export const AnalyticsPage = lazyRoutePage(() => import("@/features/analytics/pages/AnalyticsPage"), "AnalyticsPage");
+export const ReportsPage = lazyRoutePage(() => import("@/features/reports/pages/ReportsPage"), "ReportsPage");
+export const ClientReportPage = lazyRoutePage(() => import("@/features/reports/pages/ClientReportPage"), "ClientReportPage");
+export const AccountPage = lazyRoutePage(() => import("@/features/account/pages/AccountPage"), "AccountPage");
+export const SettingsPage = lazyRoutePage(() => import("@/features/settings/pages/SettingsPage"), "SettingsPage");

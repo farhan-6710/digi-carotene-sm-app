@@ -1,22 +1,17 @@
-import {
-  Children,
-  isValidElement,
-  useMemo,
-} from "react";
-
 import { cn } from "@/shared/lib/utils";
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
-import { DirectoryTableHeaderCell } from "@/shared/components/DirectoryTableHeaderCell";
+import { DirectoryTableHeader } from "@/shared/components/DirectoryTableHeader";
+import { DirectoryTableTitleBar } from "@/shared/components/DirectoryTableTitleBar";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import {
+  DIRECTORY_TABLE_MIN_CONTENT_WIDTH_PX,
   DIRECTORY_TABLE_MIN_WIDTH_CLASS,
   DIRECTORY_TABLE_SCROLL_TRACK_CLASS,
   DIRECTORY_TABLE_TRACK_ALIGN_CLASS,
   TABLE_HORIZONTAL_SCROLL_CLASS,
 } from "@/shared/constants/directoryTable";
-import { useDirectoryPagination } from "@/shared/hooks/useDirectoryPagination";
-import type { DirectoryTableProps } from "@/shared/types/components";
-import { TooltipProvider } from "@/shared/ui/tooltip";
+import { useDirectoryTableRows } from "@/shared/hooks/useDirectoryTableRows";
+import type { DirectoryTableProps } from "@/shared/types/directory";
 
 /**
  * Shared directory listing table.
@@ -46,59 +41,20 @@ export function DirectoryTable({
   contentMinWidthPx,
   onColumnMove,
 }: DirectoryTableProps) {
-  const childArray = useMemo(() => Children.toArray(children), [children]);
-
-  const resetKey = useMemo(
-    () =>
-      childArray
-        .map((child) => (isValidElement(child) ? String(child.key ?? "") : ""))
-        .join("\0"),
-    [childArray],
-  );
-
   const paginationEnabled = paginated && !isLoading && !isEmpty;
-  const { page, pageCount, setPage, start, end, showPagination } =
-    useDirectoryPagination({
-      total: childArray.length,
-      resetKey,
-      enabled: paginationEnabled,
-    });
-
-  const visibleChildren = paginationEnabled
-    ? childArray.slice(start, end)
-    : childArray;
-
-  const reorderableIds = useMemo(
-    () =>
-      columns
-        .filter((column) => column.reorderable && column.id)
-        .map((column) => column.id as string),
-    [columns],
-  );
+  const { visibleChildren, page, pageCount, setPage, showPagination } =
+    useDirectoryTableRows(children, paginationEnabled);
 
   const truncateHeaders = Boolean(contentMinWidthPx);
 
   return (
     <div className="w-full min-w-0 rounded-2xl border border-border bg-card shadow-sm">
-      <div className="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold">{title}</div>
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-        </div>
-        {headerAside ? (
-          <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
-            {headerAside}
-          </div>
-        ) : null}
-      </div>
-
-      {filters ? (
-        <div className="border-t border-border px-6 py-3">
-          <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-            {filters}
-          </div>
-        </div>
-      ) : null}
+      <DirectoryTableTitleBar
+        title={title}
+        description={description}
+        headerAside={headerAside}
+        filters={filters}
+      />
 
       <div
         className={cn(
@@ -113,55 +69,18 @@ export function DirectoryTable({
           className={DIRECTORY_TABLE_MIN_WIDTH_CLASS}
           style={
             contentMinWidthPx
-              ? { minWidth: Math.max(contentMinWidthPx, 44 * 16) }
+              ? { minWidth: Math.max(contentMinWidthPx, DIRECTORY_TABLE_MIN_CONTENT_WIDTH_PX) }
               : undefined
           }
         >
-          <TooltipProvider delayDuration={300}>
-            <div
-              className={cn(
-                "grid bg-muted px-6 text-xs font-semibold tracking-wider text-muted-foreground border-b border-border",
-                contentMinWidthPx ? "min-w-full" : "w-full",
-                divided
-                  ? "items-stretch divide-x divide-border"
-                  : "gap-4 py-3",
-                gridClass,
-              )}
-              style={gridStyle}
-            >
-              {columns.map((column, index) => {
-                const canReorder =
-                  Boolean(onColumnMove) &&
-                  Boolean(column.reorderable) &&
-                  Boolean(column.id);
-                const reorderIndex = column.id
-                  ? reorderableIds.indexOf(column.id)
-                  : -1;
-
-                return (
-                  <DirectoryTableHeaderCell
-                    key={column.id ?? `${column.label}-${index}`}
-                    column={column}
-                    index={index}
-                    divided={divided}
-                    truncate={truncateHeaders}
-                    canReorder={canReorder}
-                    canMoveLeft={reorderIndex > 0}
-                    canMoveRight={
-                      reorderIndex >= 0 &&
-                      reorderIndex < reorderableIds.length - 1
-                    }
-                    onMove={
-                      canReorder && column.id && onColumnMove
-                        ? (direction) =>
-                            onColumnMove(column.id as string, direction)
-                        : undefined
-                    }
-                  />
-                );
-              })}
-            </div>
-          </TooltipProvider>
+          <DirectoryTableHeader
+            columns={columns}
+            gridClass={gridClass}
+            gridStyle={gridStyle}
+            divided={divided}
+            isWide={truncateHeaders}
+            onColumnMove={onColumnMove}
+          />
 
           {isLoading ? (
             <TableLoadingState />

@@ -7,9 +7,9 @@ import type {
   TaskMessage,
 } from "@/features/tasks-management/types/types";
 import { canAccessTask } from "@/features/tasks-management/utils/taskAccessUtils";
-import { fetchTaskMessages } from "@/services/taskMessagesService";
-import { fetchTaskById } from "@/services/tasksService";
-import { fetchAdminTeamMembers } from "@/services/teamMembersService";
+import { fetchTaskMessages } from "@/services/tasks/taskMessagesService";
+import { fetchTaskById } from "@/services/tasks/tasksService";
+import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type TaskDetail = {

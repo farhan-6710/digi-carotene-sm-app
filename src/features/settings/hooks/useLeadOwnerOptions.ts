@@ -1,9 +1,9 @@
 import { useCallback, useMemo } from "react";
 
 import type { TeamMember } from "@/features/team-management/types/types";
-import { fetchTeamMembers } from "@/services/teamMembersService";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/shared/hooks/useFetch";
-import { LEAD_OWNER_ROLES } from "@/shared/utils/rbac";
+import { LEAD_OWNER_ROLES } from "@/shared/constants/crmRoleAccess";
 
 /** Admin / Sales Manager / Sales Executive members for owner pickers and rule members. */
 export function useLeadOwnerOptions() {

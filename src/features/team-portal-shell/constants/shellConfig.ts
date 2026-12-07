@@ -1,4 +1,4 @@
-import type { ShellSidebarConfig } from "@/shared/types/components";
+import type { ShellSidebarConfig } from "@/shared/types/shell";
 
 import { appMeta, primaryNav } from "./navigation";
 

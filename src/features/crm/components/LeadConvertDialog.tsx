@@ -6,13 +6,13 @@ import { buildClientDetailPath } from "@/features/clients-management/constants/r
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import type { ClientMatch, ConvertProjectType, Lead } from "@/features/crm/types/types";
-import { sendPortalInvite } from "@/services/authService";
+import { sendPortalInvite } from "@/services/auth/authPasswordService";
 import {
   convertLeadToClient,
   findClientsByName,
   findLeadDuplicates,
   updateClientContractDates,
-} from "@/services/leadActionsService";
+} from "@/services/crm/leadActionsService";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";

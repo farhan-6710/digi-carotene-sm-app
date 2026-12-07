@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { SETTINGS_PREFS_STORAGE_KEY } from "@/features/settings/constants/preferencesStorage";
 import { settingsSections } from "@/features/settings/constants/settings";
 import type { SettingsToggleId } from "@/features/settings/types/types";
-import { useTheme } from "@/shared/providers/ThemeProvider";
+import { useTheme } from "@/shared/providers/themeContext";
 
 function buildInitialToggleState(): Record<SettingsToggleId, boolean> {
   const initialState: Record<SettingsToggleId, boolean> = {

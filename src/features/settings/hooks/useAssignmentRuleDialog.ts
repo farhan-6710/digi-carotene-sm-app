@@ -8,7 +8,7 @@ import {
   ruleToFormValues,
   validateRuleForm,
 } from "@/features/settings/utils/crmSettingsUtils";
-import { saveAssignmentRule } from "@/services/crmSettingsService";
+import { saveAssignmentRule } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = { rules: AssignmentRule[]; reload: () => Promise<void> };

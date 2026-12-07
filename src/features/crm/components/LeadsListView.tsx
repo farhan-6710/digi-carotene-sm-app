@@ -9,7 +9,7 @@ import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/directory";
 
 /** Desktop table + mobile cards. One Directory page of rows at a time (shadcn Pagination). */
 export function LeadsListView({

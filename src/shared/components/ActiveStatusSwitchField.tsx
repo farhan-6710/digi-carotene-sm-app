@@ -1,12 +1,6 @@
 import { cn } from "@/shared/lib/utils";
 import { Switch } from "@/shared/ui/switch";
-
-type ActiveStatusSwitchFieldProps = {
-  entityLabel: "client" | "project";
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
-  disabled?: boolean;
-};
+import type { ActiveStatusSwitchFieldProps } from "@/shared/types/sharedComponents";
 
 export function ActiveStatusSwitchField({
   entityLabel,

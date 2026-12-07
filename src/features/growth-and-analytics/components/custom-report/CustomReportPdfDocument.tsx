@@ -1,5 +1,7 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
+import { BRAND } from "@/shared/constants/brand";
+
 import type { CustomReportDocumentData } from "../../types/customReport";
 
 const colors = {
@@ -108,7 +110,7 @@ export function CustomReportPdfDocument({
   data: CustomReportDocumentData;
 }) {
   return (
-    <Document title={data.title} author="Digi Carotene">
+    <Document title={data.title} author={BRAND.name}>
       <Page size="A4" style={styles.page}>
         <Text style={styles.title}>{data.title}</Text>
         <Text style={styles.subtitle}>Period: {data.periodLabel}</Text>
@@ -161,7 +163,7 @@ export function CustomReportPdfDocument({
         <Text
           style={styles.footer}
           render={({ pageNumber, totalPages }) =>
-            `Digi Carotene · Confidential · Page ${pageNumber} of ${totalPages}`
+            `${BRAND.name} · Confidential · Page ${pageNumber} of ${totalPages}`
           }
           fixed
         />

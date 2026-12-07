@@ -6,19 +6,19 @@ import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "../../constants/shared/growthUrlPa
 import {
   fetchOrganicAccountById,
   fetchOrganicAccounts,
-} from "@/services/growthAccountsService";
+} from "@/services/growth/growthAccountsService";
 import {
   fetchDailyFollowersForProfile,
   sumFollowersGained,
-} from "@/services/instagramDailyFollowersService";
+} from "@/services/growth/instagramDailyFollowersService";
 import {
   fetchInstagramProfileById,
   fetchInstagramProfileByOrganicAccountId,
-} from "@/services/instagramProfilesService";
+} from "@/services/growth/instagramProfilesService";
 import {
   fetchPastPostById,
   fetchPastPostsForProfile,
-} from "@/services/pastPostsMetricsService";
+} from "@/services/growth/pastPostsMetricsService";
 import type {
   AssistantToolArgs,
   AssistantToolResult,

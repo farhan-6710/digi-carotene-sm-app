@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LEAD_SYSTEM_VIEWS } from "@/features/crm/constants/leadList";
 import type { LeadSavedViewsMenuProps } from "@/features/crm/types/components";
 import type { CrmSavedView } from "@/features/crm/types/types";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

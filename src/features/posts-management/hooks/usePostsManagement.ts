@@ -6,6 +6,7 @@ import {
 } from "@/features/posts-management/constants/postStatusSelect";
 import { usePostDialog } from "@/features/posts-management/hooks/usePostDialog";
 import { usePostsQuery } from "@/features/posts-management/hooks/usePostsQuery";
+import { filterPostsByScope } from "@/features/posts-management/utils/postsFilterUtils";
 import { postsToSlots } from "@/features/posts-management/utils/postsSlots";
 
 export function usePostsManagement(
@@ -16,41 +17,15 @@ export function usePostsManagement(
   statusFilter: PostStatusSelectId = POST_STATUS_SELECT_ALL,
 ) {
   const query = usePostsQuery(year, month);
-  const projectClientMap = useMemo(
+  const filteredPosts = useMemo(
     () =>
-      new Map(query.projects.map((project) => [project.id, project.client_id])),
-    [query.projects],
+      filterPostsByScope(query.posts, query.projects, {
+        clientIds: selectedClientIds,
+        projectIds: selectedProjectIds,
+        status: statusFilter,
+      }),
+    [query.posts, query.projects, selectedClientIds, selectedProjectIds, statusFilter],
   );
-  const filteredPosts = useMemo(() => {
-    return query.posts.filter((post) => {
-      if (
-        statusFilter !== POST_STATUS_SELECT_ALL &&
-        post.status !== statusFilter
-      ) {
-        return false;
-      }
-
-      if (
-        selectedProjectIds.length > 0 &&
-        !selectedProjectIds.includes(post.project_id)
-      ) {
-        return false;
-      }
-
-      if (selectedClientIds.length > 0) {
-        const clientId = projectClientMap.get(post.project_id);
-        return clientId ? selectedClientIds.includes(clientId) : false;
-      }
-
-      return true;
-    });
-  }, [
-    projectClientMap,
-    query.posts,
-    selectedClientIds,
-    selectedProjectIds,
-    statusFilter,
-  ]);
   const filteredSlots = useMemo(
     () => postsToSlots(filteredPosts, year, month),
     [filteredPosts, year, month],

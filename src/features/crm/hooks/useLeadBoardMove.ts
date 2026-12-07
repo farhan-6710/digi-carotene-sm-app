@@ -5,7 +5,7 @@ import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import type { LeadStageChangeExtras } from "@/features/crm/types/components";
 import type { Lead, LeadStage } from "@/features/crm/types/types";
 import { canLeaveStage, missingStageFields } from "@/features/crm/utils/leadStageUtils";
-import { patchLead, type LeadPatch } from "@/services/leadsService";
+import { patchLead, type LeadPatch } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = {

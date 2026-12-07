@@ -3,12 +3,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useClientsQuery } from "@/features/clients-management/hooks/useClientsQuery";
 import type { ProductionPlanDialogProps } from "@/features/production-planner/types/components";
 import type { TeamMember } from "@/features/team-management/types/types";
-import { fetchTeamMembers } from "@/services/teamMembersService";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { DatePicker } from "@/shared/components/DatePicker";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { useFetch } from "@/shared/hooks/useFetch";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

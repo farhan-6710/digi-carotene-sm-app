@@ -1,5 +1,9 @@
 import type { AnalyticsQuickPeriodId } from "@/features/analytics/constants/analyticsFilters";
 import type { LeadStage } from "@/features/crm/types/types";
+import type { Post } from "@/features/posts-management/types/types";
+import type { Client } from "@/features/clients-management/types/types";
+import type { TeamMember } from "@/features/team-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 
 export type AnalyticsDateFilterState =
   | { mode: "all" }
@@ -58,10 +62,10 @@ export type PostsTopClient = {
 };
 
 export type AnalyticsDataset = {
-  posts: import("@/features/posts-management/types/types").Post[];
-  clients: import("@/features/clients-management/types/types").Client[];
-  teamMembers: import("@/features/team-management/types/types").TeamMember[];
-  projects: import("@/features/projects-management/types/types").ProjectListItem[];
+  posts: Post[];
+  clients: Client[];
+  teamMembers: TeamMember[];
+  projects: ProjectListItem[];
 };
 
 export type CategoryDatum = {

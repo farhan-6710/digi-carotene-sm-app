@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { SalesDashboardData, SalesPeriod } from "@/features/analytics/types/types";
-import { fetchSalesDashboardData } from "@/services/salesDashboardService";
+import { fetchSalesDashboardData } from "@/services/analytics/salesDashboardService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 const EMPTY: SalesDashboardData = { leads: [], history: [], activities: [] };

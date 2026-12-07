@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { ClientPostsTable } from "@/features/client-portal/components/ClientPostsTable";
 import { useClientPortal } from "@/features/client-portal/hooks/useClientPortal";
-import { useProjectPostsFilters } from "@/features/projects-management/hooks/useProjectPostsFilters";
+import { useProjectPostsFilters } from "@/features/sm-projects/hooks/useProjectPostsFilters";
 import { PageShell } from "@/shared/components/PageShell";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
 

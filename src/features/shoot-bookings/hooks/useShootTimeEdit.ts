@@ -8,7 +8,7 @@ import {
   getShootSlotError,
   getStartOptions,
 } from "@/features/shoot-bookings/utils/shootSlotUtils";
-import { updateShootBookingTime } from "@/services/shootBookingsService";
+import { updateShootBookingTime } from "@/services/production/shootBookingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 const EMPTY_SLOT: ShootSlotSelection = { date: "", start: "", end: "" };

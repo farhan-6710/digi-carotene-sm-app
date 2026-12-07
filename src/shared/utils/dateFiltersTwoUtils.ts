@@ -8,7 +8,7 @@ import {
 } from "date-fns";
 
 import type { DateFiltersTwoPeriodId } from "@/shared/constants/dateFiltersTwo";
-import type { DateFiltersTwoFilterState } from "@/shared/types/components";
+import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 
 export type DateFiltersTwoResolvedRange = {
   from: Date;
@@ -85,12 +85,4 @@ export function formatDateFiltersTwoRangeButtonLabel(
   }
 
   return "Date range";
-}
-
-export function isTimestampInRange(
-  timestamp: string,
-  range: DateFiltersTwoResolvedRange,
-): boolean {
-  const date = new Date(timestamp);
-  return date >= range.from && date <= range.to;
 }

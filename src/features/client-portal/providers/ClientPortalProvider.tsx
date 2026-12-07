@@ -8,8 +8,8 @@ import {
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Client } from "@/features/clients-management/types/types";
-import type { DevProjectListItem } from "@/features/development-projects/types/types";
-import { fetchClientById } from "@/services/clientsService";
+import type { DevProjectListItem } from "@/features/dev-projects/types/types";
+import { fetchClientById } from "@/services/clients/clientsService";
 import {
   ClientPortalContext,
   type ClientPortalContextValue,
@@ -17,12 +17,12 @@ import {
 import type { Post } from "@/features/posts-management/types/types";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
-import { fetchPostsForClientId } from "@/services/postsService";
-import { fetchProductionPlansByClientId } from "@/services/productionPlansService";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
-import { fetchDevProjectsByClientId } from "@/services/devProjectsService";
-import { fetchOtherProjectsByClientId } from "@/services/otherProjectsService";
-import { fetchProjectsByClientId } from "@/services/projectsService";
+import { fetchPostsForClientId } from "@/services/posts/postsService";
+import { fetchProductionPlansByClientId } from "@/services/production/productionPlansService";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
+import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
+import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
 export function ClientPortalProvider({ children }: { children: ReactNode }) {
   const { clientId } = useAuth();

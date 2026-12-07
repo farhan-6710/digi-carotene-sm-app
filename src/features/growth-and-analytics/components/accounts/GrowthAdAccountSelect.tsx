@@ -8,7 +8,7 @@ import {
   adAccountKindLabel,
 } from "@/features/growth-and-analytics/constants/shared/growthPlatformConfig";
 import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 import { writeAdAccountIdForPlatform } from "../../utils/campaigns/adAccountSelection";
 

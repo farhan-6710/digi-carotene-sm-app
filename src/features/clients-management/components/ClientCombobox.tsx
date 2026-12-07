@@ -2,10 +2,10 @@ import { User } from "lucide-react";
 import { useMemo } from "react";
 
 import type { ClientComboboxProps } from "@/features/clients-management/types/components";
-import { fetchClients } from "@/services/clientsService";
+import { fetchClients } from "@/services/clients/clientsService";
 import { useLazyEntityList } from "@/shared/hooks/useLazyEntityList";
 import { mergeOptionsByValue } from "@/shared/utils/mergeOptionsByValue";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ClientCombobox({
   value,

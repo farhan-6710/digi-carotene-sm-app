@@ -8,7 +8,7 @@ import type {
   TaskPriority,
   TaskStatus,
 } from "@/features/tasks-management/types/types";
-import { assigneeKeysFromSubtask } from "@/features/tasks-management/utils/taskAssigneeListUtils";
+import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 
 export type SubtaskFormValues = {
   /** Encoded `team:<id>` or `client:<id>`. */
@@ -31,7 +31,7 @@ export const emptySubtaskFormValues = (): SubtaskFormValues => ({
 
 export function subtaskToFormValues(subtask: Subtask): SubtaskFormValues {
   return {
-    assigneeKeys: assigneeKeysFromSubtask(subtask),
+    assigneeKeys: assigneeKeysFrom(subtask.assignees, subtask.assigned_to_team_member_id, subtask.assigned_to_client_id),
     title: subtask.title,
     description: subtask.description,
     priority: subtask.priority,

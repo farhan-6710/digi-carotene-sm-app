@@ -7,7 +7,7 @@ import {
   getShootSlotError,
   getStartOptions,
 } from "@/features/shoot-bookings/utils/shootSlotUtils";
-import { createShootBooking } from "@/services/shootBookingsService";
+import { createShootBooking } from "@/services/production/shootBookingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 const EMPTY_VALUES: ShootSlotFormValues = {

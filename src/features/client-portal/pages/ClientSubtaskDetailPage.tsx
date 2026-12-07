@@ -1,5 +1,5 @@
-import { ArrowLeft, Pencil } from "lucide-react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Pencil } from "lucide-react";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { buildClientTaskDetailPath } from "@/features/client-portal/constants/taskRoutes";
@@ -8,13 +8,14 @@ import { SubtaskDetailSummary } from "@/features/tasks-management/components/Sub
 import { SubtaskDialog } from "@/features/tasks-management/components/SubtaskDialog";
 import { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
 import { useTaskSubtaskAssigneeScope } from "@/features/tasks-management/hooks/useTaskSubtaskAssigneeScope";
-import { canEditSubtaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
+import { canEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientSubtaskDetailPage() {
   const { taskId = "", subtaskId = "" } = useParams();
@@ -48,12 +49,7 @@ export function ClientSubtaskDetailPage() {
       : false;
 
   const backButton = (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={parentPath}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to task
-      </Link>
-    </Button>
+    <BackLinkButton to={parentPath} label="Back to task" />
   );
 
   if (isLoading && !subtask) {

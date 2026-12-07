@@ -6,7 +6,7 @@ import type { LeadStage } from "@/features/crm/types/types";
 import { isOpenStage, needsLostReason } from "@/features/crm/utils/leadStageUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 const fieldLabel = "block text-xs font-semibold text-muted-foreground";
 

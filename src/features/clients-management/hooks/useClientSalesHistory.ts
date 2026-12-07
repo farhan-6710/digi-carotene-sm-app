@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { LeadNote, LeadStageHistoryEntry } from "@/features/crm/types/types";
-import { fetchLeadNotes, fetchLeadStageHistory } from "@/services/leadsService";
+import { fetchLeadNotes, fetchLeadStageHistory } from "@/services/crm/leadsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type SalesHistory = { stages: LeadStageHistoryEntry[]; notes: LeadNote[] };

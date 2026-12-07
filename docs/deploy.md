@@ -22,7 +22,7 @@ RewriteRule . /index.html [L]
 ```
 
 3. **`php/`** folder as `public_html/php/` (crons + `config.php`). Do not overwrite `config.php` blindly.
-4. **`docs/`** folder as `public_html/docs/` (optional; included by CI).
+4. **`docs/`** folder as `public_html/docs/` (CI copies it today; see [SECURITY.md](./SECURITY.md#open-findings-2026-12-07-audit--need-owner-decision) finding 3).
 
 Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
 
@@ -48,6 +48,8 @@ Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` t
 
 Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./growth-integrations.md).
 
+The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; deploy it with the Supabase CLI and set its `GEMINI_API_KEY` secret.
+
 ### Hostinger cron Commands
 
 | Job | Command script |
@@ -58,4 +60,4 @@ Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./grow
 | Sales overdue digest (10:00 IST) | `public_html/php/send_sales_digest.php` |
 | CRM purge (daily) | `public_html/php/purge_crm_expired.php` |
 
-Growth Meta/Google sync is **browser TypeScript** (connect + Refetch). PHP is email-only (`send_custom_report.php` is app-triggered).
+Growth sync is browser TypeScript, not PHP. `send_custom_report.php` and `send_meeting_invite.php` are called from the app.

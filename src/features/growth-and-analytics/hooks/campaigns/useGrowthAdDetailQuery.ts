@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 
-import { fetchAdMetricsByAdId, fetchAdNeighborIds } from "@/services/adMetricsService";
-import { fetchAdById } from "@/services/adsService";
+import { fetchAdMetricsByAdId, fetchAdNeighborIds } from "@/services/growth/adMetricsService";
+import { fetchAdById } from "@/services/growth/adsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type { Ad, AdAccount, AdMetricRow, GrowthAdDetailView } from "../../types/types";

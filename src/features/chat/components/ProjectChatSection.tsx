@@ -3,48 +3,13 @@ import { useCallback, useMemo, useState } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectChat } from "@/features/chat/hooks/useProjectChat";
 import type { ProjectMessage } from "@/features/chat/types/projectMessage";
-import {
-  buildProjectChatParticipants,
-  canUseProjectChat,
-} from "@/features/chat/utils/projectChatAccess";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import { buildProjectChatParticipants, canUseProjectChat } from "@/features/chat/utils/projectChatAccess";
 import { TaskChat } from "@/features/tasks-management/components/TaskChat";
-import type { TaskMessage } from "@/features/tasks-management/types/types";
-import type { TaskChatParticipant } from "@/features/tasks-management/utils/taskChatMentionUtils";
-import { fetchProjectMessages } from "@/services/projectMessagesService";
+import { fetchProjectMessages } from "@/services/chat/projectMessagesService";
+import { toTaskMessage, toTaskParticipants } from "@/features/chat/utils/projectChatMessageUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-function toTaskMessage(message: ProjectMessage): TaskMessage {
-  return {
-    id: message.id,
-    task_id: message.sm_project_id,
-    author_team_member_id: message.author_team_member_id,
-    author_client_id: message.author_client_id,
-    body: message.body,
-    mentioned_team_member_ids: message.mentioned_team_member_ids,
-    mentioned_client_ids: message.mentioned_client_ids,
-    created_at: message.created_at,
-    author: message.author,
-    author_client: message.author_client,
-  };
-}
-
-function toTaskParticipants(
-  participants: ReturnType<typeof buildProjectChatParticipants>,
-): TaskChatParticipant[] {
-  return participants.map((participant) => ({
-    id: participant.id,
-    member_name: participant.member_name,
-    roles: [],
-    kind: participant.kind,
-  }));
-}
-
-type ProjectChatSectionProps = {
-  project: ProjectListItem;
-  teamMembers: Array<{ id: string; member_name: string }>;
-};
+import type { ProjectChatSectionProps } from "@/features/chat/types/components";
 
 export function ProjectChatSection({
   project,
@@ -104,23 +69,9 @@ export function ProjectChatSection({
         currentTeamMemberId={teamMemberId}
         currentClientId={clientId}
         chatParticipants={taskParticipants}
-        draft={chat.draft}
-        onDraftChange={chat.setDraft}
-        onSend={() => void chat.sendMessage()}
+        {...chat.threadProps}
         onRefresh={() => void reload()}
-        isSending={chat.isSending}
         isRefreshing={isLoading}
-        editingMessageId={chat.editingMessageId}
-        onEditMessage={(message) => {
-          const original = messages.find((row) => row.id === message.id);
-          if (original) chat.startEdit(original);
-        }}
-        onCancelEdit={chat.cancelEdit}
-        onDeleteMessage={chat.requestDelete}
-        deleteConfirmOpen={chat.deleteConfirmOpen}
-        onDeleteConfirmOpenChange={chat.onDeleteConfirmOpenChange}
-        onConfirmDelete={() => void chat.confirmDelete()}
-        isDeleting={chat.isDeleting}
       />
     </section>
   );

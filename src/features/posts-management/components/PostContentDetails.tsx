@@ -1,39 +1,9 @@
-import { format } from "date-fns";
-import type { ReactNode } from "react";
 
-import {
-  postTypeLabels,
-  type SocialPlatform,
-  platformColors,
-} from "@/features/posts-management/constants/postsManagement";
+import { PostDetailBlock } from "@/features/posts-management/components/PostDetailBlock";
+import { PostPlatformChips } from "@/features/posts-management/components/PostPlatformChips";
+import { postTypeLabels } from "@/features/posts-management/constants/postsManagement";
+import { formatPostSchedule } from "@/features/posts-management/utils/postDetailUtils";
 import type { PostContentDetailsProps } from "@/features/posts-management/types/components";
-import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
-import { cn } from "@/shared/lib/utils";
-
-function DetailBlock({
-  label,
-  value,
-}: {
-  label: string;
-  value: ReactNode;
-}) {
-  return (
-    <div className="space-y-1.5 px-5 py-3 sm:px-6">
-      <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        {label}
-      </p>
-      <div className="text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground">
-        {value}
-      </div>
-    </div>
-  );
-}
-
-function formatShootDate(date: string | null): string {
-  if (!date) return "—";
-  const parsed = parseUrlDateParam(date);
-  return parsed ? format(parsed, "MMMM d, yyyy") : date;
-}
 
 export function PostContentDetails({ content }: PostContentDetailsProps) {
   const socials = (content.socials ?? []).filter(Boolean);
@@ -53,20 +23,20 @@ export function PostContentDetails({ content }: PostContentDetailsProps) {
       </div>
 
       <div className="divide-y divide-border">
-        <DetailBlock
+        <PostDetailBlock
           label="Content pillar"
           value={content.contentPillar?.trim() || "—"}
         />
-        <DetailBlock
+        <PostDetailBlock
           label="Shoot date"
-          value={formatShootDate(content.shootDate)}
+          value={formatPostSchedule(content.shootDate, null)}
         />
-        <DetailBlock
+        <PostDetailBlock
           label="Context description"
           value={content.contextDescription?.trim() || "—"}
         />
-        <DetailBlock label="Script" value={content.script?.trim() || "—"} />
-        <DetailBlock
+        <PostDetailBlock label="Script" value={content.script?.trim() || "—"} />
+        <PostDetailBlock
           label="Reference link"
           value={
             content.referenceLink?.trim() ? (
@@ -83,38 +53,16 @@ export function PostContentDetails({ content }: PostContentDetailsProps) {
             )
           }
         />
-        <DetailBlock
+        <PostDetailBlock
           label="Post type"
           value={postTypeLabels[content.postType]}
         />
-        <DetailBlock
+        <PostDetailBlock
           label="Platforms"
-          value={
-            socials.length > 0 ? (
-              <span className="inline-flex flex-wrap items-center gap-1.5">
-                {socials.map((platform) => (
-                  <span
-                    key={platform}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium"
-                  >
-                    <span
-                      className={cn(
-                        "size-1.5 rounded-full",
-                        platformColors[platform as SocialPlatform] ??
-                          "bg-muted-foreground",
-                      )}
-                    />
-                    {platform}
-                  </span>
-                ))}
-              </span>
-            ) : (
-              "—"
-            )
-          }
+          value={<PostPlatformChips platforms={socials} className="justify-start" />}
         />
         {content.shootNotes?.trim() ? (
-          <DetailBlock label="Shoot notes" value={content.shootNotes.trim()} />
+          <PostDetailBlock label="Shoot notes" value={content.shootNotes.trim()} />
         ) : null}
       </div>
     </div>

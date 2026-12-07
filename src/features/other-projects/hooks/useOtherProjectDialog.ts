@@ -1,125 +1,51 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
 import {
-  emptyOtherProjectFormValues,
   otherProjectToFormValues,
-  trimOrNull,
-  validateOtherProjectForm,
+  emptyOtherProjectFormValues,
   type OtherProjectFormValues,
 } from "@/features/other-projects/utils/otherProjectFormUtils";
+import { useProjectDialogState } from "@/features/sm-projects/hooks/useProjectDialogState";
+import type { ProjectDialogHookOptions } from "@/features/sm-projects/types/projectFormFields";
 import {
-  createOtherProject,
-  deleteOtherProject,
-  updateOtherProject,
-} from "@/services/otherProjectsService";
-import { fetchTeamMembersByIds } from "@/services/teamMembersService";
-import { showToast } from "@/shared/utils/showToast";
+  trimOrNull,
+  validateBaseProjectForm,
+  withManager,
+} from "@/features/sm-projects/utils/projectDialogUtils";
+import { createOtherProject, updateOtherProject } from "@/services/projects/otherProjectsService";
+import { deleteOtherProject } from "@/services/projects/projectDeleteService";
 
-type UseOtherProjectDialogOptions = {
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useOtherProjectDialog({
-  reload,
-  setError,
-}: UseOtherProjectDialogOptions) {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [values, setValues] = useState<OtherProjectFormValues>(
-    emptyOtherProjectFormValues,
-  );
-  const [formSeeds, setFormSeeds] = useState<{
-    client: OtherProjectListItem["clients"];
-    manager: OtherProjectListItem["team_members"];
-    teamMembers: { id: string; member_name: string }[];
-  } | null>(null);
-
-  const resetForm = useCallback(() => {
-    setValues(emptyOtherProjectFormValues());
-    setEditingProjectId(null);
-    setFormSeeds(null);
-  }, []);
+export function useOtherProjectDialog({ reload, setError }: ProjectDialogHookOptions) {
+  const state = useProjectDialogState<OtherProjectListItem, OtherProjectFormValues>({
+    emptyValues: emptyOtherProjectFormValues,
+    toFormValues: otherProjectToFormValues,
+    reload,
+    setError,
+  });
+  const { values, setValues, editingProjectId, runSave, runRemove } = state;
 
   const onFieldChange = useCallback(
-    <K extends keyof OtherProjectFormValues>(
-      field: K,
-      value: OtherProjectFormValues[K],
-    ) => {
-      setValues((current) => {
-        if (field === "managerId" && typeof value === "string") {
-          return {
-            ...current,
-            managerId: value,
-            teamMemberIds: current.teamMemberIds.filter((id) => id !== value),
-          };
-        }
-        return { ...current, [field]: value };
-      });
+    <K extends keyof OtherProjectFormValues>(field: K, value: OtherProjectFormValues[K]) => {
+      setValues((current) =>
+        field === "managerId" && typeof value === "string"
+          ? withManager(current, value)
+          : { ...current, [field]: value },
+      );
     },
-    [],
+    [setValues],
   );
 
-  const handleDialogOpenChange = useCallback(
-    (open: boolean) => {
-      setIsDialogOpen(open);
-      if (!open) resetForm();
-    },
-    [resetForm],
-  );
-
-  const openAddDialog = useCallback(() => {
-    resetForm();
-    setIsDialogOpen(true);
-  }, [resetForm]);
-
-  const openEditDialog = useCallback((project: OtherProjectListItem) => {
-    setEditingProjectId(project.id);
-    setValues(otherProjectToFormValues(project));
-    setFormSeeds({
-      client: project.clients,
-      manager: project.team_members,
-      teamMembers: [],
-    });
-    setIsDialogOpen(true);
-
-    const memberIds = project.team_member_ids ?? [];
-    if (memberIds.length === 0) return;
-
-    void fetchTeamMembersByIds(memberIds)
-      .then((members) => {
-        setFormSeeds((current) =>
-          current
-            ? {
-                ...current,
-                teamMembers: members.map(({ id, member_name }) => ({
-                  id,
-                  member_name,
-                })),
-              }
-            : current,
-        );
-      })
-      .catch(() => undefined);
-  }, []);
-
-  const saveProject = useCallback(async () => {
-    if (isSaving) return;
-
-    const validationError = validateOtherProjectForm(values);
+  const saveProject = useCallback(() => {
+    const validationError = validateBaseProjectForm(values);
     if (validationError) {
       setError(validationError);
       return;
     }
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
+    void runSave(async () => {
+      const projectName = values.projectName.trim();
       const payload = {
-        projectName: values.projectName.trim(),
+        projectName,
         clientId: values.clientId,
         managerId: values.managerId,
         teamMemberIds: values.teamMemberIds,
@@ -127,80 +53,36 @@ export function useOtherProjectDialog({
         startDate: values.startDate || null,
         etaDate: values.etaDate || null,
       };
-      const projectName = values.projectName.trim();
-
       if (editingProjectId) {
-        await updateOtherProject(editingProjectId, {
-          ...payload,
-          isActive: values.isActive,
-        });
-        showToast("success", `"${projectName}" updated successfully.`);
-      } else {
-        await createOtherProject(payload);
-        showToast("success", `"${projectName}" added successfully.`);
+        await updateOtherProject(editingProjectId, { ...payload, isActive: values.isActive });
+        return `"${projectName}" updated successfully.`;
       }
+      await createOtherProject(payload);
+      return `"${projectName}" added successfully.`;
+    });
+  }, [editingProjectId, runSave, setError, values]);
 
-      await reload();
-      handleDialogOpenChange(false);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to save project.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
-    }
-  }, [
-    editingProjectId,
-    handleDialogOpenChange,
-    isSaving,
-    reload,
-    setError,
-    values,
-  ]);
-
-  const removeProject = useCallback(async () => {
-    if (!editingProjectId || isSaving) return;
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
+  const removeProject = useCallback(() => {
+    void runRemove(async (projectId) => {
       const projectName = values.projectName.trim();
-      await deleteOtherProject(editingProjectId);
-      await reload();
-      handleDialogOpenChange(false);
-      showToast("success", `"${projectName}" removed successfully.`);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to delete project.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
-    }
-  }, [
-    editingProjectId,
-    handleDialogOpenChange,
-    isSaving,
-    reload,
-    setError,
-    values.projectName,
-  ]);
+      await deleteOtherProject(projectId);
+      return `"${projectName}" removed successfully.`;
+    });
+  }, [runRemove, values.projectName]);
 
   return {
-    openAddDialog,
-    openEditDialog,
+    openAddDialog: state.openAddDialog,
+    openEditDialog: state.openEditDialog,
     dialog: {
-      open: isDialogOpen,
-      onOpenChange: handleDialogOpenChange,
+      open: state.isDialogOpen,
+      onOpenChange: state.handleDialogOpenChange,
       isEditing: editingProjectId !== null,
-      isSaving,
+      isSaving: state.isSaving,
       values,
-      formSeeds,
+      formSeeds: state.formSeeds,
       onFieldChange,
-      onSave: () => void saveProject(),
-      onDelete: editingProjectId ? () => void removeProject() : undefined,
+      onSave: saveProject,
+      onDelete: editingProjectId ? removeProject : undefined,
     },
   };
 }

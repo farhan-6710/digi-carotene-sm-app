@@ -1,12 +1,5 @@
-import { ComboBox } from "@/shared/ui/ComboBox";
-
-type ActiveStatusFilterProps = {
-  value: string;
-  onChange: (value: string) => void;
-  options: Array<{ value: string; label: string }>;
-  disabled?: boolean;
-  placeholder?: string;
-};
+import { ComboBox } from "@/shared/components/ComboBox";
+import type { ActiveStatusFilterProps } from "@/shared/types/sharedComponents";
 
 export function ActiveStatusFilter({
   value,

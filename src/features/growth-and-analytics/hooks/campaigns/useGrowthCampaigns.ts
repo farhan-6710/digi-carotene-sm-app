@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchAdCampaignMetricsForAccount } from "@/services/adCampaignMetricsService";
-import { fetchActiveBenchmarksForAccount } from "@/services/campaignLearningService";
+import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
+import { fetchActiveBenchmarksForAccount } from "@/services/growth/campaignLearningService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import { isAdAnalyticsReady } from "../../constants/shared/growthPlatformConfig";

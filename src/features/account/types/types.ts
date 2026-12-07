@@ -1,4 +1,4 @@
-import type { AccountStat } from "@/shared/components/account/types";
+import type { AccountStat } from "@/shared/types/account";
 
 export type { AccountStat };
 

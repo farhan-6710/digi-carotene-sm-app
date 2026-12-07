@@ -5,7 +5,7 @@ import {
   TEAM_MEMBER_ROLE_LABELS,
 } from "@/features/team-management/constants/teamMemberRoles";
 import type { TeamMemberRoleSelectProps } from "@/features/team-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TeamMemberRoleSelect({
   value,

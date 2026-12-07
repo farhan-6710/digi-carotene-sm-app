@@ -18,3 +18,6 @@ export const DIRECTORY_TABLE_TRACK_ALIGN_CLASS =
  * (fixed px columns). Do not use min-w-0 — that lets header/body diverge.
  */
 export const DIRECTORY_TABLE_SCROLL_TRACK_CLASS = "[&_.grid]:w-full";
+
+/** Smallest track width (px) for wide, horizontally scrolling tables (44rem). */
+export const DIRECTORY_TABLE_MIN_CONTENT_WIDTH_PX = 44 * 16;

@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 
 import type { Post, StatusKey } from "@/features/posts-management/types/types";
-import { comparePostTimes } from "@/features/posts-management/utils/postScheduleUtils";
+import { comparePostTimes } from "@/features/posts-management/utils/postTimeUtils";
 
 import type { ClientReportSummary, ReportPostRow, ReportStatCard } from "../types/types";
 

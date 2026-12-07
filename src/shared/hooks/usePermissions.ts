@@ -5,9 +5,8 @@ import {
   canEditProjectSocials as canEditProjectSocialsForRole,
   canFullyEditProject as canFullyEditProjectForRole,
   seesAllProjects as seesAllProjectsForRole,
-  type CrmPermission,
-  type Permission,
 } from "@/shared/utils/rbac";
+import type { CrmPermission, Permission } from "@/shared/types/rbac";
 
 // Binds the centralized RBAC rules to the current user's team role.
 // Usage: const { can, canCrm, seesAllProjects } = usePermissions();

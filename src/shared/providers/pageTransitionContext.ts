@@ -19,3 +19,12 @@ export function usePageTransition() {
   }
   return context;
 }
+
+/** Internal — lets `PageTransitionMain` run the exit/enter animation. */
+export type PageTransitionAnimationValue = {
+  isVisible: boolean;
+  onExitComplete: () => void;
+};
+
+export const PageTransitionAnimationContext =
+  createContext<PageTransitionAnimationValue | null>(null);

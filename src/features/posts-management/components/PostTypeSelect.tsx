@@ -4,8 +4,8 @@ import {
   POST_TYPES,
   postTypeLabels,
 } from "@/features/posts-management/constants/postsManagement";
-import type { PostTypeSelectProps } from "@/features/posts-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { PostTypeSelectProps } from "@/features/posts-management/types/postDialog";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function PostTypeSelect({
   id,

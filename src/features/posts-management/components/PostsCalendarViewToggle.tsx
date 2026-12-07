@@ -1,6 +1,6 @@
 import { CalendarDays, List } from "lucide-react";
 
-import type { PostsCalendarViewToggleProps } from "@/features/posts-management/types/components";
+import type { PostsCalendarViewToggleProps } from "@/features/posts-management/types/postCalendar";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 

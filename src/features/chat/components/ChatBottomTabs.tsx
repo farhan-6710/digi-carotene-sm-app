@@ -1,5 +1,4 @@
-import { getEnabledChatTabs, type ChatTabId } from "@/features/chat/constants/chatConfig";
-import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
+import { getEnabledChatTabs, type ChatTabId, CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
 import type { ChatBottomTabsProps } from "@/features/chat/types/components";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";

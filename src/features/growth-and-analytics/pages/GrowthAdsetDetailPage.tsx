@@ -16,6 +16,7 @@ import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 function GrowthAdsetDetailBackButton({
   campaignId,
@@ -27,12 +28,7 @@ function GrowthAdsetDetailBackButton({
   const { buildCampaignDetailPath } = useGrowthPaths();
 
   return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={buildCampaignDetailPath(campaignId, adAccountId)}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to campaign
-      </Link>
-    </Button>
+    <BackLinkButton to={buildCampaignDetailPath(campaignId, adAccountId)} label="Back to campaign" />
   );
 }
 

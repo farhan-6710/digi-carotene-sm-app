@@ -1,4 +1,5 @@
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/directory";
+import { BRAND } from "@/shared/constants/brand";
 
 export const TEAM_DIRECTORY_GRID_CLASS = "grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.6fr)]";
 export const TEAM_DIRECTORY_ROW_GRID_CLASS = "grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.6fr)]";
@@ -16,7 +17,7 @@ export const teamDirectoryColumns: DirectoryTableColumn[] = [
 
 export const teamDirectoryConfig = {
   title: "Team Directory",
-  description: "Digi Carotene team and their roles.",
+  description: `${BRAND.name} team and their roles.`,
   gridClass: TEAM_DIRECTORY_GRID_CLASS,
   columns: teamDirectoryColumns,
   emptyMessage:

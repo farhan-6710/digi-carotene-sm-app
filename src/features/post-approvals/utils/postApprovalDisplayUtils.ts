@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import type { PostApprovalRequest } from "@/features/post-approvals/types/types";
-import { parseDateTime } from "@/features/posts-management/utils/postScheduleUtils";
+import { parseDateTime } from "@/features/posts-management/utils/postDelayUtils";
 
 export function formatApprovalPostingTimeLabel(
   request: PostApprovalRequest,

@@ -1,201 +1,28 @@
-import { useEffect, useState } from "react";
-
-import { ClientCombobox } from "@/features/clients-management/components/ClientCombobox";
-import { ProjectManagerSelect } from "@/features/projects-management/components/ProjectManagerSelect";
-import { ProjectTeamMembersSelect } from "@/features/projects-management/components/ProjectTeamMembersSelect";
 import type { OtherProjectDialogProps } from "@/features/other-projects/types/components";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { SimpleProjectDialog } from "@/features/sm-projects/components/SimpleProjectDialog";
+import type { SimpleProjectFieldChange } from "@/features/sm-projects/types/projectFormFields";
 import { ActiveStatusSwitchField } from "@/shared/components/ActiveStatusSwitchField";
-import { DatePicker } from "@/shared/components/DatePicker";
-import { formFieldClassName } from "@/shared/constants/formStyles";
-import { Button } from "@/shared/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/ui/dialog";
-import { cn } from "@/shared/lib/utils";
 
-export function OtherProjectDialog({
-  open,
-  onOpenChange,
-  isEditing,
-  isSaving = false,
-  values,
-  formSeeds = null,
-  onFieldChange,
-  onSave,
-  onDelete,
-}: OtherProjectDialogProps) {
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsConfirmOpen(false);
-    }
-  }, [open]);
-
-  const canSave =
-    values.projectName.trim().length > 0 &&
-    values.clientId.length > 0 &&
-    values.managerId.length > 0;
+export function OtherProjectDialog(props: OtherProjectDialogProps) {
+  const { values, onFieldChange, isEditing, isSaving = false } = props;
 
   return (
-    <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[85vh] max-w-lg! flex-col overflow-hidden">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>
-              {isEditing ? "Edit Other Project" : "Add Other Project"}
-            </DialogTitle>
-            <DialogDescription>
-              Link a client, assign a manager, and set start / ETA dates.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
-            <label className="block text-xs font-semibold text-muted-foreground">
-              Project name
-              <input
-                value={values.projectName}
-                onChange={(e) => onFieldChange("projectName", e.target.value)}
-                className={cn(formFieldClassName, "mt-2")}
-                placeholder="e.g. Brand Photoshoot Pack"
-                disabled={isSaving}
-              />
-            </label>
-
-            <label className="block text-xs font-semibold text-muted-foreground">
-              Client
-              <div className="mt-2">
-                <ClientCombobox
-                  value={values.clientId}
-                  onChange={(clientId) => onFieldChange("clientId", clientId)}
-                  disabled={isSaving}
-                  placeholder="Select client"
-                  preload={open}
-                  seedClient={formSeeds?.client}
-                />
-              </div>
-            </label>
-
-            <label className="block text-xs font-semibold text-muted-foreground">
-              Manager
-              <div className="mt-2">
-                <ProjectManagerSelect
-                  value={values.managerId}
-                  onChange={(managerId) => onFieldChange("managerId", managerId)}
-                  disabled={isSaving}
-                  preload={open}
-                  seedManager={formSeeds?.manager}
-                />
-              </div>
-            </label>
-
-            <ProjectTeamMembersSelect
-              value={values.teamMemberIds}
-              onChange={(teamMemberIds) =>
-                onFieldChange("teamMemberIds", teamMemberIds)
-              }
-              excludeMemberIds={values.managerId ? [values.managerId] : []}
-              disabled={isSaving}
-              preload={open}
-              seedMembers={formSeeds?.teamMembers ?? []}
-            />
-
-            <label className="block text-xs font-semibold text-muted-foreground">
-              Description
-              <textarea
-                value={values.description}
-                onChange={(e) => onFieldChange("description", e.target.value)}
-                className={cn(formFieldClassName, "mt-2 min-h-20 resize-y")}
-                placeholder="What is this project about?"
-                disabled={isSaving}
-              />
-            </label>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <DatePicker
-                label="Start date"
-                value={values.startDate}
-                onChange={(dateStr) => onFieldChange("startDate", dateStr)}
-                clearable
-                onClear={() => onFieldChange("startDate", "")}
-                disabled={isSaving}
-                placeholder="Select start date"
-              />
-              <DatePicker
-                label="ETA date"
-                value={values.etaDate}
-                onChange={(dateStr) => onFieldChange("etaDate", dateStr)}
-                clearable
-                onClear={() => onFieldChange("etaDate", "")}
-                disabled={isSaving}
-                placeholder="Select ETA date"
-              />
-            </div>
-
-            {isEditing ? (
-              <ActiveStatusSwitchField
-                entityLabel="project"
-                checked={values.isActive}
-                onCheckedChange={(isActive) =>
-                  onFieldChange("isActive", isActive)
-                }
-                disabled={isSaving}
-              />
-            ) : null}
-          </div>
-
-          <DialogFooter className="shrink-0 gap-2 sm:justify-between">
-            {isEditing && onDelete ? (
-              <Button
-                type="button"
-                variant="destructive-outline"
-                disabled={isSaving}
-                onClick={() => setIsConfirmOpen(true)}
-              >
-                Delete
-              </Button>
-            ) : (
-              <span />
-            )}
-            <div className="flex gap-2">
-              <DialogClose asChild>
-                <Button type="button" variant="outline" disabled={isSaving}>
-                  Cancel
-                </Button>
-              </DialogClose>
-              <Button
-                type="button"
-                disabled={isSaving || !canSave}
-                onClick={onSave}
-              >
-                {isSaving ? "Saving..." : "Save"}
-              </Button>
-            </div>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Delete other project?"
-        description="This cannot be undone."
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          await onDelete?.();
-          setIsConfirmOpen(false);
-        }}
-      />
-    </>
+    <SimpleProjectDialog
+      {...props}
+      onFieldChange={onFieldChange as SimpleProjectFieldChange}
+      kindLabel="Other Project"
+      description="Link a client, assign a manager, and set start / ETA dates."
+      namePlaceholder="e.g. Brand Photoshoot Pack"
+      statusField={
+        isEditing ? (
+          <ActiveStatusSwitchField
+            entityLabel="project"
+            checked={values.isActive}
+            onCheckedChange={(isActive) => onFieldChange("isActive", isActive)}
+            disabled={isSaving}
+          />
+        ) : null
+      }
+    />
   );
 }

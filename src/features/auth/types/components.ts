@@ -1,3 +1,5 @@
+import type { AuthFormType } from "@/features/auth/constants/auth";
+
 export type AuthOAuthSignInProps = {
   disabled?: boolean;
   isSignup?: boolean;
@@ -26,4 +28,8 @@ export type AuthPasswordFieldProps = {
 export type AuthFormAlertProps = {
   message: string;
   variant: "error" | "success";
+};
+
+export type AuthFormCardProps = {
+  view: AuthFormType;
 };

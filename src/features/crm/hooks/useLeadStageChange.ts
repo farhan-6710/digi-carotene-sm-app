@@ -4,8 +4,8 @@ import type { LeadStageChangeExtras } from "@/features/crm/types/components";
 import { CONTACT_IMPLIED_STAGES } from "@/features/crm/constants/leadStages";
 import type { IstDateTime, Lead, LeadStage } from "@/features/crm/types/types";
 import { canLeaveStage, isOpenStage, missingStageFields } from "@/features/crm/utils/leadStageUtils";
-import { setNextFollowUp } from "@/services/leadFollowUpsService";
-import { patchLead, type LeadPatch } from "@/services/leadsService";
+import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
+import { patchLead, type LeadPatch } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = {

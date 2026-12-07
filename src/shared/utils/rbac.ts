@@ -2,129 +2,18 @@ import {
   normalizeTeamMemberRole,
   type TeamMemberRole,
 } from "@/features/team-management/constants/teamMemberRoles";
+import { CRM_MATRIX } from "@/shared/constants/crmRoleAccess";
+import { ROLE_ACCESS } from "@/shared/constants/roleAccess";
+import type {
+  AccessLevel,
+  CrmPermission,
+  Permission,
+  RbacAction,
+  RbacResource,
+  RoleAccess,
+} from "@/shared/types/rbac";
 
-/**
- * Team portal RBAC — frontend only (from `team_members.team_role`).
- *
- * HOW TO CHANGE ACCESS
- * 1. Find the role in ROLE_ACCESS below.
- * 2. Set each area to "none" | "read" | "full".
- * 3. Flip seeAll* / socialsOnly if needed.
- *
- * "none" = no access
- * "read" = view only
- * "full" = create + read + update + delete
- *
- * UI should call `can(role, "posts.update")` (via usePermissions) — not `role === "admin"`.
- */
-
-export type RbacResource =
-  | "team"
-  | "clients"
-  | "projects"
-  | "posts"
-  | "productionPlans"
-  | "tasks"
-  | "leads"
-  | "crm";
-
-export type RbacAction = "create" | "read" | "update" | "delete";
-export type Permission = `${RbacResource}.${RbacAction}`;
-export type AccessLevel = "none" | "read" | "full";
-export type ProjectDataScope = "all" | "assigned";
-export type ProductionPlanDataScope = "all" | "assigned";
-
-type RoleAccess = Record<RbacResource, AccessLevel> & {
-  /** true = whole agency list; false = only assigned rows */
-  seeAllProjects: boolean;
-  seeAllProductionPlans: boolean;
-  /** SM executive: edit project social URLs without full project edit */
-  socialsOnly: boolean;
-};
-
-/** ─── Edit role access here (single source of truth) ─── */
-const ROLE_ACCESS: Record<TeamMemberRole, RoleAccess> = {
-  admin: {
-    team: "full",
-    clients: "full",
-    projects: "full",
-    posts: "full",
-    productionPlans: "full",
-    tasks: "full",
-    leads: "full",
-    crm: "full",
-    seeAllProjects: true,
-    seeAllProductionPlans: true,
-    socialsOnly: false,
-  },
-  manager: {
-    team: "none",
-    clients: "full",
-    projects: "full",
-    posts: "full",
-    productionPlans: "read",
-    tasks: "full",
-    leads: "none",
-    crm: "none",
-    seeAllProjects: false,
-    seeAllProductionPlans: false,
-    socialsOnly: false,
-  },
-  sm_executive: {
-    team: "none",
-    clients: "none",
-    // View assigned projects only (manager or active team seat) — not agency-wide.
-    projects: "read",
-    posts: "full",
-    productionPlans: "none",
-    tasks: "full",
-    leads: "none",
-    crm: "none",
-    seeAllProjects: false,
-    seeAllProductionPlans: false,
-    socialsOnly: true,
-  },
-  editor: {
-    team: "none",
-    clients: "none",
-    projects: "read",
-    posts: "read",
-    productionPlans: "none",
-    tasks: "none",
-    leads: "none",
-    crm: "none",
-    seeAllProjects: false,
-    seeAllProductionPlans: false,
-    socialsOnly: false,
-  },
-  // Sales roles: CRM only. Row-level limits (own leads for executives) live in RLS.
-  sales_manager: {
-    team: "none",
-    clients: "none",
-    projects: "none",
-    posts: "none",
-    productionPlans: "none",
-    tasks: "full",
-    leads: "full",
-    crm: "full",
-    seeAllProjects: false,
-    seeAllProductionPlans: false,
-    socialsOnly: false,
-  },
-  sales_executive: {
-    team: "none",
-    clients: "none",
-    projects: "none",
-    posts: "none",
-    productionPlans: "none",
-    tasks: "full",
-    leads: "full",
-    crm: "full",
-    seeAllProjects: false,
-    seeAllProductionPlans: false,
-    socialsOnly: false,
-  },
-};
+/** Role checks for the team portal UI. Edit access in shared/constants/roleAccess.ts. */
 
 function accessFor(role: TeamMemberRole | string | null): RoleAccess | null {
   const resolved = normalizeTeamMemberRole(role);
@@ -173,77 +62,17 @@ export function canEditProjectSocials(
   return levelAllows(access.projects, "update") || access.socialsOnly;
 }
 
-export function projectDataScopeForRole(
-  role: TeamMemberRole | string | null,
-): ProjectDataScope {
-  return accessFor(role)?.seeAllProjects ? "all" : "assigned";
-}
-
+/** true = whole agency project list; false = only assigned projects. */
 export function seesAllProjects(role: TeamMemberRole | string | null): boolean {
-  return projectDataScopeForRole(role) === "all";
+  return accessFor(role)?.seeAllProjects ?? false;
 }
 
-export function productionPlanDataScopeForRole(
-  role: TeamMemberRole | string | null,
-): ProductionPlanDataScope {
-  return accessFor(role)?.seeAllProductionPlans ? "all" : "assigned";
-}
-
+/** true = all production plans; false = only assigned plans. */
 export function seesAllProductionPlans(
   role: TeamMemberRole | string | null,
 ): boolean {
-  return productionPlanDataScopeForRole(role) === "all";
+  return accessFor(role)?.seeAllProductionPlans ?? false;
 }
-
-/** Kept for docs / callers that map role → scope directly. */
-export const PROJECT_DATA_SCOPE_BY_ROLE: Record<TeamMemberRole, ProjectDataScope> =
-  {
-    admin: projectDataScopeForRole("admin"),
-    manager: projectDataScopeForRole("manager"),
-    sm_executive: projectDataScopeForRole("sm_executive"),
-    editor: projectDataScopeForRole("editor"),
-    sales_manager: projectDataScopeForRole("sales_manager"),
-    sales_executive: projectDataScopeForRole("sales_executive"),
-  };
-
-export const PRODUCTION_PLAN_DATA_SCOPE_BY_ROLE: Record<
-  TeamMemberRole,
-  ProductionPlanDataScope
-> = {
-  admin: productionPlanDataScopeForRole("admin"),
-  manager: productionPlanDataScopeForRole("manager"),
-  sm_executive: productionPlanDataScopeForRole("sm_executive"),
-  editor: productionPlanDataScopeForRole("editor"),
-  sales_manager: productionPlanDataScopeForRole("sales_manager"),
-  sales_executive: productionPlanDataScopeForRole("sales_executive"),
-};
-
-/**
- * Sales CRM permission matrix (spec E7-S1). Mirrors RLS in migration 108 —
- * the UI uses these only to show/hide actions; the database enforces them.
- */
-export type CrmPermission =
-  | "viewAllLeads"
-  | "reassignLeads"
-  | "deleteLeads"
-  | "importExportLeads"
-  | "mergeLeads"
-  | "editCrmSettings"
-  | "viewCrmSettings"
-  | "viewAuditLog"
-  | "viewTeamSalesNumbers";
-
-const CRM_MATRIX: Record<CrmPermission, TeamMemberRole[]> = {
-  viewAllLeads: ["admin", "sales_manager"],
-  reassignLeads: ["admin", "sales_manager"],
-  deleteLeads: ["admin"],
-  importExportLeads: ["admin", "sales_manager"],
-  mergeLeads: ["admin", "sales_manager"],
-  editCrmSettings: ["admin"],
-  viewCrmSettings: ["admin", "sales_manager"],
-  viewAuditLog: ["admin"],
-  viewTeamSalesNumbers: ["admin", "sales_manager"],
-};
 
 export function canCrm(
   role: TeamMemberRole | string | null,
@@ -252,10 +81,3 @@ export function canCrm(
   const resolved = normalizeTeamMemberRole(role);
   return resolved ? CRM_MATRIX[permission].includes(resolved) : false;
 }
-
-/** Roles that can own leads (owner dropdowns, assignment rules). */
-export const LEAD_OWNER_ROLES: TeamMemberRole[] = [
-  "admin",
-  "sales_manager",
-  "sales_executive",
-];

@@ -1,12 +1,7 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 import type { StatCardTrend } from "@/shared/types/statsCards";
-
-type StatCardTrendProps = {
-  delta: string;
-  deltaLabel: string;
-  trend?: StatCardTrend;
-};
+import type { StatCardTrendProps } from "@/shared/types/sharedComponents";
 
 export function StatCardTrend({ delta, deltaLabel, trend }: StatCardTrendProps) {
   const isNegative =

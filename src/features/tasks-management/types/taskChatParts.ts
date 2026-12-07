@@ -1,0 +1,73 @@
+import type { KeyboardEvent, RefObject } from "react";
+
+import type {
+  ActiveMention,
+  TaskChatParticipant,
+  TaskChatSubtaskOption,
+} from "@/features/tasks-management/types/taskChat";
+import type { TaskMessage } from "@/features/tasks-management/types/types";
+
+export type UseTaskChatOptions = {
+  taskId: string;
+  chatParticipants: TaskChatParticipant[];
+  reload: () => Promise<void>;
+  setError: (message: string | null) => void;
+};
+
+
+
+export type UseTaskChatMentionsOptions = {
+  draft: string;
+  onDraftChange: (value: string) => void;
+  chatParticipants: TaskChatParticipant[];
+  subtasks: TaskChatSubtaskOption[];
+  currentTeamMemberId: string | null;
+  currentClientId: string | null;
+  enableSubtaskMentions: boolean;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
+};
+
+export type TaskChatHeaderProps = {
+  title: string;
+  description: string;
+  onRefresh: () => void;
+  isRefreshing: boolean;
+  disabled: boolean;
+};
+
+export type TaskChatMessageListProps = {
+  messages: TaskMessage[];
+  currentTeamMemberId: string | null;
+  currentClientId: string | null;
+  editingMessageId: string | null;
+  participantNames: string[];
+  subtaskTitles: string[];
+  disabled: boolean;
+  onEditMessage?: (message: TaskMessage) => void;
+  onDeleteMessage?: (messageId: string) => void;
+};
+
+export type TaskChatMentionPickerProps = {
+  activeMention: ActiveMention | null;
+  personOptions: TaskChatParticipant[];
+  subtaskOptions: TaskChatSubtaskOption[];
+  highlightIndex: number;
+  emptyPeopleMessage: string;
+  isClientPortal: boolean;
+  onPickPerson: (member: TaskChatParticipant) => void;
+  onPickSubtask: (subtask: TaskChatSubtaskOption) => void;
+};
+
+export type TaskChatComposerProps = {
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
+  draft: string;
+  placeholder: string;
+  isEditing: boolean;
+  isSending: boolean;
+  disabled: boolean;
+  onDraftChange: (value: string) => void;
+  onCursorChange: (text: string, cursorIndex: number) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
+  onSend: () => void;
+  onCancelEdit?: () => void;
+};

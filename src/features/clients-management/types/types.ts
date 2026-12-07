@@ -32,3 +32,19 @@ export type ClientAccountInput = {
   renewalDate: string | null;
   lifecycle: ClientLifecycle;
 };
+
+export type CreateClientInput = {
+  clientName: string;
+  email?: string | null;
+  primaryContactName?: string | null;
+  mobileNumber?: string | null;
+  secondaryContactName?: string | null;
+  secondaryMobileNumber?: string | null;
+  websiteName?: string | null;
+  /** Omitted = account columns are left unchanged. */
+  account?: ClientAccountInput;
+};
+
+export type UpdateClientInput = CreateClientInput & {
+  isActive?: boolean;
+};

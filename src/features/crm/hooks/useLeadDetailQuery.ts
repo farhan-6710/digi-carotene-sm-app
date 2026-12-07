@@ -1,15 +1,15 @@
 import { useCallback } from "react";
 
 import type { LeadDetail } from "@/features/crm/types/types";
-import { fetchEntityAuditLog } from "@/services/auditLogService";
+import { fetchEntityAuditLog } from "@/services/crm/auditLogService";
 import {
   fetchLeadAttachments,
   fetchLeadCalls,
   fetchLeadMeetings,
   fetchLeadTasks,
-} from "@/services/leadActivitiesService";
-import { fetchLeadFollowUps } from "@/services/leadFollowUpsService";
-import { fetchLeadById, fetchLeadNotes, fetchLeadStageHistory } from "@/services/leadsService";
+} from "@/services/crm/leadActivitiesService";
+import { fetchLeadFollowUps } from "@/services/crm/leadFollowUpsService";
+import { fetchLeadById, fetchLeadNotes, fetchLeadStageHistory } from "@/services/crm/leadsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 const EMPTY: LeadDetail = {

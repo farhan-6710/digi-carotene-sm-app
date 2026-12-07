@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchAdCampaignMetricsByCampaignId } from "@/services/adCampaignMetricsService";
+import { fetchAdCampaignMetricsByCampaignId } from "@/services/growth/adCampaignMetricsService";
 import {
   approveCampaignBenchmark,
   dismissNewBestFlag,
@@ -10,7 +10,7 @@ import {
   rejectCampaignBenchmark,
   saveCampaignBenchmark,
   upsertCampaignKpiConfig,
-} from "@/services/campaignLearningService";
+} from "@/services/growth/campaignLearningService";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { isAdminOrManagerRole } from "@/shared/utils/rbac";

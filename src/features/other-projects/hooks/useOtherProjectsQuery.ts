@@ -2,7 +2,7 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
-import { fetchOtherProjectsScoped } from "@/services/otherProjectsService";
+import { fetchOtherProjectsScoped } from "@/services/projects/otherProjectsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useOtherProjectsQuery() {

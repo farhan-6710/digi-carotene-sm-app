@@ -11,7 +11,7 @@ import type {
   CampaignDemographicTableView,
   DemographicBreakdown,
 } from "../../types/types";
-import type { AdDemographicInsight } from "@/services/metaService";
+import type { AdDemographicInsight } from "@/services/growth/metaService";
 import {
   hasAdDeliveryMetrics,
   parseConversionsForTypes,

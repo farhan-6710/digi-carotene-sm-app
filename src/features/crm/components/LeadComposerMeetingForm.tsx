@@ -9,7 +9,7 @@ import { fromPickerValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 /** Schedule a meeting; attendees get an .ics invite by email. */
 export function LeadComposerMeetingForm({

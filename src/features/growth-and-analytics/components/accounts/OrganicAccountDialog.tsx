@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
+import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import {
@@ -14,7 +15,7 @@ import {
 } from "@/shared/ui/dialog";
 
 import { ClientCombobox } from "@/features/clients-management/components/ClientCombobox";
-import { PasswordInput } from "@/shared/ui/PasswordInput";
+import { PasswordInput } from "@/shared/components/PasswordInput";
 
 import { GrowthStaticComboBox } from "../shared/GrowthStaticComboBox";
 import { platformOptions } from "../../constants/accounts/accountsData";
@@ -115,7 +116,7 @@ export function OrganicAccountDialog({
                 placeholder={
                   isEditing
                     ? "Paste a new token to refresh from Meta"
-                    : "Paste Digi Carotene’s long-lived system user token"
+                    : `Paste ${BRAND.name}’s long-lived system user token`
                 }
                 className={formFieldClassName}
                 containerClassName="mt-1"

@@ -1,35 +1,20 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
-  type RefObject,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Outlet,
-  createPath,
-  useLocation,
-  useNavigate,
-  type To,
-} from "react-router";
+import { createPath, useLocation, useNavigate, type To } from "react-router";
 
-import { PAGE_MAIN_MOTION } from "@/shared/constants/pageMotion";
 import {
+  PageTransitionAnimationContext,
   PageTransitionContext,
+  type PageTransitionAnimationValue,
   type PageTransitionContextValue,
 } from "@/shared/providers/pageTransitionContext";
 import { routePath } from "@/shared/utils/routePath";
-
-const PageTransitionAnimationContext = createContext<{
-  isVisible: boolean;
-  onExitComplete: () => void;
-} | null>(null);
 
 function isSameRoute(pathname: string, search: string, to: To) {
   const current = routePath(createPath({ pathname, search }));
@@ -86,7 +71,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     [navigateWithTransition, activePath],
   );
 
-  const animationValue = useMemo(
+  const animationValue = useMemo<PageTransitionAnimationValue>(
     () => ({ isVisible, onExitComplete }),
     [isVisible, onExitComplete],
   );
@@ -97,43 +82,5 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         {children}
       </PageTransitionAnimationContext.Provider>
     </PageTransitionContext.Provider>
-  );
-}
-
-export function PageTransitionMain({
-  mainRef,
-  className,
-}: {
-  mainRef: RefObject<HTMLElement | null>;
-  className?: string;
-}) {
-  const { pathname } = useLocation();
-  const animation = useContext(PageTransitionAnimationContext);
-  if (!animation) {
-    throw new Error(
-      "PageTransitionMain must be used within PageTransitionProvider",
-    );
-  }
-
-  const { isVisible, onExitComplete } = animation;
-
-  useLayoutEffect(() => {
-    mainRef.current?.scrollTo(0, 0);
-  }, [pathname, mainRef]);
-
-  return (
-    <main ref={mainRef} className={className}>
-      <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
-        {isVisible ? (
-          <motion.div
-            key={pathname}
-            className="w-full min-w-0"
-            {...PAGE_MAIN_MOTION}
-          >
-            <Outlet />
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </main>
   );
 }

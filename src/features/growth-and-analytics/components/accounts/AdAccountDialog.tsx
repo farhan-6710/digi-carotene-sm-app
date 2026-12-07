@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
+import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import {
@@ -14,7 +15,7 @@ import {
 } from "@/shared/ui/dialog";
 
 import { ClientCombobox } from "@/features/clients-management/components/ClientCombobox";
-import { PasswordInput } from "@/shared/ui/PasswordInput";
+import { PasswordInput } from "@/shared/components/PasswordInput";
 
 import { GrowthAdsPlatformToggle } from "./GrowthAdsPlatformToggle";
 import { GrowthStaticComboBox } from "../shared/GrowthStaticComboBox";
@@ -70,7 +71,7 @@ export function AdAccountDialog({
             </DialogTitle>
             <DialogDescription>
               {isGoogle
-                ? "Link a Google Ads customer account under Digi Carotene’s manager account."
+                ? `Link a Google Ads customer account under ${BRAND.name}’s manager account.`
                 : "Link a Meta ad account to pull paid campaign performance."}
             </DialogDescription>
           </DialogHeader>
@@ -142,7 +143,7 @@ export function AdAccountDialog({
                   onChange={(event) =>
                     onFieldChange("managerId", event.target.value)
                   }
-                  placeholder="Digi Carotene MCC id, e.g. 987-654-3210"
+                  placeholder={`${BRAND.name} MCC id, e.g. 987-654-3210`}
                   className={formFieldClassName}
                 />
               </label>

@@ -2,7 +2,7 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { ChatInboxSnapshot } from "@/features/chat/types/types";
-import { fetchChatInbox } from "@/services/chatInboxService";
+import { fetchChatInbox } from "@/services/chat/chatInboxService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 const EMPTY: ChatInboxSnapshot = {

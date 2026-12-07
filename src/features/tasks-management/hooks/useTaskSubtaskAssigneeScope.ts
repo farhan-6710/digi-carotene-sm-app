@@ -6,9 +6,9 @@ import {
   toTaskProjectPeopleSource,
   type TaskProjectPeopleSource,
 } from "@/features/tasks-management/utils/taskProjectPeopleUtils";
-import { fetchDevProjectById } from "@/services/devProjectsService";
-import { fetchOtherProjectById } from "@/services/otherProjectsService";
-import { fetchProjectById } from "@/services/projectsService";
+import { fetchDevProjectById } from "@/services/projects/devProjectsService";
+import { fetchOtherProjectById } from "@/services/projects/otherProjectsService";
+import { fetchProjectById } from "@/services/projects/projectsService";
 
 /**
  * Loads the parent task's SM/Dev/Other project and returns the same assignee

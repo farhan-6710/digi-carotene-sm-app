@@ -12,7 +12,7 @@ import {
   type SocialPlatform,
 } from "@/features/posts-management/constants/postsManagement";
 import { cn } from "@/shared/lib/utils";
-import type { SocialsSelectProps } from "@/features/posts-management/types/components";
+import type { SocialsSelectProps } from "@/features/posts-management/types/postDialog";
 
 export function SocialsSelect({
   value = [],

@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
 import { TASKS_ALL_CLIENTS } from "@/features/tasks-management/constants/taskClientFilter";
-import type { TaskClientFilterProps } from "@/features/tasks-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { TaskClientFilterProps } from "@/features/tasks-management/types/taskFilters";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TaskClientFilter({
   value,

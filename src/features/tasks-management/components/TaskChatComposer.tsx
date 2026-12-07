@@ -1,0 +1,76 @@
+import { Loader2, Send } from "lucide-react";
+
+import type { TaskChatComposerProps } from "@/features/tasks-management/types/taskChatParts";
+import { formFieldClassName } from "@/shared/constants/formStyles";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
+
+export function TaskChatComposer({
+  textareaRef,
+  draft,
+  placeholder,
+  isEditing,
+  isSending,
+  disabled,
+  onDraftChange,
+  onCursorChange,
+  onKeyDown,
+  onSend,
+  onCancelEdit,
+}: TaskChatComposerProps) {
+  return (
+    <>
+      {isEditing ? (
+        <p className="mb-2 text-xs font-medium text-muted-foreground">
+          Editing message — Esc to cancel
+        </p>
+      ) : null}
+      <textarea
+        ref={textareaRef}
+        value={draft}
+        onChange={(e) => {
+          const next = e.target.value;
+          const nextCursor = e.target.selectionStart ?? next.length;
+          onDraftChange(next);
+          onCursorChange(next, nextCursor);
+        }}
+        onClick={(e) => {
+          const nextCursor = e.currentTarget.selectionStart ?? 0;
+          onCursorChange(draft, nextCursor);
+        }}
+        onKeyUp={(e) => {
+          const nextCursor = e.currentTarget.selectionStart ?? 0;
+          onCursorChange(draft, nextCursor);
+        }}
+        onKeyDown={onKeyDown}
+        placeholder={placeholder}
+        disabled={disabled}
+        className={cn(formFieldClassName, "max-h-32 min-h-20 resize-none")}
+      />
+      <div className="mt-2 flex justify-end gap-2">
+        {isEditing && onCancelEdit ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={disabled}
+            onClick={onCancelEdit}
+          >
+            Cancel
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          disabled={disabled || !draft.trim()}
+          onClick={onSend}
+        >
+          {isSending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Send className="size-4" />
+          )}
+          {isEditing ? "Save" : "Send"}
+        </Button>
+      </div>
+    </>
+  );
+}

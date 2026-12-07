@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchAdMetricsByAdId } from "@/services/adMetricsService";
-import { fetchAdById } from "@/services/adsService";
-import { fetchAdsetById } from "@/services/adsetsService";
+import { fetchAdMetricsByAdId } from "@/services/growth/adMetricsService";
+import { fetchAdById } from "@/services/growth/adsService";
+import { fetchAdsetById } from "@/services/growth/adsetsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import { BENCHMARK_DEFAULT_MIN_RESULTS } from "../../constants/learning/campaignLearning";

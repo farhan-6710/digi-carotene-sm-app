@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 
 import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/shared/constants/accountPassword";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { updatePassword } from "@/services/authService";
+import { updatePassword } from "@/services/auth/authPasswordService";
 import { showToast } from "@/shared/utils/showToast";
 
 export function useResetPasswordForm() {

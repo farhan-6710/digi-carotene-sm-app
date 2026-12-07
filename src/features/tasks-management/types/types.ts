@@ -1,3 +1,6 @@
+import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
+import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
+
 export type TaskPriority = "low" | "medium" | "high";
 
 export type TaskStatus = "pending" | "in_progress" | "completed";
@@ -70,40 +73,6 @@ export type TaskMessage = {
   author_client: TaskClientRef | null;
 };
 
-export type CreateTaskInput = {
-  /** SM project id (XOR with Dev/Other). */
-  smProjectId?: string | null;
-  /** Dev project id (XOR with SM/Other). */
-  devProjectId?: string | null;
-  /** Other project id (XOR with SM/Dev). */
-  otherProjectId?: string | null;
-  title: string;
-  description?: string | null;
-  assigneeTeamMemberIds?: string[];
-  assigneeClientIds?: string[];
-  priority: TaskPriority;
-  etaDate: string;
-  etaTime: string;
-  taggedTeamMemberIds?: string[];
-  dependencyClientId?: string | null;
-};
-
-export type UpdateTaskInput = {
-  smProjectId?: string | null;
-  devProjectId?: string | null;
-  otherProjectId?: string | null;
-  title?: string;
-  description?: string | null;
-  assigneeTeamMemberIds?: string[];
-  assigneeClientIds?: string[];
-  priority?: TaskPriority;
-  etaDate?: string;
-  etaTime?: string;
-  status?: TaskStatus;
-  taggedTeamMemberIds?: string[];
-  dependencyClientId?: string | null;
-};
-
 export type Subtask = {
   id: string;
   parent_task_id: string;
@@ -126,24 +95,9 @@ export type Subtask = {
   assignees: TaskAssigneeRef[];
 };
 
-export type CreateSubtaskInput = {
-  parentTaskId: string;
-  title: string;
-  description: string;
-  assigneeTeamMemberIds?: string[];
-  assigneeClientIds?: string[];
-  priority: TaskPriority;
-  etaDate: string;
-  etaTime: string;
-};
-
-export type UpdateSubtaskInput = {
-  title?: string;
-  description?: string;
-  assigneeTeamMemberIds?: string[];
-  assigneeClientIds?: string[];
-  priority?: TaskPriority;
-  etaDate?: string;
-  etaTime?: string;
-  status?: TaskStatus;
+/** Status, search and sort shared by every task list. */
+export type TaskListView = {
+  statusFilter: TaskStatusFilterId;
+  searchQuery: string;
+  sort: TaskSortId;
 };

@@ -53,3 +53,9 @@ export type ChatTabId = (typeof CHAT_CONFIG.tabs)[number]["id"];
 export function getEnabledChatTabs() {
   return CHAT_CONFIG.tabs.filter((tab) => tab.enabled);
 }
+
+export const CHAT_EMPTY_MESSAGES: Record<ChatTabId, string> = {
+  projects: "No project chats yet. Message in a project to see it here.",
+  tasks: "No task chats yet. Send a message on a task to see it here.",
+  mentions: "No mentions yet. When someone @mentions you, it shows up here.",
+};

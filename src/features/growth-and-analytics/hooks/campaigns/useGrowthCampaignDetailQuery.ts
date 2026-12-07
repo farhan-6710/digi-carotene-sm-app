@@ -3,9 +3,9 @@ import { useCallback, useMemo } from "react";
 import {
   fetchAdCampaignMetricsByCampaignId,
   fetchAdCampaignNeighborIds,
-} from "@/services/adCampaignMetricsService";
-import { fetchAdsetMetricsByCampaign } from "@/services/adsetMetricsService";
-import { fetchAdsetsByCampaign } from "@/services/adsetsService";
+} from "@/services/growth/adCampaignMetricsService";
+import { fetchAdsetMetricsByCampaign } from "@/services/growth/adsetMetricsService";
+import { fetchAdsetsByCampaign } from "@/services/growth/adsetsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type {

@@ -1,7 +1,7 @@
 import { useState, type MouseEvent } from "react";
 
 import { cn } from "@/shared/lib/utils";
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DirectoryTableHeaderCellProps } from "@/shared/types/directory";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,17 +13,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/ui/tooltip";
-
-type DirectoryTableHeaderCellProps = {
-  column: DirectoryTableColumn;
-  index: number;
-  divided: boolean;
-  truncate: boolean;
-  canReorder: boolean;
-  canMoveLeft: boolean;
-  canMoveRight: boolean;
-  onMove?: (direction: "left" | "right") => void;
-};
 
 /**
  * Header cell with full-name tooltip.

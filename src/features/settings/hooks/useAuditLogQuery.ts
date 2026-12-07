@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import type { AuditLogEntry } from "@/features/crm/types/types";
 import { AUDIT_LOG_PAGE_SIZE } from "@/features/settings/constants/auditLog";
 import type { AuditLogFilters } from "@/features/settings/types/types";
-import { fetchAuditEntityNames, fetchAuditLogPage } from "@/services/auditLogService";
+import { fetchAuditEntityNames, fetchAuditLogPage } from "@/services/crm/auditLogService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type AuditLogData = { rows: AuditLogEntry[]; total: number; names: Map<string, string> };

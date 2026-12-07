@@ -3,35 +3,10 @@ import {
   DEFAULT_POST_TYPE,
 } from "@/features/posts-management/constants/postsManagement";
 import { DEFAULT_POST_TIME } from "@/features/posts-management/constants/postSchedule";
-import type {
-  PostDateTimeValue,
-  PostType,
-  Slot,
-  StatusKey,
-} from "@/features/posts-management/types/types";
-import {
-  toPostDateTimeValue,
-  toRepositoryDateTime,
-  normalizePostTime,
-} from "@/features/posts-management/utils/postScheduleUtils";
-
-export type PostFormValues = {
-  projectId: string;
-  projectName: string;
-  postTitle: string;
-  postType: PostType;
-  socials: string[];
-  postLinks: Record<string, string>;
-  toBePostedOn: PostDateTimeValue | null;
-  postedOn: PostDateTimeValue | null;
-  clientStatus: StatusKey;
-};
-
-/** One draft day on the Add Post page (full form values per day). */
-export type PostDraftDay = {
-  id: string;
-  values: PostFormValues;
-};
+import type { Slot } from "@/features/posts-management/types/postCalendarSlots";
+import { toPostDateTimeValue } from "@/features/posts-management/utils/postScheduleUtils";
+import { normalizePostTime } from "@/features/posts-management/utils/postTimeUtils";
+import type { PostFormValues, PostDraftDay } from "@/features/posts-management/types/postForm";
 
 export const emptyPostFormValues = (): PostFormValues => ({
   projectId: "",
@@ -92,56 +67,7 @@ export function buildEditFormValues(
   };
 }
 
-export function validatePostForm(values: PostFormValues): string | null {
-  const toBePostedOn = toRepositoryDateTime(values.toBePostedOn);
-  const posted =
-    values.clientStatus === "posted"
-      ? toRepositoryDateTime(values.postedOn)
-      : null;
-  const hasPostedInput = Boolean(
-    values.clientStatus === "posted" &&
-      values.postedOn &&
-      (values.postedOn.time.trim() ||
-        values.postedOn.day ||
-        values.postedOn.month ||
-        values.postedOn.year),
-  );
-
-  if (!values.projectId.trim()) {
-    return "Project is required.";
-  }
-
-  if (!toBePostedOn) {
-    return "To be posted on requires both date and time.";
-  }
-
-  if (hasPostedInput && !posted) {
-    return "Posted on requires both date and time, or leave both empty.";
-  }
-
-  return null;
-}
-
-export function postFormToPayload(values: PostFormValues) {
-  const toBePostedOn = toRepositoryDateTime(values.toBePostedOn)!;
-  const posted =
-    values.clientStatus === "posted"
-      ? toRepositoryDateTime(values.postedOn)
-      : null;
-
-  return {
-    projectId: values.projectId.trim(),
-    postTitle: values.postTitle.trim() || null,
-    postType: values.postType,
-    socials: values.socials.length > 0 ? values.socials : null,
-    postLinks: values.postLinks,
-    toBePostedOn,
-    posted,
-    status: values.clientStatus,
-  };
-}
-
-export function createDraftDayId(): string {
+function createDraftDayId(): string {
   return `day-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
@@ -151,5 +77,3 @@ export function createDraftDay(values: PostFormValues): PostDraftDay {
     values,
   };
 }
-
-export type { ActiveSlot } from "@/features/posts-management/types/types";

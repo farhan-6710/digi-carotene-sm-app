@@ -1,15 +1,5 @@
-export type ChatMentionKind = "team" | "client";
+import type { ChatMentionTarget, ExtractedChatMentions } from "@/features/chat/types/chatThread";
 
-export type ChatMentionTarget = {
-  id: string;
-  name: string;
-  kind: ChatMentionKind;
-};
-
-export type ExtractedChatMentions = {
-  mentionedTeamMemberIds: string[];
-  mentionedClientIds: string[];
-};
 
 /**
  * Resolve `@Name` tokens in a message body to participant ids.

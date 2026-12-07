@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { PRODUCTION_PLANNER_ALL_CLIENTS } from "@/features/production-planner/constants/routes";
 import type { ProductionPlanClientFilterProps } from "@/features/production-planner/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ProductionPlanClientFilter({
   value,

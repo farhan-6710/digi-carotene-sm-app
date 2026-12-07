@@ -5,7 +5,7 @@ import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/features/crm/consta
 import type { LeadTimelineProps } from "@/features/crm/types/components";
 import type { LeadTimelineEntry, LeadTimelineFilter } from "@/features/crm/types/types";
 import { filterTimeline } from "@/features/crm/utils/leadTimelineUtils";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { cn } from "@/shared/lib/utils";
 
 /** One reverse-chronological feed with All · Notes · Activities · System chips (E6-S3). */

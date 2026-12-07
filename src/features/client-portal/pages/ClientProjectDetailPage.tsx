@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ProjectChatSection } from "@/features/chat/components/ProjectChatSection";
@@ -8,15 +7,15 @@ import { ClientProjectTasksSection } from "@/features/client-portal/components/C
 import { CLIENT_PROJECTS_PATH } from "@/features/client-portal/constants/routes";
 import { filterPostsByDateRange } from "@/features/analytics/utils/analyticsFilterUtils";
 import { useGrowthAccountsByClientId } from "@/features/growth-and-analytics/hooks/shared/useGrowthAccountsByClientId";
-import { ProjectGrowthNavButtons } from "@/features/projects-management/components/ProjectGrowthNavButtons";
-import { ProjectPostsTable } from "@/features/projects-management/components/ProjectPostsTable";
-import { ProjectProfileCard } from "@/features/projects-management/components/ProjectProfileCard";
-import { useProjectDetailQuery } from "@/features/projects-management/hooks/useProjectDetailQuery";
+import { ProjectGrowthNavButtons } from "@/features/sm-projects/components/ProjectGrowthNavButtons";
+import { ProjectPostsTable } from "@/features/sm-projects/components/ProjectPostsTable";
+import { ProjectProfileCard } from "@/features/sm-projects/components/ProjectProfileCard";
+import { useProjectDetailQuery } from "@/features/sm-projects/hooks/useProjectDetailQuery";
 import {
   buildProjectCampaignAnalyticsPath,
   buildProjectContentPerformancePath,
-} from "@/features/projects-management/utils/projectGrowthPaths";
-import { buildProjectPostStats } from "@/features/projects-management/utils/projectPostStatsUtils";
+} from "@/features/sm-projects/utils/projectGrowthPaths";
+import { buildProjectPostStats } from "@/features/sm-projects/utils/projectPostStatsUtils";
 import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
@@ -24,19 +23,8 @@ import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { useDateFiltersTwo } from "@/shared/hooks/useDateFiltersTwo";
-import { Button } from "@/shared/ui/button";
 import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
-
-function BackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={CLIENT_PROJECTS_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to projects
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientProjectDetailPage() {
   const { projectId = "" } = useParams();
@@ -65,13 +53,13 @@ export function ClientProjectDetailPage() {
   );
 
   if (isLoading) {
-    return <DetailPageLoading backButton={<BackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />;
   }
 
   if (!project || !belongsToClient) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackButton />} />
+        <PageHeader backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />
         <ErrorBanner message={error ?? "Project not found."} />
       </section>
     );
@@ -82,7 +70,7 @@ export function ClientProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="View-only project details for your brand."
-        backButton={<BackButton />}
+        backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />}
         actions={
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <ProjectGrowthNavButtons

@@ -11,7 +11,7 @@ import {
   createProductionPlan,
   deleteProductionPlan,
   updateProductionPlan,
-} from "@/services/productionPlansService";
+} from "@/services/production/productionPlansService";
 import { showToast } from "@/shared/utils/showToast";
 
 type UseProductionPlanDialogOptions = {

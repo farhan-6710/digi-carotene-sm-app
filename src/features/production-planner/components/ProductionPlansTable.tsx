@@ -1,5 +1,4 @@
 import { format } from "date-fns";
-import { Pencil } from "lucide-react";
 import { useMemo } from "react";
 
 import { ProductionPlanClientFilter } from "@/features/production-planner/components/ProductionPlanClientFilter";
@@ -22,10 +21,10 @@ import { DirectoryBulkDeleteBar } from "@/shared/components/DirectoryBulkDeleteB
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import { EmptyDash } from "@/shared/components/EmptyDash";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
+import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
 type ProductionPlanRowProps = {
   plan: ProductionPlan;
@@ -93,24 +92,13 @@ function ProductionPlanRow({
           DELIVERABLES
         </span>
         {deliverables || (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         )}
       </div>
 
       <div className="flex justify-end">
         {canEdit ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
-            onClick={(event) => {
-              stopDirectoryRowNav(event);
-              onEdit(plan);
-            }}
-          >
-            <Pencil className="size-3.5" />
-            <span className="sr-only">Edit plan</span>
-          </Button>
+          <DirectoryRowEditButton label="Edit plan" onClick={() => onEdit(plan)} />
         ) : null}
       </div>
     </DirectoryTableRow>
@@ -136,32 +124,13 @@ export function ProductionPlansTable({
 }: ProductionPlansTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
-  const columns = useMemo((): DirectoryTableColumn[] => {
-    if (!canDelete || !onToggleAllVisible) {
-      return productionPlannerColumns;
-    }
-    return [
-      {
-        id: "bulk",
-        label: "Select",
-        header: (
-          <DirectoryBulkCheckbox
-            checked={allVisibleSelected}
-            onCheckedChange={onToggleAllVisible}
-            ariaLabel="Select all production plans"
-            disabled={isLoading || plans.length === 0}
-          />
-        ),
-      },
-      ...productionPlannerColumns,
-    ];
-  }, [
-    allVisibleSelected,
-    canDelete,
-    isLoading,
-    onToggleAllVisible,
-    plans.length,
-  ]);
+  const columns = useBulkSelectColumns(productionPlannerColumns, {
+    enabled: canDelete,
+    allVisibleSelected: allVisibleSelected,
+    onToggleAllVisible: onToggleAllVisible,
+    ariaLabel: "Select all production plans",
+    disabled: isLoading || plans.length === 0,
+  });
 
   return (
     <DirectoryTable

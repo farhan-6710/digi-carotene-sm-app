@@ -1,8 +1,8 @@
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { CrmPicklistType } from "@/features/crm/types/types";
-import type { AssignmentRuleConditionFieldsProps } from "@/features/settings/types/components";
+import type { AssignmentRuleConditionFieldsProps } from "@/features/settings/types/assignmentRuleComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 export function AssignmentRuleConditionFields({
   values,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { PostDialogFormFields } from "@/features/posts-management/components/PostDialogFormFields";
-import type { PostDialogProps } from "@/features/posts-management/types/components";
+import type { PostDialogProps } from "@/features/posts-management/types/postDialog";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

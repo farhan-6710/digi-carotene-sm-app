@@ -1,5 +1,7 @@
 import { Outlet } from "react-router";
 
+import { BRAND } from "@/shared/constants/brand";
+
 export function ShareLayout() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
@@ -7,7 +9,7 @@ export function ShareLayout() {
         <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Shared view
         </p>
-        <p className="text-sm font-medium">Digi Carotene</p>
+        <p className="text-sm font-medium">{BRAND.name}</p>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router";
 
 import { ClientAccountCard } from "@/features/clients-management/components/ClientAccountCard";
 import { ClientDetailActions } from "@/features/clients-management/components/ClientDetailActions";
@@ -13,24 +12,13 @@ import { useClientDetailQuery } from "@/features/clients-management/hooks/useCli
 import { useClientDialog } from "@/features/clients-management/hooks/useClientDialog";
 import { CrmConfigProvider } from "@/features/crm/providers/CrmConfigProvider";
 import { ClientProductionPlansSection } from "@/features/production-planner/components/ClientProductionPlansSection";
-import { ClientProjectsSection } from "@/features/projects-management/components/ClientProjectsSection";
+import { ClientProjectsSection } from "@/features/sm-projects/components/ClientProjectsSection";
 import { PageContent } from "@/shared/components/PageContent";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { usePermissions } from "@/shared/hooks/usePermissions";
-import { Button } from "@/shared/ui/button";
-
-function ClientDetailBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={CLIENTS_MANAGEMENT_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to clients
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 function ClientDetailContent() {
   const { clientId = "" } = useParams();
@@ -53,13 +41,13 @@ function ClientDetailContent() {
   });
 
   if (isLoading) {
-    return <DetailPageLoading backButton={<ClientDetailBackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />} />;
   }
 
   if (!client) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<ClientDetailBackButton />} />
+        <PageHeader backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />} />
         <ErrorBanner message={error ?? "Client not found."} onRetry={() => void reload()} />
       </section>
     );
@@ -68,7 +56,7 @@ function ClientDetailContent() {
   return (
     <PageContent>
       <PageHeader
-        backButton={<ClientDetailBackButton />}
+        backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />}
         actions={
           <ClientDetailActions
             canEdit={can("clients.update")}

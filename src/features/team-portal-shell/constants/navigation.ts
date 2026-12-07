@@ -2,8 +2,10 @@ import type { ShellNavIconKey } from "@/shared/constants/shellNavIcons";
 import { crmNav } from "@/features/crm/constants/navigation";
 import { MY_DAY_PATH } from "@/features/crm/constants/routes";
 import { growthNav } from "@/features/growth-and-analytics/constants/shared/navigation";
-import { projectsNav } from "@/features/projects-management/constants/navigation";
-import { PROJECTS_MANAGEMENT_PATH } from "@/features/projects-management/constants/routes";
+import { projectsNav } from "@/features/sm-projects/constants/navigation";
+import { PROJECTS_MANAGEMENT_PATH } from "@/features/sm-projects/constants/routes";
+import { BRAND } from "@/shared/constants/brand";
+import { TEAM_PORTAL_BASE_PATH } from "@/shared/constants/routes";
 
 export type NavIconKey = ShellNavIconKey;
 
@@ -14,7 +16,7 @@ export type NavItem = {
   children?: { label: string; to: string }[];
 };
 
-export const teamBasePath = "/team-portal";
+export const teamBasePath = TEAM_PORTAL_BASE_PATH;
 
 export const primaryNav: NavItem[] = [
   { label: "Dashboard", to: `${teamBasePath}/dashboard`, icon: "dashboard" },
@@ -56,7 +58,7 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const appMeta = {
-  name: "Digi Carotene",
-  portalLabel: "Team Portal",
+  name: BRAND.name,
+  portalLabel: BRAND.portals.team.label,
   userInitials: "D",
 } as const;

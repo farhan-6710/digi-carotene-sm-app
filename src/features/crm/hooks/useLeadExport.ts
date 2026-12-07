@@ -5,8 +5,8 @@ import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { Lead, LeadColumnId } from "@/features/crm/types/types";
 import { downloadCsv } from "@/features/crm/utils/csvUtils";
 import { buildLeadExportRows, stageDatesByLead } from "@/features/crm/utils/leadExportUtils";
-import { logLeadAudit } from "@/services/leadActionsService";
-import { fetchStageDatesForLeads } from "@/services/leadListService";
+import { logLeadAudit } from "@/services/crm/leadActionsService";
+import { fetchStageDatesForLeads } from "@/services/crm/leadListService";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { showToast } from "@/shared/utils/showToast";
 

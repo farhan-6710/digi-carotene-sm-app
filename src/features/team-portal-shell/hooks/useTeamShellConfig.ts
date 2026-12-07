@@ -7,7 +7,7 @@ import { teamBasePath } from "@/features/team-portal-shell/constants/navigation"
 import { teamShellConfig } from "@/features/team-portal-shell/constants/shellConfig";
 import { useMyDayOverdueCount } from "@/features/team-portal-shell/hooks/useMyDayOverdueCount";
 import { usePermissions } from "@/shared/hooks/usePermissions";
-import type { ShellNavItem, ShellSidebarConfig } from "@/shared/types/components";
+import type { ShellNavItem, ShellSidebarConfig } from "@/shared/types/shell";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/shared/utils/salesRoleAccess";
 
 /** CRM group with the overdue badge on the group and on its My Day link (once that link exists). */

@@ -1,11 +1,11 @@
 import type { ContactDetailItem } from "@/features/public/types/types";
+import { BRAND } from "@/shared/constants/brand";
 import { companyContact } from "@/shared/constants/companyContact";
 
 export const contactSectionContent = {
   badge: "Get In Touch",
   title: "Let's build something great together",
-  description:
-    "Ready to grow with Digi Carotene? Tell us about your brand and our team will respond within 24 hours.",
+  description: `Ready to grow with ${BRAND.name}? Tell us about your brand and our team will respond within 24 hours.`,
 } as const;
 
 export const contactDetails: ContactDetailItem[] = [
@@ -59,4 +59,4 @@ export const contactSubjectOptions = [
 ] as const;
 
 export const CONTACT_FORM_SUCCESS_MESSAGE =
-  "Opening your email app to send the message to Digi Carotene…";
+  `Opening your email app to send the message to ${BRAND.name}…`;

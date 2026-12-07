@@ -1,13 +1,18 @@
-/** Official Digi Carotene contact details — the only place to change them. */
+import { BRAND } from "@/shared/constants/brand";
+
+function digitsOnly(value: string): string {
+  return value.replace(/\D/g, "");
+}
+
+/** Contact details derived from `BRAND.contact` / `BRAND.siteUrl`. */
 export const companyContact = {
-  phone: "+91 99598 20874",
-  phoneHref: "tel:+919959820874",
-  whatsApp: "+91 93986 82206",
-  whatsAppHref: "https://wa.me/919398682206",
-  email: "info@digicarotene.com",
-  emailHref: "mailto:info@digicarotene.com",
-  address:
-    "Dwaraka Pride, Plot No. 4/1, Survey No. 64, Huda Techno Enclave, HITEC City, Madhapur, Hyderabad 500081",
-  hours: "Mon–Sat, 10 am–7 pm",
-  domain: "digicarotene.in",
+  phone: BRAND.contact.phone,
+  phoneHref: `tel:+${digitsOnly(BRAND.contact.phone)}`,
+  whatsApp: BRAND.contact.whatsApp,
+  whatsAppHref: `https://wa.me/${digitsOnly(BRAND.contact.whatsApp)}`,
+  email: BRAND.contact.email,
+  emailHref: `mailto:${BRAND.contact.email}`,
+  address: BRAND.contact.address,
+  hours: BRAND.contact.hours,
+  domain: new URL(BRAND.siteUrl).host,
 } as const;

@@ -4,7 +4,7 @@ import type { AdAccount, OrganicAccount } from "@/features/growth-and-analytics/
 import {
   fetchAdAccountsByClientId,
   fetchOrganicAccountsByClientId,
-} from "@/services/growthAccountsService";
+} from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type ClientGrowthAccounts = {

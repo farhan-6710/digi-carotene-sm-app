@@ -1,6 +1,7 @@
-import type { Post, Slot, SlotClient } from "@/features/posts-management/types/types";
+import type { Post } from "@/features/posts-management/types/types";
+import type { Slot, SlotClient } from "@/features/posts-management/types/postCalendarSlots";
 import { getDayLabel } from "@/features/posts-management/utils/calendarUtils";
-import { comparePostTimes } from "@/features/posts-management/utils/postScheduleUtils";
+import { comparePostTimes } from "@/features/posts-management/utils/postTimeUtils";
 
 export function postToSlotClient(post: Post): SlotClient {
   return {

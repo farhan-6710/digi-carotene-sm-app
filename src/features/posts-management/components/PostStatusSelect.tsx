@@ -5,7 +5,7 @@ import {
   POST_STATUS_SELECT_OPTIONS,
   type PostStatusSelectId,
 } from "@/features/posts-management/constants/postStatusSelect";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 type PostStatusSelectProps = {
   value: PostStatusSelectId;

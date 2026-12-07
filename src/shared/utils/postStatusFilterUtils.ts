@@ -46,29 +46,3 @@ export function resolveStatusesForFetch(
 
   return state.statuses;
 }
-
-export function filterPostsByStatus<T extends { status: StatusKey }>(
-  items: T[],
-  state: PostStatusFilterState,
-): T[] {
-  if (state.showAll) {
-    return items;
-  }
-
-  if (state.statuses.length === 0) {
-    return [];
-  }
-
-  return items.filter((item) => state.statuses.includes(item.status));
-}
-
-export function filterPostsByMonth<T extends { to_be_posted_date: string }>(
-  items: T[],
-  year: number,
-  month: number,
-): T[] {
-  return items.filter((item) => {
-    const [itemYear, itemMonth] = item.to_be_posted_date.split("-").map(Number);
-    return itemYear === year && itemMonth === month;
-  });
-}

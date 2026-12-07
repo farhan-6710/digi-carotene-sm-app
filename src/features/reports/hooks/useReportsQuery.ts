@@ -6,7 +6,7 @@ import type {
   ReportPostRow,
   ReportStatCard,
 } from "@/features/reports/types/types";
-import { fetchPostsForDateRange } from "@/services/reportsService";
+import { fetchPostsForDateRange } from "@/services/analytics/reportsService";
 import {
   formatReportDateRangeLabel,
   toReportDateString,

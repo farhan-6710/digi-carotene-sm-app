@@ -1,5 +1,5 @@
 import type { SalesFilterBarProps } from "@/features/analytics/types/components";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 /** Owner (managers/admins only) + Source filters. The period comes from the page picker. */
 export function SalesFilterBar({

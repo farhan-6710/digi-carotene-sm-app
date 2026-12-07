@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import type { MoveContentsToProjectDialogProps } from "@/features/production-planner/types/components";
 import { Button } from "@/shared/ui/button";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 import {
   Dialog,
   DialogClose,

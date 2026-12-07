@@ -1,12 +1,12 @@
 import { useCallback, useMemo } from "react";
 
-import { fetchAdMetricsByAdset } from "@/services/adMetricsService";
-import { fetchAdsByAdset } from "@/services/adsService";
+import { fetchAdMetricsByAdset } from "@/services/growth/adMetricsService";
+import { fetchAdsByAdset } from "@/services/growth/adsService";
 import {
   fetchAdsetMetricsByAdsetId,
   fetchAdsetNeighborIds,
-} from "@/services/adsetMetricsService";
-import { fetchAdsetById } from "@/services/adsetsService";
+} from "@/services/growth/adsetMetricsService";
+import { fetchAdsetById } from "@/services/growth/adsetsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type {

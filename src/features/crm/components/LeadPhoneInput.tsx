@@ -5,7 +5,7 @@ import type { LeadPhoneInputProps } from "@/features/crm/types/components";
 import { phoneCountryOptions } from "@/features/crm/utils/phoneCountryUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 /** Country picker (default India) + national number. */
 export function LeadPhoneInput({

@@ -3,9 +3,9 @@ import { useMemo } from "react";
 
 import type { ProductionPlanMultiSelectProps } from "@/features/production-planner/types/components";
 import { getProductionPlanDisplayLabel } from "@/features/production-planner/utils/productionPlanFormUtils";
-import { fetchProductionPlans } from "@/services/productionPlansService";
+import { fetchProductionPlans } from "@/services/production/productionPlansService";
 import { useLazyEntityList } from "@/shared/hooks/useLazyEntityList";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 export function ProductionPlanMultiSelect({
   value,

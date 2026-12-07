@@ -9,7 +9,7 @@ import {
 } from "@/shared/ui/popover";
 import { POST_AVAILABLE_TIMES } from "@/features/posts-management/constants/postSchedule";
 import { cn } from "@/shared/lib/utils";
-import type { PostTimeSelectProps } from "@/features/posts-management/types/components";
+import type { PostTimeSelectProps } from "@/features/posts-management/types/postDialog";
 
 export function PostTimeSelect({
   selectedTime,

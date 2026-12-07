@@ -5,8 +5,8 @@ import {
   TASK_PRIORITIES,
 } from "@/features/tasks-management/constants/taskPriorities";
 import type { TaskPriority } from "@/features/tasks-management/types/types";
-import type { TaskPrioritySelectProps } from "@/features/tasks-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { TaskPrioritySelectProps } from "@/features/tasks-management/types/taskFilters";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TaskPrioritySelect({
   value,

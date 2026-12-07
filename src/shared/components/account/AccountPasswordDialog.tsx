@@ -1,13 +1,8 @@
-import { useState } from "react";
-
-import {
-  ACCOUNT_PASSWORD_HINT,
-  ACCOUNT_PASSWORD_MIN_LENGTH,
-} from "@/shared/constants/accountPassword";
-import type { AccountPasswordDialogProps } from "@/shared/components/account/types";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
-import { removePasswordLogin, updatePassword } from "@/services/authService";
-import { showToast } from "@/shared/utils/showToast";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
+import { PasswordInput } from "@/shared/components/PasswordInput";
+import { ACCOUNT_PASSWORD_HINT } from "@/shared/constants/accountPassword";
+import { useAccountPasswordForm } from "@/shared/hooks/useAccountPasswordForm";
+import type { AccountPasswordDialogProps } from "@/shared/types/account";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -19,7 +14,6 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { Label } from "@/shared/ui/label";
-import { PasswordInput } from "@/shared/ui/PasswordInput";
 
 export function AccountPasswordDialog({
   open,
@@ -28,80 +22,11 @@ export function AccountPasswordDialog({
   isChange,
   canRemove,
 }: AccountPasswordDialogProps) {
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
-  const [isRemoveConfirmOpen, setIsRemoveConfirmOpen] = useState(false);
-  const [isRemoving, setIsRemoving] = useState(false);
-
-  function resetForm() {
-    setPassword("");
-    setConfirm("");
-  }
-
-  async function handleSave() {
-    if (password.length < ACCOUNT_PASSWORD_MIN_LENGTH) {
-      showToast(
-        "error",
-        `Password must be at least ${ACCOUNT_PASSWORD_MIN_LENGTH} characters.`,
-      );
-      return;
-    }
-    if (password !== confirm) {
-      showToast("error", "Passwords do not match.");
-      return;
-    }
-
-    setIsSaving(true);
-    const error = await updatePassword(password);
-    setIsSaving(false);
-
-    if (error) {
-      showToast("error", error.message);
-      return;
-    }
-
-    showToast(
-      "success",
-      isChange
-        ? "Password changed successfully."
-        : "Password set. You can sign in with your email and this password.",
-    );
-    resetForm();
-    onOpenChange(false);
-  }
-
-  async function handleRemove() {
-    setIsRemoving(true);
-    const error = await removePasswordLogin();
-    setIsRemoving(false);
-    setIsRemoveConfirmOpen(false);
-
-    if (error) {
-      showToast("error", error.message);
-      return;
-    }
-
-    showToast(
-      "success",
-      "Password login removed. You can still sign in with Google or your other connected method.",
-    );
-    resetForm();
-    onOpenChange(false);
-  }
+  const form = useAccountPasswordForm({ onOpenChange, isChange });
 
   return (
     <>
-      <Dialog
-        open={open}
-        onOpenChange={(next) => {
-          if (!next) {
-            resetForm();
-            setIsRemoveConfirmOpen(false);
-          }
-          onOpenChange(next);
-        }}
-      >
+      <Dialog open={open} onOpenChange={form.handleDialogOpenChange}>
         <DialogContent className="max-w-md!">
           <DialogHeader>
             <DialogTitle>
@@ -125,9 +50,9 @@ export function AccountPasswordDialog({
               <PasswordInput
                 id="account-password"
                 autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                disabled={isSaving || isRemoving}
+                value={form.password}
+                onChange={(event) => form.setPassword(event.target.value)}
+                disabled={form.isBusy}
               />
             </div>
 
@@ -136,9 +61,9 @@ export function AccountPasswordDialog({
               <PasswordInput
                 id="account-password-confirm"
                 autoComplete="new-password"
-                value={confirm}
-                onChange={(event) => setConfirm(event.target.value)}
-                disabled={isSaving || isRemoving}
+                value={form.confirm}
+                onChange={(event) => form.setConfirm(event.target.value)}
+                disabled={form.isBusy}
               />
             </div>
           </div>
@@ -149,8 +74,8 @@ export function AccountPasswordDialog({
                 type="button"
                 variant="destructive-outline"
                 className="mr-auto"
-                disabled={isSaving || isRemoving}
-                onClick={() => setIsRemoveConfirmOpen(true)}
+                disabled={form.isBusy}
+                onClick={() => form.setIsRemoveConfirmOpen(true)}
               >
                 Remove password
               </Button>
@@ -159,17 +84,17 @@ export function AccountPasswordDialog({
               <Button
                 type="button"
                 variant="outline"
-                disabled={isSaving || isRemoving}
+                disabled={form.isBusy}
               >
                 Cancel
               </Button>
             </DialogClose>
             <Button
               type="button"
-              disabled={isSaving || isRemoving || !password || !confirm}
-              onClick={() => void handleSave()}
+              disabled={form.isBusy || !form.password || !form.confirm}
+              onClick={() => void form.save()}
             >
-              {isSaving
+              {form.isSaving
                 ? "Saving..."
                 : isChange
                   ? "Update password"
@@ -180,14 +105,14 @@ export function AccountPasswordDialog({
       </Dialog>
 
       <ConfirmationModal
-        open={isRemoveConfirmOpen}
-        onOpenChange={setIsRemoveConfirmOpen}
+        open={form.isRemoveConfirmOpen}
+        onOpenChange={form.setIsRemoveConfirmOpen}
         title="Remove password login?"
         description="You will no longer be able to sign in with email and password. Other connected methods still work."
         confirmLabel="Remove password"
         confirmVariant="destructive"
-        loading={isRemoving}
-        onConfirm={() => void handleRemove()}
+        loading={form.isRemoving}
+        onConfirm={() => void form.remove()}
       />
     </>
   );

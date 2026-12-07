@@ -10,12 +10,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/shared/ui/pagination";
-
-type DirectoryPaginationProps = {
-  page: number;
-  pageCount: number;
-  onPageChange: (page: number) => void;
-};
+import type { DirectoryPaginationProps } from "@/shared/types/sharedComponents";
 
 export function DirectoryPagination({
   page,

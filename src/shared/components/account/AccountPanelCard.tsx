@@ -1,4 +1,4 @@
-import type { AccountPanelCardProps } from "@/shared/components/account/types";
+import type { AccountPanelCardProps } from "@/shared/types/account";
 
 export function AccountPanelCard({ title, children }: AccountPanelCardProps) {
   return (

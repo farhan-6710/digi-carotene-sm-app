@@ -3,8 +3,8 @@ import { useCallback, useMemo } from "react";
 import {
   fetchDailyFollowersForProfile,
   sumFollowersGained,
-} from "@/services/instagramDailyFollowersService";
-import { fetchPastPostsForProfile } from "@/services/pastPostsMetricsService";
+} from "@/services/growth/instagramDailyFollowersService";
+import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import { buildDashboardStatCards } from "../../utils/dashboard/dashboardMetrics";

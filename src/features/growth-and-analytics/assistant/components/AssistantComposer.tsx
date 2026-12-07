@@ -2,6 +2,7 @@ import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { Keyboard, SendHorizontal } from "lucide-react";
 
 import type { AssistantComposerProps } from "../types/components";
+import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
 
 const MAX_LENGTH = 2_000;
@@ -32,7 +33,7 @@ export function AssistantComposer({ disabled, onSend }: AssistantComposerProps) 
     <form onSubmit={send} className="shrink-0 px-4 pt-2 pb-3">
       <div className="flex items-end gap-2 rounded-3xl border border-border bg-card py-1.5 pr-1.5 pl-4 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
         <label htmlFor="growth-assistant-input" className="sr-only">
-          Ask Pulse
+          Ask {BRAND.assistant.name}
         </label>
         <textarea
           id="growth-assistant-input"

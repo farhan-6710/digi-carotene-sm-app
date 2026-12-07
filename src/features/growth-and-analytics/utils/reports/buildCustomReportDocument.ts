@@ -1,11 +1,12 @@
-import { fetchAdCampaignMetricsForAccount } from "@/services/adCampaignMetricsService";
+import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
 import {
   fetchAdAccounts,
   fetchOrganicAccounts,
-} from "@/services/growthAccountsService";
-import { fetchDailyFollowersForProfile } from "@/services/instagramDailyFollowersService";
-import { fetchPastPostsForProfile } from "@/services/pastPostsMetricsService";
-import { fetchInstagramProfileByOrganicAccountId } from "@/services/instagramProfilesService";
+} from "@/services/growth/growthAccountsService";
+import { fetchDailyFollowersForProfile } from "@/services/growth/instagramDailyFollowersService";
+import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
+import { fetchInstagramProfileByOrganicAccountId } from "@/services/growth/instagramProfilesService";
+import { BRAND } from "@/shared/constants/brand";
 import {
   formatCompact,
   formatCpm,
@@ -324,7 +325,7 @@ export async function buildCustomReportDocument(input: {
   }
 
   return {
-    title: "Digi Carotene Growth Report",
+    title: `${BRAND.name} Growth Report`,
     generatedAtLabel: new Date().toLocaleString(),
     periodLabel: formatCustomReportPeriodLabel(input.from, input.to),
     sections,

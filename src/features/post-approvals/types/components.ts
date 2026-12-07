@@ -18,3 +18,13 @@ export type PostApprovalRejectDialogProps = {
   isSubmitting: boolean;
   onConfirm: (reason: string) => void;
 };
+
+export type PostApprovalsTableRowProps = {
+  request: PostApprovalRequest;
+  isReviewing: boolean;
+  isDismissing: boolean;
+  showDismiss: boolean;
+  onApprove: (requestId: string) => void;
+  onReject: (requestId: string) => void;
+  onDismiss?: (requestId: string) => void;
+};

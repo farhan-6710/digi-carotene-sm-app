@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 import { GROWTH_REPORT_ACCOUNT_PARAM } from "../../constants/shared/growthUrlParams";
 import { useGrowthSelectedAccount } from "../../hooks/shared/useGrowthSelectedAccount";

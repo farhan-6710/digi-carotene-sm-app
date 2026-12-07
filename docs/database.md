@@ -4,11 +4,7 @@ Postgres on **Supabase**. Schema lives in numbered SQL files under [`scripts/mig
 
 - **New project:** run only `001_initial_schema.sql`.
 - **Existing project:** run only files you have not applied yet, in order (`002` → current).
-- **Never edit** an old migration. Add `042_…sql` (next number) instead.
-
-### Must follow — V1 SQL
-
-SQL queries as simple as possible. No massive DB operations. Beginner-friendly V1: flat tables + simple filters; avoid RPCs, heavy triggers, and audit chains unless there is no simpler way.
+- **Never edit** an old migration. Add the next number instead. SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
 
 ---
 
@@ -50,7 +46,7 @@ leads   (flat CRM table — not tied to a client in V1)
   └── lead_calls
 ```
 
-Rules: a **client** is a company. An **SM project** (`sm_projects`) is one social engagement (profile URLs + manager). A **dev project** (`dev_projects`) is a separate development engagement. An **other project** (`other_projects`) is any other client engagement (start / ETA, no tech URLs). A **post** belongs to an SM project. A **task** belongs to exactly one of SM, Dev, or Other. Same brand, different social accounts → another SM project. No SM project, no post.
+Domain rules (client, projects, posts, tasks): [PRD.md](./PRD.md#feature-rules). No SM project, no post.
 
 ---
 
@@ -97,17 +93,9 @@ Types for the UI live in `src/features/<feature>/types/types.ts` — not duplica
 
 ---
 
-## RLS (V1)
+## RLS
 
-Authenticated **team** users (`profiles.role = 'team'`): full CRUD on operational tables. **Client** portal: SELECT own `clients` row and posts under that client’s SM projects; SELECT own SM/Dev/Other projects; SELECT all tasks on those SM/Dev/Other projects; read/write own task messages; read all subtasks on those tasks (update only if raiser/assignee); SELECT own production plans + items and UPDATE items on own plans (client approval, migration 096); SELECT/INSERT own `shoot_bookings` (future only) and cancel own booked rows. Team reads all shoot bookings; only admin/manager update them (migration 098). Other clients' busy shoot times come from `fetch_shoot_busy_slots` (date + times only, no client details). Growth tables use authenticated access; the UI scopes by `client_id`. PHP crons use the **service_role** key (bypasses RLS).
-
-Public share links:
-
-1. Team user copies a link → app writes a UUID into `sm_projects.share_token` or `production_plans.share_token` (once).
-2. Guest opens `/share/project/:token` or `/share/plan/:token` with **no login**.
-3. The page calls `fetch_shared_project` / `fetch_shared_production_plan` (those two functions exist so guests can read **one** shared record without opening the whole table). View-only. Refresh to see new data.
-
-Client approval is edited in the **client portal**, not on the share URL.
+Policies, roles and share-link functions: [SECURITY.md](./SECURITY.md#row-level-security-v1).
 
 ---
 

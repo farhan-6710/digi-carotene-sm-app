@@ -2,7 +2,7 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Task } from "@/features/tasks-management/types/types";
-import { fetchTasksForMember } from "@/services/tasksService";
+import { fetchTasksForMember } from "@/services/tasks/tasksService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useTasksQuery() {

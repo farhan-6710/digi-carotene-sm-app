@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 
-import { projectKindLabel } from "@/features/projects-management/utils/projectKindUtils";
+import { projectKindLabel } from "@/features/sm-projects/utils/projectKindUtils";
 import type {
   ManagedProjectSummary,
   MemberPlanAssignment,

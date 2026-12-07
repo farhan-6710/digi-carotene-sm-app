@@ -1,7 +1,7 @@
 import type { AuthError } from "@supabase/supabase-js";
 
 import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/features/auth/constants/oauthRoutes";
-import { supabase } from "@/services/supabaseClient";
+import { fetchSessionCheck, onSignedIn } from "@/services/auth/authSessionService";
 
 export type OAuthPopupResult =
   | { ok: true }
@@ -35,7 +35,7 @@ export function openOAuthPopup(oauthUrl: string): Promise<OAuthPopupResult> {
       settled = true;
       window.removeEventListener("message", onMessage);
       window.clearInterval(closedPoll);
-      subscription.unsubscribe();
+      unsubscribe();
       if (!popup.closed) {
         popup.close();
       }
@@ -68,8 +68,8 @@ export function openOAuthPopup(oauthUrl: string): Promise<OAuthPopupResult> {
         return;
       }
 
-      void supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
+      void fetchSessionCheck().then(({ hasSession }) => {
+        if (hasSession) {
           finish({ ok: true });
         } else {
           finish({ ok: false, error: null, cancelled: true });
@@ -77,13 +77,7 @@ export function openOAuthPopup(oauthUrl: string): Promise<OAuthPopupResult> {
       });
     }, 400);
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) {
-        finish({ ok: true });
-      }
-    });
+    const unsubscribe = onSignedIn(() => finish({ ok: true }));
 
     window.addEventListener("message", onMessage);
   });

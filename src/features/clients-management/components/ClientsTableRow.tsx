@@ -1,4 +1,3 @@
-import { Pencil } from "lucide-react";
 
 import { buildClientDetailPath } from "@/features/clients-management/constants/routes";
 import {
@@ -15,8 +14,10 @@ import type { ClientsTableRowProps } from "@/features/clients-management/types/c
 import { ActiveStatusLabel } from "@/shared/components/ActiveStatusSwitchField";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
-import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
+import { EmptyDash } from "@/shared/components/EmptyDash";
+import { toExternalUrl } from "@/shared/utils/externalUrl";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 
 export function ClientsTableRow({
   client,
@@ -51,18 +52,18 @@ export function ClientsTableRow({
 
       <div className="text-sm text-muted-foreground">
         {client.primary_contact_name || (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         )}
       </div>
 
       <div className="text-sm text-muted-foreground">
-        {client.mobile_number || <span className="text-muted-foreground/50">—</span>}
+        {client.mobile_number || <EmptyDash />}
       </div>
 
       <div className="text-sm text-muted-foreground">
         {website ? (
           <a
-            href={website.startsWith("http") ? website : `https://${website}`}
+            href={toExternalUrl(website)}
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary hover:underline"
@@ -71,17 +72,17 @@ export function ClientsTableRow({
             {website}
           </a>
         ) : (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         )}
       </div>
 
       <div className="truncate text-sm text-muted-foreground">
-        {client.account_owner?.member_name ?? <span className="text-muted-foreground/50">—</span>}
+        {client.account_owner?.member_name ?? <EmptyDash />}
       </div>
 
       <div className="text-sm text-muted-foreground tabular-nums">
         {client.retainer_monthly === null ? (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         ) : (
           formatRupees(client.retainer_monthly)
         )}
@@ -98,7 +99,7 @@ export function ClientsTableRow({
         {client.renewal_date ? (
           formatClientDate(client.renewal_date)
         ) : (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         )}
       </div>
 
@@ -108,18 +109,7 @@ export function ClientsTableRow({
 
       <div className="flex justify-end gap-2 text-right">
         {canEdit ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
-            onClick={(event) => {
-              stopDirectoryRowNav(event);
-              onEditClient(client);
-            }}
-          >
-            <Pencil className="size-3.5" />
-            <span className="sr-only">Edit Client</span>
-          </Button>
+          <DirectoryRowEditButton label="Edit client" onClick={() => onEditClient(client)} />
         ) : null}
       </div>
     </DirectoryTableRow>

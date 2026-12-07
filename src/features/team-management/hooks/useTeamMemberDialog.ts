@@ -1,178 +1,80 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
-import type { TeamMember } from "@/features/team-management/types/types";
 import type {
   TeamMemberFormField,
   TeamMemberFormValues,
-} from "@/features/team-management/utils/teamMemberFormUtils";
+  UseTeamMemberDialogOptions,
+} from "@/features/team-management/types/teamMemberForm";
+import type { TeamMember } from "@/features/team-management/types/types";
 import {
   emptyTeamMemberFormValues,
   teamMemberToFormValues,
+  toTeamMemberInput,
   validateTeamMemberForm,
 } from "@/features/team-management/utils/teamMemberFormUtils";
-import {
-  createTeamMember,
-  deleteTeamMember,
-  isTeamMemberStillLinkedError,
-  updateTeamMember,
-} from "@/services/teamMembersService";
-import { showToast } from "@/shared/utils/showToast";
+import { createTeamMember, updateTeamMember } from "@/services/team/teamMembersService";
+import { deleteTeamMember, isTeamMemberStillLinkedError } from "@/services/team/teamMemberDeleteService";
+import { useFormDialogState } from "@/shared/hooks/useFormDialogState";
 
-type UseTeamMemberDialogOptions = {
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useTeamMemberDialog({
-  reload,
-  setError,
-}: UseTeamMemberDialogOptions) {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [values, setValues] = useState<TeamMemberFormValues>(
-    emptyTeamMemberFormValues,
-  );
-
-  const resetForm = useCallback(() => {
-    setValues(emptyTeamMemberFormValues());
-    setEditingMemberId(null);
-  }, []);
-
-  const onFieldChange = useCallback(
-    (field: TeamMemberFormField, value: string) => {
-      setValues((current) => ({ ...current, [field]: value }));
-    },
-    [],
-  );
-
-  const onOnLeaveChange = useCallback((onLeave: boolean) => {
-    setValues((current) => ({ ...current, onLeave }));
-  }, []);
-
-  const handleDialogOpenChange = useCallback(
-    (open: boolean) => {
-      setIsDialogOpen(open);
-      if (!open) {
-        resetForm();
-      }
-    },
-    [resetForm],
-  );
-
-  const openAddDialog = useCallback(() => {
-    resetForm();
-    setIsDialogOpen(true);
-  }, [resetForm]);
-
-  const openEditDialog = useCallback((member: TeamMember) => {
-    setEditingMemberId(member.id);
-    setValues(teamMemberToFormValues(member));
-    setIsDialogOpen(true);
-  }, []);
+export function useTeamMemberDialog({ reload, setError }: UseTeamMemberDialogOptions) {
+  const form = useFormDialogState<TeamMemberFormValues>({
+    emptyValues: emptyTeamMemberFormValues,
+    reload,
+    setError,
+    saveErrorMessage: "Failed to save team member.",
+    deleteErrorMessage: "Failed to delete team member.",
+  });
+  const { values, setValues, editingId, runSave, runRemove, openAdd, openEdit } = form;
 
   const saveMember = useCallback(async () => {
-    if (isSaving) {
-      return;
-    }
-
     const validationError = validateTeamMemberForm(values);
     if (validationError) {
       setError(validationError);
       return;
     }
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
-      const payload = {
-        memberName: values.memberName.trim(),
-        email: values.email.trim(),
-        mobileNumber: values.mobileNumber.trim() || null,
-        teamRole: values.teamRole,
-        onLeave: values.onLeave,
-      };
-
-      const memberName = values.memberName.trim();
-
-      if (editingMemberId) {
-        await updateTeamMember(editingMemberId, payload);
-        showToast("success", `"${memberName}" updated successfully.`);
-      } else {
-        await createTeamMember(payload);
-        showToast("success", `"${memberName}" added successfully.`);
+    await runSave(async () => {
+      const input = toTeamMemberInput(values);
+      if (editingId) {
+        await updateTeamMember(editingId, input);
+        return `"${input.memberName}" updated successfully.`;
       }
+      await createTeamMember(input);
+      return `"${input.memberName}" added successfully.`;
+    });
+  }, [editingId, runSave, setError, values]);
 
-      await reload();
-      handleDialogOpenChange(false);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to save team member.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
-    }
-  }, [
-    editingMemberId,
-    handleDialogOpenChange,
-    isSaving,
-    reload,
-    setError,
-    values,
-  ]);
-
+  /** Without `force`, a "still linked" error is rethrown so the dialog can offer a forced removal. */
   const removeMember = useCallback(
     async (options?: { force?: boolean }) => {
-      if (!editingMemberId || isSaving) {
-        return;
-      }
-
-      setIsSaving(true);
-      setError(null);
-
-      try {
-        const memberName = values.memberName.trim();
-        await deleteTeamMember(editingMemberId, options);
-        await reload();
-        handleDialogOpenChange(false);
-        showToast("success", `"${memberName}" removed successfully.`);
-      } catch (err) {
-        if (!options?.force && isTeamMemberStillLinkedError(err)) {
-          throw err;
-        }
-        const message =
-          err instanceof Error ? err.message : "Failed to delete team member.";
-        setError(message);
-        showToast("error", message);
-      } finally {
-        setIsSaving(false);
-      }
+      const memberName = values.memberName.trim();
+      await runRemove(
+        async (memberId) => {
+          await deleteTeamMember(memberId, options);
+          return `"${memberName}" removed successfully.`;
+        },
+        (err) => !options?.force && isTeamMemberStillLinkedError(err),
+      );
     },
-    [
-      editingMemberId,
-      handleDialogOpenChange,
-      isSaving,
-      reload,
-      setError,
-      values.memberName,
-    ],
+    [runRemove, values.memberName],
   );
 
   return {
-    openAddDialog,
-    openEditDialog,
+    openAddDialog: useCallback(() => openAdd(), [openAdd]),
+    openEditDialog: useCallback(
+      (member: TeamMember) => openEdit(member.id, teamMemberToFormValues(member)),
+      [openEdit],
+    ),
     dialog: {
-      open: isDialogOpen,
-      onOpenChange: handleDialogOpenChange,
-      isEditing: editingMemberId !== null,
-      isSaving,
+      open: form.isOpen,
+      onOpenChange: form.handleOpenChange,
+      isEditing: editingId !== null,
+      isSaving: form.isSaving,
       values,
-      onFieldChange,
-      onOnLeaveChange,
+      onFieldChange: (field: TeamMemberFormField, value: string) =>
+        setValues((current) => ({ ...current, [field]: value })),
+      onOnLeaveChange: (onLeave: boolean) => setValues((current) => ({ ...current, onLeave })),
       onSave: saveMember,
-      onDelete: editingMemberId ? removeMember : undefined,
+      onDelete: editingId ? removeMember : undefined,
     },
   };
 }

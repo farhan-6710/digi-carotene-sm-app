@@ -1,0 +1,68 @@
+{
+  "name": "Digi Carotene",
+  "tagline": "Digital Marketing Agency",
+  "description": "Full-service digital marketing with a unified workspace to manage clients, projects, content calendars, and publishing.",
+  "shortDescription": "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",
+  "positioning": "Strategy, content calendars, and social campaigns — managed in one service workspace for our team and your brand.",
+  "assistant": {
+    "name": "Pulse"
+  },
+  "siteUrl": "https://digicarotene.in",
+  "contact": {
+    "phone": "+91 99598 20874",
+    "whatsApp": "+91 93986 82206",
+    "email": "info@digicarotene.com",
+    "address": "Dwaraka Pride, Plot No. 4/1, Survey No. 64, Huda Techno Enclave, HITEC City, Madhapur, Hyderabad 500081",
+    "hours": "Mon–Sat, 10 am–7 pm"
+  },
+  "logo": {
+    "favicon": {
+      "light": "/favicon.ico",
+      "dark": "/favicon.ico"
+    },
+    "appleTouch": ""
+  },
+  "seo": {
+    "title": "Digi Carotene",
+    "description": "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",
+    "locale": "en",
+    "themeColor": "",
+    "image": {
+      "url": "",
+      "width": null,
+      "height": null,
+      "type": "",
+      "alt": ""
+    }
+  },
+  "portals": {
+    "team": {
+      "id": "team",
+      "key": "team",
+      "name": "Team Portal",
+      "label": "Team Portal",
+      "subtitle": "For Digi Carotene team",
+      "description": "Manage clients and projects, schedule posts, assign team members, and run analytics and reports across the agency.",
+      "routeBase": "/team-portal",
+      "features": [
+        { "name": "Clients, projects, and post calendar", "description": "" },
+        { "name": "Team roles and project assignments", "description": "" },
+        { "name": "Analytics, reports, and publishing tools", "description": "" }
+      ]
+    },
+    "client": {
+      "id": "client",
+      "key": "client",
+      "name": "Client Portal",
+      "label": "Client Portal",
+      "subtitle": "For registered brands",
+      "description": "View your content calendar, track post status, and review account details for your brand.",
+      "routeBase": "/client-portal",
+      "features": [
+        { "name": "Scheduled posts and publishing status", "description": "" },
+        { "name": "Read-only campaign overview", "description": "" },
+        { "name": "Account and performance snapshot", "description": "" }
+      ]
+    }
+  }
+}

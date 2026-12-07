@@ -1,81 +1,50 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
+import type { TeamMemberActionsOptions } from "@/features/team-management/types/types";
 import {
   assignMemberToProductionPlan,
   endProductionPlanAssignment,
-} from "@/services/productionPlanTeamMembersService";
-import { showToast } from "@/shared/utils/showToast";
+} from "@/services/production/productionPlanTeamMembersService";
+import { useAsyncAction } from "@/shared/hooks/useAsyncAction";
 
-type UseTeamMemberPlanActionsOptions = {
-  memberId: string;
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useTeamMemberPlanActions({
-  memberId,
-  reload,
-  setError,
-}: UseTeamMemberPlanActionsOptions) {
-  const [isSaving, setIsSaving] = useState(false);
+/** Assign a member to production plans or end one of their plan seats. */
+export function useTeamMemberPlanActions({ memberId, reload, setError }: TeamMemberActionsOptions) {
+  const { isRunning, run } = useAsyncAction(setError);
 
   const assignPlan = useCallback(
     async (planIds: string[]) => {
-      if (!memberId || isSaving || planIds.length === 0) {
-        return;
-      }
-
-      setIsSaving(true);
-      setError(null);
-
-      try {
-        for (const planId of planIds) {
-          await assignMemberToProductionPlan(memberId, planId);
-        }
-        await reload();
-        showToast(
-          "success",
-          planIds.length > 1
-            ? `${planIds.length} plans assigned successfully.`
-            : "Plan assigned successfully.",
-        );
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : "Failed to assign plan.";
-        setError(message);
-        showToast("error", message);
-        await reload();
-      } finally {
-        setIsSaving(false);
-      }
+      if (!memberId || planIds.length === 0) return;
+      await run(
+        async () => {
+          try {
+            for (const planId of planIds) {
+              await assignMemberToProductionPlan(memberId, planId);
+            }
+          } finally {
+            // Reload on failure too: earlier plans in the list may already be assigned.
+            await reload();
+          }
+          return planIds.length > 1 ? `${planIds.length} plans assigned successfully.` : "Plan assigned successfully.";
+        },
+        { errorMessage: "Failed to assign plan." },
+      );
     },
-    [memberId, isSaving, reload, setError],
+    [memberId, reload, run],
   );
 
   const endAssignment = useCallback(
     async (assignmentId: string) => {
-      if (isSaving) {
-        return;
-      }
-
-      setIsSaving(true);
-      setError(null);
-
-      try {
-        await endProductionPlanAssignment(assignmentId);
-        await reload();
-        showToast("success", "Plan assignment ended successfully.");
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : "Failed to end assignment.";
-        setError(message);
-        showToast("error", message);
-      } finally {
-        setIsSaving(false);
-      }
+      await run(
+        async () => {
+          await endProductionPlanAssignment(assignmentId);
+          await reload();
+          return "Plan assignment ended successfully.";
+        },
+        { errorMessage: "Failed to end assignment." },
+      );
     },
-    [isSaving, reload, setError],
+    [reload, run],
   );
 
-  return { isSaving, assignPlan, endAssignment };
+  return { isSaving: isRunning, assignPlan, endAssignment };
 }

@@ -5,8 +5,8 @@ import {
   TASK_STATUS_FILTER_LABELS,
   type TaskStatusFilterId,
 } from "@/features/tasks-management/constants/taskStatusFilter";
-import type { TaskStatusFilterProps } from "@/features/tasks-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { TaskStatusFilterProps } from "@/features/tasks-management/types/taskFilters";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TaskStatusFilter({
   value,

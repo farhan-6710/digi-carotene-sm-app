@@ -1,9 +1,10 @@
 import { format } from "date-fns";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
 import { PostContentDetails } from "@/features/posts-management/components/PostContentDetails";
 import { PostDetailSummary } from "@/features/posts-management/components/PostDetailSummary";
+import { PostDetailBackButton } from "@/features/posts-management/components/PostDetailBackButton";
 import { PostDialog } from "@/features/posts-management/components/PostDialog";
 import {
   buildPostsDayPath,
@@ -21,29 +22,6 @@ import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
 import { Button } from "@/shared/ui/button";
 
-function PostDetailBackButton({
-  fallbackTo,
-  label,
-}: {
-  fallbackTo: string;
-  label: string;
-}) {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      className="rounded-full"
-      onClick={() => navigateBackOrFallback(navigate, location, fallbackTo)}
-    >
-      <ArrowLeft className="mr-2 size-4" />
-      {label}
-    </Button>
-  );
-}
-
 export function PostDetailPage() {
   const { postId = "" } = useParams();
   const navigate = useNavigate();
@@ -52,25 +30,13 @@ export function PostDetailPage() {
   const { post, contentView, isLoading, error, setError, reload } =
     usePostDetailQuery(postId);
 
-  const scheduleDate = post
-    ? parseUrlDateParam(post.to_be_posted_date)
-    : null;
-  const fallbackTo = scheduleDate
-    ? buildPostsDayPath(scheduleDate)
-    : POSTS_MANAGEMENT_PATH;
+  const scheduleDate = post ? parseUrlDateParam(post.to_be_posted_date) : null;
+  const fallbackTo = scheduleDate ? buildPostsDayPath(scheduleDate) : POSTS_MANAGEMENT_PATH;
   const backLabel = scheduleDate ? "Back" : "Back to calendar";
 
-  const { openEditDialogFromPost, dialog } = usePostDialog({
-    slots: [],
-    reload: async () => {
-      await reload();
-    },
-    setError,
-  });
+  const { openEditDialogFromPost, dialog } = usePostDialog({ slots: [], reload, setError });
 
-  const backButton = (
-    <PostDetailBackButton fallbackTo={fallbackTo} label={backLabel} />
-  );
+  const backButton = <PostDetailBackButton fallbackTo={fallbackTo} label={backLabel} />;
 
   if (isLoading && !post) {
     return <DetailPageLoading backButton={backButton} />;
@@ -82,12 +48,7 @@ export function PostDetailPage() {
         <PageHeader
           heading="Post"
           description="Post details and schedule."
-          backButton={
-            <PostDetailBackButton
-              fallbackTo={POSTS_MANAGEMENT_PATH}
-              label="Back to calendar"
-            />
-          }
+          backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />}
         />
         <ErrorBanner message={error ?? "Post not found."} />
       </section>
@@ -144,11 +105,9 @@ export function PostDetailPage() {
         {...dialog}
         onDelete={
           dialog.onDelete
-            ? () => {
-                void (async () => {
-                  await dialog.onDelete?.();
-                  navigateBackOrFallback(navigate, location, fallbackTo);
-                })();
+            ? async () => {
+                await dialog.onDelete?.();
+                navigateBackOrFallback(navigate, location, fallbackTo);
               }
             : undefined
         }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { ProjectMultiSelect } from "@/features/projects-management/components/ProjectMultiSelect";
-import type { TeamMemberAssignProjectDialogProps } from "@/features/team-management/types/components";
+import { ProjectMultiSelect } from "@/features/sm-projects/components/ProjectMultiSelect";
+import type { TeamMemberAssignProjectDialogProps } from "@/features/team-management/types/teamMemberDetail";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

@@ -6,8 +6,8 @@ import type { ClientDialogBasicFieldsProps } from "@/features/clients-management
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { useTeamMembersQuery } from "@/features/team-management/hooks/useTeamMembersQuery";
 import { formFieldClassName } from "@/shared/constants/formStyles";
-import { ComboBox } from "@/shared/ui/ComboBox";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { ComboBox } from "@/shared/components/ComboBox";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 /** Account fields (E3-S3): owner, services, retainer, contract dates, lifecycle. */
 export function ClientDialogAccountFields({

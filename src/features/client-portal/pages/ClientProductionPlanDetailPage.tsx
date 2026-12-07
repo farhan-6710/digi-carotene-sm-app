@@ -1,29 +1,17 @@
-import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router";
 
 import { CLIENT_PRODUCTION_PLANNER_PATH } from "@/features/client-portal/constants/routes";
 import { useClientProductionPlanDetailQuery } from "@/features/client-portal/hooks/useClientProductionPlanDetailQuery";
 import { ProductionPlanContentsList } from "@/features/production-planner/components/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/features/production-planner/components/ProductionPlanSummaryCard";
 import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/components";
-import { updateProductionPlanItem } from "@/services/productionPlanItemsService";
+import { updateProductionPlanItem } from "@/services/production/productionPlanItemsService";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
 import { showToast } from "@/shared/utils/showToast";
-
-function BackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={CLIENT_PRODUCTION_PLANNER_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to plans
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientProductionPlanDetailPage() {
   const { planId = "" } = useParams();
@@ -50,13 +38,13 @@ export function ClientProductionPlanDetailPage() {
   };
 
   if (isLoading) {
-    return <DetailPageLoading backButton={<BackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PRODUCTION_PLANNER_PATH} label="Back to plans" />} />;
   }
 
   if (!plan) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackButton />} />
+        <PageHeader backButton={<BackLinkButton to={CLIENT_PRODUCTION_PLANNER_PATH} label="Back to plans" />} />
         <ErrorBanner message={error ?? "Production plan not found."} />
       </section>
     );
@@ -67,7 +55,7 @@ export function ClientProductionPlanDetailPage() {
       <PageHeader
         heading={plan.plan_name}
         description="Update Client approval on each content item. Other fields are view-only."
-        backButton={<BackButton />}
+        backButton={<BackLinkButton to={CLIENT_PRODUCTION_PLANNER_PATH} label="Back to plans" />}
       />
       {error ? <ErrorBanner message={error} /> : null}
       <ProductionPlanSummaryCard plan={plan} />

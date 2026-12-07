@@ -5,7 +5,7 @@ import {
 import type { AuditLogFiltersBarProps } from "@/features/settings/types/components";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function AuditLogFiltersBar({ filters, memberOptions, onChange }: AuditLogFiltersBarProps) {
   const hasFilters = Object.values(filters).some(Boolean);

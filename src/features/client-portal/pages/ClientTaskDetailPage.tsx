@@ -1,6 +1,5 @@
-import { ArrowLeft } from "lucide-react";
 import { useMemo } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import {
@@ -13,23 +12,13 @@ import { TaskChat } from "@/features/tasks-management/components/TaskChat";
 import { TaskDetailSummary } from "@/features/tasks-management/components/TaskDetailSummary";
 import { useTaskChat } from "@/features/tasks-management/hooks/useTaskChat";
 import { useSubtasksQuery } from "@/features/tasks-management/hooks/useSubtasksQuery";
-import { buildTaskChatParticipants } from "@/features/tasks-management/utils/taskChatMentionUtils";
+import { buildTaskChatParticipants } from "@/features/tasks-management/utils/taskChatParticipantsUtils";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-
-function ClientTaskBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={CLIENT_TASKS_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to tasks
-      </Link>
-    </Button>
-  );
-}
+import { BRAND } from "@/shared/constants/brand";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientTaskDetailPage() {
   const { taskId = "" } = useParams();
@@ -45,20 +34,7 @@ export function ClientTaskDetailPage() {
     () => subtasks.map((subtask) => ({ id: subtask.id, title: subtask.title })),
     [subtasks],
   );
-  const {
-    draft,
-    setDraft,
-    isSending,
-    sendMessage,
-    editingMessageId,
-    startEdit,
-    cancelEdit,
-    requestDelete,
-    deleteConfirmOpen,
-    onDeleteConfirmOpenChange,
-    confirmDelete,
-    isDeleting,
-  } = useTaskChat({
+  const { threadProps } = useTaskChat({
     taskId,
     chatParticipants,
     reload,
@@ -66,7 +42,7 @@ export function ClientTaskDetailPage() {
   });
 
   if (isLoading && !task) {
-    return <DetailPageLoading backButton={<ClientTaskBackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_TASKS_PATH} label="Back to tasks" />} />;
   }
 
   if (!task) {
@@ -75,7 +51,7 @@ export function ClientTaskDetailPage() {
         <PageHeader
           heading="Task"
           description="Task details and chat."
-          backButton={<ClientTaskBackButton />}
+          backButton={<BackLinkButton to={CLIENT_TASKS_PATH} label="Back to tasks" />}
         />
         <ErrorBanner message={error ?? "Task not found."} />
       </section>
@@ -86,8 +62,8 @@ export function ClientTaskDetailPage() {
     <PageContent>
       <PageHeader
         heading={task.title}
-        description="Review this task and chat with the Digi Carotene team."
-        backButton={<ClientTaskBackButton />}
+        description={`Review this task and chat with the ${BRAND.name} team.`}
+        backButton={<BackLinkButton to={CLIENT_TASKS_PATH} label="Back to tasks" />}
       />
       {error ? <ErrorBanner message={error} /> : null}
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:items-stretch">
@@ -98,20 +74,9 @@ export function ClientTaskDetailPage() {
           currentClientId={clientId}
           chatParticipants={chatParticipants}
           subtasks={chatSubtasks}
-          draft={draft}
-          onDraftChange={setDraft}
-          onSend={() => void sendMessage()}
+          {...threadProps}
           onRefresh={() => void reload()}
-          isSending={isSending}
           isRefreshing={isLoading}
-          editingMessageId={editingMessageId}
-          onEditMessage={startEdit}
-          onCancelEdit={cancelEdit}
-          onDeleteMessage={requestDelete}
-          deleteConfirmOpen={deleteConfirmOpen}
-          onDeleteConfirmOpenChange={onDeleteConfirmOpenChange}
-          onConfirmDelete={() => void confirmDelete()}
-          isDeleting={isDeleting}
         />
       </div>
       <SubtasksSection

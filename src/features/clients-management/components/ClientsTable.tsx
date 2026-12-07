@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { ClientsRenewalFilter } from "@/features/clients-management/components/ClientsRenewalFilter";
+import { ClientsTableFilters } from "@/features/clients-management/components/ClientsTableFilters";
 import { ClientsTableRow } from "@/features/clients-management/components/ClientsTableRow";
 import {
   CLIENTS_DIRECTORY_BULK_GRID_CLASS,
@@ -9,14 +9,9 @@ import {
   clientsDirectoryConfig,
 } from "@/features/clients-management/constants/clientsDirectory";
 import type { ClientsTableProps } from "@/features/clients-management/types/components";
-import { ActiveStatusFilter } from "@/shared/components/ActiveStatusFilter";
-import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryBulkDeleteBar } from "@/shared/components/DirectoryBulkDeleteBar";
-import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
-import { ACTIVE_STATUS_FILTER_OPTIONS } from "@/shared/constants/activeStatusFilter";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
 export function ClientsTable({
   clients,
@@ -40,32 +35,13 @@ export function ClientsTable({
 }: ClientsTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
-  const columns = useMemo((): DirectoryTableColumn[] => {
-    if (!canDelete || !onToggleAllVisible) {
-      return clientsDirectoryColumns;
-    }
-    return [
-      {
-        id: "bulk",
-        label: "Select",
-        header: (
-          <DirectoryBulkCheckbox
-            checked={allVisibleSelected}
-            onCheckedChange={onToggleAllVisible}
-            ariaLabel="Select all clients"
-            disabled={isLoading || clients.length === 0}
-          />
-        ),
-      },
-      ...clientsDirectoryColumns,
-    ];
-  }, [
+  const columns = useBulkSelectColumns(clientsDirectoryColumns, {
+    enabled: canDelete,
     allVisibleSelected,
-    canDelete,
-    clients.length,
-    isLoading,
     onToggleAllVisible,
-  ]);
+    ariaLabel: "Select all clients",
+    disabled: isLoading || clients.length === 0,
+  });
 
   return (
     <DirectoryTable
@@ -86,10 +62,15 @@ export function ClientsTable({
       isLoading={isLoading}
       isEmpty={clients.length === 0}
       headerAside={
-        <ListingFiltersChrome
-          title="Client filters"
-          activeCount={(statusFilter !== "active" ? 1 : 0) + (renewalOnly ? 1 : 0)}
-          leading={
+        <ClientsTableFilters
+          isLoading={isLoading}
+          statusFilter={statusFilter}
+          onStatusFilterChange={onStatusFilterChange}
+          searchQuery={searchQuery}
+          onSearchQueryChange={onSearchQueryChange}
+          renewalOnly={renewalOnly}
+          onRenewalOnlyChange={onRenewalOnlyChange}
+          bulkBar={
             canDelete && onClearSelection && onBulkDelete ? (
               <DirectoryBulkDeleteBar
                 selectedCount={selectedIds.length}
@@ -101,30 +82,7 @@ export function ClientsTable({
               />
             ) : null
           }
-          search={
-            <ListingSearchInput
-              value={searchQuery}
-              onChange={onSearchQueryChange}
-              placeholder="Search clients"
-              disabled={isLoading}
-            />
-          }
-        >
-          <ActiveStatusFilter
-            value={statusFilter}
-            onChange={(value) =>
-              onStatusFilterChange(value as typeof statusFilter)
-            }
-            options={ACTIVE_STATUS_FILTER_OPTIONS}
-            disabled={isLoading}
-            placeholder="Filter clients"
-          />
-          <ClientsRenewalFilter
-            checked={renewalOnly}
-            onCheckedChange={onRenewalOnlyChange}
-            disabled={isLoading}
-          />
-        </ListingFiltersChrome>
+        />
       }
     >
       {clients.map((client) => (

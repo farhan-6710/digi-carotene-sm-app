@@ -4,7 +4,7 @@ import { useClientGrowthAccounts } from "@/features/client-portal/hooks/useClien
 import { clientNav } from "@/features/client-portal-shell/constants/navigation";
 import { clientShellConfig } from "@/features/client-portal-shell/constants/shellConfig";
 import { buildClientGrowthNav } from "@/features/growth-and-analytics/constants/shared/navigation";
-import type { ShellSidebarConfig } from "@/shared/types/components";
+import type { ShellSidebarConfig } from "@/shared/types/shell";
 
 const CLIENT_GROWTH_BASE = "/client-portal/growth-and-analytics";
 

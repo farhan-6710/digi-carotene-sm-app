@@ -2,12 +2,12 @@ import { useCallback } from "react";
 
 import {
   fetchOrganicAccessToken,
-} from "@/services/growthAccountsService";
+} from "@/services/growth/growthAccountsService";
 import {
   fetchFacebookDashboardInsights,
   fetchFacebookPageAccessToken,
   fetchFacebookPosts,
-} from "@/services/metaService";
+} from "@/services/growth/metaService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type { GrowthDateRange, OrganicAccount } from "../../types/types";

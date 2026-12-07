@@ -19,4 +19,10 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // docs/RULES.md §2: hard limit 120 lines (warn until the refactor ends).
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/shared/ui/[a-z]*.tsx', 'src/**/*.test.ts'],
+    rules: { 'max-lines': ['warn', { max: 120 }] },
+  },
 ])

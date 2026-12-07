@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { fetchMyOverdueFollowUpCount } from "@/services/crmCountsService";
+import { fetchMyOverdueFollowUpCount } from "@/services/crm/crmCountsService";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 /** Overdue follow-ups for the My Day badge. Refreshes on navigation and when the tab regains focus. */

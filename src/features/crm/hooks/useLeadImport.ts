@@ -18,7 +18,7 @@ import {
   buildImportRows,
   buildPicklistLookup,
 } from "@/features/crm/utils/leadImportUtils";
-import { logLeadAudit } from "@/services/leadActionsService";
+import { logLeadAudit } from "@/services/crm/leadActionsService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Upload → map columns → preview → import → summary (spec E5-S4). */

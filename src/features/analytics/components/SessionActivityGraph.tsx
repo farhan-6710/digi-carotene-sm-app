@@ -3,7 +3,7 @@ import {
   CONTRIBUTION_YEAR,
   contributionMonthLabels,
   contributionWeeks,
-} from "@/shared/fixtures/sessionActivityMock";
+} from "@/features/analytics/constants/sessionActivityMock";
 import {
   formatPostActivityDate,
   postActivityLevelClasses,

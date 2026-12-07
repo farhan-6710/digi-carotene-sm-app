@@ -1,5 +1,5 @@
 import { formFieldClassName } from "@/shared/constants/formStyles";
-import type { PostDialogLinkFieldsProps } from "@/features/posts-management/types/components";
+import type { PostDialogLinkFieldsProps } from "@/features/posts-management/types/postDialog";
 
 export function PostDialogLinkFields({
   socials,

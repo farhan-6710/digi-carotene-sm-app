@@ -5,8 +5,8 @@ import {
   TASK_STATUSES,
 } from "@/features/tasks-management/constants/taskStatuses";
 import type { TaskStatus } from "@/features/tasks-management/types/types";
-import type { TaskStatusSelectProps } from "@/features/tasks-management/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import type { TaskStatusSelectProps } from "@/features/tasks-management/types/taskFilters";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function TaskStatusSelect({
   value,

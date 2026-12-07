@@ -5,12 +5,12 @@ import {
   buildCrmSheetActivities,
   splitCrmSheetActivities,
 } from "@/features/crm/utils/crmActivitySheetUtils";
-import { fetchLeads } from "@/services/leadsService";
+import { fetchLeads } from "@/services/crm/leadsService";
 import {
   fetchAllLeadCalls,
   fetchAllLeadMeetings,
   fetchAllLeadTasks,
-} from "@/services/leadActivitiesService";
+} from "@/services/crm/leadActivitiesService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
 

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
-import { fetchOtherProjectById } from "@/services/otherProjectsService";
+import { fetchOtherProjectById } from "@/services/projects/otherProjectsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useOtherProjectDetailQuery(projectId: string) {

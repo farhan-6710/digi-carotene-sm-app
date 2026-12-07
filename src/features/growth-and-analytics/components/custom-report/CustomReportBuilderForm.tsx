@@ -1,6 +1,6 @@
 import { Button } from "@/shared/ui/button";
 import { DatePicker } from "@/shared/components/DatePicker";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 import { cn } from "@/shared/lib/utils";
 
 import {

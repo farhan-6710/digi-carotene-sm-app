@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { TransitionLink } from "@/shared/components/TransitionLink";
 import { shellNavIcons } from "@/shared/constants/shellNavIcons";
 import { cn } from "@/shared/lib/utils";
-import type { ShellNavSearchProps } from "@/shared/types/components";
+import type { ShellNavSearchProps } from "@/shared/types/shell";
 import { Input } from "@/shared/ui/input";
 import {
   Popover,
@@ -12,6 +12,7 @@ import {
   PopoverContent,
 } from "@/shared/ui/popover";
 import { ScrollArea } from "@/shared/ui/scroll-area";
+import { filterShellNavEntries, flattenShellNav } from "@/shared/utils/shellNavSearchUtils";
 
 export function ShellNavSearch({
   nav,
@@ -21,30 +22,11 @@ export function ShellNavSearch({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
 
-  const entries = useMemo(
-    () =>
-      nav.flatMap((item) =>
-        item.children && item.children.length > 0
-          ? item.children.map((child) => ({
-              label: child.label,
-              to: child.to,
-              icon: item.icon,
-            }))
-          : [{ label: item.label, to: item.to, icon: item.icon }],
-      ),
-    [nav],
+  const entries = useMemo(() => flattenShellNav(nav), [nav]);
+  const filteredNav = useMemo(
+    () => filterShellNavEntries(entries, query),
+    [entries, query],
   );
-
-  const filteredNav = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) {
-      return entries;
-    }
-
-    return entries.filter((item) =>
-      item.label.toLowerCase().includes(normalized),
-    );
-  }, [entries, query]);
 
   const showResults = open && query.trim().length > 0;
 

@@ -2,12 +2,12 @@ import { useCallback, useMemo } from "react";
 
 import type { AnalyticsDataset } from "@/features/analytics/types/types";
 import { filterPostsByDateRange } from "@/features/analytics/utils/analyticsFilterUtils";
-import { fetchClients } from "@/services/clientsService";
-import { fetchAllPosts } from "@/services/postsService";
-import { fetchProjects } from "@/services/projectsService";
-import { fetchTeamMembers } from "@/services/teamMembersService";
+import { fetchClients } from "@/services/clients/clientsService";
+import { fetchAllPosts } from "@/services/posts/postsService";
+import { fetchProjects } from "@/services/projects/projectsService";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/shared/hooks/useFetch";
-import type { DateFiltersTwoFilterState } from "@/shared/types/components";
+import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
 
 const EMPTY_DATASET: AnalyticsDataset = {

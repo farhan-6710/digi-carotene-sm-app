@@ -1,50 +1,10 @@
 import { format } from "date-fns";
 import { Pencil, Trash2 } from "lucide-react";
 
-import type { TaskChatMessageProps } from "@/features/tasks-management/types/components";
-import {
-  splitMessageWithMentions,
-} from "@/features/tasks-management/utils/taskChatMentionUtils";
+import { TaskChatMessageBody } from "@/features/tasks-management/components/TaskChatMessageBody";
+import type { TaskChatMessageProps } from "@/features/tasks-management/types/taskChat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-
-function MessageBody({
-  body,
-  participantNames,
-  subtaskTitles,
-  isMine,
-}: {
-  body: string;
-  participantNames: string[];
-  subtaskTitles: string[];
-  isMine: boolean;
-}) {
-  const parts = splitMessageWithMentions(
-    body,
-    participantNames,
-    subtaskTitles,
-  );
-
-  return (
-    <p className="whitespace-pre-wrap break-words">
-      {parts.map((part, index) =>
-        part.isMention ? (
-          <span
-            key={`${index}-${part.text}`}
-            className={cn(
-              "font-semibold",
-              isMine ? "text-primary-foreground underline" : "text-primary",
-            )}
-          >
-            {part.text}
-          </span>
-        ) : (
-          <span key={`${index}-${part.text.slice(0, 12)}`}>{part.text}</span>
-        ),
-      )}
-    </p>
-  );
-}
 
 export function TaskChatMessage({
   message,
@@ -61,6 +21,10 @@ export function TaskChatMessage({
     : (message.author?.member_name ??
       message.author_client?.client_name ??
       "Someone");
+
+  const mineBtn = isMine
+    ? "text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
+    : null;
 
   return (
     <div
@@ -83,48 +47,22 @@ export function TaskChatMessage({
           {isEditing ? " · Editing" : null}
         </span>
         <div className="flex items-center gap-1">
-          <span>
-            {format(new Date(message.created_at), "MMM d, h:mm a")}
-          </span>
+          <span>{format(new Date(message.created_at), "MMM d, h:mm a")}</span>
           {isMine ? (
             <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                disabled={disabled}
-                className={cn(
-                  "size-6",
-                  isMine
-                    ? "text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
-                    : null,
-                )}
-                onClick={onEdit}
-                aria-label="Edit message"
-              >
+              <Button type="button" variant="ghost" size="icon-xs" disabled={disabled}
+                className={cn("size-6", mineBtn)} onClick={onEdit} aria-label="Edit message">
                 <Pencil className="size-3" />
               </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                disabled={disabled}
-                className={cn(
-                  "size-6",
-                  isMine
-                    ? "text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
-                    : null,
-                )}
-                onClick={onDelete}
-                aria-label="Delete message"
-              >
+              <Button type="button" variant="ghost" size="icon-xs" disabled={disabled}
+                className={cn("size-6", mineBtn)} onClick={onDelete} aria-label="Delete message">
                 <Trash2 className="size-3" />
               </Button>
             </>
           ) : null}
         </div>
       </div>
-      <MessageBody
+      <TaskChatMessageBody
         body={message.body}
         participantNames={participantNames}
         subtaskTitles={subtaskTitles}

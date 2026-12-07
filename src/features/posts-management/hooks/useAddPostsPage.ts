@@ -1,109 +1,37 @@
 import { useCallback, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useNavigate } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { statusOptions } from "@/features/posts-management/constants/postsManagement";
-import {
-  buildPostsDayPath,
-  POSTS_MANAGEMENT_PATH,
-  parseAddPostPrefillDate,
-  parseAddPostPrefillProject,
-  parseAddPostReturnToDay,
-  parseAddPostReturnToProject,
-} from "@/features/posts-management/constants/routes";
-import { buildProjectDetailPath } from "@/features/projects-management/constants/routes";
-import { saveDraftDaysMutation } from "@/features/posts-management/utils/postDialogMutations";
-import {
-  buildAddFormValues,
-  createDraftDay,
-  type PostDraftDay,
-  type PostFormValues,
-} from "@/features/posts-management/utils/postFormUtils";
-import { showToast } from "@/shared/utils/showToast";
-
-function seedValuesFromDate(
-  date: Date,
-  project?: { projectId: string; projectName: string } | null,
-): PostFormValues {
-  return {
-    ...buildAddFormValues(
-      date.getFullYear(),
-      date.getMonth() + 1,
-      date.getDate(),
-    ),
-    projectId: project?.projectId ?? "",
-    projectName: project?.projectName ?? "",
-  };
-}
-
-function bumpScheduleDay(values: PostFormValues): PostFormValues {
-  const schedule = values.toBePostedOn;
-  if (!schedule) {
-    return seedValuesFromDate(new Date());
-  }
-
-  const next = new Date(schedule.year, schedule.month - 1, schedule.day);
-  next.setDate(next.getDate() + 1);
-
-  return {
-    ...values,
-    toBePostedOn: {
-      year: next.getFullYear(),
-      month: next.getMonth() + 1,
-      day: next.getDate(),
-      time: schedule.time,
-    },
-    postedOn: null,
-  };
-}
+import { useAddPostsEntry } from "@/features/posts-management/hooks/useAddPostsEntry";
+import type { PostDraftDay, PostFormValues } from "@/features/posts-management/types/postForm";
+import { bumpScheduleDay, isDraftReady, seedValuesFromDate } from "@/features/posts-management/utils/postDraftDayUtils";
+import { createDraftDay } from "@/features/posts-management/utils/postFormUtils";
+import { validatePostForm } from "@/features/posts-management/utils/postFormPayloadUtils";
+import { draftDaysSavedToast, planPostSaves } from "@/features/posts-management/utils/postSavePlanUtils";
+import { runPostSaveSteps } from "@/services/posts/postSaveService";
+import { fetchProjectsScoped } from "@/services/projects/projectsService";
+import { useAsyncAction } from "@/shared/hooks/useAsyncAction";
 
 export function useAddPostsPage() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { teamRole, teamMemberId } = useAuth();
-
-  const [entryDate] = useState(() => parseAddPostPrefillDate(searchParams));
-  const [returnToDay] = useState(() => parseAddPostReturnToDay(searchParams));
-  const [returnToProject] = useState(() =>
-    parseAddPostReturnToProject(searchParams),
-  );
-  const [prefillProject] = useState(() =>
-    parseAddPostPrefillProject(searchParams),
-  );
-  const lockProject = returnToProject && Boolean(prefillProject?.projectId);
+  const { entryDate, prefillProject, lockProject, backPath, backLabel } = useAddPostsEntry();
   const [drafts, setDrafts] = useState<PostDraftDay[]>(() => {
     const prefillDate = entryDate ?? new Date();
     return [createDraftDay(seedValuesFromDate(prefillDate, prefillProject))];
   });
   const [activeDayId, setActiveDayId] = useState(() => drafts[0]?.id ?? "");
-  const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { run, isRunning: isSaving } = useAsyncAction(setError);
   const [removeDayId, setRemoveDayId] = useState<string | null>(null);
 
   const activeDraft = drafts.find((draft) => draft.id === activeDayId) ?? drafts[0];
   const selectedProjectName = activeDraft?.values.projectName.trim() ?? "";
-  const pageHeading = selectedProjectName
-    ? `Add Posts for ${selectedProjectName}`
-    : "Add posts";
+  const pageHeading = selectedProjectName ? `Add Posts for ${selectedProjectName}` : "Add posts";
   const pageDescription = selectedProjectName
     ? `Create and schedule posts for ${selectedProjectName}.`
     : "Create and schedule multiple posts in one go.";
-  const backPath =
-    returnToProject && prefillProject?.projectId
-      ? buildProjectDetailPath(prefillProject.projectId)
-      : returnToDay && entryDate
-        ? buildPostsDayPath(entryDate)
-        : POSTS_MANAGEMENT_PATH;
-  const backLabel = returnToProject
-    ? "Back to project"
-    : returnToDay && entryDate
-      ? "Back to day"
-      : "Back to posts";
-
-  const selectDay = useCallback((dayId: string) => {
-    setActiveDayId(dayId);
-  }, []);
-
   const addDay = useCallback(() => {
     const source = drafts.find((draft) => draft.id === activeDayId) ?? drafts[drafts.length - 1];
     const next = createDraftDay(bumpScheduleDay(source.values));
@@ -141,54 +69,31 @@ export function useAddPostsPage() {
   );
 
   const saveAll = useCallback(async () => {
-    if (isSaving || drafts.length === 0) {
-      return;
-    }
-
-    setIsSaving(true);
-
-    try {
-      const saved = await saveDraftDaysMutation({
-        drafts,
-        teamRole,
-        teamMemberId,
-        setError,
-      });
-
-      if (!saved) {
+    if (drafts.length === 0) return;
+    for (const draft of drafts) {
+      const validationError = validatePostForm(draft.values);
+      if (validationError) {
+        setError(`Day form: ${validationError}`);
         return;
       }
-
-      navigate(backPath);
-    } catch (saveError) {
-      const message =
-        saveError instanceof Error
-          ? saveError.message
-          : "Failed to create posts.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
     }
-  }, [
-    backPath,
-    drafts,
-    isSaving,
-    navigate,
-    teamMemberId,
-    teamRole,
-  ]);
-
-  const canSave = drafts.every((draft) => {
-    const schedule = draft.values.toBePostedOn;
-    return Boolean(
-      draft.values.projectId.trim() &&
-        schedule?.time.trim() &&
-        schedule.day &&
-        schedule.month &&
-        schedule.year,
+    const saved = await run(
+      async () => {
+        const projects = await fetchProjectsScoped(teamRole, teamMemberId);
+        const plan = planPostSaves(
+          drafts.map((draft) => draft.values),
+          { projects, teamRole, teamMemberId, isEditing: false },
+        );
+        if (!plan.ok) throw new Error(plan.error);
+        const { created, requested } = await runPostSaveSteps(plan.value, teamMemberId);
+        return draftDaysSavedToast(created, requested);
+      },
+      { errorMessage: "Failed to create posts." },
     );
-  });
+    if (saved) navigate(backPath);
+  }, [backPath, drafts, navigate, run, teamMemberId, teamRole]);
+
+  const canSave = drafts.every((draft) => isDraftReady(draft.values));
 
   return {
     drafts,
@@ -201,7 +106,7 @@ export function useAddPostsPage() {
     error,
     removeDayId,
     setRemoveDayId,
-    selectDay,
+    selectDay: setActiveDayId,
     addDay,
     confirmRemoveDay,
     patchActiveValues,

@@ -1,6 +1,4 @@
-import type { AppNotification } from "@/features/notifications/types/types";
-import type { NotificationType } from "@/features/notifications/types/types";
-import type { NotificationStatus } from "@/features/notifications/types/types";
+import type { AppNotification, NotificationType, NotificationStatus } from "@/features/notifications/types/types";
 
 type NotificationDbRow = {
   id: string;

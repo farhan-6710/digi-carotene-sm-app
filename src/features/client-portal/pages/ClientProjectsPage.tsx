@@ -10,7 +10,7 @@ import {
 import { useClientPortal } from "@/features/client-portal/hooks/useClientPortal";
 import { PageShell } from "@/shared/components/PageShell";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
-import { projectKindLabel } from "@/features/projects-management/utils/projectKindUtils";
+import { projectKindLabel } from "@/features/sm-projects/utils/projectKindUtils";
 
 export function ClientProjectsPage() {
   const { projects, devProjects, otherProjects, loading, error } =

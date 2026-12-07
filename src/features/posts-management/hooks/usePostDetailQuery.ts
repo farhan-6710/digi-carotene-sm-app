@@ -9,8 +9,8 @@ import type { ProductionPlanContent } from "@/features/production-planner/types/
 import {
   fetchProductionPlanItemById,
   fetchProductionPlanItemByPostId,
-} from "@/services/productionPlanItemsService";
-import { fetchPostById } from "@/services/postsService";
+} from "@/services/production/productionPlanItemsService";
+import { fetchPostById } from "@/services/posts/postsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type PostDetailData = {

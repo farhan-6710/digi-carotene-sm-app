@@ -2,9 +2,9 @@ import {
   teamMemberRoleBadgeClass,
   teamMemberRoleLabel,
 } from "@/features/team-management/constants/teamMemberRoles";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { SignOutConfirmationModal } from "@/shared/components/SignOutConfirmationModal";
 import { Button } from "@/shared/ui/button";
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useSignOutConfirm } from "@/shared/hooks/useSignOutConfirm";
 import { cn } from "@/shared/lib/utils";
 import {
   getUserAvatarUrl,
@@ -12,10 +12,8 @@ import {
   getUserEmail,
   getUserInitials,
 } from "@/shared/utils/authUserDisplay";
-import type { AccountHeaderProps } from "@/shared/components/account/types";
+import type { AccountHeaderProps } from "@/shared/types/account";
 import { LogOut } from "lucide-react";
-import { useState } from "react";
-import { useNavigate } from "react-router";
 
 export function AccountHeader({
   user,
@@ -23,26 +21,12 @@ export function AccountHeader({
   bio,
   teamRole,
 }: AccountHeaderProps) {
-  const { signOut } = useAuth();
-  const navigate = useNavigate();
-  const [signOutOpen, setSignOutOpen] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
+  const signOut = useSignOutConfirm();
 
   const displayName = getUserDisplayName(user);
   const initials = getUserInitials(user);
   const email = getUserEmail(user);
   const avatarUrl = getUserAvatarUrl(user);
-
-  async function handleConfirmSignOut() {
-    setSigningOut(true);
-    try {
-      await signOut();
-      setSignOutOpen(false);
-      navigate("/auth", { replace: true });
-    } finally {
-      setSigningOut(false);
-    }
-  }
 
   return (
     <>
@@ -105,8 +89,8 @@ export function AccountHeader({
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setSignOutOpen(true)}
-            disabled={signingOut}
+            onClick={() => signOut.setIsOpen(true)}
+            disabled={signOut.isSigningOut}
             className="w-full shrink-0 sm:ml-auto sm:w-auto sm:self-start"
           >
             <LogOut aria-hidden="true" />
@@ -115,16 +99,7 @@ export function AccountHeader({
         </div>
       </div>
 
-      <ConfirmationModal
-        open={signOutOpen}
-        onOpenChange={setSignOutOpen}
-        title="Sign out?"
-        description="You will need to log in again to access your dashboard or client portal."
-        confirmLabel="Sign out"
-        confirmVariant="destructive"
-        loading={signingOut}
-        onConfirm={handleConfirmSignOut}
-      />
+      <SignOutConfirmationModal signOut={signOut} />
     </>
   );
 }

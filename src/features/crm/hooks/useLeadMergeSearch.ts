@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import type { Lead } from "@/features/crm/types/types";
-import { fetchLeads } from "@/services/leadsService";
+import { fetchLeads } from "@/services/crm/leadsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 const EMPTY: Lead[] = [];

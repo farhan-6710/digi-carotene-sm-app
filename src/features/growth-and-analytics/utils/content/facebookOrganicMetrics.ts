@@ -1,7 +1,7 @@
 import { Eye, Heart, MessageCircle, Share2, TrendingUp, Users } from "lucide-react";
 
 import type { StatCardItem } from "@/shared/types/statsCards";
-import type { FbPostItem } from "@/services/metaService";
+import type { FbPostItem } from "@/services/growth/metaService";
 
 import type {
   CategoryDatum,

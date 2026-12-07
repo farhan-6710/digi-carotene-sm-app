@@ -1,10 +1,11 @@
 import type { ServiceItem } from "@/features/public/types/types";
 
+import { BRAND } from "@/shared/constants/brand";
+
 export const servicesSectionContent = {
   badge: "What We Do",
   title: "Marketing services built for impact",
-  description:
-    "Campaigns and content programmes for brands that partner with Digi Carotene — structured, creative, and measurable.",
+  description: `Campaigns and content programmes for brands that partner with ${BRAND.name} — structured, creative, and measurable.`,
 } as const;
 
 export const servicesData: ServiceItem[] = [

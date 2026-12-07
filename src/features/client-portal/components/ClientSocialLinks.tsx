@@ -1,5 +1,4 @@
-import type { ProjectListItem } from "@/features/projects-management/types/types";
-import type { ProjectSocials } from "@/features/projects-management/types/types";
+import type { ProjectListItem, ProjectSocials } from "@/features/sm-projects/types/types";
 import {
   FacebookIcon,
   InstagramIcon,

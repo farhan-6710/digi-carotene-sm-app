@@ -3,9 +3,13 @@ import {
   hasClientPortalAccess,
   hasTeamPortalAccess,
 } from "@/features/auth/types/profile";
+import {
+  CLIENT_PORTAL_BASE_PATH,
+  TEAM_PORTAL_BASE_PATH,
+} from "@/shared/constants/routes";
 
-export const TEAM_HOME = "/team-portal/dashboard";
-export const CLIENT_HOME = "/client-portal/dashboard";
+export const TEAM_HOME = `${TEAM_PORTAL_BASE_PATH}/dashboard`;
+export const CLIENT_HOME = `${CLIENT_PORTAL_BASE_PATH}/dashboard`;
 export const USER_HOME = "/user-portal";
 
 export function getHomePathForProfile(profile: Profile | null): string {
@@ -25,11 +29,11 @@ export function getHomePathForProfile(profile: Profile | null): string {
 }
 
 export function isTeamPath(pathname: string): boolean {
-  return pathname.startsWith("/team-portal");
+  return pathname.startsWith(TEAM_PORTAL_BASE_PATH);
 }
 
 export function isClientPath(pathname: string): boolean {
-  return pathname.startsWith("/client-portal");
+  return pathname.startsWith(CLIENT_PORTAL_BASE_PATH);
 }
 
 export function isUserPath(pathname: string): boolean {

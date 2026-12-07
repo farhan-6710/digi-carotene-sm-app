@@ -3,8 +3,8 @@ import { useCallback } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Client } from "@/features/clients-management/types/types";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
-import { fetchClients } from "@/services/clientsService";
-import { fetchProductionPlansScoped } from "@/services/productionPlansService";
+import { fetchClients } from "@/services/clients/clientsService";
+import { fetchProductionPlansScoped } from "@/services/production/productionPlansService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type ProductionPlansBundle = {

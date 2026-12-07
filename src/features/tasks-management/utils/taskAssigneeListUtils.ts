@@ -2,7 +2,11 @@ import {
   encodeTaskAssignee,
   parseTaskAssignee,
 } from "@/features/tasks-management/utils/taskAssigneeUtils";
-import type { Task, Subtask } from "@/features/tasks-management/types/types";
+import type {
+  TaskAssigneeRef,
+  TaskClientRef,
+  TaskMemberRef,
+} from "@/features/tasks-management/types/types";
 
 export function parseAssigneeKeys(keys: string[]): {
   teamMemberIds: string[];
@@ -27,9 +31,14 @@ export function parseAssigneeKeys(keys: string[]): {
   };
 }
 
-export function assigneeKeysFromTask(task: Task): string[] {
-  if (task.assignees.length > 0) {
-    return task.assignees.map((row) =>
+/** Assignee keys from link rows, or from the legacy single-assignee columns. */
+export function assigneeKeysFrom(
+  assignees: TaskAssigneeRef[],
+  legacyTeamMemberId: string | null,
+  legacyClientId: string | null,
+): string[] {
+  if (assignees.length > 0) {
+    return assignees.map((row) =>
       row.team_member_id
         ? encodeTaskAssignee("team", row.team_member_id)
         : encodeTaskAssignee("client", row.client_id!),
@@ -38,41 +47,26 @@ export function assigneeKeysFromTask(task: Task): string[] {
 
   // Fallback while rows still only live on legacy columns.
   const keys: string[] = [];
-  if (task.assigned_to_team_member_id) {
-    keys.push(encodeTaskAssignee("team", task.assigned_to_team_member_id));
-  }
-  if (task.client_id) {
-    keys.push(encodeTaskAssignee("client", task.client_id));
-  }
+  if (legacyTeamMemberId) keys.push(encodeTaskAssignee("team", legacyTeamMemberId));
+  if (legacyClientId) keys.push(encodeTaskAssignee("client", legacyClientId));
   return keys;
 }
 
-export function assigneeKeysFromSubtask(subtask: Subtask): string[] {
-  if (subtask.assignees.length > 0) {
-    return subtask.assignees.map((row) =>
-      row.team_member_id
-        ? encodeTaskAssignee("team", row.team_member_id)
-        : encodeTaskAssignee("client", row.client_id!),
-    );
-  }
-
-  const keys: string[] = [];
-  if (subtask.assigned_to_team_member_id) {
-    keys.push(encodeTaskAssignee("team", subtask.assigned_to_team_member_id));
-  }
-  if (subtask.assigned_to_client_id) {
-    keys.push(encodeTaskAssignee("client", subtask.assigned_to_client_id));
-  }
-  return keys;
-}
-
-export function formatAssigneeLabels(input: {
-  members: { member_name: string }[];
-  clients: { client_name: string }[];
-}): string {
-  const parts = [
-    ...input.members.map((member) => member.member_name),
-    ...input.clients.map((client) => client.client_name),
+/**
+ * "Anna, Acme" from assignee rows; falls back to the legacy member, then client.
+ * `clientSuffix` marks clients, e.g. " (client)" on detail pages.
+ */
+export function formatAssigneeLabel(
+  assignees: TaskAssigneeRef[],
+  legacy: { member: TaskMemberRef | null; client: TaskClientRef | null },
+  { clientSuffix = "", empty = "—" }: { clientSuffix?: string; empty?: string } = {},
+): string {
+  const names = [
+    ...assignees.flatMap((row) => (row.team_member ? [row.team_member.member_name] : [])),
+    ...assignees.flatMap((row) => (row.client ? [`${row.client.client_name}${clientSuffix}`] : [])),
   ];
-  return parts.length > 0 ? parts.join(", ") : "—";
+  if (names.length > 0) return names.join(", ");
+  if (legacy.member) return legacy.member.member_name;
+  if (legacy.client) return `${legacy.client.client_name}${clientSuffix}`;
+  return empty;
 }

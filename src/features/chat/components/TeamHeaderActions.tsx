@@ -1,6 +1,6 @@
 import { ChatHeaderButton } from "@/features/chat/components/ChatHeaderButton";
 import { TeamNotificationsHeaderButton } from "@/features/notifications/components/TeamNotificationsHeaderButton";
-import { TeamTodosHeaderButton } from "@/features/team-portal/components/TeamTodosHeaderButton";
+import { TeamTodosHeaderButton } from "@/features/team-dashboard/components/TeamTodosHeaderButton";
 
 /** Team portal header actions: to-dos + chat + notifications. */
 export function TeamHeaderActions() {

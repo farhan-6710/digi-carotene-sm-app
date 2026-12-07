@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
-
+import { TeamMemberRemoveConfirms } from "@/features/team-management/components/TeamMemberRemoveConfirms";
 import { TeamMemberDialogFormFields } from "@/features/team-management/components/TeamMemberDialogFormFields";
 import type { TeamMemberDialogProps } from "@/features/team-management/types/components";
 import { validateTeamMemberForm } from "@/features/team-management/utils/teamMemberFormUtils";
-import { isTeamMemberStillLinkedError } from "@/services/teamMembersService";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { useDialogConfirm } from "@/shared/hooks/useDialogConfirm";
 import { Button } from "@/shared/ui/button";
 import { Switch } from "@/shared/ui/switch";
 import {
@@ -28,16 +26,7 @@ export function TeamMemberDialog({
   onSave,
   onDelete,
 }: TeamMemberDialogProps) {
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const [isForceConfirmOpen, setIsForceConfirmOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsConfirmOpen(false);
-      setIsForceConfirmOpen(false);
-    }
-  }, [open]);
+  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
 
   const canSave = validateTeamMemberForm(values) === null;
   const memberName = values.memberName.trim() || "this team member";
@@ -109,48 +98,14 @@ export function TeamMemberDialog({
         </DialogContent>
       </Dialog>
 
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Remove Team Member?"
-        description={`Remove "${memberName}" permanently? This action cannot be undone.`}
-        confirmLabel="Remove"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          if (!onDelete) return;
-          try {
-            await onDelete();
-            setIsConfirmOpen(false);
-          } catch (error) {
-            if (isTeamMemberStillLinkedError(error)) {
-              setIsConfirmOpen(false);
-              setIsForceConfirmOpen(true);
-            }
-          }
-        }}
+      <TeamMemberRemoveConfirms
+        dialogOpen={open}
+        memberName={memberName}
+        isSaving={isSaving}
+        confirmOpen={isConfirmOpen}
+        onConfirmOpenChange={setIsConfirmOpen}
+        onDelete={onDelete}
       />
-
-      <ConfirmationModal
-        open={isForceConfirmOpen}
-        onOpenChange={setIsForceConfirmOpen}
-        title="End work and remove?"
-        description={`"${memberName}" is still linked to projects, tasks, or plans. End those assignments, hand off ownership, and remove this team member?`}
-        confirmLabel="End work and remove"
-        cancelLabel="Cancel"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          if (!onDelete) return;
-          await onDelete({ force: true });
-          setIsForceConfirmOpen(false);
-        }}
-      >
-        <p className="text-sm font-medium text-destructive">
-          Active projects they manage will be deactivated. Their tasks will be
-          marked completed. Plans and seats will be ended or reassigned.
-        </p>
-      </ConfirmationModal>
     </>
   );
 }

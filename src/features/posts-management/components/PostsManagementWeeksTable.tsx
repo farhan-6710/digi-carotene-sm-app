@@ -4,7 +4,7 @@ import {
   CALENDAR_WEEK_COLUMN_MIN_WIDTH,
 } from "@/features/posts-management/constants/calendarTable";
 import { CALENDAR_DAY_LABELS } from "@/features/posts-management/constants/calendar";
-import type { PostsManagementWeeksTableProps } from "@/features/posts-management/types/components";
+import type { PostsManagementWeeksTableProps } from "@/features/posts-management/types/postCalendar";
 import { isSameCalendarDay } from "@/features/posts-management/utils/calendarUtils";
 import { TABLE_HORIZONTAL_SCROLL_CLASS } from "@/shared/constants/directoryTable";
 import { cn } from "@/shared/lib/utils";

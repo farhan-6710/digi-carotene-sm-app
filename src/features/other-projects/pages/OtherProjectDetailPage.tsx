@@ -1,11 +1,12 @@
-import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { useLocation, useNavigate, useParams } from "react-router";
+import { Pencil } from "lucide-react";
 
 import { OtherProjectDialog } from "@/features/other-projects/components/OtherProjectDialog";
 import { OtherProjectProfileCard } from "@/features/other-projects/components/OtherProjectProfileCard";
 import { OTHER_PROJECTS_MANAGEMENT_PATH } from "@/features/other-projects/constants/routes";
 import { useOtherProjectDetailQuery } from "@/features/other-projects/hooks/useOtherProjectDetailQuery";
 import { useOtherProjectDialog } from "@/features/other-projects/hooks/useOtherProjectDialog";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 import { ProjectTasksSection } from "@/features/tasks-management/components/ProjectTasksSection";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
@@ -14,17 +15,6 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 import { Button } from "@/shared/ui/button";
-
-function OtherProjectBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={OTHER_PROJECTS_MANAGEMENT_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to other projects
-      </Link>
-    </Button>
-  );
-}
 
 export function OtherProjectDetailPage() {
   const { projectId = "" } = useParams();
@@ -40,7 +30,7 @@ export function OtherProjectDetailPage() {
   const canEdit = can("projects.update");
 
   if (isLoading && !project) {
-    return <DetailPageLoading backButton={<OtherProjectBackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />} />;
   }
 
   if (!project) {
@@ -49,7 +39,7 @@ export function OtherProjectDetailPage() {
         <PageHeader
           heading="Other project"
           description="Project details."
-          backButton={<OtherProjectBackButton />}
+          backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />}
         />
         <ErrorBanner message={error ?? "Project not found."} />
       </section>
@@ -61,7 +51,7 @@ export function OtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="Review other project details, start date, and ETA."
-        backButton={<OtherProjectBackButton />}
+        backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />}
         actions={
           canEdit ? (
             <Button

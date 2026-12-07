@@ -1,4 +1,4 @@
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/directory";
 
 export const DAY_POSTS_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,0.7fr)_minmax(0,0.5fr)]";
 export const DAY_POSTS_ROW_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,0.7fr)_minmax(0,0.5fr)]";

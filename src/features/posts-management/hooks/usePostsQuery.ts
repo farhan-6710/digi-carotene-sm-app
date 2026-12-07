@@ -1,11 +1,12 @@
 import { useCallback, useMemo } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import type { Slot } from "@/features/posts-management/types/types";
+import type { Post } from "@/features/posts-management/types/types";
+import type { Slot } from "@/features/posts-management/types/postCalendarSlots";
 import { postsToSlots } from "@/features/posts-management/utils/postsSlots";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
-import { fetchPostsForMonth } from "@/services/postsService";
-import { fetchProjectsScoped, resolveScopedProjectIds } from "@/services/projectsService";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
+import { fetchPostsForMonth } from "@/services/posts/postsService";
+import { fetchProjectsScoped, resolveScopedProjectIds } from "@/services/projects/projectsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function usePostsQuery(year: number, month: number) {
@@ -27,7 +28,7 @@ export function usePostsQuery(year: number, month: number) {
     error,
     setError,
     reload,
-  } = useFetch<{ posts: import("@/features/posts-management/types/types").Post[]; projects: ProjectListItem[] }>(
+  } = useFetch<{ posts: Post[]; projects: ProjectListItem[] }>(
     load,
     { posts: [], projects: [] },
   );

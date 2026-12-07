@@ -1,4 +1,4 @@
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 type GrowthStaticComboBoxProps = {
   id?: string;

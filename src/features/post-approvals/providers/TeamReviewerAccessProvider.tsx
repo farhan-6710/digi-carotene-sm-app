@@ -12,8 +12,11 @@ import { POST_APPROVALS_UPDATED_EVENT } from "@/features/post-approvals/constant
 import {
   countPendingApprovalsForReviewer,
   managesAnyProject,
-} from "@/services/postApprovalsService";
+} from "@/services/posts/postApprovalsService";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useWindowEvents } from "@/shared/hooks/useWindowEvents";
+
+const RELOAD_EVENTS = [POST_APPROVALS_UPDATED_EVENT];
 
 export function TeamReviewerAccessProvider({
   children,
@@ -58,17 +61,9 @@ export function TeamReviewerAccessProvider({
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void reload();
-
-    const handleUpdated = () => {
-      void reload();
-    };
-
-    window.addEventListener(POST_APPROVALS_UPDATED_EVENT, handleUpdated);
-
-    return () => {
-      window.removeEventListener(POST_APPROVALS_UPDATED_EVENT, handleUpdated);
-    };
   }, [reload]);
+  const reloadOnEvent = useCallback(() => void reload(), [reload]);
+  useWindowEvents(RELOAD_EVENTS, reloadOnEvent);
 
   const value = useMemo(
     () => ({ managesProject, canReview, pendingCount, reload }),

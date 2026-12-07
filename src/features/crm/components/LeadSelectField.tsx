@@ -1,5 +1,5 @@
 import type { LeadSelectFieldProps } from "@/features/crm/types/components";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 /** Label + searchable dropdown used across the composer forms. */
 export function LeadSelectField({

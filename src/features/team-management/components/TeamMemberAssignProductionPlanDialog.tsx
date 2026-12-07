@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { ProductionPlanMultiSelect } from "@/features/production-planner/components/ProductionPlanMultiSelect";
-import type { TeamMemberAssignProductionPlanDialogProps } from "@/features/team-management/types/components";
+import type { TeamMemberAssignProductionPlanDialogProps } from "@/features/team-management/types/teamMemberDetail";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

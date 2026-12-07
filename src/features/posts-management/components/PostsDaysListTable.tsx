@@ -6,10 +6,7 @@ import { PostsDaysListTableRow } from "@/features/posts-management/components/Po
 import { postsDaysListDirectoryConfig } from "@/features/posts-management/constants/postsDaysListDirectory";
 import { statusOptions } from "@/features/posts-management/constants/postsManagement";
 import { buildPostsDayPath } from "@/features/posts-management/constants/routes";
-import type {
-  PostsDaysListStatusMixItem,
-  PostsDaysListTableProps,
-} from "@/features/posts-management/types/components";
+import type { PostsDaysListStatusMixItem, PostsDaysListTableProps } from "@/features/posts-management/types/postCalendar";
 import { getDayLabel } from "@/features/posts-management/utils/calendarUtils";
 import { isPostsListDayInRange } from "@/features/posts-management/utils/postsListDateRangeUtils";
 import type { StatusKey } from "@/features/posts-management/types/types";

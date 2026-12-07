@@ -6,7 +6,7 @@ import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 import {
   Dialog,
   DialogContent,

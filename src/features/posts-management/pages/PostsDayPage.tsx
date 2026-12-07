@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useMemo } from "react";
 
 import { DayPostsTable } from "@/features/posts-management/components/DayPostsTable";
@@ -13,28 +13,13 @@ import {
 import { usePostsDayQuery } from "@/features/posts-management/hooks/usePostsDayQuery";
 import { usePostsFilterParams } from "@/features/posts-management/hooks/usePostsFilterParams";
 import { usePermissions } from "@/shared/hooks/usePermissions";
+import { filterPostsByScope } from "@/features/posts-management/utils/postsFilterUtils";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
-
-function PostsDayBackButton({
-  date,
-  searchParams,
-}: {
-  date: Date | null;
-  searchParams?: URLSearchParams;
-}) {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={buildPostsManagementPath(date ?? undefined, searchParams)}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to posts
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function PostsDayPage() {
   const navigate = useNavigate();
@@ -51,40 +36,19 @@ export function PostsDayPage() {
 
   const { posts, projects, isLoading, error, reload } = usePostsDayQuery(day);
 
-  const projectClientMap = useMemo(
-    () => new Map(projects.map((p) => [p.id, p.client_id])),
-    [projects],
+  const filteredPosts = useMemo(
+    () => filterPostsByScope(posts, projects, { clientIds: selectedClientIds, projectIds: selectedProjectIds }),
+    [posts, projects, selectedClientIds, selectedProjectIds],
   );
-
-  const filteredPosts = useMemo(() => {
-    if (selectedClientIds.length === 0 && selectedProjectIds.length === 0) {
-      return posts;
-    }
-
-    return posts.filter((post) => {
-      if (
-        selectedProjectIds.length > 0 &&
-        !selectedProjectIds.includes(post.project_id)
-      ) {
-        return false;
-      }
-
-      if (selectedClientIds.length > 0) {
-        const clientId = projectClientMap.get(post.project_id);
-        return clientId ? selectedClientIds.includes(clientId) : false;
-      }
-
-      return true;
-    });
-  }, [posts, selectedClientIds, selectedProjectIds, projectClientMap]);
+  const backButton = (
+    <BackLinkButton to={buildPostsManagementPath(day ?? undefined, searchParams)} label="Back to posts" />
+  );
 
   if (!day) {
     return (
       <section className="space-y-4">
         <PageHeader
-          backButton={
-            <PostsDayBackButton date={null} searchParams={searchParams} />
-          }
+          backButton={backButton}
         />
         <ErrorBanner message="That date is invalid. Pick a day from the posts calendar." />
       </section>
@@ -94,9 +58,7 @@ export function PostsDayPage() {
   if (isLoading) {
     return (
       <DetailPageLoading
-        backButton={
-          <PostsDayBackButton date={day} searchParams={searchParams} />
-        }
+        backButton={backButton}
       />
     );
   }
@@ -108,9 +70,7 @@ export function PostsDayPage() {
       <PageHeader
         heading={dayLabel}
         description={`Review and manage every post scheduled for ${format(day, "MMMM d")}.`}
-        backButton={
-          <PostsDayBackButton date={day} searchParams={searchParams} />
-        }
+        backButton={backButton}
         actions={
           can("posts.create") ? (
             <Button asChild className="rounded-full shadow-sm">

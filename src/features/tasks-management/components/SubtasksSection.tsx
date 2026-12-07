@@ -5,10 +5,7 @@ import { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDi
 import { useSubtasksQuery } from "@/features/tasks-management/hooks/useSubtasksQuery";
 import { useTaskSubtaskAssigneeScope } from "@/features/tasks-management/hooks/useTaskSubtaskAssigneeScope";
 import type { SubtasksSectionProps } from "@/features/tasks-management/types/components";
-import {
-  canCreateSubtaskAccess,
-  canEditSubtaskAccess,
-} from "@/features/tasks-management/utils/taskAccessUtils";
+import { canCreateSubtaskAccess, canEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 
 export function SubtasksSection({

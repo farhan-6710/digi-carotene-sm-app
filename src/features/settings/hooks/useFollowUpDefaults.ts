@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { FollowUpDefaultsValues } from "@/features/settings/types/types";
 import { validateFollowUpDefaults } from "@/features/settings/utils/crmSettingsUtils";
-import { updateCrmSettings } from "@/services/crmSettingsService";
+import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 export function useFollowUpDefaults() {

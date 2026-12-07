@@ -12,7 +12,7 @@ import { useDirectoryBulkDelete } from "@/shared/hooks/useDirectoryBulkDelete";
 import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelection";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { Button } from "@/shared/ui/button";
-import { deleteProductionPlansByIds } from "@/services/productionPlansService";
+import { deleteProductionPlansByIds } from "@/services/production/productionPlansService";
 
 export function ProductionPlannerPage() {
   const { can } = usePermissions();

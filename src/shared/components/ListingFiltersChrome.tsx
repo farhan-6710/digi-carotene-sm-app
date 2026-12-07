@@ -1,31 +1,14 @@
-import { Children, useState, type ReactNode } from "react";
+import { Children, useState } from "react";
 import { ListFilter } from "lucide-react";
 
 import { ListingFiltersSheet } from "@/shared/components/ListingFiltersSheet";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import type { ListingFiltersChromeProps } from "@/shared/types/sharedComponents";
 
 /** Sheet only when filter controls (not search) exceed this count. */
 const SHEET_FILTER_THRESHOLD = 2;
 
-type ListingFiltersChromeProps = {
-  children?: ReactNode;
-  /** Always visible (search). Never goes into the Filters sheet. */
-  search?: ReactNode;
-  /** Shown on the mobile Filters button when > 0. */
-  activeCount?: number;
-  /**
-   * Override for the sheet rule. Defaults to `Children` count.
-   * Use when one child wraps multiple controls (e.g. client + project).
-   */
-  filterCount?: number;
-  title?: string;
-  description?: string;
-  className?: string;
-  /** Extra controls always visible (e.g. bulk bar) — before search. */
-  leading?: ReactNode;
-  footer?: ReactNode;
-};
 
 /**
  * Search stays outside the sheet so typing shows live results.

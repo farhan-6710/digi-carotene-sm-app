@@ -1,13 +1,15 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 
+import {
+  ThemeContext,
+  type ThemeContextValue,
+} from "@/shared/providers/themeContext";
 import {
   applyStoredThemeClassToDocument,
   isDarkTheme,
@@ -16,21 +18,10 @@ import {
   type ThemePreference,
 } from "@/shared/utils/themePreferenceStorage";
 
-type ThemeContextValue = {
-  isDarkMode: boolean;
-  setDarkMode: (enabled: boolean) => void;
-};
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-type ThemeProviderProps = {
-  children: ReactNode;
-};
-
 // Run before the first paint so stored dark mode does not flash light theme.
 applyStoredThemeClassToDocument();
 
-export function ThemeProvider({ children }: ThemeProviderProps) {
+export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemePreference>(resolveInitialThemePreference);
   const isDarkMode = isDarkTheme(theme);
 
@@ -43,7 +34,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     setTheme(enabled ? "dark" : "light");
   }, []);
 
-  const value = useMemo(
+  const value = useMemo<ThemeContextValue>(
     () => ({ isDarkMode, setDarkMode }),
     [isDarkMode, setDarkMode],
   );
@@ -51,14 +42,4 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
-}
-
-// Hook is intentionally colocated with its provider and private context.
-// eslint-disable-next-line react-refresh/only-export-components -- provider + hook pattern
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within ThemeProvider");
-  }
-  return context;
 }

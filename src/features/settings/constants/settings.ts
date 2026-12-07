@@ -1,11 +1,11 @@
 import type { SettingsSection } from "@/features/settings/types/types";
+import { BRAND } from "@/shared/constants/brand";
 
 export const settingsSections: SettingsSection[] = [
   {
     id: "notifications",
     title: "Notifications",
-    description:
-      "Choose how Digi Carotene keeps your team informed about posts and client activity.",
+    description: `Choose how ${BRAND.name} keeps your team informed about posts and client activity.`,
     toggles: [
       {
         id: "appointment-reminders",
@@ -40,8 +40,7 @@ export const settingsSections: SettingsSection[] = [
   {
     id: "appearance",
     title: "Appearance",
-    description:
-      "Adjust how the Digi Carotene team portal looks and feels during daily work.",
+    description: `Adjust how the ${BRAND.name} team portal looks and feels during daily work.`,
     toggles: [
       {
         id: "dark-theme",
@@ -76,7 +75,7 @@ export const settingsSections: SettingsSection[] = [
         id: "anonymized-analytics",
         label: "Share anonymized analytics",
         description:
-          "Include de-identified campaign data in Digi Carotene benchmark insights.",
+          `Include de-identified campaign data in ${BRAND.name} benchmark insights.`,
         defaultEnabled: false,
       },
     ],

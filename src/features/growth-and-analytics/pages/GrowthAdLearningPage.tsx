@@ -1,5 +1,4 @@
-import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router";
 
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
@@ -18,6 +17,7 @@ import { useAccountRefetch } from "../hooks/shared/useAccountRefetch";
 import { useAdLearning } from "../hooks/learning/useAdLearning";
 import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 const RANGE_OPTIONS = [
   { days: 7, label: "7 days" },
@@ -37,12 +37,7 @@ export function GrowthAdLearningPage() {
     return (
       <DetailPageLoading
         backButton={
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to={backPath}>
-              <ArrowLeft className="mr-2 size-4" />
-              Back
-            </Link>
-          </Button>
+          <BackLinkButton to={backPath} label="Back" />
         }
       />
     );
@@ -53,12 +48,7 @@ export function GrowthAdLearningPage() {
       <section className="space-y-4">
         <PageHeader
           actions={
-            <Button asChild variant="outline" className="rounded-full">
-              <Link to={backPath}>
-                <ArrowLeft className="mr-2 size-4" />
-                Back
-              </Link>
-            </Button>
+            <BackLinkButton to={backPath} label="Back" />
           }
         />
         <ErrorBanner message={learning.error ?? "Ad not found."} />
@@ -74,12 +64,7 @@ export function GrowthAdLearningPage() {
         heading={view.campaignName}
         description={`${view.clientName} · ${view.platform === "google_ads" ? "Google Ads" : "Meta"}`}
         actions={
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to={backPath}>
-              <ArrowLeft className="mr-2 size-4" />
-              Back
-            </Link>
-          </Button>
+          <BackLinkButton to={backPath} label="Back" />
         }
       />
 

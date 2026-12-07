@@ -11,9 +11,9 @@ import type {
 } from "@/features/crm/types/types";
 import { countConsecutiveNoAnswers, followUpStatusForOutcome } from "@/features/crm/utils/leadOutcomeUtils";
 import { isOpenStage } from "@/features/crm/utils/leadStageUtils";
-import { fetchLeadCalls, updateLeadCall, updateLeadMeeting, updateLeadTask } from "@/services/leadActivitiesService";
-import { fetchLeadFollowUps, setNextFollowUp, updateLeadFollowUp } from "@/services/leadFollowUpsService";
-import { patchLead } from "@/services/leadsService";
+import { fetchLeadCalls, updateLeadCall, updateLeadMeeting, updateLeadTask } from "@/services/crm/leadActivitiesService";
+import { fetchLeadFollowUps, setNextFollowUp, updateLeadFollowUp } from "@/services/crm/leadFollowUpsService";
+import { patchLead } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
 
 function closeTarget(target: LeadCloseTarget, outcome: LeadOutcome) {

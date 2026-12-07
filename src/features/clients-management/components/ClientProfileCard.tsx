@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 
 import type { ClientProfileCardProps } from "@/features/clients-management/types/components";
+import { toExternalUrl } from "@/shared/utils/externalUrl";
 
 export function ClientProfileCard({ client }: ClientProfileCardProps) {
   const website = client.website_name?.trim();
@@ -29,7 +30,7 @@ export function ClientProfileCard({ client }: ClientProfileCardProps) {
       label: "Website",
       value: website ? (
         <a
-          href={website.startsWith("http") ? website : `https://${website}`}
+          href={toExternalUrl(website)}
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary hover:underline"

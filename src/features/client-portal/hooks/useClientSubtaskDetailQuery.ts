@@ -3,8 +3,8 @@ import { useCallback } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Subtask, Task } from "@/features/tasks-management/types/types";
 import { canClientAccessTask } from "@/features/tasks-management/utils/taskAccessUtils";
-import { getSubtaskById } from "@/services/subtasksService";
-import { fetchTaskById } from "@/services/tasksService";
+import { getSubtaskById } from "@/services/tasks/subtasksService";
+import { fetchTaskById } from "@/services/tasks/tasksService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type ClientSubtaskDetail = {

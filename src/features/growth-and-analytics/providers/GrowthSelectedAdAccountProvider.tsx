@@ -8,7 +8,7 @@ import { useSearchParams } from "react-router";
 import {
   fetchAdAccounts,
   fetchAdAccountsByClientId,
-} from "@/services/growthAccountsService";
+} from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";

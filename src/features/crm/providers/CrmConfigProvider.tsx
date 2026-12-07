@@ -9,7 +9,7 @@ import type {
   LeadStage,
 } from "@/features/crm/types/types";
 import { resolveStageConfig } from "@/features/crm/utils/leadStageUtils";
-import { fetchCrmSettings, fetchPicklists } from "@/services/crmSettingsService";
+import { fetchCrmSettings, fetchPicklists } from "@/services/crm/crmSettingsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type CrmConfigData = { picklists: CrmPicklistItem[]; settings: CrmSettings };

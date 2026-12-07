@@ -1,12 +1,9 @@
-import type { MouseEvent, ReactNode } from "react";
-import { Link, type NavLinkProps } from "react-router";
+import type { MouseEvent } from "react";
+import { Link } from "react-router";
 
 import { usePageTransition } from "@/shared/providers/pageTransitionContext";
 import { routePath } from "@/shared/utils/routePath";
-
-type TransitionLinkProps = NavLinkProps & {
-  children?: ReactNode;
-};
+import type { TransitionLinkProps } from "@/shared/types/sharedComponents";
 
 export function TransitionLink({
   onClick,

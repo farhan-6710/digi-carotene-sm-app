@@ -1,6 +1,6 @@
 import { useCallback, useState, type FormEvent } from "react";
 
-import { requestPasswordReset } from "@/services/authService";
+import { requestPasswordReset } from "@/services/auth/authPasswordService";
 
 export function useForgotPasswordForm() {
   const [email, setEmail] = useState("");

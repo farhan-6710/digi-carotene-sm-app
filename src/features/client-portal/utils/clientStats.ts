@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 import { CLIENT_SHOOT_BOOKINGS_PATH } from "@/features/client-portal/constants/routes";
-import type { DevProjectListItem } from "@/features/development-projects/types/types";
+import type { DevProjectListItem } from "@/features/dev-projects/types/types";
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
 import type { Post } from "@/features/posts-management/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import type { StatCardItem } from "@/shared/types/statsCards";
 
 export function buildClientStatCards(

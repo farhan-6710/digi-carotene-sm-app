@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
-import type { DatePickerProps } from "@/shared/types/components";
+import type { DatePickerProps } from "@/shared/types/formControls";
 import { Button } from "@/shared/ui/button";
 import { Calendar } from "@/shared/ui/calendar";
 import {

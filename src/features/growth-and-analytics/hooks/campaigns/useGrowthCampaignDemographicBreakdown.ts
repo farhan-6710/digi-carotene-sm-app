@@ -1,11 +1,11 @@
 import { useCallback, useMemo } from "react";
 
-import { fetchAdAccountAccessToken } from "@/services/growthAccountsService";
+import { fetchAdAccountAccessToken } from "@/services/growth/growthAccountsService";
 import {
   fetchAdBreakdownInsights,
   getDefaultSyncRange,
   type AdBreakdownScope,
-} from "@/services/metaService";
+} from "@/services/growth/metaService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type {

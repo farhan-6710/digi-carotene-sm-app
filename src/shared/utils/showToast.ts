@@ -5,6 +5,7 @@ import {
   toastStyleByType,
   type ToastType,
 } from "@/shared/constants/toastStyles";
+import type { ActionToast } from "@/shared/types/formDialog";
 
 export type { ToastType };
 
@@ -39,4 +40,10 @@ export function showToast(
   }
 
   toast.info(message, toastOptions);
+}
+
+/** Shows an action's result: plain text is a success toast. */
+export function showActionToast(result: ActionToast) {
+  if (typeof result === "string") showToast("success", result);
+  else showToast(result.type, result.message);
 }

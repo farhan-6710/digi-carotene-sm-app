@@ -1,9 +1,9 @@
-import type {
-  ClientFieldChange,
-  ClientFormValues,
-} from "@/features/clients-management/utils/clientFormUtils";
+import type { ReactNode } from "react";
+
+import type { ClientFieldChange, ClientFormValues } from "@/features/clients-management/types/clientForm";
 
 import type { Client } from "@/features/clients-management/types/types";
+import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 
 export type ClientOptionSeed = Pick<Client, "id" | "client_name">;
 
@@ -29,7 +29,7 @@ export type ClientDialogProps = {
 };
 
 export type ClientsTableProps = {
-  clients: import("@/features/clients-management/types/types").Client[];
+  clients: Client[];
   isLoading: boolean;
   canEdit: boolean;
   canDelete?: boolean;
@@ -40,18 +40,15 @@ export type ClientsTableProps = {
   onToggleAllVisible?: () => void;
   onClearSelection?: () => void;
   onBulkDelete?: () => void | Promise<void>;
-  onEditClient: (client: import("@/features/clients-management/types/types").Client) => void;
-  statusFilter: import("@/shared/constants/activeStatusFilter").ActiveStatusFilterId;
+  onEditClient: (client: Client) => void;
+  statusFilter: ActiveStatusFilterId;
   onStatusFilterChange: (
-    filter: import("@/shared/constants/activeStatusFilter").ActiveStatusFilterId,
+    filter: ActiveStatusFilterId,
   ) => void;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   renewalOnly: boolean;
   onRenewalOnlyChange: (enabled: boolean) => void;
-  onDeleteClientClick?: (
-    client: import("@/features/clients-management/types/types").Client,
-  ) => void;
 };
 
 export type ClientDialogBasicFieldsProps = {
@@ -61,7 +58,7 @@ export type ClientDialogBasicFieldsProps = {
 };
 
 export type ClientProfileCardProps = {
-  client: import("@/features/clients-management/types/types").Client;
+  client: Client;
 };
 
 export type ClientSalesHistoryPanelProps = {
@@ -94,4 +91,18 @@ export type ClientComboboxProps = {
   placeholder?: string;
   preload?: boolean;
   seedClient?: ClientOptionSeed | null;
+};
+
+export type ClientsTableFiltersProps = Pick<
+  ClientsTableProps,
+  | "isLoading"
+  | "statusFilter"
+  | "onStatusFilterChange"
+  | "searchQuery"
+  | "onSearchQueryChange"
+  | "renewalOnly"
+  | "onRenewalOnlyChange"
+> & {
+  /** Bulk-delete bar shown before the filters, when selection is on. */
+  bulkBar: ReactNode;
 };

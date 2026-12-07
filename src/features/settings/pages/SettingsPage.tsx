@@ -8,6 +8,7 @@ import { useSettingsPreferences } from "@/features/settings/hooks/useSettingsPre
 import { useSettingsTab } from "@/features/settings/hooks/useSettingsTab";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
+import { BRAND } from "@/shared/constants/brand";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 export function SettingsPage() {
@@ -20,7 +21,7 @@ export function SettingsPage() {
     <PageContent>
       <PageHeader
         heading="Settings"
-        description="Manage notifications, appearance, and workflow preferences for the Digi Carotene team portal."
+        description={`Manage notifications, appearance, and workflow preferences for the ${BRAND.name} team portal.`}
       />
 
       <SettingsTabNav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />

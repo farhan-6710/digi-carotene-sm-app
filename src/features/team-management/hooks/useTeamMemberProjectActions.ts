@@ -1,112 +1,57 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
-import { parseProjectKey } from "@/features/projects-management/utils/projectKindUtils";
-import {
-  assignMemberToDevProject,
-  endDevProjectTeamAssignment,
-} from "@/services/devProjectTeamMembersService";
-import {
-  assignMemberToOtherProject,
-  endOtherProjectTeamAssignment,
-} from "@/services/otherProjectTeamMembersService";
-import {
-  assignMemberToSmProject,
-  endSmProjectTeamAssignment,
-} from "@/services/smProjectTeamMembersService";
-import { showToast } from "@/shared/utils/showToast";
+import { parseProjectKey } from "@/features/sm-projects/utils/projectKindUtils";
+import type { TeamMemberActionsOptions } from "@/features/team-management/types/types";
+import { assignMemberToProject, endProjectAssignment } from "@/services/projects/projectTeamMembersService";
+import { useAsyncAction } from "@/shared/hooks/useAsyncAction";
 
-type UseTeamMemberProjectActionsOptions = {
-  memberId: string;
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useTeamMemberProjectActions({
-  memberId,
-  reload,
-  setError,
-}: UseTeamMemberProjectActionsOptions) {
-  const [isSaving, setIsSaving] = useState(false);
+/** Assign a member to projects (encoded `kind:id` keys) or end one of their seats. */
+export function useTeamMemberProjectActions({ memberId, reload, setError }: TeamMemberActionsOptions) {
+  const { isRunning, run } = useAsyncAction(setError);
 
   const assignProject = useCallback(
     async (projectKeys: string[]) => {
-      if (!memberId || isSaving || projectKeys.length === 0) {
-        return;
-      }
-
-      setIsSaving(true);
-      setError(null);
-
-      try {
-        for (const key of projectKeys) {
-          const parsed = parseProjectKey(key);
-          if (!parsed) {
-            throw new Error("Invalid project selection.");
+      if (!memberId || projectKeys.length === 0) return;
+      await run(
+        async () => {
+          try {
+            for (const key of projectKeys) {
+              const parsed = parseProjectKey(key);
+              if (!parsed) throw new Error("Invalid project selection.");
+              await assignMemberToProject(parsed.kind, memberId, parsed.id);
+            }
+          } finally {
+            // Reload on failure too: earlier projects in the list may already be assigned.
+            await reload();
           }
-          if (parsed.kind === "sm") {
-            await assignMemberToSmProject(memberId, parsed.id);
-          } else if (parsed.kind === "dev") {
-            await assignMemberToDevProject(memberId, parsed.id);
-          } else {
-            await assignMemberToOtherProject(memberId, parsed.id);
-          }
-        }
-        await reload();
-        showToast(
-          "success",
-          projectKeys.length > 1
+          return projectKeys.length > 1
             ? `${projectKeys.length} projects assigned successfully.`
-            : "Project assigned successfully.",
-        );
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : "Failed to assign project.";
-        setError(message);
-        showToast("error", message);
-        await reload();
-      } finally {
-        setIsSaving(false);
-      }
+            : "Project assigned successfully.";
+        },
+        { errorMessage: "Failed to assign project." },
+      );
     },
-    [memberId, isSaving, reload, setError],
+    [memberId, reload, run],
   );
 
   const endAssignment = useCallback(
     async (assignmentKey: string) => {
-      if (isSaving) {
-        return;
-      }
-
       const parsed = parseProjectKey(assignmentKey);
       if (!parsed) {
         setError("Invalid assignment.");
         return;
       }
-
-      setIsSaving(true);
-      setError(null);
-
-      try {
-        if (parsed.kind === "sm") {
-          await endSmProjectTeamAssignment(parsed.id);
-        } else if (parsed.kind === "dev") {
-          await endDevProjectTeamAssignment(parsed.id);
-        } else {
-          await endOtherProjectTeamAssignment(parsed.id);
-        }
-        await reload();
-        showToast("success", "Project assignment ended successfully.");
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : "Failed to end assignment.";
-        setError(message);
-        showToast("error", message);
-      } finally {
-        setIsSaving(false);
-      }
+      await run(
+        async () => {
+          await endProjectAssignment(parsed.kind, parsed.id);
+          await reload();
+          return "Project assignment ended successfully.";
+        },
+        { errorMessage: "Failed to end assignment." },
+      );
     },
-    [isSaving, reload, setError],
+    [reload, run, setError],
   );
 
-  return { isSaving, assignProject, endAssignment };
+  return { isSaving: isRunning, assignProject, endAssignment };
 }

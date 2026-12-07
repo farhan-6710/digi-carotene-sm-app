@@ -3,25 +3,13 @@ import { MessageCircle, X } from "lucide-react";
 
 import { ChatBottomTabs } from "@/features/chat/components/ChatBottomTabs";
 import { ChatThreadList } from "@/features/chat/components/ChatThreadList";
-import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
+import { CHAT_CONFIG, CHAT_EMPTY_MESSAGES } from "@/features/chat/constants/chatConfig";
 import { useChatInbox } from "@/features/chat/hooks/useChatInbox";
 import { useChatPanel } from "@/features/chat/hooks/useChatPanel";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { toChatListItems } from "@/features/chat/utils/chatListUtils";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-
-function formatChatTime(iso: string): string {
-  try {
-    return new Date(iso).toLocaleString(undefined, {
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-    });
-  } catch {
-    return "";
-  }
-}
 
 export function ChatMiniWindow() {
   const {
@@ -35,73 +23,25 @@ export function ChatMiniWindow() {
   } = useChatPanel();
   const { inbox, isLoading, error } = useChatInbox();
   const [pendingDismissId, setPendingDismissId] = useState<string | null>(null);
-  const [isDismissing, setIsDismissing] = useState(false);
 
-  const visibleProjects = useMemo(
-    () =>
-      inbox.projectThreads.filter(
-        (thread) => !dismissedSets.projects.has(thread.id),
-      ),
-    [dismissedSets.projects, inbox.projectThreads],
+  const listItems = useMemo(
+    () => toChatListItems(activeTab, inbox, dismissedSets),
+    [activeTab, dismissedSets, inbox],
   );
-  const visibleTasks = useMemo(
-    () =>
-      inbox.taskThreads.filter((thread) => !dismissedSets.tasks.has(thread.id)),
-    [dismissedSets.tasks, inbox.taskThreads],
-  );
-  const visibleMentions = useMemo(
-    () =>
-      inbox.mentions.filter((item) => !dismissedSets.mentions.has(item.id)),
-    [dismissedSets.mentions, inbox.mentions],
+  const mentionCount = useMemo(
+    () => toChatListItems("mentions", inbox, dismissedSets).length,
+    [dismissedSets, inbox],
   );
 
   if (!isOpen) return null;
 
   const { panel } = CHAT_CONFIG;
-
-  const listItems =
-    activeTab === "projects"
-      ? visibleProjects.map((thread) => ({
-          id: thread.id,
-          title: thread.title,
-          preview: thread.preview,
-          href: thread.href,
-          meta: formatChatTime(thread.updatedAt),
-        }))
-      : activeTab === "tasks"
-        ? visibleTasks.map((thread) => ({
-            id: thread.id,
-            title: thread.title,
-            preview: thread.preview,
-            href: thread.href,
-            meta: formatChatTime(thread.updatedAt),
-          }))
-        : visibleMentions.map((item) => ({
-            id: item.id,
-            title: item.title,
-            preview: item.body,
-            href: item.href,
-            meta: formatChatTime(item.createdAt),
-          }));
-
   const pendingItem = listItems.find((item) => item.id === pendingDismissId);
 
-  const emptyMessage =
-    activeTab === "projects"
-      ? "No project chats yet. Message in a project to see it here."
-      : activeTab === "tasks"
-        ? "No task chats yet. Send a message on a task to see it here."
-        : "No mentions yet. When someone @mentions you, it shows up here.";
-
   const confirmDismiss = () => {
-    if (!pendingDismissId || isDismissing) return;
-    setIsDismissing(true);
-    try {
-      dismissItem(activeTab, pendingDismissId);
-      setPendingDismissId(null);
-    } finally {
-      setIsDismissing(false);
-    }
+    if (!pendingDismissId) return;
+    dismissItem(activeTab, pendingDismissId);
+    setPendingDismissId(null);
   };
 
   return (
@@ -142,7 +82,7 @@ export function ChatMiniWindow() {
         ) : (
           <ChatThreadList
             items={listItems}
-            emptyMessage={emptyMessage}
+            emptyMessage={CHAT_EMPTY_MESSAGES[activeTab]}
             isLoading={isLoading}
             onNavigate={close}
             onDismissRequest={
@@ -157,15 +97,13 @@ export function ChatMiniWindow() {
       <ChatBottomTabs
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        counts={{
-          mentions: visibleMentions.length,
-        }}
+        counts={{ mentions: mentionCount }}
       />
 
       <ConfirmationModal
         open={Boolean(pendingDismissId)}
         onOpenChange={(open) => {
-          if (!open && !isDismissing) setPendingDismissId(null);
+          if (!open) setPendingDismissId(null);
         }}
         title="Remove from chats?"
         description={
@@ -175,7 +113,6 @@ export function ChatMiniWindow() {
         }
         confirmLabel="Remove"
         confirmVariant="destructive"
-        loading={isDismissing}
         onConfirm={confirmDismiss}
       />
     </div>

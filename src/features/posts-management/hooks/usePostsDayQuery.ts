@@ -2,9 +2,9 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Post } from "@/features/posts-management/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
-import { fetchPostsForDate } from "@/services/postsService";
-import { fetchProjectsScoped, resolveScopedProjectIds } from "@/services/projectsService";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
+import { fetchPostsForDate } from "@/services/posts/postsService";
+import { fetchProjectsScoped, resolveScopedProjectIds } from "@/services/projects/projectsService";
 import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 import { useFetch } from "@/shared/hooks/useFetch";
 

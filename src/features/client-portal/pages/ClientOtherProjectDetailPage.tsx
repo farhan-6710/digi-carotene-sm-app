@@ -1,5 +1,4 @@
-import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ClientProjectTasksSection } from "@/features/client-portal/components/ClientProjectTasksSection";
@@ -10,18 +9,7 @@ import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-
-function BackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={CLIENT_PROJECTS_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to projects
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientOtherProjectDetailPage() {
   const { projectId = "" } = useParams();
@@ -32,13 +20,13 @@ export function ClientOtherProjectDetailPage() {
   );
 
   if (isLoading) {
-    return <DetailPageLoading backButton={<BackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />;
   }
 
   if (!project || !belongsToClient) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackButton />} />
+        <PageHeader backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />
         <ErrorBanner message={error ?? "Project not found."} />
       </section>
     );
@@ -49,7 +37,7 @@ export function ClientOtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="View-only other project details for your brand."
-        backButton={<BackButton />}
+        backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />}
       />
       {error ? <ErrorBanner message={error} /> : null}
       <OtherProjectProfileCard project={project} hideClientLink />

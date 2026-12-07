@@ -1,33 +1,6 @@
 import { DEFAULT_CLIENT_LIFECYCLE } from "@/features/clients-management/constants/clientAccount";
-import type {
-  Client,
-  ClientAccountInput,
-  ClientLifecycle,
-} from "@/features/clients-management/types/types";
-
-export type ClientFormValues = {
-  clientName: string;
-  email: string;
-  primaryContactName: string;
-  mobileNumber: string;
-  secondaryContactName: string;
-  secondaryMobileNumber: string;
-  websiteName: string;
-  isActive: boolean;
-  accountOwnerId: string;
-  services: string[];
-  retainerMonthly: string;
-  contractStart: string;
-  renewalDate: string;
-  lifecycle: ClientLifecycle;
-};
-
-export type ClientFormField = keyof Omit<ClientFormValues, "isActive">;
-
-export type ClientFieldChange = <K extends ClientFormField>(
-  field: K,
-  value: ClientFormValues[K],
-) => void;
+import type { Client, ClientAccountInput, CreateClientInput } from "@/features/clients-management/types/types";
+import type { ClientFormValues } from "@/features/clients-management/types/clientForm";
 
 export const emptyClientFormValues = (): ClientFormValues => ({
   clientName: "",
@@ -101,5 +74,19 @@ export function toClientAccountInput(values: ClientFormValues): ClientAccountInp
     contractStart: values.contractStart || null,
     renewalDate: values.renewalDate || null,
     lifecycle: values.lifecycle,
+  };
+}
+
+/** Trimmed create payload from the dialog form (blank optional fields → null). */
+export function toClientInput(values: ClientFormValues): CreateClientInput {
+  return {
+    clientName: values.clientName.trim(),
+    email: normalizeClientEmail(values.email),
+    primaryContactName: values.primaryContactName.trim() || null,
+    mobileNumber: values.mobileNumber.trim() || null,
+    secondaryContactName: values.secondaryContactName.trim() || null,
+    secondaryMobileNumber: values.secondaryMobileNumber.trim() || null,
+    websiteName: values.websiteName.trim() || null,
+    account: toClientAccountInput(values),
   };
 }

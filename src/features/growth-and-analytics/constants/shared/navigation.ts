@@ -1,4 +1,4 @@
-import type { ShellNavItem } from "@/shared/types/components";
+import type { ShellNavItem } from "@/shared/types/shell";
 
 export const teamGrowthBasePath = "/team-portal/growth-and-analytics";
 export const clientGrowthBasePath = "/client-portal/growth-and-analytics";

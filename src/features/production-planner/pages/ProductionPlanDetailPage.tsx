@@ -1,5 +1,5 @@
-import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ArrowLeft, Pencil, Plus } from "lucide-react";
+import { useLocation, useNavigate, useParams } from "react-router";
+import { Pencil, Plus } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { MoveContentsToProjectDialog } from "@/features/production-planner/components/MoveContentsToProjectDialog";
@@ -9,7 +9,7 @@ import { ProductionPlanSummaryCard } from "@/features/production-planner/compone
 import { PRODUCTION_PLANNER_PATH } from "@/features/production-planner/constants/routes";
 import { ShareLinkButton } from "@/features/share/components/ShareLinkButton";
 import { canGenerateShareLink } from "@/features/share/utils/shareAccess";
-import { copyProductionPlanShareLink } from "@/services/shareService";
+import { copyProductionPlanShareLink } from "@/services/share/shareLinkService";
 import { useDraftPlanContent } from "@/features/production-planner/hooks/useDraftPlanContent";
 import { useMoveContentsToPosts } from "@/features/production-planner/hooks/useMoveContentsToPosts";
 import { useProductionPlanDetailQuery } from "@/features/production-planner/hooks/useProductionPlanDetailQuery";
@@ -25,7 +25,7 @@ import {
   createProductionPlanItem,
   deleteProductionPlanItem,
   updateProductionPlanItem,
-} from "@/services/productionPlanItemsService";
+} from "@/services/production/productionPlanItemsService";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
@@ -34,17 +34,7 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 import { Button } from "@/shared/ui/button";
 import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 import { showToast } from "@/shared/utils/showToast";
-
-function PlanDetailBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={PRODUCTION_PLANNER_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to plans
-      </Link>
-    </Button>
-  );
-}
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ProductionPlanDetailPage() {
   const { planId = "" } = useParams();
@@ -161,13 +151,13 @@ export function ProductionPlanDetailPage() {
   };
 
   if (isLoading) {
-    return <DetailPageLoading backButton={<PlanDetailBackButton />} />;
+    return <DetailPageLoading backButton={<BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />} />;
   }
 
   if (!plan) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<PlanDetailBackButton />} />
+        <PageHeader backButton={<BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />} />
         <ErrorBanner message={error ?? "Production plan not found."} />
       </section>
     );
@@ -178,7 +168,7 @@ export function ProductionPlanDetailPage() {
       <PageHeader
         heading={plan.plan_name}
         description="Review plan details and manage individual content with approval status."
-        backButton={<PlanDetailBackButton />}
+        backButton={<BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {canEditPlan ? (

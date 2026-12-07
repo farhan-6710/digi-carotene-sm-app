@@ -5,7 +5,7 @@ import {
   TASK_SORTS,
   type TaskSortId,
 } from "@/features/tasks-management/constants/taskSort";
-import type { TaskSortSelectProps } from "@/features/tasks-management/types/components";
+import type { TaskSortSelectProps } from "@/features/tasks-management/types/taskFilters";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import {

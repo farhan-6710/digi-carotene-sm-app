@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from "react-router";
 import { AUTH_FORM_TYPES } from "@/features/auth/constants/auth";
 import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/features/auth/constants/oauthRoutes";
 import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
-import { supabase } from "@/services/supabaseClient";
+import { fetchSessionCheck, onSignedIn } from "@/services/auth/authSessionService";
 import { CenteredLoading } from "@/shared/components/LoadingSpinner";
 
 function notifyOpener(success: boolean, errorMessage?: string) {
@@ -61,23 +61,17 @@ export function OAuthCallbackPage() {
       navigate(nextPath, { replace: true });
     };
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) {
-        complete(true);
-      }
-    });
+    const unsubscribe = onSignedIn(() => complete(true));
 
-    void supabase.auth.getSession().then(({ data: { session }, error }) => {
+    void fetchSessionCheck().then(({ hasSession, error }) => {
       if (!active) {
         return;
       }
       if (error) {
-        complete(false, error.message);
+        complete(false, error);
         return;
       }
-      if (session) {
+      if (hasSession) {
         complete(true);
       }
     });
@@ -90,7 +84,7 @@ export function OAuthCallbackPage() {
 
     return () => {
       active = false;
-      subscription.unsubscribe();
+      unsubscribe();
       window.clearTimeout(timeout);
     };
   }, [navigate, nextPath, oauthError]);

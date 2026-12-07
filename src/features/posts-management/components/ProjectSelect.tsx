@@ -2,12 +2,12 @@ import { FolderKanban } from "lucide-react";
 import { useCallback, useMemo } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import type { ProjectSelectProps } from "@/features/posts-management/types/components";
-import { getProjectDisplayLabel } from "@/features/projects-management/utils/projectFormUtils";
-import { fetchProjectsScoped } from "@/services/projectsService";
+import type { ProjectSelectProps } from "@/features/posts-management/types/postDialog";
+import { getProjectDisplayLabel } from "@/features/sm-projects/utils/projectFormUtils";
+import { fetchProjectsScoped } from "@/services/projects/projectsService";
 import { useLazyEntityList } from "@/shared/hooks/useLazyEntityList";
 import { mergeOptionsByValue } from "@/shared/utils/mergeOptionsByValue";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ProjectSelect({
   id,

@@ -16,7 +16,7 @@ import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 import { filterByActiveStatus } from "@/shared/utils/activeStatusFilterUtils";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
-import { deleteClientsByIds } from "@/services/clientsService";
+import { deleteClientsByIds } from "@/services/clients/clientsService";
 
 export function ClientsManagementPage() {
   return (

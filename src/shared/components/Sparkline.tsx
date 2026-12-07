@@ -1,11 +1,6 @@
 import { Line, LineChart, ResponsiveContainer } from "recharts";
 
-import type { SparklinePoint } from "@/shared/types/statsCards";
-
-type SparklineProps = {
-  data: SparklinePoint[];
-  color: string;
-};
+import type { SparklineProps } from "@/shared/types/sharedComponents";
 
 export function Sparkline({ data, color }: SparklineProps) {
   return (

@@ -1,15 +1,15 @@
 import { useCallback } from "react";
 
 import type { Client } from "@/features/clients-management/types/types";
-import type { DevProjectListItem } from "@/features/development-projects/types/types";
+import type { DevProjectListItem } from "@/features/dev-projects/types/types";
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
-import { fetchClientById } from "@/services/clientsService";
-import { fetchDevProjectsByClientId } from "@/services/devProjectsService";
-import { fetchOtherProjectsByClientId } from "@/services/otherProjectsService";
-import { fetchProductionPlansByClientId } from "@/services/productionPlansService";
-import { fetchProjectsByClientId } from "@/services/projectsService";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
+import { fetchClientById } from "@/services/clients/clientsService";
+import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
+import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
+import { fetchProductionPlansByClientId } from "@/services/production/productionPlansService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type ClientDetail = {

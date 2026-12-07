@@ -5,8 +5,8 @@ import type {
   ProductionPlan,
   ProductionPlanContent,
 } from "@/features/production-planner/types/types";
-import { fetchProductionPlanItems } from "@/services/productionPlanItemsService";
-import { fetchProductionPlanById } from "@/services/productionPlansService";
+import { fetchProductionPlanItems } from "@/services/production/productionPlanItemsService";
+import { fetchProductionPlanById } from "@/services/production/productionPlansService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 type ClientPlanDetail = {

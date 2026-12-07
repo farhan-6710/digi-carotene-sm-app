@@ -50,6 +50,7 @@ function AssistantStatusLine({
 export function AssistantLauncher() {
   const [open, setOpen] = useState(false);
   const assistant = useAssistant();
+  const setSheetOpen = assistant.setSheetOpen;
   const hasChat = assistant.messages.length > 0;
   const isBusy = assistant.status !== "idle";
 
@@ -62,14 +63,14 @@ export function AssistantLauncher() {
         event.preventDefault();
         setOpen((current) => {
           const next = !current;
-          assistant.setSheetOpen(next);
+          setSheetOpen(next);
           return next;
         });
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [assistant.setSheetOpen]);
+  }, [setSheetOpen]);
 
   function handleOpenChange(next: boolean) {
     setOpen(next);

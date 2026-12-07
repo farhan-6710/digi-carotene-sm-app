@@ -7,7 +7,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/shared/ui/chart";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 import { GrowthChartCard } from "./GrowthChartCard";
 import type { GrowthPostsDataChartProps } from "../../types/components";

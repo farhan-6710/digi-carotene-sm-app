@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import type { LeadDuplicate, LeadFormValues } from "@/features/crm/types/types";
 import { isValidEmail, toE164 } from "@/features/crm/utils/leadPhoneUtils";
 import { joinPhone } from "@/features/crm/utils/phoneCountryUtils";
-import { findLeadDuplicates } from "@/services/leadActionsService";
+import { findLeadDuplicates } from "@/services/crm/leadActionsService";
 
 /** Checks phone/email against leads and clients when a contact field loses focus (E5-S6). */
 export function useLeadDuplicateCheck() {

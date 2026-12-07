@@ -1,4 +1,4 @@
-import type { AccountStatsGridProps } from "@/shared/components/account/types";
+import type { AccountStatsGridProps } from "@/shared/types/account";
 
 export function AccountStatsGrid({ stats }: AccountStatsGridProps) {
   return (

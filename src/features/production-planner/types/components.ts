@@ -5,6 +5,7 @@ import type {
   ProductionPlanApprovalStatus,
 } from "./types";
 import type { ProductionPlanFormValues } from "../utils/productionPlanFormUtils";
+import type { PostType } from "@/features/posts-management/types/types";
 
 export type ProductionPlansTableProps = {
   plans: ProductionPlan[];
@@ -54,7 +55,7 @@ export type ProductionPlanContentSavePayload = {
   clientApproval: ProductionPlanApprovalStatus;
   shootCompleted: boolean;
   shootNotes: string | null;
-  postType: import("@/features/posts-management/types/types").PostType;
+  postType: PostType;
   socials: string[] | null;
 };
 

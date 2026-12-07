@@ -1,6 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
 
-import type { AddPostsDayListProps } from "@/features/posts-management/types/components";
+import type { AddPostsDayListProps } from "@/features/posts-management/types/postDialog";
 import { formatPostScheduleLabel } from "@/features/posts-management/utils/postScheduleUtils";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";

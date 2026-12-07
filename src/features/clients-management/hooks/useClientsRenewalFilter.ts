@@ -1,30 +1,14 @@
-import { useCallback } from "react";
-import { useSearchParams } from "react-router";
-
 import {
   RENEWAL_FILTER_PARAM,
   RENEWAL_FILTER_VALUE,
 } from "@/features/clients-management/constants/clientAccount";
+import { useUrlParam } from "@/shared/hooks/useUrlParam";
 
 /** "Renewal in next 30 days" toggle, synced to `?renewal=30`. */
 export function useClientsRenewalFilter() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const renewalOnly = searchParams.get(RENEWAL_FILTER_PARAM) === RENEWAL_FILTER_VALUE;
-
-  const setRenewalOnly = useCallback(
-    (enabled: boolean) => {
-      setSearchParams(
-        (current) => {
-          const next = new URLSearchParams(current);
-          if (enabled) next.set(RENEWAL_FILTER_PARAM, RENEWAL_FILTER_VALUE);
-          else next.delete(RENEWAL_FILTER_PARAM);
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
-
-  return { renewalOnly, setRenewalOnly };
+  const [renewal, setRenewal] = useUrlParam<string>(RENEWAL_FILTER_PARAM, "");
+  return {
+    renewalOnly: renewal === RENEWAL_FILTER_VALUE,
+    setRenewalOnly: (enabled: boolean) => setRenewal(enabled ? RENEWAL_FILTER_VALUE : ""),
+  };
 }

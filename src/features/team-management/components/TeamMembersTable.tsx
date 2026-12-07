@@ -7,12 +7,11 @@ import {
   teamDirectoryConfig,
 } from "@/features/team-management/constants/teamDirectory";
 import type { TeamMembersTableProps } from "@/features/team-management/types/components";
-import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryBulkDeleteBar } from "@/shared/components/DirectoryBulkDeleteBar";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
 export function TeamMembersTable({
   members,
@@ -32,32 +31,13 @@ export function TeamMembersTable({
 }: TeamMembersTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
-  const columns = useMemo((): DirectoryTableColumn[] => {
-    if (!canDelete || !onToggleAllVisible) {
-      return teamDirectoryColumns;
-    }
-    return [
-      {
-        id: "bulk",
-        label: "Select",
-        header: (
-          <DirectoryBulkCheckbox
-            checked={allVisibleSelected}
-            onCheckedChange={onToggleAllVisible}
-            ariaLabel="Select all team members"
-            disabled={isLoading || members.length === 0}
-          />
-        ),
-      },
-      ...teamDirectoryColumns,
-    ];
-  }, [
-    allVisibleSelected,
-    canDelete,
-    isLoading,
-    members.length,
-    onToggleAllVisible,
-  ]);
+  const columns = useBulkSelectColumns(teamDirectoryColumns, {
+    enabled: canDelete,
+    allVisibleSelected: allVisibleSelected,
+    onToggleAllVisible: onToggleAllVisible,
+    ariaLabel: "Select all team members",
+    disabled: isLoading || members.length === 0,
+  });
 
   return (
     <DirectoryTable

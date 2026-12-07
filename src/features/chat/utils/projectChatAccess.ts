@@ -1,5 +1,5 @@
 import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 
 type CanUseProjectChatInput = {
   project: ProjectListItem;

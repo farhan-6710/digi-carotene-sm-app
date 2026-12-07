@@ -12,10 +12,7 @@ import type {
 } from "@/features/analytics/types/types";
 import type { SalesLinkScope } from "@/features/analytics/utils/salesLeadLinks";
 import type { Post } from "@/features/posts-management/types/types";
-import type {
-  DateFiltersTwoFilterState,
-  DateFiltersTwoProps,
-} from "@/shared/types/components";
+import type { DateFiltersTwoFilterState, DateFiltersTwoProps } from "@/shared/types/formControls";
 
 export type AnalyticsTabNavProps = {
   tabs: readonly { id: AnalyticsTabId; label: string }[];

@@ -1,5 +1,5 @@
 import type { PostDateTimeValue } from "@/features/posts-management/types/types";
-import { encodeProjectKey } from "@/features/projects-management/utils/projectKindUtils";
+import { encodeProjectKey } from "@/features/sm-projects/utils/projectKindUtils";
 import {
   toPostDateTimeValue,
   toRepositoryDateTime,
@@ -9,7 +9,7 @@ import type {
   TaskPriority,
   TaskStatus,
 } from "@/features/tasks-management/types/types";
-import { assigneeKeysFromTask } from "@/features/tasks-management/utils/taskAssigneeListUtils";
+import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { dependencyKeysFromTask } from "@/features/tasks-management/utils/taskDependencyUtils";
 
 export type TaskFormValues = {
@@ -48,7 +48,7 @@ export function taskToFormValues(task: Task): TaskFormValues {
 
   return {
     projectKey,
-    assigneeKeys: assigneeKeysFromTask(task),
+    assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
     title: task.title,
     description: task.description ?? "",
     dependencyKeys: dependencyKeysFromTask(task),

@@ -1,4 +1,5 @@
 import type { ChatTabId } from "@/features/chat/constants/chatConfig";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 
 export type ChatBottomTabsProps = {
   activeTab: ChatTabId;
@@ -26,6 +27,6 @@ export type ChatThreadListProps = {
 };
 
 export type ProjectChatSectionProps = {
-  smProjectId: string;
-  canChat: boolean;
+  project: ProjectListItem;
+  teamMembers: Array<{ id: string; member_name: string }>;
 };

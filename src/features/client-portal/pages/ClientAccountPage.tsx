@@ -4,12 +4,13 @@ import { buildClientStatCards } from "@/features/client-portal/utils/clientStats
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { AccountHeader } from "@/shared/components/account/AccountHeader";
 import { AccountDetailsCard } from "@/shared/components/account/AccountDetailsCard";
-import type { AccountDetailRow } from "@/shared/components/account/types";
+import type { AccountDetailRow } from "@/shared/types/account";
 import { AccountPanelCard } from "@/shared/components/account/AccountPanelCard";
 import { AccountPasswordCard } from "@/shared/components/account/AccountPasswordCard";
 import { AccountStatsGrid } from "@/shared/components/account/AccountStatsGrid";
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { PageShell } from "@/shared/components/PageShell";
+import { BRAND } from "@/shared/constants/brand";
 import {
   getUserAuthProvider,
   getUserEmail,
@@ -60,12 +61,12 @@ export function ClientAccountPage() {
 
   const bio = client
     ? `Client portal account for ${client.client_name}. View posts, projects, production plans, and sign out here.`
-    : "Your Digi Carotene client portal account.";
+    : `Your ${BRAND.name} client portal account.`;
 
   return (
     <PageShell
       heading="Account"
-      description="Your sign-in, brand on file with Digi Carotene, and content performance snapshot."
+      description={`Your sign-in, brand on file with ${BRAND.name}, and content performance snapshot.`}
       error={error && !loading ? error : null}
     >
       <AccountHeader user={user} roleLabel="Client account" bio={bio} />

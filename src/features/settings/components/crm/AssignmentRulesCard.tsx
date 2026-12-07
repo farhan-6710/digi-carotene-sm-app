@@ -9,11 +9,11 @@ import { useAssignmentRuleDialog } from "@/features/settings/hooks/useAssignment
 import { useAssignmentRules } from "@/features/settings/hooks/useAssignmentRules";
 import { useLeadOwnerOptions } from "@/features/settings/hooks/useLeadOwnerOptions";
 import type { CrmSettingsSectionProps } from "@/features/settings/types/components";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { Button } from "@/shared/ui/button";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function AssignmentRulesCard({ readOnly }: CrmSettingsSectionProps) {
   const rules = useAssignmentRules();

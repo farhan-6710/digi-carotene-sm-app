@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { SharedProjectView } from "@/features/share/types/types";
-import { fetchSharedProject } from "@/services/shareService";
+import { fetchSharedProject } from "@/services/share/shareService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useSharedProjectQuery(token: string) {

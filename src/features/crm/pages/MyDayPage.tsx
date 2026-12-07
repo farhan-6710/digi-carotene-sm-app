@@ -11,7 +11,7 @@ import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useMyDayQuery } from "@/features/crm/hooks/useMyDayQuery";
 import type { LeadLogPrompt, MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/types";
-import { setNextFollowUp } from "@/services/leadFollowUpsService";
+import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
 import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 import { showToast } from "@/shared/utils/showToast";

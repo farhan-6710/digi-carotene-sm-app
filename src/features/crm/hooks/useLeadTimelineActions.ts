@@ -6,9 +6,9 @@ import {
   deleteLeadCall,
   deleteLeadMeeting,
   deleteLeadTask,
-} from "@/services/leadActivitiesService";
-import { deleteLeadFollowUp } from "@/services/leadFollowUpsService";
-import { deleteLeadNote, updateLeadNote } from "@/services/leadsService";
+} from "@/services/crm/leadActivitiesService";
+import { deleteLeadFollowUp } from "@/services/crm/leadFollowUpsService";
+import { deleteLeadNote, updateLeadNote } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
 
 function deleteEntryRow(entry: LeadTimelineEntry): Promise<void> {

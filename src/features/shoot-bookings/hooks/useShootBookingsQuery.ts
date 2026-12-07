@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { ShootBooking } from "@/features/shoot-bookings/types/types";
-import { fetchShootBookings } from "@/services/shootBookingsService";
+import { fetchShootBookings } from "@/services/production/shootBookingsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 const EMPTY: ShootBooking[] = [];

@@ -6,7 +6,7 @@ import {
 } from "@/features/production-planner/constants/approvalStatus";
 import type { ApprovalStatusSelectProps } from "@/features/production-planner/types/components";
 import type { ProductionPlanApprovalStatus } from "@/features/production-planner/types/types";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ApprovalStatusSelect({
   id,

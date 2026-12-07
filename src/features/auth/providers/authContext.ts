@@ -7,7 +7,7 @@ import type { TeamMemberRole } from "@/features/team-management/constants/teamMe
 import type {
   AuthOAuthProvider,
   SignInWithOAuthResult,
-} from "@/services/authService";
+} from "@/services/auth/authService";
 
 export type AuthContextValue = {
   user: User | null;

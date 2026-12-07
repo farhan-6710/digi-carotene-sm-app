@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { AuditLogEntry } from "@/features/crm/types/types";
-import { fetchEntityAuditLog } from "@/services/auditLogService";
+import { fetchEntityAuditLog } from "@/services/crm/auditLogService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 /** Audit rows for one client; only loads while the History drawer is open. */

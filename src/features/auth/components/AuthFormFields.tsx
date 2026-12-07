@@ -6,7 +6,7 @@ import type {
 } from "@/features/auth/types/components";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
-import { PasswordInput } from "@/shared/ui/PasswordInput";
+import { PasswordInput } from "@/shared/components/PasswordInput";
 
 export function AuthEmailField({
   id,

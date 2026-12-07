@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 
 import type {
-  AssignmentRule,
   AuditLogEntry,
   CrmPicklistItem,
   CrmPicklistType,
 } from "@/features/crm/types/types";
 import type {
-  AssignmentRuleFormValues,
   AuditLogFilters,
   AuditValueLookups,
   SettingsSection,
@@ -63,38 +61,6 @@ export type PicklistItemRowProps = {
   onRename: (label: string) => void;
   onSetActive: (active: boolean) => void;
   onMove: (direction: -1 | 1) => void;
-};
-
-export type RuleFieldChange = <K extends keyof AssignmentRuleFormValues>(
-  field: K,
-  value: AssignmentRuleFormValues[K],
-) => void;
-
-export type AssignmentRuleConditionFieldsProps = {
-  values: AssignmentRuleFormValues;
-  onFieldChange: RuleFieldChange;
-  disabled: boolean;
-};
-
-export type AssignmentRuleDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isEditing: boolean;
-  isSaving: boolean;
-  values: AssignmentRuleFormValues;
-  onFieldChange: RuleFieldChange;
-  onSave: () => void;
-  memberOptions: { value: string; label: string }[];
-};
-
-export type AssignmentRuleRowProps = {
-  rule: AssignmentRule;
-  readOnly: boolean;
-  disabled: boolean;
-  memberName: (id: string) => string | undefined;
-  onEdit: () => void;
-  onDelete: () => void;
-  onSetActive: (active: boolean) => void;
 };
 
 export type AuditLogRowProps = {

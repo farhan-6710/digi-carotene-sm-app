@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
 
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
@@ -14,6 +13,7 @@ import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";
 import { useCampaignChangesUi } from "../hooks/learning/useCampaignChangesUi";
 import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function GrowthCampaignChangesPage() {
   const { campaignId = "" } = useParams();
@@ -38,12 +38,7 @@ export function GrowthCampaignChangesPage() {
                 Overview
               </Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-full">
-              <Link to={backPath}>
-                <ArrowLeft className="mr-2 size-4" />
-                Back
-              </Link>
-            </Button>
+            <BackLinkButton to={backPath} label="Back" />
           </div>
         }
       />

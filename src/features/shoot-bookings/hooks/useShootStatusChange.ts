@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { SHOOT_BOOKING_STATUS_LABELS } from "@/features/shoot-bookings/constants/shootBookings";
 import type { ShootStatusChange } from "@/features/shoot-bookings/types/types";
-import { updateShootBookingStatus } from "@/services/shootBookingsService";
+import { updateShootBookingStatus } from "@/services/production/shootBookingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Holds the pending cancel/complete action until the user confirms it. */

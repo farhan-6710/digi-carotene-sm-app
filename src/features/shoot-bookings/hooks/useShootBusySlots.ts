@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import type { ShootBusySlot } from "@/features/shoot-bookings/types/types";
 import { getBookableRange } from "@/features/shoot-bookings/utils/shootSlotUtils";
-import { fetchShootBusySlots } from "@/services/shootBookingsService";
+import { fetchShootBusySlots } from "@/services/production/shootBookingsService";
 
 /** Reloads taken times every time the booking dialog opens. */
 export function useShootBusySlots(open: boolean) {

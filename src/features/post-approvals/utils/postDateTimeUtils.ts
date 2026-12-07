@@ -1,4 +1,4 @@
-import { parseDateTime } from "@/features/posts-management/utils/postScheduleUtils";
+import { parseDateTime } from "@/features/posts-management/utils/postDelayUtils";
 
 export function isPassedPostingTime(
   dateStr: string,

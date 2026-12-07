@@ -13,7 +13,7 @@ import {
   statusText,
 } from "@/features/posts-management/constants/postsManagement";
 import { cn } from "@/shared/lib/utils";
-import type { StatusSelectProps } from "@/features/posts-management/types/components";
+import type { StatusSelectProps } from "@/features/posts-management/types/postDialog";
 
 export function StatusSelect({
   value,

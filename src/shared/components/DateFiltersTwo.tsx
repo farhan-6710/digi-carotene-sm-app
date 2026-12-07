@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { DateRangePicker } from "@/shared/components/DateRangePicker";
 import { DATE_FILTERS_TWO_PERIODS } from "@/shared/constants/dateFiltersTwo";
-import type { DateFiltersTwoProps } from "@/shared/types/components";
+import type { DateFiltersTwoProps } from "@/shared/types/formControls";
 import { cn } from "@/shared/lib/utils";
 
 export function DateFiltersTwo({

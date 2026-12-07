@@ -5,7 +5,7 @@ import { useSalesDashboardQuery } from "@/features/analytics/hooks/useSalesDashb
 import type { SalesLinkScope } from "@/features/analytics/utils/salesLeadLinks";
 import { buildSalesMetrics } from "@/features/analytics/utils/salesMetrics";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
-import type { DateFiltersTwoFilterState } from "@/shared/types/components";
+import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
 
 /** Analytics → Sales: period (page picker) + Owner/Source filters → metrics + link scope. */

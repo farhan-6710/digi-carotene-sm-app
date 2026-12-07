@@ -5,7 +5,7 @@ import type { StatusKey } from "@/features/posts-management/types/types";
  * Midnight post digest email — which sections each `team_members.team_role` receives.
  *
  * Domain: posts.to_be_posted_date, posts.status, projects.manager_id,
- * active sm_project_team_members (ended_at IS NULL). See docs/auth-and-features.md.
+ * active sm_project_team_members (ended_at IS NULL). See docs/PRD.md.
  *
  * - Schedule day  → `posts.to_be_posted_date` (“To be posted on”)
  * - Status        → `posts.status` (`StatusKey`: editing | sent_for_approval |
@@ -14,7 +14,7 @@ import type { StatusKey } from "@/features/posts-management/types/types";
  * - On team       → active `sm_project_team_members` row (`ended_at IS NULL`);
  *                   manager is NOT duplicated there
  *
- * Distinct from `PROJECT_DATA_SCOPE_BY_ROLE.assigned` (manager_id OR team),
+ * Distinct from the "assigned" project scope in `seesAllProjects` (manager_id OR team),
  * which scopes portal lists — digests use the narrower relationships above.
  *
  * Runs once daily at midnight (agency timezone). One email per recipient.

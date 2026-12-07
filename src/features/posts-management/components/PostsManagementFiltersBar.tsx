@@ -1,7 +1,7 @@
 import { ClientProjectFilters } from "@/features/posts-management/components/ClientProjectFilters";
 import { PostStatusSelect } from "@/features/posts-management/components/PostStatusSelect";
 import { POST_STATUS_SELECT_ALL } from "@/features/posts-management/constants/postStatusSelect";
-import type { PostsManagementFiltersBarProps } from "@/features/posts-management/types/components";
+import type { PostsManagementFiltersBarProps } from "@/features/posts-management/types/postCalendar";
 import { DateRangePicker } from "@/shared/components/DateRangePicker";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 

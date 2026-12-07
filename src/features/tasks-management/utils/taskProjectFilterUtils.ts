@@ -1,4 +1,4 @@
-import { encodeProjectKey } from "@/features/projects-management/utils/projectKindUtils";
+import { encodeProjectKey } from "@/features/sm-projects/utils/projectKindUtils";
 import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import type { Task } from "@/features/tasks-management/types/types";
 

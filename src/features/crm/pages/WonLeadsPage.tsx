@@ -6,7 +6,7 @@ import { LeadConvertDialog } from "@/features/crm/components/LeadConvertDialog";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { formatInr, formatIstDate } from "@/features/crm/utils/leadListFormatUtils";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { fetchWonLeads } from "@/services/leadListService";
+import { fetchWonLeads } from "@/services/crm/leadListService";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
 import { PageShell } from "@/shared/components/PageShell";
 import { useFetch } from "@/shared/hooks/useFetch";

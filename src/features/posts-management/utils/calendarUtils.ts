@@ -6,7 +6,7 @@ import {
   startOfMonth,
 } from "date-fns";
 
-import type { Week } from "@/features/posts-management/types/types";
+import type { Week } from "@/features/posts-management/types/postCalendarSlots";
 
 export function toCalendarParts(date: Date) {
   return {

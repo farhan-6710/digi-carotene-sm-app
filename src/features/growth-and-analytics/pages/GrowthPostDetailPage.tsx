@@ -9,17 +9,13 @@ import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 function GrowthPostDetailBackButton() {
   const { contentPerformancePath } = useGrowthPaths();
 
   return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={contentPerformancePath}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to content performance
-      </Link>
-    </Button>
+    <BackLinkButton to={contentPerformancePath} label="Back to content performance" />
   );
 }
 
@@ -35,12 +31,7 @@ function GrowthPostPager({
   return (
     <div className="flex items-center gap-2">
       {previousPostId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link to={buildPostDetailPath(previousPostId)}>
-            <ArrowLeft className="mr-2 size-4" />
-            Prev post
-          </Link>
-        </Button>
+        <BackLinkButton to={buildPostDetailPath(previousPostId)} label="Prev post" />
       ) : (
         <Button variant="outline" className="rounded-full" disabled>
           <ArrowLeft className="mr-2 size-4" />

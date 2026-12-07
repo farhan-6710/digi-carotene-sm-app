@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { agencyMeta } from "@/features/public/constants/agency";
+import { BRAND } from "@/shared/constants/brand";
 import { CenteredLoading } from "@/shared/components/LoadingSpinner";
 import { Button } from "@/shared/ui/button";
 
@@ -20,7 +20,7 @@ export function UserPortalPage() {
             to="/"
             className="text-3xl font-semibold tracking-wider text-muted-foreground uppercase transition hover:text-foreground"
           >
-            {agencyMeta.name}
+            {BRAND.name}
           </Link>
         </div>
 
@@ -28,7 +28,7 @@ export function UserPortalPage() {
           <h1 className="text-lg font-semibold tracking-tight">Access pending</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Your account is active, but portal access has not been configured yet.
-            Please contact Digi Carotene to have team or client portal access
+            Please contact {BRAND.name} to have team or client portal access
             assigned to your email.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">

@@ -13,7 +13,7 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 import { Button } from "@/shared/ui/button";
 import { filterByActiveStatus } from "@/shared/utils/activeStatusFilterUtils";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
-import { deleteOtherProjectsByIds } from "@/services/otherProjectsService";
+import { deleteOtherProjectsByIds } from "@/services/projects/projectDeleteService";
 
 export function OtherProjectsManagementPage() {
   const { can } = usePermissions();

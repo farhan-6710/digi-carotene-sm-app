@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { ASSIGNMENT_STRATEGY_LABELS } from "@/features/settings/constants/assignmentRules";
-import type { AssignmentRuleRowProps } from "@/features/settings/types/components";
+import type { AssignmentRuleRowProps } from "@/features/settings/types/assignmentRuleComponents";
 import { describeRuleConditions } from "@/features/settings/utils/crmSettingsUtils";
 import { Button } from "@/shared/ui/button";
 import { Switch } from "@/shared/ui/switch";

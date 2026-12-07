@@ -2,7 +2,7 @@ import type { ClientPortalProjectRow } from "@/features/client-portal/types/type
 import type { PostStatusSelectId } from "@/features/posts-management/constants/postStatusSelect";
 import type { Post } from "@/features/posts-management/types/types";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
-import type { ProjectListItem } from "@/features/projects-management/types/types";
+import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
 import type { Task } from "@/features/tasks-management/types/types";

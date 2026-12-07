@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { SocialIcon } from "@/features/public/components/PublicSocialIcon";
-import { agencyMeta } from "@/features/public/constants/agency";
+import { BRAND } from "@/shared/constants/brand";
 import { socialLinks } from "@/features/public/constants/footer";
 
 export function PublicFooterBrand() {
@@ -14,10 +14,10 @@ export function PublicFooterBrand() {
         <span className="flex size-7 items-center justify-center rounded-md bg-primary text-sm text-primary-foreground">
           D
         </span>
-        {agencyMeta.name}
+        {BRAND.name}
       </Link>
       <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-        {agencyMeta.description}
+        {BRAND.description}
       </p>
       <div className="flex gap-3 pt-2">
         {socialLinks.map((social) => (

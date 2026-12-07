@@ -10,9 +10,10 @@ import { useDirectoryBulkDelete } from "@/shared/hooks/useDirectoryBulkDelete";
 import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelection";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { PageShell } from "@/shared/components/PageShell";
+import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
-import { deleteTeamMembersByIds } from "@/services/teamMembersService";
+import { deleteTeamMembersByIds } from "@/services/team/teamMemberDeleteService";
 
 export function TeamManagementPage() {
   const { can } = usePermissions();
@@ -56,7 +57,7 @@ export function TeamManagementPage() {
   return (
     <PageShell
       heading="Team Management"
-      description="Manage Digi Carotene specialists — SM executives, editors/designers, managers, sales managers/executives, and admins — with roles and contact details."
+      description={`Manage ${BRAND.name} specialists — SM executives, editors/designers, managers, sales managers/executives, and admins — with roles and contact details.`}
       error={error}
       actions={
         can("team.create") ? (

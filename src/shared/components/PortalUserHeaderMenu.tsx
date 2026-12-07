@@ -1,9 +1,9 @@
 import { LogOut, Settings, User } from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { SignOutConfirmationModal } from "@/shared/components/SignOutConfirmationModal";
+import { useSignOutConfirm } from "@/shared/hooks/useSignOutConfirm";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import {
@@ -19,31 +19,18 @@ import {
   getUserDisplayName,
   getUserInitials,
 } from "@/shared/utils/authUserDisplay";
-import type { PortalUserHeaderMenuProps } from "@/shared/types/components";
+import type { PortalUserHeaderMenuProps } from "@/shared/types/shell";
 
 export function PortalUserHeaderMenu({
   accountPath,
   settingsPath,
 }: PortalUserHeaderMenuProps) {
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
-  const [signOutOpen, setSignOutOpen] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
+  const { user } = useAuth();
+  const signOut = useSignOutConfirm();
 
   const displayName = getUserDisplayName(user);
   const initials = getUserInitials(user);
   const avatarUrl = getUserAvatarUrl(user);
-
-  async function handleConfirmSignOut() {
-    setSigningOut(true);
-    try {
-      await signOut();
-      setSignOutOpen(false);
-      navigate("/auth", { replace: true });
-    } finally {
-      setSigningOut(false);
-    }
-  }
 
   return (
     <>
@@ -100,7 +87,7 @@ export function PortalUserHeaderMenu({
           <DropdownMenuItem
             onSelect={(event) => {
               event.preventDefault();
-              setSignOutOpen(true);
+              signOut.setIsOpen(true);
             }}
             className="flex items-center gap-2 text-destructive focus:text-destructive"
           >
@@ -110,16 +97,7 @@ export function PortalUserHeaderMenu({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <ConfirmationModal
-        open={signOutOpen}
-        onOpenChange={setSignOutOpen}
-        title="Sign out?"
-        description="You will need to log in again to access your dashboard or client portal."
-        confirmLabel="Sign out"
-        confirmVariant="destructive"
-        loading={signingOut}
-        onConfirm={handleConfirmSignOut}
-      />
+      <SignOutConfirmationModal signOut={signOut} />
     </>
   );
 }

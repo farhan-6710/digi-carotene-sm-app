@@ -8,7 +8,7 @@ import {
   organicPlatformLabel,
 } from "@/features/growth-and-analytics/constants/shared/growthPlatformConfig";
 import { useGrowthSelectedAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAccount";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 import { writeOrganicAccountIdForPlatform } from "../../utils/content/organicAccountSelection";
 

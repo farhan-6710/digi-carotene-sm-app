@@ -1,13 +1,13 @@
 import { Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import type { TeamMemberProjectHistorySectionProps } from "@/features/team-management/types/components";
+import type { TeamMemberProjectHistorySectionProps } from "@/features/team-management/types/teamMemberDetail";
 import {
   formatAssignmentPeriod,
   getAssignmentKindMeta,
   getAssignmentProjectName,
 } from "@/features/team-management/utils/teamMemberAssignmentUtils";
-import { MonthSelector } from "@/shared/ui/MonthSelector";
+import { MonthSelector } from "@/shared/components/MonthSelector";
 
 export function TeamMemberProjectHistorySection({
   assignments,

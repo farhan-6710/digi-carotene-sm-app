@@ -1,6 +1,6 @@
 import { PublicFooterBrand } from "@/features/public/components/PublicFooterBrand";
 import { PublicFooterLinks } from "@/features/public/components/PublicFooterLinks";
-import { agencyMeta } from "@/features/public/constants/agency";
+import { BRAND } from "@/shared/constants/brand";
 
 export function PublicFooter() {
   const currentYear = new Date().getFullYear();
@@ -17,7 +17,7 @@ export function PublicFooter() {
 
         <div className="flex flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {currentYear} {agencyMeta.name}. All rights reserved.
+            &copy; {currentYear} {BRAND.name}. All rights reserved.
           </p>
           <div className="flex gap-4">
             <a href="#" className="transition-colors hover:text-foreground">

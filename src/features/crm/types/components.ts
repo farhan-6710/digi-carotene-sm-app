@@ -1,12 +1,45 @@
 import type {
+  CreateLeadAttachmentInput,
+  CreateLeadCallInput,
   CreateLeadFollowUpInput,
+  CreateLeadMeetingInput,
+  CreateLeadTaskInput,
+  CrmSavedView,
   CrmSheetActivity,
+  IstDateTime,
   Lead,
+  LeadAttachment,
+  LeadCall,
+  LeadColumnId,
+  LeadDuplicate,
   LeadFollowUp,
   LeadFollowUpStatus,
+  LeadFormField,
+  LeadFormValues,
+  LeadImportDuplicateMode,
+  LeadImportField,
+  LeadImportMapping,
+  LeadImportRow,
+  LeadImportSummary,
+  LeadListFilters,
+  LeadLogCallInput,
+  LeadLogPrompt,
+  LeadMeeting,
+  LeadNote,
+  LeadNudgeKind,
+  LeadOutcome,
   LeadStage,
+  LeadTask,
+  LeadTimelineEntry,
+  LeadsViewMode,
+  StageConfigItem,
 } from "@/features/crm/types/types";
 import type { LeadFollowUpFormValues } from "@/features/crm/utils/leadFollowUpFormUtils";
+import type { CSSProperties, ReactNode } from "react";
+import type { CountryCode } from "libphonenumber-js";
+import type { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
+import type { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
+import type { useLeadTimelineActions } from "@/features/crm/hooks/useLeadTimelineActions";
 
 export type LeadFollowUpStatusSelectProps = {
   value: LeadFollowUpStatus;
@@ -48,15 +81,15 @@ export type LeadDialogProps = {
   onOpenChange: (open: boolean) => void;
   isEditing: boolean;
   isSaving?: boolean;
-  values: import("@/features/crm/types/types").LeadFormValues;
-  onFieldChange: <K extends import("@/features/crm/types/types").LeadFormField>(
+  values: LeadFormValues;
+  onFieldChange: <K extends LeadFormField>(
     field: K,
-    value: import("@/features/crm/types/types").LeadFormValues[K],
+    value: LeadFormValues[K],
   ) => void;
   onSave: () => void | Promise<void>;
   ownerOptions: { value: string; label: string }[];
   canChangeOwner: boolean;
-  duplicates: import("@/features/crm/types/types").LeadDuplicate[];
+  duplicates: LeadDuplicate[];
   onContactBlur: () => void;
 };
 
@@ -77,47 +110,47 @@ export type LeadAddressCardProps = {
 };
 
 export type LeadNotesSectionProps = {
-  notes: import("@/features/crm/types/types").LeadNote[];
+  notes: LeadNote[];
   canEdit: boolean;
   isSaving?: boolean;
   onAdd: (body: string) => Promise<void>;
   onSave: (
-    note: import("@/features/crm/types/types").LeadNote,
+    note: LeadNote,
     body: string,
   ) => Promise<void>;
   onDelete: (noteId: string) => Promise<void>;
 };
 
 export type LeadAttachmentsSectionProps = {
-  attachments: import("@/features/crm/types/types").LeadAttachment[];
+  attachments: LeadAttachment[];
   canEdit: boolean;
   isSaving?: boolean;
   onAdd: (
-    input: import("@/features/crm/types/types").CreateLeadAttachmentInput,
+    input: CreateLeadAttachmentInput,
   ) => Promise<void>;
   onDelete: (attachmentId: string) => Promise<void>;
 };
 
 export type LeadActivitiesSectionProps = {
-  tasks: import("@/features/crm/types/types").LeadTask[];
-  meetings: import("@/features/crm/types/types").LeadMeeting[];
-  calls: import("@/features/crm/types/types").LeadCall[];
+  tasks: LeadTask[];
+  meetings: LeadMeeting[];
+  calls: LeadCall[];
   canEdit: boolean;
   isSaving?: boolean;
   showAddNew?: boolean;
   onSaveTask: (
     taskId: string | null,
-    input: import("@/features/crm/types/types").CreateLeadTaskInput,
+    input: CreateLeadTaskInput,
   ) => Promise<void>;
   onDeleteTask: (taskId: string) => Promise<void>;
   onSaveMeeting: (
     meetingId: string | null,
-    input: import("@/features/crm/types/types").CreateLeadMeetingInput,
+    input: CreateLeadMeetingInput,
   ) => Promise<void>;
   onDeleteMeeting: (meetingId: string) => Promise<void>;
   onSaveCall: (
     callId: string | null,
-    input: import("@/features/crm/types/types").CreateLeadCallInput,
+    input: CreateLeadCallInput,
   ) => Promise<void>;
   onDeleteCall: (callId: string) => Promise<void>;
 };
@@ -171,8 +204,8 @@ export type LeadStageBadgeProps = {
 export type LeadOption = { value: string; label: string };
 
 export type LeadsViewToggleProps = {
-  view: import("@/features/crm/types/types").LeadsViewMode;
-  onChange: (view: import("@/features/crm/types/types").LeadsViewMode) => void;
+  view: LeadsViewMode;
+  onChange: (view: LeadsViewMode) => void;
 };
 
 export type LeadFilterMenuProps = {
@@ -183,32 +216,32 @@ export type LeadFilterMenuProps = {
 };
 
 export type LeadsFilterBarProps = {
-  filters: import("@/features/crm/types/types").LeadListFilters;
-  onChange: (patch: Partial<import("@/features/crm/types/types").LeadListFilters>) => void;
+  filters: LeadListFilters;
+  onChange: (patch: Partial<LeadListFilters>) => void;
   onClear: () => void;
   ownerOptions: LeadOption[];
   activeCount: number;
   /** Saved views + column chooser, shown at the end of the bar. */
-  trailing?: import("react").ReactNode;
+  trailing?: ReactNode;
 };
 
 export type LeadSavedViewsMenuProps = {
-  views: import("@/features/crm/types/types").CrmSavedView[];
+  views: CrmSavedView[];
   isSaving: boolean;
   onApply: (query: string) => void;
   onSave: (name: string) => Promise<boolean>;
-  onDelete: (view: import("@/features/crm/types/types").CrmSavedView) => Promise<boolean>;
+  onDelete: (view: CrmSavedView) => Promise<boolean>;
 };
 
 export type LeadColumnsChooserProps = {
-  columns: import("@/features/crm/types/types").LeadColumnId[];
-  onChange: (columns: import("@/features/crm/types/types").LeadColumnId[]) => void;
+  columns: LeadColumnId[];
+  onChange: (columns: LeadColumnId[]) => void;
 };
 
 export type LeadsListViewProps = {
   leads: Lead[];
   totalCount: number;
-  columns: import("@/features/crm/types/types").LeadColumnId[];
+  columns: LeadColumnId[];
   isLoading: boolean;
   emptyMessage: string;
   selectable: boolean;
@@ -227,8 +260,8 @@ export type LeadsListViewProps = {
 
 export type LeadsTableRowProps = {
   lead: Lead;
-  columns: import("@/features/crm/types/types").LeadColumnId[];
-  gridStyle: import("react").CSSProperties;
+  columns: LeadColumnId[];
+  gridStyle: CSSProperties;
   selectable: boolean;
   selected: boolean;
   onToggle: (leadId: string) => void;
@@ -250,8 +283,8 @@ export type LeadCardProps = {
   /** List cards show the stage; board columns already do. */
   showStage?: boolean;
   /** Mobile board: change stage without drag. */
-  stageOptions?: import("@/features/crm/types/types").StageConfigItem[];
-  onStageChange?: (stage: import("@/features/crm/types/types").LeadStage) => void;
+  stageOptions?: StageConfigItem[];
+  onStageChange?: (stage: LeadStage) => void;
 };
 
 export type LeadsBulkBarProps = {
@@ -293,7 +326,7 @@ export type LeadsBoardProps = {
 };
 
 export type LeadBoardColumnProps = {
-  stage: import("@/features/crm/types/types").StageConfigItem;
+  stage: StageConfigItem;
   leads: Lead[];
   canDrag: (lead: Lead) => boolean;
   draggingId: string | null;
@@ -303,7 +336,7 @@ export type LeadBoardColumnProps = {
   /** Mobile shows one column full width. */
   fullWidth?: boolean;
   /** Mobile: per-card stage picker (drag is off). */
-  stageOptions?: import("@/features/crm/types/types").StageConfigItem[];
+  stageOptions?: StageConfigItem[];
   onStageChange?: (leadId: string, stage: LeadStage) => void;
 };
 
@@ -316,18 +349,18 @@ export type LeadImportDialogProps = {
 
 export type LeadImportMappingStepProps = {
   headers: string[];
-  mapping: import("@/features/crm/types/types").LeadImportMapping;
-  onChange: (field: import("@/features/crm/types/types").LeadImportField, index: number | null) => void;
+  mapping: LeadImportMapping;
+  onChange: (field: LeadImportField, index: number | null) => void;
 };
 
 export type LeadImportPreviewStepProps = {
-  rows: import("@/features/crm/types/types").LeadImportRow[];
-  duplicateMode: import("@/features/crm/types/types").LeadImportDuplicateMode;
-  onDuplicateModeChange: (mode: import("@/features/crm/types/types").LeadImportDuplicateMode) => void;
+  rows: LeadImportRow[];
+  duplicateMode: LeadImportDuplicateMode;
+  onDuplicateModeChange: (mode: LeadImportDuplicateMode) => void;
 };
 
 export type LeadImportSummaryStepProps = {
-  summary: import("@/features/crm/types/types").LeadImportSummary;
+  summary: LeadImportSummary;
   onDownloadFailed: () => void;
 };
 
@@ -346,9 +379,9 @@ export type WonLeadRowProps = {
 
 export type LeadPhoneInputProps = {
   id?: string;
-  country: import("libphonenumber-js").CountryCode;
+  country: CountryCode;
   phone: string;
-  onCountryChange: (country: import("libphonenumber-js").CountryCode) => void;
+  onCountryChange: (country: CountryCode) => void;
   onPhoneChange: (phone: string) => void;
   onBlur?: () => void;
   disabled?: boolean;
@@ -356,18 +389,18 @@ export type LeadPhoneInputProps = {
 
 export type LeadFollowUpPickerProps = {
   label?: string;
-  value: import("@/features/crm/types/types").IstDateTime | null;
-  onChange: (value: import("@/features/crm/types/types").IstDateTime | null) => void;
+  value: IstDateTime | null;
+  onChange: (value: IstDateTime | null) => void;
   disabled?: boolean;
 };
 
 export type LeadDuplicateWarningProps = {
-  duplicates: import("@/features/crm/types/types").LeadDuplicate[];
+  duplicates: LeadDuplicate[];
 };
 
 export type LeadOutcomePickerProps = {
-  value: import("@/features/crm/types/types").LeadOutcome | null;
-  onChange: (outcome: import("@/features/crm/types/types").LeadOutcome) => void;
+  value: LeadOutcome | null;
+  onChange: (outcome: LeadOutcome) => void;
   disabled?: boolean;
 };
 
@@ -376,12 +409,12 @@ export type LeadOutcomeDialogProps = {
   title: string;
   isSaving?: boolean;
   onCancel: () => void;
-  onSubmit: (outcome: import("@/features/crm/types/types").LeadOutcome) => void | Promise<void>;
+  onSubmit: (outcome: LeadOutcome) => void | Promise<void>;
 };
 
 export type LeadNudgeDialogProps = {
   open: boolean;
-  kind: import("@/features/crm/types/types").LeadNudgeKind;
+  kind: LeadNudgeKind;
   count: number;
   isSaving?: boolean;
   onNurture: () => void;
@@ -395,11 +428,11 @@ export type LeadNextStepDialogProps = {
   isSaving?: boolean;
   /** When set, the follow-up is optional and Cancel closes the dialog. */
   onCancel?: () => void;
-  onSave: (value: import("@/features/crm/types/types").IstDateTime) => void | Promise<void>;
+  onSave: (value: IstDateTime) => void | Promise<void>;
 };
 
 export type LeadCloseFlowDialogsProps = {
-  flow: ReturnType<typeof import("@/features/crm/hooks/useLeadCloseFlow").useLeadCloseFlow>;
+  flow: ReturnType<typeof useLeadCloseFlow>;
 };
 
 export type CrmSelectOption = { value: string; label: string };
@@ -425,20 +458,20 @@ type LeadComposerFormBase = {
 };
 
 export type LeadComposerCallFormProps = LeadComposerFormBase & {
-  onSubmit: (input: import("@/features/crm/types/types").LeadLogCallInput) => Promise<boolean>;
+  onSubmit: (input: LeadLogCallInput) => Promise<boolean>;
 };
 
 export type LeadComposerTaskFormProps = LeadComposerFormBase & {
-  onSubmit: (input: import("@/features/crm/types/types").CreateLeadTaskInput) => Promise<boolean>;
+  onSubmit: (input: CreateLeadTaskInput) => Promise<boolean>;
 };
 
 export type LeadComposerMeetingFormProps = LeadComposerFormBase & {
   memberOptions: CrmSelectOption[];
-  onSubmit: (input: import("@/features/crm/types/types").CreateLeadMeetingInput) => Promise<boolean>;
+  onSubmit: (input: CreateLeadMeetingInput) => Promise<boolean>;
 };
 
 export type LeadComposerProps = {
-  composer: ReturnType<typeof import("@/features/crm/hooks/useLeadComposer").useLeadComposer>;
+  composer: ReturnType<typeof useLeadComposer>;
   defaultOwnerId: string;
   ownerOptions: CrmSelectOption[];
   memberOptions: CrmSelectOption[];
@@ -446,7 +479,7 @@ export type LeadComposerProps = {
 };
 
 export type LeadTimelineItemProps = {
-  entry: import("@/features/crm/types/types").LeadTimelineEntry;
+  entry: LeadTimelineEntry;
   authorName: string | null;
   canClose: boolean;
   canEditNote: boolean;
@@ -458,19 +491,19 @@ export type LeadTimelineItemProps = {
 };
 
 export type LeadTimelineProps = {
-  entries: import("@/features/crm/types/types").LeadTimelineEntry[];
+  entries: LeadTimelineEntry[];
   memberName: (id: string | null | undefined) => string;
   currentMemberId: string | null;
   isAdmin: boolean;
   /** Activities can be closed / deleted (false for converted leads and read-only users). */
   canEdit: boolean;
-  actions: ReturnType<typeof import("@/features/crm/hooks/useLeadTimelineActions").useLeadTimelineActions>;
-  onCloseEntry: (entry: import("@/features/crm/types/types").LeadTimelineEntry) => void;
+  actions: ReturnType<typeof useLeadTimelineActions>;
+  onCloseEntry: (entry: LeadTimelineEntry) => void;
 };
 
 export type LeadLogCallDialogProps = {
-  prompt: import("@/features/crm/types/types").LeadLogPrompt | null;
+  prompt: LeadLogPrompt | null;
   isSaving?: boolean;
   onSkip: () => void;
-  onLog: (outcome: import("@/features/crm/types/types").LeadOutcome, note: string) => Promise<void>;
+  onLog: (outcome: LeadOutcome, note: string) => Promise<void>;
 };

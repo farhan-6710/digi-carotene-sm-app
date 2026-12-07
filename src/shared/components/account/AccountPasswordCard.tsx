@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { AccountPasswordDialog } from "@/shared/components/account/AccountPasswordDialog";
 import { AccountPanelCard } from "@/shared/components/account/AccountPanelCard";
-import type { AccountPasswordCardProps } from "@/shared/components/account/types";
+import type { AccountPasswordCardProps } from "@/shared/types/account";
 import { ACCOUNT_PASSWORD_HINT } from "@/shared/constants/accountPassword";
 import {
   getUserEmail,

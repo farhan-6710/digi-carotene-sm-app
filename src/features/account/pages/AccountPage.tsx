@@ -7,6 +7,7 @@ import { AccountPasswordCard } from "@/shared/components/account/AccountPassword
 import { AccountStatsGrid } from "@/shared/components/account/AccountStatsGrid";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
+import { BRAND } from "@/shared/constants/brand";
 
 export function AccountPage() {
   const { user, teamRole } = useAuth();
@@ -15,7 +16,7 @@ export function AccountPage() {
     <PageContent>
       <PageHeader
         heading="Account"
-        description="Your Digi Carotene team account, sign-in details, and agency performance snapshot."
+        description={`Your ${BRAND.name} team account, sign-in details, and agency performance snapshot.`}
       />
 
       <AccountHeader

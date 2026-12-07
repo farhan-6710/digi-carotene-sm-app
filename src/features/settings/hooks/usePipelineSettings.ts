@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { StageConfigItem } from "@/features/crm/types/types";
 import { moveItem } from "@/features/settings/utils/crmSettingsUtils";
-import { updateCrmSettings } from "@/services/crmSettingsService";
+import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Draft of stage labels/order/visibility; saved as `crm_settings.stage_config`. */

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
-import { fetchBenchmarkHistory } from "@/services/campaignLearningService";
-import { fetchAdsetBenchmarkHistory } from "@/services/adsetLearningService";
+import { fetchBenchmarkHistory } from "@/services/growth/campaignLearningService";
+import { fetchAdsetBenchmarkHistory } from "@/services/growth/adsetLearningService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import {
   Sheet,

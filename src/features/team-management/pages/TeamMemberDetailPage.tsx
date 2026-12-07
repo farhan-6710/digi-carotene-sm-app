@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { useParams } from "react-router";
+import { Pencil } from "lucide-react";
 
 import { TeamMemberActiveProductionPlansSection } from "@/features/team-management/components/TeamMemberActiveProductionPlansSection";
 import { TeamMemberActiveProjectsSection } from "@/features/team-management/components/TeamMemberActiveProjectsSection";
@@ -10,90 +9,30 @@ import { TeamMemberDialog } from "@/features/team-management/components/TeamMemb
 import { TeamMemberProjectHistorySection } from "@/features/team-management/components/TeamMemberProjectHistorySection";
 import { TeamMemberProfileCard } from "@/features/team-management/components/TeamMemberProfileCard";
 import { TEAM_MANAGEMENT_PATH } from "@/features/team-management/constants/routes";
-import { useTeamMemberDialog } from "@/features/team-management/hooks/useTeamMemberDialog";
-import { useTeamMemberPlanActions } from "@/features/team-management/hooks/useTeamMemberPlanActions";
-import { useTeamMemberProjectActions } from "@/features/team-management/hooks/useTeamMemberProjectActions";
-import { useTeamMemberDetailQuery } from "@/features/team-management/hooks/useTeamMemberDetailQuery";
-import { encodeProjectKey } from "@/features/projects-management/utils/projectKindUtils";
-import { usePermissions } from "@/shared/hooks/usePermissions";
-import { PageContent } from "@/shared/components/PageContent";
+import { useTeamMemberDetailPage } from "@/features/team-management/hooks/useTeamMemberDetailPage";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
+import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
 
-function TeamMemberDetailBackButton() {
-  return (
-    <Button asChild variant="outline" className="rounded-full">
-      <Link to={TEAM_MANAGEMENT_PATH}>
-        <ArrowLeft className="mr-2 size-4" />
-        Back to team
-      </Link>
-    </Button>
-  );
-}
+const backButton = <BackLinkButton to={TEAM_MANAGEMENT_PATH} label="Back to team" />;
 
 export function TeamMemberDetailPage() {
   const { memberId = "" } = useParams();
-  const { can } = usePermissions();
-  const canManageTeam = can("team.update");
-  const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false);
-  const [isAssignPlanDialogOpen, setIsAssignPlanDialogOpen] = useState(false);
+  const page = useTeamMemberDetailPage(memberId);
+  const { member, projectActions, planActions, canManageTeam } = page;
 
-  const {
-    member,
-    assignments,
-    activeAssignments,
-    managedProjects,
-    activePlanAssignments,
-    roleAssignedPlans,
-    isLoading,
-    error,
-    setError,
-    reload,
-  } = useTeamMemberDetailQuery(memberId);
-
-  const { isSaving, assignProject, endAssignment } = useTeamMemberProjectActions({
-    memberId,
-    reload,
-    setError,
-  });
-
-  const {
-    isSaving: isSavingPlan,
-    assignPlan,
-    endAssignment: endPlanAssignment,
-  } = useTeamMemberPlanActions({
-    memberId,
-    reload,
-    setError,
-  });
-
-  const { openEditDialog, dialog } = useTeamMemberDialog({ reload, setError });
-
-  const activeProjectIds = [
-    ...activeAssignments.map((assignment) =>
-      encodeProjectKey(assignment.project_kind, assignment.project_id),
-    ),
-    ...managedProjects.map((project) =>
-      encodeProjectKey(project.project_kind, project.id),
-    ),
-  ];
-
-  const activePlanIds = [
-    ...activePlanAssignments.map((assignment) => assignment.production_plan_id),
-    ...roleAssignedPlans.map((plan) => plan.id),
-  ];
-
-  if (isLoading) {
-    return <DetailPageLoading backButton={<TeamMemberDetailBackButton />} />;
+  if (page.isLoading) {
+    return <DetailPageLoading backButton={backButton} />;
   }
 
   if (!member) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<TeamMemberDetailBackButton />} />
-        <ErrorBanner message={error ?? "Not found."} />
+        <PageHeader backButton={backButton} />
+        <ErrorBanner message={page.error ?? "Not found."} />
       </section>
     );
   }
@@ -103,12 +42,9 @@ export function TeamMemberDetailPage() {
       <PageHeader
         actions={
           <div className="flex w-full items-center justify-between gap-4">
-            <TeamMemberDetailBackButton />
+            {backButton}
             {canManageTeam ? (
-              <Button
-                onClick={() => openEditDialog(member)}
-                className="rounded-full shadow-sm"
-              >
+              <Button onClick={() => page.memberDialog.openEditDialog(member)} className="rounded-full shadow-sm">
                 <Pencil className="mr-2 size-4" />
                 Edit Profile
               </Button>
@@ -117,52 +53,49 @@ export function TeamMemberDetailPage() {
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {page.error ? <ErrorBanner message={page.error} /> : null}
 
       <TeamMemberProfileCard member={member} />
 
       <TeamMemberActiveProjectsSection
-        assignments={activeAssignments}
-        managedProjects={managedProjects}
-        isLoading={isLoading}
-        isSaving={isSaving}
+        assignments={page.activeAssignments}
+        managedProjects={page.managedProjects}
+        isLoading={page.isLoading}
+        isSaving={projectActions.isSaving}
         canManage={canManageTeam}
-        onAssignClick={() => setIsAssignDialogOpen(true)}
-        onEndAssignment={endAssignment}
+        onAssignClick={() => page.setIsAssignProjectOpen(true)}
+        onEndAssignment={projectActions.endAssignment}
       />
 
       <TeamMemberActiveProductionPlansSection
-        assignments={activePlanAssignments}
-        roleAssignments={roleAssignedPlans}
-        isLoading={isLoading}
-        isSaving={isSavingPlan}
+        assignments={page.activePlanAssignments}
+        roleAssignments={page.roleAssignedPlans}
+        isLoading={page.isLoading}
+        isSaving={planActions.isSaving}
         canManage={canManageTeam}
-        onAssignClick={() => setIsAssignPlanDialogOpen(true)}
-        onEndAssignment={endPlanAssignment}
+        onAssignClick={() => page.setIsAssignPlanOpen(true)}
+        onEndAssignment={planActions.endAssignment}
       />
 
-      <TeamMemberProjectHistorySection
-        assignments={assignments}
-        isLoading={isLoading}
-      />
+      <TeamMemberProjectHistorySection assignments={page.assignments} isLoading={page.isLoading} />
 
       {canManageTeam ? (
         <>
           <TeamMemberAssignProjectDialog
-            open={isAssignDialogOpen}
-            onOpenChange={setIsAssignDialogOpen}
-            activeProjectIds={activeProjectIds}
-            isSaving={isSaving}
-            onAssign={assignProject}
+            open={page.isAssignProjectOpen}
+            onOpenChange={page.setIsAssignProjectOpen}
+            activeProjectIds={page.activeProjectKeys}
+            isSaving={projectActions.isSaving}
+            onAssign={projectActions.assignProject}
           />
           <TeamMemberAssignProductionPlanDialog
-            open={isAssignPlanDialogOpen}
-            onOpenChange={setIsAssignPlanDialogOpen}
-            activePlanIds={activePlanIds}
-            isSaving={isSavingPlan}
-            onAssign={assignPlan}
+            open={page.isAssignPlanOpen}
+            onOpenChange={page.setIsAssignPlanOpen}
+            activePlanIds={page.activePlanIds}
+            isSaving={planActions.isSaving}
+            onAssign={planActions.assignPlan}
           />
-          <TeamMemberDialog {...dialog} />
+          <TeamMemberDialog {...page.memberDialog.dialog} />
         </>
       ) : null}
     </PageContent>

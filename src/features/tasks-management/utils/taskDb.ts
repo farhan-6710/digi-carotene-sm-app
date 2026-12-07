@@ -1,88 +1,11 @@
-import type {
-  Task,
-  TaskAssigneeRef,
-  TaskClientRef,
-  TaskMemberRef,
-  TaskProjectRef,
-} from "@/features/tasks-management/types/types";
-
-type Rel<T> = T | T[] | null | undefined;
-
-function pickRelation<T>(value: Rel<T>): T | null {
-  if (!value) return null;
-  return Array.isArray(value) ? (value[0] ?? null) : value;
-}
-
-type TaskTagRow = {
-  team_member_id: string;
-  team_members: Rel<TaskMemberRef>;
-};
-
-type TaskAssigneeRow = {
-  team_member_id: string | null;
-  client_id: string | null;
-  team_members: Rel<TaskMemberRef>;
-  clients: Rel<TaskClientRef>;
-};
-
-type NestedProject = {
-  id: string;
-  project_name: string;
-  manager_id: string;
-  manager: Rel<TaskMemberRef>;
-  clients: Rel<{ id: string; client_name: string }>;
-};
-
-export type TaskRow = {
-  id: string;
-  sm_project_id: string | null;
-  dev_project_id: string | null;
-  other_project_id: string | null;
-  client_id: string | null;
-  dependency_client_id: string | null;
-  title: string;
-  description: string | null;
-  created_by_team_member_id: string;
-  assigned_to_team_member_id: string | null;
-  priority: Task["priority"];
-  eta_date: string;
-  eta_time: string;
-  status: Task["status"];
-  created_at: string;
-  updated_at: string;
-  projects: Rel<NestedProject>;
-  dev_projects: Rel<NestedProject>;
-  other_projects: Rel<NestedProject>;
-  client: Rel<TaskClientRef>;
-  dependency_client: Rel<TaskClientRef>;
-  created_by: Rel<TaskMemberRef>;
-  assigned_to: Rel<TaskMemberRef>;
-  task_tags: TaskTagRow[] | null;
-  task_assignees: TaskAssigneeRow[] | null;
-};
-
-function mapAssigneeRows(rows: TaskAssigneeRow[] | null): TaskAssigneeRef[] {
-  return (rows ?? [])
-    .map((row) => {
-      const team_member = pickRelation(row.team_members);
-      const client = pickRelation(row.clients);
-      return {
-        team_member_id: row.team_member_id,
-        client_id: row.client_id,
-        team_member:
-          team_member ??
-          (row.team_member_id
-            ? { id: row.team_member_id, member_name: "—" }
-            : null),
-        client:
-          client ??
-          (row.client_id
-            ? { id: row.client_id, client_name: "—" }
-            : null),
-      };
-    })
-    .filter((row) => Boolean(row.team_member_id || row.client_id));
-}
+import type { NestedProject, TaskRow } from "@/features/tasks-management/types/taskRows";
+import type { Task, TaskMemberRef, TaskProjectRef } from "@/features/tasks-management/types/types";
+import {
+  fallbackAssignees,
+  mapAssigneeRows,
+  pickRelation,
+  resolveClientRef,
+} from "@/features/tasks-management/utils/taskRowUtils";
 
 function mapNestedProject(project: NestedProject | null): TaskProjectRef | null {
   if (!project) return null;
@@ -108,33 +31,12 @@ export function mapTaskRow(row: TaskRow): Task {
   const projects = smProject ?? devProject ?? otherProject;
   const projectClient = projects?.clients ?? null;
 
-  const embeddedClient = pickRelation(row.client);
-  const client: TaskClientRef | null =
-    embeddedClient ??
-    (row.client_id && projectClient && projectClient.id === row.client_id
-      ? projectClient
-      : null) ??
-    (row.client_id
-      ? {
-          id: row.client_id,
-          client_name: projectClient?.client_name ?? "—",
-        }
-      : null);
-
-  const embeddedDependencyClient = pickRelation(row.dependency_client);
-  const dependency_client: TaskClientRef | null =
-    embeddedDependencyClient ??
-    (row.dependency_client_id &&
-    projectClient &&
-    projectClient.id === row.dependency_client_id
-      ? projectClient
-      : null) ??
-    (row.dependency_client_id
-      ? {
-          id: row.dependency_client_id,
-          client_name: projectClient?.client_name ?? "—",
-        }
-      : null);
+  const client = resolveClientRef(pickRelation(row.client), row.client_id, projectClient);
+  const dependency_client = resolveClientRef(
+    pickRelation(row.dependency_client),
+    row.dependency_client_id,
+    projectClient,
+  );
 
   const tagged_members: TaskMemberRef[] = (row.task_tags ?? [])
     .map((tag) => {
@@ -144,32 +46,11 @@ export function mapTaskRow(row: TaskRow): Task {
     })
     .filter((member) => Boolean(member.id));
 
-  let assignees = mapAssigneeRows(row.task_assignees);
-  if (assignees.length === 0) {
-    if (row.assigned_to_team_member_id) {
-      assignees = [
-        {
-          team_member_id: row.assigned_to_team_member_id,
-          client_id: null,
-          team_member:
-            pickRelation(row.assigned_to) ?? {
-              id: row.assigned_to_team_member_id,
-              member_name: "—",
-            },
-          client: null,
-        },
-      ];
-    } else if (row.client_id) {
-      assignees = [
-        {
-          team_member_id: null,
-          client_id: row.client_id,
-          team_member: null,
-          client: client ?? { id: row.client_id, client_name: "—" },
-        },
-      ];
-    }
-  }
+  const linkedAssignees = mapAssigneeRows(row.task_assignees);
+  const assignees =
+    linkedAssignees.length > 0
+      ? linkedAssignees
+      : fallbackAssignees(row.assigned_to_team_member_id, pickRelation(row.assigned_to), row.client_id, client);
 
   return {
     id: row.id,

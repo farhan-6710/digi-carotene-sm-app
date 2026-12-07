@@ -12,8 +12,8 @@ import {
   validateLeadForm,
 } from "@/features/crm/utils/leadFormUtils";
 import { isOpenStage } from "@/features/crm/utils/leadStageUtils";
-import { setNextFollowUp } from "@/services/leadFollowUpsService";
-import { createLead, createLeadNote, updateLead } from "@/services/leadsService";
+import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
+import { createLead, createLeadNote, updateLead } from "@/services/crm/leadsService";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { showToast } from "@/shared/utils/showToast";
 

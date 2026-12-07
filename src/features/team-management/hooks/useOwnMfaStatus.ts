@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { fetchOwnMfaEnabled } from "@/services/authService";
+import { fetchOwnMfaEnabled } from "@/services/auth/authService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 /** Current user's 2FA status. Other users' factors are only visible in the Supabase dashboard. */

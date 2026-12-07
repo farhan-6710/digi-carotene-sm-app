@@ -1,3 +1,5 @@
+import { BRAND } from "@/shared/constants/brand";
+
 type MetaGraphError = {
   message?: string;
   type?: string;
@@ -56,7 +58,7 @@ export function formatMetaApiError(
       normalized.includes("page access token") ||
       normalized.includes("page access")
     ) {
-      return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to Digi Carotene’s system user, then reconnect with Digi Carotene’s long-lived token.`;
+      return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user, then reconnect with ${BRAND.name}’s long-lived token.`;
     }
     return `Meta access token expired${label}. Open Manage Accounts, edit the account, and paste a new token.`;
   }
@@ -65,17 +67,17 @@ export function formatMetaApiError(
     normalized.includes("page access token") ||
     (code === 190 && normalized.includes("page"))
   ) {
-    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to Digi Carotene’s system user, then reconnect with Digi Carotene’s long-lived token.`;
+    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user, then reconnect with ${BRAND.name}’s long-lived token.`;
   }
 
   // (#10) = app/token cannot act on this object. Almost never “regenerate token
-  // with more scopes” — the asset is usually not assigned to Digi Carotene’s
+  // with more scopes” — the asset is usually not assigned to the agency
   // system user (or partner access was never accepted).
   if (
     code === 10 ||
     normalized.includes("application does not have permission")
   ) {
-    return `Digi Carotene’s token cannot access this Meta account${label}. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to Digi Carotene’s system user (full control). Regenerating the same token will not fix it. Meta said: ${message}`;
+    return `${BRAND.name}’s token cannot access this Meta account${label}. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to ${BRAND.name}’s system user (full control). Regenerating the same token will not fix it. Meta said: ${message}`;
   }
 
   // Real missing-permission cases — do not treat “object not accessible” as insights.
@@ -91,7 +93,7 @@ export function formatMetaApiError(
       normalized.includes("not authorized") ||
       normalized.includes("cannot access")
     ) {
-      return `This Meta account id is not available with the pasted token${label}. Confirm the Account ID is correct and assigned to Digi Carotene’s system user.`;
+      return `This Meta account id is not available with the pasted token${label}. Confirm the Account ID is correct and assigned to ${BRAND.name}’s system user.`;
     }
     return `Missing Meta permissions${label}. Use a token with insights access for this account. Meta said: ${message}`;
   }

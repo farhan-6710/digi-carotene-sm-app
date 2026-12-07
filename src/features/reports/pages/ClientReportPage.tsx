@@ -1,5 +1,4 @@
-import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { useParams, useSearchParams } from "react-router";
 
 import {
   statusColors,
@@ -12,7 +11,7 @@ import { buildReportsListPath } from "@/features/reports/utils/reportsUrlParams"
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientReportPage() {
   const { clientId = "" } = useParams();
@@ -27,12 +26,7 @@ export function ClientReportPage() {
         heading={report.clientName}
         description={`Dummy overview for ${report.periodLabel}. Live analytics will replace this view in a later iteration.`}
         backButton={
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to={backToReportsPath}>
-              <ArrowLeft className="mr-2 size-4" />
-              Back to reports
-            </Link>
-          </Button>
+          <BackLinkButton to={backToReportsPath} label="Back to reports" />
         }
       />
 

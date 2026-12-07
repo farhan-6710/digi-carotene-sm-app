@@ -1,4 +1,4 @@
-import type { DirectoryBulkCheckboxProps } from "@/shared/types/components";
+import type { DirectoryBulkCheckboxProps } from "@/shared/types/directory";
 import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
 import { Checkbox } from "@/shared/ui/checkbox";
 

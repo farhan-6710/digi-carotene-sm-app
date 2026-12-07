@@ -7,7 +7,7 @@ import {
   fetchDueFollowUps,
   fetchMeetingsOn,
   fetchUncontactedLeads,
-} from "@/services/myDayService";
+} from "@/services/crm/myDayService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 

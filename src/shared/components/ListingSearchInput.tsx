@@ -1,13 +1,7 @@
 import { Search } from "lucide-react";
 
 import { Input } from "@/shared/ui/input";
-
-type ListingSearchInputProps = {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder: string;
-  disabled?: boolean;
-};
+import type { ListingSearchInputProps } from "@/shared/types/sharedComponents";
 
 export function ListingSearchInput({
   value,

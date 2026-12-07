@@ -4,10 +4,10 @@ import type { AdAccount, BackfillProgress, OrganicAccount } from "../../types/ty
 import {
   fetchAdAccountAccessToken,
   fetchOrganicAccessToken,
-} from "@/services/growthAccountsService";
-import { rerunAdBackfillForAccount } from "@/services/adBackfillService";
-import { rerunInstagramBackfillForOrganicAccount } from "@/services/instagramBackfillService";
-import { triggerGoogleAdAccountBackfill } from "@/services/googleAdBackfillService";
+} from "@/services/growth/growthAccountsService";
+import { rerunAdBackfillForAccount } from "@/services/growth/adBackfillService";
+import { rerunInstagramBackfillForOrganicAccount } from "@/services/growth/instagramBackfillService";
+import { triggerGoogleAdAccountBackfill } from "@/services/growth/googleAdBackfillService";
 import { showToast } from "@/shared/utils/showToast";
 
 function percentFromProgress(progress: BackfillProgress): number {

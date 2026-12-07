@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
-import type { DirectoryBulkDeleteBarProps } from "@/shared/types/components";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
+import type { DirectoryBulkDeleteBarProps } from "@/shared/types/directory";
 import { formatBulkDeleteMessage } from "@/shared/utils/directoryBulkDeleteUtils";
 import { Button } from "@/shared/ui/button";
 

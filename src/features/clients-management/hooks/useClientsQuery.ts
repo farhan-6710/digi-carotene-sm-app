@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { Client } from "@/features/clients-management/types/types";
-import { fetchClients } from "@/services/clientsService";
+import { fetchClients } from "@/services/clients/clientsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useClientsQuery() {

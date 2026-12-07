@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import { Button } from "@/shared/ui/button";
 import {
   Sheet,
@@ -9,16 +7,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/shared/ui/sheet";
-
-type ListingFiltersSheetProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title?: string;
-  description?: string;
-  children: ReactNode;
-  /** Optional Clear / Apply row. Defaults to a Close button. */
-  footer?: ReactNode;
-};
+import type { ListingFiltersSheetProps } from "@/shared/types/sharedComponents";
 
 /**
  * Mobile filter panel (Sheet). Pair with `ListingFiltersChrome`:

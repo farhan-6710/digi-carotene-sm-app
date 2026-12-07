@@ -16,19 +16,20 @@ import {
 } from "../utils/assistantSessionStorage";
 import { runAssistantTool } from "../utils/assistantTools";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { streamAssistantTurn } from "@/services/assistantService";
+import { streamAssistantTurn } from "@/services/growth/assistantService";
 import type {
   AssistantContent,
   AssistantMessage,
   AssistantPart,
 } from "@/shared/types/assistant";
+import { BRAND } from "@/shared/constants/brand";
 import { showToast } from "@/shared/utils/showToast";
 
 const MAX_STEPS = 8;
 const MAX_HISTORY = 30;
 const NO_ANSWER = "I couldn't find an answer to that. Try asking another way.";
-const READY_TOAST = "Pulse is ready with a reply";
-const WAITING_TOAST = "Pulse is waiting for you to open the chat";
+const READY_TOAST = `${BRAND.assistant.name} is ready with a reply`;
+const WAITING_TOAST = `${BRAND.assistant.name} is waiting for you to open the chat`;
 
 function trimHistory(history: AssistantContent[]): AssistantContent[] {
   if (history.length <= MAX_HISTORY) return history;

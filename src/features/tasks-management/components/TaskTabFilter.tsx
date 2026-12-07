@@ -2,7 +2,7 @@ import {
   TASK_TAB_LABELS,
   TASK_TABS,
 } from "@/features/tasks-management/constants/taskTabs";
-import type { TaskTabFilterProps } from "@/features/tasks-management/types/components";
+import type { TaskTabFilterProps } from "@/features/tasks-management/types/taskFilters";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 

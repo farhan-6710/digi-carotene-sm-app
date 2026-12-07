@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { TeamMember } from "@/features/team-management/types/types";
-import { fetchTeamMembers } from "@/services/teamMembersService";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useTeamMembersQuery() {

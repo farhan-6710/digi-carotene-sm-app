@@ -1,4 +1,4 @@
-import type { ShellNavSubItem } from "@/shared/types/components";
+import type { ShellNavSubItem } from "@/shared/types/shell";
 
 import {
   LEADS_MANAGEMENT_PATH,

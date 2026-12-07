@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-
 import { ClientDialogAccountFields } from "@/features/clients-management/components/ClientDialogAccountFields";
 import { ClientDialogBasicFields } from "@/features/clients-management/components/ClientDialogBasicFields";
 import type { ClientDialogProps } from "@/features/clients-management/types/components";
-import { ConfirmationModal } from "@/shared/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ActiveStatusSwitchField } from "@/shared/components/ActiveStatusSwitchField";
+import { useDialogConfirm } from "@/shared/hooks/useDialogConfirm";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -27,14 +26,7 @@ export function ClientDialog({
   onSave,
   onDelete,
 }: ClientDialogProps) {
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) {
-      // eslint-disable-next-line
-      setIsConfirmOpen(false);
-    }
-  }, [open]);
+  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
 
   const canSave = values.clientName.trim().length > 0;
 

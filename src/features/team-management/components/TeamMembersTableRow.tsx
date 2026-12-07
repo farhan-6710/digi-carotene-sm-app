@@ -5,7 +5,6 @@ import {
 import type { TeamMembersTableRowProps } from "@/features/team-management/types/components";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
-import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { buildTeamMemberDetailPath } from "@/features/team-management/constants/routes";
 import {
@@ -13,8 +12,10 @@ import {
   TEAM_DIRECTORY_ROW_GRID_CLASS,
 } from "@/features/team-management/constants/teamDirectory";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
-import { Pencil, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { isFlaggedAdmin } from "@/features/team-management/utils/adminSecurityUtils";
+import { EmptyDash } from "@/shared/components/EmptyDash";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 
 export function TeamMembersTableRow({
   member,
@@ -57,7 +58,7 @@ export function TeamMembersTableRow({
 
       <div className="text-sm text-muted-foreground">
         {member.mobile_number || (
-          <span className="text-muted-foreground/50">—</span>
+          <EmptyDash />
         )}
       </div>
 
@@ -88,18 +89,7 @@ export function TeamMembersTableRow({
 
       <div className="flex justify-end gap-2 text-right">
         {canEdit ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
-            onClick={(event) => {
-              stopDirectoryRowNav(event);
-              onEditMember(member);
-            }}
-          >
-            <Pencil className="size-3.5" />
-            <span className="sr-only">Edit</span>
-          </Button>
+          <DirectoryRowEditButton label="Edit" onClick={() => onEditMember(member)} />
         ) : null}
       </div>
     </DirectoryTableRow>

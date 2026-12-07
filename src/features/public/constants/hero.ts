@@ -1,11 +1,11 @@
 import type { HeroChartPoint } from "@/features/public/types/types";
+import { BRAND } from "@/shared/constants/brand";
 import { companyContact } from "@/shared/constants/companyContact";
 
 export const heroContent = {
-  eyebrow: "Digital Marketing Agency",
-  title: "Grow your brand with Digi Carotene",
-  description:
-    "Strategy, content calendars, and social campaigns — managed in one service workspace for our team and your brand.",
+  eyebrow: BRAND.tagline,
+  title: `Grow your brand with ${BRAND.name}`,
+  description: BRAND.positioning,
   primaryCta: { label: "Explore Services", to: "#services" },
   secondaryCta: { label: "About Our Agency", to: "/about" },
 } as const;
@@ -22,7 +22,7 @@ export const heroChartData: HeroChartPoint[] = [
 
 export const heroDashboardMeta = {
   eyebrow: "Service Management",
-  title: "Digi Carotene",
+  title: BRAND.name,
   url: companyContact.domain,
   performanceLabel: "Publishing Performance",
   performanceDelta: "+18.5%",

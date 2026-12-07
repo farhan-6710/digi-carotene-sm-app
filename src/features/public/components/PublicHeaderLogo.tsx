@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { agencyMeta } from "@/features/public/constants/agency";
+import { BRAND } from "@/shared/constants/brand";
 
 export function PublicHeaderLogo() {
   return (
@@ -12,7 +12,7 @@ export function PublicHeaderLogo() {
         D
       </span>
       <span className="bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-        {agencyMeta.name}
+        {BRAND.name}
       </span>
     </Link>
   );

@@ -3,7 +3,7 @@ import {
   clientProjectsDirectoryConfig,
 } from "@/features/client-portal/constants/projectsDirectory";
 import type { ClientProjectsTableProps } from "@/features/client-portal/types/components";
-import { projectKindLabel } from "@/features/projects-management/utils/projectKindUtils";
+import { projectKindLabel } from "@/features/sm-projects/utils/projectKindUtils";
 import { ActiveStatusLabel } from "@/shared/components/ActiveStatusSwitchField";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";

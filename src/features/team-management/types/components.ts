@@ -1,14 +1,5 @@
-import type {
-  TeamMemberFormField,
-  TeamMemberFormValues,
-} from "@/features/team-management/utils/teamMemberFormUtils";
-import type {
-  ManagedProjectSummary,
-  MemberPlanAssignment,
-  MemberPlanRoleAssignment,
-  MemberProjectAssignment,
-  TeamMember,
-} from "@/features/team-management/types/types";
+import type { TeamMemberFormField, TeamMemberFormValues } from "@/features/team-management/types/teamMemberForm";
+import type { TeamMember } from "@/features/team-management/types/types";
 
 export type TeamMemberDialogProps = {
   open: boolean;
@@ -65,47 +56,12 @@ export type AdminSecurityNoticeProps = {
   members: TeamMember[];
 };
 
-export type TeamMemberProfileCardProps = {
-  member: TeamMember;
-};
-
-export type TeamMemberActiveProjectsSectionProps = {
-  assignments: MemberProjectAssignment[];
-  managedProjects: ManagedProjectSummary[];
-  isLoading: boolean;
+export type TeamMemberRemoveConfirmsProps = {
+  /** Parent dialog open state; both confirms reset when it closes. */
+  dialogOpen: boolean;
+  memberName: string;
   isSaving: boolean;
-  canManage: boolean;
-  onAssignClick: () => void;
-  onEndAssignment: (assignmentId: string) => void | Promise<void>;
-};
-
-export type TeamMemberProjectHistorySectionProps = {
-  assignments: MemberProjectAssignment[];
-  isLoading: boolean;
-};
-
-export type TeamMemberAssignProjectDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  activeProjectIds: string[];
-  isSaving: boolean;
-  onAssign: (projectIds: string[]) => void | Promise<void>;
-};
-
-export type TeamMemberActiveProductionPlansSectionProps = {
-  assignments: MemberPlanAssignment[];
-  roleAssignments: MemberPlanRoleAssignment[];
-  isLoading: boolean;
-  isSaving: boolean;
-  canManage: boolean;
-  onAssignClick: () => void;
-  onEndAssignment: (assignmentId: string) => void | Promise<void>;
-};
-
-export type TeamMemberAssignProductionPlanDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  activePlanIds: string[];
-  isSaving: boolean;
-  onAssign: (planIds: string[]) => void | Promise<void>;
+  confirmOpen: boolean;
+  onConfirmOpenChange: (open: boolean) => void;
+  onDelete?: (options?: { force?: boolean }) => void | Promise<void>;
 };

@@ -1,5 +1,5 @@
 import type { TeamMemberRole } from "@/features/team-management/constants/teamMemberRoles";
-import type { ProjectKind } from "@/features/projects-management/utils/projectKindUtils";
+import type { ProjectKind } from "@/features/sm-projects/types/types";
 
 export type TeamMember = {
   id: string;
@@ -61,4 +61,29 @@ export type MemberPlanRoleAssignment = {
   client_id: string;
   role: "manager" | "shoot_incharge";
   clients: { id: string; client_name: string } | null;
+};
+
+export type CreateTeamMemberInput = {
+  memberName: string;
+  email: string;
+  mobileNumber?: string | null;
+  teamRole: TeamMemberRole;
+  onLeave?: boolean;
+};
+
+export type UpdateTeamMemberInput = CreateTeamMemberInput;
+
+/** Everything the team member detail page loads at once. */
+export type MemberDetail = {
+  member: TeamMember | null;
+  assignments: MemberProjectAssignment[];
+  managedProjects: ManagedProjectSummary[];
+  planAssignments: MemberPlanAssignment[];
+  roleAssignedPlans: MemberPlanRoleAssignment[];
+};
+
+export type TeamMemberActionsOptions = {
+  memberId: string;
+  reload: () => Promise<void>;
+  setError: (message: string | null) => void;
 };

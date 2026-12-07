@@ -5,7 +5,7 @@ import { FacebookIcon } from "@/features/auth/components/FacebookIcon";
 import { GoogleIcon } from "@/features/auth/components/GoogleIcon";
 import type { AuthOAuthSignInProps } from "@/features/auth/types/components";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import type { AuthOAuthProvider } from "@/services/authService";
+import type { AuthOAuthProvider } from "@/services/auth/authService";
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { showToast } from "@/shared/utils/showToast";
 import { Button } from "@/shared/ui/button";

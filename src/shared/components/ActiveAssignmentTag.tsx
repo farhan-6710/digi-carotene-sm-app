@@ -1,14 +1,7 @@
-import { Children, type ReactNode } from "react";
+import { Children } from "react";
 
 import { cn } from "@/shared/lib/utils";
-
-export type ActiveAssignmentTagProps = {
-  label: string;
-  meta?: string;
-  badge?: ReactNode;
-  disabled?: boolean;
-  onSelect: () => void;
-};
+import type { ActiveAssignmentTagProps, ActiveAssignmentTagsProps } from "@/shared/types/sharedComponents";
 
 export function ActiveAssignmentTag({
   label,
@@ -39,12 +32,6 @@ export function ActiveAssignmentTag({
     </button>
   );
 }
-
-export type ActiveAssignmentTagsProps = {
-  children: ReactNode;
-  emptyMessage: string;
-  isLoading: boolean;
-};
 
 export function ActiveAssignmentTags({
   children,

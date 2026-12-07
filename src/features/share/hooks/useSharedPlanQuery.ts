@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import type { SharedPlanView } from "@/features/share/types/types";
-import { fetchSharedProductionPlan } from "@/services/shareService";
+import { fetchSharedProductionPlan } from "@/services/share/shareService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useSharedPlanQuery(token: string) {

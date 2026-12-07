@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchAdsetById } from "@/services/adsetsService";
-import { fetchAdsetMetricsByAdsetId } from "@/services/adsetMetricsService";
+import { fetchAdsetById } from "@/services/growth/adsetsService";
+import { fetchAdsetMetricsByAdsetId } from "@/services/growth/adsetMetricsService";
 import {
   approveAdsetBenchmark,
   dismissAdsetNewBestFlag,
@@ -11,7 +11,7 @@ import {
   rejectAdsetBenchmark,
   saveAdsetBenchmark,
   upsertAdsetKpiConfig,
-} from "@/services/adsetLearningService";
+} from "@/services/growth/adsetLearningService";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { isAdminOrManagerRole } from "@/shared/utils/rbac";

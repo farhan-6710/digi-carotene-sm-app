@@ -2,7 +2,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -287,7 +286,7 @@ body {
   animation: border-spin 8s linear infinite;
 }
 
-/* Pulse assistant chat (Growth & Analytics) — same motion language as DayFlow Flowy. */
+/* Pulse assistant chat (Growth & Analytics) — ring, arc, and wave motion. */
 @utility animate-stream-word {
   animation: stream-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

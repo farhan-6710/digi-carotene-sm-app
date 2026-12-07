@@ -5,9 +5,9 @@ import type { LeadScore } from "@/features/crm/types/types";
 import { needsExpectedValue } from "@/features/crm/utils/leadStageUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
-import { ComboBox } from "@/shared/ui/ComboBox";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
-import { TagInput } from "@/shared/ui/TagInput";
+import { ComboBox } from "@/shared/components/ComboBox";
+import { MultiSelect } from "@/shared/components/MultiSelect";
+import { TagInput } from "@/shared/components/TagInput";
 
 const fieldLabel = "block text-xs font-semibold text-muted-foreground";
 

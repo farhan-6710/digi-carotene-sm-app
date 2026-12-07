@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";
-import { sendCustomReportEmail } from "@/services/customReportEmailService";
+import { sendCustomReportEmail } from "@/services/growth/customReportEmailService";
 
 import {
   CUSTOM_REPORT_MAX_ACCOUNTS,

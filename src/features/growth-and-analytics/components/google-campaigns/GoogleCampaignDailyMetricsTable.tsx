@@ -4,7 +4,7 @@ import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { usePersistedColumnIds } from "@/shared/hooks/usePersistedColumnIds";
 import { cn } from "@/shared/lib/utils";
-import { MultiSelect } from "@/shared/ui/MultiSelect";
+import { MultiSelect } from "@/shared/components/MultiSelect";
 
 import { MobileLabel } from "../tables/tableBits";
 import {

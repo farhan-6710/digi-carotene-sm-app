@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 
-import { fetchInstagramProfileById } from "@/services/instagramProfilesService";
+import { fetchInstagramProfileById } from "@/services/growth/instagramProfilesService";
 import {
   fetchPastPostById,
   fetchPastPostNeighborIds,
-} from "@/services/pastPostsMetricsService";
+} from "@/services/growth/pastPostsMetricsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 import type { GrowthPostDetailView } from "../../types/types";

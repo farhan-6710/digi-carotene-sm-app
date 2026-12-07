@@ -1,4 +1,3 @@
-import { Pencil } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
@@ -13,11 +12,11 @@ import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox
 import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
-import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
+import { EmptyDash } from "@/shared/components/EmptyDash";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 
 function muted(value: string | null | undefined): ReactNode {
-  return value ? value : <span className="text-muted-foreground/50">—</span>;
+  return value ? value : <EmptyDash />;
 }
 
 export function LeadsTableRow({
@@ -80,18 +79,7 @@ export function LeadsTableRow({
         ))}
         <div className="flex justify-end">
           {canEdit && !showDeleted ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
-              onClick={(event) => {
-                stopDirectoryRowNav(event);
-                onEdit(lead);
-              }}
-            >
-              <Pencil className="size-3.5" />
-              <span className="sr-only">Edit lead</span>
-            </Button>
+            <DirectoryRowEditButton label="Edit lead" onClick={() => onEdit(lead)} />
           ) : null}
         </div>
       </div>

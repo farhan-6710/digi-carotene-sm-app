@@ -2,7 +2,7 @@ import {
   teamMemberRoleBadgeClass,
   teamMemberRoleLabel,
 } from "@/features/team-management/constants/teamMemberRoles";
-import type { TeamMemberProfileCardProps } from "@/features/team-management/types/components";
+import type { TeamMemberProfileCardProps } from "@/features/team-management/types/teamMemberDetail";
 import { cn } from "@/shared/lib/utils";
 import { format } from "date-fns";
 

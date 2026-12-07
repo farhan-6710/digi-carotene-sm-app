@@ -1,7 +1,7 @@
 import { shootBookingStatusFilterOptions } from "@/features/shoot-bookings/constants/shootBookings";
 import type { ShootBookingStatusFilterProps } from "@/features/shoot-bookings/types/components";
 import type { ShootBookingStatusFilter as StatusFilter } from "@/features/shoot-bookings/types/types";
-import { ComboBox } from "@/shared/ui/ComboBox";
+import { ComboBox } from "@/shared/components/ComboBox";
 
 export function ShootBookingStatusFilter({
   value,

@@ -1,3 +1,4 @@
+import type { ProjectFormSeeds } from "@/features/sm-projects/types/projectDialog";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 import type {
   CreateOtherProjectInput,
@@ -40,15 +41,7 @@ export type OtherProjectDialogProps = {
   isEditing: boolean;
   isSaving?: boolean;
   values: OtherProjectFormValues;
-  formSeeds?: {
-    client: { id: string; client_name: string } | null;
-    manager: {
-      id: string;
-      member_name: string;
-      team_role: string;
-    } | null;
-    teamMembers: { id: string; member_name: string }[];
-  } | null;
+  formSeeds?: ProjectFormSeeds | null;
   onFieldChange: <K extends keyof OtherProjectFormValues>(
     field: K,
     value: OtherProjectFormValues[K],

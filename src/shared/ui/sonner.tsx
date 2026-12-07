@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
-import { useTheme } from "@/shared/providers/ThemeProvider";
+import { useTheme } from "@/shared/providers/themeContext";
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { isDarkMode } = useTheme();

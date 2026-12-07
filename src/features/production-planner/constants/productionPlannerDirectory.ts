@@ -1,4 +1,4 @@
-import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/directory";
 
 export const PRODUCTION_PLANNER_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]";
 export const PRODUCTION_PLANNER_ROW_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]";
@@ -34,3 +34,7 @@ export const CONTENT_SCRIPT_PREVIEW_LINES = 8;
 export const CONTENT_CONTEXT_PREVIEW_LINES = 4;
 /** Short label — roughly 2–4 words. */
 export const CONTENT_PILLAR_MAX_LENGTH = 40;
+
+/** Clicking one of these inside a content card does not open the lightbox. */
+export const CONTENT_CARD_INTERACTIVE_SELECTOR =
+  "button, a, input, textarea, label, [role='checkbox'], [data-slot='checkbox'], [data-slot='switch']";

@@ -11,15 +11,15 @@ import { ORGANIC_TOOLS } from "./assistantOrganicTools";
 import {
   fetchAdCampaignMetricsByCampaignId,
   fetchAdCampaignMetricsForAccount,
-} from "@/services/adCampaignMetricsService";
-import { fetchAdMetricsByAdId } from "@/services/adMetricsService";
-import { fetchAdsByAdset } from "@/services/adsService";
-import { fetchAdsetMetricsByAdsetId } from "@/services/adsetMetricsService";
-import { fetchAdsetsByCampaign } from "@/services/adsetsService";
+} from "@/services/growth/adCampaignMetricsService";
+import { fetchAdMetricsByAdId } from "@/services/growth/adMetricsService";
+import { fetchAdsByAdset } from "@/services/growth/adsService";
+import { fetchAdsetMetricsByAdsetId } from "@/services/growth/adsetMetricsService";
+import { fetchAdsetsByCampaign } from "@/services/growth/adsetsService";
 import {
   fetchActiveBenchmark,
   fetchCampaignKpiConfig,
-} from "@/services/campaignLearningService";
+} from "@/services/growth/campaignLearningService";
 import type {
   AssistantToolArgs,
   AssistantToolResult,

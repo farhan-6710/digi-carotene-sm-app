@@ -1,6 +1,6 @@
 import { CalendarRange, X } from "lucide-react";
 
-import type { DateRangePickerProps } from "@/shared/types/components";
+import type { DateRangePickerProps } from "@/shared/types/formControls";
 import { Button } from "@/shared/ui/button";
 import { Calendar } from "@/shared/ui/calendar";
 import {

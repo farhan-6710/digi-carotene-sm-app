@@ -36,23 +36,3 @@ export function otherProjectToFormValues(
     isActive: project.is_active ?? true,
   };
 }
-
-export function validateOtherProjectForm(
-  values: OtherProjectFormValues,
-): string | null {
-  if (!values.projectName.trim()) {
-    return "Project name is required.";
-  }
-  if (!values.clientId) {
-    return "Client is required.";
-  }
-  if (!values.managerId) {
-    return "Manager is required.";
-  }
-  return null;
-}
-
-export function trimOrNull(value: string): string | null {
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}

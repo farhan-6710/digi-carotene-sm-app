@@ -4,23 +4,17 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { format } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { useSearchParams } from "react-router";
 
 import {
+  checkPickedRange,
+  formatListRangeLabel,
+} from "@/features/posts-management/utils/postsListDateRangeUtils";
+import {
   parsePostsListDateRange,
   setPostsListDateRange,
 } from "@/features/posts-management/utils/postsManagementUrlParams";
-
-function formatListRangeLabel(range: DateRange | undefined): string {
-  if (!range?.from) return "Date range";
-  const to = range.to ?? range.from;
-  if (format(range.from, "yyyy-MM-dd") === format(to, "yyyy-MM-dd")) {
-    return format(range.from, "MMM d, yyyy");
-  }
-  return `${format(range.from, "MMM d, yyyy")} – ${format(to, "MMM d, yyyy")}`;
-}
 
 export function usePostsListDateRange() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,45 +33,36 @@ export function usePostsListDateRange() {
     [appliedRange],
   );
 
+  const writeRange = useCallback(
+    (range: { from: Date; to: Date } | null) =>
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          setPostsListDateRange(next, range);
+          return next;
+        },
+        { replace: true },
+      ),
+    [setSearchParams],
+  );
+
   const clearDateRange = useCallback(() => {
     setPickerError(null);
     setIsPickerOpen(false);
     setPickerRange(undefined);
-    setSearchParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        setPostsListDateRange(next, null);
-        return next;
-      },
-      { replace: true },
-    );
-  }, [setSearchParams]);
+    writeRange(null);
+  }, [writeRange]);
 
   const applyDateRange = useCallback(() => {
-    if (!pickerRange?.from) {
-      setPickerError("Select a start date.");
+    const checked = checkPickedRange(pickerRange);
+    if (!checked.ok) {
+      setPickerError(checked.error);
       return;
     }
-
-    const from = pickerRange.from;
-    const to = pickerRange.to ?? pickerRange.from;
-
-    if (to < from) {
-      setPickerError("End date must be on or after the start date.");
-      return;
-    }
-
     setPickerError(null);
     setIsPickerOpen(false);
-    setSearchParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        setPostsListDateRange(next, { from, to });
-        return next;
-      },
-      { replace: true },
-    );
-  }, [pickerRange, setSearchParams]);
+    writeRange(checked.value);
+  }, [pickerRange, writeRange]);
 
   const handlePickerRangeChange = useCallback((range: DateRange | undefined) => {
     setPickerRange(range);
