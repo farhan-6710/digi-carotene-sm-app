@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { POST_APPROVAL_REQUEST_STATUSES } from "@/features/post-approvals/constants/postApprovals";
 import type {
   PostType,
@@ -37,3 +39,14 @@ export type PostApprovalRequest = {
 };
 
 export type CreatePostApprovalRequestInput = PostApprovalPayload;
+
+/** Whether the member can review post approvals, and how many wait for them. */
+export type ReviewerAccess = {
+  managesProject: boolean;
+  canReview: boolean;
+  pendingCount: number;
+};
+
+export type TeamReviewerAccessProviderProps = {
+  children: ReactNode;
+};

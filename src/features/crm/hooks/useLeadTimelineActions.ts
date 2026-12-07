@@ -1,14 +1,12 @@
 import { useState } from "react";
 
-import type { LeadTimelineEntry } from "@/features/crm/types/types";
-import {
-  deleteLeadAttachment,
-  deleteLeadCall,
-  deleteLeadMeeting,
-  deleteLeadTask,
-} from "@/services/crm/leadActivitiesService";
+import type { LeadTimelineEntry } from "@/features/crm/types/timelineTypes";
+import { deleteLeadAttachment } from "@/services/crm/leadAttachmentsService";
+import { deleteLeadCall } from "@/services/crm/leadCallsService";
+import { deleteLeadMeeting } from "@/services/crm/leadMeetingsService";
+import { deleteLeadTask } from "@/services/crm/leadTasksService";
 import { deleteLeadFollowUp } from "@/services/crm/leadFollowUpsService";
-import { deleteLeadNote, updateLeadNote } from "@/services/crm/leadsService";
+import { deleteLeadNote, updateLeadNote } from "@/services/crm/leadNotesService";
 import { showToast } from "@/shared/utils/showToast";
 
 function deleteEntryRow(entry: LeadTimelineEntry): Promise<void> {

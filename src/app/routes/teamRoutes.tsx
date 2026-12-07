@@ -47,7 +47,6 @@ const teamPageRoutes: RouteObject[] = [
   { path: "team-management/:memberId", element: <P.TeamMemberDetailPage /> },
   { path: "analytics", element: <P.AnalyticsPage /> },
   { path: "reports", element: <P.ReportsPage /> },
-  { path: "reports/:clientName", element: <P.ClientReportPage /> },
   { path: "account", element: <P.AccountPage /> },
   { path: "profile", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/account`} replace /> },
   { path: "settings", element: <P.SettingsPage /> },

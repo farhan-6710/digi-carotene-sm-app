@@ -1,10 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-export type SparklinePoint = {
-  value: number;
-};
-
 export type StatCardTrend = "positive" | "negative";
 
 export type StatCardItem = {
@@ -16,8 +12,6 @@ export type StatCardItem = {
   delta?: string;
   deltaLabel?: string;
   trend?: StatCardTrend;
-  sparklineData?: SparklinePoint[];
-  sparklineColor?: string;
   href?: string;
   icon: LucideIcon;
 };

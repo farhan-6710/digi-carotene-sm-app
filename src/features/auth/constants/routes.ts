@@ -35,7 +35,3 @@ export function isTeamPath(pathname: string): boolean {
 export function isClientPath(pathname: string): boolean {
   return pathname.startsWith(CLIENT_PORTAL_BASE_PATH);
 }
-
-export function isUserPath(pathname: string): boolean {
-  return pathname.startsWith("/user-portal");
-}

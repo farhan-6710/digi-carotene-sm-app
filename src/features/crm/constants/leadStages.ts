@@ -1,4 +1,5 @@
-import type { LeadStage, StageConfigItem } from "@/features/crm/types/types";
+import type { LeadStage } from "@/features/crm/types/types";
+import type { StageConfigItem } from "@/features/crm/types/settingsTypes";
 
 /** Pipeline order (spec "Lead lifecycle"). Keys never change; labels are editable in CRM settings. */
 export const LEAD_STAGES: LeadStage[] = [
@@ -55,9 +56,6 @@ export const QUALIFIED_STAGES: LeadStage[] = [
   "negotiation",
   "won",
 ];
-
-/** Reopening a Lost/Junk lead moves it here (spec). */
-export const REOPEN_STAGE: LeadStage = "contacted";
 
 /** Stages that imply a call or meeting already happened (E6-S4 prompt). */
 export const CONTACT_IMPLIED_STAGES: LeadStage[] = [

@@ -1,11 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type {
-  ClientMatch,
-  ConvertLeadInput,
-  LeadBulkAction,
-  LeadDuplicate,
-} from "@/features/crm/types/types";
+import type { ClientMatch } from "@/features/crm/types/leadFlowTypes";
+import type { ConvertLeadInput, LeadBulkAction, LeadDuplicate } from "@/features/crm/types/leadActionTypes";
 
 /** One transaction in Postgres (RLS still applies). Returns how many leads changed. */
 export async function bulkUpdateLeads(

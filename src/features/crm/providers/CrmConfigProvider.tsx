@@ -2,12 +2,8 @@ import { useCallback, useMemo, type ReactNode } from "react";
 
 import { DEFAULT_CRM_SETTINGS } from "@/features/crm/constants/crmSettings";
 import { CrmConfigContext } from "@/features/crm/providers/crmConfigContext";
-import type {
-  CrmPicklistItem,
-  CrmPicklistType,
-  CrmSettings,
-  LeadStage,
-} from "@/features/crm/types/types";
+import type { CrmPicklistItem, CrmPicklistType, CrmSettings } from "@/features/crm/types/settingsTypes";
+import type { LeadStage } from "@/features/crm/types/types";
 import { resolveStageConfig } from "@/features/crm/utils/leadStageUtils";
 import { fetchCrmSettings, fetchPicklists } from "@/services/crm/crmSettingsService";
 import { useFetch } from "@/shared/hooks/useFetch";

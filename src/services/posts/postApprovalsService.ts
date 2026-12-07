@@ -24,25 +24,6 @@ export async function fetchPendingApprovalsForReviewer(
   );
 }
 
-export async function fetchPendingApprovalsByIds(
-  requestIds: string[],
-): Promise<PostApprovalRequest[]> {
-  if (requestIds.length === 0) {
-    return [];
-  }
-
-  const { data, error } = await supabase
-    .from(DB.POST_APPROVAL_REQUESTS.TABLE)
-    .select(DB.POST_APPROVAL_REQUESTS.SELECT)
-    .in("id", requestIds)
-    .eq("status", "pending")
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-
-  return (data ?? []).map((row) => mapDbRowToPostApprovalRequest(row));
-}
-
 export async function countPendingApprovalsForReviewer(
   teamMemberId: string,
   teamRole: TeamMemberRole,

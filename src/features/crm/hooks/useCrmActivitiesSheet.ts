@@ -1,16 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
 
-import type { CrmSheetActivity } from "@/features/crm/types/types";
+import type { CrmSheetActivity } from "@/features/crm/types/activityTypes";
 import {
   buildCrmSheetActivities,
   splitCrmSheetActivities,
 } from "@/features/crm/utils/crmActivitySheetUtils";
 import { fetchLeads } from "@/services/crm/leadsService";
-import {
-  fetchAllLeadCalls,
-  fetchAllLeadMeetings,
-  fetchAllLeadTasks,
-} from "@/services/crm/leadActivitiesService";
+import { fetchAllLeadCalls } from "@/services/crm/leadCallsService";
+import { fetchAllLeadMeetings } from "@/services/crm/leadMeetingsService";
+import { fetchAllLeadTasks } from "@/services/crm/leadTasksService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
 

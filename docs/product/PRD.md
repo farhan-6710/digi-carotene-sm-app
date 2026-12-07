@@ -30,7 +30,7 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 | Notifications | `/team-portal/notifications` | Inbox + backdated-post approval queue |
 | Analytics | `/team-portal/analytics` | Agency activity |
 | Growth | `/team-portal/growth-and-analytics` | Meta organic, Meta/Google ads, learning benchmarks, Manage Accounts, custom reports, assistant |
-| Reports | `/team-portal/reports` | Growth reports |
+| Reports | `/team-portal/reports` | Posts per client for a date range: posted, scheduled, in progress |
 | Account / Settings | `/team-portal/account`, `/settings` | Password, theme, preferences |
 
 ## Client portal

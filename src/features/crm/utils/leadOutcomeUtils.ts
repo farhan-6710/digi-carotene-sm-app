@@ -1,9 +1,6 @@
-import type {
-  LeadCall,
-  LeadFollowUp,
-  LeadFollowUpStatus,
-  LeadOutcome,
-} from "@/features/crm/types/types";
+import type { LeadCall } from "@/features/crm/types/activityTypes";
+import type { LeadFollowUp, LeadFollowUpStatus } from "@/features/crm/types/followUpTypes";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 
 /** "No answer" keeps the old "didn't respond" status so list filters still work. */
 export function followUpStatusForOutcome(outcome: LeadOutcome): LeadFollowUpStatus {

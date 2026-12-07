@@ -9,7 +9,7 @@ import {
 import type { AssistantAskOptions } from "@/features/growth-and-analytics/assistant/types/tools";
 import { trimHistory } from "@/features/growth-and-analytics/assistant/utils/assistantHistory";
 import { createReplyWriter } from "@/features/growth-and-analytics/assistant/utils/assistantReplyWriter";
-import { runAssistantSteps } from "@/features/growth-and-analytics/assistant/utils/assistantSteps";
+import { runAssistantSteps } from "@/services/growth/assistantStepsService";
 import type { AssistantMessage } from "@/shared/types/assistant";
 import { showToast } from "@/shared/utils/showToast";
 

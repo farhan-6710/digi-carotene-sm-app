@@ -35,6 +35,10 @@ export type AnalyticsPanelProps = {
   isLoading: boolean;
 };
 
+export type SessionActivityGraphProps = {
+  posts: Post[];
+};
+
 export type PostsTopClientsTableProps = {
   clients: PostsTopClient[];
   isLoading?: boolean;

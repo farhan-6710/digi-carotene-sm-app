@@ -1,4 +1,4 @@
-import type { AssignmentRule, CrmPicklistType } from "@/features/crm/types/types";
+import type { AssignmentRule, CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type {
   AssignmentRuleFormValues,
   FollowUpDefaultsValues,

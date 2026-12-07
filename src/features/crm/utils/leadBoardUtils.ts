@@ -1,5 +1,6 @@
 import { BOARD_HIDDEN_STAGES } from "@/features/crm/constants/leadStages";
-import type { Lead, LeadStage, StageConfigItem } from "@/features/crm/types/types";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
+import type { StageConfigItem } from "@/features/crm/types/settingsTypes";
 
 /** Board columns: visible stages in admin order; Lost/Junk only with "Show closed". */
 export function boardStages(stages: StageConfigItem[], showClosed: boolean): StageConfigItem[] {

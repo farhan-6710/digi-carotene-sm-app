@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import type { AssignmentRule } from "@/features/crm/types/types";
+import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
 import type { AssignmentRuleFormValues } from "@/features/settings/types/types";
 import {
   emptyRuleFormValues,

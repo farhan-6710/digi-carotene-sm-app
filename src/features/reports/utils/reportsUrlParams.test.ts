@@ -6,7 +6,6 @@ import {
   parseReportDateRangeFromSearchParams,
   parseReportStatusFilterFromSearchParams,
 } from "@/features/reports/utils/reportsUrlParams";
-import { buildClientReportPath, buildReportsListPath } from "@/features/reports/utils/reportsPaths";
 
 const params = (query: string) => new URLSearchParams(query);
 
@@ -74,17 +73,3 @@ describe("buildReportStatusSearchParams", () => {
   });
 });
 
-describe("report paths", () => {
-  test("carry only from, to and status", () => {
-    const current = params("tab=x&from=2026-03-01&status=posted");
-    expect(buildReportsListPath(current)).toBe("/team-portal/reports?from=2026-03-01&status=posted");
-    expect(buildClientReportPath("Acme", current)).toBe(
-      "/team-portal/reports/Acme?from=2026-03-01&status=posted",
-    );
-  });
-
-  test("have no query when nothing is set", () => {
-    expect(buildReportsListPath(params("tab=x"))).toBe("/team-portal/reports");
-    expect(buildClientReportPath("Acme", params(""))).toBe("/team-portal/reports/Acme");
-  });
-});

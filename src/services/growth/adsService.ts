@@ -54,17 +54,6 @@ export async function replaceAdsForAccount(
   if (insertError) throw new Error(insertError.message);
 }
 
-export async function upsertAdMaster(
-  adAccountId: string,
-  row: AdMasterInsert,
-): Promise<void> {
-  const { error } = await supabase
-    .from(DB.GROWTH_AD_AD.TABLE)
-    .upsert(toInsertRow(adAccountId, row), { onConflict: "ad_account_id,ad_id" });
-
-  if (error) throw new Error(error.message);
-}
-
 export async function clearAdsForAccount(adAccountId: string): Promise<void> {
   const { error } = await supabase
     .from(DB.GROWTH_AD_AD.TABLE)

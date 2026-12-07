@@ -57,8 +57,8 @@ Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan`
 | Secret | Where it lives |
 |--------|----------------|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Local `.env`, GitHub Actions secrets. Public by design (anon key). |
-| `VITE_GROWTH_PHP_BASE_URL`, `VITE_GROWTH_PHP_CRON_SECRET` | Local `.env`, GitHub Actions secrets. |
-| Supabase `service_role` key, `cron_secret`, Resend key | `public_html/php/config.php` (from `config.example.php`; gitignored, blocked by `scripts/php/.htaccess`) |
+| `VITE_GROWTH_PHP_BASE_URL` | Local `.env`, GitHub Actions secrets. Not a secret: browser-called PHP checks the Supabase session and team role. |
+| Supabase `service_role` key, `cron_secret` (server crons only, never in `VITE_*`), Resend key | `public_html/php/config.php` (from `config.example.php`; gitignored, blocked by `scripts/php/.htaccess`) |
 | `GEMINI_API_KEY` | Supabase Edge Function secrets (`supabase/functions/assistant`) |
 | Meta system-user token, Google Ads developer token / OAuth client / refresh token | Stored per account in `growth_ad_accounts` / `growth_organic_accounts` |
 | FTP credentials | GitHub Actions secrets |

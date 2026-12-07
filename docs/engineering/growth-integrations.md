@@ -102,7 +102,7 @@ All Growth data access lives in `src/services/growth/` (one level, no barrels). 
 
 | Job | Files |
 |-----|-------|
-| Meta Graph HTTP | `metaService.ts` (`graphGet`, `graphGetAll`, shared insight parsing), then `metaAccountService`, `metaInstagramInsightsService`, `metaInstagramMediaService`, `metaFacebookService`, `metaAdInsightsService`, `metaAdBreakdownService`, `metaAdMastersService`, `metaInstagramBackfillService`, `metaInstagramBackfillInsightsService` |
+| Meta Graph HTTP | `metaService.ts` (`graphGet`, `graphGetAll`, shared insight parsing), then `metaAccountService`, `metaFacebookService`, `metaAdInsightsService`, `metaAdBreakdownService`, `metaAdMastersService`, `metaInstagramBackfillService`, `metaInstagramBackfillInsightsService` |
 | Google Ads REST | `googleAdsService.ts` (OAuth token, session), `googleAdsSearchService` (GAQL paging), `googleAdsCustomerService` (connect check), `googleAdAccountCredsService` |
 | Backfill runners | Organic IG `instagramBackfillService` (+ `instagramFollowerBackfillService`), Meta ads `adBackfillService` (`runAdBackfill`), Google ads `googleAdBackfillService` (`runGoogleAdBackfill`, queries in `googleAdBackfillQueries`). Both ad runners save through `adBackfillSaveService` (`saveAdBackfillRows`). |
 | Row mappers (pure) | `metaAdInsightMappers`, `metaAdChunkMappers`, `metaAdMasterMappers`, `googleAds*Mappers`, `instagramBackfillMappers`, and one `<x>Mappers.ts` per stored table (`adCampaignMetricMappers`, `adMetricMappers`, `adsetMetricMappers`, `adMappers`, `adsetMappers`, `pastPostMappers`) |

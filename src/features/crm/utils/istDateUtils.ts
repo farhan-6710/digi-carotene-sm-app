@@ -1,5 +1,5 @@
 import { BUSINESS_TIMEZONE } from "@/features/crm/constants/leadOutcomes";
-import type { IstDateTime } from "@/features/crm/types/types";
+import type { IstDateTime } from "@/features/crm/types/timelineTypes";
 
 const IST_OFFSET_MS = 330 * 60_000;
 
@@ -84,9 +84,4 @@ export function formatIstDate(iso: string | null | undefined): string {
 
 export function formatIstValue(value: IstDateTime): string {
   return formatIstDateTime(istDueAt(value).toISOString());
-}
-
-/** End of today in IST (23:59:59) as a UTC ISO string. */
-export function istEndOfTodayIso(): string {
-  return new Date(istDueAt({ date: istDateString(), time: "" }).getTime() + 59_000).toISOString();
 }

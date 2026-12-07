@@ -2,7 +2,6 @@ import { useMemo } from "react";
 
 import { useFacebookOrganicAnalytics } from "@/features/growth-and-analytics/hooks/content/useFacebookOrganicAnalytics";
 import { useInstagramPastPostsQuery } from "@/features/growth-and-analytics/hooks/content/useInstagramPastPostsQuery";
-import { useSaveGrowthReport } from "@/features/growth-and-analytics/hooks/reports/useSaveGrowthReport";
 import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
 import { useGrowthOrganicAccountPicker } from "@/features/growth-and-analytics/hooks/shared/useGrowthOrganicAccountPicker";
 import {
@@ -28,7 +27,6 @@ export function useGrowthContentPerformance() {
     hasAccounts,
   } = useGrowthOrganicAccountPicker();
 
-  const { isGeneratingReport, saveReport } = useSaveGrowthReport(range);
   const isFacebook = activeAccount?.platform === "facebook";
   const profileId = activeInstagramProfile?.id ?? "";
 
@@ -76,15 +74,6 @@ export function useGrowthContentPerformance() {
     [facebookAnalytics.contentRows, isFacebook, posts],
   );
 
-  const generateReport = async () => {
-    if (!activeAccount) return;
-    await saveReport({
-      title: `${activeAccount.accountName} — Content Performance`,
-      type: "content_performance",
-      platform: activeAccount.platform,
-    });
-  };
-
   return {
     statCards,
     typeSplit,
@@ -96,8 +85,6 @@ export function useGrowthContentPerformance() {
     error: accountsError || facebookError || postsError,
     dateFilterProps,
     periodLabel,
-    generateReport,
-    isGeneratingReport,
     hasAccounts,
   };
 }

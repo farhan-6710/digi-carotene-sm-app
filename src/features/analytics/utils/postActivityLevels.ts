@@ -1,4 +1,5 @@
 import type { PostActivityLevel } from "@/features/analytics/types/types";
+import type { Post } from "@/features/posts-management/types/types";
 
 export const postActivityLevelClasses: Record<PostActivityLevel, string> = {
   0: "bg-status-muted",
@@ -38,4 +39,12 @@ export function formatPostActivityDate(dateKey: string): string {
     day: "numeric",
     year: "numeric",
   });
+}
+
+/** Posted posts per `posted_date` (`YYYY-MM-DD` → count). */
+export function countPostedByDay(posts: Post[]): Record<string, number> {
+  return posts.reduce<Record<string, number>>((counts, post) => {
+    if (post.status !== "posted" || !post.posted_date) return counts;
+    return { ...counts, [post.posted_date]: (counts[post.posted_date] ?? 0) + 1 };
+  }, {});
 }

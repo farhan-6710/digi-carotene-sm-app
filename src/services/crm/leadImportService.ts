@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { LeadImportColumns } from "@/features/crm/types/types";
+import type { LeadImportColumns } from "@/features/crm/types/leadImportTypes";
 
 /**
  * One insert for a chunk of imported rows. `owner_id` is left out so the DB

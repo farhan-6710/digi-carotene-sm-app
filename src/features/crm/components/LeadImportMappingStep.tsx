@@ -3,7 +3,7 @@ import {
   LEAD_IMPORT_FIELDS,
   LEAD_IMPORT_NOT_MAPPED as NOT_MAPPED,
 } from "@/features/crm/constants/leadImport";
-import type { LeadImportMappingStepProps } from "@/features/crm/types/components";
+import type { LeadImportMappingStepProps } from "@/features/crm/types/boardImportComponents";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
 /** Pick which file column feeds each lead field (auto-matched first). */

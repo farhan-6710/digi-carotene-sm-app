@@ -1,6 +1,6 @@
 import { LEARNING_MIN_HISTORY_DAYS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 import type { LearningBenchmarkStripProps } from "@/features/growth-and-analytics/types/learningComponents";
-import { benchmarkSummary } from "@/features/growth-and-analytics/utils/learning/campaignChangeFormat";
+import { benchmarkSummary } from "@/features/growth-and-analytics/utils/learning/benchmarkSummary";
 import { kpiLabel } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
 import { Button } from "@/shared/ui/button";
 

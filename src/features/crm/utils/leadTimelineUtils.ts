@@ -1,13 +1,9 @@
 import { LEAD_ACTIVITY_PRIORITY_LABELS } from "@/features/crm/constants/leadActivityStatuses";
 import { LEAD_MEETING_VENUE_LABELS } from "@/features/crm/constants/leadMeetingVenues";
 import { LEAD_OUTCOME_LABELS } from "@/features/crm/constants/leadOutcomes";
-import type {
-  CrmLabelHelpers,
-  LeadDetail,
-  LeadOutcome,
-  LeadTimelineEntry,
-  LeadTimelineFilter,
-} from "@/features/crm/types/types";
+import type { CrmLabelHelpers, LeadDetail } from "@/features/crm/types/leadFlowTypes";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
+import type { LeadTimelineEntry, LeadTimelineFilter } from "@/features/crm/types/timelineTypes";
 import { formatAuditEntry } from "@/features/crm/utils/auditLogUtils";
 import { formatIstDateTime, istDueAt } from "@/features/crm/utils/istDateUtils";
 

@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 
-import type { LeadDuplicate, LeadFormValues } from "@/features/crm/types/types";
+import type { LeadDuplicate } from "@/features/crm/types/leadActionTypes";
+import type { LeadFormValues } from "@/features/crm/types/leadFlowTypes";
 import { isValidEmail, toE164 } from "@/features/crm/utils/leadPhoneUtils";
 import { joinPhone } from "@/features/crm/utils/phoneCountryUtils";
 import { findLeadDuplicates } from "@/services/crm/leadActionsService";

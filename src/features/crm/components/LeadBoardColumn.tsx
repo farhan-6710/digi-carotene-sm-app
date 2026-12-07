@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { LeadCard } from "@/features/crm/components/LeadCard";
-import type { LeadBoardColumnProps } from "@/features/crm/types/components";
+import type { LeadBoardColumnProps } from "@/features/crm/types/boardImportComponents";
 import type { Lead } from "@/features/crm/types/types";
 import { sumExpectedValue } from "@/features/crm/utils/leadBoardUtils";
 import { formatInr } from "@/features/crm/utils/leadListFormatUtils";

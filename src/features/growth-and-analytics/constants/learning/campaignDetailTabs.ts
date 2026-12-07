@@ -9,22 +9,21 @@ export type CampaignDetailTabId =
   | "structure"
   | "settings";
 
-/** Placeholder-only tabs until Alerts / Structure / Settings ship. */
+/** Placeholder-only tabs until Changes / Alerts / Structure / Settings ship. */
 export type CampaignPlaceholderTabId = Exclude<
   CampaignDetailTabId,
-  "overview" | "learning" | "changes"
+  "overview" | "learning"
 >;
-
-export const CAMPAIGN_PLACEHOLDER_TAB_IDS = [
-  "alerts",
-  "structure",
-  "settings",
-] as const satisfies readonly CampaignPlaceholderTabId[];
 
 const PLACEHOLDER_COPY: Record<
   CampaignPlaceholderTabId,
   { title: string; description: string }
 > = {
+  changes: {
+    title: "Changes tab coming soon",
+    description:
+      "Logged and detected changes on this campaign, with reasons and expected impact.",
+  },
   alerts: {
     title: "Alerts tab coming soon",
     description:
@@ -55,6 +54,7 @@ export function resolveCampaignPlaceholderTab(
 ): CampaignPlaceholderTabId | null {
   const segment = pathname.split("/").filter(Boolean).at(-1);
   if (
+    segment === "changes" ||
     segment === "alerts" ||
     segment === "structure" ||
     segment === "settings"

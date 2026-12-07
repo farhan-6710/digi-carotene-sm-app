@@ -1,4 +1,4 @@
-import type { LeadMeetingVenue } from "@/features/crm/types/types";
+import type { LeadMeetingVenue } from "@/features/crm/types/activityTypes";
 
 export const LEAD_MEETING_VENUES: LeadMeetingVenue[] = [
   "client_location",

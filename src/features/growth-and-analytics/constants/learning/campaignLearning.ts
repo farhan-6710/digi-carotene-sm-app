@@ -24,26 +24,5 @@ export const IDEAL_BENCHMARK_NUDGE = 0.08;
 export const GAP_ON_TRACK_MIN = -0.1;
 export const GAP_BELOW_MIN = -0.25;
 
-export const BENCHMARK_MODES = ["auto", "manual", "client_target"] as const;
-export const BENCHMARK_METHODS = ["top3", "best", "p80"] as const;
-export const BENCHMARK_STATUSES = [
-  "active",
-  "pending",
-  "suggested",
-  "superseded",
-  "rejected",
-] as const;
-
-export const LEARNING_MODES = ["collecting", "tracking"] as const;
-
-export const GAP_STATUSES = [
-  "on_track",
-  "below",
-  "off_track",
-  "not_enough_data",
-] as const;
-
 /** Spec default: executives need team-lead/admin approval. */
 export const EXECUTIVE_BENCHMARK_NEEDS_APPROVAL = true;
-
-export const CAMPAIGN_DETAIL_TABS = ["overview", "learning"] as const;

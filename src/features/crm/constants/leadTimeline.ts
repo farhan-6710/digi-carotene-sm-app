@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { LeadTimelineFilter, LeadTimelineKind } from "@/features/crm/types/types";
+import type { LeadTimelineFilter, LeadTimelineKind } from "@/features/crm/types/timelineTypes";
 
 export const TIMELINE_FILTERS: { id: LeadTimelineFilter; label: string }[] = [
   { id: "all", label: "All" },

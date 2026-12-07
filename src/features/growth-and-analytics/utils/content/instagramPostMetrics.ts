@@ -1,4 +1,3 @@
-import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
 import type {
   ContentPostRow,
   DailyMetricRow,
@@ -46,19 +45,6 @@ export function mapPastPostToPostRow(post: PastPostMetric): PostRow {
     engagementRate: calcPostEngagementRate(post),
     postedAt: post.createdAt,
     postThumbnail: post.postThumbnail,
-  };
-}
-
-export function profileToOrganicAccount(profile: InstagramProfile): OrganicAccount {
-  return {
-    id: profile.id,
-    platform: "instagram",
-    accountName: profile.username,
-    accountId: profile.instagramId,
-    followers: profile.followersCount,
-    isActive: true,
-    clientId: null,
-    lastSyncedAt: null,
   };
 }
 

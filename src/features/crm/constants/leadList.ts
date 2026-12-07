@@ -1,14 +1,6 @@
 import { Columns3, List } from "lucide-react";
 
-import type {
-  CrmUserPreferences,
-  LeadDatePreset,
-  LeadFollowUpFilter,
-  LeadListFilters,
-  LeadSortDir,
-  LeadSortKey,
-  LeadSystemView,
-} from "@/features/crm/types/types";
+import type { LeadDatePreset, LeadFollowUpFilter, LeadListFilters, LeadSortDir, LeadSortKey } from "@/features/crm/types/leadListTypes";
 
 /** URL query keys for the leads list/board. Filters live in the URL so views can be shared. */
 export const LEAD_PARAM = {
@@ -109,23 +101,10 @@ export const DEFAULT_LEAD_FILTERS: LeadListFilters = {
   dir: "desc",
 };
 
-const OPEN_STAGE_PARAM = "new,attempting,contacted,nurture,qualified,meeting,proposal_sent,negotiation";
+/** Select size in the lead detail header fields. */
+export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
+/** Placeholder value for "no owner" in the owner select. */
+export const LEAD_UNASSIGNED_VALUE = "unassigned";
 
-export const LEAD_SYSTEM_VIEWS: LeadSystemView[] = [
-  { id: "my_open", name: "My open leads", query: `owner=me&stage=${OPEN_STAGE_PARAM}` },
-  { id: "new", name: "New (uncontacted)", query: "stage=new" },
-  { id: "overdue", name: "Overdue follow-ups", query: "followUp=overdue&sort=next_follow_up&dir=asc" },
-  { id: "won_month", name: "Won this month", query: "stage=won&moved=this_month" },
-];
-
-export const LEADS_DELETED_RESTORE_DAYS = 30;
-
-/** Matches the column defaults in migration 104 (used before the user has a row). */
-export const DEFAULT_CRM_USER_PREFERENCES: CrmUserPreferences = {
-  lead_columns: [],
-  leads_view: "list",
-  follow_up_reminders: true,
-  overdue_digest: true,
-  new_lead_assigned: true,
-  email_reminders: false,
-};
+/** Pill select trigger in the leads filter bar. */
+export const LEAD_FILTER_TRIGGER_CLASS = "h-9 w-auto min-w-36 rounded-full";

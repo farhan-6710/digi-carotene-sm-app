@@ -9,7 +9,6 @@ import {
   FileBarChart2,
   FileText,
   FolderKanban,
-  FolderOpen,
   LayoutDashboard,
   LineChart,
   ListTodo,
@@ -37,7 +36,6 @@ export type ShellNavIconKey =
   | "contentPerformance"
   | "campaigns"
   | "customReport"
-  | "reportLibrary"
   | "manageAccounts"
   | "productionPlanner"
   | "shootBookings"
@@ -59,7 +57,6 @@ export const shellNavIcons: Record<ShellNavIconKey, LucideIcon> = {
   contentPerformance: LineChart,
   campaigns: Megaphone,
   customReport: FileBarChart2,
-  reportLibrary: FolderOpen,
   manageAccounts: PlugZap,
   productionPlanner: ClipboardList,
   shootBookings: Camera,

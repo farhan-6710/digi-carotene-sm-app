@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { REPORT_FILE_PREFIX } from "@/features/growth-and-analytics/constants/reports/customReport";
 import type { CustomReportFormState } from "@/features/growth-and-analytics/types/customReport";
 import {
   resolveCustomReportPeriod,
@@ -66,7 +67,7 @@ export function useCustomReportPdf(values: CustomReportFormState) {
 
   const download = () => {
     if (!pdfBlob) return;
-    downloadBlob(pdfBlob, `digi-carotene-growth-report-${Date.now()}.pdf`);
+    downloadBlob(pdfBlob, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`);
   };
 
   const sendEmail = async (emails: string[]) => {
@@ -80,7 +81,7 @@ export function useCustomReportPdf(values: CustomReportFormState) {
       await sendCustomReportEmail({
         toEmails: emails,
         pdfBase64: base64,
-        filename: `digi-carotene-growth-report.pdf`,
+        filename: `${REPORT_FILE_PREFIX}.pdf`,
         periodLabel: periodLabel || "Selected period",
         accountCount: values.selectedAccountIds.length,
       });

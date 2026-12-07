@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import type { MyDayData } from "@/features/crm/types/types";
+import type { MyDayData } from "@/features/crm/types/timelineTypes";
 import { addDaysToDate, istDateString } from "@/features/crm/utils/istDateUtils";
 import {
   fetchDueFollowUps,

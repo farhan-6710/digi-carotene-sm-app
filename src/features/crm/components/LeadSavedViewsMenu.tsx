@@ -1,9 +1,9 @@
 import { Bookmark, Trash2 } from "lucide-react";
 import { useState } from "react";
 
-import { LEAD_SYSTEM_VIEWS } from "@/features/crm/constants/leadList";
-import type { LeadSavedViewsMenuProps } from "@/features/crm/types/components";
-import type { CrmSavedView } from "@/features/crm/types/types";
+import { LEAD_SYSTEM_VIEWS } from "@/features/crm/constants/leadViews";
+import type { LeadSavedViewsMenuProps } from "@/features/crm/types/listComponents";
+import type { CrmSavedView } from "@/features/crm/types/settingsTypes";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { Button } from "@/shared/ui/button";
 import {

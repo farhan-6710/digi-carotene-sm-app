@@ -4,12 +4,6 @@ export const POST_APPROVAL_REQUEST_STATUSES = [
   "rejected",
 ] as const;
 
-export const POST_APPROVAL_STATUS_LABELS = {
-  pending: "Pending approval",
-  approved: "Approved",
-  rejected: "Rejected",
-} as const;
-
 export const POST_APPROVALS_UPDATED_EVENT = "post-approvals-updated";
 
 export const postApprovalsDirectoryConfig = {

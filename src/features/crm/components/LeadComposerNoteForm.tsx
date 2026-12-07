@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { LeadComposerNoteFormProps } from "@/features/crm/types/components";
+import type { LeadComposerNoteFormProps } from "@/features/crm/types/timelineComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";

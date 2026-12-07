@@ -1,8 +1,4 @@
-import type {
-  MyDayFollowUp,
-  MyDayMeeting,
-  MyDayNewLead,
-} from "@/features/crm/types/types";
+import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

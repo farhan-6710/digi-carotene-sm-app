@@ -3,7 +3,7 @@ import { AlertTriangle } from "lucide-react";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { buildClientDetailPath } from "@/features/clients-management/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadDuplicateWarningProps } from "@/features/crm/types/components";
+import type { LeadDuplicateWarningProps } from "@/features/crm/types/formComponents";
 
 /** "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab. */
 export function LeadDuplicateWarning({ duplicates }: LeadDuplicateWarningProps) {

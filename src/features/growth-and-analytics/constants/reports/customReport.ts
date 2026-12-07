@@ -1,3 +1,4 @@
+import { BRAND } from "@/shared/constants/brand";
 import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 /** Matches Content Performance “Last 3 Months” (~93 days). */
@@ -5,6 +6,9 @@ export const CUSTOM_REPORT_MAX_DAYS = 93;
 
 /** Cap accounts per PDF. */
 export const CUSTOM_REPORT_MAX_ACCOUNTS = 5;
+
+/** PDF file name prefix, e.g. "digi-carotene-growth-report". */
+export const REPORT_FILE_PREFIX = `${BRAND.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-growth-report`;
 
 /** Top posts listed per organic account section. */
 export const CUSTOM_REPORT_TOP_POSTS = 5;

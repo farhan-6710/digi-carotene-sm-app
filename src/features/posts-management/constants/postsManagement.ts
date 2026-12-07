@@ -23,14 +23,6 @@ export const platformColors: Record<SocialPlatform, string> = {
   Google: "bg-[#4285F4]",
 };
 
-export const platformText: Record<SocialPlatform, string> = {
-  Instagram: "text-pink-500",
-  Facebook: "text-blue-600",
-  LinkedIn: "text-sky-700",
-  YouTube: "text-red-600",
-  Google: "text-[#4285F4]",
-};
-
 export const POST_TYPES: PostType[] = [
   "single_post",
   "carousel",

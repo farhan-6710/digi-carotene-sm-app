@@ -22,8 +22,7 @@ Mandatory for every change, human or agent. If a rule blocks you, stop and ask t
 
 - **Hard limit: 120 lines per source file** (`.ts`, `.tsx`, `.php`). Split when larger.
 - Exempt: shadcn primitives in `src/shared/ui/` (lowercase file names), `*.test.ts`, SQL migrations, docs.
-- Some files are still over the limit (command in [PLAYBOOK §0](../refactor/PLAYBOOK.md#0-the-check-loop-after-every-file-or-small-group)). Do not grow them.
-- ESLint `max-lines` (warn) flags them: `bun run lint 2>&1 | grep -c max-lines`. How to split: [PLAYBOOK.md](../refactor/PLAYBOOK.md).
+- ESLint `max-lines` is an **error** for `src/`: `bun run lint` fails on a file over 120 lines. PHP and the edge function follow the same limit by review. How to split: [PLAYBOOK.md](../refactor/PLAYBOOK.md).
 
 ## 3. Folders
 
@@ -131,4 +130,4 @@ bun test
 bun run build
 ```
 
-During the refactor, the `max-lines` count must only go down. The recipes and the per-step loop are in [PLAYBOOK.md](../refactor/PLAYBOOK.md).
+Lint must report 0 problems. The recipes are in [PLAYBOOK.md](../refactor/PLAYBOOK.md).

@@ -23,7 +23,7 @@ export function usePublicHeader() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close the mobile menu after navigation
     setIsOpen(false);
   }, [location.pathname, location.hash]);
 

@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import { LeadSelectField } from "@/features/crm/components/LeadSelectField";
 import { PRIORITY_SELECT_OPTIONS, REMINDER_SELECT_OPTIONS } from "@/features/crm/constants/leadFormOptions";
-import type { LeadComposerTaskFormProps } from "@/features/crm/types/components";
-import type { LeadActivityPriority } from "@/features/crm/types/types";
+import type { LeadComposerTaskFormProps } from "@/features/crm/types/timelineComponents";
+import type { LeadActivityPriority } from "@/features/crm/types/activityTypes";
 import { reminderFromKey } from "@/features/crm/utils/leadComposerUtils";
 import { fromPickerValue, quickPickValue, toPickerValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";

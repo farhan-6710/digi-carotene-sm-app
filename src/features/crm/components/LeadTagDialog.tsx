@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { LeadTagDialogProps } from "@/features/crm/types/components";
+import type { LeadTagDialogProps } from "@/features/crm/types/boardImportComponents";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,

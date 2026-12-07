@@ -32,6 +32,5 @@ export const TeamManagementPage = lazyRoutePage(() => import("@/features/team-ma
 export const TeamMemberDetailPage = lazyRoutePage(() => import("@/features/team-management/pages/TeamMemberDetailPage"), "TeamMemberDetailPage");
 export const AnalyticsPage = lazyRoutePage(() => import("@/features/analytics/pages/AnalyticsPage"), "AnalyticsPage");
 export const ReportsPage = lazyRoutePage(() => import("@/features/reports/pages/ReportsPage"), "ReportsPage");
-export const ClientReportPage = lazyRoutePage(() => import("@/features/reports/pages/ClientReportPage"), "ClientReportPage");
 export const AccountPage = lazyRoutePage(() => import("@/features/account/pages/AccountPage"), "AccountPage");
 export const SettingsPage = lazyRoutePage(() => import("@/features/settings/pages/SettingsPage"), "SettingsPage");

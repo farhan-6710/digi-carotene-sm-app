@@ -33,7 +33,7 @@ export function GrowthAdsetLearningPage() {
     return (
       <DetailPageLoading
         backButton={
-          <BackLinkButton to={backPath} label="Back to {entityLabel}" />
+          <BackLinkButton to={backPath} label={`Back to ${entityLabel}`} />
         }
       />
     );
@@ -42,7 +42,7 @@ export function GrowthAdsetLearningPage() {
   if (!learning.view) {
     return (
       <LearningNotFound
-        backButton={<BackLinkButton to={backPath} label="Back to {entityLabel}" />}
+        backButton={<BackLinkButton to={backPath} label={`Back to ${entityLabel}`} />}
         message={learning.error ?? `No daily metrics for this ${entityLabel} yet.`}
       />
     );

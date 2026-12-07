@@ -8,7 +8,6 @@ import {
 } from "@/features/reports/utils/reportsUtils";
 import { buildReportStatCards } from "@/features/reports/utils/reportStatCards";
 import { formatPostedOn, formatReportTableDate } from "@/features/reports/utils/reportsFormat";
-import { decodeClientReportId, encodeClientReportId } from "@/features/reports/utils/reportsPaths";
 
 const BASE_POST: Post = {
   id: "post",
@@ -48,7 +47,7 @@ describe("buildClientReportSummaries", () => {
       totalPosts: 4,
       postedCount: 1,
       scheduledCount: 1,
-      notPostedCount: 1,
+      inProgressCount: 2,
     });
     expect(summary.posts[0]).toMatchObject({ clientTotalPosts: 4, clientPostedCount: 1 });
   });
@@ -89,7 +88,7 @@ describe("flattenReportRows / buildReportStatsFromSummaries", () => {
       totalPosts: 2,
       posted: 1,
       scheduled: 1,
-      notPosted: 0,
+      inProgress: 0,
     });
   });
 });
@@ -101,7 +100,7 @@ describe("buildReportStatCards", () => {
     expect(cards[0].delta).toBe("Select a date range");
   });
 
-  test("shows totals and marks Posted negative when editing outnumbers it", () => {
+  test("shows totals and marks Posted negative when in-progress posts outnumber it", () => {
     const summaries = buildClientReportSummaries([
       post({ id: "a", status: "editing" }),
       post({ id: "b", status: "editing" }),
@@ -110,20 +109,14 @@ describe("buildReportStatCards", () => {
     const cards = buildReportStatCards(summaries, true, "Mar 2026");
     expect(cards.map((card) => card.value)).toEqual(["1", "3", "1", "0"]);
     expect(cards[0].delta).toBe("Mar 2026");
-    expect(cards[2]).toMatchObject({ delta: "2 editing", trend: "negative" });
+    expect(cards[2]).toMatchObject({ delta: "2 in progress", trend: "negative" });
   });
 });
 
-describe("formatters and ids", () => {
+describe("formatters", () => {
   test("format dates and posted-on text", () => {
     expect(formatReportTableDate("2026-03-10")).toBe("Mar 10, 2026");
     expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00 AM");
     expect(formatPostedOn(null, "10:00 AM")).toBe("—");
-  });
-
-  test("client ids round-trip through the URL encoding", () => {
-    const id = encodeClientReportId("A & B / C");
-    expect(id).toBe("A%20%26%20B%20%2F%20C");
-    expect(decodeClientReportId(id)).toBe("A & B / C");
   });
 });

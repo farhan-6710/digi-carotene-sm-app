@@ -80,18 +80,6 @@ export async function replaceAdCampaignMetricsForAccount(
   if (insertError) throw new Error(insertError.message);
 }
 
-export async function upsertAdCampaignMetric(
-  adAccountId: string,
-  row: AdCampaignMetricInsert,
-): Promise<void> {
-  const { error } = await supabase.from(DB.GROWTH_AD_CAMPAIGN_DAILY_METRICS.TABLE).upsert(
-    toInsertRow(adAccountId, row),
-    { onConflict: "ad_account_id,campaign_id,metric_date" },
-  );
-
-  if (error) throw new Error(error.message);
-}
-
 export async function clearAdCampaignMetricsForAccount(
   adAccountId: string,
 ): Promise<void> {

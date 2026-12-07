@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from "react";
 
-import { useSaveGrowthReport } from "@/features/growth-and-analytics/hooks/reports/useSaveGrowthReport";
 import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
 import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import { buildCampaignRows } from "@/features/growth-and-analytics/utils/campaigns/campaignMetrics";
@@ -25,7 +24,6 @@ export function useGrowthCampaigns() {
     hasAccounts,
   } = useGrowthSelectedAdAccount();
 
-  const { isGeneratingReport, saveReport } = useSaveGrowthReport(range);
   const adAccountId = activeAccount?.id ?? "";
   const currencyCode = activeAccount?.currencyCode ?? "INR";
   const adsPlatform = activeAccount?.platform ?? "meta_ads";
@@ -84,15 +82,6 @@ export function useGrowthCampaigns() {
     );
   }, [analyticsReady, filteredMetrics, benchmarks, adsPlatform]);
 
-  const generateReport = async () => {
-    if (!activeAccount || !analyticsReady) return;
-    await saveReport({
-      title: `${activeAccount.accountName} — Campaign Analytics`,
-      type: "campaigns",
-      platform: "campaigns",
-    });
-  };
-
   return {
     statCards,
     spendTrend,
@@ -105,8 +94,6 @@ export function useGrowthCampaigns() {
     error: accountsError || metricsError,
     dateFilterProps,
     periodLabel,
-    generateReport,
-    isGeneratingReport,
     hasAccounts,
   };
 }

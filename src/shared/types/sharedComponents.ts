@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode, RefObject } from "react";
 import type { NavLinkProps } from "react-router";
-import type { SparklinePoint, StatCardTrend } from "@/shared/types/statsCards";
+import type { StatCardTrend } from "@/shared/types/statsCards";
 import type { StatusKey } from "@/features/posts-management/types/types";
 import type { PostStatusFilterTarget } from "@/shared/utils/postStatusFilterUtils";
 
@@ -21,11 +21,6 @@ export type ListingFiltersChromeProps = {
   /** Extra controls always visible (e.g. bulk bar) — before search. */
   leading?: ReactNode;
   footer?: ReactNode;
-};
-
-export type SparklineProps = {
-  data: SparklinePoint[];
-  color: string;
 };
 
 export type ListingFiltersSheetProps = {

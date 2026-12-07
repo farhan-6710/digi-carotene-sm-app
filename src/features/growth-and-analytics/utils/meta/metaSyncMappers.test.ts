@@ -20,7 +20,6 @@ import {
   parseSpend,
 } from "@/features/growth-and-analytics/utils/meta/metaSyncMappers";
 import {
-  getFollowerInsightRange,
   getMetaFollowerCountSyncRange,
   getMetaSyncRange,
 } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
@@ -64,11 +63,6 @@ describe("Meta sync ranges", () => {
     expect(clamped).toEqual(all);
   });
 
-  test("follower intersection is null when the span is older than the window", () => {
-    expect(getFollowerInsightRange({ from: "2000-01-01", to: "2000-01-31" })).toBeNull();
-    const recent = getFollowerInsightRange({ from: "2000-01-01", to: "2999-01-01" });
-    expect(recent?.to).toBe(yesterday());
-  });
 });
 
 describe("Meta value parsing", () => {
@@ -80,7 +74,7 @@ describe("Meta value parsing", () => {
     expect(mapIgMediaType("CAROUSEL_ALBUM")).toBe("Carousel");
     expect(parseMetricInt("2.6")).toBe(3);
     expect(parseMetricDecimal("1.234")).toBe(1.23);
-    expect(parseSpend("12.5")).toBe(13);
+    expect(parseSpend("12.456")).toBe(12.46);
   });
 
   test("delivery needs spend, impressions or clicks", () => {

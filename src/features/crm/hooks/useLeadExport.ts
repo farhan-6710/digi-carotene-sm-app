@@ -2,7 +2,8 @@ import { useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { Lead, LeadColumnId } from "@/features/crm/types/types";
+import type { Lead } from "@/features/crm/types/types";
+import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 import { downloadCsv } from "@/features/crm/utils/csvUtils";
 import { buildLeadExportRows, stageDatesByLead } from "@/features/crm/utils/leadExportUtils";
 import { logLeadAudit } from "@/services/crm/leadActionsService";

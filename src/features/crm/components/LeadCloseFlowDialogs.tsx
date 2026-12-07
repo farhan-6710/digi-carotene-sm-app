@@ -2,7 +2,7 @@ import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog
 import { LeadNudgeDialog } from "@/features/crm/components/LeadNudgeDialog";
 import { LeadOutcomeDialog } from "@/features/crm/components/LeadOutcomeDialog";
 import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
-import type { LeadCloseFlowDialogsProps } from "@/features/crm/types/components";
+import type { LeadCloseFlowDialogsProps } from "@/features/crm/types/formComponents";
 
 /** Every dialog the close flow can show, driven by `useLeadCloseFlow`. */
 export function LeadCloseFlowDialogs({ flow }: LeadCloseFlowDialogsProps) {

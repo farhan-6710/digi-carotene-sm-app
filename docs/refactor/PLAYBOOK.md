@@ -1,6 +1,6 @@
-# Refactor playbook (v2)
+# Playbook
 
-Step-by-step recipes for the refactor. Phase 1 recipes (§0–12) still apply. Phase 2 added the recipes below (projects + tasks reference features). Rules: [RULES.md](../engineering/RULES.md). Plan: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
+Recipes proven during the 2026 refactor. Use them for all new work so the codebase stays consistent. Rules: [RULES.md](../engineering/RULES.md). History: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
 
 If a file does not fit a recipe, stop and ask. Do not invent a new pattern.
 
@@ -10,29 +10,23 @@ If a file does not fit a recipe, stop and ask. Do not invent a new pattern.
 
 ```bash
 bunx tsc -p tsconfig.app.json --noEmit          # must print nothing
-bunx eslint <changed files>                      # no new warnings except max-lines on untouched files
+bunx eslint <changed files>                      # must print nothing
 bun test                                         # when a util or its test changed
 ```
 
-At the end of a phase:
+Before you finish:
 
 ```bash
-bun run lint 2>&1 | grep -c max-lines            # oversized files left (count must go down)
-bun run lint && bun test && bun run build        # 0 errors, all pass
+bun run lint && bun test && bun run build        # 0 problems, all pass
 ```
 
-List the oversized files:
-
-```bash
-bunx eslint -f json src 2>/dev/null | python3 -c "import json,sys; [print(r['filePath'].split('/src/')[1]) for r in json.load(sys.stdin) if any(m.get('ruleId')=='max-lines' for m in r['messages'])]"
-```
 
 ## 1. Ground rules for every split
 
 - **Behaviour must not change.** Same markup, same class names, same text, same order of effects. Move code; do not rewrite it.
 - **No barrel files** (`index.ts`). Update every importer to the new path.
 - **No types in `.tsx`.** Props → `types/components.ts` (or a group file, see §3). Domain → `types/types.ts`.
-- **No inline `import("…")` types.** Use a top-level `import type`. Fixer: `python3 scripts/refactor/fix-inline-imports.py <files>`.
+- **No inline `import("…")` types.** Use a top-level `import type`.
 - **Remove only what is unused.** Check with `grep -rn "<name>" src` before deleting anything.
 - Keep existing comments with the code they describe.
 
@@ -204,7 +198,7 @@ Map domain inputs → DB column objects in `services/<domain>/` pure helpers (no
 
 A feature is "done" for the refactor when:
 
-- [ ] Every file in the feature is ≤ 120 lines (max-lines quiet for that folder).
+- [ ] Every file in the feature is ≤ 120 lines (`bun run lint` passes).
 - [ ] Types in `types/`, constants in `constants/`, data calls only in `services/`.
 - [ ] No `any`; no Supabase imports outside `services/`.
 - [ ] Dialogs use `useFormDialogState` / `useDialogConfirm` where they fit; tables use `useBulkSelectColumns` when bulk select exists.
@@ -236,13 +230,12 @@ Search `src/shared/` before writing a hook or component.
 | Supabase relation (object or array) | `shared/utils/pickRelation` |
 | Error message or fallback text | `shared/utils/errorMessage` |
 | Growth: cancellable backfill progress modal | `growth-and-analytics/hooks/shared/useBackfillModal` (+ `percentFromProgress`, `isAbortError` in `utils/shared/backfillProgress`) |
-| Growth: "Refetch data" / "Generate Report" buttons | `components/shared/GrowthRefetchButton`, `GrowthGenerateReportButton` |
+| Growth: "Refetch data" button | `components/shared/GrowthRefetchButton` |
 | Growth: page header account picker + filter bar | `components/shared/GrowthPageFilterActions`; organic page flags in `hooks/shared/useOrganicPageState` |
 | Growth: detail page Prev / Next, header, not-found | `components/detail/GrowthDetailPager`, `GrowthDetailHeaderActions`, `GrowthDetailNotFound` |
 | Growth: detail card stat cell / detail row | `components/detail/GrowthDetailStat`, `GrowthDetailRow` |
 | Growth: age / gender / placement table mode | `utils/campaigns/breakdownTableMode` + `components/tables/DemographicLeadingCells` |
 | Growth: label + control in learning drawers | `components/learning/LearningFormField` |
-| Growth: save a report for a range | `hooks/reports/useSaveGrowthReport` |
 | Growth: neighbours by spend (prev / next) | `services/growth/spendNeighbors` |
 | Growth: save backfilled ad rows | `services/growth/adBackfillSaveService` |
 
@@ -259,10 +252,15 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 ## 24. Traps already hit (do not repeat)
 
 - **Verify the test result line.** Run `bun test 2>&1 | grep -E "pass|fail"`. `tail -1` hides failures.
-- **Preserve odd behaviour.** "Needs attention" lists low priority first. It is kept and noted for the owner. Report such finds; do not fix them silently.
+- **Preserve odd behaviour during a refactor.** Report suspected bugs in TASKS.md and fix them as their own change, not inside a structural move (example: "Needs attention" priority order, fixed separately on 2026-12-08).
 - **Name collisions when inlining.** Several pages had a local `BackButton`; a bulk replace pointed one to the wrong route. Diff targets after any scripted edit.
 - **Scripted type moves** can break generics and relative imports. Run `tsc` right after.
 - **Relative imports.** Growth used `../../types/types`; a grep for `@/…` paths misses them. All of `src` now uses `@/` (except shadcn `shared/ui` and `brand.ts` → `brandManifest.json`).
 - **Doc comment above the imports** hides the import block from simple scripts. Check the new files' imports after a scripted split.
 - **Recharts children** must stay direct children of the chart. Return a keyed array from a render function instead of wrapping them in a component.
 - **`cn`** comes from the `cn` package: do not assume Tailwind class merging when sharing markup.
+
+## 25. PHP and the edge function
+
+- PHP (`scripts/php/`): one job per file. Data calls go in `lib/*Queries.php`, email bodies in `lib/*Html.php`, request parsing in a small `lib/` helper; the cron or endpoint file only wires them. Check with `php -l`, and compare output on sample data before and after a change.
+- Edge function (`supabase/functions/assistant/`): keep Deno-only code (`Deno.serve`, `Deno.env`, `jsr:` imports) in `index.ts` and `gemini.ts`. Put pure logic in files with no Deno APIs (`request.ts`, `geminiStream.ts`) and test them with `bun test`.

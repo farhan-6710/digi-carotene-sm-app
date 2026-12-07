@@ -7,7 +7,8 @@ import {
   LEAD_PARAM,
   LEAD_SORT_KEYS,
 } from "@/features/crm/constants/leadList";
-import type { LeadListFilters, LeadStage } from "@/features/crm/types/types";
+import type { LeadListFilters } from "@/features/crm/types/leadListTypes";
+import type { LeadStage } from "@/features/crm/types/types";
 
 function list(params: URLSearchParams, key: string): string[] {
   return (params.get(key) ?? "")

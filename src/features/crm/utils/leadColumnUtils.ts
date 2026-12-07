@@ -5,7 +5,7 @@ import {
   LEAD_COLUMN_TRACKS,
   LEAD_SELECT_TRACK,
 } from "@/features/crm/constants/leadColumns";
-import type { LeadColumnId } from "@/features/crm/types/types";
+import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 
 /** Same grid for the header and every row: [select] + chosen columns + actions. */
 export function leadGridStyle(columns: LeadColumnId[], selectable: boolean): CSSProperties {

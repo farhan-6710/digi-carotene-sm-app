@@ -1,10 +1,6 @@
 import { OWNER_ME } from "@/features/crm/constants/leadList";
-import type {
-  Lead,
-  LeadDatePreset,
-  LeadFollowUpFilter,
-  LeadListFilters,
-} from "@/features/crm/types/types";
+import type { Lead } from "@/features/crm/types/types";
+import type { LeadDatePreset, LeadFollowUpFilter, LeadListFilters } from "@/features/crm/types/leadListTypes";
 import { isClosedStage } from "@/features/crm/utils/leadStageUtils";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
 

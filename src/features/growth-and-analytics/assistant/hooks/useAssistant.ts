@@ -10,6 +10,7 @@ import {
   GROWTH_ORGANIC_ACCOUNT_PARAM,
 } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
 import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { BRAND } from "@/shared/constants/brand";
 
 export type { AssistantStatus };
 
@@ -44,6 +45,8 @@ export function useAssistant() {
     user,
     basePath,
     getContext: () => ({
+      brandName: BRAND.name,
+      assistantName: BRAND.assistant.name,
       userName: displayName,
       today: new Date().toDateString(),
       currentPath: pathname,

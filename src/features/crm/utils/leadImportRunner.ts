@@ -1,9 +1,5 @@
 import { LEAD_IMPORT_CHUNK_SIZE } from "@/features/crm/constants/leadImport";
-import type {
-  LeadImportDuplicateMode,
-  LeadImportRow,
-  LeadImportSummary,
-} from "@/features/crm/types/types";
+import type { LeadImportDuplicateMode, LeadImportRow, LeadImportSummary } from "@/features/crm/types/leadImportTypes";
 import { importUpdatePatch } from "@/features/crm/utils/leadImportUtils";
 import { insertImportedLeads, updateImportedLead } from "@/services/crm/leadImportService";
 

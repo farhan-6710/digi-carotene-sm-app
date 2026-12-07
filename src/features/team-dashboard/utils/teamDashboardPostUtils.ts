@@ -1,11 +1,6 @@
-import { format } from "date-fns";
 
 import type { Post, StatusKey } from "@/features/posts-management/types/types";
 import { parseDateTime } from "@/features/posts-management/utils/postDelayUtils";
-
-export function getTodayPostDateString(now = new Date()): string {
-  return format(now, "yyyy-MM-dd");
-}
 
 export function buildDashboardPostLabel(post: Post): string {
   const projectName = post.project_name ?? "Unknown project";
@@ -55,24 +50,6 @@ export function buildTodaysPostScheduleLabel(
 
   const delay = formatDelayDuration(now.getTime() - dueAt.getTime());
   return `Delayed ${delay} · was due ${timeLabel}`;
-}
-
-export function buildNeedsAttentionScheduleLabel(
-  toBePostedDate: string,
-  toBePostedTime: string,
-  now = new Date(),
-): string {
-  const dueAt = parseDateTime(toBePostedDate, toBePostedTime);
-  const dueLabel = dueAt
-    ? format(dueAt, "MMM d · h:mm a")
-    : `${toBePostedDate} · ${toBePostedTime}`;
-
-  if (!dueAt || dueAt.getTime() > now.getTime()) {
-    return `To be posted on ${dueLabel}`;
-  }
-
-  const delay = formatDelayDuration(now.getTime() - dueAt.getTime());
-  return `Delayed ${delay} · was due ${dueLabel}`;
 }
 
 export function getPostDueTimestamp(post: Post): number {

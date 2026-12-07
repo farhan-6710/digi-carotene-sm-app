@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { LeadLogCallInput, LeadLogPrompt, LeadOutcome } from "@/features/crm/types/types";
+import type { LeadLogCallInput, LeadLogPrompt } from "@/features/crm/types/leadFlowTypes";
+import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 
 /**
  * "Log this?" after Call / WhatsApp (shown when the user comes back to the tab, E6-S2)

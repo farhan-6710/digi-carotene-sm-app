@@ -20,6 +20,9 @@ export type AssistantContent = {
 };
 
 export type AssistantContext = {
+  /** From BRAND, so the edge function has no hard-coded brand copy. */
+  brandName: string;
+  assistantName: string;
   userName: string;
   today: string;
   currentPath: string;

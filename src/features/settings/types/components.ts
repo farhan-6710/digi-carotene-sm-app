@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
 
-import type {
-  AuditLogEntry,
-  CrmPicklistItem,
-  CrmPicklistType,
-} from "@/features/crm/types/types";
+import type { AuditLogEntry } from "@/features/crm/types/types";
+import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type {
   AuditLogFilters,
   AuditValueLookups,

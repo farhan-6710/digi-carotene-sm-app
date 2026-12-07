@@ -62,7 +62,7 @@ export function useReportsManagement() {
 
     filters.setStatusFilter(statusFilter);
     void query.loadReport(from, to, statusFilter);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per URL change; the omitted handles are stable setters
   }, [
     filters.searchParams,
     query.loadReport,

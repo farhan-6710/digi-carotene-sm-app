@@ -9,48 +9,36 @@ Current work. Plan and per-phase checklists: [REFACTOR_PLAN.md](../refactor/REFA
 | 0 | Audit, cleanup, docs, refactor plan | Done, committed |
 | 1 | Phase 1 — Foundation and patterns | Done, committed |
 | 2 | Phase 2 — Reference features | Done, committed |
-| 3 | Phase 3 — Team operations and delivery | Done, uncommitted. Owner review |
-| 4 | Phase 4 — Growth & analytics | Done, uncommitted. Owner review |
-| 5 | Phase 5 — Client portal, CRM, PHP, final sweep | Not started |
-| 6 | Sales CRM feature work | After Phase 5 |
+| 3 | Phase 3 — Team operations and delivery | Done, committed |
+| 4 | Phase 4 — Growth & analytics | Done, committed |
+| 5 | Phase 5 — Client portal, CRM, PHP, final sweep | Done, committed |
+| 6 | Owner-item cleanup (bugs, dead code, mock data, security in code, brand outside `src/`) | Done 2026-12-08 |
+| 7 | Sales CRM feature work | Next |
 
-## Brand strings not yet on the manifest (outside `src/`)
+## Brand strings outside `src/`
 
-Owner decision needed before changing these (Step A left them alone):
+- PHP reads the agency name from `brandManifest.json` (`brandName()` / `brandManifest()` in `scripts/php/lib/bootstrap.php`); deploy copies the manifest next to the PHP files.
+- The assistant edge function gets `brandName` / `assistantName` from `BRAND` in the request context.
+- Kept on purpose: `resend_from` in `config.php` (must match the verified Resend domain), company email domains in `team-management/constants/adminSecurity.ts` (security rule, not copy), and old migrations (never edited).
 
-- `supabase/functions/assistant/*` — “Digi Carotene” / Pulse instructions
-- `scripts/php/*.php` — digest subjects, ICS PRODID, Resend from-name, report copy (`config.php` never touch)
-- Future migrations that hard-code the agency name
-- `team-management/constants/adminSecurity.ts` — company email domains (`digicarotene.com` / `.in`) are security rules, not brand copy; ask before moving them onto the manifest
+## Waiting on the owner (only things code cannot do)
 
-## Waiting on the owner
-
-- [ ] **Smoke-test the live site while signed in.** The refactor was pushed to `main` (deployed) with only the public home and login pages checked.
-  - SM, dev and other projects: create, edit, delete; socials-only edit; bulk delete
-  - Tasks, subtasks, task chat and project chat (@ and / mentions, edit, delete)
-  - Clients, team members (including "End work and remove"), assignments
-  - Posts calendar, day page, add posts, backdated post approval, notifications
-  - Production planner: content cards (edit, approvals, shoot completed, duplicate, delete), lightbox, move to posts
-  - Client portal: tasks, projects, plans
-  - Shoot bookings: client booking dialog (date / start / end), team edit time, complete, cancel
-  - Analytics: Employees, Clients and Sales tabs
-  - Reports: date range, status filter, client report page and back link
-  - Growth (both portals): Manage Accounts (connect / edit / remove organic + ads, cancel a sync), Refetch data, dashboard, content performance, campaign analytics and detail pages (campaign / ad set / ad, Prev / Next, demographic breakdowns, column picker), learning tabs (set / approve / reject benchmark, explain / log change drawers), custom report (generate, download, email), Pulse assistant (ask, tools, toasts)
-- [ ] Commit the work done after the first push (planner, docs reorganisation).
-- [ ] "Needs attention" on the team dashboard lists **low** priority first. Existing behaviour; confirm whether it is a bug.
-- [ ] Reports count only `editing` as "not posted" (label "editing"); posts in `sent_for_approval`, `changes_suggested` etc. are in the total but in no bucket. Existing behaviour; confirm.
-- [ ] Dead export `buildClientStatCards` in `features/analytics/utils/clientsAnalyticsCompute.ts` (the live one is in `client-portal`). Remove?
-- [ ] Growth bugs found (kept as is): ad set learning back button reads literally "Back to {entityLabel}" (`GrowthAdsetLearningPage`); Meta spend is rounded to whole units (`parseSpend`) while Google keeps 2 decimals; "Generate Report" on Content / Campaign pages only shows a demo toast (`saveGrowthReport`); custom report file names hard-code "digi-carotene" instead of `BRAND`.
-- [ ] Dead Meta sync code with no importers: `getMetaInsightSyncChunks`, `mergeInsightChunkIntoByDate` (+ helpers in `metaInsightPoints.ts`), `buildDailyMetricRows` (`metaDailyMetricRows.ts`). Remove?
-- [ ] Growth tool runners and the custom report builder call services; the custom report builder moved to `services/growth/`, the assistant tools stay in `assistant/utils/`. Move those too?
-- [ ] `deploy.yml` copies `docs/` to the public website. Stop copying it?
-- [ ] Security findings from the 2026-12-07 audit (kept locally in `docs/engineering/security-findings.private.md`, not in git).
-- [ ] Brand strings outside `src/` (see above).
-- [ ] Mock data shown as real (complexity item 11) and dead service functions (item 12).
-- [ ] Unclear files kept: `vercel.json`, `.vercel/`, `public/image.png`.
-- [ ] `CLAUDE.md` (new) and the shortened `AGENTS.md` drafts.
+- [ ] **Apply migration `110_growth_accounts_rls.sql`** in Supabase, then **rotate the Meta and Google tokens** stored in `growth_ad_accounts` / `growth_organic_accounts` (they were readable with the public anon key).
+- [ ] **Rotate `cron_secret`** in `public_html/php/config.php` and in the hosting cron URLs. The old value shipped in every JS bundle until 2026-12-08. Then delete the GitHub secret `VITE_GROWTH_PHP_CRON_SECRET` (no longer used).
+- [ ] Delete `public_html/docs/` on Hostinger (deploy no longer uploads it; FTP deploy does not remove old files).
+- [ ] **Smoke-test the live site while signed in** (I have no login). Focus on what changed on 2026-12-08:
+  - Custom report email and CRM meeting invite (now signed-in team users only, no secret)
+  - Growth: no Growth Reports page, no "Generate Report" button; campaign Changes tab shows "coming soon"
+  - Reports: "in progress" counts; client names are no longer links
+  - Team dashboard: Needs attention lists high priority first; stat cards without sparklines
+  - Analytics → Posts: contribution graph shows this year's real posted posts
+  - One digest cron run (brand name in subject) and one Pulse question
+- [ ] Accepted for V1: team roles are enforced in the UI only (security finding 4).
 
 ## Done
+
+- 2026-12-08 — Owner items resolved in code. Bugs: Needs attention sorts high priority first (same as the PHP digest); reports count every post not posted or scheduled as "in progress"; ad set learning back label; Meta spend keeps 2 decimals; report file names from `BRAND`. Removed fake UI: Growth Reports page and "Generate Report" demo toast, dummy client report page, contribution-graph mock (now real data), dashboard sparklines, campaign Changes mock (now a coming-soon tab). Removed ~60 unused exports and files (dead Meta sync helpers, unused services from complexity item 12, unused props / constants). Assistant tool runners moved to `services/growth/`. Security: report email and meeting invite check the Supabase session and team role (`requireTeamUser`), browser cron secret removed, deploy no longer uploads `docs/`, migration 110 for growth account RLS. Brand: PHP and the assistant read the manifest. Deleted `vercel.json`, `public/image.png`. `CLAUDE.md` draft dropped (`AGENTS.md` is the loaded rulebook). Gates: tsc, lint 0 problems, 319 tests, build, `php -l`, edge type-check.
+- 2026-12-08 — Phase 5 complete: CRM pages and dialogs split (page hooks, `LeadsPageActions` / `LeadsPageToolbar` / `LeadsPageDialogs`, `LeadDetailDialogs`, `MyDayRowItem` without mutation, `LeadFilterSelect`, `LeadSortControl`, owner / follow-up fields, `useStageChangeForm`); PHP digests split into query / HTML files with shared `idsFromRows`, custom report helpers in `lib/customReport.php`; assistant edge function split (`request.ts`, `geminiStream.ts`, paid / organic tool files) with tests; `max-lines` is an error; `scripts/refactor/` deleted. Gates: tsc, lint 0 problems, 325 tests, build.
 
 - 2026-12-07 — Phase 4 complete: every Growth & analytics file ≤ 120 lines. Gates: tsc, lint 0 errors / 19 `max-lines` (all Phase 5), 312 tests, build.
 - 2026-12-07 — Phase 3 complete: shoot bookings (`shootClockUtils` / `shootSlotUtils` / `shootSlotChecks`, `ShootBookingActions`), analytics (sales types and props in `types/sales.ts` / `salesComponents.ts`; `salesPipelineMetrics` / `salesActivityMetrics`), reports (`reportsPaths`, `reportStatCards`, `ReportsTableRow`, URL param constants). Removed dead `buildTeamStatCards` (analytics) and deprecated `parseReportStatusesFromSearchParams`. Gates: tsc, lint 0 errors / 96 `max-lines`, 185 tests, build.

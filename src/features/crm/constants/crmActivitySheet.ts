@@ -1,4 +1,4 @@
-import type { CrmSheetActivityKind } from "@/features/crm/types/types";
+import type { CrmSheetActivityKind } from "@/features/crm/types/activityTypes";
 
 export const CRM_SHEET_ACTIVITY_KIND_LABELS: Record<
   CrmSheetActivityKind,

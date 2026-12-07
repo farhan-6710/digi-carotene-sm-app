@@ -8,13 +8,11 @@ const GrowthPostDetailPage = lazyRoutePage(() => import("@/features/growth-and-a
 const GrowthCampaignAnalyticsPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignAnalyticsPage"), "GrowthCampaignAnalyticsPage");
 const GrowthCampaignDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignDetailPage"), "GrowthCampaignDetailPage");
 const GrowthCampaignLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignLearningPage"), "GrowthCampaignLearningPage");
-const GrowthCampaignChangesPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignChangesPage"), "GrowthCampaignChangesPage");
 const GrowthCampaignTabPlaceholderPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignTabPlaceholderPage"), "GrowthCampaignTabPlaceholderPage");
 const GrowthAdsetDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdsetDetailPage"), "GrowthAdsetDetailPage");
 const GrowthAdsetLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdsetLearningPage"), "GrowthAdsetLearningPage");
 const GrowthAdDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdDetailPage"), "GrowthAdDetailPage");
 const GrowthAdLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdLearningPage"), "GrowthAdLearningPage");
-const GrowthReportsPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthReportsPage"), "GrowthReportsPage");
 const GrowthCustomReportBuilderPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCustomReportBuilderPage"), "GrowthCustomReportBuilderPage");
 const GrowthManageAccountsPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthManageAccountsPage"), "GrowthManageAccountsPage");
 
@@ -30,7 +28,7 @@ export const growthChildRoutes: RouteObject[] = [
   { path: "campaigns", element: <GrowthCampaignAnalyticsPage /> },
   { path: campaign, element: <GrowthCampaignDetailPage /> },
   { path: `${campaign}/learning`, element: <GrowthCampaignLearningPage /> },
-  { path: `${campaign}/changes`, element: <GrowthCampaignChangesPage /> },
+  { path: `${campaign}/changes`, element: <GrowthCampaignTabPlaceholderPage /> },
   { path: `${campaign}/alerts`, element: <GrowthCampaignTabPlaceholderPage /> },
   { path: `${campaign}/structure`, element: <GrowthCampaignTabPlaceholderPage /> },
   { path: `${campaign}/settings`, element: <GrowthCampaignTabPlaceholderPage /> },
@@ -44,11 +42,8 @@ export const growthChildRoutes: RouteObject[] = [
 export const teamGrowthChildRoutes: RouteObject[] = [
   ...growthChildRoutes,
   { path: "custom-report", element: <GrowthCustomReportBuilderPage /> },
-  { path: "reports", element: <GrowthReportsPage /> },
   { path: "manage-accounts", element: <GrowthManageAccountsPage /> },
 ];
 
-export const clientGrowthChildRoutes: RouteObject[] = [
-  ...growthChildRoutes,
-  { path: "reports", element: <GrowthReportsPage /> },
-];
+/** Client portal gets the shared Growth pages only. */
+export const clientGrowthChildRoutes: RouteObject[] = growthChildRoutes;

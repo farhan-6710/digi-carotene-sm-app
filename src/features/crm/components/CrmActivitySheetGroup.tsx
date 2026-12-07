@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 
 import { CrmActivitySheetRow } from "@/features/crm/components/CrmActivitySheetRow";
-import type { CrmActivitySheetGroupProps } from "@/features/crm/types/components";
+import type { CrmActivitySheetGroupProps } from "@/features/crm/types/activityComponents";
 import { cn } from "@/shared/lib/utils";
 
 export function CrmActivitySheetGroup({

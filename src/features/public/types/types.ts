@@ -59,11 +59,3 @@ export type SocialLinkItem = {
   href: string;
   label: string;
 };
-
-export type DashboardStatItem = {
-  label: string;
-  value: string;
-  sublabel: string;
-  icon: "UserRound" | "Users";
-  color: ServiceColor;
-};

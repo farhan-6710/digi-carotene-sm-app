@@ -100,13 +100,3 @@ export function formatMetaApiError(
 
   return message;
 }
-
-export function isMetaTokenExpiredError(message: string): boolean {
-  const normalized = message.toLowerCase();
-  return (
-    normalized.includes("session has expired") ||
-    normalized.includes("error validating access token") ||
-    normalized.includes("invalid oauth access token") ||
-    normalized.includes("access token expired")
-  );
-}

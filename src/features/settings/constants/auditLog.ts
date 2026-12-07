@@ -1,5 +1,4 @@
 export const AUDIT_LOG_PAGE_SIZE = 25;
-export const ENTITY_HISTORY_LIMIT = 100;
 
 /** URL params for the global audit log filters. */
 export const AUDIT_LOG_PARAMS = {
@@ -46,5 +45,3 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
 export const AUDIT_ACTION_OPTIONS = Object.entries(AUDIT_ACTION_LABELS).map(
   ([value, label]) => ({ value, label }),
 );
-
-export const ALL_FILTER_VALUE = "all";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { FOLLOW_UP_QUICK_PICKS } from "@/features/crm/constants/leadFollowUpPicks";
-import type { LeadFollowUpPickerProps } from "@/features/crm/types/components";
+import type { LeadFollowUpPickerProps } from "@/features/crm/types/formComponents";
 import { formatIstValue } from "@/features/crm/utils/istDateUtils";
 import {
   fromPickerValue,

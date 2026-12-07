@@ -7,13 +7,6 @@ export const NOTIFICATION_TYPES = [
 
 export const NOTIFICATION_STATUSES = ["unread", "read"] as const;
 
-export const NOTIFICATION_TYPE_LABELS = {
-  approval: "Approvals",
-  post_digest: "Post digest",
-  task: "Tasks",
-  task_digest: "Task digest",
-} as const;
-
 export const NOTIFICATIONS_UPDATED_EVENT = "notifications-updated";
 
 export const postDigestDirectoryConfig = {

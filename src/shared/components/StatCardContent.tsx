@@ -1,6 +1,5 @@
 import { ArrowUpRight, Loader2 } from "lucide-react";
 
-import { Sparkline } from "@/shared/components/Sparkline";
 import { StatCardTrend } from "@/shared/components/StatCardTrend";
 import { cn } from "@/shared/lib/utils";
 import type { StatCardContentProps } from "@/shared/types/statsCards";
@@ -51,12 +50,6 @@ export function StatCardContent({ card, idx, isLoading }: StatCardContentProps) 
             idx % 2 === 0 ? "text-primary" : "text-accent",
           )}
         />
-        {card.sparklineData ? (
-          <Sparkline
-            data={card.sparklineData}
-            color={card.sparklineColor ?? "var(--primary)"}
-          />
-        ) : null}
       </div>
     </div>
   );
