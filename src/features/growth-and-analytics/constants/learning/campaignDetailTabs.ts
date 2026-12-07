@@ -1,4 +1,4 @@
-import type { AdAccountKind } from "../../types/types";
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 
 /** Campaign detail tabs from PDF §3 / §8B (order matters). */
 export type CampaignDetailTabId =

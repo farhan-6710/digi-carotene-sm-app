@@ -1,4 +1,4 @@
-import type { CampaignChangeRow } from "../../types/types";
+import type { CampaignChangeRow } from "@/features/growth-and-analytics/types/campaignChanges";
 
 /** Spec §8.3 Figure 6a sample rows — UI preview only. */
 export const CAMPAIGN_CHANGES_MOCK: CampaignChangeRow[] = [

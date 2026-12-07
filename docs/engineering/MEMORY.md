@@ -36,5 +36,6 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 - 2026-12-07 — Brand manifest approved (D1 override). `brandManifest.json` + `BRAND`; `index.html` SEO from Vite plugin.
 - 2026-12-07 — Task dialog validation (`buildTaskSavePayload` / "Select a project.") now runs before `setIsSaving(true)`. Same outcome, no spinner flash on validation errors.
 - 2026-12-07 — Phase 2 signed off in docs (awaiting owner smoke). Shared patterns: `useFormDialogState`, `Result<T>`, `projectKeyToTaskProjectIds`, brand-only-source + route path constants.
+- 2026-12-07 — Phase 4 done. Learning hooks share `useBenchmarkActions` (services passed in); account dialogs keep their own save flow (close before reload, abort handling), so not `useFormDialogState`. Selected-account providers use `useUrlParam` (it trims the id).
 - 2026-12-07 — Phase 3 done. Reports keep their own URL sync (`useUrlParam` would change behaviour: local state, multi-value status, two-param range).
 - 2026-12-07 — One dialog-state hook: `useProjectDialogState` composes `useFormDialogState`. Project delete now shows the success toast before reload/close (was after), the same order as every other dialog. Visible difference: none in practice.

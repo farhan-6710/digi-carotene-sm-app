@@ -1,9 +1,8 @@
 import { addDays, subDays, startOfDay } from "date-fns";
 
-import { AD_BACKFILL_DAYS } from "../../constants/shared/metaConfig";
+import { AD_BACKFILL_DAYS } from "@/features/growth-and-analytics/constants/shared/metaConfig";
+import type { MetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import { serializeUrlDate } from "@/shared/utils/urlDateParams";
-
-import type { MetaSyncRange } from "../meta/metaSyncMappers";
 
 export function getAdAccBackfillWindow(): {
   from: Date;

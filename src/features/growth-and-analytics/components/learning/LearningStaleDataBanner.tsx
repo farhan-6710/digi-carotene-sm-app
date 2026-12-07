@@ -1,4 +1,4 @@
-import { GrowthStaleDataBanner } from "../shared/GrowthStaleDataBanner";
+import { GrowthStaleDataBanner } from "@/features/growth-and-analytics/components/shared/GrowthStaleDataBanner";
 
 type LearningStaleDataBannerProps = {
   lastSyncedAt: string | null;

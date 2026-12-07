@@ -1,5 +1,5 @@
-import type { CustomReportKind, CustomReportPeriodId } from "../constants/reports/customReport";
-import type { AdAccountKind, GrowthPlatform } from "../types/types";
+import type { CustomReportKind, CustomReportPeriodId } from "@/features/growth-and-analytics/constants/reports/customReport";
+import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 export type CustomReportFormState = {
   kind: CustomReportKind;

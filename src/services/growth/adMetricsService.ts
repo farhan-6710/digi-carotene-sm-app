@@ -1,75 +1,11 @@
-import type {
-  AdMetricRow,
-  GrowthDateRange,
-} from "@/features/growth-and-analytics/types/types";
-import { applyMetricDateRange } from "@/services/growth/applyMetricDateRange";
+import type { AdMetricRow } from "@/features/growth-and-analytics/types/ads";
+import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import { DB } from "@/services/db";
+import { mapMetric, toInsertRow } from "@/services/growth/adMetricMappers";
+import type { AdMetricInsert, MetricRow } from "@/services/growth/adMetricMappers";
+import { applyMetricDateRange } from "@/services/growth/applyMetricDateRange";
+import { findSpendNeighbors } from "@/services/growth/spendNeighbors";
 import { supabase } from "@/services/supabaseClient";
-
-type MetricRow = {
-  ad_id: string;
-  ad_name: string;
-  adset_id: string;
-  campaign_id: string;
-  metric_date: string;
-  spend: number;
-  impressions: number;
-  reach: number;
-  clicks: number;
-  cpm: number;
-  frequency: number;
-  conversions: number;
-};
-
-function mapMetric(row: MetricRow): AdMetricRow {
-  return {
-    adId: row.ad_id,
-    adName: row.ad_name,
-    adsetId: row.adset_id,
-    campaignId: row.campaign_id,
-    spend: Number(row.spend),
-    impressions: row.impressions,
-    reach: row.reach,
-    clicks: row.clicks,
-    cpm: Number(row.cpm),
-    frequency: Number(row.frequency),
-    conversions: row.conversions,
-    date: row.metric_date,
-  };
-}
-
-export type AdMetricInsert = {
-  campaignId: string;
-  adsetId: string;
-  adId: string;
-  adName: string;
-  metricDate: string;
-  spend: number;
-  impressions: number;
-  reach: number;
-  clicks: number;
-  cpm: number;
-  frequency: number;
-  conversions: number;
-};
-
-function toInsertRow(adAccountId: string, row: AdMetricInsert) {
-  return {
-    ad_account_id: adAccountId,
-    campaign_id: row.campaignId,
-    adset_id: row.adsetId,
-    ad_id: row.adId,
-    ad_name: row.adName,
-    metric_date: row.metricDate,
-    spend: row.spend,
-    impressions: row.impressions,
-    reach: row.reach,
-    clicks: row.clicks,
-    cpm: row.cpm,
-    frequency: row.frequency,
-    conversions: row.conversions,
-  };
-}
 
 export async function fetchAdMetricsByAdset(
   adAccountId: string,
@@ -116,22 +52,13 @@ export async function fetchAdNeighborIds(
 
   if (error) throw new Error(error.message);
 
-  const spendByAd = new Map<string, number>();
-  for (const row of (data ?? []) as Array<{ ad_id: string; spend: number }>) {
-    const current = spendByAd.get(row.ad_id) ?? 0;
-    spendByAd.set(row.ad_id, current + Number(row.spend));
-  }
+  const rows = ((data ?? []) as Array<{ ad_id: string; spend: number }>).map((row) => ({
+    id: row.ad_id,
+    spend: row.spend,
+  }));
+  const { previousId, nextId } = findSpendNeighbors(rows, adId);
 
-  const orderedIds = [...spendByAd.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([id]) => id);
-
-  const index = orderedIds.indexOf(adId);
-
-  return {
-    previousAdId: index > 0 ? orderedIds[index - 1]! : null,
-    nextAdId: index >= 0 && index < orderedIds.length - 1 ? orderedIds[index + 1]! : null,
-  };
+  return { previousAdId: previousId, nextAdId: nextId };
 }
 
 export async function replaceAdMetricsForAccount(

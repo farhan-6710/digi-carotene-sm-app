@@ -2,7 +2,7 @@ import type {
   CampaignChangeCategory,
   CampaignChangeImpact,
   CampaignChangeVerification,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/campaignChanges";
 
 export const CHANGE_CATEGORY_LABEL: Record<CampaignChangeCategory, string> = {
   budget: "Budget",
@@ -46,3 +46,12 @@ export const CHANGE_RANGE_OPTIONS = [
 
 export const CHANGE_TEXTAREA_CLASS =
   "min-h-24 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+
+export const CHANGE_CATEGORIES = Object.keys(CHANGE_CATEGORY_LABEL) as CampaignChangeCategory[];
+
+export const CHANGE_VERIFICATION_STATUSES = Object.keys(
+  CHANGE_VERIFICATION_LABEL,
+) as CampaignChangeVerification[];
+
+export const CAMPAIGN_CHANGES_GRID_CLASS =
+  "grid-cols-[1.1fr_1.4fr_0.7fr_1.3fr_0.8fr_0.9fr]";

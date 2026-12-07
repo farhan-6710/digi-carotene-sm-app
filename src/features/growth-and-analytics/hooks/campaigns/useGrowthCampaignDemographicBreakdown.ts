@@ -1,48 +1,22 @@
 import { useCallback, useMemo } from "react";
 
-import { fetchAdAccountAccessToken } from "@/services/growth/growthAccountsService";
 import {
-  fetchAdBreakdownInsights,
-  getDefaultSyncRange,
-  type AdBreakdownScope,
-} from "@/services/growth/metaService";
-import { useFetch } from "@/shared/hooks/useFetch";
-
+  CAMPAIGN_BREAKDOWN_META_PARAM,
+  EMPTY_DEMOGRAPHIC_VIEW,
+} from "@/features/growth-and-analytics/constants/campaigns/campaignDemographicBreakdown";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import type {
   CampaignDemographicTableView,
   DemographicBreakdown,
-  GrowthDateRange,
-} from "../../types/types";
-import { CAMPAIGN_BREAKDOWN_META_PARAM } from "../../constants/campaigns/campaignDemographicBreakdown";
-import { buildCampaignDemographicTableView } from "../../utils/campaigns/campaignDemographicBreakdown";
-import { extractResultActionTypes } from "../../utils/meta/metaSyncMappers";
-import { useGrowthSelectedAdAccount } from "../shared/useGrowthSelectedAdAccount";
-
-const EMPTY_VIEW: CampaignDemographicTableView = {
-  rows: [],
-  total: {
-    spend: 0,
-    impressions: 0,
-    reach: 0,
-    clicks: 0,
-    cpm: 0,
-    frequency: 0,
-    conversions: 0,
-  },
-};
-
-// Meta insights need an explicit range; "All time" falls back to the sync window.
-function resolveMetaInsightRange(range: GrowthDateRange) {
-  if (range.from && range.to) return { from: range.from, to: range.to };
-  const fallback = getDefaultSyncRange();
-  return { from: fallback.from, to: fallback.to };
-}
-
-// Keep a stable order; placement is exclusive so it never mixes with age/gender.
-function orderBreakdowns(breakdowns: DemographicBreakdown[]): DemographicBreakdown[] {
-  if (breakdowns.includes("placement")) return ["placement"];
-  return (["age", "gender"] as const).filter((item) => breakdowns.includes(item));
-}
+} from "@/features/growth-and-analytics/types/demographics";
+import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
+import {
+  orderBreakdowns,
+  resolveMetaInsightRange,
+} from "@/features/growth-and-analytics/utils/campaigns/breakdownQuery";
+import { fetchAdBreakdownTableView } from "@/services/growth/adBreakdownViewService";
+import { type AdBreakdownScope } from "@/services/growth/metaAdBreakdownService";
+import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useGrowthAdEntityBreakdown(
   scope: AdBreakdownScope,
@@ -60,66 +34,30 @@ export function useGrowthAdEntityBreakdown(
 
   const load = useCallback(async (): Promise<CampaignDemographicTableView> => {
     if (!breakdownKey || !scope.id || !accountId || !activeAccount) {
-      return EMPTY_VIEW;
+      return EMPTY_DEMOGRAPHIC_VIEW;
     }
 
     // Age / gender / placement insights are Meta Marketing API only.
     if (activeAccount.platform === "google_ads") {
-      return EMPTY_VIEW;
+      return EMPTY_DEMOGRAPHIC_VIEW;
     }
 
-    const accessToken = await fetchAdAccountAccessToken(accountId);
-    const isPlacement = breakdownKey === "placement";
-
-    const [primaryInsights, resultInsights] = await Promise.all([
-      fetchAdBreakdownInsights(
-        activeAccount.adAccountId,
-        accessToken,
-        metaRange,
-        scope,
-        metaBreakdownParam,
-      ),
-      // Placement can't return `results`; fetch scope-level totals separately
-      // to learn the true Result action type(s) and reconcile conversions.
-      isPlacement
-        ? fetchAdBreakdownInsights(
-            activeAccount.adAccountId,
-            accessToken,
-            metaRange,
-            scope,
-            "",
-          )
-        : Promise.resolve([]),
-    ]);
-
-    const ageSummaryInsights =
-      breakdownKey === "age,gender"
-        ? await fetchAdBreakdownInsights(
-            activeAccount.adAccountId,
-            accessToken,
-            metaRange,
-            scope,
-            "age",
-          )
-        : [];
-
-    const resultActionTypes = isPlacement
-      ? extractResultActionTypes(resultInsights)
-      : undefined;
-
-    return buildCampaignDemographicTableView(
+    return fetchAdBreakdownTableView(
+      accountId,
+      activeAccount.adAccountId,
+      metaRange,
+      scope,
       ordered,
-      primaryInsights,
-      ageSummaryInsights,
-      resultActionTypes,
+      breakdownKey,
+      metaBreakdownParam,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scope, accountId, activeAccount, metaRange, breakdownKey]);
 
-  const { data, isLoading, error, reload } = useFetch(load, EMPTY_VIEW);
+  const { data, isLoading, error, reload } = useFetch(load, EMPTY_DEMOGRAPHIC_VIEW);
 
   return {
-    view: data ?? EMPTY_VIEW,
+    view: data ?? EMPTY_DEMOGRAPHIC_VIEW,
     isLoading: breakdownKey ? isLoading : false,
     error,
     reload,

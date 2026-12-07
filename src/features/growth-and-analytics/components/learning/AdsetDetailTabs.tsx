@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 
 import { cn } from "@/shared/lib/utils";
-
-import { useGrowthPaths } from "../../hooks/shared/useGrowthPaths";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
 
 type AdsetDetailTabsProps = {
   campaignId: string;

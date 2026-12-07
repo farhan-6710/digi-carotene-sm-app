@@ -1,7 +1,7 @@
 import {
   formatLastSyncedLabel,
   formatStaleAgeLabel,
-} from "../../utils/shared/isSyncStale";
+} from "@/features/growth-and-analytics/utils/shared/isSyncStale";
 import { Button } from "@/shared/ui/button";
 
 type GrowthStaleDataBannerProps = {

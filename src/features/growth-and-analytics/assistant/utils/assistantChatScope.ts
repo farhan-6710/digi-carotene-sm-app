@@ -1,7 +1,7 @@
 import {
   GROWTH_AD_ACCOUNT_PARAM,
   GROWTH_ORGANIC_ACCOUNT_PARAM,
-} from "../../constants/shared/growthUrlParams";
+} from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
 
 /** Stable sessionStorage key for one Pulse thread (entity-scoped). */
 export function resolveAssistantChatScope(input: {

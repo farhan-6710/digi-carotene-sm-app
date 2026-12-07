@@ -3,7 +3,7 @@ import { useMemo, type ReactNode } from "react";
 import {
   GrowthPortalContext,
   type GrowthPortalContextValue,
-} from "./growthPortalContext";
+} from "@/features/growth-and-analytics/providers/growthPortalContext";
 
 export function GrowthPortalProvider({
   basePath,

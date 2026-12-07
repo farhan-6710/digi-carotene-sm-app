@@ -1,32 +1,17 @@
-import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
-
-import { CHANGE_CATEGORY_LABEL } from "../../constants/learning/campaignChanges";
-import type { CampaignChangeRow } from "../../types/types";
-import { MobileLabel } from "../tables/tableBits";
 import {
   ChangeImpactChip,
   ChangeVerificationChip,
-} from "./CampaignChangeStatusChips";
-
-const GRID_CLASS =
-  "grid-cols-[1.1fr_1.4fr_0.7fr_1.3fr_0.8fr_0.9fr]";
-
-type CampaignChangesTableProps = {
-  rows: CampaignChangeRow[];
-  onExplain: (row: CampaignChangeRow) => void;
-};
-
-function formatWhen(iso: string): string {
-  const date = new Date(iso);
-  return date.toLocaleString("en-IN", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+} from "@/features/growth-and-analytics/components/learning/CampaignChangeStatusChips";
+import { MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
+import {
+  CAMPAIGN_CHANGES_GRID_CLASS,
+  CHANGE_CATEGORY_LABEL,
+} from "@/features/growth-and-analytics/constants/learning/campaignChanges";
+import type { CampaignChangesTableProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { formatWhen } from "@/features/growth-and-analytics/utils/learning/campaignChangeFormat";
+import { DirectoryTable } from "@/shared/components/DirectoryTable";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
 
 export function CampaignChangesTable({
   rows,
@@ -36,7 +21,7 @@ export function CampaignChangesTable({
     <DirectoryTable
       title="Change log"
       description="Platform changes with reason, verification, and impact. Spec §8.3."
-      gridClass={GRID_CLASS}
+      gridClass={CAMPAIGN_CHANGES_GRID_CLASS}
       contentMinWidthPx={960}
       columns={[
         { label: "WHEN / WHO" },
@@ -57,7 +42,7 @@ export function CampaignChangesTable({
             key={row.id}
             className={cn(
               "grid items-start gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-4",
-              GRID_CLASS,
+              CAMPAIGN_CHANGES_GRID_CLASS,
               needsReason && "bg-destructive/5",
             )}
           >

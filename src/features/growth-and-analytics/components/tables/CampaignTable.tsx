@@ -1,32 +1,21 @@
 import { Link } from "react-router";
 
-import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import { cn } from "@/shared/lib/utils";
-
-import { useGrowthPaths } from "../../hooks/shared/useGrowthPaths";
-import { MobileLabel, StatusBadge } from "./tableBits";
-import type { CampaignTableProps } from "../../types/components";
+import { CampaignTableKpiCells } from "@/features/growth-and-analytics/components/tables/CampaignTableKpiCells";
 import {
-  formatCampaignObjective,
+  MobileLabel,
+  StatusBadge,
+} from "@/features/growth-and-analytics/components/tables/tableBits";
+import { CAMPAIGN_TABLE_GRID_CLASS } from "@/features/growth-and-analytics/constants/campaigns/campaignTable";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import type { CampaignTableProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { campaignTypeLabel } from "@/features/growth-and-analytics/utils/campaigns/campaignTypeLabel";
+import {
   formatCompact,
-  formatCpm,
   formatCurrency,
   formatPercent,
-} from "../../utils/shared/formatters";
-import { formatGapPercent, gapStatusLabel } from "../../utils/learning/gapStatus";
-import { GOOGLE_CAMPAIGN_TYPE_LABEL } from "../../constants/campaigns/googleCampaignTypeMatrix";
-import { resolveGoogleCampaignType } from "../../utils/campaigns/resolveGoogleCampaignType";
-
-const GRID_CLASS =
-  "grid-cols-[1.4fr_0.9fr_0.6fr_0.7fr_0.8fr_0.7fr_0.7fr]";
-
-function campaignTypeLabel(
-  isGoogle: boolean,
-  objective: string | null,
-): string {
-  if (!isGoogle) return formatCampaignObjective(objective);
-  return GOOGLE_CAMPAIGN_TYPE_LABEL[resolveGoogleCampaignType(objective)];
-}
+} from "@/features/growth-and-analytics/utils/shared/formatters";
+import { DirectoryTable } from "@/shared/components/DirectoryTable";
+import { cn } from "@/shared/lib/utils";
 
 export function CampaignTable({
   rows,
@@ -41,7 +30,7 @@ export function CampaignTable({
     <DirectoryTable
       title="Campaign Breakdown"
       description="Spend, gap to benchmark, and learning mode."
-      gridClass={GRID_CLASS}
+      gridClass={CAMPAIGN_TABLE_GRID_CLASS}
       columns={[
         { label: "CAMPAIGN" },
         { label: objectiveLabel },
@@ -60,7 +49,7 @@ export function CampaignTable({
           key={row.id}
           className={cn(
             "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-4",
-            GRID_CLASS,
+            CAMPAIGN_TABLE_GRID_CLASS,
           )}
         >
           <div className="min-w-0 text-sm font-medium text-foreground">
@@ -84,32 +73,7 @@ export function CampaignTable({
             <MobileLabel>SPEND</MobileLabel>
             {formatCurrency(row.spend)}
           </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>PRIMARY KPI</MobileLabel>
-            {row.primaryKpiCurrent == null
-              ? "—"
-              : formatCpm(row.primaryKpiCurrent)}
-            {row.benchmarkValue != null ? (
-              <span className="block text-[11px] text-muted-foreground">
-                vs {formatCpm(row.benchmarkValue)}
-              </span>
-            ) : null}
-          </div>
-          <div className="text-right text-sm">
-            <MobileLabel>GAP</MobileLabel>
-            {row.gapStatus ? (
-              <>
-                <span className="font-mono tabular-nums">
-                  {formatGapPercent(row.gap ?? null)}
-                </span>
-                <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                  {gapStatusLabel(row.gapStatus)}
-                </span>
-              </>
-            ) : (
-              <span className="text-muted-foreground">—</span>
-            )}
-          </div>
+          <CampaignTableKpiCells row={row} />
           <div className="text-sm">
             <MobileLabel>LEARNING</MobileLabel>
             <Link

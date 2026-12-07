@@ -1,12 +1,12 @@
 import {
   GAP_BELOW_MIN,
   GAP_ON_TRACK_MIN,
-} from "../../constants/learning/campaignLearning";
+} from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 import type {
   BenchmarkValues,
-  GapStatus,
   KpiDirection,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { GapStatus } from "@/features/growth-and-analytics/types/learning";
 
 /** Direction-aware gap: positive = better than benchmark (PDF §7.5). */
 export function computeGap(

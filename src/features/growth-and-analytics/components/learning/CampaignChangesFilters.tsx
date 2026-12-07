@@ -1,41 +1,17 @@
 import { Plus } from "lucide-react";
 
-import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { Button } from "@/shared/ui/button";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
-
-import {
+  CHANGE_CATEGORIES,
   CHANGE_CATEGORY_LABEL,
   CHANGE_RANGE_OPTIONS,
   CHANGE_VERIFICATION_LABEL,
-} from "../../constants/learning/campaignChanges";
-import type {
-  CampaignChangeCategory,
-  CampaignChangeVerification,
-} from "../../types/types";
-
-type CampaignChangesFiltersProps = {
-  range: string;
-  category: string;
-  status: string;
-  madeBy: string;
-  onRangeChange: (value: string) => void;
-  onCategoryChange: (value: string) => void;
-  onStatusChange: (value: string) => void;
-  onMadeByChange: (value: string) => void;
-  onLogPlanned: () => void;
-};
-
-const CATEGORIES = Object.keys(CHANGE_CATEGORY_LABEL) as CampaignChangeCategory[];
-const STATUSES = Object.keys(
-  CHANGE_VERIFICATION_LABEL,
-) as CampaignChangeVerification[];
+  CHANGE_VERIFICATION_STATUSES,
+} from "@/features/growth-and-analytics/constants/learning/campaignChanges";
+import type { CampaignChangesFiltersProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { countActiveChangeFilters } from "@/features/growth-and-analytics/utils/learning/campaignChangeFormat";
+import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
+import { Button } from "@/shared/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
 export function CampaignChangesFilters({
   range,
@@ -48,11 +24,7 @@ export function CampaignChangesFilters({
   onMadeByChange,
   onLogPlanned,
 }: CampaignChangesFiltersProps) {
-  const activeCount =
-    (range !== "60" ? 1 : 0) +
-    (category !== "all" ? 1 : 0) +
-    (status !== "all" ? 1 : 0) +
-    (madeBy !== "all" ? 1 : 0);
+  const activeCount = countActiveChangeFilters({ range, category, status, madeBy });
 
   return (
     <ListingFiltersChrome
@@ -97,7 +69,7 @@ export function CampaignChangesFilters({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">Category: All</SelectItem>
-          {CATEGORIES.map((key) => (
+          {CHANGE_CATEGORIES.map((key) => (
             <SelectItem key={key} value={key}>
               {CHANGE_CATEGORY_LABEL[key]}
             </SelectItem>
@@ -115,7 +87,7 @@ export function CampaignChangesFilters({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">Status: All</SelectItem>
-          {STATUSES.map((key) => (
+          {CHANGE_VERIFICATION_STATUSES.map((key) => (
             <SelectItem key={key} value={key}>
               {CHANGE_VERIFICATION_LABEL[key]}
             </SelectItem>

@@ -1,6 +1,6 @@
 # Refactor plan — simplicity first
 
-Status: **Phases 1–3 done. Phases 4–5 not started.** 96 files over 120 lines (from 221). Next session: [HANDOFF.md](./HANDOFF.md).
+Status: **Phases 1–4 done. Phase 5 not started.** 19 files over 120 lines (from 221). Next session: [HANDOFF.md](./HANDOFF.md).
 
 ## Scope
 
@@ -52,7 +52,8 @@ Plus a manual smoke test of every page the phase touched, in both portals (sign 
 | Phase 2 (partial) | 172 | 72 | 0 errors | Services in domain folders (D6). Projects (SM/dev/other) done. Tasks: services, types, utils done; components/hooks/pages left. |
 | Phase 2 | 157 | 88 | 0 errors | Brand manifest + corrections; tasks components/hooks/pages ≤120; `useFormDialogState`; PLAYBOOK v2. |
 | Phase 3 (partial) | 105 | 140 | 0 errors | Clients, team, notifications, approvals, dashboard, chat, posts, production planner done. Shared hooks and components. Committed to `main` up to the content card (`f04cfe6`); later work uncommitted. |
-| Phase 3 | 96 | 185 | 0 errors | Shoot bookings, analytics, reports done. Tests added before each util split. Two dead utils removed. Uncommitted. |
+| Phase 3 | 96 | 185 | 0 errors | Shoot bookings, analytics, reports done. Tests added before each util split. Two dead utils removed. |
+| Phase 4 | 19 | 312 | 0 errors | Growth & analytics: types, services (Meta / Google code moved unchanged), accounts, dashboard, content, campaigns, learning, reports, assistant. Near-copies merged (backfill modal, learning mappers and actions, spend neighbours, backfill save, detail pager/header, report save). All `src` imports use `@/`. Uncommitted. |
 
 Cleanup done before this plan: 42 unreachable files removed (old CRM lead-activity UI, unused date filters, `useWindowedList`, `TaskAssigneePicker`, Growth mock constants, etc.), 5 dead helpers and 2 dead prop types removed, unused deps `next-themes` and `@fontsource-variable/geist` removed, docs consolidated.
 
@@ -148,10 +149,10 @@ Follow PLAYBOOK. One feature per step, checks after each.
 
 Follow PLAYBOOK. Sub-area by sub-area: `accounts` → `dashboard` → `content` → `campaigns` → `learning` → `reports` → `assistant`.
 
-- [ ] Split `types/types.ts` (698) and `types/components.ts` by sub-area (types-split recipe).
-- [ ] Split services: `metaService` (704), `growthAccountsService` (658), backfill services, learning services, `googleAdsService`, metric services (service-split recipe).
-- [ ] Split components, hooks, utils and constants over 120 (`SetBenchmarkDrawer` 627, `googleCampaignTypeMatrix` 473 per D11, `metaSyncMappers` 481, …).
-- [ ] Docs: growth-integrations code map.
+- [x] Split `types/types.ts` (698) and `types/components.ts` by sub-area (types-split recipe).
+- [x] Split services: `metaService` (704), `growthAccountsService` (658), backfill services, learning services, `googleAdsService`, metric services (service-split recipe).
+- [x] Split components, hooks, utils and constants over 120 (`SetBenchmarkDrawer` 627, `googleCampaignTypeMatrix` 473 per D11, `metaSyncMappers` 481, …).
+- [x] Docs: growth-integrations code map.
 
 ## Phase 5 — Client portal, CRM, final sweep (lighter model)
 

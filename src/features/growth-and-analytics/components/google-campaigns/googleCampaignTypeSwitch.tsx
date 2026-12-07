@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { GoogleCampaignTypeShell } from "./GoogleCampaignTypeShell";
-import type { GoogleCampaignTypePageProps } from "../../types/components";
-import { resolveGoogleCampaignType } from "../../utils/campaigns/resolveGoogleCampaignType";
+import { GoogleCampaignTypeShell } from "@/features/growth-and-analytics/components/google-campaigns/GoogleCampaignTypeShell";
+import type { GoogleCampaignTypePageProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { resolveGoogleCampaignType } from "@/features/growth-and-analytics/utils/campaigns/resolveGoogleCampaignType";
 
 /**
  * Switch on Google Ads `advertisingChannelType` (stored as campaign objective)

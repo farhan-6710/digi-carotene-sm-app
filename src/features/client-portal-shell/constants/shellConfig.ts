@@ -1,6 +1,5 @@
 import type { ShellSidebarConfig } from "@/shared/types/shell";
-
-import { clientMeta, clientNav } from "./navigation";
+import { clientMeta, clientNav } from "@/features/client-portal-shell/constants/navigation";
 
 export const clientShellConfig: ShellSidebarConfig = {
   homeLink: "/client-portal/dashboard",

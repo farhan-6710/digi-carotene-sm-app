@@ -1,6 +1,5 @@
 import type { ShellSidebarConfig } from "@/shared/types/shell";
-
-import { appMeta, primaryNav } from "./navigation";
+import { appMeta, primaryNav } from "@/features/team-portal-shell/constants/navigation";
 
 export const teamShellConfig: ShellSidebarConfig = {
   homeLink: "/",

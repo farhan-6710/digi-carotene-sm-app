@@ -1,154 +1,23 @@
-import { mapMetaAdsetSummaries } from "@/features/growth-and-analytics/utils/campaigns/adMetaParsing";
+import { getAdAccBackfillMetaRange } from "@/features/growth-and-analytics/utils/campaigns/adAccBackfillWindow";
+import { getMetaInsightChunksForSpan } from "@/features/growth-and-analytics/utils/meta/metaInsightChunks";
 import {
   assertBackfillNotAborted,
-  reportBackfillProgress,
   type BackfillProgressOptions,
+  reportBackfillProgress,
 } from "@/features/growth-and-analytics/utils/shared/backfillProgress";
-import {
-  mapCampaignStatus,
-  parseInsightConversions,
-  parseMetricDecimal,
-  parseMetricInt,
-  parseSpend,
-  getMetaInsightChunksForSpan,
-  hasAdDeliveryMetrics,
-} from "@/features/growth-and-analytics/utils/meta/metaSyncMappers";
-import { getAdAccBackfillMetaRange } from "@/features/growth-and-analytics/utils/campaigns/adAccBackfillWindow";
+import { saveAdBackfillRows } from "@/services/growth/adBackfillSaveService";
+import { type AdCampaignMetricInsert } from "@/services/growth/adCampaignMetricMappers";
+import { type AdMasterInsert } from "@/services/growth/adMappers";
+import { type AdMetricInsert } from "@/services/growth/adMetricMappers";
+import { type AdsetMasterInsert } from "@/services/growth/adsetMappers";
+import { type AdsetMetricInsert } from "@/services/growth/adsetMetricMappers";
+import { buildCampaignLookups, mapAdChunkInsights } from "@/services/growth/metaAdChunkMappers";
 import {
   fetchAdCampaignStatuses,
   fetchAdDailyInsights,
-  fetchAdMasters,
-  fetchAdsetMasters,
-  type AdDailyInsight,
-  type AdHierarchyInsight,
-  type MetaAd,
-  type MetaAdset,
-} from "@/services/growth/metaService";
-import {
-  replaceAdCampaignMetricsForAccount,
-  type AdCampaignMetricInsert,
-} from "@/services/growth/adCampaignMetricsService";
-import { touchAdAccountLastSynced } from "@/services/growth/campaignLearningService";
-import {
-  replaceAdsetMetricsForAccount,
-  type AdsetMetricInsert,
-} from "@/services/growth/adsetMetricsService";
-import { replaceAdsetsForAccount, type AdsetMasterInsert } from "@/services/growth/adsetsService";
-import { replaceAdMetricsForAccount, type AdMetricInsert } from "@/services/growth/adMetricsService";
-import { replaceAdsForAccount, type AdMasterInsert } from "@/services/growth/adsService";
-
-function mapCampaignInsightToInsert(
-  insight: AdDailyInsight,
-  statusByCampaignId: Map<string, string>,
-  objectiveByCampaignId: Map<string, string | null>,
-): AdCampaignMetricInsert | null {
-  const campaignId = insight.campaign_id?.trim();
-  const metricDate = insight.date_start?.trim();
-  if (!campaignId || !metricDate) return null;
-  if (!hasAdDeliveryMetrics(insight)) return null;
-
-  return {
-    campaignId,
-    campaignName: insight.campaign_name?.trim() || "Unnamed campaign",
-    status: mapCampaignStatus(statusByCampaignId.get(campaignId)),
-    objective: objectiveByCampaignId.get(campaignId) ?? null,
-    metricDate,
-    spend: parseSpend(insight.spend),
-    impressions: parseMetricInt(insight.impressions),
-    reach: parseMetricInt(insight.reach),
-    clicks: parseMetricInt(insight.clicks),
-    cpm: parseMetricDecimal(insight.cpm),
-    frequency: parseMetricDecimal(insight.frequency),
-    conversions: parseInsightConversions(insight),
-  };
-}
-
-function mapAdsetInsightToInsert(insight: AdHierarchyInsight): AdsetMetricInsert | null {
-  const adsetId = insight.adset_id?.trim();
-  const campaignId = insight.campaign_id?.trim();
-  const metricDate = insight.date_start?.trim();
-  if (!adsetId || !campaignId || !metricDate) return null;
-  if (!hasAdDeliveryMetrics(insight)) return null;
-
-  return {
-    campaignId,
-    adsetId,
-    adsetName: insight.adset_name?.trim() || "Unnamed ad set",
-    metricDate,
-    spend: parseSpend(insight.spend),
-    impressions: parseMetricInt(insight.impressions),
-    reach: parseMetricInt(insight.reach),
-    clicks: parseMetricInt(insight.clicks),
-    cpm: parseMetricDecimal(insight.cpm),
-    frequency: parseMetricDecimal(insight.frequency),
-    conversions: parseInsightConversions(insight),
-  };
-}
-
-function mapAdInsightToInsert(insight: AdHierarchyInsight): AdMetricInsert | null {
-  const adId = insight.ad_id?.trim();
-  const adsetId = insight.adset_id?.trim();
-  const campaignId = insight.campaign_id?.trim();
-  const metricDate = insight.date_start?.trim();
-  if (!adId || !adsetId || !campaignId || !metricDate) return null;
-  if (!hasAdDeliveryMetrics(insight)) return null;
-
-  return {
-    campaignId,
-    adsetId,
-    adId,
-    adName: insight.ad_name?.trim() || "Unnamed ad",
-    metricDate,
-    spend: parseSpend(insight.spend),
-    impressions: parseMetricInt(insight.impressions),
-    reach: parseMetricInt(insight.reach),
-    clicks: parseMetricInt(insight.clicks),
-    cpm: parseMetricDecimal(insight.cpm),
-    frequency: parseMetricDecimal(insight.frequency),
-    conversions: parseInsightConversions(insight),
-  };
-}
-
-function mapMetaAdsetToInsert(adset: MetaAdset): AdsetMasterInsert | null {
-  const adsetId = adset.id?.trim();
-  const campaignId = adset.campaign_id?.trim();
-  if (!adsetId || !campaignId) return null;
-
-  const summaries = mapMetaAdsetSummaries(adset);
-
-  return {
-    campaignId,
-    adsetId,
-    adsetName: adset.name?.trim() || "Unnamed ad set",
-    status: mapCampaignStatus(adset.status),
-    performanceGoal: summaries.performanceGoal,
-    locationSummary: summaries.locationSummary,
-    ageSummary: summaries.ageSummary,
-    customTargetingSummary: summaries.customTargetingSummary,
-    detailedTargetingSummary: summaries.detailedTargetingSummary,
-    placementsSummary: summaries.placementsSummary,
-  };
-}
-
-function mapMetaAdToInsert(ad: MetaAd): AdMasterInsert | null {
-  const adId = ad.id?.trim();
-  const adsetId = ad.adset_id?.trim();
-  const campaignId = ad.campaign_id?.trim();
-  if (!adId || !adsetId || !campaignId) return null;
-
-  const creative = ad.creative;
-
-  return {
-    campaignId,
-    adsetId,
-    adId,
-    adName: ad.name?.trim() || "Unnamed ad",
-    status: mapCampaignStatus(ad.status),
-    thumbnailUrl: creative?.thumbnail_url?.trim() || null,
-    primaryText: creative?.body?.trim() || null,
-    headline: creative?.title?.trim() || null,
-  };
-}
+} from "@/services/growth/metaAdInsightsService";
+import { mapMetaAdsetToInsert, mapMetaAdToInsert } from "@/services/growth/metaAdMasterMappers";
+import { fetchAdMasters, fetchAdsetMasters } from "@/services/growth/metaAdMastersService";
 
 export async function runAdBackfill(
   adAccountId: string,
@@ -172,12 +41,7 @@ export async function runAdBackfill(
   const campaigns = await fetchAdCampaignStatuses(metaAdAccountId, accessToken);
   assertBackfillNotAborted(options?.signal);
 
-  const statusByCampaignId = new Map(
-    campaigns.map((campaign) => [campaign.id, campaign.status ?? ""]),
-  );
-  const objectiveByCampaignId = new Map(
-    campaigns.map((campaign) => [campaign.id, campaign.objective ?? null]),
-  );
+  const { statusByCampaignId, objectiveByCampaignId } = buildCampaignLookups(campaigns);
 
   const [adsetMasters, adMasters] = await Promise.all([
     fetchAdsetMasters(metaAdAccountId, accessToken),
@@ -211,24 +75,14 @@ export async function runAdBackfill(
       fetchAdDailyInsights(metaAdAccountId, accessToken, chunk, "ad"),
     ]);
 
-    for (const insight of campaignInsights) {
-      const row = mapCampaignInsightToInsert(
-        insight,
-        statusByCampaignId,
-        objectiveByCampaignId,
-      );
-      if (row) campaignRows.push(row);
-    }
-
-    for (const insight of adsetInsights) {
-      const row = mapAdsetInsightToInsert(insight);
-      if (row) adsetRows.push(row);
-    }
-
-    for (const insight of adInsights) {
-      const row = mapAdInsightToInsert(insight);
-      if (row) adRows.push(row);
-    }
+    const chunkRows = mapAdChunkInsights(
+      { campaignInsights, adsetInsights, adInsights },
+      statusByCampaignId,
+      objectiveByCampaignId,
+    );
+    campaignRows.push(...chunkRows.campaignRows);
+    adsetRows.push(...chunkRows.adsetRows);
+    adRows.push(...chunkRows.adRows);
 
     reportBackfillProgress(options, {
       completed: index + 2,
@@ -239,15 +93,13 @@ export async function runAdBackfill(
 
   assertBackfillNotAborted(options?.signal);
 
-  await Promise.all([
-    replaceAdsetsForAccount(adAccountId, adsetMasterRows),
-    replaceAdsForAccount(adAccountId, adMasterRows),
-    replaceAdCampaignMetricsForAccount(adAccountId, range.from, range.to, campaignRows),
-    replaceAdsetMetricsForAccount(adAccountId, range.from, range.to, adsetRows),
-    replaceAdMetricsForAccount(adAccountId, range.from, range.to, adRows),
-  ]);
-
-  await touchAdAccountLastSynced(adAccountId);
+  await saveAdBackfillRows(adAccountId, range.from, range.to, {
+    adsetMasterRows,
+    adMasterRows,
+    campaignRows,
+    adsetRows,
+    adRows,
+  });
 
   reportBackfillProgress(options, {
     completed: total,

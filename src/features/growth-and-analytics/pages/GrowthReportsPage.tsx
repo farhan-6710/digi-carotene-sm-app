@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 
-import { GrowthReportsAccountComboBox } from "../components/reports/GrowthReportsAccountComboBox";
-import { GrowthReportTabs } from "../components/reports/GrowthReportTabs";
-import { ReportsTable } from "../components/tables/ReportsTable";
-import { useGrowthReports } from "../hooks/reports/useGrowthReports";
-import { useGrowthSelectedAccount } from "../hooks/shared/useGrowthSelectedAccount";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
-import { useReportsFilter } from "../hooks/reports/useReportsFilter";
-import { filterReportsByType } from "../utils/reports/reportsFilter";
+import { GrowthReportsAccountComboBox } from "@/features/growth-and-analytics/components/reports/GrowthReportsAccountComboBox";
+import { GrowthReportTabs } from "@/features/growth-and-analytics/components/reports/GrowthReportTabs";
+import { ReportsTable } from "@/features/growth-and-analytics/components/tables/ReportsTable";
+import { useGrowthReports } from "@/features/growth-and-analytics/hooks/reports/useGrowthReports";
+import { useGrowthSelectedAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAccount";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import { useReportsFilter } from "@/features/growth-and-analytics/hooks/reports/useReportsFilter";
+import { filterReportsByType } from "@/features/growth-and-analytics/utils/reports/reportsFilter";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";

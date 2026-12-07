@@ -1,8 +1,8 @@
 import type {
   BenchmarkValues,
   CampaignKpiKey,
-  CampaignMetricRow,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 
 function sumMetrics(rows: CampaignMetricRow[]) {
   return rows.reduce(

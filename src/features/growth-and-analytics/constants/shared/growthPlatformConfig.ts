@@ -1,41 +1,10 @@
 import type {
-  AdAccountKind,
-  GrowthPlatform,
-} from "@/features/growth-and-analytics/types/types";
-
-/** Organic social platforms stored on `growth_organic_accounts.platform`. */
-export type OrganicPlatformStatus = "live" | "coming_soon";
-
-export type OrganicPlatformConfig = {
-  id: GrowthPlatform;
-  label: string;
-  status: OrganicPlatformStatus;
-};
-
-export type { AdAccountKind };
-
-/**
- * Ad account kinds stored on `growth_ad_accounts.platform`.
- * Connect + Campaign Analytics are live for Meta and Google.
- */
-export type AdAccountKindConfig = {
-  id: AdAccountKind;
-  label: string;
-  /** Connect + store credentials. */
-  status: OrganicPlatformStatus;
-  /** Campaign Analytics charts/tables for this kind. */
-  analyticsStatus: OrganicPlatformStatus;
-};
-
-export type GrowthAccountSelectorKind = "organic" | "ads" | "all" | "none";
-
-export type GrowthSurfaceId =
-  | "dashboard"
-  | "content_performance"
-  | "campaign_analytics"
-  | "custom_report"
-  | "reports"
-  | "manage_accounts";
+  AdAccountKindConfig,
+  GrowthAccountSelectorKind,
+  GrowthSurfaceId,
+  OrganicPlatformConfig,
+} from "@/features/growth-and-analytics/types/platformConfig";
+import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 export const ORGANIC_PLATFORM_CONFIG: Record<
   GrowthPlatform,
@@ -71,18 +40,6 @@ export const AD_ACCOUNT_KIND_CONFIG: Record<
   },
 };
 
-export function adAccountKindLabel(kind: AdAccountKind): string {
-  return AD_ACCOUNT_KIND_CONFIG[kind].label;
-}
-
-export function isAdAccountKindReady(kind: AdAccountKind): boolean {
-  return AD_ACCOUNT_KIND_CONFIG[kind].status === "live";
-}
-
-export function isAdAnalyticsReady(kind: AdAccountKind): boolean {
-  return AD_ACCOUNT_KIND_CONFIG[kind].analyticsStatus === "live";
-}
-
 /** Which account selector each Growth surface should present. */
 export const GROWTH_SURFACE_ACCOUNT_SELECTOR: Record<
   GrowthSurfaceId,
@@ -95,23 +52,6 @@ export const GROWTH_SURFACE_ACCOUNT_SELECTOR: Record<
   reports: "all",
   manage_accounts: "none",
 };
-
-export function isOrganicPlatformReady(platform: GrowthPlatform): boolean {
-  return ORGANIC_PLATFORM_CONFIG[platform].status === "live";
-}
-
-export type OrganicDashboardMode = "live" | "coming_soon";
-
-export function getOrganicDashboardMode(
-  platform: GrowthPlatform | null | undefined,
-): OrganicDashboardMode {
-  if (!platform) return "coming_soon";
-  return isOrganicPlatformReady(platform) ? "live" : "coming_soon";
-}
-
-export function organicPlatformLabel(platform: GrowthPlatform): string {
-  return ORGANIC_PLATFORM_CONFIG[platform].label;
-}
 
 /** Text color for platform badges in account comboboxes. */
 export const ORGANIC_PLATFORM_BADGE_CLASS: Record<GrowthPlatform, string> = {

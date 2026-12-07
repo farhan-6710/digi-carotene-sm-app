@@ -1,42 +1,14 @@
 import { useState } from "react";
 
-import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from "@/shared/ui/sheet";
+import { ChangeCategoryField } from "@/features/growth-and-analytics/components/learning/ChangeCategoryField";
+import { ChangeDrawerFooter } from "@/features/growth-and-analytics/components/learning/ChangeDrawerFooter";
+import { ExpectedImpactFields } from "@/features/growth-and-analytics/components/learning/ExpectedImpactFields";
+import { LearningFormField } from "@/features/growth-and-analytics/components/learning/LearningFormField";
+import { CHANGE_TEXTAREA_CLASS } from "@/features/growth-and-analytics/constants/learning/campaignChanges";
+import type { CampaignChangeCategory } from "@/features/growth-and-analytics/types/campaignChanges";
+import type { ExplainChangeDrawerProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/shared/ui/sheet";
 import { showToast } from "@/shared/utils/showToast";
-
-import {
-  CHANGE_CATEGORY_LABEL,
-  CHANGE_TEXTAREA_CLASS,
-} from "../../constants/learning/campaignChanges";
-import type {
-  CampaignChangeCategory,
-  CampaignChangeRow,
-} from "../../types/types";
-
-type ExplainChangeDrawerProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  row: CampaignChangeRow | null;
-  campaignName: string;
-};
-
-const CATEGORIES = Object.keys(CHANGE_CATEGORY_LABEL) as CampaignChangeCategory[];
 
 export function ExplainChangeDrawer({
   open,
@@ -83,96 +55,39 @@ export function ExplainChangeDrawer({
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="explain-category">Category</Label>
-            <Select
-              value={category}
-              onValueChange={(value) =>
-                setCategory(value as CampaignChangeCategory)
-              }
-            >
-              <SelectTrigger id="explain-category" className="w-full">
-                <SelectValue placeholder="Select category" />
-              </SelectTrigger>
-              <SelectContent>
-                {CATEGORIES.map((key) => (
-                  <SelectItem key={key} value={key}>
-                    {CHANGE_CATEGORY_LABEL[key]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <ChangeCategoryField
+            id="explain-category"
+            value={category}
+            onChange={setCategory}
+          />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="explain-reason">Reason</Label>
-            <textarea
-              id="explain-reason"
-              className={CHANGE_TEXTAREA_CLASS}
-              value={reason}
-              onChange={(event) => setReason(event.target.value)}
-              placeholder="Why this change was made"
-            />
-          </div>
+          <LearningFormField label="Reason" htmlFor="explain-reason">
+          <textarea
+            id="explain-reason"
+            className={CHANGE_TEXTAREA_CLASS}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            placeholder="Why this change was made"
+          />
+          </LearningFormField>
 
-          <div className="space-y-3 rounded-xl border border-border p-4">
-            <p className="text-sm font-medium text-foreground">
-              Expected impact
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label htmlFor="explain-kpi">KPI</Label>
-                <Input
-                  id="explain-kpi"
-                  value={kpi}
-                  onChange={(event) => setKpi(event.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="explain-direction">Direction</Label>
-                <Select value={direction} onValueChange={setDirection}>
-                  <SelectTrigger id="explain-direction" className="w-full">
-                    <SelectValue placeholder="Direction" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Up">Up</SelectItem>
-                    <SelectItem value="Down">Down</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="explain-by">By %</Label>
-                <Input
-                  id="explain-by"
-                  value={byPercent}
-                  onChange={(event) => setByPercent(event.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="explain-within">Within days</Label>
-                <Input
-                  id="explain-within"
-                  value={withinDays}
-                  onChange={(event) => setWithinDays(event.target.value)}
-                />
-              </div>
-            </div>
-          </div>
+          <ExpectedImpactFields
+            kpi={kpi}
+            onKpiChange={setKpi}
+            direction={direction}
+            onDirectionChange={setDirection}
+            byPercent={byPercent}
+            onByPercentChange={setByPercent}
+            withinDays={withinDays}
+            onWithinDaysChange={setWithinDays}
+          />
         </div>
 
-        <SheetFooter className="border-t border-border sm:flex-row sm:justify-end">
-          <Button
-            type="button"
-            variant="outline"
-            className="rounded-full"
-            onClick={() => onOpenChange(false)}
-          >
-            Cancel
-          </Button>
-          <Button type="button" className="rounded-full" onClick={handleSave}>
-            Save
-          </Button>
-        </SheetFooter>
+        <ChangeDrawerFooter
+          onCancel={() => onOpenChange(false)}
+          onSave={handleSave}
+          saveLabel="Save"
+        />
       </SheetContent>
     </Sheet>
   );

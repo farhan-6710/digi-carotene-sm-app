@@ -1,4 +1,8 @@
-import type { AdAccountKind, CampaignKpiKey, KpiDirection } from "../../types/types";
+import type {
+  CampaignKpiKey,
+  KpiDirection,
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 
 export type DefaultKpiSet = {
   primaryKpi: CampaignKpiKey;

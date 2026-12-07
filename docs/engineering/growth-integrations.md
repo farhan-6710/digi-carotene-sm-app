@@ -96,17 +96,25 @@ Connect and **Refetch data** pull live metrics into Supabase in the browser. Das
 
 **Refetch UX:** stale banner on Dashboard / Content Performance / Campaign Analytics (and campaign detail) → **Refetch data** → non-dismissible progress modal (Cancel only). `last_synced_at` stamps only after a **full** success; cancel/failure keeps the previous stamp.
 
-| Platform | Backfill |
-|----------|----------|
-| Organic IG | `instagramBackfillService` |
-| Meta ads | `adBackfillService` (`runAdBackfill`) |
-| Google ads | `googleAdBackfillService` (`runGoogleAdBackfill`) |
+### Code map
 
-Graph / Ads HTTP: `metaService.ts`, `googleAdsService.ts`. Connect orchestration: `growthAccountsService.ts`. Windows: `constants/shared/metaConfig.ts`.
+All Growth data access lives in `src/services/growth/` (one level, no barrels). Files are named by job:
+
+| Job | Files |
+|-----|-------|
+| Meta Graph HTTP | `metaService.ts` (`graphGet`, `graphGetAll`, shared insight parsing), then `metaAccountService`, `metaInstagramInsightsService`, `metaInstagramMediaService`, `metaFacebookService`, `metaAdInsightsService`, `metaAdBreakdownService`, `metaAdMastersService`, `metaInstagramBackfillService`, `metaInstagramBackfillInsightsService` |
+| Google Ads REST | `googleAdsService.ts` (OAuth token, session), `googleAdsSearchService` (GAQL paging), `googleAdsCustomerService` (connect check), `googleAdAccountCredsService` |
+| Backfill runners | Organic IG `instagramBackfillService` (+ `instagramFollowerBackfillService`), Meta ads `adBackfillService` (`runAdBackfill`), Google ads `googleAdBackfillService` (`runGoogleAdBackfill`, queries in `googleAdBackfillQueries`). Both ad runners save through `adBackfillSaveService` (`saveAdBackfillRows`). |
+| Row mappers (pure) | `metaAdInsightMappers`, `metaAdChunkMappers`, `metaAdMasterMappers`, `googleAds*Mappers`, `instagramBackfillMappers`, and one `<x>Mappers.ts` per stored table (`adCampaignMetricMappers`, `adMetricMappers`, `adsetMetricMappers`, `adMappers`, `adsetMappers`, `pastPostMappers`) |
+| Accounts | Reads `growthAccountsService`; connect / update split by kind (`organicAccount*Service`, `adAccount*Service`, `googleAdAccount*Service`); shared `growthAccountMappers`, `growthAccountLookupService`, `growthAccountSaveService` |
+| Learning | `campaignLearningService` / `adsetLearningService` (KPI config), `*BenchmarkService` (reads), `*BenchmarkMutationsService` (save / approve / reject / dismiss); shared `learningMappers`, `learningRows`, `learningDaterange`, `benchmarkColumns` |
+| Reports | `customReportDocumentService` (+ `customReportOrganicService`, `customReportAdService`), `customReportEmailService` |
+
+Windows: `constants/shared/metaConfig.ts`. Date ranges and chunking: `features/growth-and-analytics/utils/meta/metaSyncRanges.ts`, `metaInsightChunks.ts`.
 
 Google maps **ad group → ad set** and **ad → ad** so Campaign Analytics stays shared. Reach/frequency are Meta-oriented; Google stores impressions as reach and `0` frequency until a Google-specific UI lands. Age/gender/placement breakdowns remain **Meta-only**.
 
-Google sync follows the campaign-type matrix (`googleCampaignTypeMatrix.ts`): universal metrics, then type-specific follow-ups (Search IS, Video views, PMax asset groups, etc.). V1 browser backfill focuses on campaign / adset / ad daily metrics.
+Google sync follows the campaign-type matrix (`constants/campaigns/googleCampaignTypeMatrix.ts`, KPI groups in `googleCampaignKpiDefs*.ts` and `googleCampaignTypeKpis*.ts`): universal metrics, then type-specific follow-ups (Search IS, Video views, PMax asset groups, etc.). V1 browser backfill focuses on campaign / adset / ad daily metrics.
 
 ---
 

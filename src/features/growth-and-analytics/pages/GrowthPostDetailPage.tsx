@@ -1,15 +1,14 @@
-import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useParams } from "react-router";
 
-import { GrowthPostProfileCard } from "../components/detail/GrowthPostProfileCard";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthPostDetailQuery } from "../hooks/content/useGrowthPostDetailQuery";
+import { GrowthDetailPager } from "@/features/growth-and-analytics/components/detail/GrowthDetailPager";
+import { GrowthPostProfileCard } from "@/features/growth-and-analytics/components/detail/GrowthPostProfileCard";
+import { useGrowthPostDetailQuery } from "@/features/growth-and-analytics/hooks/content/useGrowthPostDetailQuery";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 function GrowthPostDetailBackButton() {
   const { contentPerformancePath } = useGrowthPaths();
@@ -19,43 +18,8 @@ function GrowthPostDetailBackButton() {
   );
 }
 
-function GrowthPostPager({
-  previousPostId,
-  nextPostId,
-}: {
-  previousPostId: string | null;
-  nextPostId: string | null;
-}) {
-  const { buildPostDetailPath } = useGrowthPaths();
-
-  return (
-    <div className="flex items-center gap-2">
-      {previousPostId ? (
-        <BackLinkButton to={buildPostDetailPath(previousPostId)} label="Prev post" />
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          <ArrowLeft className="mr-2 size-4" />
-          Prev post
-        </Button>
-      )}
-      {nextPostId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link to={buildPostDetailPath(nextPostId)}>
-            Next post
-            <ArrowRight className="ml-2 size-4" />
-          </Link>
-        </Button>
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          Next post
-          <ArrowRight className="ml-2 size-4" />
-        </Button>
-      )}
-    </div>
-  );
-}
-
 export function GrowthPostDetailPage() {
+  const { buildPostDetailPath } = useGrowthPaths();
   const { postId = "" } = useParams();
   const { view, isLoading, error } = useGrowthPostDetailQuery(postId);
 
@@ -70,7 +34,7 @@ export function GrowthPostDetailPage() {
           actions={
             <div className="flex w-full items-center justify-between gap-4">
               <GrowthPostDetailBackButton />
-              <GrowthPostPager previousPostId={null} nextPostId={null} />
+              <GrowthDetailPager entity="post" previousHref={null} nextHref={null} />
             </div>
           }
         />
@@ -85,9 +49,10 @@ export function GrowthPostDetailPage() {
         actions={
           <div className="flex w-full items-center justify-between gap-4">
             <GrowthPostDetailBackButton />
-            <GrowthPostPager
-              previousPostId={view.previousPostId}
-              nextPostId={view.nextPostId}
+            <GrowthDetailPager
+              entity="post"
+              previousHref={view.previousPostId ? buildPostDetailPath(view.previousPostId) : null}
+              nextHref={view.nextPostId ? buildPostDetailPath(view.nextPostId) : null}
             />
           </div>
         }

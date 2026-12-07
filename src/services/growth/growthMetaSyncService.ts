@@ -3,7 +3,7 @@ import { clearAdMetricsForAccount } from "@/services/growth/adMetricsService";
 import { clearAdsetMetricsForAccount } from "@/services/growth/adsetMetricsService";
 import { clearAdsForAccount } from "@/services/growth/adsService";
 import { clearAdsetsForAccount } from "@/services/growth/adsetsService";
-import { clearPastPostsForOrganicAccount } from "@/services/growth/pastPostsMetricsService";
+import { clearPastPostsForOrganicAccount } from "@/services/growth/pastPostsMetricsMutationsService";
 
 /** Clears stored post metrics after a token refresh (re-backfill runs separately). */
 export async function clearOrganicCachedMetrics(accountId: string): Promise<void> {

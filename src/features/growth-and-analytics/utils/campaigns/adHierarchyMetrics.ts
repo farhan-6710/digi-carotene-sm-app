@@ -1,23 +1,6 @@
-import type {
-  Ad,
-  AdMetricRow,
-  AdRow,
-  Adset,
-  AdsetMetricRow,
-  AdsetRow,
-} from "../../types/types";
-
-type MetricTotals = {
-  spend: number;
-  impressions: number;
-  reach: number;
-  clicks: number;
-  cpm: number;
-  frequency: number;
-  conversions: number;
-  cpmWeighted: number;
-  freqWeighted: number;
-};
+import type { Ad, AdMetricRow, AdRow } from "@/features/growth-and-analytics/types/ads";
+import type { Adset, AdsetMetricRow, AdsetRow } from "@/features/growth-and-analytics/types/adsets";
+import type { MetricTotals } from "@/features/growth-and-analytics/types/metricTotals";
 
 function emptyTotals(): MetricTotals {
   return {

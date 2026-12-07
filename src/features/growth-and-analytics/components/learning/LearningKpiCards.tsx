@@ -1,8 +1,8 @@
+import type { CampaignKpiKey } from "@/features/growth-and-analytics/types/benchmarks";
+import type { KpiCardView } from "@/features/growth-and-analytics/types/learning";
 import { cn } from "@/shared/lib/utils";
-
-import type { CampaignKpiKey, KpiCardView } from "../../types/types";
-import { formatGapPercent, gapStatusLabel } from "../../utils/learning/gapStatus";
-import { formatCpm, formatPercent } from "../../utils/shared/formatters";
+import { formatGapPercent, gapStatusLabel } from "@/features/growth-and-analytics/utils/learning/gapStatus";
+import { formatCpm, formatPercent } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 type LearningKpiCardsProps = {
   kpis: KpiCardView[];

@@ -1,3 +1,5 @@
+import type { GrowthPostDetailView } from "@/features/growth-and-analytics/types/content";
+
 import { useCallback } from "react";
 
 import { fetchInstagramProfileById } from "@/services/growth/instagramProfilesService";
@@ -6,9 +8,7 @@ import {
   fetchPastPostNeighborIds,
 } from "@/services/growth/pastPostsMetricsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import type { GrowthPostDetailView } from "../../types/types";
-import { buildGrowthPostDetailView } from "../../utils/content/growthPostDetail";
+import { buildGrowthPostDetailView } from "@/features/growth-and-analytics/utils/content/growthPostDetail";
 
 const EMPTY: GrowthPostDetailView | null = null;
 

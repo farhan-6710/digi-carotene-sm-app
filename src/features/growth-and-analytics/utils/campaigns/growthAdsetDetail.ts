@@ -1,13 +1,15 @@
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
 import type {
   Ad,
-  AdAccount,
   AdMetricRow,
+  GrowthAdDetailView,
+} from "@/features/growth-and-analytics/types/ads";
+import type {
   Adset,
   AdsetMetricRow,
-  GrowthAdDetailView,
   GrowthAdsetDetailView,
-} from "../../types/types";
-import { buildAdRows } from "./adHierarchyMetrics";
+} from "@/features/growth-and-analytics/types/adsets";
+import { buildAdRows } from "@/features/growth-and-analytics/utils/campaigns/adHierarchyMetrics";
 
 function aggregateMetricTotals<T extends { spend: number; impressions: number; reach: number; clicks: number; conversions: number; cpm: number; frequency: number }>(
   rows: T[],

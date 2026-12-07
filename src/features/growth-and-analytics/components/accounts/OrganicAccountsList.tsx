@@ -3,10 +3,9 @@ import { Pencil, Plus } from "lucide-react";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
-
-import { MobileLabel, PlatformBadge } from "../tables/tableBits";
-import type { OrganicAccountsListProps } from "../../types/components";
-import { formatCompact } from "../../utils/shared/formatters";
+import { MobileLabel, PlatformBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
+import type { OrganicAccountsListProps } from "@/features/growth-and-analytics/types/accountComponents";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const GRID_CLASS = "grid-cols-[1.4fr_1fr_1fr_0.8fr_0.5fr]";
 

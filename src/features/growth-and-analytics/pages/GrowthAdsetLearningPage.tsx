@@ -1,31 +1,22 @@
 import { useParams } from "react-router";
 
+import { AdsetDetailTabs } from "@/features/growth-and-analytics/components/learning/AdsetDetailTabs";
+import { BenchmarkHistorySheet } from "@/features/growth-and-analytics/components/learning/BenchmarkHistorySheet";
+import { LearningBenchmarkStrip } from "@/features/growth-and-analytics/components/learning/LearningBenchmarkStrip";
+import { LearningKpiSection } from "@/features/growth-and-analytics/components/learning/LearningKpiSection";
+import { LearningNotFound } from "@/features/growth-and-analytics/components/learning/LearningNotFound";
+import { LearningStaleDataBanner } from "@/features/growth-and-analytics/components/learning/LearningStaleDataBanner";
+import { SetBenchmarkDrawer } from "@/features/growth-and-analytics/components/learning/SetBenchmarkDrawer";
+import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
+import { useAdsetLearning } from "@/features/growth-and-analytics/hooks/learning/useAdsetLearning";
+import { useAccountRefetch } from "@/features/growth-and-analytics/hooks/shared/useAccountRefetch";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import { BackLinkButton } from "@/shared/components/BackLinkButton";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-import { cn } from "@/shared/lib/utils";
-
-import { AdsetDetailTabs } from "../components/learning/AdsetDetailTabs";
-import { BenchmarkHistorySheet } from "../components/learning/BenchmarkHistorySheet";
-import { LearningBenchmarkStrip } from "../components/learning/LearningBenchmarkStrip";
-import { LearningKpiCards } from "../components/learning/LearningKpiCards";
-import { LearningPerformanceChart } from "../components/learning/LearningPerformanceChart";
-import { LearningStaleDataBanner } from "../components/learning/LearningStaleDataBanner";
-import { SetBenchmarkDrawer } from "../components/learning/SetBenchmarkDrawer";
-import { GrowthRefetchModal } from "../components/shared/GrowthRefetchModal";
-import { useAccountRefetch } from "../hooks/shared/useAccountRefetch";
-import { useAdsetLearning } from "../hooks/learning/useAdsetLearning";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
-import { BackLinkButton } from "@/shared/components/BackLinkButton";
-
-const RANGE_OPTIONS = [
-  { days: 7, label: "7 days" },
-  { days: 14, label: "14 days" },
-  { days: 30, label: "30 days" },
-] as const;
 
 export function GrowthAdsetLearningPage() {
   const { campaignId = "", adsetId = "" } = useParams();
@@ -50,19 +41,10 @@ export function GrowthAdsetLearningPage() {
 
   if (!learning.view) {
     return (
-      <section className="space-y-4">
-        <PageHeader
-          actions={
-            <BackLinkButton to={backPath} label="Back to {entityLabel}" />
-          }
-        />
-        <ErrorBanner
-          message={
-            learning.error ??
-            `No daily metrics for this ${entityLabel} yet.`
-          }
-        />
-      </section>
+      <LearningNotFound
+        backButton={<BackLinkButton to={backPath} label="Back to {entityLabel}" />}
+        message={learning.error ?? `No daily metrics for this ${entityLabel} yet.`}
+      />
     );
   }
 
@@ -108,43 +90,12 @@ export function GrowthAdsetLearningPage() {
         onDismissNewBest={learning.dismissNewBest}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          {view.rangeNote}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {RANGE_OPTIONS.map((opt) => (
-            <Button
-              key={opt.days}
-              type="button"
-              size="sm"
-              variant="outline"
-              className={cn(
-                "rounded-full",
-                learning.rangeDays === opt.days &&
-                  "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
-              )}
-              onClick={() => learning.setRangeDays(opt.days)}
-            >
-              {opt.label}
-            </Button>
-          ))}
-        </div>
-      </div>
-
-      <LearningKpiCards
-        kpis={view.kpis}
-        currencyCode={view.currencyCode}
-        selectedKey={learning.chartKpi}
-        onSelect={learning.setChartKpi}
-      />
-
-      <LearningPerformanceChart
-        points={view.chartPoints}
+      <LearningKpiSection
+        view={view}
+        rangeDays={learning.rangeDays}
+        onRangeDaysChange={learning.setRangeDays}
         chartKpi={learning.chartKpi}
-        benchmark={view.benchmark}
-        fallbackValues={view.benchmarkIsDefault ? view.displayBenchmarkValues : null}
-        currencyCode={view.currencyCode}
+        onChartKpiChange={learning.setChartKpi}
       />
 
       <SetBenchmarkDrawer

@@ -1,4 +1,4 @@
-import type { AdAccountKind, GrowthPlatform } from "../../types/types";
+import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 /** Matches Content Performance “Last 3 Months” (~93 days). */
 export const CUSTOM_REPORT_MAX_DAYS = 93;
@@ -34,3 +34,5 @@ export const ORGANIC_PLATFORM_ORDER: GrowthPlatform[] = [
 ];
 
 export const AD_PLATFORM_ORDER: AdAccountKind[] = ["meta_ads", "google_ads"];
+
+export const CUSTOM_REPORT_MAX_EMAILS = 10;

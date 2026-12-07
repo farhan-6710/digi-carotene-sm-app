@@ -1,6 +1,7 @@
+import type { AdAccount, OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+
 import { useCallback } from "react";
 
-import type { AdAccount, OrganicAccount } from "@/features/growth-and-analytics/types/types";
 import {
   fetchAdAccountsByClientId,
   fetchOrganicAccountsByClientId,

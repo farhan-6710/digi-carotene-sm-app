@@ -10,8 +10,7 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { Progress } from "@/shared/ui/progress";
-
-import type { GrowthRefetchModalProps } from "../../types/components";
+import type { GrowthRefetchModalProps } from "@/features/growth-and-analytics/types/components";
 
 export function GrowthRefetchModal({
   open,

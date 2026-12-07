@@ -234,6 +234,17 @@ Search `src/shared/` before writing a hook or component.
 | Task assignee text, priority / status badge | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` in `tasks-management` |
 | Column name above a table cell on mobile | `shared/components/MobileColumnLabel` |
 | Supabase relation (object or array) | `shared/utils/pickRelation` |
+| Error message or fallback text | `shared/utils/errorMessage` |
+| Growth: cancellable backfill progress modal | `growth-and-analytics/hooks/shared/useBackfillModal` (+ `percentFromProgress`, `isAbortError` in `utils/shared/backfillProgress`) |
+| Growth: "Refetch data" / "Generate Report" buttons | `components/shared/GrowthRefetchButton`, `GrowthGenerateReportButton` |
+| Growth: page header account picker + filter bar | `components/shared/GrowthPageFilterActions`; organic page flags in `hooks/shared/useOrganicPageState` |
+| Growth: detail page Prev / Next, header, not-found | `components/detail/GrowthDetailPager`, `GrowthDetailHeaderActions`, `GrowthDetailNotFound` |
+| Growth: detail card stat cell / detail row | `components/detail/GrowthDetailStat`, `GrowthDetailRow` |
+| Growth: age / gender / placement table mode | `utils/campaigns/breakdownTableMode` + `components/tables/DemographicLeadingCells` |
+| Growth: label + control in learning drawers | `components/learning/LearningFormField` |
+| Growth: save a report for a range | `hooks/reports/useSaveGrowthReport` |
+| Growth: neighbours by spend (prev / next) | `services/growth/spendNeighbors` |
+| Growth: save backfilled ad rows | `services/growth/adBackfillSaveService` |
 
 ## 23. Plan, then save (multi-step writes)
 
@@ -251,3 +262,7 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 - **Preserve odd behaviour.** "Needs attention" lists low priority first. It is kept and noted for the owner. Report such finds; do not fix them silently.
 - **Name collisions when inlining.** Several pages had a local `BackButton`; a bulk replace pointed one to the wrong route. Diff targets after any scripted edit.
 - **Scripted type moves** can break generics and relative imports. Run `tsc` right after.
+- **Relative imports.** Growth used `../../types/types`; a grep for `@/…` paths misses them. All of `src` now uses `@/` (except shadcn `shared/ui` and `brand.ts` → `brandManifest.json`).
+- **Doc comment above the imports** hides the import block from simple scripts. Check the new files' imports after a scripted split.
+- **Recharts children** must stay direct children of the chart. Return a keyed array from a render function instead of wrapping them in a component.
+- **`cn`** comes from the `cn` package: do not assume Tailwind class merging when sharing markup.

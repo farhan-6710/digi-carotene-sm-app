@@ -1,8 +1,8 @@
+import type { AdsetMetricRow } from "@/features/growth-and-analytics/types/adsets";
 import type {
-  AdsetMetricRow,
   CampaignMetricRow,
   CampaignRow,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/campaigns";
 
 /** Adapt thin adset daily metrics into CampaignMetricRow for shared Learning utils. */
 export function mapAdsetMetricsToCampaignRows(

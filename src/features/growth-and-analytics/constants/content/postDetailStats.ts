@@ -1,4 +1,4 @@
-import type { GrowthPostDetailView } from "../../types/types";
+import type { GrowthPostDetailView } from "@/features/growth-and-analytics/types/content";
 
 type GrowthPostDetailStatItem = {
   label: string;

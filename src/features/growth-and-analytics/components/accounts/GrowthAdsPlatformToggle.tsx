@@ -1,13 +1,12 @@
 import { FacebookIcon, GoogleIcon } from "@/shared/constants/socialIcons";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-
+import type { GrowthAdsPlatformToggleProps } from "@/features/growth-and-analytics/types/accountComponents";
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 import {
   adAccountKindLabel,
   isAdAccountKindReady,
-} from "../../constants/shared/growthPlatformConfig";
-import type { GrowthAdsPlatformToggleProps } from "../../types/components";
-import type { AdAccountKind } from "../../types/types";
+} from "@/features/growth-and-analytics/utils/shared/platformConfig";
 
 const PLATFORM_ORDER: AdAccountKind[] = ["meta_ads", "google_ads"];
 

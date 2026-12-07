@@ -3,10 +3,9 @@ import { Download, Eye, Trash2 } from "lucide-react";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
-
-import { MobileLabel } from "./tableBits";
-import { reportTabs } from "../../constants/reports/reportsData";
-import type { ReportsTableProps } from "../../types/components";
+import { MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
+import { reportTabs } from "@/features/growth-and-analytics/constants/reports/reportsData";
+import type { ReportsTableProps } from "@/features/growth-and-analytics/types/components";
 
 const GRID_CLASS = "grid-cols-[2fr_1fr_1.2fr_1fr]";
 

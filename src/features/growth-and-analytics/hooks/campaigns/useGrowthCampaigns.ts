@@ -1,22 +1,20 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 
-import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
-import { fetchActiveBenchmarksForAccount } from "@/services/growth/campaignLearningService";
-import { useFetch } from "@/shared/hooks/useFetch";
-
-import { isAdAnalyticsReady } from "../../constants/shared/growthPlatformConfig";
+import { useSaveGrowthReport } from "@/features/growth-and-analytics/hooks/reports/useSaveGrowthReport";
+import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import { buildCampaignRows } from "@/features/growth-and-analytics/utils/campaigns/campaignMetrics";
 import {
-  buildCampaignRows,
-  buildCampaignStatCards,
   buildSpendTrend,
   spendTrendChartTitle,
-} from "../../utils/campaigns/campaignMetrics";
-import { filterCampaignMetricsByRange } from "../../utils/dashboard/dashboardDataFilters";
-import { enrichCampaignRowsWithLearning } from "../../utils/learning/enrichCampaignRowsWithLearning";
-import { saveGrowthReport } from "../../utils/reports/generateReport";
-import { resolveGrowthReportPeriod } from "../../utils/shared/reportPeriod";
-import { useGrowthDateRange } from "../shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "../shared/useGrowthSelectedAdAccount";
+} from "@/features/growth-and-analytics/utils/campaigns/campaignSpendTrend";
+import { buildCampaignStatCards } from "@/features/growth-and-analytics/utils/campaigns/campaignStatCards";
+import { filterCampaignMetricsByRange } from "@/features/growth-and-analytics/utils/dashboard/dashboardDataFilters";
+import { enrichCampaignRowsWithLearning } from "@/features/growth-and-analytics/utils/learning/enrichCampaignRowsWithLearning";
+import { isAdAnalyticsReady } from "@/features/growth-and-analytics/utils/shared/platformConfig";
+import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
+import { fetchActiveBenchmarksForAccount } from "@/services/growth/campaignBenchmarkService";
+import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useGrowthCampaigns() {
   const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
@@ -27,7 +25,7 @@ export function useGrowthCampaigns() {
     hasAccounts,
   } = useGrowthSelectedAdAccount();
 
-  const [isGeneratingReport, setIsGeneratingReport] = useState(false);
+  const { isGeneratingReport, saveReport } = useSaveGrowthReport(range);
   const adAccountId = activeAccount?.id ?? "";
   const currencyCode = activeAccount?.currencyCode ?? "INR";
   const adsPlatform = activeAccount?.platform ?? "meta_ads";
@@ -88,20 +86,11 @@ export function useGrowthCampaigns() {
 
   const generateReport = async () => {
     if (!activeAccount || !analyticsReady) return;
-
-    const { periodStart, periodEnd } = resolveGrowthReportPeriod(range);
-    setIsGeneratingReport(true);
-    try {
-      await saveGrowthReport({
-        title: `${activeAccount.accountName} — Campaign Analytics`,
-        type: "campaigns",
-        platform: "campaigns",
-        periodStart,
-        periodEnd,
-      });
-    } finally {
-      setIsGeneratingReport(false);
-    }
+    await saveReport({
+      title: `${activeAccount.accountName} — Campaign Analytics`,
+      type: "campaigns",
+      platform: "campaigns",
+    });
   };
 
   return {

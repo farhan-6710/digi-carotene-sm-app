@@ -1,6 +1,7 @@
-import type { DashboardPostsDataMetric } from "../../constants/dashboard/dashboardPostsData";
-import type { DailyMetricRow, TrendPoint } from "../../types/types";
-import { monthLabel } from "../shared/formatters";
+import type { DashboardPostsDataMetric } from "@/features/growth-and-analytics/constants/dashboard/dashboardPostsData";
+import type { DailyMetricRow } from "@/features/growth-and-analytics/types/content";
+import type { TrendPoint } from "@/features/growth-and-analytics/types/types";
+import { monthLabel } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const POSTS_DATA_METRIC_FIELD: Record<
   DashboardPostsDataMetric,

@@ -1,4 +1,4 @@
-import type { GrowthChartCardProps } from "../../types/components";
+import type { GrowthChartCardProps } from "@/features/growth-and-analytics/types/chartComponents";
 import { cn } from "@/shared/lib/utils";
 
 export function GrowthChartCard({

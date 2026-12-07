@@ -4,9 +4,8 @@ import { useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
-
-import { campaignDemographicBreakdownOptions } from "../../constants/campaigns/campaignDemographicBreakdown";
-import type { DailyMetricsBreakdownSelectProps } from "../../types/components";
+import { campaignDemographicBreakdownOptions } from "@/features/growth-and-analytics/constants/campaigns/campaignDemographicBreakdown";
+import type { DailyMetricsBreakdownSelectProps } from "@/features/growth-and-analytics/types/metricTableComponents";
 
 export function DailyMetricsBreakdownSelect({
   value,

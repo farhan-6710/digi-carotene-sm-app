@@ -1,14 +1,12 @@
-import type { CSSProperties } from "react";
-
-import type { GoogleCampaignKpiId } from "../../constants/campaigns/googleCampaignTypeMatrix";
-import { GOOGLE_CAMPAIGN_KPI_DEFS } from "../../constants/campaigns/googleCampaignTypeMatrix";
-import type { CampaignMetricRow } from "../../types/types";
+import { GOOGLE_CAMPAIGN_KPI_DEFS } from "@/features/growth-and-analytics/constants/campaigns/googleCampaignTypeMatrix";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
+import type { GoogleCampaignKpiId } from "@/features/growth-and-analytics/types/googleCampaigns";
 import {
   formatCompact,
   formatCurrency,
   formatNumber,
   formatPercent,
-} from "../shared/formatters";
+} from "@/features/growth-and-analytics/utils/shared/formatters";
 
 /** Format one Google daily-metric cell from a campaign day row. */
 export function formatGoogleDailyMetricCell(
@@ -83,56 +81,4 @@ export function formatGoogleDailyMetricCell(
   if (format === "percent") return formatPercent(raw);
   if (format === "compact") return formatCompact(raw);
   return formatNumber(raw);
-}
-
-const METRIC_COL_MIN_PX = 128;
-const LEADING_COL_PX = 136;
-const TABLE_PAD_PX = 48;
-/** Matches Tailwind `gap-4` on daily metric header/rows. */
-const GRID_GAP_PX = 16;
-
-export type DailyMetricsGridLayout = {
-  /** Shared on header + each body row (template lives in gridStyle). */
-  gridClass: string;
-  gridStyle: CSSProperties;
-  /** Passed to DirectoryTable `contentMinWidthPx` for horizontal scroll. */
-  contentMinWidthPx: number;
-};
-
-/**
- * Unlimited metric columns via inline grid-template (avoids Tailwind purge).
- * Fixed px tracks only — header and body are separate grids; `max-content` /
- * content-based fr sizing makes them diverge (wide labels vs short numbers).
- */
-export function dailyMetricsGridLayout(
-  metricCount: number,
-  leadingCols = 1,
-): DailyMetricsGridLayout {
-  const n = Math.max(metricCount, 1);
-  const leading =
-    leadingCols === 2
-      ? `${LEADING_COL_PX}px ${LEADING_COL_PX}px`
-      : `${LEADING_COL_PX}px`;
-  const metrics = `repeat(${n}, ${METRIC_COL_MIN_PX}px)`;
-  const totalCols = leadingCols + n;
-
-  return {
-    gridClass: "grid",
-    gridStyle: {
-      gridTemplateColumns: `${leading} ${metrics}`,
-    },
-    contentMinWidthPx:
-      leadingCols * LEADING_COL_PX +
-      n * METRIC_COL_MIN_PX +
-      Math.max(0, totalCols - 1) * GRID_GAP_PX +
-      TABLE_PAD_PX,
-  };
-}
-
-/** @deprecated Prefer dailyMetricsGridLayout for unlimited columns. */
-export function dailyMetricsGridClass(
-  metricCount: number,
-  leadingCols = 1,
-): string {
-  return dailyMetricsGridLayout(metricCount, leadingCols).gridClass;
 }

@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@/shared/lib/utils";
-
-import type { AdAccountKind, GrowthPlatform } from "../../types/types";
-import { adAccountKindLabel } from "../../constants/shared/growthPlatformConfig";
+import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
+import { adAccountKindLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
 
 /** Labels come from the table header; kept for call-site compatibility. */
 export function MobileLabel({ children: _children }: { children: ReactNode }) {

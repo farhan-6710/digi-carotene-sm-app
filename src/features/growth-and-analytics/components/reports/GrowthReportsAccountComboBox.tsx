@@ -2,10 +2,9 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { ComboBox } from "@/shared/components/ComboBox";
-
-import { GROWTH_REPORT_ACCOUNT_PARAM } from "../../constants/shared/growthUrlParams";
-import { useGrowthSelectedAccount } from "../../hooks/shared/useGrowthSelectedAccount";
-import { useGrowthSelectedAdAccount } from "../../hooks/shared/useGrowthSelectedAdAccount";
+import { GROWTH_REPORT_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import { useGrowthSelectedAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAccount";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 
 // Single combobox listing both organic and ad accounts. Selecting one drives the
 // underlying selection so Reports / Custom Report Builder show that account's data.

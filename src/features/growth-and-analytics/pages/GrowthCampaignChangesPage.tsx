@@ -3,16 +3,15 @@ import { Link, useParams } from "react-router";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
-
-import { CampaignChangesFilters } from "../components/learning/CampaignChangesFilters";
-import { CampaignChangesTable } from "../components/learning/CampaignChangesTable";
-import { CampaignDetailTabs } from "../components/learning/CampaignDetailTabs";
-import { ExplainChangeDrawer } from "../components/learning/ExplainChangeDrawer";
-import { LogPlannedChangeDrawer } from "../components/learning/LogPlannedChangeDrawer";
-import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";
-import { useCampaignChangesUi } from "../hooks/learning/useCampaignChangesUi";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
+import { CampaignChangesFilters } from "@/features/growth-and-analytics/components/learning/CampaignChangesFilters";
+import { CampaignChangesTable } from "@/features/growth-and-analytics/components/learning/CampaignChangesTable";
+import { CampaignDetailTabs } from "@/features/growth-and-analytics/components/learning/CampaignDetailTabs";
+import { ExplainChangeDrawer } from "@/features/growth-and-analytics/components/learning/ExplainChangeDrawer";
+import { LogPlannedChangeDrawer } from "@/features/growth-and-analytics/components/learning/LogPlannedChangeDrawer";
+import { GROWTH_AD_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import { useCampaignChangesUi } from "@/features/growth-and-analytics/hooks/learning/useCampaignChangesUi";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function GrowthCampaignChangesPage() {

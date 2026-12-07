@@ -4,18 +4,17 @@ import { fetchAdMetricsByAdId } from "@/services/growth/adMetricsService";
 import { fetchAdById } from "@/services/growth/adsService";
 import { fetchAdsetById } from "@/services/growth/adsetsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import { BENCHMARK_DEFAULT_MIN_RESULTS } from "../../constants/learning/campaignLearning";
+import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
+import { buildCampaignLearningView } from "@/features/growth-and-analytics/utils/learning/buildCampaignLearningView";
+import { defaultKpisForCampaign } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
+import { mapAdMetricsToCampaignRows } from "@/features/growth-and-analytics/utils/learning/mapAdMetricsToCampaignRows";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import type {
   CampaignKpiConfig,
   CampaignKpiKey,
-  CampaignLearningView,
-  CampaignMetricRow,
-} from "../../types/types";
-import { buildCampaignLearningView } from "../../utils/learning/buildCampaignLearningView";
-import { defaultKpisForCampaign } from "../../utils/learning/defaultCampaignKpis";
-import { mapAdMetricsToCampaignRows } from "../../utils/learning/mapAdMetricsToCampaignRows";
-import { useGrowthSelectedAdAccount } from "../shared/useGrowthSelectedAdAccount";
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
+import type { CampaignLearningView } from "@/features/growth-and-analytics/types/learning";
 
 type LearningRaw = {
   dailyRows: CampaignMetricRow[];

@@ -2,17 +2,17 @@ import {
   LEARNING_MIN_HISTORY_DAYS,
   LEARNING_NEW_BEST_DAYS,
   LEARNING_NEW_BEST_GAP,
-} from "../../constants/learning/campaignLearning";
+} from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 import type {
   CampaignBenchmark,
   CampaignKpiKey,
-  CampaignMetricRow,
   KpiDirection,
-  LearningModeView,
-} from "../../types/types";
-import { countDaysOfData } from "./autoBenchmark";
-import { computeGap } from "./gapStatus";
-import { kpisFromMetricRows, totalResults } from "./kpiFromMetrics";
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
+import type { LearningModeView } from "@/features/growth-and-analytics/types/learning";
+import { countDaysOfData } from "@/features/growth-and-analytics/utils/learning/autoBenchmarkDates";
+import { computeGap } from "@/features/growth-and-analytics/utils/learning/gapStatus";
+import { kpisFromMetricRows, totalResults } from "@/features/growth-and-analytics/utils/learning/kpiFromMetrics";
 
 function addDays(dateStr: string, days: number): string {
   const d = new Date(`${dateStr}T00:00:00Z`);

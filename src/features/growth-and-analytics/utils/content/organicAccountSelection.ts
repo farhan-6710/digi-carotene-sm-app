@@ -1,7 +1,6 @@
-import {
-  GROWTH_ORGANIC_ACCOUNT_BY_PLATFORM_STORAGE_KEY,
-} from "../../constants/shared/growthUrlParams";
-import type { GrowthPlatform, OrganicAccount } from "../../types/types";
+import { GROWTH_ORGANIC_ACCOUNT_BY_PLATFORM_STORAGE_KEY } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+import type { GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 export type OrganicAccountIdByPlatform = Partial<
   Record<GrowthPlatform, string>

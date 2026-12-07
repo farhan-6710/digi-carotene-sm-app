@@ -3,7 +3,7 @@ import { FolderKanban } from "lucide-react";
 import {
   campaignPlaceholderCopy,
   type CampaignPlaceholderTabId,
-} from "../../constants/learning/campaignDetailTabs";
+} from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
 
 type CampaignTabComingSoonProps = {
   tab: CampaignPlaceholderTabId;

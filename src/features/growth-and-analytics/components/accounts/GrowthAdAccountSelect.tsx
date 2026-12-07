@@ -5,12 +5,11 @@ import { GROWTH_AD_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constan
 import {
   AD_PLATFORM_BADGE_CLASS,
   AD_PLATFORM_LIST_ORDER,
-  adAccountKindLabel,
 } from "@/features/growth-and-analytics/constants/shared/growthPlatformConfig";
 import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import { ComboBox } from "@/shared/components/ComboBox";
-
-import { writeAdAccountIdForPlatform } from "../../utils/campaigns/adAccountSelection";
+import { writeAdAccountIdForPlatform } from "@/features/growth-and-analytics/utils/campaigns/adAccountSelection";
+import { adAccountKindLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
 
 export function GrowthAdAccountSelect() {
   const {

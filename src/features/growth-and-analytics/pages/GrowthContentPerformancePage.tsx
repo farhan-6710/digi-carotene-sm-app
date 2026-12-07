@@ -1,23 +1,19 @@
-import { GrowthBarChart } from "../components/charts/GrowthBarChart";
-import { GrowthDonutChart } from "../components/charts/GrowthDonutChart";
-import { GrowthNoAccountsEmpty } from "../components/accounts/GrowthNoAccountsEmpty";
-import { GrowthOrganicAccountSelect } from "../components/accounts/GrowthOrganicAccountSelect";
-import { GrowthPlatformComingSoon } from "../components/accounts/GrowthPlatformComingSoon";
-import { GrowthRefetchModal } from "../components/shared/GrowthRefetchModal";
-import { GrowthStaleDataBanner } from "../components/shared/GrowthStaleDataBanner";
-import { ContentPostsTable } from "../components/tables/ContentPostsTable";
-import { getOrganicDashboardMode } from "../constants/shared/growthPlatformConfig";
-import { useAccountRefetch } from "../hooks/shared/useAccountRefetch";
-import { useGrowthContentPerformance } from "../hooks/content/useGrowthContentPerformance";
-import { useGrowthSelectedAccount } from "../hooks/shared/useGrowthSelectedAccount";
-import { isSyncStale } from "../utils/shared/isSyncStale";
-import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
+import { GrowthNoAccountsEmpty } from "@/features/growth-and-analytics/components/accounts/GrowthNoAccountsEmpty";
+import { GrowthOrganicAccountSelect } from "@/features/growth-and-analytics/components/accounts/GrowthOrganicAccountSelect";
+import { GrowthPlatformComingSoon } from "@/features/growth-and-analytics/components/accounts/GrowthPlatformComingSoon";
+import { GrowthContentPerformanceCharts } from "@/features/growth-and-analytics/components/charts/GrowthContentPerformanceCharts";
+import { GrowthGenerateReportButton } from "@/features/growth-and-analytics/components/shared/GrowthGenerateReportButton";
+import { GrowthPageFilterActions } from "@/features/growth-and-analytics/components/shared/GrowthPageFilterActions";
+import { GrowthRefetchButton } from "@/features/growth-and-analytics/components/shared/GrowthRefetchButton";
+import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
+import { GrowthStaleDataBanner } from "@/features/growth-and-analytics/components/shared/GrowthStaleDataBanner";
+import { useGrowthContentPerformance } from "@/features/growth-and-analytics/hooks/content/useGrowthContentPerformance";
+import { useOrganicPageState } from "@/features/growth-and-analytics/hooks/shared/useOrganicPageState";
+import { isSyncStale } from "@/features/growth-and-analytics/utils/shared/isSyncStale";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { StatsCards } from "@/shared/components/StatsCards";
-import { Button } from "@/shared/ui/button";
 
 export function GrowthContentPerformancePage() {
   const {
@@ -33,13 +29,15 @@ export function GrowthContentPerformancePage() {
     isGeneratingReport,
     hasAccounts,
   } = useGrowthContentPerformance();
-  const { activeAccount } = useGrowthSelectedAccount();
-  const { refetchOrganic, modalProps } = useAccountRefetch();
-  const dashboardMode = getOrganicDashboardMode(activeAccount?.platform);
-  const showNoAccounts = !hasAccounts && !isLoading;
-  const showComingSoon = hasAccounts && dashboardMode === "coming_soon";
-  const showLiveContent = hasAccounts && dashboardMode === "live";
-  const canRefetch = showLiveContent && activeAccount?.platform === "instagram";
+  const {
+    activeAccount,
+    refetchOrganic,
+    modalProps,
+    showNoAccounts,
+    showComingSoon,
+    showLive: showLiveContent,
+    canRefetch,
+  } = useOrganicPageState(hasAccounts, isLoading);
 
   return (
     <PageContent>
@@ -52,40 +50,27 @@ export function GrowthContentPerformancePage() {
         }
         actions={
           hasAccounts ? (
-            <div className="flex w-full flex-col items-stretch gap-2 sm:items-end">
-              <GrowthOrganicAccountSelect />
-              {showLiveContent ? (
-                <ListingFiltersChrome
-                  title="Content filters"
-                  activeCount={1}
-                  className="w-full sm:w-auto"
-                  leading={
-                    <>
-                      {canRefetch && activeAccount ? (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          className="w-full rounded-full sm:w-auto"
-                          disabled={modalProps.open}
-                          onClick={() => void refetchOrganic(activeAccount)}
-                        >
-                          Refetch data
-                        </Button>
-                      ) : null}
-                      <Button
-                        onClick={() => void generateReport()}
-                        disabled={isGeneratingReport || modalProps.open}
-                        className="w-full rounded-full sm:w-auto"
-                      >
-                        {isGeneratingReport ? "Saving..." : "Generate Report"}
-                      </Button>
-                    </>
-                  }
-                >
-                  <DateFiltersTwo {...dateFilterProps} />
-                </ListingFiltersChrome>
-              ) : null}
-            </div>
+            <GrowthPageFilterActions
+              accountSelect={<GrowthOrganicAccountSelect />}
+              showFilters={showLiveContent}
+              filtersTitle="Content filters"
+              leading={
+                <>
+                  {canRefetch && activeAccount ? (
+                    <GrowthRefetchButton
+                      disabled={modalProps.open}
+                      onClick={() => void refetchOrganic(activeAccount)}
+                    />
+                  ) : null}
+                  <GrowthGenerateReportButton
+                    isGenerating={isGeneratingReport}
+                    disabled={modalProps.open}
+                    onClick={() => void generateReport()}
+                  />
+                </>
+              }
+              dateFilterProps={dateFilterProps}
+            />
           ) : null
         }
       />
@@ -118,39 +103,12 @@ export function GrowthContentPerformancePage() {
           <StatsCards cards={statCards} isLoading={isLoading} />
 
           {showLiveContent ? (
-            <>
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <GrowthDonutChart
-                  title={isFacebook ? "Published Posts" : "Posts by Content Type"}
-                  description={
-                    isFacebook
-                      ? "Posts published in the selected range."
-                      : "Distribution of published formats."
-                  }
-                  data={typeSplit}
-                  centerLabel="Posts"
-                />
-                <GrowthBarChart
-                  title={
-                    isFacebook
-                      ? "Avg Interactions per Post"
-                      : "Avg Engagement by Format"
-                  }
-                  description={
-                    isFacebook
-                      ? "Average reactions + comments + shares per post."
-                      : "Engagement rate (%) by content type."
-                  }
-                  data={engagementByType}
-                  color="var(--accent)"
-                />
-              </div>
-
-              <ContentPostsTable
-                rows={postRows}
-                variant={isFacebook ? "facebook" : "instagram"}
-              />
-            </>
+            <GrowthContentPerformanceCharts
+              isFacebook={isFacebook}
+              typeSplit={typeSplit}
+              engagementByType={engagementByType}
+              postRows={postRows}
+            />
           ) : null}
         </>
       )}

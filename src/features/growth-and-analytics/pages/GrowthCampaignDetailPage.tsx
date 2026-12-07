@@ -1,78 +1,29 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useParams } from "react-router";
 
-import { GrowthCampaignProfileCard } from "../components/detail/GrowthCampaignProfileCard";
-import { GrowthRefetchModal } from "../components/shared/GrowthRefetchModal";
-import { CampaignDetailTabs } from "../components/learning/CampaignDetailTabs";
-import { LearningStaleDataBanner } from "../components/learning/LearningStaleDataBanner";
-import type { DemographicBreakdown } from "../types/types";
-import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";
-import { useAccountRefetch } from "../hooks/shared/useAccountRefetch";
-import { useGrowthCampaignDetailQuery } from "../hooks/campaigns/useGrowthCampaignDetailQuery";
-import { useGrowthCampaignDemographicBreakdown } from "../hooks/campaigns/useGrowthCampaignDemographicBreakdown";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
-import { isSyncStale } from "../utils/shared/isSyncStale";
-import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
+import { GrowthCampaignDetailBackButton } from "@/features/growth-and-analytics/components/detail/GrowthCampaignDetailBackButton";
+import { GrowthCampaignProfileCard } from "@/features/growth-and-analytics/components/detail/GrowthCampaignProfileCard";
+import { GrowthDetailHeaderActions } from "@/features/growth-and-analytics/components/detail/GrowthDetailHeaderActions";
+import { GrowthDetailNotFound } from "@/features/growth-and-analytics/components/detail/GrowthDetailNotFound";
+import { GrowthDetailPager } from "@/features/growth-and-analytics/components/detail/GrowthDetailPager";
+import { CampaignDetailTabs } from "@/features/growth-and-analytics/components/learning/CampaignDetailTabs";
+import { LearningStaleDataBanner } from "@/features/growth-and-analytics/components/learning/LearningStaleDataBanner";
+import { GrowthRefetchButton } from "@/features/growth-and-analytics/components/shared/GrowthRefetchButton";
+import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
+import { useGrowthCampaignDemographicBreakdown } from "@/features/growth-and-analytics/hooks/campaigns/useGrowthCampaignDemographicBreakdown";
+import { useGrowthCampaignDetailQuery } from "@/features/growth-and-analytics/hooks/campaigns/useGrowthCampaignDetailQuery";
+import { useAccountRefetch } from "@/features/growth-and-analytics/hooks/shared/useAccountRefetch";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import type { DemographicBreakdown } from "@/features/growth-and-analytics/types/demographics";
+import { isSyncStale } from "@/features/growth-and-analytics/utils/shared/isSyncStale";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-import { BackLinkButton } from "@/shared/components/BackLinkButton";
-
-function GrowthCampaignDetailBackButton({ adAccountId }: { adAccountId: string }) {
-  const { campaignAnalyticsPath } = useGrowthPaths();
-  const backPath = adAccountId
-    ? `${campaignAnalyticsPath}?${GROWTH_AD_ACCOUNT_PARAM}=${adAccountId}`
-    : campaignAnalyticsPath;
-
-  return (
-    <BackLinkButton to={backPath} label="Back to campaign analytics" />
-  );
-}
-
-function GrowthCampaignPager({
-  previousCampaignId,
-  nextCampaignId,
-  adAccountId,
-}: {
-  previousCampaignId: string | null;
-  nextCampaignId: string | null;
-  adAccountId: string;
-}) {
-  const { buildCampaignDetailPath } = useGrowthPaths();
-
-  return (
-    <div className="flex items-center gap-2">
-      {previousCampaignId ? (
-        <BackLinkButton to={buildCampaignDetailPath(previousCampaignId, adAccountId)} label="Prev campaign" />
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          <ArrowLeft className="mr-2 size-4" />
-          Prev campaign
-        </Button>
-      )}
-      {nextCampaignId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link to={buildCampaignDetailPath(nextCampaignId, adAccountId)}>
-            Next campaign
-            <ArrowRight className="ml-2 size-4" />
-          </Link>
-        </Button>
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          Next campaign
-          <ArrowRight className="ml-2 size-4" />
-        </Button>
-      )}
-    </div>
-  );
-}
 
 export function GrowthCampaignDetailPage() {
+  const { buildCampaignDetailPath } = useGrowthPaths();
   const { campaignId = "" } = useParams();
   const { accountId, activeAccount } = useGrowthSelectedAdAccount();
   const { refetchAd, modalProps } = useAccountRefetch();
@@ -96,21 +47,11 @@ export function GrowthCampaignDetailPage() {
 
   if (!view) {
     return (
-      <section className="space-y-4">
-        <PageHeader
-          actions={
-            <div className="flex w-full items-center justify-between gap-4">
-              <GrowthCampaignDetailBackButton adAccountId={accountId} />
-              <GrowthCampaignPager
-                previousCampaignId={null}
-                nextCampaignId={null}
-                adAccountId={accountId}
-              />
-            </div>
-          }
-        />
-        <ErrorBanner message={error ?? "Campaign not found."} />
-      </section>
+      <GrowthDetailNotFound
+        backButton={<GrowthCampaignDetailBackButton adAccountId={accountId} />}
+        entity="campaign"
+        message={error ?? "Campaign not found."}
+      />
     );
   }
 
@@ -118,36 +59,25 @@ export function GrowthCampaignDetailPage() {
     <PageContent>
       <PageHeader
         actions={
-          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <GrowthCampaignDetailBackButton adAccountId={accountId} />
-              <GrowthCampaignPager
-                previousCampaignId={view.previousCampaignId}
-                nextCampaignId={view.nextCampaignId}
-                adAccountId={accountId}
+          <GrowthDetailHeaderActions
+            backButton={<GrowthCampaignDetailBackButton adAccountId={accountId} />}
+            pager={
+              <GrowthDetailPager
+                entity="campaign"
+                previousHref={view.previousCampaignId ? buildCampaignDetailPath(view.previousCampaignId, accountId) : null}
+                nextHref={view.nextCampaignId ? buildCampaignDetailPath(view.nextCampaignId, accountId) : null}
               />
-            </div>
-            <ListingFiltersChrome
-              title="Date filters"
-              activeCount={1}
-              className="w-full sm:w-auto"
-              leading={
-                activeAccount ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full rounded-full sm:w-auto"
-                    disabled={modalProps.open}
-                    onClick={() => void refetchAd(activeAccount)}
-                  >
-                    Refetch data
-                  </Button>
-                ) : null
-              }
-            >
-              <DateFiltersTwo {...dateFilterProps} />
-            </ListingFiltersChrome>
-          </div>
+            }
+          leading={
+              activeAccount ? (
+                <GrowthRefetchButton
+                  disabled={modalProps.open}
+                  onClick={() => void refetchAd(activeAccount)}
+                />
+              ) : null
+          }
+            dateFilterProps={dateFilterProps}
+          />
         }
       />
 

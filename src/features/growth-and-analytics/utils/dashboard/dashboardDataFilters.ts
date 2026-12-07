@@ -1,12 +1,12 @@
+import type { AdMetricRow } from "@/features/growth-and-analytics/types/ads";
+import type { AdsetMetricRow } from "@/features/growth-and-analytics/types/adsets";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 import type {
-  AdMetricRow,
-  AdsetMetricRow,
-  CampaignMetricRow,
   DailyMetricRow,
-  GrowthDateRange,
   InteractionTotals,
   PostRow,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/content";
+import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 
 function isDateInRange(date: string, range: GrowthDateRange): boolean {
   if (!range.from && !range.to) {

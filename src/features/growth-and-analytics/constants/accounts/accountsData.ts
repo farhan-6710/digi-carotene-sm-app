@@ -1,9 +1,8 @@
 import type {
   AdAccountForm,
-  AdAccountKind,
-  GrowthPlatform,
   OrganicAccountForm,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/accounts";
+import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 export const platformOptions: { value: GrowthPlatform; label: string }[] = [
   { value: "instagram", label: "Instagram" },
@@ -45,3 +44,6 @@ export const emptyAdForm: AdAccountForm = {
   oauthClientSecret: "",
   oauthRefreshToken: "",
 };
+
+export const ACCOUNT_SYNC_CANCELLED_MESSAGE =
+  "Sync cancelled. The account may still be saved — use Refetch to finish later.";

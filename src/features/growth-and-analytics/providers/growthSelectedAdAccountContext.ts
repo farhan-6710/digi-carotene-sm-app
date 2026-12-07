@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-import type { AdAccount } from "../types/types";
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
 
 export type GrowthSelectedAdAccountContextValue = {
   accounts: AdAccount[];

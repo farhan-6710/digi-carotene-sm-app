@@ -1,6 +1,6 @@
+import type { InstagramProfile } from "@/features/growth-and-analytics/types/content";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { InstagramProfile } from "@/features/growth-and-analytics/types/types";
 
 type ProfileRow = {
   id: string;

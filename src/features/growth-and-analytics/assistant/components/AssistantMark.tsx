@@ -1,6 +1,5 @@
 import { cn } from "@/shared/lib/utils";
-
-import type { AssistantMarkProps } from "../types/components";
+import type { AssistantMarkProps } from "@/features/growth-and-analytics/assistant/types/components";
 
 /** Pulse mark: dial ring with a running arc and a wave across the middle. */
 export function AssistantMark({ className, active = false }: AssistantMarkProps) {

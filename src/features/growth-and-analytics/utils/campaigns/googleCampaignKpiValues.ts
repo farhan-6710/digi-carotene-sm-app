@@ -1,5 +1,5 @@
-import type { GoogleCampaignKpiId } from "../../constants/campaigns/googleCampaignTypeMatrix";
-import type { GrowthCampaignDetailView } from "../../types/types";
+import type { GrowthCampaignDetailView } from "@/features/growth-and-analytics/types/campaigns";
+import type { GoogleCampaignKpiId } from "@/features/growth-and-analytics/types/googleCampaigns";
 
 export type GoogleCampaignKpiValues = Record<GoogleCampaignKpiId, number | null>;
 

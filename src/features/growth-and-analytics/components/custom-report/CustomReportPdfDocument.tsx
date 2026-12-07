@@ -1,108 +1,8 @@
-import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Page, Text, View } from "@react-pdf/renderer";
 
+import { customReportPdfStyles } from "@/features/growth-and-analytics/constants/reports/customReportPdfStyles";
+import type { CustomReportDocumentData } from "@/features/growth-and-analytics/types/customReport";
 import { BRAND } from "@/shared/constants/brand";
-
-import type { CustomReportDocumentData } from "../../types/customReport";
-
-const colors = {
-  primary: "#028595",
-  text: "#1a2a2e",
-  muted: "#6b7c80",
-  border: "#dce4e6",
-  card: "#f5f8f9",
-};
-
-const styles = StyleSheet.create({
-  page: {
-    paddingTop: 40,
-    paddingBottom: 40,
-    paddingHorizontal: 40,
-    fontSize: 10,
-    color: colors.text,
-    fontFamily: "Helvetica",
-  },
-  title: {
-    fontSize: 18,
-    fontFamily: "Helvetica-Bold",
-    color: colors.primary,
-    marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 10,
-    color: colors.muted,
-    marginBottom: 2,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: colors.border,
-    marginVertical: 14,
-  },
-  section: {
-    marginBottom: 16,
-    padding: 12,
-    backgroundColor: colors.card,
-    borderRadius: 6,
-  },
-  sectionTitle: {
-    fontSize: 12,
-    fontFamily: "Helvetica-Bold",
-    marginBottom: 2,
-  },
-  sectionCaption: {
-    fontSize: 9,
-    color: colors.muted,
-    marginBottom: 8,
-  },
-  statsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 6,
-  },
-  stat: {
-    width: "30%",
-    marginBottom: 6,
-  },
-  statLabel: {
-    fontSize: 8,
-    color: colors.muted,
-    textTransform: "uppercase",
-  },
-  statValue: {
-    fontSize: 11,
-    fontFamily: "Helvetica-Bold",
-    marginTop: 2,
-  },
-  note: {
-    fontSize: 8,
-    color: colors.muted,
-    marginTop: 4,
-  },
-  postRow: {
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  postCaption: {
-    fontSize: 9,
-    fontFamily: "Helvetica-Bold",
-    marginBottom: 2,
-  },
-  postMetric: {
-    fontSize: 8,
-    color: colors.muted,
-    lineHeight: 1.4,
-  },
-  footer: {
-    position: "absolute",
-    bottom: 24,
-    left: 40,
-    right: 40,
-    fontSize: 8,
-    color: colors.muted,
-    textAlign: "center",
-  },
-});
 
 export function CustomReportPdfDocument({
   data,
@@ -111,26 +11,26 @@ export function CustomReportPdfDocument({
 }) {
   return (
     <Document title={data.title} author={BRAND.name}>
-      <Page size="A4" style={styles.page}>
-        <Text style={styles.title}>{data.title}</Text>
-        <Text style={styles.subtitle}>Period: {data.periodLabel}</Text>
-        <Text style={styles.subtitle}>Generated: {data.generatedAtLabel}</Text>
-        <View style={styles.divider} />
+      <Page size="A4" style={customReportPdfStyles.page}>
+        <Text style={customReportPdfStyles.title}>{data.title}</Text>
+        <Text style={customReportPdfStyles.subtitle}>Period: {data.periodLabel}</Text>
+        <Text style={customReportPdfStyles.subtitle}>Generated: {data.generatedAtLabel}</Text>
+        <View style={customReportPdfStyles.divider} />
 
         {data.sections.length === 0 ? (
-          <Text style={styles.note}>No account sections to display.</Text>
+          <Text style={customReportPdfStyles.note}>No account sections to display.</Text>
         ) : (
           data.sections.map((section) => (
-            <View key={section.accountId} style={styles.section}>
-              <Text style={styles.sectionTitle}>{section.accountName}</Text>
-              <Text style={styles.sectionCaption}>{section.platformLabel}</Text>
+            <View key={section.accountId} style={customReportPdfStyles.section}>
+              <Text style={customReportPdfStyles.sectionTitle}>{section.accountName}</Text>
+              <Text style={customReportPdfStyles.sectionCaption}>{section.platformLabel}</Text>
 
               {section.stats.length > 0 ? (
-                <View style={styles.statsRow}>
+                <View style={customReportPdfStyles.statsRow}>
                   {section.stats.map((stat) => (
-                    <View key={stat.label} style={styles.stat}>
-                      <Text style={styles.statLabel}>{stat.label}</Text>
-                      <Text style={styles.statValue}>{stat.value}</Text>
+                    <View key={stat.label} style={customReportPdfStyles.stat}>
+                      <Text style={customReportPdfStyles.statLabel}>{stat.label}</Text>
+                      <Text style={customReportPdfStyles.statValue}>{stat.value}</Text>
                     </View>
                   ))}
                 </View>
@@ -138,30 +38,30 @@ export function CustomReportPdfDocument({
 
               {section.topPosts.length > 0 ? (
                 <View>
-                  <Text style={[styles.statLabel, { marginBottom: 4 }]}>
+                  <Text style={[customReportPdfStyles.statLabel, { marginBottom: 4 }]}>
                     Top posts
                   </Text>
                   {section.topPosts.map((post, index) => (
                     <View
                       key={`${section.accountId}-post-${index}`}
-                      style={styles.postRow}
+                      style={customReportPdfStyles.postRow}
                     >
-                      <Text style={styles.postCaption}>{post.caption}</Text>
-                      <Text style={styles.postMetric}>{post.detail}</Text>
+                      <Text style={customReportPdfStyles.postCaption}>{post.caption}</Text>
+                      <Text style={customReportPdfStyles.postMetric}>{post.detail}</Text>
                     </View>
                   ))}
                 </View>
               ) : null}
 
               {section.note ? (
-                <Text style={styles.note}>{section.note}</Text>
+                <Text style={customReportPdfStyles.note}>{section.note}</Text>
               ) : null}
             </View>
           ))
         )}
 
         <Text
-          style={styles.footer}
+          style={customReportPdfStyles.footer}
           render={({ pageNumber, totalPages }) =>
             `${BRAND.name} · Confidential · Page ${pageNumber} of ${totalPages}`
           }

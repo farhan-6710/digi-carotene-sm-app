@@ -1,11 +1,12 @@
+import type { ReportType } from "@/features/growth-and-analytics/types/reports";
+
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import {
   REPORT_TYPE_PARAM,
   parseReportType,
-} from "../../utils/reports/reportsFilter";
-import type { ReportType } from "../../types/types";
+} from "@/features/growth-and-analytics/utils/reports/reportsFilter";
 
 export function useReportsFilter() {
   const [searchParams, setSearchParams] = useSearchParams();

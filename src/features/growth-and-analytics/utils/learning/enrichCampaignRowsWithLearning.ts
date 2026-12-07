@@ -1,22 +1,21 @@
+import { LEARNING_MIN_HISTORY_DAYS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
+import type { CampaignBenchmark } from "@/features/growth-and-analytics/types/benchmarks";
 import type {
-  CampaignBenchmark,
   CampaignMetricRow,
   CampaignRow,
-  GapStatus,
-  LearningModeState,
-} from "../../types/types";
-import { LEARNING_MIN_HISTORY_DAYS } from "../../constants/learning/campaignLearning";
-import { defaultKpisForCampaign, kpiLabel } from "./defaultCampaignKpis";
+} from "@/features/growth-and-analytics/types/campaigns";
+import type { GapStatus, LearningModeState } from "@/features/growth-and-analytics/types/learning";
+import { countDaysOfData } from "@/features/growth-and-analytics/utils/learning/autoBenchmarkDates";
+import { defaultKpisForCampaign, kpiLabel } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
 import {
   computeFrequencyRangeGap,
   computeGap,
   frequencyRangeMid,
   gapToStatus,
   readFrequencyRange,
-} from "./gapStatus";
-import { countDaysOfData } from "./autoBenchmark";
-import { idealBenchmarkValues } from "./idealBenchmark";
-import { kpisFromMetricRows, readKpiValue } from "./kpiFromMetrics";
+} from "@/features/growth-and-analytics/utils/learning/gapStatus";
+import { idealBenchmarkValues } from "@/features/growth-and-analytics/utils/learning/idealBenchmark";
+import { kpisFromMetricRows, readKpiValue } from "@/features/growth-and-analytics/utils/learning/kpiFromMetrics";
 
 export function enrichCampaignRowsWithLearning(
   rows: CampaignRow[],

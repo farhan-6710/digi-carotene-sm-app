@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { GrowthSelectedAdAccountContext } from "../../providers/growthSelectedAdAccountContext";
+import { GrowthSelectedAdAccountContext } from "@/features/growth-and-analytics/providers/growthSelectedAdAccountContext";
 
 export function useGrowthSelectedAdAccount() {
   const context = useContext(GrowthSelectedAdAccountContext);

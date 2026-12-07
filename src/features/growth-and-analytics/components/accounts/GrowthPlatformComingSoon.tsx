@@ -1,7 +1,7 @@
 import { FolderKanban } from "lucide-react";
 
-import { organicPlatformLabel } from "@/features/growth-and-analytics/constants/shared/growthPlatformConfig";
 import type { GrowthPlatform } from "@/features/growth-and-analytics/types/types";
+import { organicPlatformLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
 
 type GrowthPlatformComingSoonProps = {
   platform: GrowthPlatform;

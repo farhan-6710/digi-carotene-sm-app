@@ -1,4 +1,4 @@
-import { DUMMY_REPORTS } from "../../constants/reports/reportsData";
+import { DUMMY_REPORTS } from "@/features/growth-and-analytics/constants/reports/reportsData";
 
 export function useGrowthReports() {
   return {

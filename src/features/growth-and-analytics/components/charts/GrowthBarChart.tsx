@@ -6,9 +6,8 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/shared/ui/chart";
-
-import { GrowthChartCard } from "./GrowthChartCard";
-import type { GrowthBarChartProps } from "../../types/components";
+import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
+import type { GrowthBarChartProps } from "@/features/growth-and-analytics/types/chartComponents";
 
 const chartConfig: ChartConfig = {
   value: { label: "Value", color: "var(--primary)" },

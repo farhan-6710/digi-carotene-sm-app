@@ -1,48 +1,10 @@
-import type {
-  GrowthDateRange,
-  InstagramDbMediaType,
-  PastPostMetric,
-} from "@/features/growth-and-analytics/types/types";
+import type { PastPostMetric } from "@/features/growth-and-analytics/types/content";
 import type { DateFilterQuery } from "@/features/growth-and-analytics/types/dateFilterQuery";
+import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import { DB } from "@/services/db";
+import { mapPost } from "@/services/growth/pastPostMappers";
+import type { PostRow } from "@/services/growth/pastPostMappers";
 import { supabase } from "@/services/supabaseClient";
-
-type PostRow = {
-  id: string;
-  account_id: string;
-  post_id: string;
-  caption: string;
-  media_type: InstagramDbMediaType;
-  created_at: string;
-  reach: number;
-  impressions: number;
-  likes: number;
-  comments: number;
-  saves: number;
-  shares: number;
-  reposts: number;
-  post_thumbnail: string | null;
-};
-
-function mapPost(row: PostRow): PastPostMetric {
-  return {
-    id: String(row.id),
-    accountId: row.account_id,
-    postId: row.post_id,
-    caption: row.caption,
-    mediaType: row.media_type,
-    createdAt: row.created_at,
-    reach: row.reach,
-    impressions: row.impressions,
-    likes: row.likes,
-    comments: row.comments,
-    saves: row.saves,
-    shares: row.shares,
-    reposts: row.reposts ?? 0,
-    postThumbnail: row.post_thumbnail ?? null,
-  };
-}
-
 
 function applyDateRange<T extends DateFilterQuery<T>>(
   query: T,
@@ -105,100 +67,4 @@ export async function fetchPastPostNeighborIds(
     nextPostId:
       index >= 0 && index < ids.length - 1 ? ids[index + 1] : null,
   };
-}
-
-export type PastPostInsert = {
-  postId: string;
-  caption: string;
-  mediaType: InstagramDbMediaType;
-  createdAt: string;
-  reach: number;
-  impressions: number;
-  likes: number;
-  comments: number;
-  saves: number;
-  shares: number;
-  reposts: number;
-  postThumbnail: string | null;
-};
-
-export async function replacePastPostsForProfile(
-  profileId: string,
-  posts: PastPostInsert[],
-): Promise<void> {
-  const { error: deleteError } = await supabase
-    .from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE)
-    .delete()
-    .eq("account_id", profileId);
-
-  if (deleteError) throw new Error(deleteError.message);
-  if (posts.length === 0) return;
-
-  const { error: insertError } = await supabase
-    .from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE)
-    .insert(
-      posts.map((post) => ({
-        account_id: profileId,
-        post_id: post.postId,
-        caption: post.caption,
-        media_type: post.mediaType,
-        created_at: post.createdAt,
-        reach: post.reach,
-        impressions: post.impressions,
-        likes: post.likes,
-        comments: post.comments,
-        saves: post.saves,
-        shares: post.shares,
-        reposts: post.reposts,
-        post_thumbnail: post.postThumbnail,
-      })),
-    );
-
-  if (insertError) throw new Error(insertError.message);
-}
-
-export async function upsertPastPost(
-  profileId: string,
-  post: PastPostInsert,
-): Promise<void> {
-  const { error } = await supabase.from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE).upsert(
-    {
-      account_id: profileId,
-      post_id: post.postId,
-      caption: post.caption,
-      media_type: post.mediaType,
-      created_at: post.createdAt,
-      reach: post.reach,
-      impressions: post.impressions,
-      likes: post.likes,
-      comments: post.comments,
-      saves: post.saves,
-      shares: post.shares,
-      reposts: post.reposts,
-      post_thumbnail: post.postThumbnail,
-    },
-    { onConflict: "account_id,post_id" },
-  );
-
-  if (error) throw new Error(error.message);
-}
-
-export async function clearPastPostsForOrganicAccount(
-  organicAccountId: string,
-): Promise<void> {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
-    .select("id")
-    .eq("organic_account_id", organicAccountId)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  if (!data) return;
-
-  const { error: deleteError } = await supabase
-    .from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE)
-    .delete()
-    .eq("account_id", (data as { id: string }).id);
-
-  if (deleteError) throw new Error(deleteError.message);
 }

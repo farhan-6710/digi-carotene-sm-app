@@ -48,8 +48,8 @@ After every feature: `bun run lint && bun run build`, and `bun run lint 2>&1 | g
 
 ## 6. Where we are (2026-12-07)
 
-- 96 files over 120 lines (from 221). 185 tests pass, 0 lint errors, build passes.
-- Done: Phases 1, 2 and 3. Brand manifest. Docs in subfolders.
+- 19 files over 120 lines (from 221), all Phase 5. 312 tests pass, 0 lint errors, build passes.
+- Done: Phases 1–4. Brand manifest. Docs in subfolders.
 - `main` holds everything up to the production content card split (commit `f04cfe6`, pushed). The rest of the production planner, Phase 3 (shoot bookings, analytics, reports), PLAYBOOK §22–24 and the docs move are **uncommitted** in the working tree. Ask the owner before committing.
 - Only the public home and login pages were checked in a browser. Signed-in pages need the owner's smoke test (list in TASKS).
 
@@ -57,17 +57,9 @@ After every feature: `bun run lint && bun run build`, and `bun run lint 2>&1 | g
 
 List the oversized files at any time with the command in PLAYBOOK §0.
 
-### Phase 4 — Growth & analytics (about 75 files)
+### Phase 4 — Growth & analytics (done 2026-12-07)
 
-Order: `types/` → services → one sub-area at a time (`accounts`, `dashboard`, `content`, `campaigns`, `learning`, `reports`, `assistant`).
-
-- Split `features/growth-and-analytics/types/types.ts` (698) and `types/components.ts` first (PLAYBOOK §3).
-- Services: `metaService` (705), `growthAccountsService` (659), `campaignLearningService`, `adsetLearningService`, `googleAdBackfillService`, `adBackfillService`, metric services. These call **Meta and Google APIs**: move code unchanged, keep request order, paging, error handling and token handling.
-- Look for near-copies and merge only identical parts: campaign / adset / ad (metrics services, detail pages, daily-metric tables, profile cards, learning pages and hooks); `useCampaignLearning` vs `useAdsetLearning`; the account dialogs.
-- Large items: `SetBenchmarkDrawer` (627), `metaSyncMappers` (481), `googleCampaignTypeMatrix` (473, split by sub-domain, data unchanged).
-- Dialogs: `useFormDialogState` / `useDialogConfirm` where toast and close order match. Selected-account providers: check `useUrlParam`.
-- Add tests for metric and parsing utils **before** splitting them.
-- Update `docs/engineering/growth-integrations.md` code map.
+All Growth files ≤ 120. Shared pieces added to [PLAYBOOK §22](./PLAYBOOK.md#22-shared-pieces--use-these-do-not-write-your-own); code map in [growth-integrations.md](../engineering/growth-integrations.md). Open owner questions are in [TASKS](../engineering/TASKS.md).
 
 ### Phase 5 — Client portal, CRM, final sweep (about 20 files + PHP)
 

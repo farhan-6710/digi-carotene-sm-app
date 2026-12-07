@@ -1,15 +1,14 @@
+import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+import type {
+  DailyMetricRow,
+  InteractionTotals,
+} from "@/features/growth-and-analytics/types/content";
+
 import { Eye, MessageCircle, TrendingUp, Users } from "lucide-react";
 
 import type { StatCardItem } from "@/shared/types/statsCards";
-
-import type {
-  CategoryDatum,
-  DailyMetricRow,
-  GrowthPlatform,
-  InteractionTotals,
-  OrganicAccount,
-} from "../../types/types";
-import { formatCompact } from "../shared/formatters";
+import type { CategoryDatum, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const PLATFORM_LABEL: Record<GrowthPlatform, string> = {
   instagram: "Instagram",

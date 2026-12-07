@@ -5,12 +5,11 @@ import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/features/growth-and-analytics/co
 import {
   ORGANIC_PLATFORM_BADGE_CLASS,
   ORGANIC_PLATFORM_LIST_ORDER,
-  organicPlatformLabel,
 } from "@/features/growth-and-analytics/constants/shared/growthPlatformConfig";
 import { useGrowthSelectedAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAccount";
 import { ComboBox } from "@/shared/components/ComboBox";
-
-import { writeOrganicAccountIdForPlatform } from "../../utils/content/organicAccountSelection";
+import { writeOrganicAccountIdForPlatform } from "@/features/growth-and-analytics/utils/content/organicAccountSelection";
+import { organicPlatformLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
 
 export function GrowthOrganicAccountSelect() {
   const {

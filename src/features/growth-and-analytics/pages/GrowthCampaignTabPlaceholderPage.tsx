@@ -3,16 +3,15 @@ import { useLocation, useParams } from "react-router";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-
-import { CampaignDetailTabs } from "../components/learning/CampaignDetailTabs";
-import { CampaignTabComingSoon } from "../components/learning/CampaignTabComingSoon";
+import { CampaignDetailTabs } from "@/features/growth-and-analytics/components/learning/CampaignDetailTabs";
+import { CampaignTabComingSoon } from "@/features/growth-and-analytics/components/learning/CampaignTabComingSoon";
 import {
   campaignPlaceholderCopy,
   resolveCampaignPlaceholderTab,
-} from "../constants/learning/campaignDetailTabs";
-import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
+} from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
+import { GROWTH_AD_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function GrowthCampaignTabPlaceholderPage() {

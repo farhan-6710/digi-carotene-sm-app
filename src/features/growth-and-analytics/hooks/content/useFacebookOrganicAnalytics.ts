@@ -1,24 +1,23 @@
+import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+
 import { useCallback } from "react";
 
-import {
-  fetchOrganicAccessToken,
-} from "@/services/growth/growthAccountsService";
-import {
-  fetchFacebookDashboardInsights,
-  fetchFacebookPageAccessToken,
-  fetchFacebookPosts,
-} from "@/services/growth/metaService";
+import { fetchOrganicAccessToken } from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import type { GrowthDateRange, OrganicAccount } from "../../types/types";
+import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import {
   buildFacebookOrganicAnalytics,
   type FacebookOrganicAnalytics,
-} from "../../utils/content/facebookOrganicMetrics";
+} from "@/features/growth-and-analytics/utils/content/facebookOrganicMetrics";
 import {
   getMetaInsightChunksForSpan,
   resolveGrowthMetaSpan,
-} from "../../utils/meta/metaSyncMappers";
+} from "@/features/growth-and-analytics/utils/meta/metaInsightChunks";
+import { fetchFacebookPageAccessToken } from "@/services/growth/metaAccountService";
+import {
+  fetchFacebookDashboardInsights,
+  fetchFacebookPosts,
+} from "@/services/growth/metaFacebookService";
 
 const EMPTY: FacebookOrganicAnalytics = {
   dailyRows: [],

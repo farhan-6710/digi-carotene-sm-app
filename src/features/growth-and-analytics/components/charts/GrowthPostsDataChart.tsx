@@ -8,15 +8,14 @@ import {
   type ChartConfig,
 } from "@/shared/ui/chart";
 import { ComboBox } from "@/shared/components/ComboBox";
-
-import { GrowthChartCard } from "./GrowthChartCard";
-import type { GrowthPostsDataChartProps } from "../../types/components";
+import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
 import {
   DASHBOARD_POSTS_DATA_METRICS,
   type DashboardPostsDataMetric,
-} from "../../constants/dashboard/dashboardPostsData";
-import { buildPostsDataTrend } from "../../utils/dashboard/dashboardPostsData";
-import { formatCompact } from "../../utils/shared/formatters";
+} from "@/features/growth-and-analytics/constants/dashboard/dashboardPostsData";
+import type { GrowthPostsDataChartProps } from "@/features/growth-and-analytics/types/chartComponents";
+import { buildPostsDataTrend } from "@/features/growth-and-analytics/utils/dashboard/dashboardPostsData";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const metricOptions = DASHBOARD_POSTS_DATA_METRICS.map((metric) => ({
   value: metric.id,

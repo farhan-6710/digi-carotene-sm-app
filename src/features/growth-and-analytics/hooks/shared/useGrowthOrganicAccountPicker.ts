@@ -1,4 +1,4 @@
-import { useGrowthSelectedAccount } from "./useGrowthSelectedAccount";
+import { useGrowthSelectedAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAccount";
 
 /** @deprecated Use useGrowthSelectedAccount — kept for existing hook imports. */
 export function useGrowthOrganicAccountPicker() {

@@ -8,22 +8,20 @@ import {
 } from "@/services/growth/adsetMetricsService";
 import { fetchAdsetById } from "@/services/growth/adsetsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import type {
-  Ad,
-  AdAccount,
-  AdMetricRow,
-  Adset,
-  AdsetMetricRow,
-  GrowthAdsetDetailView,
-} from "../../types/types";
 import {
   filterAdMetricsByRange,
   filterAdsetMetricsByRange,
-} from "../../utils/dashboard/dashboardDataFilters";
-import { buildGrowthAdsetDetailView } from "../../utils/campaigns/growthAdsetDetail";
-import { useGrowthDateRange } from "../shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "../shared/useGrowthSelectedAdAccount";
+} from "@/features/growth-and-analytics/utils/dashboard/dashboardDataFilters";
+import { buildGrowthAdsetDetailView } from "@/features/growth-and-analytics/utils/campaigns/growthAdsetDetail";
+import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
+import type { Ad, AdMetricRow } from "@/features/growth-and-analytics/types/ads";
+import type {
+  Adset,
+  AdsetMetricRow,
+  GrowthAdsetDetailView,
+} from "@/features/growth-and-analytics/types/adsets";
 
 type AdsetDetailRaw = {
   adset: Adset;

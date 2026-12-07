@@ -1,4 +1,8 @@
-import type { AdMetricRow, CampaignMetricRow, CampaignRow } from "../../types/types";
+import type { AdMetricRow } from "@/features/growth-and-analytics/types/ads";
+import type {
+  CampaignMetricRow,
+  CampaignRow,
+} from "@/features/growth-and-analytics/types/campaigns";
 
 /** Adapt thin ad daily metrics into CampaignMetricRow for shared Learning utils. */
 export function mapAdMetricsToCampaignRows(

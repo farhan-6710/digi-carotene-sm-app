@@ -2,10 +2,12 @@ import {
   GOOGLE_CAMPAIGN_KPI_DEFS,
   GOOGLE_CAMPAIGN_TYPE_KPIS,
   GOOGLE_CHANNEL_TO_TYPE,
+} from "@/features/growth-and-analytics/constants/campaigns/googleCampaignTypeMatrix";
+import {
   type GoogleCampaignKpiDef,
   type GoogleCampaignKpiId,
   type GoogleCampaignTypeId,
-} from "../../constants/campaigns/googleCampaignTypeMatrix";
+} from "@/features/growth-and-analytics/types/googleCampaigns";
 
 /** Map GAQL `advertisingChannelType` (stored on campaign objective) → UI type. */
 export function resolveGoogleCampaignType(
@@ -35,4 +37,14 @@ export function googleCampaignRenderableKpis(
   return googleCampaignTypeKpis(typeId)
     .map((id) => GOOGLE_CAMPAIGN_KPI_DEFS[id])
     .filter((def) => def.renderableToday);
+}
+
+/** Hierarchy label under a campaign (ad group vs asset group). */
+export function googleCampaignChildEntityLabel(
+  typeId: GoogleCampaignTypeId,
+): { plural: string; singular: string } {
+  if (typeId === "performance_max") {
+    return { plural: "Asset groups", singular: "Asset group" };
+  }
+  return { plural: "Ad groups", singular: "Ad group" };
 }

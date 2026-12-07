@@ -1,7 +1,6 @@
-import {
-  GROWTH_AD_ACCOUNT_BY_PLATFORM_STORAGE_KEY,
-} from "../../constants/shared/growthUrlParams";
-import type { AdAccount, AdAccountKind } from "../../types/types";
+import { GROWTH_AD_ACCOUNT_BY_PLATFORM_STORAGE_KEY } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 
 export type AdAccountIdByPlatform = Partial<Record<AdAccountKind, string>>;
 

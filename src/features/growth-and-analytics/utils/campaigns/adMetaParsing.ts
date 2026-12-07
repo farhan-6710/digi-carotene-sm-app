@@ -1,24 +1,7 @@
-type GeoLocation = {
-  countries?: string[];
-  cities?: Array<{ name?: string }>;
-  regions?: Array<{ name?: string }>;
-};
-
-type Targeting = {
-  geo_locations?: GeoLocation;
-  age_min?: number;
-  age_max?: number;
-  custom_audiences?: Array<{ name?: string }>;
-  flexible_spec?: Array<Record<string, Array<{ name?: string }>>>;
-};
-
-type MetaAdsetTargeting = {
-  optimization_goal?: string;
-  targeting?: Targeting;
-  publisher_platforms?: string[];
-  facebook_positions?: string[];
-  instagram_positions?: string[];
-};
+import type {
+  MetaAdsetTargeting,
+  Targeting,
+} from "@/features/growth-and-analytics/types/metaTargeting";
 
 function joinNames(items: Array<{ name?: string }> | undefined, limit = 5): string | null {
   if (!items?.length) return null;

@@ -1,14 +1,10 @@
+import type { ContentPostRow, PostRow } from "@/features/growth-and-analytics/types/content";
+
 import { Bookmark, Eye, Heart, MessageCircle } from "lucide-react";
 
 import type { StatCardItem } from "@/shared/types/statsCards";
-
-import type {
-  CategoryDatum,
-  ContentPostRow,
-  LabeledValue,
-  PostRow,
-} from "../../types/types";
-import { formatCompact } from "../shared/formatters";
+import type { CategoryDatum, LabeledValue } from "@/features/growth-and-analytics/types/types";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const TYPE_ORDER: ContentPostRow["mediaType"][] = [
   "Reel",

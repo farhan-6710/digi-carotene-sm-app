@@ -1,4 +1,7 @@
-import type { DemographicBreakdown } from "../../types/types";
+import type {
+  CampaignDemographicTableView,
+  DemographicBreakdown,
+} from "@/features/growth-and-analytics/types/demographics";
 
 export const CAMPAIGN_DEMOGRAPHIC_AGE_ORDER = [
   "18-24",
@@ -62,3 +65,16 @@ export const campaignDemographicBreakdownOptions: Array<{
   { value: "gender", label: "Gender" },
   { value: "placement", label: "Placement", exclusive: true },
 ];
+
+export const EMPTY_DEMOGRAPHIC_VIEW: CampaignDemographicTableView = {
+  rows: [],
+  total: {
+    spend: 0,
+    impressions: 0,
+    reach: 0,
+    clicks: 0,
+    cpm: 0,
+    frequency: 0,
+    conversions: 0,
+  },
+};

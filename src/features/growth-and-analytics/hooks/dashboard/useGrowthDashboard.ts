@@ -1,68 +1,33 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 
+import { useGrowthDashboardData } from "@/features/growth-and-analytics/hooks/dashboard/useGrowthDashboardData";
+import { buildContentTypeSplit } from "@/features/growth-and-analytics/utils/content/contentMetrics";
 import {
-  fetchDailyFollowersForProfile,
-  sumFollowersGained,
-} from "@/services/growth/instagramDailyFollowersService";
-import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
-import { useFetch } from "@/shared/hooks/useFetch";
-
-import { buildDashboardStatCards } from "../../utils/dashboard/dashboardMetrics";
-import { buildContentTypeSplit } from "../../utils/content/contentMetrics";
-import { buildFacebookDashboardStatCards } from "../../utils/content/facebookOrganicMetrics";
+  buildFacebookContentTypeSplit,
+  buildFacebookDashboardStatCards,
+} from "@/features/growth-and-analytics/utils/content/facebookStatCards";
 import {
   aggregatePostsToDailyRows,
   mapPastPostToPostRow,
   sumPostInteractionTotals,
-} from "../../utils/content/instagramPostMetrics";
-import { useFacebookOrganicAnalytics } from "../content/useFacebookOrganicAnalytics";
-import { useGrowthDateRange } from "../shared/useGrowthDateRange";
-import { useGrowthOrganicAccountPicker } from "../shared/useGrowthOrganicAccountPicker";
+} from "@/features/growth-and-analytics/utils/content/instagramPostMetrics";
+import { buildDashboardStatCards } from "@/features/growth-and-analytics/utils/dashboard/dashboardMetrics";
+import { sumFollowersGained } from "@/services/growth/instagramDailyFollowersService";
 
 export function useGrowthDashboard() {
-  const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
   const {
+    dateFilterProps,
+    periodLabel,
     activeAccount,
     activeInstagramProfile,
-    isAccountsLoading,
-    accountsError,
     hasAccounts,
-  } = useGrowthOrganicAccountPicker();
-
-  const isFacebook = activeAccount?.platform === "facebook";
-  const profileId = activeInstagramProfile?.id ?? "";
-
-  const {
-    analytics: facebookAnalytics,
-    isLoading: isFacebookLoading,
-    error: facebookError,
-  } = useFacebookOrganicAnalytics(activeAccount, range);
-
-  const loadPosts = useCallback(
-    () =>
-      !isFacebook && profileId
-        ? fetchPastPostsForProfile(profileId, range)
-        : Promise.resolve([]),
-    [isFacebook, profileId, range],
-  );
-  const {
-    data: pastPosts,
-    isLoading: isPostsLoading,
-    error: postsError,
-  } = useFetch(loadPosts, []);
-
-  const loadFollowers = useCallback(
-    () =>
-      !isFacebook && profileId
-        ? fetchDailyFollowersForProfile(profileId, range)
-        : Promise.resolve([]),
-    [isFacebook, profileId, range],
-  );
-  const {
-    data: dailyFollowers,
-    isLoading: isFollowersLoading,
-    error: followersError,
-  } = useFetch(loadFollowers, []);
+    isFacebook,
+    facebookAnalytics,
+    pastPosts,
+    dailyFollowers,
+    isLoading,
+    error,
+  } = useGrowthDashboardData();
 
   const posts = useMemo(
     () => pastPosts.map(mapPastPostToPostRow),
@@ -116,33 +81,21 @@ export function useGrowthDashboard() {
     postsDataRows,
   ]);
 
-  const contentTypeSplit = useMemo(() => {
-    if (isFacebook) {
-      const count = facebookAnalytics.posts.length;
-      if (count === 0) return [];
-      return [
-        {
-          key: "post",
-          label: "Posts",
-          value: count,
-          color: "var(--chart-3)",
-        },
-      ];
-    }
-    return buildContentTypeSplit(posts);
-  }, [facebookAnalytics.posts.length, isFacebook, posts]);
+  const contentTypeSplit = useMemo(
+    () =>
+      isFacebook
+        ? buildFacebookContentTypeSplit(facebookAnalytics.posts)
+        : buildContentTypeSplit(posts),
+    [facebookAnalytics.posts, isFacebook, posts],
+  );
 
   return {
     statCards,
     postsDataRows,
     contentTypeSplit,
     isFacebook,
-    isLoading:
-      isAccountsLoading ||
-      (isFacebook
-        ? isFacebookLoading
-        : isPostsLoading || isFollowersLoading),
-    error: accountsError || facebookError || postsError || followersError,
+    isLoading,
+    error,
     dateFilterProps,
     periodLabel,
     hasAccounts,

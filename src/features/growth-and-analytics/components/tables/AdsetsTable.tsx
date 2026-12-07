@@ -2,17 +2,16 @@ import { Link } from "react-router";
 
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { cn } from "@/shared/lib/utils";
-
-import { useGrowthPaths } from "../../hooks/shared/useGrowthPaths";
-import { MobileLabel, StatusBadge } from "./tableBits";
-import type { AdsetsTableProps } from "../../types/components";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { MobileLabel, StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
+import type { AdsetsTableProps } from "@/features/growth-and-analytics/types/campaignComponents";
 import {
   formatCompact,
   formatCpm,
   formatCurrency,
   formatFrequency,
   formatPercent,
-} from "../../utils/shared/formatters";
+} from "@/features/growth-and-analytics/utils/shared/formatters";
 
 const GRID_CLASS =
   "grid-cols-[1.4fr_0.7fr_repeat(8,minmax(0,0.72fr))]";

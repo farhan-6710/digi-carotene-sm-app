@@ -1,17 +1,14 @@
-import { growthAdDetailStatItems } from "../../constants/campaigns/adDetailStats";
-import { AdDailyMetricsTable } from "../tables/AdDailyMetricsTable";
-import { StatusBadge } from "../tables/tableBits";
-import type { GrowthAdProfileCardProps } from "../../types/components";
+import { GrowthDetailRow } from "@/features/growth-and-analytics/components/detail/GrowthDetailRow";
+import { GrowthDetailStat } from "@/features/growth-and-analytics/components/detail/GrowthDetailStat";
+import { AdDailyMetricsTable } from "@/features/growth-and-analytics/components/tables/AdDailyMetricsTable";
+import { StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
+import { growthAdDetailStatItems } from "@/features/growth-and-analytics/constants/campaigns/adDetailStats";
+import type { GrowthAdProfileCardProps } from "@/features/growth-and-analytics/types/campaignComponents";
 import {
-  formatCompact,
-  formatCurrency,
-  formatPercent,
-} from "../../utils/shared/formatters";
+  formatDetailStatValue,
+  summaryOrDash,
+} from "@/features/growth-and-analytics/utils/shared/detailStatFormat";
 import { cn } from "@/shared/lib/utils";
-
-function summaryOrDash(value: string | null): string {
-  return value?.trim() ? value : "—";
-}
 
 export function GrowthAdProfileCard({
   view,
@@ -67,8 +64,15 @@ export function GrowthAdProfileCard({
 
         <div className="grid grid-cols-2 border-b border-border sm:grid-cols-3 lg:grid-cols-6">
           {growthAdDetailStatItems.map((item, index) => (
-            <div
+            <GrowthDetailStat
               key={item.label}
+              label={item.label}
+              value={formatDetailStatValue(
+                item.format,
+                item.getValue(view),
+                view.currencyCode,
+              )}
+              valueClassName={item.valueClassName}
               className={cn(
                 "px-6 py-4",
                 index < growthAdDetailStatItems.length - 1 &&
@@ -76,39 +80,18 @@ export function GrowthAdProfileCard({
                 index % 2 === 0 && "border-r border-border sm:border-r",
                 index < 4 && "border-b border-border lg:border-b-0",
               )}
-            >
-              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                {item.label}
-              </p>
-              <p
-                className={cn(
-                  "mt-1 text-2xl font-semibold tracking-tight",
-                  item.valueClassName,
-                )}
-              >
-                {item.format === "currency"
-                  ? formatCurrency(item.getValue(view), view.currencyCode)
-                  : item.format === "percent"
-                    ? formatPercent(item.getValue(view))
-                    : formatCompact(item.getValue(view))}
-              </p>
-            </div>
+            />
           ))}
         </div>
 
         <div className="divide-y divide-border">
           {details.map((detail) => (
-            <div
+            <GrowthDetailRow
               key={detail.label}
-              className="flex flex-wrap items-center justify-between gap-2 px-6 py-3"
-            >
-              <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-                {detail.label.toUpperCase()}
-              </span>
-              <span className="max-w-xl text-right text-sm text-foreground">
-                {detail.value}
-              </span>
-            </div>
+              label={detail.label}
+              value={detail.value}
+              valueClassName="max-w-xl text-right text-sm text-foreground"
+            />
           ))}
         </div>
       </div>

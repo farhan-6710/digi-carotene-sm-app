@@ -1,93 +1,24 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useParams } from "react-router";
 
-import { GrowthAdProfileCard } from "../components/detail/GrowthAdProfileCard";
-import { AdDetailTabs } from "../components/learning/AdDetailTabs";
-import { useGrowthAdEntityBreakdown } from "../hooks/campaigns/useGrowthCampaignDemographicBreakdown";
-import { useGrowthAdDetailQuery } from "../hooks/campaigns/useGrowthAdDetailQuery";
-import { useGrowthPaths } from "../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../hooks/shared/useGrowthSelectedAdAccount";
-import type { DemographicBreakdown } from "../types/types";
-import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
-import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
+import { GrowthAdDetailBackButton } from "@/features/growth-and-analytics/components/detail/GrowthAdDetailBackButton";
+import { GrowthAdProfileCard } from "@/features/growth-and-analytics/components/detail/GrowthAdProfileCard";
+import { GrowthDetailHeaderActions } from "@/features/growth-and-analytics/components/detail/GrowthDetailHeaderActions";
+import { GrowthDetailNotFound } from "@/features/growth-and-analytics/components/detail/GrowthDetailNotFound";
+import { GrowthDetailPager } from "@/features/growth-and-analytics/components/detail/GrowthDetailPager";
+import { AdDetailTabs } from "@/features/growth-and-analytics/components/learning/AdDetailTabs";
+import { useGrowthAdDetailQuery } from "@/features/growth-and-analytics/hooks/campaigns/useGrowthAdDetailQuery";
+import { useGrowthAdEntityBreakdown } from "@/features/growth-and-analytics/hooks/campaigns/useGrowthCampaignDemographicBreakdown";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import type { DemographicBreakdown } from "@/features/growth-and-analytics/types/demographics";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { Button } from "@/shared/ui/button";
-import { BackLinkButton } from "@/shared/components/BackLinkButton";
-
-function GrowthAdDetailBackButton({
-  campaignId,
-  adsetId,
-  adAccountId,
-  platform = "meta_ads",
-}: {
-  campaignId: string;
-  adsetId: string;
-  adAccountId: string;
-  platform?: "meta_ads" | "google_ads";
-}) {
-  const { buildAdsetDetailPath } = useGrowthPaths();
-
-  return (
-    <BackLinkButton to={buildAdsetDetailPath(campaignId, adsetId, adAccountId)} label={platform === "google_ads" ? "Back to ad group" : "Back to ad set"} />
-  );
-}
-
-function GrowthAdPager({
-  campaignId,
-  adsetId,
-  previousAdId,
-  nextAdId,
-  adAccountId,
-}: {
-  campaignId: string;
-  adsetId: string;
-  previousAdId: string | null;
-  nextAdId: string | null;
-  adAccountId: string;
-}) {
-  const { buildAdDetailPath } = useGrowthPaths();
-
-  return (
-    <div className="flex items-center gap-2">
-      {previousAdId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link
-            to={buildAdDetailPath(campaignId, adsetId, previousAdId, adAccountId)}
-          >
-            <ArrowLeft className="mr-2 size-4" />
-            Prev ad
-          </Link>
-        </Button>
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          <ArrowLeft className="mr-2 size-4" />
-          Prev ad
-        </Button>
-      )}
-      {nextAdId ? (
-        <Button asChild variant="outline" className="rounded-full">
-          <Link
-            to={buildAdDetailPath(campaignId, adsetId, nextAdId, adAccountId)}
-          >
-            Next ad
-            <ArrowRight className="ml-2 size-4" />
-          </Link>
-        </Button>
-      ) : (
-        <Button variant="outline" className="rounded-full" disabled>
-          Next ad
-          <ArrowRight className="ml-2 size-4" />
-        </Button>
-      )}
-    </div>
-  );
-}
 
 export function GrowthAdDetailPage() {
+  const { buildAdDetailPath } = useGrowthPaths();
   const { campaignId = "", adsetId = "", adId = "" } = useParams();
   const { accountId, activeAccount } = useGrowthSelectedAdAccount();
   const platform = activeAccount?.platform ?? "meta_ads";
@@ -104,45 +35,30 @@ export function GrowthAdDetailPage() {
     error: demographicError,
   } = useGrowthAdEntityBreakdown(breakdownScope, range, breakdowns);
 
+  const backButton = (
+    <GrowthAdDetailBackButton
+      campaignId={campaignId}
+      adsetId={adsetId}
+      adAccountId={accountId}
+      platform={platform}
+    />
+  );
+
   if (isLoading) {
     return (
       <DetailPageLoading
-        backButton={
-          <GrowthAdDetailBackButton
-            campaignId={campaignId}
-            adsetId={adsetId}
-            adAccountId={accountId}
-            platform={platform}
-          />
-        }
+        backButton={backButton}
       />
     );
   }
 
   if (!view) {
     return (
-      <section className="space-y-4">
-        <PageHeader
-          actions={
-            <div className="flex w-full items-center justify-between gap-4">
-              <GrowthAdDetailBackButton
-                campaignId={campaignId}
-                adsetId={adsetId}
-                adAccountId={accountId}
-                platform={platform}
-              />
-              <GrowthAdPager
-                campaignId={campaignId}
-                adsetId={adsetId}
-                previousAdId={null}
-                nextAdId={null}
-                adAccountId={accountId}
-              />
-            </div>
-          }
-        />
-        <ErrorBanner message={error ?? "Ad not found."} />
-      </section>
+      <GrowthDetailNotFound
+        backButton={backButton}
+        entity="ad"
+        message={error ?? "Ad not found."}
+      />
     );
   }
 
@@ -150,30 +66,17 @@ export function GrowthAdDetailPage() {
     <PageContent>
       <PageHeader
         actions={
-          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <GrowthAdDetailBackButton
-                campaignId={campaignId}
-                adsetId={adsetId}
-                adAccountId={accountId}
-                platform={platform}
+          <GrowthDetailHeaderActions
+            backButton={backButton}
+            pager={
+              <GrowthDetailPager
+              entity="ad"
+              previousHref={view.previousAdId ? buildAdDetailPath(campaignId, adsetId, view.previousAdId, accountId) : null}
+              nextHref={view.nextAdId ? buildAdDetailPath(campaignId, adsetId, view.nextAdId, accountId) : null}
               />
-              <GrowthAdPager
-                campaignId={campaignId}
-                adsetId={adsetId}
-                previousAdId={view.previousAdId}
-                nextAdId={view.nextAdId}
-                adAccountId={accountId}
-              />
-            </div>
-            <ListingFiltersChrome
-              title="Date filters"
-              activeCount={1}
-              className="w-full sm:w-auto"
-            >
-              <DateFiltersTwo {...dateFilterProps} />
-            </ListingFiltersChrome>
-          </div>
+            }
+            dateFilterProps={dateFilterProps}
+          />
         }
       />
 

@@ -7,10 +7,9 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/shared/ui/chart";
-
-import { GrowthChartCard } from "./GrowthChartCard";
-import type { GrowthDonutChartProps } from "../../types/components";
-import { formatCompact } from "../../utils/shared/formatters";
+import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
+import type { GrowthDonutChartProps } from "@/features/growth-and-analytics/types/chartComponents";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 
 export function GrowthDonutChart({
   title,

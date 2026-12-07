@@ -2,49 +2,18 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { RotateCcw } from "lucide-react";
 
-import { AssistantComposer } from "./AssistantComposer";
-import { AssistantMark } from "./AssistantMark";
-import { AssistantMessages } from "./AssistantMessages";
-import { AssistantWelcome } from "./AssistantWelcome";
+import { AssistantComposer } from "@/features/growth-and-analytics/assistant/components/AssistantComposer";
+import { AssistantMark } from "@/features/growth-and-analytics/assistant/components/AssistantMark";
+import { AssistantMessages } from "@/features/growth-and-analytics/assistant/components/AssistantMessages";
+import { AssistantStatusLine } from "@/features/growth-and-analytics/assistant/components/AssistantStatusLine";
+import { AssistantWelcome } from "@/features/growth-and-analytics/assistant/components/AssistantWelcome";
 import {
   ASSISTANT_NAME,
   ASSISTANT_SHORTCUT_KEY,
-} from "../constants/assistantSuggestions";
-import { useAssistant } from "../hooks/useAssistant";
-import type { AssistantStatus } from "../types/components";
+} from "@/features/growth-and-analytics/assistant/constants/assistantSuggestions";
+import { useAssistant } from "@/features/growth-and-analytics/assistant/hooks/useAssistant";
 import { Button } from "@/shared/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-} from "@/shared/ui/sheet";
-
-const STATUS_LABEL: Record<AssistantStatus, string> = {
-  idle: "Online",
-  thinking: "Analysing…",
-  streaming: "Typing…",
-};
-
-function AssistantStatusLine({
-  status,
-  detail,
-}: {
-  status: AssistantStatus;
-  detail: string | null;
-}) {
-  const label =
-    detail && status !== "idle" ? detail : STATUS_LABEL[status];
-  return (
-    <SheetDescription className="mt-0.5 flex items-center gap-2 text-xs">
-      <span className="relative flex size-2" aria-hidden="true">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-        <span className="relative inline-flex size-2 rounded-full bg-primary" />
-      </span>
-      <span aria-live="polite">{label}</span>
-    </SheetDescription>
-  );
-}
+import { Sheet, SheetContent, SheetTitle } from "@/shared/ui/sheet";
 
 /** Floating round trigger + sheet. Chat is entity-scoped in sessionStorage. */
 export function AssistantLauncher() {

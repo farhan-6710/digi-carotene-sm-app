@@ -1,64 +1,12 @@
 import { useEffect, useRef } from "react";
 
-import { AssistantMark } from "./AssistantMark";
-import { AssistantRichText } from "./AssistantRichText";
-import { ASSISTANT_NAME } from "../constants/assistantSuggestions";
-import { useTypewriter } from "../hooks/useTypewriter";
-import type {
-  AssistantMessagesProps,
-  AssistantReplyProps,
-} from "../types/components";
-
-const FOLLOW_DISTANCE_PX = 160;
-const BUBBLE =
-  "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-xs";
-
-function AssistantAvatar() {
-  return (
-    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-card text-primary shadow-xs">
-      <AssistantMark className="size-4.5" />
-    </span>
-  );
-}
-
-function TypingBubble() {
-  return (
-    <div
-      className="flex animate-message-in items-end gap-2"
-      role="status"
-      aria-label={`${ASSISTANT_NAME} is thinking`}
-    >
-      <AssistantAvatar />
-      <span className="flex h-10 items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4 shadow-xs">
-        {[0, 1, 2].map((dot) => (
-          <span
-            key={dot}
-            className="size-1.5 animate-bounce rounded-full bg-primary/60"
-            style={{ animationDelay: `${dot * 140}ms` }}
-          />
-        ))}
-      </span>
-    </div>
-  );
-}
-
-function AssistantReply({ message, live, onNavigate }: AssistantReplyProps) {
-  const { text, isTyping } = useTypewriter(message.text, live);
-  return (
-    <div className="flex animate-message-in items-end gap-2">
-      <AssistantAvatar />
-      <div
-        className={`${BUBBLE} min-w-0 rounded-bl-md border border-border bg-card`}
-      >
-        <AssistantRichText
-          text={text}
-          onNavigate={onNavigate}
-          streaming={live || isTyping}
-        />
-      </div>
-    </div>
-  );
-}
+import { AssistantReply } from "@/features/growth-and-analytics/assistant/components/AssistantReply";
+import { TypingBubble } from "@/features/growth-and-analytics/assistant/components/AssistantTypingBubble";
+import {
+  BUBBLE,
+  FOLLOW_DISTANCE_PX,
+} from "@/features/growth-and-analytics/assistant/constants/assistantMessages";
+import type { AssistantMessagesProps } from "@/features/growth-and-analytics/assistant/types/components";
 
 export function AssistantMessages({
   messages,

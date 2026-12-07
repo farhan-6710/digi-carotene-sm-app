@@ -1,4 +1,4 @@
-import type { ReportRow, ReportType } from "../../types/types";
+import type { ReportRow, ReportType } from "@/features/growth-and-analytics/types/reports";
 
 export const DUMMY_REPORTS: ReportRow[] = [
   {

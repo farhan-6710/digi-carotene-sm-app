@@ -1,13 +1,12 @@
 import { Link } from "react-router";
 
 import { cn } from "@/shared/lib/utils";
-
 import {
   campaignStructureTabLabel,
   type CampaignDetailTabId,
-} from "../../constants/learning/campaignDetailTabs";
-import { useGrowthPaths } from "../../hooks/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "../../hooks/shared/useGrowthSelectedAdAccount";
+} from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
+import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 
 type CampaignDetailTabsProps = {
   campaignId: string;

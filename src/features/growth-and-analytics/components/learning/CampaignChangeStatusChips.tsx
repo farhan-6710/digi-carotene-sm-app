@@ -1,13 +1,12 @@
 import { cn } from "@/shared/lib/utils";
-
 import {
   CHANGE_IMPACT_LABEL,
   CHANGE_VERIFICATION_LABEL,
-} from "../../constants/learning/campaignChanges";
+} from "@/features/growth-and-analytics/constants/learning/campaignChanges";
 import type {
   CampaignChangeImpact,
   CampaignChangeVerification,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/campaignChanges";
 
 const VERIFICATION_CLASS: Record<CampaignChangeVerification, string> = {
   needs_reason: "bg-destructive/15 text-destructive",

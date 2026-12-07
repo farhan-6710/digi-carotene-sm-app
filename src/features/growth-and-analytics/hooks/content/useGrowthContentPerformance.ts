@@ -1,25 +1,22 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo } from "react";
 
-import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
-import { useFetch } from "@/shared/hooks/useFetch";
-
+import { useFacebookOrganicAnalytics } from "@/features/growth-and-analytics/hooks/content/useFacebookOrganicAnalytics";
+import { useInstagramPastPostsQuery } from "@/features/growth-and-analytics/hooks/content/useInstagramPastPostsQuery";
+import { useSaveGrowthReport } from "@/features/growth-and-analytics/hooks/reports/useSaveGrowthReport";
+import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
+import { useGrowthOrganicAccountPicker } from "@/features/growth-and-analytics/hooks/shared/useGrowthOrganicAccountPicker";
 import {
   buildContentStatCards,
   buildContentTypeSplit,
   buildEngagementByType,
   mapPostRows,
-} from "../../utils/content/contentMetrics";
+} from "@/features/growth-and-analytics/utils/content/contentMetrics";
 import {
   buildFacebookContentStatCards,
   buildFacebookContentTypeSplit,
   buildFacebookEngagementByType,
-} from "../../utils/content/facebookOrganicMetrics";
-import { mapPastPostToPostRow } from "../../utils/content/instagramPostMetrics";
-import { saveGrowthReport } from "../../utils/reports/generateReport";
-import { resolveGrowthReportPeriod } from "../../utils/shared/reportPeriod";
-import { useFacebookOrganicAnalytics } from "./useFacebookOrganicAnalytics";
-import { useGrowthDateRange } from "../shared/useGrowthDateRange";
-import { useGrowthOrganicAccountPicker } from "../shared/useGrowthOrganicAccountPicker";
+} from "@/features/growth-and-analytics/utils/content/facebookStatCards";
+import { mapPastPostToPostRow } from "@/features/growth-and-analytics/utils/content/instagramPostMetrics";
 
 export function useGrowthContentPerformance() {
   const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
@@ -31,7 +28,7 @@ export function useGrowthContentPerformance() {
     hasAccounts,
   } = useGrowthOrganicAccountPicker();
 
-  const [isGeneratingReport, setIsGeneratingReport] = useState(false);
+  const { isGeneratingReport, saveReport } = useSaveGrowthReport(range);
   const isFacebook = activeAccount?.platform === "facebook";
   const profileId = activeInstagramProfile?.id ?? "";
 
@@ -41,18 +38,11 @@ export function useGrowthContentPerformance() {
     error: facebookError,
   } = useFacebookOrganicAnalytics(activeAccount, range);
 
-  const loadPosts = useCallback(
-    () =>
-      !isFacebook && profileId
-        ? fetchPastPostsForProfile(profileId, range)
-        : Promise.resolve([]),
-    [isFacebook, profileId, range],
+  const { pastPosts, isPostsLoading, postsError } = useInstagramPastPostsQuery(
+    isFacebook,
+    profileId,
+    range,
   );
-  const {
-    data: pastPosts,
-    isLoading: isPostsLoading,
-    error: postsError,
-  } = useFetch(loadPosts, []);
 
   const posts = useMemo(
     () => pastPosts.map(mapPastPostToPostRow),
@@ -88,20 +78,11 @@ export function useGrowthContentPerformance() {
 
   const generateReport = async () => {
     if (!activeAccount) return;
-
-    const { periodStart, periodEnd } = resolveGrowthReportPeriod(range);
-    setIsGeneratingReport(true);
-    try {
-      await saveGrowthReport({
-        title: `${activeAccount.accountName} — Content Performance`,
-        type: "content_performance",
-        platform: activeAccount.platform,
-        periodStart,
-        periodEnd,
-      });
-    } finally {
-      setIsGeneratingReport(false);
-    }
+    await saveReport({
+      title: `${activeAccount.accountName} — Content Performance`,
+      type: "content_performance",
+      platform: activeAccount.platform,
+    });
   };
 
   return {

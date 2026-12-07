@@ -1,15 +1,13 @@
-import { growthCampaignDetailStatItems } from "../../constants/campaigns/campaignDetailStats";
-import { googleCampaignTypeSwitch } from "../google-campaigns/googleCampaignTypeSwitch";
-import { AdsetsTable } from "../tables/AdsetsTable";
-import { CampaignDailyMetricsTable } from "../tables/CampaignDailyMetricsTable";
-import { StatusBadge } from "../tables/tableBits";
-import type { GrowthCampaignProfileCardProps } from "../../types/components";
-import {
-  formatCampaignObjective,
-  formatCompact,
-  formatCurrency,
-  formatPercent,
-} from "../../utils/shared/formatters";
+import { GrowthDetailRow } from "@/features/growth-and-analytics/components/detail/GrowthDetailRow";
+import { GrowthDetailStat } from "@/features/growth-and-analytics/components/detail/GrowthDetailStat";
+import { googleCampaignTypeSwitch } from "@/features/growth-and-analytics/components/google-campaigns/googleCampaignTypeSwitch";
+import { AdsetsTable } from "@/features/growth-and-analytics/components/tables/AdsetsTable";
+import { CampaignDailyMetricsTable } from "@/features/growth-and-analytics/components/tables/CampaignDailyMetricsTable";
+import { StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
+import { growthCampaignDetailStatItems } from "@/features/growth-and-analytics/constants/campaigns/campaignDetailStats";
+import type { GrowthCampaignProfileCardProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { formatDetailStatValue } from "@/features/growth-and-analytics/utils/shared/detailStatFormat";
+import { formatCampaignObjective } from "@/features/growth-and-analytics/utils/shared/formatters";
 import { cn } from "@/shared/lib/utils";
 
 export function GrowthCampaignProfileCard({
@@ -57,8 +55,15 @@ export function GrowthCampaignProfileCard({
 
         <div className="grid grid-cols-2 border-b border-border sm:grid-cols-5">
           {growthCampaignDetailStatItems.map((item, index) => (
-            <div
+            <GrowthDetailStat
               key={item.label}
+              label={item.label}
+              value={formatDetailStatValue(
+                item.format,
+                item.getValue(view),
+                view.currencyCode,
+              )}
+              valueClassName={item.valueClassName}
               className={cn(
                 "px-6 py-4",
                 index < growthCampaignDetailStatItems.length - 1 &&
@@ -66,37 +71,17 @@ export function GrowthCampaignProfileCard({
                 index % 2 === 0 && "border-r border-border sm:border-r",
                 index < 4 && "border-b border-border sm:border-b-0",
               )}
-            >
-              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                {item.label}
-              </p>
-              <p
-                className={cn(
-                  "mt-1 text-2xl font-semibold tracking-tight",
-                  item.valueClassName,
-                )}
-              >
-                {item.format === "currency"
-                  ? formatCurrency(item.getValue(view), view.currencyCode)
-                  : item.format === "percent"
-                    ? formatPercent(item.getValue(view))
-                    : formatCompact(item.getValue(view))}
-              </p>
-            </div>
+            />
           ))}
         </div>
 
         <div className="divide-y divide-border">
           {details.map((detail) => (
-            <div
+            <GrowthDetailRow
               key={detail.label}
-              className="flex flex-wrap items-center justify-between gap-2 px-6 py-3"
-            >
-              <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-                {detail.label.toUpperCase()}
-              </span>
-              <span className="text-sm text-foreground">{detail.value}</span>
-            </div>
+              label={detail.label}
+              value={detail.value}
+            />
           ))}
         </div>
       </div>

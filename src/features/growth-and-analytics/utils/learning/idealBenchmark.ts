@@ -2,15 +2,15 @@ import {
   IDEAL_BENCHMARK_DENSE_SHARE,
   IDEAL_BENCHMARK_MIN_DAYS,
   IDEAL_BENCHMARK_NUDGE,
-} from "../../constants/learning/campaignLearning";
+} from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 import type {
   BenchmarkValues,
   CampaignKpiKey,
-  CampaignMetricRow,
   KpiDirection,
-} from "../../types/types";
-import { kpiDirection } from "./defaultCampaignKpis";
-import { kpisFromMetricRows, readKpiValue } from "./kpiFromMetrics";
+} from "@/features/growth-and-analytics/types/benchmarks";
+import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
+import { kpiDirection } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
+import { kpisFromMetricRows, readKpiValue } from "@/features/growth-and-analytics/utils/learning/kpiFromMetrics";
 
 type DenseBand = { low: number; high: number; center: number };
 

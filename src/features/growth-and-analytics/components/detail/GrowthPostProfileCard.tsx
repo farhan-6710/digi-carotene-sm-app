@@ -1,9 +1,14 @@
 import { format } from "date-fns";
 import { useState } from "react";
 
-import { growthPostDetailStatItems } from "../../constants/content/postDetailStats";
-import type { GrowthPostProfileCardProps } from "../../types/components";
-import { formatCompact, formatPercent } from "../../utils/shared/formatters";
+import { GrowthDetailRow } from "@/features/growth-and-analytics/components/detail/GrowthDetailRow";
+import { GrowthDetailStat } from "@/features/growth-and-analytics/components/detail/GrowthDetailStat";
+import { growthPostDetailStatItems } from "@/features/growth-and-analytics/constants/content/postDetailStats";
+import type { GrowthPostProfileCardProps } from "@/features/growth-and-analytics/types/components";
+import {
+  formatCompact,
+  formatPercent,
+} from "@/features/growth-and-analytics/utils/shared/formatters";
 import { ImagePreviewModal } from "@/shared/components/ImagePreviewModal";
 import { cn } from "@/shared/lib/utils";
 
@@ -61,8 +66,15 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
 
       <div className="grid grid-cols-2 border-b border-border sm:grid-cols-4">
         {growthPostDetailStatItems.map((item, index) => (
-          <div
+          <GrowthDetailStat
             key={item.label}
+            label={item.label}
+            value={
+              item.label === "Eng. rate"
+                ? formatPercent(item.getValue(view))
+                : formatCompact(item.getValue(view))
+            }
+            valueClassName={item.valueClassName}
             className={cn(
               "px-6 py-4",
               index < growthPostDetailStatItems.length - 1 &&
@@ -70,35 +82,17 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
               index % 2 === 0 && "border-r border-border sm:border-r",
               index < 4 && "border-b border-border sm:border-b-0",
             )}
-          >
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {item.label}
-            </p>
-            <p
-              className={cn(
-                "mt-1 text-2xl font-semibold tracking-tight",
-                item.valueClassName,
-              )}
-            >
-              {item.label === "Eng. rate"
-                ? formatPercent(item.getValue(view))
-                : formatCompact(item.getValue(view))}
-            </p>
-          </div>
+          />
         ))}
       </div>
 
       <div className="divide-y divide-border">
         {details.map((detail) => (
-          <div
+          <GrowthDetailRow
             key={detail.label}
-            className="flex flex-wrap items-center justify-between gap-2 px-6 py-3"
-          >
-            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-              {detail.label.toUpperCase()}
-            </span>
-            <span className="text-sm text-foreground">{detail.value}</span>
-          </div>
+            label={detail.label}
+            value={detail.value}
+          />
         ))}
 
         <div className="px-6 py-4">

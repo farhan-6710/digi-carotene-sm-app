@@ -1,10 +1,11 @@
-import type { AdAccount, Adset, AdsetMetricRow, CampaignMetricRow, GrowthCampaignDetailView } from "../../types/types";
-import { buildAdsetRows } from "./adHierarchyMetrics";
-
-type CampaignDetailMetadata = {
-  dailyRows: CampaignMetricRow[];
-  adsetMetricRows: AdsetMetricRow[];
-};
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
+import type { Adset, AdsetMetricRow } from "@/features/growth-and-analytics/types/adsets";
+import type { CampaignDetailMetadata } from "@/features/growth-and-analytics/types/campaignDetail";
+import type {
+  CampaignMetricRow,
+  GrowthCampaignDetailView,
+} from "@/features/growth-and-analytics/types/campaigns";
+import { buildAdsetRows } from "@/features/growth-and-analytics/utils/campaigns/adHierarchyMetrics";
 
 function averageNullable(
   rows: CampaignMetricRow[],

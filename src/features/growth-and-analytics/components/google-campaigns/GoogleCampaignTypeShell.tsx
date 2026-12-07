@@ -1,38 +1,18 @@
-import { StatusBadge } from "../tables/tableBits";
-import { AdsetsTable } from "../tables/AdsetsTable";
-import { GoogleCampaignDailyMetricsTable } from "./GoogleCampaignDailyMetricsTable";
-import { GOOGLE_CAMPAIGN_SUMMARY_KPI_IDS } from "../../constants/campaigns/googleCampaignDetailLayout";
+import { GoogleCampaignDailyMetricsTable } from "@/features/growth-and-analytics/components/google-campaigns/GoogleCampaignDailyMetricsTable";
+import { AdsetsTable } from "@/features/growth-and-analytics/components/tables/AdsetsTable";
+import { StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
+import { GOOGLE_CAMPAIGN_SUMMARY_KPI_IDS } from "@/features/growth-and-analytics/constants/campaigns/googleCampaignDetailLayout";
 import {
   GOOGLE_CAMPAIGN_KPI_DEFS,
   GOOGLE_CAMPAIGN_TYPE_LABEL,
-  googleCampaignChildEntityLabel,
-  type GoogleCampaignTypeId,
-} from "../../constants/campaigns/googleCampaignTypeMatrix";
-import type { GoogleCampaignTypePageProps } from "../../types/components";
-import { buildGoogleCampaignKpiValues } from "../../utils/campaigns/googleCampaignKpiValues";
-import { googleCampaignRenderableKpis } from "../../utils/campaigns/resolveGoogleCampaignType";
+} from "@/features/growth-and-analytics/constants/campaigns/googleCampaignTypeMatrix";
+import type { GoogleCampaignTypeShellProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { buildGoogleCampaignKpiValues } from "@/features/growth-and-analytics/utils/campaigns/googleCampaignKpiValues";
+import { formatGoogleKpiValue } from "@/features/growth-and-analytics/utils/campaigns/googleKpiFormat";
 import {
-  formatCompact,
-  formatCurrency,
-  formatNumber,
-  formatPercent,
-} from "../../utils/shared/formatters";
-
-type GoogleCampaignTypeShellProps = GoogleCampaignTypePageProps & {
-  typeId: GoogleCampaignTypeId;
-};
-
-function formatKpiValue(
-  format: "currency" | "percent" | "compact" | "number",
-  value: number | null,
-  currencyCode: string,
-): string {
-  if (value === null || Number.isNaN(value)) return "—";
-  if (format === "currency") return formatCurrency(value, currencyCode);
-  if (format === "percent") return formatPercent(value);
-  if (format === "compact") return formatCompact(value);
-  return formatNumber(value);
-}
+  googleCampaignChildEntityLabel,
+  googleCampaignRenderableKpis,
+} from "@/features/growth-and-analytics/utils/campaigns/resolveGoogleCampaignType";
 
 /** Shared Google campaign detail — fixed summary rows + daily column picker. */
 export function GoogleCampaignTypeShell({
@@ -84,7 +64,7 @@ export function GoogleCampaignTypeShell({
             >
               <span className="text-sm text-muted-foreground">{kpi.label}</span>
               <span className="font-mono text-sm font-medium text-foreground">
-                {formatKpiValue(kpi.format, values[kpi.id], view.currencyCode)}
+                {formatGoogleKpiValue(kpi.format, values[kpi.id], view.currencyCode)}
               </span>
             </div>
           ))}

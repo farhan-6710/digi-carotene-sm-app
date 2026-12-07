@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { CAMPAIGN_CHANGES_MOCK } from "../../constants/learning/campaignChangesMock";
-import type { CampaignChangeRow } from "../../types/types";
+import { CAMPAIGN_CHANGES_MOCK } from "@/features/growth-and-analytics/constants/learning/campaignChangesMock";
+import type { CampaignChangeRow } from "@/features/growth-and-analytics/types/campaignChanges";
 
 function sortChanges(rows: CampaignChangeRow[]): CampaignChangeRow[] {
   return [...rows].sort((a, b) => {

@@ -1,35 +1,27 @@
-import {
-  useCallback,
-  useMemo,
-  type ReactNode,
-} from "react";
-import { useSearchParams } from "react-router";
+import { useCallback, useMemo } from "react";
 
+import { GROWTH_AD_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import { useGrowthAccountsUpdated } from "@/features/growth-and-analytics/hooks/shared/useGrowthAccountsUpdated";
+import {
+  GrowthSelectedAdAccountContext,
+  type GrowthSelectedAdAccountContextValue,
+} from "@/features/growth-and-analytics/providers/growthSelectedAdAccountContext";
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
+import type { GrowthSelectedAdAccountProviderProps } from "@/features/growth-and-analytics/types/components";
 import {
   fetchAdAccounts,
   fetchAdAccountsByClientId,
 } from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import { GROWTH_AD_ACCOUNT_PARAM } from "../constants/shared/growthUrlParams";
-import type { AdAccount } from "../types/types";
-import { useGrowthAccountsUpdated } from "../hooks/shared/useGrowthAccountsUpdated";
-import {
-  GrowthSelectedAdAccountContext,
-  type GrowthSelectedAdAccountContextValue,
-} from "./growthSelectedAdAccountContext";
+import { useUrlParam } from "@/shared/hooks/useUrlParam";
 
 const NO_ACCOUNTS: AdAccount[] = [];
 
 export function GrowthSelectedAdAccountProvider({
   children,
   clientId = null,
-}: {
-  children: ReactNode;
-  /** When set, only ad accounts linked to this client (client portal). */
-  clientId?: string | null;
-}) {
-  const [searchParams, setSearchParams] = useSearchParams();
+}: GrowthSelectedAdAccountProviderProps) {
+  const [accountParam, setAccountId] = useUrlParam<string>(GROWTH_AD_ACCOUNT_PARAM, "");
 
   const loadAccounts = useCallback(() => {
     if (clientId) {
@@ -45,8 +37,6 @@ export function GrowthSelectedAdAccountProvider({
     reload,
   } = useFetch(loadAccounts, NO_ACCOUNTS);
 
-  const accountParam = searchParams.get(GROWTH_AD_ACCOUNT_PARAM);
-
   const activeAccount = useMemo(() => {
     if (accountParam) {
       const selected = accounts.find((account) => account.id === accountParam);
@@ -54,24 +44,6 @@ export function GrowthSelectedAdAccountProvider({
     }
     return accounts[0];
   }, [accounts, accountParam]);
-
-  const setAccountId = useCallback(
-    (id: string) => {
-      setSearchParams(
-        (current) => {
-          const next = new URLSearchParams(current);
-          if (id) {
-            next.set(GROWTH_AD_ACCOUNT_PARAM, id);
-          } else {
-            next.delete(GROWTH_AD_ACCOUNT_PARAM);
-          }
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
 
   useGrowthAccountsUpdated(reload);
 

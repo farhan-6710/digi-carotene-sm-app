@@ -1,46 +1,18 @@
-import { useRef, useState } from "react";
-
-import type { AdAccount, BackfillProgress, OrganicAccount } from "../../types/types";
+import { useBackfillModal } from "@/features/growth-and-analytics/hooks/shared/useBackfillModal";
+import type { AdAccount, OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+import { isAbortError } from "@/features/growth-and-analytics/utils/shared/backfillProgress";
+import { rerunAdBackfillForAccount } from "@/services/growth/adBackfillService";
+import { triggerGoogleAdAccountBackfill } from "@/services/growth/googleAdBackfillService";
 import {
   fetchAdAccountAccessToken,
   fetchOrganicAccessToken,
 } from "@/services/growth/growthAccountsService";
-import { rerunAdBackfillForAccount } from "@/services/growth/adBackfillService";
 import { rerunInstagramBackfillForOrganicAccount } from "@/services/growth/instagramBackfillService";
-import { triggerGoogleAdAccountBackfill } from "@/services/growth/googleAdBackfillService";
 import { showToast } from "@/shared/utils/showToast";
 
-function percentFromProgress(progress: BackfillProgress): number {
-  if (progress.total <= 0) return 0;
-  return Math.min(100, Math.round((progress.completed / progress.total) * 100));
-}
-
-function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === "AbortError";
-}
-
 export function useAccountRefetch() {
-  const [open, setOpen] = useState(false);
-  const [percent, setPercent] = useState(0);
-  const [label, setLabel] = useState("Starting…");
-  const abortRef = useRef<AbortController | null>(null);
-
-  function beginModal() {
-    abortRef.current?.abort();
-    abortRef.current = new AbortController();
-    setPercent(0);
-    setLabel("Starting…");
-    setOpen(true);
-  }
-
-  function handleProgress(progress: BackfillProgress) {
-    setPercent(percentFromProgress(progress));
-    setLabel(progress.label);
-  }
-
-  function cancel() {
-    abortRef.current?.abort();
-  }
+  const { open, setOpen, percent, label, begin: beginModal, cancel, progressOptions } =
+    useBackfillModal();
 
   async function finishSuccess() {
     setOpen(false);
@@ -71,10 +43,7 @@ export function useAccountRefetch() {
     beginModal();
     try {
       const token = await fetchOrganicAccessToken(account.id);
-      await rerunInstagramBackfillForOrganicAccount(account.id, token, {
-        signal: abortRef.current?.signal,
-        onProgress: handleProgress,
-      });
+      await rerunInstagramBackfillForOrganicAccount(account.id, token, progressOptions());
       await finishSuccess();
     } catch (error) {
       await finishError(error);
@@ -85,19 +54,13 @@ export function useAccountRefetch() {
     beginModal();
     try {
       if (account.platform === "google_ads") {
-        await triggerGoogleAdAccountBackfill(account.id, undefined, {
-          signal: abortRef.current?.signal,
-          onProgress: handleProgress,
-        });
+        await triggerGoogleAdAccountBackfill(account.id, undefined, progressOptions());
         await finishSuccess();
         return;
       }
 
       const token = await fetchAdAccountAccessToken(account.id);
-      await rerunAdBackfillForAccount(account.id, account.adAccountId, token, {
-        signal: abortRef.current?.signal,
-        onProgress: handleProgress,
-      });
+      await rerunAdBackfillForAccount(account.id, account.adAccountId, token, progressOptions());
       await finishSuccess();
     } catch (error) {
       await finishError(error);

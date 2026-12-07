@@ -1,4 +1,4 @@
-import type { GrowthCampaignDetailView } from "../../types/types";
+import type { GrowthCampaignDetailView } from "@/features/growth-and-analytics/types/campaigns";
 
 type GrowthCampaignDetailStatItem = {
   label: string;

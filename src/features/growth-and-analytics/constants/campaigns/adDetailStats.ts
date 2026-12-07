@@ -1,4 +1,4 @@
-import type { GrowthAdDetailView } from "../../types/types";
+import type { GrowthAdDetailView } from "@/features/growth-and-analytics/types/ads";
 
 type GrowthAdDetailStatItem = {
   label: string;

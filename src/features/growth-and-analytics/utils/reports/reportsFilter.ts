@@ -1,5 +1,5 @@
-import { reportTabs } from "../../constants/reports/reportsData";
-import type { ReportRow, ReportType } from "../../types/types";
+import { reportTabs } from "@/features/growth-and-analytics/constants/reports/reportsData";
+import type { ReportRow, ReportType } from "@/features/growth-and-analytics/types/reports";
 
 export const REPORT_TYPE_PARAM = "type";
 

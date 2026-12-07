@@ -1,6 +1,8 @@
+import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
+
 import { createContext } from "react";
 
-import type { InstagramProfile, OrganicAccount } from "../types/types";
+import type { InstagramProfile } from "@/features/growth-and-analytics/types/content";
 
 export type GrowthSelectedAccountContextValue = {
   accounts: OrganicAccount[];

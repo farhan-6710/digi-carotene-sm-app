@@ -1,8 +1,7 @@
-import { X } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
-
+import { EmailRecipientChips } from "@/features/growth-and-analytics/components/custom-report/EmailRecipientChips";
+import { useEmailRecipients } from "@/features/growth-and-analytics/hooks/reports/useEmailRecipients";
+import type { CustomReportEmailModalProps } from "@/features/growth-and-analytics/types/customReportComponents";
 import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -11,14 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
-import { isValidEmail } from "../../utils/reports/customReportPeriod";
-
-type CustomReportEmailModalProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isSending: boolean;
-  onSend: (emails: string[]) => Promise<void>;
-};
+import { Input } from "@/shared/ui/input";
 
 export function CustomReportEmailModal({
   open,
@@ -26,56 +18,15 @@ export function CustomReportEmailModal({
   isSending,
   onSend,
 }: CustomReportEmailModalProps) {
-  const [emails, setEmails] = useState<string[]>([]);
-  const [draft, setDraft] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  const addEmail = () => {
-    const next = draft.trim().toLowerCase();
-    if (!next) return;
-    if (!isValidEmail(next)) {
-      setError("Enter a valid email address.");
-      return;
-    }
-    if (emails.includes(next)) {
-      setDraft("");
-      setError(null);
-      return;
-    }
-    if (emails.length >= 10) {
-      setError("You can send to at most 10 emails.");
-      return;
-    }
-    setEmails((prev) => [...prev, next]);
-    setDraft("");
-    setError(null);
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter" || event.key === ",") {
-      event.preventDefault();
-      addEmail();
-    }
-  };
-
-  const handleSend = async () => {
-    if (emails.length === 0) {
-      setError("Add at least one email.");
-      return;
-    }
-    setError(null);
-    await onSend(emails);
-  };
+  const recipients = useEmailRecipients(onSend);
+  const { emails, draft, setDraft, error, addEmail, onKeyDown, handleSend } = recipients;
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
         if (isSending) return;
-        if (!next) {
-          setDraft("");
-          setError(null);
-        }
+        if (!next) recipients.resetDraft();
         onOpenChange(next);
       }}
     >
@@ -106,33 +57,11 @@ export function CustomReportEmailModal({
             </Button>
           </div>
 
-          {emails.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {emails.map((email) => (
-                <span
-                  key={email}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs"
-                >
-                  {email}
-                  <button
-                    type="button"
-                    className="rounded-full p-0.5 text-muted-foreground hover:text-foreground"
-                    disabled={isSending}
-                    onClick={() =>
-                      setEmails((prev) => prev.filter((item) => item !== email))
-                    }
-                    aria-label={`Remove ${email}`}
-                  >
-                    <X className="size-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              No recipients yet. Type an email and press Enter or Add.
-            </p>
-          )}
+          <EmailRecipientChips
+            emails={emails}
+            disabled={isSending}
+            onRemove={recipients.removeEmail}
+          />
 
           {error ? <p className="text-xs text-destructive">{error}</p> : null}
         </div>

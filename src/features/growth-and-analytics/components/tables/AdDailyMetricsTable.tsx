@@ -1,86 +1,18 @@
+import { AdMetricCells } from "@/features/growth-and-analytics/components/tables/AdMetricCells";
+import { DailyMetricsBreakdownSelect } from "@/features/growth-and-analytics/components/tables/DailyMetricsBreakdownSelect";
+import { DemographicLeadingCells } from "@/features/growth-and-analytics/components/tables/DemographicLeadingCells";
+import { MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
+import {
+  AD_METRICS_DOUBLE_GRID_CLASS,
+  AD_DAILY_GRID_CLASS,
+  adMetricColumns,
+} from "@/features/growth-and-analytics/constants/campaigns/adMetricsTable";
+import type { AdDailyMetricsTableProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { getBreakdownTableMode } from "@/features/growth-and-analytics/utils/campaigns/breakdownTableMode";
+import { dayLabel } from "@/features/growth-and-analytics/utils/shared/formatters";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { cn } from "@/shared/lib/utils";
-
-import { DailyMetricsBreakdownSelect } from "./DailyMetricsBreakdownSelect";
-import { MobileLabel } from "./tableBits";
-import type {
-  AdDailyMetricsTableProps,
-  CampaignMetricCellsMetric,
-} from "../../types/components";
-import {
-  dayLabel,
-  formatCompact,
-  formatCpm,
-  formatCurrency,
-  formatFrequency,
-  formatPercent,
-} from "../../utils/shared/formatters";
-
-const GRID_CLASS =
-  "grid-cols-[0.85fr_repeat(8,minmax(0,0.72fr))]";
-const DOUBLE_GRID_CLASS =
-  "grid-cols-[0.6fr_0.6fr_repeat(8,minmax(0,0.72fr))]";
-
-const METRIC_COLUMNS = [
-  { label: "SPEND", align: "right" as const },
-  { label: "IMPRESSIONS", align: "right" as const },
-  { label: "REACH", align: "right" as const },
-  { label: "CLICKS", align: "right" as const },
-  { label: "CTR", align: "right" as const },
-  { label: "CPM", align: "right" as const },
-  { label: "FREQ.", align: "right" as const },
-  { label: "CONVERSIONS", align: "right" as const },
-];
-
-function MetricCells({
-  metrics,
-  currencyCode,
-}: {
-  metrics: CampaignMetricCellsMetric;
-  currencyCode: string;
-}) {
-  const ctr = metrics.impressions
-    ? Number(((metrics.clicks / metrics.impressions) * 100).toFixed(2))
-    : 0;
-
-  return (
-    <>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>SPEND</MobileLabel>
-        {formatCurrency(metrics.spend, currencyCode)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>IMPRESSIONS</MobileLabel>
-        {formatCompact(metrics.impressions)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>REACH</MobileLabel>
-        {formatCompact(metrics.reach)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>CLICKS</MobileLabel>
-        {formatCompact(metrics.clicks)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>CTR</MobileLabel>
-        {formatPercent(ctr)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>CPM</MobileLabel>
-        {formatCpm(metrics.cpm, currencyCode)}
-      </div>
-      <div className="text-right font-mono text-sm text-foreground">
-        <MobileLabel>FREQ.</MobileLabel>
-        {formatFrequency(metrics.frequency)}
-      </div>
-      <div className="text-right font-mono text-sm text-primary">
-        <MobileLabel>CONVERSIONS</MobileLabel>
-        {formatCompact(metrics.conversions)}
-      </div>
-    </>
-  );
-}
 
 export function AdDailyMetricsTable({
   rows,
@@ -91,23 +23,9 @@ export function AdDailyMetricsTable({
   isDemographicLoading,
   showDemographicBreakdown = true,
 }: AdDailyMetricsTableProps) {
-  const effectiveBreakdowns = showDemographicBreakdown ? breakdowns : [];
-  const hasAge = effectiveBreakdowns.includes("age");
-  const hasGender = effectiveBreakdowns.includes("gender");
-  const hasPlacement = effectiveBreakdowns.includes("placement");
-  const isBreakdown = hasAge || hasGender || hasPlacement;
-  const isTwoDimensional = hasAge && hasGender;
-  const gridClass = isTwoDimensional ? DOUBLE_GRID_CLASS : GRID_CLASS;
-  const leadingColumns = isTwoDimensional
-    ? [{ label: "AGE" }, { label: "GENDER" }]
-    : hasAge
-      ? [{ label: "AGE" }]
-      : hasGender
-        ? [{ label: "GENDER" }]
-        : hasPlacement
-          ? [{ label: "PLACEMENT" }]
-          : [{ label: "DATE" }];
-  const breakdownTitle = hasPlacement ? "Placement" : "Age & gender";
+  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "DATE" }]);
+  const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
+  const gridClass = isTwoDimensional ? AD_METRICS_DOUBLE_GRID_CLASS : AD_DAILY_GRID_CLASS;
 
   return (
     <DirectoryTable
@@ -118,7 +36,7 @@ export function AdDailyMetricsTable({
           : "Day-by-day spend and results for the selected period."
       }
       gridClass={gridClass}
-      columns={[...leadingColumns, ...METRIC_COLUMNS]}
+      columns={[...leadingColumns, ...adMetricColumns]}
       headerAside={
         showDemographicBreakdown ? (
           <ListingFiltersChrome
@@ -151,26 +69,8 @@ export function AdDailyMetricsTable({
                 row.isAgeSummary && "bg-muted/5",
               )}
             >
-              {isTwoDimensional ? (
-                <>
-                  <div className="text-sm font-medium text-foreground">
-                    <MobileLabel>AGE</MobileLabel>
-                    {row.age ?? ""}
-                  </div>
-                  <div className={cn("text-sm text-foreground", row.isAgeSummary && "font-medium")}>
-                    <MobileLabel>GENDER</MobileLabel>
-                    {row.gender ?? ""}
-                  </div>
-                </>
-              ) : (
-                <div className="text-sm font-medium text-foreground">
-                  <MobileLabel>
-                    {hasAge ? "AGE" : hasGender ? "GENDER" : "PLACEMENT"}
-                  </MobileLabel>
-                  {(hasAge ? row.age : hasGender ? row.gender : row.placement) ?? ""}
-                </div>
-              )}
-              <MetricCells metrics={row.metrics} currencyCode={currencyCode} />
+              <DemographicLeadingCells row={row} mode={mode} />
+              <AdMetricCells metrics={row.metrics} currencyCode={currencyCode} />
             </div>
           ))
         : rows.map((row) => (
@@ -185,7 +85,7 @@ export function AdDailyMetricsTable({
                 <MobileLabel>DATE</MobileLabel>
                 {dayLabel(row.date)}
               </div>
-              <MetricCells metrics={row} currencyCode={currencyCode} />
+              <AdMetricCells metrics={row} currencyCode={currencyCode} />
             </div>
           ))}
     </DirectoryTable>

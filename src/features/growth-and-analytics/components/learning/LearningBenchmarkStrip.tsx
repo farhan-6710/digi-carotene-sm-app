@@ -1,34 +1,8 @@
+import { LEARNING_MIN_HISTORY_DAYS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
+import type { LearningBenchmarkStripProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { benchmarkSummary } from "@/features/growth-and-analytics/utils/learning/campaignChangeFormat";
+import { kpiLabel } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
 import { Button } from "@/shared/ui/button";
-
-import type { CampaignLearningView } from "../../types/types";
-import { LEARNING_MIN_HISTORY_DAYS } from "../../constants/learning/campaignLearning";
-import { kpiLabel } from "../../utils/learning/defaultCampaignKpis";
-
-type LearningBenchmarkStripProps = {
-  view: CampaignLearningView;
-  canApprove: boolean;
-  onEdit?: () => void;
-  onHistory?: () => void;
-  onApprove: () => void;
-  onReject: () => void;
-  onDismissNewBest: () => void;
-};
-
-function benchmarkSummary(view: CampaignLearningView): string {
-  const b = view.benchmark;
-  if (!b) return "No benchmark yet";
-  if (b.mode === "auto") {
-    const method =
-      b.method === "top3"
-        ? "top 3 windows"
-        : b.method === "best"
-          ? "best window"
-          : "80th percentile";
-    return `Auto · ${method}`;
-  }
-  if (b.mode === "client_target") return "Client target";
-  return "Manual target";
-}
 
 export function LearningBenchmarkStrip({
   view,
@@ -53,7 +27,7 @@ export function LearningBenchmarkStrip({
               ? `Default · full history · Primary ${kpiLabel(kpiConfig.primaryKpi)}`
               : collecting
                 ? `Collecting history · ${learningMode.daysOfData} / ${LEARNING_MIN_HISTORY_DAYS} days`
-                : `${benchmarkSummary(view)} · Primary ${kpiLabel(kpiConfig.primaryKpi)}`}
+                : `${benchmarkSummary(view.benchmark)} · Primary ${kpiLabel(kpiConfig.primaryKpi)}`}
           </p>
           {benchmark?.needsReview ? (
             <p className="text-sm text-destructive">Needs review before trusting gaps.</p>

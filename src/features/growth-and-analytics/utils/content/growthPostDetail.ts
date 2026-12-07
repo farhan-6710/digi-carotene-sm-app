@@ -1,5 +1,8 @@
-import type { GrowthPostDetailView, PastPostMetric } from "../../types/types";
-import { calcPostEngagementRate, mapDbMediaTypeToUi } from "./instagramPostMetrics";
+import type {
+  GrowthPostDetailView,
+  PastPostMetric,
+} from "@/features/growth-and-analytics/types/content";
+import { calcPostEngagementRate, mapDbMediaTypeToUi } from "@/features/growth-and-analytics/utils/content/instagramPostMetrics";
 
 export function buildGrowthPostDetailView(
   post: PastPostMetric,

@@ -3,9 +3,8 @@ import { Pencil, Plus } from "lucide-react";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
-
-import { AdsPlatformBadge, MobileLabel } from "../tables/tableBits";
-import type { AdAccountsListProps } from "../../types/components";
+import { AdsPlatformBadge, MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
+import type { AdAccountsListProps } from "@/features/growth-and-analytics/types/accountComponents";
 
 const GRID_CLASS = "grid-cols-[1.4fr_1fr_1.1fr_0.8fr_0.5fr]";
 

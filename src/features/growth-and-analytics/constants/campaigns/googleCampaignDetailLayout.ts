@@ -1,4 +1,4 @@
-import type { GoogleCampaignKpiId } from "./googleCampaignTypeMatrix";
+import type { GoogleCampaignKpiId } from "@/features/growth-and-analytics/types/googleCampaigns";
 
 /** Fixed KPI summary rows on Google campaign detail (no picker). */
 export const GOOGLE_CAMPAIGN_SUMMARY_KPI_IDS: GoogleCampaignKpiId[] = [

@@ -3,12 +3,16 @@ import { useCallback, useMemo } from "react";
 import { fetchAdMetricsByAdId, fetchAdNeighborIds } from "@/services/growth/adMetricsService";
 import { fetchAdById } from "@/services/growth/adsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-import type { Ad, AdAccount, AdMetricRow, GrowthAdDetailView } from "../../types/types";
-import { filterAdMetricsByRange } from "../../utils/dashboard/dashboardDataFilters";
-import { buildGrowthAdDetailView } from "../../utils/campaigns/growthAdsetDetail";
-import { useGrowthDateRange } from "../shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "../shared/useGrowthSelectedAdAccount";
+import { filterAdMetricsByRange } from "@/features/growth-and-analytics/utils/dashboard/dashboardDataFilters";
+import { buildGrowthAdDetailView } from "@/features/growth-and-analytics/utils/campaigns/growthAdsetDetail";
+import { useGrowthDateRange } from "@/features/growth-and-analytics/hooks/shared/useGrowthDateRange";
+import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
+import type { AdAccount } from "@/features/growth-and-analytics/types/accounts";
+import type {
+  Ad,
+  AdMetricRow,
+  GrowthAdDetailView,
+} from "@/features/growth-and-analytics/types/ads";
 
 type AdDetailRaw = {
   ad: Ad;

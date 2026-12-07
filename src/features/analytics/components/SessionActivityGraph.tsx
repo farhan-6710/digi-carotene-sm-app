@@ -9,7 +9,7 @@ import {
   postActivityLevelClasses,
 } from "@/features/analytics/utils/postActivityLevels";
 import type { DayContribution } from "@/features/analytics/types/types";
-import { SessionActivityLegend } from "./SessionActivityLegend";
+import { SessionActivityLegend } from "@/features/analytics/components/SessionActivityLegend";
 
 const CELL_SIZE = "size-[11px] shrink-0";
 

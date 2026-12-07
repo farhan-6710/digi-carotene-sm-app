@@ -1,13 +1,13 @@
+import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
 import type {
   ContentPostRow,
   DailyMetricRow,
   InstagramDbMediaType,
   InstagramProfile,
   InteractionTotals,
-  OrganicAccount,
   PastPostMetric,
   PostRow,
-} from "../../types/types";
+} from "@/features/growth-and-analytics/types/content";
 
 export function mapDbMediaTypeToUi(
   mediaType: InstagramDbMediaType,

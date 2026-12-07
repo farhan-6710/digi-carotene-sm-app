@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { Keyboard, SendHorizontal } from "lucide-react";
 
-import type { AssistantComposerProps } from "../types/components";
+import type { AssistantComposerProps } from "@/features/growth-and-analytics/assistant/types/components";
 import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
 

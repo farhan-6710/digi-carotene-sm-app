@@ -1,103 +1,24 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  type ReactNode,
-} from "react";
-import { useSearchParams } from "react-router";
+import { useCallback, useEffect, useMemo } from "react";
 
-import {
-  fetchOrganicAccounts,
-  fetchOrganicAccountsByClientId,
-} from "@/services/growth/growthAccountsService";
-import { fetchInstagramProfiles } from "@/services/growth/instagramProfilesService";
-import { useFetch } from "@/shared/hooks/useFetch";
-
-import {
-  GROWTH_ORGANIC_ACCOUNT_PARAM,
-  GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY,
-} from "../constants/shared/growthUrlParams";
-import type { InstagramProfile, OrganicAccount } from "../types/types";
-import { useGrowthAccountsUpdated } from "../hooks/shared/useGrowthAccountsUpdated";
+import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
+import { useGrowthOrganicAccountsQuery } from "@/features/growth-and-analytics/hooks/accounts/useGrowthOrganicAccountsQuery";
 import {
   GrowthSelectedAccountContext,
   type GrowthSelectedAccountContextValue,
-} from "./growthSelectedAccountContext";
-
-const NO_ACCOUNTS: OrganicAccount[] = [];
-const NO_PROFILES: InstagramProfile[] = [];
-
-function readStoredOrganicAccountId(): string | null {
-  try {
-    return sessionStorage.getItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredOrganicAccountId(id: string | null): void {
-  try {
-    if (id) {
-      sessionStorage.setItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY, id);
-    } else {
-      sessionStorage.removeItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY);
-    }
-  } catch {
-    // Private mode / blocked storage — URL param still works on the same page.
-  }
-}
-
-function resolveOrganicAccount(
-  accounts: OrganicAccount[],
-  accountParam: string | null,
-): OrganicAccount | undefined {
-  if (accountParam) {
-    const fromUrl = accounts.find((account) => account.id === accountParam);
-    if (fromUrl) return fromUrl;
-  }
-
-  const storedId = readStoredOrganicAccountId();
-  if (storedId) {
-    const fromStorage = accounts.find((account) => account.id === storedId);
-    if (fromStorage) return fromStorage;
-  }
-
-  return accounts[0];
-}
+} from "@/features/growth-and-analytics/providers/growthSelectedAccountContext";
+import type { GrowthSelectedAccountProviderProps } from "@/features/growth-and-analytics/types/components";
+import {
+  resolveOrganicAccount,
+  writeStoredOrganicAccountId,
+} from "@/features/growth-and-analytics/utils/accounts/organicAccountSelection";
+import { useUrlParam } from "@/shared/hooks/useUrlParam";
 
 export function GrowthSelectedAccountProvider({
   children,
   clientId = null,
-}: {
-  children: ReactNode;
-  /** When set, only organic accounts linked to this client (client portal). */
-  clientId?: string | null;
-}) {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const loadAccounts = useCallback(() => {
-    if (clientId) {
-      return fetchOrganicAccountsByClientId(clientId);
-    }
-    return fetchOrganicAccounts();
-  }, [clientId]);
-
-  const {
-    data: accounts,
-    isLoading: isAccountsLoading,
-    error: accountsError,
-    reload: reloadAccounts,
-  } = useFetch(loadAccounts, NO_ACCOUNTS);
-
-  const loadProfiles = useCallback(() => fetchInstagramProfiles(), []);
-  const {
-    data: profiles,
-    isLoading: isProfilesLoading,
-    error: profilesError,
-    reload: reloadProfiles,
-  } = useFetch(loadProfiles, NO_PROFILES);
-
-  const accountParam = searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM);
+}: GrowthSelectedAccountProviderProps) {
+  const { accounts, profiles, isLoading, error } = useGrowthOrganicAccountsQuery(clientId);
+  const [accountParam, setAccountParam] = useUrlParam<string>(GROWTH_ORGANIC_ACCOUNT_PARAM, "");
 
   const activeAccount = useMemo(
     () => resolveOrganicAccount(accounts, accountParam),
@@ -125,26 +46,10 @@ export function GrowthSelectedAccountProvider({
   const setAccountId = useCallback(
     (id: string) => {
       writeStoredOrganicAccountId(id || null);
-      setSearchParams(
-        (current) => {
-          const next = new URLSearchParams(current);
-          if (id) {
-            next.set(GROWTH_ORGANIC_ACCOUNT_PARAM, id);
-          } else {
-            next.delete(GROWTH_ORGANIC_ACCOUNT_PARAM);
-          }
-          return next;
-        },
-        { replace: true },
-      );
+      setAccountParam(id);
     },
-    [setSearchParams],
+    [setAccountParam],
   );
-
-  useGrowthAccountsUpdated(async () => {
-    await reloadAccounts();
-    await reloadProfiles();
-  });
 
   const value = useMemo<GrowthSelectedAccountContextValue>(
     () => ({
@@ -153,8 +58,8 @@ export function GrowthSelectedAccountProvider({
       setAccountId,
       activeAccount,
       activeInstagramProfile,
-      isLoading: isAccountsLoading || isProfilesLoading,
-      error: accountsError ?? profilesError ?? null,
+      isLoading,
+      error,
       hasAccounts: accounts.length > 0,
     }),
     [
@@ -162,10 +67,8 @@ export function GrowthSelectedAccountProvider({
       activeAccount,
       activeInstagramProfile,
       setAccountId,
-      isAccountsLoading,
-      isProfilesLoading,
-      accountsError,
-      profilesError,
+      isLoading,
+      error,
     ],
   );
 

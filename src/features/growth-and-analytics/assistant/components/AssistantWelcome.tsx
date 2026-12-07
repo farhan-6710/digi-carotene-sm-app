@@ -1,9 +1,9 @@
-import { AssistantMark } from "./AssistantMark";
+import { AssistantMark } from "@/features/growth-and-analytics/assistant/components/AssistantMark";
 import {
   ASSISTANT_NAME,
   ASSISTANT_SUGGESTIONS,
-} from "../constants/assistantSuggestions";
-import type { AssistantWelcomeProps } from "../types/components";
+} from "@/features/growth-and-analytics/assistant/constants/assistantSuggestions";
+import type { AssistantWelcomeProps } from "@/features/growth-and-analytics/assistant/types/components";
 
 /** Empty state: who Pulse is, and starter analysis questions. */
 export function AssistantWelcome({ name, onAsk }: AssistantWelcomeProps) {

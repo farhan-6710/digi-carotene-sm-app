@@ -1,34 +1,13 @@
-import { useMemo } from "react";
-
+import { MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
+import { useGoogleDailyColumns } from "@/features/growth-and-analytics/hooks/campaigns/useGoogleDailyColumns";
+import type { GoogleCampaignDailyMetricsTableProps } from "@/features/growth-and-analytics/types/campaignComponents";
+import { dailyMetricsGridLayout } from "@/features/growth-and-analytics/utils/campaigns/dailyMetricsGridLayout";
+import { formatGoogleDailyMetricCell } from "@/features/growth-and-analytics/utils/campaigns/googleCampaignDailyMetrics";
+import { dayLabel } from "@/features/growth-and-analytics/utils/shared/formatters";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { usePersistedColumnIds } from "@/shared/hooks/usePersistedColumnIds";
-import { cn } from "@/shared/lib/utils";
 import { MultiSelect } from "@/shared/components/MultiSelect";
-
-import { MobileLabel } from "../tables/tableBits";
-import {
-  DAILY_METRICS_DEFAULT_COLUMN_IDS,
-  GOOGLE_DAILY_METRICS_COLUMNS_STORAGE_KEY,
-} from "../../constants/campaigns/googleCampaignDetailLayout";
-import {
-  GOOGLE_CAMPAIGN_KPI_DEFS,
-  type GoogleCampaignKpiId,
-  type GoogleCampaignTypeId,
-} from "../../constants/campaigns/googleCampaignTypeMatrix";
-import type { GrowthCampaignDetailView } from "../../types/types";
-import { dayLabel } from "../../utils/shared/formatters";
-import {
-  dailyMetricsGridLayout,
-  formatGoogleDailyMetricCell,
-} from "../../utils/campaigns/googleCampaignDailyMetrics";
-import { googleCampaignRenderableKpis } from "../../utils/campaigns/resolveGoogleCampaignType";
-
-type GoogleCampaignDailyMetricsTableProps = {
-  rows: GrowthCampaignDetailView["dailyRows"];
-  currencyCode: string;
-  typeId: GoogleCampaignTypeId;
-};
+import { cn } from "@/shared/lib/utils";
 
 /** Google daily table — pick any columns; right-click headers to reorder. */
 export function GoogleCampaignDailyMetricsTable({
@@ -36,48 +15,11 @@ export function GoogleCampaignDailyMetricsTable({
   currencyCode,
   typeId,
 }: GoogleCampaignDailyMetricsTableProps) {
-  const metricOptions = useMemo(
-    () =>
-      googleCampaignRenderableKpis(typeId).map((kpi) => ({
-        value: kpi.id,
-        label: kpi.label,
-      })),
-    [typeId],
-  );
-
-  const renderableIds = useMemo(
-    () => new Set(metricOptions.map((option) => option.value as GoogleCampaignKpiId)),
-    [metricOptions],
-  );
-
-  const { columnIds, setColumnIds, moveColumn } = usePersistedColumnIds(
-    GOOGLE_DAILY_METRICS_COLUMNS_STORAGE_KEY,
-    DAILY_METRICS_DEFAULT_COLUMN_IDS,
-    renderableIds,
-  );
-
-  const selectedMetrics = useMemo(
-    () =>
-      columnIds
-        .filter((id): id is GoogleCampaignKpiId =>
-          renderableIds.has(id as GoogleCampaignKpiId),
-        )
-        .map((id) => GOOGLE_CAMPAIGN_KPI_DEFS[id]),
-    [columnIds, renderableIds],
-  );
+  const { metricOptions, columnIds, setColumnIds, moveColumn, selectedMetrics, columns } =
+    useGoogleDailyColumns(typeId);
 
   const layout = dailyMetricsGridLayout(Math.max(selectedMetrics.length, 1));
 
-  const columns = [
-    { label: "DATE" },
-    ...selectedMetrics.map((metric) => ({
-      id: metric.id,
-      label: metric.label.toUpperCase(),
-      title: metric.label,
-      align: "right" as const,
-      reorderable: true,
-    })),
-  ];
 
   return (
     <DirectoryTable

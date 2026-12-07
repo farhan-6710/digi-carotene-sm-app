@@ -1,7 +1,9 @@
+import type { CampaignBenchmark } from "@/features/growth-and-analytics/types/benchmarks";
+import { fetchAdsetBenchmarkHistory } from "@/services/growth/adsetBenchmarkService";
+
 import { useCallback } from "react";
 
-import { fetchBenchmarkHistory } from "@/services/growth/campaignLearningService";
-import { fetchAdsetBenchmarkHistory } from "@/services/growth/adsetLearningService";
+import { fetchBenchmarkHistory } from "@/services/growth/campaignBenchmarkService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import {
   Sheet,
@@ -9,8 +11,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/shared/ui/sheet";
-
-import type { CampaignBenchmark } from "../../types/types";
 
 type BenchmarkHistorySheetProps = {
   open: boolean;
