@@ -1,25 +1,12 @@
 import { Link, useSearchParams } from "react-router";
 
 import { PostStatusFilter } from "@/shared/components/PostStatusFilter";
-import {
-  statusColors,
-  statusLabels,
-  statusText,
-} from "@/features/posts-management/constants/postsManagement";
-import {
-  REPORTS_DIRECTORY_ROW_GRID_CLASS,
-  reportsDirectoryConfig,
-} from "@/features/reports/constants/reportsDirectory";
-import {
-  encodeClientReportId,
-  formatPostedOn,
-  formatReportTableDate,
-} from "@/features/reports/utils/reportsUtils";
-import { buildClientReportPath } from "@/features/reports/utils/reportsUrlParams";
+import { ReportsTableRow } from "@/features/reports/components/ReportsTableRow";
+import { reportsDirectoryConfig } from "@/features/reports/constants/reportsDirectory";
+import { buildClientReportPath, encodeClientReportId } from "@/features/reports/utils/reportsPaths";
 import type { ReportsTableProps } from "@/features/reports/types/components";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { cn } from "@/shared/lib/utils";
 
 export function ReportsTable({
   summaries,
@@ -86,49 +73,7 @@ export function ReportsTable({
           </div>
 
           {summary.posts.map((row) => (
-            <div
-              key={row.id}
-              className={cn(
-                "grid gap-3 px-6 py-4 max-lg:space-y-2 lg:items-center lg:gap-4",
-                REPORTS_DIRECTORY_ROW_GRID_CLASS,
-              )}
-            >
-              <div className="text-sm text-muted-foreground max-lg:hidden">
-                {summary.clientName}
-              </div>
-
-              <div className="text-sm text-foreground max-lg:text-xs">
-                <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
-                  DATE{" "}
-                </span>
-                {formatReportTableDate(row.toBePostedDate)}
-              </div>
-
-              <div className="font-mono text-sm text-muted-foreground max-lg:text-xs">
-                <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
-                  TIME{" "}
-                </span>
-                {row.toBePostedTime}
-              </div>
-
-              <div>
-                <span
-                  className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusText[row.status]}`}
-                >
-                  <span
-                    className={`size-2 rounded-full ${statusColors[row.status]}`}
-                  />
-                  {statusLabels[row.status]}
-                </span>
-              </div>
-
-              <div className="text-sm text-muted-foreground max-lg:text-xs">
-                <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
-                  POSTED ON{" "}
-                </span>
-                {formatPostedOn(row.postedDate, row.postedTime)}
-              </div>
-            </div>
+            <ReportsTableRow key={row.id} row={row} clientName={summary.clientName} />
           ))}
         </div>
       ))}

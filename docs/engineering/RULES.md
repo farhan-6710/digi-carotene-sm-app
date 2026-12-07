@@ -11,12 +11,19 @@ Mandatory for every change, human or agent. If a rule blocks you, stop and ask t
 - No drive-by refactors. No one-line wrapper components.
 - Beginner-friendly: one function, one job. Readable paths over clever ones.
 
+### Consistency and reuse
+
+- **Search before writing.** Check `src/shared/` and [PLAYBOOK §22](../refactor/PLAYBOOK.md#22-shared-pieces--use-these-do-not-write-your-own) for an existing hook, component or util.
+- **Copy the existing pattern.** The same job is done the same way in every feature. If a pattern does not fit, ask; do not invent a second one.
+- **Readable over small.** Never compress code to meet the line limit (no comma expressions, no chained ternaries). Split the file instead.
+- **A split must have a reason.** Each new file does one named job. A hook that takes a pile of setters just to move lines out is the wrong split.
+
 ## 2. File size
 
 - **Hard limit: 120 lines per source file** (`.ts`, `.tsx`, `.php`). Split when larger.
 - Exempt: shadcn primitives in `src/shared/ui/` (lowercase file names), `*.test.ts`, SQL migrations, docs.
-- Files over the limit today are listed in [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). Do not grow them.
-- ESLint `max-lines` (warn) flags them: `bun run lint 2>&1 | grep -c max-lines`. How to split: [PLAYBOOK.md](./PLAYBOOK.md).
+- Some files are still over the limit (command in [PLAYBOOK §0](../refactor/PLAYBOOK.md#0-the-check-loop-after-every-file-or-small-group)). Do not grow them.
+- ESLint `max-lines` (warn) flags them: `bun run lint 2>&1 | grep -c max-lines`. How to split: [PLAYBOOK.md](../refactor/PLAYBOOK.md).
 
 ## 3. Folders
 
@@ -113,7 +120,7 @@ src/
 - One phase or task at a time. Stop for owner review after each.
 - Never mark work done without running the checks below and seeing them pass.
 - Update the docs that the change touches in the same change.
-- Track work in [TASKS.md](./TASKS.md). The owner commits to `main`.
+- Track work in [TASKS.md](./TASKS.md). Commit and push only when the owner asks. **A push to `main` deploys to the live site**, and the repository is public.
 
 Checks (all must pass):
 
@@ -124,4 +131,4 @@ bun test
 bun run build
 ```
 
-During the refactor, the `max-lines` count must only go down. The recipes and the per-step loop are in [PLAYBOOK.md](./PLAYBOOK.md).
+During the refactor, the `max-lines` count must only go down. The recipes and the per-step loop are in [PLAYBOOK.md](../refactor/PLAYBOOK.md).

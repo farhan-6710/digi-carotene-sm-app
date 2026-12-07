@@ -7,7 +7,7 @@ import {
   SALES_TD_CLASS,
   SALES_TH_CLASS,
 } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/components";
+import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
 import { formatInr, formatPercent } from "@/features/analytics/utils/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";

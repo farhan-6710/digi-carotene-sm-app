@@ -4,7 +4,7 @@ import { CLIENT_PRODUCTION_PLANNER_PATH } from "@/features/client-portal/constan
 import { useClientProductionPlanDetailQuery } from "@/features/client-portal/hooks/useClientProductionPlanDetailQuery";
 import { ProductionPlanContentsList } from "@/features/production-planner/components/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/features/production-planner/components/ProductionPlanSummaryCard";
-import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/components";
+import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/contentActions";
 import { updateProductionPlanItem } from "@/services/production/productionPlanItemsService";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";

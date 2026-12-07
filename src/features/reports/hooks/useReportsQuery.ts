@@ -13,9 +13,9 @@ import {
 } from "@/features/reports/utils/reportsFormat";
 import {
   buildClientReportSummaries,
-  buildReportStatCards,
   flattenReportRows,
 } from "@/features/reports/utils/reportsUtils";
+import { buildReportStatCards } from "@/features/reports/utils/reportStatCards";
 import {
   resolveStatusesForFetch,
   type PostStatusFilterState,

@@ -1,6 +1,6 @@
 # PHP scripts (Hostinger)
 
-Deploy this folder to `public_html/php/`. Deploy overview: **[docs/deploy.md](../../docs/deploy.md)**.
+Deploy this folder to `public_html/php/`. Deploy overview: **[docs/engineering/deploy.md](../../docs/engineering/deploy.md)**.
 
 PHP sends Resend emails and runs CRM cron jobs. Growth sync is browser TypeScript, not PHP.
 
@@ -16,4 +16,4 @@ PHP sends Resend emails and runs CRM cron jobs. Growth sync is browser TypeScrip
 
 Copy `config.example.php` → `config.php` (gitignored). Do not overwrite production `config.php` on upload.
 
-Cron schedule and paths: [docs/deploy.md](../../docs/deploy.md#hostinger-cron-commands).
+Cron schedule and paths: [docs/engineering/deploy.md](../../docs/engineering/deploy.md#hostinger-cron-commands).

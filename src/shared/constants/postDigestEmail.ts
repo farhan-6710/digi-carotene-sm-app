@@ -5,7 +5,7 @@ import type { StatusKey } from "@/features/posts-management/types/types";
  * Midnight post digest email — which sections each `team_members.team_role` receives.
  *
  * Domain: posts.to_be_posted_date, posts.status, projects.manager_id,
- * active sm_project_team_members (ended_at IS NULL). See docs/PRD.md.
+ * active sm_project_team_members (ended_at IS NULL). See docs/product/PRD.md.
  *
  * - Schedule day  → `posts.to_be_posted_date` (“To be posted on”)
  * - Status        → `posts.status` (`StatusKey`: editing | sent_for_approval |

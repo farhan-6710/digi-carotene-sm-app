@@ -1,6 +1,6 @@
 # Refactor playbook (v2)
 
-Step-by-step recipes for the refactor. Phase 1 recipes (§0–12) still apply. Phase 2 added the recipes below (projects + tasks reference features). Rules: [RULES.md](./RULES.md). Plan: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
+Step-by-step recipes for the refactor. Phase 1 recipes (§0–12) still apply. Phase 2 added the recipes below (projects + tasks reference features). Rules: [RULES.md](../engineering/RULES.md). Plan: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
 
 If a file does not fit a recipe, stop and ask. Do not invent a new pattern.
 
@@ -153,8 +153,8 @@ Shared open / edit / save / delete dialog state: `src/shared/hooks/useFormDialog
 - Holds `isOpen`, `editingId`, `values`, `isSaving`, `openAdd`, `openEdit`, `handleOpenChange`, `runSave(run → message)`, `runRemove(run(id) → message)`.
 - Toast order: success toast → `reload()` → close. On error: `setError` then error toast.
 - Feature hooks own domain validation and API calls; they call `runSave` / `runRemove` with a message string.
-- Validate **before** `runSave` so a bad form never flashes the saving spinner (noted in [MEMORY.md](./MEMORY.md)).
-- Examples: `useTaskDialog`, `useSubtaskDialog`. Compose into project dialogs only when toast/close order matches.
+- Validate **before** `runSave` so a bad form never flashes the saving spinner (noted in [MEMORY.md](../engineering/MEMORY.md)).
+- Examples: `useTaskDialog`, `useSubtaskDialog`, `useClientDialog`, `usePostDialog`. Project dialogs compose it through `useProjectDialogState`.
 
 ## 15. `useDialogConfirm`
 
@@ -211,3 +211,43 @@ A feature is "done" for the refactor when:
 - [ ] Pure utils with branching have a small `bun:test`.
 - [ ] `tsc`, lint (0 new errors), tests, and build pass.
 - [ ] Docs: TASKS / MEMORY / REFACTOR_PLAN progress row updated; owner smoke list for the touched flows.
+
+## 22. Shared pieces — use these, do not write your own
+
+Search `src/shared/` before writing a hook or component.
+
+| Need | Use |
+|------|-----|
+| Add / edit / delete dialog state | `shared/hooks/useFormDialogState` (`runSave`, `runRemove(task, rethrow?)`; a task returns a string or `{ type, message }`) |
+| One async action with busy flag, error banner and toast | `shared/hooks/useAsyncAction` (`run` resolves `true` on success) |
+| Filter / tab / sort kept in the URL | `shared/hooks/useUrlParam` |
+| Reload on app-wide "updated" events | `shared/hooks/useWindowEvents` (pass a constant array and a stable callback) |
+| Load data | `shared/hooks/useFetch` |
+| "← Back to …" link | `shared/components/BackLinkButton` |
+| Label / value row in a detail card | `shared/components/DetailRow` |
+| Pencil button in a clickable table row | `shared/components/DirectoryRowEditButton` |
+| Empty table cell | `shared/components/EmptyDash` |
+| Link typed without `https://` | `shared/utils/externalUrl` |
+| Show an action result toast | `showActionToast` in `shared/utils/showToast` |
+| Success / error value from a parser | `Result<T>` in `shared/types/result` |
+| Chat draft / send / edit / delete | `features/chat/hooks/useChatThread` (give it `create`, `update`, `remove`; spread `threadProps` into `TaskChat`) |
+| Task assignee text, priority / status badge | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` in `tasks-management` |
+| Column name above a table cell on mobile | `shared/components/MobileColumnLabel` |
+| Supabase relation (object or array) | `shared/utils/pickRelation` |
+
+## 23. Plan, then save (multi-step writes)
+
+When a save has checks and branches, split it:
+
+1. A pure planner in `utils/` returns `Result<Step[]>` and is tested.
+2. A small service in `services/<domain>/` runs the steps.
+3. The hook validates, calls both inside `runSave` / `run`, and returns the toast.
+
+Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPostsPage`.
+
+## 24. Traps already hit (do not repeat)
+
+- **Verify the test result line.** Run `bun test 2>&1 | grep -E "pass|fail"`. `tail -1` hides failures.
+- **Preserve odd behaviour.** "Needs attention" lists low priority first. It is kept and noted for the owner. Report such finds; do not fix them silently.
+- **Name collisions when inlining.** Several pages had a local `BackButton`; a bulk replace pointed one to the wrong route. Diff targets after any scripted edit.
+- **Scripted type moves** can break generics and relative imports. Run `tsc` right after.

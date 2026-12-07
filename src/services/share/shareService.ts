@@ -1,9 +1,7 @@
 import type { Post } from "@/features/posts-management/types/types";
 import type { ProductionPlanContent } from "@/features/production-planner/types/types";
-import {
-  mapProductionPlanRow,
-  type ProductionPlanRow,
-} from "@/services/production/productionPlansService";
+import type { ProductionPlanRow } from "@/features/production-planner/types/rows";
+import { mapProductionPlanRow } from "@/services/production/productionPlanMappers";
 import { mapPostRow, type PostRow } from "@/services/posts/postMappers";
 import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import type {

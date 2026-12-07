@@ -1,16 +1,5 @@
-import type { ProductionPlan } from "@/features/production-planner/types/types";
-
-export type ProductionPlanFormValues = {
-  clientId: string;
-  planName: string;
-  planDescription: string;
-  shootDate: string;
-  reelsCount: string;
-  imagesCount: string;
-  carouselsCount: string;
-  managerId: string;
-  shootInchargeId: string;
-};
+import type { CreateProductionPlanInput, ProductionPlan } from "@/features/production-planner/types/types";
+import type { ProductionPlanFormValues } from "@/features/production-planner/types/planForm";
 
 export const emptyProductionPlanFormValues = (): ProductionPlanFormValues => ({
   clientId: "",
@@ -93,4 +82,19 @@ export function formatPlanDeliverables(plan: ProductionPlan): string {
 export function getProductionPlanDisplayLabel(plan: ProductionPlan): string {
   const clientName = plan.clients?.client_name;
   return clientName ? `${plan.plan_name} (${clientName})` : plan.plan_name;
+}
+
+/** Create / update payload from the form (blank counts → 0). */
+export function toPlanInput(values: ProductionPlanFormValues): CreateProductionPlanInput {
+  return {
+    clientId: values.clientId,
+    planName: values.planName.trim(),
+    planDescription: values.planDescription.trim() || null,
+    shootDate: values.shootDate,
+    reelsCount: parseInt(values.reelsCount, 10) || 0,
+    imagesCount: parseInt(values.imagesCount, 10) || 0,
+    carouselsCount: parseInt(values.carouselsCount, 10) || 0,
+    managerId: values.managerId,
+    shootInchargeId: values.shootInchargeId,
+  };
 }

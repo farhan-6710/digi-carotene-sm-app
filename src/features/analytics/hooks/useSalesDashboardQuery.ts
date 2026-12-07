@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import type { SalesDashboardData, SalesPeriod } from "@/features/analytics/types/types";
+import type { SalesDashboardData, SalesPeriod } from "@/features/analytics/types/sales";
 import { fetchSalesDashboardData } from "@/services/analytics/salesDashboardService";
 import { useFetch } from "@/shared/hooks/useFetch";
 

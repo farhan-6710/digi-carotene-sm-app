@@ -1,5 +1,4 @@
-import { CheckCircle2, Pencil, XCircle } from "lucide-react";
-
+import { ShootBookingActions } from "@/features/shoot-bookings/components/ShootBookingActions";
 import { ShootBookingStatusBadge } from "@/features/shoot-bookings/components/ShootBookingStatusBadge";
 import {
   shootBookingsDirectoryConfig,
@@ -11,12 +10,9 @@ import {
   formatDuration,
   formatShootDate,
   hasShootStarted,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+} from "@/features/shoot-bookings/utils/shootClockUtils";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
-
-const actionButtonClassName = "size-8 rounded-lg text-muted-foreground hover:text-foreground";
 
 export function ShootBookingsTable({
   title,
@@ -45,7 +41,6 @@ export function ShootBookingsTable({
       headerAside={filters}
     >
       {bookings.map((booking) => {
-        const isOpen = booking.status === "booked";
         const started = hasShootStarted(booking.shoot_date, booking.start_time);
         return (
           <div
@@ -79,41 +74,14 @@ export function ShootBookingsTable({
               {booking.plan_name ?? "—"}
             </p>
             <ShootBookingStatusBadge status={booking.status} />
-            <div className="flex justify-end gap-1">
-              {isOpen && onEdit && !started ? (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={actionButtonClassName}
-                  onClick={() => onEdit(booking)}
-                >
-                  <Pencil className="size-3.5" />
-                  <span className="sr-only">Edit shoot time</span>
-                </Button>
-              ) : null}
-              {isOpen && canComplete ? (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={actionButtonClassName}
-                  onClick={() => onStatusChange({ booking, status: "completed" })}
-                >
-                  <CheckCircle2 className="size-3.5" />
-                  <span className="sr-only">Mark completed</span>
-                </Button>
-              ) : null}
-              {isOpen && canCancel && (canComplete || !started) ? (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn(actionButtonClassName, "hover:text-destructive")}
-                  onClick={() => onStatusChange({ booking, status: "cancelled" })}
-                >
-                  <XCircle className="size-3.5" />
-                  <span className="sr-only">Cancel shoot</span>
-                </Button>
-              ) : null}
-            </div>
+            <ShootBookingActions
+              booking={booking}
+              hasStarted={started}
+              canComplete={canComplete}
+              canCancel={canCancel}
+              onEdit={onEdit}
+              onStatusChange={onStatusChange}
+            />
           </div>
         );
       })}

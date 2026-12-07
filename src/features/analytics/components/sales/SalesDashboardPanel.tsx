@@ -8,7 +8,7 @@ import { SalesLostReasonsChart } from "@/features/analytics/components/sales/Sal
 import { SalesRepTable } from "@/features/analytics/components/sales/SalesRepTable";
 import { SalesSourceTable } from "@/features/analytics/components/sales/SalesSourceTable";
 import { useSalesDashboard } from "@/features/analytics/hooks/useSalesDashboard";
-import type { SalesDashboardPanelProps } from "@/features/analytics/types/components";
+import type { SalesDashboardPanelProps } from "@/features/analytics/types/salesComponents";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";

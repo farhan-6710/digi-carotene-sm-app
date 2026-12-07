@@ -39,4 +39,4 @@ scripts/php/config.php
 !.env.example
 
 # Local-only notes (this repository is public)
-docs/private/
+*.private.md

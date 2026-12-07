@@ -4,7 +4,7 @@ import type { useContentCard } from "@/features/production-planner/hooks/useCont
 
 import type { SocialPlatform } from "@/features/posts-management/constants/postsManagement";
 import type { PostType } from "@/features/posts-management/types/types";
-import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/components";
+import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/contentActions";
 import type { ProductionPlanApprovalStatus, ProductionPlanContent } from "@/features/production-planner/types/types";
 
 /** Editable copy of one content item (strings while editing). */

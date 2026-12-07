@@ -1,172 +1,71 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
+import type { UseProductionPlanDialogOptions } from "@/features/production-planner/types/hooks";
+import type { ProductionPlanFormValues } from "@/features/production-planner/types/planForm";
 import type { ProductionPlan } from "@/features/production-planner/types/types";
 import {
   emptyProductionPlanFormValues,
   planToFormValues,
+  toPlanInput,
   validateProductionPlanForm,
-  type ProductionPlanFormValues,
 } from "@/features/production-planner/utils/productionPlanFormUtils";
 import {
   createProductionPlan,
   deleteProductionPlan,
   updateProductionPlan,
 } from "@/services/production/productionPlansService";
+import { useFormDialogState } from "@/shared/hooks/useFormDialogState";
 import { showToast } from "@/shared/utils/showToast";
 
-type UseProductionPlanDialogOptions = {
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useProductionPlanDialog({
-  reload,
-  setError,
-}: UseProductionPlanDialogOptions) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [values, setValues] = useState<ProductionPlanFormValues>(
-    emptyProductionPlanFormValues,
-  );
-
-  const resetForm = useCallback(() => {
-    setValues(emptyProductionPlanFormValues());
-    setEditingPlanId(null);
-  }, []);
-
-  const onFieldChange = useCallback(
-    (field: keyof ProductionPlanFormValues, value: string) => {
-      setValues((current) => ({ ...current, [field]: value }));
-    },
-    [],
-  );
-
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      setIsOpen(open);
-      if (!open) {
-        resetForm();
-      }
-    },
-    [resetForm],
-  );
-
-  const openAddDialog = useCallback(() => {
-    resetForm();
-    setIsOpen(true);
-  }, [resetForm]);
-
-  const openEditDialog = useCallback((plan: ProductionPlan) => {
-    setEditingPlanId(plan.id);
-    setValues(planToFormValues(plan));
-    setIsOpen(true);
-  }, []);
+export function useProductionPlanDialog({ reload, setError }: UseProductionPlanDialogOptions) {
+  const form = useFormDialogState<ProductionPlanFormValues>({
+    emptyValues: emptyProductionPlanFormValues,
+    reload,
+    setError,
+    saveErrorMessage: "Failed to save production plan.",
+    deleteErrorMessage: "Failed to delete production plan.",
+  });
+  const { values, setValues, editingId, runSave, runRemove, openAdd, openEdit } = form;
 
   const savePlan = useCallback(async () => {
-    if (isSaving) {
-      return;
-    }
-
     const validationError = validateProductionPlanForm(values);
     if (validationError) {
       setError(validationError);
       showToast("error", validationError);
       return;
     }
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
-      const payload = {
-        clientId: values.clientId,
-        planName: values.planName.trim(),
-        planDescription: values.planDescription.trim() || null,
-        shootDate: values.shootDate,
-        reelsCount: parseInt(values.reelsCount, 10) || 0,
-        imagesCount: parseInt(values.imagesCount, 10) || 0,
-        carouselsCount: parseInt(values.carouselsCount, 10) || 0,
-        managerId: values.managerId,
-        shootInchargeId: values.shootInchargeId,
-      };
-
-      const planName = values.planName.trim();
-
-      if (editingPlanId) {
-        await updateProductionPlan(editingPlanId, payload);
-        showToast(
-          "success",
-          `Production plan "${planName}" updated successfully.`,
-        );
-      } else {
-        await createProductionPlan(payload);
-        showToast(
-          "success",
-          `Production plan "${planName}" added successfully.`,
-        );
+    await runSave(async () => {
+      const input = toPlanInput(values);
+      if (editingId) {
+        await updateProductionPlan(editingId, input);
+        return `Production plan "${input.planName}" updated successfully.`;
       }
-
-      await reload();
-      handleOpenChange(false);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to save production plan.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
-    }
-  }, [editingPlanId, handleOpenChange, isSaving, reload, setError, values]);
+      await createProductionPlan(input);
+      return `Production plan "${input.planName}" added successfully.`;
+    });
+  }, [editingId, runSave, setError, values]);
 
   const removePlan = useCallback(async () => {
-    if (!editingPlanId || isSaving) {
-      return;
-    }
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
-      const planName = values.planName.trim();
-      await deleteProductionPlan(editingPlanId);
-      await reload();
-      handleOpenChange(false);
-      showToast(
-        "success",
-        `Production plan "${planName}" deleted successfully.`,
-      );
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : "Failed to delete production plan.";
-      setError(message);
-      showToast("error", message);
-    } finally {
-      setIsSaving(false);
-    }
-  }, [
-    editingPlanId,
-    handleOpenChange,
-    isSaving,
-    reload,
-    setError,
-    values.planName,
-  ]);
+    const planName = values.planName.trim();
+    await runRemove(async (planId) => {
+      await deleteProductionPlan(planId);
+      return `Production plan "${planName}" deleted successfully.`;
+    });
+  }, [runRemove, values.planName]);
 
   return {
-    openAddDialog,
-    openEditDialog,
+    openAddDialog: useCallback(() => openAdd(), [openAdd]),
+    openEditDialog: useCallback((plan: ProductionPlan) => openEdit(plan.id, planToFormValues(plan)), [openEdit]),
     dialog: {
-      open: isOpen,
-      onOpenChange: handleOpenChange,
-      isEditing: editingPlanId !== null,
-      isSaving,
+      open: form.isOpen,
+      onOpenChange: form.handleOpenChange,
+      isEditing: editingId !== null,
+      isSaving: form.isSaving,
       values,
-      onFieldChange,
+      onFieldChange: (field: keyof ProductionPlanFormValues, value: string) =>
+        setValues((current) => ({ ...current, [field]: value })),
       onSave: savePlan,
-      onDelete: editingPlanId ? removePlan : undefined,
+      onDelete: editingId ? removePlan : undefined,
     },
   };
 }

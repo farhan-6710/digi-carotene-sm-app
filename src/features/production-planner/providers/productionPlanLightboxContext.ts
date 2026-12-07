@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/components";
+import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/contentActions";
 import type { ProductionPlanContent } from "@/features/production-planner/types/types";
 
 export type ProductionPlanLightboxActions = {

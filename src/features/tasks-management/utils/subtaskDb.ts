@@ -1,10 +1,7 @@
 import type { SubtaskRow } from "@/features/tasks-management/types/taskRows";
 import type { Subtask } from "@/features/tasks-management/types/types";
-import {
-  fallbackAssignees,
-  mapAssigneeRows,
-  pickRelation,
-} from "@/features/tasks-management/utils/taskRowUtils";
+import { fallbackAssignees, mapAssigneeRows } from "@/features/tasks-management/utils/taskRowUtils";
+import { pickRelation } from "@/shared/utils/pickRelation";
 
 export function mapSubtaskRow(row: SubtaskRow): Subtask {
   const linkedAssignees = mapAssigneeRows(row.subtask_assignees);

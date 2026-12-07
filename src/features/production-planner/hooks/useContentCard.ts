@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { ContentApprovalField, ContentFormValues } from "@/features/production-planner/types/contentCard";
-import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/components";
+import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/contentActions";
 import type { ProductionPlanApprovalStatus } from "@/features/production-planner/types/types";
 import {
   areAllContentApprovalsApproved,

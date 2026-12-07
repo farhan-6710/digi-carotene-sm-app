@@ -8,9 +8,8 @@ import {
   parseReportDateParam,
   parseReportDateRangeFromSearchParams,
   parseReportStatusFilterFromSearchParams,
-  REPORT_FROM_PARAM,
-  REPORT_TO_PARAM,
 } from "@/features/reports/utils/reportsUrlParams";
+import { REPORT_FROM_PARAM, REPORT_TO_PARAM } from "@/features/reports/constants/reportsUrlParams";
 
 export function useReportsManagement() {
   const hasRestoredFromUrl = useRef(false);

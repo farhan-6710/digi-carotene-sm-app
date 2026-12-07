@@ -92,4 +92,4 @@ Tables, relationships and migrations: [database.md](./database.md).
 | `notifications` | team | inbox |
 | `analytics`, `reports` | team | agency activity, sales dashboard, reports |
 | `growth-and-analytics` | team + client | Meta / Google dashboards, learning, custom reports, assistant |
-| `crm` | team (sales) | Sales CRM ([sales-crm.md](./sales-crm.md)) |
+| `crm` | team (sales) | Sales CRM ([sales-crm.md](../product/sales-crm.md)) |

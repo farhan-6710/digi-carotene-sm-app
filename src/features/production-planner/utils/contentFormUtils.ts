@@ -1,7 +1,7 @@
 import { DEFAULT_POST_TYPE, type SocialPlatform } from "@/features/posts-management/constants/postsManagement";
 import type { ContentFormValues } from "@/features/production-planner/types/contentCard";
-import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/components";
-import type { ProductionPlanContent } from "@/features/production-planner/types/types";
+import type { ProductionPlanContentSavePayload } from "@/features/production-planner/types/contentActions";
+import type { CreateProductionPlanContentInput, ProductionPlanContent } from "@/features/production-planner/types/types";
 
 export function contentToFormValues(content: ProductionPlanContent): ContentFormValues {
   return {
@@ -59,5 +59,28 @@ export function buildContentPayload(
     shootInchargeApproval: values.shootInchargeApproval,
     clientApproval: values.clientApproval,
     shootCompleted: canEditShootCompleted ? values.shootCompleted : content.shoot_completed,
+  };
+}
+
+/** A copy of content for the same plan, with approvals and shoot state reset. */
+export function toDuplicateContentInput(
+  content: ProductionPlanContent,
+  productionPlanId: string,
+): CreateProductionPlanContentInput {
+  return {
+    productionPlanId,
+    itemName: `${content.item_name} (copy)`,
+    shootDate: content.shoot_date,
+    contextDescription: content.context_description,
+    contentPillar: content.content_pillar,
+    script: content.script,
+    referenceLink: content.reference_link,
+    postType: content.post_type,
+    socials: content.socials,
+    managerApproval: "pending",
+    shootInchargeApproval: "pending",
+    clientApproval: "pending",
+    shootCompleted: false,
+    shootNotes: null,
   };
 }

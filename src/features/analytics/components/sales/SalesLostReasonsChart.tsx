@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
 import { UNSPECIFIED_LOST_REASON } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/components";
+import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
 import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 

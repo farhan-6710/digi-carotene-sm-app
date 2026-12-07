@@ -1,11 +1,7 @@
 import type { NestedProject, TaskRow } from "@/features/tasks-management/types/taskRows";
 import type { Task, TaskMemberRef, TaskProjectRef } from "@/features/tasks-management/types/types";
-import {
-  fallbackAssignees,
-  mapAssigneeRows,
-  pickRelation,
-  resolveClientRef,
-} from "@/features/tasks-management/utils/taskRowUtils";
+import { fallbackAssignees, mapAssigneeRows, resolveClientRef } from "@/features/tasks-management/utils/taskRowUtils";
+import { pickRelation } from "@/shared/utils/pickRelation";
 
 function mapNestedProject(project: NestedProject | null): TaskProjectRef | null {
   if (!project) return null;

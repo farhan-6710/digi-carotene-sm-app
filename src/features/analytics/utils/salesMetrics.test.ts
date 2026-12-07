@@ -5,16 +5,15 @@ import type {
   SalesLeadRow,
   SalesPeriod,
   SalesStageChange,
-} from "@/features/analytics/types/types";
+} from "@/features/analytics/types/sales";
+import { buildFollowUpHealth, buildRepActivity } from "@/features/analytics/utils/salesActivityMetrics";
+import { buildSalesMetrics } from "@/features/analytics/utils/salesMetrics";
 import {
-  buildFollowUpHealth,
   buildLostReasons,
-  buildRepActivity,
   buildSalesFunnel,
   buildSalesKpis,
-  buildSalesMetrics,
   buildSourcePerformance,
-} from "@/features/analytics/utils/salesMetrics";
+} from "@/features/analytics/utils/salesPipelineMetrics";
 import { groupHistoryByLead, median, previousPeriod } from "@/features/analytics/utils/salesPeriodUtils";
 
 // 3 Dec 2026, 19:23 IST.

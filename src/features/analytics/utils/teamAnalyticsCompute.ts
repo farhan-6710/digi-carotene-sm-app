@@ -1,5 +1,3 @@
-import { Briefcase, FolderKanban, UserRound, UserX } from "lucide-react";
-
 import type {
   CategoryDatum,
   EntityPostBreakdown,
@@ -13,7 +11,6 @@ import {
   type TeamMemberRole,
 } from "@/features/team-management/constants/teamMemberRoles";
 import type { TeamMember } from "@/features/team-management/types/types";
-import type { StatCardItem } from "@/shared/types/statsCards";
 
 const ROLE_COLORS: Record<TeamMemberRole, string> = {
   sm_executive: "var(--chart-1)",
@@ -89,52 +86,4 @@ export function buildManagerWorkloadChart(
   return workload
     .slice(0, limit)
     .map((row) => ({ label: row.name, value: row.total }));
-}
-
-export function buildTeamStatCards(
-  members: TeamMember[],
-  projects: ProjectListItem[],
-): StatCardItem[] {
-  const assignedIds = new Set<string>();
-  for (const project of projects) {
-    assignedIds.add(project.manager_id);
-    for (const memberId of project.team_member_ids) {
-      assignedIds.add(memberId);
-    }
-  }
-
-  const managersCount = new Set(projects.map((project) => project.manager_id)).size;
-  const unassigned = members.filter((member) => !assignedIds.has(member.id)).length;
-
-  return [
-    {
-      id: "team-total",
-      label: "Team Members",
-      value: String(members.length),
-      description: "People on the team",
-      icon: UserRound,
-    },
-    {
-      id: "team-managers",
-      label: "Active Managers",
-      value: String(managersCount),
-      description: "Members managing projects",
-      icon: Briefcase,
-    },
-    {
-      id: "team-projects",
-      label: "Active Projects",
-      value: String(projects.length),
-      description: "Projects in progress",
-      icon: FolderKanban,
-    },
-    {
-      id: "team-unassigned",
-      label: "Unassigned",
-      value: String(unassigned),
-      description: "Members without a project",
-      icon: UserX,
-      trend: unassigned > 0 ? "negative" : "positive",
-    },
-  ];
 }

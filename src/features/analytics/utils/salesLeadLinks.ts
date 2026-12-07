@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import { LEADS_LINK_PARAM } from "@/features/analytics/constants/salesDashboard";
-import type { SalesFilters, SalesPeriod } from "@/features/analytics/types/types";
+import type { SalesFilters, SalesPeriod } from "@/features/analytics/types/sales";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import type { LeadStage } from "@/features/crm/types/types";
 

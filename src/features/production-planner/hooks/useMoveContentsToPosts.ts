@@ -1,194 +1,79 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 
-import { DEFAULT_POST_TIME } from "@/features/posts-management/constants/postSchedule";
-import { DEFAULT_POST_TYPE } from "@/features/posts-management/constants/postsManagement";
-import type { ProductionPlanContent } from "@/features/production-planner/types/types";
-import {
-  canMoveContentToPosts,
-  getContentPostScheduleDate,
-} from "@/features/production-planner/utils/moveContentsToPostsUtils";
+import { useContentSelection } from "@/features/production-planner/hooks/useContentSelection";
+import type { UseMoveContentsToPostsOptions } from "@/features/production-planner/types/hooks";
+import { canMoveContentToPosts, toPostFromContent } from "@/features/production-planner/utils/moveContentsToPostsUtils";
 import { getProjectDisplayLabel } from "@/features/sm-projects/utils/projectFormUtils";
 import { createPost } from "@/services/posts/postMutationsService";
 import { updateProductionPlanItem } from "@/services/production/productionPlanItemsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { useAsyncAction } from "@/shared/hooks/useAsyncAction";
 import { showToast } from "@/shared/utils/showToast";
 
-type UseMoveContentsToPostsOptions = {
-  clientId: string;
-  planShootDate: string;
-  contents: ProductionPlanContent[];
-  enabled: boolean;
-  reload: () => Promise<void>;
-  setError: (message: string | null) => void;
-};
-
-export function useMoveContentsToPosts({
-  clientId,
-  planShootDate,
-  contents,
-  enabled,
-  reload,
-  setError,
-}: UseMoveContentsToPostsOptions) {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+/** Pick shoot-completed contents and create calendar posts for them on one project. */
+export function useMoveContentsToPosts(options: UseMoveContentsToPostsOptions) {
+  const { clientId, planShootDate, contents, enabled, reload, setError } = options;
+  const selection = useContentSelection(contents);
+  const { selectedIds, clearSelection } = selection;
+  const { run, isRunning: isMoving } = useAsyncAction(setError);
   const [moveOpen, setMoveOpen] = useState(false);
-  const [isMoving, setIsMoving] = useState(false);
   const [isLoadingProjects, setIsLoadingProjects] = useState(false);
-  const [projects, setProjects] = useState<{ id: string; label: string }[]>(
-    [],
-  );
-
-  const eligibleIds = useMemo(
-    () => contents.filter(canMoveContentToPosts).map((item) => item.id),
-    [contents],
-  );
-
-  const activeSelectedIds = useMemo(
-    () => selectedIds.filter((id) => eligibleIds.includes(id)),
-    [eligibleIds, selectedIds],
-  );
-
-  const toggleContentSelected = useCallback((contentId: string) => {
-    setSelectedIds((current) =>
-      current.includes(contentId)
-        ? current.filter((id) => id !== contentId)
-        : [...current, contentId],
-    );
-  }, []);
-
-  const toggleSelectAllEligible = useCallback(() => {
-    setSelectedIds((current) => {
-      const active = current.filter((id) => eligibleIds.includes(id));
-      return active.length === eligibleIds.length ? [] : eligibleIds;
-    });
-  }, [eligibleIds]);
+  const [projects, setProjects] = useState<{ id: string; label: string }[]>([]);
 
   const openMoveTo = useCallback(async () => {
-    if (activeSelectedIds.length === 0) {
+    if (selectedIds.length === 0) {
       showToast("info", "Select at least one shoot-completed content.");
       return;
     }
-
     setMoveOpen(true);
     setIsLoadingProjects(true);
     try {
       const rows = await fetchProjectsByClientId(clientId);
       setProjects(
-        rows
-          .filter((project) => project.is_active)
-          .map((project) => ({
-            id: project.id,
-            label: getProjectDisplayLabel(project),
-          })),
+        rows.filter((row) => row.is_active).map((row) => ({ id: row.id, label: getProjectDisplayLabel(row) })),
       );
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to load projects.";
+      const message = err instanceof Error ? err.message : "Failed to load projects.";
       setError(message);
       showToast("error", message);
       setMoveOpen(false);
     } finally {
       setIsLoadingProjects(false);
     }
-  }, [activeSelectedIds.length, clientId, setError]);
+  }, [clientId, selectedIds.length, setError]);
 
   const moveToProject = useCallback(
     async (projectId: string) => {
-      if (isMoving || activeSelectedIds.length === 0) return;
-
-      setIsMoving(true);
-      setError(null);
-
-      let movedCount = 0;
-
-      try {
-        for (const contentId of activeSelectedIds) {
-          const content = contents.find((item) => item.id === contentId);
-          if (!content || !canMoveContentToPosts(content)) continue;
-
-          const scheduleDate = getContentPostScheduleDate(
-            content,
-            planShootDate,
-          );
-          if (!scheduleDate) {
-            throw new Error(
-              `"${content.item_name}" needs a shoot date before it can be moved.`,
-            );
+      if (selectedIds.length === 0) return;
+      await run(
+        async () => {
+          let moved = 0;
+          try {
+            for (const contentId of selectedIds) {
+              const content = contents.find((item) => item.id === contentId);
+              if (!content || !canMoveContentToPosts(content)) continue;
+              const post = await createPost(toPostFromContent(content, projectId, planShootDate));
+              await updateProductionPlanItem(contentId, { movedToPostId: post.id });
+              moved += 1;
+            }
+          } catch (err) {
+            // Earlier contents may already be moved, so refresh before showing the error.
+            await reload();
+            throw err;
           }
-
-          const post = await createPost({
-            projectId,
-            postTitle: content.item_name.trim() || null,
-            postType: content.post_type || DEFAULT_POST_TYPE,
-            socials: content.socials?.length ? content.socials : null,
-            postLinks: null,
-            toBePostedOn: {
-              date: scheduleDate,
-              time: DEFAULT_POST_TIME,
-            },
-            posted: null,
-            status: "editing",
-            contentPillar: content.content_pillar,
-            contextDescription: content.context_description,
-            script: content.script,
-            referenceLink: content.reference_link,
-            shootDate: content.shoot_date,
-            shootNotes: content.shoot_notes,
-            sourceProductionPlanItemId: content.id,
-          });
-
-          await updateProductionPlanItem(contentId, {
-            movedToPostId: post.id,
-          });
-          movedCount += 1;
-        }
-
-        showToast(
-          "success",
-          movedCount === 1
-            ? "1 content moved to the postings calendar."
-            : `${movedCount} contents moved to the postings calendar.`,
-        );
-        setSelectedIds([]);
-        setMoveOpen(false);
-        await reload();
-      } catch (err) {
-        const message =
-          err instanceof Error
-            ? err.message
-            : "Failed to move content to posts.";
-        setError(message);
-        showToast("error", message);
-        await reload();
-      } finally {
-        setIsMoving(false);
-      }
+          showToast(
+            "success",
+            moved === 1 ? "1 content moved to the postings calendar." : `${moved} contents moved to the postings calendar.`,
+          );
+          clearSelection();
+          setMoveOpen(false);
+          await reload();
+        },
+        { errorMessage: "Failed to move content to posts." },
+      );
     },
-    [
-      activeSelectedIds,
-      contents,
-      isMoving,
-      planShootDate,
-      reload,
-      setError,
-    ],
+    [clearSelection, contents, planShootDate, reload, run, selectedIds],
   );
 
-  return {
-    enabled,
-    selectedIds: activeSelectedIds,
-    eligibleCount: eligibleIds.length,
-    allEligibleSelected:
-      eligibleIds.length > 0 &&
-      activeSelectedIds.length === eligibleIds.length,
-    toggleContentSelected,
-    toggleSelectAllEligible,
-    moveOpen,
-    setMoveOpen,
-    openMoveTo,
-    moveToProject,
-    projects,
-    isLoadingProjects,
-    isMoving,
-  };
+  return { enabled, ...selection, moveOpen, setMoveOpen, openMoveTo, moveToProject, projects, isLoadingProjects, isMoving };
 }

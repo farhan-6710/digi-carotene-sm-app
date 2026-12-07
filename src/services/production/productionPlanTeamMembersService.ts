@@ -1,47 +1,24 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
+import type { PlanAssignmentRow, PlanRoleRow } from "@/features/production-planner/types/rows";
+import { pickRelation } from "@/shared/utils/pickRelation";
 import type {
   MemberPlanAssignment,
   MemberPlanRoleAssignment,
 } from "@/features/team-management/types/types";
 
-type AssignmentRow = MemberPlanAssignment & {
-  production_plans:
-    | MemberPlanAssignment["production_plans"]
-    | MemberPlanAssignment["production_plans"][];
-};
+const normalizeAssignment = (row: PlanAssignmentRow): MemberPlanAssignment => ({
+  ...row,
+  production_plans: pickRelation(row.production_plans),
+});
 
-type PlanRoleRow = {
-  id: string;
-  plan_name: string;
-  client_id: string;
-  clients:
-    | { id: string; client_name: string }
-    | { id: string; client_name: string }[]
-    | null;
-};
-
-function pickRelation<T>(value: T | T[] | null | undefined): T | null {
-  if (!value) return null;
-  return Array.isArray(value) ? (value[0] ?? null) : value;
-}
-
-function normalizeAssignment(row: AssignmentRow): MemberPlanAssignment {
-  return { ...row, production_plans: pickRelation(row.production_plans) };
-}
-
-function mapRoleRow(
-  row: PlanRoleRow,
-  role: MemberPlanRoleAssignment["role"],
-): MemberPlanRoleAssignment {
-  return {
-    id: row.id,
-    plan_name: row.plan_name,
-    client_id: row.client_id,
-    role,
-    clients: pickRelation(row.clients),
-  };
-}
+const toRoleAssignment = (row: PlanRoleRow, role: MemberPlanRoleAssignment["role"]): MemberPlanRoleAssignment => ({
+  id: row.id,
+  plan_name: row.plan_name,
+  client_id: row.client_id,
+  role,
+  clients: pickRelation(row.clients),
+});
 
 export async function fetchMemberPlanAssignments(
   memberId: string,
@@ -52,12 +29,10 @@ export async function fetchMemberPlanAssignments(
     .eq("member_id", memberId)
     .order("started_at", { ascending: false });
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   return (data ?? []).map((row) =>
-    normalizeAssignment(row as unknown as AssignmentRow),
+    normalizeAssignment(row as unknown as PlanAssignmentRow),
   );
 }
 
@@ -83,10 +58,10 @@ export async function fetchMemberPlanRoleAssignments(
 
   return [
     ...(managerResult.data ?? []).map((row) =>
-      mapRoleRow(row as unknown as PlanRoleRow, "manager"),
+      toRoleAssignment(row as PlanRoleRow, "manager"),
     ),
     ...(inchargeResult.data ?? []).map((row) =>
-      mapRoleRow(row as unknown as PlanRoleRow, "shoot_incharge"),
+      toRoleAssignment(row as PlanRoleRow, "shoot_incharge"),
     ),
   ];
 }
@@ -101,21 +76,11 @@ export async function assignMemberToProductionPlan(
     .eq("id", planId)
     .maybeSingle();
 
-  if (planError) {
-    throw planError;
-  }
+  if (planError) throw planError;
 
-  if (!plan) {
-    throw new Error("Production plan not found.");
-  }
-
-  if (plan.manager_id === memberId) {
-    throw new Error("This member is already the plan manager.");
-  }
-
-  if (plan.shoot_incharge_id === memberId) {
-    throw new Error("This member is already the shoot incharge.");
-  }
+  if (!plan) throw new Error("Production plan not found.");
+  if (plan.manager_id === memberId) throw new Error("This member is already the plan manager.");
+  if (plan.shoot_incharge_id === memberId) throw new Error("This member is already the shoot incharge.");
 
   const { data, error } = await supabase
     .from(DB.PRODUCTION_PLAN_TEAM_MEMBERS.TABLE)
@@ -132,7 +97,7 @@ export async function assignMemberToProductionPlan(
     throw new Error(error.message ?? "Failed to save assignment.");
   }
 
-  return normalizeAssignment(data as unknown as AssignmentRow);
+  return normalizeAssignment(data as unknown as PlanAssignmentRow);
 }
 
 export async function endProductionPlanAssignment(

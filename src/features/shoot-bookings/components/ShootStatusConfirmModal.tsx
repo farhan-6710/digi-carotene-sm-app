@@ -1,8 +1,5 @@
 import type { ShootStatusConfirmModalProps } from "@/features/shoot-bookings/types/components";
-import {
-  formatClock,
-  formatShootDate,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { formatClock, formatShootDate } from "@/features/shoot-bookings/utils/shootClockUtils";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
 export function ShootStatusConfirmModal({

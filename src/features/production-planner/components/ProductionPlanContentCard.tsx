@@ -8,7 +8,7 @@ import { ContentCardHeader } from "@/features/production-planner/components/Cont
 import { ContentShootCompleted } from "@/features/production-planner/components/ContentShootCompleted";
 import { CONTENT_CARD_INTERACTIVE_SELECTOR } from "@/features/production-planner/constants/productionPlannerDirectory";
 import { useContentCard } from "@/features/production-planner/hooks/useContentCard";
-import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/components";
+import type { ProductionPlanContentCardProps } from "@/features/production-planner/types/contentActions";
 import { cn } from "@/shared/lib/utils";
 
 export function ProductionPlanContentCard(props: ProductionPlanContentCardProps) {

@@ -1,10 +1,8 @@
 import { ShootTimeGrid } from "@/features/shoot-bookings/components/ShootTimeGrid";
 import type { ShootSlotPickerProps } from "@/features/shoot-bookings/types/components";
-import {
-  formatShootDate,
-  getBookableRange,
-  isDateBookable,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { formatShootDate } from "@/features/shoot-bookings/utils/shootClockUtils";
+import { isDateBookable } from "@/features/shoot-bookings/utils/shootSlotChecks";
+import { getBookableRange } from "@/features/shoot-bookings/utils/shootSlotUtils";
 import { Calendar } from "@/shared/ui/calendar";
 import { parseUrlDateParam, serializeUrlDate } from "@/shared/utils/urlDateParams";
 

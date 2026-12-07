@@ -1,5 +1,5 @@
 import type { ShootBooking } from "@/features/shoot-bookings/types/types";
-import { hasShootStarted } from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { hasShootStarted } from "@/features/shoot-bookings/utils/shootClockUtils";
 
 const slotKey = (booking: ShootBooking) => `${booking.shoot_date} ${booking.start_time}`;
 

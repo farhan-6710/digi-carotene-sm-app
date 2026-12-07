@@ -22,7 +22,7 @@ RewriteRule . /index.html [L]
 ```
 
 3. **`php/`** folder as `public_html/php/` (crons + `config.php`). Do not overwrite `config.php` blindly.
-4. **`docs/`** folder as `public_html/docs/` (CI copies it today; see [SECURITY.md](./SECURITY.md#open-findings-2026-12-07-audit--need-owner-decision) finding 3).
+4. **`docs/`** folder as `public_html/docs/` (CI copies it today; see [SECURITY.md](./SECURITY.md#open-findings) finding 3).
 
 Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
 

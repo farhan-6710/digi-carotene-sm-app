@@ -1,109 +1,14 @@
-import { format } from "date-fns";
 import { useMemo } from "react";
 
+import { ProductionPlanRow } from "@/features/production-planner/components/ProductionPlanRow";
 import { ProductionPlanClientFilter } from "@/features/production-planner/components/ProductionPlanClientFilter";
-import {
-  PRODUCTION_PLANNER_BULK_GRID_CLASS,
-  PRODUCTION_PLANNER_BULK_ROW_GRID_CLASS,
-  PRODUCTION_PLANNER_ROW_GRID_CLASS,
-  productionPlannerColumns,
-  productionPlannerDirectoryConfig,
-} from "@/features/production-planner/constants/productionPlannerDirectory";
-import {
-  buildProductionPlanDetailPath,
-  PRODUCTION_PLANNER_ALL_CLIENTS,
-} from "@/features/production-planner/constants/routes";
+import { PRODUCTION_PLANNER_BULK_GRID_CLASS, productionPlannerColumns, productionPlannerDirectoryConfig } from "@/features/production-planner/constants/productionPlannerDirectory";
+import { PRODUCTION_PLANNER_ALL_CLIENTS } from "@/features/production-planner/constants/routes";
 import type { ProductionPlansTableProps } from "@/features/production-planner/types/components";
-import type { ProductionPlan } from "@/features/production-planner/types/types";
-import { formatPlanDeliverables } from "@/features/production-planner/utils/productionPlanFormUtils";
-import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryBulkDeleteBar } from "@/shared/components/DirectoryBulkDeleteBar";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
-import { cn } from "@/shared/lib/utils";
-import { EmptyDash } from "@/shared/components/EmptyDash";
-import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
 import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
-
-type ProductionPlanRowProps = {
-  plan: ProductionPlan;
-  canEdit: boolean;
-  canDelete?: boolean;
-  selected?: boolean;
-  onToggleSelect?: (planId: string) => void;
-  onEdit: (plan: ProductionPlan) => void;
-};
-
-function ProductionPlanRow({
-  plan,
-  canEdit,
-  canDelete = false,
-  selected = false,
-  onToggleSelect,
-  onEdit,
-}: ProductionPlanRowProps) {
-  const clientName = plan.clients?.client_name ?? "—";
-  const shootDateFormatted = plan.shoot_date
-    ? format(new Date(plan.shoot_date), "MMM d, yyyy")
-    : "—";
-  const deliverables = formatPlanDeliverables(plan);
-
-  return (
-    <DirectoryTableRow
-      to={buildProductionPlanDetailPath(plan.id)}
-      className={cn(
-        "grid items-center gap-2 px-6 py-4 sm:gap-4",
-        canDelete
-          ? PRODUCTION_PLANNER_BULK_ROW_GRID_CLASS
-          : PRODUCTION_PLANNER_ROW_GRID_CLASS,
-      )}
-    >
-      {canDelete && onToggleSelect ? (
-        <DirectoryBulkCheckbox
-          checked={selected}
-          onCheckedChange={() => onToggleSelect(plan.id)}
-          ariaLabel={`Select ${plan.plan_name}`}
-        />
-      ) : null}
-      <div className="min-w-0 text-sm font-medium text-foreground">
-        <span className="mb-1 block text-xs font-semibold tracking-wider text-muted-foreground sm:hidden">
-          PLAN
-        </span>
-        <span className="truncate">{plan.plan_name}</span>
-      </div>
-
-      <div className="text-sm text-muted-foreground">
-        <span className="mb-1 block text-xs font-semibold tracking-wider text-muted-foreground sm:hidden">
-          CLIENT
-        </span>
-        {clientName}
-      </div>
-
-      <div className="text-sm text-muted-foreground">
-        <span className="mb-1 block text-xs font-semibold tracking-wider text-muted-foreground sm:hidden">
-          SHOOT DATE
-        </span>
-        {shootDateFormatted}
-      </div>
-
-      <div className="text-sm text-muted-foreground">
-        <span className="mb-1 block text-xs font-semibold tracking-wider text-muted-foreground sm:hidden">
-          DELIVERABLES
-        </span>
-        {deliverables || (
-          <EmptyDash />
-        )}
-      </div>
-
-      <div className="flex justify-end">
-        {canEdit ? (
-          <DirectoryRowEditButton label="Edit plan" onClick={() => onEdit(plan)} />
-        ) : null}
-      </div>
-    </DirectoryTableRow>
-  );
-}
 
 export function ProductionPlansTable({
   plans,

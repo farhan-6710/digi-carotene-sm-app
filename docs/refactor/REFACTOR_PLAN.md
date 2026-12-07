@@ -1,6 +1,6 @@
 # Refactor plan — simplicity first
 
-Status: **Phase 1 done; Phase 2 done (2026-12-07) — waiting on owner smoke + commit.** Progress is tracked in [TASKS.md](./TASKS.md). Rules: [RULES.md](./RULES.md).
+Status: **Phases 1–3 done. Phases 4–5 not started.** 96 files over 120 lines (from 221). Next session: [HANDOFF.md](./HANDOFF.md).
 
 ## Scope
 
@@ -14,7 +14,7 @@ Status: **Phase 1 done; Phase 2 done (2026-12-07) — waiting on owner smoke + c
 1. One phase at a time, in order. Inside a phase, small steps; run the checks after each step.
 2. A phase is done only when every check below passes and touched docs are updated.
 3. After each phase: stop, report (files changed, checks output, anything skipped), wait for owner review and commit.
-4. Anything that changes behaviour, data, auth, RLS or an integration → ask first, record the answer in [MEMORY.md](./MEMORY.md).
+4. Anything that changes behaviour, data, auth, RLS or an integration → ask first, record the answer in [MEMORY.md](../engineering/MEMORY.md).
 5. Moves and renames first, then splits, then de-duplication. Never mix a move with a logic change in one step.
 
 ## Checks (every phase)
@@ -51,6 +51,8 @@ Plus a manual smoke test of every page the phase touched, in both portals (sign 
 | Phase 1 | 198 | 44 | 0 errors, 198 `max-lines` + 3 deps warnings | All 23 Phase 1 files ≤ 120. No Supabase outside `services/`. 5 `query: any` left (Phase 2). |
 | Phase 2 (partial) | 172 | 72 | 0 errors | Services in domain folders (D6). Projects (SM/dev/other) done. Tasks: services, types, utils done; components/hooks/pages left. |
 | Phase 2 | 157 | 88 | 0 errors | Brand manifest + corrections; tasks components/hooks/pages ≤120; `useFormDialogState`; PLAYBOOK v2. |
+| Phase 3 (partial) | 105 | 140 | 0 errors | Clients, team, notifications, approvals, dashboard, chat, posts, production planner done. Shared hooks and components. Committed to `main` up to the content card (`f04cfe6`); later work uncommitted. |
+| Phase 3 | 96 | 185 | 0 errors | Shoot bookings, analytics, reports done. Tests added before each util split. Two dead utils removed. Uncommitted. |
 
 Cleanup done before this plan: 42 unreachable files removed (old CRM lead-activity UI, unused date filters, `useWindowedList`, `TaskAssigneePicker`, Growth mock constants, etc.), 5 dead helpers and 2 dead prop types removed, unused deps `next-themes` and `@fontsource-variable/geist` removed, docs consolidated.
 
@@ -67,6 +69,8 @@ Phases 1–2 are the **pattern-setting phases** (run on the strongest model, Opu
 | 5 | Lighter | Client portal, CRM, PHP, assistant edge function, final sweep | 174 | 12,840 | 20 |
 
 ## Complexity list
+
+Found at the start of the refactor. Paths and line counts are the baseline ones; several items are now resolved.
 
 1. `app/router.tsx` (625 lines) holds every route for every portal.
 2. `services/db.ts` (647) is one map for all ~60 tables.
@@ -131,14 +135,14 @@ Does the cross-feature and behaviour-sensitive work, and finishes two complete f
 
 Follow PLAYBOOK. One feature per step, checks after each.
 
-- [ ] `clients-management`, `team-management` (+ `clientsService`, `teamMembersService`).
-- [ ] `notifications`, `post-approvals` (+ `notificationsService`, `postApprovalsService`).
-- [ ] `team-portal` dashboard (+ `dashboardService`, `teamNeedsAttentionService`, `teamTodosService`).
-- [ ] `chat` (+ `chatInboxService`, `projectMessagesService`).
-- [ ] `posts-management` (+ `postsService`).
-- [ ] `production-planner` (+ `productionPlansService`, items, team seats); `ProductionPlanContentCard` (789) uses the component-split recipe.
-- [ ] `shoot-bookings` (+ `shootBookingsService`).
-- [ ] `analytics`, `reports` (+ `reportsService`); D10: move the contribution-graph fixture into `analytics`.
+- [x] `clients-management`, `team-management` (+ `clientsService`, `teamMembersService`).
+- [x] `notifications`, `post-approvals` (+ `notificationsService`, `postApprovalsService`).
+- [x] `team-portal` dashboard (+ `dashboardService`, `teamNeedsAttentionService`, `teamTodosService`).
+- [x] `chat` (+ `chatInboxService`, `projectMessagesService`).
+- [x] `posts-management` (+ `postsService`).
+- [x] `production-planner` (+ `productionPlansService`, items, team seats); `ProductionPlanContentCard` (789) uses the component-split recipe.
+- [x] `shoot-bookings` (+ `shootBookingsService`).
+- [x] `analytics`, `reports` (+ `reportsService`). (D10 fixture move already done.) Reports keep their own URL sync: `useUrlParam` does not fit (local state seeded from the URL, multi-value status, two-param range).
 
 ## Phase 4 — Growth & analytics (lighter model)
 
@@ -157,266 +161,8 @@ Follow PLAYBOOK. Sub-area by sub-area: `accounts` → `dashboard` → `content` 
 - [ ] Remove dead service functions from complexity item 12 (only if approved).
 - [ ] D3: `max-lines` → `error`. Files over 120 = 0. No `any`. No Supabase outside services.
 - [ ] Delete `scripts/refactor/` (refactor-only helpers).
-- [ ] Full docs pass; [TASKS.md](./TASKS.md) moves on to CRM work.
+- [ ] Full docs pass; [TASKS.md](../engineering/TASKS.md) moves on to CRM work.
 
-## Audit — files over 120 lines
+## Files still over 120 lines
 
-Snapshot 2026-12-07. Excludes shadcn primitives (`src/shared/ui/[a-z]*`) and tests. Paths relative to `src/`.
-
-### Phase 1 — Foundation
-
-| Lines | File |
-|------:|------|
-| 647 | `services/db.ts` |
-| 625 | `app/router.tsx` |
-| 379 | `shared/fixtures/sessionActivityMock.ts` |
-| 331 | `shared/types/components.ts` |
-| 311 | `shared/components/ShellSidebar.tsx` |
-| 261 | `shared/utils/rbac.ts` |
-| 257 | `shared/ui/ComboBox.tsx` |
-| 246 | `shared/ui/MultiSelect.tsx` |
-| 194 | `shared/components/account/AccountPasswordDialog.tsx` |
-| 191 | `services/auth/authService.ts` |
-| 189 | `shared/components/DirectoryTable.tsx` |
-| 164 | `shared/components/StatsCards.tsx` |
-| 162 | `shared/hooks/useDateFiltersTwo.ts` |
-| 162 | `services/share/shareService.ts` |
-| 160 | `features/auth/pages/AuthPage.tsx` |
-| 139 | `shared/providers/PageTransitionProvider.tsx` |
-| 138 | `features/auth/providers/AuthProvider.tsx` |
-| 133 | `features/settings/components/crm/AssignmentRuleDialog.tsx` |
-| 130 | `shared/components/account/AccountHeader.tsx` |
-| 125 | `shared/components/PortalUserHeaderMenu.tsx` |
-| 124 | `shared/ui/MonthSelector.tsx` |
-| 124 | `shared/components/ShellNavSearch.tsx` |
-| 123 | `shared/components/DirectoryTableHeaderCell.tsx` |
-
-### Phase 2 — Reference features
-
-| Lines | File |
-|------:|------|
-| 580 | `services/tasks/tasksService.ts` |
-| 444 | `features/tasks-management/components/TaskChat.tsx` |
-| 428 | `services/projects/projectsService.ts` |
-| 331 | `services/projects/devProjectsService.ts` |
-| 318 | `services/projects/otherProjectsService.ts` |
-| 298 | `features/tasks-management/utils/taskChatMentionUtils.ts` |
-| 292 | `features/tasks-management/components/TaskDialog.tsx` |
-| 268 | `features/sm-projects/pages/ProjectDetailPage.tsx` |
-| 256 | `features/sm-projects/hooks/useProjectDialog.ts` |
-| 255 | `features/tasks-management/types/components.ts` |
-| 253 | `features/tasks-management/components/SubtaskDialog.tsx` |
-| 250 | `features/dev-projects/components/DevProjectDialog.tsx` |
-| 230 | `features/tasks-management/components/TaskMemberSelects.tsx` |
-| 229 | `features/tasks-management/hooks/useTaskDialog.ts` |
-| 226 | `features/tasks-management/hooks/useSubtaskDialog.ts` |
-| 214 | `features/sm-projects/components/ProjectDialog.tsx` |
-| 207 | `features/dev-projects/hooks/useDevProjectDialog.ts` |
-| 206 | `features/other-projects/hooks/useOtherProjectDialog.ts` |
-| 201 | `features/other-projects/components/OtherProjectDialog.tsx` |
-| 199 | `features/tasks-management/utils/taskDb.ts` |
-| 182 | `features/sm-projects/utils/projectFormUtils.ts` |
-| 181 | `services/tasks/subtasksService.ts` |
-| 177 | `features/tasks-management/components/ProjectTasksSection.tsx` |
-| 176 | `features/tasks-management/pages/TasksManagementPage.tsx` |
-| 176 | `features/tasks-management/components/TasksTable.tsx` |
-| 175 | `features/tasks-management/utils/taskAccessUtils.ts` |
-| 169 | `features/tasks-management/pages/TaskDetailPage.tsx` |
-| 162 | `features/tasks-management/hooks/useTaskChat.ts` |
-| 161 | `features/sm-projects/types/components.ts` |
-| 157 | `features/sm-projects/components/ClientProjectsSection.tsx` |
-| 154 | `features/sm-projects/components/ProjectCommitmentsTable.tsx` |
-| 152 | `features/tasks-management/components/TaskProjectSelect.tsx` |
-| 149 | `features/tasks-management/types/types.ts` |
-| 138 | `features/sm-projects/components/ProjectPostsTable.tsx` |
-| 135 | `features/tasks-management/components/TaskChatMessage.tsx` |
-| 133 | `features/tasks-management/hooks/useTaskTabFilter.ts` |
-| 133 | `features/sm-projects/components/ProjectsTable.tsx` |
-| 133 | `features/other-projects/components/OtherProjectsTable.tsx` |
-| 133 | `features/dev-projects/components/DevProjectsTable.tsx` |
-| 130 | `features/dev-projects/components/DevProjectProfileCard.tsx` |
-| 126 | `features/tasks-management/components/TasksTableRow.tsx` |
-| 121 | `features/tasks-management/components/TaskDetailSummary.tsx` |
-
-### Phase 3 — Team operations and delivery
-
-| Lines | File |
-|------:|------|
-| 789 | `features/production-planner/components/ProductionPlanContentCard.tsx` |
-| 396 | `services/posts/postsService.ts` |
-| 356 | `services/team/teamMembersService.ts` |
-| 343 | `services/production/productionPlansService.ts` |
-| 270 | `features/production-planner/pages/ProductionPlanDetailPage.tsx` |
-| 261 | `services/posts/postApprovalsService.ts` |
-| 259 | `features/production-planner/components/ProductionPlanDialog.tsx` |
-| 229 | `features/team-dashboard/components/TeamTodosPanel.tsx` |
-| 221 | `features/team-dashboard/components/TeamPostingChart.tsx` |
-| 220 | `features/production-planner/components/ProductionPlansTable.tsx` |
-| 219 | `features/production-planner/components/ProductionPlanContentsList.tsx` |
-| 214 | `features/posts-management/hooks/useAddPostsPage.ts` |
-| 214 | `features/notifications/hooks/useNotificationsInbox.ts` |
-| 207 | `features/posts-management/types/components.ts` |
-| 203 | `features/reports/utils/reportsUtils.ts` |
-| 201 | `features/team-dashboard/hooks/useTeamDashboardQuery.ts` |
-| 201 | `features/posts-management/utils/postDialogMutations.ts` |
-| 194 | `features/production-planner/hooks/useMoveContentsToPosts.ts` |
-| 190 | `features/production-planner/components/ProductionPlanContentLightbox.tsx` |
-| 188 | `services/dashboard/teamNeedsAttentionService.ts` |
-| 186 | `features/posts-management/hooks/usePostDialog.ts` |
-| 184 | `features/posts-management/utils/postScheduleUtils.ts` |
-| 184 | `features/analytics/types/types.ts` |
-| 183 | `features/chat/components/ChatMiniWindow.tsx` |
-| 183 | `features/analytics/utils/salesMetrics.ts` |
-| 178 | `features/team-management/hooks/useTeamMemberDialog.ts` |
-| 176 | `services/chat/chatInboxService.ts` |
-| 174 | `features/team-dashboard/components/TeamTodoDialog.tsx` |
-| 173 | `features/posts-management/components/PostDetailSummary.tsx` |
-| 172 | `features/production-planner/hooks/useProductionPlanDialog.ts` |
-| 170 | `features/team-management/pages/TeamMemberDetailPage.tsx` |
-| 164 | `features/shoot-bookings/utils/shootSlotUtils.ts` |
-| 161 | `features/chat/hooks/useProjectChat.ts` |
-| 159 | `features/clients-management/hooks/useClientDialog.ts` |
-| 158 | `features/posts-management/pages/PostDetailPage.tsx` |
-| 156 | `features/team-management/components/TeamMemberDialog.tsx` |
-| 155 | `features/posts-management/utils/postFormUtils.ts` |
-| 150 | `services/production/productionPlanTeamMembersService.ts` |
-| 149 | `services/clients/clientsService.ts` |
-| 149 | `features/reports/utils/reportsUrlParams.ts` |
-| 147 | `services/production/productionPlanItemsService.ts` |
-| 145 | `features/production-planner/types/components.ts` |
-| 144 | `features/posts-management/pages/PostsManagementPage.tsx` |
-| 143 | `features/team-dashboard/hooks/useTeamTodoDialog.ts` |
-| 143 | `features/clients-management/components/ClientsTable.tsx` |
-| 142 | `features/posts-management/pages/PostsDayPage.tsx` |
-| 141 | `features/team-management/hooks/useTeamMemberDetailQuery.ts` |
-| 141 | `features/post-approvals/components/PostApprovalsTable.tsx` |
-| 140 | `features/posts-management/components/DayPostsTable.tsx` |
-| 140 | `features/analytics/utils/teamAnalyticsCompute.ts` |
-| 137 | `features/reports/components/ReportsTable.tsx` |
-| 137 | `features/posts-management/components/PostsWeekDayCell.tsx` |
-| 131 | `features/analytics/types/components.ts` |
-| 127 | `features/clients-management/components/ClientsTableRow.tsx` |
-| 127 | `features/chat/components/ProjectChatSection.tsx` |
-| 125 | `features/posts-management/hooks/usePostsListDateRange.ts` |
-| 122 | `features/team-management/components/TeamMemberActiveProjectsSection.tsx` |
-| 122 | `features/shoot-bookings/components/ShootBookingsTable.tsx` |
-| 122 | `features/posts-management/components/PostContentDetails.tsx` |
-
-### Phase 4 — Growth & analytics
-
-| Lines | File |
-|------:|------|
-| 704 | `services/growth/metaService.ts` |
-| 698 | `features/growth-and-analytics/types/types.ts` |
-| 658 | `services/growth/growthAccountsService.ts` |
-| 627 | `features/growth-and-analytics/components/learning/SetBenchmarkDrawer.tsx` |
-| 481 | `features/growth-and-analytics/utils/meta/metaSyncMappers.ts` |
-| 473 | `features/growth-and-analytics/constants/campaigns/googleCampaignTypeMatrix.ts` |
-| 370 | `services/growth/campaignLearningService.ts` |
-| 353 | `services/growth/googleAdBackfillService.ts` |
-| 348 | `services/growth/adsetLearningService.ts` |
-| 337 | `features/growth-and-analytics/hooks/accounts/useManageAccounts.ts` |
-| 332 | `features/growth-and-analytics/utils/reports/buildCustomReportDocument.ts` |
-| 325 | `features/growth-and-analytics/assistant/utils/assistantTools.ts` |
-| 301 | `features/growth-and-analytics/utils/learning/autoBenchmark.ts` |
-| 295 | `features/growth-and-analytics/utils/content/facebookOrganicMetrics.ts` |
-| 295 | `features/growth-and-analytics/components/accounts/AdAccountDialog.tsx` |
-| 270 | `features/growth-and-analytics/utils/campaigns/campaignDemographicBreakdown.ts` |
-| 268 | `services/growth/adBackfillService.ts` |
-| 267 | `features/growth-and-analytics/assistant/hooks/useAssistant.ts` |
-| 264 | `features/growth-and-analytics/components/tables/CampaignDailyMetricsTable.tsx` |
-| 258 | `features/growth-and-analytics/hooks/learning/useAdsetLearning.ts` |
-| 252 | `features/growth-and-analytics/types/components.ts` |
-| 251 | `features/growth-and-analytics/components/custom-report/CustomReportBuilderForm.tsx` |
-| 245 | `features/growth-and-analytics/hooks/learning/useCampaignLearning.ts` |
-| 241 | `services/growth/adCampaignMetricsService.ts` |
-| 230 | `features/growth-and-analytics/utils/campaigns/campaignMetrics.ts` |
-| 229 | `features/growth-and-analytics/utils/learning/buildCampaignLearningView.ts` |
-| 222 | `features/growth-and-analytics/components/learning/LearningPerformanceChart.tsx` |
-| 217 | `features/growth-and-analytics/components/tables/AdsTable.tsx` |
-| 215 | `services/growth/googleAdsService.ts` |
-| 215 | `features/growth-and-analytics/assistant/utils/assistantOrganicTools.ts` |
-| 206 | `features/growth-and-analytics/pages/GrowthAdDetailPage.tsx` |
-| 204 | `features/growth-and-analytics/hooks/reports/useCustomReportBuilder.ts` |
-| 203 | `services/growth/pastPostsMetricsService.ts` |
-| 195 | `features/growth-and-analytics/pages/GrowthCampaignDetailPage.tsx` |
-| 193 | `features/growth-and-analytics/components/tables/AdDailyMetricsTable.tsx` |
-| 190 | `services/growth/adMetricsService.ts` |
-| 187 | `services/growth/instagramBackfillService.ts` |
-| 186 | `services/growth/adsetMetricsService.ts` |
-| 186 | `features/growth-and-analytics/pages/GrowthAdsetDetailPage.tsx` |
-| 182 | `features/growth-and-analytics/pages/GrowthAdsetLearningPage.tsx` |
-| 179 | `features/growth-and-analytics/components/learning/ExplainChangeDrawer.tsx` |
-| 177 | `features/growth-and-analytics/providers/GrowthSelectedAccountProvider.tsx` |
-| 177 | `features/growth-and-analytics/pages/GrowthCampaignLearningPage.tsx` |
-| 172 | `features/growth-and-analytics/components/accounts/OrganicAccountDialog.tsx` |
-| 171 | `features/growth-and-analytics/components/custom-report/CustomReportPdfDocument.tsx` |
-| 168 | `features/growth-and-analytics/components/tables/ContentPostsTable.tsx` |
-| 159 | `features/growth-and-analytics/pages/GrowthContentPerformancePage.tsx` |
-| 156 | `features/growth-and-analytics/components/custom-report/CustomReportEmailModal.tsx` |
-| 155 | `features/growth-and-analytics/pages/GrowthAdLearningPage.tsx` |
-| 153 | `features/growth-and-analytics/components/learning/LogPlannedChangeDrawer.tsx` |
-| 150 | `features/growth-and-analytics/hooks/dashboard/useGrowthDashboard.ts` |
-| 145 | `features/growth-and-analytics/components/google-campaigns/GoogleCampaignDailyMetricsTable.tsx` |
-| 144 | `features/growth-and-analytics/assistant/components/AssistantLauncher.tsx` |
-| 143 | `features/growth-and-analytics/components/charts/GrowthSpendChart.tsx` |
-| 142 | `features/growth-and-analytics/components/learning/CampaignChangesFilters.tsx` |
-| 141 | `features/growth-and-analytics/components/learning/LearningBenchmarkStrip.tsx` |
-| 140 | `features/growth-and-analytics/pages/GrowthDashboardPage.tsx` |
-| 140 | `features/growth-and-analytics/hooks/campaigns/useGrowthCampaignDemographicBreakdown.ts` |
-| 138 | `features/growth-and-analytics/utils/campaigns/googleCampaignDailyMetrics.ts` |
-| 135 | `features/growth-and-analytics/constants/shared/growthPlatformConfig.ts` |
-| 132 | `features/growth-and-analytics/components/detail/GrowthAdsetProfileCard.tsx` |
-| 131 | `services/growth/adsetsService.ts` |
-| 130 | `features/growth-and-analytics/components/tables/CampaignTable.tsx` |
-| 129 | `features/growth-and-analytics/utils/campaigns/adHierarchyMetrics.ts` |
-| 129 | `features/growth-and-analytics/assistant/components/AssistantRichText.tsx` |
-| 127 | `features/growth-and-analytics/components/learning/CampaignChangesTable.tsx` |
-| 127 | `features/growth-and-analytics/components/detail/GrowthAdProfileCard.tsx` |
-| 126 | `features/growth-and-analytics/utils/campaigns/adMetaParsing.ts` |
-| 124 | `features/growth-and-analytics/utils/content/contentMetrics.ts` |
-| 124 | `features/growth-and-analytics/components/google-campaigns/GoogleCampaignTypeShell.tsx` |
-| 124 | `features/growth-and-analytics/components/detail/GrowthPostProfileCard.tsx` |
-| 124 | `features/growth-and-analytics/assistant/components/AssistantMessages.tsx` |
-| 123 | `services/growth/adsService.ts` |
-| 123 | `features/growth-and-analytics/hooks/campaigns/useGrowthCampaigns.ts` |
-| 123 | `features/growth-and-analytics/components/detail/GrowthCampaignProfileCard.tsx` |
-| 122 | `features/growth-and-analytics/pages/GrowthCampaignAnalyticsPage.tsx` |
-| 122 | `features/growth-and-analytics/hooks/content/useGrowthContentPerformance.ts` |
-
-### Phase 5 — Client portal + CRM
-
-| Lines | File |
-|------:|------|
-| 600 | `features/crm/types/types.ts` |
-| 476 | `features/crm/types/components.ts` |
-| 356 | `services/crm/leadActivitiesService.ts` |
-| 234 | `features/crm/components/LeadConvertDialog.tsx` |
-| 203 | `services/crm/leadsService.ts` |
-| 199 | `features/crm/pages/LeadsManagementPage.tsx` |
-| 189 | `features/crm/pages/LeadDetailPage.tsx` |
-| 160 | `features/crm/components/MyDaySection.tsx` |
-| 151 | `features/crm/utils/leadImportUtils.ts` |
-| 142 | `features/crm/utils/leadActivityFormUtils.ts` |
-| 134 | `features/crm/components/LeadMergeDialog.tsx` |
-| 134 | `features/client-portal/providers/ClientPortalProvider.tsx` |
-| 132 | `features/crm/components/LeadDetailHeader.tsx` |
-| 131 | `features/crm/constants/leadList.ts` |
-| 130 | `features/crm/components/LeadsFilterBar.tsx` |
-| 130 | `features/crm/components/LeadDetailMetaFields.tsx` |
-| 128 | `features/crm/components/LeadStageChangeDialog.tsx` |
-| 125 | `features/client-portal/pages/ClientTaskDetailPage.tsx` |
-| 123 | `services/crm/crmSettingsService.ts` |
-| 123 | `features/crm/hooks/useLeadCloseFlow.ts` |
-
-### Outside `src`
-
-| Lines | File |
-|------:|------|
-| 271 | `scripts/php/lib/taskDigest.php` |
-| 169 | `supabase/functions/assistant/assistantTools.ts` |
-| 166 | `scripts/php/lib/digest.php` |
-| 150 | `supabase/functions/assistant/index.ts` |
-| 148 | `scripts/php/lib/supabase.php` |
-| 146 | `scripts/php/send_custom_report.php` |
-| 123 | `supabase/functions/assistant/gemini.ts` |
+Do not keep a list here. Generate it with the command in [PLAYBOOK §0](./PLAYBOOK.md#0-the-check-loop-after-every-file-or-small-group).

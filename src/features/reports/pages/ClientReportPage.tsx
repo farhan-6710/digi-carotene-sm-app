@@ -6,8 +6,7 @@ import {
   statusText,
 } from "@/features/posts-management/constants/postsManagement";
 import { buildDummyClientReport } from "@/features/reports/utils/clientReportUtils";
-import { decodeClientReportId } from "@/features/reports/utils/reportsUtils";
-import { buildReportsListPath } from "@/features/reports/utils/reportsUrlParams";
+import { buildReportsListPath, decodeClientReportId } from "@/features/reports/utils/reportsPaths";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { cn } from "@/shared/lib/utils";

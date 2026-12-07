@@ -72,6 +72,15 @@ export type ShootBookingsTableProps = {
   filters?: ReactNode;
 };
 
+export type ShootBookingActionsProps = {
+  booking: ShootBooking;
+  hasStarted: boolean;
+  canComplete: boolean;
+  canCancel: boolean;
+  onEdit?: (booking: ShootBooking) => void;
+  onStatusChange: (change: ShootStatusChange) => void;
+};
+
 export type ShootBookingStatusFilterProps = {
   value: ShootBookingStatusFilter;
   onChange: (value: ShootBookingStatusFilter) => void;

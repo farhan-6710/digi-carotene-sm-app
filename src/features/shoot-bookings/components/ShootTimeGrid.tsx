@@ -1,5 +1,5 @@
 import type { ShootTimeGridProps } from "@/features/shoot-bookings/types/components";
-import { formatClock } from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { formatClock } from "@/features/shoot-bookings/utils/shootClockUtils";
 import { cn } from "@/shared/lib/utils";
 
 export function ShootTimeGrid({

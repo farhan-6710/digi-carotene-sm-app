@@ -4,7 +4,7 @@ Visual and UX system for both portals. Code structure lives in [ARCHITECTURE.md]
 
 ## Brand source
 
-There is **no separate brand manifest**. The single brand source is the token block in `src/index.css` (light `:root` and `.dark`). Change colours, fonts and radius there only. Never hard-code hex values in components.
+Brand **copy** (name, SEO, contact, portal labels, assistant name) lives in root `brandManifest.json`, read through `BRAND`. **Visual** tokens live in `src/index.css` (light `:root` and `.dark`): change colours, fonts and radius there only. Never hard-code hex values in components.
 
 | Token | Value / use |
 |-------|-------------|

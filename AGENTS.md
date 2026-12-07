@@ -1,6 +1,6 @@
 # Agent guidelines — Digi Carotene
 
-Team + client portal for a digital marketing agency. Read [DESIGN.md](DESIGN.md) for architecture (layers, services, data flow). This file is the rulebook for making changes.
+Team + client portal for a digital marketing agency. Read [ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for architecture (layers, services, data flow). This file is the rulebook for making changes.
 
 ## Code style (V1)
 
@@ -48,7 +48,7 @@ src/
 
 - shadcn UI from `src/shared/ui/`. `PageHeader` for team page titles/actions.
 - Toasts via `showToast(type, message)` (`success | error | info`) for create/update/delete and API success/failure.
-- **Confirmation modals** — use `ConfirmationModal` (`shared/ConfirmationModal.tsx`) before any important or irreversible user action: sign out, delete/remove, disconnect accounts, discard unsaved work, and other destructive or hard-to-undo operations. Do not run the action on the first click alone.
+- **Confirmation modals** — use `ConfirmationModal` (`shared/components/ConfirmationModal.tsx`) before any important or irreversible user action: sign out, delete/remove, disconnect accounts, discard unsaved work, and other destructive or hard-to-undo operations. Do not run the action on the first click alone.
 - Keep spacing, sizing, and typography consistent. Tabbed views sync the active tab to URL params.
 
 ## Naming
@@ -60,7 +60,7 @@ src/
 ## Supabase & migrations
 
 - New project → `scripts/migrations/001_initial_schema.sql`. Existing → only unapplied numbered files. **Never edit old migrations** — add a new one.
-- Schema/RLS live in `docs/` (start at [docs/README.md](docs/README.md), [docs/database.md](docs/database.md)). Keep backend V1 simple.
+- Schema/RLS live in `docs/` (start at [docs/README.md](docs/README.md), [docs/engineering/database.md](docs/engineering/database.md)). Keep backend V1 simple.
 
 ### Must follow — V1 SQL
 

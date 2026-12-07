@@ -1,4 +1,4 @@
-import { addDays, format } from "date-fns";
+import { addDays } from "date-fns";
 
 import {
   SHOOT_BOOKING_DAYS_AHEAD,
@@ -12,22 +12,13 @@ import type {
   ShootBusySlot,
   ShootSlotSelection,
 } from "@/features/shoot-bookings/types/types";
+import { toClock, toMinutes } from "@/features/shoot-bookings/utils/shootClockUtils";
 import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 
 type Block = [number, number];
 
 const DAY_START = toMinutes(SHOOT_DAY_START);
 const DAY_END = toMinutes(SHOOT_DAY_END);
-
-export function toMinutes(clock: string): number {
-  const [hours, minutes] = clock.split(":").map(Number);
-  return hours * 60 + minutes;
-}
-
-export function toClock(minutes: number): string {
-  const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
-  return `${hours}:${String(minutes % 60).padStart(2, "0")}`;
-}
 
 /** Half-open [start, end) blocks: touching (10:00–11:00 then 11:00–12:00) is fine. */
 function blocksOverlap(a: Block, b: Block): boolean {
@@ -112,53 +103,4 @@ export function busyWithout(
   return busy.filter(
     (slot) => !(slot.date === own.date && slot.start === own.start && slot.end === own.end),
   );
-}
-
-export function isDateBookable(date: string, busy: ShootBusySlot[], now = new Date()) {
-  const { first, last } = getBookableRange(now);
-  if (date < first || date > last) return false;
-  return getStartOptions(date, busy, now).length > 0;
-}
-
-/** Same checks the picker applies, run again right before saving. */
-export function getShootSlotError(
-  selection: ShootSlotSelection,
-  busy: ShootBusySlot[],
-  now = new Date(),
-): string | null {
-  const { date, start, end } = selection;
-  if (!date || !start || !end) return "Pick a date, start time and end time.";
-  const { first, last } = getBookableRange(now);
-  if (date < first || date > last) return "That date can't be booked.";
-  if (!getStartOptions(date, busy, now).includes(start)) {
-    return "That start time is no longer available.";
-  }
-  if (!getEndOptions(date, start, busy).includes(end)) {
-    return "That end time overlaps another booking.";
-  }
-  return null;
-}
-
-export function hasShootStarted(date: string, start: string, now = new Date()) {
-  const today = serializeUrlDate(now);
-  if (date !== today) return date < today;
-  return toMinutes(start) <= now.getHours() * 60 + now.getMinutes();
-}
-
-export function formatClock(clock: string): string {
-  const minutes = toMinutes(clock);
-  return format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), "h:mm a");
-}
-
-export function formatShootDate(date: string): string {
-  const [year, month, day] = date.split("-").map(Number);
-  return format(new Date(year, month - 1, day), "MMM d, yyyy");
-}
-
-export function formatDuration(start: string, end: string): string {
-  const total = toMinutes(end) - toMinutes(start);
-  const hours = Math.floor(total / 60);
-  const minutes = total % 60;
-  if (!hours) return `${minutes}m`;
-  return minutes ? `${hours}h ${minutes}m` : `${hours}h`;
 }

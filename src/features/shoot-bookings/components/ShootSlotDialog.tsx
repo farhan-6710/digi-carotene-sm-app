@@ -1,6 +1,6 @@
 import { ShootSlotPicker } from "@/features/shoot-bookings/components/ShootSlotPicker";
 import type { ShootSlotDialogProps } from "@/features/shoot-bookings/types/components";
-import { formatClock, formatDuration } from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { formatClock, formatDuration } from "@/features/shoot-bookings/utils/shootClockUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { ComboBox } from "@/shared/components/ComboBox";
 import { Button } from "@/shared/ui/button";

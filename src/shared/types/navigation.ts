@@ -9,3 +9,7 @@ export type DetailRowProps = {
   label: string;
   value: ReactNode;
 };
+
+export type MobileColumnLabelProps = {
+  label: string;
+};

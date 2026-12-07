@@ -1,12 +1,8 @@
-import type { Rel, TaskAssigneeRow } from "@/features/tasks-management/types/taskRows";
+import type { TaskAssigneeRow } from "@/features/tasks-management/types/taskRows";
 import type { TaskAssigneeRef, TaskClientRef, TaskMemberRef } from "@/features/tasks-management/types/types";
+import { pickRelation } from "@/shared/utils/pickRelation";
 
 const MISSING_NAME = "—";
-
-export function pickRelation<T>(value: Rel<T>): T | null {
-  if (!value) return null;
-  return Array.isArray(value) ? (value[0] ?? null) : value;
-}
 
 export function mapAssigneeRows(rows: TaskAssigneeRow[] | null): TaskAssigneeRef[] {
   return (rows ?? [])

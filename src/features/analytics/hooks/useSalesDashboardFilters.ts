@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { SALES_FILTER_PARAM } from "@/features/analytics/constants/salesDashboard";
-import type { SalesFilters } from "@/features/analytics/types/types";
+import type { SalesFilters } from "@/features/analytics/types/sales";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 

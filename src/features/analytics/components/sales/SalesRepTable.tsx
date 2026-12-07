@@ -8,7 +8,7 @@ import {
   SALES_TD_CLASS,
   SALES_TH_CLASS,
 } from "@/features/analytics/constants/salesDashboard";
-import type { SalesRepTableProps } from "@/features/analytics/types/components";
+import type { SalesRepTableProps } from "@/features/analytics/types/salesComponents";
 import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
 import { cn } from "@/shared/lib/utils";
 

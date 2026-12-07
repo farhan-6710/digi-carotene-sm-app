@@ -1,6 +1,6 @@
 import { SalesKpiTile } from "@/features/analytics/components/sales/SalesKpiTile";
 import { SPEED_TO_LEAD_TARGET_HOURS } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/components";
+import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
 import {
   formatDays,
   formatDelta,

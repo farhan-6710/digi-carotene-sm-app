@@ -7,7 +7,7 @@ import type {
   SalesLeadRow,
   SalesPeriod,
   SalesStageChange,
-} from "@/features/analytics/types/types";
+} from "@/features/analytics/types/sales";
 
 const PAGE_SIZE = 1000;
 

@@ -92,7 +92,7 @@ Run only migrations you have **not** applied yet, in order:
 
 ### Sales CRM (103–109) — run order and manual steps
 
-Full checklist: [`docs/sales-crm.md`](../../docs/sales-crm.md#manual-setup). In short:
+Full checklist: [`docs/product/sales-crm.md`](../../docs/product/sales-crm.md#manual-setup). In short:
 
 1. Take a database backup (Supabase → Database → Backups).
 2. Run `103` → `104` → `105` in order.
@@ -110,6 +110,6 @@ Skip any step that is already reflected in your database.
 
 1. Create the next file: `NNN_<short_description>.sql` (next free number)
 2. Document what it does in a header comment
-3. Update [`docs/database.md`](../../docs/database.md) if tables or relationships change.
+3. Update [`docs/engineering/database.md`](../../docs/engineering/database.md) if tables or relationships change.
 
 Do **not** recreate monolithic setup/reset scripts.

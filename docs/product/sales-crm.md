@@ -1,6 +1,6 @@
 # Sales CRM — implementation plan & progress
 
-Source: `docs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1a + R1b). R2 is out of scope; the data model leaves room for it.
+Source: `docs/product/specs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1a + R1b). R2 is out of scope; the data model leaves room for it.
 
 ## Decisions taken (spec "open decisions")
 
@@ -52,7 +52,7 @@ Migrations `103`–`109` are already applied. Remaining steps before sales peopl
 1. In Team Management, set people to Sales Manager or Sales Executive. Turn on **On leave** when someone should be skipped by round-robin.
 2. Settings → CRM: set the fallback owner, then rename stages or edit the dropdown lists if the seeded ones are not enough.
 3. Deploy the frontend. Migration `108` changed who can read `clients`, so the old build should not stay live.
-4. On Hostinger, add three crons (see `docs/deploy.md`): reminders every 5 minutes, the overdue digest at 10:00 IST, and the daily purge.
+4. On Hostinger, add three crons (see `docs/engineering/deploy.md`): reminders every 5 minutes, the overdue digest at 10:00 IST, and the daily purge.
 5. Meeting invite emails need `VITE_GROWTH_PHP_BASE_URL` pointing at the `php/` folder, and `send_meeting_invite.php` deployed with the other PHP scripts.
 6. Admins should use a `@digicarotene.com` email and turn on 2FA in Supabase. The app can only see the signed-in user's own MFA.
 7. Review `select * from crm_migration_review;` and fix any lead that landed in the wrong stage.

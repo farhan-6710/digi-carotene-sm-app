@@ -1,11 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
-import {
-  fallbackAssignees,
-  mapAssigneeRows,
-  pickRelation,
-  resolveClientRef,
-} from "@/features/tasks-management/utils/taskRowUtils";
+import { fallbackAssignees, mapAssigneeRows, resolveClientRef } from "@/features/tasks-management/utils/taskRowUtils";
+import { pickRelation } from "@/shared/utils/pickRelation";
 
 const acme = { id: "c1", client_name: "Acme" };
 

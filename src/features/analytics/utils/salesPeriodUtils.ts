@@ -4,7 +4,7 @@ import type {
   SalesLeadRow,
   SalesPeriod,
   SalesStageChange,
-} from "@/features/analytics/types/types";
+} from "@/features/analytics/types/sales";
 import type { LeadStage } from "@/features/crm/types/types";
 
 /** True when `iso` falls inside the period (always true for "All"). */

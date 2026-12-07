@@ -6,10 +6,8 @@ import type {
   ProductionPlanContent,
 } from "@/features/production-planner/types/types";
 import { fetchProductionPlanItems } from "@/services/production/productionPlanItemsService";
-import {
-  fetchAssignedProductionPlanIds,
-  fetchProductionPlanById,
-} from "@/services/production/productionPlansService";
+import { fetchProductionPlanById } from "@/services/production/productionPlansService";
+import { fetchAssignedProductionPlanIds } from "@/services/production/productionPlanScopeService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { can as canForRole } from "@/shared/utils/rbac";
 

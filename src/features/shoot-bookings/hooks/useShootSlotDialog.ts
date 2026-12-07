@@ -2,11 +2,8 @@ import { useMemo, useState } from "react";
 
 import { useShootBusySlots } from "@/features/shoot-bookings/hooks/useShootBusySlots";
 import type { ShootSlotFormValues } from "@/features/shoot-bookings/types/types";
-import {
-  getEndOptions,
-  getShootSlotError,
-  getStartOptions,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+import { getShootSlotError } from "@/features/shoot-bookings/utils/shootSlotChecks";
+import { getEndOptions, getStartOptions } from "@/features/shoot-bookings/utils/shootSlotUtils";
 import { createShootBooking } from "@/services/production/shootBookingsService";
 import { showToast } from "@/shared/utils/showToast";
 

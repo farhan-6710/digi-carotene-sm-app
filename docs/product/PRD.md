@@ -2,7 +2,7 @@
 
 Service-management app for **Digi Carotene**, a digital marketing agency. The team plans and publishes social content for client brands, runs projects, shoots and sales, and reports on organic and ads performance. Each client signs in to a portal for their own brand.
 
-Who can do what (roles, RBAC, RLS): [SECURITY.md](./SECURITY.md). Sales CRM detail: [sales-crm.md](./sales-crm.md). Growth setup: [growth-integrations.md](./growth-integrations.md).
+Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). Sales CRM detail: [sales-crm.md](./sales-crm.md). Growth setup: [growth-integrations.md](../engineering/growth-integrations.md).
 
 ## Users
 

@@ -31,7 +31,7 @@ Supabase Auth: email + password or Google. No custom session server.
 | `manager` | clients, projects, posts, tasks, leads | Assigned projects / plans |
 | `sm_executive` | posts, tasks (+ SM project social links only) | Assigned projects / plans |
 | `editor` | posts, production plans | Assigned projects / plans |
-| `sales_manager`, `sales_executive` | Sales CRM (see [sales-crm.md](./sales-crm.md)) | CRM only |
+| `sales_manager`, `sales_executive` | Sales CRM (see [sales-crm.md](../product/sales-crm.md)) | CRM only |
 
 - UI labels: `sm_executive` → **SM Executive**; `editor` → **Editor/Designer**.
 - **Assigned project** = project `manager_id` or an active seat (`*_project_team_members.ended_at IS NULL`). **Assigned plan** = plan manager, shoot incharge or an active plan seat. Assigned people edit plan content; creating/editing the plan record stays admin.

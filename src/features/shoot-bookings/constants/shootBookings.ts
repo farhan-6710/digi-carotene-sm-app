@@ -41,6 +41,9 @@ export const shootBookingStatusFilterOptions: {
   { value: "cancelled", label: "Cancelled" },
 ];
 
+export const SHOOT_ACTION_BUTTON_CLASS =
+  "size-8 rounded-lg text-muted-foreground hover:text-foreground";
+
 export const SHOOT_SLOT_TAKEN_MESSAGE =
   "That time was just booked by someone else. Please pick another slot.";
 

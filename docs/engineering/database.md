@@ -1,6 +1,6 @@
 # Database
 
-Postgres on **Supabase**. Schema lives in numbered SQL files under [`scripts/migrations/`](../scripts/migrations/). Run them in the **Supabase SQL Editor**. Guide: [`scripts/migrations/README.md`](../scripts/migrations/README.md).
+Postgres on **Supabase**. Schema lives in numbered SQL files under [`scripts/migrations/`](../../scripts/migrations). Run them in the **Supabase SQL Editor**. Guide: [`scripts/migrations/README.md`](../../scripts/migrations/README.md).
 
 - **New project:** run only `001_initial_schema.sql`.
 - **Existing project:** run only files you have not applied yet, in order (`002` → current).
@@ -46,7 +46,7 @@ leads   (flat CRM table — not tied to a client in V1)
   └── lead_calls
 ```
 
-Domain rules (client, projects, posts, tasks): [PRD.md](./PRD.md#feature-rules). No SM project, no post.
+Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#feature-rules). No SM project, no post.
 
 ---
 

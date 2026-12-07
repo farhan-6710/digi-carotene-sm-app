@@ -2,14 +2,14 @@ import type { DateRange } from "react-day-picker";
 
 import { statusOptions } from "@/features/posts-management/constants/postsManagement";
 import type { StatusKey } from "@/features/posts-management/types/types";
-import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
+import {
+  REPORT_FROM_PARAM,
+  REPORT_STATUS_PARAM,
+  REPORT_TO_PARAM,
+} from "@/features/reports/constants/reportsUrlParams";
+import { toReportDateString } from "@/features/reports/utils/reportsFormat";
 import type { PostStatusFilterState } from "@/shared/utils/postStatusFilterUtils";
-
-import { toReportDateString } from "./reportsFormat";
-
-export const REPORT_FROM_PARAM = "from";
-export const REPORT_TO_PARAM = "to";
-export const REPORT_STATUS_PARAM = "status";
+import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
 
 export function parseReportDateParam(value: string | null): Date | undefined {
   return parseUrlDateParam(value);
@@ -53,43 +53,8 @@ export function parseReportStatusFilterFromSearchParams(
   return { showAll: false, statuses: parsed };
 }
 
-/** @deprecated Use parseReportStatusFilterFromSearchParams */
-export function parseReportStatusesFromSearchParams(
-  searchParams: URLSearchParams,
-): StatusKey[] | undefined {
-  const filter = parseReportStatusFilterFromSearchParams(searchParams);
-  if (filter.showAll) {
-    return undefined;
-  }
-
-  return filter.statuses;
-}
-
 export function serializeReportStatuses(statuses: StatusKey[]): string {
   return statuses.join(",");
-}
-
-export function getReportSearchParams(
-  searchParams: URLSearchParams,
-): URLSearchParams {
-  const params = new URLSearchParams();
-  const from = searchParams.get(REPORT_FROM_PARAM);
-  const to = searchParams.get(REPORT_TO_PARAM);
-  const status = searchParams.get(REPORT_STATUS_PARAM);
-
-  if (from) {
-    params.set(REPORT_FROM_PARAM, from);
-  }
-
-  if (to) {
-    params.set(REPORT_TO_PARAM, to);
-  }
-
-  if (status) {
-    params.set(REPORT_STATUS_PARAM, status);
-  }
-
-  return params;
 }
 
 export function buildReportRangeSearchParams(
@@ -127,23 +92,4 @@ export function buildReportStatusSearchParams(
   }
 
   return params;
-}
-
-export function buildReportsListPath(searchParams: URLSearchParams): string {
-  const params = getReportSearchParams(searchParams);
-  const query = params.toString();
-
-  return query ? `/team-portal/reports?${query}` : "/team-portal/reports";
-}
-
-export function buildClientReportPath(
-  clientId: string,
-  searchParams: URLSearchParams,
-): string {
-  const params = getReportSearchParams(searchParams);
-  const query = params.toString();
-
-  return query
-    ? `/team-portal/reports/${clientId}?${query}`
-    : `/team-portal/reports/${clientId}`;
 }

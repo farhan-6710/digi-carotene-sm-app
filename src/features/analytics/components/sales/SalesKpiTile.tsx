@@ -4,7 +4,7 @@ import {
   SALES_TONE_CARD_CLASS as TONE_CLASS,
   SALES_TONE_VALUE_CLASS as VALUE_CLASS,
 } from "@/features/analytics/constants/salesDashboard";
-import type { SalesKpiTileProps } from "@/features/analytics/types/components";
+import type { SalesKpiTileProps } from "@/features/analytics/types/salesComponents";
 import { cn } from "@/shared/lib/utils";
 
 /** One KPI number; links to the matching filtered leads list. */

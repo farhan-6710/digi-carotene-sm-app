@@ -5,6 +5,7 @@ import type { StatusKey } from "@/features/posts-management/types/types";
 import type { PostStatusFilterTarget } from "@/shared/utils/postStatusFilterUtils";
 import type {
   ClientReportSummary,
+  ReportPostRow,
   ReportStatCard,
   ReportStatTrend,
 } from "@/features/reports/types/types";
@@ -46,4 +47,9 @@ export type ReportsTableProps = {
   showAll: boolean;
   activeStatuses: StatusKey[];
   onToggleStatusFilter: (target: PostStatusFilterTarget) => void;
+};
+
+export type ReportsTableRowProps = {
+  row: ReportPostRow;
+  clientName: string;
 };

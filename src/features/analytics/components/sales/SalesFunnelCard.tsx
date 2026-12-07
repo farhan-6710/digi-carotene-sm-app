@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { ChartCard } from "@/features/analytics/components/ChartCard";
 import { SALES_FUNNEL_STAGES } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/components";
+import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
 import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 

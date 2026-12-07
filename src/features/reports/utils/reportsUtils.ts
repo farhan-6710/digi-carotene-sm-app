@@ -1,9 +1,6 @@
-import { format, parseISO } from "date-fns";
-
 import type { Post, StatusKey } from "@/features/posts-management/types/types";
 import { comparePostTimes } from "@/features/posts-management/utils/postTimeUtils";
-
-import type { ClientReportSummary, ReportPostRow, ReportStatCard } from "../types/types";
+import type { ClientReportSummary, ReportPostRow } from "@/features/reports/types/types";
 
 function countByStatus(posts: Post[], status: StatusKey): number {
   return posts.filter((post) => post.status === status).length;
@@ -78,29 +75,6 @@ export function flattenReportRows(
   return summaries.flatMap((summary) => summary.posts);
 }
 
-export function formatReportTableDate(dateValue: string): string {
-  return format(parseISO(dateValue), "MMM d, yyyy");
-}
-
-export function formatPostedOn(
-  postedDate: string | null,
-  postedTime: string | null,
-): string {
-  if (!postedDate || !postedTime) {
-    return "—";
-  }
-
-  return `${formatReportTableDate(postedDate)} · ${postedTime}`;
-}
-
-export function encodeClientReportId(clientName: string): string {
-  return encodeURIComponent(clientName);
-}
-
-export function decodeClientReportId(clientId: string): string {
-  return decodeURIComponent(clientId);
-}
-
 export function buildReportStatsFromSummaries(
   summaries: ClientReportSummary[],
 ): {
@@ -126,78 +100,4 @@ export function buildReportStatsFromSummaries(
       notPosted: 0,
     },
   );
-}
-
-const EMPTY_REPORT_STAT_CARDS: ReportStatCard[] = [
-  {
-    label: "Clients in range",
-    value: "—",
-    delta: "Select a date range",
-    deltaLabel: "to view totals",
-    trend: "positive",
-  },
-  {
-    label: "Total posts",
-    value: "—",
-    delta: "—",
-    deltaLabel: "in selected range",
-    trend: "positive",
-  },
-  {
-    label: "Posted",
-    value: "—",
-    delta: "—",
-    deltaLabel: "completed posts",
-    trend: "positive",
-  },
-  {
-    label: "Scheduled",
-    value: "—",
-    delta: "—",
-    deltaLabel: "upcoming posts",
-    trend: "positive",
-  },
-];
-
-export function buildReportStatCards(
-  summaries: ClientReportSummary[],
-  hasGenerated: boolean,
-  periodLabel: string,
-): ReportStatCard[] {
-  if (!hasGenerated) {
-    return EMPTY_REPORT_STAT_CARDS;
-  }
-
-  const totals = buildReportStatsFromSummaries(summaries);
-
-  return [
-    {
-      label: "Clients in range",
-      value: String(totals.clients),
-      delta: periodLabel,
-      deltaLabel: "selected period",
-      trend: "positive",
-    },
-    {
-      label: "Total posts",
-      value: String(totals.totalPosts),
-      delta: `${totals.posted} posted`,
-      deltaLabel: "in this report",
-      trend: "positive",
-    },
-    {
-      label: "Posted",
-      value: String(totals.posted),
-      delta: `${totals.notPosted} editing`,
-      deltaLabel: "remaining",
-      trend: totals.posted >= totals.notPosted ? "positive" : "negative",
-    },
-    {
-      label: "Scheduled",
-      value: String(totals.scheduled),
-      delta: `${totals.totalPosts} total`,
-      deltaLabel: "posts tracked",
-      trend: "positive",
-    },
-  ];
 }

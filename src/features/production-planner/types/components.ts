@@ -1,11 +1,5 @@
 import type { ContentApprovalFilterId } from "@/features/production-planner/constants/contentApprovalFilters";
-import type {
-  ProductionPlan,
-  ProductionPlanContent,
-  ProductionPlanApprovalStatus,
-} from "./types";
-import type { ProductionPlanFormValues } from "../utils/productionPlanFormUtils";
-import type { PostType } from "@/features/posts-management/types/types";
+import type { ProductionPlan, ProductionPlanApprovalStatus } from "@/features/production-planner/types/types";
 
 export type ProductionPlansTableProps = {
   plans: ProductionPlan[];
@@ -30,80 +24,6 @@ export type ProductionPlanClientFilterProps = {
   onChange: (clientId: string) => void;
   clients: { value: string; label: string }[];
   disabled?: boolean;
-};
-
-export type ProductionPlanDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isEditing: boolean;
-  isSaving?: boolean;
-  values: ProductionPlanFormValues;
-  onFieldChange: (field: keyof ProductionPlanFormValues, value: string) => void;
-  onSave: () => void;
-  onDelete?: () => void;
-};
-
-export type ProductionPlanContentSavePayload = {
-  itemName: string;
-  shootDate: string | null;
-  contextDescription: string | null;
-  contentPillar: string | null;
-  script: string | null;
-  referenceLink: string | null;
-  managerApproval: ProductionPlanApprovalStatus;
-  shootInchargeApproval: ProductionPlanApprovalStatus;
-  clientApproval: ProductionPlanApprovalStatus;
-  shootCompleted: boolean;
-  shootNotes: string | null;
-  postType: PostType;
-  socials: string[] | null;
-};
-
-export type ProductionPlanContentsListProps = {
-  contents: ProductionPlanContent[];
-  isLoading: boolean;
-  canEdit: boolean;
-  canEditManagerApproval: boolean;
-  canEditShootInchargeApproval: boolean;
-  canEditClientApproval: boolean;
-  canEditShootCompleted?: boolean;
-  lockDetails?: boolean;
-  showMutations?: boolean;
-  canMoveToPosts?: boolean;
-  selectedContentIds?: string[];
-  onToggleContentSelected?: (contentId: string) => void;
-  onToggleSelectAllEligible?: () => void;
-  onOpenMoveTo?: () => void;
-  draftContent?: ProductionPlanContent | null;
-  draftFocusKey?: number;
-  onSave: (id: string, payload: ProductionPlanContentSavePayload) => Promise<void>;
-  onDuplicate: (content: ProductionPlanContent) => Promise<void>;
-  onDelete: (id: string) => Promise<void>;
-  onDiscardDraft?: () => void;
-  emptyMessage?: string;
-};
-
-export type ProductionPlanContentCardProps = {
-  content: ProductionPlanContent;
-  index: number;
-  canEdit: boolean;
-  canEditManagerApproval: boolean;
-  canEditShootInchargeApproval: boolean;
-  canEditClientApproval: boolean;
-  canEditShootCompleted?: boolean;
-  lockDetails?: boolean;
-  showMutations?: boolean;
-  /** Show full context/script without line clamp (e.g. post detail). */
-  expandDetails?: boolean;
-  isDraft?: boolean;
-  selectable?: boolean;
-  selected?: boolean;
-  onToggleSelected?: () => void;
-  onOpenLightbox?: () => void;
-  onSave: (id: string, payload: ProductionPlanContentSavePayload) => Promise<void>;
-  onDuplicate: (content: ProductionPlanContent) => Promise<void>;
-  onDelete: (id: string) => Promise<void>;
-  onDiscard?: () => void;
 };
 
 export type MoveContentsToProjectDialogProps = {
@@ -143,4 +63,13 @@ export type ProductionPlanMultiSelectProps = {
   excludePlanIds?: string[];
   placeholder?: string;
   preload?: boolean;
+};
+
+export type ProductionPlanRowProps = {
+  plan: ProductionPlan;
+  canEdit: boolean;
+  canDelete?: boolean;
+  selected?: boolean;
+  onToggleSelect?: (planId: string) => void;
+  onEdit: (plan: ProductionPlan) => void;
 };
