@@ -31,13 +31,6 @@ export type ReportStatTrendProps = {
   trend: ReportStatTrend;
 };
 
-export type ReportStatusFiltersProps = {
-  options: StatusKey[];
-  showAll: boolean;
-  activeStatuses: StatusKey[];
-  onToggle: (target: PostStatusFilterTarget) => void;
-};
-
 export type ReportsTableProps = {
   summaries: ClientReportSummary[];
   isLoading: boolean;

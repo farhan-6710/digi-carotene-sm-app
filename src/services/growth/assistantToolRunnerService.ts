@@ -6,17 +6,17 @@ import type { AssistantTool } from "@/features/growth-and-analytics/assistant/ty
 import {
   getAdPerformance,
   listAds,
-} from "@/features/growth-and-analytics/assistant/utils/assistantAdTools";
+} from "@/services/growth/assistantAdToolsService";
 import {
   getAdsetPerformance,
   listAdsets,
-} from "@/features/growth-and-analytics/assistant/utils/assistantAdsetTools";
-import { getCampaignBenchmark } from "@/features/growth-and-analytics/assistant/utils/assistantBenchmarkTool";
+} from "@/services/growth/assistantAdsetToolsService";
+import { getCampaignBenchmark } from "@/services/growth/assistantBenchmarkToolService";
 import {
   getCampaignPerformance,
   listCampaigns,
-} from "@/features/growth-and-analytics/assistant/utils/assistantCampaignTools";
-import { ORGANIC_TOOLS } from "@/features/growth-and-analytics/assistant/utils/assistantOrganicTools";
+} from "@/services/growth/assistantCampaignToolsService";
+import { ORGANIC_TOOLS } from "@/services/growth/assistantOrganicToolsService";
 import type { AssistantToolArgs, AssistantToolResult } from "@/shared/types/assistant";
 
 const TOOLS: Record<string, AssistantTool> = {

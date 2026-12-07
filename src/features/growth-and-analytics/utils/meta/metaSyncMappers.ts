@@ -22,8 +22,9 @@ export function parseMetricDecimal(value: string | number | undefined): number {
   return Number(Number(value ?? 0).toFixed(2));
 }
 
+/** Spend in currency units, rounded to cents (same as Google Ads; DB column is numeric(14, 2)). */
 export function parseSpend(value: string | number | undefined): number {
-  return Math.round(Number(value ?? 0));
+  return parseMetricDecimal(value);
 }
 
 /** Meta can return attribution-only daily rows (0 delivery, non-zero results). Ads Manager omits these from daily breakdown. */

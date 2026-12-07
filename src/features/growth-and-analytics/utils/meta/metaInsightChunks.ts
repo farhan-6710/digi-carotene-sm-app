@@ -7,9 +7,7 @@ import {
 import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import {
   getMetaInsightsUntilDate,
-  getMetaSyncDateSpan,
-  toMetaSyncRange,
-} from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
+  toMetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import type { MetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import { parseUrlDateParam, serializeUrlDate } from "@/shared/utils/urlDateParams";
 
@@ -39,12 +37,6 @@ export function getMetaInsightChunksForSpan(from: string, to: string): MetaSyncR
   }
 
   return chunks.reverse();
-}
-
-/** Chunks a long sync window into Meta-safe insight ranges (max 30 days each). */
-export function getMetaInsightSyncChunks(): MetaSyncRange[] {
-  const span = getMetaSyncDateSpan();
-  return getMetaInsightChunksForSpan(span.from, span.to);
 }
 
 /** Maps UI date filters to a Meta-queryable span (capped at 90 days, excludes today). */

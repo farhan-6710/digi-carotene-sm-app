@@ -7,6 +7,7 @@ export type WorkItemSortFields = {
   eta_time: string;
 };
 
+/** Highest priority first, then earliest ETA date and time. */
 export function compareWorkItemsByPriority(
   a: WorkItemSortFields,
   b: WorkItemSortFields,
@@ -25,9 +26,3 @@ export function compareWorkItemsByPriority(
   return a.eta_time.localeCompare(b.eta_time);
 }
 
-export function compareWorkItemsByPriorityDesc(
-  a: WorkItemSortFields,
-  b: WorkItemSortFields,
-): number {
-  return compareWorkItemsByPriority(b, a);
-}

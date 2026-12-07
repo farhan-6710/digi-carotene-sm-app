@@ -2,16 +2,6 @@ import type { CreateLeadFollowUpInput, LeadFollowUp, UpdateLeadFollowUpInput } f
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 
-export async function fetchAllLeadFollowUps(): Promise<LeadFollowUp[]> {
-  const { data, error } = await supabase
-    .from(DB.LEAD_FOLLOW_UPS.TABLE)
-    .select(DB.LEAD_FOLLOW_UPS.SELECT)
-    .order("follow_up_date", { ascending: true });
-
-  if (error) throw error;
-  return (data ?? []) as LeadFollowUp[];
-}
-
 export async function fetchLeadFollowUps(
   leadId: string,
 ): Promise<LeadFollowUp[]> {

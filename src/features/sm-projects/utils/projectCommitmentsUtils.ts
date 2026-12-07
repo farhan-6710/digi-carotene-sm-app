@@ -13,25 +13,6 @@ export type ProjectCommitmentRow = {
   total: number;
 };
 
-export function getProjectCommittedTotal(
-  project: Pick<
-    ProjectListItem,
-    | "committed_single_posts"
-    | "committed_carousels"
-    | "committed_reels"
-    | "committed_stories"
-    | "committed_videos"
-  >,
-): number {
-  return (
-    (project.committed_single_posts ?? 0) +
-    (project.committed_carousels ?? 0) +
-    (project.committed_reels ?? 0) +
-    (project.committed_stories ?? 0) +
-    (project.committed_videos ?? 0)
-  );
-}
-
 export function buildProjectCommitmentRows(
   projects: ProjectListItem[],
   buildDetailPath: (projectId: string) => string,

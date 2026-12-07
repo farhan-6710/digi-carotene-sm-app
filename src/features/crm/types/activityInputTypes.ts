@@ -1,11 +1,6 @@
 import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 import type { LeadActivityPriority, LeadActivityStatus, LeadMeetingVenue } from "@/features/crm/types/activityTypes";
 
-export type CreateLeadAttachmentInput = {
-  url: string;
-  label?: string | null;
-};
-
 export type CreateLeadTaskInput = {
   title: string;
   description?: string | null;

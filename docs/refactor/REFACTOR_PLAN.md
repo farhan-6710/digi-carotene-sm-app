@@ -84,8 +84,8 @@ Found at the start of the refactor. Paths and line counts are the baseline ones;
 8. Supabase imported outside services: `features/auth/utils/oauthPopup.ts`, `features/auth/pages/OAuthCallbackPage.tsx`.
 9. `any` in 5 metric services (`query: any`); 39 `eslint-disable` / `@ts-*` comments.
 10. Naming drift: `projects-management` means SM only; `team-portal` is the team dashboard; `*-management` suffix used on some features only; package name `modern-nav-dashboard`.
-11. Mock data shipped as real UI: Analytics contribution graph (`shared/fixtures/sessionActivityMock.ts`), team dashboard sparklines (`shared/fixtures/sparklines.ts`), campaign Changes tab (`growth.../constants/learning/campaignChangesMock.ts`).
-12. Dead service functions (DB / integration code, kept until owner OK): `upsertAdsetMetric`, `upsertAdCampaignMetric`, `upsertAdMetric`, `upsertAdsetMaster`, `upsertAdMaster`, `upsertPastPost`, `upsertDailyFollower`, `fetchInstagramProfileAccessToken`, `metaService` (`fetchInstagramInteractionTotals`, `fetchInstagramDashboardInsights`, `mergeIgMediaInsightValues`, `fetchInstagramMedia`, `fetchInstagramMediaInsights`, `fetchFacebookPostEngagement`), `createLeadAttachment`, `updateLeadAddress`, `fetchAllLeadFollowUps`, `fetchPendingApprovalsByIds`.
+11. **Resolved 2026-12-08.** Mock data shipped as real UI: Analytics contribution graph (`shared/fixtures/sessionActivityMock.ts`), team dashboard sparklines (`shared/fixtures/sparklines.ts`), campaign Changes tab (`growth.../constants/learning/campaignChangesMock.ts`).
+12. **Resolved 2026-12-08 (removed).** Dead service functions: `upsertAdsetMetric`, `upsertAdCampaignMetric`, `upsertAdMetric`, `upsertAdsetMaster`, `upsertAdMaster`, `upsertPastPost`, `upsertDailyFollower`, `fetchInstagramProfileAccessToken`, `metaService` (`fetchInstagramInteractionTotals`, `fetchInstagramDashboardInsights`, `mergeIgMediaInsightValues`, `fetchInstagramMedia`, `fetchInstagramMediaInsights`, `fetchFacebookPostEngagement`), `createLeadAttachment`, `updateLeadAddress`, `fetchAllLeadFollowUps`, `fetchPendingApprovalsByIds`.
 
 ## Decisions
 

@@ -4,14 +4,7 @@ import type {
   OrganicAccount,
   OrganicAccountForm,
 } from "@/features/growth-and-analytics/types/accounts";
-import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
-
-export type GrowthOrganicPlatformToggleProps = {
-  value: GrowthPlatform;
-  onChange: (platform: GrowthPlatform) => void;
-  availablePlatforms: GrowthPlatform[];
-  className?: string;
-};
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 
 export type GrowthAdsPlatformToggleProps = {
   value: AdAccountKind;

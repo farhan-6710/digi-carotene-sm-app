@@ -6,7 +6,6 @@ import type {
   ContentPostRow,
   GrowthPostDetailView,
 } from "@/features/growth-and-analytics/types/content";
-import type { ReportRow, ReportType } from "@/features/growth-and-analytics/types/reports";
 
 export type GrowthRefetchModalProps = {
   open: boolean;
@@ -30,16 +29,6 @@ export type GrowthPostProfileCardProps = {
   view: GrowthPostDetailView;
 };
 
-export type ReportsTableProps = {
-  rows: ReportRow[];
-  isLoading?: boolean;
-};
-
-export type GrowthReportTabsProps = {
-  activeType: ReportType | "all";
-  onTypeChange: (type: ReportType | "all") => void;
-};
-
 export type GrowthSelectedAccountProviderProps = {
   children: ReactNode;
   /** When set, only organic accounts linked to this client (client portal). */
@@ -53,12 +42,6 @@ export type GrowthSelectedAdAccountProviderProps = {
 };
 
 export type GrowthRefetchButtonProps = {
-  disabled: boolean;
-  onClick: () => void;
-};
-
-export type GrowthGenerateReportButtonProps = {
-  isGenerating: boolean;
   disabled: boolean;
   onClick: () => void;
 };

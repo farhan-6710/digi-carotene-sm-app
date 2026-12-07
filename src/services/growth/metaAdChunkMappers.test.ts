@@ -37,8 +37,8 @@ describe("mapAdChunkInsights", () => {
       objectiveByCampaignId,
     );
     expect(result.campaignRows).toHaveLength(1);
-    // Meta spend is rounded to whole units (parseSpend); Google keeps 2 decimals.
-    expect(result.campaignRows[0]).toMatchObject({ campaignId: "c1", objective: "LEADS", spend: 13 });
+    // Meta spend keeps 2 decimals, the same as Google.
+    expect(result.campaignRows[0]).toMatchObject({ campaignId: "c1", objective: "LEADS", spend: 12.5 });
     expect(result.adsetRows.map((row) => [row.adsetId, row.adsetName])).toEqual([["s1", "Unnamed ad set"]]);
     expect(result.adRows.map((row) => row.adId)).toEqual(["a1"]);
   });

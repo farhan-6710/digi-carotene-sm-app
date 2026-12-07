@@ -54,7 +54,7 @@ function buildTaskDigestHtml(
             . '">Open Task Management</a></p>';
     }
 
-    $html .= '<p style="margin-top:24px;color:#666;font-size:12px">Sent automatically by Digi Carotene.</p>';
+    $html .= '<p style="margin-top:24px;color:#666;font-size:12px">Sent automatically by ' . $escape(brandName()) . '.</p>';
     $html .= '</div>';
 
     return $html;

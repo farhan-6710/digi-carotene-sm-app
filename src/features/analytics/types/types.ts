@@ -1,13 +1,7 @@
-import type { AnalyticsQuickPeriodId } from "@/features/analytics/constants/analyticsFilters";
 import type { Post } from "@/features/posts-management/types/types";
 import type { Client } from "@/features/clients-management/types/types";
 import type { TeamMember } from "@/features/team-management/types/types";
 import type { ProjectListItem } from "@/features/sm-projects/types/types";
-
-export type AnalyticsDateFilterState =
-  | { mode: "all" }
-  | { mode: "period"; period: AnalyticsQuickPeriodId }
-  | { mode: "range"; from: Date; to: Date };
 
 export type AnalyticsResolvedDateRange = {
   from: Date;
@@ -32,25 +26,6 @@ export type MonthLabel = {
   label: string;
   startColumn: number;
   endColumn: number;
-};
-
-export type ContributionSummary = {
-  totalCompleted: number;
-  activeDays: number;
-  bestDay: { date: string; count: number };
-  currentStreak: number;
-  longestStreak: number;
-  missedDays: number;
-};
-
-export type AnalyticsStatTrend = "positive" | "negative";
-
-export type AnalyticsStatCard = {
-  label: string;
-  value: string;
-  delta: string;
-  deltaLabel: string;
-  trend: AnalyticsStatTrend;
 };
 
 export type PostsTopClient = {

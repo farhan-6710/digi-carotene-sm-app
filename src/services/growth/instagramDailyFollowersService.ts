@@ -67,20 +67,3 @@ export async function replaceDailyFollowersForProfile(
 
   if (insertError) throw new Error(insertError.message);
 }
-
-export async function upsertDailyFollower(
-  profileId: string,
-  date: string,
-  gained: number,
-): Promise<void> {
-  const { error } = await supabase.from(DB.GROWTH_ORGANIC_DAILY_FOLLOWERS.TABLE).upsert(
-    {
-      account_id: profileId,
-      date,
-      followers_gained: gained,
-    },
-    { onConflict: "account_id,date" },
-  );
-
-  if (error) throw new Error(error.message);
-}

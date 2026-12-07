@@ -1,4 +1,4 @@
-import type { Lead, LeadStage } from "@/features/crm/types/types";
+import type { LeadStage } from "@/features/crm/types/types";
 import type { LeadDuplicate } from "@/features/crm/types/leadActionTypes";
 import type { LeadFormField, LeadFormValues } from "@/features/crm/types/leadFlowTypes";
 
@@ -23,17 +23,6 @@ export type LeadDialogFieldsProps = Pick<
   LeadDialogProps,
   "values" | "onFieldChange" | "ownerOptions" | "canChangeOwner" | "duplicates" | "onContactBlur" | "isEditing"
 > & { disabled?: boolean };
-
-export type LeadProfileCardProps = {
-  lead: Lead;
-};
-
-export type LeadAddressCardProps = {
-  address: string | null;
-  canEdit: boolean;
-  isSaving?: boolean;
-  onSave: (address: string) => Promise<void>;
-};
 
 /** Values asked for before a stage move (lost reason, expected value). */
 export type LeadStageChangeExtras = {

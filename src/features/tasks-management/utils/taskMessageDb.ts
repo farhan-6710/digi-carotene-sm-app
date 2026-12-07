@@ -38,11 +38,3 @@ export function mapTaskMessageRow(row: TaskMessageRow): TaskMessage {
     author_client: pickRelation(row.author_client),
   };
 }
-
-export function taskMessageAuthorLabel(message: TaskMessage): string {
-  if (message.author?.member_name) return message.author.member_name;
-  if (message.author_client?.client_name) {
-    return message.author_client.client_name;
-  }
-  return "Someone";
-}

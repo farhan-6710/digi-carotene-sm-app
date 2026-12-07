@@ -25,7 +25,4 @@ export const REMINDER_OPTIONS: { value: number | null; label: string }[] = [
 
 /** IST business hours used by follow-up quick picks (NFR "Time zone"). */
 export const BUSINESS_TIMEZONE = "Asia/Kolkata";
-export const BUSINESS_DAY_START_HOUR = 10;
-export const BUSINESS_DAY_END_HOUR = 19;
-export const DEFAULT_FOLLOW_UP_HOUR = 11;
 export const DEFAULT_NO_ANSWER_NUDGE = 3;

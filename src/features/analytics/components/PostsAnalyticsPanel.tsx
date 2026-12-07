@@ -17,6 +17,7 @@ import { buildPostsTopClients } from "@/features/analytics/utils/postsAnalyticsU
 import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
 
 export function PostsAnalyticsPanel({
+  data,
   filteredPosts,
   filter,
   periodLabel,
@@ -63,7 +64,7 @@ export function PostsAnalyticsPanel({
       />
 
       <PostsTopClientsTable clients={view.topClients} isLoading={isLoading} />
-      <SessionActivityGraph />
+      <SessionActivityGraph posts={data.posts} />
     </PageContent>
   );
 }

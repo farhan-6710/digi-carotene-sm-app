@@ -10,8 +10,6 @@ export const LEAD_SYSTEM_VIEWS: LeadSystemView[] = [
   { id: "won_month", name: "Won this month", query: "stage=won&moved=this_month" },
 ];
 
-export const LEADS_DELETED_RESTORE_DAYS = 30;
-
 /** Matches the column defaults in migration 104 (used before the user has a row). */
 export const DEFAULT_CRM_USER_PREFERENCES: CrmUserPreferences = {
   lead_columns: [],

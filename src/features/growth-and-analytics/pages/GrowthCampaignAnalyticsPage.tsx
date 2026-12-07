@@ -2,7 +2,6 @@ import { GrowthAdAccountSelect } from "@/features/growth-and-analytics/component
 import { GrowthAdsAnalyticsComingSoon } from "@/features/growth-and-analytics/components/accounts/GrowthAdsAnalyticsComingSoon";
 import { GrowthNoAccountsEmpty } from "@/features/growth-and-analytics/components/accounts/GrowthNoAccountsEmpty";
 import { GrowthSpendChart } from "@/features/growth-and-analytics/components/charts/GrowthSpendChart";
-import { GrowthGenerateReportButton } from "@/features/growth-and-analytics/components/shared/GrowthGenerateReportButton";
 import { GrowthPageFilterActions } from "@/features/growth-and-analytics/components/shared/GrowthPageFilterActions";
 import { GrowthRefetchButton } from "@/features/growth-and-analytics/components/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
@@ -29,8 +28,6 @@ export function GrowthCampaignAnalyticsPage() {
     isLoading,
     error,
     dateFilterProps,
-    generateReport,
-    isGeneratingReport,
     hasAccounts,
   } = useGrowthCampaigns();
   const { activeAccount } = useGrowthSelectedAdAccount();
@@ -49,19 +46,12 @@ export function GrowthCampaignAnalyticsPage() {
               showFilters={analyticsReady}
               filtersTitle="Campaign filters"
               leading={
-                <>
-                  {activeAccount ? (
-                    <GrowthRefetchButton
-                      disabled={modalProps.open}
-                      onClick={() => void refetchAd(activeAccount)}
-                    />
-                  ) : null}
-                  <GrowthGenerateReportButton
-                    isGenerating={isGeneratingReport}
+                activeAccount ? (
+                  <GrowthRefetchButton
                     disabled={modalProps.open}
-                    onClick={() => void generateReport()}
+                    onClick={() => void refetchAd(activeAccount)}
                   />
-                </>
+                ) : null
               }
               dateFilterProps={dateFilterProps}
             />

@@ -1,11 +1,5 @@
 import type { LeadActivityPriority, LeadActivityStatus } from "@/features/crm/types/activityTypes";
 
-export const LEAD_ACTIVITY_STATUSES: LeadActivityStatus[] = [
-  "pending",
-  "in_progress",
-  "completed",
-];
-
 export const LEAD_ACTIVITY_STATUS_LABELS: Record<LeadActivityStatus, string> = {
   pending: "Pending",
   in_progress: "In progress",

@@ -1,15 +1,16 @@
-import {
-  CONTRIBUTION_END_DAY,
-  CONTRIBUTION_END_MONTH,
-  CONTRIBUTION_YEAR,
-} from "@/features/analytics/constants/contributionYear";
 import type {
   ContributionWeek,
   DayContribution,
   MonthLabel,
 } from "@/features/analytics/types/types";
-import { formatDateKey } from "@/features/analytics/utils/mockContributionCounts";
 import { getPostActivityLevel } from "@/features/analytics/utils/postActivityLevels";
+
+/** Local calendar date as `YYYY-MM-DD` (month is 0-based, like `Date#getMonth`). */
+export function formatDateKey(year: number, month: number, day: number): string {
+  const paddedMonth = String(month + 1).padStart(2, "0");
+  const paddedDay = String(day).padStart(2, "0");
+  return `${year}-${paddedMonth}-${paddedDay}`;
+}
 
 function buildDayContribution(
   date: Date,
@@ -31,17 +32,15 @@ function buildDayContribution(
   };
 }
 
+/** Week columns for `today`'s calendar year; days after `today` are marked future. */
 export function buildContributionWeeks(
   dailyCounts: Record<string, number>,
+  today: Date,
 ): ContributionWeek[] {
   const weeks: ContributionWeek[] = [];
-  const today = new Date(
-    CONTRIBUTION_YEAR,
-    CONTRIBUTION_END_MONTH,
-    CONTRIBUTION_END_DAY,
-  );
-  const yearStart = new Date(CONTRIBUTION_YEAR, 0, 1);
-  const yearEnd = new Date(CONTRIBUTION_YEAR, 11, 31);
+  const year = today.getFullYear();
+  const yearStart = new Date(year, 0, 1);
+  const yearEnd = new Date(year, 11, 31);
 
   const gridStart = new Date(yearStart);
   gridStart.setDate(gridStart.getDate() - gridStart.getDay());
@@ -54,7 +53,7 @@ export function buildContributionWeeks(
 
     for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
       const inYear =
-        cursor.getFullYear() === CONTRIBUTION_YEAR &&
+        cursor.getFullYear() === year &&
         cursor >= yearStart &&
         cursor <= yearEnd;
 

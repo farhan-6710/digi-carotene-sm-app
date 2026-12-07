@@ -10,10 +10,3 @@ export const DASHBOARD_POSTS_DATA_METRICS = [
 
 export type DashboardPostsDataMetric =
   (typeof DASHBOARD_POSTS_DATA_METRICS)[number]["id"];
-
-export const DASHBOARD_POSTS_DATA_METRIC_LABEL: Record<
-  DashboardPostsDataMetric,
-  string
-> = Object.fromEntries(
-  DASHBOARD_POSTS_DATA_METRICS.map((metric) => [metric.id, metric.label]),
-) as Record<DashboardPostsDataMetric, string>;

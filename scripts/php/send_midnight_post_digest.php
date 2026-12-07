@@ -57,7 +57,7 @@ try {
             continue;
         }
 
-        $subject = 'Digi Carotene — post digest ' . $today;
+        $subject = brandName() . ' — post digest ' . $today;
         $html = buildDigestHtml($name, $today, $sections, $portalUrl);
         $postCount = 0;
         foreach ($sections as $section) {

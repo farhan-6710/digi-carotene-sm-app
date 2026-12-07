@@ -1,5 +1,5 @@
 /**
- * Digi Carotene Growth assistant (Pulse): one streamed Gemini turn for the signed-in user.
+ * Growth assistant: one streamed Gemini turn for the signed-in user.
  * The Gemini key, system instructions and tool list stay here; the browser sends the
  * conversation, runs tool calls with its own Supabase session, and calls again.
  * Reply is NDJSON: `text` events, then `done` with the full turn, or `error`.

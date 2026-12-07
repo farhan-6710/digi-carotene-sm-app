@@ -20,6 +20,35 @@ function supabaseRequest(
     return httpJson($method, $url, $body, $headers);
 }
 
+/**
+ * Checks the caller's Supabase session (Authorization: Bearer <access_token>) and that
+ * the user has a team profile. Used by endpoints the app calls from the browser, so no
+ * shared secret ships in the JS bundle. Returns the auth user id.
+ */
+function requireTeamUser(array $config): string
+{
+    $header = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
+    if (!str_starts_with($header, 'Bearer ')) {
+        throw new RuntimeException('Sign in again and retry.');
+    }
+
+    $user = httpJson('GET', rtrim($config['supabase_url'], '/') . '/auth/v1/user', null, [
+        'apikey: ' . $config['supabase_service_key'],
+        'Authorization: ' . $header,
+    ]);
+    $userId = is_string($user['id'] ?? null) ? $user['id'] : '';
+    if ($userId === '') {
+        throw new RuntimeException('Sign in again and retry.');
+    }
+
+    $rows = supabaseRequest($config, 'GET', 'profiles?select=role&id=eq.' . rawurlencode($userId));
+    if (($rows[0]['role'] ?? '') !== 'team') {
+        throw new RuntimeException('Only team members can do this.');
+    }
+
+    return $userId;
+}
+
 // ─── Shared by the post and task digests ─────────────────────────────────────
 
 /** @return list<array{id: string, member_name: string, email: string, team_role: string}> */

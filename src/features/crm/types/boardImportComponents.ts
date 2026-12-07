@@ -79,14 +79,3 @@ export type LeadImportSummaryStepProps = {
   summary: LeadImportSummary;
   onDownloadFailed: () => void;
 };
-
-export type WonLeadsTableProps = {
-  leads: Lead[];
-  isLoading: boolean;
-  searchQuery: string;
-  onSearchQueryChange: (query: string) => void;
-};
-
-export type WonLeadRowProps = {
-  lead: Lead;
-};

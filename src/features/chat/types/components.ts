@@ -7,10 +7,6 @@ export type ChatBottomTabsProps = {
   counts: Partial<Record<ChatTabId, number>>;
 };
 
-export type ChatHeaderButtonProps = {
-  mentionCount?: number;
-};
-
 export type ChatThreadListProps = {
   items: Array<{
     id: string;

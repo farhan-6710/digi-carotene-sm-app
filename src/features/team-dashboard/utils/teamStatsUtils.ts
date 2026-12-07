@@ -1,11 +1,5 @@
 import { Users, UserRound, Layers, ClockAlert } from "lucide-react";
 
-import {
-  clientsSparklineData,
-  employeesSparklineData,
-  missedPostsSparklineData,
-  totalPostsSparklineData,
-} from "@/features/team-dashboard/constants/sparklines";
 import { TEAM_MANAGEMENT_PATH } from "@/features/team-management/constants/routes";
 import type { StatCardItem } from "@/shared/types/statsCards";
 
@@ -38,8 +32,6 @@ export function buildTeamStatCards({
       value: String(teamMembersCount ?? 0),
       description: "People currently on the team",
       icon: UserRound,
-      sparklineData: employeesSparklineData,
-      sparklineColor: "var(--primary)",
       href: TEAM_MANAGEMENT_PATH,
     },
     {
@@ -48,8 +40,6 @@ export function buildTeamStatCards({
       value: String(clientsCount ?? 0),
       description: "Brands currently marked active",
       icon: Users,
-      sparklineData: clientsSparklineData,
-      sparklineColor: "var(--accent)",
       href: "/team-portal/clients-management",
     },
     {
@@ -60,8 +50,6 @@ export function buildTeamStatCards({
         ? "All content pieces"
         : `Content pieces in ${period}`,
       icon: Layers,
-      sparklineData: totalPostsSparklineData,
-      sparklineColor: "var(--primary)",
       href: "/team-portal/posts-management",
     },
     {
@@ -72,8 +60,6 @@ export function buildTeamStatCards({
         ? "Past due and still unpublished"
         : `Past due in ${period}, still unpublished`,
       icon: ClockAlert,
-      sparklineData: missedPostsSparklineData,
-      sparklineColor: "var(--accent)",
       href: "/team-portal/posts-management",
     },
   ];

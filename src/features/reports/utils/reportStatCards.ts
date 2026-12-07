@@ -31,9 +31,9 @@ export function buildReportStatCards(
     {
       label: "Posted",
       value: String(totals.posted),
-      delta: `${totals.notPosted} editing`,
+      delta: `${totals.inProgress} in progress`,
       deltaLabel: "remaining",
-      trend: totals.posted >= totals.notPosted ? "positive" : "negative",
+      trend: totals.posted >= totals.inProgress ? "positive" : "negative",
     },
     {
       label: "Scheduled",

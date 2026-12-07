@@ -20,8 +20,9 @@ export function buildClientReportSummaries(posts: Post[]): ClientReportSummary[]
     ([clientName, clientPosts]) => {
       const postedCount = countByStatus(clientPosts, "posted");
       const scheduledCount = countByStatus(clientPosts, "scheduled");
-      const notPostedCount = countByStatus(clientPosts, "editing");
       const clientTotalPosts = clientPosts.length;
+      // Everything still in the workflow (editing, approval, changes...).
+      const inProgressCount = clientTotalPosts - postedCount - scheduledCount;
 
       const rows: ReportPostRow[] = clientPosts
         .slice()
@@ -50,7 +51,7 @@ export function buildClientReportSummaries(posts: Post[]): ClientReportSummary[]
         totalPosts: clientTotalPosts,
         postedCount,
         scheduledCount,
-        notPostedCount,
+        inProgressCount,
         posts: rows,
       };
     },
@@ -82,7 +83,7 @@ export function buildReportStatsFromSummaries(
   totalPosts: number;
   posted: number;
   scheduled: number;
-  notPosted: number;
+  inProgress: number;
 } {
   return summaries.reduce(
     (acc, summary) => ({
@@ -90,14 +91,14 @@ export function buildReportStatsFromSummaries(
       totalPosts: acc.totalPosts + summary.totalPosts,
       posted: acc.posted + summary.postedCount,
       scheduled: acc.scheduled + summary.scheduledCount,
-      notPosted: acc.notPosted + summary.notPostedCount,
+      inProgress: acc.inProgress + summary.inProgressCount,
     }),
     {
       clients: 0,
       totalPosts: 0,
       posted: 0,
       scheduled: 0,
-      notPosted: 0,
+      inProgress: 0,
     },
   );
 }

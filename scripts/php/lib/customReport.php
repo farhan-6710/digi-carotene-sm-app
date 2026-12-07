@@ -47,6 +47,7 @@ function reportPdfFilename(mixed $raw): string
 function buildCustomReportEmailHtml(string $periodLabel, int $accountCount): string
 {
     $periodSafe = htmlspecialchars($periodLabel, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $brand = htmlspecialchars(brandName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
     return <<<HTML
 <!DOCTYPE html>
@@ -58,7 +59,7 @@ function buildCustomReportEmailHtml(string $periodLabel, int $accountCount): str
         <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;padding:28px;border:1px solid #dce4e6;">
           <tr>
             <td style="font-size:20px;font-weight:700;color:#028595;padding-bottom:8px;">
-              Digi Carotene Growth Report
+              {$brand} Growth Report
             </td>
           </tr>
           <tr>
@@ -74,7 +75,7 @@ function buildCustomReportEmailHtml(string $periodLabel, int $accountCount): str
           </tr>
           <tr>
             <td style="font-size:12px;color:#6b7c80;padding-top:16px;border-top:1px solid #dce4e6;">
-              Sent by Digi Carotene Team Portal. Please keep this report confidential.
+              Sent by {$brand} Team Portal. Please keep this report confidential.
             </td>
           </tr>
         </table>

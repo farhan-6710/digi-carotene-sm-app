@@ -89,6 +89,7 @@ Run only migrations you have **not** applied yet, in order:
 | `107_sales_crm_triggers.sql` | Sales CRM: owner + assignment rules, stage rules, history, audit, notifications, follow-up sync |
 | `108_sales_crm_rls.sql` | Sales CRM: role-based RLS for leads and children, settings, audit; tightens `clients` RLS |
 | `109_sales_crm_functions.sql` | Sales CRM: duplicates, bulk update, merge, convert-to-client, reminder/digest/purge cron functions |
+| `110_growth_accounts_rls.sql` | Growth account rows (tokens): team full access, clients read own rows, no anon access. Rotate tokens after applying |
 
 ### Sales CRM (103–109) — run order and manual steps
 

@@ -230,13 +230,12 @@ Search `src/shared/` before writing a hook or component.
 | Supabase relation (object or array) | `shared/utils/pickRelation` |
 | Error message or fallback text | `shared/utils/errorMessage` |
 | Growth: cancellable backfill progress modal | `growth-and-analytics/hooks/shared/useBackfillModal` (+ `percentFromProgress`, `isAbortError` in `utils/shared/backfillProgress`) |
-| Growth: "Refetch data" / "Generate Report" buttons | `components/shared/GrowthRefetchButton`, `GrowthGenerateReportButton` |
+| Growth: "Refetch data" button | `components/shared/GrowthRefetchButton` |
 | Growth: page header account picker + filter bar | `components/shared/GrowthPageFilterActions`; organic page flags in `hooks/shared/useOrganicPageState` |
 | Growth: detail page Prev / Next, header, not-found | `components/detail/GrowthDetailPager`, `GrowthDetailHeaderActions`, `GrowthDetailNotFound` |
 | Growth: detail card stat cell / detail row | `components/detail/GrowthDetailStat`, `GrowthDetailRow` |
 | Growth: age / gender / placement table mode | `utils/campaigns/breakdownTableMode` + `components/tables/DemographicLeadingCells` |
 | Growth: label + control in learning drawers | `components/learning/LearningFormField` |
-| Growth: save a report for a range | `hooks/reports/useSaveGrowthReport` |
 | Growth: neighbours by spend (prev / next) | `services/growth/spendNeighbors` |
 | Growth: save backfilled ad rows | `services/growth/adBackfillSaveService` |
 
@@ -253,7 +252,7 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 ## 24. Traps already hit (do not repeat)
 
 - **Verify the test result line.** Run `bun test 2>&1 | grep -E "pass|fail"`. `tail -1` hides failures.
-- **Preserve odd behaviour.** "Needs attention" lists low priority first. It is kept and noted for the owner. Report such finds; do not fix them silently.
+- **Preserve odd behaviour during a refactor.** Report suspected bugs in TASKS.md and fix them as their own change, not inside a structural move (example: "Needs attention" priority order, fixed separately on 2026-12-08).
 - **Name collisions when inlining.** Several pages had a local `BackButton`; a bulk replace pointed one to the wrong route. Diff targets after any scripted edit.
 - **Scripted type moves** can break generics and relative imports. Run `tsc` right after.
 - **Relative imports.** Growth used `../../types/types`; a grep for `@/…` paths misses them. All of `src` now uses `@/` (except shadcn `shared/ui` and `brand.ts` → `brandManifest.json`).

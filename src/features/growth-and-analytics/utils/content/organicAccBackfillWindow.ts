@@ -1,8 +1,6 @@
 import { addDays, subDays, startOfDay } from "date-fns";
 
 import { INSTAGRAM_BACKFILL_DAYS } from "@/features/growth-and-analytics/constants/shared/metaConfig";
-import type { MetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
-import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 
 export function getOrganicAccBackfillWindow(): {
   from: Date;
@@ -21,21 +19,4 @@ export function isWithinOrganicAccBackfillWindow(timestamp?: string): boolean {
   const postedAt = new Date(timestamp);
   const { from, toExclusive } = getOrganicAccBackfillWindow();
   return postedAt >= from && postedAt < toExclusive;
-}
-
-/** Live connect/refetch post window — includes today. */
-export function getOrganicAccBackfillMetaRange(): MetaSyncRange {
-  const { from, toExclusive } = getOrganicAccBackfillWindow();
-  const to = subDays(toExclusive, 1);
-
-  return {
-    from: serializeUrlDate(from),
-    to: serializeUrlDate(to),
-    sinceUnix: String(Math.floor(from.getTime() / 1000)),
-    untilUnix: String(Math.floor(startOfDay(to).getTime() / 1000)),
-  };
-}
-
-export function getOrganicAccYesterdayDateString(): string {
-  return serializeUrlDate(startOfDay(subDays(new Date(), 1)));
 }

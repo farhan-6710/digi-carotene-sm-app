@@ -22,14 +22,4 @@ export type AdAccountKindConfig = {
   analyticsStatus: OrganicPlatformStatus;
 };
 
-export type GrowthAccountSelectorKind = "organic" | "ads" | "all" | "none";
-
-export type GrowthSurfaceId =
-  | "dashboard"
-  | "content_performance"
-  | "campaign_analytics"
-  | "custom_report"
-  | "reports"
-  | "manage_accounts";
-
 export type OrganicDashboardMode = "live" | "coming_soon";

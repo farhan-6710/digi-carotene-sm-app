@@ -3,35 +3,26 @@
 declare(strict_types=1);
 
 /**
- * Emails an .ics invite for a lead meeting. The app calls this with the user's Supabase JWT.
+ * Emails an .ics invite for a lead meeting. The app calls this with the user's Supabase JWT
+ * (team users only, checked by requireTeamUser).
  * POST { "meeting_id": "..." }  Authorization: Bearer <access_token>
  */
 
 require_once __DIR__ . '/lib/bootstrap.php';
 require_once __DIR__ . '/lib/resend.php';
+require_once __DIR__ . '/lib/supabase.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
 try {
     $config = loadConfig();
-    $header = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
-    if (!str_starts_with($header, 'Bearer ')) {
-        throw new RuntimeException('Sign in again to send the invite.');
-    }
-
     $base = rtrim((string) $config['supabase_url'], '/');
     $service = [
         'apikey: ' . $config['supabase_service_key'],
         'Authorization: Bearer ' . $config['supabase_service_key'],
     ];
 
-    $user = httpJson('GET', $base . '/auth/v1/user', null, [
-        'apikey: ' . $config['supabase_service_key'],
-        'Authorization: ' . $header,
-    ]);
-    if (empty($user['id'])) {
-        throw new RuntimeException('Sign in again to send the invite.');
-    }
+    requireTeamUser($config);
 
     $input = json_decode(file_get_contents('php://input') ?: '{}', true);
     $meetingId = is_array($input) ? (string) ($input['meeting_id'] ?? '') : '';
@@ -63,8 +54,9 @@ try {
 
     $stamp = gmdate('Ymd\THis\Z');
     $when = str_replace('-', '', (string) $meeting['from_date']) . 'T100000';
-    $ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Digi Carotene//CRM//EN\r\nBEGIN:VEVENT\r\n"
-        . 'UID:' . $meetingId . "@digicarotene.com\r\nDTSTAMP:$stamp\r\nDTSTART:$when\r\n"
+    $uidHost = (string) (parse_url((string) (brandManifest()['siteUrl'] ?? ''), PHP_URL_HOST) ?: 'localhost');
+    $ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//" . brandName() . "//CRM//EN\r\nBEGIN:VEVENT\r\n"
+        . 'UID:' . $meetingId . '@' . $uidHost . "\r\nDTSTAMP:$stamp\r\nDTSTART:$when\r\n"
         . 'SUMMARY:' . str_replace(["\n", ','], [' ', ''], (string) $meeting['title']) . "\r\n"
         . 'DESCRIPTION:' . str_replace(["\n", ','], [' ', ''], (string) ($meeting['meeting_link'] ?? '')) . "\r\n"
         . "END:VEVENT\r\nEND:VCALENDAR\r\n";

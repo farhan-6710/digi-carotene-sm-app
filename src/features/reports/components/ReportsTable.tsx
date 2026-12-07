@@ -1,9 +1,6 @@
-import { Link, useSearchParams } from "react-router";
-
 import { PostStatusFilter } from "@/shared/components/PostStatusFilter";
 import { ReportsTableRow } from "@/features/reports/components/ReportsTableRow";
 import { reportsDirectoryConfig } from "@/features/reports/constants/reportsDirectory";
-import { buildClientReportPath, encodeClientReportId } from "@/features/reports/utils/reportsPaths";
 import type { ReportsTableProps } from "@/features/reports/types/components";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
@@ -18,8 +15,6 @@ export function ReportsTable({
   activeStatuses,
   onToggleStatusFilter,
 }: ReportsTableProps) {
-  const [searchParams] = useSearchParams();
-
   return (
     <DirectoryTable
       title={reportsDirectoryConfig.title}
@@ -55,20 +50,12 @@ export function ReportsTable({
       {summaries.map((summary) => (
         <div key={summary.clientName}>
           <div className="flex flex-wrap items-center justify-between gap-3 bg-muted/30 px-6 py-3">
-            <Link
-              to={buildClientReportPath(
-                encodeClientReportId(summary.clientName),
-                searchParams,
-              )}
-              className="text-sm font-semibold text-foreground transition hover:text-primary"
-            >
-              {summary.clientName}
-            </Link>
+            <span className="text-sm font-semibold text-foreground">{summary.clientName}</span>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span>{summary.totalPosts} posts</span>
               <span>{summary.postedCount} posted</span>
               <span>{summary.scheduledCount} scheduled</span>
-              <span>{summary.notPostedCount} editing</span>
+              <span>{summary.inProgressCount} in progress</span>
             </div>
           </div>
 

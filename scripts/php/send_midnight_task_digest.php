@@ -53,7 +53,7 @@ try {
             continue;
         }
 
-        $subject = 'Digi Carotene — high-priority task digest ' . $today;
+        $subject = brandName() . ' — high-priority task digest ' . $today;
         $html = buildTaskDigestHtml($name, $today, $items, $portalUrl);
         $itemCount = count($items);
         $inboxMessage = 'Your high-priority task digest is ready ('

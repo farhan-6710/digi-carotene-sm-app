@@ -15,9 +15,9 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 
 ## Gotchas
 
-- A push to `main` runs `.github/workflows/deploy.yml` and publishes to the live site, including `docs/`.
+- A push to `main` runs `.github/workflows/deploy.yml` and publishes to the live site (`dist/`, `php/`, `brandManifest.json` into `php/`; not `docs/`).
 - The GitHub repository is **public**. Never commit secrets or unfixed vulnerability details; keep those in `*.private.md` files (gitignored).
-- Team dashboard "Needs attention" sorts **low** priority first (`compareWorkItemsByPriorityDesc`). Kept as is until the owner decides.
+- PHP endpoints the browser calls (`send_custom_report.php`, `send_meeting_invite.php`) check the Supabase session and team role (`requireTeamUser`). `cron_secret` is for server crons only and must never be in a `VITE_*` variable.
 
 - Meta Page Insights reject the raw system-user token (`#190`); the app exchanges it for a Page token. `(#10) Application does not have permission` means the asset is not assigned to the system user.
 - Some browsers block Google Ads REST (CORS). Retry in Chromium; there is no PHP fallback.

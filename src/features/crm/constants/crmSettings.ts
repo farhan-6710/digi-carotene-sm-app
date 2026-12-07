@@ -26,6 +26,4 @@ export const CRM_PICKLIST_TYPES: CrmPicklistType[] = [
   "city",
 ];
 
-/** "Spam/Junk" key used when a lead moves to Junk without a chosen reason. */
-export const JUNK_LOST_REASON = "spam_junk";
 export const OTHER_LOST_REASON = "other";

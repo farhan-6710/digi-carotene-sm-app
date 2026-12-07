@@ -19,7 +19,7 @@ function buildDigestHtml(
 
     $html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111;line-height:1.5">';
     $html .= '<p>Hi ' . $escape($memberName) . ',</p>';
-    $html .= '<p>Here is your Digi Carotene post digest for <strong>'
+    $html .= '<p>Here is your ' . $escape(brandName()) . ' post digest for <strong>'
         . $escape($today)
         . '</strong>.</p>';
 
@@ -64,7 +64,7 @@ function buildDigestHtml(
             . '">Open Posts Management</a></p>';
     }
 
-    $html .= '<p style="margin-top:24px;color:#666;font-size:12px">Sent automatically by Digi Carotene.</p>';
+    $html .= '<p style="margin-top:24px;color:#666;font-size:12px">Sent automatically by ' . $escape(brandName()) . '.</p>';
     $html .= '</div>';
 
     return $html;

@@ -28,7 +28,3 @@ export function getAdAccBackfillMetaRange(): MetaSyncRange {
     untilUnix: String(Math.floor(startOfDay(to).getTime() / 1000)),
   };
 }
-
-export function getAdAccYesterdayDateString(): string {
-  return serializeUrlDate(startOfDay(subDays(new Date(), 1)));
-}

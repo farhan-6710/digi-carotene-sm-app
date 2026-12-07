@@ -1,6 +1,6 @@
 # Agent guidelines — Digi Carotene
 
-Team + client portal for a digital marketing agency. Read [ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for architecture (layers, services, data flow). This file is the rulebook for making changes.
+Team + client portal for a digital marketing agency. Read [ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for architecture (layers, services, data flow) and [RULES.md](docs/engineering/RULES.md) for the full rules. This file is the rulebook for making changes.
 
 ## Code style (V1)
 
@@ -41,7 +41,7 @@ src/
 
 - Keep components presentational; move logic to hooks/utils.
 - One concern per hook (`useClientsQuery` fetch, `useClientDialog` form+mutations, `useClientsManagement` composes).
-- Target **~120 lines/file**; split when larger. Prefer named exports.
+- **Max 120 lines per source file** (ESLint `max-lines` error; shadcn `src/shared/ui` primitives and tests exempt). Prefer named exports.
 - Dialogs: pass a `values` object + `onFieldChange`; destructive actions use `ConfirmationModal` (see **UI & UX**).
 
 ## UI & UX

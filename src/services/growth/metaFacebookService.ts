@@ -42,24 +42,3 @@ export async function fetchFacebookPosts(
     access_token: accessToken,
   });
 }
-
-export async function fetchFacebookPostEngagement(
-  postId: string,
-  accessToken: string,
-): Promise<{ likes: number; comments: number }> {
-  try {
-    const reactions = (await graphGet(META_API_VERSION.facebook, postId, {
-      fields: "reactions.summary(total_count),comments.summary(total_count)",
-      access_token: accessToken,
-    })) as {
-      reactions?: { summary?: { total_count?: number } };
-      comments?: { summary?: { total_count?: number } };
-    };
-    return {
-      likes: reactions.reactions?.summary?.total_count ?? 0,
-      comments: reactions.comments?.summary?.total_count ?? 0,
-    };
-  } catch {
-    return { likes: 0, comments: 0 };
-  }
-}

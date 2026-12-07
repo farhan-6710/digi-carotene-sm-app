@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { toLeadColumns } from "@/services/crm/leadColumns";
-import type { LeadPatch, UpdateLeadAddressInput } from "@/features/crm/types/leadActionTypes";
+import type { LeadPatch } from "@/features/crm/types/leadActionTypes";
 import type { Lead, LeadInput, LeadStageHistoryEntry } from "@/features/crm/types/types";
 
 const PAGE_SIZE = 1000;
@@ -77,21 +77,6 @@ export async function patchLead(leadId: string, patch: LeadPatch): Promise<Lead>
     .single();
 
   if (error) throw new Error(error.message ?? "Failed to update lead.");
-  return data as unknown as Lead;
-}
-
-export async function updateLeadAddress(
-  leadId: string,
-  input: UpdateLeadAddressInput,
-): Promise<Lead> {
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .update({ address: input.address?.trim() || null })
-    .eq("id", leadId)
-    .select(DB.LEADS.SELECT)
-    .single();
-
-  if (error) throw new Error(error.message ?? "Failed to update address.");
   return data as unknown as Lead;
 }
 

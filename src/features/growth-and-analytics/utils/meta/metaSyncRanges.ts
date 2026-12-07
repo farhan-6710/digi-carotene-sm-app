@@ -4,7 +4,7 @@ import {
   META_FOLLOWER_COUNT_DAYS,
   META_SYNC_DAYS,
 } from "@/features/growth-and-analytics/constants/shared/metaConfig";
-import { parseUrlDateParam, serializeUrlDate } from "@/shared/utils/urlDateParams";
+import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 
 export type MetaSyncRange = {
   from: string;
@@ -44,22 +44,6 @@ export function getMetaSyncDateSpan(): { from: string; to: string } {
 export function getMetaFollowerCountSyncRange(): MetaSyncRange {
   const toDate = getMetaInsightsUntilDate();
   const fromDate = subDays(toDate, META_FOLLOWER_COUNT_DAYS - 1);
-
-  return toMetaSyncRange(fromDate, toDate);
-}
-
-/** Intersection of a span with Instagram's follower_count window (last 30 days). */
-export function getFollowerInsightRange(
-  span: { from: string; to: string },
-): MetaSyncRange | null {
-  const followerWindow = getMetaFollowerCountSyncRange();
-  const from = span.from > followerWindow.from ? span.from : followerWindow.from;
-  const to = span.to < followerWindow.to ? span.to : followerWindow.to;
-  if (from > to) return null;
-
-  const fromDate = parseUrlDateParam(from);
-  const toDate = parseUrlDateParam(to);
-  if (!fromDate || !toDate) return null;
 
   return toMetaSyncRange(fromDate, toDate);
 }

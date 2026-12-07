@@ -1,7 +1,5 @@
 import type {
   AdAccountKindConfig,
-  GrowthAccountSelectorKind,
-  GrowthSurfaceId,
   OrganicPlatformConfig,
 } from "@/features/growth-and-analytics/types/platformConfig";
 import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
@@ -38,19 +36,6 @@ export const AD_ACCOUNT_KIND_CONFIG: Record<
     status: "live",
     analyticsStatus: "live",
   },
-};
-
-/** Which account selector each Growth surface should present. */
-export const GROWTH_SURFACE_ACCOUNT_SELECTOR: Record<
-  GrowthSurfaceId,
-  GrowthAccountSelectorKind
-> = {
-  dashboard: "organic",
-  content_performance: "organic",
-  campaign_analytics: "ads",
-  custom_report: "all",
-  reports: "all",
-  manage_accounts: "none",
 };
 
 /** Text color for platform badges in account comboboxes. */

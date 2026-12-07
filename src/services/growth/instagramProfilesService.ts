@@ -100,16 +100,3 @@ export async function fetchInstagramProfileByOrganicAccountId(
   if (error) throw new Error(error.message);
   return data ? mapProfile(data as ProfileRow) : null;
 }
-
-export async function fetchInstagramProfileAccessToken(
-  profileId: string,
-): Promise<string | null> {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
-    .select("access_token")
-    .eq("id", profileId)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return (data as { access_token?: string } | null)?.access_token ?? null;
-}

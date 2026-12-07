@@ -21,6 +21,6 @@ export const ASSISTANT_SUGGESTIONS: AssistantSuggestion[] = [
   { label: "Which ad set or ad is wasting budget?", icon: LineChart },
 ];
 
-/** Matches ASSISTANT_NAME in supabase/functions/assistant/assistantInstructions.ts. */
+/** Also sent to the assistant edge function in the request context. */
 export const ASSISTANT_NAME = BRAND.assistant.name;
 export const ASSISTANT_SHORTCUT_KEY = "j";

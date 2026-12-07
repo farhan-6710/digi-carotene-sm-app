@@ -57,9 +57,6 @@ export const QUALIFIED_STAGES: LeadStage[] = [
   "won",
 ];
 
-/** Reopening a Lost/Junk lead moves it here (spec). */
-export const REOPEN_STAGE: LeadStage = "contacted";
-
 /** Stages that imply a call or meeting already happened (E6-S4 prompt). */
 export const CONTACT_IMPLIED_STAGES: LeadStage[] = [
   "contacted",

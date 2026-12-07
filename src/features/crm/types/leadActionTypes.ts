@@ -35,10 +35,6 @@ export type ConvertLeadInput = {
   project: { type: ConvertProjectType; project_name: string; manager_id: string } | null;
 };
 
-export type UpdateLeadAddressInput = {
-  address: string | null;
-};
-
 /** Inline edits from the board, detail header and bulk-free single actions. */
 export type LeadPatch = Partial<{
   stage: LeadStage;

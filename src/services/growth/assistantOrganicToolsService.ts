@@ -4,7 +4,7 @@
  */
 import { MAX_POSTS } from "@/features/growth-and-analytics/assistant/constants/assistantTools";
 import type { AssistantTool } from "@/features/growth-and-analytics/assistant/types/tools";
-import { getOrganicAccountOverview } from "@/features/growth-and-analytics/assistant/utils/assistantOrganicOverviewTool";
+import { getOrganicAccountOverview } from "@/services/growth/assistantOrganicOverviewToolService";
 import {
   text,
   withOrganicParam,

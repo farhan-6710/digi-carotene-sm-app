@@ -7,18 +7,7 @@ import type {
 import { Eye, MessageCircle, TrendingUp, Users } from "lucide-react";
 
 import type { StatCardItem } from "@/shared/types/statsCards";
-import type { CategoryDatum, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
-
-const PLATFORM_LABEL: Record<GrowthPlatform, string> = {
-  instagram: "Instagram",
-  facebook: "Facebook",
-};
-
-const PLATFORM_COLOR: Record<GrowthPlatform, string> = {
-  instagram: "var(--chart-1)",
-  facebook: "var(--chart-3)",
-};
 
 export function buildDashboardStatCards(
   rows: DailyMetricRow[],
@@ -88,22 +77,6 @@ export function buildDashboardStatCards(
       description:
         netNew > 0 ? "In selected range" : "No follower gain in selected range",
       icon: TrendingUp,
-    },
-  ];
-}
-
-export function buildPlatformSplit(
-  _rows: DailyMetricRow[],
-  account?: OrganicAccount,
-): CategoryDatum[] {
-  if (!account) return [];
-
-  return [
-    {
-      key: account.platform,
-      label: PLATFORM_LABEL[account.platform],
-      value: account.followers,
-      color: PLATFORM_COLOR[account.platform],
     },
   ];
 }

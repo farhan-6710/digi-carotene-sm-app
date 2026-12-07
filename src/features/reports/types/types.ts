@@ -22,7 +22,7 @@ export type ClientReportSummary = {
   totalPosts: number;
   postedCount: number;
   scheduledCount: number;
-  notPostedCount: number;
+  inProgressCount: number;
   posts: ReportPostRow[];
 };
 
@@ -36,17 +36,3 @@ export type ReportStatCard = {
   trend: ReportStatTrend;
 };
 
-export type ClientReportDetail = {
-  clientName: string;
-  periodLabel: string;
-  totalPosts: number;
-  postedCount: number;
-  scheduledCount: number;
-  notPostedCount: number;
-  highlights: string[];
-  recentPosts: {
-    date: string;
-    time: string;
-    status: StatusKey;
-  }[];
-};

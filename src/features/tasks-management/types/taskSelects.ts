@@ -6,19 +6,6 @@ export type UseTaskPeopleOptionsInput = {
   preload: boolean;
 };
 
-export type TaskAssigneePickerProps = {
-  value: string;
-  onChange: (encodedValue: string) => void;
-  /** Project/task roster. Null when none selected. */
-  allowedMemberIds: string[] | null;
-  /** Single client (project). Prefer `allowedClientIds` when several. */
-  allowedClientId?: string | null;
-  /** Extra client ids (e.g. parent-task assignee + dependency). */
-  allowedClientIds?: string[];
-  disabled?: boolean;
-  preload?: boolean;
-};
-
 export type TaskAssigneesSelectProps = {
   value: string[];
   onChange: (keys: string[]) => void;

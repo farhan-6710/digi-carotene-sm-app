@@ -3,7 +3,7 @@ import { TASK_PRIORITY_LABELS } from "@/features/tasks-management/constants/task
 import { TASK_STATUS_LABELS } from "@/features/tasks-management/constants/taskStatuses";
 import type { Subtask, Task } from "@/features/tasks-management/types/types";
 import type { TeamNeedsAttentionItem } from "@/features/team-dashboard/types/types";
-import { compareWorkItemsByPriorityDesc } from "@/features/team-dashboard/utils/workItemSortUtils";
+import { compareWorkItemsByPriority } from "@/features/team-dashboard/utils/workItemSortUtils";
 
 type WorkItem = Task | Subtask;
 
@@ -21,8 +21,8 @@ function toItem(work: WorkItem, kind: TeamNeedsAttentionItem["kind"], label: str
 }
 
 /**
- * Open tasks and subtasks as one list in `compareWorkItemsByPriorityDesc` order.
- * Note: that comparator puts LOW priority first (kept as the app already behaves).
+ * Open tasks and subtasks as one list: highest priority first, then earliest ETA
+ * (same order as the PHP task digest email).
  */
 export function toNeedsAttentionItems(tasks: Task[], subtasks: Subtask[]): TeamNeedsAttentionItem[] {
   const entries = [
@@ -40,5 +40,5 @@ export function toNeedsAttentionItems(tasks: Task[], subtasks: Subtask[]): TeamN
       ),
     })),
   ];
-  return entries.sort((a, b) => compareWorkItemsByPriorityDesc(a.work, b.work)).map((entry) => entry.item);
+  return entries.sort((a, b) => compareWorkItemsByPriority(a.work, b.work)).map((entry) => entry.item);
 }

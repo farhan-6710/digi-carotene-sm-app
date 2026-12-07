@@ -57,6 +57,8 @@ export function parseBody(
   return {
     contents: contents as AssistantContent[],
     context: {
+      brandName: safe(raw.brandName, 60),
+      assistantName: safe(raw.assistantName, 40),
       userName: safe(raw.userName, 80),
       today: safe(raw.today, 40),
       currentPath: safe(raw.currentPath, 300),

@@ -72,10 +72,6 @@ export function buildMonthWeeks(year: number, month: number): Week[] {
   });
 }
 
-export function formatMonthSelectorLabel(year: number, month: number): string {
-  return format(new Date(year, month - 1, 1), "MMMM yyyy");
-}
-
 export function formatMonthDayLabel(
   year: number,
   month: number,

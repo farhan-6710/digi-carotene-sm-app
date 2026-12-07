@@ -1,16 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import {
-  benchmarkSummary,
-  countActiveChangeFilters,
-} from "@/features/growth-and-analytics/utils/learning/campaignChangeFormat";
-
-describe("countActiveChangeFilters", () => {
-  test("counts filters that differ from the defaults", () => {
-    expect(countActiveChangeFilters({ range: "60", category: "all", status: "all", madeBy: "all" })).toBe(0);
-    expect(countActiveChangeFilters({ range: "30", category: "budget", status: "all", madeBy: "me" })).toBe(3);
-  });
-});
+import { benchmarkSummary } from "@/features/growth-and-analytics/utils/learning/benchmarkSummary";
 
 describe("benchmarkSummary", () => {
   test("describes mode and method", () => {

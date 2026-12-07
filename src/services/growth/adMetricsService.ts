@@ -84,19 +84,6 @@ export async function replaceAdMetricsForAccount(
   if (insertError) throw new Error(insertError.message);
 }
 
-export async function upsertAdMetric(
-  adAccountId: string,
-  row: AdMetricInsert,
-): Promise<void> {
-  const { error } = await supabase
-    .from(DB.GROWTH_AD_DAILY_METRICS.TABLE)
-    .upsert(toInsertRow(adAccountId, row), {
-      onConflict: "ad_account_id,ad_id,metric_date",
-    });
-
-  if (error) throw new Error(error.message);
-}
-
 export async function clearAdMetricsForAccount(adAccountId: string): Promise<void> {
   const { error } = await supabase
     .from(DB.GROWTH_AD_DAILY_METRICS.TABLE)

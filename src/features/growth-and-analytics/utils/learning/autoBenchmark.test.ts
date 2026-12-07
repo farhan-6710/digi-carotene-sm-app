@@ -2,10 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 import { computeAutoBenchmark } from "@/features/growth-and-analytics/utils/learning/autoBenchmark";
-import {
-  countDaysOfData,
-  windowsOverlapDays,
-} from "@/features/growth-and-analytics/utils/learning/autoBenchmarkDates";
+import { countDaysOfData } from "@/features/growth-and-analytics/utils/learning/autoBenchmarkDates";
 
 const BASE: CampaignMetricRow = {
   campaignId: "c1",
@@ -112,11 +109,5 @@ describe("computeAutoBenchmark", () => {
 describe("date helpers", () => {
   test("countDaysOfData counts distinct days", () => {
     expect(countDaysOfData([{ ...BASE, date: "2026-01-01T05:00:00Z" }, { ...BASE, date: "2026-01-01" }])).toBe(1);
-  });
-
-  test("windowsOverlapDays counts shared inclusive days", () => {
-    const a = { start: "2026-01-01", end: "2026-01-07" };
-    expect(windowsOverlapDays(a, { start: "2026-01-05", end: "2026-01-10" })).toBe(3);
-    expect(windowsOverlapDays(a, { start: "2026-01-08", end: "2026-01-10" })).toBe(0);
   });
 });

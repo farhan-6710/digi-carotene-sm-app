@@ -1,13 +1,10 @@
 import { weekdayLabels } from "@/features/analytics/constants/sessionActivity";
-import {
-  CONTRIBUTION_YEAR,
-  contributionMonthLabels,
-  contributionWeeks,
-} from "@/features/analytics/constants/sessionActivityMock";
+import { useYearContribution } from "@/features/analytics/hooks/useYearContribution";
 import {
   formatPostActivityDate,
   postActivityLevelClasses,
 } from "@/features/analytics/utils/postActivityLevels";
+import type { SessionActivityGraphProps } from "@/features/analytics/types/components";
 import type { DayContribution } from "@/features/analytics/types/types";
 import { SessionActivityLegend } from "@/features/analytics/components/SessionActivityLegend";
 
@@ -34,15 +31,17 @@ function ActivityCell({ day }: { day: DayContribution | null }) {
   );
 }
 
-export function SessionActivityGraph() {
-  const weekCount = contributionWeeks.length;
+/** Current-year grid of posts published per day (status `posted`, by `posted_date`). */
+export function SessionActivityGraph({ posts }: SessionActivityGraphProps) {
+  const { year, weeks, monthLabels } = useYearContribution(posts);
+  const weekCount = weeks.length;
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold tracking-tight">
-            {CONTRIBUTION_YEAR} posts &amp; content activity
+            {year} posts &amp; content activity
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Each square is one day. Darker greens mean more posts published.
@@ -63,7 +62,7 @@ export function SessionActivityGraph() {
           >
             <div aria-hidden="true" />
 
-            {contributionMonthLabels.map((month) => (
+            {monthLabels.map((month) => (
               <div
                 key={month.label}
                 className="flex items-end justify-center text-[11px] leading-none text-muted-foreground"
@@ -91,7 +90,7 @@ export function SessionActivityGraph() {
               ))}
             </div>
 
-            {contributionWeeks.map((week) => (
+            {weeks.map((week) => (
               <div key={week.index} className="flex flex-col gap-1">
                 {week.days.map((day, dayIndex) => (
                   <ActivityCell

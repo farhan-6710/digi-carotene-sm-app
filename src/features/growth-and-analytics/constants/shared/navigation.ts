@@ -3,15 +3,6 @@ import type { ShellNavItem } from "@/shared/types/shell";
 export const teamGrowthBasePath = "/team-portal/growth-and-analytics";
 export const clientGrowthBasePath = "/client-portal/growth-and-analytics";
 
-export function isGrowthPortalPath(pathname: string): boolean {
-  return (
-    pathname === teamGrowthBasePath ||
-    pathname.startsWith(`${teamGrowthBasePath}/`) ||
-    pathname === clientGrowthBasePath ||
-    pathname.startsWith(`${clientGrowthBasePath}/`)
-  );
-}
-
 export type BuildGrowthNavOptions = {
   includeManageAccounts?: boolean;
   /** Organic post insights. Default true. */
@@ -60,12 +51,6 @@ export function buildGrowthNav(
       icon: "customReport",
     });
   }
-
-  items.push({
-    label: "Growth Reports",
-    to: `${basePath}/reports`,
-    icon: "reportLibrary",
-  });
 
   if (includeManageAccounts) {
     items.push({

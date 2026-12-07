@@ -1,6 +1,6 @@
 import { MAX_STEPS } from "@/features/growth-and-analytics/assistant/constants/assistantChat";
 import type { AssistantStepsInput } from "@/features/growth-and-analytics/assistant/types/tools";
-import { runAssistantTool } from "@/features/growth-and-analytics/assistant/utils/assistantTools";
+import { runAssistantTool } from "@/services/growth/assistantToolRunnerService";
 import { streamAssistantTurn } from "@/services/growth/assistantService";
 import type { AssistantPart } from "@/shared/types/assistant";
 

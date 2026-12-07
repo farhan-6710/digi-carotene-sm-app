@@ -15,10 +15,6 @@ export function isClientRole(role: UserRole): boolean {
   return role === "client";
 }
 
-export function isUserRole(role: UserRole): boolean {
-  return role === "user";
-}
-
 export function hasTeamPortalAccess(profile: Profile | null): boolean {
   return (
     profile !== null &&

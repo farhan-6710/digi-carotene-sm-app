@@ -16,7 +16,7 @@ return [
     // REQUIRED — Supabase → Project Settings → API → service_role (secret).
     'supabase_service_key' => '',
 
-    // REQUIRED for URL-triggered PHP (digests, report email).
+    // REQUIRED for URL-triggered crons (digests, CRM reminders / purge). Server-only: never put it in a VITE_* variable.
     'cron_secret' => '',
 
     // REQUIRED for digests / report email — Resend → API Keys (starts with re_).
