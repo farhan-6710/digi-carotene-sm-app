@@ -19,6 +19,9 @@ export type CrmPicklistItem = {
 /** `probability` = win % used for the weighted pipeline. */
 export type StageConfigItem = { key: LeadStage; label: string; visible: boolean; probability: number };
 
+/** What CrmConfigProvider loads once for every CRM screen. */
+export type CrmConfigData = { picklists: CrmPicklistItem[]; settings: CrmSettings };
+
 export type CrmSettings = {
   stage_config: StageConfigItem[];
   fallback_owner_id: string | null;

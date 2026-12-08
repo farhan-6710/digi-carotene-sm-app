@@ -2,27 +2,20 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
+import { CrmSection } from "@/features/crm/components/CrmSection";
 import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDialogs";
 import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
 import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
 import { TodayContent } from "@/features/crm/components/TodayContent";
 import { TodayToolbar } from "@/features/crm/components/TodayToolbar";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
+import { FIRST_CONTACT_PROMPT } from "@/features/crm/constants/today";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useTodayPage } from "@/features/crm/hooks/useTodayPage";
-import type { LeadLogPrompt } from "@/features/crm/types/leadFlowTypes";
 import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
-import { PageShell } from "@/shared/components/PageShell";
 import { showToast } from "@/shared/utils/showToast";
-
-const FIRST_CONTACT_PROMPT: LeadLogPrompt = {
-  title: "Log first contact?",
-  description: "Save the call or WhatsApp so this lead leaves New.",
-  callTitle: "Call",
-};
 
 /** Default landing for sales roles: what to do today (E4-S2). */
 export function TodayPage() {
@@ -46,9 +39,7 @@ export function TodayPage() {
   };
 
   return (
-    <PageShell
-      heading="Today"
-      description="Who to talk to, and what is slipping."
+    <CrmSection
       error={today.day.error ?? today.leadsQuery.error}
       onRetry={() => void today.reload()}
       dialog={
@@ -91,7 +82,6 @@ export function TodayPage() {
         </>
       }
     >
-      <CrmTabsNav />
       <TodayToolbar today={today} />
       <TodayContent
         today={today}
@@ -99,6 +89,6 @@ export function TodayPage() {
         onLogNew={setFirstContactLead}
         onReschedule={setRescheduleLeadId}
       />
-    </PageShell>
+    </CrmSection>
   );
 }

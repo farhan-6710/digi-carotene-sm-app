@@ -25,6 +25,7 @@ export function LeadsFilterBar({
   ownerOptions,
   activeCount,
   trailing,
+  showSort = true,
   isLoading = false,
 }: LeadsFilterBarProps) {
   const { stages, picklistOptions, isLoading: isConfigLoading } = useCrmConfig();
@@ -36,7 +37,7 @@ export function LeadsFilterBar({
       <ListingFiltersChrome
         title="Lead filters"
         activeCount={activeCount}
-        filterCount={9}
+        filterCount={showSort ? 9 : 8}
         className="w-auto flex-wrap"
         search={
           <ListingSearchInput value={filters.q} onChange={(q) => onChange({ q })} placeholder="Search leads" />
@@ -67,17 +68,17 @@ export function LeadsFilterBar({
           optionLabel={(option) => LEAD_FOLLOW_UP_FILTER_TEXT[option]}
           onChange={(followUp) => onChange({ followUp })}
         />
-        <LeadSortControl filters={filters} onChange={onChange} />
+        {showSort ? <LeadSortControl filters={filters} onChange={onChange} /> : null}
 
         {filters.moved !== "all" ? (
-          <Button type="button" variant="outline" size="sm" className="h-9 rounded-full border-primary text-primary" onClick={() => onChange({ moved: "all" })}>
+          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg border-primary text-xs text-primary" onClick={() => onChange({ moved: "all" })}>
             Stage changed: {LEAD_DATE_PRESET_LABELS[filters.moved]}
             <X className="size-3.5" aria-hidden="true" />
           </Button>
         ) : null}
 
         {activeCount > 0 || filters.q ? (
-          <Button type="button" variant="ghost" size="sm" className="h-9 rounded-full" onClick={onClear}>
+          <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={onClear}>
             Clear all
           </Button>
         ) : null}

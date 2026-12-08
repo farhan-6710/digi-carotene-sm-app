@@ -16,7 +16,10 @@ export type MyDayRow = {
   logLabel?: string;
 };
 
+export type MyDaySectionId = "overdue" | "meetings" | "dueToday" | "newLeads";
+
 export type MyDaySectionData = {
+  id: MyDaySectionId;
   title: string;
   rows: MyDayRow[];
   empty: string;

@@ -9,7 +9,10 @@ export type TodayTab = "todo" | "activity";
 
 export type TodayPageProps = { today: ReturnType<typeof useTodayPage> };
 
-export type TodayLeadListProps = { title: string; empty: string; leads: Lead[] };
+/** `limit` trims a long list and notes how many were left out. */
+export type TodayLeadListProps = { title: string; empty: string; leads: Lead[]; limit?: number };
+
+export type TodayGlanceProps = TodayPageProps;
 
 export type TodayContentProps = TodayPageProps &
   Pick<MyDaySectionsProps, "onLog" | "onLogNew" | "onReschedule">;

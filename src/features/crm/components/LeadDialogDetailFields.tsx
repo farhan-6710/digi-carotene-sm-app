@@ -1,3 +1,4 @@
+import { LEAD_FIELD_LABEL_CLASS } from "@/features/crm/constants/leadFormOptions";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
 import { needsExpectedValue } from "@/features/crm/utils/leadStageUtils";
@@ -6,8 +7,6 @@ import { cn } from "@/shared/lib/utils";
 import { ComboBox } from "@/shared/components/ComboBox";
 import { MultiSelect } from "@/shared/components/MultiSelect";
 import { TagInput } from "@/shared/components/TagInput";
-
-const fieldLabel = "block text-xs font-semibold text-muted-foreground";
 
 /** Service interest · Expected value · Industry · City · Tags · First note. */
 export function LeadDialogDetailFields({
@@ -32,7 +31,7 @@ export function LeadDialogDetailFields({
           disabled={disabled}
         />
       </div>
-      <label className={fieldLabel}>
+      <label className={LEAD_FIELD_LABEL_CLASS}>
         Expected monthly value (₹){needsExpectedValue(values.stage) ? " *" : ""}
         <input
           type="number"
@@ -45,7 +44,7 @@ export function LeadDialogDetailFields({
           disabled={disabled}
         />
       </label>
-      <div className={fieldLabel}>
+      <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>Industry</span>
         <div className="mt-2">
           <ComboBox
@@ -59,7 +58,7 @@ export function LeadDialogDetailFields({
           />
         </div>
       </div>
-      <div className={fieldLabel}>
+      <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>City</span>
         <div className="mt-2">
           <ComboBox
@@ -85,7 +84,7 @@ export function LeadDialogDetailFields({
         />
       </div>
       {!isEditing ? (
-        <label className={cn(fieldLabel, "sm:col-span-2")}>
+        <label className={cn(LEAD_FIELD_LABEL_CLASS, "sm:col-span-2")}>
           First note
           <textarea
             value={values.firstNote}

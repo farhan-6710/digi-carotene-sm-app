@@ -17,3 +17,6 @@ export const COMPOSER_TABS = [
   { id: "meeting", label: "Schedule meeting" },
   { id: "task", label: "Task" },
 ] as const;
+
+/** Label above a lead dialog field. */
+export const LEAD_FIELD_LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";

@@ -15,8 +15,8 @@ function build() {
 describe("buildMyDaySections", () => {
   test("returns the four sections in order with their empty text", () => {
     const { sections } = build();
-    expect(sections.map((section) => section.title)).toEqual(["Overdue", "Due today", "New uncontacted", "Meetings today"]);
-    expect(sections[1]).toMatchObject({ rows: [], empty: "Nothing due today." });
+    expect(sections.map((section) => section.title)).toEqual(["Overdue", "Meetings today", "Due today", "New, not contacted yet"]);
+    expect(sections[2]).toMatchObject({ rows: [], empty: "Nothing due today." });
   });
 
   test("wires each row to its own record", () => {
@@ -31,7 +31,7 @@ describe("buildMyDaySections", () => {
 
   test("new leads log a first contact and cannot be rescheduled", () => {
     const { sections, handlers } = build();
-    const [row] = sections[2].rows;
+    const [row] = sections[3].rows;
     expect(row.logLabel).toBe("Log first contact");
     expect(row.onReschedule).toBeUndefined();
     row.onLog?.();

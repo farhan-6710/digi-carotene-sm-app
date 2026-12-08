@@ -1,14 +1,14 @@
-import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
+import { CrmSection } from "@/features/crm/components/CrmSection";
 import { LeadsListView } from "@/features/crm/components/LeadsListView";
 import { LeadsPageActions } from "@/features/crm/components/LeadsPageActions";
 import { LeadsPageToolbar } from "@/features/crm/components/LeadsPageToolbar";
+import { LeadsTableTools } from "@/features/crm/components/LeadsTableTools";
 import { LeadsPageDialogs } from "@/features/crm/components/LeadsPageDialogs";
 import { useLeadBulkActions } from "@/features/crm/hooks/useLeadBulkActions";
 import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
 import { useLeadExport } from "@/features/crm/hooks/useLeadExport";
 import { useLeadSavedViews } from "@/features/crm/hooks/useLeadSavedViews";
 import { useLeadsManagement } from "@/features/crm/hooks/useLeadsManagement";
-import { PageShell } from "@/shared/components/PageShell";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 /** Leads list. Filters and "deleted" live in the URL. */
@@ -26,9 +26,7 @@ export function LeadsManagementPage() {
   });
 
   return (
-    <PageShell
-      heading={page.showDeleted ? "Deleted leads" : "Leads"}
-      description="Every opportunity in one place. Filters stay in the address so a view can be shared."
+    <CrmSection
       error={page.query.error}
       onRetry={() => void page.query.reload()}
       actions={
@@ -48,8 +46,7 @@ export function LeadsManagementPage() {
         />
       }
     >
-      <CrmTabsNav />
-      <LeadsPageToolbar page={page} views={views} bulk={bulk} exporter={exporter} />
+      <LeadsPageToolbar page={page} bulk={bulk} exporter={exporter} />
 
       {page.query.error ? null : (
         <LeadsListView
@@ -70,8 +67,9 @@ export function LeadsManagementPage() {
           canEditLead={page.canEditLead}
           onEditLead={form.openEditDialog}
           showDeleted={page.showDeleted}
+          toolbar={<LeadsTableTools page={page} views={views} onShowDeleted={() => page.setShowDeleted(true)} />}
         />
       )}
-    </PageShell>
+    </CrmSection>
   );
 }

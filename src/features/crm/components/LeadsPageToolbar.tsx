@@ -1,18 +1,18 @@
-import { CrmChips } from "@/features/crm/components/CrmChips";
-import { LeadColumnsChooser } from "@/features/crm/components/LeadColumnsChooser";
-import { LeadSavedViewsMenu } from "@/features/crm/components/LeadSavedViewsMenu";
+import { ArrowLeft, Trash2 } from "lucide-react";
+
 import { LeadsBulkBar } from "@/features/crm/components/LeadsBulkBar";
 import { LeadsFilterBar } from "@/features/crm/components/LeadsFilterBar";
-import { LeadsSummaryCards } from "@/features/crm/components/LeadsSummaryCards";
-import { DELETED_CHIP, LEAD_STATUS_CHIPS, LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
+import { LeadsStatusStrip } from "@/features/crm/components/LeadsStatusStrip";
+import { LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
 import type { LeadsPageToolbarProps } from "@/features/crm/types/leadsPageComponents";
 import type { LeadStatusChip } from "@/features/crm/types/summaryComponents";
 import { statusChipFor } from "@/features/crm/utils/leadSummaryUtils";
 import { Phantom } from "@/shared/components/Phantom";
 import { usePermissions } from "@/shared/hooks/usePermissions";
+import { Button } from "@/shared/ui/button";
 
-/** Filters with saved views and columns, then the bulk bar when leads are selected. */
-export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolbarProps) {
+/** Status strip (also the status filter), the filter row, then the bulk bar. View tools live in the list header. */
+export function LeadsPageToolbar({ page, bulk, exporter }: LeadsPageToolbarProps) {
   const { canCrm } = usePermissions();
 
   const selectStatus = (status: LeadStatusChip) => {
@@ -27,19 +27,24 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
 
   return (
     <>
-      {page.showDeleted || page.query.error ? null : page.query.isLoading && page.query.leads.length === 0 ? (
+      {page.showDeleted ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-sm">
+          <span className="flex items-center gap-2 text-muted-foreground">
+            <Trash2 className="size-4" aria-hidden="true" />
+            Deleted leads. Select some to restore them.
+          </span>
+          <Button type="button" size="sm" variant="outline" onClick={() => selectStatus("active")}>
+            <ArrowLeft aria-hidden="true" />
+            Back to leads
+          </Button>
+        </div>
+      ) : page.query.error ? null : page.query.isLoading && page.query.leads.length === 0 ? (
         <Phantom>
-          <LeadsSummaryCards leads={[]} />
+          <LeadsStatusStrip leads={[]} />
         </Phantom>
       ) : (
-        <LeadsSummaryCards leads={page.query.leads} onSelect={selectStatus} />
+        <LeadsStatusStrip leads={page.query.leads} active={statusChipFor(page.filters.stages)} onSelect={selectStatus} />
       )}
-      <CrmChips
-        label="Lead status"
-        options={canCrm("deleteLeads") ? [...LEAD_STATUS_CHIPS, DELETED_CHIP] : LEAD_STATUS_CHIPS}
-        value={page.showDeleted ? "deleted" : statusChipFor(page.filters.stages)}
-        onChange={selectStatus}
-      />
       {!page.showDeleted ? (
         <LeadsFilterBar
           filters={page.filters}
@@ -48,18 +53,7 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
           ownerOptions={page.ownerOptions}
           activeCount={page.activeCount}
           isLoading={page.members.isLoading}
-          trailing={
-            <>
-              <LeadSavedViewsMenu
-                views={views.views}
-                isSaving={views.isSaving}
-                onApply={page.applyView}
-                onSave={(name) => views.saveView(name, page.currentViewQuery)}
-                onDelete={views.deleteView}
-              />
-              <LeadColumnsChooser columns={page.columns} onChange={(columns) => void page.saveColumns(columns)} />
-            </>
-          }
+          showSort={false}
         />
       ) : null}
 

@@ -1,18 +1,16 @@
 import { CircleCheck } from "lucide-react";
-import { useNavigate } from "react-router";
 
-import { CrmSummaryCard } from "@/features/crm/components/CrmSummaryCard";
 import { MyDaySections } from "@/features/crm/components/MyDaySection";
 import { TodaySkeleton } from "@/features/crm/components/skeletons/TodaySkeleton";
+import { TodayGlance } from "@/features/crm/components/TodayGlance";
 import { TodayLeadList } from "@/features/crm/components/TodayLeadList";
-import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
-import { RECENT_ACTIVITY_LIMIT, SCOPE_ALL } from "@/features/crm/constants/today";
+import { COLD_PREVIEW_LIMIT, RECENT_ACTIVITY_LIMIT } from "@/features/crm/constants/today";
 import type { TodayContentProps } from "@/features/crm/types/todayTypes";
 import { recentlyActive } from "@/features/crm/utils/todayUtils";
+import { cn } from "@/shared/lib/utils";
 
-/** Stat cards, then the to-do sections or the recent activity list. */
+/** Work queue on the left; day summary and going-cold leads in a side rail (today only). */
 export function TodayContent({ today, onLog, onLogNew, onReschedule }: TodayContentProps) {
-  const navigate = useNavigate();
   const { data, isLoading } = today.day;
 
   if (isLoading || today.leadsQuery.isLoading) {
@@ -22,52 +20,39 @@ export function TodayContent({ today, onLog, onLogNew, onReschedule }: TodayCont
   if (today.day.error || today.leadsQuery.error) return null;
   if (today.tab === "activity") {
     return (
-      <TodayLeadList
-        title="Recent activity"
-        empty="Nothing logged yet."
-        leads={recentlyActive(today.leads, RECENT_ACTIVITY_LIMIT)}
-      />
+      <TodayLeadList title="Recent activity" empty="Nothing logged yet." leads={recentlyActive(today.leads, RECENT_ACTIVITY_LIMIT)} />
     );
   }
 
-  const cold = today.date ? [] : today.cold;
-  const nothingDue = [data.overdue, data.dueToday, data.newLeads, data.meetings, cold].every((list) => !list.length);
-  const noStepQuery = `followUp=none${today.scope === SCOPE_ALL ? "" : `&owner=${today.scope}`}`;
+  const showRail = !today.date;
+  const nothingDue = [data.overdue, data.dueToday, data.newLeads, data.meetings].every((list) => !list.length);
 
   return (
-    <div className="space-y-6">
-      {today.date ? null : (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <CrmSummaryCard label="Overdue" value={data.overdue.length} />
-          <CrmSummaryCard label="Due today" value={data.dueToday.length} />
-          <CrmSummaryCard
-            label="No next step"
-            value={today.noStep.length}
-            onClick={() => navigate(`${LEADS_MANAGEMENT_PATH}?${noStepQuery}`)}
-          />
-          <CrmSummaryCard label="Going cold" value={today.cold.length} />
-        </div>
-      )}
+    <div className={cn("grid items-start gap-5", showRail && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
       {nothingDue ? (
-        <div className="flex flex-col items-center gap-2 py-12 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-card px-4 py-14 text-center">
           <CircleCheck className="size-8 text-primary" aria-hidden="true" />
           <p className="font-semibold">All caught up</p>
-          <p className="text-sm text-muted-foreground">Nothing due{today.date ? " on this date" : ""}.</p>
+          <p className="text-sm text-muted-foreground">Nothing due{today.date ? " on this date" : " today"}.</p>
         </div>
       ) : (
-        <>
-          <MyDaySections
-            overdue={data.overdue}
-            dueToday={data.dueToday}
-            newLeads={data.newLeads}
-            meetings={data.meetings}
-            onLog={onLog}
-            onLogNew={onLogNew}
-            onReschedule={onReschedule}
-          />
-          {cold.length ? <TodayLeadList title="Going cold" empty="" leads={cold} /> : null}
-        </>
+        <MyDaySections
+          overdue={data.overdue}
+          dueToday={data.dueToday}
+          newLeads={data.newLeads}
+          meetings={data.meetings}
+          onLog={onLog}
+          onLogNew={onLogNew}
+          onReschedule={onReschedule}
+        />
       )}
+      {showRail ? (
+        // Sticks to the top of the scrolling page so the summary stays in view while the queue scrolls.
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
+          <TodayGlance today={today} />
+          <TodayLeadList title="Going cold" empty="No open lead has gone quiet." leads={today.cold} limit={COLD_PREVIEW_LIMIT} />
+        </aside>
+      ) : null}
     </div>
   );
 }

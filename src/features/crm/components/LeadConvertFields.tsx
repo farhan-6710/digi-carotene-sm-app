@@ -1,20 +1,15 @@
 import { LeadConvertMemberSelect } from "@/features/crm/components/LeadConvertMemberSelect";
 import { LeadConvertProjectFields } from "@/features/crm/components/LeadConvertProjectFields";
+import { CONVERT_TEXT_FIELDS } from "@/features/crm/constants/leadConvert";
 import type { LeadConvertFieldsProps } from "@/features/crm/types/dialogComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Checkbox } from "@/shared/ui/checkbox";
 
-const TEXT_FIELDS = [
-  { field: "name", label: "Client name" },
-  { field: "email", label: "Email" },
-  { field: "retainer", label: "Retainer (₹ / month)" },
-] as const;
-
 export function LeadConvertFields({ values, onFieldChange, memberOptions }: LeadConvertFieldsProps) {
   return (
     <>
-      {TEXT_FIELDS.map(({ field, label }) => (
+      {CONVERT_TEXT_FIELDS.map(({ field, label }) => (
         <label key={field} className="block text-xs font-semibold text-muted-foreground">
           {label}
           <input

@@ -2,14 +2,13 @@ import { LeadFollowUpPicker } from "@/features/crm/components/LeadFollowUpPicker
 import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
 import { lostReasonOptions } from "@/features/crm/utils/lostReasonUtils";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
+import { LEAD_FIELD_LABEL_CLASS } from "@/features/crm/constants/leadFormOptions";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
 import type { LeadStage } from "@/features/crm/types/types";
 import { isOpenStage, needsLostReason } from "@/features/crm/utils/leadStageUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { ComboBox } from "@/shared/components/ComboBox";
-
-const fieldLabel = "block text-xs font-semibold text-muted-foreground";
 
 /** Source · Campaign · Stage · Owner · Next follow-up · Lost reason. */
 export function LeadDialogPipelineFields({
@@ -25,7 +24,7 @@ export function LeadDialogPipelineFields({
 
   return (
     <>
-      <div className={fieldLabel}>
+      <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>Source *</span>
         <div className="mt-2">
           <ComboBox
@@ -39,7 +38,7 @@ export function LeadDialogPipelineFields({
           />
         </div>
       </div>
-      <label className={fieldLabel}>
+      <label className={LEAD_FIELD_LABEL_CLASS}>
         Campaign
         <input
           value={values.campaign}
@@ -49,7 +48,7 @@ export function LeadDialogPipelineFields({
           disabled={disabled}
         />
       </label>
-      <div className={fieldLabel}>
+      <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>Stage *</span>
         <div className="mt-2">
           <ComboBox
@@ -62,7 +61,7 @@ export function LeadDialogPipelineFields({
           />
         </div>
       </div>
-      <div className={fieldLabel}>
+      <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>Owner *</span>
         <div className="mt-2">
           <ComboBox
@@ -86,7 +85,7 @@ export function LeadDialogPipelineFields({
         </div>
       ) : null}
       {needsLostReason(values.stage) ? (
-        <div className={cn(fieldLabel, "sm:col-span-2")}>
+        <div className={cn(LEAD_FIELD_LABEL_CLASS, "sm:col-span-2")}>
           <span>Lost reason *</span>
           <div className="mt-2">
             <ComboBox
@@ -102,7 +101,7 @@ export function LeadDialogPipelineFields({
         </div>
       ) : null}
       {needsLostReason(values.stage) && values.lostReason === OTHER_LOST_REASON ? (
-        <label className={cn(fieldLabel, "sm:col-span-2")}>
+        <label className={cn(LEAD_FIELD_LABEL_CLASS, "sm:col-span-2")}>
           Lost note
           <input
             value={values.lostNote}

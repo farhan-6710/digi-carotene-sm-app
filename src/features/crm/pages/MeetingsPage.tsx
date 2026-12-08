@@ -1,26 +1,22 @@
 import { CalendarDays } from "lucide-react";
 
 import { CrmChips } from "@/features/crm/components/CrmChips";
-import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
+import { CrmSection } from "@/features/crm/components/CrmSection";
 import { MeetingDayList } from "@/features/crm/components/MeetingDayList";
 import { MEETINGS_WHEN_OPTIONS } from "@/features/crm/constants/meetings";
 import { SKELETON_MEETING_DAY } from "@/features/crm/constants/skeletons";
 import { useMeetingsPage } from "@/features/crm/hooks/useMeetingsPage";
 import { Phantom } from "@/shared/components/Phantom";
-import { PageShell } from "@/shared/components/PageShell";
 import { Switch } from "@/shared/ui/switch";
 
 export function MeetingsPage() {
   const page = useMeetingsPage();
 
   return (
-    <PageShell
-      heading="Meetings"
-      description="Calls and meetings booked on your leads. Book one from the lead page."
+    <CrmSection
       error={page.error}
       onRetry={() => void page.reload()}
     >
-      <CrmTabsNav />
       <div className="flex flex-wrap items-center gap-4">
         <CrmChips label="When" options={MEETINGS_WHEN_OPTIONS} value={page.when} onChange={page.setWhen} />
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -43,6 +39,6 @@ export function MeetingsPage() {
       {page.isLoading ? null : page.days.map((day) => (
         <MeetingDayList key={day.date} day={day} memberName={page.memberName} />
       ))}
-    </PageShell>
+    </CrmSection>
   );
 }

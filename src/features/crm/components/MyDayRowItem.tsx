@@ -1,44 +1,49 @@
 import { Link } from "react-router";
 import { MessageCircle, Phone } from "lucide-react";
 
-import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
+import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import type { MyDayRowItemProps } from "@/features/crm/types/myDayComponents";
 import { whatsAppUrl } from "@/features/crm/utils/leadPhoneUtils";
+import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 
-/** Lead name and time, with Call, WhatsApp, Log and Reschedule actions. */
+/** Lead, when, stage; then Call / WhatsApp icons and the one main action. */
 export function MyDayRowItem({ row }: MyDayRowItemProps) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div className="min-w-0">
-        <Link to={buildLeadDetailPath(row.leadId)} className="font-medium hover:underline">
-          {row.name}
-        </Link>
-        <p className={row.overdue ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>{row.meta}</p>
-        {row.stage ? <LeadWinProgress stage={row.stage} className="mt-1 w-40" /> : null}
+    <li className="flex flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-5">
+      <MemberInitialsAvatar name={row.name} className="bg-muted text-muted-foreground" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Link to={buildLeadDetailPath(row.leadId)} className="truncate text-sm font-medium hover:underline">
+            {row.name}
+          </Link>
+          {row.stage ? <LeadStageBadge stage={row.stage} /> : null}
+        </div>
+        <p className={cn("truncate text-xs", row.overdue ? "font-medium text-destructive" : "text-muted-foreground")}>
+          {row.meta}
+        </p>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex shrink-0 items-center gap-1.5">
         {row.phone ? (
           <>
-            <Button asChild type="button" size="sm" variant="outline">
-              <a href={`tel:${row.phone}`}><Phone className="size-3.5" /> Call</a>
+            <Button asChild size="icon-sm" variant="outline" aria-label={`Call ${row.name}`} title="Call">
+              <a href={`tel:${row.phone}`}><Phone /></a>
             </Button>
-            <Button asChild type="button" size="sm" variant="outline">
-              <a href={whatsAppUrl(row.phone)} target="_blank" rel="noreferrer">
-                <MessageCircle className="size-3.5" /> WhatsApp
-              </a>
+            <Button asChild size="icon-sm" variant="outline" aria-label={`WhatsApp ${row.name}`} title="WhatsApp">
+              <a href={whatsAppUrl(row.phone)} target="_blank" rel="noreferrer"><MessageCircle /></a>
             </Button>
           </>
+        ) : null}
+        {row.onReschedule ? (
+          <Button type="button" size="sm" variant="ghost" onClick={row.onReschedule}>
+            Reschedule
+          </Button>
         ) : null}
         {row.onLog ? (
           <Button type="button" size="sm" onClick={row.onLog}>
             {row.logLabel ?? "Log outcome"}
-          </Button>
-        ) : null}
-        {row.onReschedule ? (
-          <Button type="button" size="sm" variant="outline" onClick={row.onReschedule}>
-            Reschedule
           </Button>
         ) : null}
       </div>

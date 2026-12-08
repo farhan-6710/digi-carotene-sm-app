@@ -17,7 +17,7 @@ export function LeadFilterMenu({ label, options, value, onChange }: LeadFilterMe
           type="button"
           variant="outline"
           size="sm"
-          className={cn("h-9 rounded-full", value.length > 0 && "border-primary bg-primary/10 text-primary")}
+          className={cn("h-8 rounded-lg text-xs", value.length > 0 && "border-primary bg-primary/10 text-primary")}
         >
           {label}
           {value.length > 0 ? ` · ${value.length}` : ""}
