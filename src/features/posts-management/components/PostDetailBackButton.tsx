@@ -13,11 +13,12 @@ export function PostDetailBackButton({ fallbackTo, label }: PostDetailBackButton
   return (
     <Button
       type="button"
-      variant="outline"
-      className="rounded-full"
+      variant="ghost"
+      size="sm"
+      className="-ml-2 text-muted-foreground"
       onClick={() => navigateBackOrFallback(navigate, location, fallbackTo)}
     >
-      <ArrowLeft className="mr-2 size-4" />
+      <ArrowLeft aria-hidden="true" />
       {label}
     </Button>
   );

@@ -32,12 +32,12 @@ export function ShareLinkButton({ canShare, onCopy }: ShareLinkButtonProps) {
   return (
     <Button
       type="button"
+      size="sm"
       variant="outline"
-      className="cursor-pointer rounded-full shadow-sm"
       onClick={() => void handleClick()}
       disabled={isCopying}
     >
-      <Link2 className="mr-2 size-4" />
+      <Link2 aria-hidden="true" />
       {isCopying ? "Copying..." : "Copy share link"}
     </Button>
   );

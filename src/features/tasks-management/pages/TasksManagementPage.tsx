@@ -29,7 +29,6 @@ export function TasksManagementPage() {
         can("tasks.create") ? (
           <Button
             onClick={() => openAddDialog()}
-            className="rounded-full shadow-sm"
           >
             <Plus className="mr-2 size-4" />
             Add Task

@@ -37,13 +37,13 @@ export function MonthSelector({
           size="sm"
           variant="outline"
           className={cn(
-            "h-10 w-full justify-between gap-1.5 rounded-full px-3 text-sm font-medium shadow-sm sm:w-auto sm:justify-start",
+            "h-8 w-full justify-between gap-1.5 rounded-lg px-2.5 text-xs font-medium sm:w-auto sm:justify-start",
             className,
           )}
         >
-          <CalendarIcon className="size-4 opacity-70" aria-hidden="true" />
+          <CalendarIcon className="size-3.5 opacity-70" aria-hidden="true" />
           <span>{format(new Date(year, month - 1, 1), "MMMM yyyy")}</span>
-          <ChevronDown className="size-4 opacity-50" aria-hidden="true" />
+          <ChevronDown className="size-3.5 opacity-50" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

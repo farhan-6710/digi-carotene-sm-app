@@ -13,20 +13,20 @@ export function GrowthDetailPager({ entity, previousHref, nextHref }: GrowthDeta
       {previousHref ? (
         <BackLinkButton to={previousHref} label={`Prev ${entity}`} />
       ) : (
-        <Button variant="outline" className="rounded-full" disabled>
+        <Button variant="outline" disabled>
           <ArrowLeft className="mr-2 size-4" />
           Prev {entity}
         </Button>
       )}
       {nextHref ? (
-        <Button asChild variant="outline" className="rounded-full">
+        <Button asChild variant="outline">
           <Link to={nextHref}>
             Next {entity}
             <ArrowRight className="ml-2 size-4" />
           </Link>
         </Button>
       ) : (
-        <Button variant="outline" className="rounded-full" disabled>
+        <Button variant="outline" disabled>
           Next {entity}
           <ArrowRight className="ml-2 size-4" />
         </Button>

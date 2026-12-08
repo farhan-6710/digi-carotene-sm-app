@@ -33,7 +33,7 @@ export function TeamMemberAssignmentsCard({
             <p className="mt-1 text-xs text-muted-foreground">{description}</p>
           </div>
           {canManage ? (
-            <Button onClick={onAssignClick} className="rounded-full shadow-sm" disabled={isSaving}>
+            <Button onClick={onAssignClick} disabled={isSaving}>
               <Plus className="mr-2 size-4" />
               {assignLabel}
             </Button>

@@ -99,7 +99,6 @@ export function DayPostsTable({
             selectedProjectIds={selectedProjectIds}
             onClientChange={onClientChange}
             onProjectChange={onProjectChange}
-            className="grid w-full min-w-0 gap-2 md:max-w-xl md:grid-cols-2"
           />
           <PostStatusSelect value={statusFilter} onChange={setStatusFilter} />
         </ListingFiltersChrome>

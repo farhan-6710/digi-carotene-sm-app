@@ -69,11 +69,6 @@ export type PostsDaysListTableRowProps = {
   href: string;
 };
 
-export type PostsCalendarViewToggleProps = {
-  listView: boolean;
-  onListViewChange: (listView: boolean) => void;
-};
-
 export type PostsManagementWeeksTableProps = {
   year: number;
   month: number;

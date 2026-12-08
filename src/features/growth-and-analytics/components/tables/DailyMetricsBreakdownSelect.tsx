@@ -48,7 +48,7 @@ export function DailyMetricsBreakdownSelect({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="rounded-full">
+        <Button variant="outline" size="sm">
           <span className="text-muted-foreground">Breakdown:</span>
           <span className="font-medium">{triggerLabel}</span>
           <ChevronDown

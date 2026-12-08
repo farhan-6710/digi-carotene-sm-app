@@ -1,10 +1,11 @@
 import { useState } from "react";
 
 import { DateRangePicker } from "@/shared/components/DateRangePicker";
-import { DATE_FILTERS_TWO_PERIODS } from "@/shared/constants/dateFiltersTwo";
+import { SegmentedControl } from "@/shared/components/SegmentedControl";
+import { DATE_FILTERS_TWO_ALL, DATE_FILTERS_TWO_OPTIONS, type DateFiltersTwoPeriodId } from "@/shared/constants/dateFiltersTwo";
 import type { DateFiltersTwoProps } from "@/shared/types/formControls";
-import { cn } from "@/shared/lib/utils";
 
+/** One pill bar: All · quick periods | custom date range. */
 export function DateFiltersTwo({
   activeQuickPeriod,
   isDateRangeActive,
@@ -21,49 +22,17 @@ export function DateFiltersTwo({
   onPickerKeyDown,
 }: DateFiltersTwoProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const isAll = activeQuickPeriod === null && !isDateRangeActive;
+
+  // While a custom range is on, no quick option is highlighted.
+  const selected = isDateRangeActive ? "" : (activeQuickPeriod ?? DATE_FILTERS_TWO_ALL);
+  const selectOption = (id: string) => {
+    setIsOpen(false);
+    if (id === DATE_FILTERS_TWO_ALL) onClearFilters();
+    else onToggleQuickPeriod(id as DateFiltersTwoPeriodId);
+  };
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2">
-      {DATE_FILTERS_TWO_PERIODS.map((period) => {
-        const isActive = activeQuickPeriod === period.id;
-
-        return (
-          <button
-            key={period.id}
-            type="button"
-            onClick={() => {
-              setIsOpen(false);
-              onToggleQuickPeriod(period.id);
-            }}
-            className={cn(
-              "inline-flex h-7 cursor-pointer items-center rounded-full border px-2.5 text-[11px] font-medium transition-colors",
-              isActive
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border bg-card text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {period.label}
-          </button>
-        );
-      })}
-
-      <button
-        type="button"
-        onClick={() => {
-          setIsOpen(false);
-          onClearFilters();
-        }}
-        className={cn(
-          "inline-flex h-7 cursor-pointer items-center rounded-full border px-2.5 text-[11px] font-medium transition-colors",
-          isAll
-            ? "border-primary bg-primary/10 text-primary"
-            : "border-border bg-card text-muted-foreground hover:text-foreground",
-        )}
-      >
-        All
-      </button>
-
+    <SegmentedControl label="Period" items={DATE_FILTERS_TWO_OPTIONS} value={selected} onChange={selectOption} size="lg">
       <DateRangePicker
         open={isOpen}
         onOpenChange={(open) => {
@@ -86,11 +55,10 @@ export function DateFiltersTwo({
         }}
         onKeyDown={onPickerKeyDown}
         error={pickerError}
+        bare
       />
 
-      {!isAll ? (
-        <span className="sr-only">Active period: {periodLabel}</span>
-      ) : null}
-    </div>
+      <span className="sr-only">Active period: {periodLabel}</span>
+    </SegmentedControl>
   );
 }

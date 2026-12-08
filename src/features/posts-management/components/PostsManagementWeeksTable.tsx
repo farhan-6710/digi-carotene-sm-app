@@ -1,3 +1,4 @@
+import { PostsManagementStatusLegend } from "@/features/posts-management/components/PostsManagementStatusLegend";
 import { PostsWeekDayCell } from "@/features/posts-management/components/PostsWeekDayCell";
 import {
   CALENDAR_DAY_COLUMN_WIDTH,
@@ -6,8 +7,8 @@ import {
 import { CALENDAR_DAY_LABELS } from "@/features/posts-management/constants/calendar";
 import type { PostsManagementWeeksTableProps } from "@/features/posts-management/types/postCalendar";
 import { isSameCalendarDay } from "@/features/posts-management/utils/calendarUtils";
+import { DirectoryTableTitleBar } from "@/shared/components/DirectoryTableTitleBar";
 import { TABLE_HORIZONTAL_SCROLL_CLASS } from "@/shared/constants/directoryTable";
-import { cn } from "@/shared/lib/utils";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 
 export function PostsManagementWeeksTable({
@@ -28,31 +29,32 @@ export function PostsManagementWeeksTable({
 
   return (
     <TooltipProvider>
-      <div
-        className={cn(
-          TABLE_HORIZONTAL_SCROLL_CLASS,
-          "rounded-2xl border border-border bg-card shadow-sm",
-        )}
-      >
+      <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+        <DirectoryTableTitleBar
+          title="Weeks this month"
+          description="Open a day or a post."
+          headerAside={<PostsManagementStatusLegend />}
+        />
+        <div className={TABLE_HORIZONTAL_SCROLL_CLASS}>
         <div style={{ minWidth: minTableWidth }}>
           <div
-            className="grid border-b border-border bg-card text-xs font-semibold tracking-wider text-muted-foreground"
+            className="grid border-b border-border bg-muted/30 text-[11px] font-medium tracking-wide text-muted-foreground uppercase"
             style={{ gridTemplateColumns }}
           >
-            <div className="sticky left-0 z-10 border-r border-border bg-card px-4 py-3">
+            <div className="sticky left-0 z-10 border-r border-border bg-card px-4 py-2">
               Day
             </div>
             {weeks.map((week) => (
-              <div key={week.label} className="px-4 py-3 text-center">
+              <div key={week.label} className="px-4 py-2 text-center">
                 <div className="whitespace-nowrap">{week.label}</div>
-                <div className="whitespace-nowrap text-[11px] text-muted-foreground">
+                <div className="whitespace-nowrap text-[11px] font-normal text-muted-foreground normal-case">
                   {week.range}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-border/60">
             {CALENDAR_DAY_LABELS.map((dayLabel, dayIndex) => (
               <div
                 key={dayLabel}
@@ -98,7 +100,8 @@ export function PostsManagementWeeksTable({
             ))}
           </div>
         </div>
-      </div>
+        </div>
+      </section>
     </TooltipProvider>
   );
 }

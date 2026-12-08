@@ -4,7 +4,7 @@ import { LeadComposerCallForm } from "@/features/crm/components/LeadComposerCall
 import { LeadComposerMeetingForm } from "@/features/crm/components/LeadComposerMeetingForm";
 import { LeadComposerNoteForm } from "@/features/crm/components/LeadComposerNoteForm";
 import { LeadComposerTaskForm } from "@/features/crm/components/LeadComposerTaskForm";
-import { CrmSegmentedControl } from "@/features/crm/components/CrmSegmentedControl";
+import { SegmentedControl } from "@/shared/components/SegmentedControl";
 import { COMPOSER_TABS } from "@/features/crm/constants/leadFormOptions";
 import { TIMELINE_ICONS } from "@/features/crm/constants/leadTimeline";
 import type { LeadComposerProps } from "@/features/crm/types/timelineComponents";
@@ -24,7 +24,7 @@ export function LeadComposer({ composer, defaultOwnerId, ownerOptions, memberOpt
         {notesOnly ? (
           <p className="text-xs text-muted-foreground">Converted leads take notes only.</p>
         ) : (
-          <CrmSegmentedControl label="Activity type" items={tabs} value={active} onChange={setTab} />
+          <SegmentedControl label="Activity type" items={tabs} value={active} onChange={setTab} size="sm" />
         )}
       </div>
       <div className="p-4 sm:p-5">

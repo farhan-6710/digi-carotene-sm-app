@@ -10,7 +10,7 @@ export function ContentsMoveToolbar({ eligibleCount, allSelected, selectedCount,
         <Checkbox checked={allSelected} onCheckedChange={() => onToggleAll?.()} aria-label="Select all shoot-completed content" />
         Select all shoot-completed ({eligibleCount})
       </label>
-      <Button type="button" size="sm" className="rounded-full" disabled={selectedCount === 0} onClick={onMove}>
+      <Button type="button" size="sm" disabled={selectedCount === 0} onClick={onMove}>
         Move to
         {selectedCount > 0 ? ` (${selectedCount})` : ""}
       </Button>

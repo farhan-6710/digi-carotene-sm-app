@@ -62,7 +62,7 @@ export function OtherProjectsManagementPage() {
       error={error}
       actions={
         can("projects.create") ? (
-          <Button onClick={openAddDialog} className="rounded-full shadow-sm">
+          <Button onClick={openAddDialog}>
             <Plus className="mr-2 size-4" />
             Add Project
           </Button>

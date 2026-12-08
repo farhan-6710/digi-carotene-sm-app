@@ -40,7 +40,7 @@ export function LearningBenchmarkStrip({
         </div>
         {onEdit ? (
           <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" className="rounded-full" onClick={onEdit}>
+            <Button type="button" size="sm" onClick={onEdit}>
               {benchmark ? "Edit benchmark" : "Set benchmark"}
             </Button>
             {onHistory ? (
@@ -77,7 +77,7 @@ export function LearningBenchmarkStrip({
           </p>
           <div className="flex gap-2">
             {onEdit ? (
-              <Button type="button" size="sm" className="rounded-full" onClick={onEdit}>
+              <Button type="button" size="sm" onClick={onEdit}>
                 Review
               </Button>
             ) : null}
@@ -96,7 +96,7 @@ export function LearningBenchmarkStrip({
 
       {pendingBenchmark && canApprove ? (
         <div className="flex flex-wrap gap-2">
-          <Button type="button" size="sm" className="rounded-full" onClick={onApprove}>
+          <Button type="button" size="sm" onClick={onApprove}>
             Approve pending
           </Button>
           <Button

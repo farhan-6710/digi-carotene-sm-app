@@ -4,6 +4,7 @@ import { ProjectChatSection } from "@/features/chat/components/ProjectChatSectio
 import { PostDialog } from "@/features/posts-management/components/PostDialog";
 import { buildAddPostsPath, buildPostDetailPath } from "@/features/posts-management/constants/routes";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
+import { ProjectDetailActions } from "@/features/sm-projects/components/ProjectDetailActions";
 import { ProjectDetailHeaderActions } from "@/features/sm-projects/components/ProjectDetailHeaderActions";
 import { ProjectDialog } from "@/features/sm-projects/components/ProjectDialog";
 import { ProjectPostsTable } from "@/features/sm-projects/components/ProjectPostsTable";
@@ -15,7 +16,6 @@ import { ProjectTasksSection } from "@/features/tasks-management/components/Proj
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
-import { PageHeader } from "@/shared/components/PageHeader";
 import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
 
 export function ProjectDetailPage() {
@@ -37,15 +37,7 @@ export function ProjectDetailPage() {
   if (!project || !page.canViewProject) {
     return (
       <section className="space-y-4">
-        <PageHeader
-          actions={
-            <ProjectDetailHeaderActions
-              canEditProject={false}
-              canShare={false}
-              dateFilterProps={page.dateFilterProps}
-            />
-          }
-        />
+        <ProjectDetailHeaderActions dateFilterProps={page.dateFilterProps} />
         <ErrorBanner message={page.error ?? "Project not found."} />
       </section>
     );
@@ -53,27 +45,27 @@ export function ProjectDetailPage() {
 
   return (
     <PageContent>
-      <PageHeader
-        actions={
-          <ProjectDetailHeaderActions
-            projectId={project.id}
-            canEditProject={page.showProjectEdit}
-            editProjectLabel={page.socialsOnlyEdit ? "Edit social links" : "Edit Project"}
-            canShare={page.canShare}
-            contentPerformanceHref={page.contentPerformanceHref}
-            campaignAnalyticsHref={page.campaignAnalyticsHref}
-            dateFilterProps={page.dateFilterProps}
-            onEditProject={() =>
-              projectDialog.openEditDialog(project, { socialsOnly: page.socialsOnlyEdit })
-            }
-          />
-        }
-      />
+      <ProjectDetailHeaderActions dateFilterProps={page.dateFilterProps} />
 
       {page.error ? <ErrorBanner message={page.error} /> : null}
       {page.dialogError ? <ErrorBanner message={page.dialogError} /> : null}
 
-      <ProjectProfileCard project={project} postStats={page.postStats} teamMembers={page.teamMembers} />
+      <ProjectProfileCard
+        project={project}
+        postStats={page.postStats}
+        teamMembers={page.teamMembers}
+        actions={
+          <ProjectDetailActions
+            projectId={project.id}
+            canEditProject={page.showProjectEdit}
+            editProjectLabel={page.socialsOnlyEdit ? "Edit social links" : "Edit project"}
+            canShare={page.canShare}
+            contentPerformanceHref={page.contentPerformanceHref}
+            campaignAnalyticsHref={page.campaignAnalyticsHref}
+            onEditProject={() => projectDialog.openEditDialog(project, { socialsOnly: page.socialsOnlyEdit })}
+          />
+        }
+      />
 
       {page.canReadPosts ? (
         <ProjectPostsTable

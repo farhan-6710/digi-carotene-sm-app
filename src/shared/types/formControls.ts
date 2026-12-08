@@ -22,6 +22,8 @@ export type DateRangePickerProps = {
   onClear: () => void;
   onKeyDown: (event: KeyboardEvent) => void;
   error: string | null;
+  /** Borderless pill trigger for use inside the DateFiltersTwo bar. */
+  bare?: boolean;
 };
 
 export type DateFiltersTwoFilterState =

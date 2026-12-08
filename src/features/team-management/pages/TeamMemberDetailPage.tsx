@@ -44,7 +44,7 @@ export function TeamMemberDetailPage() {
           <div className="flex w-full items-center justify-between gap-4">
             {backButton}
             {canManageTeam ? (
-              <Button onClick={() => page.memberDialog.openEditDialog(member)} className="rounded-full shadow-sm">
+              <Button onClick={() => page.memberDialog.openEditDialog(member)}>
                 <Pencil className="mr-2 size-4" />
                 Edit Profile
               </Button>

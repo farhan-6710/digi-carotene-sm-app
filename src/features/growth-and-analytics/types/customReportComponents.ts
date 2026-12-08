@@ -10,12 +10,6 @@ import type {
 } from "@/features/growth-and-analytics/types/customReport";
 import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
-export type SegmentButtonProps = {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-};
-
 export type CustomReportSectionProps = {
   title: string;
   description: ReactNode;

@@ -10,6 +10,7 @@ import type { PostsDaysListStatusMixItem, PostsDaysListTableProps } from "@/feat
 import { getDayLabel } from "@/features/posts-management/utils/calendarUtils";
 import { isPostsListDayInRange } from "@/features/posts-management/utils/postsListDateRangeUtils";
 import type { StatusKey } from "@/features/posts-management/types/types";
+import { PostsManagementStatusLegend } from "@/features/posts-management/components/PostsManagementStatusLegend";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 
 function buildStatusMix(statuses: StatusKey[]): PostsDaysListStatusMixItem[] {
@@ -76,6 +77,8 @@ export function PostsDaysListTable({
       }
       isLoading={isLoading}
       isEmpty={days.length === 0}
+      count={days.length}
+      headerAside={<PostsManagementStatusLegend />}
     >
       {days.map((day) => (
         <PostsDaysListTableRow

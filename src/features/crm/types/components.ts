@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { LeadStage } from "@/features/crm/types/types";
@@ -52,14 +51,6 @@ export type LeadStageBadgeProps = {
   className?: string;
 };
 
-export type CrmSegmentItem<T extends string> = { id: T; label: string; icon?: LucideIcon; count?: number };
-
-export type CrmSegmentedControlProps<T extends string> = {
-  label: string;
-  items: readonly CrmSegmentItem<T>[];
-  value: T;
-  onChange: (id: T) => void;
-};
 
 export type CrmPageHeaderProps = { actionsRef: (node: HTMLDivElement | null) => void };
 

@@ -6,6 +6,7 @@ import { projectProfileStatItems } from "@/features/sm-projects/constants/projec
 import { ProjectTeamMemberAvatars } from "@/features/sm-projects/components/ProjectTeamMemberAvatars";
 import type { ProjectProfileCardProps } from "@/features/sm-projects/types/projectDetail";
 import { cn } from "@/shared/lib/utils";
+import { ProfileCardHeader } from "@/shared/components/ProfileCardHeader";
 import { SocialPlatformButtons } from "@/shared/components/SocialPlatformButtons";
 
 export function ProjectProfileCard({
@@ -13,6 +14,7 @@ export function ProjectProfileCard({
   postStats,
   teamMembers,
   hideClientLink = false,
+  actions,
 }: ProjectProfileCardProps) {
   const clientName = project.clients?.client_name ?? "—";
 
@@ -62,52 +64,24 @@ export function ProjectProfileCard({
   ];
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
-      <div className="border-b border-border px-6 py-5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          Project profile
-        </p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight">
-          {project.project_name}
-        </h2>
-      </div>
+    <div className="rounded-xl border border-border bg-card shadow-xs">
+      <ProfileCardHeader eyebrow="Project profile" title={project.project_name} actions={actions} />
 
-      <div className="grid grid-cols-2 border-b border-border sm:grid-cols-4">
-        {projectProfileStatItems.map((item, index) => (
-          <div
-            key={item.label}
-            className={cn(
-              "px-6 py-4",
-              index < projectProfileStatItems.length - 1 &&
-                "sm:border-r sm:border-border",
-              index % 2 === 0 && "border-r border-border sm:border-r",
-              index < 2 && "border-b border-border sm:border-b-0",
-            )}
-          >
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {item.label}
-            </p>
-            <p
-              className={cn(
-                "mt-1 text-2xl font-semibold tracking-tight",
-                item.valueClassName,
-              )}
-            >
+      <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
+        {projectProfileStatItems.map((item) => (
+          <div key={item.label} className="bg-card px-4 py-3 sm:px-5">
+            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{item.label}</p>
+            <p className={cn("mt-1 text-2xl font-semibold tracking-tight tabular-nums", item.valueClassName)}>
               {item.getValue(postStats)}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="divide-y divide-border overflow-visible">
+      <div className="divide-y divide-border/60">
         {details.map((detail) => (
-          <div
-            key={detail.label}
-            className="flex flex-wrap items-center justify-between gap-2 overflow-visible px-6 py-3"
-          >
-            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-              {detail.label.toUpperCase()}
-            </span>
+          <div key={detail.label} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
+            <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{detail.label}</span>
             <div className="shrink-0 text-sm text-foreground">{detail.value}</div>
           </div>
         ))}

@@ -73,7 +73,7 @@ export function PostsDayPage() {
         backButton={backButton}
         actions={
           can("posts.create") ? (
-            <Button asChild className="rounded-full shadow-sm">
+            <Button asChild>
               <Link to={buildAddPostsPath({ date: day, returnToDay: true })}>
                 <Plus className="mr-2 size-4" />
                 Add Post
