@@ -1,6 +1,6 @@
-import { Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import type { TeamMemberProjectHistorySectionProps } from "@/features/team-management/types/teamMemberDetail";
 import {
   formatAssignmentPeriod,
@@ -50,9 +50,7 @@ export function TeamMemberProjectHistorySection({
       </div>
 
       {isLoading ? (
-        <div className="flex min-h-[180px] items-center justify-center px-6 py-10">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-        </div>
+        <RowsSkeleton rows={3} className="px-6" />
       ) : filteredAssignments.length === 0 ? (
         <div className="px-6 py-10 text-center text-sm text-muted-foreground">
           No project assignments for the selected month.

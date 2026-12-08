@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { SelectionMark } from "@/shared/components/SelectionMark";
 import { cn } from "@/shared/lib/utils";
 import type { MultiSelectListProps } from "@/shared/types/selectControls";
@@ -15,7 +16,7 @@ export function MultiSelectList({
   onToggle,
 }: MultiSelectListProps) {
   if (isLoading) {
-    return <p className="px-3 py-2 text-sm text-muted-foreground">Loading...</p>;
+    return <RowsSkeleton rows={3} className="px-3" />;
   }
   if (rows.length === 0) {
     return <p className="px-3 py-2 text-sm text-muted-foreground">{emptyMessage}</p>;

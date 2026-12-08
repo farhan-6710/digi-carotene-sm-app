@@ -7,6 +7,7 @@ import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChange
 import { useLeadBoardMove } from "@/features/crm/hooks/useLeadBoardMove";
 import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
 import { useLeadsManagement } from "@/features/crm/hooks/useLeadsManagement";
+import { Phantom } from "@/shared/components/Phantom";
 import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 
@@ -34,7 +35,11 @@ export function LeadsBoardPage() {
       }
     >
       <CrmTabsNav />
-      {page.query.error || (page.query.isLoading && page.query.leads.length === 0) ? null : (
+      {page.query.error ? null : page.query.isLoading && page.query.leads.length === 0 ? (
+        <Phantom>
+          <BoardSummary leads={[]} />
+        </Phantom>
+      ) : (
         <BoardSummary leads={page.filtered} />
       )}
       <LeadsFilterBar
@@ -43,6 +48,7 @@ export function LeadsBoardPage() {
         onClear={page.clearFilters}
         ownerOptions={page.ownerOptions}
         activeCount={page.activeCount}
+        isLoading={page.members.isLoading}
       />
       {page.query.error ? null : (
         <LeadsBoard

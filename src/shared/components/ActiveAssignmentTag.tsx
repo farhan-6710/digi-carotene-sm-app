@@ -1,5 +1,6 @@
 import { Children } from "react";
 
+import { Phantom } from "@/shared/components/Phantom";
 import { cn } from "@/shared/lib/utils";
 import type { ActiveAssignmentTagProps, ActiveAssignmentTagsProps } from "@/shared/types/sharedComponents";
 
@@ -42,9 +43,13 @@ export function ActiveAssignmentTags({
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[72px] items-center justify-center px-6 py-5">
-        <span className="size-5 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground" />
-      </div>
+      <Phantom>
+        <div className="flex flex-wrap gap-2 px-6 py-5">
+          {["Assignment name", "Another assignment", "One more"].map((label) => (
+            <span key={label} className="rounded-full border px-3 py-1.5 text-sm">{label}</span>
+          ))}
+        </div>
+      </Phantom>
     );
   }
 

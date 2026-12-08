@@ -3,7 +3,7 @@ import { TeamPostingAreaChart } from "@/features/team-dashboard/components/TeamP
 import { TeamPostingGrowthBadge } from "@/features/team-dashboard/components/TeamPostingGrowthBadge";
 import { usePublishingComparisonChart } from "@/features/team-dashboard/hooks/usePublishingComparisonChart";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { Phantom } from "@/shared/components/Phantom";
 import { MonthSelector } from "@/shared/components/MonthSelector";
 import { formatGrowthLabel } from "@/features/team-dashboard/utils/publishingComparisonUtils";
 import { type ChartConfig } from "@/shared/ui/chart";
@@ -79,9 +79,9 @@ export function TeamPostingChart() {
 
       <div className="h-[300px] w-full">
         {isLoading || !chart ? (
-          <div className="flex h-full items-center justify-center">
-            <LoadingSpinner />
-          </div>
+          <Phantom>
+            <div className="h-[300px] rounded-lg" />
+          </Phantom>
         ) : (
           <TeamPostingAreaChart points={chart.points} config={chartConfig} />
         )}

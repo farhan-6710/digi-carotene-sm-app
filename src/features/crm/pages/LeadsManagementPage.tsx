@@ -37,7 +37,7 @@ export function LeadsManagementPage() {
           canImportExport={canCrm("importExportLeads")}
           isExporting={exporter.isExporting}
           exportDisabled={page.filtered.length === 0}
-          onExport={() => void exporter.exportLeads(page.filtered, page.columns)}
+          onExport={() => void exporter.exportLeads(page.filtered)}
           onAdd={form.openAddDialog}
         />
       }

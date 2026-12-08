@@ -1,5 +1,6 @@
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { TaskTabFilter } from "@/features/tasks-management/components/TaskTabFilter";
 import { TasksSheetRow } from "@/features/tasks-management/components/TasksSheetRow";
 import { TASKS_MANAGEMENT_PATH } from "@/features/tasks-management/constants/routes";
@@ -49,9 +50,7 @@ export function TasksSheetList({ onNavigate }: TasksSheetListProps) {
       ) : null}
 
       {isLoading ? (
-        <div className="mt-8 flex justify-center py-6">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-        </div>
+        <RowsSkeleton rows={5} />
       ) : tasks.length === 0 ? (
         <p className="mt-4 py-6 text-center text-sm text-muted-foreground">
           {hasSearch

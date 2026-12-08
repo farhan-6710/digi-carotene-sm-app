@@ -1,4 +1,5 @@
 import { LeadMergeFieldRows } from "@/features/crm/components/LeadMergeFieldRows";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useLeadMerge } from "@/features/crm/hooks/useLeadMerge";
 import type { LeadMergeDialogProps } from "@/features/crm/types/dialogComponents";
 import { Button } from "@/shared/ui/button";
@@ -35,6 +36,7 @@ export function LeadMergeDialog(props: LeadMergeDialogProps) {
           placeholder="Search by name or company"
           aria-label="Find a lead to merge"
         />
+        {search.isLoading ? <RowsSkeleton rows={2} /> : null}
         <ul className="max-h-40 space-y-1 overflow-y-auto">
           {search.matches.map((match) => (
             <li key={match.id}>

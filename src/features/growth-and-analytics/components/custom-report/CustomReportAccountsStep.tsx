@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { CustomReportSection } from "@/features/growth-and-analytics/components/custom-report/CustomReportSection";
 import { CUSTOM_REPORT_MAX_ACCOUNTS } from "@/features/growth-and-analytics/constants/reports/customReport";
 import type { CustomReportAccountsStepProps } from "@/features/growth-and-analytics/types/customReportComponents";
@@ -27,7 +28,7 @@ export function CustomReportAccountsStep({
       }
     >
       {isAccountsLoading ? (
-        <p className="py-4 text-xs text-muted-foreground">Loading accounts…</p>
+        <RowsSkeleton />
       ) : accountsEmpty || platformAccounts.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
           No connected accounts for this platform. Add them in Manage Accounts.

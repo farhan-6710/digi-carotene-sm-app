@@ -25,6 +25,7 @@ export function TodayToolbar({ today }: TodayPageProps) {
                 value={isMember ? today.scope : ""}
                 onChange={(id) => today.setScope(id || SCOPE_ME)}
                 options={today.members.ownerOptions}
+                isLoading={today.members.isLoading}
                 placeholder="One person"
                 listTitle="Team member"
               />

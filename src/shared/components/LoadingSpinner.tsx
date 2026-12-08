@@ -1,5 +1,6 @@
 import { Loader2 } from "lucide-react";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { cn } from "@/shared/lib/utils";
 import type { CenteredLoadingProps, LoadingSpinnerProps, TableLoadingStateProps } from "@/shared/types/components";
 
@@ -38,13 +39,7 @@ export function CenteredLoading({ className }: CenteredLoadingProps) {
   );
 }
 
+/** Content (not action) loading: skeleton rows about `minHeight` tall. */
 export function TableLoadingState({ minHeight = 240 }: TableLoadingStateProps) {
-  return (
-    <div
-      className="flex items-center justify-center px-6 py-10"
-      style={{ minHeight }}
-    >
-      <LoadingSpinner />
-    </div>
-  );
+  return <RowsSkeleton rows={Math.max(2, Math.round(minHeight / 64))} className="px-6" />;
 }

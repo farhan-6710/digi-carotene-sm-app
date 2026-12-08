@@ -2,7 +2,7 @@ import { cn } from "@/shared/lib/utils";
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
 import { DirectoryTableHeader } from "@/shared/components/DirectoryTableHeader";
 import { DirectoryTableTitleBar } from "@/shared/components/DirectoryTableTitleBar";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
+import { TableRowsSkeleton } from "@/shared/components/skeletons/TableRowsSkeleton";
 import {
   DIRECTORY_TABLE_MIN_CONTENT_WIDTH_PX,
   DIRECTORY_TABLE_MIN_WIDTH_CLASS,
@@ -83,7 +83,7 @@ export function DirectoryTable({
           />
 
           {isLoading ? (
-            <TableLoadingState />
+            <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
           ) : isEmpty ? (
             <div className="px-6 py-10 text-center text-sm text-muted-foreground">
               {emptyMessage}

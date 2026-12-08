@@ -4,8 +4,9 @@ import { CrmChips } from "@/features/crm/components/CrmChips";
 import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
 import { MeetingDayList } from "@/features/crm/components/MeetingDayList";
 import { MEETINGS_WHEN_OPTIONS } from "@/features/crm/constants/meetings";
+import { SKELETON_MEETING_DAY } from "@/features/crm/constants/skeletons";
 import { useMeetingsPage } from "@/features/crm/hooks/useMeetingsPage";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
+import { Phantom } from "@/shared/components/Phantom";
 import { PageShell } from "@/shared/components/PageShell";
 import { Switch } from "@/shared/ui/switch";
 
@@ -27,7 +28,11 @@ export function MeetingsPage() {
           Only mine
         </label>
       </div>
-      {page.isLoading ? <TableLoadingState /> : null}
+      {page.isLoading ? (
+        <Phantom>
+          <MeetingDayList day={SKELETON_MEETING_DAY} memberName={() => "Owner name"} />
+        </Phantom>
+      ) : null}
       {!page.isLoading && !page.error && page.days.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-12 text-center">
           <CalendarDays className="size-8 text-primary" aria-hidden="true" />
@@ -35,7 +40,7 @@ export function MeetingsPage() {
           <p className="text-sm text-muted-foreground">Meetings scheduled on a lead show up here.</p>
         </div>
       ) : null}
-      {page.days.map((day) => (
+      {page.isLoading ? null : page.days.map((day) => (
         <MeetingDayList key={day.date} day={day} memberName={page.memberName} />
       ))}
     </PageShell>

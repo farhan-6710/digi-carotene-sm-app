@@ -1,7 +1,7 @@
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { SALES_NOTIFICATION_TOGGLES } from "@/features/crm/constants/salesNotifications";
 import { useSalesNotificationPrefs } from "@/features/crm/hooks/useSalesNotificationPrefs";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { Switch } from "@/shared/ui/switch";
 
 /** Settings → Notifications "Sales" group (E4-S4), stored in `crm_user_preferences`. */
@@ -17,7 +17,7 @@ export function SalesNotificationsCard() {
         </p>
       </div>
 
-      {isLoading ? <TableLoadingState minHeight={120} /> : null}
+      {isLoading ? <RowsSkeleton /> : null}
       {!isLoading && error ? (
         <div className="pt-4">
           <ErrorBanner message={error} onRetry={() => void reload()} />

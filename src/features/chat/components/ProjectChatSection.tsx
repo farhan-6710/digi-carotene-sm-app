@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectChat } from "@/features/chat/hooks/useProjectChat";
 import type { ProjectMessage } from "@/features/chat/types/projectMessage";
@@ -55,6 +56,7 @@ export function ProjectChatSection({
   });
 
   if (!allowed) return null;
+  if (isLoading && messages.length === 0) return <TableLoadingState />;
 
   return (
     <section className="space-y-3">

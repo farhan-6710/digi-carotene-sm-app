@@ -8,6 +8,7 @@ import { DELETED_CHIP, LEAD_STATUS_CHIPS, LEAD_STATUS_STAGES } from "@/features/
 import type { LeadsPageToolbarProps } from "@/features/crm/types/leadsPageComponents";
 import type { LeadStatusChip } from "@/features/crm/types/summaryComponents";
 import { statusChipFor } from "@/features/crm/utils/leadSummaryUtils";
+import { Phantom } from "@/shared/components/Phantom";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 /** Filters with saved views and columns, then the bulk bar when leads are selected. */
@@ -26,10 +27,13 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
 
   return (
     <>
-      {/* No zero counts while the first load is running or after it failed. */}
-      {!page.showDeleted && !page.query.error && !(page.query.isLoading && page.query.leads.length === 0) ? (
+      {page.showDeleted || page.query.error ? null : page.query.isLoading && page.query.leads.length === 0 ? (
+        <Phantom>
+          <LeadsSummaryCards leads={[]} />
+        </Phantom>
+      ) : (
         <LeadsSummaryCards leads={page.query.leads} onSelect={selectStatus} />
-      ) : null}
+      )}
       <CrmChips
         label="Lead status"
         options={canCrm("deleteLeads") ? [...LEAD_STATUS_CHIPS, DELETED_CHIP] : LEAD_STATUS_CHIPS}
@@ -43,6 +47,7 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
           onClear={page.clearFilters}
           ownerOptions={page.ownerOptions}
           activeCount={page.activeCount}
+          isLoading={page.members.isLoading}
           trailing={
             <>
               <LeadSavedViewsMenu
@@ -75,7 +80,7 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
           onStage={bulk.requestStage}
           onAssign={bulk.requestAssign}
           onTag={bulk.openTag}
-          onExport={() => void exporter.exportLeads(page.selectedLeads, page.columns)}
+          onExport={() => void exporter.exportLeads(page.selectedLeads)}
           onDelete={bulk.requestDelete}
           onRestore={() => void bulk.restore()}
         />

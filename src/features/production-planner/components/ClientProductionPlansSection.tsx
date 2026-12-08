@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { Link } from "react-router";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import {
   buildProductionPlanDetailPath,
   PRODUCTION_PLANNER_PATH,
@@ -21,9 +22,7 @@ export function ClientProductionPlansSection({
       </div>
 
       {isLoading ? (
-        <div className="px-6 py-8 text-sm text-muted-foreground">
-          Loading production plans...
-        </div>
+        <RowsSkeleton className="px-6" />
       ) : plans.length === 0 ? (
         <div className="px-6 py-8 text-sm text-muted-foreground">
           No production plans yet.{" "}

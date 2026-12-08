@@ -83,6 +83,7 @@ src/
 - Toasts through `showToast(type, message)` (`success | error | info`) for every create/update/delete and API failure.
 - Use `ConfirmationModal` (`src/shared/components/ConfirmationModal.tsx`) before sign out, delete/remove, disconnect, discard unsaved work, or any hard-to-undo action.
 - Every data view has loading, empty and error states. Layouts work at 375 px.
+- Content loading uses phantom-ui skeletons; button, submit, sign-in and route-check loading stays a spinner. `DirectoryTable`, `StatsCards`, `DetailPageLoading` and `TableLoadingState` already include one. Otherwise use `shared/components/skeletons/`, or wrap the real component, filled with placeholder data, in `shared/components/Phantom`. Render `Phantom` only while loading.
 - Tabbed views sync the active tab to URL params.
 - Motion values come from `shared/constants/pageMotion.ts`. Route transitions use `PageTransitionProvider` + `TransitionLink`. In-page stagger uses `PageContent`. No motion inside presentational components.
 - Keep spacing, sizing and typography consistent with [DESIGN.md](./DESIGN.md).

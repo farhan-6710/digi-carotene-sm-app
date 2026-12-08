@@ -1,3 +1,4 @@
+import { ChartSkeleton } from "@/shared/components/skeletons/ChartSkeleton";
 import { GrowthNoAccountsEmpty } from "@/features/growth-and-analytics/components/accounts/GrowthNoAccountsEmpty";
 import { GrowthOrganicAccountSelect } from "@/features/growth-and-analytics/components/accounts/GrowthOrganicAccountSelect";
 import { GrowthPlatformComingSoon } from "@/features/growth-and-analytics/components/accounts/GrowthPlatformComingSoon";
@@ -92,7 +93,9 @@ export function GrowthContentPerformancePage() {
         <>
           <StatsCards cards={statCards} isLoading={isLoading} />
 
-          {showLiveContent ? (
+          {isLoading ? (
+            <ChartSkeleton count={2} />
+          ) : showLiveContent ? (
             <GrowthContentPerformanceCharts
               isFacebook={isFacebook}
               typeSplit={typeSplit}

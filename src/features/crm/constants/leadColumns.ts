@@ -15,17 +15,8 @@ export const LEAD_COLUMN_IDS: LeadColumnId[] = [
   "created",
 ];
 
-export const DEFAULT_LEAD_COLUMNS: LeadColumnId[] = [
-  "name",
-  "company",
-  "phone",
-  "stage",
-  "owner",
-  "next_follow_up",
-  "last_activity",
-  "source",
-  "created",
-];
+/** The essentials for working a list; everything else is on the lead page or in the column chooser. */
+export const DEFAULT_LEAD_COLUMNS: LeadColumnId[] = ["name", "phone", "stage", "owner", "next_follow_up"];
 
 export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
   name: "Name",
@@ -43,13 +34,13 @@ export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
 
 /** CSS grid track per column. */
 export const LEAD_COLUMN_TRACKS: Record<LeadColumnId, string> = {
-  name: "minmax(0,1.2fr)",
+  name: "minmax(0,1.4fr)",
   company: "minmax(0,1fr)",
-  phone: "minmax(0,0.95fr)",
+  phone: "minmax(9.5rem,1fr)",
   email: "minmax(0,1.2fr)",
   stage: "minmax(0,0.9fr)",
   owner: "minmax(0,1fr)",
-  next_follow_up: "minmax(0,1fr)",
+  next_follow_up: "minmax(10rem,1fr)",
   last_activity: "minmax(0,0.85fr)",
   source: "minmax(0,0.8fr)",
   industry: "minmax(0,0.8fr)",

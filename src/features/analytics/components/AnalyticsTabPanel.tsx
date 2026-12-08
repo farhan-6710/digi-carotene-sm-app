@@ -1,3 +1,4 @@
+import { ChartSkeleton } from "@/shared/components/skeletons/ChartSkeleton";
 import type { AnalyticsTabId } from "@/features/analytics/constants/analyticsTabs";
 import { AgencyAnalyticsPanel } from "@/features/analytics/components/AgencyAnalyticsPanel";
 import { ClientsAnalyticsPanel } from "@/features/analytics/components/ClientsAnalyticsPanel";
@@ -30,6 +31,14 @@ export function AnalyticsTabPanel({
   periodLabel,
   isLoading,
 }: AnalyticsTabPanelProps) {
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <ChartSkeleton count={2} />
+        <ChartSkeleton chartClassName="h-72" />
+      </div>
+    );
+  }
   return renderAnalyticsPanel(activeTab, {
     data,
     filteredPosts,

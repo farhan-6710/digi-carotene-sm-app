@@ -1,3 +1,4 @@
+import { ChartSkeleton } from "@/shared/components/skeletons/ChartSkeleton";
 import { GrowthAdAccountSelect } from "@/features/growth-and-analytics/components/accounts/GrowthAdAccountSelect";
 import { GrowthAdsAnalyticsComingSoon } from "@/features/growth-and-analytics/components/accounts/GrowthAdsAnalyticsComingSoon";
 import { GrowthNoAccountsEmpty } from "@/features/growth-and-analytics/components/accounts/GrowthNoAccountsEmpty";
@@ -80,18 +81,24 @@ export function GrowthCampaignAnalyticsPage() {
         <>
           <StatsCards cards={statCards} isLoading={isLoading} />
 
-          <GrowthSpendChart
-            title={spendTrendTitle}
-            description="Ad spend and conversions across the selected period."
-            data={spendTrend.points}
-            granularity={spendTrend.granularity}
-          />
+          {isLoading ? (
+            <ChartSkeleton chartClassName="h-72" />
+          ) : (
+            <>
+            <GrowthSpendChart
+              title={spendTrendTitle}
+              description="Ad spend and conversions across the selected period."
+              data={spendTrend.points}
+              granularity={spendTrend.granularity}
+            />
 
-          <CampaignTable
-            rows={campaignRows}
-            adAccountId={adAccountId}
-            platform={adsPlatform}
-          />
+            <CampaignTable
+              rows={campaignRows}
+              adAccountId={adAccountId}
+              platform={adsPlatform}
+            />
+            </>
+          )}
         </>
       )}
     </PageContent>

@@ -1,0 +1,24 @@
+import { Phantom } from "@/shared/components/Phantom";
+import { cn } from "@/shared/lib/utils";
+import type { TableRowsSkeletonProps } from "@/shared/types/directory";
+
+const ROWS = 6;
+
+/** Placeholder rows on the table's own grid, so they line up with its real header. */
+export function TableRowsSkeleton({ columns, gridClass, gridStyle }: TableRowsSkeletonProps) {
+  return (
+    <Phantom>
+      <div className="divide-y divide-border">
+        {Array.from({ length: ROWS }, (_, row) => (
+          <div key={row} className={cn("grid items-center gap-4 px-6 py-4 text-sm", gridClass)} style={gridStyle}>
+            {columns.map((column, index) => (
+              <div key={column.id ?? index} className="min-w-0">
+                <span className="inline-block max-w-full truncate">{column.label || "Edit"}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Phantom>
+  );
+}

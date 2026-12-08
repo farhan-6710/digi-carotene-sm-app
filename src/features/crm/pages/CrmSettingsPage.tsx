@@ -1,9 +1,9 @@
 import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
 import { CrmSettingsContent } from "@/features/crm/components/settings/CrmSettingsContent";
 import { CrmSettingsRail } from "@/features/crm/components/settings/CrmSettingsRail";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useCrmSettingsSection } from "@/features/crm/hooks/useCrmSettingsSection";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { PageShell } from "@/shared/components/PageShell";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
@@ -24,7 +24,12 @@ export function CrmSettingsPage() {
       <CrmTabsNav />
       {/* Never show editable defaults after a failed load: saving them would overwrite real settings. */}
       {error ? null : isLoading && picklists.length === 0 ? (
-        <TableLoadingState />
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <CrmSettingsRail sections={sections} activeId={activeId} onSelect={select} />
+          <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+            <RowsSkeleton rows={5} />
+          </section>
+        </div>
       ) : (
         <div className="grid min-w-0 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
           <CrmSettingsRail sections={sections} activeId={activeId} onSelect={select} />

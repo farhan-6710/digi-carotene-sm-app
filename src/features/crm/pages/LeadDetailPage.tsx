@@ -5,10 +5,10 @@ import { LeadDetailDialogs } from "@/features/crm/components/LeadDetailDialogs";
 import { LeadDetailHeader } from "@/features/crm/components/LeadDetailHeader";
 import { LeadDetailSidebar } from "@/features/crm/components/LeadDetailSidebar";
 import { LeadTimeline } from "@/features/crm/components/LeadTimeline";
+import { LeadDetailSkeleton } from "@/features/crm/components/skeletons/LeadDetailSkeleton";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useLeadDetailPage } from "@/features/crm/hooks/useLeadDetailPage";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
-import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { usePermissions } from "@/shared/hooks/usePermissions";
@@ -22,7 +22,12 @@ export function LeadDetailPage() {
 
   // Reloads after a save keep the page on screen; the spinner is only for the first load of a lead.
   if ((detail.isLoading && lead?.id !== leadId) || members.isLoading) {
-    return <DetailPageLoading backButton={backButton} />;
+    return (
+      <PageContent>
+        {backButton}
+        <LeadDetailSkeleton />
+      </PageContent>
+    );
   }
   if (detail.error) {
     return (

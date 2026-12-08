@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import {
   buildDevProjectDetailPath,
   DEV_PROJECTS_MANAGEMENT_PATH,
@@ -34,9 +35,7 @@ export function ClientProjectsSection({
       </div>
 
       {isLoading ? (
-        <div className="px-6 py-8 text-sm text-muted-foreground">
-          Loading projects...
-        </div>
+        <RowsSkeleton className="px-6" />
       ) : !hasAny ? (
         <div className="px-6 py-8 text-sm text-muted-foreground">
           No projects yet.{" "}

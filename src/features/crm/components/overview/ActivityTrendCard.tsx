@@ -1,10 +1,10 @@
 import { CrmChips } from "@/features/crm/components/CrmChips";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { ACTIVITY_COLUMNS, ACTIVITY_GRAINS } from "@/features/crm/constants/overview";
 import { SALES_TABLE_CLASS, SALES_TD_CLASS, SALES_TH_CLASS } from "@/features/crm/constants/salesDashboard";
 import { useActivityTrend } from "@/features/crm/hooks/useActivityTrend";
 import { formatIstDate } from "@/features/crm/utils/istDateUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 
 export function ActivityTrendCard() {
   const trend = useActivityTrend();
@@ -17,7 +17,7 @@ export function ActivityTrendCard() {
       </div>
       {trend.error ? <ErrorBanner message={trend.error} onRetry={() => void trend.reload()} /> : null}
       {trend.isLoading ? (
-        <TableLoadingState minHeight={200} />
+        <RowsSkeleton rows={4} />
       ) : (
         <div className="overflow-x-auto">
           <table className={SALES_TABLE_CLASS}>

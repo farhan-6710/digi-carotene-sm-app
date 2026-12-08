@@ -83,7 +83,6 @@ export type MemberInitialsAvatarProps = {
 
 export type DetailPageLoadingProps = {
   backButton?: ReactNode;
-  minHeight?: number;
 };
 
 /**
@@ -105,3 +104,9 @@ export type VirtualizedListProps<T> = {
 export type ThemeModeToggleProps = {
   className?: string;
 };
+
+export type PhantomProps = { children: ReactNode };
+
+export type RowsSkeletonProps = { rows?: number; className?: string };
+
+export type ChartSkeletonProps = { count?: number; chartClassName?: string };

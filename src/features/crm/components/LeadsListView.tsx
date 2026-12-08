@@ -3,18 +3,19 @@ import { useMemo } from "react";
 import { LeadCard } from "@/features/crm/components/LeadCard";
 import { LeadsTableRow } from "@/features/crm/components/LeadsTableRow";
 import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/features/crm/constants/leadColumns";
+import { SKELETON_LEADS } from "@/features/crm/constants/skeletons";
 import type { LeadsListViewProps } from "@/features/crm/types/listComponents";
 import { leadGridStyle } from "@/features/crm/utils/leadColumnUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
+import { Phantom } from "@/shared/components/Phantom";
 import type { DirectoryTableColumn } from "@/shared/types/directory";
 
 /** Desktop table + mobile cards. One Directory page of rows at a time (shadcn Pagination). */
 export function LeadsListView({
-  leads,
-  totalCount,
+  leads: loadedLeads,
+  totalCount: loadedCount,
   columns,
   isLoading,
   emptyMessage,
@@ -31,6 +32,9 @@ export function LeadsListView({
   onEditLead,
   showDeleted,
 }: LeadsListViewProps) {
+  // While loading, the real table and cards are filled with placeholders for phantom-ui to measure.
+  const leads = isLoading ? SKELETON_LEADS : loadedLeads;
+  const totalCount = isLoading ? SKELETON_LEADS.length : loadedCount;
   const gridStyle = useMemo(() => leadGridStyle(columns, selectable), [columns, selectable]);
 
   const headers = useMemo((): DirectoryTableColumn[] => [
@@ -60,11 +64,11 @@ export function LeadsListView({
     showDeleted,
   });
 
-  const pager = showPagination ? (
+  const pager = showPagination && !isLoading ? (
     <DirectoryPagination page={page} pageCount={pageCount} onPageChange={onPageChange} />
   ) : null;
 
-  return (
+  const view = (
     <div className="space-y-3">
       <div className="hidden md:block">
         <DirectoryTable
@@ -73,7 +77,7 @@ export function LeadsListView({
           gridClass=""
           gridStyle={gridStyle}
           columns={headers}
-          isLoading={isLoading}
+          isLoading={false}
           isEmpty={totalCount === 0}
           emptyMessage={emptyMessage}
           paginated={false}
@@ -96,9 +100,7 @@ export function LeadsListView({
       </div>
 
       <div className="space-y-2 md:hidden">
-        {isLoading ? (
-          <TableLoadingState />
-        ) : totalCount === 0 ? (
+        {totalCount === 0 ? (
           <p className="rounded-2xl border border-border bg-card px-4 py-10 text-center text-sm text-muted-foreground">{emptyMessage}</p>
         ) : (
           leads.map((lead) => <LeadCard key={lead.id} {...rowProps(lead)} showStage />)
@@ -107,4 +109,6 @@ export function LeadsListView({
       </div>
     </div>
   );
+
+  return isLoading ? <Phantom>{view}</Phantom> : view;
 }

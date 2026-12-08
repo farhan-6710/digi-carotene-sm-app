@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { Link } from "react-router";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import type { ChatThreadListProps } from "@/features/chat/types/components";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -12,13 +13,7 @@ export function ChatThreadList({
   onNavigate,
   onDismissRequest,
 }: ChatThreadListProps) {
-  if (isLoading) {
-    return (
-      <p className="px-4 py-8 text-center text-sm text-muted-foreground">
-        Loading chats…
-      </p>
-    );
-  }
+  if (isLoading) return <RowsSkeleton rows={4} className="px-4" />;
 
   if (items.length === 0) {
     return (
