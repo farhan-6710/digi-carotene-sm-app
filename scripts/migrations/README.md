@@ -1,6 +1,6 @@
 # Database migrations (archive)
 
-These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in [`supabase/migrations/`](../../supabase/migrations) via `bun run db:new <name>` and are applied with `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
+These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in `supabase/migrations/` via `bun run db:new <name>` and are applied with `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
 
 ## Brand-new Supabase project
 
@@ -91,7 +91,6 @@ Run only migrations you have **not** applied yet, in order:
 | `109_sales_crm_functions.sql` | Sales CRM: duplicates, bulk update, merge, convert-to-client, reminder/digest/purge cron functions |
 | `110_growth_accounts_rls.sql` | Growth account rows (tokens): team full access, clients read own rows, no anon access. Rotate tokens after applying |
 | `111_crm_revamp.sql` | CRM revamp: `crm_picklists.category`, `crm_settings.cold_after_days`, agency sources and lost reasons. Run **before** deploying the CRM revamp build |
-| `112_drop_crm_default_member.sql` | Drops `crm_settings.default_member_id` if an earlier draft added it. Skip on databases that never had it |
 
 ### Sales CRM (103–109) — run order and manual steps
 
@@ -111,8 +110,4 @@ Skip any step that is already reflected in your database.
 
 ## Adding a new change
 
-1. `bun run db:new <short_description>` creates `supabase/migrations/<timestamp>_<short_description>.sql`
-2. Write the SQL with a header comment saying what it does, then `bun run db:push`
-3. Update [`docs/engineering/database.md`](../../docs/engineering/database.md) if tables or relationships change.
-
-Do **not** recreate monolithic setup/reset scripts.
+Not here. Use `bun run db:new <name>`: [database.md](../../docs/engineering/database.md).

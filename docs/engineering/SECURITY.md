@@ -19,7 +19,7 @@ Supabase Auth: email + password or Google. No custom session server.
 - Email confirmation is off (V1). Facebook login is a placeholder; do not wire it to the Business Meta app. Portal Google login is a separate Consumer OAuth app.
 - Passwords live only in `auth.users`. The Account page can set, change or remove a password (remove only if another identity, e.g. Google, remains). Reset uses the Supabase email; allow-list `/auth?form-type=reset-password`.
 - Deleting a team member or client resets linked profiles to `role = user`.
-- Code: `src/features/auth/`. Schema: `001_initial_schema.sql` (+ `011` / `015` for older DBs).
+- Code: `src/features/auth/`. Schema: `scripts/migrations/001_initial_schema.sql` (+ `011` / `015`).
 
 ## Team roles (UI RBAC)
 

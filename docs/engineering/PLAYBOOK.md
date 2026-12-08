@@ -217,6 +217,11 @@ Search `src/shared/` before writing a hook or component.
 | Reload on app-wide "updated" events | `shared/hooks/useWindowEvents` (pass a constant array and a stable callback) |
 | Load data | `shared/hooks/useFetch` |
 | "← Back to …" link | `shared/components/BackLinkButton` |
+| List of records (count badge, view tools, own pager, mobile cards) | `shared/components/DirectoryTable` (see [DESIGN.md](./DESIGN.md)) |
+| Headline numbers | `shared/components/StatsCards` |
+| Section or detail tabs | `shared/components/UnderlineTabs` |
+| Placeholder row count that fills the screen | `shared/utils/skeletonRowCount` |
+| CRM: segmented switch, tab body with header actions | `crm/components/CrmSegmentedControl`, `crm/components/CrmSection` |
 | Label / value row in a detail card | `shared/components/DetailRow` |
 | Pencil button in a clickable table row | `shared/components/DirectoryRowEditButton` |
 | Empty table cell | `shared/components/EmptyDash` |
@@ -230,7 +235,7 @@ Search `src/shared/` before writing a hook or component.
 | Error message or fallback text | `shared/utils/errorMessage` |
 | Growth: cancellable backfill progress modal | `growth-and-analytics/hooks/shared/useBackfillModal` (+ `percentFromProgress`, `isAbortError` in `utils/shared/backfillProgress`) |
 | Growth: "Refetch data" button | `components/shared/GrowthRefetchButton` |
-| Growth: page header account picker + filter bar | `components/shared/GrowthPageFilterActions`; organic page flags in `hooks/shared/useOrganicPageState` |
+| Growth: page header account picker, refetch, date filter (one row) | `components/shared/GrowthPageFilterActions`; organic page flags in `hooks/shared/useOrganicPageState` |
 | Growth: detail page Prev / Next, header, not-found | `components/detail/GrowthDetailPager`, `GrowthDetailHeaderActions`, `GrowthDetailNotFound` |
 | Growth: detail card stat cell / detail row | `components/detail/GrowthDetailStat`, `GrowthDetailRow` |
 | Growth: age / gender / placement table mode | `utils/campaigns/breakdownTableMode` + `components/tables/DemographicLeadingCells` |
@@ -257,7 +262,7 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 - **Relative imports.** Growth used `../../types/types`; a grep for `@/…` paths misses them. All of `src` now uses `@/` (except shadcn `shared/ui` and `brand.ts` → `brandManifest.json`).
 - **Doc comment above the imports** hides the import block from simple scripts. Check the new files' imports after a scripted split.
 - **Recharts children** must stay direct children of the chart. Return a keyed array from a render function instead of wrapping them in a component.
-- **`cn`** comes from the `cn` package: do not assume Tailwind class merging when sharing markup.
+- **`cn`** comes from the `cn` package (clsx + tailwind-merge): a later class overrides a conflicting earlier one, so pass overrides last.
 
 ## 25. The edge function
 
