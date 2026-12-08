@@ -1,0 +1,30 @@
+/*
+ * Theme switch: the new theme is revealed as a circle growing from the toggle (--theme-x/y, set by
+ * ThemeModeToggle). The old screen stays underneath, still, until the circle covers it.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  /* Slow start, quick middle, soft landing (ease-in-out cubic) */
+  animation: theme-reveal 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+    opacity: 0.7;
+  }
+  to {
+    clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 50%));
+    opacity: 1;
+  }
+}
