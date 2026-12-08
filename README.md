@@ -14,7 +14,7 @@ bun run build          # → dist/
 
 ## Docs
 
-Start at [docs/README.md](docs/README.md). Agent rules: [AGENTS.md](AGENTS.md).
+Start at [docs/README.md](docs/README.md). Agent rules: [CLAUDE.md](CLAUDE.md).
 
 ## Database
 

@@ -1,6 +1,6 @@
 # Docs
 
-Start here. One fact lives in one file; other files link to it. Agents also load [AGENTS.md](../AGENTS.md).
+Start here. One fact lives in one file; other files link to it. Claude Code also loads [CLAUDE.md](../CLAUDE.md).
 
 | File | Read it when |
 |------|--------------|
