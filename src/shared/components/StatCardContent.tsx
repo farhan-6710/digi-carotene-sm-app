@@ -1,4 +1,4 @@
-import { ArrowUpRight, Loader2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { StatCardTrend } from "@/shared/components/StatCardTrend";
 import { cn } from "@/shared/lib/utils";
@@ -20,15 +20,9 @@ export function StatCardContent({ card, idx, isLoading }: StatCardContentProps) 
           {card.label}
         </span>
         <div className="mt-2 flex items-baseline gap-2">
-          {isLoading ? (
-            <div className="py-1.5">
-              <Loader2 className="size-6 animate-spin text-muted-foreground" />
-            </div>
-          ) : (
-            <span className="text-3xl font-semibold tracking-tight text-foreground">
-              {card.value}
-            </span>
-          )}
+          <span className="text-3xl font-semibold tracking-tight text-foreground">
+            {isLoading ? "000" : card.value}
+          </span>
         </div>
         {card.description ? (
           <p className="mt-2 truncate text-xs text-muted-foreground">

@@ -1,3 +1,5 @@
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
+import { Phantom } from "@/shared/components/Phantom";
 import { ClientSocialLinks } from "@/features/client-portal/components/ClientSocialLinks";
 import { useClientPortal } from "@/features/client-portal/hooks/useClientPortal";
 import { buildClientStatCards } from "@/features/client-portal/utils/clientStats";
@@ -8,7 +10,6 @@ import type { AccountDetailRow } from "@/shared/types/account";
 import { AccountPanelCard } from "@/shared/components/account/AccountPanelCard";
 import { AccountPasswordCard } from "@/shared/components/account/AccountPasswordCard";
 import { AccountStatsGrid } from "@/shared/components/account/AccountStatsGrid";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { PageShell } from "@/shared/components/PageShell";
 import { BRAND } from "@/shared/constants/brand";
 import {
@@ -71,12 +72,18 @@ export function ClientAccountPage() {
     >
       <AccountHeader user={user} roleLabel="Client account" bio={bio} />
 
-      <AccountStatsGrid stats={stats} />
+      {loading ? (
+        <Phantom>
+          <AccountStatsGrid stats={stats} />
+        </Phantom>
+      ) : (
+        <AccountStatsGrid stats={stats} />
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-border bg-card py-16 shadow-sm lg:col-span-2">
-            <LoadingSpinner />
+          <div className="rounded-2xl border border-border bg-card px-6 py-2 shadow-sm lg:col-span-2">
+            <RowsSkeleton rows={4} />
           </div>
         ) : (
           <>

@@ -3,19 +3,21 @@ import { useNavigate } from "react-router";
 
 import { CrmSummaryCard } from "@/features/crm/components/CrmSummaryCard";
 import { MyDaySections } from "@/features/crm/components/MyDaySection";
+import { TodaySkeleton } from "@/features/crm/components/skeletons/TodaySkeleton";
 import { TodayLeadList } from "@/features/crm/components/TodayLeadList";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { RECENT_ACTIVITY_LIMIT, SCOPE_ALL } from "@/features/crm/constants/today";
 import type { TodayContentProps } from "@/features/crm/types/todayTypes";
 import { recentlyActive } from "@/features/crm/utils/todayUtils";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 
 /** Stat cards, then the to-do sections or the recent activity list. */
 export function TodayContent({ today, onLog, onLogNew, onReschedule }: TodayContentProps) {
   const navigate = useNavigate();
   const { data, isLoading } = today.day;
 
-  if (isLoading || today.leadsQuery.isLoading) return <TableLoadingState />;
+  if (isLoading || today.leadsQuery.isLoading) {
+    return <TodaySkeleton activity={today.tab === "activity"} showCards={!today.date} />;
+  }
   // The page shows the error banner; empty lists here would read as "All caught up".
   if (today.day.error || today.leadsQuery.error) return null;
   if (today.tab === "activity") {

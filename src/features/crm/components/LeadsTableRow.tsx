@@ -40,6 +40,9 @@ export function LeadsTableRow({
         return (
           <div className="min-w-0">
             <p className="truncate font-medium text-foreground">{row.name}</p>
+            {row.company && row.company !== row.name && !columns.includes("company") ? (
+              <p className="truncate text-xs">{row.company}</p>
+            ) : null}
             {showDeleted ? <p className="text-xs text-destructive">Deleted {formatIstDate(row.deleted_at)}</p> : null}
           </div>
         );

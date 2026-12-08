@@ -41,7 +41,7 @@ function cellValue(lead: Lead, column: LeadColumnId, labels: LeadExportLabels, m
   }
 }
 
-/** Header + one row per lead: visible columns, then "Entered <stage>" dates (spec E5-S5). */
+/** Header + one row per lead: the given columns, then "Entered <stage>" dates (spec E5-S5). */
 export function buildLeadExportRows(
   leads: Lead[],
   columns: LeadColumnId[],

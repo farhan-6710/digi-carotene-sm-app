@@ -1,6 +1,7 @@
 import { format, parseISO } from "date-fns";
 import { Link } from "react-router";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ClientSocialLinks } from "@/features/client-portal/components/ClientSocialLinks";
 import { useClientPortal } from "@/features/client-portal/hooks/useClientPortal";
@@ -15,7 +16,6 @@ import {
 import { useShootBookingsQuery } from "@/features/shoot-bookings/hooks/useShootBookingsQuery";
 import { countUpcomingShoots } from "@/features/shoot-bookings/utils/shootBookingListUtils";
 import { PageShell } from "@/shared/components/PageShell";
-import { LoadingSpinner, TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { StatsCards } from "@/shared/components/StatsCards";
 
@@ -66,7 +66,7 @@ export function ClientDashboardPage() {
 
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             {loading ? (
-              <TableLoadingState minHeight={200} />
+              <RowsSkeleton className="px-6" />
             ) : upcoming.length === 0 ? (
               <p className="px-6 py-10 text-center text-sm text-muted-foreground">
                 No upcoming posts on the calendar.
@@ -108,7 +108,7 @@ export function ClientDashboardPage() {
 
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             {loading || !client ? (
-              <LoadingSpinner />
+              <RowsSkeleton rows={2} />
             ) : (
               <ClientSocialLinks projects={projects} />
             )}

@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
 import { AssignmentRuleDialog } from "@/features/crm/components/settings/AssignmentRuleDialog";
 import { AssignmentRuleRow } from "@/features/crm/components/settings/AssignmentRuleRow";
@@ -11,7 +12,6 @@ import { useLeadOwnerOptions } from "@/features/crm/hooks/useLeadOwnerOptions";
 import type { CrmSettingsSectionProps } from "@/features/crm/types/settingsComponents";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { Button } from "@/shared/ui/button";
 import { ComboBox } from "@/shared/components/ComboBox";
 
@@ -54,7 +54,7 @@ export function AssignmentRulesCard({ readOnly }: CrmSettingsSectionProps) {
         ) : null}
       </div>
 
-      {rules.isLoading ? <TableLoadingState minHeight={120} /> : null}
+      {rules.isLoading ? <RowsSkeleton /> : null}
       {!rules.isLoading && error ? (
         <ErrorBanner
           message={error}

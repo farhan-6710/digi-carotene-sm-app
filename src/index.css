@@ -366,3 +366,12 @@ body {
     animation: none;
   }
 }
+/* phantom-ui draws the element's box, so text must be only as wide as its words while loading. */
+phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
+  width: fit-content;
+  max-width: 100%;
+}
+/* Keeps a progress bar's colour from peeking out around the skeleton block drawn over it. */
+phantom-ui[loading] :is([data-slot="progress"], [data-slot="progress-indicator"]) {
+  background: transparent;
+}

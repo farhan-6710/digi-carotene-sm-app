@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import { useClientGrowthAccounts } from "@/features/client-portal/hooks/useClientGrowthAccounts";
 import { AssistantLauncher } from "@/features/growth-and-analytics/assistant/components/AssistantLauncher";
-import { CenteredLoading } from "@/shared/components/LoadingSpinner";
+import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 
 const GROWTH_BASE = "/client-portal/growth-and-analytics";
 
@@ -12,7 +12,7 @@ export function ClientGrowthOutlet() {
   const { hasOrganic, hasAds, isLoading } = useClientGrowthAccounts();
 
   if (isLoading) {
-    return <CenteredLoading />;
+    return <DetailPageLoading />;
   }
 
   const onContentPerformance = pathname.includes("/content-performance");

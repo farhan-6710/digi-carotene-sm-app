@@ -1,7 +1,7 @@
 import { CrmSummaryCard } from "@/features/crm/components/CrmSummaryCard";
 import { LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadsSummaryCardsProps } from "@/features/crm/types/summaryComponents";
+import type { LeadStatusChip, LeadsSummaryCardsProps } from "@/features/crm/types/summaryComponents";
 import type { LeadStage } from "@/features/crm/types/types";
 import { leadsInStages, wonThisMonth } from "@/features/crm/utils/leadSummaryUtils";
 
@@ -19,12 +19,13 @@ export function LeadsSummaryCards({ leads, onSelect }: LeadsSummaryCardsProps) {
     picklists.filter((item) => item.type === "source").map((item) => [item.key, item.category]),
   );
   const channelFor = (lead: (typeof leads)[number]) => channelOf.get(lead.source ?? "");
+  const selects = (status: LeadStatusChip) => (onSelect ? () => onSelect(status) : undefined);
   const byStage = (list: typeof leads, stages: LeadStage[]) =>
     stages.map((stage) => ({ label: stageLabel(stage), value: leadsInStages(list, [stage]).length }));
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-      <CrmSummaryCard label="All leads" value={leads.length} onClick={() => onSelect("all")} />
+      <CrmSummaryCard label="All leads" value={leads.length} onClick={selects("all")} />
       <CrmSummaryCard
         label="New"
         value={fresh.length}
@@ -40,19 +41,19 @@ export function LeadsSummaryCards({ leads, onSelect }: LeadsSummaryCardsProps) {
         label="In progress"
         value={open.length}
         rows={byStage(open, LEAD_STATUS_STAGES.active.filter((stage) => stage !== "new"))}
-        onClick={() => onSelect("active")}
+        onClick={selects("active")}
       />
       <CrmSummaryCard
         label="Won"
         value={leadsInStages(leads, ["won"]).length}
         rows={[{ label: "This month", value: wonThisMonth(leads).length }]}
-        onClick={() => onSelect("won")}
+        onClick={selects("won")}
       />
       <CrmSummaryCard
         label="Lost & junk"
         value={leadsInStages(leads, LEAD_STATUS_STAGES.lost).length}
         rows={byStage(leads, LEAD_STATUS_STAGES.lost)}
-        onClick={() => onSelect("lost")}
+        onClick={selects("lost")}
       />
     </div>
   );

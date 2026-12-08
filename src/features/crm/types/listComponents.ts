@@ -18,6 +18,7 @@ export type LeadsFilterBarProps = {
   onClear: () => void;
   ownerOptions: LeadOption[];
   activeCount: number;
+  isLoading?: boolean;
   /** Saved views + column chooser, shown at the end of the bar. */
   trailing?: ReactNode;
 };

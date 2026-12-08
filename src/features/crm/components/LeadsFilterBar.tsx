@@ -15,6 +15,7 @@ import type { CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type { LeadStage } from "@/features/crm/types/types";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
+import { Phantom } from "@/shared/components/Phantom";
 import { Button } from "@/shared/ui/button";
 
 export function LeadsFilterBar({
@@ -24,12 +25,13 @@ export function LeadsFilterBar({
   ownerOptions,
   activeCount,
   trailing,
+  isLoading = false,
 }: LeadsFilterBarProps) {
-  const { stages, picklistOptions } = useCrmConfig();
+  const { stages, picklistOptions, isLoading: isConfigLoading } = useCrmConfig();
   const options = (type: CrmPicklistType) =>
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
-  return (
+  const bar = (
     <div className="flex w-full min-w-0 flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
       <ListingFiltersChrome
         title="Lead filters"
@@ -83,4 +85,7 @@ export function LeadsFilterBar({
       {trailing ? <div className="flex flex-wrap items-center gap-2">{trailing}</div> : null}
     </div>
   );
+
+  // Dropdown options (owners, picklists) are still loading.
+  return isLoading || isConfigLoading ? <Phantom>{bar}</Phantom> : bar;
 }

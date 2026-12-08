@@ -1,5 +1,4 @@
-import { Loader2 } from "lucide-react";
-
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import type { ComboBoxOptionListProps } from "@/shared/types/selectControls";
 import { comboBoxOptionClassName } from "@/shared/utils/comboBoxUtils";
 
@@ -12,14 +11,7 @@ export function ComboBoxOptionList({
   isSelected,
   onPick,
 }: ComboBoxOptionListProps) {
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center gap-2 py-4 text-xs text-muted-foreground">
-        <Loader2 className="size-3.5 animate-spin" />
-        Loading...
-      </div>
-    );
-  }
+  if (isLoading) return <RowsSkeleton rows={3} className="px-3" />;
   if (!hasOptions || rows.length === 0) {
     return (
       <div className="py-4 text-center text-xs text-muted-foreground">

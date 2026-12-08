@@ -1,3 +1,4 @@
+import { Phantom } from "@/shared/components/Phantom";
 import { ReportStatCards } from "@/features/reports/components/ReportStatCards";
 import { ReportDateRangePicker } from "@/features/reports/components/ReportDateRangePicker";
 import { ReportsTable } from "@/features/reports/components/ReportsTable";
@@ -46,7 +47,13 @@ export function ReportsPage() {
         }
       />
 
-      <ReportStatCards stats={stats} />
+      {isLoading ? (
+        <Phantom>
+          <ReportStatCards stats={stats} />
+        </Phantom>
+      ) : (
+        <ReportStatCards stats={stats} />
+      )}
 
       {error ? <ErrorBanner message={error} /> : null}
 

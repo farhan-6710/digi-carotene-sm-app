@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { CrmActivitySheetGroup } from "@/features/crm/components/CrmActivitySheetGroup";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { crmActivitySheetConfig } from "@/features/crm/constants/crmActivitySheet";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmActivitiesSheet } from "@/features/crm/hooks/useCrmActivitiesSheet";
@@ -56,8 +57,8 @@ export function CrmActivitiesSheetList({
       ) : null}
 
       {isLoading ? (
-        <div className="mt-8 flex justify-center py-6">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
+        <div className="mt-3">
+          <RowsSkeleton rows={5} />
         </div>
       ) : error ? null : isEmpty ? (
         <p className="mt-4 py-6 text-center text-sm text-muted-foreground">

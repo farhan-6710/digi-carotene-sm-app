@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import type { CampaignBenchmark } from "@/features/growth-and-analytics/types/benchmarks";
 import { fetchAdsetBenchmarkHistory } from "@/services/growth/adsetBenchmarkService";
 
@@ -45,7 +46,7 @@ export function BenchmarkHistorySheet({
         </SheetHeader>
         <div className="mt-4 space-y-3 px-4 pb-6">
           {isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
+            <RowsSkeleton rows={4} />
           ) : rows.length === 0 ? (
             <p className="text-sm text-muted-foreground">No benchmarks yet.</p>
           ) : (

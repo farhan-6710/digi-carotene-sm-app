@@ -23,7 +23,8 @@ export type CrmChipsProps<T extends string> = {
 
 export type LeadsSummaryCardsProps = {
   leads: Lead[];
-  onSelect: (status: LeadStatusChip) => void;
+  /** Omitted by the loading skeleton, so cards render as plain boxes phantom-ui can look inside. */
+  onSelect?: (status: LeadStatusChip) => void;
 };
 
 export type BoardSummaryProps = { leads: Lead[] };

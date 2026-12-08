@@ -1,5 +1,4 @@
-import { Loader2 } from "lucide-react";
-
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { TeamTodosPanelHeader } from "@/features/team-dashboard/components/TeamTodosPanelHeader";
 import { TeamTodoList } from "@/features/team-dashboard/components/TeamTodoList";
 import { TeamTodosCompletedSection } from "@/features/team-dashboard/components/TeamTodosCompletedSection";
@@ -40,9 +39,7 @@ export function TeamTodosPanel({
         />
 
         {isLoading ? (
-          <div className="mt-8 flex justify-center py-6">
-            <Loader2 className="size-6 animate-spin text-muted-foreground" />
-          </div>
+          <RowsSkeleton rows={4} />
         ) : !hasAny ? (
           <p className="mt-4 py-6 text-center text-sm text-muted-foreground">
             {searchQuery.trim()

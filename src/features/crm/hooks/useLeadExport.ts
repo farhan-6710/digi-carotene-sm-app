@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { LEAD_COLUMN_IDS } from "@/features/crm/constants/leadColumns";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { Lead } from "@/features/crm/types/types";
-import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 import { downloadCsv } from "@/features/crm/utils/csvUtils";
 import { buildLeadExportRows, stageDatesByLead } from "@/features/crm/utils/leadExportUtils";
 import { logLeadAudit } from "@/services/crm/leadActionsService";
@@ -18,14 +18,14 @@ export function useLeadExport() {
   const { stages, stageLabel, picklistLabel } = useCrmConfig();
   const [isExporting, setIsExporting] = useState(false);
 
-  const exportLeads = async (leads: Lead[], columns: LeadColumnId[]) => {
+  const exportLeads = async (leads: Lead[]) => {
     if (!canCrm("importExportLeads") || !teamMemberId || leads.length === 0) return;
     setIsExporting(true);
     try {
       const history = await fetchStageDatesForLeads(leads.map((lead) => lead.id));
       const rows = buildLeadExportRows(
         leads,
-        columns,
+        LEAD_COLUMN_IDS,
         { stages, stageLabel, picklistLabel },
         stageDatesByLead(history),
         role === "sales_executive",

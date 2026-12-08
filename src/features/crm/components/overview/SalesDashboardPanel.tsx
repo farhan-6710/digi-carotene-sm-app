@@ -8,12 +8,12 @@ import { SalesKpiGrid } from "@/features/crm/components/overview/SalesKpiGrid";
 import { SalesLostReasonsChart } from "@/features/crm/components/overview/SalesLostReasonsChart";
 import { SalesRepTable } from "@/features/crm/components/overview/SalesRepTable";
 import { SalesSourceTable } from "@/features/crm/components/overview/SalesSourceTable";
+import { SalesDashboardSkeleton } from "@/features/crm/components/skeletons/SalesDashboardSkeleton";
 import { useSalesDashboard } from "@/features/crm/hooks/useSalesDashboard";
 import type { SalesDashboardPanelProps } from "@/features/crm/types/salesComponents";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 
 /** CRM → Overview (spec E8). Must render inside CrmConfigProvider. */
 export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanelProps) {
@@ -42,7 +42,7 @@ export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanel
       {dashboard.error ? (
         <ErrorBanner message={dashboard.error} onRetry={() => void dashboard.reload()} />
       ) : dashboard.isLoading ? (
-        <TableLoadingState minHeight={320} />
+        <SalesDashboardSkeleton />
       ) : !dashboard.hasLeads ? (
         <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
           No leads yet.{" "}

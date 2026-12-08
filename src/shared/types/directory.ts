@@ -106,3 +106,5 @@ export type DirectoryRowEditButtonProps = {
   label: string;
   onClick: () => void;
 };
+
+export type TableRowsSkeletonProps = Pick<DirectoryTableProps, "columns" | "gridClass" | "gridStyle">;

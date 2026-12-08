@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
 
+import { Phantom } from "@/shared/components/Phantom";
 import { PostsCalendarToolbar } from "@/features/posts-management/components/PostsCalendarToolbar";
 import { PostsDaysListTable } from "@/features/posts-management/components/PostsDaysListTable";
 import { PostsManagementFiltersBar } from "@/features/posts-management/components/PostsManagementFiltersBar";
@@ -11,7 +12,6 @@ import { usePostsManagementPage } from "@/features/posts-management/hooks/usePos
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { PageContent } from "@/shared/components/PageContent";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { Button } from "@/shared/ui/button";
 
@@ -20,6 +20,20 @@ export function PostsManagementPage() {
   const { listView, setListView, filters, listDateRange, calendar, isLoading, error, projects, getSlot, goToDay, goToPost } =
     usePostsManagementPage();
   const { year, month } = calendar;
+
+  const weeksTable = (
+        <PostsManagementWeeksTable
+      year={year}
+      month={month}
+      weeks={calendar.calendarWeeks}
+      selectedDate={calendar.selectedDate}
+      getSlot={getSlot}
+      onOpenDay={goToDay}
+      onOpenPost={goToPost}
+      statusColors={statusColors}
+      statusText={statusText}
+    />
+  );
 
   return (
     <PageContent>
@@ -62,11 +76,7 @@ export function PostsManagementPage() {
 
       {error ? <ErrorBanner message={error} /> : null}
 
-      {isLoading ? (
-        <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-border bg-card">
-          <LoadingSpinner />
-        </div>
-      ) : listView ? (
+      {listView ? (
         <PostsDaysListTable
           year={year}
           month={month}
@@ -74,18 +84,10 @@ export function PostsManagementPage() {
           listDateRange={listDateRange.appliedRange}
           getSlot={getSlot}
         />
+      ) : isLoading ? (
+        <Phantom>{weeksTable}</Phantom>
       ) : (
-        <PostsManagementWeeksTable
-          year={year}
-          month={month}
-          weeks={calendar.calendarWeeks}
-          selectedDate={calendar.selectedDate}
-          getSlot={getSlot}
-          onOpenDay={goToDay}
-          onOpenPost={goToPost}
-          statusColors={statusColors}
-          statusText={statusText}
-        />
+        weeksTable
       )}
     </PageContent>
   );
