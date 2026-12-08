@@ -5,7 +5,7 @@ import type { LeadContactActionsProps } from "@/features/crm/types/leadDetailCom
 import { buildContactRows, buildDealRows } from "@/features/crm/utils/leadDetailRowsUtils";
 
 /** Contact card (with Call / WhatsApp / Email) and deal card. */
-export function LeadDetailSidebar({ lead, onQuickAction }: LeadContactActionsProps) {
+export function LeadDetailSidebar({ lead }: LeadContactActionsProps) {
   const { picklistLabel } = useCrmConfig();
   const hasContact = Boolean(lead.phone_e164 || lead.email);
 
@@ -14,7 +14,7 @@ export function LeadDetailSidebar({ lead, onQuickAction }: LeadContactActionsPro
       <LeadInfoCard title="Contact" rows={buildContactRows(lead, picklistLabel)}>
         <div className="flex flex-wrap gap-2 border-t border-border px-5 py-3 sm:px-6">
           {hasContact ? (
-            <LeadContactActions lead={lead} onQuickAction={onQuickAction} />
+            <LeadContactActions lead={lead} />
           ) : (
             <p className="text-sm text-muted-foreground">No phone or email yet. Edit the lead to add one.</p>
           )}

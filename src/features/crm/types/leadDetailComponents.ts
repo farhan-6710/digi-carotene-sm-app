@@ -28,7 +28,6 @@ export type LeadDetailHeaderProps = {
 
 export type LeadContactActionsProps = {
   lead: Lead;
-  onQuickAction: (channel: "Call" | "WhatsApp") => void;
 };
 
 export type LeadMoreActionsProps = Pick<LeadDetailHeaderProps, "canMerge" | "canDelete" | "onEdit" | "onMerge" | "onHistory" | "onDelete"> & {

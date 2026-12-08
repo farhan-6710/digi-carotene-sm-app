@@ -87,7 +87,7 @@ export type LeadCloseTarget = {
   label: string;
 };
 
-export type LeadCloseStep = "outcome" | "nudge" | "lost" | "next";
+export type LeadCloseStep = "outcome" | "nudge" | "lost";
 
 export type LeadNudgeKind = "not_interested" | "no_answer";
 

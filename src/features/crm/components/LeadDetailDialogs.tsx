@@ -2,29 +2,37 @@ import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDia
 import { LeadConvertDialog } from "@/features/crm/components/LeadConvertDialog";
 import { LeadDialog } from "@/features/crm/components/LeadDialog";
 import { LeadHistorySheet } from "@/features/crm/components/LeadHistorySheet";
-import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
 import { LeadMergeDialog } from "@/features/crm/components/LeadMergeDialog";
 import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
 import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
+import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDetailDialogsProps } from "@/features/crm/types/leadsPageComponents";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
 /** Every dialog and sheet opened from the lead detail page. */
 export function LeadDetailDialogs({ page, lead }: LeadDetailDialogsProps) {
-  const { open, setDialog, stage, prompt, detail } = page;
+  const { open, setDialog, stage, detail } = page;
+  const { stageLabel } = useCrmConfig();
 
   return (
     <>
       <LeadDialog {...page.form.dialog} />
       <LeadStageChangeDialog {...stage.dialog} />
-      <LeadNextStepDialog open={stage.needsNextStep} isSaving={stage.isSaving} onSave={stage.saveNextStep} />
+      <ConfirmationModal
+        open={stage.confirm.stage !== null}
+        onOpenChange={(value) => !value && stage.confirm.onCancel()}
+        title={`Move to ${stage.confirm.stage ? stageLabel(stage.confirm.stage) : ""}?`}
+        description={`${lead.name} will move from ${stageLabel(lead.stage)} to ${stage.confirm.stage ? stageLabel(stage.confirm.stage) : ""}.`}
+        confirmLabel="Yes, update stage"
+        loading={stage.isSaving}
+        onConfirm={stage.confirm.onConfirm}
+      />
       <LeadNextStepDialog
         open={open.followUp}
         title="Set next follow-up"
         onCancel={() => setDialog("followUp", false)}
         onSave={page.saveFollowUp}
       />
-      <LeadLogCallDialog prompt={prompt.prompt} onSkip={prompt.skip} onLog={prompt.log} />
       <LeadCloseFlowDialogs flow={page.closeFlow} />
       <LeadHistorySheet open={open.history} onOpenChange={(value) => setDialog("history", value)} entries={detail.audit} />
       <LeadMergeDialog
