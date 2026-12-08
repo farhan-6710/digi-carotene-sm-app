@@ -52,6 +52,7 @@ export function AdsetsTable({
         { label: "CONVERSIONS", align: "right" },
       ]}
       isLoading={false}
+      count={rows.length}
       isEmpty={rows.length === 0}
       emptyMessage={emptyMessage}
     >
@@ -59,7 +60,7 @@ export function AdsetsTable({
         <div
           key={row.id}
           className={cn(
-            "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-3",
+            "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
             GRID_CLASS,
           )}
         >

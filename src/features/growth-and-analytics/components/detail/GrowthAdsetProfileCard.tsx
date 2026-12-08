@@ -8,7 +8,6 @@ import {
   formatDetailStatValue,
   summaryOrDash,
 } from "@/features/growth-and-analytics/utils/shared/detailStatFormat";
-import { cn } from "@/shared/lib/utils";
 
 export function GrowthAdsetProfileCard({
   view,
@@ -45,9 +44,9 @@ export function GrowthAdsetProfileCard({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border px-6 py-5">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+        <div className="border-b border-border px-4 py-4 sm:px-5">
+          <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             {isGoogle ? "Ad group details" : "Ad set details"}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -63,8 +62,8 @@ export function GrowthAdsetProfileCard({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 border-b border-border sm:grid-cols-3 lg:grid-cols-6">
-          {growthAdsetDetailStatItems.map((item, index) => (
+        <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+          {growthAdsetDetailStatItems.map((item) => (
             <GrowthDetailStat
               key={item.label}
               label={item.label}
@@ -74,18 +73,12 @@ export function GrowthAdsetProfileCard({
                 view.currencyCode,
               )}
               valueClassName={item.valueClassName}
-              className={cn(
-                "px-6 py-4",
-                index < growthAdsetDetailStatItems.length - 1 &&
-                  "lg:border-r lg:border-border",
-                index % 2 === 0 && "border-r border-border sm:border-r",
-                index < 4 && "border-b border-border lg:border-b-0",
-              )}
+              className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />
           ))}
         </div>
 
-        <div className="divide-y divide-border">
+        <div className="divide-y divide-border/60">
           {details.map((detail) => (
             <GrowthDetailRow
               key={detail.label}

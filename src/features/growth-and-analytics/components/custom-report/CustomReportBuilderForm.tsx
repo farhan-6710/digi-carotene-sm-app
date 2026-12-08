@@ -27,7 +27,7 @@ export function CustomReportBuilderForm({
 
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-xs">
       <div className="space-y-6">
         <CustomReportKindStep
           values={values}

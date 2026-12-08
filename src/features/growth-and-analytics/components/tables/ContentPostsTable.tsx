@@ -37,6 +37,7 @@ export function ContentPostsTable({
         })),
       ]}
       isLoading={false}
+      count={rows.length}
       isEmpty={rows.length === 0}
       emptyMessage="No posts found for this period."
     >

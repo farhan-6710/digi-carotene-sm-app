@@ -9,7 +9,7 @@ export function BenchmarkNoteFields({ values, onFieldChange }: BenchmarkFormSect
   return (
     <>
       {mode === "client_target" ? (
-        <section className="grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2">
+        <section className="grid gap-4 rounded-xl border border-border bg-card p-4 sm:grid-cols-2">
           <LearningFormField label="Agreed with" htmlFor="agreed-with">
             <Input
               id="agreed-with"

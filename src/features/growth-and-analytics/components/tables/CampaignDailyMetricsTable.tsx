@@ -56,7 +56,8 @@ export function CampaignDailyMetricsTable({
         />
       }
       isLoading={isBreakdown ? isDemographicLoading : false}
-      isEmpty={isBreakdown ? demographicView.rows.length === 0 : rows.length === 0}
+      count={isBreakdown ? demographicView.rows.length : rows.length}
+      isEmpty={(isBreakdown ? demographicView.rows.length : rows.length) === 0}
       emptyMessage={
         isBreakdown
           ? `This campaign has no ${breakdownTitle.toLowerCase()} results in the selected period.`
@@ -68,7 +69,7 @@ export function CampaignDailyMetricsTable({
             <div
               key={row.id}
               className={cn(
-                "items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/10",
+                "items-center gap-4 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40",
                 layout.gridClass,
                 row.isAgeSummary && "bg-muted/5",
               )}
@@ -86,7 +87,7 @@ export function CampaignDailyMetricsTable({
             <div
               key={row.date}
               className={cn(
-                "items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/10",
+                "items-center gap-4 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40",
                 layout.gridClass,
               )}
               style={layout.gridStyle}

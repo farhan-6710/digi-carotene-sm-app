@@ -10,7 +10,6 @@ import {
   formatPercent,
 } from "@/features/growth-and-analytics/utils/shared/formatters";
 import { ImagePreviewModal } from "@/shared/components/ImagePreviewModal";
-import { cn } from "@/shared/lib/utils";
 
 export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
   const { post, accountUsername, mediaTypeLabel } = view;
@@ -28,8 +27,8 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
   ];
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
-      <div className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+      <div className="flex flex-col gap-4 border-b border-border px-4 py-4 sm:px-5 sm:flex-row sm:items-start">
         {post.postThumbnail ? (
           <button
             type="button"
@@ -51,7 +50,7 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             Post details
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight">
@@ -64,8 +63,8 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 border-b border-border sm:grid-cols-4">
-        {growthPostDetailStatItems.map((item, index) => (
+      <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
+        {growthPostDetailStatItems.map((item) => (
           <GrowthDetailStat
             key={item.label}
             label={item.label}
@@ -75,18 +74,12 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
                 : formatCompact(item.getValue(view))
             }
             valueClassName={item.valueClassName}
-            className={cn(
-              "px-6 py-4",
-              index < growthPostDetailStatItems.length - 1 &&
-                "sm:border-r sm:border-border",
-              index % 2 === 0 && "border-r border-border sm:border-r",
-              index < 4 && "border-b border-border sm:border-b-0",
-            )}
+            className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
           />
         ))}
       </div>
 
-      <div className="divide-y divide-border">
+      <div className="divide-y divide-border/60">
         {details.map((detail) => (
           <GrowthDetailRow
             key={detail.label}
@@ -95,8 +88,8 @@ export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
           />
         ))}
 
-        <div className="px-6 py-4">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <div className="px-4 py-3 sm:px-5">
+          <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             Caption
           </p>
           <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">

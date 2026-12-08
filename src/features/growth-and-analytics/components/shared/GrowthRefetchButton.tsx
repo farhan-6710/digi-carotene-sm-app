@@ -7,7 +7,7 @@ export function GrowthRefetchButton({ disabled, onClick }: GrowthRefetchButtonPr
     <Button
       type="button"
       variant="outline"
-      className="w-full rounded-full sm:w-auto"
+      className="w-full sm:w-auto"
       disabled={disabled}
       onClick={onClick}
     >

@@ -41,6 +41,7 @@ export function CampaignTable({
         { label: "LEARNING" },
       ]}
       isLoading={false}
+      count={rows.length}
       isEmpty={rows.length === 0}
       emptyMessage="No campaigns for this ad account yet."
     >
@@ -48,7 +49,7 @@ export function CampaignTable({
         <div
           key={row.id}
           className={cn(
-            "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-4",
+            "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-4",
             CAMPAIGN_TABLE_GRID_CLASS,
           )}
         >

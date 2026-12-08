@@ -18,7 +18,7 @@ export function LearningBenchmarkStrip({
   const usingDefault = !benchmark && view.benchmarkIsDefault;
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-xs">
+    <div className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="text-sm font-semibold text-foreground">Benchmark</h3>

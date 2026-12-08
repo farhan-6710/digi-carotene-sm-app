@@ -63,7 +63,7 @@ export function LearningKpiCards({
             onClick={() => onSelect(kpi.key)}
             aria-pressed={selected}
             className={cn(
-              "rounded-2xl border bg-card p-5 text-left shadow-xs transition",
+              "rounded-xl border bg-card p-5 text-left shadow-xs transition",
               selected
                 ? "border-primary/50 ring-1 ring-primary/20"
                 : "border-border hover:bg-muted/40",

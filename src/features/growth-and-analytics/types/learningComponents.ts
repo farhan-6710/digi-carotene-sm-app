@@ -1,3 +1,4 @@
+import type { CampaignDetailTabId } from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
 
 import type { ReactNode } from "react";
 
@@ -53,3 +54,15 @@ export type LearningBenchmarkStripProps = {
   onReject: () => void;
   onDismissNewBest: () => void;
 };
+
+export type CampaignDetailTabsProps = {
+  campaignId: string;
+  adAccountId: string;
+  active: CampaignDetailTabId;
+};
+
+type DetailTabId = "overview" | "learning";
+
+export type AdsetDetailTabsProps = { campaignId: string; adsetId: string; adAccountId: string; active: DetailTabId };
+
+export type AdDetailTabsProps = AdsetDetailTabsProps & { adId: string };

@@ -27,7 +27,7 @@ export function GrowthNoAccountsEmpty({
     : "No accounts are linked yet. Ask your agency team to connect an account.";
 
   return (
-    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-card px-6 py-16 text-center">
+    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 rounded-xl border border-border bg-card px-6 py-16 text-center">
       <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground">
         <Link2 className="size-5" aria-hidden="true" />
       </div>

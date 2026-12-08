@@ -52,7 +52,8 @@ export function AdDailyMetricsTable({
         ) : undefined
       }
       isLoading={isBreakdown ? isDemographicLoading : false}
-      isEmpty={isBreakdown ? demographicView.rows.length === 0 : rows.length === 0}
+      count={isBreakdown ? demographicView.rows.length : rows.length}
+      isEmpty={(isBreakdown ? demographicView.rows.length : rows.length) === 0}
       emptyMessage={
         isBreakdown
           ? `This ad has no ${breakdownTitle.toLowerCase()} results in the selected period.`
@@ -64,7 +65,7 @@ export function AdDailyMetricsTable({
             <div
               key={row.id}
               className={cn(
-                "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-3",
+                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
                 gridClass,
                 row.isAgeSummary && "bg-muted/5",
               )}
@@ -77,7 +78,7 @@ export function AdDailyMetricsTable({
             <div
               key={row.date}
               className={cn(
-                "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-3",
+                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
                 gridClass,
               )}
             >

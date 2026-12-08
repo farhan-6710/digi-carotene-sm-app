@@ -40,9 +40,9 @@ export function GoogleCampaignTypeShell({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-card">
-        <div className="border-b border-border px-6 py-5">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <div className="rounded-xl border border-border bg-card">
+        <div className="border-b border-border px-4 py-4 sm:px-5">
+          <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             {typeLabel} campaign
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -60,7 +60,7 @@ export function GoogleCampaignTypeShell({
           {summaryKpis.map((kpi) => (
             <div
               key={kpi.id}
-              className="flex items-center justify-between gap-4 border-b border-border px-6 py-3"
+              className="flex items-center justify-between gap-4 border-b border-border px-4 py-2.5 sm:px-5"
             >
               <span className="text-sm text-muted-foreground">{kpi.label}</span>
               <span className="font-mono text-sm font-medium text-foreground">
@@ -74,7 +74,7 @@ export function GoogleCampaignTypeShell({
           {details.map((detail) => (
             <div
               key={detail.label}
-              className="flex items-center justify-between gap-4 px-6 py-3"
+              className="flex items-center justify-between gap-4 px-4 py-2.5 sm:px-5"
             >
               <span className="text-sm text-muted-foreground">{detail.label}</span>
               <span className="text-sm font-medium text-foreground">

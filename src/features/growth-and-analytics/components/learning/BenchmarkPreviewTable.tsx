@@ -26,7 +26,7 @@ export function BenchmarkPreviewTable({
           other KPIs use a single target. Gap rules match the Learning cards.
         </p>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-border">
+      <div className="overflow-hidden rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
             <tr>

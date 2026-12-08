@@ -28,6 +28,7 @@ export function OrganicAccountsList({
         { label: "", align: "right" },
       ]}
       isLoading={isLoading}
+      count={accounts.length}
       isEmpty={accounts.length === 0}
       emptyMessage="No organic accounts connected yet."
       headerAside={
@@ -41,7 +42,7 @@ export function OrganicAccountsList({
         <div
           key={account.id}
           className={cn(
-            "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-4",
+            "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-4",
             GRID_CLASS,
           )}
         >

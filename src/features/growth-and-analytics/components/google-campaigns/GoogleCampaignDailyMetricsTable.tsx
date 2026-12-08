@@ -48,6 +48,7 @@ export function GoogleCampaignDailyMetricsTable({
         </ListingFiltersChrome>
       }
       isLoading={false}
+      count={rows.length}
       isEmpty={rows.length === 0}
       emptyMessage="This campaign has no daily results in the selected period."
     >
@@ -55,7 +56,7 @@ export function GoogleCampaignDailyMetricsTable({
         <div
           key={row.date}
           className={cn(
-            "items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/10",
+            "items-center gap-4 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40",
             layout.gridClass,
           )}
           style={layout.gridStyle}

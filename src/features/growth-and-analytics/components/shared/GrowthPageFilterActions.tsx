@@ -2,7 +2,7 @@ import type { GrowthPageFilterActionsProps } from "@/features/growth-and-analyti
 import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 
-/** Page header actions: account picker, then (when data is live) the filter bar with its buttons and date filter. */
+/** Page header actions in one row: account picker, then (when data is live) refetch and the date filter. */
 export function GrowthPageFilterActions({
   accountSelect,
   showFilters,
@@ -11,7 +11,7 @@ export function GrowthPageFilterActions({
   dateFilterProps,
 }: GrowthPageFilterActionsProps) {
   return (
-    <div className="flex w-full flex-col items-stretch gap-2 sm:items-end">
+    <div className="flex w-full flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
       {accountSelect}
       {showFilters ? (
         <ListingFiltersChrome
