@@ -1,74 +1,46 @@
-# Sales CRM — implementation plan & progress
+# Sales CRM
 
-Source: `docs/product/specs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1a + R1b). R2 is out of scope; the data model leaves room for it.
+Lead pipeline for the sales team, under `/team-portal/crm`. Spec: `docs/product/specs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1a + R1b; R2 out of scope). Code: `src/features/crm`, `src/services/crm`.
 
-## Decisions taken (spec "open decisions")
+## Screens
 
-| ID | Decision used | Change it in |
-|----|---------------|--------------|
-| D1 | All 11 stages from the spec, Meeting stays a stage. Admins can rename/reorder/hide on board. | CRM → Settings → Pipeline stages |
-| D2 | Fallback owner = `crm_settings.fallback_owner_id`; if empty, the oldest admin. Migrated leads have no creator, so they all go to the fallback owner. | Set it before running `106` |
-| D3 | `advertisement` → Meta Ads. Old value copied to `campaign`. | Edit `106` before running |
-| D4 | Win chance comes from the stage’s win % (CRM settings → Pipeline) and shows as a progress bar on each lead. Defaults: New 5, Attempting 10, Nurture 15, Contacted 20, Qualified 40, Meeting 55, Proposal Sent 75, Negotiation 90, Won 100, Lost and Junk 0. It replaces the manual 1–5 score; the `leads.lead_score` column stays but is unused. | — |
-| D5 | Sign-up stays open but new accounts land in `/user-portal` with no access until an admin links them (already the case). | — |
-| D6 | Admin assigns Sales Manager / Sales Executive in Team Management. | Team Management |
+One workspace: `CrmLayout` keeps the header and tabs mounted; each tab renders through `CrmSection` and puts its actions in the header. The lead page sits outside it with a back link.
 
-Picklist values (source, industry, service, lost reason) are stored as stable `key` text, not uuid FKs, so renaming a label never breaks reports (same idea the spec uses for stage keys).
+| Tab | Route | What it shows |
+|-----|-------|---------------|
+| Today | `/crm/today` | Work queue (overdue, meetings, due today, new not contacted) + sticky rail (at a glance, going cold). Scope: My leads / Everyone / one person (managers; defaults to the fallback owner). Pick another day. Recent activity view |
+| Leads | `/crm/leads` | Status strip (All / Active / Won / Lost & junk, also the status filter) + open pipeline value; filters, saved views, columns, sort; bulk actions; Deleted view with restore; Export, Add lead |
+| Board | `/crm/board` | Drag by stage (per-card stage picker on mobile); open and weighted pipeline value |
+| Meetings | `/crm/meetings` | Upcoming / past meetings from leads, Only mine |
+| Overview | `/crm/overview` | Needs-attention banner, KPI strip, funnel, lost reasons, sources, reps, activity trend |
+| Settings | `/crm/settings` | Pipeline stages and win %, picklists, assignment rules + fallback owner, follow-up defaults, alerts, import |
+| Lead | `/crm/leads/:id` | Header with key facts (stage, win chance, value, owner, follow-up) and contact actions; log activity; day-grouped timeline; Up next + details rail |
 
-## Phases
+Old URLs redirect: `/crm/my-day`, `/crm/won`, `/crm/contact`, `/settings?tab=crm`, `/analytics?tab=sales`.
 
-| Phase | Scope | Status |
-|-------|-------|--------|
-| 0 | Plan, migrations `103`–`109`, types, constants, services, RBAC | Done (SQL verified in PGlite: 60 checks) |
-| 1 | E1 stages + Kanban + Won page, E2 ownership | Done |
-| 2 | E4 follow-ups, outcomes, My Day, reminders | Done |
-| 3 | E6 lead form + detail (quick actions, timeline, history, merge), E3 convert to client | Done |
-| 4 | E5 filters, saved views, columns, bulk, import, export, duplicates | Done |
-| 5 | E7 settings (pipeline, picklists, rules, defaults), audit log page, roles | Done |
-| 6 | E8 Sales dashboard + main dashboard tiles | Done |
-| 7 | Bugs BUG-1…9, docs, typecheck, lint, tests, build | Done |
+## Decisions
 
-Completion criteria per phase: matches spec acceptance criteria, permissions enforced in RLS, loading/empty/error states, works at 375 px, lint + build pass.
+| ID | Decision |
+|----|----------|
+| D1 | All 11 spec stages; Meeting is a stage. Stage keys are fixed (DB check constraint); admins rename, reorder, hide and set win % |
+| D2 | Fallback owner = `crm_settings.fallback_owner_id`, else the oldest admin. Also the default person on Today for managers |
+| D3 | Old `advertisement` source → Meta Ads, old value copied to `campaign` |
+| D4 | Win chance comes from the stage's win % (defaults: New 5, Attempting 10, Nurture 15, Contacted 20, Qualified 40, Meeting 55, Proposal Sent 75, Negotiation 90, Won 100, Lost / Junk 0). `leads.lead_score` is unused |
+| D5 | New sign-ups land in `/user-portal` with no access until an admin links them |
+| D6 | Admins assign Sales Manager / Sales Executive in Team Management |
 
-## CRM tabs (Harmony-inspired revamp)
+- Picklists (source, industry, service, city, lost reason) store a stable `key`, so renaming a label never breaks reports. Values are switched off, never deleted.
+- Deleting a lead is a soft delete (`deleted_at`); admins restore it from Leads → Deleted.
+- No automatic popups: a stage change asks only "Move to X?" (plus lost reason / value when required).
+- Follow-up quick picks: Tomorrow, In 3 days, Next Monday; time defaults to 11 AM (half hours, 10 AM–7 PM IST).
+- Reminders, overdue digest, meeting invite emails and the 30-day purge are off (PHP removed): [php-features.md](../engineering/php-features.md).
 
-| Tab | Route | What it does |
-|-----|-------|--------------|
-| Today | `/crm/today` | Overdue, due today, no next step, going cold; My leads / Everyone / one person; pick a date; To-do and Activity views |
-| Leads | `/crm/leads` | Summary cards, Active / Won / Lost / All / Deleted chips, filters, export |
-| Board | `/crm/board` | Drag by stage; open and weighted pipeline value (stage win %) |
-| Meetings | `/crm/meetings` | Upcoming / past meetings from leads, "Only mine" |
-| Overview | `/crm/overview` | Sales dashboard (was Analytics → Sales) plus daily / weekly / monthly activity |
-| Settings | `/crm/settings` | Stages and win %, sources, lost reasons, services, industries, cities, assignment rules, alerts and defaults, import with template |
+## Not built (YAGNI)
 
-Old URLs redirect: `/crm/my-day`, `/crm/won`, `/settings?tab=crm`, `/analytics?tab=sales`. Needs migration `111`. The "UX polish" notes below describe the first CRM cut.
+Inbox, booking pages, intake forms / API, qualification scorecard, temperature / starred, new stage keys.
 
-## UX polish (post-launch)
+## Owner setup
 
-Journey fixes shipped after the first CRM cut:
-
-- Sales roles land on **My Day**; `/team-portal/crm` redirects there. Parent CRM nav points at My Day; child label is **Leads** (not “Leads Management”).
-- Convert stays on the lead for sales roles (Clients is outside their shell). Won list has a **Convert** CTA. Soft-delete leaves the detail page for the Deleted view.
-- Lead detail: labeled Stage / Owner / Next follow-up (editable) / Days in stage; Log activity + Timeline section titles.
-- Leads list: Directory pagination (30/page); **Export** next to Import (exports the filtered set); merge field labels are human-readable.
-- Mobile board: per-card stage picker (no HTML5 drag). Desktop keeps drag-and-drop.
-- My Day new leads: **Log first contact** opens the call outcome dialog.
-
-Public contact form opens `mailto:info@digicarotene.com` with the form fields (no fake success toast). Settings → General toggles (except theme) persist in `localStorage`; **Compact sidebar** seeds the shell collapsed state.
-
-Analytics / Reports / Growth remain separate routes (different products). Nav labels for Posts / Tasks / Projects match page titles.
-
-## Manual setup
-
-Migrations `103`–`109` are already applied. Remaining steps before sales people use it:
-
-1. In Team Management, set people to Sales Manager or Sales Executive. Turn on **On leave** when someone should be skipped by round-robin.
-2. CRM → Settings: set the fallback owner, then rename stages or edit the dropdown lists if the seeded ones are not enough.
-3. Deploy the frontend. Migration `108` changed who can read `clients`, so the old build should not stay live.
-4. Reminders, the overdue digest, meeting invite emails and the 30-day purge are off (PHP removed): [php-features.md](../engineering/php-features.md).
-5. Admins should use a `@digicarotene.com` email and turn on 2FA in Supabase. The app can only see the signed-in user's own MFA.
-6. Review `select * from crm_migration_review;` and fix any lead that landed in the wrong stage.
-
-## Follow-up quick picks
-
-Tomorrow, In 3 days and Next Monday set the date. The time starts at 11 AM and can be changed to any half hour from 10 AM to 7 PM (IST).
+1. Team Management: set Sales Manager / Sales Executive; turn on **On leave** to skip someone in round-robin.
+2. CRM → Settings: set the fallback owner, then adjust stages and picklists.
+3. Admins use a company email with 2FA in Supabase.

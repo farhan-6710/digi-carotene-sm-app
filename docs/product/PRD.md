@@ -26,7 +26,7 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 | Tasks | `/team-portal/tasks-management` | Project tasks; tabs All · Raised by me · Raised for me; filters; detail with chat and subtasks |
 | Production planner | `/team-portal/production-planner` | Plans per client (`?client=`); content items with approvals and shoot completion |
 | Shoot bookings | `/team-portal/shoot-bookings` | Every client booking (under Projects Management) |
-| Sales CRM | `/team-portal/crm` → My Day | My Day, Leads (list / board / Won / Deleted), Dashboard, Audit; Settings → CRM |
+| Sales CRM | `/team-portal/crm` → Today | Today, Leads (incl. Deleted), Board, Meetings, Overview, Settings ([sales-crm.md](./sales-crm.md)) |
 | Notifications | `/team-portal/notifications` | Inbox + backdated-post approval queue |
 | Analytics | `/team-portal/analytics` | Agency activity |
 | Growth | `/team-portal/growth-and-analytics` | Meta organic, Meta/Google ads, learning benchmarks, Manage Accounts, custom reports, assistant |

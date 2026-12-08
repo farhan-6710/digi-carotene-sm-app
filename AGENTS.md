@@ -1,6 +1,6 @@
 # Agent guidelines — Digi Carotene
 
-Team + client portal for a digital marketing agency. Read [ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for architecture (layers, services, data flow) and [RULES.md](docs/engineering/RULES.md) for the full rules. This file is the rulebook for making changes.
+Team + client portal for a digital marketing agency. Read [ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for architecture (layers, services, data flow), [RULES.md](docs/engineering/RULES.md) for the full rules, and [DESIGN.md](docs/engineering/DESIGN.md) for UI building blocks and card / table / tab patterns. This file is the rulebook for making changes.
 
 ## Code style (V1)
 
@@ -46,7 +46,7 @@ src/
 
 ## UI & UX
 
-- shadcn UI from `src/shared/ui/`. `PageHeader` for team page titles/actions.
+- shadcn UI from `src/shared/ui/`. `PageHeader` for team page titles/actions. Lists use `DirectoryTable`, headline numbers `StatsCards`, section tabs `UnderlineTabs` (see DESIGN.md before building a new list, strip or tab bar).
 - Toasts via `showToast(type, message)` (`success | error | info`) for create/update/delete and API success/failure.
 - **Confirmation modals** — use `ConfirmationModal` (`shared/components/ConfirmationModal.tsx`) before any important or irreversible user action: sign out, delete/remove, disconnect accounts, discard unsaved work, and other destructive or hard-to-undo operations. Do not run the action on the first click alone.
 - Keep spacing, sizing, and typography consistent. Tabbed views sync the active tab to URL params.
@@ -81,4 +81,5 @@ src/
 2. Router, nav, and imports updated for new routes.
 3. Schema change → new `supabase/migrations/*.sql` via `bun run db:new`.
 4. Important mutations show `showToast`.
-5. `bun run lint` and `bun run build` pass.
+5. `bun run lint`, `bunx tsc -p tsconfig.app.json --noEmit`, `bun test` and `bun run build` pass.
+6. Docs the change touches are updated (and [TASKS.md](docs/engineering/TASKS.md) if project status changed).
