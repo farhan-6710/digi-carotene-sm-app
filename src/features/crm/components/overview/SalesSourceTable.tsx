@@ -6,10 +6,10 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
-import { formatInr, formatPercent } from "@/features/analytics/utils/salesFormatUtils";
-import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
+} from "@/features/crm/constants/salesDashboard";
+import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
+import { formatInr, formatPercent } from "@/features/crm/utils/salesFormatUtils";
+import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { QUALIFIED_STAGES } from "@/features/crm/constants/leadStages";
 

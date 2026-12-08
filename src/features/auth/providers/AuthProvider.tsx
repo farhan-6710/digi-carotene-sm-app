@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 
 import { getHomePathForProfile } from "@/features/auth/constants/routes";
-import { MY_DAY_PATH } from "@/features/crm/constants/routes";
+import { TODAY_PATH } from "@/features/crm/constants/routes";
 import {
   AuthContext,
   type AuthContextValue,
@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isTeam: hasTeamPortalAccess(profile),
       isClient: hasClientPortalAccess(profile),
       isPending: isPendingAccess(profile),
-      homePath: isSalesRole(teamRole) ? MY_DAY_PATH : getHomePathForProfile(profile),
+      homePath: isSalesRole(teamRole) ? TODAY_PATH : getHomePathForProfile(profile),
       loading,
       isPasswordRecovery,
       clearPasswordRecovery,

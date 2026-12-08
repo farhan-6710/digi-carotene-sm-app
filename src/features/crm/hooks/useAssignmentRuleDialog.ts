@@ -1,13 +1,13 @@
 import { useCallback, useState } from "react";
 
 import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
-import type { AssignmentRuleFormValues } from "@/features/settings/types/types";
+import type { AssignmentRuleFormValues } from "@/features/crm/types/settingsTypes";
 import {
   emptyRuleFormValues,
   formValuesToRule,
   ruleToFormValues,
   validateRuleForm,
-} from "@/features/settings/utils/crmSettingsUtils";
+} from "@/features/crm/utils/crmSettingsUtils";
 import { saveAssignmentRule } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 

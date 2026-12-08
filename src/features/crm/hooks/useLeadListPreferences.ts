@@ -6,17 +6,17 @@ import {
   LEAD_COLUMN_IDS,
 } from "@/features/crm/constants/leadColumns";
 import { DEFAULT_CRM_USER_PREFERENCES } from "@/features/crm/constants/leadViews";
-import type { CrmUserPreferences, LeadsViewMode } from "@/features/crm/types/settingsTypes";
+import type { CrmUserPreferences } from "@/features/crm/types/settingsTypes";
 import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 import { fetchCrmUserPreferences, saveCrmUserPreferences } from "@/services/crm/crmPreferencesService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";
 
-/** Per-user list columns and last list/board view (`crm_user_preferences`). */
+/** Per-user list columns (`crm_user_preferences`). */
 export function useLeadListPreferences() {
   const { teamMemberId } = useAuth();
   const load = useCallback(() => fetchCrmUserPreferences(), []);
-  const { data, setData, isLoading } = useFetch<CrmUserPreferences | null>(load, null);
+  const { data, setData } = useFetch<CrmUserPreferences | null>(load, null);
 
   const columns = useMemo((): LeadColumnId[] => {
     const saved = (data?.lead_columns ?? []).filter((id): id is LeadColumnId =>
@@ -40,10 +40,7 @@ export function useLeadListPreferences() {
   );
 
   return {
-    isLoading,
-    savedView: data?.leads_view ?? null,
     columns,
-    saveView: (view: LeadsViewMode) => save({ leads_view: view }),
     saveColumns: (next: LeadColumnId[]) => save({ lead_columns: next }),
   };
 }

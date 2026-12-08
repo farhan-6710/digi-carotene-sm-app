@@ -1,14 +1,14 @@
-import { SalesKpiTile } from "@/features/analytics/components/sales/SalesKpiTile";
-import { SPEED_TO_LEAD_TARGET_HOURS } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
+import { SalesKpiTile } from "@/features/crm/components/overview/SalesKpiTile";
+import { SPEED_TO_LEAD_TARGET_HOURS } from "@/features/crm/constants/salesDashboard";
+import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
 import {
   formatDays,
   formatDelta,
   formatHours,
   formatInr,
   formatPercent,
-} from "@/features/analytics/utils/salesFormatUtils";
-import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
+} from "@/features/crm/utils/salesFormatUtils";
+import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 
 export function SalesKpiGrid({ metrics, scope }: SalesSectionProps) {
   const { kpis } = metrics;

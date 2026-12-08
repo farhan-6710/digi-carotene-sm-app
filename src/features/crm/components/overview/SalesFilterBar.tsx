@@ -1,4 +1,4 @@
-import type { SalesFilterBarProps } from "@/features/analytics/types/salesComponents";
+import type { SalesFilterBarProps } from "@/features/crm/types/salesComponents";
 import { MultiSelect } from "@/shared/components/MultiSelect";
 
 /** Owner (managers/admins only) + Source filters. The period comes from the page picker. */

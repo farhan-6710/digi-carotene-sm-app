@@ -1,10 +1,7 @@
-import { Columns3, List } from "lucide-react";
-
 import type { LeadDatePreset, LeadFollowUpFilter, LeadListFilters, LeadSortDir, LeadSortKey } from "@/features/crm/types/leadListTypes";
 
-/** URL query keys for the leads list/board. Filters live in the URL so views can be shared. */
+/** URL query keys for the leads list and board. Filters live in the URL so views can be shared. */
 export const LEAD_PARAM = {
-  VIEW: "view",
   SEARCH: "q",
   STAGE: "stage",
   OWNER: "owner",
@@ -21,14 +18,9 @@ export const LEAD_PARAM = {
 } as const;
 
 /** Not part of a saved view (UI mode, not a filter). */
-export const LEAD_NON_FILTER_PARAMS: string[] = [LEAD_PARAM.VIEW, LEAD_PARAM.DELETED];
+export const LEAD_NON_FILTER_PARAMS: string[] = [LEAD_PARAM.DELETED];
 
 export const OWNER_ME = "me";
-
-export const LEADS_VIEW_OPTIONS = [
-  { view: "list", label: "List", Icon: List },
-  { view: "board", label: "Board", Icon: Columns3 },
-] as const;
 
 export const LEAD_DATE_PRESETS: LeadDatePreset[] = [
   "all",

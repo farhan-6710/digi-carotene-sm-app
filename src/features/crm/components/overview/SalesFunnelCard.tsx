@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
 import { ChartCard } from "@/features/analytics/components/ChartCard";
-import { SALES_FUNNEL_STAGES } from "@/features/analytics/constants/salesDashboard";
-import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
-import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
+import { SALES_FUNNEL_STAGES } from "@/features/crm/constants/salesDashboard";
+import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
+import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 
 /** Leads created in the period that reached each step, with % drop from the step before. */

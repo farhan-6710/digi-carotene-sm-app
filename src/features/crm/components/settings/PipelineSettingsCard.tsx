@@ -1,7 +1,7 @@
-import { CrmSettingsCard } from "@/features/settings/components/crm/CrmSettingsCard";
-import { ReorderButtons } from "@/features/settings/components/crm/ReorderButtons";
-import { usePipelineSettings } from "@/features/settings/hooks/usePipelineSettings";
-import type { CrmSettingsSectionProps } from "@/features/settings/types/components";
+import { CrmSettingsCard } from "@/features/crm/components/settings/CrmSettingsCard";
+import { ReorderButtons } from "@/features/crm/components/settings/ReorderButtons";
+import { usePipelineSettings } from "@/features/crm/hooks/usePipelineSettings";
+import type { CrmSettingsSectionProps } from "@/features/crm/types/settingsComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -14,7 +14,7 @@ export function PipelineSettingsCard({ readOnly }: CrmSettingsSectionProps) {
   return (
     <CrmSettingsCard
       title="Pipeline"
-      description="Rename and reorder stages, and choose which show on the board. Stage keys never change, so reports keep working."
+      description="Rename and reorder stages, set the win % used for weighted pipeline value, and choose which show on the board. Stage keys never change, so reports keep working."
       actions={
         readOnly ? null : (
           <Button
@@ -46,7 +46,19 @@ export function PipelineSettingsCard({ readOnly }: CrmSettingsSectionProps) {
                 className={cn(formFieldClassName, "mt-0")}
               />
             </label>
-            <code className="hidden text-xs text-muted-foreground sm:inline">{stage.key}</code>
+            <label className="flex items-center gap-1 text-xs text-muted-foreground">
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={stage.probability}
+                onChange={(event) => pipeline.setProbability(index, event.target.value)}
+                disabled={disabled}
+                aria-label={`Win percent for ${stage.label}`}
+                className={cn(formFieldClassName, "mt-0 w-20")}
+              />
+              %
+            </label>
             <label className="flex items-center gap-2 text-xs text-muted-foreground">
               <Switch
                 checked={stage.visible}

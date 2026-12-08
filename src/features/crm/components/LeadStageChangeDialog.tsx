@@ -39,6 +39,7 @@ export function LeadStageChangeDialog({
 
         <LeadStageChangeFields
           form={form}
+          stage={stage}
           askLostReason={askLostReason}
           askExpectedValue={askExpectedValue}
           disabled={isSaving}

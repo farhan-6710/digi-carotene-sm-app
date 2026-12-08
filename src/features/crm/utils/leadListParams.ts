@@ -82,18 +82,10 @@ export function countActiveLeadFilters(filters: LeadListFilters): number {
   ].filter(Boolean).length;
 }
 
-/** Query string stored in a saved view (filters only, no list/board mode). */
+/** Query string stored in a saved view (filters only). */
 export function savedViewQuery(params: URLSearchParams): string {
   const next = new URLSearchParams(params);
   for (const key of LEAD_NON_FILTER_PARAMS) next.delete(key);
   next.delete(LEAD_PARAM.CLOSED);
   return next.toString();
-}
-
-/** Applies a saved/system view while keeping the current list/board mode. */
-export function applyViewQuery(params: URLSearchParams, query: string): URLSearchParams {
-  const next = new URLSearchParams(query);
-  const view = params.get(LEAD_PARAM.VIEW);
-  if (view) next.set(LEAD_PARAM.VIEW, view);
-  return next;
 }

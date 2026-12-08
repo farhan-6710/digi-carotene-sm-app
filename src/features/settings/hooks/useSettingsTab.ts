@@ -13,15 +13,11 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 export function useSettingsTab() {
   const { canCrm } = usePermissions();
   const [searchParams, setSearchParams] = useSearchParams();
-  const showCrm = canCrm("viewCrmSettings");
   const showAudit = canCrm("viewAuditLog");
 
   const tabs = useMemo(
-    () =>
-      SETTINGS_TABS.filter(
-        (tab) => (tab.id !== "crm" || showCrm) && (tab.id !== "audit" || showAudit),
-      ),
-    [showAudit, showCrm],
+    () => SETTINGS_TABS.filter((tab) => tab.id !== "audit" || showAudit),
+    [showAudit],
   );
 
   const requested = searchParams.get(SETTINGS_TAB_PARAM);

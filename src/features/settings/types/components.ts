@@ -1,7 +1,4 @@
-import type { ReactNode } from "react";
-
 import type { AuditLogEntry } from "@/features/crm/types/types";
-import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type {
   AuditLogFilters,
   AuditValueLookups,
@@ -28,36 +25,6 @@ export type SettingsTabNavProps = {
   tabs: { id: SettingsTabId; label: string }[];
   activeTab: SettingsTabId;
   onTabChange: (tab: SettingsTabId) => void;
-};
-
-export type CrmSettingsCardProps = {
-  title: string;
-  description: string;
-  actions?: ReactNode;
-  children: ReactNode;
-};
-
-export type CrmSettingsSectionProps = { readOnly: boolean };
-
-export type ReorderButtonsProps = {
-  label: string;
-  isFirst: boolean;
-  isLast: boolean;
-  disabled: boolean;
-  onMove: (direction: -1 | 1) => void;
-};
-
-export type PicklistEditorCardProps = { type: CrmPicklistType; readOnly: boolean };
-
-export type PicklistItemRowProps = {
-  item: CrmPicklistItem;
-  isFirst: boolean;
-  isLast: boolean;
-  disabled: boolean;
-  readOnly: boolean;
-  onRename: (label: string) => void;
-  onSetActive: (active: boolean) => void;
-  onMove: (direction: -1 | 1) => void;
 };
 
 export type AuditLogRowProps = {

@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { ClockAlert, UserPlus } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { MY_DAY_PATH } from "@/features/crm/constants/routes";
+import { TODAY_PATH } from "@/features/crm/constants/routes";
 import { istDateString } from "@/features/crm/utils/istDateUtils";
 import { fetchNewLeadsCount, fetchOverdueLeadsCount } from "@/services/crm/crmCountsService";
 import { StatsCards } from "@/shared/components/StatsCards";
@@ -11,7 +11,7 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 
 const EMPTY = { fresh: 0, overdue: 0 };
 
-/** "New leads today" and "Overdue follow-ups", both linking to My Day. */
+/** "New leads today" and "Overdue follow-ups", both linking to CRM Today. */
 export function TeamCrmStatCards() {
   const { can } = usePermissions();
   const { teamMemberId, teamRole } = useAuth();
@@ -40,7 +40,7 @@ export function TeamCrmStatCards() {
           value: String(data.fresh),
           description: "Created since this morning (IST)",
           icon: UserPlus,
-          href: MY_DAY_PATH,
+          href: TODAY_PATH,
         },
         {
           id: "overdue-follow-ups",
@@ -48,7 +48,7 @@ export function TeamCrmStatCards() {
           value: String(data.overdue),
           description: "Open leads whose next step is past due",
           icon: ClockAlert,
-          href: MY_DAY_PATH,
+          href: TODAY_PATH,
         },
       ]}
     />

@@ -47,9 +47,10 @@ export function missingStageFields(
  * saved ones in saved order, then any missing ones with default labels.
  */
 export function resolveStageConfig(saved: StageConfigItem[] | null | undefined): StageConfigItem[] {
-  const valid = (saved ?? []).filter((item) =>
-    DEFAULT_STAGE_CONFIG.some((def) => def.key === item.key),
-  );
+  const valid = (saved ?? []).flatMap((item) => {
+    const def = DEFAULT_STAGE_CONFIG.find((entry) => entry.key === item.key);
+    return def ? [{ ...def, ...item }] : [];
+  });
   const missing = DEFAULT_STAGE_CONFIG.filter(
     (def) => !valid.some((item) => item.key === def.key),
   );

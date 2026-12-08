@@ -1,6 +1,6 @@
 import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
 
-/** One line in a My Day section. */
+/** One line in a CRM Today section. */
 export type MyDayRow = {
   id: string;
   leadId: string;

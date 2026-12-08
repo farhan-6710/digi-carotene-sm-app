@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { OWNER_ME } from "@/features/crm/constants/leadList";
@@ -9,7 +9,6 @@ import { useLeadSelection } from "@/features/crm/hooks/useLeadSelection";
 import { useLeadsQuery } from "@/features/crm/hooks/useLeadsQuery";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { Lead } from "@/features/crm/types/types";
-import type { LeadsViewMode } from "@/features/crm/types/settingsTypes";
 import { filterLeads } from "@/features/crm/utils/leadListFilterUtils";
 import { countActiveLeadFilters } from "@/features/crm/utils/leadListParams";
 import { sortLeads } from "@/features/crm/utils/leadListSortUtils";
@@ -18,7 +17,7 @@ import { DIRECTORY_PAGE_SIZE } from "@/shared/constants/directoryPagination";
 import { useDirectoryPagination } from "@/shared/hooks/useDirectoryPagination";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
-/** Data, URL filters, view mode, list paging and selection for the leads page. */
+/** Data, URL filters, list paging and selection for the leads list and board. */
 export function useLeadsManagement() {
   const { teamMemberId } = useAuth();
   const { canCrm } = usePermissions();
@@ -28,13 +27,6 @@ export function useLeadsManagement() {
   const members = useCrmMembers();
   const showDeleted = url.showDeleted && canCrm("deleteLeads");
   const query = useLeadsQuery(showDeleted);
-
-  const restoredView = useRef(false);
-  useEffect(() => {
-    if (restoredView.current || prefs.isLoading) return;
-    restoredView.current = true;
-    if (!url.hasViewParam && prefs.savedView === "board") url.setView("board");
-  }, [prefs.isLoading, prefs.savedView, url]);
 
   const stageOrder = useMemo(() => stages.map((stage) => stage.key), [stages]);
   const filtered = useMemo(
@@ -71,10 +63,6 @@ export function useLeadsManagement() {
 
   return {
     ...url,
-    setView: (view: LeadsViewMode) => {
-      url.setView(view);
-      void prefs.saveView(view);
-    },
     showDeleted,
     query,
     columns: prefs.columns,
@@ -98,6 +86,6 @@ export function useLeadsManagement() {
       ? "No deleted leads. Deleted leads can be restored here for 30 days."
       : activeCount > 0 || url.filters.q
         ? "No leads match these filters. Clear filters to see all leads."
-        : 'No leads yet. Click "Add lead" or import a CSV to get started.',
+        : 'No leads yet. Click "Add lead" or import a CSV from Settings to get started.',
   };
 }

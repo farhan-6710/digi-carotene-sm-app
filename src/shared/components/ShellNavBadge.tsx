@@ -1,7 +1,7 @@
 import { cn } from "@/shared/lib/utils";
 import type { ShellNavBadgeProps } from "@/shared/types/shell";
 
-/** Red count pill next to a sidebar item (e.g. overdue follow-ups on My Day). */
+/** Red count pill next to a sidebar item (e.g. overdue follow-ups on CRM Today). */
 export function ShellNavBadge({ count, collapsed = false }: ShellNavBadgeProps) {
   if (!count || count <= 0) return null;
 

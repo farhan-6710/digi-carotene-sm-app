@@ -1,14 +1,9 @@
-import type { CrmSavedView, LeadsViewMode, StageConfigItem } from "@/features/crm/types/settingsTypes";
+import type { CrmSavedView, StageConfigItem } from "@/features/crm/types/settingsTypes";
 import type { Lead, LeadStage } from "@/features/crm/types/types";
 import type { LeadColumnId, LeadListFilters } from "@/features/crm/types/leadListTypes";
 import type { CSSProperties, ReactNode } from "react";
 
 export type LeadOption = { value: string; label: string };
-
-export type LeadsViewToggleProps = {
-  view: LeadsViewMode;
-  onChange: (view: LeadsViewMode) => void;
-};
 
 export type LeadFilterMenuProps = {
   label: string;

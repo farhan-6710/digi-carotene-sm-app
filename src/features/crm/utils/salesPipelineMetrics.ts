@@ -3,7 +3,7 @@ import {
   HOUR_MS,
   SALES_FUNNEL_STAGES,
   UNSPECIFIED_LOST_REASON,
-} from "@/features/analytics/constants/salesDashboard";
+} from "@/features/crm/constants/salesDashboard";
 import type {
   SalesFunnelStep,
   SalesKpis,
@@ -12,13 +12,13 @@ import type {
   SalesPeriod,
   SalesSourceRow,
   SalesStageChange,
-} from "@/features/analytics/types/sales";
+} from "@/features/crm/types/sales";
 import {
   isInPeriod,
   median,
   previousPeriod,
   reachedStage,
-} from "@/features/analytics/utils/salesPeriodUtils";
+} from "@/features/crm/utils/salesPeriodUtils";
 import type { LeadStage } from "@/features/crm/types/types";
 
 type HistoryMap = Map<string, SalesStageChange[]>;

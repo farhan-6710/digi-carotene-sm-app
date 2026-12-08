@@ -5,8 +5,8 @@ import type {
   SalesFollowUpHealth,
   SalesLeadRow,
   SalesRepRow,
-} from "@/features/analytics/types/sales";
-import { scopeLeads } from "@/features/analytics/utils/salesPeriodUtils";
+} from "@/features/crm/types/sales";
+import { scopeLeads } from "@/features/crm/utils/salesPeriodUtils";
 import { istDateString } from "@/features/crm/utils/istDateUtils";
 import { isClosedStage } from "@/features/crm/utils/leadStageUtils";
 

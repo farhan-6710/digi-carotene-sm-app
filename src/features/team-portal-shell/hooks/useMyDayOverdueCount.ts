@@ -5,7 +5,7 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { fetchMyOverdueFollowUpCount } from "@/services/crm/crmCountsService";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
-/** Overdue follow-ups for the My Day badge. Refreshes on navigation and when the tab regains focus. */
+/** Overdue follow-ups for the CRM Today badge. Refreshes on navigation and when the tab regains focus. */
 export function useMyDayOverdueCount(): number {
   const { teamMemberId } = useAuth();
   const enabled = usePermissions().can("crm.read") && teamMemberId !== null;

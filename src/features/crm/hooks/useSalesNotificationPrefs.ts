@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { CrmUserPreferences } from "@/features/crm/types/settingsTypes";
-import type { SalesNotificationKey } from "@/features/settings/types/types";
+import type { SalesNotificationKey } from "@/features/crm/types/settingsTypes";
 import { fetchCrmUserPreferences, saveCrmUserPreferences } from "@/services/crm/crmPreferencesService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { showToast } from "@/shared/utils/showToast";

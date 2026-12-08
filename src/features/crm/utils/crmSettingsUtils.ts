@@ -1,8 +1,5 @@
 import type { AssignmentRule, CrmPicklistType } from "@/features/crm/types/settingsTypes";
-import type {
-  AssignmentRuleFormValues,
-  FollowUpDefaultsValues,
-} from "@/features/settings/types/types";
+import type { AssignmentRuleFormValues, FollowUpDefaultsValues } from "@/features/crm/types/settingsTypes";
 
 /** "Chose Competitor!" → "chose_competitor". Keys are stored on leads and never change. */
 export function toPicklistKey(label: string): string {
@@ -93,7 +90,7 @@ export function describeRuleConditions(
   return parts.length ? parts.join(" · ") : "Any lead";
 }
 
-/** Limits match the CHECK constraints on `crm_settings` (migration 104). */
+/** Limits match the CHECK constraints on `crm_settings` (migrations 104, 111). */
 export function validateFollowUpDefaults(values: FollowUpDefaultsValues): string | null {
   const offset = Number(values.offsetDays);
   const attempts = Number(values.nudgeAttempts);
@@ -102,6 +99,10 @@ export function validateFollowUpDefaults(values: FollowUpDefaultsValues): string
   }
   if (!Number.isInteger(attempts) || attempts < 1 || attempts > 10) {
     return "No-answer attempts must be 1–10.";
+  }
+  const cold = Number(values.coldDays);
+  if (!Number.isInteger(cold) || cold < 1 || cold > 90) {
+    return "Days before a lead goes cold must be 1–90.";
   }
   return null;
 }

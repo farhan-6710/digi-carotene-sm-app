@@ -1,21 +1,21 @@
 import { Link } from "react-router";
 
-import { SalesFilterBar } from "@/features/analytics/components/sales/SalesFilterBar";
-import { SalesFollowUpHealth } from "@/features/analytics/components/sales/SalesFollowUpHealth";
-import { SalesFunnelCard } from "@/features/analytics/components/sales/SalesFunnelCard";
-import { SalesKpiGrid } from "@/features/analytics/components/sales/SalesKpiGrid";
-import { SalesLostReasonsChart } from "@/features/analytics/components/sales/SalesLostReasonsChart";
-import { SalesRepTable } from "@/features/analytics/components/sales/SalesRepTable";
-import { SalesSourceTable } from "@/features/analytics/components/sales/SalesSourceTable";
-import { useSalesDashboard } from "@/features/analytics/hooks/useSalesDashboard";
-import type { SalesDashboardPanelProps } from "@/features/analytics/types/salesComponents";
+import { ActivityTrendCard } from "@/features/crm/components/overview/ActivityTrendCard";
+import { SalesFilterBar } from "@/features/crm/components/overview/SalesFilterBar";
+import { SalesFollowUpHealth } from "@/features/crm/components/overview/SalesFollowUpHealth";
+import { SalesFunnelCard } from "@/features/crm/components/overview/SalesFunnelCard";
+import { SalesKpiGrid } from "@/features/crm/components/overview/SalesKpiGrid";
+import { SalesLostReasonsChart } from "@/features/crm/components/overview/SalesLostReasonsChart";
+import { SalesRepTable } from "@/features/crm/components/overview/SalesRepTable";
+import { SalesSourceTable } from "@/features/crm/components/overview/SalesSourceTable";
+import { useSalesDashboard } from "@/features/crm/hooks/useSalesDashboard";
+import type { SalesDashboardPanelProps } from "@/features/crm/types/salesComponents";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";
-import { PageContent } from "@/shared/components/PageContent";
 
-/** Analytics → Sales tab (spec E8). Must render inside CrmConfigProvider. */
+/** CRM → Overview (spec E8). Must render inside CrmConfigProvider. */
 export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanelProps) {
   const dashboard = useSalesDashboard(filter);
   const { picklistOptions } = useCrmConfig();
@@ -23,7 +23,7 @@ export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanel
   const sourceOptions = picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
   return (
-    <PageContent className="space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <SalesFilterBar
           ownerIds={dashboard.filters.ownerIds}
@@ -61,8 +61,9 @@ export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanel
           </div>
           <SalesSourceTable {...section} />
           <SalesRepTable {...section} memberName={dashboard.memberName} />
+          <ActivityTrendCard />
         </>
       )}
-    </PageContent>
+    </div>
   );
 }

@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { CRM_PICKLIST_CATEGORIES } from "@/features/crm/constants/crmSettings";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { CrmPicklistItem, CrmPicklistType } from "@/features/crm/types/settingsTypes";
-import { moveItem, toPicklistKey } from "@/features/settings/utils/crmSettingsUtils";
+import { moveItem, toPicklistKey } from "@/features/crm/utils/crmSettingsUtils";
 import { createPicklistItem, updatePicklistItem } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
@@ -48,7 +49,7 @@ export function usePicklistEditor(type: CrmPicklistType) {
         return Promise.resolve(false);
       }
       const nextOrder = Math.max(0, ...items.map((item) => item.sort_order)) + 1;
-      return run(() => createPicklistItem(type, key, label, nextOrder), `"${label.trim()}" added.`);
+      return run(() => createPicklistItem(type, key, label, nextOrder, CRM_PICKLIST_CATEGORIES[type]?.[0].value ?? null), `"${label.trim()}" added.`);
     },
     [items, run, type],
   );
@@ -65,6 +66,12 @@ export function usePicklistEditor(type: CrmPicklistType) {
         () => updatePicklistItem(item.id, { active }),
         active ? `"${item.label}" reactivated.` : `"${item.label}" deactivated.`,
       ),
+    [run],
+  );
+
+  const setCategory = useCallback(
+    (item: CrmPicklistItem, category: string) =>
+      run(() => updatePicklistItem(item.id, { category }), `"${item.label}" updated.`),
     [run],
   );
 
@@ -87,5 +94,5 @@ export function usePicklistEditor(type: CrmPicklistType) {
     [items, run],
   );
 
-  return { items, isSaving, add, rename, setActive, move };
+  return { items, isSaving, add, rename, setActive, setCategory, move };
 }

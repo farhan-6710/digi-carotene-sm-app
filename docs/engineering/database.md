@@ -78,6 +78,8 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `lead_follow_ups` | Call-back schedule on a lead: date (required), time (optional), optional note, status (`pending` / `didnt_respond` / `done`) |
 | `lead_tasks` | Lead follow-up task: title, description, priority, status, ETA date + time |
 | `lead_meetings` | Lead meeting: from/to date+time, venue (`client_location` / `in_office` / `online`), status |
+| `crm_picklists` | CRM dropdown values (source, industry, service, city, lost reason). `category` = source channel, or which closed stage offers a lost reason |
+| `crm_settings` | One row: stage labels / order / win %, fallback owner, follow-up defaults, `cold_after_days` |
 | `lead_calls` | Lead call: start date+time, duration minutes, status |
 | `team_todos` | Personal dashboard to-dos per team member: title, description, ETA date+time, status |
 | `production_plans` | Shoot plan per client + `share_token` |

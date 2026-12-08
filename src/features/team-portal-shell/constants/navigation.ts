@@ -1,6 +1,6 @@
 import type { ShellNavIconKey } from "@/shared/constants/shellNavIcons";
 import { crmNav } from "@/features/crm/constants/navigation";
-import { MY_DAY_PATH } from "@/features/crm/constants/routes";
+import { TODAY_PATH } from "@/features/crm/constants/routes";
 import { growthNav } from "@/features/growth-and-analytics/constants/shared/navigation";
 import { projectsNav } from "@/features/sm-projects/constants/navigation";
 import { PROJECTS_MANAGEMENT_PATH } from "@/features/sm-projects/constants/routes";
@@ -36,7 +36,7 @@ export const primaryNav: NavItem[] = [
   },
   {
     label: "CRM",
-    to: MY_DAY_PATH,
+    to: TODAY_PATH,
     icon: "crm",
     children: crmNav,
   },

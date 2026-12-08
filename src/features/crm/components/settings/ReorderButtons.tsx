@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 
-import type { ReorderButtonsProps } from "@/features/settings/types/components";
+import type { ReorderButtonsProps } from "@/features/crm/types/settingsComponents";
 import { Button } from "@/shared/ui/button";
 
 export function ReorderButtons({ label, isFirst, isLast, disabled, onMove }: ReorderButtonsProps) {

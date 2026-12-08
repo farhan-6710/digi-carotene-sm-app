@@ -2,11 +2,11 @@ import { useCallback, useState } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { StageConfigItem } from "@/features/crm/types/settingsTypes";
-import { moveItem } from "@/features/settings/utils/crmSettingsUtils";
+import { moveItem } from "@/features/crm/utils/crmSettingsUtils";
 import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/shared/utils/showToast";
 
-/** Draft of stage labels/order/visibility; saved as `crm_settings.stage_config`. */
+/** Draft of stage labels/order/visibility/win %; saved as `crm_settings.stage_config`. */
 export function usePipelineSettings() {
   const { stages, reload } = useCrmConfig();
   const [draft, setDraft] = useState<StageConfigItem[]>(stages);
@@ -16,6 +16,13 @@ export function usePipelineSettings() {
   const rename = useCallback((index: number, label: string) => {
     setDraft((current) =>
       current.map((item, i) => (i === index ? { ...item, label } : item)),
+    );
+  }, []);
+
+  const setProbability = useCallback((index: number, value: string) => {
+    const probability = Math.min(100, Math.max(0, Math.round(Number(value) || 0)));
+    setDraft((current) =>
+      current.map((item, i) => (i === index ? { ...item, probability } : item)),
     );
   }, []);
 
@@ -52,6 +59,7 @@ export function usePipelineSettings() {
     isDirty,
     isSaving,
     rename,
+    setProbability,
     toggleVisible,
     move,
     save,

@@ -1,5 +1,6 @@
 import { LeadFollowUpPicker } from "@/features/crm/components/LeadFollowUpPicker";
 import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
+import { lostReasonOptions } from "@/features/crm/utils/lostReasonUtils";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
 import type { LeadStage } from "@/features/crm/types/types";
@@ -19,7 +20,7 @@ export function LeadDialogPipelineFields({
   disabled = false,
 }: LeadDialogFieldsProps) {
   const { stages, picklistOptions } = useCrmConfig();
-  const toOptions = (type: "source" | "lost_reason") =>
+  const toOptions = (type: "source") =>
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
   return (
@@ -91,7 +92,7 @@ export function LeadDialogPipelineFields({
             <ComboBox
               value={values.lostReason}
               onChange={(reason) => onFieldChange("lostReason", reason)}
-              options={toOptions("lost_reason")}
+              options={lostReasonOptions(picklistOptions("lost_reason"), values.stage)}
               placeholder="Pick a reason"
               listTitle="Lost reason"
               disabled={disabled}

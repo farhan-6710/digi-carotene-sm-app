@@ -1,6 +1,6 @@
-import { SalesKpiTile } from "@/features/analytics/components/sales/SalesKpiTile";
-import type { SalesSectionProps } from "@/features/analytics/types/salesComponents";
-import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
+import { SalesKpiTile } from "@/features/crm/components/overview/SalesKpiTile";
+import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
+import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 
 /** Open leads right now (not period-bound). Red when anything needs attention. */
 export function SalesFollowUpHealth({ metrics, scope }: SalesSectionProps) {

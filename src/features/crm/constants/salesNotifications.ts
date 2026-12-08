@@ -1,4 +1,4 @@
-import type { SalesNotificationToggle } from "@/features/settings/types/types";
+import type { SalesNotificationToggle } from "@/features/crm/types/settingsTypes";
 
 export const SALES_NOTIFICATION_TOGGLES: SalesNotificationToggle[] = [
   {

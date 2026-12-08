@@ -1,23 +1,11 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { Lead, LeadStageHistoryEntry } from "@/features/crm/types/types";
+import type { LeadStageHistoryEntry } from "@/features/crm/types/types";
 
 /** Keeps `.in()` URLs short. */
 const ID_CHUNK = 200;
 
 type LeadStageDateRow = Pick<LeadStageHistoryEntry, "lead_id" | "to_stage" | "changed_at">;
-
-/** Won leads (newest win first) for the Won page. RLS limits Sales Executives to their own. */
-export async function fetchWonLeads(): Promise<Lead[]> {
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .select(DB.LEADS.SELECT)
-    .eq("stage", "won")
-    .is("deleted_at", null)
-    .order("stage_changed_at", { ascending: false });
-  if (error) throw error;
-  return (data ?? []) as unknown as Lead[];
-}
 
 /** Stage history rows for many leads (export "Entered <stage>" dates). */
 export async function fetchStageDatesForLeads(leadIds: string[]): Promise<LeadStageDateRow[]> {

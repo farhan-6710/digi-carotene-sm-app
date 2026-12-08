@@ -1,6 +1,6 @@
-import { AssignmentRuleConditionFields } from "@/features/settings/components/crm/AssignmentRuleConditionFields";
-import { AssignmentRuleMemberFields } from "@/features/settings/components/crm/AssignmentRuleMemberFields";
-import type { AssignmentRuleDialogProps } from "@/features/settings/types/assignmentRuleComponents";
+import { AssignmentRuleConditionFields } from "@/features/crm/components/settings/AssignmentRuleConditionFields";
+import { AssignmentRuleMemberFields } from "@/features/crm/components/settings/AssignmentRuleMemberFields";
+import type { AssignmentRuleDialogProps } from "@/features/crm/types/assignmentRuleComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
 import {

@@ -1,16 +1,38 @@
+import { CrmChips } from "@/features/crm/components/CrmChips";
 import { LeadColumnsChooser } from "@/features/crm/components/LeadColumnsChooser";
 import { LeadSavedViewsMenu } from "@/features/crm/components/LeadSavedViewsMenu";
 import { LeadsBulkBar } from "@/features/crm/components/LeadsBulkBar";
 import { LeadsFilterBar } from "@/features/crm/components/LeadsFilterBar";
+import { LeadsSummaryCards } from "@/features/crm/components/LeadsSummaryCards";
+import { DELETED_CHIP, LEAD_STATUS_CHIPS, LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
 import type { LeadsPageToolbarProps } from "@/features/crm/types/leadsPageComponents";
+import type { LeadStatusChip } from "@/features/crm/types/summaryComponents";
+import { statusChipFor } from "@/features/crm/utils/leadSummaryUtils";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 /** Filters with saved views and columns, then the bulk bar when leads are selected. */
 export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolbarProps) {
   const { canCrm } = usePermissions();
 
+  const selectStatus = (status: LeadStatusChip) => {
+    if (status === "deleted") {
+      page.setShowDeleted(true);
+      return;
+    }
+    // One URL write: leaving the Deleted view also resets the filters.
+    if (page.showDeleted) page.applyView(`stage=${LEAD_STATUS_STAGES[status].join(",")}`);
+    else page.setFilters({ stages: LEAD_STATUS_STAGES[status] });
+  };
+
   return (
     <>
+      {!page.showDeleted ? <LeadsSummaryCards leads={page.query.leads} onSelect={selectStatus} /> : null}
+      <CrmChips
+        label="Lead status"
+        options={canCrm("deleteLeads") ? [...LEAD_STATUS_CHIPS, DELETED_CHIP] : LEAD_STATUS_CHIPS}
+        value={page.showDeleted ? "deleted" : statusChipFor(page.filters.stages)}
+        onChange={selectStatus}
+      />
       {!page.showDeleted ? (
         <LeadsFilterBar
           filters={page.filters}

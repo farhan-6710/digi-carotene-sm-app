@@ -7,9 +7,9 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/features/analytics/constants/salesDashboard";
-import type { SalesRepTableProps } from "@/features/analytics/types/salesComponents";
-import { buildSalesLeadsLink } from "@/features/analytics/utils/salesLeadLinks";
+} from "@/features/crm/constants/salesDashboard";
+import type { SalesRepTableProps } from "@/features/crm/types/salesComponents";
+import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 import { cn } from "@/shared/lib/utils";
 
 /** Work logged per owner in the period, plus their open leads and overdue follow-ups now. */

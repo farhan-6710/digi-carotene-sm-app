@@ -1,5 +1,5 @@
-import { SALES_NOTIFICATION_TOGGLES } from "@/features/settings/constants/salesNotifications";
-import { useSalesNotificationPrefs } from "@/features/settings/hooks/useSalesNotificationPrefs";
+import { SALES_NOTIFICATION_TOGGLES } from "@/features/crm/constants/salesNotifications";
+import { useSalesNotificationPrefs } from "@/features/crm/hooks/useSalesNotificationPrefs";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { TableLoadingState } from "@/shared/components/LoadingSpinner";
 import { Switch } from "@/shared/ui/switch";
