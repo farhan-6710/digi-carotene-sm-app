@@ -59,7 +59,8 @@ src/
 
 ## Supabase & migrations
 
-- New project → `scripts/migrations/001_initial_schema.sql`. Existing → only unapplied numbered files. **Never edit old migrations** — add a new one.
+- New migration → `bun run db:new <name>` (creates `supabase/migrations/<timestamp>_<name>.sql`), write plain SQL, apply with `bun run db:push`. **Never edit an applied migration** — add a new one.
+- `scripts/migrations/` (001–111) is the archive applied by hand before the CLI; never add files there.
 - Schema/RLS live in `docs/` (start at [docs/README.md](docs/README.md), [docs/engineering/database.md](docs/engineering/database.md)). Keep backend V1 simple.
 
 ### Must follow — V1 SQL
@@ -78,6 +79,6 @@ src/
 
 1. Types in `types/`, constants in `constants/`, data calls in `services/`.
 2. Router, nav, and imports updated for new routes.
-3. Schema change → new `scripts/migrations/00N_*.sql`.
+3. Schema change → new `supabase/migrations/*.sql` via `bun run db:new`.
 4. Important mutations show `showToast`.
 5. `bun run lint` and `bun run build` pass.

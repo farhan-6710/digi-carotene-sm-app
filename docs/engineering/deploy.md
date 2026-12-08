@@ -27,7 +27,7 @@ RewriteRule . /index.html [L]
 
 `docs/` is not uploaded. There is no PHP and no cron. `public_html/php/` holds `config.php` (keys), `public-config.php` (public Supabase values) and an `.htaccess` that blocks everything else: [php-features.md](./php-features.md).
 
-Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
+Do not upload `src/`, `node_modules/`, or migrations to the web root. Apply database changes with `bun run db:push` (see [database.md](./database.md)), not on Hostinger.
 
 ## GitHub Actions deploy
 

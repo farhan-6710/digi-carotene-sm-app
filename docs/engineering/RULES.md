@@ -74,7 +74,7 @@ src/
 - SQL as simple as possible. No massive DB operations.
 - Prefer flat tables and simple filters over RPCs, complex triggers or audit chains unless unavoidable.
 - One insert/update/select per service function where possible.
-- Schema change → a **new** `scripts/migrations/NNN_*.sql`. **Never edit an applied migration.**
+- Schema change → a **new** `supabase/migrations/*.sql` (`bun run db:new <name>`), applied with `bun run db:push`. **Never edit an applied migration.**
 - No schema, RLS or migration change without the owner's approval.
 
 ## 8. UI and UX

@@ -1,10 +1,16 @@
 # Database
 
-Postgres on **Supabase**. Schema lives in numbered SQL files under [`scripts/migrations/`](../../scripts/migrations). Run them in the **Supabase SQL Editor**. Guide: [`scripts/migrations/README.md`](../../scripts/migrations/README.md).
+Postgres on **Supabase**. Migrations are plain SQL run by the Supabase CLI (a dev dependency):
 
-- **New project:** run only `001_initial_schema.sql`.
-- **Existing project:** run only files you have not applied yet, in order (`002` → current).
-- **Never edit** an old migration. Add the next number instead. SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
+| Command | What it does |
+|---------|--------------|
+| `bun run db:new <name>` | Creates `supabase/migrations/<timestamp>_<name>.sql` |
+| `bun run db:status` | Lists local vs applied migrations |
+| `bun run db:push` | Applies migrations the database has not run yet |
+
+- **One-time setup per machine:** `bunx supabase login`, then `bunx supabase link --project-ref <ref>` (asks for the database password).
+- **History:** files `001`–`111` in [`scripts/migrations/`](../../scripts/migrations) were applied by hand before the CLI and are kept as an archive. A brand-new project runs `001_initial_schema.sql` (see its [README](../../scripts/migrations/README.md)) and then `bun run db:push`.
+- **Never edit** an applied migration. Add a new one. SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
 
 ---
 
