@@ -1,35 +1,50 @@
-import type { LeadInfoRow, PicklistLabel } from "@/features/crm/types/leadDetailComponents";
+import type { LeadDetailSection, LeadInfoRow, PicklistLabel } from "@/features/crm/types/leadDetailComponents";
 import type { Lead } from "@/features/crm/types/types";
-import { formatInr, formatIstDate } from "@/features/crm/utils/leadListFormatUtils";
-import { formatPhone } from "@/features/crm/utils/leadPhoneUtils";
+import { formatIstDate } from "@/features/crm/utils/leadListFormatUtils";
 
-export function buildContactRows(lead: Lead, label: PicklistLabel): LeadInfoRow[] {
-  return [
-    { label: "Phone", value: formatPhone(lead.phone) },
-    { label: "Email", value: lead.email },
-    { label: "Company", value: lead.company },
-    { label: "Industry", value: label("industry", lead.industry) },
-    { label: "City", value: label("city", lead.city) },
-    { label: "Address", value: lead.address },
+const hasValue = (row: LeadInfoRow) => Boolean(row.value) || Boolean(row.list?.length);
+
+/**
+ * Sidebar sections. Phone, email, company, city, owner and value live in the header,
+ * so only the rest is listed here; empty rows are dropped (see missingLeadFields).
+ */
+export function buildDetailSections(lead: Lead, label: PicklistLabel): LeadDetailSection[] {
+  const services = lead.service_interest.map((key) => label("service", key));
+  const sections: LeadDetailSection[] = [
+    {
+      title: "Deal",
+      rows: [
+        { label: "Services", value: null, list: services },
+        { label: "Source", value: label("source", lead.source) },
+        { label: "Campaign", value: lead.campaign },
+        { label: "Tags", value: null, list: lead.tags },
+        { label: "Lost reason", value: label("lost_reason", lead.lost_reason) },
+        { label: "Lost note", value: lead.lost_note },
+      ],
+    },
+    {
+      title: "Profile",
+      rows: [
+        { label: "Industry", value: label("industry", lead.industry) },
+        { label: "Address", value: lead.address },
+        { label: "Created", value: formatIstDate(lead.created_at) },
+      ],
+    },
   ];
+  return sections.map((section) => ({ ...section, rows: section.rows.filter(hasValue) }));
 }
 
-/** Lost reason and note only appear once the lead has them. */
-export function buildDealRows(lead: Lead, label: PicklistLabel): LeadInfoRow[] {
-  const rows: LeadInfoRow[] = [
-    {
-      label: "Monthly value",
-      value: lead.expected_value_monthly === null ? null : formatInr(lead.expected_value_monthly),
-    },
-    { label: "Services", value: lead.service_interest.map((key) => label("service", key)).join(", ") },
+/** Key fields that are still blank, so the team knows what to ask for next. */
+export function missingLeadFields(lead: Lead, label: PicklistLabel): string[] {
+  const checks: LeadInfoRow[] = [
+    { label: "Phone", value: lead.phone },
+    { label: "Email", value: lead.email },
+    { label: "Company", value: lead.company },
+    { label: "City", value: label("city", lead.city) },
+    { label: "Monthly value", value: lead.expected_value_monthly === null ? null : "set" },
+    { label: "Services", value: null, list: lead.service_interest },
     { label: "Source", value: label("source", lead.source) },
-    { label: "Campaign", value: lead.campaign },
-    { label: "Tags", value: lead.tags.join(", ") },
-    { label: "Created", value: formatIstDate(lead.created_at) },
+    { label: "Industry", value: label("industry", lead.industry) },
   ];
-  const lost = [
-    { label: "Lost reason", value: label("lost_reason", lead.lost_reason) },
-    { label: "Lost note", value: lead.lost_note },
-  ].filter((row) => row.value);
-  return [...rows, ...lost];
+  return checks.filter((row) => !hasValue(row)).map((row) => row.label);
 }

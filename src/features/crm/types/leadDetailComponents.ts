@@ -1,13 +1,27 @@
 import type { ReactNode } from "react";
 
 import type { CrmPicklistType } from "@/features/crm/types/settingsTypes";
+import type { LeadTimelineEntry } from "@/features/crm/types/timelineTypes";
 import type { Lead, LeadStage } from "@/features/crm/types/types";
 
 export type PicklistLabel = (type: CrmPicklistType, key: string | null | undefined) => string;
 
-export type LeadInfoRow = { label: string; value: string | null };
+/** One label / value row; `list` renders as chips (services, tags). */
+export type LeadInfoRow = { label: string; value: string | null; list?: string[] };
 
-export type LeadInfoCardProps = { title: string; rows: LeadInfoRow[]; children?: ReactNode };
+export type LeadDetailSection = { title: string; rows: LeadInfoRow[] };
+
+export type LeadDetailsCardProps = { lead: Lead; onEdit?: () => void };
+
+export type LeadMetaCellProps = { label: string; hint?: string; className?: string; children: ReactNode };
+
+export type LeadOpenItemsCardProps = {
+  entries: LeadTimelineEntry[];
+  canClose: boolean;
+  onCloseEntry: (entry: LeadTimelineEntry) => void;
+};
+
+export type LeadDetailSidebarProps = LeadOpenItemsCardProps & LeadDetailsCardProps;
 
 export type LeadDetailHeaderProps = {
   lead: Lead;
@@ -41,6 +55,8 @@ export type LeadDetailMetaFieldsProps = Pick<LeadDetailHeaderProps, "lead" | "ca
 export type LeadFieldLabelProps = {
   children: string;
 };
+
+export type LeadIdentityLineProps = { lead: Lead };
 
 export type LeadOwnerFieldProps = Pick<LeadDetailHeaderProps, "lead" | "ownerOptions" | "onOwner"> & {
   editable: boolean;

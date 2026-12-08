@@ -61,3 +61,10 @@ export type MyDayData = {
   newLeads: MyDayNewLead[];
   meetings: MyDayMeeting[];
 };
+
+/** One timeline row, or a run of back-to-back system rows folded together. */
+export type LeadTimelineBlock =
+  | { type: "entry"; entry: LeadTimelineEntry }
+  | { type: "system"; id: string; entries: LeadTimelineEntry[] };
+
+export type LeadTimelineDay = { key: string; label: string; blocks: LeadTimelineBlock[] };

@@ -67,3 +67,20 @@ export type LeadLogCallDialogProps = {
   onSkip: () => void;
   onLog: (outcome: LeadOutcome, note: string) => Promise<void>;
 };
+
+export type LeadTimelineSystemRowProps = {
+  entry: LeadTimelineEntry;
+  authorName: string | null;
+};
+
+export type LeadTimelineSystemRunProps = {
+  entries: LeadTimelineEntry[];
+  memberName: (id: string | null | undefined) => string;
+};
+
+export type LeadTimelineNoteEditorProps = {
+  initial: string;
+  isSaving: boolean;
+  onSave: (body: string) => Promise<boolean>;
+  onDone: () => void;
+};

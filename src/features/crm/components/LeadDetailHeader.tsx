@@ -2,14 +2,17 @@ import { Link } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { buildClientDetailPath } from "@/features/clients-management/constants/routes";
+import { LeadContactActions } from "@/features/crm/components/LeadContactActions";
 import { LeadDetailMetaFields } from "@/features/crm/components/LeadDetailMetaFields";
+import { LeadIdentityLine } from "@/features/crm/components/LeadIdentityLine";
 import { LeadMoreActions } from "@/features/crm/components/LeadMoreActions";
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
 import type { LeadDetailHeaderProps } from "@/features/crm/types/leadDetailComponents";
 import { Button } from "@/shared/ui/button";
+import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 
-/** Lead identity, lead actions, and the fields sales people change most. */
+/** Lead identity, quick contact actions, and a strip of the key facts sales people change most. */
 export function LeadDetailHeader({
   lead,
   canReassign,
@@ -39,24 +42,28 @@ export function LeadDetailHeader({
     );
 
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-5">
+    <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       {converted && lead.converted_client ? (
-        <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm">
+        <p className="border-b border-border bg-primary/10 px-4 py-2 text-sm sm:px-5">
           Converted to {clientLink}. Only notes can be added now.
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{lead.name}</h1>
-            <LeadStageBadge stage={lead.stage} />
+      <div className="flex flex-wrap items-start justify-between gap-4 p-4 sm:p-5">
+        <div className="flex min-w-0 items-start gap-3">
+          <MemberInitialsAvatar name={lead.name} size="md" className="size-12 text-base" />
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{lead.name}</h1>
+              <LeadStageBadge stage={lead.stage} />
+            </div>
+            <LeadIdentityLine lead={lead} />
           </div>
-          <p className="text-sm text-muted-foreground">{lead.company || "No company"}</p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
+          <LeadContactActions lead={lead} />
           {canConvert ? (
-            <Button type="button" size="sm" onClick={onConvert}>Convert</Button>
+            <Button type="button" size="sm" onClick={onConvert}>Convert to client</Button>
           ) : null}
           <LeadMoreActions
             converted={converted}
@@ -79,6 +86,6 @@ export function LeadDetailHeader({
         onOwner={onOwner}
         onEditFollowUp={converted ? undefined : onEditFollowUp}
       />
-    </div>
+    </section>
   );
 }
