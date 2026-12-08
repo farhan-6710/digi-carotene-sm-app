@@ -9,10 +9,6 @@ import type { AdAccountKind } from "@/features/growth-and-analytics/types/types"
 export type GrowthAdsPlatformToggleProps = {
   value: AdAccountKind;
   onChange: (platform: AdAccountKind) => void;
-  /** When omitted, both Meta and Google stay enabled (connect modal). */
-  availablePlatforms?: AdAccountKind[];
-  disableUnavailable?: boolean;
-  className?: string;
 };
 
 export type OrganicAccountsListProps = {

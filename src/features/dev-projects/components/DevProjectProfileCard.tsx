@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { ProfileCardHeader } from "@/shared/components/ProfileCardHeader";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
@@ -80,28 +81,20 @@ export function DevProjectProfileCard({
   ];
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
-      <div className="border-b border-border px-6 py-5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          Project profile
-        </p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight">
-          {project.project_name}
-        </h2>
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+      <ProfileCardHeader eyebrow="Project profile" title={project.project_name}>
         {project.description?.trim() ? (
-          <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">
-            {project.description}
-          </p>
+          <p className="whitespace-pre-wrap text-sm text-muted-foreground">{project.description}</p>
         ) : null}
-      </div>
+      </ProfileCardHeader>
 
-      <div className="grid gap-0 sm:grid-cols-2">
+      <div className="grid gap-px bg-border sm:grid-cols-2">
         {details.map((item) => (
           <div
             key={item.label}
-            className="border-b border-border px-6 py-4 last:border-b-0 sm:odd:border-r"
+            className="bg-card px-4 py-3 sm:px-5 sm:last:odd:col-span-2"
           >
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
               {item.label}
             </p>
             <div className="mt-1 text-sm text-foreground">{item.value}</div>

@@ -68,7 +68,7 @@ export function PostDetailPage() {
         backButton={backButton}
         actions={
           <>
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline">
               <Link
                 to={
                   scheduleDate

@@ -14,13 +14,6 @@ export type CrmSummaryCardProps = {
   onClick?: () => void;
 };
 
-export type CrmChipsProps<T extends string> = {
-  label: string;
-  options: readonly { value: T; label: string }[];
-  value: T | null;
-  onChange: (value: T) => void;
-};
-
 export type LeadsStatusStripProps = {
   leads: Lead[];
   /** Status the list is filtered to; highlighted in the strip. */

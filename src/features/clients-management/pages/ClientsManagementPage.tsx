@@ -77,7 +77,7 @@ function ClientsManagementContent() {
       onRetry={() => void reload()}
       actions={
         can("clients.create") ? (
-          <Button onClick={openAddDialog} className="rounded-full shadow-sm">
+          <Button onClick={openAddDialog}>
             <Plus className="mr-2 size-4" />
             Add Client
           </Button>

@@ -28,10 +28,7 @@ export function PostStatusSelect({
   );
 
   return (
-    <div className="w-full min-w-0 space-y-2 sm:w-[200px]">
-      <span className="block text-xs font-semibold text-muted-foreground">
-        Status
-      </span>
+    <div className="w-full min-w-0 sm:w-44">
       <ComboBox
         value={value}
         onChange={(next) => {
@@ -41,7 +38,7 @@ export function PostStatusSelect({
         }}
         options={options}
         disabled={disabled}
-        placeholder="All Posts"
+        placeholder="All posts"
         listTitle="Filter posts"
         mode="value"
       />

@@ -13,14 +13,14 @@ export function ClientDetailActions({ canEdit, onEdit, onOpenHistory }: ClientDe
   return (
     <div className="flex items-center gap-2">
       {canEdit ? (
-        <Button type="button" className="rounded-full shadow-sm" onClick={onEdit}>
+        <Button type="button" onClick={onEdit}>
           <Pencil className="mr-2 size-4" />
           Edit Client
         </Button>
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="icon" className="size-10 rounded-full" aria-label="More actions">
+          <Button type="button" variant="outline" size="icon" className="size-10" aria-label="More actions">
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>

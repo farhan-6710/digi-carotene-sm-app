@@ -21,22 +21,23 @@ export function DateRangePicker({
   onClear,
   onKeyDown,
   error,
+  bare = false,
 }: DateRangePickerProps) {
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       {isActive ? (
         <div
           className={cn(
-            "inline-flex h-7 items-center overflow-hidden rounded-full border text-[11px] font-medium",
-            "border-primary bg-primary/10 text-primary",
+            "inline-flex h-8 items-center overflow-hidden font-medium",
+            bare ? "rounded-full bg-primary text-sm text-primary-foreground shadow-xs" : "rounded-lg border border-primary bg-primary/10 text-xs text-primary",
           )}
         >
           <PopoverTrigger asChild>
             <button
               type="button"
-              className="inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 transition hover:bg-primary/15"
+              className={cn("inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 transition", bare ? "pl-3.5 hover:bg-white/10" : "hover:bg-primary/15")}
             >
-              <CalendarRange className="size-3 shrink-0" aria-hidden="true" />
+              <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{rangeLabel}</span>
             </button>
           </PopoverTrigger>
@@ -47,7 +48,7 @@ export function DateRangePicker({
               event.stopPropagation();
               onClear();
             }}
-            className="inline-flex h-full cursor-pointer items-center border-l border-primary/20 px-2 transition hover:bg-primary/15"
+            className={cn("inline-flex h-full cursor-pointer items-center border-l px-2 transition", bare ? "border-white/20 pr-3 hover:bg-white/10" : "border-primary/20 hover:bg-primary/15")}
             aria-label="Clear date range"
           >
             <X className="size-3" />
@@ -58,11 +59,11 @@ export function DateRangePicker({
           <button
             type="button"
             className={cn(
-              "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-colors",
-              "border-border bg-card text-muted-foreground hover:text-foreground",
+              "inline-flex h-8 cursor-pointer items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground",
+              bare ? "rounded-full px-3.5 text-sm" : "rounded-lg border border-border bg-card px-2.5 text-xs",
             )}
           >
-            <CalendarRange className="size-3 shrink-0" aria-hidden="true" />
+            <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
             <span>{rangeLabel}</span>
           </button>
         </PopoverTrigger>

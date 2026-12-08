@@ -1,10 +1,10 @@
 import { CustomReportSection } from "@/features/growth-and-analytics/components/custom-report/CustomReportSection";
-import { SegmentButton } from "@/features/growth-and-analytics/components/custom-report/SegmentButton";
 import {
   CUSTOM_REPORT_MAX_DAYS,
   CUSTOM_REPORT_PERIOD_OPTIONS,
 } from "@/features/growth-and-analytics/constants/reports/customReport";
 import type { CustomReportDateStepProps } from "@/features/growth-and-analytics/types/customReportComponents";
+import { SegmentedControl } from "@/shared/components/SegmentedControl";
 import { DatePicker } from "@/shared/components/DatePicker";
 
 /** Step 4: preset period or a custom date range. */
@@ -25,15 +25,8 @@ export function CustomReportDateStep({
         </>
       }
     >
-      <div className="mb-3 inline-flex flex-wrap gap-1 rounded-full border border-border bg-muted/30 p-1">
-        {CUSTOM_REPORT_PERIOD_OPTIONS.map((option) => (
-          <SegmentButton
-            key={option.id}
-            label={option.label}
-            active={values.periodId === option.id}
-            onClick={() => onPeriodChange(option.id)}
-          />
-        ))}
+      <div className="mb-3">
+        <SegmentedControl label="Period" items={CUSTOM_REPORT_PERIOD_OPTIONS} value={values.periodId} onChange={onPeriodChange} size="sm" />
       </div>
       {values.periodId === "custom" ? (
         <div className="grid max-w-xl gap-4 sm:grid-cols-2">

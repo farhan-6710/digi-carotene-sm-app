@@ -37,7 +37,6 @@ export function ClientShootBookingsPage() {
         <Button
           onClick={dialog.openDialog}
           disabled={!clientId}
-          className="cursor-pointer rounded-full shadow-sm"
         >
           <CalendarPlus className="size-4" aria-hidden="true" />
           Book a shoot

@@ -22,7 +22,7 @@ export function LeadImportSummaryStep({ summary, onDownloadFailed }: LeadImportS
         ))}
       </div>
       {summary.failed.length > 0 ? (
-        <Button type="button" variant="outline" className="rounded-full" onClick={onDownloadFailed}>
+        <Button type="button" variant="outline" onClick={onDownloadFailed}>
           <Download className="size-4" /> Download failed rows (CSV)
         </Button>
       ) : null}

@@ -40,3 +40,9 @@ export const ORGANIC_PLATFORM_ORDER: GrowthPlatform[] = [
 export const AD_PLATFORM_ORDER: AdAccountKind[] = ["meta_ads", "google_ads"];
 
 export const CUSTOM_REPORT_MAX_EMAILS = 10;
+
+/** Organic / Ads switch in step 1 of the custom report. */
+export const CUSTOM_REPORT_KIND_OPTIONS = [
+  { id: "organic", label: "Organic" },
+  { id: "ad", label: "Ads" },
+] as const;

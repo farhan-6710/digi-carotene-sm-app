@@ -38,7 +38,6 @@ export function PostsManagementFiltersBar({
         selectedProjectIds={selectedProjectIds}
         onClientChange={onClientChange}
         onProjectChange={onProjectChange}
-        className="grid w-full min-w-0 gap-3 md:max-w-xl md:grid-cols-2"
       />
       <PostStatusSelect value={statusFilter} onChange={onStatusChange} />
       {listView ? (

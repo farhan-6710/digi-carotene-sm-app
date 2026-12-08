@@ -221,7 +221,9 @@ Search `src/shared/` before writing a hook or component.
 | Headline numbers | `shared/components/StatsCards` |
 | Section or detail tabs | `shared/components/UnderlineTabs` |
 | Placeholder row count that fills the screen | `shared/utils/skeletonRowCount` |
-| CRM: segmented switch, tab body with header actions | `crm/components/CrmSegmentedControl`, `crm/components/CrmSection` |
+| Segmented switch (view mode, period, small tabs) | `shared/components/SegmentedControl` |
+| Detail card header with actions | `shared/components/ProfileCardHeader` |
+| CRM tab body with header actions | `crm/components/CrmSection` |
 | Label / value row in a detail card | `shared/components/DetailRow` |
 | Pencil button in a clickable table row | `shared/components/DirectoryRowEditButton` |
 | Empty table cell | `shared/components/EmptyDash` |

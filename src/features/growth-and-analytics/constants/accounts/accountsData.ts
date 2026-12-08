@@ -1,3 +1,5 @@
+import { FacebookIcon, GoogleIcon } from "@/shared/constants/socialIcons";
+import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 import type {
   AdAccountForm,
   OrganicAccountForm,
@@ -39,3 +41,9 @@ export const emptyAdForm: AdAccountForm = {
 
 export const ACCOUNT_SYNC_CANCELLED_MESSAGE =
   "Sync cancelled. The account may still be saved — use Refetch to finish later.";
+
+/** Icon per ad platform in the connect dialog's switch. */
+export const AD_PLATFORM_ICON: Record<AdAccountKind, typeof FacebookIcon> = {
+  meta_ads: FacebookIcon,
+  google_ads: GoogleIcon,
+};

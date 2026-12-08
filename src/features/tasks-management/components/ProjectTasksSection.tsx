@@ -60,14 +60,11 @@ export function ProjectTasksSection({ projectId, projectKind }: ProjectTasksSect
         emptyMessage={hasFilters ? "No tasks match those filters." : "No tasks on this project yet."}
         isLoading={isLoading}
         isEmpty={projectTasks.length === 0}
+        count={projectTasks.length}
         headerAside={
           can("tasks.create") ? (
-            <Button
-              type="button"
-              className="w-full rounded-full shadow-sm sm:w-auto"
-              onClick={() => openAddDialog({ projectKey })}
-            >
-              <Plus className="mr-2 size-4" />
+            <Button type="button" size="sm" className="w-full sm:w-auto" onClick={() => openAddDialog({ projectKey })}>
+              <Plus aria-hidden="true" />
               Add Task
             </Button>
           ) : null

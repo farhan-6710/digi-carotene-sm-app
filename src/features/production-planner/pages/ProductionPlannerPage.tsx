@@ -70,7 +70,6 @@ export function ProductionPlannerPage() {
         canCreate ? (
           <Button
             onClick={openAddDialog}
-            className="cursor-pointer rounded-full shadow-sm"
           >
             <Plus className="mr-2 size-4" />
             Add Plan

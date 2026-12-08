@@ -1,12 +1,12 @@
 import { CalendarDays } from "lucide-react";
 
-import { CrmChips } from "@/features/crm/components/CrmChips";
 import { CrmSection } from "@/features/crm/components/CrmSection";
 import { MeetingDayList } from "@/features/crm/components/MeetingDayList";
 import { MEETINGS_WHEN_OPTIONS } from "@/features/crm/constants/meetings";
 import { SKELETON_MEETING_DAY } from "@/features/crm/constants/skeletons";
 import { useMeetingsPage } from "@/features/crm/hooks/useMeetingsPage";
 import { Phantom } from "@/shared/components/Phantom";
+import { SegmentedControl } from "@/shared/components/SegmentedControl";
 import { Switch } from "@/shared/ui/switch";
 
 export function MeetingsPage() {
@@ -18,7 +18,7 @@ export function MeetingsPage() {
       onRetry={() => void page.reload()}
     >
       <div className="flex flex-wrap items-center gap-4">
-        <CrmChips label="When" options={MEETINGS_WHEN_OPTIONS} value={page.when} onChange={page.setWhen} />
+        <SegmentedControl label="When" items={MEETINGS_WHEN_OPTIONS} value={page.when} onChange={page.setWhen} />
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <Switch checked={page.onlyMine} onCheckedChange={page.setOnlyMine} />
           Only mine

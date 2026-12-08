@@ -22,7 +22,7 @@ export function PostsManagementPage() {
   const { year, month } = calendar;
 
   const weeksTable = (
-        <PostsManagementWeeksTable
+    <PostsManagementWeeksTable
       year={year}
       month={month}
       weeks={calendar.calendarWeeks}
@@ -42,9 +42,9 @@ export function PostsManagementPage() {
         description="Browse the content calendar by month. Open any day to review its posts, or open a post for full details."
         actions={
           can("posts.create") ? (
-            <Button asChild className="gap-2 rounded-full px-5 shadow-sm">
+            <Button asChild>
               <Link to={buildAddPostsPath({ date: new Date() })}>
-                <Plus className="size-4" />
+                <Plus aria-hidden="true" />
                 Add Post
               </Link>
             </Button>
@@ -52,7 +52,7 @@ export function PostsManagementPage() {
         }
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <PostsCalendarToolbar
           listView={listView}
           onListViewChange={setListView}

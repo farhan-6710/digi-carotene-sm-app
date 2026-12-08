@@ -1,27 +1,16 @@
-import {
-  statusColors,
-  statusLabels,
-  statusOptions,
-  statusText,
-} from "@/features/posts-management/constants/postsManagement";
+import { statusColors, statusLabels, statusOptions } from "@/features/posts-management/constants/postsManagement";
+import { cn } from "@/shared/lib/utils";
 
+/** Colour key for post statuses, shown in the calendar and list headers. */
 export function PostsManagementStatusLegend() {
   return (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+    <ul className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="Status colours">
       {statusOptions.map((status) => (
-        <div
-          key={status}
-          className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1"
-        >
-          <span
-            className={`size-2 shrink-0 rounded-full ${statusColors[status]}`}
-            aria-hidden
-          />
-          <span className={`text-xs font-semibold ${statusText[status]}`}>
-            {statusLabels[status]}
-          </span>
-        </div>
+        <li key={status} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <span className={cn("size-2 shrink-0 rounded-full", statusColors[status])} aria-hidden="true" />
+          {statusLabels[status]}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

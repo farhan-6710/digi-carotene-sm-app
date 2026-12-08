@@ -67,32 +67,24 @@ export function ClientProjectDetailPage() {
 
   return (
     <PageContent>
-      <PageHeader
-        heading={project.project_name}
-        description="View-only project details for your brand."
-        backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />}
-        actions={
-          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <ProjectGrowthNavButtons
-              contentPerformanceHref={contentPerformanceHref}
-              campaignAnalyticsHref={campaignAnalyticsHref}
-            />
-            <ListingFiltersChrome
-              title="Date filters"
-              activeCount={1}
-              className="w-full sm:w-auto"
-            >
-              <DateFiltersTwo {...dateFilterProps} />
-            </ListingFiltersChrome>
-          </div>
-        }
-      />
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />
+        <ListingFiltersChrome title="Date filters" activeCount={1} className="w-full sm:w-auto">
+          <DateFiltersTwo {...dateFilterProps} />
+        </ListingFiltersChrome>
+      </div>
       {error ? <ErrorBanner message={error} /> : null}
       <ProjectProfileCard
         project={project}
         postStats={postStats}
         teamMembers={teamMembers}
         hideClientLink
+        actions={
+          <ProjectGrowthNavButtons
+            contentPerformanceHref={contentPerformanceHref}
+            campaignAnalyticsHref={campaignAnalyticsHref}
+          />
+        }
       />
       <ProjectPostsTable posts={dateFilteredPosts} isLoading={false} />
       <ClientProjectTasksSection projectId={project.id} />

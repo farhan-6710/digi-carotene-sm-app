@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { Post } from "@/features/posts-management/types/types";
 import type { TeamMember } from "@/features/team-management/types/types";
 import type { DateFiltersTwoProps } from "@/shared/types/formControls";
@@ -13,6 +15,8 @@ export type ProjectProfileCardProps = {
   postStats: ProjectPostStats;
   teamMembers: Pick<TeamMember, "id" | "member_name">[];
   hideClientLink?: boolean;
+  /** Edit / share / Growth links in the card header. */
+  actions?: ReactNode;
 };
 
 export type ProjectGrowthNavButtonsProps = {
@@ -42,12 +46,13 @@ export type ProjectPostsTableRowProps = {
 
 
 export type ProjectDetailHeaderActionsProps = {
-  projectId?: string;
-  canEditProject: boolean;
-  editProjectLabel?: string;
-  canShare: boolean;
-  contentPerformanceHref?: string;
-  campaignAnalyticsHref?: string;
   dateFilterProps: DateFiltersTwoProps;
-  onEditProject?: () => void;
+};
+
+export type ProjectDetailActionsProps = ProjectGrowthNavButtonsProps & {
+  projectId: string;
+  canEditProject: boolean;
+  editProjectLabel: string;
+  canShare: boolean;
+  onEditProject: () => void;
 };

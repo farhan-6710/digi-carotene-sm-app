@@ -20,7 +20,7 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 ## Components
 
 - Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `src/shared/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `shared/ui/` holds shadcn files only.
-- App building blocks in `src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
+- App building blocks in `src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
 - Form controls in `src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`, `PostStatusFilter`, `TagInput`.
 - Icons: `lucide-react` only.
 - Charts: Recharts through shadcn `chart.tsx`.
@@ -35,7 +35,8 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 | Sub-pages of a record (detail tabs) | `UnderlineTabs` with `{ id, label, to }` items |
 | List of records | `DirectoryTable` with `DirectoryPagination` (30 per page). Pass `count` for the title badge, `headerAside` for view tools, `filters` for a filter row, `footer` for a hook-driven pager, `mobileContent` for cards below `md`. Rows pad `px-4 py-3 sm:px-5` |
 | Headline numbers | `StatsCards`: one card split into cells by hairlines. Same pattern by hand: `grid gap-px overflow-hidden rounded-xl border border-border bg-border` with `bg-card` cells |
-| Small option switch (tabs inside a card, filters) | Segmented control: `CrmSegmentedControl` (CRM) |
+| Any pill switch (view mode, period, tabs, small filters) | `SegmentedControl`: one rounded pill, active option filled with primary; sizes `sm` (inside cards and dialogs), `md` (default, page toolbars), `lg` (page-header filter bars such as `DateFiltersTwo`); `children` adds a control after a divider (how `DateFiltersTwo` adds Date range). Do not hand-roll pill buttons |
+| Detail page | Top row: `BackLinkButton` left, period filter right. Profile card starts with `ProfileCardHeader` (eyebrow, title, actions on the right), then a hairline stat strip, then label / value rows |
 | Work list + summary | Main column plus a side rail that is `lg:sticky lg:top-6` (CRM → Today) |
 | Filters | `ListingFiltersChrome` / `ListingFiltersSheet` (sheet on mobile) + `ListingSearchInput` |
 | Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
@@ -48,7 +49,8 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 
 - Cards: `rounded-xl border border-border bg-card shadow-xs`. Card header bar: `border-b px-4 py-2.5 sm:px-5`, title `text-sm font-semibold`, optional count badge `rounded-full bg-muted px-2 py-0.5 text-xs`.
 - Field labels in strips and detail cards: `text-[11px] font-medium tracking-wide text-muted-foreground uppercase`.
-- Filter controls are compact: `h-8 rounded-lg text-xs` (see `LEAD_FILTER_TRIGGER_CLASS`).
+- Filter controls are compact: `h-8 rounded-lg text-xs` (see `LEAD_FILTER_TRIGGER_CLASS`, `MonthSelector`, `DateRangePicker`). Filter selects carry a placeholder ("All clients"), not a label above.
+- Buttons use the standard shape (no `rounded-full` pills, no extra shadow); `size="sm"` inside cards and card headers.
 - Active states use the primary colour sparingly: an underline (tabs), an inset bottom bar on a `bg-muted` cell (status strips), a 1 px primary ring on hover for clickable cells.
 
 ## Motion

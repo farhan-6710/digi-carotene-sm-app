@@ -1,4 +1,4 @@
-import { CrmSegmentedControl } from "@/features/crm/components/CrmSegmentedControl";
+import { SegmentedControl } from "@/shared/components/SegmentedControl";
 import { SCOPE_ALL, SCOPE_ME, TODAY_SCOPE_TABS, TODAY_TABS } from "@/features/crm/constants/today";
 import type { TodayPageProps } from "@/features/crm/types/todayTypes";
 import { ComboBox } from "@/shared/components/ComboBox";
@@ -10,11 +10,11 @@ export function TodayToolbar({ today }: TodayPageProps) {
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <CrmSegmentedControl label="View" items={TODAY_TABS} value={today.tab} onChange={today.setTab} />
+      <SegmentedControl label="View" items={TODAY_TABS} value={today.tab} onChange={today.setTab} />
       <div className="flex flex-wrap items-center gap-2">
         {today.canViewAll ? (
           <>
-            <CrmSegmentedControl
+            <SegmentedControl
               label="Whose leads"
               items={TODAY_SCOPE_TABS}
               value={isMember ? "" : today.scope}

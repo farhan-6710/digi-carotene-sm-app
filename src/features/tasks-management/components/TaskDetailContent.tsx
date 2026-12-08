@@ -28,7 +28,7 @@ export function TaskDetailContent({
         backButton={<BackLinkButton to={TASKS_MANAGEMENT_PATH} label="Back to tasks" />}
         actions={
           canEdit ? (
-            <Button type="button" variant="outline" className="rounded-full"
+            <Button type="button" variant="outline"
               onClick={() => openEditDialog(task)}>
               <Pencil className="mr-2 size-4" />
               Edit

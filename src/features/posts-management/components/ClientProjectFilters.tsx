@@ -52,14 +52,13 @@ export function ClientProjectFilters({
   return (
     <div
       className={
-        className ?? "grid w-full gap-3 md:grid-cols-2 xl:max-w-3xl"
+        className ?? "grid w-full min-w-0 gap-2 sm:w-auto sm:grid-cols-[repeat(2,minmax(11rem,14rem))]"
       }
     >
       <MultiSelect
         value={selectedClientIds}
         onChange={onClientChange}
         options={clientOptions}
-        label="Client"
         placeholder="All clients"
         emptyMessage="No clients available."
       />
@@ -67,7 +66,6 @@ export function ClientProjectFilters({
         value={selectedProjectIds}
         onChange={onProjectChange}
         options={projectOptions}
-        label="Project"
         placeholder="All projects"
         emptyMessage="No projects available."
       />

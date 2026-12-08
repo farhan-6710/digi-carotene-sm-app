@@ -21,14 +21,14 @@ export function LeadsBulkBar(props: LeadsBulkBarProps) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-2 text-sm font-semibold text-foreground">{count} selected</span>
         {showDeleted ? (
-          <Button size="sm" className="rounded-full" disabled={isWorking || !props.canDelete} onClick={props.onRestore}>
+          <Button size="sm" disabled={isWorking || !props.canDelete} onClick={props.onRestore}>
             <RotateCcw className="size-4" /> Restore
           </Button>
         ) : (
           <>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm" variant="outline" className="rounded-full" disabled={isWorking}>
+                <Button size="sm" variant="outline" disabled={isWorking}>
                   Change stage <ChevronDown className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
@@ -43,7 +43,7 @@ export function LeadsBulkBar(props: LeadsBulkBarProps) {
             {props.canReassign ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button size="sm" variant="outline" className="rounded-full" disabled={isWorking}>
+                  <Button size="sm" variant="outline" disabled={isWorking}>
                     Assign owner <ChevronDown className="size-3.5" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -56,22 +56,22 @@ export function LeadsBulkBar(props: LeadsBulkBarProps) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : null}
-            <Button size="sm" variant="outline" className="rounded-full" disabled={isWorking} onClick={props.onTag}>
+            <Button size="sm" variant="outline" disabled={isWorking} onClick={props.onTag}>
               <Tag className="size-4" /> Add tag
             </Button>
             {props.canExport ? (
-              <Button size="sm" variant="outline" className="rounded-full" disabled={isWorking} onClick={props.onExport}>
+              <Button size="sm" variant="outline" disabled={isWorking} onClick={props.onExport}>
                 <Download className="size-4" /> Export CSV
               </Button>
             ) : null}
             {props.canDelete ? (
-              <Button size="sm" variant="destructive" className="rounded-full" disabled={isWorking} onClick={props.onDelete}>
+              <Button size="sm" variant="destructive" disabled={isWorking} onClick={props.onDelete}>
                 <Trash2 className="size-4" /> Delete
               </Button>
             ) : null}
           </>
         )}
-        <Button size="sm" variant="ghost" className="ml-auto rounded-full" disabled={isWorking} onClick={props.onClear}>
+        <Button size="sm" variant="ghost" className="ml-auto" disabled={isWorking} onClick={props.onClear}>
           Clear
         </Button>
       </div>
