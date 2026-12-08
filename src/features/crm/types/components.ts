@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 import type { LeadStage } from "@/features/crm/types/types";
 import type { LeadDuplicate } from "@/features/crm/types/leadActionTypes";
 import type { LeadFormField, LeadFormValues } from "@/features/crm/types/leadFlowTypes";
@@ -47,4 +49,13 @@ export type LeadStageChangeDialogProps = {
 export type LeadStageBadgeProps = {
   stage: LeadStage;
   className?: string;
+};
+
+export type CrmSegmentItem<T extends string> = { id: T; label: string; icon?: LucideIcon; count?: number };
+
+export type CrmSegmentedControlProps<T extends string> = {
+  label: string;
+  items: readonly CrmSegmentItem<T>[];
+  value: T;
+  onChange: (id: T) => void;
 };

@@ -18,6 +18,7 @@ export function LeadDetailPage() {
   const { canCrm } = usePermissions();
   const page = useLeadDetailPage(leadId);
   const { lead, detail, members, converted, setDialog } = page;
+  const editLead = lead && !converted ? () => page.form.openEditDialog(lead) : undefined;
   const backButton = <BackLinkButton to={LEADS_MANAGEMENT_PATH} label="Back to leads" />;
 
   // Reloads after a save keep the page on screen; the spinner is only for the first load of a lead.
@@ -68,9 +69,15 @@ export function LeadDetailPage() {
         onConvert={() => setDialog("convert", true)}
         onEditFollowUp={() => setDialog("followUp", true)}
       />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 space-y-4 lg:order-last">
-          <LeadDetailSidebar lead={lead} />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 lg:order-last">
+          <LeadDetailSidebar
+            lead={lead}
+            entries={page.entries}
+            canClose={!converted}
+            onCloseEntry={page.closeEntry}
+            onEdit={editLead}
+          />
         </div>
         <div className="min-w-0 space-y-4">
           <LeadComposer
