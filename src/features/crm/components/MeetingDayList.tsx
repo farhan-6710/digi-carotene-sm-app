@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { LEAD_ACTIVITY_STATUS_LABELS } from "@/features/crm/constants/leadActivityStatuses";
 import { LEAD_MEETING_VENUE_LABELS } from "@/features/crm/constants/leadMeetingVenues";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
@@ -26,6 +27,7 @@ export function MeetingDayList({ day, memberName }: MeetingDayListProps) {
                   LEAD_ACTIVITY_STATUS_LABELS[meeting.status],
                 ].join(" · ")}
               </p>
+              {meeting.lead ? <LeadWinProgress stage={meeting.lead.stage} className="mt-1 w-40" /> : null}
             </div>
             {meeting.meeting_link?.startsWith("https://") ? (
               <a href={meeting.meeting_link} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">

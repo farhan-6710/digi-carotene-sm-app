@@ -9,7 +9,7 @@ Source: `docs/product/specs/Digi Carotene Sales CRM - Developer Spec v1.pdf` (R1
 | D1 | All 11 stages from the spec, Meeting stays a stage. Admins can rename/reorder/hide on board. | CRM → Settings → Pipeline stages |
 | D2 | Fallback owner = `crm_settings.fallback_owner_id`; if empty, the oldest admin. Migrated leads have no creator, so they all go to the fallback owner. | Set it before running `106` |
 | D3 | `advertisement` → Meta Ads. Old value copied to `campaign`. | Edit `106` before running |
-| D4 | Score kept as optional 1–5 rating. Nulled if every lead has score 1. | — |
+| D4 | Win chance comes from the stage’s win % (CRM settings → Pipeline) and shows as a progress bar on each lead. Defaults: New 5, Attempting 10, Nurture 15, Contacted 20, Qualified 40, Meeting 55, Proposal Sent 75, Negotiation 90, Won 100, Lost and Junk 0. It replaces the manual 1–5 score; the `leads.lead_score` column stays but is unused. | — |
 | D5 | Sign-up stays open but new accounts land in `/user-portal` with no access until an admin links them (already the case). | — |
 | D6 | Admin assigns Sales Manager / Sales Executive in Team Management. | Team Management |
 
@@ -69,3 +69,7 @@ Migrations `103`–`109` are already applied. Remaining steps before sales peopl
 5. Meeting invite emails need `VITE_GROWTH_PHP_BASE_URL` pointing at the `php/` folder, and `send_meeting_invite.php` deployed with the other PHP scripts.
 6. Admins should use a `@digicarotene.com` email and turn on 2FA in Supabase. The app can only see the signed-in user's own MFA.
 7. Review `select * from crm_migration_review;` and fix any lead that landed in the wrong stage.
+
+## Follow-up quick picks
+
+Tomorrow, In 3 days and Next Monday set the date. The time starts at 11 AM and can be changed to any half hour from 10 AM to 7 PM (IST).

@@ -16,6 +16,8 @@ export function TodayContent({ today, onLog, onLogNew, onReschedule }: TodayCont
   const { data, isLoading } = today.day;
 
   if (isLoading || today.leadsQuery.isLoading) return <TableLoadingState />;
+  // The page shows the error banner; empty lists here would read as "All caught up".
+  if (today.day.error || today.leadsQuery.error) return null;
   if (today.tab === "activity") {
     return (
       <TodayLeadList

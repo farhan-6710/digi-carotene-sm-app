@@ -17,7 +17,6 @@ export function toLeadColumns(input: LeadInput) {
     expected_value_monthly: input.expectedValueMonthly,
     industry: input.industry,
     city: input.city?.trim() || null,
-    lead_score: input.leadScore,
     tags: input.tags,
     lost_reason: input.lostReason,
     lost_note: input.lostNote?.trim() || null,

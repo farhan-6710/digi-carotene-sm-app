@@ -72,7 +72,7 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
 | `subtasks` | Nested under a task; title + description; creator XOR; multi-assignees via `subtask_assignees` |
 | `subtask_assignees` | Subtask assignees: teammate **or** client per row |
-| `leads` | CRM leads: name, company, email, phone, industry, lead score (1–5), status, lead source, tags (`text[]`), address |
+| `leads` | CRM leads: name, company, email, phone, industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |
 | `lead_notes` | Free-text notes on a lead |
 | `lead_attachments` | URL links stored on a lead (optional label) |
 | `lead_follow_ups` | Call-back schedule on a lead: date (required), time (optional), optional note, status (`pending` / `didnt_respond` / `done`) |

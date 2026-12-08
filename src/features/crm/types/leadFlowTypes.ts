@@ -1,5 +1,5 @@
 import type { CountryCode } from "libphonenumber-js";
-import type { AuditLogEntry, Lead, LeadScore, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
+import type { AuditLogEntry, Lead, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
 import type { ConvertProjectType, LeadOutcome } from "@/features/crm/types/leadActionTypes";
 import type { LeadAttachment, LeadCall, LeadMeeting, LeadNote, LeadTask } from "@/features/crm/types/activityTypes";
 import type { LeadFollowUp } from "@/features/crm/types/followUpTypes";
@@ -52,7 +52,6 @@ export type LeadFormValues = {
   expectedValue: string;
   industry: string;
   city: string;
-  leadScore: LeadScore | null;
   tags: string[];
   firstNote: string;
   lostReason: string;

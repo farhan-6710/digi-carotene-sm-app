@@ -2,11 +2,6 @@ import { LEAD_ACTIVITY_PRIORITIES, LEAD_ACTIVITY_PRIORITY_LABELS } from "@/featu
 import { LEAD_MEETING_VENUES, LEAD_MEETING_VENUE_LABELS } from "@/features/crm/constants/leadMeetingVenues";
 import { REMINDER_OPTIONS } from "@/features/crm/constants/leadOutcomes";
 
-export const LEAD_SCORE_OPTIONS = [1, 2, 3, 4, 5].map((score) => ({
-  value: String(score),
-  label: `${score} / 5`,
-}));
-
 /** ComboBox needs string values; "none" = no reminder. */
 export const REMINDER_SELECT_OPTIONS = REMINDER_OPTIONS.map((option) => ({
   value: option.value === null ? "none" : String(option.value),

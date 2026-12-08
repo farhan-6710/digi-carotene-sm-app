@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
 
-import type { Lead } from "@/features/crm/types/types";
+import type { Lead, LeadStage } from "@/features/crm/types/types";
+
+export type LeadWinProgressProps = { stage: LeadStage; className?: string };
 
 export type CrmSummaryCardProps = {
   label: string;
   value: ReactNode;
   hint?: string;
+  /** 0-100 bar under the hint. */
+  progress?: number;
   rows?: { label: string; value: number }[];
   onClick?: () => void;
 };

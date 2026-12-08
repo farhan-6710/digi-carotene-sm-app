@@ -22,7 +22,8 @@ export function CrmSettingsPage() {
       onRetry={() => void reload()}
     >
       <CrmTabsNav />
-      {isLoading && picklists.length === 0 ? (
+      {/* Never show editable defaults after a failed load: saving them would overwrite real settings. */}
+      {error ? null : isLoading && picklists.length === 0 ? (
         <TableLoadingState />
       ) : (
         <div className="grid min-w-0 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">

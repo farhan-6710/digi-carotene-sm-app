@@ -26,7 +26,10 @@ export function LeadsPageToolbar({ page, views, bulk, exporter }: LeadsPageToolb
 
   return (
     <>
-      {!page.showDeleted ? <LeadsSummaryCards leads={page.query.leads} onSelect={selectStatus} /> : null}
+      {/* No zero counts while the first load is running or after it failed. */}
+      {!page.showDeleted && !page.query.error && !(page.query.isLoading && page.query.leads.length === 0) ? (
+        <LeadsSummaryCards leads={page.query.leads} onSelect={selectStatus} />
+      ) : null}
       <CrmChips
         label="Lead status"
         options={canCrm("deleteLeads") ? [...LEAD_STATUS_CHIPS, DELETED_CHIP] : LEAD_STATUS_CHIPS}

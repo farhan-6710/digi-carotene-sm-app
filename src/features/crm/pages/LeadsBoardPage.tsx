@@ -34,7 +34,9 @@ export function LeadsBoardPage() {
       }
     >
       <CrmTabsNav />
-      <BoardSummary leads={page.filtered} />
+      {page.query.error || (page.query.isLoading && page.query.leads.length === 0) ? null : (
+        <BoardSummary leads={page.filtered} />
+      )}
       <LeadsFilterBar
         filters={page.filters}
         onChange={page.setFilters}
@@ -42,14 +44,16 @@ export function LeadsBoardPage() {
         ownerOptions={page.ownerOptions}
         activeCount={page.activeCount}
       />
-      <LeadsBoard
-        leads={page.filtered}
-        isLoading={page.query.isLoading}
-        showClosed={page.showClosed}
-        onShowClosedChange={page.setShowClosed}
-        canDrag={page.canDrag}
-        onMove={board.onMove}
-      />
+      {page.query.error ? null : (
+        <LeadsBoard
+          leads={page.filtered}
+          isLoading={page.query.isLoading}
+          showClosed={page.showClosed}
+          onShowClosedChange={page.setShowClosed}
+          canDrag={page.canDrag}
+          onMove={board.onMove}
+        />
+      )}
     </PageShell>
   );
 }

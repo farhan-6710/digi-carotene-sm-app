@@ -36,7 +36,7 @@ export type LeadComposerTab = "note" | "call" | "meeting" | "task";
 
 export type LeadActivityKind = "call" | "meeting" | "task";
 
-export type FollowUpQuickPick = "tomorrow" | "in_3_days" | "next_monday" | "custom";
+export type FollowUpQuickPick = "tomorrow" | "in_3_days" | "next_monday";
 
 /** IST calendar date ("yyyy-MM-dd") + "h:mm AM" time, as stored on follow-ups. */
 export type IstDateTime = { date: string; time: string };

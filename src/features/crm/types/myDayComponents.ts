@@ -1,3 +1,4 @@
+import type { LeadStage } from "@/features/crm/types/types";
 import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
 
 /** One line in a CRM Today section. */
@@ -6,6 +7,7 @@ export type MyDayRow = {
   leadId: string;
   name: string;
   phone: string | null;
+  stage?: LeadStage;
   meta: string;
   overdue?: boolean;
   onLog?: () => void;

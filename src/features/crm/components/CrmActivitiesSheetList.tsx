@@ -19,6 +19,7 @@ export function CrmActivitiesSheetList({
     isEmpty,
     isLoading,
     error,
+    reload,
     searchQuery,
     setSearchQuery,
   } = useCrmActivitiesSheet();
@@ -50,7 +51,7 @@ export function CrmActivitiesSheetList({
 
       {error ? (
         <div className="mt-3">
-          <ErrorBanner message={error} />
+          <ErrorBanner message={error} onRetry={() => void reload()} />
         </div>
       ) : null}
 
@@ -58,7 +59,7 @@ export function CrmActivitiesSheetList({
         <div className="mt-8 flex justify-center py-6">
           <Loader2 className="size-6 animate-spin text-muted-foreground" />
         </div>
-      ) : isEmpty ? (
+      ) : error ? null : isEmpty ? (
         <p className="mt-4 py-6 text-center text-sm text-muted-foreground">
           {searchQuery.trim()
             ? crmActivitySheetConfig.searchEmptyMessage

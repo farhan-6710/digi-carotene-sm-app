@@ -54,8 +54,8 @@ Row pattern for every list section: text input (saves on blur), optional select,
 
 - **Inbox** — we have no web-form / ad intake pipeline feeding a review queue. Leads go straight in.
 - **Booking pages, week calendar, Intake forms & API** — need public booking + API keys; out of V1 scope.
-- **Qualification scorecard** — needs 2 new tables (questions, answers) and a per-lead answers form. We keep the existing 1–5 score. Can be a later phase.
-- **Temperature, Starred, Clock in, Quick actions** — no clear need; score + filters cover it.
+- **Qualification scorecard** — needs 2 new tables (questions, answers) and a per-lead answers form. Win chance now comes from the stage (see sales-crm.md). Can be a later phase.
+- **Temperature, Starred, Clock in, Quick actions** — no clear need; win chance + filters cover it.
 - **Adding brand-new stages** — stage keys stay fixed (11 keys, DB check constraint, reports depend on them). Admins rename, reorder and hide instead.
 - **Retainer months, phone country** — monthly value is already the unit we report.
 

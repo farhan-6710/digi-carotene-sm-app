@@ -25,6 +25,7 @@ export function BoardSummary({ leads }: BoardSummaryProps) {
               label={`${group.label} (${totals.count})`}
               value={formatInr(totals.value)}
               hint={`Weighted ${formatInr(totals.weighted)}`}
+              progress={totals.value ? (totals.weighted / totals.value) * 100 : 0}
             />
           );
         })}

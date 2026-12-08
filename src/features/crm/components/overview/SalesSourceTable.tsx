@@ -12,6 +12,7 @@ import { formatInr, formatPercent } from "@/features/crm/utils/salesFormatUtils"
 import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { QUALIFIED_STAGES } from "@/features/crm/constants/leadStages";
+import { Progress } from "@/shared/ui/progress";
 
 /** Per source, for leads created in the period — which sources produce clients. */
 export function SalesSourceTable({ metrics, scope }: SalesSectionProps) {
@@ -43,7 +44,12 @@ export function SalesSourceTable({ metrics, scope }: SalesSectionProps) {
                   <td className={SALES_TD_CLASS}><Link to={link()} className={SALES_NUMBER_LINK_CLASS}>{row.leads}</Link></td>
                   <td className={SALES_TD_CLASS}><Link to={link(QUALIFIED_STAGES)} className={SALES_NUMBER_LINK_CLASS}>{row.qualified}</Link></td>
                   <td className={SALES_TD_CLASS}><Link to={link(["won"])} className={SALES_NUMBER_LINK_CLASS}>{row.won}</Link></td>
-                  <td className={SALES_TD_CLASS}>{formatPercent(row.winRate)}</td>
+                  <td className={SALES_TD_CLASS}>
+                    <span className="flex items-center gap-2">
+                      <Progress value={(row.winRate ?? 0) * 100} className="h-1.5 w-16" aria-hidden="true" />
+                      {formatPercent(row.winRate)}
+                    </span>
+                  </td>
                   <td className={SALES_TD_CLASS}>{formatInr(row.wonValue)}</td>
                 </tr>
               );

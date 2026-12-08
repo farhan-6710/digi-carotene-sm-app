@@ -11,8 +11,6 @@ export type LeadStage =
   | "lost"
   | "junk";
 
-export type LeadScore = 1 | 2 | 3 | 4 | 5;
-
 export type TeamMemberRef = { id: string; member_name: string };
 
 /** Picklist values (source, industry, service, lost reason) are stable keys from `crm_picklists`. */
@@ -24,7 +22,6 @@ export type Lead = {
   phone: string | null;
   phone_e164: string | null;
   industry: string | null;
-  lead_score: LeadScore | null;
   stage: LeadStage;
   owner_id: string | null;
   owner: TeamMemberRef | null;
@@ -64,7 +61,6 @@ export type LeadInput = {
   expectedValueMonthly: number | null;
   industry: string | null;
   city: string | null;
-  leadScore: LeadScore | null;
   tags: string[];
   lostReason: string | null;
   lostNote: string | null;

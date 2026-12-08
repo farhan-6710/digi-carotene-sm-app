@@ -7,7 +7,7 @@ alter table public.crm_settings
   add column if not exists cold_after_days integer not null default 14
   check (cold_after_days between 1 and 90);
 
-insert into public.crm_picklists (type, key, label, sort_order, category) values
+insert into public.crm_picklists (type, key, label, sort_order, category) value   s
   ('source', 'linkedin', 'LinkedIn', 9, 'inbound'),
   ('source', 'whatsapp', 'WhatsApp', 10, 'inbound'),
   ('source', 'phone_call', 'Phone call', 11, 'inbound'),

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
+import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import type { TodayLeadListProps } from "@/features/crm/types/todayTypes";
 import { formatIstDateTime } from "@/features/crm/utils/leadListFormatUtils";
@@ -24,6 +25,7 @@ export function TodayLeadList({ title, empty, leads }: TodayLeadListProps) {
                   .filter(Boolean)
                   .join(" · ")}
                 <LeadStageBadge stage={lead.stage} />
+                <LeadWinProgress stage={lead.stage} className="w-28" />
               </span>
             </li>
           ))}

@@ -37,7 +37,6 @@ function cellValue(lead: Lead, column: LeadColumnId, labels: LeadExportLabels, m
     case "last_activity": return formatIstDateTime(lead.last_activity_at);
     case "source": return labels.picklistLabel("source", lead.source);
     case "industry": return labels.picklistLabel("industry", lead.industry);
-    case "score": return lead.lead_score === null ? "" : String(lead.lead_score);
     case "created": return formatIstDate(lead.created_at);
   }
 }

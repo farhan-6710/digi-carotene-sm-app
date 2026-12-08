@@ -5,6 +5,7 @@ import type { CrmSettingsSectionProps } from "@/features/crm/types/settingsCompo
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { Progress } from "@/shared/ui/progress";
 import { Switch } from "@/shared/ui/switch";
 
 export function PipelineSettingsCard({ readOnly }: CrmSettingsSectionProps) {
@@ -46,6 +47,7 @@ export function PipelineSettingsCard({ readOnly }: CrmSettingsSectionProps) {
                 className={cn(formFieldClassName, "mt-0")}
               />
             </label>
+            <Progress value={stage.probability} className="hidden w-32 sm:block" aria-hidden="true" />
             <label className="flex items-center gap-1 text-xs text-muted-foreground">
               <input
                 type="number"

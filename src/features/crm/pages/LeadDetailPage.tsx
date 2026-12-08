@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { LeadComposer } from "@/features/crm/components/LeadComposer";
 import { LeadDetailDialogs } from "@/features/crm/components/LeadDetailDialogs";
 import { LeadDetailHeader } from "@/features/crm/components/LeadDetailHeader";
+import { LeadDetailSidebar } from "@/features/crm/components/LeadDetailSidebar";
 import { LeadTimeline } from "@/features/crm/components/LeadTimeline";
 import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useLeadDetailPage } from "@/features/crm/hooks/useLeadDetailPage";
@@ -19,10 +20,14 @@ export function LeadDetailPage() {
   const { lead, detail, members, converted, setDialog } = page;
   const backButton = <BackLinkButton to={LEADS_MANAGEMENT_PATH} label="Back to leads" />;
 
-  if (detail.isLoading) return <DetailPageLoading />;
+  // Reloads after a save keep the page on screen; the spinner is only for the first load of a lead.
+  if ((detail.isLoading && lead?.id !== leadId) || members.isLoading) {
+    return <DetailPageLoading backButton={backButton} />;
+  }
   if (detail.error) {
     return (
       <PageContent>
+        {backButton}
         <ErrorBanner message={detail.error} onRetry={() => void detail.reload()} />
       </PageContent>
     );
@@ -30,8 +35,11 @@ export function LeadDetailPage() {
   if (!lead) {
     return (
       <PageContent>
-        <p className="text-sm text-muted-foreground">This lead is not available.</p>
         {backButton}
+        <div className="rounded-xl border border-border bg-card px-4 py-12 text-center">
+          <p className="font-semibold">Lead not available</p>
+          <p className="text-sm text-muted-foreground">It may have been removed, or you do not have access.</p>
+        </div>
       </PageContent>
     );
   }
@@ -53,25 +61,31 @@ export function LeadDetailPage() {
         onHistory={() => setDialog("history", true)}
         onDelete={() => setDialog("delete", true)}
         onConvert={() => setDialog("convert", true)}
-        onQuickAction={page.prompt.armQuickAction}
         onEditFollowUp={() => setDialog("followUp", true)}
       />
-      <LeadComposer
-        composer={page.composer}
-        defaultOwnerId={lead.owner_id ?? page.teamMemberId ?? ""}
-        ownerOptions={members.ownerOptions}
-        memberOptions={members.memberOptions}
-        notesOnly={converted}
-      />
-      <LeadTimeline
-        entries={page.entries}
-        memberName={members.memberName}
-        currentMemberId={page.teamMemberId}
-        isAdmin={canCrm("deleteLeads")}
-        canEdit={!converted}
-        actions={page.timelineActions}
-        onCloseEntry={page.closeEntry}
-      />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-4 lg:order-last">
+          <LeadDetailSidebar lead={lead} onQuickAction={page.prompt.armQuickAction} />
+        </div>
+        <div className="min-w-0 space-y-4">
+          <LeadComposer
+            composer={page.composer}
+            defaultOwnerId={lead.owner_id ?? page.teamMemberId ?? ""}
+            ownerOptions={members.ownerOptions}
+            memberOptions={members.memberOptions}
+            notesOnly={converted}
+          />
+          <LeadTimeline
+            entries={page.entries}
+            memberName={members.memberName}
+            currentMemberId={page.teamMemberId}
+            isAdmin={canCrm("deleteLeads")}
+            canEdit={!converted}
+            actions={page.timelineActions}
+            onCloseEntry={page.closeEntry}
+          />
+        </div>
+      </div>
       <LeadDetailDialogs page={page} lead={lead} />
     </PageContent>
   );

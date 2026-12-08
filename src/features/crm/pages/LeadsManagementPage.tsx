@@ -51,25 +51,27 @@ export function LeadsManagementPage() {
       <CrmTabsNav />
       <LeadsPageToolbar page={page} views={views} bulk={bulk} exporter={exporter} />
 
-      <LeadsListView
-        leads={page.pageLeads}
-        totalCount={page.filtered.length}
-        columns={page.columns}
-        isLoading={page.query.isLoading}
-        emptyMessage={page.emptyMessage}
-        selectable
-        selectedIds={page.selection.selectedSet}
-        allRenderedSelected={page.selection.allRenderedSelected}
-        onToggle={page.selection.toggle}
-        onToggleRendered={page.selection.toggleRendered}
-        page={page.pagination.page}
-        pageCount={page.pagination.pageCount}
-        onPageChange={page.pagination.setPage}
-        showPagination={page.pagination.showPagination}
-        canEditLead={page.canEditLead}
-        onEditLead={form.openEditDialog}
-        showDeleted={page.showDeleted}
-      />
+      {page.query.error ? null : (
+        <LeadsListView
+          leads={page.pageLeads}
+          totalCount={page.filtered.length}
+          columns={page.columns}
+          isLoading={page.query.isLoading}
+          emptyMessage={page.emptyMessage}
+          selectable
+          selectedIds={page.selection.selectedSet}
+          allRenderedSelected={page.selection.allRenderedSelected}
+          onToggle={page.selection.toggle}
+          onToggleRendered={page.selection.toggleRendered}
+          page={page.pagination.page}
+          pageCount={page.pagination.pageCount}
+          onPageChange={page.pagination.setPage}
+          showPagination={page.pagination.showPagination}
+          canEditLead={page.canEditLead}
+          onEditLead={form.openEditDialog}
+          showDeleted={page.showDeleted}
+        />
+      )}
     </PageShell>
   );
 }

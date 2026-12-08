@@ -8,6 +8,7 @@ import { formatInr } from "@/features/crm/utils/leadListFormatUtils";
 import { VirtualizedList } from "@/shared/components/VirtualizedList";
 import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/shared/constants/virtualizedList";
 import { cn } from "@/shared/lib/utils";
+import { Progress } from "@/shared/ui/progress";
 
 /** Stable reference so VirtualizedList does not rebuild row keys every render. */
 const getLeadKey = (lead: Lead) => lead.id;
@@ -56,6 +57,7 @@ export function LeadBoardColumn({
           {formatInr(sumExpectedValue(leads))} · {stage.probability}%
         </span>
       </header>
+      <Progress value={stage.probability} className="mx-3 mb-2 h-1 w-auto" aria-label="Stage win chance" />
       <VirtualizedList
         items={leads}
         estimateSize={LEAD_BOARD_CARD_ESTIMATE_PX}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
+import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadsTableRowProps } from "@/features/crm/types/listComponents";
@@ -45,7 +46,13 @@ export function LeadsTableRow({
       case "company": return muted(row.company);
       case "phone": return muted(formatPhone(row.phone));
       case "email": return muted(row.email);
-      case "stage": return <LeadStageBadge stage={row.stage} />;
+      case "stage":
+        return (
+          <div className="space-y-1">
+            <LeadStageBadge stage={row.stage} />
+            <LeadWinProgress stage={row.stage} />
+          </div>
+        );
       case "owner":
         return row.owner ? (
           <span className="flex min-w-0 items-center gap-2">
@@ -62,7 +69,6 @@ export function LeadsTableRow({
       case "last_activity": return muted(formatIstDate(row.last_activity_at));
       case "source": return muted(picklistLabel("source", row.source));
       case "industry": return muted(picklistLabel("industry", row.industry));
-      case "score": return muted(row.lead_score === null ? null : String(row.lead_score));
       case "created": return formatIstDate(row.created_at);
     }
   };

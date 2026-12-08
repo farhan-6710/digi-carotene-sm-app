@@ -17,7 +17,7 @@ describe("leadSummaryUtils", () => {
   test("weights pipeline value by stage win %", () => {
     const leads = [makeTestLead({ stage: "proposal_sent", expected_value_monthly: 10000 })];
 
-    expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG)).toEqual({ count: 1, value: 10000, weighted: 6000 });
+    expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG)).toEqual({ count: 1, value: 10000, weighted: 7500 });
   });
 
   test("counts only wins moved this month", () => {

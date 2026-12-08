@@ -18,19 +18,23 @@ export function LeadsSummaryCards({ leads, onSelect }: LeadsSummaryCardsProps) {
   const channelOf = new Map(
     picklists.filter((item) => item.type === "source").map((item) => [item.key, item.category]),
   );
+  const channelFor = (lead: (typeof leads)[number]) => channelOf.get(lead.source ?? "");
   const byStage = (list: typeof leads, stages: LeadStage[]) =>
     stages.map((stage) => ({ label: stageLabel(stage), value: leadsInStages(list, [stage]).length }));
 
   return (
-    <div className="grid grid-cols-2 items-start gap-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
       <CrmSummaryCard label="All leads" value={leads.length} onClick={() => onSelect("all")} />
       <CrmSummaryCard
         label="New"
         value={fresh.length}
-        rows={CHANNELS.map(({ key, label }) => ({
-          label,
-          value: fresh.filter((lead) => channelOf.get(lead.source ?? "") === key).length,
-        }))}
+        rows={[
+          ...CHANNELS.map(({ key, label }) => ({ label, value: fresh.filter((lead) => channelFor(lead) === key).length })),
+          {
+            label: "Other / not set",
+            value: fresh.filter((lead) => !CHANNELS.some(({ key }) => channelFor(lead) === key)).length,
+          },
+        ]}
       />
       <CrmSummaryCard
         label="In progress"

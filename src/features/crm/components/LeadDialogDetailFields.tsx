@@ -1,7 +1,5 @@
-import { LEAD_SCORE_OPTIONS } from "@/features/crm/constants/leadFormOptions";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
-import type { LeadScore } from "@/features/crm/types/types";
 import { needsExpectedValue } from "@/features/crm/utils/leadStageUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
@@ -11,7 +9,7 @@ import { TagInput } from "@/shared/components/TagInput";
 
 const fieldLabel = "block text-xs font-semibold text-muted-foreground";
 
-/** Service interest · Expected value · Industry · City · Score · Tags · First note. */
+/** Service interest · Expected value · Industry · City · Tags · First note. */
 export function LeadDialogDetailFields({
   values,
   onFieldChange,
@@ -71,20 +69,6 @@ export function LeadDialogDetailFields({
             options={toOptions("city").map((option) => ({ ...option, value: option.label }))}
             placeholder="Hyderabad"
             listTitle="City"
-            disabled={disabled}
-            openDownward
-          />
-        </div>
-      </div>
-      <div className={fieldLabel}>
-        <span>Score (optional)</span>
-        <div className="mt-2">
-          <ComboBox
-            value={values.leadScore === null ? "" : String(values.leadScore)}
-            onChange={(score) => onFieldChange("leadScore", score ? (Number(score) as LeadScore) : null)}
-            options={LEAD_SCORE_OPTIONS}
-            placeholder="No score"
-            listTitle="Score"
             disabled={disabled}
             openDownward
           />
