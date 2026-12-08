@@ -108,8 +108,8 @@ src/
 
 ## 11. Security and scope
 
-- No secrets in source, docs or `VITE_*` variables. `VITE_*` values are public: they ship in the browser bundle.
-- Never commit `.env*` or `scripts/php/config.php` (keys kept for the removed PHP; gitignored).
+- No secrets in source or docs. Keys go in `config.php`; only `public-config.php` may send values to the browser, and only public ones.
+- Never commit `.env*` or `scripts/php/config.php` (the one key file; gitignored).
 - Validate all user input. Show friendly errors; never leak internals.
 - Preserve all existing behaviour. No new features during a refactor.
 - Ask the owner before any change to behaviour, data, auth, RLS or integrations.

@@ -1,10 +1,6 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  readonly VITE_SUPABASE_URL: string;
-  readonly VITE_SUPABASE_PUBLISHABLE_KEY: string;
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
+/** Set by /php/public-config.php (from scripts/php/config.php) before the app loads. */
+interface Window {
+  __APP_CONFIG__?: { supabaseUrl: string; supabasePublishableKey: string };
 }

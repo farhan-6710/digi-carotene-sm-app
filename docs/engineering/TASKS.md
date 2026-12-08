@@ -19,7 +19,9 @@ Current work. Update this file at the end of every step.
 - [ ] Signed-in check of the six CRM tabs.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 
-- [ ] PHP removed: delete the Hostinger crons. Keep `public_html/php/config.php`, the Resend key and GitHub secrets. See [php-features.md](./php-features.md).
+- [ ] PHP removed: delete the Hostinger crons. Keep `public_html/php/config.php` and the Resend key. See [php-features.md](./php-features.md).
+
+- [ ] Keys moved to `config.php`: add `supabase_publishable_key` to local and server `config.php` **before** deploying; then delete `.env` / `.env.local` and the `VITE_*` GitHub secrets. See [deploy.md](./deploy.md).
 
 ## Accepted for V1
 

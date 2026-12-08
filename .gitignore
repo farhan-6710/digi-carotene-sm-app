@@ -36,7 +36,6 @@ dist-ssr
 scripts/php/config.php
 .vercel
 .env*
-!.env.example
 
 # Local-only notes (this repository is public)
 *.private.md

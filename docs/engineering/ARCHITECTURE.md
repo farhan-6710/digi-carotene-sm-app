@@ -11,7 +11,8 @@ How the app is built. Rules for changing it: [RULES.md](./RULES.md).
 | Build | Vite 8, Bun (package manager + test runner) |
 | Backend | Supabase: Postgres, Auth, RLS. No custom Node API. |
 | Edge function | `supabase/functions/assistant` (Deno, Gemini) for the Growth assistant |
-| Crons / email | None. PHP was removed: [php-features.md](./php-features.md) |
+| Config / keys | `config.php`; PHP only serves the public Supabase values (`scripts/php/public-config.php`) |
+| Crons / email | None. Removed: [php-features.md](./php-features.md) |
 | Growth sync | Browser TypeScript: Meta Graph API + Google Ads REST ([growth-integrations.md](./growth-integrations.md)) |
 | Hosting | Static `dist/` on Hostinger via GitHub Actions FTP ([deploy.md](./deploy.md)) |
 

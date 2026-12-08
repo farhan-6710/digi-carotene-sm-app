@@ -1,3 +1,6 @@
-# PHP is removed (docs/engineering/php-features.md). This folder only keeps config.php
-# (keys) on the server. Block all web access to it.
+# Block the folder (config.php holds the keys); allow only the public config loader.
 Require all denied
+
+<Files "public-config.php">
+  Require all granted
+</Files>

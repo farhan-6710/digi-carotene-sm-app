@@ -1,8 +1,8 @@
 # PHP features (removed)
 
-PHP on Hostinger (`scripts/php/`) was removed on 2026-12-08. No cron runs and no email is sent.
+PHP features on Hostinger were removed on 2026-12-08. No cron runs and no email is sent. The only PHP left is `scripts/php/public-config.php`, which serves the public Supabase values ([deploy.md](./deploy.md)).
 
-**Keys and config stay.** `public_html/php/config.php` stays on the server (the deploy never uploads or deletes it), and deploy uploads `scripts/php/.htaccess` there to block all web access. `scripts/php/config.example.php` is the template. It holds only the Supabase and Resend keys (cron and digest keys were removed). Keep the Resend key and the `VITE_GROWTH_PHP_BASE_URL` GitHub secret.
+**Keys stay** in `config.php` (template `scripts/php/config.example.php`): Supabase and Resend. Cron and digest keys were removed.
 This file lists what it did, so it can be brought back. The code is in git history: the last
 commit that has `scripts/php/` is the parent of the commit that removed it
 (`git log --diff-filter=D -- scripts/php`).
@@ -34,6 +34,6 @@ Kept so nothing needs a migration, and so the features can return:
 
 1. Restore `scripts/php/` from git history and fix the meeting invite time (it used a fixed 10:00 start).
 2. Restore the services (`phpEndpointService.ts`, `meetingInviteService.ts`, `customReportEmailService.ts`), the email modal and the reminder pickers; replace the `PHP_DISABLED_MESSAGE` toasts.
-3. Add `VITE_GROWTH_PHP_BASE_URL` back to `vite-env.d.ts`, `.github/workflows/deploy.yml` and GitHub secrets, and copy `scripts/php` + `brandManifest.json` into the deploy bundle again.
-4. Check `public_html/php/config.php` still has the Supabase `service_role` key, Resend key (template: `scripts/php/config.example.php`). Add back `cron_secret`, `portal_posts_url` and `portal_tasks_url` for the crons and digests. Replace `scripts/php/.htaccess` with the old one that only blocks `config.php` and `lib/`.
+3. Point the app at `/php` for the endpoints, and copy the restored files + `brandManifest.json` into the deploy bundle.
+4. Check `public_html/php/config.php` still has the Supabase `service_role` key, Resend key (template: `scripts/php/config.example.php`). Add back `cron_secret`, `portal_posts_url` and `portal_tasks_url` for the crons and digests. Update `scripts/php/.htaccess` to allow the restored endpoints and block `lib/`.
 5. Add the Hostinger crons: post and task digests at midnight, reminders every 5 minutes, overdue digest at 10:00 IST, purge daily.
