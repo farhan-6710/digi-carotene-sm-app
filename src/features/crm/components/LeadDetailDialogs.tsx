@@ -43,7 +43,7 @@ export function LeadDetailDialogs({ page, lead }: LeadDetailDialogsProps) {
         open={open.delete}
         onOpenChange={(value) => setDialog("delete", value)}
         title="Remove this lead?"
-        description="It moves to Deleted and can be restored for 30 days."
+        description="It moves to Deleted, where an admin can restore it."
         confirmLabel="Remove"
         confirmVariant="destructive"
         onConfirm={page.deleteLead}

@@ -129,7 +129,7 @@ Then run `tsc`. Use `git mv` so the history follows the file.
 ## 12. When to stop and ask the owner
 
 - The split would change behaviour, markup, data, auth, RLS or an integration.
-- A file looks unused but is referenced outside `src/` (PHP, docs, edge function).
+- A file looks unused but is referenced outside `src/` (docs, edge function).
 - A recipe does not fit, or a file is still over 120 lines after every recipe was applied.
 
 ## 13. De-duplicate near-copies
@@ -259,7 +259,6 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 - **Recharts children** must stay direct children of the chart. Return a keyed array from a render function instead of wrapping them in a component.
 - **`cn`** comes from the `cn` package: do not assume Tailwind class merging when sharing markup.
 
-## 25. PHP and the edge function
+## 25. The edge function
 
-- PHP (`scripts/php/`): one job per file. Data calls go in `lib/*Queries.php`, email bodies in `lib/*Html.php`, request parsing in a small `lib/` helper; the cron or endpoint file only wires them. Check with `php -l`, and compare output on sample data before and after a change.
 - Edge function (`supabase/functions/assistant/`): keep Deno-only code (`Deno.serve`, `Deno.env`, `jsr:` imports) in `index.ts` and `gemini.ts`. Put pure logic in files with no Deno APIs (`request.ts`, `geminiStream.ts`) and test them with `bun test`.

@@ -4,7 +4,7 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 
 ## Decisions
 
-- **No Node API.** The browser talks to Supabase directly; PHP on Hostinger is email/cron only.
+- **No server code.** The browser talks to Supabase directly. PHP (emails, reminders, crons) was removed: [php-features.md](./php-features.md).
 - **Build-time env.** `VITE_*` values are compiled into `dist/`; production has no `.env`.
 - **Growth sync runs in the browser.** Connect + "Refetch data" pull Meta / Google data into Supabase; dashboards read cached rows. There is no Growth cron.
 - **Picklists store stable `key` text**, not uuid FKs, so renaming a label never breaks reports (Sales CRM).
@@ -14,12 +14,11 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 
 ## Gotchas
 
-- A push to `main` runs `.github/workflows/deploy.yml` and publishes to the live site (`dist/`, `php/`, `brandManifest.json` into `php/`; not `docs/`).
+- A push to `main` runs `.github/workflows/deploy.yml` and publishes to the live site (`dist/` and `.htaccess`; not `docs/`).
 - The GitHub repository is **public**. Never commit secrets or unfixed vulnerability details; keep those in `*.private.md` files (gitignored).
-- PHP endpoints the browser calls (`send_custom_report.php`, `send_meeting_invite.php`) check the Supabase session and team role (`requireTeamUser`). `cron_secret` is for server crons only and must never be in a `VITE_*` variable.
 
 - Meta Page Insights reject the raw system-user token (`#190`); the app exchanges it for a Page token. `(#10) Application does not have permission` means the asset is not assigned to the system user.
-- Some browsers block Google Ads REST (CORS). Retry in Chromium; there is no PHP fallback.
+- Some browsers block Google Ads REST (CORS). Retry in Chromium; there is no server fallback.
 - Instagram follower history is capped at 30 days by Meta; posts and ads backfill 90 days.
 - Missing `VITE_SUPABASE_*` at build time gives a blank app (`supabaseClient` throws, `#root` stays empty).
 - Migration `108` changed `clients` RLS; deploy the matching frontend right after running it.

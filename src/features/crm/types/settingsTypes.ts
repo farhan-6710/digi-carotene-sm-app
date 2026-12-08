@@ -75,11 +75,7 @@ export type AssignmentRuleFormValues = {
   active: boolean;
 };
 
-export type SalesNotificationKey =
-  | "follow_up_reminders"
-  | "overdue_digest"
-  | "new_lead_assigned"
-  | "email_reminders";
+export type SalesNotificationKey = "new_lead_assigned";
 
 export type SalesNotificationToggle = {
   key: SalesNotificationKey;

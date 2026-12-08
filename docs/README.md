@@ -10,7 +10,8 @@ Start here. One fact lives in one file.
 | | [DESIGN.md](./engineering/DESIGN.md) | Visual and UX system |
 | | [SECURITY.md](./engineering/SECURITY.md) | Auth, roles, RLS, secrets |
 | | [database.md](./engineering/database.md) | Tables and migrations |
-| | [deploy.md](./engineering/deploy.md) | Hostinger deploy and crons |
+| | [deploy.md](./engineering/deploy.md) | Hostinger deploy |
+| | [php-features.md](./engineering/php-features.md) | Removed PHP emails, reminders and crons, and how to bring them back |
 | | [growth-integrations.md](./engineering/growth-integrations.md) | Meta and Google Ads |
 | `product/` | [PRD.md](./product/PRD.md) | What the product does |
 | | [sales-crm.md](./product/sales-crm.md) | Sales CRM decisions and setup |

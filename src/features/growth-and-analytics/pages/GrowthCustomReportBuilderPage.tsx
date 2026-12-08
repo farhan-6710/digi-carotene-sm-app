@@ -1,5 +1,4 @@
 import { CustomReportBuilderForm } from "@/features/growth-and-analytics/components/custom-report/CustomReportBuilderForm";
-import { CustomReportEmailModal } from "@/features/growth-and-analytics/components/custom-report/CustomReportEmailModal";
 import { useCustomReportBuilder } from "@/features/growth-and-analytics/hooks/reports/useCustomReportBuilder";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
@@ -13,10 +12,7 @@ export function GrowthCustomReportBuilderPage() {
     accountsError,
     accountsEmpty,
     isGenerating,
-    isSending,
     hasPdf,
-    emailOpen,
-    setEmailOpen,
     setKind,
     setPlatform,
     setAccounts,
@@ -50,15 +46,9 @@ export function GrowthCustomReportBuilderPage() {
         onDateChange={setDate}
         onGenerate={() => void generate()}
         onDownload={download}
-        onOpenEmail={() => setEmailOpen(true)}
+        onOpenEmail={sendEmail}
       />
 
-      <CustomReportEmailModal
-        open={emailOpen}
-        onOpenChange={setEmailOpen}
-        isSending={isSending}
-        onSend={sendEmail}
-      />
     </PageContent>
   );
 }

@@ -73,7 +73,7 @@ export function LeadsListView({
       <div className="hidden md:block">
         <DirectoryTable
           title={showDeleted ? "Deleted leads" : "Leads"}
-          description={`${totalCount} lead${totalCount === 1 ? "" : "s"}${showDeleted ? " · restorable for 30 days after deletion" : ""}`}
+          description={`${totalCount} lead${totalCount === 1 ? "" : "s"}${showDeleted ? " · admins can restore them" : ""}`}
           gridClass=""
           gridStyle={gridStyle}
           columns={headers}

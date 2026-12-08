@@ -48,7 +48,6 @@ Plan item approvals: Manager/Admin dropdown → admin or manager; Client → adm
 - **Shoot bookings**: team reads all; only admin/manager update (migration 098). Other clients' busy times come from `fetch_shoot_busy_slots` (times only).
 - **Sales CRM**: role-based RLS on leads, children, settings and audit; also tightens `clients` (migration 108).
 - **Growth tables**: the UI scopes by `client_id`.
-- **PHP crons** use the `service_role` key and bypass RLS.
 
 Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan` with the token. These functions exist so guests can read one record without table access.
 
@@ -57,13 +56,12 @@ Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan`
 | Secret | Where it lives |
 |--------|----------------|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Local `.env`, GitHub Actions secrets. Public by design (anon key). |
-| `VITE_GROWTH_PHP_BASE_URL` | Local `.env`, GitHub Actions secrets. Not a secret: browser-called PHP checks the Supabase session and team role. |
-| Supabase `service_role` key, `cron_secret` (server crons only, never in `VITE_*`), Resend key | `public_html/php/config.php` (from `config.example.php`; gitignored, blocked by `scripts/php/.htaccess`) |
+| Supabase `service_role` key | Supabase dashboard only. Nothing in this app uses it since PHP was removed. |
 | `GEMINI_API_KEY` | Supabase Edge Function secrets (`supabase/functions/assistant`) |
 | Meta system-user token, Google Ads developer token / OAuth client / refresh token | Stored per account in `growth_ad_accounts` / `growth_organic_accounts` |
 | FTP credentials | GitHub Actions secrets |
 
-Never commit `.env*` or `scripts/php/config.php`. Admins should use an `@digicarotene.com` email with 2FA on.
+Never commit `.env*`. Admins should use an `@digicarotene.com` email with 2FA on.
 
 ## Open findings
 

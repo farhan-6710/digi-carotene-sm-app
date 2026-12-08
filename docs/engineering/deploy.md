@@ -21,8 +21,7 @@ RewriteRule . /index.html [L]
 </IfModule>
 ```
 
-3. **`php/`** folder as `public_html/php/` (crons + `config.php`). Do not overwrite `config.php` blindly.
-4. **`brandManifest.json`** into `public_html/php/` (PHP reads the agency name from it). `docs/` is not uploaded.
+`docs/` is not uploaded. There is no PHP and no cron: [php-features.md](./php-features.md).
 
 Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
 
@@ -37,9 +36,8 @@ Repo **Settings → Secrets and variables → Actions** must include:
 | `FTP_HOST` / `FTP_USERNAME` / `FTP_PASSWORD` | Hostinger FTP (use hPanel FTP hostname/IP, not a Cloudflare-proxied domain; CI uses FTPS on port 21) |
 | `VITE_SUPABASE_URL` | Baked into JS at build time |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Baked into JS at build time (anon key) |
-| `VITE_GROWTH_PHP_BASE_URL` | Hostinger PHP base URL, e.g. `https://digicarotene.in/php` (custom report email, meeting invites; PHP checks the user's Supabase session) |
 
-Without the two Supabase `VITE_*` secrets, CI builds a blank app — `supabaseClient` throws and `#root` stays empty. Custom report email and meeting invites need `VITE_GROWTH_PHP_BASE_URL` (Meta/Google sync is browser TypeScript — no PHP).
+Without the two Supabase `VITE_*` secrets, CI builds a blank app — `supabaseClient` throws and `#root` stays empty.
 
 ## After deploy
 
@@ -53,14 +51,3 @@ The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`
 bunx supabase functions deploy assistant --project-ref <project-ref>
 ```
 
-### Hostinger cron Commands
-
-| Job | Command script |
-| --- | --- |
-| Post digest | `public_html/php/send_midnight_post_digest.php` |
-| Task digest | `public_html/php/send_midnight_task_digest.php` |
-| Sales reminders (every 5 min) | `public_html/php/send_sales_reminders.php` |
-| Sales overdue digest (10:00 IST) | `public_html/php/send_sales_digest.php` |
-| CRM purge (daily) | `public_html/php/purge_crm_expired.php` |
-
-Growth sync is browser TypeScript, not PHP. `send_custom_report.php` and `send_meeting_invite.php` are called from the app.

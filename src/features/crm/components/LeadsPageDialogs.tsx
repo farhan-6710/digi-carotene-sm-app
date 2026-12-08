@@ -27,7 +27,7 @@ export function LeadsPageDialogs({
         open={bulk.deleteConfirm.open}
         onOpenChange={bulk.deleteConfirm.onOpenChange}
         title={bulk.deleteConfirm.title}
-        description="Deleted leads stay restorable for 30 days from the Deleted view."
+        description="Deleted leads can be restored from the Deleted view."
         confirmLabel="Delete"
         confirmVariant="destructive"
         loading={bulk.isWorking}

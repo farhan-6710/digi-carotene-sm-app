@@ -80,7 +80,7 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 
 ### Notifications
 
-- Types: `approval`, `post_digest` (midnight cron), `task`, `task_digest` (midnight high-priority cron), plus CRM types. Dismiss or review marks them read.
+- Types: `approval`, `post_digest`, `task`, `task_digest` (digests no longer created: [php-features.md](../engineering/php-features.md)), plus CRM types. Dismiss or review marks them read.
 
 ### Share links
 

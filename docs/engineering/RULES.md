@@ -20,16 +20,16 @@ Mandatory for every change, human or agent. If a rule blocks you, stop and ask t
 
 ## 2. File size
 
-- **Hard limit: 120 lines per source file** (`.ts`, `.tsx`, `.php`). Split when larger.
+- **Hard limit: 120 lines per source file** (`.ts`, `.tsx`). Split when larger.
 - Exempt: shadcn primitives in `src/shared/ui/` (lowercase file names), `*.test.ts`, SQL migrations, docs.
-- ESLint `max-lines` is an **error** for `src/`: `bun run lint` fails on a file over 120 lines. PHP and the edge function follow the same limit by review. How to split: [PLAYBOOK.md](./PLAYBOOK.md).
+- ESLint `max-lines` is an **error** for `src/`: `bun run lint` fails on a file over 120 lines. The edge function follows the same limit by review. How to split: [PLAYBOOK.md](./PLAYBOOK.md).
 
 ## 3. Folders
 
 ```
 src/
   app/          Router, App shell, route tables (app/routes/)
-  services/     All data access (Supabase, Meta, Google Ads, PHP endpoints), one folder per domain: services/<domain>/
+  services/     All data access (Supabase, Meta, Google Ads), one folder per domain: services/<domain>/
   features/<feature>/
     components/ Presentational UI
     constants/  Static data, enums, config, magic numbers
@@ -109,7 +109,7 @@ src/
 ## 11. Security and scope
 
 - No secrets in source, docs or `VITE_*` variables. `VITE_*` values are public: they ship in the browser bundle.
-- Never commit `.env*` or `scripts/php/config.php`.
+- Never commit `.env*` or `scripts/php/config.php` (left from the removed PHP; gitignored).
 - Validate all user input. Show friendly errors; never leak internals.
 - Preserve all existing behaviour. No new features during a refactor.
 - Ask the owner before any change to behaviour, data, auth, RLS or integrations.

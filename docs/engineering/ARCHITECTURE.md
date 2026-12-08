@@ -11,7 +11,7 @@ How the app is built. Rules for changing it: [RULES.md](./RULES.md).
 | Build | Vite 8, Bun (package manager + test runner) |
 | Backend | Supabase: Postgres, Auth, RLS. No custom Node API. |
 | Edge function | `supabase/functions/assistant` (Deno, Gemini) for the Growth assistant |
-| Crons / email | PHP 8.2 on Hostinger (`scripts/php/`), Resend |
+| Crons / email | None. PHP was removed: [php-features.md](./php-features.md) |
 | Growth sync | Browser TypeScript: Meta Graph API + Google Ads REST ([growth-integrations.md](./growth-integrations.md)) |
 | Hosting | Static `dist/` on Hostinger via GitHub Actions FTP ([deploy.md](./deploy.md)) |
 
@@ -20,7 +20,7 @@ How the app is built. Rules for changing it: [RULES.md](./RULES.md).
 Data flows one way. Each layer has one job.
 
 ```
-page → hook → service → Supabase / Meta / Google / PHP
+page → hook → service → Supabase / Meta / Google
   └ component (presentational)
 ```
 
@@ -71,7 +71,7 @@ Tables, relationships and migrations: [database.md](./database.md).
 
 ## Brand
 
-`brandManifest.json` at the repo root is the single source of truth for agency name, tagline, SEO title/description, contact details, assistant name, portal labels, and logo paths. Typed access: `BRAND` from `src/shared/constants/brand.ts` (`src/shared/types/brand.ts`). That file imports the JSON with a relative path (`../../../brandManifest.json`) — the one allowed import outside `@/`, because the owner keeps the manifest at the repo root. A Vite `transformIndexHtml` plugin injects escaped `seo.title` and `seo.description` into `index.html` (no extra tags yet). Portal `routeBase` in the manifest is documentation only; routing uses `TEAM_PORTAL_BASE_PATH` / `CLIENT_PORTAL_BASE_PATH` in `src/shared/constants/routes.ts`. Storage keys that contain the brand slug stay hard-coded so preferences are not reset. Outside `src/`: PHP reads the manifest (`brandName()` in `scripts/php/lib/bootstrap.php`; deploy copies it into `php/`), and the assistant edge function receives `brandName` / `assistantName` in the request context. Old migrations keep their hard-coded strings.
+`brandManifest.json` at the repo root is the single source of truth for agency name, tagline, SEO title/description, contact details, assistant name, portal labels, and logo paths. Typed access: `BRAND` from `src/shared/constants/brand.ts` (`src/shared/types/brand.ts`). That file imports the JSON with a relative path (`../../../brandManifest.json`) — the one allowed import outside `@/`, because the owner keeps the manifest at the repo root. A Vite `transformIndexHtml` plugin injects escaped `seo.title` and `seo.description` into `index.html` (no extra tags yet). Portal `routeBase` in the manifest is documentation only; routing uses `TEAM_PORTAL_BASE_PATH` / `CLIENT_PORTAL_BASE_PATH` in `src/shared/constants/routes.ts`. Storage keys that contain the brand slug stay hard-coded so preferences are not reset. Outside `src/`: the assistant edge function receives `brandName` / `assistantName` in the request context. Old migrations keep their hard-coded strings.
 
 ## Auth flow (summary)
 

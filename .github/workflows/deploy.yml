@@ -19,7 +19,6 @@ jobs:
           # Vite bakes these into the JS at build time (no server .env in production).
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          VITE_GROWTH_PHP_BASE_URL: ${{ secrets.VITE_GROWTH_PHP_BASE_URL }}
         run: |
           bun install
           bun run build
@@ -28,8 +27,6 @@ jobs:
         run: |
           mkdir -p deployment-bundle
           cp -r dist/* deployment-bundle/
-          cp -r scripts/php deployment-bundle/php
-          cp brandManifest.json deployment-bundle/php/brandManifest.json
           cp .htaccess deployment-bundle/
 
       # Hostinger needs explicit FTPS on 21. Plain FTP often hangs with

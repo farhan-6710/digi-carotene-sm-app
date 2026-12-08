@@ -10,9 +10,8 @@ Current work. Update this file at the end of every step.
 
 ## Brand strings outside `src/`
 
-- PHP reads the agency name from `brandManifest.json` (`brandName()` / `brandManifest()` in `scripts/php/lib/bootstrap.php`); deploy copies the manifest next to the PHP files.
 - The assistant edge function gets `brandName` / `assistantName` from `BRAND` in the request context.
-- Kept on purpose: `resend_from` in `config.php` (must match the verified Resend domain), company email domains in `team-management/constants/adminSecurity.ts` (security rule, not copy), and old migrations (never edited).
+- Kept on purpose: company email domains in `team-management/constants/adminSecurity.ts` (security rule, not copy), and old migrations (never edited).
 
 ## Waiting on the owner (only things code cannot do)
 
@@ -20,12 +19,15 @@ Current work. Update this file at the end of every step.
 - [ ] Signed-in check of the six CRM tabs.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 
+- [ ] PHP removed: delete the Hostinger crons, delete `public_html/php/` (holds `config.php` secrets; deploy will not remove it), revoke the Resend API key, and delete the `VITE_GROWTH_PHP_BASE_URL` GitHub secret. See [php-features.md](./php-features.md).
+
 ## Accepted for V1
 
 - Team roles are enforced in the UI only (security finding 4).
 
 ## Done
 
+- 2026-12-08 — PHP removed: emails, reminders, digests and the CRM purge. Meeting invite and report email show a "PHP temporarily disabled" toast; Reminder pickers and reminder/digest toggles removed. What it did and how to restore it: [php-features.md](./php-features.md).
 - 2026-12-08 — Refactor closed. Removed needless `export`s and the last dead constants (digest rules now live only in PHP), split `lib/brand.php` out of `bootstrap.php`, renamed the package to `digi-carotene-sm-app`, moved PLAYBOOK to `engineering/`, deleted `docs/refactor/`. Owner confirmed: migration 110 applied, Meta / Google tokens and `cron_secret` rotated, `public_html/docs/` deleted, signed-in smoke test done.
 - 2026-12-08 — Owner items resolved in code. Bugs: Needs attention sorts high priority first (same as the PHP digest); reports count every post not posted or scheduled as "in progress"; ad set learning back label; Meta spend keeps 2 decimals; report file names from `BRAND`. Removed fake UI: Growth Reports page and "Generate Report" demo toast, dummy client report page, contribution-graph mock (now real data), dashboard sparklines, campaign Changes mock (now a coming-soon tab). Removed ~60 unused exports and files (dead Meta sync helpers, unused services from complexity item 12, unused props / constants). Assistant tool runners moved to `services/growth/`. Security: report email and meeting invite check the Supabase session and team role (`requireTeamUser`), browser cron secret removed, deploy no longer uploads `docs/`, migration 110 for growth account RLS. Brand: PHP and the assistant read the manifest. Deleted `vercel.json`, `public/image.png`. `CLAUDE.md` draft dropped (`AGENTS.md` is the loaded rulebook). Gates: tsc, lint 0 problems, 319 tests, build, `php -l`, edge type-check.
 - 2026-12-08 — Phase 5 complete: CRM pages and dialogs split (page hooks, `LeadsPageActions` / `LeadsPageToolbar` / `LeadsPageDialogs`, `LeadDetailDialogs`, `MyDayRowItem` without mutation, `LeadFilterSelect`, `LeadSortControl`, owner / follow-up fields, `useStageChangeForm`); PHP digests split into query / HTML files with shared `idsFromRows`, custom report helpers in `lib/customReport.php`; assistant edge function split (`request.ts`, `geminiStream.ts`, paid / organic tool files) with tests; `max-lines` is an error; `scripts/refactor/` deleted. Gates: tsc, lint 0 problems, 325 tests, build.
