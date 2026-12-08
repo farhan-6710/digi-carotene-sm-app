@@ -1,6 +1,6 @@
-# Database migrations
+# Database migrations (archive)
 
-All schema changes go here as **new numbered files**. Do not edit older migrations after they have been applied.
+These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in [`supabase/migrations/`](../../supabase/migrations) via `bun run db:new <name>` and are applied with `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
 
 ## Brand-new Supabase project
 
@@ -111,8 +111,8 @@ Skip any step that is already reflected in your database.
 
 ## Adding a new change
 
-1. Create the next file: `NNN_<short_description>.sql` (next free number)
-2. Document what it does in a header comment
+1. `bun run db:new <short_description>` creates `supabase/migrations/<timestamp>_<short_description>.sql`
+2. Write the SQL with a header comment saying what it does, then `bun run db:push`
 3. Update [`docs/engineering/database.md`](../../docs/engineering/database.md) if tables or relationships change.
 
 Do **not** recreate monolithic setup/reset scripts.

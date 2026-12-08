@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { LeadCard } from "@/features/crm/components/LeadCard";
 import { LeadsTableRow } from "@/features/crm/components/LeadsTableRow";
 import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/features/crm/constants/leadColumns";
-import { SKELETON_LEADS } from "@/features/crm/constants/skeletons";
+import { buildSkeletonLeads } from "@/features/crm/constants/skeletons";
 import type { LeadsListViewProps } from "@/features/crm/types/listComponents";
 import { leadGridStyle } from "@/features/crm/utils/leadColumnUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
@@ -11,6 +11,7 @@ import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { Phantom } from "@/shared/components/Phantom";
 import type { DirectoryTableColumn } from "@/shared/types/directory";
+import { skeletonRowCount } from "@/shared/utils/skeletonRowCount";
 
 /** Leads in the shared directory table (cards below md), one page at a time from the list hook. */
 export function LeadsListView({
@@ -34,8 +35,8 @@ export function LeadsListView({
   toolbar,
 }: LeadsListViewProps) {
   // While loading, the real table and cards are filled with placeholders for phantom-ui to measure.
-  const leads = isLoading ? SKELETON_LEADS : loadedLeads;
-  const totalCount = isLoading ? SKELETON_LEADS.length : loadedCount;
+  const leads = useMemo(() => (isLoading ? buildSkeletonLeads(skeletonRowCount()) : loadedLeads), [isLoading, loadedLeads]);
+  const totalCount = isLoading ? leads.length : loadedCount;
   const gridStyle = useMemo(() => leadGridStyle(columns, selectable), [columns, selectable]);
 
   const headers = useMemo((): DirectoryTableColumn[] => [
