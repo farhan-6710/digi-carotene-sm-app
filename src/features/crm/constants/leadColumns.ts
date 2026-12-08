@@ -34,7 +34,7 @@ export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
 
 /** CSS grid track per column. */
 export const LEAD_COLUMN_TRACKS: Record<LeadColumnId, string> = {
-  name: "minmax(0,1.4fr)",
+  name: "minmax(12rem,1.6fr)",
   company: "minmax(0,1fr)",
   phone: "minmax(9.5rem,1fr)",
   email: "minmax(0,1.2fr)",

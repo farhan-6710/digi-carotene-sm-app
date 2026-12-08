@@ -1,9 +1,9 @@
 import type { ActivityBucket, ActivityGrain } from "@/features/crm/types/overviewTypes";
 
-export const ACTIVITY_GRAINS: { value: ActivityGrain; label: string }[] = [
-  { value: "day", label: "Daily" },
-  { value: "week", label: "Weekly" },
-  { value: "month", label: "Monthly" },
+export const ACTIVITY_GRAINS: { id: ActivityGrain; label: string }[] = [
+  { id: "day", label: "Daily" },
+  { id: "week", label: "Weekly" },
+  { id: "month", label: "Monthly" },
 ];
 
 export const ACTIVITY_BUCKET_COUNT = 6;

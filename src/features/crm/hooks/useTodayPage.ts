@@ -18,11 +18,12 @@ export function useTodayPage() {
   const { settings } = useCrmConfig();
   const members = useCrmMembers();
   const [params, setParams] = useSearchParams();
-  const [scope, setScope] = useState<TodayScope>(SCOPE_ME);
+  // null until the user picks: then the CRM fallback owner (Settings → Assignment), else "me".
+  const [scope, setScope] = useState<TodayScope | null>(null);
   const [date, setDate] = useState<string | null>(null);
 
   const canViewAll = canCrm("viewAllLeads");
-  const wanted = canViewAll ? scope : SCOPE_ME;
+  const wanted = canViewAll ? (scope ?? settings.fallback_owner_id ?? SCOPE_ME) : SCOPE_ME;
   const ownerId = wanted === SCOPE_ALL ? null : wanted === SCOPE_ME ? teamMemberId : wanted;
   const day = useMyDayQuery(ownerId, date);
   const leadsQuery = useLeadsQuery(false);

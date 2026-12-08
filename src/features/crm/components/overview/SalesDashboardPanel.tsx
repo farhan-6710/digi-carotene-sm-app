@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
 import { ActivityTrendCard } from "@/features/crm/components/overview/ActivityTrendCard";
+import { SalesAttentionBanner } from "@/features/crm/components/overview/SalesAttentionBanner";
 import { SalesFilterBar } from "@/features/crm/components/overview/SalesFilterBar";
-import { SalesFollowUpHealth } from "@/features/crm/components/overview/SalesFollowUpHealth";
 import { SalesFunnelCard } from "@/features/crm/components/overview/SalesFunnelCard";
 import { SalesKpiGrid } from "@/features/crm/components/overview/SalesKpiGrid";
 import { SalesLostReasonsChart } from "@/features/crm/components/overview/SalesLostReasonsChart";
@@ -15,25 +15,31 @@ import { LEADS_MANAGEMENT_PATH } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 
-/** CRM → Overview (spec E8). Must render inside CrmConfigProvider. */
-export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanelProps) {
+/**
+ * CRM → Overview (spec E8): filters, what needs action now, period results, then the why
+ * (funnel, lost reasons, sources, reps). Must render inside CrmConfigProvider.
+ */
+export function SalesDashboardPanel({ filter, periodLabel, dateFilters }: SalesDashboardPanelProps) {
   const dashboard = useSalesDashboard(filter);
   const { picklistOptions } = useCrmConfig();
   const section = { metrics: dashboard.metrics, scope: dashboard.scope };
   const sourceOptions = picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <SalesFilterBar
-          ownerIds={dashboard.filters.ownerIds}
-          sources={dashboard.filters.sources}
-          canViewTeam={dashboard.canViewTeam}
-          ownerOptions={dashboard.ownerOptions}
-          sourceOptions={sourceOptions}
-          onOwnerIdsChange={dashboard.setOwnerIds}
-          onSourcesChange={dashboard.setSources}
-        />
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-end gap-3">
+          {dateFilters}
+          <SalesFilterBar
+            ownerIds={dashboard.filters.ownerIds}
+            sources={dashboard.filters.sources}
+            canViewTeam={dashboard.canViewTeam}
+            ownerOptions={dashboard.ownerOptions}
+            sourceOptions={sourceOptions}
+            onOwnerIdsChange={dashboard.setOwnerIds}
+            onSourcesChange={dashboard.setSources}
+          />
+        </div>
         <p className="text-xs text-muted-foreground">
           {dashboard.canViewTeam ? "Team numbers" : "Your numbers"} · {periodLabel}
         </p>
@@ -53,14 +59,20 @@ export function SalesDashboardPanel({ filter, periodLabel }: SalesDashboardPanel
         </div>
       ) : (
         <>
+          <SalesAttentionBanner {...section} />
           <SalesKpiGrid {...section} />
-          <SalesFollowUpHealth {...section} />
-          <div className="grid gap-6 lg:grid-cols-2">
-            <SalesFunnelCard {...section} />
-            <SalesLostReasonsChart {...section} />
+          <div className="grid items-start gap-5 lg:grid-cols-5">
+            <div className="min-w-0 lg:col-span-3">
+              <SalesFunnelCard {...section} />
+            </div>
+            <div className="min-w-0 lg:col-span-2">
+              <SalesLostReasonsChart {...section} />
+            </div>
           </div>
-          <SalesSourceTable {...section} />
-          <SalesRepTable {...section} memberName={dashboard.memberName} />
+          <div className="grid items-start gap-5 2xl:grid-cols-2">
+            <SalesSourceTable {...section} />
+            <SalesRepTable {...section} memberName={dashboard.memberName} />
+          </div>
           <ActivityTrendCard />
         </>
       )}

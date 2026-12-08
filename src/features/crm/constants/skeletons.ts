@@ -64,3 +64,8 @@ export const SKELETON_MEETING_DAY: MeetingDay = {
     lead: { id: "skeleton", name: "Placeholder name", phone_e164: null, stage: "meeting", deleted_at: null },
   })),
 };
+
+/** Placeholder titles for the Overview loading state. */
+export const SKELETON_SALES_KPIS = ["New leads", "Won", "Win rate", "Won value", "Speed to lead", "Sales cycle"];
+export const SKELETON_SALES_CHARTS = ["Funnel", "Lost reasons"];
+export const SKELETON_SALES_TABLES = ["Source performance", "Rep activity", "Activity"];

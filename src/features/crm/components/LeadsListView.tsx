@@ -12,7 +12,7 @@ import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { Phantom } from "@/shared/components/Phantom";
 import type { DirectoryTableColumn } from "@/shared/types/directory";
 
-/** Desktop table + mobile cards. One Directory page of rows at a time (shadcn Pagination). */
+/** Leads in the shared directory table (cards below md), one page at a time from the list hook. */
 export function LeadsListView({
   leads: loadedLeads,
   totalCount: loadedCount,
@@ -31,6 +31,7 @@ export function LeadsListView({
   canEditLead,
   onEditLead,
   showDeleted,
+  toolbar,
 }: LeadsListViewProps) {
   // While loading, the real table and cards are filled with placeholders for phantom-ui to measure.
   const leads = isLoading ? SKELETON_LEADS : loadedLeads;
@@ -52,62 +53,41 @@ export function LeadsListView({
           ),
         }]
       : []),
-    ...columns.map((column) => ({ id: column, label: LEAD_COLUMN_LABELS[column].toUpperCase() })),
+    ...columns.map((column) => ({ id: column, label: LEAD_COLUMN_LABELS[column] })),
     { id: "actions", label: "", align: "right" as const },
   ], [selectable, allRenderedSelected, onToggleRendered, leads.length, columns]);
 
-  const rowProps = (lead: (typeof leads)[number]) => ({
-    lead,
-    selectable,
-    selected: selectedIds.has(lead.id),
-    onToggle,
-    showDeleted,
-  });
-
-  const pager = showPagination && !isLoading ? (
-    <DirectoryPagination page={page} pageCount={pageCount} onPageChange={onPageChange} />
-  ) : null;
+  const rowProps = (lead: (typeof leads)[number]) => ({ lead, selectable, selected: selectedIds.has(lead.id), onToggle, showDeleted });
 
   const view = (
-    <div className="space-y-3">
-      <div className="hidden md:block">
-        <DirectoryTable
-          title={showDeleted ? "Deleted leads" : "Leads"}
-          description={`${totalCount} lead${totalCount === 1 ? "" : "s"}${showDeleted ? " · admins can restore them" : ""}`}
-          gridClass=""
-          gridStyle={gridStyle}
-          columns={headers}
-          isLoading={false}
-          isEmpty={totalCount === 0}
-          emptyMessage={emptyMessage}
-          paginated={false}
-          contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
-        >
-          {leads.map((lead) => (
-            <LeadsTableRow
-              key={lead.id}
-              {...rowProps(lead)}
-              columns={columns}
-              gridStyle={gridStyle}
-              canEdit={canEditLead(lead)}
-              onEdit={onEditLead}
-            />
-          ))}
-        </DirectoryTable>
-        {pager ? (
-          <div className="mt-3 flex justify-end">{pager}</div>
-        ) : null}
-      </div>
-
-      <div className="space-y-2 md:hidden">
-        {totalCount === 0 ? (
-          <p className="rounded-2xl border border-border bg-card px-4 py-10 text-center text-sm text-muted-foreground">{emptyMessage}</p>
-        ) : (
-          leads.map((lead) => <LeadCard key={lead.id} {...rowProps(lead)} showStage />)
-        )}
-        {pager ? <div className="flex justify-end pt-1">{pager}</div> : null}
-      </div>
-    </div>
+    <DirectoryTable
+      title={showDeleted ? "Deleted leads" : "Leads"}
+      count={totalCount}
+      description={showDeleted ? "Admins can restore them" : ""}
+      headerAside={toolbar}
+      gridClass=""
+      gridStyle={gridStyle}
+      columns={headers}
+      isLoading={false}
+      isEmpty={totalCount === 0}
+      emptyMessage={emptyMessage}
+      paginated={false}
+      contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
+      footer={showPagination && !isLoading ? <DirectoryPagination page={page} pageCount={pageCount} onPageChange={onPageChange} /> : undefined}
+      mobileContent={
+        <div className="space-y-2 p-3">
+          {totalCount === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">{emptyMessage}</p>
+          ) : (
+            leads.map((lead) => <LeadCard key={lead.id} {...rowProps(lead)} showStage />)
+          )}
+        </div>
+      }
+    >
+      {leads.map((lead) => (
+        <LeadsTableRow key={lead.id} {...rowProps(lead)} columns={columns} gridStyle={gridStyle} canEdit={canEditLead(lead)} onEdit={onEditLead} />
+      ))}
+    </DirectoryTable>
   );
 
   return isLoading ? <Phantom>{view}</Phantom> : view;

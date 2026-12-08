@@ -19,8 +19,10 @@ export type LeadsFilterBarProps = {
   ownerOptions: LeadOption[];
   activeCount: number;
   isLoading?: boolean;
-  /** Saved views + column chooser, shown at the end of the bar. */
+  /** Extra controls shown at the end of the bar. */
   trailing?: ReactNode;
+  /** False when the list shows sort in its own header (Leads); the board keeps it here. */
+  showSort?: boolean;
 };
 
 export type LeadSavedViewsMenuProps = {
@@ -54,6 +56,8 @@ export type LeadsListViewProps = {
   canEditLead: (lead: Lead) => boolean;
   onEditLead: (lead: Lead) => void;
   showDeleted: boolean;
+  /** View controls (sort, saved views, columns) in the list card's header. */
+  toolbar?: ReactNode;
 };
 
 export type LeadsTableRowProps = {

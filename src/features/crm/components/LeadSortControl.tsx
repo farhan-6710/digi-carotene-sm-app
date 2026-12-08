@@ -20,12 +20,12 @@ export function LeadSortControl({ filters, onChange }: LeadSortControlProps) {
       <Button
         type="button"
         variant="outline"
-        size="icon"
-        className="size-9 rounded-full"
+        size="icon-sm"
+        className="size-8 rounded-lg"
         aria-label={ascending ? "Ascending — switch to descending" : "Descending — switch to ascending"}
         onClick={() => onChange({ dir: ascending ? "desc" : "asc" })}
       >
-        {ascending ? <ArrowUpNarrowWide className="size-4" /> : <ArrowDownWideNarrow className="size-4" />}
+        {ascending ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
       </Button>
     </div>
   );

@@ -99,4 +99,5 @@ export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
 export const LEAD_UNASSIGNED_VALUE = "unassigned";
 
 /** Pill select trigger in the leads filter bar. */
-export const LEAD_FILTER_TRIGGER_CLASS = "h-9 w-auto min-w-36 rounded-full";
+/** Compact filter control (matches the CRM segmented controls). */
+export const LEAD_FILTER_TRIGGER_CLASS = "h-8 w-auto min-w-32 rounded-lg text-xs";

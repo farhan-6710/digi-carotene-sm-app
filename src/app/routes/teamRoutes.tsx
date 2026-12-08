@@ -5,21 +5,28 @@ import { teamGrowthChildRoutes } from "@/app/routes/growthRoutes";
 import { TeamIndexRedirect } from "@/features/auth/components/TeamIndexRedirect";
 import { TeamRoute } from "@/features/auth/components/TeamRoute";
 import { CrmAccessGate } from "@/features/crm/components/CrmAccessGate";
+import { CrmLayout } from "@/features/crm/components/CrmLayout";
+import { CRM_TRANSITION_HANDLE } from "@/features/crm/constants/navigation";
 import { TODAY_PATH, WON_LEADS_PATH } from "@/features/crm/constants/routes";
 import { TEAM_PORTAL_BASE_PATH } from "@/shared/constants/routes";
 import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
 
-const crmRoutes: RouteObject[] = [
-  { index: true, element: <Navigate to="today" replace /> },
-  { path: "leads", element: <P.LeadsManagementPage /> },
-  { path: "leads/:leadId", element: <P.LeadDetailPage /> },
-  { path: "won", element: <Navigate to={WON_LEADS_PATH} replace /> },
+/** CRM tabs share one header (CrmLayout); the lead page sits outside it with its own back link. */
+const crmTabRoutes: RouteObject[] = [
   { path: "today", element: <P.TodayPage /> },
-  { path: "my-day", element: <Navigate to={TODAY_PATH} replace /> },
+  { path: "leads", element: <P.LeadsManagementPage /> },
   { path: "board", element: <P.LeadsBoardPage /> },
   { path: "meetings", element: <P.MeetingsPage /> },
   { path: "overview", element: <P.OverviewPage /> },
   { path: "settings", element: <P.CrmSettingsPage /> },
+];
+
+const crmRoutes: RouteObject[] = [
+  { index: true, element: <Navigate to="today" replace /> },
+  { element: <CrmLayout />, handle: CRM_TRANSITION_HANDLE, children: crmTabRoutes },
+  { path: "leads/:leadId", element: <P.LeadDetailPage /> },
+  { path: "won", element: <Navigate to={WON_LEADS_PATH} replace /> },
+  { path: "my-day", element: <Navigate to={TODAY_PATH} replace /> },
   { path: "contact", element: <Navigate to={WON_LEADS_PATH} replace /> },
 ];
 

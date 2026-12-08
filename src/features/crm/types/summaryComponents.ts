@@ -21,9 +21,11 @@ export type CrmChipsProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-export type LeadsSummaryCardsProps = {
+export type LeadsStatusStripProps = {
   leads: Lead[];
-  /** Omitted by the loading skeleton, so cards render as plain boxes phantom-ui can look inside. */
+  /** Status the list is filtered to; highlighted in the strip. */
+  active?: LeadStatusChip | null;
+  /** Omitted by the loading skeleton, so cells render as plain boxes phantom-ui can look inside. */
   onSelect?: (status: LeadStatusChip) => void;
 };
 

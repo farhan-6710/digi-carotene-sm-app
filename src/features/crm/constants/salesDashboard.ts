@@ -41,17 +41,15 @@ export const LEADS_LINK_PARAM = {
   MOVED_TO: "moved_to",
 } as const;
 
-export const SALES_TONE_CARD_CLASS = {
-  default: "border-border",
-  good: "border-emerald-500/50 bg-emerald-500/5",
-  bad: "border-destructive/50 bg-destructive/5",
-} as const;
-
 export const SALES_TONE_VALUE_CLASS = {
   default: "text-foreground",
   good: "text-emerald-700 dark:text-emerald-300",
   bad: "text-destructive",
 } as const;
+
+/** KPI strip: one bordered card split by hairlines (gap-px on a border-coloured grid). */
+export const SALES_KPI_STRIP_CLASS =
+  "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs md:grid-cols-3 xl:grid-cols-6";
 
 export const SALES_TABLE_CLASS = "w-full min-w-[560px] text-sm";
 export const SALES_TH_CLASS = "px-3 py-2 text-right text-xs font-semibold text-muted-foreground first:text-left";

@@ -22,9 +22,14 @@ export type LeadsPageDialogsProps = {
 
 export type LeadsPageToolbarProps = {
   page: ReturnType<typeof useLeadsManagement>;
-  views: ReturnType<typeof useLeadSavedViews>;
   bulk: ReturnType<typeof useLeadBulkActions>;
   exporter: ReturnType<typeof useLeadExport>;
+};
+
+export type LeadsTableToolsProps = {
+  page: ReturnType<typeof useLeadsManagement>;
+  views: ReturnType<typeof useLeadSavedViews>;
+  onShowDeleted: () => void;
 };
 
 export type LeadDetailDialogsProps = {

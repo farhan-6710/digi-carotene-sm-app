@@ -12,7 +12,7 @@ export function SalesFilterBar({
   onSourcesChange,
 }: SalesFilterBarProps) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">
+    <div className="grid w-full grid-cols-1 gap-3 sm:w-auto sm:grid-cols-[repeat(2,minmax(12rem,16rem))]">
       {canViewTeam ? (
         <MultiSelect
           id="sales-owner-filter"

@@ -1,5 +1,7 @@
+import { Plus } from "lucide-react";
+
 import { BoardSummary } from "@/features/crm/components/BoardSummary";
-import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
+import { CrmSection } from "@/features/crm/components/CrmSection";
 import { LeadDialog } from "@/features/crm/components/LeadDialog";
 import { LeadsBoard } from "@/features/crm/components/LeadsBoard";
 import { LeadsFilterBar } from "@/features/crm/components/LeadsFilterBar";
@@ -8,7 +10,6 @@ import { useLeadBoardMove } from "@/features/crm/hooks/useLeadBoardMove";
 import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
 import { useLeadsManagement } from "@/features/crm/hooks/useLeadsManagement";
 import { Phantom } from "@/shared/components/Phantom";
-import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 
 export function LeadsBoardPage() {
@@ -17,13 +18,12 @@ export function LeadsBoardPage() {
   const board = useLeadBoardMove({ leads: page.query.leads, setLeads: page.query.setLeads });
 
   return (
-    <PageShell
-      heading="Board"
-      description="Drag a lead to move it to the next stage."
+    <CrmSection
       error={page.query.error}
       onRetry={() => void page.query.reload()}
       actions={
-        <Button type="button" className="rounded-full" onClick={form.openAddDialog}>
+        <Button type="button" onClick={form.openAddDialog}>
+          <Plus aria-hidden="true" />
           Add lead
         </Button>
       }
@@ -34,7 +34,6 @@ export function LeadsBoardPage() {
         </>
       }
     >
-      <CrmTabsNav />
       {page.query.error ? null : page.query.isLoading && page.query.leads.length === 0 ? (
         <Phantom>
           <BoardSummary leads={[]} />
@@ -60,6 +59,6 @@ export function LeadsBoardPage() {
           onMove={board.onMove}
         />
       )}
-    </PageShell>
+    </CrmSection>
   );
 }

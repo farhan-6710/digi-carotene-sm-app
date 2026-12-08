@@ -1,4 +1,4 @@
-import { CrmChips } from "@/features/crm/components/CrmChips";
+import { CrmSegmentedControl } from "@/features/crm/components/CrmSegmentedControl";
 import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { ACTIVITY_COLUMNS, ACTIVITY_GRAINS } from "@/features/crm/constants/overview";
 import { SALES_TABLE_CLASS, SALES_TD_CLASS, SALES_TH_CLASS } from "@/features/crm/constants/salesDashboard";
@@ -10,10 +10,13 @@ export function ActivityTrendCard() {
   const trend = useActivityTrend();
 
   return (
-    <section className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+    <section className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Activity</h2>
-        <CrmChips label="Group by" options={ACTIVITY_GRAINS} value={trend.grain} onChange={trend.setGrain} />
+        <div>
+          <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
+          <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
+        </div>
+        <CrmSegmentedControl label="Group by" items={ACTIVITY_GRAINS} value={trend.grain} onChange={trend.setGrain} />
       </div>
       {trend.error ? <ErrorBanner message={trend.error} onRetry={() => void trend.reload()} /> : null}
       {trend.isLoading ? (

@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
 import type { LeadStage } from "@/features/crm/types/types";
 import type { LeadDuplicate } from "@/features/crm/types/leadActionTypes";
@@ -58,4 +59,14 @@ export type CrmSegmentedControlProps<T extends string> = {
   items: readonly CrmSegmentItem<T>[];
   value: T;
   onChange: (id: T) => void;
+};
+
+export type CrmPageHeaderProps = { actionsRef: (node: HTMLDivElement | null) => void };
+
+export type CrmSectionProps = {
+  actions?: ReactNode;
+  error?: string | null;
+  onRetry?: () => void;
+  dialog?: ReactNode;
+  children: ReactNode;
 };

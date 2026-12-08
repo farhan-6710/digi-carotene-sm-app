@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
-import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadsTableRowProps } from "@/features/crm/types/listComponents";
@@ -38,24 +37,21 @@ export function LeadsTableRow({
     switch (column) {
       case "name":
         return (
-          <div className="min-w-0">
-            <p className="truncate font-medium text-foreground">{row.name}</p>
-            {row.company && row.company !== row.name && !columns.includes("company") ? (
-              <p className="truncate text-xs">{row.company}</p>
-            ) : null}
-            {showDeleted ? <p className="text-xs text-destructive">Deleted {formatIstDate(row.deleted_at)}</p> : null}
+          <div className="flex min-w-0 items-center gap-3">
+            <MemberInitialsAvatar name={row.name} className="bg-muted text-muted-foreground" />
+            <div className="min-w-0">
+              <p className="truncate font-medium text-foreground">{row.name}</p>
+              {row.company && row.company !== row.name && !columns.includes("company") ? (
+                <p className="truncate text-xs text-muted-foreground">{row.company}</p>
+              ) : null}
+              {showDeleted ? <p className="text-xs text-destructive">Deleted {formatIstDate(row.deleted_at)}</p> : null}
+            </div>
           </div>
         );
       case "company": return muted(row.company);
       case "phone": return muted(formatPhone(row.phone));
       case "email": return muted(row.email);
-      case "stage":
-        return (
-          <div className="space-y-1">
-            <LeadStageBadge stage={row.stage} />
-            <LeadWinProgress stage={row.stage} />
-          </div>
-        );
+      case "stage": return <LeadStageBadge stage={row.stage} />;
       case "owner":
         return row.owner ? (
           <span className="flex min-w-0 items-center gap-2">
@@ -77,8 +73,8 @@ export function LeadsTableRow({
   };
 
   return (
-    <DirectoryTableRow to={buildLeadDetailPath(lead.id)} className="px-6 py-3">
-      <div className="grid items-center gap-4 text-sm text-muted-foreground" style={gridStyle}>
+    <DirectoryTableRow to={buildLeadDetailPath(lead.id)} className="px-4 py-3 sm:px-5">
+      <div className="grid items-center gap-4 text-sm text-foreground/80" style={gridStyle}>
         {selectable ? (
           <DirectoryBulkCheckbox checked={selected} onCheckedChange={() => onToggle(lead.id)} ariaLabel={`Select ${lead.name}`} />
         ) : null}
