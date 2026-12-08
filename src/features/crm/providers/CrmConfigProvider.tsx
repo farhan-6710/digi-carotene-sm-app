@@ -1,16 +1,12 @@
 import { useCallback, useMemo, type ReactNode } from "react";
 
-import { DEFAULT_CRM_SETTINGS } from "@/features/crm/constants/crmSettings";
+import { DEFAULT_CRM_SETTINGS, EMPTY_CRM_CONFIG } from "@/features/crm/constants/crmSettings";
 import { CrmConfigContext } from "@/features/crm/providers/crmConfigContext";
-import type { CrmPicklistItem, CrmPicklistType, CrmSettings } from "@/features/crm/types/settingsTypes";
+import type { CrmConfigData, CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type { LeadStage } from "@/features/crm/types/types";
 import { resolveStageConfig } from "@/features/crm/utils/leadStageUtils";
 import { fetchCrmSettings, fetchPicklists } from "@/services/crm/crmSettingsService";
 import { useFetch } from "@/shared/hooks/useFetch";
-
-type CrmConfigData = { picklists: CrmPicklistItem[]; settings: CrmSettings };
-
-const EMPTY: CrmConfigData = { picklists: [], settings: DEFAULT_CRM_SETTINGS };
 
 /** Loads CRM picklists + settings once for every CRM screen below it. */
 export function CrmConfigProvider({ children }: { children: ReactNode }) {
@@ -18,7 +14,7 @@ export function CrmConfigProvider({ children }: { children: ReactNode }) {
     const [picklists, settings] = await Promise.all([fetchPicklists(), fetchCrmSettings()]);
     return { picklists, settings: settings ?? DEFAULT_CRM_SETTINGS };
   }, []);
-  const { data, isLoading, error, reload } = useFetch<CrmConfigData>(load, EMPTY);
+  const { data, isLoading, error, reload } = useFetch<CrmConfigData>(load, EMPTY_CRM_CONFIG);
 
   const value = useMemo(() => {
     const stages = resolveStageConfig(data.settings.stage_config);

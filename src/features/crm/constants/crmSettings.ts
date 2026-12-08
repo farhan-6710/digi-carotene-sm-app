@@ -1,6 +1,6 @@
 import { DEFAULT_NO_ANSWER_NUDGE } from "@/features/crm/constants/leadOutcomes";
 import { DEFAULT_STAGE_CONFIG } from "@/features/crm/constants/leadStages";
-import type { CrmPicklistType, CrmSettings } from "@/features/crm/types/settingsTypes";
+import type { CrmConfigData, CrmPicklistType, CrmSettings } from "@/features/crm/types/settingsTypes";
 
 /** Used until `crm_settings` loads (or if migration 104 has not run yet). */
 export const DEFAULT_CRM_SETTINGS: CrmSettings = {
@@ -10,6 +10,9 @@ export const DEFAULT_CRM_SETTINGS: CrmSettings = {
   no_answer_nudge_attempts: DEFAULT_NO_ANSWER_NUDGE,
   cold_after_days: 14,
 };
+
+/** Config shown while the first load is in flight. */
+export const EMPTY_CRM_CONFIG: CrmConfigData = { picklists: [], settings: DEFAULT_CRM_SETTINGS };
 
 export const CRM_PICKLIST_TYPE_LABELS: Record<CrmPicklistType, string> = {
   source: "Sources",

@@ -7,3 +7,10 @@ export const CONVERT_PROJECT_TYPES: { value: ConvertProjectType; label: string }
   { value: "ads", label: "Ads" },
   { value: "website", label: "Website" },
 ];
+
+/** Plain text inputs at the top of the Convert to client dialog. */
+export const CONVERT_TEXT_FIELDS = [
+  { field: "name", label: "Client name" },
+  { field: "email", label: "Email" },
+  { field: "retainer", label: "Retainer (₹ / month)" },
+] as const;
