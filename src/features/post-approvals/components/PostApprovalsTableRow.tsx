@@ -23,7 +23,7 @@ export function PostApprovalsTableRow({
   return (
     <div
       className={cn(
-        "grid items-center gap-4 px-6 py-4",
+        "grid items-center gap-4 px-4 py-3 sm:px-5",
         postApprovalsDirectoryConfig.gridClass,
       )}
     >

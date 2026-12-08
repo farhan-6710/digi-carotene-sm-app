@@ -27,7 +27,7 @@ export function AnalyticsBreakdownTable({
         <div
           key={row.id}
           className={cn(
-            "grid items-center gap-4 px-6 py-3.5",
+            "grid items-center gap-4 px-4 py-3 sm:px-5",
             ANALYTICS_BREAKDOWN_GRID_CLASS,
             index === 0 && "bg-primary/5",
           )}

@@ -23,7 +23,7 @@ export function OtherProjectsTableRow({
     <DirectoryTableRow
       to={buildOtherProjectDetailPath(project.id)}
       className={cn(
-        "grid items-center gap-2 px-6 py-4 sm:gap-4",
+        "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
         canDelete
           ? OTHER_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS
           : OTHER_PROJECTS_DIRECTORY_ROW_GRID_CLASS,

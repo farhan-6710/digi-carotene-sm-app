@@ -36,7 +36,7 @@ export function DirectoryTableHeaderCell({
     "min-w-0",
     column.align === "right" ? "text-right" : undefined,
     divided
-      ? cn("py-3 pr-4 relative", index === 0 ? "pl-0" : "pl-4")
+      ? cn("py-2 pr-4 relative", index === 0 ? "pl-0" : "pl-4")
       : undefined,
   );
 
@@ -77,7 +77,7 @@ export function DirectoryTableHeaderCell({
               <button
                 type="button"
                 className={cn(
-                  "max-w-full rounded-sm text-left text-xs font-semibold tracking-wider text-muted-foreground",
+                  "max-w-full rounded-sm text-left text-[11px] font-medium tracking-wide text-muted-foreground uppercase",
                   "outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
                   column.align === "right" && "ml-auto text-right",
                   labelClass,

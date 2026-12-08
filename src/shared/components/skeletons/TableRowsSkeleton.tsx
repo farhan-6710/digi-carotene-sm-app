@@ -8,9 +8,9 @@ const ROWS = 6;
 export function TableRowsSkeleton({ columns, gridClass, gridStyle }: TableRowsSkeletonProps) {
   return (
     <Phantom>
-      <div className="divide-y divide-border">
+      <div className="divide-y divide-border/60">
         {Array.from({ length: ROWS }, (_, row) => (
-          <div key={row} className={cn("grid items-center gap-4 px-6 py-4 text-sm", gridClass)} style={gridStyle}>
+          <div key={row} className={cn("grid items-center gap-4 px-4 py-3 text-sm sm:px-5", gridClass)} style={gridStyle}>
             {columns.map((column, index) => (
               <div key={column.id ?? index} className="min-w-0">
                 <span className="inline-block max-w-full truncate">{column.label || "Edit"}</span>

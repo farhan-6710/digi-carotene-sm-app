@@ -25,7 +25,7 @@ export function ProjectsTableRow({
     <DirectoryTableRow
       to={buildProjectDetailPath(project.id)}
       className={cn(
-        "grid items-center gap-2 px-6 py-4 sm:gap-4",
+        "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
         canDelete
           ? PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS
           : PROJECTS_DIRECTORY_ROW_GRID_CLASS,

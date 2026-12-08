@@ -9,7 +9,7 @@ export function StatCardTrend({ delta, deltaLabel, trend }: StatCardTrendProps) 
     (trend === undefined && (delta.startsWith("-") || delta.includes("-")));
 
   return (
-    <div className="mt-3 flex items-center gap-2 text-xs">
+    <div className="mt-1.5 flex items-center gap-2 text-xs">
       <span
         className={
           isNegative

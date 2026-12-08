@@ -61,7 +61,7 @@ export function SubtasksTableRow({
   );
 
   const rowClassName = cn(
-    "grid grid-cols-1 items-start gap-3 px-6 py-4 sm:items-center sm:gap-4",
+    "grid grid-cols-1 items-start gap-3 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
     SUBTASKS_ROW_GRID_CLASS,
   );
 
@@ -73,5 +73,5 @@ export function SubtasksTableRow({
     );
   }
 
-  return <div className={cn(rowClassName, "hover:bg-muted/10")}>{cells}</div>;
+  return <div className={cn(rowClassName, "hover:bg-muted/40")}>{cells}</div>;
 }

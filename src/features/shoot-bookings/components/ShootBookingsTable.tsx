@@ -45,7 +45,7 @@ export function ShootBookingsTable({
         return (
           <div
             key={booking.id}
-            className={cn("grid items-center gap-2 px-6 py-4 sm:gap-4", config.gridClass)}
+            className={cn("grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4", config.gridClass)}
           >
             {showClient ? (
               <p className="truncate text-sm font-medium text-foreground">

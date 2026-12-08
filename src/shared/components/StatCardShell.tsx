@@ -3,17 +3,13 @@ import { Link } from "react-router";
 import { cn } from "@/shared/lib/utils";
 import type { StatCardShellProps } from "@/shared/types/statsCards";
 
-export function StatCardShell({ href, children, glowBg = "primary" }: StatCardShellProps) {
-  const className = cn(
-    "group relative block h-full rounded-2xl border border-border bg-card p-6 shadow-xs transition",
-    glowBg === "primary"
-      ? "border-primary/40 bg-glow-bg-primary"
-      : "border-accent/40 bg-glow-bg-accent",
-  );
+/** One cell of the stats strip; links get a light hover and a primary ring. */
+export function StatCardShell({ href, children }: StatCardShellProps) {
+  const className = "group relative block h-full min-w-0 bg-card px-4 py-3.5 sm:px-5 sm:last:odd:col-span-2 lg:last:odd:col-span-1";
 
   if (href) {
     return (
-      <Link to={href} className={className}>
+      <Link to={href} className={cn(className, "transition-shadow hover:ring-1 hover:ring-primary hover:ring-inset")}>
         {children}
       </Link>
     );

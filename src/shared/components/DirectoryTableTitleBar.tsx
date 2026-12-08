@@ -1,32 +1,25 @@
 import type { DirectoryTableTitleBarProps } from "@/shared/types/directory";
 
-export function DirectoryTableTitleBar({
-  title,
-  description,
-  headerAside,
-  filters,
-}: DirectoryTableTitleBarProps) {
+/** Compact card header: title, count badge and short description on the left; actions on the right; optional filter row. */
+export function DirectoryTableTitleBar({ title, description, headerAside, filters, count }: DirectoryTableTitleBarProps) {
   return (
     <>
-  <div className="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-    <div className="min-w-0 flex-1">
-      <div className="text-sm font-semibold">{title}</div>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-    </div>
-    {headerAside ? (
-      <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
-        {headerAside}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5 sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+          <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+          {count === undefined ? null : (
+            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">{count}</span>
+          )}
+          {description ? <p className="min-w-0 text-xs text-muted-foreground">{description}</p> : null}
+        </div>
+        {headerAside ? <div className="flex min-w-0 flex-wrap items-center gap-1.5">{headerAside}</div> : null}
       </div>
-    ) : null}
-  </div>
 
-  {filters ? (
-    <div className="border-t border-border px-6 py-3">
-      <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        {filters}
-      </div>
-    </div>
-  ) : null}
+      {filters ? (
+        <div className="flex w-full min-w-0 flex-col gap-2 border-b border-border px-4 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:px-5">
+          {filters}
+        </div>
+      ) : null}
     </>
   );
 }

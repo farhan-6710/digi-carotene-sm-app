@@ -20,7 +20,7 @@ export function ClientPostsTableRow({ post }: ClientPostsTableRowProps) {
   return (
     <div
       className={cn(
-        "grid gap-2 px-6 py-4 sm:items-center sm:gap-4",
+        "grid gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
         CLIENT_POSTS_ROW_GRID_CLASS,
       )}
     >
