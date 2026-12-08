@@ -27,6 +27,9 @@ jobs:
         run: |
           mkdir -p deployment-bundle
           cp -r dist/* deployment-bundle/
+          # PHP is removed, but public_html/php/config.php keeps its keys. Lock the folder.
+          mkdir -p deployment-bundle/php
+          cp scripts/php/.htaccess deployment-bundle/php/.htaccess
           cp .htaccess deployment-bundle/
 
       # Hostinger needs explicit FTPS on 21. Plain FTP often hangs with

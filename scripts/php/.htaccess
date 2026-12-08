@@ -1,0 +1,3 @@
+# PHP is removed (docs/engineering/php-features.md). This folder only keeps config.php
+# (keys) on the server. Block all web access to it.
+Require all denied

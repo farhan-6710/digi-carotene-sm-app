@@ -19,7 +19,7 @@ Current work. Update this file at the end of every step.
 - [ ] Signed-in check of the six CRM tabs.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 
-- [ ] PHP removed: delete the Hostinger crons, delete `public_html/php/` (holds `config.php` secrets; deploy will not remove it), revoke the Resend API key, and delete the `VITE_GROWTH_PHP_BASE_URL` GitHub secret. See [php-features.md](./php-features.md).
+- [ ] PHP removed: delete the Hostinger crons. Keep `public_html/php/config.php`, the Resend key and GitHub secrets. See [php-features.md](./php-features.md).
 
 ## Accepted for V1
 

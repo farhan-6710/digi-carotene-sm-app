@@ -21,7 +21,7 @@ RewriteRule . /index.html [L]
 </IfModule>
 ```
 
-`docs/` is not uploaded. There is no PHP and no cron: [php-features.md](./php-features.md).
+`docs/` is not uploaded. There is no PHP and no cron. `public_html/php/` keeps only `config.php` (keys) and an `.htaccess` that blocks it: [php-features.md](./php-features.md).
 
 Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
 
