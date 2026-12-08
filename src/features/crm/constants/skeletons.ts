@@ -35,9 +35,14 @@ const skeletonLead = (stage: LeadStage, index: number): Lead => ({
   updated_at: "2000-01-01T05:30:00.000Z",
 });
 
-export const SKELETON_LEADS: Lead[] = (
-  ["new", "new", "attempting", "contacted", "contacted", "qualified", "meeting", "proposal_sent"] as LeadStage[]
-).map(skeletonLead);
+const SKELETON_STAGES: LeadStage[] = ["new", "new", "attempting", "contacted", "contacted", "qualified", "meeting", "proposal_sent"];
+
+export const SKELETON_LEADS: Lead[] = SKELETON_STAGES.map(skeletonLead);
+
+/** `count` placeholder leads (stages cycle), e.g. to fill the leads table while it loads. */
+export function buildSkeletonLeads(count: number): Lead[] {
+  return Array.from({ length: count }, (_, index) => skeletonLead(SKELETON_STAGES[index % SKELETON_STAGES.length], index));
+}
 
 export const SKELETON_MEETING_DAY: MeetingDay = {
   date: "2000-01-01",
