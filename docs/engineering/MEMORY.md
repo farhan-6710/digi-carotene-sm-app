@@ -11,6 +11,7 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
 - **Services: one folder per domain** (`services/<domain>/`), one level deep, no barrels (owner, 2026-12-07).
 - **Migrations are append-only.** `001_initial_schema.sql` is the full schema for a new project; numbered files are for existing DBs.
+- **No automatic CRM popups.** A stage change asks only "Move to X?" (plus lost reason / deal value when required). The app never prompts to log a call or set a next follow-up; users do both by hand from the lead page.
 
 ## Gotchas
 

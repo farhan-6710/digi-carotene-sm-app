@@ -1,27 +1,21 @@
 import { useState } from "react";
 
 import type { LeadStageChangeExtras } from "@/features/crm/types/components";
-import { CONTACT_IMPLIED_STAGES } from "@/features/crm/constants/leadStages";
-import type { IstDateTime } from "@/features/crm/types/timelineTypes";
 import type { Lead, LeadStage } from "@/features/crm/types/types";
-import { canLeaveStage, isOpenStage, missingStageFields } from "@/features/crm/utils/leadStageUtils";
-import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
+import { canLeaveStage, missingStageFields } from "@/features/crm/utils/leadStageUtils";
 import { patchLead } from "@/services/crm/leadsService";
 import type { LeadPatch } from "@/features/crm/types/leadActionTypes";
 import { showToast } from "@/shared/utils/showToast";
 
 type Options = {
   lead: Lead | null;
-  hasContactActivity: boolean;
   reload: () => Promise<void>;
-  /** E6-S4: moved to Contacted or later without any logged call/meeting. */
-  onNeedsCallLog: () => void;
 };
 
-/** Inline stage dropdown: asks for missing fields, then a next step if the lead is open. */
-export function useLeadStageChange({ lead, hasContactActivity, reload, onNeedsCallLog }: Options) {
+/** Inline stage dropdown: confirm (asking for missing fields when needed), then save. No follow-up prompts. */
+export function useLeadStageChange({ lead, reload }: Options) {
   const [pendingStage, setPendingStage] = useState<LeadStage | null>(null);
-  const [needsNextStep, setNeedsNextStep] = useState(false);
+  const [confirmStage, setConfirmStage] = useState<LeadStage | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const save = async (stage: LeadStage, extras?: LeadStageChangeExtras) => {
@@ -39,8 +33,7 @@ export function useLeadStageChange({ lead, hasContactActivity, reload, onNeedsCa
       await patchLead(lead.id, patch);
       showToast("success", "Stage updated.");
       setPendingStage(null);
-      if (CONTACT_IMPLIED_STAGES.includes(stage) && !hasContactActivity) onNeedsCallLog();
-      if (isOpenStage(stage) && !lead.next_follow_up_at) setNeedsNextStep(true);
+      setConfirmStage(null);
       await reload();
     } catch (err) {
       showToast("error", err instanceof Error ? err.message : "Failed to change stage.");
@@ -57,22 +50,7 @@ export function useLeadStageChange({ lead, hasContactActivity, reload, onNeedsCa
     }
     const missing = missingStageFields(lead, stage);
     if (missing.lostReason || missing.expectedValue) setPendingStage(stage);
-    else void save(stage);
-  };
-
-  const saveNextStep = async (value: IstDateTime) => {
-    if (!lead) return;
-    setIsSaving(true);
-    try {
-      await setNextFollowUp(lead.id, value.date, value.time);
-      showToast("success", "Next follow-up scheduled.");
-      setNeedsNextStep(false);
-      await reload();
-    } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Failed to schedule follow-up.");
-    } finally {
-      setIsSaving(false);
-    }
+    else setConfirmStage(stage);
   };
 
   const missing = pendingStage && lead ? missingStageFields(lead, pendingStage) : null;
@@ -80,8 +58,11 @@ export function useLeadStageChange({ lead, hasContactActivity, reload, onNeedsCa
   return {
     requestStage,
     isSaving,
-    needsNextStep,
-    saveNextStep,
+    confirm: {
+      stage: confirmStage,
+      onCancel: () => setConfirmStage(null),
+      onConfirm: () => (confirmStage ? save(confirmStage) : undefined),
+    },
     dialog: {
       open: pendingStage !== null,
       stage: pendingStage,

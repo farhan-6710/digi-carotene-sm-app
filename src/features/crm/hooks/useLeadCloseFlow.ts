@@ -1,19 +1,17 @@
 import { useCallback, useState } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { IstDateTime } from "@/features/crm/types/timelineTypes";
 import type { LeadCloseStep, LeadCloseTarget, LeadNudgeKind } from "@/features/crm/types/leadFlowTypes";
 import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
-import type { LeadStage } from "@/features/crm/types/types";
 import { countConsecutiveNoAnswers } from "@/features/crm/utils/leadOutcomeUtils";
 import { isOpenStage } from "@/features/crm/utils/leadStageUtils";
 import { fetchLeadCalls } from "@/services/crm/leadCallsService";
 import { closeLeadTarget } from "@/services/crm/leadCloseService";
-import { fetchLeadFollowUps, setNextFollowUp } from "@/services/crm/leadFollowUpsService";
+import { fetchLeadFollowUps } from "@/services/crm/leadFollowUpsService";
 import { patchLead } from "@/services/crm/leadsService";
 import { showToast } from "@/shared/utils/showToast";
 
-/** Close with outcome → "Not interested"/no-answer nudge → require a next step for open leads. */
+/** Close with outcome → "Not interested"/no-answer nudge. Next follow-up is set by hand, never prompted. */
 export function useLeadCloseFlow(reload: () => Promise<void>) {
   const { settings } = useCrmConfig();
   const [target, setTarget] = useState<LeadCloseTarget | null>(null);
@@ -27,17 +25,6 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
     setNudge(null);
     void reload();
   }, [reload]);
-
-  /** Ask for a new follow-up when an open lead has none left. */
-  const checkNextStep = useCallback(
-    async (leadId: string, stage: LeadStage) => {
-      if (!isOpenStage(stage)) return finish();
-      const followUps = await fetchLeadFollowUps(leadId);
-      if (followUps.some((row) => row.status === "pending")) return finish();
-      setStep("next");
-    },
-    [finish],
-  );
 
   const run = useCallback(async (job: () => Promise<void>) => {
     setIsSaving(true);
@@ -64,7 +51,7 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
         setNudge({ kind: "no_answer", count: noAnswers });
         setStep("nudge");
       } else {
-        await checkNextStep(target.leadId, target.leadStage);
+        finish();
       }
     });
 
@@ -73,7 +60,7 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
       if (!target) return;
       await patchLead(target.leadId, { stage: "nurture" });
       showToast("success", "Lead moved to Nurture.");
-      await checkNextStep(target.leadId, "nurture");
+      finish();
     });
 
   const moveToLost = (lostReason: string | null, lostNote: string | null) =>
@@ -81,14 +68,6 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
       if (!target) return;
       await patchLead(target.leadId, { stage: "lost", lost_reason: lostReason, lost_note: lostNote });
       showToast("success", "Lead moved to Lost.");
-      finish();
-    });
-
-  const saveNextStep = (value: IstDateTime) =>
-    run(async () => {
-      if (!target) return;
-      await setNextFollowUp(target.leadId, value.date, value.time);
-      showToast("success", "Next follow-up scheduled.");
       finish();
     });
 
@@ -103,10 +82,9 @@ export function useLeadCloseFlow(reload: () => Promise<void>) {
     },
     cancel: finish,
     submitOutcome,
-    dismissNudge: () => target && run(() => checkNextStep(target.leadId, target.leadStage)),
+    dismissNudge: finish,
     askLost: () => setStep("lost"),
     moveToNurture,
     moveToLost,
-    saveNextStep,
   };
 }

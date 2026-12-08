@@ -31,7 +31,7 @@ export function LeadDetailSkeleton() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 lg:order-last">
           <Phantom>
-            <LeadDetailSidebar lead={lead} onQuickAction={noop} />
+            <LeadDetailSidebar lead={lead} />
           </Phantom>
         </div>
         <div className="min-w-0 space-y-4">

@@ -57,16 +57,6 @@ export const QUALIFIED_STAGES: LeadStage[] = [
   "won",
 ];
 
-/** Stages that imply a call or meeting already happened (E6-S4 prompt). */
-export const CONTACT_IMPLIED_STAGES: LeadStage[] = [
-  "contacted",
-  "nurture",
-  "qualified",
-  "meeting",
-  "proposal_sent",
-  "negotiation",
-  "won",
-];
 
 export const STAGE_BADGE_CLASS: Record<LeadStage, string> = {
   new: "bg-sky-500/10 text-sky-700 dark:text-sky-300",

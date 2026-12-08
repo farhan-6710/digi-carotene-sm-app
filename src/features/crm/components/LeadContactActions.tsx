@@ -4,21 +4,21 @@ import type { LeadContactActionsProps } from "@/features/crm/types/leadDetailCom
 import { whatsAppUrl } from "@/features/crm/utils/leadPhoneUtils";
 import { Button } from "@/shared/ui/button";
 
-/** Call, WhatsApp and Email links. Call and WhatsApp arm the "log this call?" prompt. */
-export function LeadContactActions({ lead, onQuickAction }: LeadContactActionsProps) {
+/** Call, WhatsApp and Email links. Log the call yourself from the composer. */
+export function LeadContactActions({ lead }: LeadContactActionsProps) {
   const phone = lead.phone_e164;
   return (
     <>
       {phone ? (
         <Button asChild size="sm" variant="outline">
-          <a href={`tel:${phone}`} onClick={() => onQuickAction("Call")}>
+          <a href={`tel:${phone}`}>
             <Phone className="size-3.5" /> Call
           </a>
         </Button>
       ) : null}
       {phone ? (
         <Button asChild size="sm" variant="outline">
-          <a href={whatsAppUrl(phone)} target="_blank" rel="noreferrer" onClick={() => onQuickAction("WhatsApp")}>
+          <a href={whatsAppUrl(phone)} target="_blank" rel="noreferrer">
             <MessageCircle className="size-3.5" /> WhatsApp
           </a>
         </Button>

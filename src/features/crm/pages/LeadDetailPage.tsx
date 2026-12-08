@@ -70,7 +70,7 @@ export function LeadDetailPage() {
       />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4 lg:order-last">
-          <LeadDetailSidebar lead={lead} onQuickAction={page.prompt.armQuickAction} />
+          <LeadDetailSidebar lead={lead} />
         </div>
         <div className="min-w-0 space-y-4">
           <LeadComposer

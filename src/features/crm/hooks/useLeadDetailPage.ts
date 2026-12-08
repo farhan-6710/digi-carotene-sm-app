@@ -8,7 +8,6 @@ import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useLeadDetailQuery } from "@/features/crm/hooks/useLeadDetailQuery";
 import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
-import { useLeadLogCallPrompt } from "@/features/crm/hooks/useLeadLogCallPrompt";
 import { useLeadStageChange } from "@/features/crm/hooks/useLeadStageChange";
 import { useLeadTimelineActions } from "@/features/crm/hooks/useLeadTimelineActions";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
@@ -28,14 +27,7 @@ export function useLeadDetailPage(leadId: string) {
   const detail = useLeadDetailQuery(leadId);
   const form = useLeadDialog({ reload: detail.reload, setError: detail.setError });
   const composer = useLeadComposer(leadId, detail.reload);
-  const prompt = useLeadLogCallPrompt(detail.lead?.owner_id ?? teamMemberId, composer.logCall);
-  const hasContact = detail.calls.some((call) => call.status === "completed") || detail.meetings.length > 0;
-  const stage = useLeadStageChange({
-    lead: detail.lead,
-    hasContactActivity: hasContact,
-    reload: detail.reload,
-    onNeedsCallLog: prompt.askAfterStageMove,
-  });
+  const stage = useLeadStageChange({ lead: detail.lead, reload: detail.reload });
   const timelineActions = useLeadTimelineActions(detail.reload);
   const closeFlow = useLeadCloseFlow(detail.reload);
   const [open, setOpen] = useState({ history: false, merge: false, convert: false, delete: false, followUp: false });
@@ -99,7 +91,6 @@ export function useLeadDetailPage(leadId: string) {
     entries,
     form,
     composer,
-    prompt,
     stage,
     timelineActions,
     closeFlow,
