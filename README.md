@@ -3,7 +3,7 @@
 Team + client portal for Digi Carotene, a digital marketing agency. React + Vite + TypeScript + Supabase.
 
 ```bash
-cp .env.example .env   # fill in values
+cp scripts/php/config.example.php scripts/php/config.php   # fill in keys (needs the php CLI)
 bun install
 bun run dev            # http://localhost:5173
 bun run lint

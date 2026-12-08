@@ -1,19 +1,21 @@
 <?php
 
 /**
- * Config template for the removed PHP features (docs/engineering/php-features.md).
- * PHP code is gone; these keys stay in public_html/php/config.php for when it returns.
- * Do not commit config.php after adding secrets.
+ * The one source of keys. Copy to config.php (gitignored) next to this file locally,
+ * and in public_html/php/ on Hostinger. Do not commit config.php.
+ * Only supabase_url + supabase_publishable_key reach the browser (public-config.php).
  */
 return [
     'timezone' => 'Asia/Kolkata',
 
+    // Public: sent to the browser by public-config.php.
     'supabase_url' => 'https://YOUR_PROJECT.supabase.co',
+    'supabase_publishable_key' => 'sb_publishable_...',
 
-    // Supabase → Project Settings → API → service_role (secret).
+    // SECRET (server only, kept for later) — Supabase → Project Settings → API → service_role.
     'supabase_service_key' => '',
 
-    // Resend → API Keys (starts with re_).
+    // SECRET (server only, kept for later) — Resend → API Keys (starts with re_).
     'resend_api_key' => '',
 
     // Must match a verified Resend domain.

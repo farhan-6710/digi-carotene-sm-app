@@ -5,7 +5,7 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 ## Decisions
 
 - **No server code.** The browser talks to Supabase directly. PHP (emails, reminders, crons) was removed: [php-features.md](./php-features.md).
-- **Build-time env.** `VITE_*` values are compiled into `dist/`; production has no `.env`.
+- **One key file.** All keys live in `config.php`; the browser gets the public Supabase values at runtime from `/php/public-config.php`. No `.env`, no `VITE_*` keys.
 - **Growth sync runs in the browser.** Connect + "Refetch data" pull Meta / Google data into Supabase; dashboards read cached rows. There is no Growth cron.
 - **Picklists store stable `key` text**, not uuid FKs, so renaming a label never breaks reports (Sales CRM).
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
@@ -20,7 +20,7 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 - Meta Page Insights reject the raw system-user token (`#190`); the app exchanges it for a Page token. `(#10) Application does not have permission` means the asset is not assigned to the system user.
 - Some browsers block Google Ads REST (CORS). Retry in Chromium; there is no server fallback.
 - Instagram follower history is capped at 30 days by Meta; posts and ads backfill 90 days.
-- Missing `VITE_SUPABASE_*` at build time gives a blank app (`supabaseClient` throws, `#root` stays empty).
+- Missing `supabase_url` / `supabase_publishable_key` in `config.php` gives a blank app (`supabaseClient` throws, `#root` stays empty). Local dev needs the `php` CLI.
 - Migration `108` changed `clients` RLS; deploy the matching frontend right after running it.
 - `bun test` runs `*.test.ts`; they are excluded from `tsconfig.app.json`.
 - Lazy route imports must use a literal path (`() => import("@/features/x/pages/XPage")`); a template string breaks the `@/` alias.

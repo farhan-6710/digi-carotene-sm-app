@@ -15,10 +15,6 @@ jobs:
         uses: oven-sh/setup-bun@v1
 
       - name: Install dependencies and build
-        env:
-          # Vite bakes these into the JS at build time (no server .env in production).
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: |
           bun install
           bun run build
@@ -27,9 +23,10 @@ jobs:
         run: |
           mkdir -p deployment-bundle
           cp -r dist/* deployment-bundle/
-          # PHP is removed, but public_html/php/config.php keeps its keys. Lock the folder.
+          # Keys live only in public_html/php/config.php (never uploaded). The app reads the
+          # public Supabase values from public-config.php; .htaccess blocks everything else.
           mkdir -p deployment-bundle/php
-          cp scripts/php/.htaccess deployment-bundle/php/.htaccess
+          cp scripts/php/.htaccess scripts/php/public-config.php deployment-bundle/php/
           cp .htaccess deployment-bundle/
 
       # Hostinger needs explicit FTPS on 21. Plain FTP often hangs with

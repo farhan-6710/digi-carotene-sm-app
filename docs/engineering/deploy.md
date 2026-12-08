@@ -1,6 +1,10 @@
 # Deploy
 
-There is **no Node server** and **no production `.env`**. `bun run build` bakes the Vite Supabase keys into `dist/`.
+There is **no Node server** and **no `.env`**. Keys live in one file: `config.php` (template `scripts/php/config.example.php`, gitignored).
+
+- **Production:** `public_html/php/config.php`, edited in the Hostinger file manager. Deploy never uploads or deletes it.
+- **Local:** `scripts/php/config.php`. `bun run dev` runs `public-config.php` with the `php` CLI.
+- **Browser:** `index.html` loads `/php/public-config.php`, which sets `window.__APP_CONFIG__` to only `supabase_url` and `supabase_publishable_key`. `dist/` holds no keys, so a key change needs no rebuild.
 
 ## What to upload
 
@@ -21,7 +25,7 @@ RewriteRule . /index.html [L]
 </IfModule>
 ```
 
-`docs/` is not uploaded. There is no PHP and no cron. `public_html/php/` keeps only `config.php` (keys) and an `.htaccess` that blocks it: [php-features.md](./php-features.md).
+`docs/` is not uploaded. There is no PHP and no cron. `public_html/php/` holds `config.php` (keys), `public-config.php` (public Supabase values) and an `.htaccess` that blocks everything else: [php-features.md](./php-features.md).
 
 Do not upload `src/`, `node_modules/`, or migrations to the web root. Run SQL in the **Supabase SQL Editor**, not on Hostinger.
 
@@ -34,10 +38,8 @@ Repo **Settings → Secrets and variables → Actions** must include:
 | Secret | Used for |
 |--------|----------|
 | `FTP_HOST` / `FTP_USERNAME` / `FTP_PASSWORD` | Hostinger FTP (use hPanel FTP hostname/IP, not a Cloudflare-proxied domain; CI uses FTPS on port 21) |
-| `VITE_SUPABASE_URL` | Baked into JS at build time |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Baked into JS at build time (anon key) |
 
-Without the two Supabase `VITE_*` secrets, CI builds a blank app — `supabaseClient` throws and `#root` stays empty.
+No app keys are GitHub secrets. If `config.php` is missing a Supabase value, the app stays blank (`supabaseClient` throws).
 
 ## After deploy
 
