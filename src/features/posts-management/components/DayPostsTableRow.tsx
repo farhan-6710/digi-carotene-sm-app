@@ -29,7 +29,7 @@ export function DayPostsTableRow({
       type="button"
       onClick={() => onOpenPost(post)}
       className={cn(
-        "grid w-full gap-2 px-6 py-4 text-left transition-colors hover:bg-muted/40 sm:items-center sm:gap-4",
+        "grid w-full gap-2 px-4 py-3 sm:px-5 text-left transition-colors hover:bg-muted/40 sm:items-center sm:gap-4",
         canDelete ? DAY_POSTS_BULK_ROW_GRID_CLASS : DAY_POSTS_ROW_GRID_CLASS,
       )}
     >

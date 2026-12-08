@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode, RefObject } from "react";
 import type { NavLinkProps } from "react-router";
 import type { StatCardTrend } from "@/shared/types/statsCards";
@@ -107,4 +108,13 @@ export type MonthSelectorProps = {
 export type PageTransitionMainProps = {
   mainRef: RefObject<HTMLElement | null>;
   className?: string;
+};
+
+export type UnderlineTabItem = { id: string; label: string; to: string; icon?: LucideIcon };
+
+export type UnderlineTabsProps = {
+  /** Accessible name of the tab bar. */
+  label: string;
+  items: UnderlineTabItem[];
+  activeId: string | undefined;
 };

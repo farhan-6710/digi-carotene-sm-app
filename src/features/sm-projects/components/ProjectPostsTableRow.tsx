@@ -34,7 +34,7 @@ export function ProjectPostsTableRow({
       : "—";
 
   const rowClassName = cn(
-    "grid gap-2 px-6 py-4 sm:items-center sm:gap-4",
+    "grid gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
     canDelete ? PROJECT_POSTS_BULK_ROW_GRID_CLASS : PROJECT_POSTS_ROW_GRID_CLASS,
     onOpenPost &&
       "w-full cursor-pointer text-left transition-colors hover:bg-muted/40",

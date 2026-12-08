@@ -19,11 +19,9 @@ export type StatCardItem = {
 export type StatCardShellProps = {
   href?: string;
   children: ReactNode;
-  glowBg?: "primary" | "accent";
 };
 
 export type StatCardContentProps = {
   card: StatCardItem;
-  idx: number;
   isLoading: boolean;
 };

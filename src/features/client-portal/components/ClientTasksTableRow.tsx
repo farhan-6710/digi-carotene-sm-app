@@ -20,7 +20,7 @@ export function ClientTasksTableRow({ task }: ClientTasksTableRowProps) {
     <DirectoryTableRow
       to={buildClientTaskDetailPath(task.id)}
       className={cn(
-        "grid items-center gap-4 px-6 py-4",
+        "grid items-center gap-4 px-4 py-3 sm:px-5",
         CLIENT_TASKS_ROW_GRID_CLASS,
       )}
     >

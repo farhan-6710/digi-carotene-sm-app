@@ -58,6 +58,12 @@ export type DirectoryTableProps = {
    * Parent owns order state (and persistence). Omit = no column menu.
    */
   onColumnMove?: (columnId: string, direction: "left" | "right") => void;
+  /** Total shown as a badge next to the title. */
+  count?: number;
+  /** Replaces the built-in pager in the footer (e.g. a list paged by its hook). */
+  footer?: ReactNode;
+  /** Shown instead of the table below `md` (e.g. stacked cards). */
+  mobileContent?: ReactNode;
 };
 
 export type DirectoryTableRowProps = {
@@ -77,7 +83,7 @@ export type DirectoryTableHeaderProps = Pick<
 
 export type DirectoryTableTitleBarProps = Pick<
   DirectoryTableProps,
-  "title" | "description" | "headerAside" | "filters"
+  "title" | "description" | "headerAside" | "filters" | "count"
 >;
 
 export type DirectoryTableHeaderCellProps = {

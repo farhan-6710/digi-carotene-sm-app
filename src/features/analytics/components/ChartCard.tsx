@@ -13,7 +13,7 @@ export function ChartCard({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs",
+        "flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5",
         className,
       )}
     >

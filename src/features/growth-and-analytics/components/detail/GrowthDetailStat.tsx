@@ -5,12 +5,12 @@ import { cn } from "@/shared/lib/utils";
 export function GrowthDetailStat({ label, value, valueClassName, className }: GrowthDetailStatProps) {
   return (
     <div className={className}>
-      <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
         {label}
       </p>
       <p
         className={cn(
-          "mt-1 text-2xl font-semibold tracking-tight",
+          "mt-1 text-2xl font-semibold tracking-tight tabular-nums",
           valueClassName,
         )}
       >

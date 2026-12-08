@@ -65,7 +65,7 @@ export function ProjectCommitmentsTable({
           key={row.id}
           to={row.detailPath}
           className={cn(
-            "grid items-center gap-4 px-6 py-3.5",
+            "grid items-center gap-4 px-4 py-3 sm:px-5",
             PROJECT_COMMITMENTS_GRID_CLASS,
             showRank && index === 0 && "bg-primary/5",
           )}

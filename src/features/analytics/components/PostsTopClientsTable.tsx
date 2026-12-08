@@ -46,7 +46,7 @@ export function PostsTopClientsTable({
         <div
           key={client.name}
           className={cn(
-            "grid items-center gap-4 px-6 py-3.5",
+            "grid items-center gap-4 px-4 py-3 sm:px-5",
             POSTS_TOP_CLIENTS_GRID_CLASS,
             index === 0 && "bg-primary/5",
           )}

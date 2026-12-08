@@ -1,52 +1,13 @@
-import { Link } from "react-router";
-
-import { cn } from "@/shared/lib/utils";
 import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/useGrowthPaths";
+import type { AdsetDetailTabsProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { UnderlineTabs } from "@/shared/components/UnderlineTabs";
 
-type AdsetDetailTabsProps = {
-  campaignId: string;
-  adsetId: string;
-  adAccountId: string;
-  active: "overview" | "learning";
-};
-
-export function AdsetDetailTabs({
-  campaignId,
-  adsetId,
-  adAccountId,
-  active,
-}: AdsetDetailTabsProps) {
+export function AdsetDetailTabs({ campaignId, adsetId, adAccountId, active }: AdsetDetailTabsProps) {
   const { buildAdsetDetailPath, buildAdsetLearningPath } = useGrowthPaths();
-
   const tabs = [
-    {
-      id: "overview" as const,
-      label: "Overview",
-      to: buildAdsetDetailPath(campaignId, adsetId, adAccountId),
-    },
-    {
-      id: "learning" as const,
-      label: "Learning",
-      to: buildAdsetLearningPath(campaignId, adsetId, adAccountId),
-    },
+    { id: "overview", label: "Overview", to: buildAdsetDetailPath(campaignId, adsetId, adAccountId) },
+    { id: "learning", label: "Learning", to: buildAdsetLearningPath(campaignId, adsetId, adAccountId) },
   ];
 
-  return (
-    <nav className="flex gap-1 border-b border-border">
-      {tabs.map((tab) => (
-        <Link
-          key={tab.id}
-          to={tab.to}
-          className={cn(
-            "px-4 py-2 text-sm font-medium transition-colors",
-            active === tab.id
-              ? "border-b-2 border-primary text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {tab.label}
-        </Link>
-      ))}
-    </nav>
-  );
+  return <UnderlineTabs label="Ad set sections" items={tabs} activeId={active} />;
 }

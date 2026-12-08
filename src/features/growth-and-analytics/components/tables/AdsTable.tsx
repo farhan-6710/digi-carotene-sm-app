@@ -38,11 +38,9 @@ export function AdsTable({
   const parentLabel = isGoogle ? "ad group" : "ad set";
   const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "AD" }, { label: "STATUS" }]);
   const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
-  const gridClass = isTwoDimensional
-    ? AD_METRICS_DOUBLE_GRID_CLASS
-    : isBreakdown
-      ? ADS_BREAKDOWN_GRID_CLASS
-      : ADS_TABLE_GRID_CLASS;
+  const total = isBreakdown ? demographicView.rows.length : rows.length;
+  const breakdownGrid = isBreakdown ? ADS_BREAKDOWN_GRID_CLASS : ADS_TABLE_GRID_CLASS;
+  const gridClass = isTwoDimensional ? AD_METRICS_DOUBLE_GRID_CLASS : breakdownGrid;
 
   return (
     <DirectoryTable
@@ -70,7 +68,8 @@ export function AdsTable({
         ) : undefined
       }
       isLoading={isBreakdown ? isDemographicLoading : false}
-      isEmpty={isBreakdown ? demographicView.rows.length === 0 : rows.length === 0}
+      count={total}
+      isEmpty={total === 0}
       emptyMessage={
         isBreakdown
           ? `This ${parentLabel} has no ${breakdownTitle.toLowerCase()} results in the selected period.`
@@ -82,7 +81,7 @@ export function AdsTable({
             <div
               key={row.id}
               className={cn(
-                "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-3",
+                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
                 gridClass,
                 row.isAgeSummary && "bg-muted/5",
               )}
@@ -95,7 +94,7 @@ export function AdsTable({
             <div
               key={row.id}
               className={cn(
-                "grid items-center gap-2 px-6 py-4 transition-colors hover:bg-muted/10 sm:gap-3",
+                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
                 gridClass,
               )}
             >

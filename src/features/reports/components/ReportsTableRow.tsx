@@ -13,7 +13,7 @@ export function ReportsTableRow({ row, clientName }: ReportsTableRowProps) {
   return (
     <div
       className={cn(
-        "grid gap-3 px-6 py-4 max-lg:space-y-2 lg:items-center lg:gap-4",
+        "grid gap-3 px-4 py-3 sm:px-5 max-lg:space-y-2 lg:items-center lg:gap-4",
         REPORTS_DIRECTORY_ROW_GRID_CLASS,
       )}
     >

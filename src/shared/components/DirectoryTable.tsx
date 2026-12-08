@@ -22,7 +22,10 @@ import type { DirectoryTableProps } from "@/shared/types/directory";
  * page/hook, but only the current page renders with shadcn Pagination.
  *
  * Optional: `contentMinWidthPx` for wide/scrollable columns; `onColumnMove`
- * + `column.reorderable` for accessible column reorder menu.
+ * + `column.reorderable` for accessible column reorder menu; `count` badge,
+ * custom `footer` (own pager) and `mobileContent` (cards below md).
+ *
+ * Rows pad with `px-4 py-3 sm:px-5` so they line up with the header row.
  */
 export function DirectoryTable({
   title,
@@ -40,6 +43,9 @@ export function DirectoryTable({
   paginated = true,
   contentMinWidthPx,
   onColumnMove,
+  count,
+  footer,
+  mobileContent,
 }: DirectoryTableProps) {
   const paginationEnabled = paginated && !isLoading && !isEmpty;
   const { visibleChildren, page, pageCount, setPage, showPagination } =
@@ -48,18 +54,19 @@ export function DirectoryTable({
   const truncateHeaders = Boolean(contentMinWidthPx);
 
   return (
-    <div className="w-full min-w-0 rounded-2xl border border-border bg-card shadow-sm">
+    <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <DirectoryTableTitleBar
         title={title}
         description={description}
         headerAside={headerAside}
         filters={filters}
+        count={count}
       />
 
       <div
         className={cn(
           TABLE_HORIZONTAL_SCROLL_CLASS,
-          "border-t border-border",
+          mobileContent && "hidden md:block",
           contentMinWidthPx
             ? DIRECTORY_TABLE_SCROLL_TRACK_CLASS
             : DIRECTORY_TABLE_TRACK_ALIGN_CLASS,
@@ -85,24 +92,20 @@ export function DirectoryTable({
           {isLoading ? (
             <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
           ) : isEmpty ? (
-            <div className="px-6 py-10 text-center text-sm text-muted-foreground">
-              {emptyMessage}
-            </div>
+            <p className="px-4 py-12 text-center text-sm text-muted-foreground">{emptyMessage}</p>
           ) : (
-            <div className="divide-y divide-border">{visibleChildren}</div>
+            <div className="divide-y divide-border/60">{visibleChildren}</div>
           )}
         </div>
       </div>
 
-      {showPagination ? (
-        <div className="border-t border-border px-6 py-3">
-          <DirectoryPagination
-            page={page}
-            pageCount={pageCount}
-            onPageChange={setPage}
-          />
+      {mobileContent ? <div className="md:hidden">{mobileContent}</div> : null}
+
+      {footer || showPagination ? (
+        <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">
+          {footer ?? <DirectoryPagination page={page} pageCount={pageCount} onPageChange={setPage} />}
         </div>
       ) : null}
-    </div>
+    </section>
   );
 }

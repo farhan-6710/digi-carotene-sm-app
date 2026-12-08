@@ -14,19 +14,16 @@ const SKELETON_CARDS: StatsCardsProps["cards"] = [1, 2, 3, 4].map((id) => ({
   icon: ChartNoAxesColumn,
 }));
 
+/** Stats strip: one bordered card split into equal cells by hairlines (same look as the CRM strips). */
 export function StatsCards({ cards, isLoading = false }: StatsCardsProps) {
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <TooltipProvider>
-      <div className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {shown.map((card, idx) => (
-          <StatCardShell
-            key={card.id}
-            // A link would shimmer as one solid block.
-            href={isLoading ? undefined : card.href}
-            glowBg={idx % 2 === 0 ? "primary" : "accent"}
-          >
-            <StatCardContent card={card} idx={idx} isLoading={isLoading} />
+      <div className="grid w-full min-w-0 grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+        {shown.map((card) => (
+          // A link would shimmer as one solid block.
+          <StatCardShell key={card.id} href={isLoading ? undefined : card.href}>
+            <StatCardContent card={card} isLoading={isLoading} />
           </StatCardShell>
         ))}
       </div>

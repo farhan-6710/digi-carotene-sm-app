@@ -1,6 +1,6 @@
 import { useContext, useLayoutEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useLocation, useMatches } from "react-router";
 
 import { PAGE_MAIN_MOTION } from "@/shared/constants/pageMotion";
 import { PageTransitionAnimationContext } from "@/shared/providers/pageTransitionContext";
@@ -11,6 +11,11 @@ export function PageTransitionMain({
   className,
 }: PageTransitionMainProps) {
   const { pathname } = useLocation();
+  // Routes may share a `handle.transitionKey` so a section layout (e.g. CRM tabs) stays mounted between its pages.
+  const matches = useMatches();
+  const transitionKey =
+    matches.map((match) => (match.handle as { transitionKey?: string } | undefined)?.transitionKey).findLast(Boolean) ??
+    pathname;
   const animation = useContext(PageTransitionAnimationContext);
   if (!animation) {
     throw new Error(
@@ -29,7 +34,7 @@ export function PageTransitionMain({
       <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
         {isVisible ? (
           <motion.div
-            key={pathname}
+            key={transitionKey}
             className="w-full min-w-0"
             {...PAGE_MAIN_MOTION}
           >
