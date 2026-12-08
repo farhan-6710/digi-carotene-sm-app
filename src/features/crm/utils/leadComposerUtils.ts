@@ -10,11 +10,6 @@ export function isValidUrl(text: string): boolean {
   }
 }
 
-/** "none" → null, "60" → 60. */
-export function reminderFromKey(key: string): number | null {
-  return key === "none" || key === "" ? null : Number(key);
-}
-
 /** Tomorrow 11:00–11:30 AM IST. */
 export function defaultMeetingSlot(): { from: PostDateTimeValue | null; to: PostDateTimeValue | null } {
   const from = toPickerValue(quickPickValue("tomorrow"));

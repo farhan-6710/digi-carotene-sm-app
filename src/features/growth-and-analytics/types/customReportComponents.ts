@@ -62,13 +62,6 @@ export type CustomReportAccountsStepProps = Pick<CustomReportStepProps, "values"
 
 export type CustomReportDateStepProps = Pick<CustomReportStepProps, "values" | "onPeriodChange" | "onDateChange">;
 
-export type CustomReportEmailModalProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isSending: boolean;
-  onSend: (emails: string[]) => Promise<void>;
-};
-
 export type EmailRecipientChipsProps = {
   emails: string[];
   disabled: boolean;

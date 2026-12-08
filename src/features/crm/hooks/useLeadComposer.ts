@@ -7,7 +7,7 @@ import { createLeadCall } from "@/services/crm/leadCallsService";
 import { createLeadMeeting } from "@/services/crm/leadMeetingsService";
 import { createLeadTask } from "@/services/crm/leadTasksService";
 import { createLeadNote } from "@/services/crm/leadNotesService";
-import { sendMeetingInvite } from "@/services/crm/meetingInviteService";
+import { PHP_DISABLED_MESSAGE } from "@/shared/constants/phpDisabled";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Note / Log call / Schedule meeting / Task from the timeline composer (E6-S3, E4-S3). */
@@ -55,16 +55,10 @@ export function useLeadComposer(leadId: string, reload: () => Promise<void>) {
 
   const scheduleMeeting = (input: CreateLeadMeetingInput) =>
     run(async () => {
-      const meeting = await createLeadMeeting(leadId, input);
-      if (!input.attendeeIds?.length) return "Meeting scheduled.";
-      try {
-        const sent = await sendMeetingInvite(meeting.id);
-        return `Meeting scheduled. Invite sent to ${sent} attendee${sent === 1 ? "" : "s"}.`;
-      } catch (err) {
-        const reason = err instanceof Error ? err.message : "unknown error";
-        showToast("error", `Meeting saved, but the invite email failed: ${reason}`);
-        return "Meeting scheduled.";
-      }
+      await createLeadMeeting(leadId, input);
+      // Invite emails were sent by PHP, which is disabled for now.
+      if (input.attendeeIds?.length) showToast("info", `${PHP_DISABLED_MESSAGE} No invite sent.`);
+      return "Meeting scheduled.";
     });
 
   const addTask = (input: CreateLeadTaskInput) =>

@@ -83,7 +83,7 @@ export function useLeadsManagement() {
     canEditLead,
     canDrag: (lead: Lead) => canEditLead(lead) && canLeaveStage(lead),
     emptyMessage: showDeleted
-      ? "No deleted leads. Deleted leads can be restored here for 30 days."
+      ? "No deleted leads. Deleted leads can be restored here."
       : activeCount > 0 || url.filters.q
         ? "No leads match these filters. Clear filters to see all leads."
         : 'No leads yet. Click "Add lead" or import a CSV from Settings to get started.',

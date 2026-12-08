@@ -22,7 +22,6 @@ function toItem(work: WorkItem, kind: TeamNeedsAttentionItem["kind"], label: str
 
 /**
  * Open tasks and subtasks as one list: highest priority first, then earliest ETA
- * (same order as the PHP task digest email).
  */
 export function toNeedsAttentionItems(tasks: Task[], subtasks: Subtask[]): TeamNeedsAttentionItem[] {
   const entries = [

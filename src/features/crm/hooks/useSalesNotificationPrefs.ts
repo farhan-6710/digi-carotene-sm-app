@@ -11,10 +11,7 @@ type SalesPrefs = Pick<CrmUserPreferences, SalesNotificationKey>;
 
 /** Same defaults as the `crm_user_preferences` columns (migration 104). */
 const DEFAULT_PREFS: SalesPrefs = {
-  follow_up_reminders: true,
-  overdue_digest: true,
   new_lead_assigned: true,
-  email_reminders: false,
 };
 
 export function useSalesNotificationPrefs() {

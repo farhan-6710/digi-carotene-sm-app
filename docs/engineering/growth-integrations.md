@@ -2,7 +2,7 @@
 
 Agency credentials once → client assets linked → connect in **Manage Accounts** with the same Digi Carotene secrets + that client’s Account / Customer ID.
 
-Growth sync runs in the **browser (TypeScript)**. Growth does not use PHP except `send_custom_report.php` for report email. See [deploy.md](./deploy.md).
+Growth sync runs in the **browser (TypeScript)**. There is no PHP; report email is off ([php-features.md](./php-features.md)). See [deploy.md](./deploy.md).
 
 ---
 
@@ -80,7 +80,7 @@ On connect, Digi Carotene refreshes OAuth, calls Google with `developer-token` +
 
 **Flow:** Add client → MCC link → connect with Digi Carotene Google credentials + client Customer ID.
 
-Some browsers block Google Ads REST (CORS). If connect/refetch fails in-browser, retry Chromium or fix credentials — there is **no** PHP Google sync.
+Some browsers block Google Ads REST (CORS). If connect/refetch fails in-browser, retry Chromium or fix credentials — there is **no** server-side Google sync.
 
 ---
 
@@ -140,4 +140,4 @@ Google sync follows the campaign-type matrix (`constants/campaigns/googleCampaig
 | Manage Accounts UI | `features/growth-and-analytics` (accounts hooks/components) |
 | Organic / ads selection | URL `account` / `adAccount` + session storage |
 | Schema | `growth_organic_*`, `growth_ad_*` — [database.md](./database.md) |
-| Report email | `scripts/php/send_custom_report.php` |
+| Report email | Off (PHP removed): [php-features.md](./php-features.md) |

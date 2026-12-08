@@ -7,21 +7,17 @@ import {
   validateCustomReportRange,
 } from "@/features/growth-and-analytics/utils/reports/customReportPeriod";
 import {
-  blobToBase64,
   buildCustomReportPdfBlob,
   downloadBlob,
 } from "@/features/growth-and-analytics/utils/reports/customReportPdf";
 import { buildCustomReportDocument } from "@/services/growth/customReportDocumentService";
-import { sendCustomReportEmail } from "@/services/growth/customReportEmailService";
+import { PHP_DISABLED_MESSAGE } from "@/shared/constants/phpDisabled";
 import { showToast } from "@/shared/utils/showToast";
 
-/** Builds the report PDF for the form values, then downloads or emails it. */
+/** Builds the report PDF for the form values, then downloads it. */
 export function useCustomReportPdf(values: CustomReportFormState) {
   const [isGenerating, setIsGenerating] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [emailOpen, setEmailOpen] = useState(false);
   const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
-  const [periodLabel, setPeriodLabel] = useState("");
 
   /** Any form change makes the last PDF stale. */
   const clearPdf = () => setPdfBlob(null);
@@ -53,8 +49,7 @@ export function useCustomReportPdf(values: CustomReportFormState) {
       });
       const blob = await buildCustomReportPdfBlob(documentData);
       setPdfBlob(blob);
-      setPeriodLabel(documentData.periodLabel);
-      showToast("success", "Report PDF ready — download or email it.");
+      showToast("success", "Report PDF ready to download.");
     } catch (err) {
       showToast(
         "error",
@@ -70,39 +65,12 @@ export function useCustomReportPdf(values: CustomReportFormState) {
     downloadBlob(pdfBlob, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`);
   };
 
-  const sendEmail = async (emails: string[]) => {
-    if (!pdfBlob) {
-      showToast("error", "Generate the report first.");
-      return;
-    }
-    setIsSending(true);
-    try {
-      const base64 = await blobToBase64(pdfBlob);
-      await sendCustomReportEmail({
-        toEmails: emails,
-        pdfBase64: base64,
-        filename: `${REPORT_FILE_PREFIX}.pdf`,
-        periodLabel: periodLabel || "Selected period",
-        accountCount: values.selectedAccountIds.length,
-      });
-      showToast("success", `Report emailed to ${emails.length} recipient(s).`);
-      setEmailOpen(false);
-    } catch (err) {
-      showToast(
-        "error",
-        err instanceof Error ? err.message : "Could not send the email.",
-      );
-    } finally {
-      setIsSending(false);
-    }
-  };
+  /** Report emails were sent by PHP, which is disabled for now. */
+  const sendEmail = () => showToast("info", PHP_DISABLED_MESSAGE);
 
   return {
     isGenerating,
-    isSending,
     hasPdf: Boolean(pdfBlob),
-    emailOpen,
-    setEmailOpen,
     clearPdf,
     generate,
     download,

@@ -1,17 +1,17 @@
 import { useState } from "react";
 
 import { LeadSelectField } from "@/features/crm/components/LeadSelectField";
-import { REMINDER_SELECT_OPTIONS, VENUE_SELECT_OPTIONS } from "@/features/crm/constants/leadFormOptions";
+import { VENUE_SELECT_OPTIONS } from "@/features/crm/constants/leadFormOptions";
 import type { LeadComposerMeetingFormProps } from "@/features/crm/types/timelineComponents";
 import type { LeadMeetingVenue } from "@/features/crm/types/activityTypes";
-import { defaultMeetingSlot, isValidUrl, reminderFromKey } from "@/features/crm/utils/leadComposerUtils";
+import { defaultMeetingSlot, isValidUrl } from "@/features/crm/utils/leadComposerUtils";
 import { fromPickerValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
 import { MultiSelect } from "@/shared/components/MultiSelect";
 
-/** Schedule a meeting; attendees get an .ics invite by email. */
+/** Schedule a meeting with team attendees. */
 export function LeadComposerMeetingForm({
   defaultOwnerId,
   ownerOptions,
@@ -25,7 +25,6 @@ export function LeadComposerMeetingForm({
   const [link, setLink] = useState("");
   const [attendeeIds, setAttendeeIds] = useState<string[]>([]);
   const [ownerId, setOwnerId] = useState(defaultOwnerId);
-  const [reminder, setReminder] = useState("60");
   const linkError = link.trim() && !isValidUrl(link) ? "Enter a full link starting with https://" : null;
 
   const submit = async () => {
@@ -42,7 +41,6 @@ export function LeadComposerMeetingForm({
       venue,
       ownerId: ownerId || null,
       attendeeIds,
-      reminderMinutes: reminderFromKey(reminder),
       meetingLink: link.trim() || null,
     });
     if (saved) setAttendeeIds([]);
@@ -79,9 +77,8 @@ export function LeadComposerMeetingForm({
           {linkError ? <span className="mt-1 block font-normal text-destructive">{linkError}</span> : null}
         </label>
         <LeadSelectField label="Assignee" value={ownerId} onChange={setOwnerId} options={ownerOptions} disabled={isSaving} />
-        <LeadSelectField label="Reminder" value={reminder} onChange={(next) => setReminder(next || "none")} options={REMINDER_SELECT_OPTIONS} disabled={isSaving} />
       </div>
-      <MultiSelect label="Attendees (get an email invite)" value={attendeeIds} onChange={setAttendeeIds} options={memberOptions} placeholder="Pick team members" disabled={isSaving} />
+      <MultiSelect label="Attendees" value={attendeeIds} onChange={setAttendeeIds} options={memberOptions} placeholder="Pick team members" disabled={isSaving} />
       <div className="flex justify-end">
         <Button type="button" disabled={isSaving || !title.trim() || !slot.from || !slot.to || Boolean(linkError)} onClick={() => void submit()}>
           Schedule meeting
