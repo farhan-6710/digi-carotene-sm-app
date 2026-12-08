@@ -24,7 +24,7 @@ export type ShellNavBadgeProps = {
   collapsed?: boolean;
 };
 
-export type ShellQuickAction = {
+type ShellQuickAction = {
   title: string;
   description: string;
   buttonLabel: string;

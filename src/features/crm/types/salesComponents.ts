@@ -4,7 +4,7 @@ import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 
 // ─── Sales tab ───────────────────────────────────────────────────────────────
 
-export type SalesTone = "default" | "good" | "bad";
+type SalesTone = "default" | "good" | "bad";
 
 export type SalesKpiTileProps = {
   label: string;

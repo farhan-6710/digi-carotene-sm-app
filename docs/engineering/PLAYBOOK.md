@@ -1,6 +1,6 @@
 # Playbook
 
-Recipes proven during the 2026 refactor. Use them for all new work so the codebase stays consistent. Rules: [RULES.md](../engineering/RULES.md). History: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
+Recipes for splitting and reusing code. Use them for all new work so the codebase stays consistent. Rules: [RULES.md](./RULES.md).
 
 If a file does not fit a recipe, stop and ask. Do not invent a new pattern.
 
@@ -132,7 +132,7 @@ Then run `tsc`. Use `git mv` so the history follows the file.
 - A file looks unused but is referenced outside `src/` (PHP, docs, edge function).
 - A recipe does not fit, or a file is still over 120 lines after every recipe was applied.
 
-## 13. De-duplicate near-copies (Phase 2)
+## 13. De-duplicate near-copies
 
 When two or three features share the same dialog/table shape (SM / dev / other projects):
 
@@ -147,7 +147,7 @@ Shared open / edit / save / delete dialog state: `src/shared/hooks/useFormDialog
 - Holds `isOpen`, `editingId`, `values`, `isSaving`, `openAdd`, `openEdit`, `handleOpenChange`, `runSave(run → message)`, `runRemove(run(id) → message)`.
 - Toast order: success toast → `reload()` → close. On error: `setError` then error toast.
 - Feature hooks own domain validation and API calls; they call `runSave` / `runRemove` with a message string.
-- Validate **before** `runSave` so a bad form never flashes the saving spinner (noted in [MEMORY.md](../engineering/MEMORY.md)).
+- Validate **before** `runSave` so a bad form never flashes the saving spinner (noted in [MEMORY.md](./MEMORY.md)).
 - Examples: `useTaskDialog`, `useSubtaskDialog`, `useClientDialog`, `usePostDialog`. Project dialogs compose it through `useProjectDialogState`.
 
 ## 15. `useDialogConfirm`
@@ -186,7 +186,6 @@ Map domain inputs → DB column objects in `services/<domain>/` pure helpers (no
 
 - Prefer fixing deps (include the value, or move a constant out of the effect) over disabling the rule.
 - When a listener or subscription must stay stable, extract a ref/`useEffectEvent`-style pattern already used in the file — do not invent a new one.
-- Phase 2 fixed `AssistantLauncher` and `useManageAccounts` without behaviour change.
 
 ## 20. Brand manifest rule
 
@@ -196,7 +195,7 @@ Map domain inputs → DB column objects in `services/<domain>/` pure helpers (no
 
 ## 21. Feature-done checklist
 
-A feature is "done" for the refactor when:
+A feature is done when:
 
 - [ ] Every file in the feature is ≤ 120 lines (`bun run lint` passes).
 - [ ] Types in `types/`, constants in `constants/`, data calls only in `services/`.
@@ -204,7 +203,7 @@ A feature is "done" for the refactor when:
 - [ ] Dialogs use `useFormDialogState` / `useDialogConfirm` where they fit; tables use `useBulkSelectColumns` when bulk select exists.
 - [ ] Pure utils with branching have a small `bun:test`.
 - [ ] `tsc`, lint (0 new errors), tests, and build pass.
-- [ ] Docs: TASKS / MEMORY / REFACTOR_PLAN progress row updated; owner smoke list for the touched flows.
+- [ ] Docs: TASKS / MEMORY updated; owner smoke list for the touched flows.
 
 ## 22. Shared pieces — use these, do not write your own
 
@@ -252,7 +251,7 @@ Example: `planPostSaves` → `runPostSaveSteps` → `usePostDialog`, `useAddPost
 ## 24. Traps already hit (do not repeat)
 
 - **Verify the test result line.** Run `bun test 2>&1 | grep -E "pass|fail"`. `tail -1` hides failures.
-- **Preserve odd behaviour during a refactor.** Report suspected bugs in TASKS.md and fix them as their own change, not inside a structural move (example: "Needs attention" priority order, fixed separately on 2026-12-08).
+- **Preserve odd behaviour while restructuring.** Report suspected bugs in TASKS.md and fix them as their own change, not inside a structural move (example: "Needs attention" priority order, fixed separately on 2026-12-08).
 - **Name collisions when inlining.** Several pages had a local `BackButton`; a bulk replace pointed one to the wrong route. Diff targets after any scripted edit.
 - **Scripted type moves** can break generics and relative imports. Run `tsc` right after.
 - **Relative imports.** Growth used `../../types/types`; a grep for `@/…` paths misses them. All of `src` now uses `@/` (except shadcn `shared/ui` and `brand.ts` → `brandManifest.json`).

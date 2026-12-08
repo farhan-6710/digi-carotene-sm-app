@@ -10,7 +10,7 @@ import { replaceAdsetMetricsForAccount } from "@/services/growth/adsetMetricsSer
 import { replaceAdsetsForAccount } from "@/services/growth/adsetsService";
 import { touchAdAccountLastSynced } from "@/services/growth/campaignLearningService";
 
-export type AdBackfillRows = {
+type AdBackfillRows = {
   adsetMasterRows: AdsetMasterInsert[];
   adMasterRows: AdMasterInsert[];
   campaignRows: AdCampaignMetricInsert[];

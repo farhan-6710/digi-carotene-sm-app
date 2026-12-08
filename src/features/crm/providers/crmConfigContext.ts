@@ -3,7 +3,7 @@ import { createContext, useContext } from "react";
 import type { CrmPicklistItem, CrmPicklistType, CrmSettings, StageConfigItem } from "@/features/crm/types/settingsTypes";
 import type { LeadStage } from "@/features/crm/types/types";
 
-export type CrmConfigContextValue = {
+type CrmConfigContextValue = {
   picklists: CrmPicklistItem[];
   settings: CrmSettings;
   /** Stages in admin-defined order with admin labels (all 11, incl. hidden). */

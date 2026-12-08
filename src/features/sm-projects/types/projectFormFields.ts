@@ -17,7 +17,7 @@ export type BaseProjectFormValues = {
 };
 
 /** Dev and other projects also have a free-text description. */
-export type SimpleProjectFormValues = BaseProjectFormValues & { description: string };
+type SimpleProjectFormValues = BaseProjectFormValues & { description: string };
 
 /**
  * Field setter for the shared dialog. Dev / other hooks pass their own wider setter

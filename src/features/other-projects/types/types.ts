@@ -1,15 +1,15 @@
-export type OtherProjectClient = {
+type OtherProjectClient = {
   id: string;
   client_name: string;
 };
 
-export type OtherProjectManager = {
+type OtherProjectManager = {
   id: string;
   member_name: string;
   team_role: string;
 };
 
-export type OtherProject = {
+type OtherProject = {
   id: string;
   project_name: string;
   client_id: string;

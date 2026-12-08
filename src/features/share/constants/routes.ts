@@ -1,5 +1,5 @@
-export const SHARE_PROJECT_PATH = "/share/project";
-export const SHARE_PLAN_PATH = "/share/plan";
+const SHARE_PROJECT_PATH = "/share/project";
+const SHARE_PLAN_PATH = "/share/plan";
 
 export function buildSharedProjectPath(token: string): string {
   return `${SHARE_PROJECT_PATH}/${token}`;

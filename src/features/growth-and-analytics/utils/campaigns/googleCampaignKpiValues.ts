@@ -1,7 +1,7 @@
 import type { GrowthCampaignDetailView } from "@/features/growth-and-analytics/types/campaigns";
 import type { GoogleCampaignKpiId } from "@/features/growth-and-analytics/types/googleCampaigns";
 
-export type GoogleCampaignKpiValues = Record<GoogleCampaignKpiId, number | null>;
+type GoogleCampaignKpiValues = Record<GoogleCampaignKpiId, number | null>;
 
 /** Google share metrics are stored 0–1; UI percent formatter expects 0–100. */
 function shareAsPercent(value: number | null): number | null {

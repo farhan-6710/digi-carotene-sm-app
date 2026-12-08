@@ -6,7 +6,7 @@ import type {
   AssistantToolResult,
 } from "@/shared/types/assistant";
 
-export type AssistantToolContext = { basePath: string };
+type AssistantToolContext = { basePath: string };
 
 /** One Pulse tool: runs in the browser with the signed-in user's session. */
 export type AssistantTool = (

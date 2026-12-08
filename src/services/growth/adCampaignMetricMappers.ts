@@ -35,7 +35,7 @@ export type MetricRow = {
   local_other_actions?: number | null;
 };
 
-export function nullableNumber(value: number | null | undefined): number | null {
+function nullableNumber(value: number | null | undefined): number | null {
   if (value === null || value === undefined) return null;
   return Number(value);
 }

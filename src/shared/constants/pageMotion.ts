@@ -1,5 +1,5 @@
 /** Shared easing — smooth deceleration for all portal motion. */
-export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
+const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Route transition on <main> — exit slides down, enter slides up. */
 export const PAGE_MAIN_MOTION = {

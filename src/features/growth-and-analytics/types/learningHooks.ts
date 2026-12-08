@@ -5,7 +5,7 @@ import type {
 } from "@/features/growth-and-analytics/types/benchmarks";
 import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 
-export type LearningBenchmarks = {
+type LearningBenchmarks = {
   active: CampaignBenchmark | null;
   pending: CampaignBenchmark | null;
 };

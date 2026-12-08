@@ -4,7 +4,7 @@ import { supabase } from "@/services/supabaseClient";
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 
 /** Thrown when delete is blocked by project / task / plan links. */
-export class TeamMemberStillLinkedError extends Error {
+class TeamMemberStillLinkedError extends Error {
   readonly code = "TEAM_MEMBER_STILL_LINKED";
   readonly name = "TeamMemberStillLinkedError";
 

@@ -4,7 +4,7 @@ import { clientGrowthNav } from "@/features/growth-and-analytics/constants/share
 import { BRAND } from "@/shared/constants/brand";
 import { CLIENT_PORTAL_BASE_PATH } from "@/shared/constants/routes";
 
-export type ClientNavIconKey = Extract<
+type ClientNavIconKey = Extract<
   ShellNavIconKey,
   | "dashboard"
   | "posts"
@@ -16,7 +16,7 @@ export type ClientNavIconKey = Extract<
   | "tasks"
 >;
 
-export type ClientNavItem = {
+type ClientNavItem = {
   label: string;
   to: string;
   icon: ClientNavIconKey;

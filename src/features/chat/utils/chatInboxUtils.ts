@@ -12,7 +12,7 @@ import { buildTaskDetailPath } from "@/features/tasks-management/constants/route
 const FALLBACK_TITLE: Record<ChatThreadKind, string> = { task: "Task", project: "Project" };
 
 /** Link to the task or project chat in the portal the reader is using. */
-export function chatThreadHref(kind: ChatThreadKind, id: string, isClientPortal: boolean): string {
+function chatThreadHref(kind: ChatThreadKind, id: string, isClientPortal: boolean): string {
   if (kind === "task") return isClientPortal ? buildClientTaskDetailPath(id) : buildTaskDetailPath(id);
   return isClientPortal ? buildClientProjectDetailPath(id) : buildProjectDetailPath(id);
 }

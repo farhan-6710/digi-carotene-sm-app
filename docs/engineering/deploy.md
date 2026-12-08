@@ -47,7 +47,11 @@ Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` t
 
 Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./growth-integrations.md).
 
-The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; deploy it with the Supabase CLI and set its `GEMINI_API_KEY` secret.
+The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; set its `GEMINI_API_KEY` secret once, and redeploy after any change in that folder:
+
+```bash
+bunx supabase functions deploy assistant --project-ref <project-ref>
+```
 
 ### Hostinger cron Commands
 

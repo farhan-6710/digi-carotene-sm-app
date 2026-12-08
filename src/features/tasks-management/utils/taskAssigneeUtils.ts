@@ -1,6 +1,6 @@
-export type TaskAssigneeKind = "team" | "client";
+type TaskAssigneeKind = "team" | "client";
 
-export type TaskAssigneeSelection = {
+type TaskAssigneeSelection = {
   kind: TaskAssigneeKind;
   id: string;
 };

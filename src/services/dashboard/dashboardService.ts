@@ -5,7 +5,7 @@ import type { Client } from "@/features/clients-management/types/types";
 import type { TeamMember } from "@/features/team-management/types/types";
 import type { Post } from "@/features/posts-management/types/types";
 
-export type TeamDashboardPostsBundle = {
+type TeamDashboardPostsBundle = {
   clients: Client[];
   teamMembers: TeamMember[];
   todayPosts: Post[];

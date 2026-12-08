@@ -1,7 +1,7 @@
 import type { ChatTabId } from "@/features/chat/constants/chatConfig";
 import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
 
-export type ChatInboxDismissalKind = ChatTabId;
+type ChatInboxDismissalKind = ChatTabId;
 
 type DismissalsByKind = Record<ChatInboxDismissalKind, string[]>;
 

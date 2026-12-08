@@ -1,13 +1,13 @@
 import type { TaskChatProps } from "@/features/tasks-management/types/taskChat";
 
 /** Anyone who can be @mentioned in a chat thread. */
-export type ChatThreadParticipant = {
+type ChatThreadParticipant = {
   id: string;
   member_name: string;
   kind: "team" | "client";
 };
 
-export type ChatMessageAuthor = {
+type ChatMessageAuthor = {
   authorTeamMemberId: string | null;
   authorClientId: string | null;
 };
@@ -26,7 +26,7 @@ export type UseChatThreadOptions = {
   setError: (message: string | null) => void;
 };
 
-export type ChatMentionKind = "team" | "client";
+type ChatMentionKind = "team" | "client";
 
 export type ChatMentionTarget = {
   id: string;

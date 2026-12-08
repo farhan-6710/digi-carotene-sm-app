@@ -7,7 +7,7 @@ import type { Lead } from "@/features/crm/types/types";
 import type { LeadImportColumns, LeadImportMapping, LeadImportRow, PicklistLookup } from "@/features/crm/types/leadImportTypes";
 import { importRowErrors, toImportColumns } from "@/features/crm/utils/leadImportRowUtils";
 
-export function normalizeHeader(header: string): string {
+function normalizeHeader(header: string): string {
   return header.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 }
 

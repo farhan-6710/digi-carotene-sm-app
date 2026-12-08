@@ -1,9 +1,9 @@
 import type { DirectoryTableColumn } from "@/shared/types/directory";
 
-export const CLIENT_PLANS_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]";
+const CLIENT_PLANS_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]";
 export const CLIENT_PLANS_ROW_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]";
 
-export const clientPlansColumns: DirectoryTableColumn[] = [
+const clientPlansColumns: DirectoryTableColumn[] = [
   { label: "PLAN" },
   { label: "SHOOT DATE" },
   { label: "DELIVERABLES" },

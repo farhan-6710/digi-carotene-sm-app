@@ -5,7 +5,7 @@ import type {
 
 const STORAGE_KEY = "digi-carotene-pulse-chats";
 
-export type AssistantSessionState = {
+type AssistantSessionState = {
   messages: AssistantMessage[];
   history: AssistantContent[];
 };

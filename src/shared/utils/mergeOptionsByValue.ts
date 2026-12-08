@@ -1,4 +1,4 @@
-export type LabelledOption = {
+type LabelledOption = {
   value: string;
   label: string;
   icon?: React.ReactNode;

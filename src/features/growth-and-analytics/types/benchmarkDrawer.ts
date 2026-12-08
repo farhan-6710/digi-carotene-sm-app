@@ -49,7 +49,7 @@ export type LearningFormFieldProps = {
   hint?: string;
 };
 
-export type LearningFormFieldChange = <Field extends keyof BenchmarkFormState>(
+type LearningFormFieldChange = <Field extends keyof BenchmarkFormState>(
   field: Field,
   value: BenchmarkFormState[Field],
 ) => void;

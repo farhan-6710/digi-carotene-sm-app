@@ -40,7 +40,7 @@ export type LeadImportRow = {
   duplicateOf: string | null;
 };
 
-export type LeadImportFailure = { rowNumber: number; raw: string[]; error: string };
+type LeadImportFailure = { rowNumber: number; raw: string[]; error: string };
 
 export type LeadImportSummary = {
   created: number;

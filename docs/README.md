@@ -4,9 +4,8 @@ Start here. One fact lives in one file.
 
 | Folder | File | What it holds |
 |--------|------|---------------|
-| `refactor/` | [PLAYBOOK.md](./refactor/PLAYBOOK.md) | Recipes and shared pieces — read before writing code |
-| | [REFACTOR_PLAN.md](./refactor/REFACTOR_PLAN.md) | The finished refactor: phases, progress, decisions |
 | `engineering/` | [RULES.md](./engineering/RULES.md) | Mandatory rules for every change |
+| | [PLAYBOOK.md](./engineering/PLAYBOOK.md) | Recipes and shared pieces — read before writing code |
 | | [ARCHITECTURE.md](./engineering/ARCHITECTURE.md) | Stack, layers, folders, routing |
 | | [DESIGN.md](./engineering/DESIGN.md) | Visual and UX system |
 | | [SECURITY.md](./engineering/SECURITY.md) | Auth, roles, RLS, secrets |

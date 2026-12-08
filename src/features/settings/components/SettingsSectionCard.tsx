@@ -5,7 +5,7 @@ import type {
   SettingToggleRowProps,
 } from "@/features/settings/types/components";
 
-export function SettingToggleRow({
+function SettingToggleRow({
   id,
   label,
   description,

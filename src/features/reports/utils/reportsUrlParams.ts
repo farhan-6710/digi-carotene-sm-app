@@ -53,7 +53,7 @@ export function parseReportStatusFilterFromSearchParams(
   return { showAll: false, statuses: parsed };
 }
 
-export function serializeReportStatuses(statuses: StatusKey[]): string {
+function serializeReportStatuses(statuses: StatusKey[]): string {
   return statuses.join(",");
 }
 

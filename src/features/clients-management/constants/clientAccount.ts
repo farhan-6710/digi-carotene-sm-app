@@ -1,7 +1,7 @@
 import type { ClientLifecycle } from "@/features/clients-management/types/types";
 
 /** Matches the `clients.lifecycle` CHECK constraint (migration 105). */
-export const CLIENT_LIFECYCLES: ClientLifecycle[] = [
+const CLIENT_LIFECYCLES: ClientLifecycle[] = [
   "onboarding",
   "active",
   "at_risk",

@@ -24,7 +24,7 @@ import type { LeadStage } from "@/features/crm/types/types";
 type HistoryMap = Map<string, SalesStageChange[]>;
 
 /** Stage-history rows moving a scoped lead into `stage` during the period. */
-export function changesInPeriod(
+function changesInPeriod(
   history: SalesStageChange[],
   leads: SalesLeadRow[],
   stage: LeadStage,

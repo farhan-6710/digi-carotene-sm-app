@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { DirectoryTableColumn } from "@/shared/types/directory";
 
 /** Title, copy and grid for one project kind's directory. */
-export type ProjectDirectoryConfig = {
+type ProjectDirectoryConfig = {
   title: string;
   description: string;
   gridClass: string;

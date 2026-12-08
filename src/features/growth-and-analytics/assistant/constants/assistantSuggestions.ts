@@ -8,7 +8,7 @@ import {
 
 import { BRAND } from "@/shared/constants/brand";
 
-export type AssistantSuggestion = {
+type AssistantSuggestion = {
   label: string;
   icon: LucideIcon;
 };

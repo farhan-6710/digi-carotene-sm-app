@@ -21,7 +21,7 @@ const adset = `${campaign}/adsets/:adsetId`;
 const ad = `${adset}/ads/:adId`;
 
 /** Growth pages shared by the team and client portals. */
-export const growthChildRoutes: RouteObject[] = [
+const growthChildRoutes: RouteObject[] = [
   { index: true, element: <GrowthDashboardPage /> },
   { path: "content-performance", element: <GrowthContentPerformancePage /> },
   { path: "content-performance/posts/:postId", element: <GrowthPostDetailPage /> },

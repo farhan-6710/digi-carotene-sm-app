@@ -9,7 +9,7 @@ export const TASK_CHAT_MENTION_ROLES = [
 
 export type TaskChatMentionRole = (typeof TASK_CHAT_MENTION_ROLES)[number];
 
-export const TASK_CHAT_MENTION_ROLE_LABELS: Record<TaskChatMentionRole, string> =
+const TASK_CHAT_MENTION_ROLE_LABELS: Record<TaskChatMentionRole, string> =
   {
     raiser: "Raiser",
     assignee: "Assignee",

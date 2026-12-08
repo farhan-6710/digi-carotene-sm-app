@@ -1,4 +1,4 @@
-export type GeoLocation = {
+type GeoLocation = {
   countries?: string[];
   cities?: Array<{ name?: string }>;
   regions?: Array<{ name?: string }>;

@@ -1,6 +1,6 @@
 import type { TeamTodoStatus } from "@/features/team-dashboard/types/types";
 
-export const TEAM_TODO_STATUSES: TeamTodoStatus[] = [
+const TEAM_TODO_STATUSES: TeamTodoStatus[] = [
   "pending",
   "in_progress",
   "completed",

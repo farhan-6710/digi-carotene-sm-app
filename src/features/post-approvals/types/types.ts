@@ -7,7 +7,7 @@ import type {
   PostLinks,
 } from "@/features/posts-management/types/types";
 
-export type PostApprovalRequestStatus =
+type PostApprovalRequestStatus =
   (typeof POST_APPROVAL_REQUEST_STATUSES)[number];
 
 export type PostApprovalPayload = {

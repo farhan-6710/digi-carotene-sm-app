@@ -1,7 +1,7 @@
 import { GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
 import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
 
-export function readStoredOrganicAccountId(): string | null {
+function readStoredOrganicAccountId(): string | null {
   try {
     return sessionStorage.getItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY);
   } catch {

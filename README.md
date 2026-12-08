@@ -26,4 +26,4 @@ bun run build          # → dist/
 | [docs/engineering/growth-integrations.md](docs/engineering/growth-integrations.md) | Meta + Google Ads setup and sync |
 | [docs/product/sales-crm.md](docs/product/sales-crm.md) | Sales CRM decisions and setup |
 | [docs/engineering/MEMORY.md](docs/engineering/MEMORY.md) | Decisions and gotchas |
-| [docs/engineering/TASKS.md](docs/engineering/TASKS.md) · [docs/refactor/REFACTOR_PLAN.md](docs/refactor/REFACTOR_PLAN.md) · [docs/refactor/PLAYBOOK.md](docs/refactor/PLAYBOOK.md) | Current work, refactor plan and recipes |
+| [docs/engineering/TASKS.md](docs/engineering/TASKS.md) · [docs/engineering/PLAYBOOK.md](docs/engineering/PLAYBOOK.md) | Current work and code recipes |

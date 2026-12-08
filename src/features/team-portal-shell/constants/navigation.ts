@@ -7,9 +7,9 @@ import { PROJECTS_MANAGEMENT_PATH } from "@/features/sm-projects/constants/route
 import { BRAND } from "@/shared/constants/brand";
 import { TEAM_PORTAL_BASE_PATH } from "@/shared/constants/routes";
 
-export type NavIconKey = ShellNavIconKey;
+type NavIconKey = ShellNavIconKey;
 
-export type NavItem = {
+type NavItem = {
   label: string;
   to: string;
   icon: NavIconKey;

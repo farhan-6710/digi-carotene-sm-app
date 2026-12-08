@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 /**
  * Midnight high-priority task digest (assigned + dependency teammates).
- * See src/shared/constants/taskDigestEmail.ts
  *
  * CLI:  php send_midnight_task_digest.php
  * HTTP: https://your-domain.com/.../send_midnight_task_digest.php?secret=YOUR_CRON_SECRET

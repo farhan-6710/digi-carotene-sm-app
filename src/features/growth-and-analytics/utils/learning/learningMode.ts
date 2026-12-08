@@ -85,7 +85,7 @@ export function resolveLearningMode(input: {
   };
 }
 
-export function detectNewBest(input: {
+function detectNewBest(input: {
   dailyRows: CampaignMetricRow[];
   benchmark: CampaignBenchmark;
   primaryKpi: CampaignKpiKey;

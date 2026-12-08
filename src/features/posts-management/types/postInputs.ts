@@ -1,6 +1,6 @@
 import type { PostLinks, PostType, StatusKey } from "@/features/posts-management/types/types";
 
-export type PostDateTimeInput = {
+type PostDateTimeInput = {
   date: string;
   time: string;
 };

@@ -1,7 +1,7 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
 /** Brand-neutral palette for the report PDF (react-pdf cannot read CSS variables). */
-export const customReportPdfColors = {
+const customReportPdfColors = {
   primary: "#028595",
   text: "#1a2a2e",
   muted: "#6b7c80",

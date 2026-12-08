@@ -14,7 +14,7 @@ export function formatPostScheduleLabel(
   return trimmedTime ? `${dateLabel} · ${trimmedTime}` : dateLabel;
 }
 
-export function parsePostDate(
+function parsePostDate(
   dateValue: string | null | undefined,
 ): { year: number; month: number; day: number } | null {
   if (!dateValue) {
@@ -30,7 +30,7 @@ export function parsePostDate(
   return { year, month, day };
 }
 
-export function toPostDateString(
+function toPostDateString(
   year: number,
   month: number,
   day: number,

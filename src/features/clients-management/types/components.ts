@@ -5,7 +5,7 @@ import type { ClientFieldChange, ClientFormValues } from "@/features/clients-man
 import type { Client } from "@/features/clients-management/types/types";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 
-export type ClientOptionSeed = Pick<Client, "id" | "client_name">;
+type ClientOptionSeed = Pick<Client, "id" | "client_name">;
 
 export type ClientsTableRowProps = {
   client: Client;

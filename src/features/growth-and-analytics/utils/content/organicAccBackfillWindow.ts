@@ -2,7 +2,7 @@ import { addDays, subDays, startOfDay } from "date-fns";
 
 import { INSTAGRAM_BACKFILL_DAYS } from "@/features/growth-and-analytics/constants/shared/metaConfig";
 
-export function getOrganicAccBackfillWindow(): {
+function getOrganicAccBackfillWindow(): {
   from: Date;
   toExclusive: Date;
 } {

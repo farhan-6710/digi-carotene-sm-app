@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Midnight post digest emails (executives / managers / admins).
- * See src/shared/constants/postDigestEmail.ts for the section matrix.
+ * Section matrix: postDigestSectionsByRole() in lib/digest.php.
  *
  * CLI:  php send_midnight_post_digest.php
  * HTTP: https://your-domain.com/.../send_midnight_post_digest.php?secret=YOUR_CRON_SECRET
