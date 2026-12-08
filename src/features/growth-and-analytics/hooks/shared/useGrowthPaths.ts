@@ -3,7 +3,7 @@ import { useContext, useMemo } from "react";
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
 import { GrowthPortalContext } from "@/features/growth-and-analytics/providers/growthPortalContext";
 
-export function useGrowthPortal() {
+function useGrowthPortal() {
   return useContext(GrowthPortalContext);
 }
 

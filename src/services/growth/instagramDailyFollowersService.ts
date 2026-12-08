@@ -3,7 +3,7 @@ import { supabase } from "@/services/supabaseClient";
 import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import { applyMetricDateRange } from "@/services/growth/applyMetricDateRange";
 
-export type DailyFollowerRow = {
+type DailyFollowerRow = {
   date: string;
   gained: number;
 };

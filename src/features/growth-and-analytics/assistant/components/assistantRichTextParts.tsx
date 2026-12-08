@@ -7,7 +7,7 @@ import {
   WORD_CLASS,
 } from "@/features/growth-and-analytics/assistant/constants/assistantRichText";
 
-export function renderWords(text: string, keyPrefix: string): ReactNode[] {
+function renderWords(text: string, keyPrefix: string): ReactNode[] {
   let offset = 0;
   return text.split(/(\s+)/).map((token) => {
     const start = offset;

@@ -1,6 +1,6 @@
 import { supabase } from "@/services/supabaseClient";
 
-export type SessionCheck = { hasSession: boolean; error: string | null };
+type SessionCheck = { hasSession: boolean; error: string | null };
 
 /** Reads the current session once. */
 export async function fetchSessionCheck(): Promise<SessionCheck> {

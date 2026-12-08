@@ -20,7 +20,7 @@ import {
   readKpiValue,
 } from "@/features/growth-and-analytics/utils/learning/kpiFromMetrics";
 
-export function sparklineForKpi(
+function sparklineForKpi(
   dailyRows: CampaignMetricRow[],
   key: CampaignKpiKey,
   days: number,

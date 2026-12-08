@@ -41,7 +41,7 @@ export type FollowUpQuickPick = "tomorrow" | "in_3_days" | "next_monday" | "cust
 /** IST calendar date ("yyyy-MM-dd") + "h:mm AM" time, as stored on follow-ups. */
 export type IstDateTime = { date: string; time: string };
 
-export type MyDayLeadRef = {
+type MyDayLeadRef = {
   id: string;
   name: string;
   phone_e164: string | null;

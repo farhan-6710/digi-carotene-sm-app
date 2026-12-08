@@ -2,7 +2,7 @@ import { encodeProjectKey } from "@/features/sm-projects/utils/projectKindUtils"
 import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import type { Task } from "@/features/tasks-management/types/types";
 
-export function getTaskProjectKey(task: Task): string | null {
+function getTaskProjectKey(task: Task): string | null {
   if (task.sm_project_id) return encodeProjectKey("sm", task.sm_project_id);
   if (task.dev_project_id) return encodeProjectKey("dev", task.dev_project_id);
   if (task.other_project_id) {
@@ -11,7 +11,7 @@ export function getTaskProjectKey(task: Task): string | null {
   return null;
 }
 
-export function getTaskProjectLabel(task: Task): string | null {
+function getTaskProjectLabel(task: Task): string | null {
   const name = task.projects?.project_name?.trim();
   if (!name) return null;
   const clientName = task.projects?.clients?.client_name?.trim();

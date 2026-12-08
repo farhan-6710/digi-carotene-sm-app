@@ -1,15 +1,15 @@
 import type { CSSProperties } from "react";
 
-export const METRIC_COL_MIN_PX = 128;
+const METRIC_COL_MIN_PX = 128;
 
-export const LEADING_COL_PX = 136;
+const LEADING_COL_PX = 136;
 
-export const TABLE_PAD_PX = 48;
+const TABLE_PAD_PX = 48;
 
 /** Matches Tailwind `gap-4` on daily metric header/rows. */
-export const GRID_GAP_PX = 16;
+const GRID_GAP_PX = 16;
 
-export type DailyMetricsGridLayout = {
+type DailyMetricsGridLayout = {
   /** Shared on header + each body row (template lives in gridStyle). */
   gridClass: string;
   gridStyle: CSSProperties;

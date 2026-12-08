@@ -4,7 +4,7 @@ import { AD_BACKFILL_DAYS } from "@/features/growth-and-analytics/constants/shar
 import type { MetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 
-export function getAdAccBackfillWindow(): {
+function getAdAccBackfillWindow(): {
   from: Date;
   toExclusive: Date;
 } {

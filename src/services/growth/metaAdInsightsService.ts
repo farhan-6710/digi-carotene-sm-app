@@ -49,7 +49,7 @@ const AD_INSIGHT_FIELDS_BY_LEVEL = {
   ad: `ad_id,ad_name,adset_id,campaign_id,${AD_INSIGHT_METRIC_FIELDS}`,
 } as const;
 
-export type AdInsightLevel = keyof typeof AD_INSIGHT_FIELDS_BY_LEVEL;
+type AdInsightLevel = keyof typeof AD_INSIGHT_FIELDS_BY_LEVEL;
 
 export type AdHierarchyInsight = AdDailyInsight & {
   adset_id?: string;

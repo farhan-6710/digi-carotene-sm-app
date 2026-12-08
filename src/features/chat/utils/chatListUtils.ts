@@ -2,7 +2,7 @@ import type { ChatTabId } from "@/features/chat/constants/chatConfig";
 import type { ChatDismissedSets, ChatInboxSnapshot, ChatListItem } from "@/features/chat/types/types";
 
 /** "Dec 7, 3:05 PM" in the viewer's locale; blank if the date is invalid. */
-export function formatChatTime(iso: string): string {
+function formatChatTime(iso: string): string {
   try {
     return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   } catch {

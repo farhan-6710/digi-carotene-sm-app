@@ -1,11 +1,11 @@
 import type { Task } from "@/features/tasks-management/types/types";
 import { TASKS_ALL_CLIENTS } from "@/features/tasks-management/constants/taskClientFilter";
 
-export function getTaskClientId(task: Task): string | null {
+function getTaskClientId(task: Task): string | null {
   return task.projects?.clients?.id ?? task.client_id ?? task.client?.id ?? null;
 }
 
-export function getTaskClientName(task: Task): string | null {
+function getTaskClientName(task: Task): string | null {
   return (
     task.projects?.clients?.client_name ?? task.client?.client_name ?? null
   );

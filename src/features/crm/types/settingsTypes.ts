@@ -20,7 +20,7 @@ export type CrmSettings = {
   no_answer_nudge_attempts: number;
 };
 
-export type AssignmentRuleConditions = {
+type AssignmentRuleConditions = {
   sources?: string[];
   campaign?: string;
   cities?: string[];

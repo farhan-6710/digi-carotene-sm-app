@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** Keep in sync with src/shared/constants/taskDigestEmail.ts */
+/** Top items listed in the email body (tasks + subtasks combined). */
 const TASK_DIGEST_EMAIL_TOP_COUNT = 3;
 
 /**

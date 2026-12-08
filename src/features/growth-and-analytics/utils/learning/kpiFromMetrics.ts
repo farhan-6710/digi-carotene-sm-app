@@ -66,7 +66,7 @@ const RATIO_KPI_KEYS = new Set<CampaignKpiKey>([
  * KPIs stored as 0–1 ratios. Manual benchmarks sometimes get typed as percent
  * points (e.g. 20 for 20%) — normalize those so gaps/charts stay sane.
  */
-export function normalizeKpiValue(
+function normalizeKpiValue(
   key: CampaignKpiKey,
   value: number | null,
 ): number | null {

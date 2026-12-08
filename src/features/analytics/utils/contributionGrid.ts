@@ -6,7 +6,7 @@ import type {
 import { getPostActivityLevel } from "@/features/analytics/utils/postActivityLevels";
 
 /** Local calendar date as `YYYY-MM-DD` (month is 0-based, like `Date#getMonth`). */
-export function formatDateKey(year: number, month: number, day: number): string {
+function formatDateKey(year: number, month: number, day: number): string {
   const paddedMonth = String(month + 1).padStart(2, "0");
   const paddedDay = String(day).padStart(2, "0");
   return `${year}-${paddedMonth}-${paddedDay}`;

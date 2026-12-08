@@ -27,7 +27,7 @@ import {
  * Browser TypeScript 90-day Google Ads backfill (same window as Meta).
  * Replaces the old Hostinger PHP Google sync script.
  */
-export async function runGoogleAdBackfill(
+async function runGoogleAdBackfill(
   adAccountRowId: string,
   days: number = AD_BACKFILL_DAYS,
   options?: BackfillProgressOptions,

@@ -1,6 +1,6 @@
 import { formatCompact, formatCurrency, formatPercent } from "@/features/growth-and-analytics/utils/shared/formatters";
 
-export type DetailStatFormat = "currency" | "percent" | "compact";
+type DetailStatFormat = "currency" | "percent" | "compact";
 
 /** Formats a detail-card stat by its declared format. */
 export function formatDetailStatValue(

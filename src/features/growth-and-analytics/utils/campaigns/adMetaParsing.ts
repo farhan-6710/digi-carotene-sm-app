@@ -20,12 +20,12 @@ function titleCase(value: string): string {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
-export function formatPerformanceGoal(goal?: string | null): string | null {
+function formatPerformanceGoal(goal?: string | null): string | null {
   if (!goal?.trim()) return null;
   return titleCase(goal.trim());
 }
 
-export function parseLocationSummary(targeting?: Targeting): string | null {
+function parseLocationSummary(targeting?: Targeting): string | null {
   const geo = targeting?.geo_locations;
   if (!geo) return null;
 
@@ -41,7 +41,7 @@ export function parseLocationSummary(targeting?: Targeting): string | null {
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-export function parseAgeSummary(targeting?: Targeting): string | null {
+function parseAgeSummary(targeting?: Targeting): string | null {
   const min = targeting?.age_min;
   const max = targeting?.age_max;
   if (min == null && max == null) return null;
@@ -50,11 +50,11 @@ export function parseAgeSummary(targeting?: Targeting): string | null {
   return `Up to ${max}`;
 }
 
-export function parseCustomTargetingSummary(targeting?: Targeting): string | null {
+function parseCustomTargetingSummary(targeting?: Targeting): string | null {
   return joinNames(targeting?.custom_audiences, 8);
 }
 
-export function parseDetailedTargetingSummary(targeting?: Targeting): string | null {
+function parseDetailedTargetingSummary(targeting?: Targeting): string | null {
   const specs = targeting?.flexible_spec;
   if (!specs?.length) return null;
 
@@ -75,7 +75,7 @@ export function parseDetailedTargetingSummary(targeting?: Targeting): string | n
   return shown.join(", ") + suffix;
 }
 
-export function parsePlacementsSummary(adset: {
+function parsePlacementsSummary(adset: {
   publisher_platforms?: string[];
   facebook_positions?: string[];
   instagram_positions?: string[];

@@ -13,7 +13,7 @@ Mandatory for every change, human or agent. If a rule blocks you, stop and ask t
 
 ### Consistency and reuse
 
-- **Search before writing.** Check `src/shared/` and [PLAYBOOK §22](../refactor/PLAYBOOK.md#22-shared-pieces--use-these-do-not-write-your-own) for an existing hook, component or util.
+- **Search before writing.** Check `src/shared/` and [PLAYBOOK §22](./PLAYBOOK.md#22-shared-pieces--use-these-do-not-write-your-own) for an existing hook, component or util.
 - **Copy the existing pattern.** The same job is done the same way in every feature. If a pattern does not fit, ask; do not invent a second one.
 - **Readable over small.** Never compress code to meet the line limit (no comma expressions, no chained ternaries). Split the file instead.
 - **A split must have a reason.** Each new file does one named job. A hook that takes a pile of setters just to move lines out is the wrong split.
@@ -22,7 +22,7 @@ Mandatory for every change, human or agent. If a rule blocks you, stop and ask t
 
 - **Hard limit: 120 lines per source file** (`.ts`, `.tsx`, `.php`). Split when larger.
 - Exempt: shadcn primitives in `src/shared/ui/` (lowercase file names), `*.test.ts`, SQL migrations, docs.
-- ESLint `max-lines` is an **error** for `src/`: `bun run lint` fails on a file over 120 lines. PHP and the edge function follow the same limit by review. How to split: [PLAYBOOK.md](../refactor/PLAYBOOK.md).
+- ESLint `max-lines` is an **error** for `src/`: `bun run lint` fails on a file over 120 lines. PHP and the edge function follow the same limit by review. How to split: [PLAYBOOK.md](./PLAYBOOK.md).
 
 ## 3. Folders
 
@@ -130,4 +130,4 @@ bun test
 bun run build
 ```
 
-Lint must report 0 problems. The recipes are in [PLAYBOOK.md](../refactor/PLAYBOOK.md).
+Lint must report 0 problems. The recipes are in [PLAYBOOK.md](./PLAYBOOK.md).

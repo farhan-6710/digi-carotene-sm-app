@@ -3,7 +3,7 @@ import type { ShellNavItem } from "@/shared/types/shell";
 export const teamGrowthBasePath = "/team-portal/growth-and-analytics";
 export const clientGrowthBasePath = "/client-portal/growth-and-analytics";
 
-export type BuildGrowthNavOptions = {
+type BuildGrowthNavOptions = {
   includeManageAccounts?: boolean;
   /** Organic post insights. Default true. */
   includeContentPerformance?: boolean;
@@ -13,7 +13,7 @@ export type BuildGrowthNavOptions = {
   includeCustomReportBuilder?: boolean;
 };
 
-export function buildGrowthNav(
+function buildGrowthNav(
   basePath: string,
   options: BuildGrowthNavOptions = {},
 ): ShellNavItem[] {

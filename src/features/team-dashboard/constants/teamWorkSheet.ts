@@ -1,6 +1,4 @@
-export const TEAM_WORK_SHEET_TABS = ["todos", "tasks", "activities"] as const;
-
-export type TeamWorkSheetTabId = (typeof TEAM_WORK_SHEET_TABS)[number];
+export type TeamWorkSheetTabId = "todos" | "tasks" | "activities";
 
 export const DEFAULT_TEAM_WORK_SHEET_TAB: TeamWorkSheetTabId = "todos";
 

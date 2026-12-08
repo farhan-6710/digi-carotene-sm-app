@@ -46,7 +46,7 @@ export type TeamMemberAssignProductionPlanDialogProps = {
 };
 
 /** One tag in an assignments card. `endDescription` is set only on tags the user can end. */
-export type AssignmentTagItem = {
+type AssignmentTagItem = {
   key: string;
   label: string;
   meta: string;

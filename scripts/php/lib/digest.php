@@ -6,8 +6,9 @@ require_once __DIR__ . '/postDigestQueries.php';
 require_once __DIR__ . '/digestHtml.php';
 
 /**
- * Section matrix — keep in sync with
- * src/shared/constants/postDigestEmail.ts (POST_DIGEST_SECTIONS_BY_ROLE).
+ * Section matrix: which sections each `team_members.team_role` receives.
+ * Empty list = no digest. List order = section order in the email.
+ * "managed" = projects.manager_id; "on team" = active sm_project_team_members.
  *
  * @return array<string, list<string>>
  */

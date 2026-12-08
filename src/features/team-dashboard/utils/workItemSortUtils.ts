@@ -1,7 +1,7 @@
 import { TASK_WORK_PRIORITY_RANK } from "@/shared/constants/taskDigestEmail";
 import type { TaskPriority } from "@/features/tasks-management/types/types";
 
-export type WorkItemSortFields = {
+type WorkItemSortFields = {
   priority: TaskPriority;
   eta_date: string;
   eta_time: string;

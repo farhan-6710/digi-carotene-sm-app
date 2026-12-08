@@ -44,7 +44,7 @@ export function sumPosts(
   );
 }
 
-export const listOrganicAccounts: AssistantTool = async (_userId, args, ctx) => {
+const listOrganicAccounts: AssistantTool = async (_userId, args, ctx) => {
   const query = text(args, "query")?.toLowerCase();
   const accounts = await fetchOrganicAccounts();
   const filtered = accounts.filter((account) => {
@@ -70,7 +70,7 @@ export const listOrganicAccounts: AssistantTool = async (_userId, args, ctx) => 
   };
 };
 
-export const getOrganicPostPerformance: AssistantTool = async (_userId, args, ctx) => {
+const getOrganicPostPerformance: AssistantTool = async (_userId, args, ctx) => {
   const postId = text(args, "post_id");
   if (!postId) return { error: "post_id is required." };
 

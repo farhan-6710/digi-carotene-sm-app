@@ -18,7 +18,7 @@ export const TEAM_MEMBER_ROLE_LABELS: Record<TeamMemberRole, string> = {
   sales_executive: "Sales Executive",
 };
 
-export const TEAM_MEMBER_ROLE_BADGE_CLASS: Record<TeamMemberRole, string> = {
+const TEAM_MEMBER_ROLE_BADGE_CLASS: Record<TeamMemberRole, string> = {
   sm_executive: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
   editor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   manager: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
@@ -30,9 +30,7 @@ export const TEAM_MEMBER_ROLE_BADGE_CLASS: Record<TeamMemberRole, string> = {
 export const DEFAULT_TEAM_MEMBER_ROLE: TeamMemberRole = "sm_executive";
 
 /** Roles eligible to be assigned as a project manager. */
-export const PROJECT_MANAGER_ROLES = ["manager", "admin"] as const;
-
-export type ProjectManagerRole = (typeof PROJECT_MANAGER_ROLES)[number];
+type ProjectManagerRole = "manager" | "admin";
 
 export function isProjectManagerRole(
   role: TeamMemberRole,

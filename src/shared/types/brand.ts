@@ -1,9 +1,9 @@
-export type BrandPortalFeature = {
+type BrandPortalFeature = {
   name: string;
   description: string;
 };
 
-export type BrandPortal = {
+type BrandPortal = {
   id: string;
   key: string;
   name: string;
@@ -15,7 +15,7 @@ export type BrandPortal = {
   features: BrandPortalFeature[];
 };
 
-export type BrandContact = {
+type BrandContact = {
   phone: string;
   whatsApp: string;
   email: string;

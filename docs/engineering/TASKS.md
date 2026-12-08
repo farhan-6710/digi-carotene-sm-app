@@ -1,19 +1,12 @@
 # Tasks
 
-Current work. Plan and per-phase checklists: [REFACTOR_PLAN.md](../refactor/REFACTOR_PLAN.md). Update this file at the end of every step.
+Current work. Update this file at the end of every step.
 
 ## Now
 
-| # | Task | Status |
-|---|------|--------|
-| 0 | Audit, cleanup, docs, refactor plan | Done, committed |
-| 1 | Phase 1 — Foundation and patterns | Done, committed |
-| 2 | Phase 2 — Reference features | Done, committed |
-| 3 | Phase 3 — Team operations and delivery | Done, committed |
-| 4 | Phase 4 — Growth & analytics | Done, committed |
-| 5 | Phase 5 — Client portal, CRM, PHP, final sweep | Done, committed |
-| 6 | Owner-item cleanup (bugs, dead code, mock data, security in code, brand outside `src/`) | Done 2026-12-08 |
-| 7 | Sales CRM feature work | Next |
+| Task | Status |
+|------|--------|
+| Sales CRM feature work | Next |
 
 ## Brand strings outside `src/`
 
@@ -23,20 +16,15 @@ Current work. Plan and per-phase checklists: [REFACTOR_PLAN.md](../refactor/REFA
 
 ## Waiting on the owner (only things code cannot do)
 
-- [ ] **Apply migration `110_growth_accounts_rls.sql`** in Supabase, then **rotate the Meta and Google tokens** stored in `growth_ad_accounts` / `growth_organic_accounts` (they were readable with the public anon key).
-- [ ] **Rotate `cron_secret`** in `public_html/php/config.php` and in the hosting cron URLs. The old value shipped in every JS bundle until 2026-12-08. Then delete the GitHub secret `VITE_GROWTH_PHP_CRON_SECRET` (no longer used).
-- [ ] Delete `public_html/docs/` on Hostinger (deploy no longer uploads it; FTP deploy does not remove old files).
-- [ ] **Smoke-test the live site while signed in** (I have no login). Focus on what changed on 2026-12-08:
-  - Custom report email and CRM meeting invite (now signed-in team users only, no secret)
-  - Growth: no Growth Reports page, no "Generate Report" button; campaign Changes tab shows "coming soon"
-  - Reports: "in progress" counts; client names are no longer links
-  - Team dashboard: Needs attention lists high priority first; stat cards without sparklines
-  - Analytics → Posts: contribution graph shows this year's real posted posts
-  - One digest cron run (brand name in subject) and one Pulse question
-- [ ] Accepted for V1: team roles are enforced in the UI only (security finding 4).
+- [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
+
+## Accepted for V1
+
+- Team roles are enforced in the UI only (security finding 4).
 
 ## Done
 
+- 2026-12-08 — Refactor closed. Removed needless `export`s and the last dead constants (digest rules now live only in PHP), split `lib/brand.php` out of `bootstrap.php`, renamed the package to `digi-carotene-sm-app`, moved PLAYBOOK to `engineering/`, deleted `docs/refactor/`. Owner confirmed: migration 110 applied, Meta / Google tokens and `cron_secret` rotated, `public_html/docs/` deleted, signed-in smoke test done.
 - 2026-12-08 — Owner items resolved in code. Bugs: Needs attention sorts high priority first (same as the PHP digest); reports count every post not posted or scheduled as "in progress"; ad set learning back label; Meta spend keeps 2 decimals; report file names from `BRAND`. Removed fake UI: Growth Reports page and "Generate Report" demo toast, dummy client report page, contribution-graph mock (now real data), dashboard sparklines, campaign Changes mock (now a coming-soon tab). Removed ~60 unused exports and files (dead Meta sync helpers, unused services from complexity item 12, unused props / constants). Assistant tool runners moved to `services/growth/`. Security: report email and meeting invite check the Supabase session and team role (`requireTeamUser`), browser cron secret removed, deploy no longer uploads `docs/`, migration 110 for growth account RLS. Brand: PHP and the assistant read the manifest. Deleted `vercel.json`, `public/image.png`. `CLAUDE.md` draft dropped (`AGENTS.md` is the loaded rulebook). Gates: tsc, lint 0 problems, 319 tests, build, `php -l`, edge type-check.
 - 2026-12-08 — Phase 5 complete: CRM pages and dialogs split (page hooks, `LeadsPageActions` / `LeadsPageToolbar` / `LeadsPageDialogs`, `LeadDetailDialogs`, `MyDayRowItem` without mutation, `LeadFilterSelect`, `LeadSortControl`, owner / follow-up fields, `useStageChangeForm`); PHP digests split into query / HTML files with shared `idsFromRows`, custom report helpers in `lib/customReport.php`; assistant edge function split (`request.ts`, `geminiStream.ts`, paid / organic tool files) with tests; `max-lines` is an error; `scripts/refactor/` deleted. Gates: tsc, lint 0 problems, 325 tests, build.
 
@@ -50,5 +38,5 @@ Current work. Plan and per-phase checklists: [REFACTOR_PLAN.md](../refactor/REFA
 - 2026-12-07 — Phase 2 (continued): `TaskChat` wired to `useTaskChatMentions` + Header/MessageList/MentionPicker/Composer/`useTaskChatView`; `TaskDialog` / `SubtaskDialog` / `useTaskDialog` (+ mutations + save util) split with `useDialogConfirm`; Growth `query: any` → `applyMetricDateRange` / `DateFilterQuery`; fixed 3 `exhaustive-deps` warnings (`AssistantLauncher`, `useManageAccounts` ×2).
 - 2026-12-07 — Phase 2 (partial): all services moved to `src/services/<domain>/` (D6); SM/dev/other project services, dialogs, hooks, tables de-duplicated (`ProjectTables`, `seatActions`, `SimpleProjectDialog`, `useProjectDialogState`, `ProjectDirectoryTable`); `useDialogConfirm`, `useBulkSelectColumns`; project feature files all ≤ 120; tasks services split (`tasksService` reads, `taskMutationsService`, `taskLinksService`, `taskNotifyService`, `taskProjectIdsService`, `taskColumns`, `subtaskColumns`), tasks types and utils split; 28 new tests.
 
-- 2026-12-07 — Phase 1: `max-lines` lint rule; route tables in `app/routes/`; per-domain `DB` map; shadcn-only `shared/ui/`; 23 foundation files split to ≤ 120 lines; no Supabase outside `services/`; 14 new util tests; [PLAYBOOK.md](../refactor/PLAYBOOK.md) v1.
+- 2026-12-07 — Phase 1: `max-lines` lint rule; route tables in `app/routes/`; per-domain `DB` map; shadcn-only `shared/ui/`; 23 foundation files split to ≤ 120 lines; no Supabase outside `services/`; 14 new util tests; [PLAYBOOK.md](./PLAYBOOK.md) v1.
 - 2026-12-07 — Removed 42 unreachable source files, 5 dead helpers, 2 dead prop types; removed `next-themes` and `@fontsource-variable/geist`. Merged `docs/README.md`, `docs/auth-and-features.md` and root `DESIGN.md` into `PRD`, `ARCHITECTURE`, `SECURITY`, `DESIGN`; added `RULES`, `MEMORY`, `TASKS`, `REFACTOR_PLAN`, `.env.example`.

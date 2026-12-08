@@ -3,7 +3,7 @@ function escapeCell(value: string): string {
 }
 
 /** Rows → CSV text (RFC 4180 quoting). */
-export function toCsv(rows: string[][]): string {
+function toCsv(rows: string[][]): string {
   return rows.map((row) => row.map(escapeCell).join(",")).join("\r\n");
 }
 

@@ -42,7 +42,7 @@ export type GoogleCampaignKpiId =
   | "quality_score"
   | "installs";
 
-export type GoogleCampaignKpiPhase = 1 | 2 | 3 | 4;
+type GoogleCampaignKpiPhase = 1 | 2 | 3 | 4;
 
 export type GoogleCampaignKpiDef = {
   id: GoogleCampaignKpiId;

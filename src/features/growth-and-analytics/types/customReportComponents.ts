@@ -40,7 +40,7 @@ export type CustomReportBuilderFormProps = {
 };
 
 /** Shared props of the four form steps (each uses what it needs). */
-export type CustomReportStepProps = Pick<
+type CustomReportStepProps = Pick<
   CustomReportBuilderFormProps,
   | "values"
   | "isAccountsLoading"

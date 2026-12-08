@@ -8,7 +8,7 @@ import type {
 /** Supabase embeds a relation as an object or a one-item array. */
 export type Rel<T> = T | T[] | null | undefined;
 
-export type TaskTagRow = {
+type TaskTagRow = {
   team_member_id: string;
   team_members: Rel<TaskMemberRef>;
 };

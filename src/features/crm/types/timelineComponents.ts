@@ -11,7 +11,7 @@ export type LeadComposerNoteFormProps = {
   onSubmit: (body: string) => Promise<boolean>;
 };
 
-export type LeadComposerFormBase = {
+type LeadComposerFormBase = {
   defaultOwnerId: string;
   ownerOptions: CrmSelectOption[];
   isSaving?: boolean;

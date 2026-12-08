@@ -48,7 +48,7 @@ export type TaskStatusSelectProps = {
 };
 
 /** Client and project pickers, shown only on the team tasks page. */
-export type TaskListScopeFilters = {
+type TaskListScopeFilters = {
   clientFilter: string;
   onClientFilterChange: (clientId: string) => void;
   clientOptions: { value: string; label: string }[];

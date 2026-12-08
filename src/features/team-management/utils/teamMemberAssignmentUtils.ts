@@ -8,7 +8,7 @@ import type {
   MemberProjectAssignment,
 } from "@/features/team-management/types/types";
 
-export function isActiveAssignment(assignment: MemberProjectAssignment): boolean {
+function isActiveAssignment(assignment: MemberProjectAssignment): boolean {
   return assignment.ended_at === null;
 }
 

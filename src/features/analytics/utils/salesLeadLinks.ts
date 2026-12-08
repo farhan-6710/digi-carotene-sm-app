@@ -12,7 +12,7 @@ export type SalesLinkScope = {
   isThisMonth: boolean;
 };
 
-export type SalesLinkOptions = {
+type SalesLinkOptions = {
   stages?: LeadStage[];
   /** Overrides the Source filter (source table rows). */
   source?: string | null;

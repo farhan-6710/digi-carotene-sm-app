@@ -60,12 +60,12 @@ export function validateClientForm(values: ClientFormValues): string | null {
   return null;
 }
 
-export function normalizeClientEmail(email: string): string | null {
+function normalizeClientEmail(email: string): string | null {
   const trimmed = email.trim().toLowerCase();
   return trimmed.length > 0 ? trimmed : null;
 }
 
-export function toClientAccountInput(values: ClientFormValues): ClientAccountInput {
+function toClientAccountInput(values: ClientFormValues): ClientAccountInput {
   const retainer = values.retainerMonthly.trim();
   return {
     accountOwnerId: values.accountOwnerId || null,

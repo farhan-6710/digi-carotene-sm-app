@@ -1,17 +1,17 @@
 import type { DevProjectStatus } from "@/features/dev-projects/constants/devProjectStatus";
 
-export type DevProjectClient = {
+type DevProjectClient = {
   id: string;
   client_name: string;
 };
 
-export type DevProjectManager = {
+type DevProjectManager = {
   id: string;
   member_name: string;
   team_role: string;
 };
 
-export type DevProject = {
+type DevProject = {
   id: string;
   project_name: string;
   client_id: string;

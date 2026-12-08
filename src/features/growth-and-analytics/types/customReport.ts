@@ -22,7 +22,7 @@ export type CustomReportSectionStat = {
   value: string;
 };
 
-export type CustomReportTopPost = {
+type CustomReportTopPost = {
   caption: string;
   detail: string;
 };

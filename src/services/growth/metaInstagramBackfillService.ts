@@ -13,7 +13,7 @@ export type IgBackfillMediaItem = {
   thumbnail_url?: string;
 };
 
-export type IgBackfillProfile = {
+type IgBackfillProfile = {
   username: string;
   followersCount: number;
 };

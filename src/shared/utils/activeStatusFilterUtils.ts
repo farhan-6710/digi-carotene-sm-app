@@ -4,7 +4,7 @@ type ActiveStatusItem = {
   is_active: boolean;
 };
 
-export function sortActiveFirst<T extends ActiveStatusItem>(items: T[]): T[] {
+function sortActiveFirst<T extends ActiveStatusItem>(items: T[]): T[] {
   return [...items].sort((a, b) => Number(b.is_active) - Number(a.is_active));
 }
 

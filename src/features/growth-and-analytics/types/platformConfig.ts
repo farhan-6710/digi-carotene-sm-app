@@ -1,7 +1,7 @@
 import type { AdAccountKind, GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 /** Organic social platforms stored on `growth_organic_accounts.platform`. */
-export type OrganicPlatformStatus = "live" | "coming_soon";
+type OrganicPlatformStatus = "live" | "coming_soon";
 
 export type OrganicPlatformConfig = {
   id: GrowthPlatform;

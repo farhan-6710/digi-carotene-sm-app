@@ -17,7 +17,7 @@ export const DEV_PROJECT_STATUS_OPTIONS = DEV_PROJECT_STATUSES.map((status) => (
   label: DEV_PROJECT_STATUS_LABELS[status],
 }));
 
-export const DEV_PROJECT_STATUS_FILTERS = [
+const DEV_PROJECT_STATUS_FILTERS = [
   "all",
   "active",
   "inactive",

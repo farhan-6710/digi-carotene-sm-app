@@ -2,11 +2,11 @@ import { format } from "date-fns";
 
 import type { StatusKey } from "@/features/posts-management/types/types";
 
-export function isPostedStatus(status: StatusKey): boolean {
+function isPostedStatus(status: StatusKey): boolean {
   return status === "posted";
 }
 
-export function buildPostedNowFields(now = new Date()): {
+function buildPostedNowFields(now = new Date()): {
   date: string;
   time: string;
 } {

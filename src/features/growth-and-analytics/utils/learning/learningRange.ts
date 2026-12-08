@@ -1,7 +1,7 @@
 import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 import { addDays } from "@/features/growth-and-analytics/utils/learning/autoBenchmarkDates";
 
-export function latestOnOrBeforeToday(rows: CampaignMetricRow[]): string | null {
+function latestOnOrBeforeToday(rows: CampaignMetricRow[]): string | null {
   const today = new Date().toISOString().slice(0, 10);
   let latest: string | null = null;
   for (const row of rows) {

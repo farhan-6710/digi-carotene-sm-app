@@ -4,7 +4,7 @@ import type {
 } from "@/features/growth-and-analytics/types/benchmarks";
 import type { WindowCandidate } from "@/features/growth-and-analytics/types/learningHooks";
 
-export function isBetter(
+function isBetter(
   a: number,
   b: number,
   direction: KpiDirection,
@@ -12,7 +12,7 @@ export function isBetter(
   return direction === "lower" ? a < b : a > b;
 }
 
-export function pickNonOverlapping(
+function pickNonOverlapping(
   sorted: WindowCandidate[],
   count: number,
 ): WindowCandidate[] {
@@ -27,7 +27,7 @@ export function pickNonOverlapping(
   return picked;
 }
 
-export function percentileWindow(
+function percentileWindow(
   sortedBestFirst: WindowCandidate[],
   p: number,
 ): WindowCandidate | null {

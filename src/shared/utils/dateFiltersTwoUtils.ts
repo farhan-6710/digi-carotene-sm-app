@@ -10,7 +10,7 @@ import {
 import type { DateFiltersTwoPeriodId } from "@/shared/constants/dateFiltersTwo";
 import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 
-export type DateFiltersTwoResolvedRange = {
+type DateFiltersTwoResolvedRange = {
   from: Date;
   to: Date;
 };

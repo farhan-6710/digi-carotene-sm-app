@@ -30,7 +30,7 @@ export function toMetaSyncRange(fromDate: Date, toDate: Date): MetaSyncRange {
   };
 }
 
-export function getMetaSyncDateSpan(): { from: string; to: string } {
+function getMetaSyncDateSpan(): { from: string; to: string } {
   const toDate = getMetaInsightsUntilDate();
   const fromDate = subDays(toDate, META_SYNC_DAYS - 1);
 

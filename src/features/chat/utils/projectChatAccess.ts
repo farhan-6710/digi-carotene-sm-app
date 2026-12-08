@@ -38,7 +38,7 @@ export function canUseProjectChat({
   return false;
 }
 
-export type ProjectChatParticipant = {
+type ProjectChatParticipant = {
   id: string;
   member_name: string;
   kind: "team" | "client";

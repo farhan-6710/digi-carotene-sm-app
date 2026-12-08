@@ -30,7 +30,7 @@ async function withSeats(data: unknown[] | null): Promise<DevProjectListItem[]> 
   return rows.map((row) => normalizeDevProjectRow(row, teamMap.get(row.id) ?? []));
 }
 
-export async function fetchDevProjects(): Promise<DevProjectListItem[]> {
+async function fetchDevProjects(): Promise<DevProjectListItem[]> {
   const { data, error } = await selectDevProjects().order("updated_at", { ascending: false });
   if (error) throw error;
   return withSeats(data);

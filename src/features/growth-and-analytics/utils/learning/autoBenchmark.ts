@@ -21,7 +21,7 @@ import {
 } from "@/features/growth-and-analytics/utils/learning/autoBenchmarkWindows";
 import { kpisFromMetricRows } from "@/features/growth-and-analytics/utils/learning/kpiFromMetrics";
 
-export type AutoBenchmarkConfig = {
+type AutoBenchmarkConfig = {
   windowDays?: number;
   lookbackDays?: number;
   minResults?: number;

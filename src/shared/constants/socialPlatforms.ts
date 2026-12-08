@@ -8,7 +8,7 @@ import {
   YoutubeIcon,
 } from "@/shared/constants/socialIcons";
 
-export type SocialPlatformKey =
+type SocialPlatformKey =
   | "facebook"
   | "instagram"
   | "linkedin"

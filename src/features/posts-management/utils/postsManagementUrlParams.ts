@@ -18,9 +18,9 @@ export const POSTS_FROM_DAY = "day";
 export const POSTS_FROM_PROJECT = "project";
 export const POSTS_CLIENTS_PARAM = "clients";
 export const POSTS_PROJECTS_PARAM = "projects";
-export const POSTS_STATUS_PARAM = "status";
-export const POSTS_LIST_FROM_PARAM = "listFrom";
-export const POSTS_LIST_TO_PARAM = "listTo";
+const POSTS_STATUS_PARAM = "status";
+const POSTS_LIST_FROM_PARAM = "listFrom";
+const POSTS_LIST_TO_PARAM = "listTo";
 
 export function parsePostsDateFromSearchParams(
   searchParams: URLSearchParams,

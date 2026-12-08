@@ -10,7 +10,7 @@ export type SettingsToggleId =
   | "auto-save-notes"
   | "anonymized-analytics";
 
-export type SettingsToggle = {
+type SettingsToggle = {
   id: SettingsToggleId;
   label: string;
   description: string;

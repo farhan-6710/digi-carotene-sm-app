@@ -1,5 +1,5 @@
 /** Meta may return both `lead` and `onsite_conversion.lead_grouped` for the same event — count once per group. */
-export const CONVERSION_ACTION_GROUPS: string[][] = [
+const CONVERSION_ACTION_GROUPS: string[][] = [
   ["onsite_conversion.lead_grouped", "lead"],
   ["offsite_conversion.fb_pixel_purchase", "purchase"],
   ["offsite_conversion.fb_pixel_lead", "offsite_conversion.lead"],
@@ -14,14 +14,14 @@ export const CONVERSION_ACTION_GROUPS: string[][] = [
   ],
 ];
 
-export type InsightStatEntry = {
+type InsightStatEntry = {
   action_type?: string;
   value?: string;
   indicator?: string;
   values?: Array<{ value?: string | number }>;
 };
 
-export function parseInsightStatList(entries?: InsightStatEntry[]): number {
+function parseInsightStatList(entries?: InsightStatEntry[]): number {
   if (!entries?.length) return 0;
 
   let total = 0;

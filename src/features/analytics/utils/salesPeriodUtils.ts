@@ -51,7 +51,7 @@ export function groupHistoryByLead(history: SalesStageChange[]): Map<string, Sal
  * Furthest funnel step a lead ever reached (history + current stage).
  * Reaching a later step counts as passing the earlier ones (leads may skip stages).
  */
-export function furthestFunnelIndex(
+function furthestFunnelIndex(
   lead: SalesLeadRow,
   historyByLead: Map<string, SalesStageChange[]>,
 ): number {

@@ -12,7 +12,7 @@ type GoogleAccountCreds = {
   oauth_refresh_token: string | null;
 };
 
-export async function fetchGoogleAccountCreds(
+async function fetchGoogleAccountCreds(
   adAccountRowId: string,
 ): Promise<GoogleAccountCreds> {
   const { data, error } = await supabase

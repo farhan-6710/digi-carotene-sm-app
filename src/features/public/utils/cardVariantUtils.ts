@@ -1,12 +1,12 @@
 import type { ServiceColor } from "@/features/public/types/types";
 
 /** Alternates primary/accent in a checkerboard for 2-column grids. */
-export function getCheckerboardVariant(index: number): ServiceColor {
+function getCheckerboardVariant(index: number): ServiceColor {
   return (Math.floor(index / 2) + index) % 2 === 0 ? "primary" : "accent";
 }
 
 /** Alternates by row index for single-column (mobile) layouts. */
-export function getStackedVariant(index: number): ServiceColor {
+function getStackedVariant(index: number): ServiceColor {
   return index % 2 === 0 ? "primary" : "accent";
 }
 
@@ -14,7 +14,7 @@ export function isPrimaryVariant(variant: ServiceColor) {
   return variant === "primary";
 }
 
-export type ResponsiveCardClasses = {
+type ResponsiveCardClasses = {
   card: string;
   icon: string;
   checkIcon: string;

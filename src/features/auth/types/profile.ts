@@ -7,11 +7,11 @@ export type Profile = {
   team_member_id: string | null;
 };
 
-export function isTeamRole(role: UserRole): boolean {
+function isTeamRole(role: UserRole): boolean {
   return role === "team";
 }
 
-export function isClientRole(role: UserRole): boolean {
+function isClientRole(role: UserRole): boolean {
   return role === "client";
 }
 

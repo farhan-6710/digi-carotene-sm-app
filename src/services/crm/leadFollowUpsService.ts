@@ -15,7 +15,7 @@ export async function fetchLeadFollowUps(
   return (data ?? []) as LeadFollowUp[];
 }
 
-export async function createLeadFollowUp(
+async function createLeadFollowUp(
   leadId: string,
   input: CreateLeadFollowUpInput,
 ): Promise<LeadFollowUp> {

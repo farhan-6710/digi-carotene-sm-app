@@ -18,7 +18,7 @@ export const LEAD_STAGES: LeadStage[] = [
 
 export const DEFAULT_LEAD_STAGE: LeadStage = "new";
 
-export const DEFAULT_STAGE_LABELS: Record<LeadStage, string> = {
+const DEFAULT_STAGE_LABELS: Record<LeadStage, string> = {
   new: "New",
   attempting: "Attempting",
   contacted: "Contacted",

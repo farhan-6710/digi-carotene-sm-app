@@ -5,7 +5,7 @@ import type { Lead, LeadStageHistoryEntry } from "@/features/crm/types/types";
 /** Keeps `.in()` URLs short. */
 const ID_CHUNK = 200;
 
-export type LeadStageDateRow = Pick<LeadStageHistoryEntry, "lead_id" | "to_stage" | "changed_at">;
+type LeadStageDateRow = Pick<LeadStageHistoryEntry, "lead_id" | "to_stage" | "changed_at">;
 
 /** Won leads (newest win first) for the Won page. RLS limits Sales Executives to their own. */
 export async function fetchWonLeads(): Promise<Lead[]> {

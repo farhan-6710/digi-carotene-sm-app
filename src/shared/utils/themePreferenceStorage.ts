@@ -1,8 +1,8 @@
-export const THEME_STORAGE_KEY = "DC-theme";
+const THEME_STORAGE_KEY = "DC-theme";
 
 export type ThemePreference = "light" | "dark";
 
-export function getStoredThemePreference(): ThemePreference | null {
+function getStoredThemePreference(): ThemePreference | null {
   const stored = localStorage.getItem(THEME_STORAGE_KEY);
   if (stored === "dark" || stored === "light") {
     return stored;

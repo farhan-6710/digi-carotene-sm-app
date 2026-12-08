@@ -27,7 +27,7 @@ async function fetchAllRows<T>(
 }
 
 /** Every live lead the user can see (RLS limits Sales Executives to their own). */
-export function fetchSalesLeads(): Promise<SalesLeadRow[]> {
+function fetchSalesLeads(): Promise<SalesLeadRow[]> {
   return fetchAllRows<SalesLeadRow>((from, to) =>
     supabase
       .from(DB.LEADS.TABLE)
@@ -39,7 +39,7 @@ export function fetchSalesLeads(): Promise<SalesLeadRow[]> {
 }
 
 /** Stage changes since `since` (all when null). Leads created in a period only move after it starts. */
-export function fetchSalesStageHistory(since: Date | null): Promise<SalesStageChange[]> {
+function fetchSalesStageHistory(since: Date | null): Promise<SalesStageChange[]> {
   return fetchAllRows<SalesStageChange>((from, to) => {
     let query = supabase
       .from(DB.LEAD_STAGE_HISTORY.TABLE)
@@ -58,7 +58,7 @@ const ACTIVITY_TABLES: Record<Exclude<SalesActivityKind, "note">, string> = {
 type CompletedRow = { lead_id: string; owner_id: string | null; completed_at: string };
 
 /** Calls / meetings / follow-ups closed in the period (`completed_at` is set by DB triggers). */
-export async function fetchCompletedActivities(
+async function fetchCompletedActivities(
   kind: Exclude<SalesActivityKind, "note">,
   period: SalesPeriod,
 ): Promise<SalesActivityRow[]> {
@@ -79,7 +79,7 @@ export async function fetchCompletedActivities(
 
 type NoteRow = { lead_id: string; author_id: string | null; created_at: string };
 
-export async function fetchLeadNotesInPeriod(period: SalesPeriod): Promise<SalesActivityRow[]> {
+async function fetchLeadNotesInPeriod(period: SalesPeriod): Promise<SalesActivityRow[]> {
   const rows = await fetchAllRows<NoteRow>((from, to) => {
     let query = supabase.from(DB.LEAD_NOTES.TABLE).select(DB.SALES_DASHBOARD.NOTE_SELECT);
     if (period) {

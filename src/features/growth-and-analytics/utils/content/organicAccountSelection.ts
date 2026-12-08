@@ -1,11 +1,11 @@
 import { GROWTH_ORGANIC_ACCOUNT_BY_PLATFORM_STORAGE_KEY } from "@/features/growth-and-analytics/constants/shared/growthUrlParams";
 import type { GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
-export type OrganicAccountIdByPlatform = Partial<
+type OrganicAccountIdByPlatform = Partial<
   Record<GrowthPlatform, string>
 >;
 
-export function readOrganicAccountIdByPlatform(): OrganicAccountIdByPlatform {
+function readOrganicAccountIdByPlatform(): OrganicAccountIdByPlatform {
   try {
     const raw = sessionStorage.getItem(
       GROWTH_ORGANIC_ACCOUNT_BY_PLATFORM_STORAGE_KEY,

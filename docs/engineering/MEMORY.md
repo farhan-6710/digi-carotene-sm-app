@@ -9,7 +9,6 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 - **Growth sync runs in the browser.** Connect + "Refetch data" pull Meta / Google data into Supabase; dashboards read cached rows. There is no Growth cron.
 - **Picklists store stable `key` text**, not uuid FKs, so renaming a label never breaks reports (Sales CRM).
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
-- **`src/shared/constants/postDigestEmail.ts`** is kept although no TS imports it: the PHP digest (`scripts/php/lib/digest.php`) points to it as the section matrix.
 - **Services: one folder per domain** (`services/<domain>/`), one level deep, no barrels (owner, 2026-12-07).
 - **Migrations are append-only.** `001_initial_schema.sql` is the full schema for a new project; numbered files are for existing DBs.
 
@@ -31,8 +30,8 @@ Durable decisions and gotchas that are not obvious from the code. Add a dated li
 
 ## Log
 
-- 2026-12-07 — Pre-refactor audit and cleanup. 42 dead files removed, unused deps `next-themes` and `@fontsource-variable/geist` removed, docs consolidated. Plan: [REFACTOR_PLAN.md](../refactor/REFACTOR_PLAN.md).
-- 2026-12-07 — Phase 1 (foundation) done. Patterns recorded in [PLAYBOOK.md](../refactor/PLAYBOOK.md).
+- 2026-12-07 — Pre-refactor audit and cleanup. 42 dead files removed, unused deps `next-themes` and `@fontsource-variable/geist` removed, docs consolidated.
+- 2026-12-07 — Phase 1 (foundation) done. Patterns recorded in [PLAYBOOK.md](./PLAYBOOK.md).
 - 2026-12-07 — Brand manifest approved (D1 override). `brandManifest.json` + `BRAND`; `index.html` SEO from Vite plugin.
 - 2026-12-07 — Task dialog validation (`buildTaskSavePayload` / "Select a project.") now runs before `setIsSaving(true)`. Same outcome, no spinner flash on validation errors.
 - 2026-12-07 — Phase 2 signed off in docs (awaiting owner smoke). Shared patterns: `useFormDialogState`, `Result<T>`, `projectKeyToTaskProjectIds`, brand-only-source + route path constants.

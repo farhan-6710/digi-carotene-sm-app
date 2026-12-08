@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type MultiSelectOption = {
+type MultiSelectOption = {
   value: string;
   label: string;
   /** Optional subset heading shown above this option in the list. */
@@ -59,7 +59,7 @@ export type ComboBoxProps = {
 /** A list row: either a group heading or an option. */
 export type OptionRow<T> = { type: "group"; label: string } | { type: "option"; option: T };
 
-export type ComboBoxRow = OptionRow<ComboBoxOption>;
+type ComboBoxRow = OptionRow<ComboBoxOption>;
 
 export type ComboBoxOptionListProps = {
   rows: ComboBoxRow[];

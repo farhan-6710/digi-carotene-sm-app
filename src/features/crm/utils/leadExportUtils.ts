@@ -5,7 +5,7 @@ import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 import { formatIstDate, formatIstDateTime } from "@/features/crm/utils/leadListFormatUtils";
 import { maskPhone } from "@/features/crm/utils/leadPhoneUtils";
 
-export type LeadExportLabels = {
+type LeadExportLabels = {
   stages: StageConfigItem[];
   stageLabel: (stage: LeadStage) => string;
   picklistLabel: (type: CrmPicklistType, key: string | null | undefined) => string;

@@ -8,7 +8,7 @@ export function canMoveContentToPosts(content: ProductionPlanContent): boolean {
   return content.shoot_completed && !content.moved_to_post_id;
 }
 
-export function getContentPostScheduleDate(content: ProductionPlanContent, planShootDate: string): string | null {
+function getContentPostScheduleDate(content: ProductionPlanContent, planShootDate: string): string | null {
   return content.shoot_date?.trim() || planShootDate.trim() || null;
 }
 

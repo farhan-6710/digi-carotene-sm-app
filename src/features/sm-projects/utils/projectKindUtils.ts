@@ -28,7 +28,7 @@ export function parseProjectKey(
   return null;
 }
 
-export type TaskProjectIds = {
+type TaskProjectIds = {
   smProjectId: string | null;
   devProjectId: string | null;
   otherProjectId: string | null;

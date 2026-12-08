@@ -4,7 +4,7 @@ export const TASK_ASSIGNEE_REQUIRED_MESSAGE = "Assign the task to at least one t
 
 type TaskProjectIdsInput = Pick<CreateTaskInput, "smProjectId" | "devProjectId" | "otherProjectId">;
 
-export type TaskProjectColumns = {
+type TaskProjectColumns = {
   sm_project_id: string | null;
   dev_project_id: string | null;
   other_project_id: string | null;
