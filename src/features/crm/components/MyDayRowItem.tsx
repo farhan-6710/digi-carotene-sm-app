@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { MessageCircle, Phone } from "lucide-react";
 
+import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import type { MyDayRowItemProps } from "@/features/crm/types/myDayComponents";
 import { whatsAppUrl } from "@/features/crm/utils/leadPhoneUtils";
@@ -15,6 +16,7 @@ export function MyDayRowItem({ row }: MyDayRowItemProps) {
           {row.name}
         </Link>
         <p className={row.overdue ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>{row.meta}</p>
+        {row.stage ? <LeadWinProgress stage={row.stage} className="mt-1 w-40" /> : null}
       </div>
       <div className="flex flex-wrap gap-2">
         {row.phone ? (

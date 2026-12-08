@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 
-import { useSalesDashboardFilters } from "@/features/analytics/hooks/useSalesDashboardFilters";
-import { useSalesDashboardQuery } from "@/features/analytics/hooks/useSalesDashboardQuery";
-import type { SalesLinkScope } from "@/features/analytics/utils/salesLeadLinks";
-import { buildSalesMetrics } from "@/features/analytics/utils/salesMetrics";
+import { useSalesDashboardFilters } from "@/features/crm/hooks/useSalesDashboardFilters";
+import { useSalesDashboardQuery } from "@/features/crm/hooks/useSalesDashboardQuery";
+import type { SalesLinkScope } from "@/features/crm/utils/salesLeadLinks";
+import { buildSalesMetrics } from "@/features/crm/utils/salesMetrics";
 import { useCrmMembers } from "@/features/crm/hooks/useCrmMembers";
 import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 import { resolveDateFiltersTwoRange } from "@/shared/utils/dateFiltersTwoUtils";
 
-/** Analytics → Sales: period (page picker) + Owner/Source filters → metrics + link scope. */
+/** CRM → Overview: period (page picker) + Owner/Source filters → metrics + link scope. */
 export function useSalesDashboard(filter: DateFiltersTwoFilterState) {
   const period = useMemo(() => resolveDateFiltersTwoRange(filter), [filter]);
   const { filters, canViewTeam, setOwnerIds, setSources } = useSalesDashboardFilters();

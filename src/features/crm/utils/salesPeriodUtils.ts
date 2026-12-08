@@ -1,10 +1,10 @@
-import { SALES_FUNNEL_STAGES } from "@/features/analytics/constants/salesDashboard";
+import { SALES_FUNNEL_STAGES } from "@/features/crm/constants/salesDashboard";
 import type {
   SalesFilters,
   SalesLeadRow,
   SalesPeriod,
   SalesStageChange,
-} from "@/features/analytics/types/sales";
+} from "@/features/crm/types/sales";
 import type { LeadStage } from "@/features/crm/types/types";
 
 /** True when `iso` falls inside the period (always true for "All"). */

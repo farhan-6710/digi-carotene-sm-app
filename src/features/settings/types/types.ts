@@ -24,19 +24,7 @@ export type SettingsSection = {
   toggles: SettingsToggle[];
 };
 
-export type SettingsTabId = "general" | "crm" | "audit";
-
-export type SalesNotificationKey =
-  | "follow_up_reminders"
-  | "overdue_digest"
-  | "new_lead_assigned"
-  | "email_reminders";
-
-export type SalesNotificationToggle = {
-  key: SalesNotificationKey;
-  label: string;
-  description: string;
-};
+export type SettingsTabId = "general" | "audit";
 
 /** Empty string / null = no filter. Dates are IST calendar days (yyyy-mm-dd). */
 export type AuditLogFilters = {
@@ -57,21 +45,4 @@ export type AuditValueLookups = {
   memberName: (id: string) => string | undefined;
   stageLabel: (key: string) => string;
   sourceLabel: (key: string) => string;
-};
-
-export type FollowUpDefaultsValues = {
-  offsetDays: string;
-  nudgeAttempts: string;
-};
-
-export type AssignmentRuleFormValues = {
-  name: string;
-  sources: string[];
-  campaign: string;
-  cities: string[];
-  services: string[];
-  strategy: "round_robin" | "fixed";
-  memberIds: string[];
-  priority: string;
-  active: boolean;
 };

@@ -2,6 +2,7 @@ import { CalendarClock } from "lucide-react";
 import { useNavigate } from "react-router";
 
 import { LeadStageBadge } from "@/features/crm/components/LeadStageBadge";
+import { LeadWinProgress } from "@/features/crm/components/LeadWinProgress";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadCardProps } from "@/features/crm/types/listComponents";
@@ -11,13 +12,7 @@ import { daysInStage, isClosedStage } from "@/features/crm/utils/leadStageUtils"
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { cn } from "@/shared/lib/utils";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
 /** Lead summary card for the board and the mobile list. */
 export function LeadCard({
@@ -92,6 +87,8 @@ export function LeadCard({
       ) : showStage ? (
         <LeadStageBadge stage={lead.stage} />
       ) : null}
+
+      <LeadWinProgress stage={lead.stage} />
 
       {lead.service_interest.length > 0 ? (
         <div className="flex flex-wrap gap-1">

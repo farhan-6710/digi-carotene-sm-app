@@ -3,7 +3,7 @@ export const CRM_TABLES = {
   LEADS: {
     TABLE: "leads",
     SELECT:
-      "id, name, company, email, phone, phone_e164, industry, lead_score, stage, owner_id, next_follow_up_at, lost_reason, lost_note, service_interest, expected_value_monthly, city, source, campaign, tags, address, first_contacted_at, converted_client_id, converted_at, created_by, stage_changed_at, last_activity_at, deleted_at, created_at, updated_at, owner:team_members!owner_id ( id, member_name ), converted_client:clients!converted_client_id ( id, client_name )",
+      "id, name, company, email, phone, phone_e164, industry, stage, owner_id, next_follow_up_at, lost_reason, lost_note, service_interest, expected_value_monthly, city, source, campaign, tags, address, first_contacted_at, converted_client_id, converted_at, created_by, stage_changed_at, last_activity_at, deleted_at, created_at, updated_at, owner:team_members!owner_id ( id, member_name ), converted_client:clients!converted_client_id ( id, client_name )",
   },
   LEAD_NOTES: {
     TABLE: "lead_notes",
@@ -46,11 +46,11 @@ export const CRM_TABLES = {
   },
   CRM_PICKLISTS: {
     TABLE: "crm_picklists",
-    SELECT: "id, type, key, label, sort_order, active",
+    SELECT: "id, type, key, label, sort_order, active, category",
   },
   CRM_SETTINGS: {
     TABLE: "crm_settings",
-    SELECT: "stage_config, fallback_owner_id, follow_up_offset_days, no_answer_nudge_attempts",
+    SELECT: "stage_config, fallback_owner_id, follow_up_offset_days, no_answer_nudge_attempts, cold_after_days",
   },
   ASSIGNMENT_RULES: {
     TABLE: "assignment_rules",
@@ -71,7 +71,7 @@ export const CRM_TABLES = {
     MERGE: "crm_merge_leads",
     CONVERT: "convert_lead_to_client",
   },
-  /** Analytics → Sales tab: slim columns only (tables come from LEADS / LEAD_* entries). */
+  /** CRM → Overview: slim columns only (tables come from LEADS / LEAD_* entries). */
   SALES_DASHBOARD: {
     LEAD_SELECT:
       "id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at, expected_value_monthly, lost_reason",
@@ -79,7 +79,7 @@ export const CRM_TABLES = {
     ACTIVITY_SELECT: "lead_id, owner_id, completed_at",
     NOTE_SELECT: "lead_id, author_id, created_at",
   },
-  /** My Day rows: follow-ups / meetings with the lead they belong to. */
+  /** Today rows: follow-ups / meetings with the lead they belong to. */
   CRM_MY_DAY: {
     FOLLOW_UP_SELECT:
       "id, lead_id, follow_up_date, follow_up_time, status, note, due_at, outcome, owner_id, completed_at, created_at, updated_at, lead:leads!lead_id ( id, name, phone_e164, stage, deleted_at )",

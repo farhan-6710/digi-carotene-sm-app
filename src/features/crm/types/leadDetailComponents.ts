@@ -1,4 +1,13 @@
+import type { ReactNode } from "react";
+
+import type { CrmPicklistType } from "@/features/crm/types/settingsTypes";
 import type { Lead, LeadStage } from "@/features/crm/types/types";
+
+export type PicklistLabel = (type: CrmPicklistType, key: string | null | undefined) => string;
+
+export type LeadInfoRow = { label: string; value: string | null };
+
+export type LeadInfoCardProps = { title: string; rows: LeadInfoRow[]; children?: ReactNode };
 
 export type LeadDetailHeaderProps = {
   lead: Lead;
@@ -14,11 +23,13 @@ export type LeadDetailHeaderProps = {
   onHistory: () => void;
   onDelete: () => void;
   onConvert: () => void;
-  onQuickAction: (channel: "Call" | "WhatsApp") => void;
   onEditFollowUp?: () => void;
 };
 
-export type LeadContactActionsProps = Pick<LeadDetailHeaderProps, "lead" | "onQuickAction">;
+export type LeadContactActionsProps = {
+  lead: Lead;
+  onQuickAction: (channel: "Call" | "WhatsApp") => void;
+};
 
 export type LeadMoreActionsProps = Pick<LeadDetailHeaderProps, "canMerge" | "canDelete" | "onEdit" | "onMerge" | "onHistory" | "onDelete"> & {
   converted: boolean;

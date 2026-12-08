@@ -72,12 +72,14 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
 | `subtasks` | Nested under a task; title + description; creator XOR; multi-assignees via `subtask_assignees` |
 | `subtask_assignees` | Subtask assignees: teammate **or** client per row |
-| `leads` | CRM leads: name, company, email, phone, industry, lead score (1–5), status, lead source, tags (`text[]`), address |
+| `leads` | CRM leads: name, company, email, phone, industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |
 | `lead_notes` | Free-text notes on a lead |
 | `lead_attachments` | URL links stored on a lead (optional label) |
 | `lead_follow_ups` | Call-back schedule on a lead: date (required), time (optional), optional note, status (`pending` / `didnt_respond` / `done`) |
 | `lead_tasks` | Lead follow-up task: title, description, priority, status, ETA date + time |
 | `lead_meetings` | Lead meeting: from/to date+time, venue (`client_location` / `in_office` / `online`), status |
+| `crm_picklists` | CRM dropdown values (source, industry, service, city, lost reason). `category` = source channel, or which closed stage offers a lost reason |
+| `crm_settings` | One row: stage labels / order / win %, fallback owner, follow-up defaults, `cold_after_days` |
 | `lead_calls` | Lead call: start date+time, duration minutes, status |
 | `team_todos` | Personal dashboard to-dos per team member: title, description, ETA date+time, status |
 | `production_plans` | Shoot plan per client + `share_token` |

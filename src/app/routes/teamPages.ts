@@ -14,8 +14,11 @@ export const TaskDetailPage = lazyRoutePage(() => import("@/features/tasks-manag
 export const SubtaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/SubtaskDetailPage"), "SubtaskDetailPage");
 export const LeadsManagementPage = lazyRoutePage(() => import("@/features/crm/pages/LeadsManagementPage"), "LeadsManagementPage");
 export const LeadDetailPage = lazyRoutePage(() => import("@/features/crm/pages/LeadDetailPage"), "LeadDetailPage");
-export const WonLeadsPage = lazyRoutePage(() => import("@/features/crm/pages/WonLeadsPage"), "WonLeadsPage");
-export const MyDayPage = lazyRoutePage(() => import("@/features/crm/pages/MyDayPage"), "MyDayPage");
+export const CrmSettingsPage = lazyRoutePage(() => import("@/features/crm/pages/CrmSettingsPage"), "CrmSettingsPage");
+export const LeadsBoardPage = lazyRoutePage(() => import("@/features/crm/pages/LeadsBoardPage"), "LeadsBoardPage");
+export const MeetingsPage = lazyRoutePage(() => import("@/features/crm/pages/MeetingsPage"), "MeetingsPage");
+export const OverviewPage = lazyRoutePage(() => import("@/features/crm/pages/OverviewPage"), "OverviewPage");
+export const TodayPage = lazyRoutePage(() => import("@/features/crm/pages/TodayPage"), "TodayPage");
 export const ProductionPlannerPage = lazyRoutePage(() => import("@/features/production-planner/pages/ProductionPlannerPage"), "ProductionPlannerPage");
 export const ProductionPlanDetailPage = lazyRoutePage(() => import("@/features/production-planner/pages/ProductionPlanDetailPage"), "ProductionPlanDetailPage");
 export const ShootBookingsPage = lazyRoutePage(() => import("@/features/shoot-bookings/pages/ShootBookingsPage"), "ShootBookingsPage");

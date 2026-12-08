@@ -90,6 +90,7 @@ Run only migrations you have **not** applied yet, in order:
 | `108_sales_crm_rls.sql` | Sales CRM: role-based RLS for leads and children, settings, audit; tightens `clients` RLS |
 | `109_sales_crm_functions.sql` | Sales CRM: duplicates, bulk update, merge, convert-to-client, reminder/digest/purge cron functions |
 | `110_growth_accounts_rls.sql` | Growth account rows (tokens): team full access, clients read own rows, no anon access. Rotate tokens after applying |
+| `111_crm_revamp.sql` | CRM revamp: `crm_picklists.category`, `crm_settings.cold_after_days`, agency sources and lost reasons. Run **before** deploying the CRM revamp build |
 
 ### Sales CRM (103–109) — run order and manual steps
 

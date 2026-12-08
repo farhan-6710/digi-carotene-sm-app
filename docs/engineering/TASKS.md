@@ -6,7 +6,7 @@ Current work. Update this file at the end of every step.
 
 | Task | Status |
 |------|--------|
-| Sales CRM feature work | Next |
+| CRM revamp (Harmony-inspired tabs) | Code done, awaiting migration 111 and signed-in check |
 
 ## Brand strings outside `src/`
 
@@ -16,6 +16,8 @@ Current work. Update this file at the end of every step.
 
 ## Waiting on the owner (only things code cannot do)
 
+- [ ] Run `scripts/migrations/111_crm_revamp.sql` in Supabase **before** deploying the CRM revamp.
+- [ ] Signed-in check of the six CRM tabs.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 
 ## Accepted for V1

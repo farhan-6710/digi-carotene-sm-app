@@ -21,7 +21,7 @@ export const DAY_MS = 86_400_000;
 /** Lost reason bucket for leads lost without a reason (older data). */
 export const UNSPECIFIED_LOST_REASON = "unspecified";
 
-/** Analytics → Sales filter params (kept next to the page's `tab` param). */
+/** CRM → Overview filter params (kept next to the page's `tab` param). */
 export const SALES_FILTER_PARAM = { OWNER: "owner", SOURCE: "source" } as const;
 
 /**

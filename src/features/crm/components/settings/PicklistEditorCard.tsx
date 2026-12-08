@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import { CRM_PICKLIST_TYPE_LABELS } from "@/features/crm/constants/crmSettings";
-import { CrmSettingsCard } from "@/features/settings/components/crm/CrmSettingsCard";
-import { PicklistItemRow } from "@/features/settings/components/crm/PicklistItemRow";
-import { usePicklistEditor } from "@/features/settings/hooks/usePicklistEditor";
-import type { PicklistEditorCardProps } from "@/features/settings/types/components";
+import { CRM_PICKLIST_DESCRIPTIONS, CRM_PICKLIST_TYPE_LABELS } from "@/features/crm/constants/crmSettings";
+import { CrmSettingsCard } from "@/features/crm/components/settings/CrmSettingsCard";
+import { PicklistItemRow } from "@/features/crm/components/settings/PicklistItemRow";
+import { usePicklistEditor } from "@/features/crm/hooks/usePicklistEditor";
+import type { PicklistEditorCardProps } from "@/features/crm/types/settingsComponents";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
 
@@ -20,7 +20,7 @@ export function PicklistEditorCard({ type, readOnly }: PicklistEditorCardProps) 
   return (
     <CrmSettingsCard
       title={title}
-      description="Deactivated values stay on existing records but are hidden from forms. Keys are fixed once created."
+      description={CRM_PICKLIST_DESCRIPTIONS[type]}
     >
       {editor.items.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">
@@ -38,6 +38,7 @@ export function PicklistEditorCard({ type, readOnly }: PicklistEditorCardProps) 
               readOnly={readOnly}
               onRename={(label) => void editor.rename(item, label)}
               onSetActive={(active) => void editor.setActive(item, active)}
+              onSetCategory={(category) => void editor.setCategory(item, category)}
               onMove={(direction) => void editor.move(index, direction)}
             />
           ))}

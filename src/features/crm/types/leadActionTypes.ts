@@ -42,6 +42,5 @@ export type LeadPatch = Partial<{
   lost_reason: string | null;
   lost_note: string | null;
   expected_value_monthly: number | null;
-  lead_score: number | null;
   tags: string[];
 }>;

@@ -1,5 +1,5 @@
 import type { AssignmentRule } from "@/features/crm/types/settingsTypes";
-import type { AssignmentRuleFormValues } from "@/features/settings/types/types";
+import type { AssignmentRuleFormValues } from "@/features/crm/types/settingsTypes";
 
 type RuleFieldChange = <K extends keyof AssignmentRuleFormValues>(
   field: K,

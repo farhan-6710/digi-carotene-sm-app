@@ -5,16 +5,16 @@ import type {
   SalesLeadRow,
   SalesPeriod,
   SalesStageChange,
-} from "@/features/analytics/types/sales";
-import { buildFollowUpHealth, buildRepActivity } from "@/features/analytics/utils/salesActivityMetrics";
-import { buildSalesMetrics } from "@/features/analytics/utils/salesMetrics";
+} from "@/features/crm/types/sales";
+import { buildFollowUpHealth, buildRepActivity } from "@/features/crm/utils/salesActivityMetrics";
+import { buildSalesMetrics } from "@/features/crm/utils/salesMetrics";
 import {
   buildLostReasons,
   buildSalesFunnel,
   buildSalesKpis,
   buildSourcePerformance,
-} from "@/features/analytics/utils/salesPipelineMetrics";
-import { groupHistoryByLead, median, previousPeriod } from "@/features/analytics/utils/salesPeriodUtils";
+} from "@/features/crm/utils/salesPipelineMetrics";
+import { groupHistoryByLead, median, previousPeriod } from "@/features/crm/utils/salesPeriodUtils";
 
 // 3 Dec 2026, 19:23 IST.
 const NOW = new Date("2026-12-03T13:53:00.000Z");

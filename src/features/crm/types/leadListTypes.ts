@@ -36,7 +36,6 @@ export type LeadColumnId =
   | "last_activity"
   | "source"
   | "industry"
-  | "score"
   | "created";
 
 export type LeadSystemView = { id: string; name: string; query: string };

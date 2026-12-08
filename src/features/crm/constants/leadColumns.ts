@@ -12,7 +12,6 @@ export const LEAD_COLUMN_IDS: LeadColumnId[] = [
   "last_activity",
   "source",
   "industry",
-  "score",
   "created",
 ];
 
@@ -39,7 +38,6 @@ export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
   last_activity: "Last activity",
   source: "Source",
   industry: "Industry",
-  score: "Score",
   created: "Created",
 };
 
@@ -55,7 +53,6 @@ export const LEAD_COLUMN_TRACKS: Record<LeadColumnId, string> = {
   last_activity: "minmax(0,0.85fr)",
   source: "minmax(0,0.8fr)",
   industry: "minmax(0,0.8fr)",
-  score: "minmax(0,0.45fr)",
   created: "minmax(0,0.75fr)",
 };
 

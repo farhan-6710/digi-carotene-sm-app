@@ -1,4 +1,4 @@
-import type { CrmSettingsCardProps } from "@/features/settings/types/components";
+import type { CrmSettingsCardProps } from "@/features/crm/types/settingsComponents";
 
 export function CrmSettingsCard({ title, description, actions, children }: CrmSettingsCardProps) {
   return (

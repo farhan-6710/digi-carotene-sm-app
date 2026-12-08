@@ -3,23 +3,23 @@ import type {
   SalesDashboardMetrics,
   SalesFilters,
   SalesPeriod,
-} from "@/features/analytics/types/sales";
+} from "@/features/crm/types/sales";
 import {
   buildFollowUpHealth,
   buildRepActivity,
   scopeActivities,
-} from "@/features/analytics/utils/salesActivityMetrics";
+} from "@/features/crm/utils/salesActivityMetrics";
 import {
   buildLostReasons,
   buildSalesFunnel,
   buildSalesKpis,
   buildSourcePerformance,
-} from "@/features/analytics/utils/salesPipelineMetrics";
+} from "@/features/crm/utils/salesPipelineMetrics";
 import {
   groupHistoryByLead,
   isInPeriod,
   scopeLeads,
-} from "@/features/analytics/utils/salesPeriodUtils";
+} from "@/features/crm/utils/salesPeriodUtils";
 
 export function buildSalesMetrics(
   data: SalesDashboardData,

@@ -1,5 +1,5 @@
-import type { SalesDashboardMetrics } from "@/features/analytics/types/sales";
-import type { SalesLinkScope } from "@/features/analytics/utils/salesLeadLinks";
+import type { SalesDashboardMetrics } from "@/features/crm/types/sales";
+import type { SalesLinkScope } from "@/features/crm/utils/salesLeadLinks";
 import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
 
 // ─── Sales tab ───────────────────────────────────────────────────────────────

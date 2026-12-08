@@ -1,21 +1,25 @@
+import { Navigate, useSearchParams } from "react-router";
+
 import { CrmConfigProvider } from "@/features/crm/providers/CrmConfigProvider";
+import { CRM_SETTINGS_PATH } from "@/features/crm/constants/routes";
 import { AuditLogPanel } from "@/features/settings/components/audit/AuditLogPanel";
-import { CrmSettingsPanel } from "@/features/settings/components/crm/CrmSettingsPanel";
-import { SalesNotificationsCard } from "@/features/settings/components/SalesNotificationsCard";
 import { SettingsSectionCard } from "@/features/settings/components/SettingsSectionCard";
 import { SettingsTabNav } from "@/features/settings/components/SettingsTabNav";
+import { SETTINGS_TAB_PARAM } from "@/features/settings/constants/settingsTabs";
 import { useSettingsPreferences } from "@/features/settings/hooks/useSettingsPreferences";
 import { useSettingsTab } from "@/features/settings/hooks/useSettingsTab";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { BRAND } from "@/shared/constants/brand";
-import { usePermissions } from "@/shared/hooks/usePermissions";
 
 export function SettingsPage() {
   const { sections, isToggleEnabled, setToggleEnabled } =
     useSettingsPreferences();
   const { tabs, activeTab, setActiveTab } = useSettingsTab();
-  const { can, canCrm } = usePermissions();
+  const [searchParams] = useSearchParams();
+  if (searchParams.get(SETTINGS_TAB_PARAM) === "crm") {
+    return <Navigate to={CRM_SETTINGS_PATH} replace />;
+  }
 
   return (
     <PageContent>
@@ -36,14 +40,7 @@ export function SettingsPage() {
               onToggleChange={setToggleEnabled}
             />
           ))}
-          {can("crm.read") ? <SalesNotificationsCard /> : null}
         </div>
-      ) : null}
-
-      {activeTab === "crm" ? (
-        <CrmConfigProvider>
-          <CrmSettingsPanel readOnly={!canCrm("editCrmSettings")} />
-        </CrmConfigProvider>
       ) : null}
 
       {activeTab === "audit" ? (

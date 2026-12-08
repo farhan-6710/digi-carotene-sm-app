@@ -1,3 +1,4 @@
+import type { LeadStage } from "@/features/crm/types/types";
 import type { useStageChangeForm } from "@/features/crm/hooks/useStageChangeForm";
 import type { LeadConvertFieldChange, LeadConvertFormValues } from "@/features/crm/types/leadFlowTypes";
 import type { Lead } from "@/features/crm/types/types";
@@ -45,5 +46,6 @@ export type LeadStageChangeFieldsProps = {
   form: ReturnType<typeof useStageChangeForm>;
   askLostReason: boolean;
   askExpectedValue: boolean;
+  stage: LeadStage | null;
   disabled: boolean;
 };

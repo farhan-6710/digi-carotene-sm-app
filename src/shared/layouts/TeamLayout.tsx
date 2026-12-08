@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { MY_DAY_PATH } from "@/features/crm/constants/routes";
+import { TODAY_PATH } from "@/features/crm/constants/routes";
 import { GrowthPortalProvider } from "@/features/growth-and-analytics/providers/GrowthPortalProvider";
 import { GrowthSelectedAccountProvider } from "@/features/growth-and-analytics/providers/GrowthSelectedAccountProvider";
 import { GrowthSelectedAdAccountProvider } from "@/features/growth-and-analytics/providers/GrowthSelectedAdAccountProvider";
@@ -19,7 +19,7 @@ function TeamLayoutShell() {
   const location = useLocation();
 
   if (isSalesRole(teamRole) && !isPathAllowedForSalesRole(location.pathname)) {
-    return <Navigate to={MY_DAY_PATH} replace />;
+    return <Navigate to={TODAY_PATH} replace />;
   }
 
   return (

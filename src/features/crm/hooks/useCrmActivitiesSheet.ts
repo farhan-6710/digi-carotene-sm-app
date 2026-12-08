@@ -25,7 +25,7 @@ export function useCrmActivitiesSheet() {
     return buildCrmSheetActivities(tasks, meetings, calls, leads);
   }, []);
 
-  const { data, isLoading, error } = useFetch(load, []);
+  const { data, isLoading, error, reload } = useFetch(load, []);
 
   const filtered = useMemo(
     () =>
@@ -51,6 +51,7 @@ export function useCrmActivitiesSheet() {
     isEmpty: filtered.length === 0,
     isLoading,
     error,
+    reload,
     searchQuery,
     setSearchQuery,
   };

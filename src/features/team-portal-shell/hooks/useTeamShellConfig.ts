@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { CRM_BASE_PATH, MY_DAY_PATH } from "@/features/crm/constants/routes";
+import { CRM_BASE_PATH, TODAY_PATH } from "@/features/crm/constants/routes";
 import { PRODUCTION_PLANNER_PATH } from "@/features/production-planner/constants/routes";
 import { SHOOT_BOOKINGS_PATH } from "@/features/shoot-bookings/constants/shootBookings";
 import { teamBasePath } from "@/features/team-portal-shell/constants/navigation";
@@ -10,13 +10,13 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 import type { ShellNavItem, ShellSidebarConfig } from "@/shared/types/shell";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/shared/utils/salesRoleAccess";
 
-/** CRM group with the overdue badge on the group and on its My Day link (once that link exists). */
+/** CRM group with the overdue badge on the group and on its Today link (once that link exists). */
 function withMyDayBadge(item: ShellNavItem, overdue: number): ShellNavItem {
   return {
     ...item,
     badge: overdue,
     children: item.children?.map((child) =>
-      child.to === MY_DAY_PATH ? { ...child, badge: overdue } : child,
+      child.to === TODAY_PATH ? { ...child, badge: overdue } : child,
     ),
   };
 }

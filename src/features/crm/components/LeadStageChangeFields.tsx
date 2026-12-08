@@ -1,12 +1,13 @@
 import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadStageChangeFieldsProps } from "@/features/crm/types/dialogComponents";
+import { lostReasonOptions } from "@/features/crm/utils/lostReasonUtils";
 import { ComboBox } from "@/shared/components/ComboBox";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 
 /** Lost reason (+ note for "Other") and expected monthly value, as the target stage needs. */
-export function LeadStageChangeFields({ form, askLostReason, askExpectedValue, disabled }: LeadStageChangeFieldsProps) {
+export function LeadStageChangeFields({ form, askLostReason, askExpectedValue, stage, disabled }: LeadStageChangeFieldsProps) {
   const { picklistOptions } = useCrmConfig();
 
   return (
@@ -20,7 +21,7 @@ export function LeadStageChangeFields({ form, askLostReason, askExpectedValue, d
               value={form.lostReason}
               onChange={form.setLostReason}
               placeholder="Pick a reason"
-              options={picklistOptions("lost_reason").map((item) => ({ value: item.key, label: item.label }))}
+              options={lostReasonOptions(picklistOptions("lost_reason"), stage)}
               disabled={disabled}
             />
           </div>

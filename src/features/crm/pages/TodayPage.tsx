@@ -2,19 +2,20 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { CrmTabsNav } from "@/features/crm/components/CrmTabsNav";
 import { LeadCloseFlowDialogs } from "@/features/crm/components/LeadCloseFlowDialogs";
 import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
 import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
-import { MyDaySections } from "@/features/crm/components/MyDaySection";
+import { TodayContent } from "@/features/crm/components/TodayContent";
+import { TodayToolbar } from "@/features/crm/components/TodayToolbar";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
-import { useMyDayQuery } from "@/features/crm/hooks/useMyDayQuery";
+import { useTodayPage } from "@/features/crm/hooks/useTodayPage";
 import type { LeadLogPrompt } from "@/features/crm/types/leadFlowTypes";
 import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
 import { PageShell } from "@/shared/components/PageShell";
-import { Button } from "@/shared/ui/button";
 import { showToast } from "@/shared/utils/showToast";
 
 const FIRST_CONTACT_PROMPT: LeadLogPrompt = {
@@ -24,14 +25,14 @@ const FIRST_CONTACT_PROMPT: LeadLogPrompt = {
 };
 
 /** Default landing for sales roles: what to do today (E4-S2). */
-export function MyDayPage() {
+export function TodayPage() {
   const navigate = useNavigate();
   const { teamMemberId } = useAuth();
-  const day = useMyDayQuery();
-  const flow = useLeadCloseFlow(day.reload);
+  const today = useTodayPage();
+  const flow = useLeadCloseFlow(today.reload);
   const [rescheduleLeadId, setRescheduleLeadId] = useState<string | null>(null);
   const [firstContactLead, setFirstContactLead] = useState<MyDayNewLead | null>(null);
-  const composer = useLeadComposer(firstContactLead?.id ?? "", day.reload);
+  const composer = useLeadComposer(firstContactLead?.id ?? "", today.reload);
 
   const log = (row: MyDayFollowUp | MyDayMeeting) => {
     const isMeeting = "from_time" in row;
@@ -46,22 +47,10 @@ export function MyDayPage() {
 
   return (
     <PageShell
-      heading="My Day"
-      description="Overdue follow-ups, what's due today, new leads nobody has called, and today's meetings."
-      error={day.error}
-      onRetry={() => void day.reload()}
-      actions={
-        day.canViewAll ? (
-          <Button
-            type="button"
-            variant="outline"
-            className="rounded-full"
-            onClick={() => day.setEveryone((current) => !current)}
-          >
-            {day.everyone ? "Showing everyone" : "Showing me"}
-          </Button>
-        ) : null
-      }
+      heading="Today"
+      description="Who to talk to, and what is slipping."
+      error={today.day.error ?? today.leadsQuery.error}
+      onRetry={() => void today.reload()}
       dialog={
         <>
           <LeadCloseFlowDialogs flow={flow} />
@@ -93,7 +82,7 @@ export function MyDayPage() {
                 await setNextFollowUp(rescheduleLeadId, value.date, value.time);
                 showToast("success", "Follow-up rescheduled.");
                 setRescheduleLeadId(null);
-                await day.reload();
+                await today.reload();
               } catch (err) {
                 showToast("error", err instanceof Error ? err.message : "Could not reschedule.");
               }
@@ -102,12 +91,10 @@ export function MyDayPage() {
         </>
       }
     >
-      {day.isLoading ? <p className="text-sm text-muted-foreground">Loading your day…</p> : null}
-      <MyDaySections
-        overdue={day.data.overdue}
-        dueToday={day.data.dueToday}
-        newLeads={day.data.newLeads}
-        meetings={day.data.meetings}
+      <CrmTabsNav />
+      <TodayToolbar today={today} />
+      <TodayContent
+        today={today}
         onLog={log}
         onLogNew={setFirstContactLead}
         onReschedule={setRescheduleLeadId}

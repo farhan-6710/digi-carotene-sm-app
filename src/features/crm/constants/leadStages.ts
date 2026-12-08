@@ -82,8 +82,23 @@ export const STAGE_BADGE_CLASS: Record<LeadStage, string> = {
   junk: "bg-muted text-muted-foreground",
 };
 
+const DEFAULT_STAGE_PROBABILITY: Record<LeadStage, number> = {
+  new: 5,
+  attempting: 10,
+  contacted: 20,
+  nurture: 15,
+  qualified: 40,
+  meeting: 55,
+  proposal_sent: 75,
+  negotiation: 90,
+  won: 100,
+  lost: 0,
+  junk: 0,
+};
+
 export const DEFAULT_STAGE_CONFIG: StageConfigItem[] = LEAD_STAGES.map((key) => ({
   key,
   label: DEFAULT_STAGE_LABELS[key],
   visible: !BOARD_HIDDEN_STAGES.includes(key),
+  probability: DEFAULT_STAGE_PROBABILITY[key],
 }));

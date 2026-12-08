@@ -7,16 +7,12 @@ import {
 } from "@/features/crm/utils/istDateUtils";
 import type { PostDateTimeValue } from "@/features/posts-management/types/types";
 
-/** Quick pick → IST date at 11 AM. "custom" returns null (user picks). */
-export function quickPickValue(pick: FollowUpQuickPick): IstDateTime | null {
+/** Quick pick → IST date at the given time (11 AM unless the user already chose one). */
+export function quickPickValue(pick: FollowUpQuickPick, time = DEFAULT_FOLLOW_UP_TIME): IstDateTime {
   const today = istDateString();
-  if (pick === "tomorrow") return { date: addDaysToDate(today, 1), time: DEFAULT_FOLLOW_UP_TIME };
-  if (pick === "in_3_days") return { date: addDaysToDate(today, 3), time: DEFAULT_FOLLOW_UP_TIME };
-  if (pick === "next_monday") {
-    const daysAhead = ((8 - weekdayOfDate(today)) % 7) || 7;
-    return { date: addDaysToDate(today, daysAhead), time: DEFAULT_FOLLOW_UP_TIME };
-  }
-  return null;
+  const nextMonday = ((8 - weekdayOfDate(today)) % 7) || 7;
+  const daysAhead = { tomorrow: 1, in_3_days: 3, next_monday: nextMonday }[pick];
+  return { date: addDaysToDate(today, daysAhead), time };
 }
 
 /** Default next step for a new lead: today + the CRM settings offset, 11 AM. */

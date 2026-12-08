@@ -90,6 +90,6 @@ Tables, relationships and migrations: [database.md](./database.md).
 | `production-planner`, `shoot-bookings` | team + client | shoot plans, booking slots |
 | `tasks-management`, `chat` | team + client | tasks, subtasks, task + project chat |
 | `notifications` | team | inbox |
-| `analytics`, `reports` | team | agency activity, sales dashboard, reports |
+| `analytics`, `reports` | team | agency activity, reports |
 | `growth-and-analytics` | team + client | Meta / Google dashboards, learning, custom reports, assistant |
 | `crm` | team (sales) | Sales CRM ([sales-crm.md](../product/sales-crm.md)) |

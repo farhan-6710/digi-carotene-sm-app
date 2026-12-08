@@ -10,7 +10,6 @@ export function makeTestLead(overrides: Partial<Lead> = {}): Lead {
     phone: null,
     phone_e164: null,
     industry: null,
-    lead_score: null,
     stage: "new",
     owner_id: null,
     owner: null,

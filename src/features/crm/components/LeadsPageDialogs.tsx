@@ -1,30 +1,17 @@
 import { LeadDialog } from "@/features/crm/components/LeadDialog";
-import { LeadImportDialog } from "@/features/crm/components/LeadImportDialog";
 import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
 import { LeadTagDialog } from "@/features/crm/components/LeadTagDialog";
 import type { LeadsPageDialogsProps } from "@/features/crm/types/leadsPageComponents";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
-/** Add/edit, import, stage change, tag, bulk reassign and bulk delete dialogs of the leads page. */
+/** Add/edit, stage change, tag, bulk reassign and bulk delete dialogs of the leads page. */
 export function LeadsPageDialogs({
   form,
-  board,
   bulk,
-  importOpen,
-  onImportOpenChange,
-  existingLeads,
-  onImported,
 }: LeadsPageDialogsProps) {
   return (
     <>
       <LeadDialog {...form.dialog} />
-      <LeadImportDialog
-        open={importOpen}
-        onOpenChange={onImportOpenChange}
-        existingLeads={existingLeads}
-        onImported={onImported}
-      />
-      <LeadStageChangeDialog {...board.stageDialog} />
       <LeadStageChangeDialog {...bulk.stageDialog} />
       <LeadTagDialog {...bulk.tagDialog} />
       <ConfirmationModal

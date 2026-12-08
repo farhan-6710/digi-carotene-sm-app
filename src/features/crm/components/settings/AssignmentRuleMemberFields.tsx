@@ -1,6 +1,6 @@
-import { ASSIGNMENT_STRATEGY_OPTIONS } from "@/features/settings/constants/assignmentRules";
-import type { AssignmentRuleMemberFieldsProps } from "@/features/settings/types/assignmentRuleComponents";
-import type { AssignmentRuleFormValues } from "@/features/settings/types/types";
+import { ASSIGNMENT_STRATEGY_OPTIONS } from "@/features/crm/constants/assignmentRules";
+import type { AssignmentRuleMemberFieldsProps } from "@/features/crm/types/assignmentRuleComponents";
+import type { AssignmentRuleFormValues } from "@/features/crm/types/settingsTypes";
 import { ComboBox } from "@/shared/components/ComboBox";
 import { MultiSelect } from "@/shared/components/MultiSelect";
 

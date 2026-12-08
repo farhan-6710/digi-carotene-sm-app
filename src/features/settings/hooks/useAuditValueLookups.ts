@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadStage } from "@/features/crm/types/types";
-import { useLeadOwnerOptions } from "@/features/settings/hooks/useLeadOwnerOptions";
+import { useLeadOwnerOptions } from "@/features/crm/hooks/useLeadOwnerOptions";
 import type { AuditValueLookups } from "@/features/settings/types/types";
 
 /** Readable names for stored audit values + every team member as a filter option. */

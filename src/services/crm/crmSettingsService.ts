@@ -16,10 +16,11 @@ export async function createPicklistItem(
   key: string,
   label: string,
   sortOrder: number,
+  category: string | null,
 ): Promise<void> {
   const { error } = await supabase
     .from(DB.CRM_PICKLISTS.TABLE)
-    .insert({ type, key, label: label.trim(), sort_order: sortOrder });
+    .insert({ type, key, label: label.trim(), sort_order: sortOrder, category });
   if (error) {
     throw new Error(error.code === "23505" ? "That value already exists." : error.message);
   }
@@ -27,7 +28,7 @@ export async function createPicklistItem(
 
 export async function updatePicklistItem(
   id: string,
-  patch: Partial<Pick<CrmPicklistItem, "label" | "sort_order" | "active">>,
+  patch: Partial<Pick<CrmPicklistItem, "label" | "sort_order" | "active" | "category">>,
 ): Promise<void> {
   const { error } = await supabase.from(DB.CRM_PICKLISTS.TABLE).update(patch).eq("id", id);
   if (error) throw new Error(error.message ?? "Failed to update value.");
