@@ -1,7 +1,6 @@
-import type { LeadStage } from "@/features/crm/types/types";
 import type { useStageChangeForm } from "@/features/crm/hooks/useStageChangeForm";
 import type { LeadConvertFieldChange, LeadConvertFormValues } from "@/features/crm/types/leadFlowTypes";
-import type { Lead } from "@/features/crm/types/types";
+import type { Lead, LeadDealType, LeadStage } from "@/features/crm/types/types";
 
 type MemberOptions = { value: string; label: string }[];
 
@@ -48,4 +47,13 @@ export type LeadStageChangeFieldsProps = {
   askExpectedValue: boolean;
   stage: LeadStage | null;
   disabled: boolean;
+};
+
+export type LeadDealValueFieldProps = {
+  dealType: LeadDealType;
+  amount: string;
+  required: boolean;
+  disabled?: boolean;
+  onDealTypeChange: (dealType: LeadDealType) => void;
+  onAmountChange: (amount: string) => void;
 };

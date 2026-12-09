@@ -8,7 +8,8 @@ import {
   SALES_TH_CLASS,
 } from "@/features/crm/constants/salesDashboard";
 import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
-import { formatInr, formatPercent } from "@/features/crm/utils/salesFormatUtils";
+import { formatDealTotals } from "@/features/crm/utils/leadListFormatUtils";
+import { formatPercent } from "@/features/crm/utils/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { QUALIFIED_STAGES } from "@/features/crm/constants/leadStages";
@@ -50,7 +51,7 @@ export function SalesSourceTable({ metrics, scope }: SalesSectionProps) {
                       {formatPercent(row.winRate)}
                     </span>
                   </td>
-                  <td className={SALES_TD_CLASS}>{formatInr(row.wonValue)}</td>
+                  <td className={SALES_TD_CLASS}>{formatDealTotals(row.wonValue)}</td>
                 </tr>
               );
             })}

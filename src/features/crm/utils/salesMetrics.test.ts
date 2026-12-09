@@ -30,6 +30,7 @@ function lead(id: string, patch: Partial<SalesLeadRow> = {}): SalesLeadRow {
     first_contacted_at: null,
     next_follow_up_at: null,
     expected_value_monthly: null,
+    deal_type: "retainer",
     lost_reason: null,
     ...patch,
   };
@@ -80,7 +81,7 @@ describe("KPIs", () => {
     expect(kpis.won).toBe(2);
     expect(kpis.lost).toBe(1);
     expect(kpis.winRate).toBeCloseTo(2 / 3);
-    expect(kpis.wonValue).toBe(50000);
+    expect(kpis.wonValue).toEqual({ monthly: 50000, oneTime: 0 });
   });
 
   test("speed to lead is the median hours to first contact; sales cycle median days to won", () => {
@@ -115,7 +116,7 @@ describe("funnel and sources", () => {
 
   test("source table sorted by won value", () => {
     const rows = buildSourcePerformance(cohort, historyByLead);
-    expect(rows[0]).toEqual({ source: "meta_ads", leads: 2, qualified: 1, won: 1, winRate: 1, wonValue: 10000 });
+    expect(rows[0]).toEqual({ source: "meta_ads", leads: 2, qualified: 1, won: 1, winRate: 1, wonValue: { monthly: 10000, oneTime: 0 } });
     expect(rows[1]).toMatchObject({ source: "referral", leads: 2, qualified: 1, won: 0, winRate: 0 });
   });
 });

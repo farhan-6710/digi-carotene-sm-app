@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { LeadStage } from "@/features/crm/types/types";
+import type { LeadDealType, LeadStage } from "@/features/crm/types/types";
 import type { LeadDuplicate } from "@/features/crm/types/leadActionTypes";
 import type { LeadFormField, LeadFormValues } from "@/features/crm/types/leadFlowTypes";
 
@@ -31,6 +31,7 @@ export type LeadStageChangeExtras = {
   lostReason: string | null;
   lostNote: string | null;
   expectedValueMonthly: number | null;
+  dealType: LeadDealType;
 };
 
 export type LeadStageChangeDialogProps = {

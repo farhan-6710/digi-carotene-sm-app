@@ -6,7 +6,7 @@ import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadsTableRowProps } from "@/features/crm/types/listComponents";
 import type { Lead } from "@/features/crm/types/types";
 import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
-import { formatIstDate, formatIstDateTime, isPastDue } from "@/features/crm/utils/leadListFormatUtils";
+import { formatDealValue, formatIstDate, formatIstDateTime, isPastDue } from "@/features/crm/utils/leadListFormatUtils";
 import { formatPhone } from "@/features/crm/utils/leadPhoneUtils";
 import { isClosedStage } from "@/features/crm/utils/leadStageUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
@@ -49,6 +49,8 @@ export function LeadsTableRow({
           </div>
         );
       case "company": return muted(row.company);
+      case "website": return muted(row.website);
+      case "deal_value": return muted(formatDealValue(row));
       case "phone": return muted(formatPhone(row.phone));
       case "email": return muted(row.email);
       case "stage": return <LeadStageBadge stage={row.stage} />;

@@ -67,7 +67,7 @@ export const LEAD_SORT_TEXT: Record<LeadSortKey, string> = {
   next_follow_up: "Next follow-up",
   last_activity: "Last activity",
   stage: "Stage",
-  expected_value: "Expected value",
+  expected_value: "Deal value",
 };
 
 /** Direction picked when the user switches to a sort key. */

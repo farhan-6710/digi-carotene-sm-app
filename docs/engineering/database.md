@@ -1,14 +1,12 @@
 # Database
 
-Postgres on **Supabase**. Migrations are plain SQL run by the Supabase CLI (a dev dependency):
+Postgres on **Supabase**. Migrations are plain SQL files in `supabase/migrations/`, numbered on from the hand-applied archive: `112_<name>.sql`, `113_<name>.sql`, …
 
-| Command | What it does |
-|---------|--------------|
-| `bun run db:new <name>` | Creates `supabase/migrations/<timestamp>_<name>.sql` |
-| `bun run db:status` | Lists local vs applied migrations |
-| `bun run db:push` | Applies migrations the database has not run yet |
+1. Add the next numbered file (header comment: what it does).
+2. Apply it with the Supabase connector (`apply_migration`, name = the file name without `.sql`), or `bun run db:push` with the CLI.
+3. `bun run db:status` lists local vs applied migrations (CLI).
 
-- **One-time setup per machine:** `bunx supabase login`, then `bunx supabase link --project-ref <ref>` (asks for the database password).
+- **CLI one-time setup per machine:** `bunx supabase login`, then `bunx supabase link --project-ref <ref>` (asks for the database password).
 - **History:** files `001`–`111` in [`scripts/migrations/`](../../scripts/migrations) were applied by hand before the CLI and are kept as an archive. A brand-new project runs `001_initial_schema.sql` (see its [README](../../scripts/migrations/README.md)) and then `bun run db:push`.
 - **Never edit** an applied migration. Add a new one. SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
 
@@ -78,7 +76,7 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
 | `subtasks` | Nested under a task; title + description; creator XOR; multi-assignees via `subtask_assignees` |
 | `subtask_assignees` | Subtask assignees: teammate **or** client per row |
-| `leads` | CRM leads: name, company, email, phone, industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |
+| `leads` | CRM leads: name, company, email, phone, `website`, `deal_type` (`retainer` / `one_time`: says whether `expected_value_monthly` is a monthly fee or a project total), industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |
 | `lead_notes` | Free-text notes on a lead |
 | `lead_attachments` | URL links stored on a lead (optional label) |
 | `lead_follow_ups` | Call-back schedule on a lead: date (required), time (optional), optional note, status (`pending` / `didnt_respond` / `done`) |

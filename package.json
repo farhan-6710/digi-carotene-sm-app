@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "db:new": "supabase migration new",
     "db:status": "supabase migration list --remote",
     "db:push": "supabase db push --remote"
   },

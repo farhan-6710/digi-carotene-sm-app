@@ -10,7 +10,7 @@ Decisions and gotchas that are not obvious from the code. Add one when you learn
 - **Picklists store stable `key` text**, not uuid FKs, so renaming a label never breaks reports (Sales CRM).
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
 - **Services: one folder per domain** (`services/<domain>/`), one level deep, no barrels (owner, 2026-12-07).
-- **Migrations go through the Supabase CLI** (`bun run db:new` / `db:push`, files in `supabase/migrations/`). `scripts/migrations/` (001–111) is the hand-applied archive. Migrations are append-only.
+- **Migrations go through the Supabase CLI** (numbered files in `supabase/migrations/` continuing from `112`, applied with the Supabase connector or `bun run db:push`). `scripts/migrations/` (001–111) is the hand-applied archive. Migrations are append-only.
 - **No automatic CRM popups.** A stage change asks only "Move to X?" (plus lost reason / deal value when required). The app never prompts to log a call or set a next follow-up.
 - **Section tabs share one header** through a layout route with `handle.transitionKey` (CRM). Other sections (Growth) keep one `PageHeader` per page.
 

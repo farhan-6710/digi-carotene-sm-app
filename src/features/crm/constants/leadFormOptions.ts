@@ -20,3 +20,19 @@ export const COMPOSER_TABS = [
 
 /** Label above a lead dialog field. */
 export const LEAD_FIELD_LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
+
+/** Retainer vs one-off project: what the lead's deal value means. */
+export const LEAD_DEAL_TYPE_OPTIONS = [
+  { id: "retainer", label: "Monthly retainer" },
+  { id: "one_time", label: "One-time project" },
+] as const;
+
+export const LEAD_DEAL_AMOUNT_LABEL = { retainer: "Monthly fee (₹)", one_time: "Project value (₹)" } as const;
+
+/** Shown after a deal amount: "₹25,000/mo" or "₹1,50,000 one-time". */
+export const LEAD_DEAL_SUFFIX = { retainer: "/mo", one_time: " one-time" } as const;
+
+/** Deal type → label, for history rows ("Deal type: Monthly retainer → One-time project"). */
+export const LEAD_DEAL_TYPE_LABELS: Record<string, string> = Object.fromEntries(
+  LEAD_DEAL_TYPE_OPTIONS.map((option) => [option.id, option.label]),
+);

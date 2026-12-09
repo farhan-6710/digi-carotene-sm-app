@@ -8,7 +8,8 @@ export function leadToConvertValues(lead: Lead): LeadConvertFormValues {
   return {
     name: lead.company || lead.name,
     email: lead.email ?? "",
-    retainer: lead.expected_value_monthly?.toString() ?? "",
+    // Only a retainer becomes the client's monthly retainer; a one-time project amount does not.
+    retainer: lead.deal_type === "retainer" ? (lead.expected_value_monthly?.toString() ?? "") : "",
     ownerId: lead.owner_id ?? CONVERT_NO_OWNER,
     makeProject: false,
     projectType: "social",

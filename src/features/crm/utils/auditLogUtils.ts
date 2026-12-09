@@ -1,4 +1,5 @@
 import { AUDIT_FIELD_LABELS } from "@/features/crm/constants/auditLog";
+import { LEAD_DEAL_TYPE_LABELS } from "@/features/crm/constants/leadFormOptions";
 import type { AuditLogEntry, LeadStage } from "@/features/crm/types/types";
 import type { CrmLabelHelpers } from "@/features/crm/types/leadFlowTypes";
 
@@ -6,6 +7,7 @@ function displayValue(entry: AuditLogEntry, value: string | null, helpers: CrmLa
   if (value === null || value === "") return "—";
   if (entry.field === "owner") return helpers.memberName(value);
   if (entry.field === "stage") return helpers.stageLabel(value as LeadStage);
+  if (entry.field === "deal_type") return LEAD_DEAL_TYPE_LABELS[value] ?? value;
   return value;
 }
 

@@ -18,6 +18,8 @@ export function makeTestLead(overrides: Partial<Lead> = {}): Lead {
     lost_note: null,
     service_interest: [],
     expected_value_monthly: null,
+    deal_type: "retainer",
+    website: null,
     city: null,
     source: null,
     campaign: null,

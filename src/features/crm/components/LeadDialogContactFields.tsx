@@ -3,7 +3,7 @@ import { LeadPhoneInput } from "@/features/crm/components/LeadPhoneInput";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 
-/** Name · Company · Phone · Email (+ duplicate warning). */
+/** Name · Company · Phone · Email (+ duplicate warning) · Website. */
 export function LeadDialogContactFields({
   values,
   onFieldChange,
@@ -64,6 +64,18 @@ export function LeadDialogContactFields({
       <div className="sm:col-span-2">
         <LeadDuplicateWarning duplicates={duplicates} />
       </div>
+      <label className="block text-xs font-semibold text-muted-foreground sm:col-span-2">
+        Website
+        <input
+          type="url"
+          inputMode="url"
+          value={values.website}
+          onChange={(event) => onFieldChange("website", event.target.value)}
+          placeholder="e.g. sharmainteriors.in"
+          className={formFieldClassName}
+          disabled={disabled}
+        />
+      </label>
     </>
   );
 }

@@ -54,7 +54,7 @@ export function useLeadBulkActions({ selectedLeads, ownerName, reload, clear }: 
   const applyStage = async (stage: LeadStage, extras: LeadStageChangeExtras | null) => {
     if (extras?.expectedValueMonthly != null && missingValueIds.length > 0) {
       try {
-        await setMissingExpectedValue(missingValueIds, extras.expectedValueMonthly);
+        await setMissingExpectedValue(missingValueIds, extras.expectedValueMonthly, extras.dealType);
       } catch (err) {
         showToast("error", err instanceof Error ? err.message : "Failed to set expected value.");
         return;

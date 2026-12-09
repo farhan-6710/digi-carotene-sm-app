@@ -3,8 +3,8 @@ import { useState } from "react";
 import { LeadCard } from "@/features/crm/components/LeadCard";
 import type { LeadBoardColumnProps } from "@/features/crm/types/boardImportComponents";
 import type { Lead } from "@/features/crm/types/types";
-import { sumExpectedValue } from "@/features/crm/utils/leadBoardUtils";
-import { formatInr } from "@/features/crm/utils/leadListFormatUtils";
+import { sumDealValues } from "@/features/crm/utils/leadBoardUtils";
+import { formatDealTotals } from "@/features/crm/utils/leadListFormatUtils";
 import { VirtualizedList } from "@/shared/components/VirtualizedList";
 import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/shared/constants/virtualizedList";
 import { cn } from "@/shared/lib/utils";
@@ -54,7 +54,7 @@ export function LeadBoardColumn({
           {stage.label} <span className="font-normal text-muted-foreground">· {leads.length}</span>
         </h3>
         <span className="text-xs font-medium text-muted-foreground">
-          {formatInr(sumExpectedValue(leads))} · {stage.probability}%
+          {formatDealTotals(sumDealValues(leads))} · {stage.probability}%
         </span>
       </header>
       <Progress value={stage.probability} className="mx-3 mb-2 h-1 w-auto" aria-label="Stage win chance" />

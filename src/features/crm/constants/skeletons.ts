@@ -18,6 +18,8 @@ const skeletonLead = (stage: LeadStage, index: number): Lead => ({
   lost_note: null,
   service_interest: ["service"],
   expected_value_monthly: 10000,
+  deal_type: "retainer",
+  website: "example.com",
   city: "City",
   source: "source",
   campaign: "Campaign",

@@ -1,4 +1,4 @@
-import type { LeadStage } from "@/features/crm/types/types";
+import type { LeadDealType, LeadStage } from "@/features/crm/types/types";
 
 export type LeadDuplicate = {
   kind: "lead" | "client";
@@ -42,5 +42,6 @@ export type LeadPatch = Partial<{
   lost_reason: string | null;
   lost_note: string | null;
   expected_value_monthly: number | null;
+  deal_type: LeadDealType;
   tags: string[];
 }>;

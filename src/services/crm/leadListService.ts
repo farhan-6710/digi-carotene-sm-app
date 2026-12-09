@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { LeadStageHistoryEntry } from "@/features/crm/types/types";
+import type { LeadDealType, LeadStageHistoryEntry } from "@/features/crm/types/types";
 
 /** Keeps `.in()` URLs short. */
 const ID_CHUNK = 200;
@@ -22,10 +22,10 @@ export async function fetchStageDatesForLeads(leadIds: string[]): Promise<LeadSt
 }
 
 /** Bulk "move to Proposal Sent+" needs a value first; only fills leads that have none. */
-export async function setMissingExpectedValue(leadIds: string[], value: number): Promise<void> {
+export async function setMissingExpectedValue(leadIds: string[], value: number, dealType: LeadDealType): Promise<void> {
   const { error } = await supabase
     .from(DB.LEADS.TABLE)
-    .update({ expected_value_monthly: value })
+    .update({ expected_value_monthly: value, deal_type: dealType })
     .in("id", leadIds)
     .is("expected_value_monthly", null);
   if (error) throw new Error(error.message ?? "Failed to set expected value.");

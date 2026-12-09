@@ -28,6 +28,8 @@ export type LeadListFilters = {
 export type LeadColumnId =
   | "name"
   | "company"
+  | "website"
+  | "deal_value"
   | "phone"
   | "email"
   | "stage"

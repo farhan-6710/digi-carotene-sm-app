@@ -15,6 +15,8 @@ export function toLeadColumns(input: LeadInput) {
     stage: input.stage,
     service_interest: input.serviceInterest,
     expected_value_monthly: input.expectedValueMonthly,
+    deal_type: input.dealType,
+    website: input.website?.trim() || null,
     industry: input.industry,
     city: input.city?.trim() || null,
     tags: input.tags,

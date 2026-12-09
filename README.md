@@ -19,7 +19,6 @@ Start at [docs/README.md](docs/README.md). Agent rules: [CLAUDE.md](CLAUDE.md).
 ## Database
 
 ```bash
-bun run db:new <name>  # new migration in supabase/migrations/
 bun run db:push        # apply to the linked Supabase project
 ```
 
