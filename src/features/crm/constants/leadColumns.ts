@@ -4,10 +4,12 @@ import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
 export const LEAD_COLUMN_IDS: LeadColumnId[] = [
   "name",
   "company",
+  "website",
   "phone",
   "email",
   "stage",
   "owner",
+  "deal_value",
   "next_follow_up",
   "last_activity",
   "source",
@@ -21,6 +23,8 @@ export const DEFAULT_LEAD_COLUMNS: LeadColumnId[] = ["name", "phone", "stage", "
 export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
   name: "Name",
   company: "Company",
+  website: "Website",
+  deal_value: "Deal value",
   phone: "Phone",
   email: "Email",
   stage: "Stage",
@@ -36,6 +40,8 @@ export const LEAD_COLUMN_LABELS: Record<LeadColumnId, string> = {
 export const LEAD_COLUMN_TRACKS: Record<LeadColumnId, string> = {
   name: "minmax(12rem,1.6fr)",
   company: "minmax(0,1fr)",
+  website: "minmax(0,1fr)",
+  deal_value: "minmax(8rem,0.9fr)",
   phone: "minmax(9.5rem,1fr)",
   email: "minmax(0,1.2fr)",
   stage: "minmax(0,0.9fr)",

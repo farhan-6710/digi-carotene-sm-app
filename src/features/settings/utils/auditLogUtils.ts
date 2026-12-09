@@ -1,3 +1,4 @@
+import { LEAD_DEAL_TYPE_LABELS } from "@/features/crm/constants/leadFormOptions";
 import { BUSINESS_TIMEZONE } from "@/features/crm/constants/leadOutcomes";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { CLIENT_LIFECYCLE_LABELS } from "@/features/clients-management/constants/clientAccount";
@@ -48,6 +49,7 @@ export function formatAuditValue(
   if (field === "expected_value_monthly" || field === "retainer_monthly") {
     return formatRupees(value);
   }
+  if (field === "deal_type") return LEAD_DEAL_TYPE_LABELS[value] ?? value;
   if (field === "lifecycle") {
     return CLIENT_LIFECYCLE_LABELS[value as ClientLifecycle] ?? value;
   }

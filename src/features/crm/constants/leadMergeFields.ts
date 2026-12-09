@@ -4,6 +4,7 @@ export const LEAD_MERGE_FIELD_LABELS = {
   company: "Company",
   phone: "Phone",
   email: "Email",
+  website: "Website",
   source: "Source",
   city: "City",
   industry: "Industry",

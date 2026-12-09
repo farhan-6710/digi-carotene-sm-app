@@ -18,6 +18,7 @@ export function emptyLeadFormValues(ownerId: string, followUpOffsetDays: number)
     phoneCountry: DEFAULT_PHONE_COUNTRY,
     phone: "",
     email: "",
+    website: "",
     source: "",
     campaign: "",
     stage: DEFAULT_LEAD_STAGE,
@@ -25,6 +26,7 @@ export function emptyLeadFormValues(ownerId: string, followUpOffsetDays: number)
     followUp: defaultFollowUp(followUpOffsetDays),
     serviceInterest: [],
     expectedValue: "",
+    dealType: "retainer",
     industry: "",
     city: "",
     tags: [],
@@ -42,6 +44,7 @@ export function leadToFormValues(lead: Lead): LeadFormValues {
     phoneCountry: phone.country,
     phone: phone.national,
     email: lead.email ?? "",
+    website: lead.website ?? "",
     source: lead.source ?? "",
     campaign: lead.campaign ?? "",
     stage: lead.stage,
@@ -49,6 +52,7 @@ export function leadToFormValues(lead: Lead): LeadFormValues {
     followUp: lead.next_follow_up_at ? isoToIstDateTime(lead.next_follow_up_at) : null,
     serviceInterest: lead.service_interest ?? [],
     expectedValue: lead.expected_value_monthly === null ? "" : String(lead.expected_value_monthly),
+    dealType: lead.deal_type,
     industry: lead.industry ?? "",
     city: lead.city ?? "",
     tags: lead.tags ?? [],
@@ -80,10 +84,10 @@ export function validateLeadForm(values: LeadFormValues): string | null {
 
   const amount = parseAmount(values.expectedValue);
   if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
-    return "Expected monthly value must be a positive number.";
+    return "Deal value must be a positive number.";
   }
   if (needsExpectedValue(values.stage) && amount === null) {
-    return "Expected monthly value is required from Proposal Sent onward.";
+    return "Deal value is required from Proposal Sent onward.";
   }
   return null;
 }
@@ -101,6 +105,8 @@ export function toLeadInput(values: LeadFormValues): LeadInput {
     ownerId: values.ownerId || null,
     serviceInterest: values.serviceInterest,
     expectedValueMonthly: parseAmount(values.expectedValue),
+    dealType: values.dealType,
+    website: values.website,
     industry: values.industry || null,
     city: values.city,
     tags: values.tags,

@@ -1,4 +1,4 @@
-import type { LeadStage } from "@/features/crm/types/types";
+import type { DealTotals, LeadDealType, LeadStage } from "@/features/crm/types/types";
 
 // ─── Sales tab (spec E8) ─────────────────────────────────────────────────────
 
@@ -11,6 +11,7 @@ export type SalesLeadRow = {
   first_contacted_at: string | null;
   next_follow_up_at: string | null;
   expected_value_monthly: number | null;
+  deal_type: LeadDealType;
   lost_reason: string | null;
 };
 
@@ -46,7 +47,7 @@ export type SalesKpis = {
   won: number;
   lost: number;
   winRate: number | null;
-  wonValue: number;
+  wonValue: DealTotals;
   speedToLeadHours: number | null;
   salesCycleDays: number | null;
 };
@@ -64,7 +65,7 @@ export type SalesSourceRow = {
   qualified: number;
   won: number;
   winRate: number | null;
-  wonValue: number;
+  wonValue: DealTotals;
 };
 
 export type SalesRepRow = {

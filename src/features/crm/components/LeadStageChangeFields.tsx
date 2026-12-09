@@ -1,3 +1,4 @@
+import { LeadDealValueField } from "@/features/crm/components/LeadDealValueField";
 import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadStageChangeFieldsProps } from "@/features/crm/types/dialogComponents";
@@ -6,7 +7,7 @@ import { ComboBox } from "@/shared/components/ComboBox";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 
-/** Lost reason (+ note for "Other") and expected monthly value, as the target stage needs. */
+/** Lost reason (+ note for "Other") and the deal (type + value), as the target stage needs. */
 export function LeadStageChangeFields({ form, askLostReason, askExpectedValue, stage, disabled }: LeadStageChangeFieldsProps) {
   const { picklistOptions } = useCrmConfig();
 
@@ -40,19 +41,14 @@ export function LeadStageChangeFields({ form, askLostReason, askExpectedValue, s
         </label>
       ) : null}
       {askExpectedValue ? (
-        <label className="block text-xs font-semibold text-muted-foreground">
-          Expected monthly value (₹) *
-          <input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            value={form.value}
-            onChange={(event) => form.setValue(event.target.value)}
-            disabled={disabled}
-            placeholder="25000"
-            className={cn(formFieldClassName, "mt-2")}
-          />
-        </label>
+        <LeadDealValueField
+          dealType={form.dealType}
+          amount={form.value}
+          required
+          disabled={disabled}
+          onDealTypeChange={form.setDealType}
+          onAmountChange={form.setValue}
+        />
       ) : null}
     </div>
   );

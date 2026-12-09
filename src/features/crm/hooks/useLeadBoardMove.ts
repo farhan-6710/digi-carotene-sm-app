@@ -31,7 +31,10 @@ export function useLeadBoardMove({ leads, setLeads }: Options) {
       patch.lost_reason = extras.lostReason;
       patch.lost_note = extras.lostNote;
     }
-    if (extras?.expectedValueMonthly != null) patch.expected_value_monthly = extras.expectedValueMonthly;
+    if (extras?.expectedValueMonthly != null) {
+      patch.expected_value_monthly = extras.expectedValueMonthly;
+      patch.deal_type = extras.dealType;
+    }
     setIsSaving(true);
     try {
       replace(await patchLead(original.id, patch));

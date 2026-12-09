@@ -7,7 +7,7 @@ import { LEAD_FIELD_SELECT_CLASS } from "@/features/crm/constants/leadList";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDetailMetaFieldsProps } from "@/features/crm/types/leadDetailComponents";
 import type { LeadStage } from "@/features/crm/types/types";
-import { formatInr } from "@/features/crm/utils/leadListFormatUtils";
+import { formatDealValue } from "@/features/crm/utils/leadListFormatUtils";
 import { daysInStage } from "@/features/crm/utils/leadStageUtils";
 import { cn } from "@/shared/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
@@ -24,7 +24,7 @@ export function LeadDetailMetaFields({
 }: LeadDetailMetaFieldsProps) {
   const { stages } = useCrmConfig();
   const days = daysInStage(lead.stage_changed_at);
-  const value = formatInr(lead.expected_value_monthly);
+  const value = formatDealValue(lead);
 
   return (
     <div className="grid grid-cols-2 gap-px border-t border-border bg-border lg:grid-cols-5">
@@ -51,7 +51,7 @@ export function LeadDetailMetaFields({
         <LeadWinProgress stage={lead.stage} className="h-8" />
       </LeadMetaCell>
 
-      <LeadMetaCell label="Monthly value">
+      <LeadMetaCell label="Deal value">
         <p className={cn("flex h-8 items-center text-sm", value ? "font-semibold text-foreground" : "text-muted-foreground")}>
           {value || "Not set"}
         </p>

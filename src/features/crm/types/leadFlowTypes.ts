@@ -1,5 +1,5 @@
 import type { CountryCode } from "libphonenumber-js";
-import type { AuditLogEntry, Lead, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
+import type { AuditLogEntry, Lead, LeadDealType, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
 import type { ConvertProjectType, LeadOutcome } from "@/features/crm/types/leadActionTypes";
 import type { LeadAttachment, LeadCall, LeadMeeting, LeadNote, LeadTask } from "@/features/crm/types/activityTypes";
 import type { LeadFollowUp } from "@/features/crm/types/followUpTypes";
@@ -15,6 +15,7 @@ export type LeadMergeField =
   | "industry"
   | "city"
   | "expected_value_monthly"
+  | "website"
   | "service_interest"
   | "owner_id";
 
@@ -43,6 +44,7 @@ export type LeadFormValues = {
   phoneCountry: CountryCode;
   phone: string;
   email: string;
+  website: string;
   source: string;
   campaign: string;
   stage: LeadStage;
@@ -50,6 +52,7 @@ export type LeadFormValues = {
   followUp: IstDateTime | null;
   serviceInterest: string[];
   expectedValue: string;
+  dealType: LeadDealType;
   industry: string;
   city: string;
   tags: string[];

@@ -28,6 +28,7 @@ Old URLs redirect: `/crm/my-day`, `/crm/won`, `/crm/contact`, `/settings?tab=crm
 | D4 | Win chance comes from the stage's win % (defaults: New 5, Attempting 10, Nurture 15, Contacted 20, Qualified 40, Meeting 55, Proposal Sent 75, Negotiation 90, Won 100, Lost / Junk 0). `leads.lead_score` is unused |
 | D5 | New sign-ups land in `/user-portal` with no access until an admin links them |
 | D6 | Admins assign Sales Manager / Sales Executive in Team Management |
+| D7 | A deal is a **monthly retainer** or a **one-time project** (`deal_type`); the amount lives in `expected_value_monthly`. Totals (pipeline, board, won value, sources) keep the two apart ("₹80,000/mo + ₹2,00,000 one-time"). Weighted value uses the stage win % for both. Only a retainer prefills the client retainer on Convert |
 
 - Picklists (source, industry, service, city, lost reason) store a stable `key`, so renaming a label never breaks reports. Values are switched off, never deleted.
 - Deleting a lead is a soft delete (`deleted_at`); admins restore it from Leads → Deleted.

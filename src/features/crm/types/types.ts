@@ -13,6 +13,12 @@ export type LeadStage =
 
 export type TeamMemberRef = { id: string; member_name: string };
 
+/** What `expected_value_monthly` means: a monthly retainer fee or a one-off project total. */
+export type LeadDealType = "retainer" | "one_time";
+
+/** Deal value sums kept apart: retainers are per month, one-time projects are totals. */
+export type DealTotals = { monthly: number; oneTime: number };
+
 /** Picklist values (source, industry, service, lost reason) are stable keys from `crm_picklists`. */
 export type Lead = {
   id: string;
@@ -29,7 +35,10 @@ export type Lead = {
   lost_reason: string | null;
   lost_note: string | null;
   service_interest: string[];
+  /** Deal amount: per month when `deal_type` is retainer, the project total when one_time. */
   expected_value_monthly: number | null;
+  deal_type: LeadDealType;
+  website: string | null;
   city: string | null;
   source: string | null;
   campaign: string | null;
@@ -59,6 +68,8 @@ export type LeadInput = {
   ownerId: string | null;
   serviceInterest: string[];
   expectedValueMonthly: number | null;
+  dealType: LeadDealType;
+  website: string | null;
   industry: string | null;
   city: string | null;
   tags: string[];

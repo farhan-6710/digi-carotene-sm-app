@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 
+import type { LeadDealType } from "@/features/crm/types/types";
+
 /** Lost reason, note and expected value for a stage move. Cleared each time the dialog opens. */
 export function useStageChangeForm(open: boolean, askLostReason: boolean, askExpectedValue: boolean) {
   const [lostReason, setLostReason] = useState("");
   const [lostNote, setLostNote] = useState("");
   const [value, setValue] = useState("");
+  const [dealType, setDealType] = useState<LeadDealType>("retainer");
 
   useEffect(() => {
     if (!open) return;
@@ -12,6 +15,7 @@ export function useStageChangeForm(open: boolean, askLostReason: boolean, askExp
     setLostReason("");
     setLostNote("");
     setValue("");
+    setDealType("retainer");
   }, [open]);
 
   const amount = value.trim() === "" ? null : Number(value);
@@ -25,11 +29,14 @@ export function useStageChangeForm(open: boolean, askLostReason: boolean, askExp
     setLostNote,
     value,
     setValue,
+    dealType,
+    setDealType,
     canMove: valueOk && reasonOk,
     result: () => ({
       lostReason: askLostReason ? lostReason : null,
       lostNote: lostNote.trim() || null,
       expectedValueMonthly: askExpectedValue ? amount : null,
+      dealType,
     }),
   };
 }

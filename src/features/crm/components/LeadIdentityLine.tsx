@@ -1,4 +1,4 @@
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
 
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadIdentityLineProps } from "@/features/crm/types/leadDetailComponents";
@@ -12,6 +12,7 @@ export function LeadIdentityLine({ lead }: LeadIdentityLineProps) {
     { id: "city", icon: MapPin, text: picklistLabel("city", lead.city) },
     { id: "phone", icon: Phone, text: formatPhone(lead.phone) },
     { id: "email", icon: Mail, text: lead.email },
+    { id: "website", icon: Globe, text: lead.website },
   ].filter((item) => item.text);
 
   if (items.length === 0) return <p className="text-sm text-muted-foreground">No contact details yet</p>;

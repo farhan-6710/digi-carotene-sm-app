@@ -17,7 +17,20 @@ describe("leadSummaryUtils", () => {
   test("weights pipeline value by stage win %", () => {
     const leads = [makeTestLead({ stage: "proposal_sent", expected_value_monthly: 10000 })];
 
-    expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG)).toEqual({ count: 1, value: 10000, weighted: 7500 });
+    expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG)).toEqual({
+      count: 1,
+      value: { monthly: 10000, oneTime: 0 },
+      weighted: { monthly: 7500, oneTime: 0 },
+    });
+  });
+
+  test("keeps one-time project values apart from monthly retainers", () => {
+    const leads = [
+      makeTestLead({ stage: "won", expected_value_monthly: 20000 }),
+      makeTestLead({ stage: "won", expected_value_monthly: 150000, deal_type: "one_time" }),
+    ];
+
+    expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG).value).toEqual({ monthly: 20000, oneTime: 150000 });
   });
 
   test("counts only wins moved this month", () => {

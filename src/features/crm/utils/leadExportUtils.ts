@@ -2,7 +2,7 @@ import { LEAD_COLUMN_LABELS } from "@/features/crm/constants/leadColumns";
 import type { CrmPicklistType, StageConfigItem } from "@/features/crm/types/settingsTypes";
 import type { Lead, LeadStage, LeadStageHistoryEntry } from "@/features/crm/types/types";
 import type { LeadColumnId } from "@/features/crm/types/leadListTypes";
-import { formatIstDate, formatIstDateTime } from "@/features/crm/utils/leadListFormatUtils";
+import { formatIstDate, formatIstDateTime, formatDealValue } from "@/features/crm/utils/leadListFormatUtils";
 import { maskPhone } from "@/features/crm/utils/leadPhoneUtils";
 
 type LeadExportLabels = {
@@ -29,6 +29,8 @@ function cellValue(lead: Lead, column: LeadColumnId, labels: LeadExportLabels, m
   switch (column) {
     case "name": return lead.name;
     case "company": return lead.company ?? "";
+    case "website": return lead.website ?? "";
+    case "deal_value": return formatDealValue(lead);
     case "phone": return mask ? maskPhone(lead.phone) : (lead.phone ?? "");
     case "email": return lead.email ?? "";
     case "stage": return labels.stageLabel(lead.stage);

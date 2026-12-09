@@ -27,6 +27,7 @@ export function useLeadStageChange({ lead, reload }: Options) {
     }
     if (extras?.expectedValueMonthly !== null && extras?.expectedValueMonthly !== undefined) {
       patch.expected_value_monthly = extras.expectedValueMonthly;
+      patch.deal_type = extras.dealType;
     }
     setIsSaving(true);
     try {

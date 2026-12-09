@@ -8,6 +8,8 @@ Nothing in progress. All database migrations are applied (archive `001`–`111` 
 
 ## Waiting on the owner (only things code cannot do)
 
+- [ ] Apply `supabase/migrations/112_lead_website_and_deal_type.sql` (Supabase connector `apply_migration`, or `bun run db:push`) **before** deploying the lead website / deal type change. Until then the leads list fails to load.
+
 - [ ] Signed-in check of the CRM workspace (Today, Leads, Board, Meetings, Overview, Settings, lead page) and the restyled tables / Growth pages.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 - [ ] PHP removed: delete the Hostinger crons. Keep `public_html/php/config.php` and the Resend key. See [php-features.md](./php-features.md).

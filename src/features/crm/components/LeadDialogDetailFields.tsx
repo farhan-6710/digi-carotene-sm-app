@@ -1,3 +1,4 @@
+import { LeadDealValueField } from "@/features/crm/components/LeadDealValueField";
 import { LEAD_FIELD_LABEL_CLASS } from "@/features/crm/constants/leadFormOptions";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
@@ -8,7 +9,7 @@ import { ComboBox } from "@/shared/components/ComboBox";
 import { MultiSelect } from "@/shared/components/MultiSelect";
 import { TagInput } from "@/shared/components/TagInput";
 
-/** Service interest · Expected value · Industry · City · Tags · First note. */
+/** Service interest · Deal (type + value) · Industry · City · Tags · First note. */
 export function LeadDialogDetailFields({
   values,
   onFieldChange,
@@ -31,19 +32,14 @@ export function LeadDialogDetailFields({
           disabled={disabled}
         />
       </div>
-      <label className={LEAD_FIELD_LABEL_CLASS}>
-        Expected monthly value (₹){needsExpectedValue(values.stage) ? " *" : ""}
-        <input
-          type="number"
-          inputMode="decimal"
-          min={0}
-          value={values.expectedValue}
-          onChange={(event) => onFieldChange("expectedValue", event.target.value)}
-          placeholder="25000"
-          className={formFieldClassName}
-          disabled={disabled}
-        />
-      </label>
+      <LeadDealValueField
+        dealType={values.dealType}
+        amount={values.expectedValue}
+        required={needsExpectedValue(values.stage)}
+        disabled={disabled}
+        onDealTypeChange={(dealType) => onFieldChange("dealType", dealType)}
+        onAmountChange={(amount) => onFieldChange("expectedValue", amount)}
+      />
       <div className={LEAD_FIELD_LABEL_CLASS}>
         <span>Industry</span>
         <div className="mt-2">

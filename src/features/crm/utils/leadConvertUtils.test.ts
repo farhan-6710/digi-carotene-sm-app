@@ -3,9 +3,13 @@ import { describe, expect, test } from "bun:test";
 import type { Lead } from "@/features/crm/types/types";
 import { leadToConvertValues, toConvertLeadInput } from "@/features/crm/utils/leadConvertUtils";
 
-const lead = { id: "l1", name: "Asha", company: "Acme", email: null, owner_id: null, expected_value_monthly: 5000, phone: "9", service_interest: ["seo"] } as unknown as Lead;
+const lead = { id: "l1", name: "Asha", company: "Acme", email: null, owner_id: null, expected_value_monthly: 5000, deal_type: "retainer", phone: "9", service_interest: ["seo"] } as unknown as Lead;
 
 describe("leadToConvertValues", () => {
+  test("leaves the retainer empty for a one-time project", () => {
+    expect(leadToConvertValues({ ...lead, deal_type: "one_time" }).retainer).toBe("");
+  });
+
   test("prefills from the company and expected value", () => {
     expect(leadToConvertValues(lead)).toMatchObject({ name: "Acme", retainer: "5000", ownerId: "none", email: "" });
   });

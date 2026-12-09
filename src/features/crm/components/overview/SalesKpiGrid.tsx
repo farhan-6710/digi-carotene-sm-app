@@ -33,7 +33,12 @@ export function SalesKpiGrid({ metrics, scope }: SalesSectionProps) {
         hint={`${kpis.won} won · ${kpis.lost} lost`}
         href={buildSalesLeadsLink(scope, { stages: ["won", "lost"], dateField: "moved" })}
       />
-      <SalesKpiTile label="Won value" value={formatInr(kpis.wonValue)} hint="Per month" href={wonLink} />
+      <SalesKpiTile
+        label="Won value"
+        value={formatInr(kpis.wonValue.monthly)}
+        hint={kpis.wonValue.oneTime ? `Per month · ${formatInr(kpis.wonValue.oneTime)} one-time` : "Per month"}
+        href={wonLink}
+      />
       <SalesKpiTile
         label="Speed to lead"
         value={formatHours(speed)}

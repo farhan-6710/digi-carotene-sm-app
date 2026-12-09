@@ -4,6 +4,7 @@ import {
   SALES_FUNNEL_STAGES,
   UNSPECIFIED_LOST_REASON,
 } from "@/features/crm/constants/salesDashboard";
+import { sumDealValues } from "@/features/crm/utils/leadBoardUtils";
 import type {
   SalesFunnelStep,
   SalesKpis,
@@ -55,7 +56,7 @@ export function buildSalesKpis(leads: SalesLeadRow[], history: SalesStageChange[
     won: wonRows.length,
     lost,
     winRate: wonRows.length + lost > 0 ? wonRows.length / (wonRows.length + lost) : null,
-    wonValue: wonLeads.reduce((sum, lead) => sum + Number(lead.expected_value_monthly ?? 0), 0),
+    wonValue: sumDealValues(wonLeads),
     speedToLeadHours: median(speeds),
     salesCycleDays: median(cycles),
   };
@@ -71,7 +72,7 @@ export function buildSalesFunnel(cohort: SalesLeadRow[], historyByLead: HistoryM
   });
 }
 
-/** Per source, for leads created in the period. Sorted by won value. */
+/** Per source, for leads created in the period. Sorted by won retainer value, then one-time value. */
 export function buildSourcePerformance(cohort: SalesLeadRow[], historyByLead: HistoryMap): SalesSourceRow[] {
   const bySource = new Map<string | null, SalesLeadRow[]>();
   for (const lead of cohort) bySource.set(lead.source, [...(bySource.get(lead.source) ?? []), lead]);
@@ -86,10 +87,10 @@ export function buildSourcePerformance(cohort: SalesLeadRow[], historyByLead: Hi
         qualified: rows.filter((lead) => reachedStage(lead, "qualified", historyByLead)).length,
         won: won.length,
         winRate: won.length + lost > 0 ? won.length / (won.length + lost) : null,
-        wonValue: won.reduce((sum, lead) => sum + Number(lead.expected_value_monthly ?? 0), 0),
+        wonValue: sumDealValues(won),
       };
     })
-    .sort((a, b) => b.wonValue - a.wonValue || b.leads - a.leads);
+    .sort((a, b) => b.wonValue.monthly - a.wonValue.monthly || b.wonValue.oneTime - a.wonValue.oneTime || b.leads - a.leads);
 }
 
 /** Lost reasons of leads lost in the period (and still Lost). */

@@ -1,8 +1,9 @@
 import { LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import type { LeadStatusChip, LeadsStatusStripProps } from "@/features/crm/types/summaryComponents";
-import { formatInr } from "@/features/crm/utils/leadListFormatUtils";
+import { formatDealTotals } from "@/features/crm/utils/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, wonThisMonth } from "@/features/crm/utils/leadSummaryUtils";
+import { STRIP_CELL_HOVER_CLASS } from "@/shared/constants/statStrip";
 import { cn } from "@/shared/lib/utils";
 
 /** Status counts that double as the list's status filter, plus the open pipeline's value. */
@@ -20,7 +21,7 @@ export function LeadsStatusStrip({ leads, active, onSelect }: LeadsStatusStripPr
       value: String(leadsInStages(leads, LEAD_STATUS_STAGES.lost).length),
       hint: `${leadsInStages(leads, ["lost"]).length} lost · ${leadsInStages(leads, ["junk"]).length} junk`,
     },
-    { label: "Open pipeline", value: formatInr(pipeline.value) || "₹0", hint: `${formatInr(pipeline.weighted) || "₹0"} weighted / month` },
+    { label: "Open pipeline", value: formatDealTotals(pipeline.value), hint: `${formatDealTotals(pipeline.weighted)} weighted` },
   ];
 
   return (
@@ -48,7 +49,7 @@ export function LeadsStatusStrip({ leads, active, onSelect }: LeadsStatusStripPr
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelect(status)}
-            className={cn(className, "cursor-pointer transition-shadow hover:ring-1 hover:ring-primary hover:ring-inset")}
+            className={cn(className, "cursor-pointer", STRIP_CELL_HOVER_CLASS)}
           >
             {body}
           </button>

@@ -51,7 +51,7 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 - Field labels in strips and detail cards: `text-[11px] font-medium tracking-wide text-muted-foreground uppercase`.
 - Filter controls are compact: `h-8 rounded-lg text-xs` (see `LEAD_FILTER_TRIGGER_CLASS`, `MonthSelector`, `DateRangePicker`). Filter selects carry a placeholder ("All clients"), not a label above.
 - Buttons use the standard shape (no `rounded-full` pills, no extra shadow); `size="sm"` inside cards and card headers.
-- Active states use the primary colour sparingly: an underline (tabs), an inset bottom bar on a `bg-muted` cell (status strips), a 1 px primary ring on hover for clickable cells.
+- Active states use the primary colour sparingly: an underline (tabs), an inset bottom bar on a `bg-muted` cell (status strips), a flush rounded primary outline on hover for clickable strip cells (`STRIP_CELL_HOVER_CLASS`: flush, with the strip's inner radius; a plain square ring gets clipped at the strip's rounded corners).
 
 ## Motion
 

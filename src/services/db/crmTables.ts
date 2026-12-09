@@ -3,7 +3,7 @@ export const CRM_TABLES = {
   LEADS: {
     TABLE: "leads",
     SELECT:
-      "id, name, company, email, phone, phone_e164, industry, stage, owner_id, next_follow_up_at, lost_reason, lost_note, service_interest, expected_value_monthly, city, source, campaign, tags, address, first_contacted_at, converted_client_id, converted_at, created_by, stage_changed_at, last_activity_at, deleted_at, created_at, updated_at, owner:team_members!owner_id ( id, member_name ), converted_client:clients!converted_client_id ( id, client_name )",
+      "id, name, company, email, phone, phone_e164, industry, stage, owner_id, next_follow_up_at, lost_reason, lost_note, service_interest, expected_value_monthly, deal_type, website, city, source, campaign, tags, address, first_contacted_at, converted_client_id, converted_at, created_by, stage_changed_at, last_activity_at, deleted_at, created_at, updated_at, owner:team_members!owner_id ( id, member_name ), converted_client:clients!converted_client_id ( id, client_name )",
   },
   LEAD_NOTES: {
     TABLE: "lead_notes",
@@ -74,7 +74,7 @@ export const CRM_TABLES = {
   /** CRM → Overview: slim columns only (tables come from LEADS / LEAD_* entries). */
   SALES_DASHBOARD: {
     LEAD_SELECT:
-      "id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at, expected_value_monthly, lost_reason",
+      "id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at, expected_value_monthly, deal_type, lost_reason",
     HISTORY_SELECT: "lead_id, to_stage, changed_at",
     ACTIVITY_SELECT: "lead_id, owner_id, completed_at",
     NOTE_SELECT: "lead_id, author_id, created_at",
