@@ -10,7 +10,7 @@ Decisions and gotchas that are not obvious from the code. Add one when you learn
 - **Picklists store stable `key` text**, not uuid FKs, so renaming a label never breaks reports (Sales CRM).
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
 - **Services: one folder per domain** (`services/<domain>/`), one level deep, no barrels (owner, 2026-12-07).
-- **Migrations go through the Supabase CLI** (numbered files in `supabase/migrations/` continuing from `112`, applied with the Supabase connector or `bun run db:push`). `scripts/migrations/` (001–111) is the hand-applied archive. Migrations are append-only.
+- **Migrations go through the Supabase CLI** (numbered `NNN_<name>.sql` in `supabase/migrations/`, continuing from `112`; not timestamps — `112` is already on remote as that version). Apply with the connector or `bun run db:push` after `supabase link`. Hosted ref `zobqjcjljathvastszep` is in [database.md](./database.md). `scripts/migrations/` (001–111) is the hand-applied archive. Append-only. No local Supabase Docker stack in V1.
 - **No automatic CRM popups.** A stage change asks only "Move to X?" (plus lost reason / deal value when required). The app never prompts to log a call or set a next follow-up.
 - **Section tabs share one header** through a layout route with `handle.transitionKey` (CRM). Other sections (Growth) keep one `PageHeader` per page.
 
@@ -26,4 +26,4 @@ Decisions and gotchas that are not obvious from the code. Add one when you learn
 - Lazy route imports must use a literal path (`() => import("@/features/x/pages/XPage")`); a template string breaks the `@/` alias.
 - `useTheme` lives in `shared/providers/themeContext.ts`, not in `ThemeProvider.tsx`.
 - Post times sort by the fixed list in `posts-management/constants/postSchedule.ts` (10:00 AM to 7:00 PM). Times outside it fall back to text order, so test fixtures must use listed times.
-- Supabase CLI 3 targets a local stack by default; the `db:status` / `db:push` scripts pass `--remote` (the linked project).
+- Supabase CLI 3 targets a local stack by default; `db:status` / `db:push` pass `--remote` (linked project). Run `supabase link` once per machine. Agent / CI-style push needs `bun run db:push -- --yes`.

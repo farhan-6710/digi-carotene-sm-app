@@ -19,7 +19,10 @@ Start at [docs/README.md](docs/README.md). Agent rules: [CLAUDE.md](CLAUDE.md).
 ## Database
 
 ```bash
-bun run db:push        # apply to the linked Supabase project
+bunx supabase login
+bunx supabase link --project-ref zobqjcjljathvastszep   # once per machine
+bun run db:status
+bun run db:push        # apply pending supabase/migrations/ to production
 ```
 
-One-time setup and details: [docs/engineering/database.md](docs/engineering/database.md).
+Details: [docs/engineering/database.md](docs/engineering/database.md).
