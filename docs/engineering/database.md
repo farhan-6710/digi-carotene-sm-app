@@ -1,14 +1,36 @@
 # Database
 
-Postgres on **Supabase**. Migrations are plain SQL files in `supabase/migrations/`, numbered on from the hand-applied archive: `112_<name>.sql`, `113_<name>.sql`, …
+Postgres on **Supabase**. Hosted project ref: `zobqjcjljathvastszep` (Digi Carotene production).
 
-1. Add the next numbered file (header comment: what it does).
-2. Apply it with the Supabase connector (`apply_migration`, name = the file name without `.sql`), or `bun run db:push` with the CLI.
-3. `bun run db:status` lists local vs applied migrations (CLI).
+## Migrations (V1 flow)
 
-- **CLI one-time setup per machine:** `bunx supabase login`, then `bunx supabase link --project-ref <ref>` (asks for the database password).
-- **History:** files `001`–`111` in [`scripts/migrations/`](../../scripts/migrations) were applied by hand before the CLI and are kept as an archive. A brand-new project runs `001_initial_schema.sql` (see its [README](../../scripts/migrations/README.md)) and then `bun run db:push`.
-- **Never edit** an applied migration. Add a new one. SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
+Files live in `supabase/migrations/` as `NNN_<name>.sql` (`112`, `113`, …). That number is the **version id**, not a clock time — so `db:status` shows the same value under Local, Remote, and Time.
+
+**Why not timestamps?** `001`–`111` were applied by hand and archived; `112` is already applied on remote as version `112`. Renaming it would desync CLI history. Keep sequential numbers; one person ships schema at a time in V1.
+
+1. Add the next numbered file (header comment: what it does). **Never edit** an applied file.
+2. `bun run db:status` — Local and Remote should match after a push.
+3. `bun run db:push` — applies pending files to production. Non-interactive / agent runs: `bun run db:push -- --yes`.
+4. Supabase connector `apply_migration` is fine too (name = file name without `.sql`).
+
+SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
+
+## CLI setup (once per machine)
+
+```bash
+bunx supabase login
+bunx supabase link --project-ref zobqjcjljathvastszep   # asks for the database password
+bun run db:status
+```
+
+`db:status` / `db:push` use bare `--remote` (the linked project). Link once per machine; that is what points CLI at prod.
+
+No local Docker stack in V1 — no `config.toml` / `config.jsonc` required for push. `supabase/.temp/` is gitignored (CLI cache after link).
+
+## History
+
+- `001`–`111` in [`scripts/migrations/`](../../scripts/migrations): hand-applied archive; add nothing new there.
+- Fresh database: run archive `001_initial_schema.sql` (see its [README](../../scripts/migrations/README.md)), then `bun run db:push` for `112+`.
 
 ---
 

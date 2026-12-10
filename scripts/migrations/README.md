@@ -1,6 +1,6 @@
 # Database migrations (archive)
 
-These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in `supabase/migrations/` as the next number (`112`, `113`, …) and are applied with the Supabase connector or `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
+These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in `supabase/migrations/` as the next sequential number (`113`, … — not timestamps; `112` is already on remote) and are applied with `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
 
 ## Brand-new Supabase project
 

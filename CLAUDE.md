@@ -29,7 +29,7 @@ src/shared/         cross-feature components/, ui/ (shadcn only), hooks/, utils/
 
 ## Database
 
-- Change → next number in `supabase/migrations/` (`113_<name>.sql`, …), plain simple SQL, applied with the Supabase connector (`apply_migration`) or `bun run db:push`. Never edit an applied migration. `scripts/migrations/` is a read-only archive.
+- Change → next number in `supabase/migrations/` (`113_<name>.sql`, …; sequential, not timestamps), plain simple SQL, applied with the Supabase connector (`apply_migration`) or `bun run db:push` (project ref in [docs/engineering/database.md](docs/engineering/database.md)). Never edit an applied migration. `scripts/migrations/` is a read-only archive.
 - No schema, RLS or migration change without the owner's approval.
 
 ## Before finishing

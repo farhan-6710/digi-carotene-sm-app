@@ -43,13 +43,15 @@ No app keys are GitHub secrets. If `config.php` is missing a Supabase value, the
 
 ## After deploy
 
-Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` to Auth URL allow-list. Google OAuth: authorized redirect `https://<project-ref>.supabase.co/auth/v1/callback`.
+Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` to Auth URL allow-list. Google OAuth: authorized redirect `https://zobqjcjljathvastszep.supabase.co/auth/v1/callback`.
 
 Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./growth-integrations.md).
 
 The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; set its `GEMINI_API_KEY` secret once, and redeploy after any change in that folder:
 
 ```bash
-bunx supabase functions deploy assistant --project-ref <project-ref>
+bunx supabase functions deploy assistant --project-ref zobqjcjljathvastszep
 ```
+
+Migrations: [database.md](./database.md) (`bun run db:push`).
 
