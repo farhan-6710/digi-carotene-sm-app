@@ -71,7 +71,7 @@ export function LeadTimelineItem({
           </p>
           {editing ? null : (
             <div className="flex items-center gap-1">
-              {canClose ? <Button size="xs" variant="outline" onClick={onClose}>Close with outcome</Button> : null}
+              {canClose ? <Button size="xs" variant="outline" onClick={onClose}>Mark done</Button> : null}
               <span className="flex items-center gap-1 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
                 {canEditNote ? (
                   <Button size="icon-xs" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>

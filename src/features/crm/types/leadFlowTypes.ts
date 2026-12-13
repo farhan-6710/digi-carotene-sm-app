@@ -90,9 +90,7 @@ export type LeadCloseTarget = {
   label: string;
 };
 
-export type LeadCloseStep = "outcome" | "nudge" | "lost";
-
-export type LeadNudgeKind = "not_interested" | "no_answer";
+export type LeadCloseStep = "confirm";
 
 /** A call that already happened, logged with its outcome. */
 export type LeadLogCallInput = {
