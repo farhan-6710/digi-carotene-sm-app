@@ -1,6 +1,5 @@
 import type { LeadDuplicate, LeadOutcome } from "@/features/crm/types/leadActionTypes";
 import type { IstDateTime } from "@/features/crm/types/timelineTypes";
-import type { LeadNudgeKind } from "@/features/crm/types/leadFlowTypes";
 import type { CountryCode } from "libphonenumber-js";
 import type { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 
@@ -29,24 +28,6 @@ export type LeadOutcomePickerProps = {
   value: LeadOutcome | null;
   onChange: (outcome: LeadOutcome) => void;
   disabled?: boolean;
-};
-
-export type LeadOutcomeDialogProps = {
-  open: boolean;
-  title: string;
-  isSaving?: boolean;
-  onCancel: () => void;
-  onSubmit: (outcome: LeadOutcome) => void | Promise<void>;
-};
-
-export type LeadNudgeDialogProps = {
-  open: boolean;
-  kind: LeadNudgeKind;
-  count: number;
-  isSaving?: boolean;
-  onNurture: () => void;
-  onLost: () => void;
-  onDismiss: () => void;
 };
 
 export type LeadNextStepDialogProps = {

@@ -1,38 +1,22 @@
-import { LeadNudgeDialog } from "@/features/crm/components/LeadNudgeDialog";
-import { LeadOutcomeDialog } from "@/features/crm/components/LeadOutcomeDialog";
-import { LeadStageChangeDialog } from "@/features/crm/components/LeadStageChangeDialog";
 import type { LeadCloseFlowDialogsProps } from "@/features/crm/types/formComponents";
+import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
-/** Every dialog the close flow can show, driven by `useLeadCloseFlow`. */
+/** Confirm dialog for closing an Up-next item or timeline activity. */
 export function LeadCloseFlowDialogs({ flow }: LeadCloseFlowDialogsProps) {
+  const label = flow.target?.label.toLowerCase() ?? "activity";
+
   return (
-    <>
-      <LeadOutcomeDialog
-        open={flow.step === "outcome"}
-        title={`Close ${flow.target?.label.toLowerCase() ?? "activity"}`}
-        isSaving={flow.isSaving}
-        onCancel={flow.cancel}
-        onSubmit={flow.submitOutcome}
-      />
-      <LeadNudgeDialog
-        open={flow.step === "nudge"}
-        kind={flow.nudge?.kind ?? "no_answer"}
-        count={flow.nudge?.count ?? 0}
-        isSaving={flow.isSaving}
-        onNurture={() => void flow.moveToNurture()}
-        onLost={flow.askLost}
-        onDismiss={flow.dismissNudge}
-      />
-      <LeadStageChangeDialog
-        open={flow.step === "lost"}
-        stage={flow.step === "lost" ? "lost" : null}
-        count={1}
-        askLostReason
-        askExpectedValue={false}
-        isSaving={flow.isSaving}
-        onCancel={flow.dismissNudge}
-        onConfirm={(extras) => flow.moveToLost(extras.lostReason, extras.lostNote)}
-      />
-    </>
+    <ConfirmationModal
+      open={flow.step === "confirm"}
+      onOpenChange={(open) => {
+        if (!open) flow.cancel();
+      }}
+      title={`Close ${label}?`}
+      description="Mark this as done. You can still add a note on the lead afterward."
+      cancelLabel="Cancel"
+      confirmLabel={flow.isSaving ? "Saving..." : "Proceed"}
+      loading={flow.isSaving}
+      onConfirm={() => void flow.confirmClose()}
+    />
   );
 }
