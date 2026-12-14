@@ -69,7 +69,7 @@ export function useTaskDialog({ reload, setError }: UseTaskDialogOptions) {
     await runSave(async () => {
       const { value: payload } = built;
       if (editingId) {
-        await updateTask(editingId, { ...payload, status: values.status });
+        await updateTask(editingId, payload);
         return `"${payload.title}" updated successfully.`;
       }
       await createTask(payload, teamMemberId);

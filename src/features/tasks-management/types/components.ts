@@ -66,6 +66,8 @@ export type SubtasksTableRowProps = {
 
 export type TaskDetailSummaryProps = {
   task: Task;
+  /** Team pages only. */
+  showBlockedReason?: boolean;
 };
 
 export type SubtaskDetailSummaryProps = {

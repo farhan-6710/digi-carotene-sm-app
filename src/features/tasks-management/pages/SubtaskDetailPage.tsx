@@ -4,11 +4,12 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { SubtaskDetailSummary } from "@/features/tasks-management/components/SubtaskDetailSummary";
 import { SubtaskDialog } from "@/features/tasks-management/components/SubtaskDialog";
+import { TaskActions } from "@/features/tasks-management/components/TaskActions";
 import { buildTaskDetailPath } from "@/features/tasks-management/constants/routes";
 import { useSubtaskDetailQuery } from "@/features/tasks-management/hooks/useSubtaskDetailQuery";
 import { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
 import { useTaskSubtaskAssigneeScope } from "@/features/tasks-management/hooks/useTaskSubtaskAssigneeScope";
-import { canEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
+import { canFullyEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
@@ -28,7 +29,6 @@ export function SubtaskDetailPage() {
   const parentPath = buildTaskDetailPath(taskId);
 
   const { openEditDialog, dialog } = useSubtaskDialog({
-    parentTask,
     parentTaskId: taskId,
     reload,
     setError,
@@ -39,7 +39,7 @@ export function SubtaskDetailPage() {
 
   const canEdit =
     subtask && parentTask
-      ? canEditSubtaskAccess({
+      ? canFullyEditSubtaskAccess({
           subtask,
           parentTask,
           teamRole,
@@ -76,17 +76,15 @@ export function SubtaskDetailPage() {
         description="Review this subtask and its requirements."
         backButton={backButton}
         actions={
-          canEdit ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-full"
-              onClick={() => openEditDialog(subtask)}
-            >
-              <Pencil className="mr-2 size-4" />
-              Edit
-            </Button>
-          ) : null
+          <div className="flex flex-wrap gap-2">
+            <TaskActions task={subtask} projectManagerId={parentTask.projects?.manager_id ?? null} onDone={reload} />
+            {canEdit ? (
+              <Button type="button" variant="outline" className="rounded-full" onClick={() => openEditDialog(subtask)}>
+                <Pencil className="mr-2 size-4" />
+                Edit
+              </Button>
+            ) : null}
+          </div>
         }
       />
       {error ? <ErrorBanner message={error} /> : null}

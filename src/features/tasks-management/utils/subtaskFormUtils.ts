@@ -6,7 +6,6 @@ import {
 import type {
   Subtask,
   TaskPriority,
-  TaskStatus,
 } from "@/features/tasks-management/types/types";
 import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 
@@ -17,7 +16,6 @@ export type SubtaskFormValues = {
   description: string;
   priority: TaskPriority;
   eta: PostDateTimeValue | null;
-  status: TaskStatus;
 };
 
 export const emptySubtaskFormValues = (): SubtaskFormValues => ({
@@ -26,7 +24,6 @@ export const emptySubtaskFormValues = (): SubtaskFormValues => ({
   description: "",
   priority: "medium",
   eta: null,
-  status: "todo",
 });
 
 export function subtaskToFormValues(subtask: Subtask): SubtaskFormValues {
@@ -36,15 +33,12 @@ export function subtaskToFormValues(subtask: Subtask): SubtaskFormValues {
     description: subtask.description,
     priority: subtask.priority,
     eta: toPostDateTimeValue(subtask.eta_date, subtask.eta_time),
-    status: subtask.status,
   };
 }
 
 export function validateSubtaskForm(
   values: SubtaskFormValues,
-  options?: { statusOnly?: boolean },
 ): string | null {
-  if (options?.statusOnly) return null;
   if (!values.title.trim()) return "Enter a title.";
   if (!values.description.trim()) return "Enter a description.";
   if (values.assigneeKeys.length === 0) {

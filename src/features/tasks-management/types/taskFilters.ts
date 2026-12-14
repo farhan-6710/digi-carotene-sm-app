@@ -1,7 +1,7 @@
 import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
 import type { TaskTabId } from "@/features/tasks-management/constants/taskTabs";
-import type { TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
+import type { TaskPriority } from "@/features/tasks-management/types/types";
 
 export type TaskTabFilterProps = {
   value: TaskTabId;
@@ -38,12 +38,6 @@ export type TaskSortSelectProps = {
 export type TaskPrioritySelectProps = {
   value: TaskPriority;
   onChange: (priority: TaskPriority) => void;
-  disabled?: boolean;
-};
-
-export type TaskStatusSelectProps = {
-  value: TaskStatus;
-  onChange: (status: TaskStatus) => void;
   disabled?: boolean;
 };
 

@@ -11,7 +11,6 @@ import {
 export function useSubtaskDialogSave({
   values,
   editingId,
-  statusOnly,
   parentTaskId,
   teamMemberId,
   setError,
@@ -19,17 +18,9 @@ export function useSubtaskDialogSave({
 }: UseSubtaskDialogSaveOptions) {
   return useCallback(async () => {
     if (!teamMemberId || !parentTaskId) return;
-    const validationError = validateSubtaskForm(values, { statusOnly });
+    const validationError = validateSubtaskForm(values);
     if (validationError) {
       setError(validationError);
-      return;
-    }
-
-    if (editingId && statusOnly) {
-      await runSave(async () => {
-        await updateSubtask(editingId, { status: values.status });
-        return `"${values.title.trim()}" status updated.`;
-      });
       return;
     }
 
@@ -42,7 +33,7 @@ export function useSubtaskDialogSave({
     await runSave(async () => {
       const { value: payload } = built;
       if (editingId) {
-        await updateSubtask(editingId, { ...payload, status: values.status });
+        await updateSubtask(editingId, payload);
         return `"${payload.title}" updated successfully.`;
       }
       await createSubtask(payload, { teamMemberId });
@@ -53,8 +44,7 @@ export function useSubtaskDialogSave({
     parentTaskId,
     runSave,
     setError,
-    statusOnly,
-    teamMemberId,
+      teamMemberId,
     values,
   ]);
 }

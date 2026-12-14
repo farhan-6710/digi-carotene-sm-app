@@ -9,7 +9,6 @@ import { Button } from "@/shared/ui/button";
 
 export function TaskDialogFields({
   open,
-  isEditing,
   isSaving,
   values,
   projectMemberIds,
@@ -93,7 +92,6 @@ export function TaskDialogFields({
       />
 
       <TaskDialogMetaFields
-        isEditing={isEditing}
         isSaving={isSaving}
         values={values}
         onFieldChange={onFieldChange}

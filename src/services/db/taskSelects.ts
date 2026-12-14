@@ -14,6 +14,9 @@ export const TASK_SELECT = `
   priority,
   due_at,
   status,
+  reviewer_id,
+  blocked_reason,
+  waiting_note,
   created_at,
   updated_at,
   projects:sm_projects (
