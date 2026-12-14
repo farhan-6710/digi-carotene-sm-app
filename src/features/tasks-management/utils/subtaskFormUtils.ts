@@ -26,7 +26,7 @@ export const emptySubtaskFormValues = (): SubtaskFormValues => ({
   description: "",
   priority: "medium",
   eta: null,
-  status: "pending",
+  status: "todo",
 });
 
 export function subtaskToFormValues(subtask: Subtask): SubtaskFormValues {

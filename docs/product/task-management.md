@@ -142,6 +142,8 @@ Agreed (D19). Each item can return as its own phase later.
 
 T1 = Phases 0–12 (PDF Release T1 – Core). T2 = 13–16. T3 = 17–18.
 
+**Checkpoint:** after Phase 5 is the planned place to pause (see [Checkpoint](#checkpoint--safe-to-stop)).
+
 ### Phase 0 — Decisions (no code) ✅ 2026-12-14
 
 D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated.
@@ -160,7 +162,7 @@ D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated
 
 Split in three so each step deploys safely on its own. Mapping: PDF "Migration mapping" + D8–D10.
 
-#### Phase 2a — Backfill (database only): `114` written, waiting to be applied
+#### Phase 2a — Backfill (database only): ✅ 2026-12-14
 
 - Migration `114_task_management_backfill.sql`: keys `DC-1…` by `created_at` (now the column default), `eta_date + eta_time` (IST) → `due_at`, 7:00 PM → `due_has_time = false`, `completed_at = updated_at` for completed tasks, `task_assignees` rows for legacy single-assignee tasks.
 - A temporary trigger `sync_task_legacy_fields` keeps `due_at` and `completed_at` in step while the app still writes `eta_*` and old statuses.
@@ -168,13 +170,13 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied; every task has a key and `due_at`; counts by status unchanged.
 
-#### Phase 2b — New status and due fields
+#### Phase 2b — New status and due fields: code done, `115` waiting to be applied
 
-- Data: `pending` → `todo` (`in_progress` if an assignee wrote in chat), `completed` → `done`; tighten the `status` check to new values.
-- App: status constants and badges, forms and lists read and write `due_at` / `due_has_time`, including client portal, dashboard and analytics. Drop `sync_task_legacy_fields` and set `completed_at` in the app write until Phase 3's RPC does it.
-- The old app cannot write after the new check, so apply the migration and push together.
+- Migration `115_task_statuses_and_due.sql`: `pending` → `todo` (`in_progress` if an assignee wrote in chat), `completed` → `done`, on tasks **and subtasks**; `eta_date` / `eta_time` become optional on tasks; a trigger keeps `completed_at` until Phase 3's RPC.
+- App: tasks read and write `due_at` through `utils/taskDueUtils.ts`. The domain type still exposes `eta_date` / `eta_time` (derived), so screens are unchanged. Subtasks keep their own columns until 2c.
+- The previous app cannot write after `115`: apply it and push together.
 
-**Done when:** `grep -rn "eta_date" src/features/tasks-management src/services/tasks` shows only subtask code.
+**Done when:** applied and deployed; a task can be created, edited and completed on the live site.
 
 #### Phase 2c — Subtasks and dependencies
 
@@ -213,6 +215,18 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 - `/team-portal/tasks/:key` renders the same pieces in two columns. Retire the old detail and subtask detail pages (redirect).
 
 **Done when:** every task opens in the drawer from any list and by link.
+
+### Checkpoint — safe to stop
+
+After Phase 5 the app is complete on its own: new statuses with actions, My Tasks as the default page, and every task open in the drawer. Lists, filters and the create form are the ones from before, still working.
+
+Before pausing:
+
+1. Every migration written is applied (`bun run db:status`: Local and Remote match).
+2. Everything is committed and pushed, and the live site passes the Phase 4 and 5 smoke lists.
+3. [TASKS.md](../engineering/TASKS.md) says "Paused at checkpoint; next: Phase 6".
+
+To resume: read TASKS.md, then Phase 6.
 
 ### Phase 6 — List, Board, filters, search, saved views
 

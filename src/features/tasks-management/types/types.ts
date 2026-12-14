@@ -3,7 +3,7 @@ import type { TaskStatusFilterId } from "@/features/tasks-management/constants/t
 
 export type TaskPriority = "low" | "medium" | "high";
 
-export type TaskStatus = "pending" | "in_progress" | "completed";
+export type TaskStatus = "todo" | "in_progress" | "done";
 
 export type TaskMemberRef = {
   id: string;

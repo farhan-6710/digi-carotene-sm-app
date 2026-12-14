@@ -1,22 +1,22 @@
 export const TASK_STATUS_FILTERS = [
   "all",
-  "pending",
+  "todo",
   "in_progress",
   "incomplete",
-  "completed",
+  "done",
 ] as const;
 
 export type TaskStatusFilterId = (typeof TASK_STATUS_FILTERS)[number];
 
 export const TASK_STATUS_FILTER_PARAM = "status";
 
-/** Default shows unfinished work (pending + in progress). */
+/** Default shows unfinished work (to do + in progress). */
 export const DEFAULT_TASK_STATUS_FILTER: TaskStatusFilterId = "incomplete";
 
 export const TASK_STATUS_FILTER_LABELS: Record<TaskStatusFilterId, string> = {
   all: "All",
-  pending: "Pending",
+  todo: "To do",
   in_progress: "In progress",
   incomplete: "Incomplete",
-  completed: "Completed",
+  done: "Done",
 };

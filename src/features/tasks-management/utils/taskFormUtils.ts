@@ -34,7 +34,7 @@ export const emptyTaskFormValues = (): TaskFormValues => ({
   dependencyKeys: [],
   priority: "medium",
   eta: null,
-  status: "pending",
+  status: "todo",
 });
 
 export function taskToFormValues(task: Task): TaskFormValues {
