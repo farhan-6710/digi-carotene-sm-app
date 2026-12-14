@@ -1,5 +1,5 @@
 import { TaskAssigneesSelect } from "@/features/tasks-management/components/TaskAssigneesSelect";
-import { TaskDependenciesSelect } from "@/features/tasks-management/components/TaskDependenciesSelect";
+import { TaskFollowersSelect } from "@/features/tasks-management/components/TaskFollowersSelect";
 import { TaskDialogMetaFields } from "@/features/tasks-management/components/TaskDialogMetaFields";
 import { TaskProjectSelect } from "@/features/tasks-management/components/TaskProjectSelect";
 import type { TaskDialogFieldsProps } from "@/features/tasks-management/types/taskDialogFields";
@@ -82,9 +82,9 @@ export function TaskDialogFields({
         ) : null}
       </div>
 
-      <TaskDependenciesSelect
-        value={values.dependencyKeys}
-        onChange={(keys) => onFieldChange("dependencyKeys", keys)}
+      <TaskFollowersSelect
+        value={values.followerKeys}
+        onChange={(keys) => onFieldChange("followerKeys", keys)}
         allowedMemberIds={projectMemberIds}
         allowedClientId={projectClientId}
         excludeKeys={values.assigneeKeys}

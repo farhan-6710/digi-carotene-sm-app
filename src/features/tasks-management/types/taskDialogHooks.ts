@@ -19,7 +19,6 @@ export type UseSubtaskDialogSaveOptions = {
   statusOnly: boolean;
   parentTaskId: string;
   teamMemberId: string | null;
-  clientId: string | null;
   setError: (message: string | null) => void;
   runSave: (run: () => Promise<string>) => Promise<unknown>;
 };

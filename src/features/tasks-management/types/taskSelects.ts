@@ -17,7 +17,7 @@ export type TaskAssigneesSelectProps = {
   preload?: boolean;
 };
 
-export type TaskDependenciesSelectProps = {
+export type TaskFollowersSelectProps = {
   /** Encoded keys: `team:<id>` and/or `client:<id>`. */
   value: string[];
   onChange: (keys: string[]) => void;

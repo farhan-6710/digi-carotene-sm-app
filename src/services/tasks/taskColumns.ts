@@ -1,7 +1,7 @@
 import type { CreateTaskInput, UpdateTaskInput } from "@/features/tasks-management/types/taskInputs";
 import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 
-export const TASK_ASSIGNEE_REQUIRED_MESSAGE = "Assign the task to at least one teammate or client.";
+export const TASK_ASSIGNEE_REQUIRED_MESSAGE = "Assign the task to at least one teammate.";
 
 type TaskProjectIdsInput = Pick<CreateTaskInput, "smProjectId" | "devProjectId" | "otherProjectId">;
 
@@ -60,9 +60,6 @@ export function toTaskUpdateColumns(input: UpdateTaskInput): Record<string, unkn
       }),
     );
   }
-  if (input.dependencyClientId !== undefined) {
-    cols.dependency_client_id = input.dependencyClientId?.trim() || null;
-  }
   if (input.title !== undefined) cols.title = input.title.trim();
   if (input.description !== undefined) {
     cols.description = input.description?.trim() || null;
@@ -82,10 +79,10 @@ export function toTaskUpdateColumns(input: UpdateTaskInput): Record<string, unkn
   return cols;
 }
 
-/** Tagged members who are not already assignees. */
-export function withoutAssignees(taggedIds: string[], assigneeIds: string[]): string[] {
+/** Followers who are not already assignees. */
+export function withoutAssignees(followerIds: string[], assigneeIds: string[]): string[] {
   const assigneeIdSet = new Set(assigneeIds);
-  return taggedIds.filter((id) => id && !assigneeIdSet.has(id));
+  return followerIds.filter((id) => id && !assigneeIdSet.has(id));
 }
 
 /** One row per unique team member, then one per unique client, for a task or subtask assignee table. */

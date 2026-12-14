@@ -178,13 +178,13 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied and deployed; a task can be created, edited and completed on the live site.
 
-#### Phase 2c — Subtasks and dependencies
+#### Phase 2c — Subtasks and followers: code done, `116` waiting to be applied
 
-- Data: `subtasks` → child `tasks` (`parent_id`), their assignees into `task_assignees`; `task_tags` → `task_followers` (D8); the client dependency → Waiting on client (D8). No client assignees exist today (D9).
-- App: subtask screens read child tasks; the dependencies field becomes followers.
-- Solve first: clients can raise subtasks today, but `tasks.created_by_team_member_id` is required and clients cannot insert tasks. Live data has no client-raised subtask.
+- Migration `116_subtasks_and_followers.sql`: `subtasks` → child `tasks` (same ids; a trigger keeps a child on its parent's project), their assignees into `task_assignees`, `task_tags` → `task_followers`. The only task with a client dependency is done, so nothing moves to Waiting on client. It stops with an error if a client-raised subtask exists.
+- App: subtask screens read and write child tasks (`DB.SUBTASKS` now points at `tasks`); task lists show top-level tasks only; "Dependencies" is now "Followers"; clients are no longer offered as assignees (D9).
+- Clients see subtasks but cannot add, edit or delete them (owner, 2026-12-14).
 
-**Done when:** `grep -rn "SUBTASKS\|TASK_TAGS" src` is empty.
+**Done when:** applied and deployed; old subtasks open from their task, and one can be added.
 
 ### Phase 3 — Lifecycle and permissions
 
@@ -289,7 +289,7 @@ To resume: read TASKS.md, then Phase 6.
 
 #### T1 cleanup (after owner sign-off on live data)
 
-Migration dropping `subtasks`, `subtask_assignees`, `task_tags`, `eta_date`, `eta_time`, `assigned_to_team_member_id`, `client_id`, `dependency_client_id`; remove their `DB` entries, selects and dead code (`grep` first).
+Migration dropping `subtasks`, `subtask_assignees`, `task_tags`, `eta_date`, `eta_time`, `assigned_to_team_member_id`, `client_id`, `dependency_client_id`; remove their `DB` entries, selects and dead code (`grep` first), including the unused client-assignee props (`allowedClientIds`, `currentClientId`).
 
 ### Phase 13 — Calendar and Timeline (T2)
 

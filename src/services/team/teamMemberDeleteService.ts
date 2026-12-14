@@ -56,7 +56,6 @@ const SEAT_TABLES = [
 /** Rows the member is linked to by a column, cleared (deleted) before removal. */
 const LINKED_ROWS_TO_DELETE: Array<[table: string, column: string]> = [
   [DB.TASK_ASSIGNEES.TABLE, "team_member_id"],
-  [DB.SUBTASK_ASSIGNEES.TABLE, "team_member_id"],
   [DB.TASK_MESSAGES.TABLE, "author_team_member_id"],
   [DB.PROJECT_MESSAGES.TABLE, "author_team_member_id"],
   [DB.POST_APPROVAL_REQUESTS.TABLE, "requested_by_team_member_id"],
@@ -86,8 +85,6 @@ async function endTeamMemberAssignments(memberId: string): Promise<void> {
     [DB.LEADS.TABLE, { owner_id: fallbackId }, "owner_id"],
     [DB.TASKS.TABLE, { status: "done", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
     [DB.TASKS.TABLE, { created_by_team_member_id: fallbackId }, "created_by_team_member_id"],
-    [DB.SUBTASKS.TABLE, { status: "done", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
-    [DB.SUBTASKS.TABLE, { created_by_team_member_id: fallbackId }, "created_by_team_member_id"],
   ];
   for (const [table, values, column] of handOffs) await updateWhere(table, values, column, memberId);
   for (const [table, column] of LINKED_ROWS_TO_DELETE) await deleteWhere(table, column, memberId);

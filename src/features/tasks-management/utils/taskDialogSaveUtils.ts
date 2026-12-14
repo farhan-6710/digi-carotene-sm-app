@@ -2,7 +2,7 @@ import { toRepositoryDateTime } from "@/features/posts-management/utils/postSche
 import { projectKeyToTaskProjectIds } from "@/features/sm-projects/utils/projectKindUtils";
 import type { CreateTaskInput } from "@/features/tasks-management/types/taskInputs";
 import { parseAssigneeKeys } from "@/features/tasks-management/utils/taskAssigneeListUtils";
-import { parseDependencyKeys } from "@/features/tasks-management/utils/taskDependencyUtils";
+import { parseFollowerKeys } from "@/features/tasks-management/utils/taskFollowerUtils";
 import type { TaskFormValues } from "@/features/tasks-management/utils/taskFormUtils";
 import type { Result } from "@/shared/types/result";
 
@@ -17,7 +17,7 @@ export function buildTaskSavePayload(
 
   const { teamMemberIds, clientIds } = parseAssigneeKeys(values.assigneeKeys);
   if (teamMemberIds.length === 0 && clientIds.length === 0) {
-    return { ok: false, error: "Assign to at least one teammate or client." };
+    return { ok: false, error: "Assign to at least one teammate." };
   }
 
   const projectPayload = projectKeyToTaskProjectIds(values.projectKey);
@@ -26,9 +26,7 @@ export function buildTaskSavePayload(
   }
 
   const assigneeKeySet = new Set(values.assigneeKeys);
-  const { taggedTeamMemberIds, dependencyClientId } = parseDependencyKeys(
-    values.dependencyKeys.filter((key) => !assigneeKeySet.has(key)),
-  );
+  const followerIds = parseFollowerKeys(values.followerKeys.filter((key) => !assigneeKeySet.has(key)));
 
   return {
     ok: true,
@@ -41,8 +39,7 @@ export function buildTaskSavePayload(
       priority: values.priority,
       etaDate: eta.date,
       etaTime: eta.time,
-      taggedTeamMemberIds,
-      dependencyClientId,
+      followerIds,
     },
   };
 }

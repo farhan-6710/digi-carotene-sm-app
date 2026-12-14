@@ -9,12 +9,12 @@ export function applyTaskFormFieldChange<K extends keyof TaskFormValues>(
   const next: TaskFormValues = { ...current, [field]: value };
   if (field === "projectKey" && value !== current.projectKey) {
     next.assigneeKeys = [];
-    next.dependencyKeys = [];
+    next.followerKeys = [];
   }
   if (field === "assigneeKeys") {
     const keys = value as string[];
-    next.dependencyKeys = current.dependencyKeys.filter(
-      (dependencyKey) => !keys.includes(dependencyKey),
+    next.followerKeys = current.followerKeys.filter(
+      (followerKey) => !keys.includes(followerKey),
     );
   }
   return next;

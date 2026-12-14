@@ -51,7 +51,7 @@ describe("buildTaskSavePayload", () => {
     });
     expect(result).toEqual({
       ok: false,
-      error: "Assign to at least one teammate or client.",
+      error: "Assign to at least one teammate.",
     });
   });
 
@@ -63,15 +63,14 @@ describe("buildTaskSavePayload", () => {
     expect(result).toEqual({ ok: false, error: "Select a project." });
   });
 
-  test("filters dependency keys that match assignees", () => {
+  test("drops followers who are assignees, and client keys", () => {
     const result = buildTaskSavePayload({
       ...baseValues(),
       assigneeKeys: ["team:tm-1", "client:c-1"],
-      dependencyKeys: ["team:tm-1", "team:tm-2", "client:c-1"],
+      followerKeys: ["team:tm-1", "team:tm-2", "client:c-1"],
     });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value.taggedTeamMemberIds).toEqual(["tm-2"]);
-    expect(result.value.dependencyClientId).toBeNull();
+    expect(result.value.followerIds).toEqual(["tm-2"]);
   });
 });

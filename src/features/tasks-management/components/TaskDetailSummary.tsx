@@ -8,9 +8,8 @@ import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtil
 const CLIENT_SUFFIX = " (client)";
 
 export function TaskDetailSummary({ task }: TaskDetailSummaryProps) {
-  const dependencies = [
-    ...task.tagged_members.map((member) => member.member_name),
-    ...(task.dependency_client ? [`${task.dependency_client.client_name}${CLIENT_SUFFIX}`] : []),
+  const followers = [
+    ...task.followers.map((member) => member.member_name),
   ];
 
   return (
@@ -29,7 +28,7 @@ export function TaskDetailSummary({ task }: TaskDetailSummaryProps) {
           ),
         },
         { label: "Project manager", value: task.projects?.manager?.member_name ?? "—" },
-        { label: "Dependencies", value: dependencies.length > 0 ? dependencies.join(", ") : "—" },
+        { label: "Followers", value: followers.length > 0 ? followers.join(", ") : "—" },
         { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "ETA", value: formatTaskEta(task.eta_date, task.eta_time) },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },

@@ -2,7 +2,7 @@ export const TASK_CHAT_MENTION_ROLES = [
   "raiser",
   "assignee",
   "manager",
-  "dependency",
+  "follower",
   "admin",
   "client",
 ] as const;
@@ -14,7 +14,7 @@ const TASK_CHAT_MENTION_ROLE_LABELS: Record<TaskChatMentionRole, string> =
     raiser: "Raiser",
     assignee: "Assignee",
     manager: "Manager",
-    dependency: "Dependency",
+    follower: "Follower",
     admin: "Admin",
     client: "Client",
   };

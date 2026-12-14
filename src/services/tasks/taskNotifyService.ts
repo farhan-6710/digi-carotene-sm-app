@@ -3,12 +3,12 @@ import { createNotifications } from "@/services/notifications/notificationsServi
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 
 /** Notifies assignees, tagged members, the project manager and admins (not the creator). */
-export async function notifyTaskCreated(task: Task, taggedTeamMemberIds: string[]): Promise<void> {
+export async function notifyTaskCreated(task: Task, followerIds: string[]): Promise<void> {
   const recipientIds = new Set<string>();
   for (const assignee of task.assignees) {
     if (assignee.team_member_id) recipientIds.add(assignee.team_member_id);
   }
-  for (const id of taggedTeamMemberIds) {
+  for (const id of followerIds) {
     recipientIds.add(id);
   }
 

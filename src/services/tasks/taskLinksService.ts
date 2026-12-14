@@ -2,10 +2,10 @@ import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { buildAssigneeRows } from "@/services/tasks/taskColumns";
 
-/** Task ids where the member is tagged. */
-export async function fetchTaggedTaskIds(teamMemberId: string): Promise<string[]> {
+/** Task ids the member follows. */
+export async function fetchFollowedTaskIds(teamMemberId: string): Promise<string[]> {
   const { data, error } = await supabase
-    .from(DB.TASK_TAGS.TABLE)
+    .from(DB.TASK_FOLLOWERS.TABLE)
     .select("task_id")
     .eq("team_member_id", teamMemberId);
 
@@ -34,18 +34,18 @@ export async function fetchTaskAssigneeTeamMemberIds(taskId: string): Promise<st
   return data?.map((row) => row.team_member_id as string) ?? [];
 }
 
-export async function replaceTaskTags(taskId: string, taggedTeamMemberIds: string[]): Promise<void> {
+export async function replaceTaskFollowers(taskId: string, followerIds: string[]): Promise<void> {
   const { error: deleteError } = await supabase
-    .from(DB.TASK_TAGS.TABLE)
+    .from(DB.TASK_FOLLOWERS.TABLE)
     .delete()
     .eq("task_id", taskId);
 
   if (deleteError) throw deleteError;
 
-  const uniqueIds = [...new Set(taggedTeamMemberIds)].filter(Boolean);
+  const uniqueIds = [...new Set(followerIds)].filter(Boolean);
   if (uniqueIds.length === 0) return;
 
-  const { error: insertError } = await supabase.from(DB.TASK_TAGS.TABLE).insert(
+  const { error: insertError } = await supabase.from(DB.TASK_FOLLOWERS.TABLE).insert(
     uniqueIds.map((teamMemberId) => ({
       task_id: taskId,
       team_member_id: teamMemberId,

@@ -64,18 +64,8 @@ export function buildTaskChatParticipants(
       );
     }
   }
-  for (const member of task.tagged_members) {
-    add(member, "dependency");
-  }
-  if (task.dependency_client) {
-    add(
-      {
-        id: task.dependency_client.id,
-        member_name: task.dependency_client.client_name,
-      },
-      "dependency",
-      "client",
-    );
+  for (const member of task.followers) {
+    add(member, "follower");
   }
   add(task.projects?.manager ?? null, "manager");
 

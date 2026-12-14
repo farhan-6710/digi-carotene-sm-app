@@ -1,52 +1,19 @@
-import { Pencil } from "lucide-react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 
-import { useAuth } from "@/features/auth/hooks/useAuth";
 import { buildClientTaskDetailPath } from "@/features/client-portal/constants/taskRoutes";
 import { useClientSubtaskDetailQuery } from "@/features/client-portal/hooks/useClientSubtaskDetailQuery";
 import { SubtaskDetailSummary } from "@/features/tasks-management/components/SubtaskDetailSummary";
-import { SubtaskDialog } from "@/features/tasks-management/components/SubtaskDialog";
-import { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
-import { useTaskSubtaskAssigneeScope } from "@/features/tasks-management/hooks/useTaskSubtaskAssigneeScope";
-import { canEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-import { navigateBackOrFallback } from "@/shared/utils/navigateBackOrFallback";
-import { Button } from "@/shared/ui/button";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
 
 export function ClientSubtaskDetailPage() {
   const { taskId = "", subtaskId = "" } = useParams();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { teamRole, teamMemberId, clientId } = useAuth();
-  const { parentTask, subtask, isLoading, error, setError, reload } =
-    useClientSubtaskDetailQuery(taskId, subtaskId);
+  const { parentTask, subtask, isLoading, error } = useClientSubtaskDetailQuery(taskId, subtaskId);
 
   const parentPath = buildClientTaskDetailPath(taskId);
-
-  const { openEditDialog, dialog } = useSubtaskDialog({
-    parentTask,
-    parentTaskId: taskId,
-    reload,
-    setError,
-  });
-
-  const { allowedMemberIds, allowedClientIds } =
-    useTaskSubtaskAssigneeScope(parentTask);
-
-  const canEdit =
-    subtask && parentTask
-      ? canEditSubtaskAccess({
-          subtask,
-          parentTask,
-          teamRole,
-          teamMemberId,
-          clientId,
-        })
-      : false;
 
   const backButton = (
     <BackLinkButton to={parentPath} label="Back to task" />
@@ -75,19 +42,6 @@ export function ClientSubtaskDetailPage() {
         heading={subtask.title}
         description="Review this subtask and its requirements."
         backButton={backButton}
-        actions={
-          canEdit ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-full"
-              onClick={() => openEditDialog(subtask)}
-            >
-              <Pencil className="mr-2 size-4" />
-              Edit
-            </Button>
-          ) : null
-        }
       />
       {error ? <ErrorBanner message={error} /> : null}
       <div className="mx-auto w-full max-w-2xl">
@@ -96,21 +50,6 @@ export function ClientSubtaskDetailPage() {
           parentTaskTitle={parentTask.title}
         />
       </div>
-      {canEdit ? (
-        <SubtaskDialog
-          {...dialog}
-          allowedMemberIds={allowedMemberIds}
-          allowedClientIds={allowedClientIds}
-          onDelete={
-            dialog.onDelete
-              ? async () => {
-                  await dialog.onDelete?.();
-                  navigateBackOrFallback(navigate, location, parentPath);
-                }
-              : undefined
-          }
-        />
-      ) : null}
     </PageContent>
   );
 }

@@ -10,7 +10,7 @@ import type {
   TaskStatus,
 } from "@/features/tasks-management/types/types";
 import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
-import { dependencyKeysFromTask } from "@/features/tasks-management/utils/taskDependencyUtils";
+import { followerKeysFromTask } from "@/features/tasks-management/utils/taskFollowerUtils";
 
 export type TaskFormValues = {
   /** Encoded `sm:<id>`, `dev:<id>`, or `other:<id>` key. */
@@ -20,7 +20,7 @@ export type TaskFormValues = {
   title: string;
   description: string;
   /** Encoded dependency keys: `team:<id>` and/or `client:<id>`. */
-  dependencyKeys: string[];
+  followerKeys: string[];
   priority: TaskPriority;
   eta: PostDateTimeValue | null;
   status: TaskStatus;
@@ -31,7 +31,7 @@ export const emptyTaskFormValues = (): TaskFormValues => ({
   assigneeKeys: [],
   title: "",
   description: "",
-  dependencyKeys: [],
+  followerKeys: [],
   priority: "medium",
   eta: null,
   status: "todo",
@@ -51,7 +51,7 @@ export function taskToFormValues(task: Task): TaskFormValues {
     assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
     title: task.title,
     description: task.description ?? "",
-    dependencyKeys: dependencyKeysFromTask(task),
+    followerKeys: followerKeysFromTask(task),
     priority: task.priority,
     eta: toPostDateTimeValue(task.eta_date, task.eta_time),
     status: task.status,
