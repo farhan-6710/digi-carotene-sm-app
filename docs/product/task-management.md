@@ -198,7 +198,7 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied and deployed; each action works from the UI for the right people.
 
-#### Phase 3b — Lock down: code done, `118` waiting to be applied
+#### Phase 3b — Lock down: ✅ 2026-12-14
 
 - Migration `118_task_permissions.sql`: team RLS on `tasks`, `task_assignees`, `task_followers`, `task_messages`, `task_activity` per the PDF permissions table. Status, reviewer and raiser change only through `task_transition` (admins and managers exempt). `version` goes up on every update.
 - App: edits send `version` and say when someone else updated first; a refused delete shows why (`services/tasks/taskWriteGuards.ts`).
