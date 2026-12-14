@@ -17,5 +17,6 @@ Start here. One fact lives in one file; other files link to it. Claude Code also
 | [engineering/MEMORY.md](./engineering/MEMORY.md) | Decisions and gotchas not obvious from code |
 | [product/PRD.md](./product/PRD.md) | What the product does |
 | [product/sales-crm.md](./product/sales-crm.md) | Sales CRM screens and decisions |
+| [product/task-management.md](./product/task-management.md) | Task manager rebuild: decisions and phased build plan for the v1 spec |
 
 `product/specs/` holds the original spec PDFs. Files ending `.private.md` are gitignored (this repository is public).

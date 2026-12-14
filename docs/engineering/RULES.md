@@ -66,13 +66,13 @@ src/
 
 - Every Supabase call lives in `src/services/`. Nothing else imports `supabase`.
 - One service function = one job: build query → run → throw on error → map to a domain type.
-- No caching, dedupe or realtime in services.
+- No caching or dedupe in services. No realtime, except tasks: `services/tasks/taskRealtimeService.ts` returns a subscribe / unsubscribe pair used by one hook.
 - Query hooks load data through `shared/hooks/useFetch` (`useFetch(load, fallback)`, `load` wrapped in `useCallback`).
 
 ## 7. SQL (V1)
 
 - SQL as simple as possible. No massive DB operations.
-- Prefer flat tables and simple filters over RPCs, complex triggers or audit chains unless unavoidable.
+- Prefer flat tables and simple filters over RPCs, complex triggers or audit chains unless unavoidable. Agreed exception, tasks only: transition / bulk / add-dependency RPCs and the `task_activity` trigger ([task-management.md](../product/task-management.md#decisions), D13).
 - One insert/update/select per service function where possible.
 - Schema change → a **new** numbered `supabase/migrations/NNN_<name>.sql` (next after the last file; sequential ids, not timestamps — see [database.md](./database.md)), applied with the Supabase connector or `bun run db:push`. **Never edit an applied migration.**
 - No schema, RLS or migration change without the owner's approval.

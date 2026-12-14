@@ -11,6 +11,7 @@ Decisions and gotchas that are not obvious from the code. Add one when you learn
 - **Brand source = `brandManifest.json` + `BRAND`.** Owner approved 2026-12-07 (overrides earlier “no brand manifest”). CSS tokens in `src/index.css` stay for visual theme only.
 - **Services: one folder per domain** (`services/<domain>/`), one level deep, no barrels (owner, 2026-12-07).
 - **Migrations go through the Supabase CLI** (numbered `NNN_<name>.sql` in `supabase/migrations/`, continuing from `112`; not timestamps — `112` is already on remote as that version). Apply with the connector or `bun run db:push` after `supabase link`. Hosted ref `zobqjcjljathvastszep` is in [database.md](./database.md). `scripts/migrations/` (001–111) is the hand-applied archive. Append-only. No local Supabase Docker stack in V1.
+- **Task rebuild:** decisions D1–D19 live in [task-management.md](../product/task-management.md#decisions). Schema goes in additively, so each phase can deploy on its own.
 - **No automatic CRM popups.** A stage change asks only "Move to X?" (plus lost reason / deal value when required). The app never prompts to log a call or set a next follow-up.
 - **Section tabs share one header** through a layout route with `handle.transitionKey` (CRM). Other sections (Growth) keep one `PageHeader` per page.
 
