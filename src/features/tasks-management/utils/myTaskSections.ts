@@ -1,4 +1,4 @@
-import { MY_TASK_SECTIONS, UPCOMING_DAYS } from "@/features/tasks-management/constants/myTasks";
+import { MOVE_TARGETS, MY_TASK_SECTIONS, UPCOMING_DAYS } from "@/features/tasks-management/constants/myTasks";
 import type { MyTaskSection, MyTaskSectionId } from "@/features/tasks-management/types/myTasks";
 import type { Task } from "@/features/tasks-management/types/types";
 import { fromTaskDueAt, toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
@@ -25,7 +25,7 @@ function sectionFor(task: Task, memberId: string, now: number): MyTaskSectionId 
   return istDate(due) <= istDate(now + UPCOMING_DAYS * DAY_MS) ? "upcoming" : "later";
 }
 
-/** One person's open work, grouped and sorted by due time then priority. Empty sections are left out. */
+/** One person's open work, grouped and sorted by due time then priority. Empty sections are left out, except those a task can be moved to. */
 export function buildMyTaskSections(tasks: Task[], memberId: string, now: Date): MyTaskSection[] {
   const sorted = [...tasks].sort(
     (a, b) => (dueMs(a) ?? Infinity) - (dueMs(b) ?? Infinity) || PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority],
@@ -35,5 +35,5 @@ export function buildMyTaskSections(tasks: Task[], memberId: string, now: Date):
     id,
     label,
     tasks: sorted.filter((task) => sectionFor(task, memberId, now.getTime()) === id),
-  })).filter((section) => section.tasks.length > 0);
+  })).filter((section) => section.tasks.length > 0 || MOVE_TARGETS.some((target) => target.id === section.id));
 }

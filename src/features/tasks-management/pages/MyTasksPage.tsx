@@ -1,9 +1,11 @@
 import { Plus } from "lucide-react";
 
 import { MyTaskSectionList } from "@/features/tasks-management/components/MyTaskSectionList";
+import { RescheduleModal } from "@/features/tasks-management/components/RescheduleModal";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
 import { ViewAsPicker } from "@/features/tasks-management/components/ViewAsPicker";
+import { useMoveTask } from "@/features/tasks-management/hooks/useMoveTask";
 import { useMyTasks } from "@/features/tasks-management/hooks/useMyTasks";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
@@ -15,7 +17,9 @@ export function MyTasksPage() {
   const { can } = usePermissions();
   const list = useMyTasks();
   const { openAddDialog, dialog } = useTaskDialog({ reload: list.reload, setError: list.setError });
-  const hasDueWork = list.sections.some((section) => section.id === "overdue" || section.id === "today");
+  const filled = list.sections.filter((section) => section.tasks.length > 0);
+  const hasDueWork = filled.some((section) => section.id === "overdue" || section.id === "today");
+  const move = useMoveTask({ tasks: filled.flatMap((section) => section.tasks), reload: list.reload });
 
   return (
     <PageShell
@@ -41,11 +45,12 @@ export function MyTasksPage() {
       {!list.isLoading && !hasDueWork && !list.error ? (
         <p className="rounded-xl border border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
           You're clear for today.
-          {list.sections[0] ? ` Next: ${list.sections[0].tasks[0].title}` : ""}
+          {filled[0] ? ` Next: ${filled[0].tasks[0].title}` : ""}
         </p>
       ) : null}
+      <RescheduleModal {...move.modal} />
       {list.sections.map((section) => (
-        <MyTaskSectionList key={section.id} section={section} />
+        <MyTaskSectionList key={section.id} section={section} onMove={move.move} onDropTask={move.drop} />
       ))}
     </PageShell>
   );
