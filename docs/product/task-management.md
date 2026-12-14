@@ -146,7 +146,7 @@ T1 = Phases 0–12 (PDF Release T1 – Core). T2 = 13–16. T3 = 17–18.
 
 D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated.
 
-### Phase 1 — Schema foundation (additive): `113` written, waiting to be applied
+### Phase 1 — Schema foundation (additive): ✅ 2026-12-14
 
 **Needs:** D1, D7, D11, D13.
 

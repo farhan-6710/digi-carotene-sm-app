@@ -4,13 +4,13 @@ Where the project stands. Update at the end of every task. History lives in `git
 
 ## Now
 
-- Task management rebuild ([task-management.md](../product/task-management.md)): Phases 0–1 done; `113` written, not yet applied. Next: Phase 2.
+- Task management rebuild ([task-management.md](../product/task-management.md)): Phases 0–1 done (`113` applied 2026-12-14). Next: Phase 2.
 
-Migrations up to `112` are applied (archive `001`–`111` by hand; new ones through the CLI, see [database.md](./database.md)).
+All database migrations are applied (archive `001`–`111` by hand; new ones through the CLI, see [database.md](./database.md)).
 
 ## Waiting on the owner (only things code cannot do)
 
-- [ ] Task management: apply migration `113` ([database.md](./database.md)), then commit and push Phase 1. Tell Sai the answers to D8–D10 and D19.
+- [ ] Task management: check the Tasks page on the live site (create a task, change its status). Tell Sai the answers to D8–D10 and D19.
 - [ ] Signed-in check of the CRM workspace (Today, Leads, Board, Meetings, Overview, Settings, lead page) and the restyled tables / Growth pages.
 - [ ] Deploy the assistant edge function (command in [deploy.md](./deploy.md)), then ask Pulse one question.
 - [ ] PHP removed: delete the Hostinger crons. Keep `public_html/php/config.php` and the Resend key. See [php-features.md](./php-features.md).
