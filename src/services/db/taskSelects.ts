@@ -2,6 +2,7 @@
 
 export const TASK_SELECT = `
   id,
+  client_visible,
   key,
   parent_id,
   sm_project_id,

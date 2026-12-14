@@ -31,6 +31,7 @@ export type NestedProject = {
 
 export type TaskRow = {
   id: string;
+  client_visible: boolean;
   key: string;
   parent_id: string | null;
   sm_project_id: string | null;

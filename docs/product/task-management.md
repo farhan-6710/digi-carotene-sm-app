@@ -229,9 +229,10 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 - Drawer: key, title, action buttons, Edit, details, subtasks, Comments · Activity. A subtask opens with its details, actions and activity.
 - `hooks/useTaskDetail.ts` is shared by the drawer and the task page. Reviewers can now open the tasks they review.
 
-#### Phase 5b — Client visibility
+#### Phase 5b — Client visibility: code done, `120` waiting to be applied
 
-- Migration: `client_visible` default becomes `false` and client RLS adds `and client_visible` (D10); the toggle ships with it.
+- Migration `120_task_client_visibility.sql`: `client_visible` defaults to `false`, `client_can_access_task` requires it (D10), and a subtask follows its parent.
+- App: "Visible to client" switch in the task dialog, shown on task details. Existing tasks stay visible.
 
 #### Phase 5c — Edit in place and task page
 

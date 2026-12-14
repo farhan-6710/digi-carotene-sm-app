@@ -32,6 +32,7 @@ export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetai
         { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "ETA", value: formatTaskEta(task.eta_date, task.eta_time) },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },
+        ...(showBlockedReason ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
         ...(showBlockedReason && task.blocked_reason ? [{ label: "Blocked because", value: task.blocked_reason }] : []),
         ...(task.waiting_note ? [{ label: "Waiting for", value: task.waiting_note }] : []),
       ]}

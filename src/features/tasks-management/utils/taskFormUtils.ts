@@ -20,10 +20,11 @@ export type TaskFormValues = {
   assigneeKeys: string[];
   title: string;
   description: string;
-  /** Encoded dependency keys: `team:<id>` and/or `client:<id>`. */
+  /** Encoded follower keys: `team:<id>`. */
   followerKeys: string[];
   priority: TaskPriority;
   eta: PostDateTimeValue | null;
+  clientVisible: boolean;
 };
 
 export const emptyTaskFormValues = (): TaskFormValues => ({
@@ -34,6 +35,7 @@ export const emptyTaskFormValues = (): TaskFormValues => ({
   followerKeys: [],
   priority: "medium",
   eta: null,
+  clientVisible: false,
 });
 
 export function taskToFormValues(task: Task): TaskFormValues {
@@ -49,6 +51,7 @@ export function taskToFormValues(task: Task): TaskFormValues {
     projectKey,
     assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
     version: task.version,
+    clientVisible: task.client_visible,
     title: task.title,
     description: task.description ?? "",
     followerKeys: followerKeysFromTask(task),
