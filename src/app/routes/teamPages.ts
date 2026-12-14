@@ -9,6 +9,7 @@ export const AddPostsPage = lazyRoutePage(() => import("@/features/posts-managem
 export const PostsDayPage = lazyRoutePage(() => import("@/features/posts-management/pages/PostsDayPage"), "PostsDayPage");
 export const PostDetailPage = lazyRoutePage(() => import("@/features/posts-management/pages/PostDetailPage"), "PostDetailPage");
 export const NotificationsPage = lazyRoutePage(() => import("@/features/notifications/pages/NotificationsPage"), "NotificationsPage");
+export const MyTasksPage = lazyRoutePage(() => import("@/features/tasks-management/pages/MyTasksPage"), "MyTasksPage");
 export const TasksManagementPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TasksManagementPage"), "TasksManagementPage");
 export const TaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TaskDetailPage"), "TaskDetailPage");
 export const SubtaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/SubtaskDetailPage"), "SubtaskDetailPage");

@@ -3,6 +3,8 @@ import type { Subtask, Task } from "@/features/tasks-management/types/types";
 /** A complete task with sensible defaults, for tests. */
 export function makeTask(overrides: Partial<Task> = {}): Task {
   return {
+    key: "DC-1",
+    parent_id: null,
     id: "t1",
     sm_project_id: "p1",
     dev_project_id: null,

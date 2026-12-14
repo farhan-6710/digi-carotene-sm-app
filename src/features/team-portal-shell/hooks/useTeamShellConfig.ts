@@ -53,7 +53,7 @@ export function useTeamShellConfig(): ShellSidebarConfig {
         if (item.to === `${teamBasePath}/posts-management` && !canReadPosts) {
           return null;
         }
-        if (item.to === `${teamBasePath}/tasks-management` && !canReadTasks) {
+        if (item.to === `${teamBasePath}/tasks` && !canReadTasks) {
           return null;
         }
 

@@ -1,3 +1,4 @@
+import { LegacyTasksRedirect } from "@/app/routes/LegacyTasksRedirect";
 import { Navigate, type RouteObject } from "react-router";
 
 import * as P from "@/app/routes/teamPages";
@@ -40,9 +41,11 @@ const teamPageRoutes: RouteObject[] = [
   { path: "posts-management/:postId", element: <P.PostDetailPage /> },
   { path: "notifications", element: <P.NotificationsPage /> },
   { path: "post-approvals", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/notifications`} replace /> },
-  { path: "tasks-management", element: <P.TasksManagementPage /> },
-  { path: "tasks-management/:taskId/subtasks/:subtaskId", element: <P.SubtaskDetailPage /> },
-  { path: "tasks-management/:taskId", element: <P.TaskDetailPage /> },
+  { path: "tasks", element: <P.MyTasksPage /> },
+  { path: "tasks/all", element: <P.TasksManagementPage /> },
+  { path: "tasks/:taskId/subtasks/:subtaskId", element: <P.SubtaskDetailPage /> },
+  { path: "tasks/:taskId", element: <P.TaskDetailPage /> },
+  { path: "tasks-management/*", element: <LegacyTasksRedirect /> },
   { path: "crm", element: <CrmAccessGate />, children: crmRoutes },
   { path: "production-planner", element: <P.ProductionPlannerPage /> },
   { path: "production-planner/:planId", element: <P.ProductionPlanDetailPage /> },

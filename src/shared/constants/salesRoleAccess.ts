@@ -7,7 +7,7 @@ export const SALES_ROLES: TeamMemberRole[] = ["sales_manager", "sales_executive"
 /** Team-portal paths (and their sub-paths) open to sales roles. Everything else redirects to CRM Today. */
 export const SALES_ROLE_ALLOWED_PATHS = [
   CRM_BASE_PATH,
-  "/team-portal/tasks-management",
+  "/team-portal/tasks",
   "/team-portal/notifications",
   "/team-portal/account",
   "/team-portal/settings",
