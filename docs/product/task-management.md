@@ -65,7 +65,7 @@ Closed on 2026-12-14: the owner delegated all of them, choosing the simplest opt
 | D10 | **Client portal visibility.** `client_visible` defaults to false, so migrating hides every task clients see today. *(Sai)* | Existing tasks: `client_visible = true`. New tasks also default `true` until Phase 5 ships the toggle, then default `false`. Client RLS adds `and client_visible` in Phase 5, with the toggle. Client pages keep their routes (UI out of scope) | Agreed |
 | D11 | Internal tasks have no project, but `tasks_project_xor` needs exactly one | Replace with: `workspace = 'internal'` → no project; `workspace = 'client'` → exactly one | Agreed |
 | D12 | DB-enforced permissions vs "roles in UI only" (accepted V1) | Enforce for task tables in RLS with `security definer` helper functions (PDF requires it). Only the task tables change | Agreed |
-| D13 | Rule exceptions: RULES §6 forbids realtime in services, §7 prefers no RPCs / triggers / audit chains | Allow, for tasks only: (a) RPCs `task_transition`, `task_bulk`, `task_add_dependency` (atomic + checks); (b) one `after update` trigger on `tasks` writing `task_activity` for title, due, priority, reviewer; (c) `services/tasks/taskRealtimeService.ts` returns a subscribe / unsubscribe pair, used by one hook. Update RULES §6–7 with these exceptions | Agreed |
+| D13 | Rule exceptions: RULES §6 forbids realtime in services, §7 prefers no RPCs / triggers / audit chains | Allow, for tasks only: (a) RPCs `task_transition`, `task_reschedule`, `task_bulk`, `task_add_dependency` (atomic + checks); (b) one `after update` trigger on `tasks` writing `task_activity` for title, due, priority, reviewer; (c) `services/tasks/taskRealtimeService.ts` returns a subscribe / unsubscribe pair, used by one hook. Update RULES §6–7 with these exceptions | Agreed |
 | D14 | Rich-text description (PDF) needs an editor dependency | T1: keep plain text + existing mention picker. Rich text later, as its own phase | Agreed |
 | D15 | Upload limit: PDF wants 200 MB; Supabase Storage default is 50 MB | 50 MB in T1; raise the bucket limit later if the plan allows | Agreed |
 | D16 | Job runner for reminders, escalation, summary, recurrence | `pg_cron` calling SQL functions for in-app notifications. Email (summary) through an Edge Function with the Resend key as a Supabase secret, added later | Agreed |
@@ -214,11 +214,12 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 - Sections from `utils/myTaskSections.ts` (tested at India midnight), collapsible with counts; empty state; "View as" for admins and managers.
 - Detail URLs still use the task id; keys in URLs come with the Phase 5 drawer. Projects and Inbox tabs appear with the phases that build them.
 
-#### Phase 4b — Move between sections
+#### Phase 4b — Move between sections: ✅ 2026-12-14
 
-- Drag (and a "Move" menu for touch) between Today / Upcoming / Later changes `due_at` to today, +1 or +7 days; moving out of Overdue asks for a reason, kept in `task_activity` (needs a small migration).
+- Drag a row, or use its Move menu (touch and keyboard), to Today, Tomorrow or Later. The time of day is kept and never lands in the past. Later is 8 days out, one past the Upcoming window.
+- Migration `119_task_reschedule.sql`: RPC `task_reschedule` checks access, requires a reason for an overdue task and records it in `task_activity`.
 
-**Done when:** My Tasks is the default page and works at 375 px.
+**Done when:** applied and deployed; an overdue task asks for a reason when moved.
 
 ### Phase 5 — Task drawer and task page
 

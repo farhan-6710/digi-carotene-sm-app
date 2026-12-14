@@ -72,7 +72,7 @@ src/
 ## 7. SQL (V1)
 
 - SQL as simple as possible. No massive DB operations.
-- Prefer flat tables and simple filters over RPCs, complex triggers or audit chains unless unavoidable. Agreed exception, tasks only: transition / bulk / add-dependency RPCs and the `task_activity` trigger ([task-management.md](../product/task-management.md#decisions), D13).
+- Prefer flat tables and simple filters over RPCs, complex triggers or audit chains unless unavoidable. Agreed exception, tasks only: transition / reschedule / bulk / add-dependency RPCs and the `task_activity` trigger ([task-management.md](../product/task-management.md#decisions), D13).
 - One insert/update/select per service function where possible.
 - Schema change → a **new** numbered `supabase/migrations/NNN_<name>.sql` (next after the last file; sequential ids, not timestamps — see [database.md](./database.md)), applied with the Supabase connector or `bun run db:push`. **Never edit an applied migration.**
 - No schema, RLS or migration change without the owner's approval.

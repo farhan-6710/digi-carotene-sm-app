@@ -4,12 +4,37 @@ export type MyTaskSectionId = "overdue" | "today" | "upcoming" | "later" | "none
 
 export type MyTaskSection = { id: MyTaskSectionId; label: string; tasks: Task[] };
 
-export type MyTaskSectionProps = { section: MyTaskSection };
+export type MyTaskSectionProps = {
+  section: MyTaskSection;
+  onMove: TaskMoveHandler;
+  /** A row was dropped on this section. */
+  onDropTask: (taskId: string, target: MoveTargetId) => void;
+};
 
-export type MyTaskRowProps = { task: Task; isOverdue: boolean };
+export type MyTaskRowProps = {
+  task: Task;
+  isOverdue: boolean;
+  /** Absent for rows that cannot be moved. */
+  onMove?: TaskMoveHandler;
+};
 
 export type ViewAsPickerProps = { value: string; onChange: (teamMemberId: string) => void };
 
 export type TasksTabId = "my" | "all";
 
 export type TasksTabsProps = { activeId: TasksTabId };
+
+export type MoveTargetId = "today" | "upcoming" | "later";
+
+export type TaskMoveHandler = (task: Task, target: MoveTargetId) => void;
+
+export type TaskMoveMenuProps = { task: Task; onMove: TaskMoveHandler };
+
+export type RescheduleModalProps = {
+  task: Task | null;
+  reason: string;
+  onReasonChange: (reason: string) => void;
+  isSaving: boolean;
+  onClose: () => void;
+  onConfirm: () => Promise<void>;
+};

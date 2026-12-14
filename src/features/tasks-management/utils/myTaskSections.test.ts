@@ -16,7 +16,9 @@ const mine = (id: string, eta_date: string, eta_time: string, extra: Partial<Tas
   });
 
 const group = (tasks: Task[], now: string) =>
-  buildMyTaskSections(tasks, me, new Date(now)).map((s) => [s.id, s.tasks.map((t) => t.id)]);
+  buildMyTaskSections(tasks, me, new Date(now))
+    .filter((s) => s.tasks.length > 0)
+    .map((s) => [s.id, s.tasks.map((t) => t.id)]);
 
 describe("buildMyTaskSections", () => {
   test("groups by India date just before midnight", () => {
