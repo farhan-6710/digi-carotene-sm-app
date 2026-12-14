@@ -178,7 +178,7 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied and deployed; a task can be created, edited and completed on the live site.
 
-#### Phase 2c — Subtasks and followers: code done, `116` waiting to be applied
+#### Phase 2c — Subtasks and followers: ✅ 2026-12-14
 
 - Migration `116_subtasks_and_followers.sql`: `subtasks` → child `tasks` (same ids; a trigger keeps a child on its parent's project), their assignees into `task_assignees`, `task_tags` → `task_followers`. The only task with a client dependency is done, so nothing moves to Waiting on client. It stops with an error if a client-raised subtask exists.
 - App: subtask screens read and write child tasks (`DB.SUBTASKS` now points at `tasks`); task lists show top-level tasks only; "Dependencies" is now "Followers"; clients are no longer offered as assignees (D9).
