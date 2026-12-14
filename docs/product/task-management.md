@@ -62,7 +62,7 @@ Closed on 2026-12-14: the owner delegated all of them, choosing the simplest opt
 | D7 | Subtasks: merge `subtasks` into `tasks.parent_id`, or keep the table? | Merge (PDF model). One task shape, one set of screens. Max depth 2 | Agreed |
 | D8 | **People "dependencies"** have no place in the PDF model (its `task_dependencies` links tasks). *(Sai)* | Teammates in `task_tags` → followers (`task_followers`). A client dependency on an open task → status Waiting on client with `waiting_note` "Waiting on <client>" | Agreed |
 | D9 | **Client assignees** (`task_assignees.client_id`); the PDF allows team members only. *(Sai)* | Clients stop being assignees. Migrate: assignee = raiser, status Waiting on client, `client_visible = true` | Agreed |
-| D10 | **Client portal visibility.** `client_visible` defaults to false, so migrating hides every task clients see today. *(Sai)* | Existing tasks: `client_visible = true`. New tasks also default `true` until Phase 5 ships the toggle, then default `false`. From Phase 2 client RLS adds `and client_visible`. Client pages keep their routes (UI out of scope) | Agreed |
+| D10 | **Client portal visibility.** `client_visible` defaults to false, so migrating hides every task clients see today. *(Sai)* | Existing tasks: `client_visible = true`. New tasks also default `true` until Phase 5 ships the toggle, then default `false`. Client RLS adds `and client_visible` in Phase 5, with the toggle. Client pages keep their routes (UI out of scope) | Agreed |
 | D11 | Internal tasks have no project, but `tasks_project_xor` needs exactly one | Replace with: `workspace = 'internal'` → no project; `workspace = 'client'` → exactly one | Agreed |
 | D12 | DB-enforced permissions vs "roles in UI only" (accepted V1) | Enforce for task tables in RLS with `security definer` helper functions (PDF requires it). Only the task tables change | Agreed |
 | D13 | Rule exceptions: RULES §6 forbids realtime in services, §7 prefers no RPCs / triggers / audit chains | Allow, for tasks only: (a) RPCs `task_transition`, `task_bulk`, `task_add_dependency` (atomic + checks); (b) one `after update` trigger on `tasks` writing `task_activity` for title, due, priority, reviewer; (c) `services/tasks/taskRealtimeService.ts` returns a subscribe / unsubscribe pair, used by one hook. Update RULES §6–7 with these exceptions | Agreed |
@@ -158,15 +158,31 @@ D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated
 
 ### Phase 2 — Data migration
 
-**Needs:** D8, D9, D10, D18.
+Split in three so each step deploys safely on its own. Mapping: PDF "Migration mapping" + D8–D10.
 
-- Migration `114_task_management_data.sql`, re-runnable (every statement guarded, e.g. `where key is null`). Run first on a copy (Supabase branch or a dump restored locally), then live.
-- Mapping (PDF "Migration mapping" + D8–D10): keys `DC-1…` by `created_at`; `pending` → `todo` (or `in_progress` if an assignee wrote in chat); `completed` → `done` with `completed_at = updated_at`; `eta_date + eta_time` (IST) → `due_at` (UTC), and 19:00 → `due_has_time = false`; type `other`; subtasks → `tasks` rows with `parent_id`, their assignees into `task_assignees`, their messages into `task_messages` (D7); `task_tags` → `task_followers` (D8); client assignees and client dependencies per D8 / D9; `client_visible` per D10; delete the test task.
-- In the same change, switch the current UI to the new fields so the app works after the migration: status / priority constants, `due_at` in forms and lists, subtask screens read child tasks. Keep the old routes.
-- Tighten the `status` / `priority` checks to new values only; give `key` its default from `task_key_seq` (grant usage to `authenticated`); make `key` and `due_at` not null.
-- A count check query (tasks by status before and after) saved in the migration header comment; spot-check 20 tasks with the owner.
+#### Phase 2a — Backfill (database only): `114` written, waiting to be applied
 
-**Done when:** counts match; old pages show migrated data; no reads of `eta_*` or `subtasks` remain (`grep -rn "eta_date\|SUBTASKS" src`).
+- Migration `114_task_management_backfill.sql`: keys `DC-1…` by `created_at` (now the column default), `eta_date + eta_time` (IST) → `due_at`, 7:00 PM → `due_has_time = false`, `completed_at = updated_at` for completed tasks, `task_assignees` rows for legacy single-assignee tasks.
+- A temporary trigger `sync_task_legacy_fields` keeps `due_at` and `completed_at` in step while the app still writes `eta_*` and old statuses.
+- No app change. No test task exists in live data, so D18 has nothing to delete.
+
+**Done when:** applied; every task has a key and `due_at`; counts by status unchanged.
+
+#### Phase 2b — New status and due fields
+
+- Data: `pending` → `todo` (`in_progress` if an assignee wrote in chat), `completed` → `done`; tighten the `status` check to new values.
+- App: status constants and badges, forms and lists read and write `due_at` / `due_has_time`, including client portal, dashboard and analytics. Drop `sync_task_legacy_fields` and set `completed_at` in the app write until Phase 3's RPC does it.
+- The old app cannot write after the new check, so apply the migration and push together.
+
+**Done when:** `grep -rn "eta_date" src/features/tasks-management src/services/tasks` shows only subtask code.
+
+#### Phase 2c — Subtasks and dependencies
+
+- Data: `subtasks` → child `tasks` (`parent_id`), their assignees into `task_assignees`; `task_tags` → `task_followers` (D8); the client dependency → Waiting on client (D8). No client assignees exist today (D9).
+- App: subtask screens read child tasks; the dependencies field becomes followers.
+- Solve first: clients can raise subtasks today, but `tasks.created_by_team_member_id` is required and clients cannot insert tasks. Live data has no client-raised subtask.
+
+**Done when:** `grep -rn "SUBTASKS\|TASK_TAGS" src` is empty.
 
 ### Phase 3 — Lifecycle and permissions
 
@@ -192,7 +208,7 @@ D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated
 ### Phase 5 — Task drawer and task page
 
 - Drawer (sheet) opened by `?task=DC-142` (`useUrlParam`); Esc closes; J / K move within the current list.
-- Migration: `client_visible` default becomes `false` (D10); the toggle ships in this phase.
+- Migration: `client_visible` default becomes `false` and client RLS adds `and client_visible` (D10); the toggle ships in this phase.
 - Header (key, title edit in place, action button, priority, Overdue chip, menu: copy link, duplicate, convert to subtask, move project, delete with `ConfirmationModal`). Properties panel edits in place, saves on blur, "Undo" toast. Body: description, Subtasks (inline quick add). Bottom tabs: Comments · Activity (`task_activity`).
 - `/team-portal/tasks/:key` renders the same pieces in two columns. Retire the old detail and subtask detail pages (redirect).
 
