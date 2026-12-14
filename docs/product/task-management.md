@@ -1,0 +1,286 @@
+# Task Management
+
+Rebuild of team tasks into a task manager that people plan their day from. Spec: [`specs/Digi Carotene Task Management - Developer Requirements v1.pdf`](./specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf) (Sai, 14 Dec 2026). Today's behaviour: [PRD.md → Tasks](./PRD.md#tasks).
+
+The PDF says **what** to build. This file says **how** to build it in this codebase, and in what order. Where the two differ, this file wins, because the PDF was written without our schema and rules. Every difference is listed under [Decisions](#decisions).
+
+## How to use this file
+
+- Work **one phase at a time**, in order. Each phase ends in a working app, because a push to `main` deploys the live site.
+- Before a phase: read its section, [RULES.md](../engineering/RULES.md), [PLAYBOOK.md §22](../engineering/PLAYBOOK.md#22-shared-pieces--use-these-do-not-write-your-own) and [DESIGN.md](../engineering/DESIGN.md). Copy the existing pattern named in the phase.
+- A phase may start only when every decision it lists is **Agreed** in the table below.
+- Stop after each phase for owner review. Do not start the next one unasked.
+- Do not change anything outside the phase's scope. Suspected bugs go in [TASKS.md](../engineering/TASKS.md).
+
+### Every phase ends with
+
+1. `bun run lint` (0 problems), `bunx tsc -p tsconfig.app.json --noEmit`, `bun test 2>&1 | grep -E "pass|fail"`, `bun run build` all pass.
+2. Pure utils with branching have a `*.test.ts` (parsers, date sections, transition rules, filters).
+3. New SQL is a new file in `supabase/migrations/` (next number), approved by the owner before it is applied. Never edit an applied migration.
+4. Docs updated: this file (mark the phase done), [TASKS.md](../engineering/TASKS.md), [PRD.md](./PRD.md) when behaviour changed, [MEMORY.md](../engineering/MEMORY.md) for new decisions or gotchas.
+5. An owner smoke list for the touched screens (desktop and 375 px).
+
+## Current state (verified 2026-12-14)
+
+| Area | Today |
+|------|-------|
+| Routes | Team: `/team-portal/tasks-management`, `/:taskId`, `/:taskId/subtasks/:subtaskId`. Client: the same three under `/client-portal/` |
+| Code | `src/features/tasks-management/`, `src/services/tasks/`, selects in `src/services/db/taskSelects.ts`, tables in `services/db/coreTables.ts` (`TASKS`, `TASK_TAGS`, `TASK_ASSIGNEES`, `TASK_MESSAGES`, `SUBTASKS`, `SUBTASK_ASSIGNEES`) |
+| Project link | One of `sm_project_id` / `dev_project_id` / `other_project_id`; check constraint `tasks_project_xor` requires exactly one |
+| Status / priority | `pending`, `in_progress`, `completed` / `low`, `medium`, `high` |
+| Due | `eta_date` (date) + `eta_time` (time), both required, entered in IST |
+| Assignees | `task_assignees` rows: a team member **or a client**. Legacy `assigned_to_team_member_id` and `client_id` columns still on `tasks` |
+| "Dependencies" | **People**, not tasks: teammates in `task_tags`, a client in `dependency_client_id`. An assignee cannot also be a dependency |
+| Subtasks | Own table `subtasks` (+ `subtask_assignees`); same status / priority / ETA fields |
+| Chat | `task_messages` with `@` and `/` mentions; refresh after send (no realtime) |
+| Description | Plain text |
+| Client access | Migration 070: a client sees **every** task on their SM / Dev projects (`client_can_access_task`) |
+| Notifications | `notifications` table (`recipient_team_member_id`, `notification_type`, `status` unread/read). Types include `task`, `task_digest` |
+| Roles | Team roles enforced in the UI only (accepted for V1, [TASKS.md](../engineering/TASKS.md)) |
+| Jobs / email | None. PHP crons removed ([php-features.md](../engineering/php-features.md)) |
+| Project membership | `sm_project_team_members`, `dev_project_team_members`, `other_project_team_members`; project manager = `manager_id` on each project table |
+
+## Decisions
+
+Closed on 2026-12-14: the owner delegated all of them, choosing the simplest option that fits our patterns. **Answer** is what gets built. Items marked *(Sai)* change what people see, so tell Sai; to change one, edit it here before its phase starts.
+
+### From the PDF
+
+| ID | Question | Answer | Status |
+|----|----------|------|--------|
+| D1 | Key prefix: `DC-` for all, or per client? | `DC-` for all. Per-client keys break when a task moves project | Agreed |
+| D2 | Default reviewer per task type | None. The reviewer is picked per task. Revisit with automations (T3) | Agreed |
+| D3 | Working hours / capacity | 10:00–19:00 IST, Mon–Sat, 7 h/day (PDF proposal) | Agreed |
+| D4 | Escalation timings | Keep 0/24/48/72 h for all priorities in T1 | Agreed |
+| D5 | Morning summary channel | In-app only. Email later (D16). No WhatsApp | Agreed |
+| D6 | Realtime technology | Supabase Realtime (already on Supabase; no new service) | Agreed |
+
+### Ours (the PDF does not cover our schema)
+
+| ID | Question | Answer | Status |
+|----|----------|------|--------|
+| D7 | Subtasks: merge `subtasks` into `tasks.parent_id`, or keep the table? | Merge (PDF model). One task shape, one set of screens. Max depth 2 | Agreed |
+| D8 | **People "dependencies"** have no place in the PDF model (its `task_dependencies` links tasks). *(Sai)* | Teammates in `task_tags` → followers (`task_followers`). A client dependency on an open task → status Waiting on client with `waiting_note` "Waiting on <client>" | Agreed |
+| D9 | **Client assignees** (`task_assignees.client_id`); the PDF allows team members only. *(Sai)* | Clients stop being assignees. Migrate: assignee = raiser, status Waiting on client, `client_visible = true` | Agreed |
+| D10 | **Client portal visibility.** `client_visible` defaults to false, so migrating hides every task clients see today. *(Sai)* | Existing tasks: `client_visible = true`. New tasks also default `true` until Phase 5 ships the toggle, then default `false`. From Phase 2 client RLS adds `and client_visible`. Client pages keep their routes (UI out of scope) | Agreed |
+| D11 | Internal tasks have no project, but `tasks_project_xor` needs exactly one | Replace with: `workspace = 'internal'` → no project; `workspace = 'client'` → exactly one | Agreed |
+| D12 | DB-enforced permissions vs "roles in UI only" (accepted V1) | Enforce for task tables in RLS with `security definer` helper functions (PDF requires it). Only the task tables change | Agreed |
+| D13 | Rule exceptions: RULES §6 forbids realtime in services, §7 prefers no RPCs / triggers / audit chains | Allow, for tasks only: (a) RPCs `task_transition`, `task_bulk`, `task_add_dependency` (atomic + checks); (b) one `after update` trigger on `tasks` writing `task_activity` for title, due, priority, reviewer; (c) `services/tasks/taskRealtimeService.ts` returns a subscribe / unsubscribe pair, used by one hook. Update RULES §6–7 with these exceptions | Agreed |
+| D14 | Rich-text description (PDF) needs an editor dependency | T1: keep plain text + existing mention picker. Rich text later, as its own phase | Agreed |
+| D15 | Upload limit: PDF wants 200 MB; Supabase Storage default is 50 MB | 50 MB in T1; raise the bucket limit later if the plan allows | Agreed |
+| D16 | Job runner for reminders, escalation, summary, recurrence | `pg_cron` calling SQL functions for in-app notifications. Email (summary) through an Edge Function with the Resend key as a Supabase secret, added later | Agreed |
+| D17 | Feature folder name | Keep `src/features/tasks-management/` and `src/services/tasks/` (no mass move). Only the team route changes | Agreed |
+| D18 | Test task "test" (28 Oct) | Soft delete (`deleted_at`), not the PDF's hard delete: same result on screen, and reversible | Agreed |
+| D19 | Scope cuts (see [Not building](#not-building)) *(Sai)* | Agreed as listed. Emoji reactions are cut too | Agreed |
+
+## Target model
+
+Names follow our conventions; people are `team_members.id` (the PDF's `users`).
+
+### `tasks` (extend the existing table)
+
+New columns: `key` (text unique, from sequence `task_key_seq`, `DC-<n>`, never reused), `parent_id` (→ tasks), `workspace` (`client` | `internal`), `type` (`design`, `video_edit`, `copy`, `ads`, `posting`, `report`, `meeting`, `admin`, `other`), `reviewer_id` (→ team_members), `start_date`, `due_at` (timestamptz), `due_has_time` (bool; false = 19:00 IST), `estimate_minutes`, `labels` (text[]), `blocked_reason`, `waiting_note`, `client_visible` (bool; default per D10), `sort_order` (float), `started_at`, `completed_at`, `cancelled_at`, `reopened_count` (int, default 0), `version` (int, for optimistic locking), `deleted_at`.
+
+Changed: `status` → `todo`, `in_progress`, `in_review`, `waiting_on_client`, `blocked`, `done`, `cancelled`. `priority` adds `urgent`. `raised_by` = existing `created_by_team_member_id` (no rename).
+
+Removed in the cleanup phase only: `eta_date`, `eta_time`, `assigned_to_team_member_id`, `client_id`, `dependency_client_id`.
+
+Kept as join tables (our pattern, gives FKs and simple RLS) instead of the PDF's arrays: `task_assignees` (first by `created_at` = owner) and new `task_followers`. `tracked_minutes` is a sum over `time_entries`, not a column.
+
+### Other tables
+
+| PDF table | Here | Phase |
+|-----------|------|-------|
+| `task_checklist_items` | New | 8 |
+| `task_dependencies` | New (task → task, finish-to-start) | 8 |
+| `task_comments` | Rename `task_messages`; add `parent_comment_id`, `edited_at`, `deleted_at` if missing | 9 |
+| `task_attachments` | New + Storage bucket `task-attachments` (signed URLs) | 9 |
+| `task_activity` | New | 1 |
+| `notifications` | Extend: `task_id`, `actor_id`, `done_at`, `snoozed_until`; new `notification_type` values | 10 |
+| `saved_views` | New `task_saved_views`, same shape as the CRM saved views (`crmPreferencesService`) | 6 |
+| `user_capacity` | New `team_member_capacity` | 14 |
+| `task_recurrences`, `task_templates` | New | 15 |
+| `time_entries` | New `task_time_entries` | 16 |
+| `automation_rules` (+ run log) | New | 17 |
+
+### Lifecycle
+
+Exactly the PDF's "Task lifecycle" table: actions, who may run them, required inputs, side effects. The rules live in one pure util, `utils/taskTransitions.ts` (action → allowed from-statuses, roles, required fields), tested, and mirrored in the `task_transition` RPC, which is the only way status changes. Derived flags (Overdue, Due soon, Blocked by dependency, Unassigned reviewer) are computed in utils, never stored.
+
+### Screens and shared pieces
+
+| Need | Use |
+|------|-----|
+| Sections (My Tasks, All tasks, Projects, Inbox, Reports) | Layout route + `UnderlineTabs` + one shared header, as CRM does (`CrmLayout`, `CrmSection`; [DESIGN.md](../engineering/DESIGN.md)). On mobile the tabs scroll; no new bottom bar |
+| View switch (List, Board, Calendar, …) | `SegmentedControl` |
+| List | `DirectoryTable` (+ `useBulkSelectColumns`, `usePersistedColumnIds`) |
+| Board | Copy `crm/components/LeadsBoard` (native drag, `VirtualizedList` columns) |
+| Drawer | shadcn `sheet` (right, 720 px; full screen below `md`) |
+| Filters | `ListingFiltersChrome` / `ListingFiltersSheet` + `ListingSearchInput`; values in the URL via `useUrlParam` |
+| Data | `useFetch`; reload on events with `useWindowEvents` |
+| Dialogs, confirm | `useFormDialogState`, `useDialogConfirm`, `ConfirmationModal` |
+| Chat | `features/chat/hooks/useChatThread` + existing `TaskChat` |
+| Toasts | `showToast` / `showActionToast` on every write and failure |
+| Badges | `TaskPriorityBadge`, `TaskStatusBadge` (extend, do not copy) |
+| Dates | `date-fns` (already installed) |
+
+New dependencies need owner approval first. Command menu (Cmd/Ctrl+K): shadcn `command` (adds `cmdk`).
+
+## Not building
+
+Agreed (D19). Each item can return as its own phase later.
+
+- REST `/api/*` layer or WebSocket service (Supabase tables, RPCs, Realtime instead).
+- Offline edit queue (NFR "queued for 1 minute"): show "Saving…" and an error toast instead.
+- Virus scan, video poster and thumbnail generation: the browser previews images, PDFs and videos directly.
+- Free-text RRULE: repeat presets only.
+- A generic automation builder in T3's first cut: the three default rules ship as fixed, switchable rules first (Phase 17).
+- Emoji reactions on comments.
+- WhatsApp summary (D5).
+
+## Phases
+
+T1 = Phases 0–12 (PDF Release T1 – Core). T2 = 13–16. T3 = 17–18.
+
+### Phase 0 — Decisions (no code) ✅ 2026-12-14
+
+D1–D19 answered, RULES §6–7 updated for D13, TASKS.md and MEMORY.md updated.
+
+### Phase 1 — Schema foundation (additive): `113` written, waiting to be applied
+
+**Needs:** D1, D7, D11, D13.
+
+- Migration `113_task_management_foundation.sql`: add the new `tasks` columns (nullable at first), `task_key_seq`, `task_followers`, `task_activity`, indexes (`status + due_at`, `parent_id`, `key`, `task_activity(task_id, created_at)`; project columns are already indexed). Widen the `status` and `priority` checks to allow **both** old and new values. Replace `tasks_project_xor` per D11. The `task_activity` trigger (D13b).
+- No data changes, no UI changes. The current app keeps working.
+- Add the new columns to `TASK_SELECT` and the domain types only if a phase needs them; not yet.
+
+**Done when:** migration applied; current task pages work unchanged. Apply it: [database.md](../engineering/database.md).
+
+### Phase 2 — Data migration
+
+**Needs:** D8, D9, D10, D18.
+
+- Migration `114_task_management_data.sql`, re-runnable (every statement guarded, e.g. `where key is null`). Run first on a copy (Supabase branch or a dump restored locally), then live.
+- Mapping (PDF "Migration mapping" + D8–D10): keys `DC-1…` by `created_at`; `pending` → `todo` (or `in_progress` if an assignee wrote in chat); `completed` → `done` with `completed_at = updated_at`; `eta_date + eta_time` (IST) → `due_at` (UTC), and 19:00 → `due_has_time = false`; type `other`; subtasks → `tasks` rows with `parent_id`, their assignees into `task_assignees`, their messages into `task_messages` (D7); `task_tags` → `task_followers` (D8); client assignees and client dependencies per D8 / D9; `client_visible` per D10; delete the test task.
+- In the same change, switch the current UI to the new fields so the app works after the migration: status / priority constants, `due_at` in forms and lists, subtask screens read child tasks. Keep the old routes.
+- Tighten the `status` / `priority` checks to new values only; give `key` its default from `task_key_seq` (grant usage to `authenticated`); make `key` and `due_at` not null.
+- A count check query (tasks by status before and after) saved in the migration header comment; spot-check 20 tasks with the owner.
+
+**Done when:** counts match; old pages show migrated data; no reads of `eta_*` or `subtasks` remain (`grep -rn "eta_date\|SUBTASKS" src`).
+
+### Phase 3 — Lifecycle and permissions
+
+**Needs:** D12, D13.
+
+- Util `utils/taskTransitions.ts` + tests: every row of the PDF lifecycle table, allowed and rejected.
+- Migration: RPC `task_transition(task_id, action, comment, reason, reviewer_id)` — checks role and rules, sets timestamps / counters, writes `task_activity`, inserts notifications, raises a clear error (shown in a toast). RLS on `tasks` and task child tables per the PDF permissions table, through helper functions (`can_see_task`, `can_edit_task`), plus the D10 client rule.
+- Service `services/tasks/taskTransitionService.ts` (one function). Status selects in the UI become action buttons from the util. `PATCH`-style updates never send `status`.
+- Optimistic locking: updates send `version`; a 0-row update shows "Updated by someone else — reload?".
+- Tests via direct Supabase calls as Admin, Project manager, Member, Other member (QA checklist).
+
+**Done when:** every transition works for allowed roles and fails for others, from the UI and from direct calls.
+
+### Phase 4 — New route and My Tasks
+
+- Routes: `/team-portal/tasks` (layout + `UnderlineTabs`: My Tasks, All tasks, Projects, Inbox), `/team-portal/tasks/:key`. Redirect `/team-portal/tasks-management` and `/:taskId` (look up key by id) to the new URLs. Update nav links.
+- My Tasks sections (FR-1) from a pure util `utils/myTaskSections.ts` (tested at 23:59 / 00:00 IST): Overdue, Today, Upcoming (7 days), Later, No date, Waiting on others, Review requests. Collapsible, with counts. Empty state "You're clear for today" + next task.
+- Drag between Today / Upcoming / Later changes `due_at`; out of Overdue asks for a reason (dialog). "View as" picker for Admin / Manager via `rbac.ts`.
+- All tasks / Projects tabs reuse the current list until Phase 6.
+
+**Done when:** My Tasks is the default page and works at 375 px.
+
+### Phase 5 — Task drawer and task page
+
+- Drawer (sheet) opened by `?task=DC-142` (`useUrlParam`); Esc closes; J / K move within the current list.
+- Migration: `client_visible` default becomes `false` (D10); the toggle ships in this phase.
+- Header (key, title edit in place, action button, priority, Overdue chip, menu: copy link, duplicate, convert to subtask, move project, delete with `ConfirmationModal`). Properties panel edits in place, saves on blur, "Undo" toast. Body: description, Subtasks (inline quick add). Bottom tabs: Comments · Activity (`task_activity`).
+- `/team-portal/tasks/:key` renders the same pieces in two columns. Retire the old detail and subtask detail pages (redirect).
+
+**Done when:** every task opens in the drawer from any list and by link.
+
+### Phase 6 — List, Board, filters, search, saved views
+
+- View switch in the URL. List on `DirectoryTable`: group by Status / Assignee / Project / Priority / Due / Type / None; columns chosen and kept (`usePersistedColumnIds`); inline edit; multi-select.
+- Board: copy `LeadsBoard`; drag runs the transition (asks for reason / reviewer when required); per-column count and estimate.
+- Filters (FR-5) as URL params, AND across filters, OR within one. Pure `utils/taskFilters.ts` + tests. Sort: Due, Priority, Created, Updated, Manual (`sort_order`).
+- Saved views: `task_saved_views` table + service, copied from CRM saved views; six system views as constants.
+- Search: Cmd/Ctrl+K command menu (shadcn `command`) over key, title, description, people, projects; typing a key opens it. List / Board use `VirtualizedList` past 100 rows.
+
+**Done when:** all PDF filters, both views and saved views work; List loads under 800 ms with 200 open tasks.
+
+### Phase 7 — Create: quick add, full form, duplicate
+
+- Quick add box on lists and board columns, and `Q` / `C` anywhere. Pure parser `utils/quickAddParser.ts` (`@person`, `!priority`, `#type`, dates such as "tomorrow 5pm", "fri") returning `Result<…>`, with the PDF's 30 test phrases as tests. Parsed parts shown as chips before save.
+- Full form (Shift+Enter / "More options") extends the current `TaskDialog`: every new field. Past due date warns ("Create as overdue?"), does not block.
+- Duplicate copies fields, checklist and subtasks; not comments, time or history.
+
+**Done when:** the 30 phrases pass and quick add saves optimistically.
+
+### Phase 8 — Checklist, dependencies, subtasks rules
+
+- `task_checklist_items` + service: add, tick, reorder (drag), convert to subtask. Drawer shows "3/5".
+- `task_dependencies` + RPC `task_add_dependency` rejecting cycles with "Would create a loop: DC-12 → DC-15 → DC-12". Drawer "Blocked by" / "Blocking", searchable. Lock icon + tooltip on blocked rows.
+- Complete is refused while blockers or subtasks are open; "Complete anyway" (Manager / Admin), "Leave them open" (Admin) per FR-6. Unblocked tasks notify their assignees (from the transition RPC).
+
+**Done when:** QA items for cycles and blocked completion pass.
+
+### Phase 9 — Comments, realtime, attachments
+
+- Rename `task_messages` → `task_comments` (migration + `DB.TASK_COMMENTS`); threads, edited / deleted markers, task-key chips with live status. Keep `useChatThread`.
+- Realtime (D6, D13c): one hook subscribes to the open task's comments and row; lists subscribe to `tasks` changes and refetch. Updates show within 2 s; remove the "refresh after send" note from PRD.
+- Unread comment count on rows; the drawer scrolls to the first unread.
+- Attachments: Storage bucket (D15 limit), `task_attachments` rows, drop zone in the drawer and in comments; inline image / PDF / video preview.
+
+**Done when:** two browsers see each other's comments, status and field changes within 2 s.
+
+### Phase 10 — Inbox and in-app notifications
+
+- Extend `notifications` (columns + types: assigned, review requested, changes requested, mention, comment on followed task, status changed on raised task, due reminder, overdue, unblocked, escalation). Inserts come from the transition RPC and the comment / assignee services.
+- Inbox tab: grouped by task, open, Done (`E`), snooze (1 h, tomorrow, next week), mark all done; count on the bell. Keep the current notifications page working for other types.
+- Followers: raiser and assignees follow automatically.
+
+**Done when:** each event type creates exactly one item for the right people.
+
+### Phase 11 — Bulk actions and shortcuts
+
+- Bulk bar on `useBulkSelectColumns`: status (valid transitions only), assignee, reviewer, priority, due (set or shift N days), project, labels, delete (Admin, `ConfirmationModal`). RPC `task_bulk` runs one transaction and returns per-task results. Undo for 10 s (toast action).
+- Shortcuts from one constants file (`constants/taskShortcuts.ts`) and one hook; `?` opens the sheet. Ignored while typing in inputs.
+
+**Done when:** every PDF shortcut works and bulk changes can be undone.
+
+### Phase 12 — Reminders and escalation (jobs)
+
+**Needs:** D4, D5, D16.
+
+- `pg_cron` jobs calling SQL functions: `due_reminders` (5 min; 2 h before, or 10:00 IST for date-only, plus "Remind me"), `overdue_escalation` (15 min; 0 / 24 / 48 / 72 h, once per step, stops when the task is updated), `morning_summary` in-app (09:30 IST, Mon–Sat, only if non-empty), `job_health` (hourly). A `task_job_runs` table logs every run; failures notify Admins.
+- Update [php-features.md](../engineering/php-features.md) (task digest replaced) and MEMORY.
+
+**Done when:** each job logs runs and the health alert fires when a job is stopped. **T1 is complete**: run the PDF QA checklist, then the cleanup below.
+
+#### T1 cleanup (after owner sign-off on live data)
+
+Migration dropping `subtasks`, `subtask_assignees`, `task_tags`, `eta_date`, `eta_time`, `assigned_to_team_member_id`, `client_id`, `dependency_client_id`; remove their `DB` entries, selects and dead code (`grep` first).
+
+### Phase 13 — Calendar and Timeline (T2)
+
+Calendar month / week by `due_at`, multi-day spans with `start_date`, drag to reschedule, drag on an empty day creates a task. Timeline: bars from start to due, grouped by project or assignee, dependency arrows, drag to shift, warning when a dependency would break. View-only on mobile.
+
+### Phase 14 — Workload and capacity (T2)
+
+`team_member_capacity` (D3 defaults, leaves). Pure util for cells (estimate spread evenly from start to due, no estimate = 1 h; green ≤ 80 %, amber ≤ 100 %, red above), tested. Grid of people × 14 days; click a cell for its tasks; drag to another person or day. Leave warning in the create form.
+
+### Phase 15 — Recurring tasks and templates (T2)
+
+`task_templates` (Settings → Task templates; global or per project; subtasks with relative offsets; five seed templates) and `task_recurrences` (presets only). `recurrence_spawner` job (01:00 IST) creates exactly one next instance; "This task only / This and future" on edit. Tests across month ends and leap years.
+
+### Phase 16 — Time tracking (T2)
+
+`task_time_entries`; one running timer per user (enforced in SQL); timer in the drawer, rows and top bar; manual entries; "How long did this take?" on completion; tracked over 120 % of estimate highlighted.
+
+### Phase 17 — Automations (T3)
+
+The three default rules first (overdue 48 h → notify PM; all subtasks done → parent In review; type design → reviewer = PM) as switchable rules with a run log and loop protection (3 runs per task per minute). The general trigger / condition / action builder only if Sai still needs it after that.
+
+### Phase 18 — Reports (T3)
+
+Reports tab with the view filters: on-time rate (excluding Waiting on client time), throughput, overdue ageing, cycle time, review turnaround, estimate accuracy. SQL views or one RPC per report; charts through `chart.tsx`; each links to the filtered list; CSV export.
