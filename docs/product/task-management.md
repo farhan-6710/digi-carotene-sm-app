@@ -190,7 +190,7 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Needs:** D12, D13. Split so the live app never breaks: actions first, locking down after they are deployed.
 
-#### Phase 3a — Action buttons: code done, `117` waiting to be applied
+#### Phase 3a — Action buttons: ✅ 2026-12-14
 
 - `utils/taskTransitions.ts` + tests (rules in `constants/taskTransitions.ts`, the PDF lifecycle table).
 - Migration `117_task_transition.sql`: RPC `task_transition(task_id, action, note, reviewer_id)` checks role and rules, sets timestamps and counters, writes `task_activity`, sends notifications. Additive only.
