@@ -4,9 +4,9 @@ Where the project stands. Update at the end of every task. History lives in `git
 
 ## Now
 
-- Task management rebuild ([task-management.md](../product/task-management.md)): Phases 0–1 done (`113` applied 2026-12-14). Phase 2a done (`114` applied 2026-12-14). Phase 2b done (`115` applied 2026-12-14). Phase 2c: code done, `116` not yet applied. Planned pause: after Phase 5.
+- Task management rebuild ([task-management.md](../product/task-management.md)): Phases 0–1 done (`113` applied 2026-12-14). Phase 2a done (`114` applied 2026-12-14). Phase 2b done (`115` applied 2026-12-14). Phase 2c done (`116` applied 2026-12-14). Next: Phase 3. Planned pause: after Phase 5.
 
-Migrations up to `115` are applied (archive `001`–`111` by hand; new ones through the CLI, see [database.md](./database.md)).
+All database migrations are applied (archive `001`–`111` by hand; new ones through the CLI, see [database.md](./database.md)).
 
 ## Waiting on the owner (only things code cannot do)
 
