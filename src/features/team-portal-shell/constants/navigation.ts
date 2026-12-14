@@ -31,7 +31,7 @@ export const primaryNav: NavItem[] = [
   { label: "Posts", to: `${teamBasePath}/posts-management`, icon: "posts" },
   {
     label: "Tasks",
-    to: `${teamBasePath}/tasks-management`,
+    to: `${teamBasePath}/tasks`,
     icon: "tasks",
   },
   {

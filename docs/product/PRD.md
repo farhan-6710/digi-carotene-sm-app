@@ -23,7 +23,7 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 | Clients | `/team-portal/clients-management` | Brands with `is_active`; detail lists projects and plans |
 | Projects | `/team-portal/projects-management` (SM) · `/dev-projects-management` · `/other-projects-management` | Sidebar dropdown. All have optional start and ETA dates. |
 | Postings calendar | `/team-portal/posts-management` | Month grid; client/project filters in the URL; the day page reuses them |
-| Tasks | `/team-portal/tasks-management` | Project tasks; tabs All · Raised by me · Raised for me; filters; detail with chat and subtasks |
+| Tasks | `/team-portal/tasks` | My Tasks (default): Overdue, Today, Upcoming, Later, No date, Waiting on others, Review requests; admins can view as a teammate. All tasks: tabs All · Raised by me · Raised for me, filters; detail with chat and subtasks |
 | Production planner | `/team-portal/production-planner` | Plans per client (`?client=`); content items with approvals and shoot completion |
 | Shoot bookings | `/team-portal/shoot-bookings` | Every client booking (under Projects Management) |
 | Sales CRM | `/team-portal/crm` → Today | Today, Leads (incl. Deleted), Board, Meetings, Overview, Settings ([sales-crm.md](./sales-crm.md)) |

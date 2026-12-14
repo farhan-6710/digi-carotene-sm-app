@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
+import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
 import { useTasksManagementList } from "@/features/tasks-management/hooks/useTasksManagementList";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
@@ -22,8 +23,8 @@ export function TasksManagementPage() {
 
   return (
     <PageShell
-      heading="Task Management"
-      description="Create and assign project tasks. Admins and project managers see full oversight for their scope."
+      heading="Tasks"
+      description="Create and assign project tasks."
       error={list.error}
       actions={
         can("tasks.create") ? (
@@ -41,6 +42,7 @@ export function TasksManagementPage() {
         ) : null
       }
     >
+      <TasksTabs activeId="all" />
       <TasksTable
         tasks={list.filteredTasks}
         isLoading={list.isLoading}

@@ -39,6 +39,8 @@ export type TaskAssigneeRef = {
 
 export type Task = {
   id: string;
+  key: string;
+  parent_id: string | null;
   /** SM project id when set; mutually exclusive with Dev/Other. */
   sm_project_id: string | null;
   /** Dev project id when set; mutually exclusive with SM/Other. */

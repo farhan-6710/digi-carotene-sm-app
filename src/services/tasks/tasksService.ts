@@ -108,3 +108,10 @@ export async function fetchTaskById(taskId: string): Promise<Task | null> {
   if (!data) return null;
   return mapTaskRow(data as TaskRow);
 }
+
+/** Every unfinished task and subtask the signed-in person may see; the database limits the rows. */
+export async function fetchOpenWork(): Promise<Task[]> {
+  const { data, error } = await supabase.from(DB.TASKS.TABLE).select(DB.TASKS.SELECT).not("status", "in", "(done,cancelled)");
+  if (error) throw error;
+  return toTasks(data);
+}

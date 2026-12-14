@@ -208,10 +208,15 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 ### Phase 4 — New route and My Tasks
 
-- Routes: `/team-portal/tasks` (layout + `UnderlineTabs`: My Tasks, All tasks, Projects, Inbox), `/team-portal/tasks/:key`. Redirect `/team-portal/tasks-management` and `/:taskId` (look up key by id) to the new URLs. Update nav links.
-- My Tasks sections (FR-1) from a pure util `utils/myTaskSections.ts` (tested at 23:59 / 00:00 IST): Overdue, Today, Upcoming (7 days), Later, No date, Waiting on others, Review requests. Collapsible, with counts. Empty state "You're clear for today" + next task.
-- Drag between Today / Upcoming / Later changes `due_at`; out of Overdue asks for a reason (dialog). "View as" picker for Admin / Manager via `rbac.ts`.
-- All tasks / Projects tabs reuse the current list until Phase 6.
+#### Phase 4a — Route and My Tasks: ✅ 2026-12-14
+
+- `/team-portal/tasks` (My Tasks) and `/team-portal/tasks/all` (the earlier list), tabs on both; `/team-portal/tasks-management/*` redirects.
+- Sections from `utils/myTaskSections.ts` (tested at India midnight), collapsible with counts; empty state; "View as" for admins and managers.
+- Detail URLs still use the task id; keys in URLs come with the Phase 5 drawer. Projects and Inbox tabs appear with the phases that build them.
+
+#### Phase 4b — Move between sections
+
+- Drag (and a "Move" menu for touch) between Today / Upcoming / Later changes `due_at` to today, +1 or +7 days; moving out of Overdue asks for a reason, kept in `task_activity` (needs a small migration).
 
 **Done when:** My Tasks is the default page and works at 375 px.
 
