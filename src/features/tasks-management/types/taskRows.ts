@@ -46,6 +46,7 @@ export type TaskRow = {
   reviewer_id: string | null;
   blocked_reason: string | null;
   waiting_note: string | null;
+  version: number;
   created_at: string;
   updated_at: string;
   projects: Rel<NestedProject>;
@@ -72,6 +73,7 @@ export type SubtaskRow = {
   reviewer_id: string | null;
   blocked_reason: string | null;
   waiting_note: string | null;
+  version: number;
   created_at: string;
   updated_at: string;
   created_by: Rel<TaskMemberRef>;

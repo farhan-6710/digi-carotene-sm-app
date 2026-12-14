@@ -33,7 +33,7 @@ export function useSubtaskDialogSave({
     await runSave(async () => {
       const { value: payload } = built;
       if (editingId) {
-        await updateSubtask(editingId, payload);
+        await updateSubtask(editingId, { ...payload, version: values.version });
         return `"${payload.title}" updated successfully.`;
       }
       await createSubtask(payload, { teamMemberId });

@@ -18,6 +18,7 @@ import {
   replaceTaskFollowers,
 } from "@/services/tasks/taskLinksService";
 import { notifyTaskCreated } from "@/services/tasks/taskNotifyService";
+import { assertTasksDeleted, assertTaskUpdated } from "@/services/tasks/taskWriteGuards";
 
 async function fetchFullTask(taskId: string): Promise<Task> {
   const { data, error } = await supabase
@@ -70,13 +71,17 @@ export async function createTask(input: CreateTaskInput, createdByTeamMemberId: 
 export async function updateTask(taskId: string, input: UpdateTaskInput): Promise<Task> {
   const cols = toTaskUpdateColumns(input);
 
-  if (input.assigneeTeamMemberIds !== undefined || input.assigneeClientIds !== undefined) {
-    await replaceTaskAssignees(taskId, input.assigneeTeamMemberIds ?? [], input.assigneeClientIds ?? []);
+  // The task row goes first, so a stale edit changes nothing.
+  if (Object.keys(cols).length > 0) {
+    let query = supabase.from(DB.TASKS.TABLE).update(cols).eq("id", taskId);
+    if (input.version !== undefined) query = query.eq("version", input.version);
+    const { data, error } = await query.select("id");
+    if (error) throw error;
+    assertTaskUpdated(data);
   }
 
-  if (Object.keys(cols).length > 0) {
-    const { error } = await supabase.from(DB.TASKS.TABLE).update(cols).eq("id", taskId);
-    if (error) throw error;
+  if (input.assigneeTeamMemberIds !== undefined || input.assigneeClientIds !== undefined) {
+    await replaceTaskAssignees(taskId, input.assigneeTeamMemberIds ?? [], input.assigneeClientIds ?? []);
   }
 
   if (input.followerIds !== undefined) {
@@ -89,14 +94,16 @@ export async function updateTask(taskId: string, input: UpdateTaskInput): Promis
 }
 
 export async function deleteTask(taskId: string): Promise<void> {
-  const { error } = await supabase.from(DB.TASKS.TABLE).delete().eq("id", taskId);
+  const { data, error } = await supabase.from(DB.TASKS.TABLE).delete().eq("id", taskId).select("id");
   if (error) throw error;
+  assertTasksDeleted(data, 1);
 }
 
 export async function deleteTasksByIds(ids: string[]): Promise<void> {
   const unique = [...new Set(ids.filter(Boolean))];
   if (unique.length === 0) return;
 
-  const { error } = await supabase.from(DB.TASKS.TABLE).delete().in("id", unique);
+  const { data, error } = await supabase.from(DB.TASKS.TABLE).delete().in("id", unique).select("id");
   if (error) throw error;
+  assertTasksDeleted(data, unique.length);
 }

@@ -12,6 +12,8 @@ import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssignee
 import { followerKeysFromTask } from "@/features/tasks-management/utils/taskFollowerUtils";
 
 export type TaskFormValues = {
+  /** Version of the record being edited. */
+  version?: number;
   /** Encoded `sm:<id>`, `dev:<id>`, or `other:<id>` key. */
   projectKey: string;
   /** Encoded `team:<id>` / `client:<id>` keys. */
@@ -46,6 +48,7 @@ export function taskToFormValues(task: Task): TaskFormValues {
   return {
     projectKey,
     assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
+    version: task.version,
     title: task.title,
     description: task.description ?? "",
     followerKeys: followerKeysFromTask(task),

@@ -66,6 +66,7 @@ export function mapTaskRow(row: TaskRow): Task {
     reviewer_id: row.reviewer_id,
     blocked_reason: row.blocked_reason,
     waiting_note: row.waiting_note,
+    version: row.version,
     created_at: row.created_at,
     updated_at: row.updated_at,
     projects,
