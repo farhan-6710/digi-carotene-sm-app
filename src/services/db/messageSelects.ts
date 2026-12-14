@@ -52,6 +52,7 @@ export const SUBTASK_SELECT = `
   reviewer_id,
   blocked_reason,
   waiting_note,
+  version,
   created_at,
   updated_at,
   created_by:team_members!created_by_team_member_id (

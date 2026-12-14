@@ -198,13 +198,13 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied and deployed; each action works from the UI for the right people.
 
-#### Phase 3b — Lock down
+#### Phase 3b — Lock down: code done, `118` waiting to be applied
 
-- RLS on `tasks` and task child tables per the PDF permissions table (`can_see_task`, `can_edit_task` helpers, plus the D10 client rule). Status can change only through `task_transition`.
-- Optimistic locking: updates send `version`; a 0-row update shows "Updated by someone else — reload?".
-- Tests via direct calls as Admin, Project manager, Member, Other member (QA checklist).
+- Migration `118_task_permissions.sql`: team RLS on `tasks`, `task_assignees`, `task_followers`, `task_messages`, `task_activity` per the PDF permissions table. Status, reviewer and raiser change only through `task_transition` (admins and managers exempt). `version` goes up on every update.
+- App: edits send `version` and say when someone else updated first; a refused delete shows why (`services/tasks/taskWriteGuards.ts`).
+- Client policies are unchanged; `client_visible` is Phase 5.
 
-**Done when:** every transition works for allowed roles and fails for others, from the UI and from direct calls.
+**Done when:** applied and deployed; each role can do what the table allows and no more.
 
 ### Phase 4 — New route and My Tasks
 

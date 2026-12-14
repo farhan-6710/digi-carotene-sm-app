@@ -12,6 +12,7 @@ import {
   toSubtaskUpdateColumns,
 } from "@/services/tasks/subtaskColumns";
 import { replaceTaskAssignees } from "@/services/tasks/taskLinksService";
+import { assertTasksDeleted, assertTaskUpdated } from "@/services/tasks/taskWriteGuards";
 
 const selectSubtasks = () =>
   supabase.from(DB.SUBTASKS.TABLE).select(DB.SUBTASKS.SELECT).not("parent_id", "is", null);
@@ -63,19 +64,28 @@ export async function createSubtask(
 export async function updateSubtask(id: string, input: UpdateSubtaskInput): Promise<Subtask> {
   const patch = toSubtaskUpdateColumns(input);
 
-  if (input.assigneeTeamMemberIds !== undefined) {
-    await replaceTaskAssignees(id, input.assigneeTeamMemberIds, []);
+  if (Object.keys(patch).length > 0) {
+    let query = supabase.from(DB.SUBTASKS.TABLE).update(patch).eq("id", id);
+    if (input.version !== undefined) query = query.eq("version", input.version);
+    const { data, error } = await query.select("id");
+    if (error) throw error;
+    assertTaskUpdated(data);
   }
 
-  if (Object.keys(patch).length > 0) {
-    const { error } = await supabase.from(DB.SUBTASKS.TABLE).update(patch).eq("id", id);
-    if (error) throw error;
+  if (input.assigneeTeamMemberIds !== undefined) {
+    await replaceTaskAssignees(id, input.assigneeTeamMemberIds, []);
   }
 
   return getSubtaskById(id);
 }
 
 export async function deleteSubtask(id: string): Promise<void> {
-  const { error } = await supabase.from(DB.SUBTASKS.TABLE).delete().eq("id", id).not("parent_id", "is", null);
+  const { data, error } = await supabase
+    .from(DB.SUBTASKS.TABLE)
+    .delete()
+    .eq("id", id)
+    .not("parent_id", "is", null)
+    .select("id");
   if (error) throw error;
+  assertTasksDeleted(data, 1);
 }

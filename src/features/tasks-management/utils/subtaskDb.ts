@@ -26,6 +26,7 @@ export function mapSubtaskRow(row: SubtaskRow): Subtask {
     reviewer_id: row.reviewer_id,
     blocked_reason: row.blocked_reason,
     waiting_note: row.waiting_note,
+    version: row.version,
     created_at: row.created_at,
     updated_at: row.updated_at,
     created_by: pickRelation(row.created_by),

@@ -58,6 +58,7 @@ export type Task = {
   reviewer_id: string | null;
   blocked_reason: string | null;
   waiting_note: string | null;
+  version: number;
   created_at: string;
   updated_at: string;
   /** Resolved SM, Dev, or Other project for display. */
@@ -99,6 +100,7 @@ export type Subtask = {
   reviewer_id: string | null;
   blocked_reason: string | null;
   waiting_note: string | null;
+  version: number;
   created_at: string;
   updated_at: string;
   created_by: TaskMemberRef | null;

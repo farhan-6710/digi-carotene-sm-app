@@ -18,6 +18,8 @@ export type CreateTaskInput = {
 };
 
 export type UpdateTaskInput = {
+  /** Refuses the update if the record changed since this version. */
+  version?: number;
   smProjectId?: string | null;
   devProjectId?: string | null;
   otherProjectId?: string | null;
@@ -44,6 +46,8 @@ export type CreateSubtaskInput = {
 };
 
 export type UpdateSubtaskInput = {
+  /** Refuses the update if the record changed since this version. */
+  version?: number;
   title?: string;
   description?: string;
   assigneeTeamMemberIds?: string[];
