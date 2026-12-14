@@ -170,7 +170,7 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 **Done when:** applied; every task has a key and `due_at`; counts by status unchanged.
 
-#### Phase 2b — New status and due fields: code done, `115` waiting to be applied
+#### Phase 2b — New status and due fields: ✅ 2026-12-14
 
 - Migration `115_task_statuses_and_due.sql`: `pending` → `todo` (`in_progress` if an assignee wrote in chat), `completed` → `done`, on tasks **and subtasks**; `eta_date` / `eta_time` become optional on tasks; a trigger keeps `completed_at` until Phase 3's RPC.
 - App: tasks read and write `due_at` through `utils/taskDueUtils.ts`. The domain type still exposes `eta_date` / `eta_time` (derived), so screens are unchanged. Subtasks keep their own columns until 2c.
