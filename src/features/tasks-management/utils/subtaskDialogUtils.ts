@@ -5,7 +5,6 @@ export function canSaveSubtaskDialog(
 ): boolean {
   return (
     values.title.trim().length > 0 &&
-    values.description.trim().length > 0 &&
     values.assigneeKeys.length > 0 &&
     Boolean(
       values.eta?.time.trim() &&

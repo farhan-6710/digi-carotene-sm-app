@@ -3,9 +3,11 @@ import { mapTaskActivityRow } from "@/features/tasks-management/utils/taskActivi
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 
-/** The id behind a key such as `DC-12`; `null` if missing or not visible to this person. */
-export async function fetchTaskRef(key: string): Promise<TaskRef | null> {
-  const { data, error } = await supabase.from(DB.TASKS.TABLE).select("id, parent_id").eq("key", key).maybeSingle();
+/** Looks a task up by key (`DC-12`) or id; `null` if missing or not visible to this person. */
+export async function fetchTaskRef(keyOrId: string): Promise<TaskRef | null> {
+  const column = /^[a-z]+-\d+$/i.test(keyOrId) ? "key" : "id";
+  const value = column === "key" ? keyOrId.toUpperCase() : keyOrId;
+  const { data, error } = await supabase.from(DB.TASKS.TABLE).select("id, parent_id, key").eq(column, value).maybeSingle();
   if (error) throw error;
   return data;
 }

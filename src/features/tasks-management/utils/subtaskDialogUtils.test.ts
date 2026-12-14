@@ -16,7 +16,7 @@ const filled = {
 };
 
 describe("canSaveSubtaskDialog", () => {
-  test("requires title, description, assignees and ETA ", () => {
+  test("requires title, assignees and ETA ", () => {
     expect(canSaveSubtaskDialog(emptySubtaskFormValues())).toBe(false);
     expect(canSaveSubtaskDialog(filled)).toBe(true);
   });

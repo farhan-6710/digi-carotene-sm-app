@@ -11,8 +11,7 @@ export const PostDetailPage = lazyRoutePage(() => import("@/features/posts-manag
 export const NotificationsPage = lazyRoutePage(() => import("@/features/notifications/pages/NotificationsPage"), "NotificationsPage");
 export const MyTasksPage = lazyRoutePage(() => import("@/features/tasks-management/pages/MyTasksPage"), "MyTasksPage");
 export const TasksManagementPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TasksManagementPage"), "TasksManagementPage");
-export const TaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TaskDetailPage"), "TaskDetailPage");
-export const SubtaskDetailPage = lazyRoutePage(() => import("@/features/tasks-management/pages/SubtaskDetailPage"), "SubtaskDetailPage");
+export const TaskPage = lazyRoutePage(() => import("@/features/tasks-management/pages/TaskPage"), "TaskPage");
 export const LeadsManagementPage = lazyRoutePage(() => import("@/features/crm/pages/LeadsManagementPage"), "LeadsManagementPage");
 export const LeadDetailPage = lazyRoutePage(() => import("@/features/crm/pages/LeadDetailPage"), "LeadDetailPage");
 export const CrmSettingsPage = lazyRoutePage(() => import("@/features/crm/pages/CrmSettingsPage"), "CrmSettingsPage");

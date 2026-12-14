@@ -1,7 +1,9 @@
+import type { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
+import type { TaskViewProps } from "@/features/tasks-management/types/taskView";
 import type { useTaskDetail } from "@/features/tasks-management/hooks/useTaskDetail";
-import type { Subtask, Task } from "@/features/tasks-management/types/types";
+import type { Task } from "@/features/tasks-management/types/types";
 
-export type TaskRef = { id: string; parent_id: string | null };
+export type TaskRef = { id: string; parent_id: string | null; key: string };
 
 export type TaskActivity = {
   id: string;
@@ -24,14 +26,15 @@ export type TaskDrawerProps = {
   onChanged: () => Promise<void>;
 };
 
-export type DrawerTaskProps = { taskId: string; onChanged: () => Promise<void> };
-
-export type DrawerSubtaskProps = { taskId: string; subtaskId: string; onChanged: () => Promise<void> };
-
 export type TaskDrawerTabId = "comments" | "activity";
 
 export type TaskActivityListProps = { taskId: string; version: number };
 
-export type DrawerHeaderProps = { task: Pick<Task | Subtask, "title">; taskKey: string; pagePath: string };
-
 export type DrawerTabsProps = { detail: ReturnType<typeof useTaskDetail>; task: Task };
+
+export type TaskViewBodyProps = TaskViewProps & { detail: ReturnType<typeof useTaskDetail>; task: Task };
+
+export type SubtaskEditDialogProps = {
+  parentTask: Task;
+  dialog: ReturnType<typeof useSubtaskDialog>["dialog"];
+};

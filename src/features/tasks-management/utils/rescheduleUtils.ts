@@ -7,8 +7,8 @@ const DAY_MS = 86_400_000;
 const END_OF_DAY = "7:00 PM";
 const LAST_MINUTE = "11:59 PM";
 
-export function isTaskOverdue(task: Task, now: Date): boolean {
-  if (!task.eta_date || !task.eta_time) return false;
+export function isTaskOverdue(task: Pick<Task, "eta_date" | "eta_time" | "status">, now: Date): boolean {
+  if (!task.eta_date || !task.eta_time || task.status === "done" || task.status === "cancelled") return false;
   return Date.parse(toTaskDueColumns(task.eta_date, task.eta_time).due_at) < now.getTime();
 }
 

@@ -229,15 +229,16 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 - Drawer: key, title, action buttons, Edit, details, subtasks, Comments · Activity. A subtask opens with its details, actions and activity.
 - `hooks/useTaskDetail.ts` is shared by the drawer and the task page. Reviewers can now open the tasks they review.
 
-#### Phase 5b — Client visibility: code done, `120` waiting to be applied
+#### Phase 5b — Client visibility: ✅ 2026-12-14
 
 - Migration `120_task_client_visibility.sql`: `client_visible` defaults to `false`, `client_can_access_task` requires it (D10), and a subtask follows its parent.
 - App: "Visible to client" switch in the task dialog, shown on task details. Existing tasks stay visible.
 
-#### Phase 5c — Edit in place and task page
+#### Phase 5c — Edit in place and task page: ✅ 2026-12-14
 
-- Header: title edit in place, priority, Overdue chip, menu (copy link, duplicate, convert to subtask, move project, delete with `ConfirmationModal`). Properties edit in place, save on blur, "Undo" toast. Subtask inline quick add.
-- `/team-portal/tasks/:key` renders the same pieces in two columns. Retire the old detail and subtask detail pages (redirect).
+- Header: key, Overdue chip, title and priority edited in place with "Undo"; menu with Copy link, Duplicate (tasks only) and Delete. Quick add for subtasks; a subtask description is optional.
+- `/team-portal/tasks/:key` (and old id and subtask links) render the same view as the drawer, in two columns (`pages/TaskPage.tsx`). The old detail pages are gone.
+- Left out on purpose: other fields are edited in the Edit dialog (which also moves a task to another project); "convert to subtask" is not built.
 
 **Done when:** every task opens in the drawer from any list and by link.
 

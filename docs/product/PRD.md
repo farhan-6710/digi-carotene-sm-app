@@ -71,6 +71,7 @@ A rebuild is planned: [task-management.md](./task-management.md). This section d
 - Status changes only through action buttons (Start, Send for review, Approve, Request changes, Complete, Waiting on client, Block, Resume, Reopen, Cancel), each limited to the right role.
 - A task opens in a side drawer from any list (`?task=DC-142`; Esc closes, J / K move), with comments and activity.
 - Clients see a task, its subtasks and chat only when "Visible to client" is on; new tasks start hidden.
+- Drawer and task page: rename and change priority in place (with Undo), copy link, duplicate, delete, quick-add subtasks.
 - Subtasks (child tasks) sit under chat on task detail; any teammate who can open the task can add one. Subtasks use the same action buttons. Clients can view subtasks, not change them.
 
 ### Production plans

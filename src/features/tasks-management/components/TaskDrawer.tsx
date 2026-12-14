@@ -1,5 +1,6 @@
-import { DrawerSubtask } from "@/features/tasks-management/components/DrawerSubtask";
-import { DrawerTask } from "@/features/tasks-management/components/DrawerTask";
+import { SubtaskView } from "@/features/tasks-management/components/SubtaskView";
+import { TaskView } from "@/features/tasks-management/components/TaskView";
+import { buildSubtaskDetailPath, buildTaskDetailPath } from "@/features/tasks-management/constants/routes";
 import { useTaskDrawer } from "@/features/tasks-management/hooks/useTaskDrawer";
 import type { TaskDrawerProps } from "@/features/tasks-management/types/taskDrawer";
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
@@ -12,16 +13,24 @@ export function TaskDrawer({ keys, onChanged }: TaskDrawerProps) {
     <Sheet open={Boolean(openKey)} onOpenChange={(open) => (open ? undefined : close())}>
       <SheetContent
         aria-describedby={undefined}
+        // Escape inside a text field cancels the edit, not the drawer.
+        onEscapeKeyDown={(event) => (event.target instanceof HTMLInputElement ? event.preventDefault() : undefined)}
         className="w-full gap-0 overflow-y-auto p-4 data-[side=right]:w-full data-[side=right]:sm:max-w-[720px] sm:p-6"
       >
         <SheetTitle className="sr-only">Task {openKey}</SheetTitle>
         {isLoading ? <LoadingSpinner /> : null}
         {!isLoading && !taskRef ? <p className="text-muted-foreground">{error ?? "Task not found."}</p> : null}
         {!isLoading && taskRef?.parent_id ? (
-          <DrawerSubtask key={taskRef.id} taskId={taskRef.parent_id} subtaskId={taskRef.id} onChanged={onChanged} />
+          <SubtaskView
+            key={taskRef.id} taskId={taskRef.id} parentId={taskRef.parent_id} taskKey={taskRef.key}
+            pagePath={buildSubtaskDetailPath(taskRef.parent_id, taskRef.id)} onChanged={onChanged} onDeleted={close}
+          />
         ) : null}
         {!isLoading && taskRef && !taskRef.parent_id ? (
-          <DrawerTask key={taskRef.id} taskId={taskRef.id} onChanged={onChanged} />
+          <TaskView
+            key={taskRef.id} taskId={taskRef.id} taskKey={taskRef.key}
+            pagePath={buildTaskDetailPath(taskRef.key)} onChanged={onChanged} onDeleted={close}
+          />
         ) : null}
       </SheetContent>
     </Sheet>
