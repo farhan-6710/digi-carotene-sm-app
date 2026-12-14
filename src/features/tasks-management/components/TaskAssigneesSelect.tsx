@@ -30,12 +30,12 @@ export function TaskAssigneesSelect({
       label="Assign to"
       placeholder={
         hasScope
-          ? "Add project teammates or client"
+          ? "Add project teammates"
           : "Select a project first"
       }
       emptyMessage={
         hasScope
-          ? "No project teammates or client available."
+          ? "No project teammates available."
           : "Select a project first."
       }
       excludeValues={excludeKeys}

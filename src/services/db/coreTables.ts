@@ -1,7 +1,7 @@
 import { APPROVAL_SELECT, PLAN_ASSIGNMENT_SELECT, POST_SELECT, PRODUCTION_PLAN_ITEM_SELECT, PRODUCTION_PLAN_SELECT } from "@/services/db/contentSelects";
 import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT, TASK_MESSAGE_SELECT } from "@/services/db/messageSelects";
 import { ASSIGNMENT_SELECT, DEV_ASSIGNMENT_SELECT, DEV_PROJECT_SELECT, OTHER_ASSIGNMENT_SELECT, OTHER_PROJECT_SELECT, PROJECT_SELECT } from "@/services/db/projectSelects";
-import { TASK_SELECT, TASK_TAG_SELECT } from "@/services/db/taskSelects";
+import { TASK_SELECT } from "@/services/db/taskSelects";
 
 /** Team, clients, projects, posts, plans, tasks, chat, todos. */
 export const CORE_TABLES = {
@@ -76,9 +76,9 @@ export const CORE_TABLES = {
     TABLE: "tasks",
     SELECT: TASK_SELECT,
   },
-  TASK_TAGS: {
-    TABLE: "task_tags",
-    SELECT: TASK_TAG_SELECT,
+  TASK_FOLLOWERS: {
+    TABLE: "task_followers",
+    SELECT: "task_id, team_member_id, created_at",
   },
   TASK_ASSIGNEES: {
     TABLE: "task_assignees",
@@ -93,12 +93,8 @@ export const CORE_TABLES = {
     SELECT: PROJECT_MESSAGE_SELECT,
   },
   SUBTASKS: {
-    TABLE: "subtasks",
+    TABLE: "tasks",
     SELECT: SUBTASK_SELECT,
-  },
-  SUBTASK_ASSIGNEES: {
-    TABLE: "subtask_assignees",
-    SELECT: "id, subtask_id, team_member_id, client_id, created_at",
   },
   TEAM_TODOS: {
     TABLE: "team_todos",

@@ -95,11 +95,11 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `tasks` | Task on **one** of SM (`sm_project_id`), Dev (`dev_project_id`), or Other (`other_project_id`); raiser, multi-assignees, priority, due date (`due_at`), status |
 | `task_followers` | People who follow a task (team only) |
 | `task_activity` | Task change history, written by a database trigger; the app only reads it |
-| `task_tags` | Task dependencies for extra teammates (`team_member_id`) |
+| `task_tags` | Unused since migration 116 (followers moved to `task_followers`) |
 | `task_assignees` | Task assignees: teammate **or** client per row |
 | `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
-| `subtasks` | Nested under a task; title + description; creator XOR; multi-assignees via `subtask_assignees` |
-| `subtask_assignees` | Subtask assignees: teammate **or** client per row |
+| `subtasks` | Unused since migration 116: a subtask is a `tasks` row with `parent_id` |
+| `subtask_assignees` | Unused since migration 116 (rows copied to `task_assignees`) |
 | `leads` | CRM leads: name, company, email, phone, `website`, `deal_type` (`retainer` / `one_time`: says whether `expected_value_monthly` is a monthly fee or a project total), industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |
 | `lead_notes` | Free-text notes on a lead |
 | `lead_attachments` | URL links stored on a lead (optional label) |

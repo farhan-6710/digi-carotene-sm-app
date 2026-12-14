@@ -53,7 +53,7 @@ export const TASK_SELECT = `
     id,
     member_name
   ),
-  task_tags (
+  task_followers (
     team_member_id,
     team_members ( id, member_name )
   ),
@@ -63,11 +63,4 @@ export const TASK_SELECT = `
     team_members ( id, member_name ),
     clients ( id, client_name )
   )
-`;
-
-export const TASK_TAG_SELECT = `
-  id,
-  task_id,
-  team_member_id,
-  created_at
 `;

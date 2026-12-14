@@ -9,12 +9,13 @@ import { fetchAssignedProjectIds } from "@/services/projects/projectsService";
 import { supabase } from "@/services/supabaseClient";
 import {
   fetchAssignedTaskIdsForMember,
-  fetchTaggedTaskIds,
+  fetchFollowedTaskIds,
 } from "@/services/tasks/taskLinksService";
 import { fetchProjectIdsWhere, type TaskProjectIdSets } from "@/services/tasks/taskProjectIdsService";
 import { isAdminOrManagerRole } from "@/shared/utils/rbac";
 
-const selectTasks = () => supabase.from(DB.TASKS.TABLE).select(DB.TASKS.SELECT);
+/** Top-level tasks only; child tasks are read by `subtasksService`. */
+const selectTasks = () => supabase.from(DB.TASKS.TABLE).select(DB.TASKS.SELECT).is("parent_id", null);
 const toTasks = (data: unknown[] | null): Task[] =>
   (data ?? []).map((row) => mapTaskRow(row as TaskRow));
 const newestFirst = { ascending: false } as const;
@@ -83,10 +84,10 @@ export async function fetchTasksForMember(
   }
 
   // Executives (and others): raised / assigned / deps, plus projects they manage.
-  const [raisedResult, assignedIds, taggedIds, managed] = await Promise.all([
+  const [raisedResult, assignedIds, followerIds, managed] = await Promise.all([
     selectTasks().eq("created_by_team_member_id", teamMemberId).order("updated_at", newestFirst),
     fetchAssignedTaskIdsForMember(teamMemberId),
-    fetchTaggedTaskIds(teamMemberId),
+    fetchFollowedTaskIds(teamMemberId),
     fetchProjectIdsWhere("manager_id", teamMemberId),
   ]);
 
@@ -94,7 +95,7 @@ export async function fetchTasksForMember(
 
   const [assigned, tagged, managedTasks] = await Promise.all([
     fetchTasksIn("id", assignedIds),
-    fetchTasksIn("id", taggedIds),
+    fetchTasksIn("id", followerIds),
     fetchTasksOnProjects(managed),
   ]);
 

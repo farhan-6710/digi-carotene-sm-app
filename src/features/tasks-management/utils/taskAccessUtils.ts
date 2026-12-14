@@ -22,7 +22,7 @@ export function filterTasksByTab(
         (assignee) => assignee.team_member_id === teamMemberId,
       ) ||
       task.assigned_to_team_member_id === teamMemberId ||
-      task.tagged_members.some((member) => member.id === teamMemberId),
+      task.followers.some((member) => member.id === teamMemberId),
   );
 }
 
@@ -72,7 +72,7 @@ export function canAccessTask(input: {
   if (task.projects?.manager_id === teamMemberId) return true;
   if (task.created_by_team_member_id === teamMemberId) return true;
   if (isTaskTeamAssignee(task, teamMemberId)) return true;
-  return task.tagged_members.some((member) => member.id === teamMemberId);
+  return task.followers.some((member) => member.id === teamMemberId);
 }
 
 /** Client portal: any task on this client's SM or Dev projects. */

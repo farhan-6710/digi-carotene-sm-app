@@ -16,7 +16,7 @@ export function buildSubtaskSavePayload(
 
   const { teamMemberIds, clientIds } = parseAssigneeKeys(values.assigneeKeys);
   if (teamMemberIds.length === 0 && clientIds.length === 0) {
-    return { ok: false, error: "Assign to at least one teammate or client." };
+    return { ok: false, error: "Assign to at least one teammate." };
   }
 
   return {

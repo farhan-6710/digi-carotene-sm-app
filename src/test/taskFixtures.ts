@@ -24,7 +24,7 @@ export function makeTask(overrides: Partial<Task> = {}): Task {
     dependency_client: null,
     created_by: null,
     assigned_to: null,
-    tagged_members: [],
+    followers: [],
     assignees: [],
     ...overrides,
   };

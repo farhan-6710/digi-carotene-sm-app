@@ -15,7 +15,7 @@ import {
 import {
   fetchTaskAssigneeTeamMemberIds,
   replaceTaskAssignees,
-  replaceTaskTags,
+  replaceTaskFollowers,
 } from "@/services/tasks/taskLinksService";
 import { notifyTaskCreated } from "@/services/tasks/taskNotifyService";
 
@@ -45,7 +45,6 @@ export async function createTask(input: CreateTaskInput, createdByTeamMemberId: 
     .insert({
       ...projectIds,
       client_id: sync.client_id,
-      dependency_client_id: input.dependencyClientId?.trim() || null,
       title: input.title.trim(),
       description: input.description?.trim() || null,
       created_by_team_member_id: createdByTeamMemberId,
@@ -60,11 +59,11 @@ export async function createTask(input: CreateTaskInput, createdByTeamMemberId: 
   if (error) throw error;
 
   await replaceTaskAssignees(data.id, teamMemberIds, clientIds);
-  const taggedIds = withoutAssignees(input.taggedTeamMemberIds ?? [], teamMemberIds);
-  await replaceTaskTags(data.id, taggedIds);
+  const followerIds = withoutAssignees(input.followerIds ?? [], teamMemberIds);
+  await replaceTaskFollowers(data.id, followerIds);
 
   const task = await fetchFullTask(data.id);
-  await notifyTaskCreated(task, taggedIds);
+  await notifyTaskCreated(task, followerIds);
   return task;
 }
 
@@ -80,10 +79,10 @@ export async function updateTask(taskId: string, input: UpdateTaskInput): Promis
     if (error) throw error;
   }
 
-  if (input.taggedTeamMemberIds !== undefined) {
+  if (input.followerIds !== undefined) {
     const assigneeIds =
       input.assigneeTeamMemberIds ?? (await fetchTaskAssigneeTeamMemberIds(taskId));
-    await replaceTaskTags(taskId, withoutAssignees(input.taggedTeamMemberIds, assigneeIds));
+    await replaceTaskFollowers(taskId, withoutAssignees(input.followerIds, assigneeIds));
   }
 
   return fetchFullTask(taskId);

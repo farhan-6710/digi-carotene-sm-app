@@ -35,11 +35,11 @@ export function mapTaskRow(row: TaskRow): Task {
     projectClient,
   );
 
-  const tagged_members: TaskMemberRef[] = (row.task_tags ?? [])
-    .map((tag) => {
-      const member = pickRelation(tag.team_members);
+  const followers: TaskMemberRef[] = (row.task_followers ?? [])
+    .map((follower) => {
+      const member = pickRelation(follower.team_members);
       if (member) return member;
-      return { id: tag.team_member_id, member_name: "—" };
+      return { id: follower.team_member_id, member_name: "—" };
     })
     .filter((member) => Boolean(member.id));
 
@@ -70,7 +70,7 @@ export function mapTaskRow(row: TaskRow): Task {
     dependency_client,
     created_by: pickRelation(row.created_by),
     assigned_to: pickRelation(row.assigned_to),
-    tagged_members,
+    followers,
     assignees,
   };
 }

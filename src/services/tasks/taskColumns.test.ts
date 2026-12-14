@@ -39,7 +39,7 @@ describe("toTaskUpdateColumns", () => {
       client_id: null,
     });
     expect(() => toTaskUpdateColumns({ assigneeTeamMemberIds: [] })).toThrow(
-      "Assign the task to at least one teammate or client.",
+      "Assign the task to at least one teammate.",
     );
   });
 
@@ -49,7 +49,7 @@ describe("toTaskUpdateColumns", () => {
 });
 
 describe("withoutAssignees", () => {
-  test("drops assignees and blank ids from tagged members", () => {
+  test("drops assignees and blank ids from followers", () => {
     expect(withoutAssignees(["a", "", "b", "c"], ["b"])).toEqual(["a", "c"]);
   });
 });

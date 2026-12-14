@@ -11,6 +11,7 @@ import { ErrorBanner } from "@/shared/components/ErrorBanner";
 export function SubtasksSection({
   parentTask,
   buildDetailPath,
+  readOnly = false,
 }: SubtasksSectionProps) {
   const { teamRole, teamMemberId, clientId } = useAuth();
   const { subtasks, isLoading, error, setError, reload } = useSubtasksQuery(
@@ -25,7 +26,7 @@ export function SubtasksSection({
   const { allowedMemberIds, allowedClientIds } =
     useTaskSubtaskAssigneeScope(parentTask);
 
-  const canAdd = canCreateSubtaskAccess({
+  const canAdd = !readOnly && canCreateSubtaskAccess({
     task: parentTask,
     teamRole,
     teamMemberId,
@@ -41,7 +42,7 @@ export function SubtasksSection({
         canAdd={canAdd}
         onAddSubtask={openAddDialog}
         canEditSubtask={(subtask) =>
-          canEditSubtaskAccess({
+          !readOnly && canEditSubtaskAccess({
             subtask,
             parentTask,
             teamRole,

@@ -56,7 +56,7 @@ export type Task = {
   dependency_client: TaskClientRef | null;
   created_by: TaskMemberRef | null;
   assigned_to: TaskMemberRef | null;
-  tagged_members: TaskMemberRef[];
+  followers: TaskMemberRef[];
   assignees: TaskAssigneeRef[];
 };
 

@@ -66,7 +66,7 @@ export function useSubtaskDialog({
   );
 
   const saveSubtask = useSubtaskDialogSave({
-    values, editingId, statusOnly, parentTaskId, teamMemberId, clientId, setError, runSave,
+    values, editingId, statusOnly, parentTaskId, teamMemberId, setError, runSave,
   });
 
   return {

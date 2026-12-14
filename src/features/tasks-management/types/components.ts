@@ -76,6 +76,8 @@ export type SubtaskDetailSummaryProps = {
 export type SubtasksSectionProps = {
   parentTask: Task;
   buildDetailPath?: (subtaskId: string) => string;
+  /** Client portal: subtasks can be opened but not added or edited. */
+  readOnly?: boolean;
 };
 
 export type TasksSheetListProps = {

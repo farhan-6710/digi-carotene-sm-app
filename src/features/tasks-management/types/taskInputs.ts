@@ -14,8 +14,7 @@ export type CreateTaskInput = {
   priority: TaskPriority;
   etaDate: string;
   etaTime: string;
-  taggedTeamMemberIds?: string[];
-  dependencyClientId?: string | null;
+  followerIds?: string[];
 };
 
 export type UpdateTaskInput = {
@@ -30,8 +29,7 @@ export type UpdateTaskInput = {
   etaDate?: string;
   etaTime?: string;
   status?: TaskStatus;
-  taggedTeamMemberIds?: string[];
-  dependencyClientId?: string | null;
+  followerIds?: string[];
 };
 
 export type CreateSubtaskInput = {

@@ -8,7 +8,7 @@ import type {
 /** Supabase embeds a relation as an object or a one-item array. */
 export type Rel<T> = T | T[] | null | undefined;
 
-type TaskTagRow = {
+type TaskFollowerRow = {
   team_member_id: string;
   team_members: Rel<TaskMemberRef>;
 };
@@ -52,28 +52,23 @@ export type TaskRow = {
   dependency_client: Rel<TaskClientRef>;
   created_by: Rel<TaskMemberRef>;
   assigned_to: Rel<TaskMemberRef>;
-  task_tags: TaskTagRow[] | null;
+  task_followers: TaskFollowerRow[] | null;
   task_assignees: TaskAssigneeRow[] | null;
 };
 
 export type SubtaskRow = {
   id: string;
-  parent_task_id: string;
+  parent_id: string;
   title: string;
-  description: string;
-  created_by_team_member_id: string | null;
-  created_by_client_id: string | null;
+  description: string | null;
+  created_by_team_member_id: string;
   assigned_to_team_member_id: string | null;
-  assigned_to_client_id: string | null;
   priority: Subtask["priority"];
-  eta_date: string;
-  eta_time: string;
+  due_at: string;
   status: Subtask["status"];
   created_at: string;
   updated_at: string;
   created_by: Rel<TaskMemberRef>;
-  created_by_client: Rel<TaskClientRef>;
   assigned_to: Rel<TaskMemberRef>;
-  assigned_to_client: Rel<TaskClientRef>;
-  subtask_assignees: TaskAssigneeRow[] | null;
+  task_assignees: TaskAssigneeRow[] | null;
 };

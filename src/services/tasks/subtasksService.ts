@@ -2,6 +2,7 @@ import type { CreateSubtaskInput, UpdateSubtaskInput } from "@/features/tasks-ma
 import type { Subtask } from "@/features/tasks-management/types/types";
 import type { SubtaskRow } from "@/features/tasks-management/types/taskRows";
 import { mapSubtaskRow } from "@/features/tasks-management/utils/subtaskDb";
+import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import {
@@ -10,9 +11,10 @@ import {
   syncSubtaskAssigneeColumns,
   toSubtaskUpdateColumns,
 } from "@/services/tasks/subtaskColumns";
-import { buildAssigneeRows } from "@/services/tasks/taskColumns";
+import { replaceTaskAssignees } from "@/services/tasks/taskLinksService";
 
-const selectSubtasks = () => supabase.from(DB.SUBTASKS.TABLE).select(DB.SUBTASKS.SELECT);
+const selectSubtasks = () =>
+  supabase.from(DB.SUBTASKS.TABLE).select(DB.SUBTASKS.SELECT).not("parent_id", "is", null);
 
 export async function getSubtaskById(id: string): Promise<Subtask> {
   const { data, error } = await selectSubtasks().eq("id", id).single();
@@ -20,28 +22,9 @@ export async function getSubtaskById(id: string): Promise<Subtask> {
   return mapSubtaskRow(data as SubtaskRow);
 }
 
-async function replaceSubtaskAssignees(
-  subtaskId: string,
-  teamMemberIds: string[],
-  clientIds: string[],
-): Promise<void> {
-  const { error: deleteError } = await supabase
-    .from(DB.SUBTASK_ASSIGNEES.TABLE)
-    .delete()
-    .eq("subtask_id", subtaskId);
-
-  if (deleteError) throw deleteError;
-
-  const rows = buildAssigneeRows("subtask_id", subtaskId, teamMemberIds, clientIds);
-  if (rows.length === 0) return;
-
-  const { error: insertError } = await supabase.from(DB.SUBTASK_ASSIGNEES.TABLE).insert(rows);
-  if (insertError) throw insertError;
-}
-
 export async function fetchSubtasksForTask(parentTaskId: string): Promise<Subtask[]> {
   const { data, error } = await selectSubtasks()
-    .eq("parent_task_id", parentTaskId)
+    .eq("parent_id", parentTaskId)
     .order("created_at", { ascending: true });
 
   if (error) throw error;
@@ -50,41 +33,38 @@ export async function fetchSubtasksForTask(parentTaskId: string): Promise<Subtas
 
 export async function createSubtask(
   input: CreateSubtaskInput,
-  creator: { teamMemberId?: string | null; clientId?: string | null },
+  creator: { teamMemberId?: string | null },
 ): Promise<Subtask> {
   const createdBy = resolveSubtaskCreator(creator);
   const teamMemberIds = input.assigneeTeamMemberIds ?? [];
-  const clientIds = input.assigneeClientIds ?? [];
-  if (teamMemberIds.length === 0 && clientIds.length === 0) {
-    throw new Error(SUBTASK_ASSIGNEE_REQUIRED_MESSAGE);
-  }
+  if (teamMemberIds.length === 0) throw new Error(SUBTASK_ASSIGNEE_REQUIRED_MESSAGE);
 
+  // The project columns are copied from the parent by a database trigger.
   const { data, error } = await supabase
     .from(DB.SUBTASKS.TABLE)
     .insert({
-      parent_task_id: input.parentTaskId,
+      parent_id: input.parentTaskId,
       title: input.title.trim(),
-      description: input.description.trim(),
+      description: input.description.trim() || null,
       ...createdBy,
-      ...syncSubtaskAssigneeColumns(teamMemberIds, clientIds),
+      ...syncSubtaskAssigneeColumns(teamMemberIds),
       priority: input.priority,
-      eta_date: input.etaDate,
-      eta_time: input.etaTime,
+      ...toTaskDueColumns(input.etaDate, input.etaTime),
       status: "todo",
     })
     .select("id")
     .single();
 
   if (error) throw error;
-  await replaceSubtaskAssignees(data.id, teamMemberIds, clientIds);
+  await replaceTaskAssignees(data.id, teamMemberIds, []);
   return getSubtaskById(data.id);
 }
 
 export async function updateSubtask(id: string, input: UpdateSubtaskInput): Promise<Subtask> {
   const patch = toSubtaskUpdateColumns(input);
 
-  if (input.assigneeTeamMemberIds !== undefined || input.assigneeClientIds !== undefined) {
-    await replaceSubtaskAssignees(id, input.assigneeTeamMemberIds ?? [], input.assigneeClientIds ?? []);
+  if (input.assigneeTeamMemberIds !== undefined) {
+    await replaceTaskAssignees(id, input.assigneeTeamMemberIds, []);
   }
 
   if (Object.keys(patch).length > 0) {
@@ -96,6 +76,6 @@ export async function updateSubtask(id: string, input: UpdateSubtaskInput): Prom
 }
 
 export async function deleteSubtask(id: string): Promise<void> {
-  const { error } = await supabase.from(DB.SUBTASKS.TABLE).delete().eq("id", id);
+  const { error } = await supabase.from(DB.SUBTASKS.TABLE).delete().eq("id", id).not("parent_id", "is", null);
   if (error) throw error;
 }
