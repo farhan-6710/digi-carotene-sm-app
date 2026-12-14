@@ -71,6 +71,7 @@ export function canAccessTask(input: {
   if (isAdminOrManagerRole(teamRole)) return true;
   if (task.projects?.manager_id === teamMemberId) return true;
   if (task.created_by_team_member_id === teamMemberId) return true;
+  if (task.reviewer_id === teamMemberId) return true;
   if (isTaskTeamAssignee(task, teamMemberId)) return true;
   return task.followers.some((member) => member.id === teamMemberId);
 }

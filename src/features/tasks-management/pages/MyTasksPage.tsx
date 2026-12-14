@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 
 import { MyTaskSectionList } from "@/features/tasks-management/components/MyTaskSectionList";
 import { RescheduleModal } from "@/features/tasks-management/components/RescheduleModal";
+import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
 import { ViewAsPicker } from "@/features/tasks-management/components/ViewAsPicker";
@@ -38,7 +39,12 @@ export function MyTasksPage() {
           ) : null}
         </>
       }
-      dialog={can("tasks.create") ? <TaskDialog {...dialog} /> : null}
+      dialog={
+        <>
+          {can("tasks.create") ? <TaskDialog {...dialog} /> : null}
+          <TaskDrawer keys={filled.flatMap((section) => section.tasks.map((task) => task.key))} onChanged={list.reload} />
+        </>
+      }
     >
       <TasksTabs activeId="my" />
       {list.isLoading ? <LoadingSpinner /> : null}
