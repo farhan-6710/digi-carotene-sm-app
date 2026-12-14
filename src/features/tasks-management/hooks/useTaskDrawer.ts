@@ -1,15 +1,13 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 
 import { TASK_DRAWER_PARAM, TYPING_SELECTOR } from "@/features/tasks-management/constants/taskDrawer";
-import { fetchTaskRef } from "@/services/tasks/taskDrawerService";
-import { useFetch } from "@/shared/hooks/useFetch";
+import { useTaskRef } from "@/features/tasks-management/hooks/useTaskRef";
 import { useUrlParam } from "@/shared/hooks/useUrlParam";
 
 /** Which task the drawer shows, plus J / K to move through the list behind it. */
 export function useTaskDrawer(keys: string[]) {
   const [openKey, setOpenKey] = useUrlParam<string>(TASK_DRAWER_PARAM, "");
-  const load = useCallback(() => (openKey ? fetchTaskRef(openKey) : Promise.resolve(null)), [openKey]);
-  const { data: taskRef, isLoading, error } = useFetch(load, null);
+  const { taskRef, isLoading, error } = useTaskRef(openKey);
 
   useEffect(() => {
     if (!openKey) return;

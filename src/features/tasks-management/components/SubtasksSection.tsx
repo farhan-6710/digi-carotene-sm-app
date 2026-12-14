@@ -1,6 +1,8 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { QuickSubtaskInput } from "@/features/tasks-management/components/QuickSubtaskInput";
 import { SubtaskDialog } from "@/features/tasks-management/components/SubtaskDialog";
 import { SubtasksTable } from "@/features/tasks-management/components/SubtasksTable";
+import { useQuickSubtask } from "@/features/tasks-management/hooks/useQuickSubtask";
 import { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
 import { useSubtasksQuery } from "@/features/tasks-management/hooks/useSubtasksQuery";
 import { useTaskSubtaskAssigneeScope } from "@/features/tasks-management/hooks/useTaskSubtaskAssigneeScope";
@@ -22,6 +24,7 @@ export function SubtasksSection({
     reload,
     setError,
   });
+  const quickAdd = useQuickSubtask(parentTask, reload);
   const { allowedMemberIds, allowedClientIds } =
     useTaskSubtaskAssigneeScope(parentTask);
 
@@ -35,6 +38,7 @@ export function SubtasksSection({
   return (
     <div className="space-y-3">
       {error ? <ErrorBanner message={error} /> : null}
+      {canAdd && teamMemberId ? <QuickSubtaskInput onAdd={quickAdd} /> : null}
       <SubtasksTable
         subtasks={subtasks}
         isLoading={isLoading}

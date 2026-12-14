@@ -43,7 +43,6 @@ export function validateSubtaskForm(
   values: SubtaskFormValues,
 ): string | null {
   if (!values.title.trim()) return "Enter a title.";
-  if (!values.description.trim()) return "Enter a description.";
   if (values.assigneeKeys.length === 0) {
     return "Assign to at least one teammate or client.";
   }
