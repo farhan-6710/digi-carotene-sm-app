@@ -3,7 +3,6 @@ import { describe, expect, test } from "bun:test";
 import { DEFAULT_POST_TIME } from "@/features/posts-management/constants/postSchedule";
 import {
   canSaveSubtaskDialog,
-  subtaskDialogDescription,
   subtaskDialogTitle,
 } from "@/features/tasks-management/utils/subtaskDialogUtils";
 import { emptySubtaskFormValues } from "@/features/tasks-management/utils/subtaskFormUtils";
@@ -17,36 +16,21 @@ const filled = {
 };
 
 describe("canSaveSubtaskDialog", () => {
-  test("allows save in status-only mode even when empty", () => {
-    expect(canSaveSubtaskDialog(emptySubtaskFormValues(), true)).toBe(true);
-  });
-
-  test("requires title, description, assignees and ETA when editing fully", () => {
-    expect(canSaveSubtaskDialog(emptySubtaskFormValues(), false)).toBe(false);
-    expect(canSaveSubtaskDialog(filled, false)).toBe(true);
+  test("requires title, description, assignees and ETA ", () => {
+    expect(canSaveSubtaskDialog(emptySubtaskFormValues())).toBe(false);
+    expect(canSaveSubtaskDialog(filled)).toBe(true);
   });
 
   test("rejects a full form missing only ETA time", () => {
     expect(
-      canSaveSubtaskDialog(
-        { ...filled, eta: { ...filled.eta!, time: "" } },
-        false,
-      ),
+      canSaveSubtaskDialog({ ...filled, eta: { ...filled.eta!, time: "" } }),
     ).toBe(false);
   });
 });
 
 describe("subtaskDialogTitle", () => {
-  test("uses status, edit and add labels", () => {
-    expect(subtaskDialogTitle(true, true)).toBe("Update status");
-    expect(subtaskDialogTitle(false, true)).toBe("Edit Subtask");
-    expect(subtaskDialogTitle(false, false)).toBe("Add Subtask");
-  });
-});
-
-describe("subtaskDialogDescription", () => {
-  test("returns status-only or full copy", () => {
-    expect(subtaskDialogDescription(true)).toContain("in progress");
-    expect(subtaskDialogDescription(false)).toContain("Explain what is needed");
+  test("uses edit and add labels", () => {
+    expect(subtaskDialogTitle(true)).toBe("Edit Subtask");
+    expect(subtaskDialogTitle(false)).toBe("Add Subtask");
   });
 });

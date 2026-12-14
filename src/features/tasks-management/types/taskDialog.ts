@@ -5,8 +5,6 @@ export type SubtaskDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   isEditing: boolean;
-  /** Assignee updating progress — status field only. */
-  statusOnly?: boolean;
   isSaving?: boolean;
   values: SubtaskFormValues;
   allowedMemberIds: string[];

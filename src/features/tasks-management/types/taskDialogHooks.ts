@@ -1,4 +1,3 @@
-import type { Task } from "@/features/tasks-management/types/types";
 import type { SubtaskFormValues } from "@/features/tasks-management/utils/subtaskFormUtils";
 
 export type UseTaskDialogOptions = {
@@ -7,7 +6,6 @@ export type UseTaskDialogOptions = {
 };
 
 export type UseSubtaskDialogOptions = {
-  parentTask: Task | null;
   parentTaskId: string;
   reload: () => Promise<void>;
   setError: (message: string | null) => void;
@@ -16,7 +14,6 @@ export type UseSubtaskDialogOptions = {
 export type UseSubtaskDialogSaveOptions = {
   values: SubtaskFormValues;
   editingId: string | null;
-  statusOnly: boolean;
   parentTaskId: string;
   teamMemberId: string | null;
   setError: (message: string | null) => void;

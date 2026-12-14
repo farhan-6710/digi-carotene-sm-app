@@ -1,0 +1,49 @@
+import type { Task, TaskMemberRef, TaskStatus } from "@/features/tasks-management/types/types";
+
+export type TaskActionId =
+  | "start"
+  | "send_for_review"
+  | "approve"
+  | "request_changes"
+  | "wait_on_client"
+  | "block"
+  | "resume"
+  | "complete"
+  | "reopen"
+  | "cancel";
+
+export type TaskTransition = {
+  id: TaskActionId;
+  label: string;
+  from: TaskStatus[];
+  /** Who may run it, besides managers and admins, who may run every action. */
+  who: "assignee" | "reviewer" | "raiser";
+  /** What the person must fill in first. */
+  input?: "note" | "reviewer";
+};
+
+/** The parts of a task or subtask that decide which actions are offered. */
+export type ActionTask = Pick<Task, "id" | "status" | "assignees" | "title"> & {
+  reviewer_id: string | null;
+  created_by_team_member_id: string | null;
+};
+
+export type ActionViewer = { teamMemberId: string | null; isManager: boolean };
+
+export type TaskActionsProps = {
+  task: ActionTask;
+  projectManagerId: string | null;
+  onDone: () => Promise<void>;
+};
+
+export type TaskActionModalProps = {
+  action: TaskTransition | null;
+  note: string;
+  onNoteChange: (note: string) => void;
+  reviewerId: string;
+  onReviewerChange: (reviewerId: string) => void;
+  reviewers: TaskMemberRef[];
+  isSaving: boolean;
+  onClose: () => void;
+  onConfirm: () => Promise<void>;
+};

@@ -1,7 +1,6 @@
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";
 import { TaskAssigneesSelect } from "@/features/tasks-management/components/TaskAssigneesSelect";
 import { TaskPrioritySelect } from "@/features/tasks-management/components/TaskPrioritySelect";
-import { TaskStatusSelect } from "@/features/tasks-management/components/TaskStatusSelect";
 import type { SubtaskDialogFieldsProps } from "@/features/tasks-management/types/taskDialogFields";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
@@ -9,7 +8,6 @@ import { Button } from "@/shared/ui/button";
 
 export function SubtaskDialogFields({
   open,
-  isEditing,
   isSaving,
   values,
   allowedMemberIds,
@@ -88,19 +86,6 @@ export function SubtaskDialogFields({
         required
         disabled={isSaving}
       />
-
-      {isEditing ? (
-        <label className="block text-xs font-semibold text-muted-foreground">
-          Status
-          <div className="mt-2">
-            <TaskStatusSelect
-              value={values.status}
-              onChange={(status) => onFieldChange("status", status)}
-              disabled={isSaving}
-            />
-          </div>
-        </label>
-      ) : null}
     </>
   );
 }

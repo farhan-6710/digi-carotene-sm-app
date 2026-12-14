@@ -27,30 +27,6 @@ function isSubtaskRaiser(
   return false;
 }
 
-function isSubtaskAssignee(
-  subtask: Subtask,
-  teamMemberId: string | null,
-  clientId: string | null,
-): boolean {
-  if (
-    teamMemberId &&
-    (subtask.assigned_to_team_member_id === teamMemberId ||
-      subtask.assignees.some(
-        (assignee) => assignee.team_member_id === teamMemberId,
-      ))
-  ) {
-    return true;
-  }
-  if (
-    clientId &&
-    (subtask.assigned_to_client_id === clientId ||
-      subtask.assignees.some((assignee) => assignee.client_id === clientId))
-  ) {
-    return true;
-  }
-  return false;
-}
-
 /** Full edit/delete: admin, team-role manager, parent-task PM, or subtask raiser. */
 export function canFullyEditSubtaskAccess(input: {
   subtask: Subtask;
@@ -69,18 +45,4 @@ export function canFullyEditSubtaskAccess(input: {
     return true;
   }
   return isSubtaskRaiser(input.subtask, input.teamMemberId, input.clientId);
-}
-
-/** Pencil: full edit (admin/role-manager/PM/raiser) or assignee (status only). */
-export function canEditSubtaskAccess(input: {
-  subtask: Subtask;
-  parentTask: Task;
-  teamRole: TeamMemberRole | null;
-  teamMemberId: string | null;
-  clientId: string | null;
-}): boolean {
-  return (
-    canFullyEditSubtaskAccess(input) ||
-    isSubtaskAssignee(input.subtask, input.teamMemberId, input.clientId)
-  );
 }

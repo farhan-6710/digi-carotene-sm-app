@@ -3,7 +3,14 @@ import type { TaskStatusFilterId } from "@/features/tasks-management/constants/t
 
 export type TaskPriority = "low" | "medium" | "high";
 
-export type TaskStatus = "todo" | "in_progress" | "done";
+export type TaskStatus =
+  | "todo"
+  | "in_progress"
+  | "in_review"
+  | "waiting_on_client"
+  | "blocked"
+  | "done"
+  | "cancelled";
 
 export type TaskMemberRef = {
   id: string;
@@ -48,6 +55,9 @@ export type Task = {
   eta_date: string;
   eta_time: string;
   status: TaskStatus;
+  reviewer_id: string | null;
+  blocked_reason: string | null;
+  waiting_note: string | null;
   created_at: string;
   updated_at: string;
   /** Resolved SM, Dev, or Other project for display. */
@@ -86,6 +96,9 @@ export type Subtask = {
   eta_date: string;
   eta_time: string;
   status: TaskStatus;
+  reviewer_id: string | null;
+  blocked_reason: string | null;
+  waiting_note: string | null;
   created_at: string;
   updated_at: string;
   created_by: TaskMemberRef | null;

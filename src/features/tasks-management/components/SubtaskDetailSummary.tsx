@@ -30,6 +30,8 @@ export function SubtaskDetailSummary({ subtask, parentTaskTitle }: SubtaskDetail
         { label: "Priority", value: <TaskPriorityBadge priority={subtask.priority} /> },
         { label: "ETA", value: formatTaskEta(subtask.eta_date, subtask.eta_time) },
         { label: "Status", value: <TaskStatusBadge status={subtask.status} /> },
+        ...(subtask.blocked_reason ? [{ label: "Blocked because", value: subtask.blocked_reason }] : []),
+        ...(subtask.waiting_note ? [{ label: "Waiting for", value: subtask.waiting_note }] : []),
       ]}
     />
   );

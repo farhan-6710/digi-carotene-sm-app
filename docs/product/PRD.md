@@ -63,11 +63,12 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 
 A rebuild is planned: [task-management.md](./task-management.md). This section describes the app until each phase ships.
 
-- Each task belongs to exactly one SM, Dev or Other project. Status `todo → in_progress → done`. Priority `low | medium | high`. Required ETA (date + time).
+- Each task belongs to exactly one SM, Dev or Other project. Status `todo`, `in_progress`, `in_review`, `waiting_on_client`, `blocked`, `done`, `cancelled`. Priority `low | medium | high`. Required ETA (date + time).
 - **Assign to** (required): one or more project teammates. **Followers** (optional): teammates who can see the task and its chat; an assignee cannot also be a follower.
 - On create, notify the teammate assignees, followers, project manager and admins (not the raiser).
 - Chat per task: `@` mentions (raiser, assignees, followers, PM, client, admins); `/` mentions subtasks. No websockets: refresh after send.
-- Subtasks (child tasks) sit under chat on task detail; any teammate who can open the task can add one. Subtask assignees can change status only. Clients can view subtasks, not change them.
+- Status changes only through action buttons (Start, Send for review, Approve, Request changes, Complete, Waiting on client, Block, Resume, Reopen, Cancel), each limited to the right role.
+- Subtasks (child tasks) sit under chat on task detail; any teammate who can open the task can add one. Subtasks use the same action buttons. Clients can view subtasks, not change them.
 
 ### Production plans
 

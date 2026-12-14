@@ -188,13 +188,21 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 ### Phase 3 — Lifecycle and permissions
 
-**Needs:** D12, D13.
+**Needs:** D12, D13. Split so the live app never breaks: actions first, locking down after they are deployed.
 
-- Util `utils/taskTransitions.ts` + tests: every row of the PDF lifecycle table, allowed and rejected.
-- Migration: RPC `task_transition(task_id, action, comment, reason, reviewer_id)` — checks role and rules, sets timestamps / counters, writes `task_activity`, inserts notifications, raises a clear error (shown in a toast). RLS on `tasks` and task child tables per the PDF permissions table, through helper functions (`can_see_task`, `can_edit_task`), plus the D10 client rule.
-- Service `services/tasks/taskTransitionService.ts` (one function). Status selects in the UI become action buttons from the util. `PATCH`-style updates never send `status`.
+#### Phase 3a — Action buttons: code done, `117` waiting to be applied
+
+- `utils/taskTransitions.ts` + tests (rules in `constants/taskTransitions.ts`, the PDF lifecycle table).
+- Migration `117_task_transition.sql`: RPC `task_transition(task_id, action, note, reviewer_id)` checks role and rules, sets timestamps and counters, writes `task_activity`, sends notifications. Additive only.
+- Status dropdowns are gone; action buttons on task and subtask pages (`services/tasks/taskTransitionService.ts`). All seven statuses show in badges and filters.
+
+**Done when:** applied and deployed; each action works from the UI for the right people.
+
+#### Phase 3b — Lock down
+
+- RLS on `tasks` and task child tables per the PDF permissions table (`can_see_task`, `can_edit_task` helpers, plus the D10 client rule). Status can change only through `task_transition`.
 - Optimistic locking: updates send `version`; a 0-row update shows "Updated by someone else — reload?".
-- Tests via direct Supabase calls as Admin, Project manager, Member, Other member (QA checklist).
+- Tests via direct calls as Admin, Project manager, Member, Other member (QA checklist).
 
 **Done when:** every transition works for allowed roles and fails for others, from the UI and from direct calls.
 

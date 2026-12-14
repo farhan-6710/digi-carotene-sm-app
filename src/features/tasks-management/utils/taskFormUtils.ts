@@ -7,7 +7,6 @@ import {
 import type {
   Task,
   TaskPriority,
-  TaskStatus,
 } from "@/features/tasks-management/types/types";
 import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { followerKeysFromTask } from "@/features/tasks-management/utils/taskFollowerUtils";
@@ -23,7 +22,6 @@ export type TaskFormValues = {
   followerKeys: string[];
   priority: TaskPriority;
   eta: PostDateTimeValue | null;
-  status: TaskStatus;
 };
 
 export const emptyTaskFormValues = (): TaskFormValues => ({
@@ -34,7 +32,6 @@ export const emptyTaskFormValues = (): TaskFormValues => ({
   followerKeys: [],
   priority: "medium",
   eta: null,
-  status: "todo",
 });
 
 export function taskToFormValues(task: Task): TaskFormValues {
@@ -54,7 +51,6 @@ export function taskToFormValues(task: Task): TaskFormValues {
     followerKeys: followerKeysFromTask(task),
     priority: task.priority,
     eta: toPostDateTimeValue(task.eta_date, task.eta_time),
-    status: task.status,
   };
 }
 

@@ -1,10 +1,9 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useSubtaskDialogSave } from "@/features/tasks-management/hooks/useSubtaskDialogSave";
 import type { UseSubtaskDialogOptions } from "@/features/tasks-management/types/taskDialogHooks";
 import type { Subtask } from "@/features/tasks-management/types/types";
-import { canFullyEditSubtaskAccess } from "@/features/tasks-management/utils/subtaskAccessUtils";
 import {
   emptySubtaskFormValues,
   subtaskToFormValues,
@@ -14,16 +13,14 @@ import { deleteSubtask } from "@/services/tasks/subtasksService";
 import { useFormDialogState } from "@/shared/hooks/useFormDialogState";
 
 export function useSubtaskDialog({
-  parentTask,
   parentTaskId,
   reload,
   setError,
 }: UseSubtaskDialogOptions) {
-  const { teamRole, teamMemberId, clientId } = useAuth();
-  const [statusOnly, setStatusOnly] = useState(false);
+  const { teamMemberId, clientId } = useAuth();
   const {
     isOpen, editingId, values, setValues, isSaving,
-    handleOpenChange: formOpenChange, openAdd, openEdit, runSave, runRemove,
+    handleOpenChange, openAdd: openAddDialog, openEdit, runSave, runRemove,
   } = useFormDialogState<SubtaskFormValues>({
     emptyValues: emptySubtaskFormValues,
     reload,
@@ -32,14 +29,6 @@ export function useSubtaskDialog({
     deleteErrorMessage: "Failed to delete subtask.",
   });
 
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      formOpenChange(open);
-      if (!open) setStatusOnly(false);
-    },
-    [formOpenChange],
-  );
-
   const onFieldChange = useCallback(
     <K extends keyof SubtaskFormValues>(field: K, value: SubtaskFormValues[K]) => {
       setValues((current) => ({ ...current, [field]: value }));
@@ -47,26 +36,13 @@ export function useSubtaskDialog({
     [setValues],
   );
 
-  const openAddDialog = useCallback(() => {
-    setStatusOnly(false);
-    openAdd();
-  }, [openAdd]);
-
   const openEditDialog = useCallback(
-    (subtask: Subtask) => {
-      const fullEdit = parentTask
-        ? canFullyEditSubtaskAccess({
-            subtask, parentTask, teamRole, teamMemberId, clientId,
-          })
-        : false;
-      setStatusOnly(!fullEdit);
-      openEdit(subtask.id, subtaskToFormValues(subtask));
-    },
-    [clientId, openEdit, parentTask, teamMemberId, teamRole],
+    (subtask: Subtask) => openEdit(subtask.id, subtaskToFormValues(subtask)),
+    [openEdit],
   );
 
   const saveSubtask = useSubtaskDialogSave({
-    values, editingId, statusOnly, parentTaskId, teamMemberId, setError, runSave,
+    values, editingId, parentTaskId, teamMemberId, setError, runSave,
   });
 
   return {
@@ -76,7 +52,6 @@ export function useSubtaskDialog({
       open: isOpen,
       onOpenChange: handleOpenChange,
       isEditing: Boolean(editingId),
-      statusOnly,
       isSaving,
       values,
       currentTeamMemberId: teamMemberId,
@@ -84,7 +59,7 @@ export function useSubtaskDialog({
       onFieldChange,
       onSave: () => void saveSubtask(),
       onDelete:
-        editingId && !statusOnly
+        editingId
           ? () =>
               void runRemove(async (id) => {
                 await deleteSubtask(id);
