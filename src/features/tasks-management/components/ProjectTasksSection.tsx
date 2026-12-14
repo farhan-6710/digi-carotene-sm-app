@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { TaskListFilters } from "@/features/tasks-management/components/TaskListFilters";
+import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTableRow } from "@/features/tasks-management/components/TasksTableRow";
 import {
@@ -91,6 +92,7 @@ export function ProjectTasksSection({ projectId, projectKind }: ProjectTasksSect
         ))}
       </DirectoryTable>
       {can("tasks.create") || can("tasks.update") ? <TaskDialog {...dialog} /> : null}
+      <TaskDrawer keys={projectTasks.map((task) => task.key)} onChanged={reload} />
     </div>
   );
 }

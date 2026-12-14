@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
@@ -37,9 +38,10 @@ export function TasksManagementPage() {
         ) : null
       }
       dialog={
-        can("tasks.create") || can("tasks.update") ? (
-          <TaskDialog {...dialog} />
-        ) : null
+        <>
+          {can("tasks.create") || can("tasks.update") ? <TaskDialog {...dialog} /> : null}
+          <TaskDrawer keys={list.filteredTasks.map((task) => task.key)} onChanged={list.reload} />
+        </>
       }
     >
       <TasksTabs activeId="all" />

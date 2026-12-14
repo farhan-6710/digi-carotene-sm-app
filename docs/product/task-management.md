@@ -223,9 +223,19 @@ Split in three so each step deploys safely on its own. Mapping: PDF "Migration m
 
 ### Phase 5 — Task drawer and task page
 
-- Drawer (sheet) opened by `?task=DC-142` (`useUrlParam`); Esc closes; J / K move within the current list.
-- Migration: `client_visible` default becomes `false` and client RLS adds `and client_visible` (D10); the toggle ships in this phase.
-- Header (key, title edit in place, action button, priority, Overdue chip, menu: copy link, duplicate, convert to subtask, move project, delete with `ConfirmationModal`). Properties panel edits in place, saves on blur, "Undo" toast. Body: description, Subtasks (inline quick add). Bottom tabs: Comments · Activity (`task_activity`).
+#### Phase 5a — Drawer: ✅ 2026-12-14
+
+- `?task=DC-142` opens a drawer from My Tasks, All tasks and project task lists; Esc closes; J / K move through the list behind it.
+- Drawer: key, title, action buttons, Edit, details, subtasks, Comments · Activity. A subtask opens with its details, actions and activity.
+- `hooks/useTaskDetail.ts` is shared by the drawer and the task page. Reviewers can now open the tasks they review.
+
+#### Phase 5b — Client visibility
+
+- Migration: `client_visible` default becomes `false` and client RLS adds `and client_visible` (D10); the toggle ships with it.
+
+#### Phase 5c — Edit in place and task page
+
+- Header: title edit in place, priority, Overdue chip, menu (copy link, duplicate, convert to subtask, move project, delete with `ConfirmationModal`). Properties edit in place, save on blur, "Undo" toast. Subtask inline quick add.
 - `/team-portal/tasks/:key` renders the same pieces in two columns. Retire the old detail and subtask detail pages (redirect).
 
 **Done when:** every task opens in the drawer from any list and by link.

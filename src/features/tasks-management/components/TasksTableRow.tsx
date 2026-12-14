@@ -3,7 +3,7 @@ import {
   TASKS_BULK_ROW_GRID_CLASS,
   TASKS_ROW_GRID_CLASS,
 } from "@/features/tasks-management/constants/tasksDirectory";
-import { buildTaskDetailPath } from "@/features/tasks-management/constants/routes";
+import { useTaskDrawerPath } from "@/features/tasks-management/hooks/useTaskDrawerPath";
 import type { TasksTableRowProps } from "@/features/tasks-management/types/components";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
 import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
@@ -17,7 +17,8 @@ import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButt
 export function TasksTableRow({
   task, canEdit, canDelete = false, selected = false, onToggleSelect, onEdit, detailPath,
 }: TasksTableRowProps) {
-  const href = detailPath ?? buildTaskDetailPath(task.id);
+  const drawerPath = useTaskDrawerPath();
+  const href = detailPath ?? drawerPath(task.key);
 
   return (
     <DirectoryTableRow
