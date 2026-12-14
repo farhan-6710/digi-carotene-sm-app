@@ -53,6 +53,7 @@ export async function createTask(input: CreateTaskInput, createdByTeamMemberId: 
       priority: input.priority,
       ...toTaskDueColumns(input.etaDate, input.etaTime),
       status: "todo",
+      client_visible: input.clientVisible ?? false,
     })
     .select("id")
     .single();

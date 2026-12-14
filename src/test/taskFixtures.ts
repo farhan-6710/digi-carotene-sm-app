@@ -4,6 +4,7 @@ import type { Subtask, Task } from "@/features/tasks-management/types/types";
 export function makeTask(overrides: Partial<Task> = {}): Task {
   return {
     key: "DC-1",
+    client_visible: false,
     parent_id: null,
     id: "t1",
     sm_project_id: "p1",

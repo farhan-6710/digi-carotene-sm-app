@@ -15,6 +15,7 @@ export type CreateTaskInput = {
   etaDate: string;
   etaTime: string;
   followerIds?: string[];
+  clientVisible?: boolean;
 };
 
 export type UpdateTaskInput = {
@@ -32,6 +33,7 @@ export type UpdateTaskInput = {
   etaTime?: string;
   status?: TaskStatus;
   followerIds?: string[];
+  clientVisible?: boolean;
 };
 
 export type CreateSubtaskInput = {

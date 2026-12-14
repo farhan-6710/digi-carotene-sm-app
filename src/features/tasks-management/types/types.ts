@@ -1,16 +1,10 @@
+import type { TASK_STATUSES } from "@/features/tasks-management/constants/taskStatuses";
 import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
 
 export type TaskPriority = "low" | "medium" | "high";
 
-export type TaskStatus =
-  | "todo"
-  | "in_progress"
-  | "in_review"
-  | "waiting_on_client"
-  | "blocked"
-  | "done"
-  | "cancelled";
+export type TaskStatus = (typeof TASK_STATUSES)[number];
 
 export type TaskMemberRef = {
   id: string;
@@ -39,6 +33,7 @@ export type TaskAssigneeRef = {
 
 export type Task = {
   id: string;
+  client_visible: boolean;
   key: string;
   parent_id: string | null;
   /** SM project id when set; mutually exclusive with Dev/Other. */
