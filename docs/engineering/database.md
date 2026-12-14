@@ -92,7 +92,7 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `posts` | Calendar row (`to_be_posted_*`, `status`, `socials[]`, `post_links`) |
 | `post_approval_requests` | Executive backdated posts waiting on manager/admin |
 | `notifications` | Team inbox (`approval`, `post_digest`, `task`, `task_digest`) |
-| `tasks` | Task on **one** of SM (`sm_project_id`), Dev (`dev_project_id`), or Other (`other_project_id`); raiser, multi-assignees, priority, ETA, status |
+| `tasks` | Task on **one** of SM (`sm_project_id`), Dev (`dev_project_id`), or Other (`other_project_id`); raiser, multi-assignees, priority, due date (`due_at`), status |
 | `task_followers` | People who follow a task (team only) |
 | `task_activity` | Task change history, written by a database trigger; the app only reads it |
 | `task_tags` | Task dependencies for extra teammates (`team_member_id`) |

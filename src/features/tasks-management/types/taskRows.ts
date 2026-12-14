@@ -41,8 +41,7 @@ export type TaskRow = {
   created_by_team_member_id: string;
   assigned_to_team_member_id: string | null;
   priority: Task["priority"];
-  eta_date: string;
-  eta_time: string;
+  due_at: string;
   status: Task["status"];
   created_at: string;
   updated_at: string;

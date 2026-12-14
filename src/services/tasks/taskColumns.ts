@@ -1,4 +1,5 @@
 import type { CreateTaskInput, UpdateTaskInput } from "@/features/tasks-management/types/taskInputs";
+import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 
 export const TASK_ASSIGNEE_REQUIRED_MESSAGE = "Assign the task to at least one teammate or client.";
 
@@ -67,8 +68,7 @@ export function toTaskUpdateColumns(input: UpdateTaskInput): Record<string, unkn
     cols.description = input.description?.trim() || null;
   }
   if (input.priority !== undefined) cols.priority = input.priority;
-  if (input.etaDate !== undefined) cols.eta_date = input.etaDate;
-  if (input.etaTime !== undefined) cols.eta_time = input.etaTime;
+  if (input.etaDate && input.etaTime) Object.assign(cols, toTaskDueColumns(input.etaDate, input.etaTime));
   if (input.status !== undefined) cols.status = input.status;
 
   if (input.assigneeTeamMemberIds !== undefined || input.assigneeClientIds !== undefined) {

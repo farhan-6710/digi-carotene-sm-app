@@ -63,7 +63,7 @@ Who can do what (roles, RBAC, RLS): [SECURITY.md](../engineering/SECURITY.md). S
 
 A rebuild is planned: [task-management.md](./task-management.md). This section describes the app until each phase ships.
 
-- Each task belongs to exactly one SM, Dev or Other project. Status `pending → in_progress → completed`. Priority `low | medium | high`. Required ETA (date + time).
+- Each task belongs to exactly one SM, Dev or Other project. Status `todo → in_progress → done`. Priority `low | medium | high`. Required ETA (date + time).
 - **Assign to** (required): one or more project teammates and/or the project client. **Dependencies** (optional): teammates and/or the client; an assignee cannot also be a dependency.
 - On create, notify the teammate assignees, dependencies, project manager and admins (not the raiser).
 - Chat per task: `@` mentions (raiser, assignees, dependencies, PM, client, admins); `/` mentions subtasks. No websockets: refresh after send.

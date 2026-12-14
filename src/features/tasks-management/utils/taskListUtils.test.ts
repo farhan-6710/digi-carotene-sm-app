@@ -18,7 +18,7 @@ describe("filterProjectTasks", () => {
     const tasks = [
       makeTask({ id: "late", eta_date: "2026-12-20" }),
       makeTask({ id: "early", eta_date: "2026-12-05" }),
-      makeTask({ id: "done", status: "completed" }),
+      makeTask({ id: "done", status: "done" }),
       makeTask({ id: "other", sm_project_id: "p2" }),
     ];
     const result = filterProjectTasks(tasks, { ...view, projectKind: "sm", projectId: "p1" });

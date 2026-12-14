@@ -1,5 +1,6 @@
 import type { NestedProject, TaskRow } from "@/features/tasks-management/types/taskRows";
 import type { Task, TaskMemberRef, TaskProjectRef } from "@/features/tasks-management/types/types";
+import { fromTaskDueAt } from "@/features/tasks-management/utils/taskDueUtils";
 import { fallbackAssignees, mapAssigneeRows, resolveClientRef } from "@/features/tasks-management/utils/taskRowUtils";
 import { pickRelation } from "@/shared/utils/pickRelation";
 
@@ -60,8 +61,7 @@ export function mapTaskRow(row: TaskRow): Task {
     created_by_team_member_id: row.created_by_team_member_id,
     assigned_to_team_member_id: row.assigned_to_team_member_id,
     priority: row.priority,
-    eta_date: row.eta_date,
-    eta_time: row.eta_time,
+    ...fromTaskDueAt(row.due_at),
     status: row.status,
     created_at: row.created_at,
     updated_at: row.updated_at,

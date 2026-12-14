@@ -2,6 +2,7 @@ import type { CreateTaskInput, UpdateTaskInput } from "@/features/tasks-manageme
 import type { Task } from "@/features/tasks-management/types/types";
 import type { TaskRow } from "@/features/tasks-management/types/taskRows";
 import { mapTaskRow } from "@/features/tasks-management/utils/taskDb";
+import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import {
@@ -50,9 +51,8 @@ export async function createTask(input: CreateTaskInput, createdByTeamMemberId: 
       created_by_team_member_id: createdByTeamMemberId,
       assigned_to_team_member_id: sync.assigned_to_team_member_id,
       priority: input.priority,
-      eta_date: input.etaDate,
-      eta_time: input.etaTime,
-      status: "pending",
+      ...toTaskDueColumns(input.etaDate, input.etaTime),
+      status: "todo",
     })
     .select("id")
     .single();

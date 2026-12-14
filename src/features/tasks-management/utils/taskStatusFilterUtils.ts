@@ -7,7 +7,7 @@ export function filterTasksByStatus(
 ): Task[] {
   if (statusFilter === "all") return tasks;
   if (statusFilter === "incomplete") {
-    return tasks.filter((task) => task.status !== "completed");
+    return tasks.filter((task) => task.status !== "done");
   }
   return tasks.filter((task) => task.status === statusFilter);
 }

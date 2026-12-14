@@ -70,7 +70,7 @@ export async function createSubtask(
       priority: input.priority,
       eta_date: input.etaDate,
       eta_time: input.etaTime,
-      status: "pending",
+      status: "todo",
     })
     .select("id")
     .single();

@@ -26,10 +26,10 @@ describe("resolveTaskProjectIds", () => {
 
 describe("toTaskUpdateColumns", () => {
   test("returns only the fields present, trimmed", () => {
-    expect(toTaskUpdateColumns({ title: " Fix ", description: "  ", status: "completed" })).toEqual({
+    expect(toTaskUpdateColumns({ title: " Fix ", description: "  ", status: "done" })).toEqual({
       title: "Fix",
       description: null,
-      status: "completed",
+      status: "done",
     });
   });
 

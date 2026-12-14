@@ -84,9 +84,9 @@ async function endTeamMemberAssignments(memberId: string): Promise<void> {
     [DB.PRODUCTION_PLANS.TABLE, { shoot_incharge_id: null }, "shoot_incharge_id"],
     // leads.owner_id is required (FK restrict), so hand the leads over.
     [DB.LEADS.TABLE, { owner_id: fallbackId }, "owner_id"],
-    [DB.TASKS.TABLE, { status: "completed", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
+    [DB.TASKS.TABLE, { status: "done", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
     [DB.TASKS.TABLE, { created_by_team_member_id: fallbackId }, "created_by_team_member_id"],
-    [DB.SUBTASKS.TABLE, { status: "completed", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
+    [DB.SUBTASKS.TABLE, { status: "done", assigned_to_team_member_id: fallbackId }, "assigned_to_team_member_id"],
     [DB.SUBTASKS.TABLE, { created_by_team_member_id: fallbackId }, "created_by_team_member_id"],
   ];
   for (const [table, values, column] of handOffs) await updateWhere(table, values, column, memberId);
