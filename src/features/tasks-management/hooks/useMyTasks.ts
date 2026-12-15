@@ -26,5 +26,5 @@ export function useMyTasks() {
   useTaskRealtime({ onTaskChange: reloadOnEvent });
   const sections = useMemo(() => buildMyTaskSections(data, personId, new Date()), [data, personId]);
 
-  return { sections, personId, canViewAs, setViewAs, isLoading, error, setError, reload };
+  return { sections, personId, selfId: teamMemberId ?? "", canViewAs, setViewAs, isLoading, error, setError, reload };
 }

@@ -1,3 +1,4 @@
+import { TaskDueText } from "@/features/tasks-management/components/TaskDueText";
 import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
 import { TaskUnreadBadge } from "@/features/tasks-management/components/TaskUnreadBadge";
 import { format } from "date-fns";
@@ -6,7 +7,6 @@ import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPr
 import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
 import type { MutedCellProps, TaskListCellProps } from "@/features/tasks-management/types/taskList";
 import { formatAssigneeLabel } from "@/features/tasks-management/utils/taskAssigneeListUtils";
-import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
 
 const Muted = ({ text }: MutedCellProps) => <p className="truncate text-sm text-muted-foreground">{text}</p>;
 
@@ -19,7 +19,7 @@ export function TaskListCell({ task, column }: TaskListCellProps) {
       return (
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-            <span>{task.title}</span>
+            <span className="min-w-0 truncate">{task.title}</span>
             <TaskBlockedLock taskId={task.id} />
             <TaskUnreadBadge taskId={task.id} />
           </p>
@@ -35,7 +35,7 @@ export function TaskListCell({ task, column }: TaskListCellProps) {
     case "priority":
       return <TaskPriorityBadge priority={task.priority} className="w-fit" />;
     case "due":
-      return <Muted text={task.eta_date ? formatTaskEta(task.eta_date, task.eta_time) : "—"} />;
+      return <TaskDueText task={task} className="block" />;
     case "status":
       return <TaskStatusBadge status={task.status} className="w-fit" />;
     case "updated":

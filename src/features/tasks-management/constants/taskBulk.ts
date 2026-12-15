@@ -13,3 +13,11 @@ export const BULK_DUE_MODES = [
   { id: "set", label: "Set date" },
   { id: "shift", label: "Shift days" },
 ] as const;
+
+/** Bulk "More" menu: each opens one question for the whole selection. */
+export const BULK_PICKS = [
+  { kind: "assignee", label: "Change assignee…" },
+  { kind: "reviewer", label: "Set reviewer…" },
+  { kind: "due", label: "Change due date…" },
+  { kind: "project", label: "Move to project…" },
+] as const;

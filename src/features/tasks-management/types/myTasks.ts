@@ -13,12 +13,23 @@ export type MyTaskSectionProps = {
 
 export type MyTaskRowProps = {
   task: Task;
-  isOverdue: boolean;
   /** Absent for rows that cannot be moved. */
   onMove?: TaskMoveHandler;
 };
 
-export type ViewAsPickerProps = { value: string; onChange: (teamMemberId: string) => void };
+export type ViewAsPickerProps = {
+  /** The person shown. */
+  value: string;
+  /** Who is signed in; picking them clears "view as". */
+  selfId: string;
+  onChange: (teamMemberId: string) => void;
+};
+
+export type MyTasksToolbarProps = {
+  sections: MyTaskSection[];
+  isLoading: boolean;
+  viewAs: ViewAsPickerProps | null;
+};
 
 export type TasksTabId = "my" | "all";
 

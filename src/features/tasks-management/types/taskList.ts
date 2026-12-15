@@ -34,6 +34,10 @@ export type TaskListRowProps = {
   onEdit: (task: Task) => void;
 };
 
+export type TaskListCardProps = Pick<TaskListRowProps, "task" | "canEdit" | "selected" | "onToggleSelect" | "onEdit">;
+
+export type TaskDueTextProps = { task: Task; className?: string };
+
 export type TaskListCellProps = { task: Task; column: TaskColumnId };
 
 export type TaskGroupHeaderProps = { label: string; count: number };

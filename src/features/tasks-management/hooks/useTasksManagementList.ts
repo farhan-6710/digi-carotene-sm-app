@@ -11,9 +11,8 @@ import {
   TASK_STATUS_FILTERS,
 } from "@/features/tasks-management/constants/taskStatusFilter";
 import { DEFAULT_TASK_TAB, TASK_TAB_PARAM, TASK_TABS } from "@/features/tasks-management/constants/taskTabs";
-import { TASK_DUE_FILTERS, TASK_FILTER_PARAMS } from "@/features/tasks-management/constants/taskFilters";
-import type { TaskFilters } from "@/features/tasks-management/types/taskFilters";
-import { filterTasksByFilters, splitList } from "@/features/tasks-management/utils/taskFilters";
+import { filterTasksByFilters } from "@/features/tasks-management/utils/taskFilters";
+import { useTaskAdvancedFilters } from "@/features/tasks-management/hooks/useTaskAdvancedFilters";
 import { useTasksQuery } from "@/features/tasks-management/hooks/useTasksQuery";
 import { buildTaskClientFilterOptions, filterTasksByClient } from "@/features/tasks-management/utils/taskClientFilterUtils";
 import { buildTaskProjectFilterOptions } from "@/features/tasks-management/utils/taskProjectFilterUtils";
@@ -38,32 +37,11 @@ export function useTasksManagementList() {
   const [clientFilter, setClientFilter] = useUrlParam<string>(TASK_CLIENT_FILTER_PARAM, TASKS_ALL_CLIENTS);
   const [projectFilter, setProjectFilter] = useUrlParam<string>(TASK_PROJECT_FILTER_PARAM, TASKS_ALL_PROJECTS);
   const [searchQuery, setSearchQuery] = useState("");
-  const [assignee, setAssignee] = useUrlParam<string>(TASK_FILTER_PARAMS.assignee, "");
-  const [reviewer, setReviewer] = useUrlParam<string>(TASK_FILTER_PARAMS.reviewer, "");
-  const [raisedBy, setRaisedBy] = useUrlParam<string>(TASK_FILTER_PARAMS.raisedBy, "");
-  const [priority, setPriority] = useUrlParam<string>(TASK_FILTER_PARAMS.priority, "");
-  const [due, setDue] = useUrlParam<string>(TASK_FILTER_PARAMS.due, "");
-
-  const advancedFilters = useMemo<TaskFilters>(
-    () => ({
-      assignees: splitList(assignee),
-      reviewers: splitList(reviewer),
-      raisedBy: splitList(raisedBy),
-      priorities: splitList(priority),
-      due: TASK_DUE_FILTERS.find((id) => id === due) ?? "",
-    }),
-    [assignee, due, priority, raisedBy, reviewer],
-  );
-  const setAdvancedFilters = useCallback(
-    (next: TaskFilters) => {
-      setAssignee(next.assignees.join(","));
-      setReviewer(next.reviewers.join(","));
-      setRaisedBy(next.raisedBy.join(","));
-      setPriority(next.priorities.join(","));
-      setDue(next.due);
-    },
-    [setAssignee, setDue, setPriority, setRaisedBy, setReviewer],
-  );
+  const { advancedFilters, setAdvancedFilters, clearUrlFilters } = useTaskAdvancedFilters();
+  const clearFilters = useCallback(() => {
+    setSearchQuery("");
+    clearUrlFilters();
+  }, [clearUrlFilters]);
 
   const clientOptions = useMemo(
     () => buildTaskClientFilterOptions(tasks),
@@ -112,6 +90,6 @@ export function useTasksManagementList() {
     isLoading, error, setError, reload, filteredTasks, clientOptions, projectOptions,
     view, setView, tab, setTab, sort, setSort, statusFilter, setStatusFilter,
     clientFilter, setClientFilter, projectFilter, setProjectFilter,
-    advancedFilters, setAdvancedFilters, searchQuery, setSearchQuery, bulk, isDeleting, runBulkDelete,
+    advancedFilters, setAdvancedFilters, clearFilters, searchQuery, setSearchQuery, bulk, isDeleting, runBulkDelete,
   };
 }

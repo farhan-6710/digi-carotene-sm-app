@@ -25,3 +25,8 @@ export function withUrlParam(
   }
   return next;
 }
+
+/** Copy of `params` with several values set at once; empty values are removed. One write, so none is lost. */
+export function withUrlParams(params: URLSearchParams, values: Record<string, string>): URLSearchParams {
+  return Object.entries(values).reduce((next, [name, value]) => withUrlParam(next, name, value, ""), params);
+}

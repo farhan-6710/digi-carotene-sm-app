@@ -15,7 +15,7 @@ describe("toViewQuery", () => {
 
 describe("system views", () => {
   test("only use known filter params", () => {
-    const known = new Set(["assignee", "due", "status", "reviewer", "sort"]);
+    const known = new Set(["assignee", "due", "status", "reviewer", "sort", "tab"]);
     TASK_SYSTEM_VIEWS.forEach((view) => {
       [...new URLSearchParams(view.query).keys()].forEach((key) => expect(known.has(key)).toBe(true));
     });

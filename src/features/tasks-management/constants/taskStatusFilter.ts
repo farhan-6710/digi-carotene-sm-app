@@ -28,3 +28,4 @@ export const TASK_STATUS_FILTER_LABELS: Record<TaskStatusFilterId, string> = {
   done: "Done",
   cancelled: "Cancelled",
 };
+

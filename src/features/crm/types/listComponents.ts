@@ -5,13 +5,6 @@ import type { CSSProperties, ReactNode } from "react";
 
 export type LeadOption = { value: string; label: string };
 
-export type LeadFilterMenuProps = {
-  label: string;
-  options: LeadOption[];
-  value: string[];
-  onChange: (value: string[]) => void;
-};
-
 export type LeadsFilterBarProps = {
   filters: LeadListFilters;
   onChange: (patch: Partial<LeadListFilters>) => void;
@@ -90,12 +83,4 @@ export type LeadCardProps = {
 };
 
 /** A pill-shaped single-choice filter, e.g. "Created: This week". */
-export type LeadFilterSelectProps<T extends string> = {
-  label: string;
-  value: T;
-  options: readonly T[];
-  optionLabel: (option: T) => string;
-  onChange: (value: T) => void;
-};
-
 export type LeadSortControlProps = Pick<LeadsFilterBarProps, "filters" | "onChange">;
