@@ -3,8 +3,10 @@ import { Plus } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
+import { TasksBoardView } from "@/features/tasks-management/components/TasksBoardView";
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
+import { TasksViewSwitch } from "@/features/tasks-management/components/TasksViewSwitch";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
 import { useTasksManagementList } from "@/features/tasks-management/hooks/useTasksManagementList";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
@@ -21,6 +23,23 @@ export function TasksManagementPage() {
     setError: list.setError,
   });
   const canDelete = can("tasks.delete");
+  const filterProps = {
+    isLoading: list.isLoading,
+    searchQuery: list.searchQuery,
+    onSearchQueryChange: list.setSearchQuery,
+    sort: list.sort,
+    onSortChange: list.setSort,
+    statusFilter: list.statusFilter,
+    onStatusFilterChange: list.setStatusFilter,
+    clientFilter: list.clientFilter,
+    onClientFilterChange: list.setClientFilter,
+    clientOptions: list.clientOptions,
+    projectFilter: list.projectFilter,
+    onProjectFilterChange: list.setProjectFilter,
+    projectOptions: list.projectOptions,
+    advancedFilters: list.advancedFilters,
+    onAdvancedFiltersChange: list.setAdvancedFilters,
+  };
 
   return (
     <PageShell
@@ -45,38 +64,33 @@ export function TasksManagementPage() {
       }
     >
       <TasksTabs activeId="all" />
-      <TasksTable
-        tasks={list.filteredTasks}
-        isLoading={list.isLoading}
-        canEditTask={(task) =>
-          canEditTaskAccess({ task, teamRole, teamMemberId })
-        }
-        canDelete={canDelete}
-        selectedIds={list.bulk.selectedIds}
-        allVisibleSelected={list.bulk.allVisibleSelected}
-        isDeleting={list.isDeleting}
-        onToggleSelect={list.bulk.toggle}
-        onToggleAllVisible={list.bulk.toggleAllVisible}
-        onClearSelection={list.bulk.clear}
-        onBulkDelete={() => list.runBulkDelete(list.bulk.selectedIds)}
-        onEditTask={openEditDialog}
-        searchQuery={list.searchQuery}
-        onSearchQueryChange={list.setSearchQuery}
-        sort={list.sort}
-        onSortChange={list.setSort}
-        statusFilter={list.statusFilter}
-        onStatusFilterChange={list.setStatusFilter}
-        clientFilter={list.clientFilter}
-        onClientFilterChange={list.setClientFilter}
-        clientOptions={list.clientOptions}
-        projectFilter={list.projectFilter}
-        onProjectFilterChange={list.setProjectFilter}
-        projectOptions={list.projectOptions}
-        advancedFilters={list.advancedFilters}
-        onAdvancedFiltersChange={list.setAdvancedFilters}
-        tab={list.tab}
-        onTabChange={list.setTab}
-      />
+      <TasksViewSwitch value={list.view} onChange={list.setView} />
+      {list.view === "board" ? (
+        <TasksBoardView
+          filterProps={filterProps}
+          tasks={list.filteredTasks}
+          tab={list.tab}
+          onTabChange={list.setTab}
+          reload={list.reload}
+        />
+      ) : (
+        <TasksTable
+          {...filterProps}
+          tasks={list.filteredTasks}
+          canEditTask={(task) => canEditTaskAccess({ task, teamRole, teamMemberId })}
+          canDelete={canDelete}
+          selectedIds={list.bulk.selectedIds}
+          allVisibleSelected={list.bulk.allVisibleSelected}
+          isDeleting={list.isDeleting}
+          onToggleSelect={list.bulk.toggle}
+          onToggleAllVisible={list.bulk.toggleAllVisible}
+          onClearSelection={list.bulk.clear}
+          onBulkDelete={() => list.runBulkDelete(list.bulk.selectedIds)}
+          onEditTask={openEditDialog}
+          tab={list.tab}
+          onTabChange={list.setTab}
+        />
+      )}
     </PageShell>
   );
 }

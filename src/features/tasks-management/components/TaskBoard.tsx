@@ -1,0 +1,53 @@
+import { useMemo, useState } from "react";
+
+import { TaskBoardColumn } from "@/features/tasks-management/components/TaskBoardColumn";
+import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/constants/taskStatuses";
+import type { TaskBoardProps } from "@/features/tasks-management/types/taskBoard";
+import type { TaskStatus } from "@/features/tasks-management/types/types";
+import { groupTasksByStatus } from "@/features/tasks-management/utils/taskBoard";
+import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
+
+/** Desktop: every status side by side. Mobile: a status picker and one column. */
+export function TaskBoard({ tasks, isLoading, onDropTask }: TaskBoardProps) {
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [mobileStatus, setMobileStatus] = useState<TaskStatus>("todo");
+  const grouped = useMemo(() => groupTasksByStatus(tasks), [tasks]);
+
+  if (isLoading) return <LoadingSpinner />;
+
+  const columnProps = {
+    draggingId,
+    onDragStart: setDraggingId,
+    onDragEnd: () => setDraggingId(null),
+    onDropTask: (taskId: string, target: TaskStatus) => {
+      setDraggingId(null);
+      onDropTask(taskId, target);
+    },
+  };
+
+  return (
+    <>
+      <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
+        {TASK_STATUSES.map((status) => (
+          <TaskBoardColumn key={status} status={status} tasks={grouped.get(status) ?? []} {...columnProps} />
+        ))}
+      </div>
+      <div className="space-y-3 md:hidden">
+        <Select value={mobileStatus} onValueChange={(value) => setMobileStatus(value as TaskStatus)}>
+          <SelectTrigger className="h-11 w-full rounded-xl" aria-label="Status">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {TASK_STATUSES.map((status) => (
+              <SelectItem key={status} value={status}>
+                {TASK_STATUS_LABELS[status]} ({grouped.get(status)?.length ?? 0})
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <TaskBoardColumn key={mobileStatus} status={mobileStatus} tasks={grouped.get(mobileStatus) ?? []} {...columnProps} fullWidth />
+      </div>
+    </>
+  );
+}

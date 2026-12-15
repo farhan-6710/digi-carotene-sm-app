@@ -16,6 +16,8 @@ export type TaskTransition = {
   id: TaskActionId;
   label: string;
   from: TaskStatus[];
+  /** The status the task ends in. */
+  to: TaskStatus;
   /** Who may run it, besides managers and admins, who may run every action. */
   who: "assignee" | "reviewer" | "raiser";
   /** What the person must fill in first. */

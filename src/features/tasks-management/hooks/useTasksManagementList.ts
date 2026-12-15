@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { DEFAULT_TASK_VIEW, TASK_VIEW_PARAM, TASK_VIEWS } from "@/features/tasks-management/constants/taskBoard";
 import { TASK_CLIENT_FILTER_PARAM, TASKS_ALL_CLIENTS } from "@/features/tasks-management/constants/taskClientFilter";
 import { TASK_PROJECT_FILTER_PARAM, TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/features/tasks-management/constants/taskSort";
@@ -26,6 +27,7 @@ import { deleteTasksByIds } from "@/services/tasks/taskMutationsService";
 export function useTasksManagementList() {
   const { teamMemberId } = useAuth();
   const { tasks, isLoading, error, setError, reload } = useTasksQuery();
+  const [view, setView] = useUrlParam(TASK_VIEW_PARAM, DEFAULT_TASK_VIEW, TASK_VIEWS);
   const [tab, setTab] = useUrlParam(TASK_TAB_PARAM, DEFAULT_TASK_TAB, TASK_TABS);
   const [sort, setSort] = useUrlParam(TASK_SORT_PARAM, DEFAULT_TASK_SORT, TASK_SORTS);
   const [statusFilter, setStatusFilter] = useUrlParam(
@@ -108,7 +110,7 @@ export function useTasksManagementList() {
 
   return {
     isLoading, error, setError, reload, filteredTasks, clientOptions, projectOptions,
-    tab, setTab, sort, setSort, statusFilter, setStatusFilter,
+    view, setView, tab, setTab, sort, setSort, statusFilter, setStatusFilter,
     clientFilter, setClientFilter, projectFilter, setProjectFilter,
     advancedFilters, setAdvancedFilters, searchQuery, setSearchQuery, bulk, isDeleting, runBulkDelete,
   };
