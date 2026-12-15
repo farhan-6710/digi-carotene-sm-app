@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
+import { TaskUnreadBadge } from "@/features/tasks-management/components/TaskUnreadBadge";
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
 import { TaskMoveMenu } from "@/features/tasks-management/components/TaskMoveMenu";
 import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
@@ -24,6 +25,7 @@ export function MyTaskRow({ task, isOverdue, onMove }: MyTaskRowProps) {
           <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             <span className="truncate">{task.title}</span>
             <TaskBlockedLock taskId={task.id} />
+            <TaskUnreadBadge taskId={task.id} />
           </span>
           <span className="block text-xs text-muted-foreground">
             {task.key} · {task.projects?.project_name ?? "—"}

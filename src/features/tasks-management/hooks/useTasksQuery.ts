@@ -2,6 +2,7 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { TASKS_CHANGED_EVENTS } from "@/features/tasks-management/constants/taskEvents";
+import { useTaskRealtime } from "@/features/tasks-management/hooks/useTaskRealtime";
 import type { Task } from "@/features/tasks-management/types/types";
 import { fetchTasksForMember } from "@/services/tasks/tasksService";
 import { useFetch } from "@/shared/hooks/useFetch";
@@ -22,6 +23,7 @@ export function useTasksQuery() {
 
   const reloadOnEvent = useCallback(() => void reload(), [reload]);
   useWindowEvents(TASKS_CHANGED_EVENTS, reloadOnEvent);
+  useTaskRealtime({ onTaskChange: reloadOnEvent });
 
   return {
     tasks: data,

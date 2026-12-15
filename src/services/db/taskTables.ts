@@ -8,6 +8,11 @@ export const TASK_TABLES = {
     TABLE: "task_comments",
     SELECT: `parent_comment_id, edited_at, deleted_at, ${TASK_MESSAGE_SELECT}`,
   },
+  /** When each team member last read a task's comments (migration 126). */
+  TASK_COMMENT_READS: {
+    TABLE: "task_comment_reads",
+    UNREAD_RPC: "task_unread_counts",
+  },
   TASK_DEPENDENCIES: {
     TABLE: "task_dependencies",
     ADD_RPC: "task_add_dependency",

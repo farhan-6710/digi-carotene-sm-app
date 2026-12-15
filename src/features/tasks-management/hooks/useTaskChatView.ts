@@ -22,6 +22,7 @@ export function useTaskChatView({
   onSend,
   editingMessageId = null,
   onCancelEdit,
+  scrollToCommentId = null,
 }: TaskChatProps) {
   const { teamRole } = useAuth();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -44,11 +45,14 @@ export function useTaskChatView({
     textareaRef,
   });
 
+  const scrolledToUnread = useRef(false);
   useEffect(() => {
     const el = messagesContainerRef.current;
     if (!el) return;
-    el.scrollTop = el.scrollHeight;
-  }, [messages]);
+    const target = scrollToCommentId && !scrolledToUnread.current ? el.querySelector<HTMLElement>(`[data-comment-id="${scrollToCommentId}"]`) : null;
+    if (target) scrolledToUnread.current = true;
+    el.scrollTop = target ? target.offsetTop - el.offsetTop : el.scrollHeight;
+  }, [messages, scrollToCommentId]);
 
   useEffect(() => {
     if (!isEditing) return;

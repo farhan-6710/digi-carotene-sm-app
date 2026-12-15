@@ -4,6 +4,7 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useSubtasksQuery } from "@/features/tasks-management/hooks/useSubtasksQuery";
 import { useTaskChat } from "@/features/tasks-management/hooks/useTaskChat";
 import { useTaskDetailQuery } from "@/features/tasks-management/hooks/useTaskDetailQuery";
+import { useTaskRealtime } from "@/features/tasks-management/hooks/useTaskRealtime";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
 import { buildTaskChatParticipants } from "@/features/tasks-management/utils/taskChatParticipantsUtils";
@@ -20,6 +21,9 @@ export function useTaskDetail(taskId: string, onChanged?: () => Promise<void>) {
     await reloadTask();
     await onChanged?.();
   }, [onChanged, reloadTask]);
+
+  const reloadTaskAndNotify = useCallback(() => void reloadTask(), [reloadTask]);
+  useTaskRealtime({ taskId, onTaskChange: reloadTaskAndNotify, onCommentChange: reloadTaskAndNotify });
 
   const { openEditDialog, dialog } = useTaskDialog({ reload, setError });
   const chatParticipants = useMemo(
