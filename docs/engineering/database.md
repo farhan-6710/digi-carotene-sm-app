@@ -95,6 +95,7 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `tasks` | Task on **one** of SM (`sm_project_id`), Dev (`dev_project_id`), or Other (`other_project_id`); raiser, multi-assignees, priority, due date (`due_at`), status |
 | `task_followers` | People who follow a task (team only) |
 | `task_activity` | Task change history, written by a database trigger; the app only reads it |
+| `task_saved_views` | Saved All tasks views (URL query), private or shared with the team |
 | `task_tags` | Unused since migration 116 (followers moved to `task_followers`) |
 | `task_assignees` | Task assignees: teammate **or** client per row |
 | `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |

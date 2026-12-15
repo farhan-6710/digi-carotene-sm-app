@@ -1,4 +1,4 @@
-import { ME_FILTER_VALUE } from "@/features/tasks-management/constants/taskFilters";
+import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/features/tasks-management/constants/taskFilters";
 import type { TaskDueFilterId, TaskFilters } from "@/features/tasks-management/types/taskFilters";
 import type { Task } from "@/features/tasks-management/types/types";
 import { fromTaskDueAt, toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
@@ -54,7 +54,8 @@ export function filterTasksByFilters(tasks: Task[], filters: TaskFilters, meId: 
   return tasks.filter(
     (task) =>
       (assignees.length === 0 || task.assignees.some((a) => a.team_member_id && assignees.includes(a.team_member_id))) &&
-      (reviewers.length === 0 || (task.reviewer_id !== null && reviewers.includes(task.reviewer_id))) &&
+      (reviewers.length === 0 ||
+        reviewers.some((id) => (id === NO_REVIEWER_VALUE ? task.reviewer_id === null : id === task.reviewer_id))) &&
       (raisedBy.length === 0 || raisedBy.includes(task.created_by_team_member_id)) &&
       (filters.priorities.length === 0 || filters.priorities.includes(task.priority)) &&
       (!filters.due || matchesDue(task, filters.due, now)),
