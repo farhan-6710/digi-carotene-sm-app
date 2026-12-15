@@ -1,4 +1,5 @@
 import { X } from "lucide-react";
+import { TaskPanel } from "@/features/tasks-management/components/TaskPanel";
 import { Link } from "react-router";
 
 import { DependencyPicker } from "@/features/tasks-management/components/DependencyPicker";
@@ -45,14 +46,13 @@ export function TaskDependencies({ task, canEdit }: TaskDependenciesProps) {
   if (!canEdit && !isLoading && !error && isEmpty) return null;
 
   return (
-    <section className="space-y-3" aria-label="Dependencies">
-      <h3 className="text-sm font-semibold text-foreground">Dependencies</h3>
+    <TaskPanel title="Dependencies">
       {error ? <ErrorBanner message={error} /> : null}
       {canEdit ? <DependencyPicker excludeIds={[task.id, ...blockedBy.map((link) => link.other.id)]} onPick={add} /> : null}
       {isLoading && isEmpty ? <LoadingSpinner /> : null}
       {!isLoading && !error && isEmpty ? <p className="text-sm text-muted-foreground">Nothing blocks this task, and it blocks nothing.</p> : null}
       <LinkList label="Blocked by" links={blockedBy} onRemove={canEdit ? remove : undefined} />
       <LinkList label="Blocking" links={blocking} />
-    </section>
+    </TaskPanel>
   );
 }

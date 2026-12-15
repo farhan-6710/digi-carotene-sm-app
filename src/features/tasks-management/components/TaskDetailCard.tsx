@@ -1,27 +1,23 @@
-import { DetailRow } from "@/shared/components/DetailRow";
+import { TaskPanel } from "@/features/tasks-management/components/TaskPanel";
 import type { TaskDetailCardProps } from "@/features/tasks-management/types/components";
 
-/** Task / subtask detail card: heading, description, then label–value rows. */
+/** Task / subtask details: the description, then label / value pairs in two columns. */
 export function TaskDetailCard({ heading, description, rows }: TaskDetailCardProps) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-border bg-card shadow-sm">
-      <div className="border-b border-border px-5 py-4 sm:px-6 sm:py-5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          {heading}
-        </p>
-        {description ? (
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
-            {description}
-          </p>
-        ) : (
-          <p className="mt-2 text-sm text-muted-foreground">No description.</p>
-        )}
-      </div>
-      <div className="divide-y divide-border">
+    <TaskPanel title={heading}>
+      {description ? (
+        <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">{description}</p>
+      ) : (
+        <p className="text-sm text-muted-foreground">No description.</p>
+      )}
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border pt-3 sm:grid-cols-2">
         {rows.map((row) => (
-          <DetailRow key={row.label} label={row.label} value={row.value} />
+          <div key={row.label} className="min-w-0">
+            <dt className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{row.label}</dt>
+            <dd className="mt-0.5 text-sm break-words text-foreground">{row.value}</dd>
+          </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </TaskPanel>
   );
 }

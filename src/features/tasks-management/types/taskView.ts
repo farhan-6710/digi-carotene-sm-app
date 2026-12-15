@@ -1,4 +1,5 @@
-import type { TaskPriority } from "@/features/tasks-management/types/types";
+import type { ReactNode } from "react";
+import type { TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
 
 export type TaskViewProps = {
   taskId: string;
@@ -18,7 +19,11 @@ export type TaskFieldPatch = { title?: string; priority?: TaskPriority };
 export type TaskHeaderProps = {
   taskKey: string;
   title: string;
+  status: TaskStatus;
   priority: TaskPriority;
+  /** Lifecycle buttons (`TaskActions`). */
+  actions: ReactNode;
+  onEdit?: () => void;
   isOverdue: boolean;
   canEdit: boolean;
   pagePath?: string;

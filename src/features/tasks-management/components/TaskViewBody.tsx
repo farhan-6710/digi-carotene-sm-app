@@ -1,5 +1,3 @@
-import { Pencil } from "lucide-react";
-
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { DrawerTabs } from "@/features/tasks-management/components/DrawerTabs";
 import { TaskDependencies } from "@/features/tasks-management/components/TaskDependencies";
@@ -17,42 +15,46 @@ import type { TaskViewBodyProps } from "@/features/tasks-management/types/taskDr
 import { canEditTaskChecklist } from "@/features/tasks-management/utils/taskAccessUtils";
 import { isTaskOverdue } from "@/features/tasks-management/utils/rescheduleUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui/button";
 
+/** Drawer: one column with Details / Comments / Activity tabs. Full page: details left, discussion right. */
 export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDeleted }: TaskViewBodyProps) {
   const { canEdit, error, teamMemberId } = detail;
   const { teamRole } = useAuth();
   const save = useTaskFieldSave({ id: task.id, version: task.version, isSubtask: false, reload: detail.reload });
   const menu = useTaskMenuActions({ task, onChanged, onDeleted });
+  const canEditParts = canEditTaskChecklist({ task, teamRole, teamMemberId });
+  const isDrawer = Boolean(pagePath);
+
+  const details = (
+    <div className="min-w-0 space-y-4">
+      <TaskDetailSummary task={task} showBlockedReason />
+      <TaskChecklist task={task} canEdit={canEditParts} />
+      <TaskDependencies task={task} canEdit={canEditParts} />
+      <TaskAttachments task={task} />
+      <SubtasksSection parentTask={task} buildDetailPath={(id) => buildSubtaskDetailPath(task.id, id)} />
+    </div>
+  );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <TaskHeader
-        taskKey={taskKey} title={task.title} priority={task.priority} pagePath={pagePath}
+        taskKey={taskKey} title={task.title} status={task.status} priority={task.priority} pagePath={pagePath}
         isOverdue={isTaskOverdue(task, new Date())} canEdit={canEdit} onSave={save}
+        onEdit={canEdit ? () => detail.openEditDialog(task) : undefined}
         onDelete={canEdit ? menu.remove : undefined} onDuplicate={menu.duplicate}
+        actions={<TaskActions task={task} projectManagerId={task.projects?.manager_id ?? null} onDone={detail.reload} />}
       />
-      <div className="flex flex-wrap gap-2">
-        <TaskActions task={task} projectManagerId={task.projects?.manager_id ?? null} onDone={detail.reload} />
-        {canEdit ? (
-          <Button type="button" variant="outline" onClick={() => detail.openEditDialog(task)}>
-            <Pencil className="mr-2 size-4" />
-            Edit
-          </Button>
-        ) : null}
-      </div>
       {error ? <ErrorBanner message={error} /> : null}
-      <div className={cn("grid items-start gap-4", !pagePath && "lg:grid-cols-2")}>
-        <div className="min-w-0 space-y-4">
-          <TaskDetailSummary task={task} showBlockedReason />
-          <TaskChecklist task={task} canEdit={canEditTaskChecklist({ task, teamRole, teamMemberId })} />
-          <TaskDependencies task={task} canEdit={canEditTaskChecklist({ task, teamRole, teamMemberId })} />
-          <TaskAttachments task={task} />
-          <SubtasksSection parentTask={task} buildDetailPath={(id) => buildSubtaskDetailPath(task.id, id)} />
+      {isDrawer ? (
+        <DrawerTabs detail={detail} task={task} details={details} />
+      ) : (
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          {details}
+          <div className="lg:sticky lg:top-6">
+            <DrawerTabs detail={detail} task={task} />
+          </div>
         </div>
-        <DrawerTabs detail={detail} task={task} />
-      </div>
+      )}
       {canEdit ? <TaskDialog {...detail.dialog} /> : null}
     </div>
   );

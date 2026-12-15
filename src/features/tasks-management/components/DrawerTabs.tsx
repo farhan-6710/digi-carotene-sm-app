@@ -4,12 +4,16 @@ import { TaskActivityList } from "@/features/tasks-management/components/TaskAct
 import { TaskChat } from "@/features/tasks-management/components/TaskChat";
 import { useTaskAttachments } from "@/features/tasks-management/hooks/useTaskAttachments";
 import { useTaskCommentReads } from "@/features/tasks-management/hooks/useTaskCommentReads";
-import { TASK_DRAWER_TABS } from "@/features/tasks-management/constants/taskDrawer";
+import { TASK_DETAILS_TAB, TASK_DRAWER_TABS } from "@/features/tasks-management/constants/taskDrawer";
 import type { DrawerTabsProps, TaskDrawerTabId } from "@/features/tasks-management/types/taskDrawer";
 import { SegmentedControl } from "@/shared/components/SegmentedControl";
 
-export function DrawerTabs({ detail, task }: DrawerTabsProps) {
-  const [tab, setTab] = useState<TaskDrawerTabId>("comments");
+const withCount = (comments: number) =>
+  TASK_DRAWER_TABS.map((item) => (item.id === "comments" ? { ...item, count: comments } : item));
+
+/** Comments and Activity (and, in the drawer, Details first) under one segmented switch. */
+export function DrawerTabs({ detail, task, details }: DrawerTabsProps) {
+  const [tab, setTab] = useState<TaskDrawerTabId>(details ? "details" : "comments");
   const files = useTaskAttachments(task.id, detail.messages.length);
   const firstUnreadId = useTaskCommentReads({
     taskId: task.id,
@@ -20,7 +24,13 @@ export function DrawerTabs({ detail, task }: DrawerTabsProps) {
 
   return (
     <div className="space-y-3">
-      <SegmentedControl label="Task discussion" items={TASK_DRAWER_TABS} value={tab} onChange={setTab} />
+      <SegmentedControl
+        label="Task sections"
+        items={details ? [TASK_DETAILS_TAB, ...withCount(detail.messages.length)] : withCount(detail.messages.length)}
+        value={tab}
+        onChange={setTab}
+      />
+      {tab === "details" ? details : null}
       {tab === "comments" ? (
         <TaskChat
           messages={detail.messages}
@@ -33,9 +43,8 @@ export function DrawerTabs({ detail, task }: DrawerTabsProps) {
           scrollToCommentId={firstUnreadId}
           attachments={files.attachments}
         />
-      ) : (
-        <TaskActivityList taskId={task.id} version={task.version} />
-      )}
+      ) : null}
+      {tab === "activity" ? <TaskActivityList taskId={task.id} version={task.version} /> : null}
     </div>
   );
 }
