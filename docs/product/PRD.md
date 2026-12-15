@@ -72,6 +72,20 @@ A rebuild is planned: [task-management.md](./task-management.md). This section d
 - A task opens in a side drawer from any list (`?task=DC-142`; Esc closes, J / K move), with comments and activity.
 - Clients see a task, its subtasks and chat only when "Visible to client" is on; new tasks start hidden.
 - Drawer and task page: rename and change priority in place (with Undo), copy link, duplicate, delete, quick-add subtasks.
+- **Bulk edit** (All tasks, List): tick rows, then Status (only actions valid for every selected task), Priority, Assignee, Reviewer, Due, Project; failures are listed per task, and all but Status can be undone for 10 s. Delete stays admin-only.
+
+#### Task keyboard shortcuts
+
+Ignored while typing or with a dialog open. Source of truth: `constants/taskShortcuts.ts`; `?` shows them in the app.
+
+| Keys | Does | Where |
+|------|------|-------|
+| Q or C | Quick add a task | Anywhere |
+| Ctrl/Cmd+K | Search tasks | Anywhere |
+| ? | Show the shortcuts | Anywhere |
+| J / K | Next / previous task | Task drawer |
+| Esc | Close drawer, dialog or search | Anywhere |
+
 - Subtasks (child tasks) sit under chat on task detail; any teammate who can open the task can add one. Subtasks use the same action buttons. Clients can view subtasks, not change them.
 
 ### Production plans

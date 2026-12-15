@@ -8,6 +8,7 @@ import { GrowthSelectedAdAccountProvider } from "@/features/growth-and-analytics
 import { teamGrowthBasePath } from "@/features/growth-and-analytics/constants/shared/navigation";
 import { ChatPanelProvider } from "@/features/chat/providers/ChatPanelProvider";
 import { QuickAdd } from "@/features/tasks-management/components/QuickAdd";
+import { TaskShortcutsSheet } from "@/features/tasks-management/components/TaskShortcutsSheet";
 import { TaskSearch } from "@/features/tasks-management/components/TaskSearch";
 import { TeamHeaderActions } from "@/features/chat/components/TeamHeaderActions";
 import { TeamReviewerAccessProvider } from "@/features/post-approvals/providers/TeamReviewerAccessProvider";
@@ -33,6 +34,7 @@ function TeamLayoutShell() {
         <>
           {isSalesRole(teamRole) ? null : <QuickAdd />}
           {isSalesRole(teamRole) ? null : <TaskSearch />}
+          {isSalesRole(teamRole) ? null : <TaskShortcutsSheet />}
           <TeamHeaderActions />
         </>
       }

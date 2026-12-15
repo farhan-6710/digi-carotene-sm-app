@@ -318,6 +318,15 @@ Parked by the owner 2026-12-15; see TASKS.md Later.
 - Bulk bar on `useBulkSelectColumns`: status (valid transitions only), assignee, reviewer, priority, due (set or shift N days), project, labels, delete (Admin, `ConfirmationModal`). RPC `task_bulk` runs one transaction and returns per-task results. Undo for 10 s (toast action).
 - Shortcuts from one constants file (`constants/taskShortcuts.ts`) and one hook; `?` opens the sheet. Ignored while typing in inputs.
 
+**11 ✅ 2026-12-15 (migration `128` applied 2026-12-15):**
+- **Bulk bar** (All tasks, List view): tick rows (checkboxes now show for everyone, not only admins) and a bar shows the count with Status, Priority, Assignee, Reviewer, Due, Project and Clear; on a phone it scrolls sideways. Status offers only lifecycle actions valid for every selected task for the viewer (`commonStatusActions`); a reason or reviewer is asked once for the batch. Assignee is Replace or Add one person; Due is Set date (end of day IST) or Shift days (+3 / -2); Project moves client tasks (not subtasks or internal tasks). Delete is the existing admin-only delete with its confirmation.
+- **RPC `task_bulk(task_ids, action, payload)`** (security invoker, so row level security and `can_manage_task_people` decide per task exactly as for a single edit; status calls `task_transition`, so rules, notes, notifications and activity stay in one place). One transaction; each task is its own savepoint; returns `[{task_id, ok, error, previous}]`. The toast says "7 done, 2 failed: DC-4 (Not allowed), …".
+- **Undo 10 s** (toast button) for priority, due, assignee, reviewer and project: the client sends the returned `previous` values back with action `restore`. Not offered for status (notifications and activity cannot be unsent) or delete.
+- **Labels skipped:** the UI has no labels today (`task_tags` is legacy and dropped in the T1 cleanup).
+- **Delete is a hard delete today** (`deleted_at` exists but no list filters it), so the delete undo is not offered.
+- **Shortcuts:** one list in `constants/taskShortcuts.ts`, `?` opens the sheet (`useTaskShortcuts`, `TaskShortcutsSheet`). Q / C, J / K, Ctrl/Cmd+K and Esc keep working and are listed. Not built: row focus and X (no row focus exists), E / S on an open task (C already means quick add, and lifecycle actions can need a reason). Full list: [PRD shortcuts](PRD.md#task-keyboard-shortcuts).
+- Pure logic in `taskBulk.ts` and `taskBulkPayload.ts` (tests).
+
 **Done when:** every PDF shortcut works and bulk changes can be undone.
 
 ### Phase 12 — Reminders and escalation (jobs)

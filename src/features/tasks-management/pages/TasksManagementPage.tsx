@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { TaskBulkBar } from "@/features/tasks-management/components/TaskBulkBar";
 import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksBoardView } from "@/features/tasks-management/components/TasksBoardView";
@@ -72,6 +73,9 @@ export function TasksManagementPage() {
       <TasksTabs activeId="all" />
       {can("tasks.create") ? <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} /> : null}
       <TasksViewBar view={list.view} onViewChange={list.setView} savedViews={savedViews} layout={layout} />
+      {list.view === "list" ? (
+        <TaskBulkBar tasks={list.filteredTasks.filter((task) => list.bulk.isSelected(task.id))} reload={list.reload} onClear={list.bulk.clear} />
+      ) : null}
       {list.view === "board" ? (
         <TasksBoardView
           filterProps={filterProps}
