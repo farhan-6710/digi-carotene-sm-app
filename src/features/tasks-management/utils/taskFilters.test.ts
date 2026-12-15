@@ -28,6 +28,10 @@ describe("filterTasksByFilters", () => {
     expect(ids(filterTasksByFilters(tasks, { ...EMPTY_TASK_FILTERS, raisedBy: ["tm-9"] }, null, now))).toEqual(["a"]);
   });
 
+  test("finds tasks with no reviewer", () => {
+    expect(ids(filterTasksByFilters(tasks, { ...EMPTY_TASK_FILTERS, reviewers: ["none"] }, null, now))).toEqual(["a", "c"]);
+  });
+
   test("finds overdue work but not closed tasks", () => {
     const withDone = [...tasks, task("d", { eta_date: "2026-12-01", status: "done" })];
     expect(ids(filterTasksByFilters(withDone, { ...EMPTY_TASK_FILTERS, due: "overdue" }, null, now))).toEqual(["c"]);

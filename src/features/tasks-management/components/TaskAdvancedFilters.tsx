@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import {
   ME_FILTER_VALUE,
+  NO_REVIEWER_VALUE,
   TASK_DUE_FILTER_LABELS,
   TASK_DUE_FILTERS,
   TASK_PRIORITY_FILTER_OPTIONS,
@@ -23,6 +24,7 @@ export function TaskAdvancedFilters({ filters, onChange, disabled = false }: Tas
     ],
     [members],
   );
+  const reviewers = useMemo(() => [{ value: NO_REVIEWER_VALUE, label: "No reviewer" }, ...people], [people]);
   const dueOptions = useMemo(
     () => [{ value: "", label: "Any due date" }, ...TASK_DUE_FILTERS.map((id) => ({ value: id, label: TASK_DUE_FILTER_LABELS[id] }))],
     [],
@@ -35,7 +37,7 @@ export function TaskAdvancedFilters({ filters, onChange, disabled = false }: Tas
         <MultiSelect {...shared} value={filters.assignees} placeholder="Assignee" onChange={(assignees) => onChange({ ...filters, assignees })} />
       </div>
       <div className={WIDTH}>
-        <MultiSelect {...shared} value={filters.reviewers} placeholder="Reviewer" onChange={(reviewers) => onChange({ ...filters, reviewers })} />
+        <MultiSelect {...shared} options={reviewers} value={filters.reviewers} placeholder="Reviewer" onChange={(reviewers) => onChange({ ...filters, reviewers })} />
       </div>
       <div className={WIDTH}>
         <MultiSelect {...shared} value={filters.raisedBy} placeholder="Raised by" onChange={(raisedBy) => onChange({ ...filters, raisedBy })} />

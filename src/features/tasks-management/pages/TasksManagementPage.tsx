@@ -6,9 +6,9 @@ import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksBoardView } from "@/features/tasks-management/components/TasksBoardView";
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
-import { TasksViewSwitch } from "@/features/tasks-management/components/TasksViewSwitch";
-import { TasksListControls } from "@/features/tasks-management/components/TasksListControls";
+import { TasksViewBar } from "@/features/tasks-management/components/TasksViewBar";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
+import { useTaskSavedViews } from "@/features/tasks-management/hooks/useTaskSavedViews";
 import { useTaskListLayout } from "@/features/tasks-management/hooks/useTaskListLayout";
 import { useTasksManagementList } from "@/features/tasks-management/hooks/useTasksManagementList";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
@@ -26,6 +26,7 @@ export function TasksManagementPage() {
   });
   const canDelete = can("tasks.delete");
   const layout = useTaskListLayout();
+  const savedViews = useTaskSavedViews();
   const filterProps = {
     isLoading: list.isLoading,
     searchQuery: list.searchQuery,
@@ -67,17 +68,7 @@ export function TasksManagementPage() {
       }
     >
       <TasksTabs activeId="all" />
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <TasksViewSwitch value={list.view} onChange={list.setView} />
-        {list.view === "list" ? (
-          <TasksListControls
-            groupBy={layout.groupBy}
-            onGroupByChange={layout.setGroupBy}
-            columnIds={layout.columnIds}
-            onColumnIdsChange={layout.setColumnIds}
-          />
-        ) : null}
-      </div>
+      <TasksViewBar view={list.view} onViewChange={list.setView} savedViews={savedViews} layout={layout} />
       {list.view === "board" ? (
         <TasksBoardView
           filterProps={filterProps}
