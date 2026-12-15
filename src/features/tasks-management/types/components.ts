@@ -1,3 +1,4 @@
+import type { TaskFilters } from "@/features/tasks-management/types/taskFilters";
 import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
 import type { TaskTabId } from "@/features/tasks-management/constants/taskTabs";
@@ -34,6 +35,8 @@ export type TasksTableProps = {
   projectOptions: { value: string; label: string }[];
   tab: TaskTabId;
   onTabChange: (tab: TaskTabId) => void;
+  advancedFilters: TaskFilters;
+  onAdvancedFiltersChange: (filters: TaskFilters) => void;
 };
 
 export type TasksTableRowProps = {

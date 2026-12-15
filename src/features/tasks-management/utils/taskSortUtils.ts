@@ -38,6 +38,8 @@ export function sortTasks(tasks: Task[], sort: TaskSortId): Task[] {
         return b.created_at.localeCompare(a.created_at);
       case "oldest":
         return a.created_at.localeCompare(b.created_at);
+      case "updated":
+        return b.updated_at.localeCompare(a.updated_at);
       default:
         return compareEta(a, b);
     }

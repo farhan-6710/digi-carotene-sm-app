@@ -11,6 +11,7 @@ import {
   tasksColumns,
   tasksDirectoryConfig,
 } from "@/features/tasks-management/constants/tasksDirectory";
+import { countActiveFilters } from "@/features/tasks-management/utils/taskFilters";
 import type { TasksTableProps } from "@/features/tasks-management/types/components";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
@@ -23,6 +24,7 @@ export function TasksTable(props: TasksTableProps) {
     searchQuery, onSearchQueryChange, sort, onSortChange,
     statusFilter, onStatusFilterChange, clientFilter, onClientFilterChange, clientOptions,
     projectFilter, onProjectFilterChange, projectOptions, tab, onTabChange,
+    advancedFilters, onAdvancedFiltersChange,
   } = props;
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -30,7 +32,8 @@ export function TasksTable(props: TasksTableProps) {
     Boolean(searchQuery.trim()) ||
     statusFilter !== DEFAULT_TASK_STATUS_FILTER ||
     clientFilter !== TASKS_ALL_CLIENTS ||
-    projectFilter !== TASKS_ALL_PROJECTS;
+    projectFilter !== TASKS_ALL_PROJECTS ||
+    countActiveFilters(advancedFilters) > 0;
 
   const columns = useBulkSelectColumns(tasksColumns, {
     enabled: canDelete,
@@ -72,6 +75,7 @@ export function TasksTable(props: TasksTableProps) {
           onSortChange={onSortChange}
           statusFilter={statusFilter}
           onStatusFilterChange={onStatusFilterChange}
+          advanced={{ filters: advancedFilters, onChange: onAdvancedFiltersChange }}
           scope={{
             clientFilter,
             onClientFilterChange,
