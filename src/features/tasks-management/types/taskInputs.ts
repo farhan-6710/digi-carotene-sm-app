@@ -1,3 +1,4 @@
+import type { TaskType } from "@/features/tasks-management/types/quickAdd";
 import type { TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
 
 export type CreateTaskInput = {
@@ -16,6 +17,7 @@ export type CreateTaskInput = {
   etaTime: string;
   followerIds?: string[];
   clientVisible?: boolean;
+  type?: TaskType;
 };
 
 export type UpdateTaskInput = {

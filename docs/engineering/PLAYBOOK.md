@@ -232,6 +232,7 @@ Search `src/shared/` before writing a hook or component.
 | Success / error value from a parser | `Result<T>` in `shared/types/result` |
 | Chat draft / send / edit / delete | `features/chat/hooks/useChatThread` (give it `create`, `update`, `remove`; spread `threadProps` into `TaskChat`) |
 | Task assignee text, priority / status badge | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` in `tasks-management` |
+| Quick add a task from a phrase | `tasks-management/utils/quickAddParser` (`parseQuickAdd`), `quickAddMentions`, `quickAddInput`; `QuickAdd` is mounted in `TeamLayout` |
 | Run a task lifecycle action (asks for reason or reviewer) on any task | `tasks-management/hooks/useTransitionFlow` (`useTaskActions` = one task, `useBoardMove` = by drag) |
 | Column name above a table cell on mobile | `shared/components/MobileColumnLabel` |
 | Supabase relation (object or array) | `shared/utils/pickRelation` |
