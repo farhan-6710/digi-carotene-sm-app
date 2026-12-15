@@ -5,6 +5,7 @@ import type {
   TaskChatParticipant,
   TaskChatSubtaskOption,
 } from "@/features/tasks-management/types/taskChat";
+import type { CommentThread, TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import type { TaskMessage } from "@/features/tasks-management/types/types";
 
 export type UseTaskChatOptions = {
@@ -36,13 +37,17 @@ export type TaskChatHeaderProps = {
 };
 
 export type TaskChatMessageListProps = {
-  messages: TaskMessage[];
+  threads: CommentThread[];
   currentTeamMemberId: string | null;
   currentClientId: string | null;
+  /** Admins and managers may delete any comment. */
+  canModerate: boolean;
   editingMessageId: string | null;
   participantNames: string[];
   subtaskTitles: string[];
+  keyInfo?: Record<string, TaskKeyInfo>;
   disabled: boolean;
+  onReplyMessage?: (message: TaskMessage) => void;
   onEditMessage?: (message: TaskMessage) => void;
   onDeleteMessage?: (messageId: string) => void;
 };
@@ -63,6 +68,8 @@ export type TaskChatComposerProps = {
   draft: string;
   placeholder: string;
   isEditing: boolean;
+  replyingToName?: string | null;
+  onCancelReply?: () => void;
   isSending: boolean;
   disabled: boolean;
   onDraftChange: (value: string) => void;

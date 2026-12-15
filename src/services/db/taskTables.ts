@@ -1,6 +1,13 @@
 // Task tables added by the task rebuild (see ../db.ts).
 
+import { TASK_MESSAGE_SELECT } from "@/services/db/messageSelects";
+
 export const TASK_TABLES = {
+  /** Task comments (renamed from task_messages in migration 125). */
+  TASK_COMMENTS: {
+    TABLE: "task_comments",
+    SELECT: `parent_comment_id, edited_at, deleted_at, ${TASK_MESSAGE_SELECT}`,
+  },
   TASK_DEPENDENCIES: {
     TABLE: "task_dependencies",
     ADD_RPC: "task_add_dependency",

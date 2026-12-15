@@ -1,3 +1,4 @@
+import type { TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import type { TaskMessage, TaskMemberRef } from "@/features/tasks-management/types/types";
 import type { TaskChatMentionRole } from "@/features/tasks-management/constants/taskChatMentionRoles";
 
@@ -27,6 +28,11 @@ export type TaskChatProps = {
   isSending: boolean;
   isRefreshing?: boolean;
   editingMessageId?: string | null;
+  /** Reply to a comment (task comments only; undefined hides the Reply button). */
+  onReplyMessage?: (message: TaskMessage) => void;
+  /** The comment being replied to, shown above the composer. */
+  replyingTo?: TaskMessage | null;
+  onCancelReply?: () => void;
   onEditMessage?: (message: TaskMessage) => void;
   onCancelEdit?: () => void;
   onDeleteMessage?: (messageId: string) => void;
@@ -40,9 +46,15 @@ export type TaskChatMessageProps = {
   message: TaskMessage;
   isMine: boolean;
   isEditing: boolean;
+  /** Shows "Comment deleted" instead of the text. */
+  isDeletedMarker?: boolean;
+  canDelete: boolean;
   participantNames: string[];
   subtaskTitles: string[];
+  /** Task-key chips render when set. */
+  keyInfo?: Record<string, TaskKeyInfo>;
   disabled?: boolean;
+  onReply?: () => void;
   onEdit: () => void;
   onDelete: () => void;
 };

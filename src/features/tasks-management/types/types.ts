@@ -79,6 +79,9 @@ export type TaskMessage = {
   mentioned_team_member_ids: string[];
   mentioned_client_ids: string[];
   created_at: string;
+  parent_comment_id: string | null; // set on a reply (one level)
+  edited_at: string | null;
+  deleted_at: string | null; // soft delete: never shown
   author: TaskMemberRef | null;
   author_client: TaskClientRef | null;
 };

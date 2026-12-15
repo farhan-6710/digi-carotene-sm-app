@@ -98,7 +98,7 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `task_saved_views` | Saved All tasks views (URL query), private or shared with the team |
 | `task_tags` | Unused since migration 116 (followers moved to `task_followers`) |
 | `task_assignees` | Task assignees: teammate **or** client per row |
-| `task_messages` | Task chat; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
+| `task_comments` | Task comments (was `task_messages`; a temporary view of that name remains until cleanup); `parent_comment_id` reply, `edited_at`, `deleted_at` soft delete; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
 | `subtasks` | Unused since migration 116: a subtask is a `tasks` row with `parent_id` |
 | `subtask_assignees` | Unused since migration 116 (rows copied to `task_assignees`) |
 | `leads` | CRM leads: name, company, email, phone, `website`, `deal_type` (`retainer` / `one_time`: says whether `expected_value_monthly` is a monthly fee or a project total), industry, lead score (unused; win chance comes from the stage), status, lead source, tags (`text[]`), address |

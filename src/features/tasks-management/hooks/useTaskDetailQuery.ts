@@ -7,7 +7,7 @@ import type {
   TaskMessage,
 } from "@/features/tasks-management/types/types";
 import { canAccessTask } from "@/features/tasks-management/utils/taskAccessUtils";
-import { fetchTaskMessages } from "@/services/tasks/taskMessagesService";
+import { fetchTaskComments } from "@/services/tasks/taskCommentsService";
 import { fetchTaskById } from "@/services/tasks/tasksService";
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/shared/hooks/useFetch";
@@ -34,7 +34,7 @@ export function useTaskDetailQuery(taskId: string) {
     }
 
     const [messages, adminMembers] = await Promise.all([
-      fetchTaskMessages(taskId),
+      fetchTaskComments(taskId),
       fetchAdminTeamMembers(),
     ]);
 

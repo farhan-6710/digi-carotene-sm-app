@@ -1,3 +1,4 @@
+import { TaskChatDeleteConfirm } from "@/features/tasks-management/components/TaskChatDeleteConfirm";
 import { TaskChatComposer } from "@/features/tasks-management/components/TaskChatComposer";
 import { TaskChatHeader } from "@/features/tasks-management/components/TaskChatHeader";
 import { TaskChatMentionPicker } from "@/features/tasks-management/components/TaskChatMentionPicker";
@@ -5,11 +6,9 @@ import { TaskChatMessageList } from "@/features/tasks-management/components/Task
 import { TASK_CHAT_DEFAULTS } from "@/features/tasks-management/constants/taskChatDefaults";
 import { useTaskChatView } from "@/features/tasks-management/hooks/useTaskChatView";
 import type { TaskChatProps } from "@/features/tasks-management/types/taskChat";
-import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 
 export function TaskChat(props: TaskChatProps) {
   const {
-    messages,
     currentTeamMemberId,
     title = TASK_CHAT_DEFAULTS.title,
     description = TASK_CHAT_DEFAULTS.description,
@@ -22,6 +21,9 @@ export function TaskChat(props: TaskChatProps) {
     isSending,
     isRefreshing = false,
     editingMessageId = null,
+    replyingTo = null,
+    onCancelReply,
+    onReplyMessage,
     onEditMessage,
     onCancelEdit,
     onDeleteMessage,
@@ -37,6 +39,9 @@ export function TaskChat(props: TaskChatProps) {
     isEditing,
     isClientPortal,
     currentClientId,
+    threads,
+    keyInfo,
+    canModerate,
     mentions,
     participantNames,
     subtaskTitles,
@@ -59,7 +64,10 @@ export function TaskChat(props: TaskChatProps) {
         className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-5"
       >
         <TaskChatMessageList
-          messages={messages}
+          threads={threads}
+          canModerate={canModerate}
+          keyInfo={keyInfo}
+          onReplyMessage={onReplyMessage}
           currentTeamMemberId={currentTeamMemberId}
           currentClientId={currentClientId}
           editingMessageId={editingMessageId}
@@ -87,6 +95,8 @@ export function TaskChat(props: TaskChatProps) {
           draft={draft}
           placeholder={placeholder}
           isEditing={isEditing}
+          replyingToName={replyingTo ? (replyingTo.author?.member_name ?? replyingTo.author_client?.client_name ?? "comment") : null}
+          onCancelReply={onCancelReply}
           isSending={isSending}
           disabled={busy}
           onDraftChange={onDraftChange}
@@ -98,16 +108,7 @@ export function TaskChat(props: TaskChatProps) {
       </div>
 
       {onDeleteConfirmOpenChange && onConfirmDelete ? (
-        <ConfirmationModal
-          open={deleteConfirmOpen}
-          onOpenChange={onDeleteConfirmOpenChange}
-          title="Delete message?"
-          description="This removes the message from the task chat. This cannot be undone."
-          confirmLabel="Delete"
-          confirmVariant="destructive"
-          loading={isDeleting}
-          onConfirm={onConfirmDelete}
-        />
+        <TaskChatDeleteConfirm open={deleteConfirmOpen} onOpenChange={onDeleteConfirmOpenChange} loading={isDeleting} onConfirm={onConfirmDelete} />
       ) : null}
     </div>
   );

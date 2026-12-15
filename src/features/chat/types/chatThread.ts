@@ -14,7 +14,9 @@ type ChatMessageAuthor = {
 
 /** The three data calls a chat thread needs (task chat and project chat differ only here). */
 export type ChatThreadApi = {
-  create: (body: string, mentions: ExtractedChatMentions, author: ChatMessageAuthor) => Promise<unknown>;
+  create: (body: string, mentions: ExtractedChatMentions, author: ChatMessageAuthor, parentCommentId?: string | null) => Promise<unknown>;
+  /** True when messages can be replied to (task comments). */
+  supportsReplies?: boolean;
   update: (messageId: string, body: string, mentions: ExtractedChatMentions) => Promise<unknown>;
   remove: (messageId: string) => Promise<void>;
 };
@@ -51,6 +53,9 @@ export type ChatThreadProps = Pick<
   | "onSend"
   | "isSending"
   | "editingMessageId"
+  | "onReplyMessage"
+  | "replyingTo"
+  | "onCancelReply"
   | "onEditMessage"
   | "onCancelEdit"
   | "onDeleteMessage"

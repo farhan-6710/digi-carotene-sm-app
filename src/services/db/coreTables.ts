@@ -1,5 +1,5 @@
 import { APPROVAL_SELECT, PLAN_ASSIGNMENT_SELECT, POST_SELECT, PRODUCTION_PLAN_ITEM_SELECT, PRODUCTION_PLAN_SELECT } from "@/services/db/contentSelects";
-import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT, TASK_MESSAGE_SELECT } from "@/services/db/messageSelects";
+import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT } from "@/services/db/messageSelects";
 import { ASSIGNMENT_SELECT, DEV_ASSIGNMENT_SELECT, DEV_PROJECT_SELECT, OTHER_ASSIGNMENT_SELECT, OTHER_PROJECT_SELECT, PROJECT_SELECT } from "@/services/db/projectSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
@@ -97,10 +97,6 @@ export const CORE_TABLES = {
   TASK_ASSIGNEES: {
     TABLE: "task_assignees",
     SELECT: "id, task_id, team_member_id, client_id, created_at",
-  },
-  TASK_MESSAGES: {
-    TABLE: "task_messages",
-    SELECT: TASK_MESSAGE_SELECT,
   },
   PROJECT_MESSAGES: {
     TABLE: "project_messages",
