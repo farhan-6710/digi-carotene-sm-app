@@ -1,3 +1,4 @@
+import type { TaskAttachment } from "@/features/tasks-management/types/attachments";
 import type { TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import type { TaskMessage, TaskMemberRef } from "@/features/tasks-management/types/types";
 import type { TaskChatMentionRole } from "@/features/tasks-management/constants/taskChatMentionRoles";
@@ -42,6 +43,12 @@ export type TaskChatProps = {
   onDeleteConfirmOpenChange?: (open: boolean) => void;
   onConfirmDelete?: () => void | Promise<void>;
   isDeleting?: boolean;
+  /** Files chosen for the next comment; the paperclip shows only when `onPickFiles` is set. */
+  pendingFiles?: File[];
+  onPickFiles?: (files: File[]) => void;
+  onRemoveFile?: (index: number) => void;
+  /** Files on this task's comments, for showing under each comment. */
+  attachments?: TaskAttachment[];
 };
 
 export type TaskChatMessageProps = {
@@ -55,6 +62,8 @@ export type TaskChatMessageProps = {
   subtaskTitles: string[];
   /** Task-key chips render when set. */
   keyInfo?: Record<string, TaskKeyInfo>;
+  /** Files attached to this comment. */
+  attachments?: TaskAttachment[];
   disabled?: boolean;
   onReply?: () => void;
   onEdit: () => void;

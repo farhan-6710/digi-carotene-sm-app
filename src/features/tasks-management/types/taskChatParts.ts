@@ -5,6 +5,7 @@ import type {
   TaskChatParticipant,
   TaskChatSubtaskOption,
 } from "@/features/tasks-management/types/taskChat";
+import type { TaskAttachment } from "@/features/tasks-management/types/attachments";
 import type { CommentThread, TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import type { TaskMessage } from "@/features/tasks-management/types/types";
 
@@ -46,6 +47,8 @@ export type TaskChatMessageListProps = {
   participantNames: string[];
   subtaskTitles: string[];
   keyInfo?: Record<string, TaskKeyInfo>;
+  /** Comment id -> its files. */
+  attachmentsByComment?: Record<string, TaskAttachment[]>;
   disabled: boolean;
   onReplyMessage?: (message: TaskMessage) => void;
   onEditMessage?: (message: TaskMessage) => void;
@@ -72,6 +75,9 @@ export type TaskChatComposerProps = {
   onCancelReply?: () => void;
   isSending: boolean;
   disabled: boolean;
+  pendingFiles?: File[];
+  onPickFiles?: (files: File[]) => void;
+  onRemoveFile?: (index: number) => void;
   onDraftChange: (value: string) => void;
   onCursorChange: (text: string, cursorIndex: number) => void;
   onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;

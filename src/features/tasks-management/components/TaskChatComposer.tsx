@@ -1,5 +1,6 @@
 import { Loader2, Send } from "lucide-react";
 
+import { TaskChatFilePicker } from "@/features/tasks-management/components/TaskChatFilePicker";
 import type { TaskChatComposerProps } from "@/features/tasks-management/types/taskChatParts";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
@@ -19,6 +20,9 @@ export function TaskChatComposer({
   onKeyDown,
   onSend,
   onCancelEdit,
+  pendingFiles = [],
+  onPickFiles,
+  onRemoveFile,
 }: TaskChatComposerProps) {
   return (
     <>
@@ -55,7 +59,10 @@ export function TaskChatComposer({
         disabled={disabled}
         className={cn(formFieldClassName, "max-h-32 min-h-20 resize-none")}
       />
-      <div className="mt-2 flex justify-end gap-2">
+      <div className="mt-2 flex items-center justify-end gap-2">
+        {onPickFiles && onRemoveFile && !isEditing ? (
+          <TaskChatFilePicker files={pendingFiles} disabled={disabled} onPick={onPickFiles} onRemove={onRemoveFile} />
+        ) : null}
         {isEditing && onCancelEdit ? (
           <Button
             type="button"

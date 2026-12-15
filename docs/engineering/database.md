@@ -99,6 +99,8 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `task_tags` | Unused since migration 116 (followers moved to `task_followers`) |
 | `task_assignees` | Task assignees: teammate **or** client per row |
 | `task_comments` | Task comments (was `task_messages`; a temporary view of that name remains until cleanup); `parent_comment_id` reply, `edited_at`, `deleted_at` soft delete; author is teammate **or** client (`author_team_member_id` / `author_client_id`) |
+| `task_attachments` | Files on a task or one of its comments (`task_id`, `comment_id` null for task-level, `storage_path`, `file_name`, `mime_type`, `size_bytes`, `uploaded_by`, `deleted_at`). Read follows task access (clients too); add by anyone who can see the task; soft delete by the uploader or manager level (127) |
+| Storage bucket `task-attachments` | Private, 50 MB per file (D15). Path `{task_id}/{uuid}-{file name}`; `storage.objects` policies check the task in the first path segment with `can_see_task` / `client_can_access_task` (read) and `can_see_task` (add). Files are never removed on delete (127) |
 | `task_comment_reads` | When a team member last read a task's comments (`task_id`, `team_member_id`, `last_read_at`); own rows only. RPC `task_unread_counts(uuid[])` counts comments by others after it. `tasks` and `task_comments` are in the `supabase_realtime` publication (126) |
 | `subtasks` | Unused since migration 116: a subtask is a `tasks` row with `parent_id` |
 | `subtask_assignees` | Unused since migration 116 (rows copied to `task_assignees`) |
