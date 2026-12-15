@@ -1,7 +1,7 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Task } from "@/features/tasks-management/types/types";
-import { toDuplicateTaskInput } from "@/features/tasks-management/utils/taskDuplicateUtils";
-import { createTask, deleteTask } from "@/services/tasks/taskMutationsService";
+import { duplicateTaskWithSubtasks } from "@/services/tasks/taskDuplicateService";
+import { deleteTask } from "@/services/tasks/taskMutationsService";
 import { errorMessage } from "@/shared/utils/errorMessage";
 import { showToast } from "@/shared/utils/showToast";
 
@@ -23,7 +23,7 @@ export function useTaskMenuActions({ task, onChanged, onDeleted }: Options) {
 
   return {
     duplicate: teamMemberId
-      ? () => run(() => createTask(toDuplicateTaskInput(task), teamMemberId), "Task duplicated.", "Could not duplicate.", () => {})
+      ? () => run(() => duplicateTaskWithSubtasks(task, teamMemberId), "Task duplicated, with its subtasks.", "Could not duplicate.", () => {})
       : undefined,
     remove: () => run(() => deleteTask(task.id), "Task deleted.", "Could not delete.", onDeleted),
   };

@@ -6,7 +6,9 @@ import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksBoardView } from "@/features/tasks-management/components/TasksBoardView";
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
+import { TasksQuickAddBar } from "@/features/tasks-management/components/TasksQuickAddBar";
 import { TasksViewBar } from "@/features/tasks-management/components/TasksViewBar";
+import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
 import { useTaskSavedViews } from "@/features/tasks-management/hooks/useTaskSavedViews";
 import { useTaskListLayout } from "@/features/tasks-management/hooks/useTaskListLayout";
@@ -68,6 +70,7 @@ export function TasksManagementPage() {
       }
     >
       <TasksTabs activeId="all" />
+      {can("tasks.create") ? <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} /> : null}
       <TasksViewBar view={list.view} onViewChange={list.setView} savedViews={savedViews} layout={layout} />
       {list.view === "board" ? (
         <TasksBoardView

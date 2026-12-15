@@ -43,9 +43,16 @@ export function useQuickAdd() {
       .catch((error) => showToast("error", errorMessage(error, "Could not create the task.")));
   };
 
+  const openWith = (phrase: string, project: string) => {
+    setText(phrase);
+    if (project) setProjectKey(project);
+    setOpen(true);
+  };
+
   return {
     open,
     setOpen,
+    openWith,
     text,
     setText,
     projectKey,

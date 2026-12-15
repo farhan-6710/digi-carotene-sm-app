@@ -273,9 +273,9 @@ Built in parts. **6a ✅ 2026-12-15:** filters on All tasks: Assignee, Reviewer,
 - Duplicate copies fields, checklist and subtasks; not comments, time or history.
 
 **7a ✅ 2026-12-15:** a "+" button in the team header, and Q or C anywhere outside a text field, open Quick add. One line such as `Menu design @Sriram tomorrow 5pm !high #design` becomes title, person, due date and time, priority and type, shown as chips before saving. `@me`, `@name` (any word of a name), `!high/med/low/urgent`, `#design/video/copy/ads/post/report/meeting/admin`; dates: today, tomorrow, weekdays (`fri`, `next fri`), `in 3 days/2 weeks`, `20 dec`, `dec 20`, `2026-12-30`; times: `5pm`, `5:30pm`, `17:45`, `noon`. No date means the end of today. A project is picked in the dialog (tasks still need one). Past times warn, they do not block. It closes at once and the result arrives as a toast; open lists reload. The PDF gives one example phrase, not 30, so `quickAddParser.test.ts` holds 31 of our own. The `type` column is saved but not shown yet.
-**7b (not built):** quick-add box at the top of lists and board columns, the full form's new fields, "Create as overdue?" in the full form, duplicate with subtasks.
+**7b ✅ 2026-12-15:** a quick-add line above the List and the Board on All tasks (Enter opens Quick add with the phrase, and the project when one is filtered; one box for the page, not one per Board column). The task form has a Type field (shown on the task too). A new task with a past ETA asks "Create as overdue?". Duplicate now copies subtasks (back to To do). Left out until something uses them: Start date, Estimate, Labels, Reviewer in the form (the reviewer is set when sending for review), Attachments, Repeat, Template, and the leave warning (needs `user_capacity`).
 
-**Done when:** the phrases pass and quick add saves optimistically (7a); 7b items work.
+**Done when:** the phrases pass and quick add saves optimistically; duplicate and the overdue prompt work.
 
 ### Phase 8 — Checklist, dependencies, subtasks rules
 

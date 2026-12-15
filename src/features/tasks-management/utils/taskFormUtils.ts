@@ -4,10 +4,12 @@ import {
   toPostDateTimeValue,
   toRepositoryDateTime,
 } from "@/features/posts-management/utils/postScheduleUtils";
+import type { TaskType } from "@/features/tasks-management/types/quickAdd";
 import type {
   Task,
   TaskPriority,
 } from "@/features/tasks-management/types/types";
+import { isTaskOverdue } from "@/features/tasks-management/utils/rescheduleUtils";
 import { assigneeKeysFrom } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { followerKeysFromTask } from "@/features/tasks-management/utils/taskFollowerUtils";
 
@@ -25,6 +27,7 @@ export type TaskFormValues = {
   priority: TaskPriority;
   eta: PostDateTimeValue | null;
   clientVisible: boolean;
+  type: TaskType;
 };
 
 export const emptyTaskFormValues = (): TaskFormValues => ({
@@ -36,6 +39,7 @@ export const emptyTaskFormValues = (): TaskFormValues => ({
   priority: "medium",
   eta: null,
   clientVisible: false,
+  type: "other",
 });
 
 export function taskToFormValues(task: Task): TaskFormValues {
@@ -52,6 +56,7 @@ export function taskToFormValues(task: Task): TaskFormValues {
     assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
     version: task.version,
     clientVisible: task.client_visible,
+    type: task.type,
     title: task.title,
     description: task.description ?? "",
     followerKeys: followerKeysFromTask(task),
@@ -70,4 +75,10 @@ export function validateTaskForm(values: TaskFormValues): string | null {
     return "ETA requires both date and time.";
   }
   return null;
+}
+
+/** True when the ETA in the form has already passed. */
+export function isFormDuePast(values: TaskFormValues, now: Date): boolean {
+  const eta = toRepositoryDateTime(values.eta);
+  return Boolean(eta) && isTaskOverdue({ eta_date: eta?.date ?? "", eta_time: eta?.time ?? "", status: "todo" }, now);
 }

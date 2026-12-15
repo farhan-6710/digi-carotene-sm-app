@@ -1,4 +1,5 @@
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";
+import { TaskTypeSelect } from "@/features/tasks-management/components/TaskTypeSelect";
 import { TaskPrioritySelect } from "@/features/tasks-management/components/TaskPrioritySelect";
 import type { TaskDialogFieldsProps } from "@/features/tasks-management/types/taskDialogFields";
 import { Switch } from "@/shared/ui/switch";
@@ -23,6 +24,13 @@ export function TaskDialogMetaFields({
             onChange={(priority) => onFieldChange("priority", priority)}
             disabled={isSaving}
           />
+        </div>
+      </label>
+
+      <label className="block text-xs font-semibold text-muted-foreground">
+        Type
+        <div className="mt-2">
+          <TaskTypeSelect value={values.type} onChange={(type) => onFieldChange("type", type)} disabled={isSaving} />
         </div>
       </label>
 

@@ -52,6 +52,7 @@ export function mapTaskRow(row: TaskRow): Task {
   return {
     id: row.id,
     client_visible: row.client_visible,
+    type: row.type,
     key: row.key,
     parent_id: row.parent_id,
     sm_project_id: row.sm_project_id,

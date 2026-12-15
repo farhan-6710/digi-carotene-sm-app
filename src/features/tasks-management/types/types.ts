@@ -1,3 +1,4 @@
+import type { TaskType } from "@/features/tasks-management/types/quickAdd";
 import type { TASK_STATUSES } from "@/features/tasks-management/constants/taskStatuses";
 import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
@@ -34,6 +35,7 @@ export type TaskAssigneeRef = {
 export type Task = {
   id: string;
   client_visible: boolean;
+  type: TaskType;
   key: string;
   parent_id: string | null;
   /** SM project id when set; mutually exclusive with Dev/Other. */

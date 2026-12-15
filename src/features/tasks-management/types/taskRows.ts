@@ -1,3 +1,4 @@
+import type { TaskType } from "@/features/tasks-management/types/quickAdd";
 import type {
   Subtask,
   Task,
@@ -32,6 +33,7 @@ export type NestedProject = {
 export type TaskRow = {
   id: string;
   client_visible: boolean;
+  type: TaskType;
   key: string;
   parent_id: string | null;
   sm_project_id: string | null;

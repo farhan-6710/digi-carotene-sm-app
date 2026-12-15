@@ -41,6 +41,7 @@ export function buildTaskSavePayload(
       etaTime: eta.time,
       followerIds,
       clientVisible: values.clientVisible,
+      type: values.type,
     },
   };
 }

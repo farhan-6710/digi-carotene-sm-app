@@ -2,15 +2,26 @@ import { Plus } from "lucide-react";
 import { useEffect } from "react";
 
 import { QuickAddDialog } from "@/features/tasks-management/components/QuickAddDialog";
+import { QUICK_ADD_OPEN_EVENT } from "@/features/tasks-management/constants/taskEvents";
 import { QUICK_ADD_HOTKEYS } from "@/features/tasks-management/constants/quickAdd";
 import { TYPING_SELECTOR } from "@/features/tasks-management/constants/taskDrawer";
 import { useQuickAdd } from "@/features/tasks-management/hooks/useQuickAdd";
+import type { QuickAddOpenDetail } from "@/features/tasks-management/types/quickAdd";
 import { Button } from "@/shared/ui/button";
 
 /** Header button, and Q or C anywhere that is not a text field. */
 export function QuickAdd() {
   const quickAdd = useQuickAdd();
-  const { open, setOpen } = quickAdd;
+  const { open, setOpen, openWith } = quickAdd;
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const { text, projectKey } = (event as CustomEvent<QuickAddOpenDetail>).detail;
+      openWith(text, projectKey);
+    };
+    window.addEventListener(QUICK_ADD_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(QUICK_ADD_OPEN_EVENT, onOpen);
+  }, [openWith]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

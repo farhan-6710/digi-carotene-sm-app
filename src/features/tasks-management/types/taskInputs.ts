@@ -36,6 +36,7 @@ export type UpdateTaskInput = {
   status?: TaskStatus;
   followerIds?: string[];
   clientVisible?: boolean;
+  type?: TaskType;
 };
 
 export type CreateSubtaskInput = {

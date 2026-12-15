@@ -77,6 +77,7 @@ export function toTaskUpdateColumns(input: UpdateTaskInput): Record<string, unkn
     Object.assign(cols, syncAssigneeColumns(teamMemberIds, clientIds));
   }
   if (input.clientVisible !== undefined) cols.client_visible = input.clientVisible;
+  if (input.type !== undefined) cols.type = input.type;
   return cols;
 }
 

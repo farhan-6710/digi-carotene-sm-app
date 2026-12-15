@@ -1,7 +1,11 @@
+import { useState } from "react";
+
 import { TaskDialogFields } from "@/features/tasks-management/components/TaskDialogFields";
 import { TaskDialogFooterBar } from "@/features/tasks-management/components/TaskDialogFooter";
+import { TaskOverdueConfirm } from "@/features/tasks-management/components/TaskOverdueConfirm";
 import { useTaskDialogProjects } from "@/features/tasks-management/hooks/useTaskDialogProjects";
 import type { TaskDialogProps } from "@/features/tasks-management/types/taskDialog";
+import { isFormDuePast } from "@/features/tasks-management/utils/taskFormUtils";
 import { encodeTaskAssignee } from "@/features/tasks-management/utils/taskAssigneeUtils";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { useDialogConfirm } from "@/shared/hooks/useDialogConfirm";
@@ -25,6 +29,7 @@ export function TaskDialog({
   onDelete,
 }: TaskDialogProps) {
   const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
+  const [isOverdueOpen, setIsOverdueOpen] = useState(false);
   const { projectMemberIds, projectClientId } = useTaskDialogProjects(
     values.projectKey,
     open,
@@ -36,6 +41,14 @@ export function TaskDialog({
   const canAssignMyself =
     Boolean(myselfKey) &&
     Boolean(projectMemberIds?.includes(currentTeamMemberId ?? ""));
+  /** A new task with a past ETA asks first; it is still allowed. */
+  const save = () => {
+    if (!isEditing && isFormDuePast(values, new Date())) {
+      setIsOverdueOpen(true);
+      return;
+    }
+    onSave();
+  };
   const canSave =
     values.projectKey.length > 0 &&
     values.title.trim().length > 0 &&
@@ -77,10 +90,12 @@ export function TaskDialog({
             canSave={canSave}
             showDelete={Boolean(onDelete)}
             onDeleteClick={() => setIsConfirmOpen(true)}
-            onSave={onSave}
+            onSave={save}
           />
         </DialogContent>
       </Dialog>
+
+      <TaskOverdueConfirm open={isOverdueOpen} onOpenChange={setIsOverdueOpen} onConfirm={onSave} />
 
       <ConfirmationModal
         open={isConfirmOpen}

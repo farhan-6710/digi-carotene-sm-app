@@ -1,3 +1,4 @@
+import { TASK_TYPE_LABELS } from "@/features/tasks-management/constants/taskTypes";
 import { TaskDetailCard } from "@/features/tasks-management/components/TaskDetailCard";
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
@@ -30,6 +31,7 @@ export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetai
         { label: "Project manager", value: task.projects?.manager?.member_name ?? "—" },
         { label: "Followers", value: followers.length > 0 ? followers.join(", ") : "—" },
         { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
+        { label: "Type", value: TASK_TYPE_LABELS[task.type] },
         { label: "ETA", value: formatTaskEta(task.eta_date, task.eta_time) },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },
         ...(showBlockedReason ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
