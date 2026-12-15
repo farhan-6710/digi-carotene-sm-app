@@ -1,5 +1,5 @@
-import type { CreateTaskInput } from "@/features/tasks-management/types/taskInputs";
-import type { Task } from "@/features/tasks-management/types/types";
+import type { CreateSubtaskInput, CreateTaskInput } from "@/features/tasks-management/types/taskInputs";
+import type { Subtask, Task } from "@/features/tasks-management/types/types";
 
 /** Everything except comments and history. */
 export function toDuplicateTaskInput(task: Task): CreateTaskInput {
@@ -15,5 +15,20 @@ export function toDuplicateTaskInput(task: Task): CreateTaskInput {
     etaDate: task.eta_date,
     etaTime: task.eta_time,
     clientVisible: task.client_visible,
+    type: task.type,
+  };
+}
+
+/** A subtask copied under the new task. A subtask with no teammate on it goes to whoever is duplicating. */
+export function toDuplicateSubtaskInput(subtask: Subtask, newParentId: string, fallbackAssigneeId: string): CreateSubtaskInput {
+  const teamIds = subtask.assignees.flatMap((assignee) => assignee.team_member_id ?? []);
+  return {
+    parentTaskId: newParentId,
+    title: subtask.title,
+    description: subtask.description,
+    assigneeTeamMemberIds: teamIds.length > 0 ? teamIds : [fallbackAssigneeId],
+    priority: subtask.priority,
+    etaDate: subtask.eta_date,
+    etaTime: subtask.eta_time,
   };
 }

@@ -33,3 +33,9 @@ export type TaskDialogProps = {
   onSave: () => void;
   onDelete?: () => void | Promise<void>;
 };
+
+export type TaskOverdueConfirmProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+};

@@ -29,6 +29,10 @@ export type MentionMember = { id: string; member_name: string };
 
 export type ResolvedMentions = { ids: string[]; problems: string[] };
 
+export type QuickAddOpenDetail = { text: string; projectKey: string };
+
+export type TasksQuickAddBarProps = { projectKey: string };
+
 export type QuickAddChipsProps = {
   parsed: ParsedQuickAdd;
   /** Names of the people matched to `@words`. */
