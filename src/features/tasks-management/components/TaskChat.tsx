@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { TaskChatDeleteConfirm } from "@/features/tasks-management/components/TaskChatDeleteConfirm";
 import { TaskChatComposer } from "@/features/tasks-management/components/TaskChatComposer";
 import { TaskChatHeader } from "@/features/tasks-management/components/TaskChatHeader";
@@ -6,6 +8,7 @@ import { TaskChatMessageList } from "@/features/tasks-management/components/Task
 import { TASK_CHAT_DEFAULTS } from "@/features/tasks-management/constants/taskChatDefaults";
 import { useTaskChatView } from "@/features/tasks-management/hooks/useTaskChatView";
 import type { TaskChatProps } from "@/features/tasks-management/types/taskChat";
+import { groupByComment } from "@/features/tasks-management/utils/attachmentFiles";
 
 export function TaskChat(props: TaskChatProps) {
   const {
@@ -20,17 +23,9 @@ export function TaskChat(props: TaskChatProps) {
     onRefresh,
     isSending,
     isRefreshing = false,
-    editingMessageId = null,
-    replyingTo = null,
-    onCancelReply,
-    onReplyMessage,
-    onEditMessage,
-    onCancelEdit,
-    onDeleteMessage,
-    deleteConfirmOpen = false,
-    onDeleteConfirmOpenChange,
-    onConfirmDelete,
-    isDeleting = false,
+    editingMessageId = null, replyingTo = null, onCancelReply, onReplyMessage, onEditMessage, onCancelEdit, onDeleteMessage,
+    deleteConfirmOpen = false, onDeleteConfirmOpenChange, onConfirmDelete, isDeleting = false,
+    attachments,
   } = props;
 
   const {
@@ -48,6 +43,7 @@ export function TaskChat(props: TaskChatProps) {
     handleKeyDown,
   } = useTaskChatView(props);
   const busy = isSending || isDeleting;
+  const attachmentsByComment = useMemo(() => groupByComment(attachments ?? []), [attachments]);
 
   return (
     <div className="flex h-full max-h-[min(40rem,calc(100dvh-12rem))] min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:min-h-[28rem]">
@@ -67,6 +63,7 @@ export function TaskChat(props: TaskChatProps) {
           threads={threads}
           canModerate={canModerate}
           keyInfo={keyInfo}
+          attachmentsByComment={attachmentsByComment}
           onReplyMessage={onReplyMessage}
           currentTeamMemberId={currentTeamMemberId}
           currentClientId={currentClientId}
@@ -103,6 +100,9 @@ export function TaskChat(props: TaskChatProps) {
           onCursorChange={mentions.syncMentionState}
           onKeyDown={handleKeyDown}
           onSend={onSend}
+          pendingFiles={props.pendingFiles}
+          onPickFiles={props.onPickFiles}
+          onRemoveFile={props.onRemoveFile}
           onCancelEdit={onCancelEdit}
         />
       </div>

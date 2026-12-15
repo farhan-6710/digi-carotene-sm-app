@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { Pencil, Reply, Trash2 } from "lucide-react";
 
+import { AttachmentItem } from "@/features/tasks-management/components/AttachmentItem";
 import { TaskChatMessageBody } from "@/features/tasks-management/components/TaskChatMessageBody";
 import type { TaskChatMessageProps } from "@/features/tasks-management/types/taskChat";
 import { cn } from "@/shared/lib/utils";
@@ -15,6 +16,7 @@ export function TaskChatMessage({
   participantNames,
   subtaskTitles,
   keyInfo,
+  attachments,
   disabled = false,
   onReply,
   onEdit,
@@ -64,6 +66,11 @@ export function TaskChatMessage({
         </div>
       </div>
       <TaskChatMessageBody body={message.body} participantNames={participantNames} subtaskTitles={subtaskTitles} isMine={isMine} keyInfo={keyInfo} />
+      {attachments && attachments.length > 0 ? (
+        <ul className="mt-2 space-y-1.5">
+          {attachments.map((item) => <AttachmentItem key={item.id} attachment={item} compact />)}
+        </ul>
+      ) : null}
     </div>
   );
 }

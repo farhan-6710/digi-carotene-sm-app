@@ -21,4 +21,10 @@ export const TASK_TABLES = {
     BLOCKING: "id, other:tasks!task_dependencies_task_id_fkey(id, key, title, status, deleted_at)",
     BLOCKERS_OF_MANY: "task_id, other:tasks!task_dependencies_depends_on_id_fkey(id, key, title, status, deleted_at)",
   },
+  /** Files on a task or on one of its comments (migration 127). Files are in the private bucket below. */
+  TASK_ATTACHMENTS: {
+    TABLE: "task_attachments",
+    BUCKET: "task-attachments",
+    SELECT: "id, task_id, comment_id, storage_path, file_name, mime_type, size_bytes, uploaded_by, created_at, uploader:team_members(member_name)",
+  },
 } as const;

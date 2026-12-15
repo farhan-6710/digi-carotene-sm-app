@@ -11,6 +11,7 @@ export function TaskChatMessageList({
   participantNames,
   subtaskTitles,
   keyInfo,
+  attachmentsByComment,
   disabled,
   onReplyMessage,
   onEditMessage,
@@ -36,6 +37,7 @@ export function TaskChatMessageList({
         participantNames={participantNames}
         subtaskTitles={subtaskTitles}
         keyInfo={keyInfo}
+        attachments={attachmentsByComment?.[message.id]}
         disabled={disabled}
         onReply={canReply && onReplyMessage ? () => onReplyMessage(message) : undefined}
         onEdit={() => onEditMessage?.(message)}

@@ -63,4 +63,7 @@ export type ChatThreadProps = Pick<
   | "onDeleteConfirmOpenChange"
   | "onConfirmDelete"
   | "isDeleting"
+  | "pendingFiles"
+  | "onPickFiles"
+  | "onRemoveFile"
 >;
