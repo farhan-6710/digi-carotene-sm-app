@@ -256,6 +256,8 @@ To resume: read TASKS.md, then Phase 6.
 
 ### Phase 6 — List, Board, filters, search, saved views
 
+Built in parts. **6a ✅ 2026-12-15:** filters on All tasks: Assignee, Reviewer, Raised by (each with "Me"), Priority, Due (Overdue, Today, Tomorrow, This week, Next week, No date). They are URL params; AND across filters, OR within one (`utils/taskFilters.ts`, tested; weeks run Monday to Sunday in India time). Added "Recently updated" sort. Still to do: 6b Board, 6c List grouping and columns, 6d saved views, 6e Cmd/Ctrl+K search. Label, Has attachments and custom date range filters wait until labels and attachments exist.
+
 - View switch in the URL. List on `DirectoryTable`: group by Status / Assignee / Project / Priority / Due / Type / None; columns chosen and kept (`usePersistedColumnIds`); inline edit; multi-select.
 - Board: copy `LeadsBoard`; drag runs the transition (asks for reason / reviewer when required); per-column count and estimate.
 - Filters (FR-5) as URL params, AND across filters, OR within one. Pure `utils/taskFilters.ts` + tests. Sort: Due, Priority, Created, Updated, Manual (`sort_order`).

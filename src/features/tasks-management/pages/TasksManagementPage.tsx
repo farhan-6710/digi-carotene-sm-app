@@ -72,6 +72,8 @@ export function TasksManagementPage() {
         projectFilter={list.projectFilter}
         onProjectFilterChange={list.setProjectFilter}
         projectOptions={list.projectOptions}
+        advancedFilters={list.advancedFilters}
+        onAdvancedFiltersChange={list.setAdvancedFilters}
         tab={list.tab}
         onTabChange={list.setTab}
       />

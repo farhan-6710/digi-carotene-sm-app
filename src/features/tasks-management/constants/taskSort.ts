@@ -6,6 +6,7 @@ export const TASK_SORTS = [
   "title_asc",
   "newest",
   "oldest",
+  "updated",
 ] as const;
 
 export type TaskSortId = (typeof TASK_SORTS)[number];
@@ -22,4 +23,5 @@ export const TASK_SORT_LABELS: Record<TaskSortId, string> = {
   title_asc: "Title A–Z",
   newest: "Newest first",
   oldest: "Oldest first",
+  updated: "Recently updated",
 };

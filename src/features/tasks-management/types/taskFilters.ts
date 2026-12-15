@@ -60,4 +60,24 @@ export type TaskListFiltersProps = {
   sort: TaskSortId;
   onSortChange: (value: TaskSortId) => void;
   scope?: TaskListScopeFilters;
+  /** Assignee, reviewer, raised-by, priority and due filters (team All tasks page). */
+  advanced?: TaskAdvancedFiltersProps;
+};
+
+export type TaskDueFilterId = "overdue" | "today" | "tomorrow" | "this_week" | "next_week" | "no_date";
+
+/** Filters beyond status and project. Within one list the match is "any of"; across filters "all of". */
+export type TaskFilters = {
+  /** Team member ids, or `me`. */
+  assignees: string[];
+  reviewers: string[];
+  raisedBy: string[];
+  priorities: string[];
+  due: TaskDueFilterId | "";
+};
+
+export type TaskAdvancedFiltersProps = {
+  filters: TaskFilters;
+  onChange: (filters: TaskFilters) => void;
+  disabled?: boolean;
 };
