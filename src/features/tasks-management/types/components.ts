@@ -91,6 +91,15 @@ export type TaskDetailCardProps = {
   rows: Array<{ label: string; value: ReactNode }>;
 };
 
+/** One card on the task view: a header bar (title, count, optional controls) and a body. */
+export type TaskPanelProps = {
+  title: string;
+  /** Shown as a small badge after the title, e.g. "2/5" or 3. */
+  count?: string | number;
+  aside?: ReactNode;
+  children: ReactNode;
+};
+
 export type ProjectTasksSectionProps = {
   projectId: string;
   projectKind: ProjectKind;

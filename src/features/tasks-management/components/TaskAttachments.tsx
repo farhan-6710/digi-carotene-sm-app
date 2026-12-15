@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TaskPanel } from "@/features/tasks-management/components/TaskPanel";
 
 import { AttachmentItem } from "@/features/tasks-management/components/AttachmentItem";
 import { useTaskAttachments } from "@/features/tasks-management/hooks/useTaskAttachments";
@@ -16,10 +17,7 @@ export function TaskAttachments({ task }: TaskAttachmentsProps) {
   const { attachments, isLoading, error } = files;
 
   return (
-    <section className="space-y-3" aria-label="Attachments">
-      <h3 className="text-sm font-semibold text-foreground">
-        Attachments{attachments.length > 0 ? <span className="ml-2 font-normal text-muted-foreground">{attachments.length}</span> : null}
-      </h3>
+    <TaskPanel title="Attachments" count={attachments.length > 0 ? attachments.length : undefined}>
       {error ? <ErrorBanner message={error} /> : null}
       {files.canUpload ? (
         <FileDropZone onFiles={(list) => void files.upload(list)} isBusy={files.isUploading} hint={`or drop files here (up to ${formatFileSize(MAX_ATTACHMENT_BYTES)} each)`} />
@@ -40,6 +38,6 @@ export function TaskAttachments({ task }: TaskAttachmentsProps) {
           setToDelete(null);
         }}
       />
-    </section>
+    </TaskPanel>
   );
 }

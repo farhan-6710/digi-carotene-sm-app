@@ -15,7 +15,7 @@ export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetai
 
   return (
     <TaskDetailCard
-      heading="Task details"
+      heading="Details"
       description={task.description}
       rows={[
         { label: "Project", value: task.projects?.project_name ?? "—" },
@@ -30,10 +30,10 @@ export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetai
         },
         { label: "Project manager", value: task.projects?.manager?.member_name ?? "—" },
         { label: "Followers", value: followers.length > 0 ? followers.join(", ") : "—" },
-        { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "Type", value: TASK_TYPE_LABELS[task.type] },
-        { label: "ETA", value: formatTaskEta(task.eta_date, task.eta_time) },
+        { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },
+        { label: "Due", value: formatTaskEta(task.eta_date, task.eta_time) },
         ...(showBlockedReason ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
         ...(showBlockedReason && task.blocked_reason ? [{ label: "Blocked because", value: task.blocked_reason }] : []),
         ...(task.waiting_note ? [{ label: "Waiting for", value: task.waiting_note }] : []),

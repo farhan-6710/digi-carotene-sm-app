@@ -3,6 +3,8 @@ import type { TaskDrawerTabId } from "@/features/tasks-management/types/taskDraw
 /** `?task=DC-142` opens the drawer. */
 export const TASK_DRAWER_PARAM = "task";
 
+export const TASK_DETAILS_TAB: { id: TaskDrawerTabId; label: string } = { id: "details", label: "Details" };
+
 export const TASK_DRAWER_TABS: { id: TaskDrawerTabId; label: string }[] = [
   { id: "comments", label: "Comments" },
   { id: "activity", label: "Activity" },

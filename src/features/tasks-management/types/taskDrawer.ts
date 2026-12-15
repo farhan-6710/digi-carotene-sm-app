@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { useSubtaskDialog } from "@/features/tasks-management/hooks/useSubtaskDialog";
 import type { TaskViewProps } from "@/features/tasks-management/types/taskView";
 import type { useTaskDetail } from "@/features/tasks-management/hooks/useTaskDetail";
@@ -26,11 +27,16 @@ export type TaskDrawerProps = {
   onChanged: () => Promise<void>;
 };
 
-export type TaskDrawerTabId = "comments" | "activity";
+export type TaskDrawerTabId = "details" | "comments" | "activity";
 
 export type TaskActivityListProps = { taskId: string; version: number };
 
-export type DrawerTabsProps = { detail: ReturnType<typeof useTaskDetail>; task: Task };
+export type DrawerTabsProps = {
+  detail: ReturnType<typeof useTaskDetail>;
+  task: Task;
+  /** Drawer only: the details column, shown as the first tab. */
+  details?: ReactNode;
+};
 
 export type TaskViewBodyProps = TaskViewProps & { detail: ReturnType<typeof useTaskDetail>; task: Task };
 

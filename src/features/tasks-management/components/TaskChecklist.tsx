@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TaskPanel } from "@/features/tasks-management/components/TaskPanel";
 
 import { ChecklistItemRow } from "@/features/tasks-management/components/ChecklistItemRow";
 import { useTaskChecklist } from "@/features/tasks-management/hooks/useTaskChecklist";
@@ -26,10 +27,7 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
   };
 
   return (
-    <section className="space-y-3" aria-label="Checklist">
-      <h3 className="text-sm font-semibold text-foreground">
-        Checklist{progress.total > 0 ? <span className="ml-2 font-normal text-muted-foreground">{progress.done}/{progress.total}</span> : null}
-      </h3>
+    <TaskPanel title="Checklist" count={progress.total > 0 ? `${progress.done}/${progress.total}` : undefined}>
       {error ? <ErrorBanner message={error} /> : null}
       {canEdit ? (
         <Input
@@ -62,6 +60,6 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
           setToDelete(null);
         }}
       />
-    </section>
+    </TaskPanel>
   );
 }

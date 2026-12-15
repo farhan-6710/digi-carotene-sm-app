@@ -341,7 +341,12 @@ Parked by the owner 2026-12-15; see TASKS.md Later.
 - **Step 2, My Tasks:**
   - Sections are cards with a count badge and a collapse arrow, plus a drag handle on desktop.
   - A summary line (overdue, due today, to review) and "Viewing: …" (`FilterSelect`) replace the large picker in the header.
-- **Next:** drawer and task page (step 3), dialogs (step 4).
+- **Step 3, drawer and task page:**
+  - Header: key, status and Overdue chips, with "open full page" and the ⋯ menu on the right, then the title.
+  - Action row: the next lifecycle step as the main button, the other steps in "More" (Cancel shown in red), Edit, and Priority as a compact select.
+  - Details is a card with a two-column label / value grid. Checklist, Dependencies, Attachments and subtask Activity use the same card (`TaskPanel`).
+  - Drawer: Details / Comments (count) / Activity tabs. Full page: details left, Comments / Activity right (sticky).
+- **Next:** dialogs (step 4).
 
 ### Phase 12 — Reminders and escalation (jobs)
 

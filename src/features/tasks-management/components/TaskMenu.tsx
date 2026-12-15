@@ -20,7 +20,7 @@ export function TaskMenu({ taskKey, onDelete, onDuplicate }: TaskMenuProps) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="icon" aria-label="More actions">
+          <Button type="button" variant="ghost" size="icon-sm" aria-label="More actions">
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>
