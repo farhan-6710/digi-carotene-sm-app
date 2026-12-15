@@ -35,3 +35,7 @@ export type TaskListRowProps = {
 };
 
 export type TaskListCellProps = { task: Task; column: TaskColumnId };
+
+export type TaskGroupHeaderProps = { label: string; count: number };
+
+export type MutedCellProps = { text: string };

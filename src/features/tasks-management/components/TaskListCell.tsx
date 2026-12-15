@@ -2,11 +2,11 @@ import { format } from "date-fns";
 
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
-import type { TaskListCellProps } from "@/features/tasks-management/types/taskList";
+import type { MutedCellProps, TaskListCellProps } from "@/features/tasks-management/types/taskList";
 import { formatAssigneeLabel } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
 
-const Muted = ({ text }: { text: string }) => <p className="truncate text-sm text-muted-foreground">{text}</p>;
+const Muted = ({ text }: MutedCellProps) => <p className="truncate text-sm text-muted-foreground">{text}</p>;
 
 /** One cell of the All tasks list. */
 export function TaskListCell({ task, column }: TaskListCellProps) {
