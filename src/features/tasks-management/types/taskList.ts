@@ -28,7 +28,7 @@ export type TaskListRowProps = {
   columns: TaskColumnId[];
   gridStyle: CSSProperties;
   canEdit: boolean;
-  canDelete: boolean;
+  selectable: boolean;
   selected: boolean;
   onToggleSelect?: (taskId: string) => void;
   onEdit: (task: Task) => void;

@@ -25,6 +25,7 @@ export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
     searchQuery, statusFilter, clientFilter, projectFilter, tab, onTabChange, advancedFilters, columnIds, groupBy,
   } = props;
 
+  const selectable = Boolean(onToggleSelect);
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const hasFilters =
     Boolean(searchQuery.trim()) ||
@@ -33,10 +34,10 @@ export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
     projectFilter !== TASKS_ALL_PROJECTS ||
     countActiveFilters(advancedFilters) > 0;
 
-  const gridStyle = useMemo(() => taskGridStyle(columnIds, canDelete), [columnIds, canDelete]);
+  const gridStyle = useMemo(() => taskGridStyle(columnIds, selectable), [columnIds, selectable]);
   const groups = useMemo(() => groupTasks(tasks, groupBy, new Date()), [tasks, groupBy]);
   const columns = useBulkSelectColumns(taskColumnHeaders(columnIds), {
-    enabled: canDelete,
+    enabled: selectable,
     allVisibleSelected,
     onToggleAllVisible,
     ariaLabel: "Select all tasks",
@@ -80,7 +81,7 @@ export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
             columns={columnIds}
             gridStyle={gridStyle}
             canEdit={canEditTask(task)}
-            canDelete={canDelete}
+            selectable={selectable}
             selected={selectedSet.has(task.id)}
             onToggleSelect={onToggleSelect}
             onEdit={onEditTask}
