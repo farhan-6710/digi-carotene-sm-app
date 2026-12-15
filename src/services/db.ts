@@ -5,9 +5,11 @@
 import { CORE_TABLES } from "@/services/db/coreTables";
 import { CRM_TABLES } from "@/services/db/crmTables";
 import { GROWTH_TABLES } from "@/services/db/growthTables";
+import { TASK_TABLES } from "@/services/db/taskTables";
 
 export const DB = {
   ...CORE_TABLES,
   ...CRM_TABLES,
   ...GROWTH_TABLES,
+  ...TASK_TABLES,
 } as const;
