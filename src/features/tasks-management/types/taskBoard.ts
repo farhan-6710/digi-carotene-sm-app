@@ -1,6 +1,4 @@
-import type { TaskTabId } from "@/features/tasks-management/constants/taskTabs";
 import type { TaskViewId } from "@/features/tasks-management/constants/taskBoard";
-import type { TasksFilterBarProps } from "@/features/tasks-management/types/tasksFilterBar";
 import type { Task, TaskStatus } from "@/features/tasks-management/types/types";
 import type { TaskTransition } from "@/features/tasks-management/types/transitions";
 
@@ -38,9 +36,8 @@ export type TaskBoardCardProps = {
 export type TasksViewSwitchProps = { value: TaskViewId; onChange: (view: TaskViewId) => void };
 
 export type TasksBoardViewProps = {
-  filterProps: TasksFilterBarProps;
   tasks: Task[];
-  tab: TaskTabId;
-  onTabChange: (tab: TaskTabId) => void;
+  isLoading: boolean;
+  hasFilters: boolean;
   reload: () => Promise<void>;
 };

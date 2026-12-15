@@ -1,4 +1,4 @@
-import { LeadFilterMenu } from "@/features/crm/components/LeadFilterMenu";
+import { FilterMenu } from "@/shared/components/FilterMenu";
 import {
   LEAD_COLUMN_CHOOSER_OPTIONS,
   LEAD_COLUMN_IDS,
@@ -9,7 +9,7 @@ import type { LeadColumnsChooserProps } from "@/features/crm/types/listComponent
 export function LeadColumnsChooser({ columns, onChange }: LeadColumnsChooserProps) {
   return (
     <div className="hidden md:block">
-      <LeadFilterMenu
+      <FilterMenu
         label="Columns"
         options={LEAD_COLUMN_CHOOSER_OPTIONS}
         value={columns.filter((id) => id !== "name")}

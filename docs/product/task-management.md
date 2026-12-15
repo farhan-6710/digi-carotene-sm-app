@@ -329,6 +329,20 @@ Parked by the owner 2026-12-15; see TASKS.md Later.
 
 **Done when:** every PDF shortcut works and bulk changes can be undone.
 
+**UI redesign (in progress, 2026-12-15; UI only, no data change):**
+- **Step 1, All tasks:**
+  - One header (title, one line, quick add and Add task). The "Task Management" card title is gone.
+  - One filter row: search, Status / Project / Due (`FilterSelect`), Assignee (`FilterMenu`), and "Filters · N" holding Client, Reviewer, Raised by and Priority. Clear all sits at the end. On a phone the filters move into a sheet.
+  - View row: List / Board, Sort, Views, Group, Columns.
+  - Raised by / for me moved into Views as system views, with a removable chip.
+  - The bulk bar sits in the list header (Status, Priority, More: assignee, reviewer, due, project, delete).
+  - Status badges are coloured from the `--status-*` tokens. Due dates are short and red when overdue. Phones get cards.
+  - Fix: the people, priority and due filters are written to the URL in one go (`useTaskAdvancedFilters`). Before, only the last one stuck.
+- **Step 2, My Tasks:**
+  - Sections are cards with a count badge and a collapse arrow, plus a drag handle on desktop.
+  - A summary line (overdue, due today, to review) and "Viewing: …" (`FilterSelect`) replace the large picker in the header.
+- **Next:** drawer and task page (step 3), dialogs (step 4).
+
 ### Phase 12 — Reminders and escalation (jobs)
 
 Parked by the owner 2026-12-15; see TASKS.md Later.

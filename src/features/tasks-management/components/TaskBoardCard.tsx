@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { TaskDueText } from "@/features/tasks-management/components/TaskDueText";
 import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
 import { TaskUnreadBadge } from "@/features/tasks-management/components/TaskUnreadBadge";
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
@@ -8,15 +9,12 @@ import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/c
 import { useTaskDrawerPath } from "@/features/tasks-management/hooks/useTaskDrawerPath";
 import type { TaskBoardCardProps } from "@/features/tasks-management/types/taskBoard";
 import type { TaskStatus } from "@/features/tasks-management/types/types";
-import { isTaskOverdue } from "@/features/tasks-management/utils/rescheduleUtils";
-import { formatTaskEtaShort } from "@/features/tasks-management/utils/taskDisplayUtils";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { cn } from "@/shared/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
 export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatusChange }: TaskBoardCardProps) {
   const drawerPath = useTaskDrawerPath();
-  const overdue = isTaskOverdue(task, new Date());
   const people = task.assignees.flatMap((assignee) => assignee.team_member ?? []);
 
   return (
@@ -29,16 +27,16 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "space-y-2 rounded-xl border border-border bg-card p-3 text-left shadow-sm hover:bg-muted/60",
+        "space-y-2 rounded-lg border border-border bg-card p-3 text-left shadow-xs hover:bg-muted/60",
         draggable && "cursor-grab active:cursor-grabbing",
       )}
     >
       <Link to={drawerPath(task.key)} draggable={false} className="block space-y-1">
         <span className="block text-xs text-muted-foreground">{task.key} · {task.projects?.project_name ?? "—"}</span>
-        <span className="flex items-start gap-1.5 text-sm font-semibold text-foreground">
+        <span className="flex items-start gap-1.5 text-sm font-medium text-foreground">
           <span className="min-w-0 flex-1">{task.title}</span>
           <TaskBlockedLock taskId={task.id} />
-            <TaskUnreadBadge taskId={task.id} />
+          <TaskUnreadBadge taskId={task.id} />
         </span>
       </Link>
       {onStatusChange ? (
@@ -54,9 +52,7 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
         </Select>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className={cn(overdue ? "font-semibold text-destructive" : "text-muted-foreground")}>
-          {task.eta_date ? formatTaskEtaShort(task.eta_date, task.eta_time) : "No date"}
-        </span>
+        <TaskDueText task={task} className="text-xs" />
         <span className="flex items-center gap-1.5">
           <TaskPriorityBadge priority={task.priority} />
           {people.slice(0, 3).map((person) => (

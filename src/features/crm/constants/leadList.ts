@@ -98,6 +98,3 @@ export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
 /** Placeholder value for "no owner" in the owner select. */
 export const LEAD_UNASSIGNED_VALUE = "unassigned";
 
-/** Pill select trigger in the leads filter bar. */
-/** Compact filter control (matches the CRM segmented controls). */
-export const LEAD_FILTER_TRIGGER_CLASS = "h-8 w-auto min-w-32 rounded-lg text-xs";

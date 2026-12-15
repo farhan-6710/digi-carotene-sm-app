@@ -2,6 +2,7 @@ import { Children, useState } from "react";
 import { ListFilter } from "lucide-react";
 
 import { ListingFiltersSheet } from "@/shared/components/ListingFiltersSheet";
+import { ListingMoreFilters } from "@/shared/components/ListingMoreFilters";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import type { ListingFiltersChromeProps } from "@/shared/types/sharedComponents";
@@ -25,6 +26,8 @@ export function ListingFiltersChrome({
   className,
   leading,
   footer,
+  more,
+  moreActiveCount = 0,
 }: ListingFiltersChromeProps) {
   const [open, setOpen] = useState(false);
   const filterCount =
@@ -45,6 +48,7 @@ export function ListingFiltersChrome({
         <>
           <div className="hidden min-w-0 flex-wrap items-center gap-2 md:flex">
             {children}
+            {more ? <ListingMoreFilters activeCount={moreActiveCount}>{more}</ListingMoreFilters> : null}
           </div>
 
           <div className="md:hidden">
@@ -70,6 +74,7 @@ export function ListingFiltersChrome({
               footer={footer}
             >
               {children}
+              {more}
             </ListingFiltersSheet>
           </div>
         </>

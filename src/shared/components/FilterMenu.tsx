@@ -1,12 +1,14 @@
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-import type { LeadFilterMenuProps } from "@/features/crm/types/listComponents";
+import { FILTER_TRIGGER_CLASS } from "@/shared/constants/filterControls";
 import { cn } from "@/shared/lib/utils";
+import type { FilterMenuProps } from "@/shared/types/filterControls";
 import { Button } from "@/shared/ui/button";
+import { Checkbox } from "@/shared/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
-/** Compact multi-select filter chip (Stage, Owner, Source…). */
-export function LeadFilterMenu({ label, options, value, onChange }: LeadFilterMenuProps) {
+/** Compact many-choice filter (Stage, Owner, Assignee, Columns…): a popover of check boxes. */
+export function FilterMenu({ label, options, value, onChange, disabled = false }: FilterMenuProps) {
   const toggle = (option: string) =>
     onChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
 
@@ -17,41 +19,28 @@ export function LeadFilterMenu({ label, options, value, onChange }: LeadFilterMe
           type="button"
           variant="outline"
           size="sm"
-          className={cn("h-8 rounded-lg text-xs", value.length > 0 && "border-primary bg-primary/10 text-primary")}
+          disabled={disabled}
+          className={cn(FILTER_TRIGGER_CLASS, "min-w-0 justify-between", value.length > 0 && "border-primary bg-primary/10 text-primary")}
         >
           {label}
           {value.length > 0 ? ` · ${value.length}` : ""}
           <ChevronDown className="size-3.5 opacity-60" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="z-[80] w-60 p-1">
+      <PopoverContent align="start" className="z-[80] w-60 gap-0 p-1">
         <div className="max-h-72 overflow-y-auto" onWheel={(event) => event.stopPropagation()}>
           {options.length === 0 ? (
             <p className="px-3 py-2 text-sm text-muted-foreground">No options.</p>
           ) : (
-            options.map((option) => {
-              const checked = value.includes(option.value);
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={checked}
-                  onClick={() => toggle(option.value)}
-                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm hover:bg-muted"
-                >
-                  <span
-                    className={cn(
-                      "flex size-4 shrink-0 items-center justify-center rounded border",
-                      checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40",
-                    )}
-                  >
-                    {checked ? <Check className="size-3" /> : null}
-                  </span>
-                  <span className="truncate">{option.label}</span>
-                </button>
-              );
-            })
+            options.map((option) => (
+              <label
+                key={option.value}
+                className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
+              >
+                <Checkbox checked={value.includes(option.value)} onCheckedChange={() => toggle(option.value)} />
+                <span className="truncate">{option.label}</span>
+              </label>
+            ))
           )}
         </div>
         {value.length > 0 ? (

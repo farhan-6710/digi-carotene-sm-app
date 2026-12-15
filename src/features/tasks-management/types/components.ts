@@ -1,7 +1,3 @@
-import type { TaskFilters } from "@/features/tasks-management/types/taskFilters";
-import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
-import type { TaskStatusFilterId } from "@/features/tasks-management/constants/taskStatusFilter";
-import type { TaskTabId } from "@/features/tasks-management/constants/taskTabs";
 import type { ReactNode } from "react";
 
 import type { ProjectKind } from "@/features/sm-projects/types/types";
@@ -9,34 +5,19 @@ import type { ProjectKind } from "@/features/sm-projects/types/types";
 import type { Subtask, Task, TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
 
 export type TasksTableProps = {
+  /** Card title, e.g. "Incomplete tasks". */
+  title: string;
   tasks: Task[];
   isLoading: boolean;
+  hasFilters: boolean;
   canEditTask: (task: Task) => boolean;
-  canDelete?: boolean;
-  selectedIds?: string[];
-  allVisibleSelected?: boolean;
-  isDeleting?: boolean;
-  onToggleSelect?: (taskId: string) => void;
-  onToggleAllVisible?: () => void;
-  onClearSelection?: () => void;
-  onBulkDelete?: () => void | Promise<void>;
+  selectedIds: string[];
+  allVisibleSelected: boolean;
+  onToggleSelect: (taskId: string) => void;
+  onToggleAllVisible: () => void;
   onEditTask: (task: Task) => void;
-  searchQuery: string;
-  onSearchQueryChange: (query: string) => void;
-  sort: TaskSortId;
-  onSortChange: (sort: TaskSortId) => void;
-  statusFilter: TaskStatusFilterId;
-  onStatusFilterChange: (filter: TaskStatusFilterId) => void;
-  clientFilter: string;
-  onClientFilterChange: (clientId: string) => void;
-  clientOptions: { value: string; label: string }[];
-  projectFilter: string;
-  onProjectFilterChange: (projectKey: string) => void;
-  projectOptions: { value: string; label: string }[];
-  tab: TaskTabId;
-  onTabChange: (tab: TaskTabId) => void;
-  advancedFilters: TaskFilters;
-  onAdvancedFiltersChange: (filters: TaskFilters) => void;
+  /** Bulk actions, shown in the card header while tasks are selected. */
+  bulkBar?: ReactNode;
 };
 
 export type TasksTableRowProps = {

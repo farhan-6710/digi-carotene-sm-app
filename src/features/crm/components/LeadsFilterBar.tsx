@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 
-import { LeadFilterMenu } from "@/features/crm/components/LeadFilterMenu";
-import { LeadFilterSelect } from "@/features/crm/components/LeadFilterSelect";
+import { FilterMenu } from "@/shared/components/FilterMenu";
+import { FilterSelect } from "@/shared/components/FilterSelect";
 import { LeadSortControl } from "@/features/crm/components/LeadSortControl";
 import {
   LEAD_DATE_PRESET_LABELS,
@@ -43,25 +43,25 @@ export function LeadsFilterBar({
           <ListingSearchInput value={filters.q} onChange={(q) => onChange({ q })} placeholder="Search leads" />
         }
       >
-        <LeadFilterMenu
+        <FilterMenu
           label="Stage"
           options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
           value={filters.stages}
           onChange={(value) => onChange({ stages: value as LeadStage[] })}
         />
-        <LeadFilterMenu label="Owner" options={ownerOptions} value={filters.owners} onChange={(owners) => onChange({ owners })} />
-        <LeadFilterMenu label="Source" options={options("source")} value={filters.sources} onChange={(sources) => onChange({ sources })} />
-        <LeadFilterMenu label="Industry" options={options("industry")} value={filters.industries} onChange={(industries) => onChange({ industries })} />
-        <LeadFilterMenu label="Service" options={options("service")} value={filters.services} onChange={(services) => onChange({ services })} />
+        <FilterMenu label="Owner" options={ownerOptions} value={filters.owners} onChange={(owners) => onChange({ owners })} />
+        <FilterMenu label="Source" options={options("source")} value={filters.sources} onChange={(sources) => onChange({ sources })} />
+        <FilterMenu label="Industry" options={options("industry")} value={filters.industries} onChange={(industries) => onChange({ industries })} />
+        <FilterMenu label="Service" options={options("service")} value={filters.services} onChange={(services) => onChange({ services })} />
 
-        <LeadFilterSelect
+        <FilterSelect
           label="Created"
           value={filters.created}
           options={LEAD_DATE_PRESETS}
           optionLabel={(preset) => `Created: ${LEAD_DATE_PRESET_LABELS[preset]}`}
           onChange={(created) => onChange({ created })}
         />
-        <LeadFilterSelect
+        <FilterSelect
           label="Follow-up"
           value={filters.followUp}
           options={LEAD_FOLLOW_UP_FILTER_OPTIONS}

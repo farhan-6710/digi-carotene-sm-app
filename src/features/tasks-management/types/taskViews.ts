@@ -1,3 +1,4 @@
+import type { TaskSortId } from "@/features/tasks-management/constants/taskSort";
 import type { TaskViewId } from "@/features/tasks-management/constants/taskBoard";
 import type { useTaskListLayout } from "@/features/tasks-management/hooks/useTaskListLayout";
 import type { useTaskSavedViews } from "@/features/tasks-management/hooks/useTaskSavedViews";
@@ -34,6 +35,8 @@ export type TaskSaveViewDialogProps = {
 export type TasksViewBarProps = {
   view: TaskViewId;
   onViewChange: (view: TaskViewId) => void;
+  sort: TaskSortId;
+  onSortChange: (sort: TaskSortId) => void;
   savedViews: ReturnType<typeof useTaskSavedViews>;
   layout: ReturnType<typeof useTaskListLayout>;
 };

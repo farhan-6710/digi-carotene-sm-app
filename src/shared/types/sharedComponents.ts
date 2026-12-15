@@ -21,6 +21,10 @@ export type ListingFiltersChromeProps = {
   /** Extra controls always visible (e.g. bulk bar) — before search. */
   leading?: ReactNode;
   footer?: ReactNode;
+  /** Less used filters: a "Filters" popover on desktop, inside the sheet on mobile. */
+  more?: ReactNode;
+  /** How many of the `more` filters are set. */
+  moreActiveCount?: number;
 };
 
 export type ListingFiltersSheetProps = {

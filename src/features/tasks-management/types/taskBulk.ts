@@ -47,4 +47,7 @@ export type TaskBulkBarProps = {
   tasks: Task[];
   reload: () => Promise<void>;
   onClear: () => void;
+  canDelete: boolean;
+  isDeleting: boolean;
+  onDelete: () => Promise<void>;
 };

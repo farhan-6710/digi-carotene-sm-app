@@ -1,6 +1,6 @@
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from "lucide-react";
 
-import { LeadFilterSelect } from "@/features/crm/components/LeadFilterSelect";
+import { FilterSelect } from "@/shared/components/FilterSelect";
 import { LEAD_SORT_DEFAULT_DIR, LEAD_SORT_KEYS, LEAD_SORT_TEXT } from "@/features/crm/constants/leadList";
 import type { LeadSortControlProps } from "@/features/crm/types/listComponents";
 import { Button } from "@/shared/ui/button";
@@ -10,7 +10,7 @@ export function LeadSortControl({ filters, onChange }: LeadSortControlProps) {
   const ascending = filters.dir === "asc";
   return (
     <div className="flex items-center gap-1">
-      <LeadFilterSelect
+      <FilterSelect
         label="Sort by"
         value={filters.sort}
         options={LEAD_SORT_KEYS}

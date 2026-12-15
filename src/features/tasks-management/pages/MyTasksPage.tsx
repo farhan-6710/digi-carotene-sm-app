@@ -1,11 +1,11 @@
-import { Plus } from "lucide-react";
+import { CircleCheck, Plus } from "lucide-react";
 
 import { MyTaskSectionList } from "@/features/tasks-management/components/MyTaskSectionList";
 import { RescheduleModal } from "@/features/tasks-management/components/RescheduleModal";
 import { TaskDrawer } from "@/features/tasks-management/components/TaskDrawer";
 import { TaskDialog } from "@/features/tasks-management/components/TaskDialog";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
-import { ViewAsPicker } from "@/features/tasks-management/components/ViewAsPicker";
+import { MyTasksToolbar } from "@/features/tasks-management/components/MyTasksToolbar";
 import { useMoveTask } from "@/features/tasks-management/hooks/useMoveTask";
 import { useMyTasks } from "@/features/tasks-management/hooks/useMyTasks";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
@@ -29,15 +29,12 @@ export function MyTasksPage() {
       error={list.error}
       onRetry={() => void list.reload()}
       actions={
-        <>
-          {list.canViewAs ? <ViewAsPicker value={list.personId} onChange={list.setViewAs} /> : null}
-          {can("tasks.create") ? (
-            <Button onClick={() => openAddDialog()}>
-              <Plus className="mr-2 size-4" />
-              Add Task
-            </Button>
-          ) : null}
-        </>
+        can("tasks.create") ? (
+          <Button onClick={() => openAddDialog()}>
+            <Plus aria-hidden="true" />
+            Add task
+          </Button>
+        ) : null
       }
       dialog={
         <>
@@ -47,12 +44,20 @@ export function MyTasksPage() {
       }
     >
       <TasksTabs activeId="my" />
+      <MyTasksToolbar
+        sections={list.sections}
+        isLoading={list.isLoading}
+        viewAs={list.canViewAs ? { value: list.personId, selfId: list.selfId, onChange: list.setViewAs } : null}
+      />
       {list.isLoading ? <LoadingSpinner /> : null}
       {!list.isLoading && !hasDueWork && !list.error ? (
-        <p className="rounded-xl border border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
-          You're clear for today.
-          {filled[0] ? ` Next: ${filled[0].tasks[0].title}` : ""}
-        </p>
+        <div className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-card px-4 py-4 text-sm sm:px-5">
+          <CircleCheck className="size-5 shrink-0 text-status-done" aria-hidden="true" />
+          <p className="min-w-0 text-muted-foreground">
+            <span className="font-medium text-foreground">You're clear for today.</span>
+            {filled[0] ? ` Next: ${filled[0].tasks[0].title}` : ""}
+          </p>
+        </div>
       ) : null}
       <RescheduleModal {...move.modal} />
       {list.sections.map((section) => (

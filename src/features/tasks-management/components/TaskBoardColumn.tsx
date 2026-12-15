@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStatusBadge";
 import { TaskBoardCard } from "@/features/tasks-management/components/TaskBoardCard";
 import { TASK_BOARD_CARD_ESTIMATE_PX, TASK_BOARD_DRAG_TYPE } from "@/features/tasks-management/constants/taskBoard";
 import { TASK_STATUS_LABELS } from "@/features/tasks-management/constants/taskStatuses";
@@ -30,13 +31,14 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDragStart, onDrag
         if (taskId) onDropTask(taskId, status);
       }}
       className={cn(
-        "flex shrink-0 flex-col rounded-2xl border border-border bg-muted/40",
+        "flex shrink-0 flex-col rounded-xl border border-border bg-muted/40",
         fullWidth ? "w-full" : "w-72",
         isOver && "border-primary bg-primary/5",
       )}
     >
-      <h3 className="px-3 py-2.5 text-sm font-semibold text-foreground">
-        {TASK_STATUS_LABELS[status]} <span className="font-normal text-muted-foreground">· {tasks.length}</span>
+      <h3 className="flex items-center gap-2 px-3 py-2.5 text-sm font-semibold text-foreground">
+        <TaskStatusBadge status={status} />
+        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">{tasks.length}</span>
       </h3>
       <VirtualizedList
         items={tasks}
