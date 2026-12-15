@@ -1,12 +1,14 @@
+import { CompletionOverrideModal } from "@/features/tasks-management/components/CompletionOverrideModal";
 import type { TaskActionModalProps } from "@/features/tasks-management/types/transitions";
 import { ComboBox } from "@/shared/components/ComboBox";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { Input } from "@/shared/ui/input";
 
 export function TaskActionModal({
-  action, note, onNoteChange, reviewerId, onReviewerChange, reviewers, isSaving, onClose, onConfirm,
+  action, note, onNoteChange, reviewerId, onReviewerChange, reviewers, isSaving, onClose, onConfirm, blocked, onOverride, onBlockedClose,
 }: TaskActionModalProps) {
   return (
+    <>
     <ConfirmationModal
       open={Boolean(action)}
       onOpenChange={(open) => (open ? undefined : onClose())}
@@ -37,5 +39,7 @@ export function TaskActionModal({
         <Input value={note} onChange={(event) => onNoteChange(event.target.value)} placeholder="Reason" />
       ) : null}
     </ConfirmationModal>
+    <CompletionOverrideModal blocked={blocked} isSaving={isSaving} onOverride={onOverride} onBlockedClose={onBlockedClose} />
+    </>
   );
 }

@@ -34,6 +34,10 @@ export function isAdminOrManagerRole(
   return resolved === "admin" || resolved === "manager";
 }
 
+export function isAdminRole(role: TeamMemberRole | string | null): boolean {
+  return normalizeTeamMemberRole(role) === "admin";
+}
+
 /** Example: can(role, "posts.update") */
 export function can(
   role: TeamMemberRole | string | null,

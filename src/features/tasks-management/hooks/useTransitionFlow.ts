@@ -1,9 +1,12 @@
 import { useCallback, useState } from "react";
 
-import type { ActionTask, TaskTransition } from "@/features/tasks-management/types/transitions";
-import { runTaskTransition } from "@/services/tasks/taskTransitionService";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import type { ActionTask, CompletionBlock, CompletionOverride, TaskTransition } from "@/features/tasks-management/types/transitions";
+import { completionOverrides } from "@/features/tasks-management/utils/taskCompletionGuard";
+import { OpenItemsError, runTaskTransition } from "@/services/tasks/taskTransitionService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { useLazyEntityList } from "@/shared/hooks/useLazyEntityList";
+import { isAdminOrManagerRole, isAdminRole } from "@/shared/utils/rbac";
 import { errorMessage } from "@/shared/utils/errorMessage";
 import { showToast } from "@/shared/utils/showToast";
 
@@ -12,24 +15,33 @@ export function useTransitionFlow(onDone: () => Promise<void>) {
   const [pending, setPending] = useState<{ task: ActionTask; action: TaskTransition } | null>(null);
   const [note, setNote] = useState("");
   const [reviewerId, setReviewerId] = useState("");
+  const { teamRole } = useAuth();
+  const [blocked, setBlocked] = useState<(CompletionBlock & { task: ActionTask; action: TaskTransition }) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const { items: reviewers, handleOpenChange: loadReviewers } = useLazyEntityList(fetchTeamMembers, { preload: false });
 
   const run = useCallback(
-    async (task: ActionTask, action: TaskTransition) => {
+    async (task: ActionTask, action: TaskTransition, override?: CompletionOverride) => {
       setIsSaving(true);
       try {
-        await runTaskTransition(task.id, action.id, { note, reviewerId });
+        await runTaskTransition(task.id, action.id, { note, reviewerId, override });
         showToast("success", `"${task.title}": ${action.label.toLowerCase()} done.`);
         setPending(null);
+        setBlocked(null);
         await onDone();
       } catch (error) {
+        if (error instanceof OpenItemsError) {
+          const viewer = { isAdmin: isAdminRole(teamRole), isAdminOrManager: isAdminOrManagerRole(teamRole) };
+          setPending(null);
+          setBlocked({ task, action, message: error.message, options: completionOverrides(error.open, viewer) });
+          return;
+        }
         showToast("error", errorMessage(error, "Could not update the task."));
       } finally {
         setIsSaving(false);
       }
     },
-    [note, onDone, reviewerId],
+    [note, onDone, reviewerId, teamRole],
   );
 
   const select = (task: ActionTask, action: TaskTransition) => {
@@ -59,6 +71,11 @@ export function useTransitionFlow(onDone: () => Promise<void>) {
       onClose: () => setPending(null),
       onConfirm: async () => {
         if (pending) await run(pending.task, pending.action);
+      },
+      blocked: blocked && { message: blocked.message, options: blocked.options },
+      onBlockedClose: () => setBlocked(null),
+      onOverride: async (override: CompletionOverride) => {
+        if (blocked) await run(blocked.task, blocked.action, override);
       },
     },
   };
