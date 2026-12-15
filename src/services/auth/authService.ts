@@ -6,7 +6,7 @@ import type {
 } from "@supabase/supabase-js";
 
 import { AUTH_FORM_TYPES } from "@/features/auth/constants/auth";
-import { OAUTH_CALLBACK_PATH } from "@/features/auth/constants/oauthRoutes";
+import { OAUTH_CALLBACK_PATH, OAUTH_QUERY_PARAMS } from "@/features/auth/constants/oauthRoutes";
 import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
 import {
   openOAuthPopup,
@@ -92,6 +92,7 @@ export async function signInWithOAuthProvider(
     options: {
       redirectTo: callbackUrl.toString(),
       skipBrowserRedirect: true,
+      queryParams: OAUTH_QUERY_PARAMS[provider],
     },
   });
 
