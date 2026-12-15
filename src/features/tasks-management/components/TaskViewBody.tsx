@@ -1,6 +1,8 @@
 import { Pencil } from "lucide-react";
 
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { DrawerTabs } from "@/features/tasks-management/components/DrawerTabs";
+import { TaskChecklist } from "@/features/tasks-management/components/TaskChecklist";
 import { SubtasksSection } from "@/features/tasks-management/components/SubtasksSection";
 import { TaskActions } from "@/features/tasks-management/components/TaskActions";
 import { TaskDetailSummary } from "@/features/tasks-management/components/TaskDetailSummary";
@@ -10,13 +12,15 @@ import { buildSubtaskDetailPath } from "@/features/tasks-management/constants/ro
 import { useTaskFieldSave } from "@/features/tasks-management/hooks/useTaskFieldSave";
 import { useTaskMenuActions } from "@/features/tasks-management/hooks/useTaskMenuActions";
 import type { TaskViewBodyProps } from "@/features/tasks-management/types/taskDrawer";
+import { canEditTaskChecklist } from "@/features/tasks-management/utils/taskAccessUtils";
 import { isTaskOverdue } from "@/features/tasks-management/utils/rescheduleUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 
 export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDeleted }: TaskViewBodyProps) {
-  const { canEdit, error } = detail;
+  const { canEdit, error, teamMemberId } = detail;
+  const { teamRole } = useAuth();
   const save = useTaskFieldSave({ id: task.id, version: task.version, isSubtask: false, reload: detail.reload });
   const menu = useTaskMenuActions({ task, onChanged, onDeleted });
 
@@ -40,6 +44,7 @@ export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDel
       <div className={cn("grid items-start gap-4", !pagePath && "lg:grid-cols-2")}>
         <div className="min-w-0 space-y-4">
           <TaskDetailSummary task={task} showBlockedReason />
+          <TaskChecklist task={task} canEdit={canEditTaskChecklist({ task, teamRole, teamMemberId })} />
           <SubtasksSection parentTask={task} buildDetailPath={(id) => buildSubtaskDetailPath(task.id, id)} />
         </div>
         <DrawerTabs detail={detail} task={task} />

@@ -60,6 +60,16 @@ function isTaskTeamAssignee(task: Task, teamMemberId: string): boolean {
   );
 }
 
+/** Checklist writes match the database: full edit, or an assignee. */
+export function canEditTaskChecklist(input: {
+  task: Task;
+  teamRole: TeamMemberRole | null;
+  teamMemberId: string | null;
+}): boolean {
+  if (canEditTaskAccess(input)) return true;
+  return Boolean(input.teamMemberId && isTaskTeamAssignee(input.task, input.teamMemberId));
+}
+
 /** View + chat + raise subtasks: oversight roles, raiser, assignee, deps, PM. */
 export function canAccessTask(input: {
   task: Task;
