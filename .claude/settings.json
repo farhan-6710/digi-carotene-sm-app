@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun run db:push:*)",
+      "Bash(git checkout -q -- supabase/.temp/cli-latest)"
+    ]
+  }
+}
