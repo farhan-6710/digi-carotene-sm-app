@@ -56,7 +56,7 @@ const SEAT_TABLES = [
 /** Rows the member is linked to by a column, cleared (deleted) before removal. */
 const LINKED_ROWS_TO_DELETE: Array<[table: string, column: string]> = [
   [DB.TASK_ASSIGNEES.TABLE, "team_member_id"],
-  [DB.TASK_MESSAGES.TABLE, "author_team_member_id"],
+  [DB.TASK_COMMENTS.TABLE, "author_team_member_id"],
   [DB.PROJECT_MESSAGES.TABLE, "author_team_member_id"],
   [DB.POST_APPROVAL_REQUESTS.TABLE, "requested_by_team_member_id"],
 ];

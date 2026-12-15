@@ -6,7 +6,7 @@ import { supabase } from "@/services/supabaseClient";
 
 /** Where each kind of chat message lives and how its thread is joined. */
 const SOURCES: Record<ChatThreadKind, { table: string; threadColumn: string; join: string; joinKey: string; titleField: string }> = {
-  task: { table: DB.TASK_MESSAGES.TABLE, threadColumn: "task_id", join: "tasks!inner(id, title)", joinKey: "tasks", titleField: "title" },
+  task: { table: DB.TASK_COMMENTS.TABLE, threadColumn: "task_id", join: "tasks!inner(id, title)", joinKey: "tasks", titleField: "title" },
   project: {
     table: DB.PROJECT_MESSAGES.TABLE,
     threadColumn: "sm_project_id",
@@ -40,6 +40,7 @@ async function fetchMessages(
   const source = SOURCES[kind];
   const columns = `${withId ? "id, " : ""}${source.threadColumn}, body, created_at, ${source.join}`;
   let query = supabase.from(source.table).select(columns);
+  if (kind === "task") query = query.is("deleted_at", null);
   query = filter.type === "eq" ? query.eq(filter.column, filter.value) : query.contains(filter.column, [filter.value]);
   const { data, error } = await query.order("created_at", { ascending: false }).limit(CHAT_CONFIG.inboxPageSize);
   if (error) throw error;

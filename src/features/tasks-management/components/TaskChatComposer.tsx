@@ -10,6 +10,8 @@ export function TaskChatComposer({
   draft,
   placeholder,
   isEditing,
+  replyingToName,
+  onCancelReply,
   isSending,
   disabled,
   onDraftChange,
@@ -23,6 +25,12 @@ export function TaskChatComposer({
       {isEditing ? (
         <p className="mb-2 text-xs font-medium text-muted-foreground">
           Editing message — Esc to cancel
+        </p>
+      ) : null}
+      {replyingToName ? (
+        <p className="mb-2 flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
+          <span className="truncate">Replying to {replyingToName}</span>
+          <button type="button" className="shrink-0 underline" onClick={onCancelReply}>Cancel</button>
         </p>
       ) : null}
       <textarea

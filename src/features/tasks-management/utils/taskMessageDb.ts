@@ -20,6 +20,9 @@ export type TaskMessageRow = {
   mentioned_team_member_ids?: string[] | null;
   mentioned_client_ids?: string[] | null;
   created_at: string;
+  parent_comment_id?: string | null;
+  edited_at?: string | null;
+  deleted_at?: string | null;
   author: Rel<TaskMemberRef>;
   author_client: Rel<TaskClientRef>;
 };
@@ -34,6 +37,9 @@ export function mapTaskMessageRow(row: TaskMessageRow): TaskMessage {
     mentioned_team_member_ids: row.mentioned_team_member_ids ?? [],
     mentioned_client_ids: row.mentioned_client_ids ?? [],
     created_at: row.created_at,
+    parent_comment_id: row.parent_comment_id ?? null,
+    edited_at: row.edited_at ?? null,
+    deleted_at: row.deleted_at ?? null,
     author: pickRelation(row.author),
     author_client: pickRelation(row.author_client),
   };

@@ -94,7 +94,7 @@ A service file over 120 lines → sibling files in the **same domain folder**, n
 - Private helpers move with the only functions that use them (`authRedirectUrl`).
 - Supabase calls found outside `services/` move into a service. The caller gets a plain result (`fetchSessionCheck()` returns `{ hasSession, error }`; `onSignedIn(cb)` returns an unsubscribe function).
 - Do not change queries, filters or select strings.
-- Placement rule: a service goes in the folder of the domain that **owns its table** (the `services/db/` map it uses) or, for UI-only data, the feature that renders it. Examples: `auditLogService` → `crm/` (`AUDIT_LOG` is in `crmTables`); `taskMessagesService` → `tasks/` (task chat UI is in `tasks-management`).
+- Placement rule: a service goes in the folder of the domain that **owns its table** (the `services/db/` map it uses) or, for UI-only data, the feature that renders it. Examples: `auditLogService` → `crm/` (`AUDIT_LOG` is in `crmTables`); `taskCommentsService` → `tasks/` (task chat UI is in `tasks-management`).
 - A new service goes in the folder of its domain. If no folder fits, ask the owner before adding one.
 
 ## 8. Per-domain DB map (done: `src/services/db/`)

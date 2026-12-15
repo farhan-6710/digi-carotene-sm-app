@@ -14,6 +14,9 @@ export function toTaskMessage(message: ProjectMessage): TaskMessage {
     mentioned_team_member_ids: message.mentioned_team_member_ids,
     mentioned_client_ids: message.mentioned_client_ids,
     created_at: message.created_at,
+    parent_comment_id: null,
+    edited_at: null,
+    deleted_at: null,
     author: message.author,
     author_client: message.author_client,
   };

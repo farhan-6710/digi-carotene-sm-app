@@ -46,7 +46,7 @@ export type ChatInboxActor = {
   isClientPortal?: boolean;
 };
 
-/** A task_messages or project_messages row with its joined task / project. */
+/** A task_comments or project_messages row with its joined task / project. */
 export type ChatMessageRow = {
   id?: string;
   body: string | null;

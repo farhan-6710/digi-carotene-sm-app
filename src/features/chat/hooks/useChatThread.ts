@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
+import type { TaskMessage } from "@/features/tasks-management/types/types";
 import type { ChatThreadProps, UseChatThreadOptions } from "@/features/chat/types/chatThread";
 import { extractMentionedIds } from "@/features/chat/utils/mentionIds";
 import { useAsyncAction } from "@/shared/hooks/useAsyncAction";
@@ -13,6 +14,7 @@ export function useChatThread({ api, chatParticipants, reload, setError }: UseCh
   const { teamMemberId, clientId } = useAuth();
   const [draft, setDraft] = useState("");
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
+  const [replyingTo, setReplyingTo] = useState<TaskMessage | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const { run: runSend, isRunning: isSending } = useAsyncAction(setError);
   const { run: runDelete, isRunning: isDeleting } = useAsyncAction(setError);
@@ -22,8 +24,15 @@ export function useChatThread({ api, chatParticipants, reload, setError }: UseCh
     setDraft("");
   }, []);
 
+  const startReply = useCallback((message: TaskMessage) => {
+    setEditingMessageId(null);
+    setDraft("");
+    setReplyingTo(message);
+  }, []);
+
   const startEdit = useCallback((message: { id: string; body: string }) => {
     setPendingDeleteId(null);
+    setReplyingTo(null);
     setEditingMessageId(message.id);
     setDraft(message.body);
   }, []);
@@ -46,10 +55,13 @@ export function useChatThread({ api, chatParticipants, reload, setError }: UseCh
           successMessage = "Message updated.";
           setEditingMessageId(null);
         } else {
-          await api.create(body, mentions, {
-            authorTeamMemberId: teamMemberId,
-            authorClientId: teamMemberId ? null : clientId,
-          });
+          await api.create(
+            body,
+            mentions,
+            { authorTeamMemberId: teamMemberId, authorClientId: teamMemberId ? null : clientId },
+            replyingTo?.id ?? null,
+          );
+          setReplyingTo(null);
         }
         setDraft("");
         await reload();
@@ -57,7 +69,7 @@ export function useChatThread({ api, chatParticipants, reload, setError }: UseCh
       },
       { errorMessage: editingMessageId ? "Failed to update message." : "Failed to send message." },
     );
-  }, [api, chatParticipants, clientId, draft, editingMessageId, reload, runSend, teamMemberId]);
+  }, [api, chatParticipants, clientId, draft, editingMessageId, reload, replyingTo, runSend, teamMemberId]);
 
   const requestDelete = useCallback(
     (messageId: string) => {
@@ -90,6 +102,9 @@ export function useChatThread({ api, chatParticipants, reload, setError }: UseCh
     onSend: () => void sendMessage(),
     isSending,
     editingMessageId,
+    onReplyMessage: api.supportsReplies ? startReply : undefined,
+    replyingTo,
+    onCancelReply: () => setReplyingTo(null),
     onEditMessage: startEdit,
     onCancelEdit: cancelEdit,
     onDeleteMessage: requestDelete,

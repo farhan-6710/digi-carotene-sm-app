@@ -25,14 +25,14 @@ The PDF says **what** to build. This file says **how** to build it in this codeb
 | Area | Today |
 |------|-------|
 | Routes | Team: `/team-portal/tasks-management`, `/:taskId`, `/:taskId/subtasks/:subtaskId`. Client: the same three under `/client-portal/` |
-| Code | `src/features/tasks-management/`, `src/services/tasks/`, selects in `src/services/db/taskSelects.ts`, tables in `services/db/coreTables.ts` (`TASKS`, `TASK_TAGS`, `TASK_ASSIGNEES`, `TASK_MESSAGES`, `SUBTASKS`, `SUBTASK_ASSIGNEES`) |
+| Code | `src/features/tasks-management/`, `src/services/tasks/`, selects in `src/services/db/taskSelects.ts`, tables in `services/db/coreTables.ts` (`TASKS`, `TASK_TAGS`, `TASK_ASSIGNEES`, `TASK_COMMENTS`, `SUBTASKS`, `SUBTASK_ASSIGNEES`) |
 | Project link | One of `sm_project_id` / `dev_project_id` / `other_project_id`; check constraint `tasks_project_xor` requires exactly one |
 | Status / priority | `pending`, `in_progress`, `completed` / `low`, `medium`, `high` |
 | Due | `eta_date` (date) + `eta_time` (time), both required, entered in IST |
 | Assignees | `task_assignees` rows: a team member **or a client**. Legacy `assigned_to_team_member_id` and `client_id` columns still on `tasks` |
 | "Dependencies" | **People**, not tasks: teammates in `task_tags`, a client in `dependency_client_id`. An assignee cannot also be a dependency |
 | Subtasks | Own table `subtasks` (+ `subtask_assignees`); same status / priority / ETA fields |
-| Chat | `task_messages` with `@` and `/` mentions; refresh after send (no realtime) |
+| Chat | `task_comments` (was `task_messages`) with `@` and `/` mentions; refresh after send (no realtime) |
 | Description | Plain text |
 | Client access | Migration 070: a client sees **every** task on their SM / Dev projects (`client_can_access_task`) |
 | Notifications | `notifications` table (`recipient_team_member_id`, `notification_type`, `status` unread/read). Types include `task`, `task_digest` |
@@ -289,7 +289,9 @@ Built in parts. **6a ✅ 2026-12-15:** filters on All tasks: Assignee, Reviewer,
 
 **Done when:** QA items for cycles and blocked completion pass.
 
-### Phase 9 — Comments, realtime, attachments
+### Phase 9 — Comments, realtime, attachments (9a comments, 9b realtime + unread, 9c attachments)
+
+**9a ✅ 2026-12-15 (migration `125` applied 2026-12-15):** `task_messages` is renamed `task_comments` (`DB.TASK_COMMENTS`, `taskCommentsService`) with `parent_comment_id`, `edited_at`, `deleted_at`. Comments have one level of replies (Reply button, "Replying to" bar above the composer), edit your own (shows "edited"), and delete (own; admins and managers any) which is a soft delete: a deleted comment with replies shows "Comment deleted", otherwise it disappears. A task key such as DC-142 in a comment renders as a chip linking to `/team-portal/tasks/DC-142` with the task's live status (one query for all keys on screen; plain link when not found; clients see plain text). `@` and `/` mentions unchanged; project chat is unchanged (no replies). The migration also leaves a temporary updatable view `task_messages` so the live app keeps working until this deploys; drop it in a later cleanup migration. `task_transition` now writes its "request changes" note to `task_comments`. Pure logic in `taskCommentThreads.ts` and `taskKeyUtils.ts` (tests).
 
 - Rename `task_messages` → `task_comments` (migration + `DB.TASK_COMMENTS`); threads, edited / deleted markers, task-key chips with live status. Keep `useChatThread`.
 - Realtime (D6, D13c): one hook subscribes to the open task's comments and row; lists subscribe to `tasks` changes and refetch. Updates show within 2 s; remove the "refresh after send" note from PRD.
