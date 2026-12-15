@@ -80,6 +80,11 @@ export const CORE_TABLES = {
     TABLE: "task_saved_views",
     SELECT: "id, name, query, shared, team_member_id",
   },
+  TASK_SEARCH: {
+    TASK: "id, key, title, status",
+    PERSON: "id, member_name",
+    PROJECT: "id, project_name",
+  },
   TASK_ACTIVITY: {
     TABLE: "task_activity",
     SELECT: "id, action, field, old_value, new_value, created_at, actor:team_members!actor_id ( member_name )",

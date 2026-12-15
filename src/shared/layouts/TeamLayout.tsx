@@ -7,6 +7,7 @@ import { GrowthSelectedAccountProvider } from "@/features/growth-and-analytics/p
 import { GrowthSelectedAdAccountProvider } from "@/features/growth-and-analytics/providers/GrowthSelectedAdAccountProvider";
 import { teamGrowthBasePath } from "@/features/growth-and-analytics/constants/shared/navigation";
 import { ChatPanelProvider } from "@/features/chat/providers/ChatPanelProvider";
+import { TaskSearch } from "@/features/tasks-management/components/TaskSearch";
 import { TeamHeaderActions } from "@/features/chat/components/TeamHeaderActions";
 import { TeamReviewerAccessProvider } from "@/features/post-approvals/providers/TeamReviewerAccessProvider";
 import { useTeamShellConfig } from "@/features/team-portal-shell/hooks/useTeamShellConfig";
@@ -27,7 +28,12 @@ function TeamLayoutShell() {
       sidebarConfig={sidebarConfig}
       accountPath="/team-portal/account"
       settingsPath="/team-portal/settings"
-      headerActions={<TeamHeaderActions />}
+      headerActions={
+        <>
+          {isSalesRole(teamRole) ? null : <TaskSearch />}
+          <TeamHeaderActions />
+        </>
+      }
       mobileNavDescription="Team portal navigation links and quick actions"
     />
   );
