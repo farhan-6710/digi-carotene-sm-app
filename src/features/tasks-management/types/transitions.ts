@@ -12,6 +12,12 @@ export type TaskActionId =
   | "reopen"
   | "cancel";
 
+/** How a person completes a task past its open blockers or subtasks. */
+export type CompletionOverride = "complete_anyway" | "leave_open";
+
+/** Which kinds of open item stopped a completion. */
+export type OpenItems = { blockers: boolean; subtasks: boolean };
+
 export type TaskTransition = {
   id: TaskActionId;
   label: string;
@@ -48,4 +54,12 @@ export type TaskActionModalProps = {
   isSaving: boolean;
   onClose: () => void;
   onConfirm: () => Promise<void>;
+  /** Set when open blockers or subtasks stopped the completion. */
+  blocked: CompletionBlock | null;
+  onOverride: (override: CompletionOverride) => Promise<void>;
+  onBlockedClose: () => void;
 };
+
+export type CompletionBlock = { message: string; options: CompletionOverride[] };
+
+export type CompletionOverrideModalProps = Pick<TaskActionModalProps, "blocked" | "isSaving" | "onOverride" | "onBlockedClose">;
