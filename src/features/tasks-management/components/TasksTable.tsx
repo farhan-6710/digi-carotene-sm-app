@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { TaskListFilters } from "@/features/tasks-management/components/TaskListFilters";
+import { TasksFilterBar } from "@/features/tasks-management/components/TasksFilterBar";
 import { TasksTableHeaderAside } from "@/features/tasks-management/components/TasksTableHeaderAside";
 import { TasksTableRow } from "@/features/tasks-management/components/TasksTableRow";
 import { TASKS_ALL_CLIENTS } from "@/features/tasks-management/constants/taskClientFilter";
@@ -21,10 +21,7 @@ export function TasksTable(props: TasksTableProps) {
     tasks, isLoading, canEditTask, canDelete = false,
     selectedIds = [], allVisibleSelected = false, isDeleting = false,
     onToggleSelect, onToggleAllVisible, onClearSelection, onBulkDelete, onEditTask,
-    searchQuery, onSearchQueryChange, sort, onSortChange,
-    statusFilter, onStatusFilterChange, clientFilter, onClientFilterChange, clientOptions,
-    projectFilter, onProjectFilterChange, projectOptions, tab, onTabChange,
-    advancedFilters, onAdvancedFiltersChange,
+    searchQuery, statusFilter, clientFilter, projectFilter, tab, onTabChange, advancedFilters,
   } = props;
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -66,26 +63,7 @@ export function TasksTable(props: TasksTableProps) {
           onBulkDelete={onBulkDelete}
         />
       }
-      filters={
-        <TaskListFilters
-          isLoading={isLoading}
-          searchQuery={searchQuery}
-          onSearchQueryChange={onSearchQueryChange}
-          sort={sort}
-          onSortChange={onSortChange}
-          statusFilter={statusFilter}
-          onStatusFilterChange={onStatusFilterChange}
-          advanced={{ filters: advancedFilters, onChange: onAdvancedFiltersChange }}
-          scope={{
-            clientFilter,
-            onClientFilterChange,
-            clientOptions,
-            projectFilter,
-            onProjectFilterChange,
-            projectOptions,
-          }}
-        />
-      }
+      filters={<TasksFilterBar {...props} />}
     >
       {tasks.map((task) => (
         <TasksTableRow
