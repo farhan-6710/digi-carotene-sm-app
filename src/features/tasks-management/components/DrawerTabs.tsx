@@ -2,12 +2,19 @@ import { useState } from "react";
 
 import { TaskActivityList } from "@/features/tasks-management/components/TaskActivityList";
 import { TaskChat } from "@/features/tasks-management/components/TaskChat";
+import { useTaskCommentReads } from "@/features/tasks-management/hooks/useTaskCommentReads";
 import { TASK_DRAWER_TABS } from "@/features/tasks-management/constants/taskDrawer";
 import type { DrawerTabsProps, TaskDrawerTabId } from "@/features/tasks-management/types/taskDrawer";
 import { SegmentedControl } from "@/shared/components/SegmentedControl";
 
 export function DrawerTabs({ detail, task }: DrawerTabsProps) {
   const [tab, setTab] = useState<TaskDrawerTabId>("comments");
+  const firstUnreadId = useTaskCommentReads({
+    taskId: task.id,
+    teamMemberId: detail.teamMemberId,
+    messages: detail.messages,
+    enabled: tab === "comments",
+  });
 
   return (
     <div className="space-y-3">
@@ -21,6 +28,7 @@ export function DrawerTabs({ detail, task }: DrawerTabsProps) {
           {...detail.chat.threadProps}
           onRefresh={() => void detail.reload()}
           isRefreshing={detail.isLoading}
+          scrollToCommentId={firstUnreadId}
         />
       ) : (
         <TaskActivityList taskId={task.id} version={task.version} />

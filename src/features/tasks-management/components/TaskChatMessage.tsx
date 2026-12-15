@@ -29,6 +29,7 @@ export function TaskChatMessage({
 
   return (
     <div
+      data-comment-id={message.id}
       className={cn(
         "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm sm:max-w-[85%]",
         isMine ? "ml-auto bg-primary text-primary-foreground" : "bg-muted text-foreground",

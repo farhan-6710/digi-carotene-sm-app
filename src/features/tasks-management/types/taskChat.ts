@@ -25,6 +25,8 @@ export type TaskChatProps = {
   onDraftChange: (value: string) => void;
   onSend: () => void;
   onRefresh: () => void;
+  /** Scrolls to this comment once, instead of the bottom (the first unread). */
+  scrollToCommentId?: string | null;
   isSending: boolean;
   isRefreshing?: boolean;
   editingMessageId?: string | null;

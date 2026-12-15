@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
+import { TaskUnreadBadge } from "@/features/tasks-management/components/TaskUnreadBadge";
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
 import { TASK_BOARD_DRAG_TYPE } from "@/features/tasks-management/constants/taskBoard";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/constants/taskStatuses";
@@ -37,6 +38,7 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
         <span className="flex items-start gap-1.5 text-sm font-semibold text-foreground">
           <span className="min-w-0 flex-1">{task.title}</span>
           <TaskBlockedLock taskId={task.id} />
+            <TaskUnreadBadge taskId={task.id} />
         </span>
       </Link>
       {onStatusChange ? (
