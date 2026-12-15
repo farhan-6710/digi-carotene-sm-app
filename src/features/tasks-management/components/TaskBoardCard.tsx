@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
 import { TASK_BOARD_DRAG_TYPE } from "@/features/tasks-management/constants/taskBoard";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/constants/taskStatuses";
@@ -33,7 +34,10 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
     >
       <Link to={drawerPath(task.key)} draggable={false} className="block space-y-1">
         <span className="block text-xs text-muted-foreground">{task.key} · {task.projects?.project_name ?? "—"}</span>
-        <span className="block text-sm font-semibold text-foreground">{task.title}</span>
+        <span className="flex items-start gap-1.5 text-sm font-semibold text-foreground">
+          <span className="min-w-0 flex-1">{task.title}</span>
+          <TaskBlockedLock taskId={task.id} />
+        </span>
       </Link>
       {onStatusChange ? (
         <Select value={task.status} onValueChange={(next) => onStatusChange(next as TaskStatus)}>

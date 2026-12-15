@@ -1,3 +1,4 @@
+import { TaskBlockedLock } from "@/features/tasks-management/components/TaskBlockedLock";
 import { format } from "date-fns";
 
 import { TaskPriorityBadge } from "@/features/tasks-management/components/TaskPriorityBadge";
@@ -16,7 +17,10 @@ export function TaskListCell({ task, column }: TaskListCellProps) {
     case "title":
       return (
         <div className="min-w-0">
-          <p className="text-sm font-medium text-foreground">{task.title}</p>
+          <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+            <span>{task.title}</span>
+            <TaskBlockedLock taskId={task.id} />
+          </p>
           {task.description ? <p className="mt-0.5 truncate text-xs text-muted-foreground">{task.description}</p> : null}
         </div>
       );

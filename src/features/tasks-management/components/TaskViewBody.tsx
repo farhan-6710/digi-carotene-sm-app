@@ -2,6 +2,7 @@ import { Pencil } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { DrawerTabs } from "@/features/tasks-management/components/DrawerTabs";
+import { TaskDependencies } from "@/features/tasks-management/components/TaskDependencies";
 import { TaskChecklist } from "@/features/tasks-management/components/TaskChecklist";
 import { SubtasksSection } from "@/features/tasks-management/components/SubtasksSection";
 import { TaskActions } from "@/features/tasks-management/components/TaskActions";
@@ -45,6 +46,7 @@ export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDel
         <div className="min-w-0 space-y-4">
           <TaskDetailSummary task={task} showBlockedReason />
           <TaskChecklist task={task} canEdit={canEditTaskChecklist({ task, teamRole, teamMemberId })} />
+          <TaskDependencies task={task} canEdit={canEditTaskChecklist({ task, teamRole, teamMemberId })} />
           <SubtasksSection parentTask={task} buildDetailPath={(id) => buildSubtaskDetailPath(task.id, id)} />
         </div>
         <DrawerTabs detail={detail} task={task} />
