@@ -80,6 +80,7 @@ export const CORE_TABLES = {
     TABLE: "task_saved_views",
     SELECT: "id, name, query, shared, team_member_id",
   },
+  TASK_CHECKLIST: { TABLE: "task_checklist_items", SELECT: "id, task_id, title, is_done, sort_order, done_at, created_at" },
   TASK_SEARCH: {
     TASK: "id, key, title, status",
     PERSON: "id, member_name",
