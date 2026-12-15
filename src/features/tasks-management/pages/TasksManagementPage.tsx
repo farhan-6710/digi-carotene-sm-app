@@ -7,7 +7,9 @@ import { TasksBoardView } from "@/features/tasks-management/components/TasksBoar
 import { TasksTable } from "@/features/tasks-management/components/TasksTable";
 import { TasksTabs } from "@/features/tasks-management/components/TasksTabs";
 import { TasksViewSwitch } from "@/features/tasks-management/components/TasksViewSwitch";
+import { TasksListControls } from "@/features/tasks-management/components/TasksListControls";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
+import { useTaskListLayout } from "@/features/tasks-management/hooks/useTaskListLayout";
 import { useTasksManagementList } from "@/features/tasks-management/hooks/useTasksManagementList";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
 import { PageShell } from "@/shared/components/PageShell";
@@ -23,6 +25,7 @@ export function TasksManagementPage() {
     setError: list.setError,
   });
   const canDelete = can("tasks.delete");
+  const layout = useTaskListLayout();
   const filterProps = {
     isLoading: list.isLoading,
     searchQuery: list.searchQuery,
@@ -64,7 +67,17 @@ export function TasksManagementPage() {
       }
     >
       <TasksTabs activeId="all" />
-      <TasksViewSwitch value={list.view} onChange={list.setView} />
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <TasksViewSwitch value={list.view} onChange={list.setView} />
+        {list.view === "list" ? (
+          <TasksListControls
+            groupBy={layout.groupBy}
+            onGroupByChange={layout.setGroupBy}
+            columnIds={layout.columnIds}
+            onColumnIdsChange={layout.setColumnIds}
+          />
+        ) : null}
+      </div>
       {list.view === "board" ? (
         <TasksBoardView
           filterProps={filterProps}
@@ -76,6 +89,8 @@ export function TasksManagementPage() {
       ) : (
         <TasksTable
           {...filterProps}
+          columnIds={layout.columnIds}
+          groupBy={layout.groupBy}
           tasks={list.filteredTasks}
           canEditTask={(task) => canEditTaskAccess({ task, teamRole, teamMemberId })}
           canDelete={canDelete}

@@ -1,0 +1,33 @@
+import { TaskListCell } from "@/features/tasks-management/components/TaskListCell";
+import { useTaskDrawerPath } from "@/features/tasks-management/hooks/useTaskDrawerPath";
+import type { TaskListRowProps } from "@/features/tasks-management/types/taskList";
+import { DirectoryBulkCheckbox } from "@/shared/components/DirectoryBulkCheckbox";
+import { DirectoryRowEditButton } from "@/shared/components/DirectoryRowEditButton";
+import { DirectoryTableRow } from "@/shared/components/DirectoryTableRow";
+
+/** A task row with the columns this person chose. */
+export function TaskListRow({ task, columns, gridStyle, canEdit, canDelete, selected, onToggleSelect, onEdit }: TaskListRowProps) {
+  const drawerPath = useTaskDrawerPath();
+
+  return (
+    <DirectoryTableRow to={drawerPath(task.key)} className="px-4 py-3 sm:px-5">
+      <div className="grid items-center gap-4" style={gridStyle}>
+        {canDelete && onToggleSelect ? (
+          <DirectoryBulkCheckbox
+            checked={selected}
+            onCheckedChange={() => onToggleSelect(task.id)}
+            ariaLabel={`Select ${task.title}`}
+          />
+        ) : null}
+        {columns.map((column) => (
+          <div key={column} className="min-w-0">
+            <TaskListCell task={task} column={column} />
+          </div>
+        ))}
+        <div className="flex justify-end">
+          {canEdit ? <DirectoryRowEditButton label="Edit task" onClick={() => onEdit(task)} /> : null}
+        </div>
+      </div>
+    </DirectoryTableRow>
+  );
+}

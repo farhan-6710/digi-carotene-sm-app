@@ -14,11 +14,11 @@ export function countActiveFilters(filters: TaskFilters): number {
     + (filters.due ? 1 : 0);
 }
 
-const istDate = (ms: number) => fromTaskDueAt(new Date(ms).toISOString()).eta_date;
-const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
+export const istDate = (ms: number) => fromTaskDueAt(new Date(ms).toISOString()).eta_date;
+export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 
 /** Monday of the week that holds the India date. */
-function weekStart(date: string): string {
+export function weekStart(date: string): string {
   const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
   return addDays(date, -((weekday + 6) % 7));
 }
