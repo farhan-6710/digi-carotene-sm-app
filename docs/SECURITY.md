@@ -50,6 +50,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Edit: admins, managers, project manager, raiser, assignees.
 - Delete: admins, managers, project manager, or the raiser while To do.
 - Status changes go through `task_transition`.
+- Checklist items (migration 133): private to the person who added them. Only that person sees, ticks, edits or deletes them; adding needs the task's edit right.
 
 **Clients:**
 
