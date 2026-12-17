@@ -1,4 +1,5 @@
 import type { LeadDetailSection, LeadInfoRow, PicklistLabel } from "@/features/crm/types/leadDetailComponents";
+import { websiteSourceDetailLabel } from "@/features/crm/constants/websiteSourceDetails";
 import type { Lead } from "@/features/crm/types/types";
 import { formatIstDate } from "@/features/crm/utils/leadListFormatUtils";
 
@@ -16,6 +17,8 @@ export function buildDetailSections(lead: Lead, label: PicklistLabel): LeadDetai
       rows: [
         { label: "Services", value: null, list: services },
         { label: "Source", value: label("source", lead.source) },
+        { label: "Website form", value: websiteSourceDetailLabel(lead.source_detail) },
+        { label: "Form page", value: lead.source_url },
         { label: "Campaign", value: lead.campaign },
         { label: "Tags", value: null, list: lead.tags },
         { label: "Lost reason", value: label("lost_reason", lead.lost_reason) },
