@@ -51,7 +51,7 @@ Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approv
 - **My Tasks** groups by Overdue, Today, Upcoming, Later and more; drag to reschedule (an overdue task needs a reason). Admins and managers can view as a teammate.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only).
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
-- **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, checklist, dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
+- **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).

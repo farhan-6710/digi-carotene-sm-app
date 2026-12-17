@@ -1,3 +1,4 @@
+import { Lock } from "lucide-react";
 import { useState } from "react";
 import { TaskPanel } from "@/features/tasks-management/components/TaskPanel";
 
@@ -28,7 +29,15 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
   };
 
   return (
-    <TaskPanel title="Checklist" count={progress.total > 0 ? `${progress.done}/${progress.total}` : undefined}>
+    <TaskPanel
+      title="Checklist"
+      count={progress.total > 0 ? `${progress.done}/${progress.total}` : undefined}
+      aside={
+        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+          <Lock className="size-3.5" aria-hidden="true" /> Only you see these
+        </span>
+      }
+    >
       {error ? <ErrorBanner message={error} /> : null}
       {canEdit ? (
         <Input
@@ -41,7 +50,7 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
         <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p>
       ) : null}
       {isLoading && items.length === 0 ? <RowsSkeleton rows={2} /> : null}
-      {!isLoading && !error && items.length === 0 ? <p className="text-sm text-muted-foreground">No items yet.</p> : null}
+      {!isLoading && !error && items.length === 0 ? <p className="text-sm text-muted-foreground">No items yet. Items you add are private to you.</p> : null}
       <ul className="space-y-1.5">
         {items.map((item) => (
           <ChecklistItemRow

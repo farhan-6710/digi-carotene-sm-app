@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-12-17 18:25 IST. Update after every change, with the date and time. History is in `git log`.
+Last updated: 2026-12-17 19:15 IST. Update after every change, with the date and time. History is in `git log`.
 
 ## Now
 
@@ -10,6 +10,7 @@ Last updated: 2026-12-17 18:25 IST. Update after every change, with the date and
 
 ## Waiting on the owner
 
+- [ ] Apply migration `133` (private checklist items): `bun run db:push`. Until then everyone on a task still sees its checklist.
 - [ ] Supabase: sign up once with a new email to check the confirmation email arrives (Resend as custom SMTP, `/auth?form-type=login` allow-listed). Then review existing users.
 - [ ] Check the Tasks page on the live site, including the redesigned shell, lists, drawer and task page. Tell Sai what changed: people "dependencies" became followers, clients are never assignees, clients see only tasks marked visible to them, and emoji reactions were left out.
 - [ ] Signed-in check of the CRM screens and restyled tables.
@@ -20,6 +21,7 @@ Last updated: 2026-12-17 18:25 IST. Update after every change, with the date and
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-17 19:15 | Checklist items private to whoever added them: migration `133` written (not applied yet), panel says "Only you see these" |
 | 2026-12-17 18:25 | Audit Low items (local, not pushed): reloads keep content app-wide (`useFetch` `isRefreshing`); "Add …" button on empty tables; Phantom skips its block merge if phantom-ui internals change; no types or constants left in `.tsx`; seven single-feature files moved from `shared/` into their feature |
 | 2026-12-17 18:16 | App-wide states (local, not pushed): lists are hidden instead of saying "No … yet" when their load fails; option lists toast a failed load and retry; Manage Accounts, client project tasks, the client Growth gate and subtask assignees show their load errors; task screens use skeletons; raw database errors are reworded |
 | 2026-12-17 17:58 | Tasks pending states (local, not pushed): a background refetch keeps lists on screen instead of a spinner or skeleton; checklist, dependency, attachment, menu, title, priority, lifecycle, My Tasks move and Board drag show a spinner while saving |
