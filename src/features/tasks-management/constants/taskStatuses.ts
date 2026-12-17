@@ -8,6 +8,9 @@ export const TASK_STATUSES = [
   "cancelled",
 ] as const;
 
+/** Every status except done and cancelled: the columns of the My Tasks board. */
+export const OPEN_TASK_STATUSES = TASK_STATUSES.filter((status) => status !== "done" && status !== "cancelled");
+
 export const TASK_STATUS_LABELS: Record<(typeof TASK_STATUSES)[number], string> = {
   todo: "To do",
   in_progress: "In progress",

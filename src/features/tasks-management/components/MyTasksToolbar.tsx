@@ -1,3 +1,4 @@
+import { TasksViewSwitch } from "@/features/tasks-management/components/TasksViewSwitch";
 import { ViewAsPicker } from "@/features/tasks-management/components/ViewAsPicker";
 import type { MyTasksToolbarProps } from "@/features/tasks-management/types/myTasks";
 import { cn } from "@/shared/lib/utils";
@@ -18,7 +19,10 @@ export function MyTasksToolbar(props: MyTasksToolbarProps) {
         <span className="font-medium text-foreground">{today} due today</span>
         {review > 0 ? ` · ${review} to review` : ""}
       </p>
-      {props.viewAs ? <ViewAsPicker {...props.viewAs} /> : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <TasksViewSwitch value={props.view} onChange={props.onViewChange} />
+        {props.viewAs ? <ViewAsPicker {...props.viewAs} /> : null}
+      </div>
     </div>
   );
 }

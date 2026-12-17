@@ -5,7 +5,7 @@ import { useBoardMove } from "@/features/tasks-management/hooks/useBoardMove";
 import type { TasksBoardViewProps } from "@/features/tasks-management/types/taskBoard";
 
 /** The Board under the shared filter row: drag a card to change its status. */
-export function TasksBoardView({ tasks, isLoading, hasFilters, reload }: TasksBoardViewProps) {
+export function TasksBoardView({ tasks, isLoading, hasFilters, reload, statuses }: TasksBoardViewProps) {
   const move = useBoardMove({ tasks, reload });
 
   return (
@@ -15,7 +15,7 @@ export function TasksBoardView({ tasks, isLoading, hasFilters, reload }: TasksBo
           {hasFilters ? "No tasks match those filters." : tasksDirectoryConfig.emptyMessage}
         </p>
       ) : null}
-      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={move.drop} movingId={move.movingId} />
+      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={move.drop} movingId={move.movingId} statuses={statuses} />
       <TaskActionModal {...move.modal} />
     </div>
   );

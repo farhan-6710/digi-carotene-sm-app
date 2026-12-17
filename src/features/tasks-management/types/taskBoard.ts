@@ -13,6 +13,8 @@ export type TaskBoardProps = {
   onDropTask: (taskId: string, target: TaskStatus) => void;
   /** The card whose move is saving. */
   movingId: string | null;
+  /** Columns to show; every status when absent. */
+  statuses?: readonly TaskStatus[];
 };
 
 export type TaskBoardColumnProps = {
@@ -45,4 +47,5 @@ export type TasksBoardViewProps = {
   isLoading: boolean;
   hasFilters: boolean;
   reload: () => Promise<void>;
+  statuses?: readonly TaskStatus[];
 };

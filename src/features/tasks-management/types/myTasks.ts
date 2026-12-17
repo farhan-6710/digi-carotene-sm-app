@@ -1,3 +1,4 @@
+import type { TaskViewId } from "@/features/tasks-management/constants/taskBoard";
 import type { Task } from "@/features/tasks-management/types/types";
 
 export type MyTaskSectionId = "overdue" | "today" | "upcoming" | "later" | "none" | "waiting" | "review";
@@ -33,6 +34,8 @@ export type MyTasksToolbarProps = {
   sections: MyTaskSection[];
   isLoading: boolean;
   viewAs: ViewAsPickerProps | null;
+  view: TaskViewId;
+  onViewChange: (view: TaskViewId) => void;
 };
 
 type TasksTabId = "my" | "all";

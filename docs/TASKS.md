@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-12-17 19:15 IST. Update after every change, with the date and time. History is in `git log`.
+Last updated: 2026-12-17 19:19 IST. Update after every change, with the date and time. History is in `git log`.
 
 ## Now
 
@@ -21,6 +21,7 @@ Last updated: 2026-12-17 19:15 IST. Update after every change, with the date and
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-17 19:19 | My Tasks has a List / Board switch (`?view=board`); its board shows the open-status columns (local, not committed) |
 | 2026-12-17 19:15 | Checklist items private to whoever added them: migration `133` written (not applied yet), panel says "Only you see these" |
 | 2026-12-17 18:25 | Audit Low items (local, not pushed): reloads keep content app-wide (`useFetch` `isRefreshing`); "Add …" button on empty tables; Phantom skips its block merge if phantom-ui internals change; no types or constants left in `.tsx`; seven single-feature files moved from `shared/` into their feature |
 | 2026-12-17 18:16 | App-wide states (local, not pushed): lists are hidden instead of saying "No … yet" when their load fails; option lists toast a failed load and retry; Manage Accounts, client project tasks, the client Growth gate and subtask assignees show their load errors; task screens use skeletons; raw database errors are reworded |
