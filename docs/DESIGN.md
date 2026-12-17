@@ -1,21 +1,19 @@
 # Design
 
-Visual and UX system for both portals. Code structure lives in [ARCHITECTURE.md](./ARCHITECTURE.md); mandatory UI rules in [RULES.md §8](./RULES.md#8-ui-and-ux).
+Visual and UX system for both portals. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). UI rules: [RULES.md](./RULES.md#ui).
 
-## Brand source
+## Tokens
 
-Brand **copy** (name, SEO, contact, portal labels, assistant name) lives in root `brandManifest.json`, read through `BRAND`. **Visual** tokens live in `src/index.css` (light `:root` and `.dark`): change colours, fonts and radius there only. Never hard-code hex values in components.
+Brand values (name, colours, fonts): `brand_manifest.ts`. Tokens live in `src/index.css` (`:root` and `.dark`) and mirror the manifest's colours and fonts: change both together. Never hard-code hex values in components.
 
-| Token | Value / use |
-|-------|-------------|
-| `--primary` | `#028595` (Digi Carotene teal). Buttons, links, active nav. |
-| `--chart-1…5` | `#028595`, `#1ba4b5`, `#e25505`, `#69c8d4`, `#0f5c67`. Recharts series in this order. |
-| `--status-*` | Post / task status colours (`editing`, `sent-for-approval`, `changes-suggested`, `approved`, `scheduled`, `posted`, `missed`, `done`, `muted`). |
-| `--font-sans`, `--font-serif` | `Ovo` (Google Fonts). |
-| `--font-mono` | `Fira Code`, falls back to system mono (not loaded). |
-| `--radius` | `0.5rem`. |
+| Token | Use |
+|-------|-----|
+| `--primary` | buttons, links, active nav |
+| `--chart-1…5` | Recharts series, in order |
+| `--status-*` | post and task status colours |
+| `--radius` | `0.5rem` |
 
-Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`, hook `useTheme` in `themeContext.ts`) toggles `.dark`; the choice is stored in `localStorage`.
+Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` toggles `.dark` and stores the choice in `localStorage`.
 
 ## Components
 
@@ -30,6 +28,10 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 
 | Need | Use |
 |------|-----|
+| Placeholder rows that fill the screen | `shared/utils/skeletonRowCount` |
+| Card header with actions, label / value row | `ProfileCardHeader`, `DetailRow` |
+| Pencil in a clickable row, empty cell, mobile column label | `DirectoryRowEditButton`, `EmptyDash`, `MobileColumnLabel` |
+| Task assignee text and badges | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` |
 | Page title + actions | `PageHeader` |
 | Section with tabs that share one header (e.g. CRM) | Layout route renders the header + `UnderlineTabs` once and an `<Outlet />`; give it `handle: { transitionKey }` so tab switches do not re-animate the header. Child pages wrap their body in a section component that portals actions into the header (`CrmLayout`, `CrmPageHeader`, `CrmSection`) |
 | Sub-pages of a record (detail tabs) | `UnderlineTabs` with `{ id, label, to }` items |
@@ -62,5 +64,5 @@ Theme: light and dark. `ThemeProvider` (`src/shared/providers/ThemeProvider.tsx`
 ## Layout
 
 - Shell: sidebar + header (`AppShellLayout`, `ShellSidebar`). The sidebar collapses; **Compact sidebar** in Settings seeds the collapsed state.
-- Mobile first. Everything works at 375 px. The CRM board uses a per-card stage picker on mobile and drag-and-drop on desktop.
+- Mobile first. Phantom skeletons wrap content only while loading. Everything works at 375 px. The CRM board uses a per-card stage picker on mobile and drag-and-drop on desktop.
 - Spacing and type scale: Tailwind defaults. Do not add custom sizes for one screen.

@@ -1,6 +1,6 @@
 /** Facts the browser knows and the instructions need. */
 export interface AssistantContext {
-  /** Agency and assistant names from the app's brandManifest.json (BRAND). */
+  /** Agency and assistant names from the app's brand_manifest.ts (BRAND). */
   brandName: string;
   assistantName: string;
   userName: string;

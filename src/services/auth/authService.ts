@@ -51,32 +51,6 @@ export async function signInWithEmail(
   return error;
 }
 
-export async function signUpWithEmail(
-  email: string,
-  password: string,
-  fullName: string,
-): Promise<AuthError | null> {
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name: fullName } },
-  });
-
-  if (error) {
-    return error;
-  }
-
-  if (data.session) {
-    return null;
-  }
-
-  const { error: signInError } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-  return signInError;
-}
-
 export type SignInWithOAuthResult = OAuthPopupResult;
 
 export async function signInWithOAuthProvider(

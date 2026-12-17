@@ -20,7 +20,7 @@ export default defineConfig([
     },
   },
   {
-    // docs/engineering/RULES.md §2: hard limit of 120 lines per source file.
+    // docs/RULES.md: hard limit of 120 lines per source file.
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/shared/ui/[a-z]*.tsx', 'src/**/*.test.ts'],
     rules: { 'max-lines': ['error', { max: 120 }] },

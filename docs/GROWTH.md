@@ -2,7 +2,7 @@
 
 Agency credentials once → client assets linked → connect in **Manage Accounts** with the same Digi Carotene secrets + that client’s Account / Customer ID.
 
-Growth sync runs in the **browser (TypeScript)**. There is no PHP; report email is off ([php-features.md](./php-features.md)). See [deploy.md](./deploy.md).
+Growth sync runs in the **browser (TypeScript)**. Report email is off ([MEMORY.md](./MEMORY.md#removed-php-features-2026-12-08)).
 
 ---
 
@@ -108,7 +108,7 @@ All Growth data access lives in `src/services/growth/` (one level, no barrels). 
 | Row mappers (pure) | `metaAdInsightMappers`, `metaAdChunkMappers`, `metaAdMasterMappers`, `googleAds*Mappers`, `instagramBackfillMappers`, and one `<x>Mappers.ts` per stored table (`adCampaignMetricMappers`, `adMetricMappers`, `adsetMetricMappers`, `adMappers`, `adsetMappers`, `pastPostMappers`) |
 | Accounts | Reads `growthAccountsService`; connect / update split by kind (`organicAccount*Service`, `adAccount*Service`, `googleAdAccount*Service`); shared `growthAccountMappers`, `growthAccountLookupService`, `growthAccountSaveService` |
 | Learning | `campaignLearningService` / `adsetLearningService` (KPI config), `*BenchmarkService` (reads), `*BenchmarkMutationsService` (save / approve / reject / dismiss); shared `learningMappers`, `learningRows`, `learningDaterange`, `benchmarkColumns` |
-| Reports | `customReportDocumentService` (+ `customReportOrganicService`, `customReportAdService`), `customReportEmailService` |
+| Reports | `customReportDocumentService` (+ `customReportOrganicService`, `customReportAdService`) |
 
 Windows: `constants/shared/metaConfig.ts`. Date ranges and chunking: `features/growth-and-analytics/utils/meta/metaSyncRanges.ts`, `metaInsightChunks.ts`.
 
@@ -133,11 +133,7 @@ Google sync follows the campaign-type matrix (`constants/campaigns/googleCampaig
 - Reuses campaign Learning UI utils (`buildCampaignLearningView`, gap, auto-benchmark, cards/chart/drawer).
 - Metrics adapted from thinner `growth_ad_adset_daily_metrics` (Google-only KPI columns are null/0 until metric parity).
 
-## Code map
+## Where else
 
-| Area | Where |
-|------|--------|
-| Manage Accounts UI | `features/growth-and-analytics` (accounts hooks/components) |
-| Organic / ads selection | URL `account` / `adAccount` + session storage |
-| Schema | `growth_organic_*`, `growth_ad_*` — [database.md](./database.md) |
-| Report email | Off (PHP removed): [php-features.md](./php-features.md) |
+- Manage Accounts UI: `features/growth-and-analytics`. Selected account: URL `account` / `adAccount` plus session storage.
+- Tables `growth_organic_*`, `growth_ad_*`: [DATABASE.md](./DATABASE.md).

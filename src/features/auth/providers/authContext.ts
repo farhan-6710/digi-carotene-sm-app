@@ -2,6 +2,7 @@ import { createContext } from "react";
 import type { AuthError, User } from "@supabase/supabase-js";
 
 import type { Profile, UserRole } from "@/features/auth/types/profile";
+import type { SignUpResult } from "@/features/auth/types/types";
 import type { TeamMemberRole } from "@/features/team-management/constants/teamMemberRoles";
 
 import type {
@@ -30,7 +31,7 @@ export type AuthContextValue = {
     email: string,
     password: string,
     fullName: string,
-  ) => Promise<AuthError | null>;
+  ) => Promise<SignUpResult>;
   signInWithOAuthProvider: (
     provider: AuthOAuthProvider,
     options?: { isSignup?: boolean },

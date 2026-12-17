@@ -1,0 +1,2 @@
+# The app reads no .env files; the sandbox denies reading them, which makes Bun exit silently.
+env = false

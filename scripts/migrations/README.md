@@ -1,6 +1,6 @@
 # Database migrations (archive)
 
-These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in `supabase/migrations/` as the next sequential number (`113`, … — not timestamps; `112` is already on remote) and are applied with `bun run db:push` ([database.md](../../docs/engineering/database.md)). Do not edit these files.
+These files were applied by hand in the Supabase SQL Editor, before the project moved to the Supabase CLI. **Add no new files here.** New migrations go in `supabase/migrations/` as the next sequential number (`113`, … — not timestamps; `112` is already on remote) and are applied with `bun run db:push` ([DATABASE.md](../../docs/DATABASE.md)). Do not edit these files.
 
 ## Brand-new Supabase project
 
@@ -94,7 +94,7 @@ Run only migrations you have **not** applied yet, in order:
 
 ### Sales CRM (103–109) — run order and manual steps
 
-Full checklist: [`docs/product/sales-crm.md`](../../docs/product/sales-crm.md#manual-setup). In short:
+Full checklist: [`docs/PRD.md`](../../docs/PRD.md#sales-crm). In short:
 
 1. Take a database backup (Supabase → Database → Backups).
 2. Run `103` → `104` → `105` in order.
@@ -110,4 +110,4 @@ Skip any step that is already reflected in your database.
 
 ## Adding a new change
 
-Not here. Add the next numbered file in `supabase/migrations/`: [database.md](../../docs/engineering/database.md).
+Not here. Add the next numbered file in `supabase/migrations/`: [DATABASE.md](../../docs/DATABASE.md).

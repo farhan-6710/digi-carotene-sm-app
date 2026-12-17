@@ -2,11 +2,29 @@ import type { AuthError, UserIdentity } from "@supabase/supabase-js";
 
 import { AUTH_FORM_TYPES, type AuthFormType } from "@/features/auth/constants/auth";
 import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
+import type { SignUpResult } from "@/features/auth/types/types";
 import { supabase } from "@/services/supabaseClient";
 
 /** Absolute URL of an `/auth` form, for Supabase email links. */
 function authRedirectUrl(formType: AuthFormType): string {
   return `${window.location.origin}${buildAuthUrl(formType)}`;
+}
+
+/** With "Confirm email" on, Supabase returns no session until the emailed link is opened. */
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+  fullName: string,
+): Promise<SignUpResult> {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: fullName },
+      emailRedirectTo: authRedirectUrl(AUTH_FORM_TYPES.login),
+    },
+  });
+  return { error, needsConfirmation: !error && !data.session };
 }
 
 // Sets or replaces the Auth password (hashed in auth.users). Works for email and
