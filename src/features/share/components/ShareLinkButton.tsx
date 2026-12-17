@@ -3,11 +3,7 @@ import { Link2 } from "lucide-react";
 
 import { Button } from "@/shared/ui/button";
 import { showToast } from "@/shared/utils/showToast";
-
-type ShareLinkButtonProps = {
-  canShare: boolean;
-  onCopy: () => Promise<void>;
-};
+import type { ShareLinkButtonProps } from "@/features/share/types/types";
 
 export function ShareLinkButton({ canShare, onCopy }: ShareLinkButtonProps) {
   const [isCopying, setIsCopying] = useState(false);

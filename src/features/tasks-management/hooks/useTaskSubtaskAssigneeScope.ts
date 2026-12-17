@@ -9,6 +9,7 @@ import {
 import { fetchDevProjectById } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectById } from "@/services/projects/otherProjectsService";
 import { fetchProjectById } from "@/services/projects/projectsService";
+import { showToast } from "@/shared/utils/showToast";
 
 /**
  * Loads the parent task's SM/Dev/Other project and returns the same assignee
@@ -54,7 +55,9 @@ export function useTaskSubtaskAssigneeScope(parentTask: Task | null) {
         }
         if (!cancelled) setProject(null);
       } catch {
-        if (!cancelled) setProject(null);
+        if (cancelled) return;
+        setProject(null);
+        showToast("error", "Could not load the project team, so no one can be assigned. Reopen the task to try again.");
       }
     })();
 

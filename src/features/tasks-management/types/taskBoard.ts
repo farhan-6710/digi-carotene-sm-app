@@ -11,12 +11,15 @@ export type TaskBoardProps = {
   tasks: Task[];
   isLoading: boolean;
   onDropTask: (taskId: string, target: TaskStatus) => void;
+  /** The card whose move is saving. */
+  movingId: string | null;
 };
 
 export type TaskBoardColumnProps = {
   status: TaskStatus;
   tasks: Task[];
   draggingId: string | null;
+  movingId: string | null;
   onDragStart: (taskId: string) => void;
   onDragEnd: () => void;
   onDropTask: (taskId: string, target: TaskStatus) => void;
@@ -27,6 +30,8 @@ export type TaskBoardColumnProps = {
 export type TaskBoardCardProps = {
   task: Task;
   draggable: boolean;
+  /** A move is saving: spinner, no drag. */
+  isMoving?: boolean;
   onDragStart?: (taskId: string) => void;
   onDragEnd?: () => void;
   /** Mobile status picker. */

@@ -4,8 +4,7 @@ import { Keyboard, SendHorizontal } from "lucide-react";
 import type { AssistantComposerProps } from "@/features/growth-and-analytics/assistant/types/components";
 import { BRAND } from "@/shared/constants/brand";
 import { Button } from "@/shared/ui/button";
-
-const MAX_LENGTH = 2_000;
+import { ASSISTANT_MAX_QUESTION_LENGTH } from "@/features/growth-and-analytics/assistant/constants/assistantChat";
 
 /** Pill input with a round send button. Enter sends, Shift+Enter adds a line. */
 export function AssistantComposer({ disabled, onSend }: AssistantComposerProps) {
@@ -39,7 +38,7 @@ export function AssistantComposer({ disabled, onSend }: AssistantComposerProps) 
           id="growth-assistant-input"
           rows={1}
           value={value}
-          maxLength={MAX_LENGTH}
+          maxLength={ASSISTANT_MAX_QUESTION_LENGTH}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Ask about this campaign…"

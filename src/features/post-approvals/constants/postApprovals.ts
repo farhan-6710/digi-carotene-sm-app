@@ -1,3 +1,5 @@
+
+
 export const POST_APPROVAL_REQUEST_STATUSES = [
   "pending",
   "approved",
@@ -21,3 +23,5 @@ export const postApprovalsDirectoryConfig = {
   ],
   emptyMessage: "No pending approval requests.",
 } as const;
+
+export const REVIEWER_ACCESS_RELOAD_EVENTS = [POST_APPROVALS_UPDATED_EVENT];

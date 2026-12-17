@@ -1,3 +1,5 @@
+import type { CampaignKpiKey } from "@/features/growth-and-analytics/types/benchmarks";
+
 /** Campaign Learning Tab — static config (PDF §6–7). */
 
 export const LEARNING_MIN_HISTORY_DAYS = 21;
@@ -26,3 +28,9 @@ export const GAP_BELOW_MIN = -0.25;
 
 /** Spec default: executives need team-lead/admin approval. */
 export const EXECUTIVE_BENCHMARK_NEEDS_APPROVAL = true;
+
+export const LEARNING_RATIO_KPI_KEYS = new Set<CampaignKpiKey>([
+  "ctr",
+  "conversion_rate",
+  "search_impression_share",
+]);

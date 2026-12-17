@@ -1,13 +1,6 @@
 import { FolderKanban } from "lucide-react";
-
-import {
-  campaignPlaceholderCopy,
-  type CampaignPlaceholderTabId,
-} from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
-
-type CampaignTabComingSoonProps = {
-  tab: CampaignPlaceholderTabId;
-};
+import { campaignPlaceholderCopy } from "@/features/growth-and-analytics/constants/learning/campaignDetailTabs";
+import type { CampaignTabComingSoonProps } from "@/features/growth-and-analytics/types/learningComponents";
 
 export function CampaignTabComingSoon({ tab }: CampaignTabComingSoonProps) {
   const copy = campaignPlaceholderCopy(tab);

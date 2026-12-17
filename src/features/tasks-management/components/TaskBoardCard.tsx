@@ -9,11 +9,12 @@ import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/c
 import { useTaskDrawerPath } from "@/features/tasks-management/hooks/useTaskDrawerPath";
 import type { TaskBoardCardProps } from "@/features/tasks-management/types/taskBoard";
 import type { TaskStatus } from "@/features/tasks-management/types/types";
+import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { MemberInitialsAvatar } from "@/shared/components/MemberInitialsAvatar";
 import { cn } from "@/shared/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
-export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatusChange }: TaskBoardCardProps) {
+export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, onDragEnd, onStatusChange }: TaskBoardCardProps) {
   const drawerPath = useTaskDrawerPath();
   const people = task.assignees.flatMap((assignee) => assignee.team_member ?? []);
 
@@ -29,7 +30,9 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
       className={cn(
         "space-y-2 rounded-lg border border-border bg-card p-3 text-left shadow-xs hover:bg-muted/60",
         draggable && "cursor-grab active:cursor-grabbing",
+        isMoving && "opacity-60",
       )}
+      aria-busy={isMoving}
     >
       <Link to={drawerPath(task.key)} draggable={false} className="block space-y-1">
         <span className="block text-xs text-muted-foreground">{task.key} · {task.projects?.project_name ?? "—"}</span>
@@ -37,6 +40,7 @@ export function TaskBoardCard({ task, draggable, onDragStart, onDragEnd, onStatu
           <span className="min-w-0 flex-1">{task.title}</span>
           <TaskBlockedLock taskId={task.id} />
           <TaskUnreadBadge taskId={task.id} />
+          {isMoving ? <span role="status" aria-label="Moving"><LoadingSpinner size="sm" /></span> : null}
         </span>
       </Link>
       {onStatusChange ? (

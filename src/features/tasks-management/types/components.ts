@@ -3,8 +3,11 @@ import type { ReactNode } from "react";
 import type { ProjectKind } from "@/features/sm-projects/types/types";
 
 import type { Subtask, Task, TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 export type TasksTableProps = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   /** Card title, e.g. "Incomplete tasks". */
   title: string;
   tasks: Task[];

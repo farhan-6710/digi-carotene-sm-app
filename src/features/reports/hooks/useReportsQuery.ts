@@ -19,7 +19,7 @@ import { buildReportStatCards } from "@/features/reports/utils/reportStatCards";
 import {
   resolveStatusesForFetch,
   type PostStatusFilterState,
-} from "@/shared/utils/postStatusFilterUtils";
+} from "@/features/reports/utils/postStatusFilterUtils";
 
 export function useReportsQuery() {
   const [appliedRange, setAppliedRange] = useState<ReportDateRange>({

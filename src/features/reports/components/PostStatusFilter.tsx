@@ -7,12 +7,13 @@ import {
   postStatusFilterAllInactiveStyle,
   postStatusFilterActiveStyles,
   postStatusFilterInactiveStyles,
-} from "@/shared/constants/postStatusFilterStyles";
+} from "@/features/reports/constants/postStatusFilterStyles";
 import { cn } from "@/shared/lib/utils";
 import {
   POST_STATUS_FILTER_ALL,
-} from "@/shared/utils/postStatusFilterUtils";
-import type { PostStatusFilterProps } from "@/shared/types/sharedComponents";
+} from "@/features/reports/utils/postStatusFilterUtils";
+import type { PostStatusFilterProps } from "@/features/reports/types/components";
+
 
 export function PostStatusFilter({
   options,

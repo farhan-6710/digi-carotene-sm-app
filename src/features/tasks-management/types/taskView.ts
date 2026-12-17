@@ -27,13 +27,20 @@ export type TaskHeaderProps = {
   isOverdue: boolean;
   canEdit: boolean;
   pagePath?: string;
-  onSave: (patch: TaskFieldPatch, previous: TaskFieldPatch) => void;
+  onSave: (patch: TaskFieldPatch, previous: TaskFieldPatch) => Promise<void>;
   onDelete?: () => Promise<void>;
   onDuplicate?: () => Promise<void>;
 };
 
-export type TaskTitleProps = { title: string; canEdit: boolean; onSave: (title: string) => void };
+export type TaskTitleProps = {
+  title: string;
+  canEdit: boolean;
+  isSaving?: boolean;
+  onSave: (title: string) => Promise<void>;
+};
 
 export type TaskMenuProps = Pick<TaskHeaderProps, "taskKey" | "onDelete" | "onDuplicate">;
+
+export type TaskMenuBusy = "delete" | "duplicate" | null;
 
 export type QuickSubtaskProps = { onAdd: (title: string) => Promise<boolean> };

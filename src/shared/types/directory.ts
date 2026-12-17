@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 export type DirectoryTableColumn = {
   label: string;
@@ -37,6 +38,8 @@ export type DirectoryTableProps = {
   isLoading: boolean;
   isEmpty: boolean;
   emptyMessage: string;
+  /** A button under the empty message, when the user can add the first item. */
+  emptyAction?: DirectoryEmptyAction;
   headerAside?: ReactNode;
   /** Full-width filter/toolbar row under the title (keeps column headers aligned). */
   filters?: ReactNode;

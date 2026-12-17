@@ -18,11 +18,14 @@ export function useTransitionFlow(onDone: () => Promise<void>) {
   const { teamRole } = useAuth();
   const [blocked, setBlocked] = useState<(CompletionBlock & { task: ActionTask; action: TaskTransition }) | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  /** The task whose action is saving, so a board card can show a spinner. */
+  const [runningId, setRunningId] = useState<string | null>(null);
   const { items: reviewers, handleOpenChange: loadReviewers } = useLazyEntityList(fetchTeamMembers, { preload: false });
 
   const run = useCallback(
     async (task: ActionTask, action: TaskTransition, override?: CompletionOverride) => {
       setIsSaving(true);
+      setRunningId(task.id);
       try {
         await runTaskTransition(task.id, action.id, { note, reviewerId, override });
         showToast("success", `"${task.title}": ${action.label.toLowerCase()} done.`);
@@ -39,6 +42,7 @@ export function useTransitionFlow(onDone: () => Promise<void>) {
         showToast("error", errorMessage(error, "Could not update the task."));
       } finally {
         setIsSaving(false);
+        setRunningId(null);
       }
     },
     [note, onDone, reviewerId, teamRole],
@@ -60,6 +64,7 @@ export function useTransitionFlow(onDone: () => Promise<void>) {
   return {
     select,
     isSaving,
+    runningId,
     modal: {
       action: pending?.action ?? null,
       note,

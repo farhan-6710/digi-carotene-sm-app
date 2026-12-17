@@ -1,4 +1,4 @@
-import type { DetailRowProps } from "@/shared/types/navigation";
+import type { DetailRowProps } from "@/features/posts-management/types/components";
 
 /** Label above a multi-line value (scripts, notes) in the post content card. */
 export function PostDetailBlock({ label, value }: DetailRowProps) {

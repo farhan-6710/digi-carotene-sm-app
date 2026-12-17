@@ -1,7 +1,10 @@
 import type { ContentApprovalFilterId } from "@/features/production-planner/constants/contentApprovalFilters";
 import type { ProductionPlan, ProductionPlanApprovalStatus } from "@/features/production-planner/types/types";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 export type ProductionPlansTableProps = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   plans: ProductionPlan[];
   isLoading: boolean;
   canEdit: boolean;
@@ -72,4 +75,12 @@ export type ProductionPlanRowProps = {
   selected?: boolean;
   onToggleSelect?: (planId: string) => void;
   onEdit: (plan: ProductionPlan) => void;
+};
+
+export type ProductionPlanSummaryCardProps = {
+  plan: ProductionPlan;
+};
+
+export type ApprovalStatusBadgeProps = {
+  status: ProductionPlanApprovalStatus;
 };

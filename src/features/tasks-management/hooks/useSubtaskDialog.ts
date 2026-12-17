@@ -20,7 +20,7 @@ export function useSubtaskDialog({
   const { teamMemberId, clientId } = useAuth();
   const {
     isOpen, editingId, values, setValues, isSaving,
-    handleOpenChange, openAdd: openAddDialog, openEdit, runSave, runRemove,
+    handleOpenChange, openAdd, openEdit, runSave, runRemove,
   } = useFormDialogState<SubtaskFormValues>({
     emptyValues: emptySubtaskFormValues,
     reload,
@@ -35,6 +35,9 @@ export function useSubtaskDialog({
     },
     [setValues],
   );
+
+  /** Called straight from a button's onClick: never pass the click event on as form values. */
+  const openAddDialog = useCallback(() => openAdd(), [openAdd]);
 
   const openEditDialog = useCallback(
     (subtask: Subtask) => openEdit(subtask.id, subtaskToFormValues(subtask)),

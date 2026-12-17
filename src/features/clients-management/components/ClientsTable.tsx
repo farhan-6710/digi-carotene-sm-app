@@ -32,6 +32,7 @@ export function ClientsTable({
   onSearchQueryChange,
   renewalOnly,
   onRenewalOnlyChange,
+  emptyAction,
 }: ClientsTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -60,6 +61,7 @@ export function ClientsTable({
           : clientsDirectoryConfig.emptyMessage
       }
       isLoading={isLoading}
+      emptyAction={searchQuery.trim() || renewalOnly ? undefined : emptyAction}
       isEmpty={clients.length === 0}
       headerAside={
         <ClientsTableFilters

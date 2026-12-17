@@ -7,6 +7,7 @@ import type { ChecklistItem, TaskChecklistProps } from "@/features/tasks-managem
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { Input } from "@/shared/ui/input";
 
 export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
@@ -36,12 +37,15 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
           onKeyDown={(event) => (event.key === "Enter" ? void submit() : undefined)}
         />
       ) : null}
-      {isLoading && items.length === 0 ? <LoadingSpinner /> : null}
+      {isAdding ? (
+        <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p>
+      ) : null}
+      {isLoading && items.length === 0 ? <RowsSkeleton rows={2} /> : null}
       {!isLoading && !error && items.length === 0 ? <p className="text-sm text-muted-foreground">No items yet.</p> : null}
       <ul className="space-y-1.5">
         {items.map((item) => (
           <ChecklistItemRow
-            key={item.id} item={item} canEdit={canEdit} isDragging={dragId === item.id}
+            key={item.id} item={item} canEdit={canEdit} isDragging={dragId === item.id} isPending={checklist.isPending(item)}
             onToggle={checklist.toggle} onRename={checklist.rename} onRemove={setToDelete} onConvert={checklist.convert}
             onDragStart={setDragId} onDragEnd={() => setDragId(null)}
             onDropOn={(targetId) => {
@@ -54,7 +58,7 @@ export function TaskChecklist({ task, canEdit }: TaskChecklistProps) {
       <ConfirmationModal
         open={Boolean(toDelete)} onOpenChange={(open) => (open ? undefined : setToDelete(null))}
         title="Delete this item?" description={`"${toDelete?.title ?? ""}" will be removed from the checklist.`}
-        confirmLabel="Delete" confirmVariant="destructive"
+        confirmLabel="Delete" confirmVariant="destructive" loading={toDelete ? checklist.isPending(toDelete) : false}
         onConfirm={async () => {
           if (toDelete) await checklist.remove(toDelete);
           setToDelete(null);

@@ -4,11 +4,7 @@ import { useGrowthPaths } from "@/features/growth-and-analytics/hooks/shared/use
 import { TransitionLink } from "@/shared/components/TransitionLink";
 import { buttonVariants } from "@/shared/utils/shadcn";
 import { cn } from "@/shared/lib/utils";
-
-type GrowthNoAccountsEmptyProps = {
-  /** Organic pages vs Campaign Analytics copy. */
-  accountKind?: "organic" | "ads";
-};
+import type { GrowthNoAccountsEmptyProps } from "@/features/growth-and-analytics/types/accountComponents";
 
 export function GrowthNoAccountsEmpty({
   accountKind = "organic",

@@ -2,11 +2,12 @@ import { X } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
 import { cn } from "@/shared/lib/utils";
-import type { TagInputProps } from "@/shared/types/formControls";
+
 import {
   isDuplicateTag,
   normalizeTagInput,
-} from "@/shared/utils/tagInputUtils";
+} from "@/features/crm/utils/tagInputUtils";
+import type { TagInputProps } from "@/features/crm/types/formComponents";
 
 const containerClassName = cn(
   "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-ring/60 bg-background px-2 py-1.5 text-sm shadow-xs transition-colors",

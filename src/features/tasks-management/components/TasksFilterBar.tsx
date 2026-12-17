@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 
 import { TaskMoreFilters } from "@/features/tasks-management/components/TaskMoreFilters";
-import { ANY_DUE_FILTER, TASK_DUE_SELECT_OPTIONS } from "@/features/tasks-management/constants/taskFilters";
+import { ANY_DUE_FILTER, TASK_DUE_SELECT_OPTIONS, VISIBLE_FILTER_COUNT } from "@/features/tasks-management/constants/taskFilters";
 import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import {
   DEFAULT_TASK_STATUS_FILTER,
@@ -19,8 +19,6 @@ import { FilterSelect } from "@/shared/components/FilterSelect";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
 import { Button } from "@/shared/ui/button";
-
-const VISIBLE_FILTER_COUNT = 4;
 
 /** Search, the four everyday filters, the rest behind "Filters", and Clear all. Shared by List and Board. */
 export function TasksFilterBar(props: TasksFilterBarProps) {

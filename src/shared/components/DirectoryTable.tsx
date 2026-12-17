@@ -1,5 +1,6 @@
 import { cn } from "@/shared/lib/utils";
 import { DirectoryPagination } from "@/shared/components/DirectoryPagination";
+import { DirectoryTableEmpty } from "@/shared/components/DirectoryTableEmpty";
 import { DirectoryTableHeader } from "@/shared/components/DirectoryTableHeader";
 import { DirectoryTableTitleBar } from "@/shared/components/DirectoryTableTitleBar";
 import { TableRowsSkeleton } from "@/shared/components/skeletons/TableRowsSkeleton";
@@ -35,6 +36,7 @@ export function DirectoryTable({
   isLoading,
   isEmpty,
   emptyMessage,
+  emptyAction,
   headerAside,
   filters,
   children,
@@ -92,7 +94,7 @@ export function DirectoryTable({
           {isLoading ? (
             <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
           ) : isEmpty ? (
-            <p className="px-4 py-12 text-center text-sm text-muted-foreground">{emptyMessage}</p>
+            <DirectoryTableEmpty message={emptyMessage} action={emptyAction} />
           ) : (
             <div className="divide-y divide-border/60">{visibleChildren}</div>
           )}

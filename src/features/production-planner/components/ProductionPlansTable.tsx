@@ -26,6 +26,7 @@ export function ProductionPlansTable({
   clientFilter,
   onClientFilterChange,
   clientOptions,
+  emptyAction,
 }: ProductionPlansTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -49,6 +50,7 @@ export function ProductionPlansTable({
       columns={columns}
       emptyMessage={productionPlannerDirectoryConfig.emptyMessage}
       isLoading={isLoading}
+      emptyAction={emptyAction}
       isEmpty={plans.length === 0}
       headerAside={
         <ListingFiltersChrome

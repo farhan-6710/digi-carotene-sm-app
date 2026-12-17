@@ -1,6 +1,5 @@
 import type { SocialPlatform } from "@/features/public/types/types";
-
-type SocialIconProps = React.SVGProps<SVGSVGElement>;
+import type { SocialIconProps } from "@/features/public/types/components";
 
 export function SocialIcon({
   platform,

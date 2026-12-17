@@ -3,8 +3,7 @@ import { TASK_TYPE_LABELS } from "@/features/tasks-management/constants/taskType
 import type { QuickAddChipsProps } from "@/features/tasks-management/types/quickAdd";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
 import { cn } from "@/shared/lib/utils";
-
-const CHIP = "rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground";
+import { QUICK_ADD_CHIP_CLASS } from "@/features/tasks-management/constants/quickAdd";
 
 /** What the phrase was understood as. */
 export function QuickAddChips({ parsed, assigneeNames, problems, isPast }: QuickAddChipsProps) {
@@ -14,14 +13,14 @@ export function QuickAddChips({ parsed, assigneeNames, problems, isPast }: Quick
     <div className="space-y-1.5">
       <div className="flex flex-wrap gap-1.5">
         {assigneeNames.map((name) => (
-          <span key={name} className={CHIP}>@{name}</span>
+          <span key={name} className={QUICK_ADD_CHIP_CLASS}>@{name}</span>
         ))}
-        <span className={cn(CHIP, isPast && "bg-destructive/10 text-destructive")}>
+        <span className={cn(QUICK_ADD_CHIP_CLASS, isPast && "bg-destructive/10 text-destructive")}>
           {formatTaskEta(due.date, due.time)}
           {due.isDefault ? " (default)" : ""}
         </span>
-        {priority ? <span className={CHIP}>{TASK_PRIORITY_LABELS[priority]}</span> : null}
-        {type ? <span className={CHIP}>{TASK_TYPE_LABELS[type]}</span> : null}
+        {priority ? <span className={QUICK_ADD_CHIP_CLASS}>{TASK_PRIORITY_LABELS[priority]}</span> : null}
+        {type ? <span className={QUICK_ADD_CHIP_CLASS}>{TASK_TYPE_LABELS[type]}</span> : null}
       </div>
       {isPast ? <p className="text-xs text-destructive">That time has passed. The task will be created as overdue.</p> : null}
       {problems.map((problem) => (

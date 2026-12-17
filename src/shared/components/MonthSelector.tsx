@@ -10,8 +10,7 @@ import {
   PopoverTrigger,
 } from "@/shared/ui/popover";
 import type { MonthSelectorProps } from "@/shared/types/sharedComponents";
-
-const MONTH_INDICES = Array.from({ length: 12 }, (_, index) => index);
+import { MONTH_INDICES } from "@/shared/constants/monthSelector";
 
 export function MonthSelector({
   year,

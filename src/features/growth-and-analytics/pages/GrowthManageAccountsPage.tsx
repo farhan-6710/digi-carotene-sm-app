@@ -4,6 +4,7 @@ import { OrganicAccountDialog } from "@/features/growth-and-analytics/components
 import { OrganicAccountsList } from "@/features/growth-and-analytics/components/accounts/OrganicAccountsList";
 import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
 import { useManageAccounts } from "@/features/growth-and-analytics/hooks/accounts/useManageAccounts";
+import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
 
@@ -13,6 +14,8 @@ export function GrowthManageAccountsPage() {
     ads,
     isOrganicLoading,
     isAdsLoading,
+    organicError,
+    adsError,
     organicDialog,
     adDialog,
     openOrganicCreate,
@@ -29,19 +32,25 @@ export function GrowthManageAccountsPage() {
         description="Connect and manage the organic profiles and ad accounts used across reports."
       />
 
-      <OrganicAccountsList
-        accounts={organic}
-        isLoading={isOrganicLoading}
-        onAdd={openOrganicCreate}
-        onEdit={openOrganicEdit}
-      />
+      {organicError ? <ErrorBanner message={organicError} /> : null}
+      {organicError && organic.length === 0 ? null : (
+        <OrganicAccountsList
+          accounts={organic}
+          isLoading={isOrganicLoading}
+          onAdd={openOrganicCreate}
+          onEdit={openOrganicEdit}
+        />
+      )}
 
-      <AdAccountsList
-        accounts={ads}
-        isLoading={isAdsLoading}
-        onAdd={openAdCreate}
-        onEdit={openAdEdit}
-      />
+      {adsError ? <ErrorBanner message={adsError} /> : null}
+      {adsError && ads.length === 0 ? null : (
+        <AdAccountsList
+          accounts={ads}
+          isLoading={isAdsLoading}
+          onAdd={openAdCreate}
+          onEdit={openAdEdit}
+        />
+      )}
 
       <OrganicAccountDialog {...organicDialog} />
       <AdAccountDialog {...adDialog} />

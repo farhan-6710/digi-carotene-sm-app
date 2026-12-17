@@ -8,8 +8,7 @@ import { fetchNewLeadsCount, fetchOverdueLeadsCount } from "@/services/crm/crmCo
 import { StatsCards } from "@/shared/components/StatsCards";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { usePermissions } from "@/shared/hooks/usePermissions";
-
-const EMPTY = { fresh: 0, overdue: 0 };
+import { EMPTY_CRM_COUNTS } from "@/features/team-dashboard/constants/teamCrmStats";
 
 /** "New leads today" and "Overdue follow-ups", both linking to CRM Today. */
 export function TeamCrmStatCards() {
@@ -18,7 +17,7 @@ export function TeamCrmStatCards() {
   const ownerId = teamRole === "sales_executive" ? teamMemberId : null;
 
   const load = useCallback(async () => {
-    if (!teamMemberId) return EMPTY;
+    if (!teamMemberId) return EMPTY_CRM_COUNTS;
     const start = new Date(`${istDateString()}T00:00:00+05:30`);
     const [fresh, overdue] = await Promise.all([
       fetchNewLeadsCount(start, ownerId),
@@ -27,7 +26,7 @@ export function TeamCrmStatCards() {
     return { fresh, overdue };
   }, [ownerId, teamMemberId]);
 
-  const { data, isLoading } = useFetch(load, EMPTY);
+  const { data, isLoading } = useFetch(load, EMPTY_CRM_COUNTS);
   if (!can("crm.read")) return null;
 
   return (

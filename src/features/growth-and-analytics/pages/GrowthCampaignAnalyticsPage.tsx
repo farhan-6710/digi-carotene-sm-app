@@ -92,11 +92,13 @@ export function GrowthCampaignAnalyticsPage() {
               granularity={spendTrend.granularity}
             />
 
-            <CampaignTable
-              rows={campaignRows}
-              adAccountId={adAccountId}
-              platform={adsPlatform}
-            />
+            {error && campaignRows.length === 0 ? null : (
+              <CampaignTable
+                rows={campaignRows}
+                adAccountId={adAccountId}
+                platform={adsPlatform}
+              />
+            )}
             </>
           )}
         </>

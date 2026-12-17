@@ -1,4 +1,4 @@
-import type { DetailRowProps } from "@/shared/types/navigation";
+import type { DetailRowProps } from "@/features/posts-management/types/components";
 
 /** Label on the left, value on the right — one row of a detail card. */
 export function DetailRow({ label, value }: DetailRowProps) {

@@ -10,7 +10,7 @@ import {
   togglePostStatusFilter,
   type PostStatusFilterState,
   type PostStatusFilterTarget,
-} from "@/shared/utils/postStatusFilterUtils";
+} from "@/features/reports/utils/postStatusFilterUtils";
 
 type UseReportStatusFiltersOptions = {
   appliedRange: ReportDateRange;

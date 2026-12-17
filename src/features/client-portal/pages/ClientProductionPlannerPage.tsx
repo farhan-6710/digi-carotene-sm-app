@@ -22,12 +22,14 @@ export function ClientProductionPlannerPage() {
       description="Review shoot plans for your brand. Open a plan to set Client approval on each piece of content."
       error={error && !loading ? error : null}
     >
-      <ClientProductionPlansTable
-        plans={filteredPlans}
-        isLoading={loading}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-      />
+      {error && productionPlans.length === 0 ? null : (
+        <ClientProductionPlansTable
+          plans={filteredPlans}
+          isLoading={loading}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+        />
+      )}
     </PageShell>
   );
 }

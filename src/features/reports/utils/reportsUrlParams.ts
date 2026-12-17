@@ -8,7 +8,7 @@ import {
   REPORT_TO_PARAM,
 } from "@/features/reports/constants/reportsUrlParams";
 import { toReportDateString } from "@/features/reports/utils/reportsFormat";
-import type { PostStatusFilterState } from "@/shared/utils/postStatusFilterUtils";
+import type { PostStatusFilterState } from "@/features/reports/utils/postStatusFilterUtils";
 import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
 
 export function parseReportDateParam(value: string | null): Date | undefined {

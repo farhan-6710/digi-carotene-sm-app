@@ -1,5 +1,4 @@
 import type { ReactNode, WheelEventHandler } from "react";
-
 import type { StatCardItem } from "@/shared/types/statsCards";
 import type { SocialLinkMap } from "@/shared/constants/socialPlatforms";
 
@@ -15,13 +14,6 @@ export type ConfirmationModalProps = {
   /** Optional form fields or extra content between description and actions. */
   children?: ReactNode;
   onConfirm: () => void | Promise<void>;
-};
-
-export type ImagePreviewModalProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  src: string;
-  alt?: string;
 };
 
 export type PageHeaderProps = {

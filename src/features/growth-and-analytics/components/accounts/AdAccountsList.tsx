@@ -5,8 +5,7 @@ import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { AdsPlatformBadge, MobileLabel } from "@/features/growth-and-analytics/components/tables/tableBits";
 import type { AdAccountsListProps } from "@/features/growth-and-analytics/types/accountComponents";
-
-const GRID_CLASS = "grid-cols-[1.4fr_1fr_1.1fr_0.8fr_0.5fr]";
+import { AD_ACCOUNTS_GRID_CLASS } from "@/features/growth-and-analytics/constants/accounts/accountsData";
 
 export function AdAccountsList({
   accounts,
@@ -18,7 +17,7 @@ export function AdAccountsList({
     <DirectoryTable
       title="Ad Accounts"
       description="Connected Meta and Google ad accounts for paid campaign reporting."
-      gridClass={GRID_CLASS}
+      gridClass={AD_ACCOUNTS_GRID_CLASS}
       columns={[
         { label: "ACCOUNT" },
         { label: "PLATFORM" },
@@ -42,7 +41,7 @@ export function AdAccountsList({
           key={account.id}
           className={cn(
             "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-4",
-            GRID_CLASS,
+            AD_ACCOUNTS_GRID_CLASS,
           )}
         >
           <div className="text-sm font-medium text-foreground">

@@ -1,14 +1,5 @@
 import { ComboBox } from "@/shared/components/ComboBox";
-
-type GrowthStaticComboBoxProps = {
-  id?: string;
-  label: string;
-  value: string;
-  options: { value: string; label: string }[];
-  onChange: (value: string) => void;
-  placeholder?: string;
-  disabled?: boolean;
-};
+import type { GrowthStaticComboBoxProps } from "@/features/growth-and-analytics/types/components";
 
 export function GrowthStaticComboBox({
   id,

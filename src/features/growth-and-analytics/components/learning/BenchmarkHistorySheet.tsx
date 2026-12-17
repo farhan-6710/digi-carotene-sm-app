@@ -1,23 +1,10 @@
 import { useCallback } from "react";
-
-import type { CampaignBenchmark, LearningLevel } from "@/features/growth-and-analytics/types/benchmarks";
+import type { CampaignBenchmark } from "@/features/growth-and-analytics/types/benchmarks";
 import { fetchBenchmarkHistory } from "@/services/growth/benchmarkService";
 import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useFetch } from "@/shared/hooks/useFetch";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/shared/ui/sheet";
-
-type BenchmarkHistorySheetProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  adAccountId: string;
-  entityId: string;
-  level: LearningLevel;
-};
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/shared/ui/sheet";
+import type { BenchmarkHistorySheetProps } from "@/features/growth-and-analytics/types/learningComponents";
 
 export function BenchmarkHistorySheet({
   open,

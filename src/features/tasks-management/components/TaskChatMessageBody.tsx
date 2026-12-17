@@ -1,17 +1,8 @@
 import { TaskKeyChip } from "@/features/tasks-management/components/TaskKeyChip";
-import type { TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import { splitMessageWithMentions } from "@/features/tasks-management/utils/taskChatMessagePartsUtils";
 import { splitTextWithTaskKeys } from "@/features/tasks-management/utils/taskKeyUtils";
 import { cn } from "@/shared/lib/utils";
-
-type TaskChatMessageBodyProps = {
-  body: string;
-  participantNames: string[];
-  subtaskTitles: string[];
-  isMine: boolean;
-  /** Task keys render as chips when set (team portal only). */
-  keyInfo?: Record<string, TaskKeyInfo>;
-};
+import type { TaskChatMessageBodyProps } from "@/features/tasks-management/types/taskChatParts";
 
 export function TaskChatMessageBody({ body, participantNames, subtaskTitles, isMine, keyInfo }: TaskChatMessageBodyProps) {
   const parts = splitMessageWithMentions(body, participantNames, subtaskTitles);

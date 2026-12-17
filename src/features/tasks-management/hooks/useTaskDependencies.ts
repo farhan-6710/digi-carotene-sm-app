@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { TASKS_CHANGED_EVENT } from "@/features/tasks-management/constants/taskEvents";
 import type { TaskDependency, TaskDependencyLists } from "@/features/tasks-management/types/dependencies";
@@ -29,9 +29,17 @@ export function useTaskDependencies(taskId: string) {
 
   const add = (dependsOnId: string) => run(() => addTaskDependency(taskId, dependsOnId), "Could not add the dependency.");
 
+  /** Links being removed: their row shows a spinner. */
+  const [removingIds, setRemovingIds] = useState<string[]>([]);
+
   const remove = async (link: TaskDependency) => {
-    if (await run(() => removeTaskDependency(link.id), "Could not remove the dependency.")) showToast("success", "Dependency removed.");
+    setRemovingIds((ids) => [...ids, link.id]);
+    const removed = await run(() => removeTaskDependency(link.id), "Could not remove the dependency.");
+    setRemovingIds((ids) => ids.filter((id) => id !== link.id));
+    if (removed) showToast("success", "Dependency removed.");
   };
 
-  return { ...data, isLoading, error, add, remove };
+  const isRemoving = (link: TaskDependency) => removingIds.includes(link.id);
+
+  return { ...data, isLoading, error, add, remove, isRemoving };
 }

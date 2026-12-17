@@ -6,8 +6,7 @@ import { cn } from "@/shared/lib/utils";
 import { MobileLabel, PlatformBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
 import type { OrganicAccountsListProps } from "@/features/growth-and-analytics/types/accountComponents";
 import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
-
-const GRID_CLASS = "grid-cols-[1.4fr_1fr_1fr_0.8fr_0.5fr]";
+import { ORGANIC_ACCOUNTS_GRID_CLASS } from "@/features/growth-and-analytics/constants/accounts/accountsData";
 
 export function OrganicAccountsList({
   accounts,
@@ -19,7 +18,7 @@ export function OrganicAccountsList({
     <DirectoryTable
       title="Organic Accounts"
       description="Connected Instagram and Facebook profiles for organic insights."
-      gridClass={GRID_CLASS}
+      gridClass={ORGANIC_ACCOUNTS_GRID_CLASS}
       columns={[
         { label: "ACCOUNT" },
         { label: "PLATFORM" },
@@ -43,7 +42,7 @@ export function OrganicAccountsList({
           key={account.id}
           className={cn(
             "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-4",
-            GRID_CLASS,
+            ORGANIC_ACCOUNTS_GRID_CLASS,
           )}
         >
           <div className="text-sm font-medium text-foreground">

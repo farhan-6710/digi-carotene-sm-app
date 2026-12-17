@@ -9,7 +9,7 @@ import { MyTasksToolbar } from "@/features/tasks-management/components/MyTasksTo
 import { useMoveTask } from "@/features/tasks-management/hooks/useMoveTask";
 import { useMyTasks } from "@/features/tasks-management/hooks/useMyTasks";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { PageShell } from "@/shared/components/PageShell";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import { Button } from "@/shared/ui/button";
@@ -49,7 +49,6 @@ export function MyTasksPage() {
         isLoading={list.isLoading}
         viewAs={list.canViewAs ? { value: list.personId, selfId: list.selfId, onChange: list.setViewAs } : null}
       />
-      {list.isLoading ? <LoadingSpinner /> : null}
       {!list.isLoading && !hasDueWork && !list.error ? (
         <div className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-card px-4 py-4 text-sm sm:px-5">
           <CircleCheck className="size-5 shrink-0 text-status-done" aria-hidden="true" />
@@ -60,9 +59,16 @@ export function MyTasksPage() {
         </div>
       ) : null}
       <RescheduleModal {...move.modal} />
-      {list.sections.map((section) => (
-        <MyTaskSectionList key={section.id} section={section} onMove={move.move} onDropTask={move.drop} />
-      ))}
+      {list.isLoading ? (
+        <div className="rounded-xl border border-border bg-card px-4 sm:px-5">
+          <RowsSkeleton rows={6} />
+        </div>
+      ) : null}
+      {list.isLoading || (list.error && filled.length === 0)
+        ? null
+        : list.sections.map((section) => (
+            <MyTaskSectionList key={section.id} section={section} onMove={move.move} onDropTask={move.drop} movingId={move.movingId} />
+          ))}
     </PageShell>
   );
 }

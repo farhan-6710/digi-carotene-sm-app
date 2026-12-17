@@ -1,10 +1,5 @@
 import type { KeyboardEvent, RefObject } from "react";
-
-import type {
-  ActiveMention,
-  TaskChatParticipant,
-  TaskChatSubtaskOption,
-} from "@/features/tasks-management/types/taskChat";
+import type { ActiveMention, TaskChatParticipant, TaskChatSubtaskOption } from "@/features/tasks-management/types/taskChat";
 import type { TaskAttachment } from "@/features/tasks-management/types/attachments";
 import type { CommentThread, TaskKeyInfo } from "@/features/tasks-management/types/taskKeys";
 import type { TaskMessage } from "@/features/tasks-management/types/types";
@@ -15,8 +10,6 @@ export type UseTaskChatOptions = {
   reload: () => Promise<void>;
   setError: (message: string | null) => void;
 };
-
-
 
 export type UseTaskChatMentionsOptions = {
   draft: string;
@@ -83,4 +76,27 @@ export type TaskChatComposerProps = {
   onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   onSend: () => void;
   onCancelEdit?: () => void;
+};
+
+export type TaskChatMessageBodyProps = {
+  body: string;
+  participantNames: string[];
+  subtaskTitles: string[];
+  isMine: boolean;
+  /** Task keys render as chips when set (team portal only). */
+  keyInfo?: Record<string, TaskKeyInfo>;
+};
+
+export type TaskChatFilePickerProps = {
+  files: File[];
+  disabled: boolean;
+  onPick: (files: File[]) => void;
+  onRemove: (index: number) => void;
+};
+
+export type TaskChatDeleteConfirmProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  loading: boolean;
+  onConfirm: () => void | Promise<void>;
 };

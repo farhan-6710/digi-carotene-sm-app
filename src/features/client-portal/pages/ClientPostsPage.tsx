@@ -30,14 +30,16 @@ export function ClientPostsPage() {
       description="Read-only view of every post scheduled for your brand."
       error={error && !loading ? error : null}
     >
-      <ClientPostsTable
-        posts={filteredPosts}
-        isLoading={loading}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-      />
+      {error && posts.length === 0 ? null : (
+        <ClientPostsTable
+          posts={filteredPosts}
+          isLoading={loading}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+        />
+      )}
     </PageShell>
   );
 }

@@ -6,9 +6,7 @@ import { ListingMoreFilters } from "@/shared/components/ListingMoreFilters";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import type { ListingFiltersChromeProps } from "@/shared/types/sharedComponents";
-
-/** Sheet only when filter controls (not search) exceed this count. */
-const SHEET_FILTER_THRESHOLD = 2;
+import { SHEET_FILTER_THRESHOLD } from "@/shared/constants/filterControls";
 
 
 /**

@@ -5,7 +5,7 @@ import { TaskView } from "@/features/tasks-management/components/TaskView";
 import { TASKS_MANAGEMENT_PATH } from "@/features/tasks-management/constants/routes";
 import { useTaskRef } from "@/features/tasks-management/hooks/useTaskRef";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { PageContent } from "@/shared/components/PageContent";
 
 const noListToReload = async () => {};
@@ -20,7 +20,7 @@ export function TaskPage() {
   return (
     <PageContent>
       <BackLinkButton to={TASKS_MANAGEMENT_PATH} label="Back to tasks" />
-      {isLoading ? <LoadingSpinner /> : null}
+      {isLoading ? <RowsSkeleton rows={8} /> : null}
       {!isLoading && !taskRef ? <p className="text-muted-foreground">{error ?? "Task not found."}</p> : null}
       {!isLoading && taskRef?.parent_id ? (
         <SubtaskView

@@ -20,3 +20,5 @@ export function buildClientOtherProjectDetailPath(projectId: string): string {
 export function buildClientProductionPlanDetailPath(planId: string): string {
   return `${CLIENT_PRODUCTION_PLANNER_PATH}/${planId}`;
 }
+
+export const CLIENT_GROWTH_BASE_PATH = "/client-portal/growth-and-analytics";

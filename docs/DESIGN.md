@@ -19,7 +19,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 
 - Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `src/shared/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `shared/ui/` holds shadcn files only.
 - App building blocks in `src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
-- Form controls in `src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`, `PostStatusFilter`, `TagInput`.
+- Form controls in `src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`. A control used by one feature lives in that feature (for example `TagInput` in CRM).
 - Icons: `lucide-react` only.
 - Charts: Recharts through shadcn `chart.tsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `shared/components/charts/`.
 - Toasts: `sonner` through `showToast`.
@@ -29,7 +29,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Need | Use |
 |------|-----|
 | Placeholder rows that fill the screen | `shared/utils/skeletonRowCount` |
-| Card header with actions, label / value row | `ProfileCardHeader`, `DetailRow` |
+| Card header with actions | `ProfileCardHeader` |
 | Pencil in a clickable row, empty cell, mobile column label | `DirectoryRowEditButton`, `EmptyDash`, `MobileColumnLabel` |
 | Task assignee text and badges | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` |
 | Page title + actions | `PageHeader` |
@@ -43,9 +43,9 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Filters | `ListingFiltersChrome` / `ListingFiltersSheet` (sheet on mobile) + `ListingSearchInput` |
 | Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
 | Destructive action | `ConfirmationModal` (sign out: `SignOutConfirmationModal` + `useSignOutConfirm`) |
-| Loading | phantom-ui skeletons for content (tables fill the screen via `skeletonRowCount`); `LoadingSpinner` / `DetailPageLoading` for buttons and route checks |
-| Error | `ErrorBanner` + `showToast("error", …)` |
-| Empty | Short sentence + primary action when the user can create one |
+| Loading | phantom-ui skeletons for content (tables fill the screen via `skeletonRowCount`); `LoadingSpinner` / `DetailPageLoading` for buttons and route checks. A refetch keeps the current content on screen; a write shows a small spinner on the row or button it changes |
+| Error | `ErrorBanner` + `showToast("error", …)`; both reword raw database and network errors (`shared/constants/friendlyErrors`). When a list fails to load, hide it (`error && rows.length === 0`) so it never says "No … yet". Option lists toast a failed load and retry on the next open |
+| Empty | Short sentence + primary action when the user can create one (`DirectoryTable` `emptyAction`, shown only when nothing is filtered) |
 
 ## Card style
 

@@ -39,23 +39,25 @@ export function SubtasksSection({
     <div className="space-y-3">
       {error ? <ErrorBanner message={error} /> : null}
       {canAdd && teamMemberId ? <QuickSubtaskInput onAdd={quickAdd} /> : null}
-      <SubtasksTable
-        subtasks={subtasks}
-        isLoading={isLoading}
-        canAdd={canAdd}
-        onAddSubtask={openAddDialog}
-        canEditSubtask={(subtask) =>
-          !readOnly && canFullyEditSubtaskAccess({
-            subtask,
-            parentTask,
-            teamRole,
-            teamMemberId,
-            clientId,
-          })
-        }
-        onEditSubtask={openEditDialog}
-        buildDetailPath={buildDetailPath}
-      />
+      {error && subtasks.length === 0 ? null : (
+        <SubtasksTable
+          subtasks={subtasks}
+          isLoading={isLoading}
+          canAdd={canAdd}
+          onAddSubtask={openAddDialog}
+          canEditSubtask={(subtask) =>
+            !readOnly && canFullyEditSubtaskAccess({
+              subtask,
+              parentTask,
+              teamRole,
+              teamMemberId,
+              clientId,
+            })
+          }
+          onEditSubtask={openEditDialog}
+          buildDetailPath={buildDetailPath}
+        />
+      )}
       {canAdd ? (
         <SubtaskDialog
           {...dialog}

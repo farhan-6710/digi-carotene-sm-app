@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import type { TeamMemberAssignmentsCardProps } from "@/features/team-management/types/teamMemberDetail";
-import { ActiveAssignmentTag, ActiveAssignmentTags } from "@/shared/components/ActiveAssignmentTag";
+import { ActiveAssignmentTag, ActiveAssignmentTags } from "@/features/team-management/components/ActiveAssignmentTag";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { Button } from "@/shared/ui/button";
 
