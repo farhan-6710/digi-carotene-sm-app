@@ -22,6 +22,8 @@ const skeletonLead = (stage: LeadStage, index: number): Lead => ({
   website: "example.com",
   city: "City",
   source: "source",
+  source_detail: null,
+  source_url: null,
   campaign: "Campaign",
   tags: ["tag"],
   address: "Street address",

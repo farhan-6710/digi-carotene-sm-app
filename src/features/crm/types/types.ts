@@ -41,6 +41,10 @@ export type Lead = {
   website: string | null;
   city: string | null;
   source: string | null;
+  /** Website form or popup that created the lead (`submit_website_lead`); null otherwise. */
+  source_detail: string | null;
+  /** Page URL the website form was filled on; null otherwise. */
+  source_url: string | null;
   campaign: string | null;
   tags: string[];
   address: string | null;

@@ -22,6 +22,8 @@ export function makeTestLead(overrides: Partial<Lead> = {}): Lead {
     website: null,
     city: null,
     source: null,
+    source_detail: null,
+    source_url: null,
     campaign: null,
     tags: [],
     address: null,
