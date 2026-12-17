@@ -89,16 +89,3 @@ export async function findClientsByName(name: string): Promise<ClientMatch[]> {
   if (error) throw error;
   return (data ?? []) as ClientMatch[];
 }
-
-/** Contract dates are not part of the convert RPC, so they are saved right after it. */
-export async function updateClientContractDates(
-  clientId: string,
-  contractStart: string | null,
-  renewalDate: string | null,
-): Promise<void> {
-  const { error } = await supabase
-    .from(DB.CLIENTS.TABLE)
-    .update({ contract_start: contractStart, renewal_date: renewalDate })
-    .eq("id", clientId);
-  if (error) throw new Error(error.message ?? "Failed to save contract dates.");
-}

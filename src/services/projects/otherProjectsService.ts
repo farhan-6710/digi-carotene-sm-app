@@ -95,15 +95,7 @@ export async function updateOtherProject(
   projectId: string,
   input: UpdateOtherProjectInput,
 ): Promise<OtherProjectListItem> {
-  const { error } = await supabase
-    .from(DB.OTHER_PROJECTS.TABLE)
-    .update({
-      ...toOtherProjectColumns(input),
-      ...(typeof input.isActive === "boolean" ? { is_active: input.isActive } : {}),
-    })
-    .eq("id", projectId);
-
-  if (error) throw error;
+  // Seats first: a manager who hands the project over loses the right to change them.
   // Inactive projects keep no team seats, so skip the sync that would re-add them.
   if (input.isActive === false) {
     await endAllProjectSeats(OTHER_PROJECT_TABLES, projectId);
@@ -115,5 +107,14 @@ export async function updateOtherProject(
       await withAdminTeamMemberIds(input.teamMemberIds ?? []),
     );
   }
+
+  const { error } = await supabase
+    .from(DB.OTHER_PROJECTS.TABLE)
+    .update({
+      ...toOtherProjectColumns(input),
+      ...(typeof input.isActive === "boolean" ? { is_active: input.isActive } : {}),
+    })
+    .eq("id", projectId);
+  if (error) throw error;
   return (await fetchOtherProjectById(projectId))!;
 }

@@ -56,29 +56,3 @@ export async function linkProfileByEmail(email: string): Promise<void> {
     throw error;
   }
 }
-
-// Resets profiles back to a plain user when their team member row is removed.
-export async function resetProfilesForTeamMember(
-  teamMemberId: string,
-): Promise<void> {
-  const { error } = await supabase
-    .from(DB.PROFILES.TABLE)
-    .update({ role: "user", team_member_id: null })
-    .eq("team_member_id", teamMemberId);
-
-  if (error) {
-    throw error;
-  }
-}
-
-// Resets profiles back to a plain user when their client row is removed.
-export async function resetProfilesForClient(clientId: string): Promise<void> {
-  const { error } = await supabase
-    .from(DB.PROFILES.TABLE)
-    .update({ role: "user", client_id: null })
-    .eq("client_id", clientId);
-
-  if (error) {
-    throw error;
-  }
-}

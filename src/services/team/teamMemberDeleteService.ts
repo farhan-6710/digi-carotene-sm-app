@@ -1,5 +1,4 @@
 import { DB } from "@/services/db";
-import { resetProfilesForTeamMember } from "@/services/auth/profilesService";
 import { supabase } from "@/services/supabaseClient";
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 
@@ -92,8 +91,6 @@ async function endTeamMemberAssignments(memberId: string): Promise<void> {
 
 /** `force` ends assignments and hands off ownership first; otherwise a linked member throws `TeamMemberStillLinkedError`. */
 export async function deleteTeamMember(memberId: string, options: { force?: boolean } = {}): Promise<void> {
-  await resetProfilesForTeamMember(memberId).catch(() => {});
-
   if (options.force) {
     await endTeamMemberAssignments(memberId);
   } else {

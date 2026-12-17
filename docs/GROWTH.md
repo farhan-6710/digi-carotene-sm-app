@@ -2,7 +2,7 @@
 
 Agency credentials once (Edge Function secrets) → client assets linked → connect in **Manage Accounts** with that client’s Account / Customer ID.
 
-Growth sync runs in the **browser (TypeScript)**. Every Meta and Google call goes through the `growth-proxy` Edge Function, which adds the agency tokens; the browser and the database never hold them. Team users can reach any account; a client only their own. Report email is off ([MEMORY.md](./MEMORY.md#removed-php-features-2026-12-08)).
+Growth sync runs in the **browser (TypeScript)**. Every Meta and Google call goes through the `growth-proxy` Edge Function, which adds the agency tokens; the browser and the database never hold them. Team users except sales can reach any account; a client only their own. Report email is off ([MEMORY.md](./MEMORY.md#removed-php-features-2026-12-08)).
 
 ---
 

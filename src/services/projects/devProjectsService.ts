@@ -95,12 +95,7 @@ export async function updateDevProject(
   projectId: string,
   input: UpdateDevProjectInput,
 ): Promise<DevProjectListItem> {
-  const { error } = await supabase
-    .from(DB.DEV_PROJECTS.TABLE)
-    .update(toDevProjectColumns(input))
-    .eq("id", projectId);
-
-  if (error) throw error;
+  // Seats first: a manager who hands the project over loses the right to change them.
   // Inactive and completed projects keep no team seats, so skip the sync that would re-add them.
   if (input.status === "inactive" || input.status === "completed") {
     await endAllProjectSeats(DEV_PROJECT_TABLES, projectId);
@@ -112,5 +107,11 @@ export async function updateDevProject(
       await withAdminTeamMemberIds(input.teamMemberIds ?? []),
     );
   }
+
+  const { error } = await supabase
+    .from(DB.DEV_PROJECTS.TABLE)
+    .update(toDevProjectColumns(input))
+    .eq("id", projectId);
+  if (error) throw error;
   return (await fetchDevProjectById(projectId))!;
 }

@@ -33,15 +33,7 @@ export async function updateProject(
   projectId: string,
   input: UpdateProjectInput,
 ): Promise<ProjectListItem> {
-  const { error } = await supabase
-    .from(DB.PROJECTS.TABLE)
-    .update({
-      ...toProjectColumns(input),
-      ...(input.isActive !== undefined ? { is_active: input.isActive } : {}),
-    })
-    .eq("id", projectId);
-
-  if (error) throw error;
+  // Seats first: a manager who hands the project over loses the right to change them.
   // Inactive projects keep no team seats, so skip the sync that would re-add them.
   if (input.isActive === false) {
     await endAllProjectSeats(SM_PROJECT_TABLES, projectId);
@@ -53,6 +45,15 @@ export async function updateProject(
       await withAdminTeamMemberIds(input.teamMemberIds ?? []),
     );
   }
+
+  const { error } = await supabase
+    .from(DB.PROJECTS.TABLE)
+    .update({
+      ...toProjectColumns(input),
+      ...(input.isActive !== undefined ? { is_active: input.isActive } : {}),
+    })
+    .eq("id", projectId);
+  if (error) throw error;
   return (await fetchProjectById(projectId))!;
 }
 
