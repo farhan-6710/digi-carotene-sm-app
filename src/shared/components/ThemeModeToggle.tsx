@@ -6,8 +6,7 @@ import { useTheme } from "@/shared/providers/themeContext";
 import type { ThemeModeToggleProps } from "@/shared/types/components";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+import { REDUCED_MOTION_QUERY } from "@/shared/constants/pageMotion";
 
 function isInside(rect: DOMRect, x: number, y: number): boolean {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
@@ -32,7 +31,7 @@ export function ThemeModeToggle({ className }: ThemeModeToggleProps) {
     if (
       !button ||
       !document.startViewTransition ||
-      window.matchMedia(REDUCED_MOTION).matches
+      window.matchMedia(REDUCED_MOTION_QUERY).matches
     ) {
       applyTheme(dark);
       return;

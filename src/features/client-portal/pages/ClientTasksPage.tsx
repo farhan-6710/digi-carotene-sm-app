@@ -34,16 +34,18 @@ export function ClientTasksPage() {
       description={`See requests from the ${BRAND.name} team and reply in chat.`}
       error={error && !isLoading ? error : null}
     >
-      <ClientTasksTable
-        tasks={filteredTasks}
-        isLoading={isLoading}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        sort={sort}
-        onSortChange={setSort}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-      />
+      {error && tasks.length === 0 ? null : (
+        <ClientTasksTable
+          tasks={filteredTasks}
+          isLoading={isLoading}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          sort={sort}
+          onSortChange={setSort}
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+        />
+      )}
     </PageShell>
   );
 }

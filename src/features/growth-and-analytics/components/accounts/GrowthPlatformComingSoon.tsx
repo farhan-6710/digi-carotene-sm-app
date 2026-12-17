@@ -1,13 +1,6 @@
 import { FolderKanban } from "lucide-react";
-
-import type { GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 import { organicPlatformLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
-
-type GrowthPlatformComingSoonProps = {
-  platform: GrowthPlatform;
-  /** "dashboard" | "content" — tweaks the empty-state copy. */
-  surface?: "dashboard" | "content";
-};
+import type { GrowthPlatformComingSoonProps } from "@/features/growth-and-analytics/types/accountComponents";
 
 export function GrowthPlatformComingSoon({
   platform,

@@ -22,5 +22,5 @@ export function useBoardMove({ tasks, reload }: { tasks: Task[]; reload: () => P
     }
   };
 
-  return { drop, modal: flow.modal };
+  return { drop, movingId: flow.runningId, modal: flow.modal };
 }

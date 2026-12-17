@@ -48,12 +48,14 @@ export function ClientProjectsPage() {
       description="View-only list of your brand’s social media, development, and other projects."
       error={error && !loading ? error : null}
     >
-      <ClientProjectsTable
-        projects={filteredProjects}
-        isLoading={loading}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-      />
+      {error && projects.length + devProjects.length + otherProjects.length === 0 ? null : (
+        <ClientProjectsTable
+          projects={filteredProjects}
+          isLoading={loading}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+        />
+      )}
     </PageShell>
   );
 }

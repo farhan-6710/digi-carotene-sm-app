@@ -41,3 +41,7 @@ export const AD_PLATFORM_ICON: Record<AdAccountKind, typeof FacebookIcon> = {
   meta_ads: FacebookIcon,
   google_ads: GoogleIcon,
 };
+
+export const AD_ACCOUNTS_GRID_CLASS = "grid-cols-[1.4fr_1fr_1.1fr_0.8fr_0.5fr]";
+
+export const ORGANIC_ACCOUNTS_GRID_CLASS = "grid-cols-[1.4fr_1fr_1fr_0.8fr_0.5fr]";

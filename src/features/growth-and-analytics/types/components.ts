@@ -70,3 +70,20 @@ export type ContentPostCaptionCellProps = {
   row: ContentPostRow;
   href: string | null;
 };
+
+export type GrowthStaleDataBannerProps = {
+  lastSyncedAt: string | null;
+  isStale: boolean;
+  onRefetch?: () => void;
+  refetchDisabled?: boolean;
+};
+
+export type GrowthStaticComboBoxProps = {
+  id?: string;
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+};

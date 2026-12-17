@@ -28,6 +28,7 @@ export function TeamMembersTable({
   onEditMember,
   searchQuery,
   onSearchQueryChange,
+  emptyAction,
 }: TeamMembersTableProps) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -53,6 +54,7 @@ export function TeamMembersTable({
           : teamDirectoryConfig.emptyMessage
       }
       isLoading={isLoading}
+      emptyAction={searchQuery.trim() ? undefined : emptyAction}
       isEmpty={members.length === 0}
       headerAside={
         <ListingFiltersChrome

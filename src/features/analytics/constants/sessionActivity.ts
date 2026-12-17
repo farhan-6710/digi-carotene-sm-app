@@ -22,3 +22,5 @@ export const legendItems = [
   { level: 3, className: "bg-contrib-3" },
   { level: 4, className: "bg-contrib-4" },
 ] as const;
+
+export const SESSION_CELL_SIZE_CLASS = "size-[11px] shrink-0";

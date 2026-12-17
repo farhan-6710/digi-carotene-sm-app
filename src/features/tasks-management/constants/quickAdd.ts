@@ -33,3 +33,5 @@ export const WEEKDAY_WORDS = "sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesda
 export const MONTH_WORDS =
   "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 export const MONTH_PREFIXES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+export const QUICK_ADD_CHIP_CLASS = "rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground";

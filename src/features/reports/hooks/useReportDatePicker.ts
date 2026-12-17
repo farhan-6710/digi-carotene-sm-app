@@ -7,7 +7,7 @@ import {
   buildReportRangeSearchParams,
   parseReportDateRangeFromSearchParams,
 } from "@/features/reports/utils/reportsUrlParams";
-import type { PostStatusFilterState } from "@/shared/utils/postStatusFilterUtils";
+import type { PostStatusFilterState } from "@/features/reports/utils/postStatusFilterUtils";
 
 type UseReportDatePickerOptions = {
   searchParams: URLSearchParams;

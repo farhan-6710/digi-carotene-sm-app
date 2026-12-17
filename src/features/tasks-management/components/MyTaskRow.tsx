@@ -10,16 +10,18 @@ import { TaskUnreadBadge } from "@/features/tasks-management/components/TaskUnre
 import { TASK_DRAG_TYPE } from "@/features/tasks-management/constants/myTasks";
 import { useTaskDrawerPath } from "@/features/tasks-management/hooks/useTaskDrawerPath";
 import type { MyTaskRowProps } from "@/features/tasks-management/types/myTasks";
+import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { cn } from "@/shared/lib/utils";
 
 /** Title and project on the left; due, priority, status and the move menu on the right (below on a phone). */
-export function MyTaskRow({ task, onMove }: MyTaskRowProps) {
+export function MyTaskRow({ task, onMove, isMoving = false }: MyTaskRowProps) {
   const drawerPath = useTaskDrawerPath();
 
   return (
     <li
-      className={cn("group/row flex items-center transition-colors hover:bg-muted/40", onMove && "md:cursor-grab md:active:cursor-grabbing")}
-      draggable={Boolean(onMove)}
+      className={cn("group/row flex items-center transition-colors hover:bg-muted/40", onMove && "md:cursor-grab md:active:cursor-grabbing", isMoving && "opacity-60")}
+      draggable={Boolean(onMove) && !isMoving}
+      aria-busy={isMoving}
       onDragStart={(event) => event.dataTransfer.setData(TASK_DRAG_TYPE, task.id)}
     >
       <GripVertical
@@ -47,7 +49,11 @@ export function MyTaskRow({ task, onMove }: MyTaskRowProps) {
           <TaskStatusBadge status={task.status} />
         </span>
       </Link>
-      {onMove ? <TaskMoveMenu task={task} onMove={onMove} /> : <span className="mr-2 size-9 shrink-0" aria-hidden="true" />}
+      {isMoving ? (
+        <span role="status" aria-label="Moving" className="mr-2 flex size-9 shrink-0 items-center justify-center"><LoadingSpinner size="sm" /></span>
+      ) : null}
+      {!isMoving && onMove ? <TaskMoveMenu task={task} onMove={onMove} /> : null}
+      {!isMoving && !onMove ? <span className="mr-2 size-9 shrink-0" aria-hidden="true" /> : null}
     </li>
   );
 }

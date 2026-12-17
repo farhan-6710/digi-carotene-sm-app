@@ -3,19 +3,8 @@ import type { KpiCardView } from "@/features/growth-and-analytics/types/learning
 import { cn } from "@/shared/lib/utils";
 import { formatGapPercent, gapStatusLabel } from "@/features/growth-and-analytics/utils/learning/gapStatus";
 import { formatCpm, formatPercent } from "@/features/growth-and-analytics/utils/shared/formatters";
-
-type LearningKpiCardsProps = {
-  kpis: KpiCardView[];
-  currencyCode: string;
-  selectedKey: CampaignKpiKey;
-  onSelect: (key: CampaignKpiKey) => void;
-};
-
-const RATIO_KEYS = new Set<CampaignKpiKey>([
-  "ctr",
-  "conversion_rate",
-  "search_impression_share",
-]);
+import type { LearningKpiCardsProps } from "@/features/growth-and-analytics/types/learningComponents";
+import { LEARNING_RATIO_KPI_KEYS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 
 function formatKpiValue(
   key: CampaignKpiKey,
@@ -23,7 +12,7 @@ function formatKpiValue(
   currencyCode: string,
 ): string {
   if (value === null) return "—";
-  if (RATIO_KEYS.has(key)) {
+  if (LEARNING_RATIO_KPI_KEYS.has(key)) {
     return formatPercent(value * 100);
   }
   if (key === "roas") return `${value.toFixed(2)}x`;

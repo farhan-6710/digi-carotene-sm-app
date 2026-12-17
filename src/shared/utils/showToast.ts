@@ -6,6 +6,7 @@ import {
   type ToastType,
 } from "@/shared/constants/toastStyles";
 import type { ActionToast } from "@/shared/types/formDialog";
+import { friendlyErrorText } from "@/shared/utils/friendlyErrorText";
 
 export function showToast(
   type: ToastType,
@@ -28,7 +29,7 @@ export function showToast(
   };
 
   if (type === "error") {
-    toast.error(message, toastOptions);
+    toast.error(friendlyErrorText(message), toastOptions);
     return;
   }
 

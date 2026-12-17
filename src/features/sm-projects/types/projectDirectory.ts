@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { DirectoryTableColumn } from "@/shared/types/directory";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 /** Title, copy and grid for one project kind's directory. */
 type ProjectDirectoryConfig = {
@@ -12,6 +13,8 @@ type ProjectDirectoryConfig = {
 
 /** Directory table shared by SM, dev and other projects. */
 export type ProjectDirectoryTableProps<TProject extends { id: string }, TFilter extends string> = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   projects: TProject[];
   isLoading: boolean;
   canDelete?: boolean;

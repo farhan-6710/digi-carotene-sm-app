@@ -85,18 +85,20 @@ export function PostsDayPage() {
 
       {error ? <ErrorBanner message={error} /> : null}
 
-      <DayPostsTable
-        posts={filteredPosts}
-        projects={projects}
-        isLoading={isLoading}
-        canDelete={can("posts.delete")}
-        reload={reload}
-        selectedClientIds={selectedClientIds}
-        selectedProjectIds={selectedProjectIds}
-        onClientChange={setSelectedClientIds}
-        onProjectChange={setSelectedProjectIds}
-        onOpenPost={(post) => navigate(buildPostDetailPath(post.id))}
-      />
+      {error && posts.length === 0 ? null : (
+        <DayPostsTable
+          posts={filteredPosts}
+          projects={projects}
+          isLoading={isLoading}
+          canDelete={can("posts.delete")}
+          reload={reload}
+          selectedClientIds={selectedClientIds}
+          selectedProjectIds={selectedProjectIds}
+          onClientChange={setSelectedClientIds}
+          onProjectChange={setSelectedProjectIds}
+          onOpenPost={(post) => navigate(buildPostDetailPath(post.id))}
+        />
+      )}
     </PageContent>
   );
 }

@@ -67,36 +67,38 @@ export function ClientShootBookingsPage() {
         </>
       }
     >
-      <ShootBookingsTable
-        title="Your shoots"
-        description="Upcoming shoots first. Cancel any upcoming shoot to free the slot."
-        bookings={filters.filtered}
-        isLoading={isLoading}
-        emptyMessage={
-          bookings.length ? "No shoots match these filters." : "No shoots booked yet. Use Book a shoot to pick a slot."
-        }
-        onStatusChange={statusChange.setPending}
-        filters={
-          <ListingFiltersChrome
-            title="Shoot filters"
-            activeCount={filters.status === "all" ? 0 : 1}
-            search={
-              <ListingSearchInput
-                value={filters.searchQuery}
-                onChange={filters.setSearchQuery}
-                placeholder="Search plan or notes"
+      {error && bookings.length === 0 ? null : (
+        <ShootBookingsTable
+          title="Your shoots"
+          description="Upcoming shoots first. Cancel any upcoming shoot to free the slot."
+          bookings={filters.filtered}
+          isLoading={isLoading}
+          emptyMessage={
+            bookings.length ? "No shoots match these filters." : "No shoots booked yet. Use Book a shoot to pick a slot."
+          }
+          onStatusChange={statusChange.setPending}
+          filters={
+            <ListingFiltersChrome
+              title="Shoot filters"
+              activeCount={filters.status === "all" ? 0 : 1}
+              search={
+                <ListingSearchInput
+                  value={filters.searchQuery}
+                  onChange={filters.setSearchQuery}
+                  placeholder="Search plan or notes"
+                  disabled={isLoading}
+                />
+              }
+            >
+              <ShootBookingStatusFilter
+                value={filters.status}
+                onChange={filters.setStatus}
                 disabled={isLoading}
               />
-            }
-          >
-            <ShootBookingStatusFilter
-              value={filters.status}
-              onChange={filters.setStatus}
-              disabled={isLoading}
-            />
-          </ListingFiltersChrome>
-        }
-      />
+            </ListingFiltersChrome>
+          }
+        />
+      )}
     </PageShell>
   );
 }

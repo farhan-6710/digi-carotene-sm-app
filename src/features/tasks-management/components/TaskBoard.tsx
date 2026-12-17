@@ -5,19 +5,26 @@ import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/features/tasks-management/c
 import type { TaskBoardProps } from "@/features/tasks-management/types/taskBoard";
 import type { TaskStatus } from "@/features/tasks-management/types/types";
 import { groupTasksByStatus } from "@/features/tasks-management/utils/taskBoard";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
 /** Desktop: every status side by side. Mobile: a status picker and one column. */
-export function TaskBoard({ tasks, isLoading, onDropTask }: TaskBoardProps) {
+export function TaskBoard({ tasks, isLoading, onDropTask, movingId }: TaskBoardProps) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [mobileStatus, setMobileStatus] = useState<TaskStatus>("todo");
   const grouped = useMemo(() => groupTasksByStatus(tasks), [tasks]);
 
-  if (isLoading) return <LoadingSpinner />;
+  if (isLoading) {
+    return (
+      <div className="rounded-xl border border-border bg-card px-4">
+        <RowsSkeleton rows={6} />
+      </div>
+    );
+  }
 
   const columnProps = {
     draggingId,
+    movingId,
     onDragStart: setDraggingId,
     onDragEnd: () => setDraggingId(null),
     onDropTask: (taskId: string, target: TaskStatus) => {

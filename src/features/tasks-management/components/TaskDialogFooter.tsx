@@ -1,14 +1,6 @@
 import { Button } from "@/shared/ui/button";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
-
-type TaskDialogFooterProps = {
-  isEditing: boolean;
-  isSaving: boolean;
-  canSave: boolean;
-  showDelete: boolean;
-  onDeleteClick: () => void;
-  onSave: () => void;
-};
+import type { TaskDialogFooterProps } from "@/features/tasks-management/types/taskDialog";
 
 export function TaskDialogFooterBar({
   isEditing,

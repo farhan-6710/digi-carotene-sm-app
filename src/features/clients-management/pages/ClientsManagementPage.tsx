@@ -89,26 +89,29 @@ function ClientsManagementContent() {
         ) : null
       }
     >
-      <ClientsTable
-        clients={filteredClients}
-        isLoading={isLoading}
-        canEdit={can("clients.update")}
-        canDelete={canDelete}
-        selectedIds={bulk.selectedIds}
-        allVisibleSelected={bulk.allVisibleSelected}
-        isDeleting={isDeleting}
-        onToggleSelect={bulk.toggle}
-        onToggleAllVisible={bulk.toggleAllVisible}
-        onClearSelection={bulk.clear}
-        onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-        onEditClient={openEditDialog}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        renewalOnly={renewalOnly}
-        onRenewalOnlyChange={setRenewalOnly}
-      />
+      {error && clients.length === 0 ? null : (
+        <ClientsTable
+          clients={filteredClients}
+          isLoading={isLoading}
+          canEdit={can("clients.update")}
+          canDelete={canDelete}
+          selectedIds={bulk.selectedIds}
+          allVisibleSelected={bulk.allVisibleSelected}
+          isDeleting={isDeleting}
+          onToggleSelect={bulk.toggle}
+          onToggleAllVisible={bulk.toggleAllVisible}
+          onClearSelection={bulk.clear}
+          onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
+          onEditClient={openEditDialog}
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          renewalOnly={renewalOnly}
+          onRenewalOnlyChange={setRenewalOnly}
+          emptyAction={can("clients.create") ? { label: "Add client", onClick: openAddDialog } : undefined}
+        />
+      )}
     </PageShell>
   );
 }

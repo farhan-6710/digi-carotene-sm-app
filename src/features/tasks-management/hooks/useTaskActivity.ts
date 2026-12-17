@@ -14,5 +14,6 @@ export function useTaskActivity(taskId: string, version: number) {
   }, [taskId, version]);
   const { data: entries, isLoading, error } = useFetch(load, NO_ENTRIES);
 
-  return { entries, isLoading, error };
+  // `version` changes make a new load, so keep the list on screen while it reloads.
+  return { entries, isLoading: isLoading && entries.length === 0, error };
 }

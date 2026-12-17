@@ -31,7 +31,7 @@ export function ProjectChatSection({
     return fetchProjectMessages(project.id);
   }, [allowed, project.id]);
 
-  const { data: messages, isLoading, reload } = useFetch(load, []);
+  const { data: messages, isLoading, isRefreshing, reload } = useFetch(load, []);
 
   const chatParticipants = useMemo(
     () =>
@@ -73,7 +73,7 @@ export function ProjectChatSection({
         chatParticipants={taskParticipants}
         {...chat.threadProps}
         onRefresh={() => void reload()}
-        isRefreshing={isLoading}
+        isRefreshing={isRefreshing}
       />
     </section>
   );

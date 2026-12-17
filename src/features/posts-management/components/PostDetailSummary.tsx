@@ -7,7 +7,7 @@ import { buildPostsDayPath } from "@/features/posts-management/constants/routes"
 import type { PostDetailSummaryProps } from "@/features/posts-management/types/components";
 import { formatPostSchedule, listPostLinks } from "@/features/posts-management/utils/postDetailUtils";
 import { buildProjectDetailPath } from "@/features/sm-projects/constants/routes";
-import { DetailRow } from "@/shared/components/DetailRow";
+import { DetailRow } from "@/features/posts-management/components/DetailRow";
 import { cn } from "@/shared/lib/utils";
 import { parseUrlDateParam } from "@/shared/utils/urlDateParams";
 

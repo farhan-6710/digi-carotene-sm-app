@@ -2,6 +2,7 @@ import type { DevProjectListItem } from "@/features/dev-projects/types/types";
 import type { OtherProjectListItem } from "@/features/other-projects/types/types";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 import type { ProjectListItem, ProjectKind } from "@/features/sm-projects/types/types";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 export type ProjectsTableRowProps = {
   project: ProjectListItem;
@@ -13,6 +14,8 @@ export type ProjectsTableRowProps = {
 };
 
 export type ProjectsTableProps = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   projects: ProjectListItem[];
   isLoading: boolean;
   canEdit: boolean;

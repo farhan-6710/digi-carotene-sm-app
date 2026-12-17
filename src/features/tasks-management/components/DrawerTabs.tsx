@@ -39,7 +39,7 @@ export function DrawerTabs({ detail, task, details }: DrawerTabsProps) {
           subtasks={detail.chatSubtasks}
           {...detail.chat.threadProps}
           onRefresh={() => void detail.reload()}
-          isRefreshing={detail.isLoading}
+          isRefreshing={detail.isRefreshing}
           scrollToCommentId={firstUnreadId}
           attachments={files.attachments}
         />

@@ -5,10 +5,11 @@ import { clientTasksDirectoryConfig } from "@/features/client-portal/constants/t
 import { useClientTasksQuery } from "@/features/client-portal/hooks/useClientTasksQuery";
 import type { ClientProjectTasksSectionProps } from "@/features/client-portal/types/components";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
+import { ErrorBanner } from "@/shared/components/ErrorBanner";
 
 /** Read-only tasks for one project (SM, dev or other), same rows as the client tasks page. */
 export function ClientProjectTasksSection({ projectId }: ClientProjectTasksSectionProps) {
-  const { tasks, isLoading } = useClientTasksQuery();
+  const { tasks, isLoading, error } = useClientTasksQuery();
   const projectTasks = useMemo(
     () =>
       tasks.filter((task) =>
@@ -16,6 +17,8 @@ export function ClientProjectTasksSection({ projectId }: ClientProjectTasksSecti
       ),
     [tasks, projectId],
   );
+
+  if (error) return <ErrorBanner message={error} />;
 
   return (
     <DirectoryTable

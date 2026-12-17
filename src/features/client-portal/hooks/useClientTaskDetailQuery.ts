@@ -36,13 +36,14 @@ export function useClientTaskDetailQuery(taskId: string) {
     return { task, messages, adminMembers };
   }, [clientId, taskId]);
 
-  const { data, isLoading, error, setError, reload } = useFetch(load, EMPTY);
+  const { data, isLoading, isRefreshing, error, setError, reload } = useFetch(load, EMPTY);
 
   return {
     task: data.task,
     messages: data.messages,
     adminMembers: data.adminMembers,
     isLoading,
+    isRefreshing,
     error,
     setError,
     reload,

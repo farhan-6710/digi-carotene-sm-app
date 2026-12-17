@@ -49,38 +49,44 @@ export function NotificationsPage() {
       {error ? <ErrorBanner message={error} /> : null}
 
       <div className="space-y-6">
-        <PostApprovalsTable
-          requests={approvalRequests}
-          isLoading={isLoading}
-          isReviewingId={isReviewingId}
-          dismissingId={dismissingId}
-          notificationIdByRequestId={notificationIdByRequestId}
-          onApprove={(requestId) => void approveRequest(requestId)}
-          onReject={(requestId) => {
-            const request =
-              approvalRequests.find((entry) => entry.id === requestId) ?? null;
-            setRejectingRequest(request);
-          }}
-          onDismiss={(requestId) => void dismissApprovalByRequestId(requestId)}
-        />
+        {error && approvalRequests.length === 0 ? null : (
+          <PostApprovalsTable
+            requests={approvalRequests}
+            isLoading={isLoading}
+            isReviewingId={isReviewingId}
+            dismissingId={dismissingId}
+            notificationIdByRequestId={notificationIdByRequestId}
+            onApprove={(requestId) => void approveRequest(requestId)}
+            onReject={(requestId) => {
+              const request =
+                approvalRequests.find((entry) => entry.id === requestId) ?? null;
+              setRejectingRequest(request);
+            }}
+            onDismiss={(requestId) => void dismissApprovalByRequestId(requestId)}
+          />
+        )}
 
-        <TaskNotificationsTable
-          notifications={taskNotifications}
-          isLoading={isLoading}
-          dismissingId={dismissingId}
-          onDismiss={(notificationId) =>
-            void dismissNotification(notificationId)
-          }
-        />
+        {error && taskNotifications.length === 0 ? null : (
+          <TaskNotificationsTable
+            notifications={taskNotifications}
+            isLoading={isLoading}
+            dismissingId={dismissingId}
+            onDismiss={(notificationId) =>
+              void dismissNotification(notificationId)
+            }
+          />
+        )}
 
-        <PostDigestNotificationsTable
-          notifications={digestNotifications}
-          isLoading={isLoading}
-          dismissingId={dismissingId}
-          onDismiss={(notificationId) =>
-            void dismissNotification(notificationId)
-          }
-        />
+        {error && digestNotifications.length === 0 ? null : (
+          <PostDigestNotificationsTable
+            notifications={digestNotifications}
+            isLoading={isLoading}
+            dismissingId={dismissingId}
+            onDismiss={(notificationId) =>
+              void dismissNotification(notificationId)
+            }
+          />
+        )}
       </div>
 
       <PostApprovalRejectDialog

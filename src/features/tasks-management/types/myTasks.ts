@@ -9,12 +9,16 @@ export type MyTaskSectionProps = {
   onMove: TaskMoveHandler;
   /** A row was dropped on this section. */
   onDropTask: (taskId: string, target: MoveTargetId) => void;
+  /** The task whose move is saving. */
+  movingId?: string | null;
 };
 
 export type MyTaskRowProps = {
   task: Task;
   /** Absent for rows that cannot be moved. */
   onMove?: TaskMoveHandler;
+  /** A move is saving: the row shows a spinner and cannot be dragged. */
+  isMoving?: boolean;
 };
 
 export type ViewAsPickerProps = {

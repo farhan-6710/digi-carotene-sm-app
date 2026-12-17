@@ -17,11 +17,13 @@ export function useManageAccounts() {
   const {
     data: organic,
     isLoading: isOrganicLoading,
+    error: organicError,
     reload: reloadOrganic,
   } = useFetch<OrganicAccount[]>(loadOrganic, NO_ORGANIC);
   const {
     data: ads,
     isLoading: isAdsLoading,
+    error: adsError,
     reload: reloadAds,
   } = useFetch<AdAccount[]>(loadAds, NO_ADS);
 
@@ -34,6 +36,8 @@ export function useManageAccounts() {
     ads,
     isOrganicLoading,
     isAdsLoading,
+    organicError,
+    adsError,
     organicDialog: organicAccount.dialog,
     adDialog: adAccount.dialog,
     openOrganicCreate: organicAccount.openOrganicCreate,

@@ -21,3 +21,7 @@ export const BULK_PICKS = [
   { kind: "due", label: "Change due date…" },
   { kind: "project", label: "Move to project…" },
 ] as const;
+
+export const BULK_PICK_TITLES = { assignee: "Assignee", reviewer: "Reviewer", project: "Project", due: "Due date" } as const;
+
+export const BULK_MENU_BUTTON_CLASS = "h-8 shrink-0 rounded-lg text-xs";

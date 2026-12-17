@@ -1,12 +1,6 @@
 import type { SegmentedControlProps } from "@/shared/types/navigation";
 import { cn } from "@/shared/lib/utils";
-
-/** Bar padding and option size per `size`. */
-const SIZE_CLASS = {
-  sm: { bar: "p-0.5", option: "h-6 px-2.5 text-xs [&_svg]:size-3.5" },
-  md: { bar: "p-0.5", option: "h-7 px-3 text-[13px] [&_svg]:size-3.5" },
-  lg: { bar: "p-1", option: "h-8 px-3.5 text-sm [&_svg]:size-4" },
-} as const;
+import { SEGMENTED_SIZE_CLASS } from "@/shared/constants/segmentedControl";
 
 /** One pill bar of options; the active one is filled with primary. View modes, periods, tabs, small filters. */
 export function SegmentedControl<T extends string>({
@@ -23,7 +17,7 @@ export function SegmentedControl<T extends string>({
       aria-label={label}
       className={cn(
         "inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-card shadow-xs",
-        SIZE_CLASS[size].bar,
+        SEGMENTED_SIZE_CLASS[size].bar,
       )}
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
@@ -37,7 +31,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(id)}
             className={cn(
               "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-              SIZE_CLASS[size].option,
+              SEGMENTED_SIZE_CLASS[size].option,
               active ? "bg-primary text-primary-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
             )}
           >

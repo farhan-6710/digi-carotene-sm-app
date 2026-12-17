@@ -8,6 +8,7 @@ import { filterByDevProjectStatus } from "@/features/dev-projects/utils/devProje
 import { ProjectDirectoryPage } from "@/features/sm-projects/components/ProjectDirectoryPage";
 import { useProjectDirectory } from "@/features/sm-projects/hooks/useProjectDirectory";
 import { deleteDevProjectsByIds } from "@/services/projects/projectDeleteService";
+import { usePermissions } from "@/shared/hooks/usePermissions";
 
 export function DevProjectsManagementPage() {
   const { projects, isLoading, error, setError, reload } = useDevProjectsQuery();
@@ -21,6 +22,8 @@ export function DevProjectsManagementPage() {
     deletedMessage: "Selected development projects deleted.",
   });
 
+  const { can } = usePermissions();
+
   return (
     <ProjectDirectoryPage
       heading="Development Projects"
@@ -29,7 +32,14 @@ export function DevProjectsManagementPage() {
       onAdd={openAddDialog}
       dialog={<DevProjectDialog {...dialog} />}
     >
-      <DevProjectsTable {...directory} isLoading={isLoading} onEditProject={openEditDialog} />
+      {error && projects.length === 0 ? null : (
+        <DevProjectsTable
+          {...directory}
+          isLoading={isLoading}
+          onEditProject={openEditDialog}
+          emptyAction={can("projects.create") ? { label: "Add project", onClick: openAddDialog } : undefined}
+        />
+      )}
     </ProjectDirectoryPage>
   );
 }

@@ -2,7 +2,8 @@ import { Children } from "react";
 
 import { Phantom } from "@/shared/components/Phantom";
 import { cn } from "@/shared/lib/utils";
-import type { ActiveAssignmentTagProps, ActiveAssignmentTagsProps } from "@/shared/types/sharedComponents";
+
+import type { ActiveAssignmentTagProps, ActiveAssignmentTagsProps } from "@/features/team-management/types/components";
 
 export function ActiveAssignmentTag({
   label,

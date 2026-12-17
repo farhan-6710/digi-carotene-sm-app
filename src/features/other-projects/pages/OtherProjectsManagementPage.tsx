@@ -8,6 +8,7 @@ import { useProjectDirectory } from "@/features/sm-projects/hooks/useProjectDire
 import { deleteOtherProjectsByIds } from "@/services/projects/projectDeleteService";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 import { filterByActiveStatus } from "@/shared/utils/activeStatusFilterUtils";
+import { usePermissions } from "@/shared/hooks/usePermissions";
 
 export function OtherProjectsManagementPage() {
   const { projects, isLoading, error, setError, reload } = useOtherProjectsQuery();
@@ -21,6 +22,8 @@ export function OtherProjectsManagementPage() {
     deletedMessage: "Selected other projects deleted.",
   });
 
+  const { can } = usePermissions();
+
   return (
     <ProjectDirectoryPage
       heading="Other Projects"
@@ -29,7 +32,14 @@ export function OtherProjectsManagementPage() {
       onAdd={openAddDialog}
       dialog={<OtherProjectDialog {...dialog} />}
     >
-      <OtherProjectsTable {...directory} isLoading={isLoading} onEditProject={openEditDialog} />
+      {error && projects.length === 0 ? null : (
+        <OtherProjectsTable
+          {...directory}
+          isLoading={isLoading}
+          onEditProject={openEditDialog}
+          emptyAction={can("projects.create") ? { label: "Add project", onClick: openAddDialog } : undefined}
+        />
+      )}
     </ProjectDirectoryPage>
   );
 }

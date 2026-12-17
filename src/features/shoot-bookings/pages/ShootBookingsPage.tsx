@@ -49,38 +49,40 @@ export function ShootBookingsPage() {
         </>
       }
     >
-      <ShootBookingsTable
-        title="All shoots"
-        description="Upcoming shoots first, soonest at the top."
-        bookings={filters.filtered}
-        isLoading={isLoading}
-        emptyMessage={bookings.length ? "No shoots match these filters." : "No shoots booked yet."}
-        showClient
-        canComplete={canManage}
-        canCancel={canManage}
-        onEdit={canManage ? timeEdit.openEdit : undefined}
-        onStatusChange={statusChange.setPending}
-        filters={
-          <ListingFiltersChrome
-            title="Shoot filters"
-            activeCount={filters.status === "all" ? 0 : 1}
-            search={
-              <ListingSearchInput
-                value={filters.searchQuery}
-                onChange={filters.setSearchQuery}
-                placeholder="Search client, plan or notes"
+      {error && bookings.length === 0 ? null : (
+        <ShootBookingsTable
+          title="All shoots"
+          description="Upcoming shoots first, soonest at the top."
+          bookings={filters.filtered}
+          isLoading={isLoading}
+          emptyMessage={bookings.length ? "No shoots match these filters." : "No shoots booked yet."}
+          showClient
+          canComplete={canManage}
+          canCancel={canManage}
+          onEdit={canManage ? timeEdit.openEdit : undefined}
+          onStatusChange={statusChange.setPending}
+          filters={
+            <ListingFiltersChrome
+              title="Shoot filters"
+              activeCount={filters.status === "all" ? 0 : 1}
+              search={
+                <ListingSearchInput
+                  value={filters.searchQuery}
+                  onChange={filters.setSearchQuery}
+                  placeholder="Search client, plan or notes"
+                  disabled={isLoading}
+                />
+              }
+            >
+              <ShootBookingStatusFilter
+                value={filters.status}
+                onChange={filters.setStatus}
                 disabled={isLoading}
               />
-            }
-          >
-            <ShootBookingStatusFilter
-              value={filters.status}
-              onChange={filters.setStatus}
-              disabled={isLoading}
-            />
-          </ListingFiltersChrome>
-        }
-      />
+            </ListingFiltersChrome>
+          }
+        />
+      )}
     </PageShell>
   );
 }

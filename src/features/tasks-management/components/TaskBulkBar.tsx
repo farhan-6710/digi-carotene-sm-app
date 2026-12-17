@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { TaskActionModal } from "@/features/tasks-management/components/TaskActionModal";
 import { TaskBulkPickDialog } from "@/features/tasks-management/components/TaskBulkPickDialog";
-import { BULK_PICKS } from "@/features/tasks-management/constants/taskBulk";
+import { BULK_PICKS, BULK_MENU_BUTTON_CLASS } from "@/features/tasks-management/constants/taskBulk";
 import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/features/tasks-management/constants/taskPriorities";
 import { useTaskBulk } from "@/features/tasks-management/hooks/useTaskBulk";
 import { useTaskBulkStatus } from "@/features/tasks-management/hooks/useTaskBulkStatus";
@@ -17,8 +17,6 @@ import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-
-const MENU_BUTTON = "h-8 shrink-0 rounded-lg text-xs";
 
 /** Shown in the list header while tasks are selected: change or delete many at once. Scrolls sideways on a phone. */
 export function TaskBulkBar({ tasks, reload, onClear, canDelete, isDeleting, onDelete }: TaskBulkBarProps) {
@@ -36,7 +34,7 @@ export function TaskBulkBar({ tasks, reload, onClear, canDelete, isDeleting, onD
       <span className="shrink-0 pr-1 text-xs font-semibold text-primary tabular-nums">{tasks.length} selected</span>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="sm" className={MENU_BUTTON} disabled={isBusy || statusActions.length === 0} title={statusActions.length === 0 ? "No status change fits every selected task" : undefined}>
+          <Button type="button" variant="outline" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isBusy || statusActions.length === 0} title={statusActions.length === 0 ? "No status change fits every selected task" : undefined}>
             Status <ChevronDown className="size-3.5 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
@@ -48,7 +46,7 @@ export function TaskBulkBar({ tasks, reload, onClear, canDelete, isDeleting, onD
       </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="sm" className={MENU_BUTTON} disabled={isBusy}>
+          <Button type="button" variant="outline" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isBusy}>
             Priority <ChevronDown className="size-3.5 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
@@ -62,7 +60,7 @@ export function TaskBulkBar({ tasks, reload, onClear, canDelete, isDeleting, onD
       </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="sm" className={MENU_BUTTON} disabled={isBusy}>
+          <Button type="button" variant="outline" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isBusy}>
             More <ChevronDown className="size-3.5 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
@@ -80,7 +78,7 @@ export function TaskBulkBar({ tasks, reload, onClear, canDelete, isDeleting, onD
           ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
-      <Button type="button" variant="ghost" size="sm" className={MENU_BUTTON} disabled={isBusy} onClick={onClear}>
+      <Button type="button" variant="ghost" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isBusy} onClick={onClear}>
         <X /> Clear
       </Button>
       {pick ? (

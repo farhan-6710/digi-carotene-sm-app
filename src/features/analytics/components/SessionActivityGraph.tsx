@@ -1,4 +1,4 @@
-import { weekdayLabels } from "@/features/analytics/constants/sessionActivity";
+import { weekdayLabels, SESSION_CELL_SIZE_CLASS } from "@/features/analytics/constants/sessionActivity";
 import { useYearContribution } from "@/features/analytics/hooks/useYearContribution";
 import {
   formatPostActivityDate,
@@ -8,11 +8,9 @@ import type { SessionActivityGraphProps } from "@/features/analytics/types/compo
 import type { DayContribution } from "@/features/analytics/types/types";
 import { SessionActivityLegend } from "@/features/analytics/components/SessionActivityLegend";
 
-const CELL_SIZE = "size-[11px] shrink-0";
-
 function ActivityCell({ day }: { day: DayContribution | null }) {
   if (!day) {
-    return <span className={`${CELL_SIZE} rounded-sm bg-transparent`} />;
+    return <span className={`${SESSION_CELL_SIZE_CLASS} rounded-sm bg-transparent`} />;
   }
 
   const levelClass = postActivityLevelClasses[day.level];
@@ -26,7 +24,7 @@ function ActivityCell({ day }: { day: DayContribution | null }) {
     <span
       title={tooltip}
       aria-label={tooltip}
-      className={`${CELL_SIZE} block rounded-sm ${levelClass} transition-opacity hover:opacity-80`}
+      className={`${SESSION_CELL_SIZE_CLASS} block rounded-sm ${levelClass} transition-opacity hover:opacity-80`}
     />
   );
 }
@@ -81,7 +79,7 @@ export function SessionActivityGraph({ posts }: SessionActivityGraphProps) {
               {weekdayLabels.map((label, index) => (
                 <span
                   key={label}
-                  className={`${CELL_SIZE} flex items-center ${
+                  className={`${SESSION_CELL_SIZE_CLASS} flex items-center ${
                     index % 2 === 0 ? "invisible" : ""
                   }`}
                 >

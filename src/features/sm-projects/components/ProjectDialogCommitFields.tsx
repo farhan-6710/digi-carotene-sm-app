@@ -1,13 +1,6 @@
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import type { ProjectDialogProps } from "@/features/sm-projects/types/projectDialog";
-
-const COMMIT_FIELDS = [
-  { field: "committedSinglePosts", label: "Committed single posts" },
-  { field: "committedCarousels", label: "Committed carousels" },
-  { field: "committedReels", label: "Committed reels" },
-  { field: "committedStories", label: "Committed stories" },
-  { field: "committedVideos", label: "Committed videos" },
-] as const;
+import { PROJECT_COMMIT_FIELDS } from "@/features/sm-projects/constants/projectCommitments";
 
 export function ProjectDialogCommitFields({
   values,
@@ -22,7 +15,7 @@ export function ProjectDialogCommitFields({
         Committed content
       </h4>
       <div className="grid grid-cols-2 gap-3">
-        {COMMIT_FIELDS.map(({ field, label }) => (
+        {PROJECT_COMMIT_FIELDS.map(({ field, label }) => (
           <label
             key={field}
             className="block text-xs font-semibold text-muted-foreground"

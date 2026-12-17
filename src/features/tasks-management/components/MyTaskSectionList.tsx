@@ -6,7 +6,7 @@ import type { MyTaskSectionProps } from "@/features/tasks-management/types/myTas
 import { cn } from "@/shared/lib/utils";
 
 /** One collapsible card per section, open by default; Today, Tomorrow and Later also take dropped rows. */
-export function MyTaskSectionList({ section, onMove, onDropTask }: MyTaskSectionProps) {
+export function MyTaskSectionList({ section, onMove, onDropTask, movingId = null }: MyTaskSectionProps) {
   const isOverdue = section.id === "overdue";
   const dropTarget = MOVE_TARGETS.find((target) => target.id === section.id);
   const isMovable = section.id !== "waiting" && section.id !== "review";
@@ -42,7 +42,7 @@ export function MyTaskSectionList({ section, onMove, onDropTask }: MyTaskSection
       ) : (
         <ul className="divide-y divide-border/60 border-t border-border">
           {section.tasks.map((task) => (
-            <MyTaskRow key={task.id} task={task} onMove={isMovable ? onMove : undefined} />
+            <MyTaskRow key={task.id} task={task} onMove={isMovable ? onMove : undefined} isMoving={task.id === movingId} />
           ))}
         </ul>
       )}

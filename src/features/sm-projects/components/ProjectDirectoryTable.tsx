@@ -28,6 +28,7 @@ export function ProjectDirectoryTable<TProject extends { id: string }, TFilter e
   bulkGridClass,
   selectAllLabel,
   renderRow,
+  emptyAction,
 }: ProjectDirectoryTableProps<TProject, TFilter>) {
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const columns = useBulkSelectColumns(baseColumns, {
@@ -46,6 +47,7 @@ export function ProjectDirectoryTable<TProject extends { id: string }, TFilter e
       columns={columns}
       emptyMessage={searchQuery.trim() ? "No projects match that search." : config.emptyMessage}
       isLoading={isLoading}
+      emptyAction={searchQuery.trim() ? undefined : emptyAction}
       isEmpty={projects.length === 0}
       headerAside={
         <ListingFiltersChrome

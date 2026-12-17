@@ -79,10 +79,11 @@ export function TasksManagementPage() {
         <TasksFilterBar {...filterProps} />
         <TasksViewBar view={list.view} onViewChange={list.setView} sort={list.sort} onSortChange={list.setSort} savedViews={savedViews} layout={layout} />
       </div>
-      {list.view === "board" ? (
+      {list.error && list.filteredTasks.length === 0 ? null : list.view === "board" ? (
         <TasksBoardView tasks={list.filteredTasks} isLoading={list.isLoading} hasFilters={hasFilters} reload={list.reload} />
       ) : (
         <TasksTable
+          emptyAction={canCreate ? { label: "Add task", onClick: () => openAddDialog() } : undefined}
           title={`${TASK_STATUS_FILTER_LABELS[list.statusFilter]} tasks`}
           tasks={list.filteredTasks}
           isLoading={list.isLoading}

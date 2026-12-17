@@ -2,7 +2,7 @@ import type { KeyboardEvent } from "react";
 import type { DateRange } from "react-day-picker";
 
 import type { StatusKey } from "@/features/posts-management/types/types";
-import type { PostStatusFilterTarget } from "@/shared/utils/postStatusFilterUtils";
+import type { PostStatusFilterTarget } from "@/features/reports/utils/postStatusFilterUtils";
 import type {
   ClientReportSummary,
   ReportPostRow,
@@ -45,4 +45,13 @@ export type ReportsTableProps = {
 export type ReportsTableRowProps = {
   row: ReportPostRow;
   clientName: string;
+};
+
+export type PostStatusFilterProps = {
+  options: StatusKey[];
+  showAll: boolean;
+  activeStatuses: StatusKey[];
+  onToggle: (target: PostStatusFilterTarget) => void;
+  label?: string;
+  className?: string;
 };

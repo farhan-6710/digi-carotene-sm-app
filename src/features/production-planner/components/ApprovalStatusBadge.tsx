@@ -1,5 +1,6 @@
 import { cn } from "@/shared/lib/utils";
 import type { ProductionPlanApprovalStatus } from "@/features/production-planner/types/types";
+import type { ApprovalStatusBadgeProps } from "@/features/production-planner/types/components";
 
 const statusStyles: Record<ProductionPlanApprovalStatus, string> = {
   pending:
@@ -14,10 +15,6 @@ const statusLabels: Record<ProductionPlanApprovalStatus, string> = {
   pending: "Pending",
   approved: "Approved",
   rejected: "Rejected",
-};
-
-type ApprovalStatusBadgeProps = {
-  status: ProductionPlanApprovalStatus;
 };
 
 export function ApprovalStatusBadge({ status }: ApprovalStatusBadgeProps) {

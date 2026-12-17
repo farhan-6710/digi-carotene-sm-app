@@ -3,13 +3,7 @@ import {
   formatStaleAgeLabel,
 } from "@/features/growth-and-analytics/utils/shared/isSyncStale";
 import { Button } from "@/shared/ui/button";
-
-type GrowthStaleDataBannerProps = {
-  lastSyncedAt: string | null;
-  isStale: boolean;
-  onRefetch?: () => void;
-  refetchDisabled?: boolean;
-};
+import type { GrowthStaleDataBannerProps } from "@/features/growth-and-analytics/types/components";
 
 export function GrowthStaleDataBanner({
   lastSyncedAt,

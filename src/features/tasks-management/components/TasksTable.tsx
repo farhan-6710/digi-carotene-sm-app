@@ -10,11 +10,14 @@ import type { TasksListLayoutProps } from "@/features/tasks-management/types/tas
 import { groupTasks } from "@/features/tasks-management/utils/taskGrouping";
 import { taskColumnHeaders, taskGridStyle } from "@/features/tasks-management/utils/taskListLayout";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
+import { DirectoryTableEmpty } from "@/shared/components/DirectoryTableEmpty";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
 /** All tasks as a grouped table (cards below md). Bulk actions take the card header while rows are selected. */
 export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
   const { title, tasks, isLoading, hasFilters, canEditTask, selectedIds, allVisibleSelected, onToggleSelect, onToggleAllVisible, onEditTask, bulkBar, columnIds, groupBy } = props;
+  const emptyAction = hasFilters ? undefined : props.emptyAction;
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const gridStyle = useMemo(() => taskGridStyle(columnIds, true), [columnIds]);
@@ -46,12 +49,15 @@ export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
       paginated={groupBy === "none"}
       columns={columns}
       emptyMessage={emptyMessage}
+      emptyAction={emptyAction}
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
       headerAside={bulkBar}
       mobileContent={
-        tasks.length === 0 ? (
-          <p className="px-4 py-12 text-center text-sm text-muted-foreground">{isLoading ? "Loading tasks…" : emptyMessage}</p>
+        isLoading ? (
+          <RowsSkeleton rows={6} className="px-4" />
+        ) : tasks.length === 0 ? (
+          <DirectoryTableEmpty message={emptyMessage} action={emptyAction} />
         ) : (
           groups.map((group) => (
             <div key={group.id}>

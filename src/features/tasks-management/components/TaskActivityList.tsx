@@ -2,12 +2,12 @@ import { useTaskActivity } from "@/features/tasks-management/hooks/useTaskActivi
 import type { TaskActivityListProps } from "@/features/tasks-management/types/taskDrawer";
 import { describeTaskActivity } from "@/features/tasks-management/utils/taskActivityUtils";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 
 export function TaskActivityList({ taskId, version }: TaskActivityListProps) {
   const { entries, isLoading, error } = useTaskActivity(taskId, version);
 
-  if (isLoading) return <LoadingSpinner />;
+  if (isLoading) return <RowsSkeleton rows={3} />;
   if (error) return <ErrorBanner message={error} />;
   if (entries.length === 0) return <p className="text-muted-foreground">No activity yet.</p>;
 

@@ -1,4 +1,4 @@
-import { PostStatusFilter } from "@/shared/components/PostStatusFilter";
+import { PostStatusFilter } from "@/features/reports/components/PostStatusFilter";
 import { ReportsTableRow } from "@/features/reports/components/ReportsTableRow";
 import { reportsDirectoryConfig } from "@/features/reports/constants/reportsDirectory";
 import type { ReportsTableProps } from "@/features/reports/types/components";

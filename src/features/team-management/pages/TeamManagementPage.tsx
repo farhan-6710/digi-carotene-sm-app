@@ -75,22 +75,25 @@ export function TeamManagementPage() {
     >
       {!isLoading && !error ? <AdminSecurityNotice members={members} /> : null}
 
-      <TeamMembersTable
-        members={filteredMembers}
-        isLoading={isLoading}
-        canEdit={can("team.update")}
-        canDelete={canDelete}
-        selectedIds={bulk.selectedIds}
-        allVisibleSelected={bulk.allVisibleSelected}
-        isDeleting={isDeleting}
-        onToggleSelect={bulk.toggle}
-        onToggleAllVisible={bulk.toggleAllVisible}
-        onClearSelection={bulk.clear}
-        onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-        onEditMember={openEditDialog}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-      />
+      {error && members.length === 0 ? null : (
+        <TeamMembersTable
+          emptyAction={can("team.create") ? { label: "Add team member", onClick: openAddDialog } : undefined}
+          members={filteredMembers}
+          isLoading={isLoading}
+          canEdit={can("team.update")}
+          canDelete={canDelete}
+          selectedIds={bulk.selectedIds}
+          allVisibleSelected={bulk.allVisibleSelected}
+          isDeleting={isDeleting}
+          onToggleSelect={bulk.toggle}
+          onToggleAllVisible={bulk.toggleAllVisible}
+          onClearSelection={bulk.clear}
+          onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
+          onEditMember={openEditDialog}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+        />
+      )}
     </PageShell>
   );
 }

@@ -55,7 +55,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
 |------|-----|
-| Load data | `shared/hooks/useFetch` |
+| Load data | `shared/hooks/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
 | One async action with busy, error and toast | `shared/hooks/useAsyncAction` |
 | Add / edit / delete dialog | `shared/hooks/useFormDialogState`; confirm with `useDialogConfirm` |
 | Filter, tab or sort in the URL | `shared/hooks/useUrlParam` |
@@ -132,3 +132,4 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 - `cn` lets a later class win, so pass overrides last.
 - Post times must come from `posts-management/constants/postSchedule.ts`, in tests too.
 - `bun test`: read the `pass` / `fail` lines.
+- `useFormDialogState().openAdd(values?)` takes optional values: wrap it (`() => openAdd()`) before it reaches an `onClick`, or the click event becomes the form values.

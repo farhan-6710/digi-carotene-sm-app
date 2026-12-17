@@ -16,6 +16,8 @@ const NONE: TaskAttachment[] = [];
 export function useTaskAttachments(taskId: string, refreshKey?: unknown) {
   const { teamMemberId, teamRole } = useAuth();
   const [isUploading, setIsUploading] = useState(false);
+  /** Files being deleted: their row shows a spinner. */
+  const [deletingIds, setDeletingIds] = useState<string[]>([]);
   // refreshKey only makes `load` a new function, which makes useFetch load again.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const load = useCallback(() => fetchTaskAttachments(taskId), [taskId, refreshKey]);
@@ -36,17 +38,22 @@ export function useTaskAttachments(taskId: string, refreshKey?: unknown) {
   };
 
   const remove = async (attachment: TaskAttachment) => {
+    setDeletingIds((ids) => [...ids, attachment.id]);
     try {
       await deleteTaskAttachment(attachment.id);
       await reload();
       showToast("success", "File deleted.");
     } catch (caught) {
       showToast("error", errorMessage(caught, "Could not delete the file."));
+    } finally {
+      setDeletingIds((ids) => ids.filter((id) => id !== attachment.id));
     }
   };
 
   const isManager = teamRole === "admin" || teamRole === "manager";
   const canDelete = (attachment: TaskAttachment) => canDeleteAttachment(attachment, { teamMemberId, isManager });
 
-  return { attachments: data, isLoading, error, isUploading, canUpload: Boolean(teamMemberId), canDelete, upload, remove };
+  const isDeleting = (attachment: TaskAttachment) => deletingIds.includes(attachment.id);
+
+  return { attachments: data, isLoading, error, isUploading, isDeleting, canUpload: Boolean(teamMemberId), canDelete, upload, remove };
 }

@@ -1,5 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
+import { LIST_LOAD_ERROR_TOAST } from "@/shared/constants/toastStyles";
+import { showToast } from "@/shared/utils/showToast";
+
 type UseLazyEntityListOptions = {
   preload?: boolean;
 };
@@ -19,7 +22,11 @@ export function useLazyEntityList<T>(
         setItems(data);
         hasLoadedRef.current = true;
       })
-      .catch(() => setItems([]))
+      .catch(() => {
+        // Not marked loaded, so opening the list again retries.
+        setItems([]);
+        showToast("error", LIST_LOAD_ERROR_TOAST.message, { id: LIST_LOAD_ERROR_TOAST.id });
+      })
       .finally(() => setIsLoading(false));
   }, [fetcher]);
 

@@ -1,11 +1,5 @@
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
-
-type TaskChatDeleteConfirmProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  loading: boolean;
-  onConfirm: () => void | Promise<void>;
-};
+import type { TaskChatDeleteConfirmProps } from "@/features/tasks-management/types/taskChatParts";
 
 export function TaskChatDeleteConfirm({ open, onOpenChange, loading, onConfirm }: TaskChatDeleteConfirmProps) {
   return (

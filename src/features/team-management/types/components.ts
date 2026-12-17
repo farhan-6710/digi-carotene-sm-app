@@ -1,5 +1,7 @@
 import type { TeamMemberFormField, TeamMemberFormValues } from "@/features/team-management/types/teamMemberForm";
 import type { TeamMember } from "@/features/team-management/types/types";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
+import type { ReactNode } from "react";
 
 export type TeamMemberDialogProps = {
   open: boolean;
@@ -15,6 +17,8 @@ export type TeamMemberDialogProps = {
 };
 
 export type TeamMembersTableProps = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   members: TeamMember[];
   isLoading: boolean;
   canEdit: boolean;
@@ -64,4 +68,18 @@ export type TeamMemberRemoveConfirmsProps = {
   confirmOpen: boolean;
   onConfirmOpenChange: (open: boolean) => void;
   onDelete?: (options?: { force?: boolean }) => void | Promise<void>;
+};
+
+export type ActiveAssignmentTagProps = {
+  label: string;
+  meta?: string;
+  badge?: ReactNode;
+  disabled?: boolean;
+  onSelect: () => void;
+};
+
+export type ActiveAssignmentTagsProps = {
+  children: ReactNode;
+  emptyMessage: string;
+  isLoading: boolean;
 };

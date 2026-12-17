@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 
 import { TaskActionModal } from "@/features/tasks-management/components/TaskActionModal";
 import { useTaskActions } from "@/features/tasks-management/hooks/useTaskActions";
@@ -15,7 +15,8 @@ export function TaskActions(props: TaskActionsProps) {
   return (
     <>
       {primary ? (
-        <Button type="button" size="sm" disabled={isSaving} onClick={() => select(primary)}>
+        <Button type="button" size="sm" disabled={isSaving} aria-busy={isSaving} onClick={() => select(primary)}>
+          {isSaving ? <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : null}
           {primary.label}
         </Button>
       ) : null}

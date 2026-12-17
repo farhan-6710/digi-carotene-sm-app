@@ -1,8 +1,6 @@
 import type { ComponentProps, ReactNode, RefObject } from "react";
 import type { NavLinkProps } from "react-router";
 import type { StatCardTrend } from "@/shared/types/statsCards";
-import type { StatusKey } from "@/features/posts-management/types/types";
-import type { PostStatusFilterTarget } from "@/shared/utils/postStatusFilterUtils";
 
 export type ListingFiltersChromeProps = {
   children?: ReactNode;
@@ -37,32 +35,10 @@ export type ListingFiltersSheetProps = {
   footer?: ReactNode;
 };
 
-export type ActiveAssignmentTagProps = {
-  label: string;
-  meta?: string;
-  badge?: ReactNode;
-  disabled?: boolean;
-  onSelect: () => void;
-};
-export type ActiveAssignmentTagsProps = {
-  children: ReactNode;
-  emptyMessage: string;
-  isLoading: boolean;
-};
-
 export type DirectoryPaginationProps = {
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
-};
-
-export type PostStatusFilterProps = {
-  options: StatusKey[];
-  showAll: boolean;
-  activeStatuses: StatusKey[];
-  onToggle: (target: PostStatusFilterTarget) => void;
-  label?: string;
-  className?: string;
 };
 
 export type ActiveStatusSwitchFieldProps = {

@@ -3,14 +3,8 @@ import { useRef, useState, type DragEvent } from "react";
 
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import type { FileDropZoneProps } from "@/features/tasks-management/types/attachments";
 
-type FileDropZoneProps = {
-  onFiles: (files: File[]) => void;
-  /** Shows "Uploading..." and ignores new files. */
-  isBusy?: boolean;
-  hint?: string;
-  label?: string;
-};
 
 /** Drop files here or use the button. Works by touch too (the button opens the file picker). */
 export function FileDropZone({ onFiles, isBusy = false, hint, label = "Add files" }: FileDropZoneProps) {

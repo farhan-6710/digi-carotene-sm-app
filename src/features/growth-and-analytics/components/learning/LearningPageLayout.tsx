@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import { BenchmarkHistorySheet } from "@/features/growth-and-analytics/components/learning/BenchmarkHistorySheet";
 import { LearningBenchmarkStrip } from "@/features/growth-and-analytics/components/learning/LearningBenchmarkStrip";
 import { LearningKpiSection } from "@/features/growth-and-analytics/components/learning/LearningKpiSection";
@@ -9,24 +7,11 @@ import { SetBenchmarkDrawer } from "@/features/growth-and-analytics/components/l
 import { GrowthRefetchModal } from "@/features/growth-and-analytics/components/shared/GrowthRefetchModal";
 import { useAccountRefetch } from "@/features/growth-and-analytics/hooks/shared/useAccountRefetch";
 import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
-import type { BenchmarkControls, LearningState } from "@/features/growth-and-analytics/types/learningHooks";
 import { BackLinkButton } from "@/shared/components/BackLinkButton";
 import { DetailPageLoading } from "@/shared/components/DetailPageLoading";
 import { PageContent } from "@/shared/components/PageContent";
 import { PageHeader } from "@/shared/components/PageHeader";
-
-type LearningPageLayoutProps = {
-  learning: LearningState;
-  /** Left out for an ad, which has no saved benchmark. */
-  benchmark?: BenchmarkControls;
-  tabs: ReactNode;
-  backPath: string;
-  /** Back link text while loading or when nothing is found. */
-  backLabel: string;
-  notFoundMessage: string;
-  /** Last part of the description, such as the status. */
-  detail?: string;
-};
+import type { LearningPageLayoutProps } from "@/features/growth-and-analytics/types/learningComponents";
 
 const ignore = () => undefined;
 

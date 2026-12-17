@@ -7,7 +7,7 @@ import { TaskHeader } from "@/features/tasks-management/components/TaskHeader";
 import { useSubtaskView } from "@/features/tasks-management/hooks/useSubtaskView";
 import type { SubtaskViewProps } from "@/features/tasks-management/types/taskView";
 import { isTaskOverdue } from "@/features/tasks-management/utils/rescheduleUtils";
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 
 /** A subtask has no chat of its own. */
 export function SubtaskView(props: SubtaskViewProps) {
@@ -15,7 +15,7 @@ export function SubtaskView(props: SubtaskViewProps) {
   const { parentTask, subtask, canEdit } = view;
 
   if (!parentTask || !subtask) {
-    return view.isLoading ? <LoadingSpinner /> : <p className="text-muted-foreground">{view.error ?? "Subtask not found."}</p>;
+    return view.isLoading ? <RowsSkeleton rows={8} /> : <p className="text-muted-foreground">{view.error ?? "Subtask not found."}</p>;
   }
 
   return (

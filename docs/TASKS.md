@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-12-17 15:58 IST. Update after every change, with the date and time. History is in `git log`.
+Last updated: 2026-12-17 18:25 IST. Update after every change, with the date and time. History is in `git log`.
 
 ## Now
 
@@ -20,6 +20,10 @@ Last updated: 2026-12-17 15:58 IST. Update after every change, with the date and
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-17 18:25 | Audit Low items (local, not pushed): reloads keep content app-wide (`useFetch` `isRefreshing`); "Add …" button on empty tables; Phantom skips its block merge if phantom-ui internals change; no types or constants left in `.tsx`; seven single-feature files moved from `shared/` into their feature |
+| 2026-12-17 18:16 | App-wide states (local, not pushed): lists are hidden instead of saying "No … yet" when their load fails; option lists toast a failed load and retry; Manage Accounts, client project tasks, the client Growth gate and subtask assignees show their load errors; task screens use skeletons; raw database errors are reworded |
+| 2026-12-17 17:58 | Tasks pending states (local, not pushed): a background refetch keeps lists on screen instead of a spinner or skeleton; checklist, dependency, attachment, menu, title, priority, lifecycle, My Tasks move and Board drag show a spinner while saving |
+| 2026-12-17 17:48 | Fix (local, not pushed): **Add Subtask** button crashed the app ("reading 'trim'") since `c92bae5`: the click event reached `openAdd` as form values. Task management wiring audited after the refactors; nothing else broken |
 | 2026-12-17 15:58 | Simplification refactor: edge functions cut to two small proxies (`gemini-proxy` and `growth-proxy` deployed, Pulse checked), shared project and Growth code, 7 docs, strict sandbox for Claude Code |
 | 2026-12-17 15:17 | **Confirm email** is on in Supabase (checked) |
 | 2026-12-17 15:15 | Team roles enforced in the database: migrations `131` and `132` applied, `growth-proxy` redeployed. Checked live with one login of each kind in use (admin, SM executive, editor, client, unlinked) and logged out. No manager or sales login exists yet; those roles were tested only in a local copy |

@@ -12,9 +12,12 @@ export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Pr
   const [pending, setPending] = useState<{ task: Task; target: MoveTargetId } | null>(null);
   const [reason, setReason] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  /** The task being moved: its row shows a spinner until the list reloads. */
+  const [movingId, setMovingId] = useState<string | null>(null);
 
   const save = async (task: Task, target: MoveTargetId, why?: string) => {
     setIsSaving(true);
+    setMovingId(task.id);
     try {
       await rescheduleTask(task.id, rescheduledDue(task, target, new Date()), why);
       const label = MOVE_TARGETS.find((item) => item.id === target)?.label.toLowerCase();
@@ -25,6 +28,7 @@ export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Pr
       showToast("error", errorMessage(error, "Could not move the task."));
     } finally {
       setIsSaving(false);
+      setMovingId(null);
     }
   };
 
@@ -40,6 +44,7 @@ export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Pr
 
   return {
     move,
+    movingId,
     drop: (taskId: string, target: MoveTargetId) => {
       const task = tasks.find((item) => item.id === taskId);
       if (task) move(task, target);

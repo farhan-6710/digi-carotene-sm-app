@@ -44,3 +44,10 @@ export type GrowthAdDetailBackButtonProps = {
 export type GrowthCampaignDetailBackButtonProps = {
   adAccountId: string;
 };
+
+export type ImagePreviewModalProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  src: string;
+  alt?: string;
+};

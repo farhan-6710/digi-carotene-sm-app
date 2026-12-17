@@ -1,5 +1,6 @@
 import type { SubtaskFormValues } from "@/features/tasks-management/utils/subtaskFormUtils";
 import type { TaskFormValues } from "@/features/tasks-management/utils/taskFormUtils";
+import type { TaskDialogFieldsProps } from "@/features/tasks-management/types/taskDialogFields";
 
 export type SubtaskDialogProps = {
   open: boolean;
@@ -38,4 +39,18 @@ export type TaskOverdueConfirmProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
+};
+
+export type TaskDialogMetaFieldsProps = Pick<
+  TaskDialogFieldsProps,
+  "isSaving" | "values" | "onFieldChange"
+>;
+
+export type TaskDialogFooterProps = {
+  isEditing: boolean;
+  isSaving: boolean;
+  canSave: boolean;
+  showDelete: boolean;
+  onDeleteClick: () => void;
+  onSave: () => void;
 };

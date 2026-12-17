@@ -15,7 +15,7 @@ export function TasksBoardView({ tasks, isLoading, hasFilters, reload }: TasksBo
           {hasFilters ? "No tasks match those filters." : tasksDirectoryConfig.emptyMessage}
         </p>
       ) : null}
-      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={move.drop} />
+      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={move.drop} movingId={move.movingId} />
       <TaskActionModal {...move.modal} />
     </div>
   );

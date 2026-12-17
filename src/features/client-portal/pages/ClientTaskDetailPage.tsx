@@ -23,7 +23,7 @@ import { BackLinkButton } from "@/shared/components/BackLinkButton";
 export function ClientTaskDetailPage() {
   const { taskId = "" } = useParams();
   const { clientId } = useAuth();
-  const { task, messages, adminMembers, isLoading, error, setError, reload } =
+  const { task, messages, adminMembers, isLoading, isRefreshing, error, setError, reload } =
     useClientTaskDetailQuery(taskId);
   const { subtasks } = useSubtasksQuery(taskId);
   const chatParticipants = useMemo(
@@ -76,7 +76,7 @@ export function ClientTaskDetailPage() {
           subtasks={chatSubtasks}
           {...threadProps}
           onRefresh={() => void reload()}
-          isRefreshing={isLoading}
+          isRefreshing={isRefreshing}
         />
       </div>
       <SubtasksSection

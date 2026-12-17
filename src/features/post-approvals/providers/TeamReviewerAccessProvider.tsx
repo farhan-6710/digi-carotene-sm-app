@@ -1,18 +1,13 @@
 import { useCallback, useMemo } from "react";
-
 import { canAccessApprovalsSection } from "@/features/post-approvals/utils/postApprovalRules";
 import { TeamReviewerAccessContext } from "@/features/post-approvals/providers/teamReviewerAccessContext";
-import { POST_APPROVALS_UPDATED_EVENT } from "@/features/post-approvals/constants/postApprovals";
-import {
-  countPendingApprovalsForReviewer,
-  managesAnyProject,
-} from "@/services/posts/postApprovalsService";
+import { REVIEWER_ACCESS_RELOAD_EVENTS } from "@/features/post-approvals/constants/postApprovals";
+import { countPendingApprovalsForReviewer, managesAnyProject } from "@/services/posts/postApprovalsService";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useFetch } from "@/shared/hooks/useFetch";
 import { useWindowEvents } from "@/shared/hooks/useWindowEvents";
 import type { ReviewerAccess, TeamReviewerAccessProviderProps } from "@/features/post-approvals/types/types";
 
-const RELOAD_EVENTS = [POST_APPROVALS_UPDATED_EVENT];
 const NO_ACCESS: ReviewerAccess = { managesProject: false, canReview: false, pendingCount: 0 };
 
 export function TeamReviewerAccessProvider({ children }: TeamReviewerAccessProviderProps) {
@@ -30,7 +25,7 @@ export function TeamReviewerAccessProvider({ children }: TeamReviewerAccessProvi
   }, [teamMemberId, teamRole]);
   const { data: access, reload } = useFetch(load, NO_ACCESS);
   const reloadOnEvent = useCallback(() => void reload(), [reload]);
-  useWindowEvents(RELOAD_EVENTS, reloadOnEvent);
+  useWindowEvents(REVIEWER_ACCESS_RELOAD_EVENTS, reloadOnEvent);
 
   const value = useMemo(() => ({ ...access, reload }), [access, reload]);
 

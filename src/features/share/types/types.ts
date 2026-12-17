@@ -14,3 +14,8 @@ export type SharedPlanView = {
   plan: ProductionPlan;
   contents: ProductionPlanContent[];
 };
+
+export type ShareLinkButtonProps = {
+  canShare: boolean;
+  onCopy: () => Promise<void>;
+};

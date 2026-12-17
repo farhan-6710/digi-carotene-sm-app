@@ -2,13 +2,7 @@ import { Paperclip, X } from "lucide-react";
 import { useRef } from "react";
 
 import { Button } from "@/shared/ui/button";
-
-type TaskChatFilePickerProps = {
-  files: File[];
-  disabled: boolean;
-  onPick: (files: File[]) => void;
-  onRemove: (index: number) => void;
-};
+import type { TaskChatFilePickerProps } from "@/features/tasks-management/types/taskChatParts";
 
 /** Paperclip for the comment composer, with the chosen files listed above the buttons. */
 export function TaskChatFilePicker({ files, disabled, onPick, onRemove }: TaskChatFilePickerProps) {

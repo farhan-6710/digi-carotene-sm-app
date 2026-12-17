@@ -78,23 +78,26 @@ export function ProductionPlannerPage() {
       }
       dialog={canManage ? <ProductionPlanDialog {...dialog} /> : null}
     >
-      <ProductionPlansTable
-        plans={filteredPlans}
-        isLoading={isLoading}
-        canEdit={canUpdate}
-        canDelete={canDelete}
-        selectedIds={bulk.selectedIds}
-        allVisibleSelected={bulk.allVisibleSelected}
-        isDeleting={isDeleting}
-        onToggleSelect={bulk.toggle}
-        onToggleAllVisible={bulk.toggleAllVisible}
-        onClearSelection={bulk.clear}
-        onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-        onEdit={openEditDialog}
-        clientFilter={selectedClientId}
-        onClientFilterChange={setSelectedClientId}
-        clientOptions={clientOptions}
-      />
+      {error && plans.length === 0 ? null : (
+        <ProductionPlansTable
+          emptyAction={canCreate ? { label: "Add plan", onClick: openAddDialog } : undefined}
+          plans={filteredPlans}
+          isLoading={isLoading}
+          canEdit={canUpdate}
+          canDelete={canDelete}
+          selectedIds={bulk.selectedIds}
+          allVisibleSelected={bulk.allVisibleSelected}
+          isDeleting={isDeleting}
+          onToggleSelect={bulk.toggle}
+          onToggleAllVisible={bulk.toggleAllVisible}
+          onClearSelection={bulk.clear}
+          onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
+          onEdit={openEditDialog}
+          clientFilter={selectedClientId}
+          onClientFilterChange={setSelectedClientId}
+          clientOptions={clientOptions}
+        />
+      )}
     </PageShell>
   );
 }

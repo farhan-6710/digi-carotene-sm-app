@@ -22,3 +22,5 @@ export const TASK_ACTIVITY_FIELD_LABELS: Record<string, string> = {
 
 /** Keys typed here belong to the control, not to the drawer shortcuts. */
 export const TYPING_SELECTOR = "input, textarea, select, [contenteditable=true], [role=menu], [role=listbox]";
+
+export const CLIENT_NAME_SUFFIX = " (client)";

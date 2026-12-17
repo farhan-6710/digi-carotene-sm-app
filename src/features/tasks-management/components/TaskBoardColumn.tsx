@@ -12,7 +12,7 @@ import { cn } from "@/shared/lib/utils";
 const getTaskKey = (task: Task) => task.id;
 
 /** One status column: count, drop target, windowed cards. */
-export function TaskBoardColumn({ status, tasks, draggingId, onDragStart, onDragEnd, onDropTask, fullWidth = false }: TaskBoardColumnProps) {
+export function TaskBoardColumn({ status, tasks, draggingId, movingId, onDragStart, onDragEnd, onDropTask, fullWidth = false }: TaskBoardColumnProps) {
   const [isOver, setIsOver] = useState(false);
 
   return (
@@ -52,7 +52,8 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDragStart, onDrag
           <div className="pr-0.5 pb-2">
             <TaskBoardCard
               task={task}
-              draggable={!fullWidth}
+              draggable={!fullWidth && task.id !== movingId}
+              isMoving={task.id === movingId}
               onDragStart={onDragStart}
               onDragEnd={onDragEnd}
               onStatusChange={fullWidth ? (next) => onDropTask(task.id, next) : undefined}

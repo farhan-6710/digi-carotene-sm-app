@@ -4,6 +4,7 @@ import type { ClientFieldChange, ClientFormValues } from "@/features/clients-man
 
 import type { Client } from "@/features/clients-management/types/types";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
+import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 type ClientOptionSeed = Pick<Client, "id" | "client_name">;
 
@@ -29,6 +30,8 @@ export type ClientDialogProps = {
 };
 
 export type ClientsTableProps = {
+  /** Shown under the empty message when nothing is filtered. */
+  emptyAction?: DirectoryEmptyAction;
   clients: Client[];
   isLoading: boolean;
   canEdit: boolean;

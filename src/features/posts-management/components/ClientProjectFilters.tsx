@@ -1,17 +1,7 @@
 import { useMemo } from "react";
-
-import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import { getProjectDisplayLabel } from "@/features/sm-projects/utils/projectFormUtils";
 import { MultiSelect } from "@/shared/components/MultiSelect";
-
-type ClientProjectFiltersProps = {
-  projects: ProjectListItem[];
-  selectedClientIds: string[];
-  selectedProjectIds: string[];
-  onClientChange: (clientIds: string[]) => void;
-  onProjectChange: (projectIds: string[]) => void;
-  className?: string;
-};
+import type { ClientProjectFiltersProps } from "@/features/posts-management/types/components";
 
 export function ClientProjectFilters({
   projects,

@@ -53,3 +53,12 @@ export type LeadSelectFieldProps = {
   placeholder?: string;
   disabled?: boolean;
 };
+
+export type TagInputProps = {
+  id?: string;
+  value: string[];
+  onChange: (value: string[]) => void;
+  disabled?: boolean;
+  label?: string;
+  placeholder?: string;
+};

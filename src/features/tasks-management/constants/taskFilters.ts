@@ -35,3 +35,5 @@ export const TASK_PRIORITY_FILTER_OPTIONS = Object.entries(TASK_PRIORITY_LABELS)
 /** The Due select's "no filter" choice (a Select item cannot have an empty value). */
 export const ANY_DUE_FILTER = "any";
 export const TASK_DUE_SELECT_OPTIONS = [ANY_DUE_FILTER, ...TASK_DUE_FILTERS] as const;
+
+export const VISIBLE_FILTER_COUNT = 4;

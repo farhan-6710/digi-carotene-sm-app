@@ -5,8 +5,7 @@ import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStat
 import type { TaskDetailSummaryProps } from "@/features/tasks-management/types/components";
 import { formatAssigneeLabel } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
-
-const CLIENT_SUFFIX = " (client)";
+import { CLIENT_NAME_SUFFIX } from "@/features/tasks-management/constants/taskDrawer";
 
 export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetailSummaryProps) {
   const followers = [
@@ -25,7 +24,7 @@ export function TaskDetailSummary({ task, showBlockedReason = false }: TaskDetai
           value: formatAssigneeLabel(
             task.assignees,
             { member: task.assigned_to, client: task.client },
-            { clientSuffix: CLIENT_SUFFIX },
+            { clientSuffix: CLIENT_NAME_SUFFIX },
           ),
         },
         { label: "Project manager", value: task.projects?.manager?.member_name ?? "—" },

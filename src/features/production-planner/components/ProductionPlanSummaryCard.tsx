@@ -1,11 +1,6 @@
 import { format } from "date-fns";
-
-import type { ProductionPlan } from "@/features/production-planner/types/types";
 import { formatPlanDeliverables } from "@/features/production-planner/utils/productionPlanFormUtils";
-
-type ProductionPlanSummaryCardProps = {
-  plan: ProductionPlan;
-};
+import type { ProductionPlanSummaryCardProps } from "@/features/production-planner/types/components";
 
 export function ProductionPlanSummaryCard({
   plan,

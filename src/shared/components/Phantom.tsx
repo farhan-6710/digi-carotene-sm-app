@@ -13,13 +13,15 @@ export function Phantom({ children }: PhantomProps) {
   const hostRef = useRef<PhantomElement>(null);
 
   // phantom-ui has no option for this: merge touching blocks after it measures, before it draws.
+  // This reaches into phantom-ui internals (pinned at 1.6.1). If an upgrade changes them, skip the
+  // merge: skeletons still draw, only less tidy.
   useLayoutEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
-    const original = host.willUpdate;
+    const original = host?.willUpdate;
+    if (!host || typeof original !== "function") return;
     host.willUpdate = (changed) => {
       original.call(host, changed);
-      if (changed.has("_blocks")) host._blocks = mergeSkeletonBlocks(host._blocks);
+      if (changed?.has?.("_blocks") && Array.isArray(host._blocks)) host._blocks = mergeSkeletonBlocks(host._blocks);
     };
   }, []);
 

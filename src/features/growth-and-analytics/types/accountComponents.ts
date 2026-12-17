@@ -5,6 +5,7 @@ import type {
   OrganicAccountForm,
 } from "@/features/growth-and-analytics/types/accounts";
 import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
+import type { GrowthPlatform } from "@/features/growth-and-analytics/types/types";
 
 export type GrowthAdsPlatformToggleProps = {
   value: AdAccountKind;
@@ -78,4 +79,19 @@ export type AccountClientFieldProps = {
   clientName: string;
   placeholder: string;
   onChange: (clientId: string) => void;
+};
+
+export type GrowthNoAccountsEmptyProps = {
+  /** Organic pages vs Campaign Analytics copy. */
+  accountKind?: "organic" | "ads";
+};
+
+export type GrowthAdsAnalyticsComingSoonProps = {
+  platform: AdAccountKind;
+};
+
+export type GrowthPlatformComingSoonProps = {
+  platform: GrowthPlatform;
+  /** "dashboard" | "content" — tweaks the empty-state copy. */
+  surface?: "dashboard" | "content";
 };

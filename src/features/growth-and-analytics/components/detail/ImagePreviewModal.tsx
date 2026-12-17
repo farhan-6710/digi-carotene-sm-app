@@ -1,9 +1,10 @@
-import type { ImagePreviewModalProps } from "@/shared/types/components";
+
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from "@/shared/ui/dialog";
+import type { ImagePreviewModalProps } from "@/features/growth-and-analytics/types/detailComponents";
 
 export function ImagePreviewModal({
   open,

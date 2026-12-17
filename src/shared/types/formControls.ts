@@ -2,15 +2,6 @@ import type { KeyboardEvent } from "react";
 import type { DateRange } from "react-day-picker";
 import type { DateFiltersTwoPeriodId } from "@/shared/constants/dateFiltersTwo";
 
-export type TagInputProps = {
-  id?: string;
-  value: string[];
-  onChange: (value: string[]) => void;
-  disabled?: boolean;
-  label?: string;
-  placeholder?: string;
-};
-
 export type DateRangePickerProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;

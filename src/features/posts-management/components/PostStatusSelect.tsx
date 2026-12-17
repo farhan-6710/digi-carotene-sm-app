@@ -6,12 +6,7 @@ import {
   type PostStatusSelectId,
 } from "@/features/posts-management/constants/postStatusSelect";
 import { ComboBox } from "@/shared/components/ComboBox";
-
-type PostStatusSelectProps = {
-  value: PostStatusSelectId;
-  onChange: (value: PostStatusSelectId) => void;
-  disabled?: boolean;
-};
+import type { PostStatusSelectProps } from "@/features/posts-management/types/components";
 
 export function PostStatusSelect({
   value,

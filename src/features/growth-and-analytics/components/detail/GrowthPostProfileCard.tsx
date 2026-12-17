@@ -9,7 +9,7 @@ import {
   formatCompact,
   formatPercent,
 } from "@/features/growth-and-analytics/utils/shared/formatters";
-import { ImagePreviewModal } from "@/shared/components/ImagePreviewModal";
+import { ImagePreviewModal } from "@/features/growth-and-analytics/components/detail/ImagePreviewModal";
 
 export function GrowthPostProfileCard({ view }: GrowthPostProfileCardProps) {
   const { post, accountUsername, mediaTypeLabel } = view;

@@ -57,16 +57,18 @@ export function ReportsPage() {
 
       {error ? <ErrorBanner message={error} /> : null}
 
-      <ReportsTable
-        summaries={summaries}
-        isLoading={isLoading}
-        hasGenerated={hasGenerated}
-        periodLabel={periodLabel}
-        statusFilterOptions={statusFilterOptions}
-        showAll={showAll}
-        activeStatuses={activeStatuses}
-        onToggleStatusFilter={toggleStatusFilter}
-      />
+      {error && summaries.length === 0 ? null : (
+        <ReportsTable
+          summaries={summaries}
+          isLoading={isLoading}
+          hasGenerated={hasGenerated}
+          periodLabel={periodLabel}
+          statusFilterOptions={statusFilterOptions}
+          showAll={showAll}
+          activeStatuses={activeStatuses}
+          onToggleStatusFilter={toggleStatusFilter}
+        />
+      )}
     </PageContent>
   );
 }

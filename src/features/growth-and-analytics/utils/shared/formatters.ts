@@ -1,4 +1,4 @@
-import { roundOff } from "@/shared/utils/roundOff";
+import { roundOff } from "@/features/growth-and-analytics/utils/shared/roundOff";
 
 export function formatCompact(value: number): string {
   return roundOff(value);

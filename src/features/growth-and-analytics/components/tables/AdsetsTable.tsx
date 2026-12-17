@@ -12,9 +12,7 @@ import {
   formatFrequency,
   formatPercent,
 } from "@/features/growth-and-analytics/utils/shared/formatters";
-
-const GRID_CLASS =
-  "grid-cols-[1.4fr_0.7fr_repeat(8,minmax(0,0.72fr))]";
+import { ADSETS_TABLE_GRID_CLASS } from "@/features/growth-and-analytics/constants/campaigns/campaignTable";
 
 export function AdsetsTable({
   rows,
@@ -38,7 +36,7 @@ export function AdsetsTable({
     <DirectoryTable
       title={plural}
       description={description}
-      gridClass={GRID_CLASS}
+      gridClass={ADSETS_TABLE_GRID_CLASS}
       columns={[
         { label: entityColumn },
         { label: "STATUS" },
@@ -61,7 +59,7 @@ export function AdsetsTable({
           key={row.id}
           className={cn(
             "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
-            GRID_CLASS,
+            ADSETS_TABLE_GRID_CLASS,
           )}
         >
           <div className="min-w-0 text-sm font-medium text-foreground">

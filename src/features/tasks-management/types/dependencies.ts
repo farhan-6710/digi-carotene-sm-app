@@ -22,3 +22,10 @@ export type DependencyPickerProps = {
 };
 
 export type TaskBlockedLockProps = { taskId: string };
+
+export type DependencyLinkListProps = {
+  label: string;
+  links: TaskDependency[];
+  onRemove?: (link: TaskDependency) => void;
+  isRemoving?: (link: TaskDependency) => boolean;
+};

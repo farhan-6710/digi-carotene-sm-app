@@ -36,40 +36,42 @@ export function ProjectCommitmentsPage() {
       description="Committed content counts across social media projects."
       error={error}
     >
-      <ProjectCommitmentsTable
-        rows={rows}
-        isLoading={isLoading}
-        showRank={false}
-        emptyMessage={
-          searchQuery.trim() || statusFilter !== "active"
-            ? "No projects match those filters."
-            : "No active projects yet."
-        }
-        filters={
-          <ListingFiltersChrome
-            title="Commitment filters"
-            activeCount={
-              (searchQuery.trim() ? 1 : 0) + (statusFilter !== "active" ? 1 : 0)
-            }
-          >
-            <ListingSearchInput
-              value={searchQuery}
-              onChange={setSearchQuery}
-              placeholder="Search projects"
-              disabled={isLoading}
-            />
-            <ActiveStatusFilter
-              value={statusFilter}
-              onChange={(value) =>
-                setStatusFilter(value as ActiveStatusFilterId)
+      {error && projects.length === 0 ? null : (
+        <ProjectCommitmentsTable
+          rows={rows}
+          isLoading={isLoading}
+          showRank={false}
+          emptyMessage={
+            searchQuery.trim() || statusFilter !== "active"
+              ? "No projects match those filters."
+              : "No active projects yet."
+          }
+          filters={
+            <ListingFiltersChrome
+              title="Commitment filters"
+              activeCount={
+                (searchQuery.trim() ? 1 : 0) + (statusFilter !== "active" ? 1 : 0)
               }
-              options={PROJECT_STATUS_FILTER_OPTIONS}
-              disabled={isLoading}
-              placeholder="Filter projects"
-            />
-          </ListingFiltersChrome>
-        }
-      />
+            >
+              <ListingSearchInput
+                value={searchQuery}
+                onChange={setSearchQuery}
+                placeholder="Search projects"
+                disabled={isLoading}
+              />
+              <ActiveStatusFilter
+                value={statusFilter}
+                onChange={(value) =>
+                  setStatusFilter(value as ActiveStatusFilterId)
+                }
+                options={PROJECT_STATUS_FILTER_OPTIONS}
+                disabled={isLoading}
+                placeholder="Filter projects"
+              />
+            </ListingFiltersChrome>
+          }
+        />
+      )}
     </PageShell>
   );
 }

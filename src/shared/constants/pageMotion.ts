@@ -47,3 +47,5 @@ export const SECTION_STAGGER_ITEM = {
     transition: { duration: 0.42, ease: MOTION_EASE },
   },
 };
+
+export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

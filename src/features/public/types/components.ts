@@ -57,3 +57,5 @@ export type HomeServiceCardProps = {
 export type HomePortalCardProps = {
   portal: PortalCardItem;
 };
+
+export type SocialIconProps = React.SVGProps<SVGSVGElement>;

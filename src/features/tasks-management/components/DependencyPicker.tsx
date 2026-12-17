@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { useTaskSearch } from "@/features/tasks-management/hooks/useTaskSearch";
 import type { DependencyPickerProps } from "@/features/tasks-management/types/dependencies";
+import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { Input } from "@/shared/ui/input";
 
 /** Search by key or title; clicking a result adds it. Reuses the Ctrl+K task search. */
@@ -20,6 +21,7 @@ export function DependencyPicker({ excludeIds, onPick }: DependencyPickerProps) 
   return (
     <div className="space-y-1">
       <Input aria-label="Add a blocker" placeholder="Add a blocker: search by key or title" value={query} disabled={isSaving} onChange={(event) => setQuery(event.target.value)} />
+      {isSaving ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {isSearchable && isLoading ? <p className="text-sm text-muted-foreground">Searching…</p> : null}
       {isSearchable && !isLoading && !error && tasks.length === 0 ? <p className="text-sm text-muted-foreground">No tasks found.</p> : null}

@@ -4,13 +4,12 @@ import { TaskStatusBadge } from "@/features/tasks-management/components/TaskStat
 import type { SubtaskDetailSummaryProps } from "@/features/tasks-management/types/components";
 import { formatAssigneeLabel } from "@/features/tasks-management/utils/taskAssigneeListUtils";
 import { formatTaskEta } from "@/features/tasks-management/utils/taskDisplayUtils";
-
-const CLIENT_SUFFIX = " (client)";
+import { CLIENT_NAME_SUFFIX } from "@/features/tasks-management/constants/taskDrawer";
 
 export function SubtaskDetailSummary({ subtask, parentTaskTitle }: SubtaskDetailSummaryProps) {
   const raiserLabel =
     subtask.created_by?.member_name ??
-    (subtask.created_by_client ? `${subtask.created_by_client.client_name}${CLIENT_SUFFIX}` : "—");
+    (subtask.created_by_client ? `${subtask.created_by_client.client_name}${CLIENT_NAME_SUFFIX}` : "—");
 
   return (
     <TaskDetailCard
@@ -24,7 +23,7 @@ export function SubtaskDetailSummary({ subtask, parentTaskTitle }: SubtaskDetail
           value: formatAssigneeLabel(
             subtask.assignees,
             { member: subtask.assigned_to, client: subtask.assigned_to_client },
-            { clientSuffix: CLIENT_SUFFIX },
+            { clientSuffix: CLIENT_NAME_SUFFIX },
           ),
         },
         { label: "Priority", value: <TaskPriorityBadge priority={subtask.priority} /> },
