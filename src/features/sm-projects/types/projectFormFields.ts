@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import type {
   ProjectClient,
   ProjectManager,
@@ -15,18 +13,6 @@ export type BaseProjectFormValues = {
   startDate: string;
   etaDate: string;
 };
-
-/** Dev and other projects also have a free-text description. */
-type SimpleProjectFormValues = BaseProjectFormValues & { description: string };
-
-/**
- * Field setter for the shared dialog. Dev / other hooks pass their own wider setter
- * (`<K extends keyof DevProjectFormValues>`); every key here has the same value type there.
- */
-export type SimpleProjectFieldChange = <K extends keyof SimpleProjectFormValues>(
-  field: K,
-  value: SimpleProjectFormValues[K],
-) => void;
 
 /** Project row fields needed to open the edit dialog. */
 export type ProjectDialogSource = {
@@ -60,33 +46,6 @@ export type ProjectDateFieldsProps = {
   etaDate: string;
   onChange: (field: "startDate" | "etaDate", value: string) => void;
   disabled: boolean;
-};
-
-export type SimpleProjectDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isEditing: boolean;
-  isSaving?: boolean;
-  values: SimpleProjectFormValues;
-  formSeeds?: ProjectFormSeeds | null;
-  onFieldChange: SimpleProjectFieldChange;
-  onSave: () => void;
-  onDelete?: () => void | Promise<void>;
-  kindLabel: string;
-  description: string;
-  namePlaceholder: string;
-  /** Rendered after the description field (e.g. dev environment links). */
-  extraFields?: ReactNode;
-  /** Rendered after the dates (status picker or active switch). */
-  statusField?: ReactNode;
-};
-
-export type SimpleProjectDialogFooterProps = {
-  isSaving: boolean;
-  canSave: boolean;
-  onSave: () => void;
-  /** Shown only when set (editing with delete allowed). */
-  onRequestDelete?: () => void;
 };
 
 export type UseProjectDialogStateOptions<TProject, TValues> = {

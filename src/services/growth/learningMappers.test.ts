@@ -1,11 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import {
-  mapAdsetBenchmark,
-  mapAdsetKpiConfig,
-  mapCampaignBenchmark,
-  mapCampaignKpiConfig,
-} from "@/services/growth/learningMappers";
+import { mapBenchmark, mapKpiConfig } from "@/services/growth/learningMappers";
 import type { BenchmarkRow, KpiConfigRow } from "@/services/growth/learningRows";
 
 const KPI_ROW: KpiConfigRow = {
@@ -55,19 +50,19 @@ const BENCHMARK_ROW: BenchmarkRow = {
 
 describe("KPI config mappers", () => {
   test("campaign uses campaign_id and defaults empty secondary KPIs", () => {
-    const config = mapCampaignKpiConfig(KPI_ROW);
+    const config = mapKpiConfig(KPI_ROW);
     expect(config.campaignId).toBe("camp");
     expect(config.secondaryKpis).toEqual([]);
   });
 
   test("adset puts adset_id in campaignId", () => {
-    expect(mapAdsetKpiConfig({ ...KPI_ROW, adset_id: "set" }).campaignId).toBe("set");
+    expect(mapKpiConfig({ ...KPI_ROW, adset_id: "set" }).campaignId).toBe("set");
   });
 });
 
 describe("benchmark mappers", () => {
   test("campaign maps windows, dropping unparsable ones, and defaults nulls", () => {
-    const benchmark = mapCampaignBenchmark(BENCHMARK_ROW);
+    const benchmark = mapBenchmark(BENCHMARK_ROW);
     expect(benchmark.campaignId).toBe("camp");
     expect(benchmark.bestWindows).toEqual([{ start: "2026-10-12", end: "2026-10-18" }]);
     expect(benchmark.lockedKpis).toEqual([]);
@@ -75,6 +70,6 @@ describe("benchmark mappers", () => {
   });
 
   test("adset puts adset_id in campaignId", () => {
-    expect(mapAdsetBenchmark({ ...BENCHMARK_ROW, adset_id: "set" }).campaignId).toBe("set");
+    expect(mapBenchmark({ ...BENCHMARK_ROW, adset_id: "set" }).campaignId).toBe("set");
   });
 });

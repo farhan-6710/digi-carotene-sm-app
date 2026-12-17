@@ -1,96 +1,35 @@
-import { Plus } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
-
 import { DevProjectDialog } from "@/features/dev-projects/components/DevProjectDialog";
 import { DevProjectsTable } from "@/features/dev-projects/components/DevProjectsTable";
+import type { DevProjectStatusFilterId } from "@/features/dev-projects/constants/devProjectStatus";
 import { useDevProjectDialog } from "@/features/dev-projects/hooks/useDevProjectDialog";
 import { useDevProjectsQuery } from "@/features/dev-projects/hooks/useDevProjectsQuery";
-import type { DevProjectStatusFilterId } from "@/features/dev-projects/constants/devProjectStatus";
+import type { DevProjectListItem } from "@/features/dev-projects/types/types";
 import { filterByDevProjectStatus } from "@/features/dev-projects/utils/devProjectStatusFilterUtils";
-import { PageShell } from "@/shared/components/PageShell";
-import { useDirectoryBulkDelete } from "@/shared/hooks/useDirectoryBulkDelete";
-import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelection";
-import { usePermissions } from "@/shared/hooks/usePermissions";
-import { Button } from "@/shared/ui/button";
-import { matchesListingSearch } from "@/shared/utils/listingSearch";
+import { ProjectDirectoryPage } from "@/features/sm-projects/components/ProjectDirectoryPage";
+import { useProjectDirectory } from "@/features/sm-projects/hooks/useProjectDirectory";
 import { deleteDevProjectsByIds } from "@/services/projects/projectDeleteService";
 
 export function DevProjectsManagementPage() {
-  const { can } = usePermissions();
   const { projects, isLoading, error, setError, reload } = useDevProjectsQuery();
-  const { openAddDialog, openEditDialog, dialog } = useDevProjectDialog({
+  const { openAddDialog, openEditDialog, dialog } = useDevProjectDialog({ reload, setError });
+  const directory = useProjectDirectory<DevProjectListItem, DevProjectStatusFilterId>({
+    projects,
     reload,
-    setError,
-  });
-  const [statusFilter, setStatusFilter] =
-    useState<DevProjectStatusFilterId>("active");
-  const [searchQuery, setSearchQuery] = useState("");
-  const canDelete = can("projects.delete");
-
-  const filteredProjects = useMemo(() => {
-    return filterByDevProjectStatus(projects, statusFilter).filter((project) =>
-      matchesListingSearch(searchQuery, [
-        project.project_name,
-        project.clients?.client_name,
-        project.team_members?.member_name,
-        project.description,
-      ]),
-    );
-  }, [projects, searchQuery, statusFilter]);
-
-  const filteredIds = useMemo(
-    () => filteredProjects.map((project) => project.id),
-    [filteredProjects],
-  );
-  const bulk = useDirectoryBulkSelection(filteredIds);
-  const deleteByIds = useCallback(
-    (ids: string[]) => deleteDevProjectsByIds(ids),
-    [],
-  );
-  const { isDeleting, runBulkDelete } = useDirectoryBulkDelete({
-    deleteByIds,
-    reload,
-    clearSelection: bulk.clear,
-    successMessage: "Selected development projects deleted.",
+    filterByStatus: filterByDevProjectStatus,
+    initialFilter: "active",
+    deleteByIds: deleteDevProjectsByIds,
+    deletedMessage: "Selected development projects deleted.",
   });
 
   return (
-    <PageShell
+    <ProjectDirectoryPage
       heading="Development Projects"
       description="Manage client development projects and environment links."
       error={error}
-      actions={
-        can("projects.create") ? (
-          <Button onClick={openAddDialog}>
-            <Plus className="mr-2 size-4" />
-            Add Project
-          </Button>
-        ) : null
-      }
-      dialog={
-        can("projects.create") || can("projects.update") ? (
-          <DevProjectDialog {...dialog} />
-        ) : null
-      }
+      onAdd={openAddDialog}
+      dialog={<DevProjectDialog {...dialog} />}
     >
-      <DevProjectsTable
-        projects={filteredProjects}
-        isLoading={isLoading}
-        canEdit={can("projects.update")}
-        canDelete={canDelete}
-        selectedIds={bulk.selectedIds}
-        allVisibleSelected={bulk.allVisibleSelected}
-        isDeleting={isDeleting}
-        onToggleSelect={bulk.toggle}
-        onToggleAllVisible={bulk.toggleAllVisible}
-        onClearSelection={bulk.clear}
-        onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-        onEditProject={openEditDialog}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-      />
-    </PageShell>
+      <DevProjectsTable {...directory} isLoading={isLoading} onEditProject={openEditDialog} />
+    </ProjectDirectoryPage>
   );
 }

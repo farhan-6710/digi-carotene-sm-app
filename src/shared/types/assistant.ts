@@ -1,7 +1,4 @@
-/**
- * Gemini generateContent shapes, matching supabase/functions/assistant/gemini.ts.
- * Model turns are sent back exactly as received so thought signatures survive.
- */
+/** Gemini generateContent shapes. Model turns are sent back exactly as received so thought signatures survive. */
 export type AssistantPart = {
   text?: string;
   thought?: boolean;
@@ -20,9 +17,6 @@ export type AssistantContent = {
 };
 
 export type AssistantContext = {
-  /** From BRAND, so the edge function has no hard-coded brand copy. */
-  brandName: string;
-  assistantName: string;
   userName: string;
   today: string;
   currentPath: string;
@@ -34,10 +28,12 @@ export type AssistantContext = {
   postId: string;
 };
 
-export type AssistantStreamEvent =
-  | { type: "text"; text: string }
-  | { type: "done"; content: AssistantContent }
-  | { type: "error"; error: string };
+/** One server-sent event of a streamed Gemini reply. */
+export type GeminiChunk = {
+  candidates?: { content?: { parts?: AssistantPart[] } }[];
+  promptFeedback?: { blockReason?: string };
+  error?: { message?: string };
+};
 
 export type AssistantMessage = {
   id: string;

@@ -16,8 +16,6 @@ export const ME_FILTER_VALUE = "me";
 /** In the reviewer filter, tasks that have no reviewer yet. */
 export const NO_REVIEWER_VALUE = "none";
 
-export const NO_DUE_FILTER = "" as const;
-
 export const TASK_DUE_FILTER_LABELS: Record<TaskDueFilterId, string> = {
   overdue: "Overdue",
   today: "Due today",

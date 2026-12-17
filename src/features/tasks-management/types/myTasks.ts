@@ -31,13 +31,13 @@ export type MyTasksToolbarProps = {
   viewAs: ViewAsPickerProps | null;
 };
 
-export type TasksTabId = "my" | "all";
+type TasksTabId = "my" | "all";
 
 export type TasksTabsProps = { activeId: TasksTabId };
 
 export type MoveTargetId = "today" | "upcoming" | "later";
 
-export type TaskMoveHandler = (task: Task, target: MoveTargetId) => void;
+type TaskMoveHandler = (task: Task, target: MoveTargetId) => void;
 
 export type TaskMoveMenuProps = { task: Task; onMove: TaskMoveHandler };
 

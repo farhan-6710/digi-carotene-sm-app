@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
 import { PageContent } from "@/shared/components/PageContent";
-import { CategoryDonutChart } from "@/features/analytics/components/CategoryDonutChart";
-import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
+import { DonutChart } from "@/shared/components/charts/DonutChart";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
 import { MonthlyTrendChart } from "@/features/analytics/components/MonthlyTrendChart";
 import { SessionActivityGraph } from "@/features/analytics/components/SessionActivityGraph";
 import { PostsTopClientsTable } from "@/features/analytics/components/PostsTopClientsTable";
@@ -43,7 +43,7 @@ export function PostsAnalyticsPanel({
   return (
     <PageContent className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <CategoryDonutChart
+        <DonutChart
           title="Posts by Status"
           description={scopeLabel}
           data={view.statusBreakdown}

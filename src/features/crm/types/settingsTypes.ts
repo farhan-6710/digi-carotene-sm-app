@@ -49,7 +49,7 @@ export type AssignmentRule = {
 
 export type CrmSavedView = { id: string; name: string; query: string };
 
-export type LeadsViewMode = "list" | "board";
+type LeadsViewMode = "list" | "board";
 
 export type CrmUserPreferences = {
   lead_columns: string[];

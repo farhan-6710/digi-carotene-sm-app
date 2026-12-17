@@ -3,7 +3,7 @@ import type {
   OtherProjectListItem,
 } from "@/features/other-projects/types/types";
 
-export type OtherProjectRow = {
+type OtherProjectRow = {
   id: string;
   project_name: string;
   client_id: string;

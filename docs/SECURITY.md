@@ -16,7 +16,7 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 | `team` | `team_member_id` | `/team-portal` |
 | `client` | `client_id` | `/client-portal` |
 
-- Email confirmation is on (2026-12-17). Keep it on: a new login gets its role by matching its email to the roster. Auth emails go through Resend as Supabase custom SMTP, set in the dashboard.
+- Email confirmation is on (2026-12-17). Keep it on: a new login gets its role by matching its email to the roster.
 - Facebook login is a placeholder; do not wire it to the Business Meta app. Google login uses a separate consumer OAuth app.
 - The Account page sets, changes or removes a password (remove only if another identity remains). Reset uses the Supabase email.
 - Deleting a team member or client resets linked profiles to `role = user`.
@@ -67,17 +67,10 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Shoot bookings: only admin and manager update.
 - Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch runs in the browser. Only admins and managers activate benchmarks.
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
-- `growth-proxy` adds the Meta and Google tokens: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
+- `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
+- `gemini-proxy`: team users except sales, and linked clients.
 - Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan` with a token; no table access.
 
 ## Secrets
 
-| Secret | Where |
-|--------|-------|
-| `supabase_url`, publishable key | `config.php`; public by design, the only values `public-config.php` sends |
-| Supabase `service_role` key, Resend key | `config.php`; unused today, never sent to the browser (`.htaccess` blocks the folder) |
-| `GEMINI_API_KEY` | Edge Function secrets |
-| Meta system user token, Google Ads developer token and OAuth client ID, secret and refresh token | Edge Function secrets, used only by `growth-proxy` |
-| FTP credentials | GitHub Actions secrets |
-
-Never commit `.env*`, `config.php` or unfixed vulnerability details (use `*.private.md`, gitignored). Admins use a company email with 2FA.
+Every key and where it lives: [README](../README.md#keys). Never commit `.env*`, `config.php` or unfixed vulnerability details (use `*.private.md`, gitignored). Admins use a company email with 2FA.

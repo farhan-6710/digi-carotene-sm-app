@@ -2,6 +2,7 @@ import type { Adset } from "@/features/growth-and-analytics/types/adsets";
 import { DB } from "@/services/db";
 import { mapAdset, toInsertRow } from "@/services/growth/adsetMappers";
 import type { AdsetMasterInsert, AdsetRow } from "@/services/growth/adsetMappers";
+import { replaceAccountRows } from "@/services/growth/adRowsService";
 import { supabase } from "@/services/supabaseClient";
 
 export async function fetchAdsetsByCampaign(
@@ -35,21 +36,6 @@ export async function fetchAdsetById(
   return mapAdset(data as AdsetRow);
 }
 
-export async function replaceAdsetsForAccount(
-  adAccountId: string,
-  rows: AdsetMasterInsert[],
-): Promise<void> {
-  const { error: deleteError } = await supabase
-    .from(DB.GROWTH_AD_ADSETS.TABLE)
-    .delete()
-    .eq("ad_account_id", adAccountId);
-
-  if (deleteError) throw new Error(deleteError.message);
-  if (rows.length === 0) return;
-
-  const { error: insertError } = await supabase
-    .from(DB.GROWTH_AD_ADSETS.TABLE)
-    .insert(rows.map((row) => toInsertRow(adAccountId, row)));
-
-  if (insertError) throw new Error(insertError.message);
+export function replaceAdsetsForAccount(adAccountId: string, rows: AdsetMasterInsert[]): Promise<void> {
+  return replaceAccountRows(DB.GROWTH_AD_ADSETS, adAccountId, rows.map((row) => toInsertRow(adAccountId, row)));
 }

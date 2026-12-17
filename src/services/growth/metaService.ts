@@ -1,10 +1,5 @@
 import { META_GRAPH_BASE_URL } from "@/features/growth-and-analytics/constants/shared/metaConfig";
 import { formatMetaApiError } from "@/features/growth-and-analytics/utils/meta/metaApiErrors";
-import { mapIgMediaType } from "@/features/growth-and-analytics/utils/meta/metaSyncMappers";
-import {
-  getMetaSyncRange,
-  type MetaSyncRange,
-} from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import { callGrowthProxy } from "@/services/growth/growthProxyService";
 
 type GraphList<T> = { data?: T[]; paging?: { next?: string } };
@@ -73,9 +68,3 @@ export function parseMetaMetricValue(value?: number | { value?: number }): numbe
   if (typeof value?.value === "number") return value.value;
   return 0;
 }
-
-export function getDefaultSyncRange(): MetaSyncRange {
-  return getMetaSyncRange();
-}
-
-export { mapIgMediaType };

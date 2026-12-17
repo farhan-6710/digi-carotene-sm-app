@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { CategoryDonutChart } from "@/features/analytics/components/CategoryDonutChart";
-import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
+import { DonutChart } from "@/shared/components/charts/DonutChart";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
 import { MonthlyTrendChart } from "@/features/analytics/components/MonthlyTrendChart";
 import type { AnalyticsPanelProps } from "@/features/analytics/types/components";
 import { PageContent } from "@/shared/components/PageContent";
@@ -40,7 +40,7 @@ export function AgencyAnalyticsPanel({
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <CategoryDonutChart
+        <DonutChart
           title="Posts by Status"
           description={`Status split for ${periodLabel.toLowerCase()}.`}
           data={view.statusBreakdown}

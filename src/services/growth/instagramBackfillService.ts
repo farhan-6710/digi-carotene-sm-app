@@ -15,7 +15,7 @@ import {
   fetchInstagramBackfillMedia,
   fetchInstagramBackfillProfile,
 } from "@/services/growth/metaInstagramBackfillService";
-import { touchOrganicAccountLastSynced } from "@/services/growth/organicAccountSyncService";
+import { touchOrganicAccountLastSynced } from "@/services/growth/accountSyncService";
 import { type PastPostInsert } from "@/services/growth/pastPostMappers";
 import { replacePastPostsForProfile } from "@/services/growth/pastPostsMetricsMutationsService";
 

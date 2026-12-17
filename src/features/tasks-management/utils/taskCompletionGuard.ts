@@ -1,7 +1,7 @@
 import type { CompletionOverride, OpenItems } from "@/features/tasks-management/types/transitions";
 
 /** Marker the `task_transition` function puts in the error detail when open items stop a completion. */
-export const OPEN_ITEMS_DETAIL = "open_items";
+const OPEN_ITEMS_DETAIL = "open_items";
 
 /** Reads which kinds of open item the database error names: "open_items blockers subtasks". */
 export function parseOpenItems(detail: string | null | undefined): OpenItems | null {

@@ -30,18 +30,6 @@ export type TrendPoint = {
   value: number;
 };
 
-export type CategoryDatum = {
-  key: string;
-  label: string;
-  value: number;
-  color: string;
-};
-
-export type LabeledValue = {
-  label: string;
-  value: number;
-};
-
 export type SpendPoint = {
   date: string;
   label: string;

@@ -7,7 +7,7 @@ import type {
 } from "@/features/tasks-management/types/types";
 
 /** Supabase embeds a relation as an object or a one-item array. */
-export type Rel<T> = T | T[] | null | undefined;
+type Rel<T> = T | T[] | null | undefined;
 
 type TaskFollowerRow = {
   team_member_id: string;

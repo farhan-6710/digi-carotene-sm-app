@@ -2,8 +2,8 @@ import { useMemo } from "react";
 
 import { PageContent } from "@/shared/components/PageContent";
 import { AnalyticsBreakdownTable } from "@/features/analytics/components/AnalyticsBreakdownTable";
-import { CategoryDonutChart } from "@/features/analytics/components/CategoryDonutChart";
-import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
+import { DonutChart } from "@/shared/components/charts/DonutChart";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
 import type { AnalyticsPanelProps } from "@/features/analytics/types/components";
 import {
   buildManagerWorkload,
@@ -31,7 +31,7 @@ export function EmployeesAnalyticsPanel({
   return (
     <PageContent className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <CategoryDonutChart
+        <DonutChart
           title="Team by Role"
           description="Current team composition."
           data={view.roleDistribution}

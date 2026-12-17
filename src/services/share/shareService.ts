@@ -1,117 +1,59 @@
-import type { Post } from "@/features/posts-management/types/types";
-import type { ProductionPlanContent } from "@/features/production-planner/types/types";
 import type { ProductionPlanRow } from "@/features/production-planner/types/rows";
-import { mapProductionPlanRow } from "@/services/production/productionPlanMappers";
-import { mapPostRow, type PostRow } from "@/services/posts/postMappers";
+import type { ProductionPlanContent } from "@/features/production-planner/types/types";
+import type { SharedPlanView, SharedProjectView } from "@/features/share/types/types";
 import type { ProjectListItem } from "@/features/sm-projects/types/types";
-import type {
-  SharedPlanView,
-  SharedProjectView,
-} from "@/features/share/types/types";
+import { mapPostRow, type PostRow } from "@/services/posts/postMappers";
+import { mapProductionPlanRow } from "@/services/production/productionPlanMappers";
+import { normalizeProjectRow, type ProjectRow } from "@/services/projects/projectMappers";
 import { supabase } from "@/services/supabaseClient";
 
-type SharedClient = {
-  id?: string;
-  client_name?: string;
-  email?: string | null;
-} | null;
+type SharedClient = { id?: string; client_name?: string } | null;
+type SharedMember = { id?: string; member_name?: string } | null;
 
-export async function fetchSharedProject(
-  token: string,
-): Promise<SharedProjectView | null> {
-  const { data, error } = await supabase.rpc("fetch_shared_project", {
-    p_token: token,
-  });
+const toClient = (client: SharedClient) =>
+  client?.id ? { id: client.id, client_name: client.client_name ?? "—" } : null;
+const toMember = (member: SharedMember) =>
+  member?.id ? { id: member.id, member_name: member.member_name ?? "—" } : null;
+
+async function fetchShared<T>(rpc: string, token: string): Promise<T | null> {
+  const { data, error } = await supabase.rpc(rpc, { p_token: token });
   if (error) throw error;
-  if (!data) return null;
+  return data as T | null;
+}
 
-  const payload = data as {
-    project: Record<string, unknown> | null;
+/** A project and its posts for a guest with a share link. Null when the link is unknown. */
+export async function fetchSharedProject(token: string): Promise<SharedProjectView | null> {
+  const shared = await fetchShared<{
+    project: ProjectRow | null;
     client: SharedClient;
     manager: ProjectListItem["team_members"];
     posts: PostRow[] | null;
-  };
-  if (!payload.project) return null;
+  }>("fetch_shared_project", token);
+  if (!shared?.project) return null;
 
-  const projectRow = payload.project;
-  const client = payload.client;
-  const project: ProjectListItem = {
-    id: String(projectRow.id),
-    project_name: String(projectRow.project_name ?? ""),
-    client_id: String(projectRow.client_id ?? ""),
-    socials: (projectRow.socials as ProjectListItem["socials"]) ?? null,
-    manager_id: String(projectRow.manager_id ?? ""),
-    start_date: projectRow.start_date
-      ? String(projectRow.start_date)
-      : null,
-    eta_date: projectRow.eta_date ? String(projectRow.eta_date) : null,
-    is_active: Boolean(projectRow.is_active ?? true),
-    committed_single_posts: Number(projectRow.committed_single_posts ?? 0),
-    committed_carousels: Number(projectRow.committed_carousels ?? 0),
-    committed_reels: Number(projectRow.committed_reels ?? 0),
-    committed_stories: Number(projectRow.committed_stories ?? 0),
-    committed_videos: Number(projectRow.committed_videos ?? 0),
-    created_at: String(projectRow.created_at ?? ""),
-    updated_at: String(projectRow.updated_at ?? ""),
-    clients: client?.id
-      ? { id: client.id, client_name: client.client_name ?? "—" }
-      : null,
-    team_members: payload.manager?.id ? payload.manager : null,
-    team_member_ids: [],
-  };
-
-  const nestedProjects = {
-    project_name: project.project_name,
-    clients: project.clients
-      ? { client_name: project.clients.client_name }
-      : null,
-  };
-  const posts: Post[] = (payload.posts ?? []).map((row) =>
-    mapPostRow({ ...row, projects: nestedProjects }),
-  );
-
-  return {
-    project,
-    posts,
-  };
+  const clients = toClient(shared.client);
+  const team_members = shared.manager?.id ? shared.manager : null;
+  const project = normalizeProjectRow({ ...shared.project, clients, team_members }, []);
+  const projects = { project_name: project.project_name, clients };
+  return { project, posts: (shared.posts ?? []).map((row) => mapPostRow({ ...row, projects })) };
 }
 
-export async function fetchSharedProductionPlan(
-  token: string,
-): Promise<SharedPlanView | null> {
-  const { data, error } = await supabase.rpc("fetch_shared_production_plan", {
-    p_token: token,
-  });
-  if (error) throw error;
-  if (!data) return null;
-
-  const payload = data as {
+/** A production plan and its content for a guest with a share link. */
+export async function fetchSharedProductionPlan(token: string): Promise<SharedPlanView | null> {
+  const shared = await fetchShared<{
     plan: ProductionPlanRow | null;
     client: SharedClient;
-    manager: { id?: string; member_name?: string } | null;
-    shoot_incharge: { id?: string; member_name?: string } | null;
+    manager: SharedMember;
+    shoot_incharge: SharedMember;
     items: ProductionPlanContent[] | null;
-  };
-  if (!payload.plan) return null;
+  }>("fetch_shared_production_plan", token);
+  if (!shared?.plan) return null;
 
   const plan = mapProductionPlanRow({
-    ...payload.plan,
-    clients: payload.client?.id
-      ? { id: payload.client.id, client_name: payload.client.client_name ?? "—" }
-      : null,
-    manager: payload.manager?.id
-      ? { id: payload.manager.id, member_name: payload.manager.member_name ?? "—" }
-      : null,
-    shoot_incharge: payload.shoot_incharge?.id
-      ? {
-          id: payload.shoot_incharge.id,
-          member_name: payload.shoot_incharge.member_name ?? "—",
-        }
-      : null,
+    ...shared.plan,
+    clients: toClient(shared.client),
+    manager: toMember(shared.manager),
+    shoot_incharge: toMember(shared.shoot_incharge),
   });
-
-  return {
-    plan,
-    contents: payload.items ?? [],
-  };
+  return { plan, contents: shared.items ?? [] };
 }

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { ChartCard } from "@/features/analytics/components/ChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import {
   SALES_NUMBER_LINK_CLASS,
   SALES_OPEN_STAGES,

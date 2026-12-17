@@ -1,42 +1,14 @@
-import type { ReactNode } from "react";
-
 import type { ContentPostRow, DailyMetricRow } from "@/features/growth-and-analytics/types/content";
 import type {
-  CategoryDatum,
-  LabeledValue,
   SpendPoint,
   SpendTrendGranularity,
 } from "@/features/growth-and-analytics/types/types";
-
-export type GrowthChartCardProps = {
-  title: string;
-  description?: string;
-  action?: ReactNode;
-  isEmpty?: boolean;
-  emptyMessage?: string;
-  className?: string;
-  children: ReactNode;
-};
+import type { CategoryDatum, LabeledValue } from "@/shared/types/charts";
 
 export type GrowthPostsDataChartProps = {
   title: string;
   description?: string;
   rows: DailyMetricRow[];
-};
-
-export type GrowthBarChartProps = {
-  title: string;
-  description?: string;
-  data: LabeledValue[];
-  color?: string;
-  emptyMessage?: string;
-};
-
-export type GrowthDonutChartProps = {
-  title: string;
-  description?: string;
-  data: CategoryDatum[];
-  centerLabel?: string;
 };
 
 export type GrowthSpendChartProps = {

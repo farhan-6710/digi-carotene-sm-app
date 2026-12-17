@@ -1,8 +1,6 @@
 
-import type {
-  EntityPostBreakdown,
-  LabeledValue,
-} from "@/features/analytics/types/types";
+import type { EntityPostBreakdown } from "@/features/analytics/types/types";
+import type { LabeledValue } from "@/shared/types/charts";
 import type { Client } from "@/features/clients-management/types/types";
 import type { Post } from "@/features/posts-management/types/types";
 

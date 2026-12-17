@@ -33,7 +33,7 @@ export function formatIstDateTime(iso: string | null | undefined): string {
   return iso ? dateTimeFormat.format(new Date(iso)) : "";
 }
 
-export function formatInr(amount: number | null | undefined): string {
+function formatInr(amount: number | null | undefined): string {
   return amount === null || amount === undefined ? "" : inrFormat.format(amount);
 }
 

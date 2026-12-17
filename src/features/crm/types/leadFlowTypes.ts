@@ -5,20 +5,6 @@ import type { LeadAttachment, LeadCall, LeadMeeting, LeadNote, LeadTask } from "
 import type { LeadFollowUp } from "@/features/crm/types/followUpTypes";
 import type { IstDateTime, LeadActivityKind } from "@/features/crm/types/timelineTypes";
 
-export type LeadMergeField =
-  | "name"
-  | "company"
-  | "email"
-  | "phone"
-  | "source"
-  | "campaign"
-  | "industry"
-  | "city"
-  | "expected_value_monthly"
-  | "website"
-  | "service_interest"
-  | "owner_id";
-
 export type LeadConvertFormValues = {
   name: string;
   email: string;

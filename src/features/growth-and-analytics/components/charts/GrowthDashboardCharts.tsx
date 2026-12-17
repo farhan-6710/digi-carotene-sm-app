@@ -1,4 +1,5 @@
-import { GrowthDonutChart } from "@/features/growth-and-analytics/components/charts/GrowthDonutChart";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
+import { DonutChart } from "@/shared/components/charts/DonutChart";
 import { GrowthPostsDataChart } from "@/features/growth-and-analytics/components/charts/GrowthPostsDataChart";
 import type { GrowthDashboardChartsProps } from "@/features/growth-and-analytics/types/chartComponents";
 import { PageContent } from "@/shared/components/PageContent";
@@ -20,7 +21,8 @@ export function GrowthDashboardCharts({ isFacebook, postsDataRows, contentTypeSp
       </PageContent>
 
       <PageContent className="space-y-6 lg:col-span-1">
-        <GrowthDonutChart
+        <DonutChart
+          formatValue={formatCompact}
           title={isFacebook ? "Published Posts" : "Posts by Content Type"}
           description={
             isFacebook

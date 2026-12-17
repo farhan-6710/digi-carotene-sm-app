@@ -8,7 +8,7 @@ import {
   type ChartConfig,
 } from "@/shared/ui/chart";
 import { ComboBox } from "@/shared/components/ComboBox";
-import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import {
   DASHBOARD_POSTS_DATA_METRICS,
   type DashboardPostsDataMetric,
@@ -47,7 +47,7 @@ export function GrowthPostsDataChart({
     metricOptions.find((option) => option.value === metric)?.label ?? "Metric";
 
   return (
-    <GrowthChartCard
+    <ChartCard
       title={title}
       description={description}
       isEmpty={data.length === 0}
@@ -103,6 +103,6 @@ export function GrowthPostsDataChart({
           />
         </AreaChart>
       </ChartContainer>
-    </GrowthChartCard>
+    </ChartCard>
   );
 }

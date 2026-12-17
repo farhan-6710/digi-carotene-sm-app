@@ -8,7 +8,7 @@ import type { AdsetMasterInsert } from "@/services/growth/adsetMappers";
 import type { AdsetMetricInsert } from "@/services/growth/adsetMetricMappers";
 import { replaceAdsetMetricsForAccount } from "@/services/growth/adsetMetricsService";
 import { replaceAdsetsForAccount } from "@/services/growth/adsetsService";
-import { touchAdAccountLastSynced } from "@/services/growth/campaignLearningService";
+import { touchAdAccountLastSynced } from "@/services/growth/accountSyncService";
 
 type AdBackfillRows = {
   adsetMasterRows: AdsetMasterInsert[];

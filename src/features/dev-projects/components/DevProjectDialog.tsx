@@ -6,7 +6,7 @@ import {
 } from "@/features/dev-projects/constants/devProjectStatus";
 import type { DevProjectDialogProps } from "@/features/dev-projects/types/components";
 import { SimpleProjectDialog } from "@/features/sm-projects/components/SimpleProjectDialog";
-import type { SimpleProjectFieldChange } from "@/features/sm-projects/types/projectFormFields";
+import type { SimpleProjectFieldChange } from "@/features/sm-projects/types/simpleProjectDialog";
 import { ComboBox } from "@/shared/components/ComboBox";
 
 export function DevProjectDialog(props: DevProjectDialogProps) {

@@ -1,5 +1,8 @@
 import type { AdAccountKind } from "@/features/growth-and-analytics/types/types";
 
+/** Learning tabs with saved benchmarks. Ads have no benchmark of their own. */
+export type LearningLevel = "campaign" | "adset";
+
 export type KpiDirection = "lower" | "higher";
 
 export type BenchmarkMode = "auto" | "manual" | "client_target";
@@ -99,11 +102,6 @@ export type SaveBenchmarkInput = {
   suggestUpdates?: boolean;
   requireApproval: boolean;
   createdBy?: string | null;
-};
-
-export type SaveAdsetBenchmarkInput = Omit<SaveBenchmarkInput, "campaignId"> & {
-  campaignId: string;
-  adsetId: string;
 };
 
 export type AutoBenchmarkPreview = {

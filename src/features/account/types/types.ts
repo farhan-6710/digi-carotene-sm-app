@@ -1,7 +1,5 @@
 import type { AccountStat } from "@/shared/types/account";
 
-export type { AccountStat };
-
 export type AccountCredential = {
   title: string;
   issuer: string;

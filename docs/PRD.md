@@ -80,6 +80,15 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
 - Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
 
+## Growth
+
+- Dashboards for Instagram, Facebook Pages, Meta Ads and Google Ads; **Refetch data** updates an account (90 days). Cancelling keeps the old numbers.
+- **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
+- Gap to benchmark: on track from −10%, below from −25%, then off track. Frequency uses an ideal range.
+- An SM executive's, editor's or client's benchmark waits for an admin or manager.
+- **Pulse** answers questions from the stored data with the user's own access. It cannot change anything.
+- Custom report: PDF for an organic or ad account.
+
 ## Production plans and shoots
 
 - Item: shoot date, context, content pillar, script, reference link, approvals by Manager/Admin, Client and Shoot incharge.

@@ -2,7 +2,7 @@ import { ProjectClientField } from "@/features/sm-projects/components/ProjectCli
 import { ProjectDateFields } from "@/features/sm-projects/components/ProjectDateFields";
 import { ProjectTeamFields } from "@/features/sm-projects/components/ProjectTeamFields";
 import { SimpleProjectDialogFooter } from "@/features/sm-projects/components/SimpleProjectDialogFooter";
-import type { SimpleProjectDialogProps } from "@/features/sm-projects/types/projectFormFields";
+import type { SimpleProjectDialogProps } from "@/features/sm-projects/types/simpleProjectDialog";
 import { hasRequiredProjectFields } from "@/features/sm-projects/utils/projectDialogUtils";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { formFieldClassName } from "@/shared/constants/formStyles";

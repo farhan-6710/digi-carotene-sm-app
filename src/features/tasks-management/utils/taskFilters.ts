@@ -9,11 +9,6 @@ export const EMPTY_TASK_FILTERS: TaskFilters = { assignees: [], reviewers: [], r
 
 export const splitList = (value: string): string[] => value.split(",").map((item) => item.trim()).filter(Boolean);
 
-export function countActiveFilters(filters: TaskFilters): number {
-  return [filters.assignees, filters.reviewers, filters.raisedBy, filters.priorities].filter((list) => list.length > 0).length
-    + (filters.due ? 1 : 0);
-}
-
 export const istDate = (ms: number) => fromTaskDueAt(new Date(ms).toISOString()).eta_date;
 export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 

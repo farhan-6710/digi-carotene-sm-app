@@ -55,9 +55,3 @@ export type CustomReportPlatformStepProps = Pick<CustomReportStepProps, "values"
 export type CustomReportAccountsStepProps = Pick<CustomReportStepProps, "values" | "platformAccounts" | "isAccountsLoading" | "accountsEmpty" | "onAccountsChange">;
 
 export type CustomReportDateStepProps = Pick<CustomReportStepProps, "values" | "onPeriodChange" | "onDateChange">;
-
-export type EmailRecipientChipsProps = {
-  emails: string[];
-  disabled: boolean;
-  onRemove: (email: string) => void;
-};

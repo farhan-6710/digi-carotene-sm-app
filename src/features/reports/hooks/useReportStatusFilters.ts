@@ -7,7 +7,6 @@ import {
   parseReportStatusFilterFromSearchParams,
 } from "@/features/reports/utils/reportsUrlParams";
 import {
-  getDefaultPostStatusFilterState,
   togglePostStatusFilter,
   type PostStatusFilterState,
   type PostStatusFilterTarget,
@@ -73,5 +72,3 @@ export function useReportStatusFilters({
     setSearchParams,
   };
 }
-
-export { getDefaultPostStatusFilterState };

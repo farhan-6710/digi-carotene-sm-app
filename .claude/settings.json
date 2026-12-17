@@ -1,10 +1,11 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(git checkout -q -- supabase/.temp/cli-latest)"
-    ],
     "ask": [
-      "Bash(bun run db:push:*)"
+      "Bash(git push:*)",
+      "Bash(bun run db:push:*)",
+      "Bash(bunx supabase db push:*)",
+      "Bash(bunx supabase functions:*)",
+      "Bash(bunx supabase secrets:*)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -14,6 +15,8 @@
   },
   "sandbox": {
     "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
     "autoAllowBashIfSandboxed": false,
     "network": {
       "allowedDomains": [
@@ -25,7 +28,13 @@
         "api.supabase.com"
       ]
     },
-    "excludedCommands": ["bun run db:push *", "bun run db:status *"]
+    "excludedCommands": [
+      "git push *",
+      "gh *",
+      "bun run db:push *",
+      "bun run db:status *",
+      "bunx supabase *"
+    ]
   },
   "hooks": {
     "Stop": [

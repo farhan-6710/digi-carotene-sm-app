@@ -1,20 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
-import { blockedTooltip, isBlocked, openBlockers } from "@/features/tasks-management/utils/taskDependencies";
+import { blockedTooltip, openBlockers } from "@/features/tasks-management/utils/taskDependencies";
 
 const blocker = (key: string, status: string, deleted_at: string | null = null) => ({ key, status: status as never, deleted_at });
 
 describe("task dependencies", () => {
-  test("is not blocked without blockers", () => {
-    expect(isBlocked([])).toBe(false);
-  });
-
-  test("is blocked while any blocker is open", () => {
-    expect(isBlocked([blocker("DC-1", "done"), blocker("DC-2", "in_progress")])).toBe(true);
-  });
-
-  test("is not blocked when every blocker is done, cancelled or deleted", () => {
-    expect(isBlocked([blocker("DC-1", "done"), blocker("DC-2", "cancelled"), blocker("DC-3", "todo", "2026-01-01")])).toBe(false);
+  test("done, cancelled and deleted blockers do not count", () => {
+    expect(openBlockers([])).toEqual([]);
+    expect(openBlockers([blocker("DC-1", "done"), blocker("DC-2", "cancelled"), blocker("DC-3", "todo", "2026-01-01")])).toEqual([]);
   });
 
   test("lists only open blockers in the tooltip", () => {

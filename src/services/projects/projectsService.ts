@@ -1,79 +1,47 @@
+import type { CreateProjectInput, ProjectSocials, UpdateProjectInput } from "@/features/sm-projects/types/types";
+import type { TeamMemberRole } from "@/features/team-management/constants/teamMemberRoles";
 import { DB } from "@/services/db";
 import { SM_PROJECT_TABLES } from "@/services/db/projectTables";
-import { normalizeProjectRow, type ProjectRow } from "@/services/projects/projectMappers";
-import {
-  fetchActiveSeatMemberIds,
-  fetchAssignedProjectIdsFor,
-} from "@/services/projects/projectSeatsService";
+import { normalizeProjectRow, toProjectColumns } from "@/services/projects/projectMappers";
+import { createProjectStore } from "@/services/projects/projectStoreService";
 import { supabase } from "@/services/supabaseClient";
-import type { ProjectListItem } from "@/features/sm-projects/types/types";
-import type { TeamMemberRole } from "@/features/team-management/constants/teamMemberRoles";
 import { seesAllProjects } from "@/shared/utils/rbac";
 
-const selectProjects = () => supabase.from(DB.PROJECTS.TABLE).select(DB.PROJECTS.SELECT);
+const store = createProjectStore({
+  tables: SM_PROJECT_TABLES,
+  select: DB.PROJECTS.SELECT,
+  toItem: normalizeProjectRow,
+  listOrder: { column: "project_name", ascending: true },
+});
 
-async function withSeats(data: unknown[] | null): Promise<ProjectListItem[]> {
-  const rows = (data ?? []) as ProjectRow[];
-  const teamMap = await fetchActiveSeatMemberIds(SM_PROJECT_TABLES, rows.map((row) => row.id));
-  return rows.map((row) => normalizeProjectRow(row, teamMap.get(row.id) ?? []));
-}
+export const fetchProjects = store.fetchAll;
+export const fetchProjectsScoped = store.fetchScoped;
+export const fetchProjectsByClientId = store.fetchByClientId;
+export const fetchProjectById = store.fetchById;
+export const fetchAssignedProjectIds = store.fetchAssignedIds;
 
-export async function fetchProjects(): Promise<ProjectListItem[]> {
-  const { data, error } = await selectProjects().order("project_name", { ascending: true });
-  if (error) throw error;
-  return withSeats(data);
-}
-
-/** Project ids where the member is manager or an active team assignee. */
-export function fetchAssignedProjectIds(teamMemberId: string): Promise<string[]> {
-  return fetchAssignedProjectIdsFor(SM_PROJECT_TABLES, teamMemberId);
-}
-
-async function fetchProjectsByIds(projectIds: string[]): Promise<ProjectListItem[]> {
-  if (projectIds.length === 0) return [];
-  const { data, error } = await selectProjects()
-    .in("id", projectIds)
-    .order("project_name", { ascending: true });
-  if (error) throw error;
-  return withSeats(data);
-}
-
-/**
- * Projects visible to the current team user.
- * Scope comes from ROLE_ACCESS.seeAllProjects in rbac.ts.
- * Returns `null` = agency-wide; string[] = only those ids (may be empty).
- */
+/** Project ids the team user may see: `null` means all of them, an empty list means none. */
 export async function resolveScopedProjectIds(
   teamRole: TeamMemberRole | null,
   teamMemberId: string | null,
 ): Promise<string[] | null> {
-  // Admin (seeAllProjects) → unfiltered. Everyone else → assigned only.
   if (seesAllProjects(teamRole)) return null;
-  if (!teamMemberId) return [];
-  return fetchAssignedProjectIds(teamMemberId);
+  return teamMemberId ? fetchAssignedProjectIds(teamMemberId) : [];
 }
 
-export async function fetchProjectsScoped(
-  teamRole: TeamMemberRole | null,
-  teamMemberId: string | null,
-): Promise<ProjectListItem[]> {
-  const scopedIds = await resolveScopedProjectIds(teamRole, teamMemberId);
-  if (scopedIds === null) return fetchProjects();
-  return fetchProjectsByIds(scopedIds);
+export const createProject = (input: CreateProjectInput) => store.create(toProjectColumns(input), input);
+
+export function updateProject(projectId: string, input: UpdateProjectInput): Promise<void> {
+  const { isActive } = input;
+  const columns = { ...toProjectColumns(input), ...(isActive !== undefined ? { is_active: isActive } : {}) };
+  return store.update(projectId, columns, input, isActive === false);
 }
 
-export async function fetchProjectsByClientId(clientId: string): Promise<ProjectListItem[]> {
-  const { data, error } = await selectProjects()
-    .eq("client_id", clientId)
-    .order("project_name", { ascending: true });
+/** The only change an SM executive may make to a project. */
+export async function updateProjectSocials(projectId: string, socials: ProjectSocials | null): Promise<void> {
+  const { error } = await supabase
+    .from(DB.PROJECTS.TABLE)
+    .update({ socials: socials || {} })
+    .eq("id", projectId);
   if (error) throw error;
-  return withSeats(data);
-}
-
-export async function fetchProjectById(projectId: string): Promise<ProjectListItem | null> {
-  const { data, error } = await selectProjects().eq("id", projectId).maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
-  const [project] = await withSeats([data]);
-  return project;
 }

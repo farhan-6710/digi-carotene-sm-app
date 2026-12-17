@@ -1,88 +1,134 @@
 # Architecture
 
-## Stack
+## How it works
+
+A React app that runs entirely in the browser and talks straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+
+```
+Browser (React app, static files on Hostinger)
+  ├─ /php/public-config.php   → Supabase URL and public key
+  ├─ Supabase                 → data, login, files, realtime; row level security decides access
+  ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
+  └─ growth-proxy  (edge)     → Meta and Google Ads, with the hidden tokens
+```
 
 | Layer | Choice |
 |-------|--------|
-| UI | React 19, React Router 7, Tailwind 4, shadcn/ui (Radix), Framer Motion, Recharts |
-| Language, build | TypeScript (strict), Vite 8, Bun (packages and tests) |
-| Backend | Supabase: Postgres, Auth, Storage, Realtime, RLS ([DATABASE.md](./DATABASE.md)). No Node API |
-| Edge functions | `supabase/functions/assistant` (Deno, Gemini): the Growth assistant. `supabase/functions/growth-proxy`: Meta and Google calls with the agency tokens |
-| PHP | One file, `scripts/php/public-config.php`, serves the public Supabase values |
-| Crons, email | None |
-| Growth sync | In the browser, through `growth-proxy` ([GROWTH.md](./GROWTH.md)) |
-| Hosting | Static build on Hostinger ([DEPLOY.md](./DEPLOY.md)) |
+| UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
+| Language, build | TypeScript (strict), Vite 8, Bun |
+| Backend | Supabase: Postgres, Auth, Storage, Realtime |
+| Server code | one PHP file and two edge functions, only to keep keys hidden. No crons |
 
-## Layers
+## Edge functions
 
-`page → hook → service → Supabase / Meta / Google`, with presentational components under the page.
+Everything that can run in the browser does. A function only checks the caller, adds a key and passes the reply on.
 
-- `services/supabaseClient.ts` is the single client. Only `services/` imports it.
-- One service function does one job: query, run, throw on error, map to a domain type. No caching.
-- `services/db.ts` merges the table and select maps in `services/db/` (`DB.X.TABLE`, `DB.X.SELECT`).
-- Services are one folder per domain, one level deep. A service belongs to the domain that owns its table.
-- A large service splits into siblings: `<domain><Part>Service.ts`.
-- Query hooks use `shared/hooks/useFetch`. Realtime exists for tasks only (`taskRealtimeService.ts`).
-- A large provider splits into `providers/<x>Context.ts` (context and hook) and `<X>Provider.tsx`.
-- Prop types live in `types/components.ts`, domain types in `types/types.ts`.
-- Imports across folders use `@/`. Exception: `shared/constants/brand.ts` re-exports the root brand manifest.
-- Edge functions: Deno-only code stays in `index.ts` (and the assistant's `gemini.ts`); pure logic stays testable with `bun test`.
+| Function | Adds | Stays in the app |
+|----------|------|------------------|
+| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/growth/assistantService.ts` |
+| `growth-proxy` | the Meta token (or a Page token for Page Insights) and Google sign-in; removes tokens from replies | all queries, syncing and mapping: `services/growth/` |
 
-## Routing
+`_shared/http.ts` holds CORS and the signed-in check.
 
-- `main.tsx` → `app/App.tsx` → `app/router.tsx`, which only joins the tables in `app/routes/`.
-- Growth routes are shared by both portals. Keep route order.
-- Guards `TeamRoute`, `ClientRoute`, `UserRoute` redirect by `profiles.role` ([SECURITY.md](./SECURITY.md)).
-- Portal base paths: `shared/constants/routes.ts`. Layouts: `shared/layouts/`.
+## Code layers
 
-| Portal | Base path | Code |
-|--------|-----------|------|
-| Public and auth | `/`, `/about`, `/auth` | `features/public`, `features/auth` |
-| Team | `/team-portal/*` | most features; shell in `team-portal-shell` |
-| Client | `/client-portal/*` | `client-portal` plus shared pages; shell in `client-portal-shell` |
-| Pending user | `/user-portal` | `user-portal` |
-| Share links | `/share/project/:token`, `/share/plan/:token` | `share` |
+`page → hook → service → Supabase / edge function`, with presentational components under the page.
 
-## Features
+- `src/features/<feature>/` holds pages, components, hooks, utils, types and constants. `src/shared/` is for code used by several features.
+- `src/services/<domain>/` makes every external call. One function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.ts`.
+- Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
+- Imports across folders use `@/`.
+- `app/routes/` holds the route tables. `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
+- `brand_manifest.ts` holds every brand value; app code imports `BRAND` from `@/shared/constants/brand`.
 
-| Folder | What |
-|--------|------|
-| `auth`, `account`, `settings`, `public`, `share`, `user-portal` | sign in, profile, preferences, public pages |
-| `team-dashboard`, `analytics`, `reports`, `notifications` | team overview and inbox |
-| `clients-management`, `team-management` | clients, roster |
-| `sm-projects`, `dev-projects`, `other-projects` | projects |
-| `posts-management`, `post-approvals` | posting calendar, backdated approvals |
-| `production-planner`, `shoot-bookings` | shoot plans, booking slots |
-| `tasks-management`, `chat` | tasks, task and project chat |
-| `growth-and-analytics` | Meta and Google dashboards, learning, reports, assistant |
-| `crm` | Sales CRM |
+| Path | Portal | Code |
+|------|--------|------|
+| `/`, `/about`, `/auth` | public | `public`, `auth` |
+| `/team-portal/*` | team | most features; shell in `team-portal-shell` |
+| `/client-portal/*` | client | `client-portal`; shell in `client-portal-shell` |
+| `/user-portal` | signed up, not linked yet | `user-portal` |
+| `/share/project/:token`, `/share/plan/:token` | guest | `share` |
 
-## Shared hooks and utils
+## Use these before writing your own
 
-UI components are listed in [DESIGN.md](./DESIGN.md).
+UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
 |------|-----|
-| Add / edit / delete dialog state | `shared/hooks/useFormDialogState`; validate before `runSave` |
-| Confirm inside a dialog | `shared/hooks/useDialogConfirm` |
-| One async action with busy, error and toast | `shared/hooks/useAsyncAction` |
 | Load data | `shared/hooks/useFetch` |
+| One async action with busy, error and toast | `shared/hooks/useAsyncAction` |
+| Add / edit / delete dialog | `shared/hooks/useFormDialogState`; confirm with `useDialogConfirm` |
 | Filter, tab or sort in the URL | `shared/hooks/useUrlParam` |
-| Reload on app-wide "updated" events | `shared/hooks/useWindowEvents` |
-| Bulk select in a table | `useBulkSelectColumns`, `useDirectoryBulkSelection`, `useDirectoryBulkDelete` |
-| Action result toast | `showActionToast` in `shared/utils/showToast` |
-| Parser success or error | `Result<T>` in `shared/types/result` |
-| Supabase relation, error text, URL without scheme | `shared/utils/pickRelation`, `errorMessage`, `externalUrl` |
-| Multi-step save | pure planner in `utils/` returns `Result<Step[]>`, a service runs it |
+| Bulk select and delete in a table | `useDirectoryBulkSelection`, `useDirectoryBulkDelete`, `useBulkSelectColumns` |
+| Toast, error text | `shared/utils/showToast`, `errorMessage` |
+| Supabase relation, URL without scheme | `shared/utils/pickRelation`, `externalUrl` |
+| SM, dev and other projects | `services/projects/projectStoreService`; `useProjectDirectory`, `ProjectDirectoryPage`, `useSimpleProjectDialog` in `sm-projects` |
 | Chat thread | `features/chat/hooks/useChatThread` |
-| Task lifecycle action | `tasks-management/hooks/useTransitionFlow` |
-| Quick add parsing | `tasks-management/utils/quickAddParser` |
-| Growth date range on a query | `services/growth/applyMetricDateRange` |
-| Growth backfill progress | `growth-and-analytics/hooks/shared/useBackfillModal` |
-| Growth shared controls and detail pages | `growth-and-analytics/components/shared`, `components/detail` |
+| Task status change | `tasks-management/hooks/useTransitionFlow` |
+| Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
+| Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
+| Growth sync progress | `growth-and-analytics/hooks/shared/useBackfillModal` |
 
-## Brand
+## Growth data
 
-`brand_manifest.ts` at the root holds all brand values. App code imports `BRAND` from `@/shared/constants/brand`. `vite.config.ts` injects the SEO title and description into `index.html`. Routes and storage keys do not come from the manifest. The assistant edge function receives the brand and assistant names with each request.
+Connect and **Refetch** pull data in the browser through `growth-proxy` and store it; dashboards read the stored rows. Windows: posts and ads 90 days, Instagram followers 30 days (Meta's limit). `last_synced_at` changes only after a full sync.
 
-Flows for sign in and access: [SECURITY.md](./SECURITY.md).
+Google ad groups and ads are stored as ad sets and ads, so both platforms share the screens. Google has no reach or frequency; age, gender and placement are Meta only.
+
+## Database
+
+Postgres on Supabase, project `zobqjcjljathvastszep`. Plain, flat tables; tasks and the CRM also use RPCs and triggers. Every table has row level security: a new table needs its own policies.
+
+```
+auth.users → profiles → team_members (team portal) or clients (client portal)
+
+clients
+  ├── sm_projects, dev_projects, other_projects   (manager_id + <kind>_project_team_members seats)
+  │     ├── posts, post_approval_requests         (SM only)
+  │     └── tasks                                 (exactly one project)
+  ├── production_plans → production_plan_items, production_plan_team_members
+  ├── shoot_bookings
+  └── growth_organic_accounts, growth_ad_accounts → metrics, benchmarks
+
+leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
+```
+
+| Table | Know this |
+|-------|-----------|
+| `*_project_team_members`, `production_plan_team_members` | A seat is active while `ended_at` is null. Every admin gets a seat on save |
+| `tasks` | Subtasks are rows with `parent_id`, so lists filter `parent_id is null`. `due_at` is the only due date; `eta_*` in the app are IST labels from it |
+| `task_comments` | Author is a teammate or a client. `deleted_at` is a soft delete |
+| `task_attachments` + bucket `task-attachments` | Private, 50 MB. Path `{task_id}/{uuid}-{name}` |
+| `task_activity`, `lead_stage_history`, `audit_log` | Written by triggers; the app reads |
+| `leads` | `source_detail` is the website form. The website writes only through the RPC `submit_website_lead` (checks fields, honeypot, rate limits) |
+| `crm_picklists` | Stable `key`, so renaming a label keeps reports right |
+| `shoot_bookings` | An exclusion constraint stops overlaps and reserves 30 minutes for travel |
+| `campaign_benchmarks`, `adset_benchmarks` and `*_kpi_config` | Same columns; ad set rows add `adset_id` |
+| `growth_organic_posts_metrics`, `growth_organic_daily_followers` | `account_id` is the Instagram **profile** id |
+| `task_tags`, `subtasks`, `subtask_assignees`, `crm_backup_*` | Unused |
+
+## Decisions
+
+| Decision | Why |
+|----------|-----|
+| Server code only to hide a key | The site deploys as static files with one push, and there is no server to run or patch |
+| Keys in `config.php`, not in the build | A key change needs no rebuild, and the public repo holds no values |
+| One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
+| Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; it is Supabase's default |
+| The database enforces roles; the UI only hides | Anyone can call the API directly |
+| Plain SQL and flat tables, except tasks and the CRM | Easier to read; those two need RPCs and triggers for their workflow |
+| Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
+| Subtasks one level deep; clients are never assignees | Not recorded |
+| A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
+| No emails, reminders or digests since 2026-12-08 | Removed with PHP. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
+
+## Gotchas
+
+- `bunfig.toml` sets `env = false`: nothing reads a `.env` in the project root.
+- Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`.
+- Meta Page Insights reject the system user token (`#190`), so calls pass `asPage` and the proxy swaps in a Page token.
+- Lazy route imports need a literal path.
+- Recharts children must be direct children of the chart.
+- `cn` lets a later class win, so pass overrides last.
+- Post times must come from `posts-management/constants/postSchedule.ts`, in tests too.
+- `bun test`: read the `pass` / `fail` lines.

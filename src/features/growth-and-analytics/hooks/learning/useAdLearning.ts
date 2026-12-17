@@ -7,7 +7,7 @@ import { useFetch } from "@/shared/hooks/useFetch";
 import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/features/growth-and-analytics/constants/learning/campaignLearning";
 import { buildCampaignLearningView } from "@/features/growth-and-analytics/utils/learning/buildCampaignLearningView";
 import { defaultKpisForCampaign } from "@/features/growth-and-analytics/utils/learning/defaultCampaignKpis";
-import { mapAdMetricsToCampaignRows } from "@/features/growth-and-analytics/utils/learning/mapAdMetricsToCampaignRows";
+import { toLearningRows } from "@/features/growth-and-analytics/utils/learning/toLearningRows";
 import { useGrowthSelectedAdAccount } from "@/features/growth-and-analytics/hooks/shared/useGrowthSelectedAdAccount";
 import type {
   CampaignKpiConfig,
@@ -39,7 +39,7 @@ export function useAdLearning(adsetId: string, adId: string) {
     if (!ad && metrics.length === 0) return EMPTY;
     const objective = adset?.performanceGoal ?? null;
     return {
-      dailyRows: mapAdMetricsToCampaignRows(metrics, { objective }),
+      dailyRows: toLearningRows(metrics, objective, (row) => ({ campaignId: row.adId, campaignName: row.adName })),
       adName: ad?.adName ?? metrics[0]?.adName ?? "Ad",
       objective,
     };

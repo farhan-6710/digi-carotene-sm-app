@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
-import { ChartCard } from "@/features/analytics/components/ChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import type { MonthlyTrendChartProps } from "@/features/analytics/types/components";
 import {
   ChartContainer,

@@ -7,8 +7,6 @@ import {
 } from "@/shared/constants/toastStyles";
 import type { ActionToast } from "@/shared/types/formDialog";
 
-export type { ToastType };
-
 export function showToast(
   type: ToastType,
   message: string,
