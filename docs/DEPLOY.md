@@ -21,11 +21,9 @@ Do not upload `src/`, `node_modules/`, or migrations to the web root. Apply data
 
 Workflow: `.github/workflows/deploy.yml` (push to `main` → build → FTP to `public_html/`).
 
-### Deploys paused
+Deploys are on. Every push to `main` updates the live site. Check a run with `gh run list --limit 3`; an upload can take about 8 minutes.
 
-The owner paused deploys on 2026-12-17. The `build-and-deploy` job has `if: false`, so a push to `main` runs the workflow but skips the job and uploads nothing. The live site stays at `a253b6e` (deployed 2026-12-17).
-
-To resume, delete the `if: false` line from the workflow and push to `main`. That push deploys the current `main`. Check it with `gh run list --limit 3`.
+To pause, add `if: false` under `build-and-deploy:` in the workflow and push. To resume, delete that line and push.
 
 If a run fails with `connect ETIMEDOUT …:21`, Hostinger refused the FTP connection and nothing was uploaded; re-run it or push again.
 
@@ -71,19 +69,9 @@ bunx supabase functions deploy growth-proxy --project-ref zobqjcjljathvastszep
 
 Redeploy after any change in that folder. A token change needs only `secrets set`.
 
-**First rollout (2026-12), in this order.** The live site still reads the token columns until step 3.
+The first rollout finished on 2026-12-17: the Meta token is set, and migration `130` dropped the token columns from the database. The function secrets are now the only copy the app uses.
 
-1. Copy the existing tokens from the database into `supabase/functions/.env` (owner kept them, no rotation), then run both commands above. In the Supabase SQL Editor:
-
-   ```sql
-   select platform, access_token, developer_token, oauth_client_id, oauth_client_secret, oauth_refresh_token
-   from growth_ad_accounts;
-   ```
-
-   `META_SYSTEM_USER_TOKEN` is `access_token` of a `meta_ads` row (not a Facebook row in `growth_organic_accounts`: that holds a Page token). The four Google values come from a `google_ads` row. If rows differ, ask before choosing. On 2026-12-17 there were no `google_ads` rows: leave the Google lines out until the first Google account is connected, then take them from Google Ads API Center (developer token) and Google Cloud (OAuth client and refresh token, [GROWTH.md](./GROWTH.md#google-ads--agency-setup-once)).
-2. Check Growth locally (`bun run dev`): Refetch one Meta, one Instagram and one Google account, and open a Facebook Page's Content Performance.
-3. Push and resume deploys ([Deploys paused](#deploys-paused)).
-4. Apply migration `130_drop_growth_tokens.sql` with `bun run db:push`. It drops the token columns, so copy them first (step 1).
+The Google values are not set, because no Google account is connected. Before connecting the first one, take them from Google Ads API Center (developer token) and Google Cloud (OAuth client and refresh token): [GROWTH.md](./GROWTH.md#google-ads--agency-setup-once).
 
 Migrations: [DATABASE.md](./DATABASE.md) (`bun run db:push`).
 

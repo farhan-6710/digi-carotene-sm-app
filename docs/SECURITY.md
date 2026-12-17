@@ -58,8 +58,8 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 
 - Team profiles have full access to most operational tables.
 - Shoot bookings: team reads; only admin and manager update.
-- Growth account rows: no anonymous access (migration 110); they hold no tokens once migration 130 is applied.
-- `growth-proxy` adds the Meta and Google tokens: team users may call any account, a client only an id of their own Growth account (checked through RLS).
+- Growth account rows: no anonymous access (migration 110); they hold no tokens (migration 130).
+- `growth-proxy` adds the Meta and Google tokens: team users may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
 - Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan` with a token; no table access.
 
 ## Secrets

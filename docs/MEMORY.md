@@ -5,7 +5,7 @@ Only what the code does not show. Remove an entry when it stops being true. Task
 ## Decisions
 
 - **No server code** beyond the `assistant` and `growth-proxy` edge functions and `public-config.php`. The browser talks to Supabase.
-- **One agency token set for Growth**, in Edge Function secrets, not per account (migration 130 drops the token columns). Owner decision, 2026-12-17; the existing tokens were kept, not rotated.
+- **One agency token set for Growth**, in Edge Function secrets, not per account (migration 130 dropped the token columns). Owner decision, 2026-12-17; the existing tokens were kept, not rotated.
 - **One key file**, `config.php`. No `.env`, no `VITE_*` keys.
 - **Auth session in `localStorage`** (Supabase default). Owner kept it, 2026-12-17.
 - **Brand manifest at the root** (`brand_manifest.ts`).
