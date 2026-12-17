@@ -13,6 +13,14 @@ describe("metaTargetId", () => {
     expect(metaTargetId("not a url")).toBeNull();
     expect(metaTargetId(42)).toBeNull();
   });
+
+  test("rejects queries that ask for a token or override the method", () => {
+    const base = "https://graph.facebook.com/v23.0/act_1";
+    expect(metaTargetId(`${base}/promote_pages?fields=access_token`)).toBeNull();
+    expect(metaTargetId(`${base}?fields=access_token.as(x)`)).toBeNull();
+    expect(metaTargetId(`${base}?fields=access%5Ftoken`)).toBeNull();
+    expect(metaTargetId(`${base}?method=delete`)).toBeNull();
+  });
 });
 
 describe("withoutToken", () => {
@@ -25,6 +33,21 @@ describe("withoutToken", () => {
     expect(JSON.parse(JSON.stringify(reply))).toEqual({
       data: [1],
       paging: { next: "https://graph.facebook.com/v23.0/1/posts?after=x" },
+    });
+  });
+
+  test("drops tokens nested at any depth", () => {
+    const reply = withoutToken({
+      media: {
+        data: [{ id: "1", access_token: "PAGE" }],
+        paging: { next: "https://graph.facebook.com/v23.0/1/media?access_token=SECRET&after=x" },
+      },
+    });
+    expect(reply).toEqual({
+      media: {
+        data: [{ id: "1" }],
+        paging: { next: "https://graph.facebook.com/v23.0/1/media?after=x" },
+      },
     });
   });
 });

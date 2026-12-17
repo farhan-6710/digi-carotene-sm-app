@@ -4,28 +4,36 @@ const GRAPH_ORIGIN = "https://graph.facebook.com";
 export type MetaRequest = { url: string; asPage?: boolean };
 type Json = Record<string, unknown>;
 
-/** The id a Graph URL is about (`/{version}/{id}/…`), or null when it is not a Graph URL. */
+/**
+ * The id a Graph URL is about (`/{version}/{id}/…`), or null when it is not a Graph URL.
+ * Also null when the query asks for a token or overrides the GET method.
+ */
 export function metaTargetId(rawUrl: unknown): string | null {
   if (typeof rawUrl !== "string") return null;
   try {
     const url = new URL(rawUrl);
     if (url.origin !== GRAPH_ORIGIN) return null;
+    if (url.searchParams.has("method")) return null;
+    if ([...url.searchParams].flat().some((text) => text.includes("access_token"))) return null;
     return url.pathname.split("/")[2] || null;
   } catch {
     return null;
   }
 }
 
-/** Removes the token from a reply: a Page token field and the token inside paging links. */
+/** Matches the token in a link, with the `&` that joins it to the other params. */
+const TOKEN_PARAM = /&access_token=[^&#\s]*|access_token=[^&#\s]*&?/g;
+
+/**
+ * Removes tokens at every depth of a reply. Meta puts the token in each nested paging link,
+ * not only the top one. Unused `previous` links are dropped.
+ */
 export function withoutToken(json: Json): Json {
-  const paging = json.paging as { next?: string } | undefined;
-  const next = paging?.next ? new URL(paging.next) : null;
-  next?.searchParams.delete("access_token");
-  return {
-    ...json,
-    access_token: undefined,
-    paging: paging ? { ...paging, next: next?.toString(), previous: undefined } : undefined,
-  };
+  const text = JSON.stringify(json, (key, value) => {
+    if (key === "access_token" || key === "previous") return undefined;
+    return typeof value === "string" ? value.replace(TOKEN_PARAM, "") : value;
+  });
+  return JSON.parse(text) as Json;
 }
 
 function systemUserToken(): string {
