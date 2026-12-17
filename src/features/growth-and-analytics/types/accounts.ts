@@ -36,7 +36,6 @@ export type OrganicAccountForm = {
   platform: GrowthPlatform;
   accountName: string;
   accountId: string;
-  accessToken: string;
   clientId: string;
   // Only used to seed the client selector label when editing.
   clientName: string;
@@ -50,14 +49,9 @@ export type AdAccountForm = {
   accountName: string;
   /** Meta: act_… · Google: 10-digit customer id (hyphens ok). */
   adAccountId: string;
-  accessToken: string;
   currencyCode: string;
   /** Google Ads MCC / manager id — required when using MCC access. */
   managerId: string;
-  developerToken: string;
-  oauthClientId: string;
-  oauthClientSecret: string;
-  oauthRefreshToken: string;
 };
 
 /** Campaign Learning Tab types (PDF §2, §7, §9). */

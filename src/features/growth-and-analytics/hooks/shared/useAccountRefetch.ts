@@ -3,10 +3,6 @@ import type { AdAccount, OrganicAccount } from "@/features/growth-and-analytics/
 import { isAbortError } from "@/features/growth-and-analytics/utils/shared/backfillProgress";
 import { rerunAdBackfillForAccount } from "@/services/growth/adBackfillService";
 import { triggerGoogleAdAccountBackfill } from "@/services/growth/googleAdBackfillService";
-import {
-  fetchAdAccountAccessToken,
-  fetchOrganicAccessToken,
-} from "@/services/growth/growthAccountsService";
 import { rerunInstagramBackfillForOrganicAccount } from "@/services/growth/instagramBackfillService";
 import { showToast } from "@/shared/utils/showToast";
 
@@ -42,8 +38,7 @@ export function useAccountRefetch() {
 
     beginModal();
     try {
-      const token = await fetchOrganicAccessToken(account.id);
-      await rerunInstagramBackfillForOrganicAccount(account.id, token, progressOptions());
+      await rerunInstagramBackfillForOrganicAccount(account.id, progressOptions());
       await finishSuccess();
     } catch (error) {
       await finishError(error);
@@ -59,8 +54,7 @@ export function useAccountRefetch() {
         return;
       }
 
-      const token = await fetchAdAccountAccessToken(account.id);
-      await rerunAdBackfillForAccount(account.id, account.adAccountId, token, progressOptions());
+      await rerunAdBackfillForAccount(account.id, account.adAccountId, progressOptions());
       await finishSuccess();
     } catch (error) {
       await finishError(error);

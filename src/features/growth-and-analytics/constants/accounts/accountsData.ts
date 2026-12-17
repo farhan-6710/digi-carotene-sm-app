@@ -19,7 +19,6 @@ export const emptyOrganicForm: OrganicAccountForm = {
   platform: "instagram",
   accountName: "",
   accountId: "",
-  accessToken: "",
   clientId: "",
   clientName: "",
 };
@@ -30,13 +29,8 @@ export const emptyAdForm: AdAccountForm = {
   clientName: "",
   accountName: "",
   adAccountId: "",
-  accessToken: "",
   currencyCode: "INR",
   managerId: "",
-  developerToken: "",
-  oauthClientId: "",
-  oauthClientSecret: "",
-  oauthRefreshToken: "",
 };
 
 export const ACCOUNT_SYNC_CANCELLED_MESSAGE =

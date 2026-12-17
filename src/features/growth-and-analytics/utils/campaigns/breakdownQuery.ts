@@ -1,11 +1,11 @@
 import type { DemographicBreakdown } from "@/features/growth-and-analytics/types/demographics";
 import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
-import { getDefaultSyncRange } from "@/services/growth/metaService";
+import { getMetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 
 // Meta insights need an explicit range; "All time" falls back to the sync window.
 export function resolveMetaInsightRange(range: GrowthDateRange) {
   if (range.from && range.to) return { from: range.from, to: range.to };
-  const fallback = getDefaultSyncRange();
+  const fallback = getMetaSyncRange();
   return { from: fallback.from, to: fallback.to };
 }
 

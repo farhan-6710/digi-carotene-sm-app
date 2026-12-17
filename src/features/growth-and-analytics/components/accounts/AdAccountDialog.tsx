@@ -25,7 +25,7 @@ export function AdAccountDialog({
 }: AdAccountDialogProps) {
   const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
   const isGoogle = values.platform === "google_ads";
-  const canSave = canSaveAdAccount(values, isEditing);
+  const canSave = canSaveAdAccount(values);
 
   return (
     <>

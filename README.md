@@ -40,6 +40,7 @@ There is no `.env` file.
 | `resend_api_key`, `resend_from` | `config.php` | unused today | Resend dashboard |
 | Resend SMTP password | Supabase → Authentication → SMTP | sign-up and reset emails | Resend API key |
 | `GEMINI_API_KEY` | Supabase Edge Function secrets | assistant | Google AI Studio |
+| `META_SYSTEM_USER_TOKEN`, `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | Supabase Edge Function secrets | Growth Meta and Google calls | [docs/GROWTH.md](docs/GROWTH.md) |
 | `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` | GitHub Actions secrets | deploy | Hostinger hPanel |
 
 ## Database
@@ -72,7 +73,7 @@ src/app/              router and routes
 src/features/         one folder per feature
 src/services/         all external calls
 src/shared/           shared components, hooks, utils
-supabase/             migrations and the assistant edge function
+supabase/             migrations and the edge functions (assistant, growth-proxy)
 scripts/              PHP config loader, old migrations
 docs/                 documentation
 ```

@@ -5,27 +5,26 @@ import {
   getMetaSyncRange,
   type MetaSyncRange,
 } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
+import { callGrowthProxy } from "@/services/growth/growthProxyService";
 
 type GraphList<T> = { data?: T[]; paging?: { next?: string } };
 
+/** Graph GET through the growth proxy, which adds the token. `asPage` uses the Page's token. */
 export async function graphGet(
   version: string,
   path: string,
   params: Record<string, string>,
+  asPage = false,
 ): Promise<Record<string, unknown>> {
   const url = new URL(`${META_GRAPH_BASE_URL}/${version}/${path}`);
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value);
   }
 
-  let json: Record<string, unknown>;
-  try {
-    const response = await fetch(url.toString());
-    json = (await response.json()) as Record<string, unknown>;
-  } catch {
-    throw new Error("Could not reach Meta. Check your connection and try again.");
-  }
+  return throwOnGraphError(await callGrowthProxy({ provider: "meta", url: url.toString(), asPage }));
+}
 
+function throwOnGraphError(json: Record<string, unknown>): Record<string, unknown> {
   const error = json.error as
     | {
         message?: string;
@@ -47,14 +46,15 @@ export async function graphGetAll<T>(
   version: string,
   path: string,
   params: Record<string, string>,
+  asPage = false,
 ): Promise<T[]> {
-  const first = (await graphGet(version, path, params)) as GraphList<T>;
+  const first = (await graphGet(version, path, params, asPage)) as GraphList<T>;
   const items = [...(first.data ?? [])];
   let next = first.paging?.next;
 
   while (next) {
-    const response = await fetch(next);
-    const page = (await response.json()) as GraphList<T>;
+    const json = await callGrowthProxy({ provider: "meta", url: next, asPage });
+    const page = throwOnGraphError(json) as GraphList<T>;
     items.push(...(page.data ?? []));
     next = page.paging?.next;
   }

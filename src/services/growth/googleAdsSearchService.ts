@@ -1,46 +1,33 @@
-import { GOOGLE_ADS_BASE, normalizeGoogleCustomerId } from "@/services/growth/googleAdsService";
+import { normalizeGoogleCustomerId } from "@/services/growth/googleAdsService";
 import type { GoogleAdsApiSession } from "@/services/growth/googleAdsService";
+import { callGrowthProxy } from "@/services/growth/growthProxyService";
 
-/** GAQL search with pageToken pagination. */
+/** GAQL search with pageToken pagination, through the growth proxy. */
 export async function searchGoogleAds(
   session: GoogleAdsApiSession,
   query: string,
 ): Promise<Record<string, unknown>[]> {
   const customerId = normalizeGoogleCustomerId(session.customerId);
   const managerId = normalizeGoogleCustomerId(session.managerId);
-  const url = `${GOOGLE_ADS_BASE}/customers/${encodeURIComponent(customerId)}/googleAds:search`;
 
   const results: Record<string, unknown>[] = [];
   let pageToken: string | undefined;
 
   do {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        "developer-token": session.developerToken,
-        "login-customer-id": managerId,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        query,
-        ...(pageToken ? { pageToken } : {}),
-      }),
-    });
-
-    const json = (await response.json()) as {
+    const json = (await callGrowthProxy({
+      provider: "google",
+      customerId,
+      managerId,
+      query,
+      pageToken,
+    })) as {
       results?: Record<string, unknown>[];
       nextPageToken?: string;
       error?: { message?: string };
-      message?: string;
     };
 
-    if (!response.ok) {
-      throw new Error(
-        json.error?.message ||
-          json.message ||
-          `Google Ads API error (${response.status}).`,
-      );
+    if (json.error) {
+      throw new Error(json.error.message || "Google Ads API error.");
     }
 
     for (const row of json.results ?? []) {

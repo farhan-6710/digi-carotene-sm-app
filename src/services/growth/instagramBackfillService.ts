@@ -8,7 +8,7 @@ import { mapMediaToInsert, mapMetaMediaTypeToDb } from "@/services/growth/instag
 import { backfillInstagramFollowerHistory } from "@/services/growth/instagramFollowerBackfillService";
 import {
   fetchInstagramProfileByOrganicAccountId,
-  updateInstagramProfileToken,
+  updateInstagramProfileStats,
 } from "@/services/growth/instagramProfilesService";
 import { fetchInstagramBackfillPostInsights } from "@/services/growth/metaInstagramBackfillInsightsService";
 import {
@@ -23,7 +23,6 @@ import { replacePastPostsForProfile } from "@/services/growth/pastPostsMetricsMu
 export async function runInstagramBackfill(
   profileId: string,
   instagramId: string,
-  accessToken: string,
   organicAccountId: string,
   options?: BackfillProgressOptions,
 ): Promise<number> {
@@ -35,10 +34,10 @@ export async function runInstagramBackfill(
     label: "Reading your Instagram profile…",
   });
 
-  const profile = await fetchInstagramBackfillProfile(instagramId, accessToken);
+  const profile = await fetchInstagramBackfillProfile(instagramId);
   assertBackfillNotAborted(options?.signal);
 
-  const media = await fetchInstagramBackfillMedia(instagramId, accessToken);
+  const media = await fetchInstagramBackfillMedia(instagramId);
   assertBackfillNotAborted(options?.signal);
 
   const recentMedia = media.filter((item) =>
@@ -57,7 +56,7 @@ export async function runInstagramBackfill(
     assertBackfillNotAborted(options?.signal);
     const item = recentMedia[index];
     const mediaType = mapMetaMediaTypeToDb(item.media_type, item.media_product_type);
-    const insights = await fetchInstagramBackfillPostInsights(item.id, accessToken);
+    const insights = await fetchInstagramBackfillPostInsights(item.id);
     posts.push(mapMediaToInsert(item, mediaType, insights));
     reportBackfillProgress(options, {
       completed: index + 1,
@@ -75,11 +74,10 @@ export async function runInstagramBackfill(
     label: "Updating follower history…",
   });
 
-  await backfillInstagramFollowerHistory(profileId, instagramId, accessToken, options?.signal);
+  await backfillInstagramFollowerHistory(profileId, instagramId, options?.signal);
 
-  await updateInstagramProfileToken(
+  await updateInstagramProfileStats(
     profileId,
-    accessToken,
     profile.followersCount,
     profile.username,
   );
@@ -97,7 +95,6 @@ export async function runInstagramBackfill(
 
 export async function rerunInstagramBackfillForOrganicAccount(
   organicAccountId: string,
-  accessToken: string,
   options?: BackfillProgressOptions,
 ): Promise<number> {
   const profile = await fetchInstagramProfileByOrganicAccountId(organicAccountId);
@@ -106,7 +103,6 @@ export async function rerunInstagramBackfillForOrganicAccount(
   return runInstagramBackfill(
     profile.id,
     profile.instagramId,
-    accessToken,
     organicAccountId,
     options,
   );

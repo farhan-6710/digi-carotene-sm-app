@@ -7,10 +7,10 @@
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui (Radix), Framer Motion, Recharts |
 | Language, build | TypeScript (strict), Vite 8, Bun (packages and tests) |
 | Backend | Supabase: Postgres, Auth, Storage, Realtime, RLS ([DATABASE.md](./DATABASE.md)). No Node API |
-| Edge function | `supabase/functions/assistant` (Deno, Gemini): the Growth assistant |
+| Edge functions | `supabase/functions/assistant` (Deno, Gemini): the Growth assistant. `supabase/functions/growth-proxy`: Meta and Google calls with the agency tokens |
 | PHP | One file, `scripts/php/public-config.php`, serves the public Supabase values |
 | Crons, email | None |
-| Growth sync | In the browser ([GROWTH.md](./GROWTH.md)) |
+| Growth sync | In the browser, through `growth-proxy` ([GROWTH.md](./GROWTH.md)) |
 | Hosting | Static build on Hostinger ([DEPLOY.md](./DEPLOY.md)) |
 
 ## Layers
@@ -26,7 +26,7 @@
 - A large provider splits into `providers/<x>Context.ts` (context and hook) and `<X>Provider.tsx`.
 - Prop types live in `types/components.ts`, domain types in `types/types.ts`.
 - Imports across folders use `@/`. Exception: `shared/constants/brand.ts` re-exports the root brand manifest.
-- Edge function: Deno-only code stays in `index.ts` and `gemini.ts`; pure logic stays testable with `bun test`.
+- Edge functions: Deno-only code stays in `index.ts` (and the assistant's `gemini.ts`); pure logic stays testable with `bun test`.
 
 ## Routing
 
@@ -83,6 +83,6 @@ UI components are listed in [DESIGN.md](./DESIGN.md).
 
 ## Brand
 
-`brand_manifest.ts` at the root holds all brand values. App code imports `BRAND` from `@/shared/constants/brand`. `vite.config.ts` injects the SEO title and description into `index.html`. Routes and storage keys do not come from the manifest. The edge function receives the brand and assistant names with each request.
+`brand_manifest.ts` at the root holds all brand values. App code imports `BRAND` from `@/shared/constants/brand`. `vite.config.ts` injects the SEO title and description into `index.html`. Routes and storage keys do not come from the manifest. The assistant edge function receives the brand and assistant names with each request.
 
 Flows for sign in and access: [SECURITY.md](./SECURITY.md).

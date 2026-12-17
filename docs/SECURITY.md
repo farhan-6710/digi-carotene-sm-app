@@ -58,7 +58,8 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 
 - Team profiles have full access to most operational tables.
 - Shoot bookings: team reads; only admin and manager update.
-- Growth account rows hold tokens: no anonymous access (migration 110).
+- Growth account rows: no anonymous access (migration 110); they hold no tokens once migration 130 is applied.
+- `growth-proxy` adds the Meta and Google tokens: team users may call any account, a client only an id of their own Growth account (checked through RLS).
 - Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan` with a token; no table access.
 
 ## Secrets
@@ -68,7 +69,7 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 | `supabase_url`, publishable key | `config.php`; public by design, the only values `public-config.php` sends |
 | Supabase `service_role` key, Resend key | `config.php`; unused today, never sent to the browser (`.htaccess` blocks the folder) |
 | `GEMINI_API_KEY` | Edge Function secrets |
-| Meta and Google Ads tokens | `growth_ad_accounts`, `growth_organic_accounts` rows |
+| Meta system user token, Google Ads developer token and OAuth client ID, secret and refresh token | Edge Function secrets, used only by `growth-proxy` |
 | FTP credentials | GitHub Actions secrets |
 
 Never commit `.env*`, `config.php` or unfixed vulnerability details (use `*.private.md`, gitignored). Admins use a company email with 2FA.

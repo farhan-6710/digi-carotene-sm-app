@@ -20,14 +20,12 @@ type IgBackfillProfile = {
 
 export async function fetchInstagramBackfillProfile(
   instagramId: string,
-  accessToken: string,
 ): Promise<IgBackfillProfile> {
   const data = await graphGet(
     META_API_VERSION.instagramBackfill,
     instagramId,
     {
       fields: "followers_count,username",
-      access_token: accessToken,
     },
   );
 
@@ -39,7 +37,6 @@ export async function fetchInstagramBackfillProfile(
 
 export async function fetchInstagramBackfillMedia(
   instagramId: string,
-  accessToken: string,
 ): Promise<IgBackfillMediaItem[]> {
   return graphGetAll<IgBackfillMediaItem>(
     META_API_VERSION.instagramBackfill,
@@ -48,7 +45,6 @@ export async function fetchInstagramBackfillMedia(
       fields:
         "id,caption,media_type,media_product_type,timestamp,like_count,comments_count,media_url,thumbnail_url",
       limit: "100",
-      access_token: accessToken,
     },
   );
 }

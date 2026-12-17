@@ -6,7 +6,6 @@ on:
 
 jobs:
   build-and-deploy:
-    if: false # deploys paused by the owner; remove this line to resume
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -24,6 +23,7 @@ jobs:
         run: |
           mkdir -p deployment-bundle
           cp -r dist/* deployment-bundle/
+          cp -r docs deployment-bundle/docs
           # Keys live only in public_html/php/config.php (never uploaded). The app reads the
           # public Supabase values from public-config.php; .htaccess blocks everything else.
           mkdir -p deployment-bundle/php

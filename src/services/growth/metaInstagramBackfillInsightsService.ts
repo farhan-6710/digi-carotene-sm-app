@@ -14,7 +14,6 @@ function parseInsightMetricValue(
 
 export async function fetchInstagramBackfillPostInsights(
   mediaId: string,
-  accessToken: string,
 ): Promise<{ reach: number; impressions: number; saves: number; shares: number; reposts: number }> {
   async function fetchMetric(metric: string): Promise<number> {
     try {
@@ -24,7 +23,6 @@ export async function fetchInstagramBackfillPostInsights(
         {
           metric,
           period: "lifetime",
-          access_token: accessToken,
         },
       )) as { data?: Array<{ name?: string; values?: Array<{ value?: number }> }> };
 
@@ -49,7 +47,6 @@ export async function fetchInstagramBackfillPostInsights(
 
 export async function fetchInstagramBackfillFollowerGainByDay(
   instagramId: string,
-  accessToken: string,
   range: MetaSyncRange,
 ): Promise<Array<{ date: string; gained: number }>> {
   const data = (await graphGet(
@@ -60,7 +57,6 @@ export async function fetchInstagramBackfillFollowerGainByDay(
       since: range.sinceUnix,
       until: range.untilUnix,
       metric: "follower_count",
-      access_token: accessToken,
     },
   )) as { data?: IgInsightMetric[] };
 

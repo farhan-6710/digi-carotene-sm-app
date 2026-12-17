@@ -4,7 +4,8 @@ Only what the code does not show. Remove an entry when it stops being true. Task
 
 ## Decisions
 
-- **No server code** beyond the assistant edge function and `public-config.php`. The browser talks to Supabase.
+- **No server code** beyond the `assistant` and `growth-proxy` edge functions and `public-config.php`. The browser talks to Supabase.
+- **One agency token set for Growth**, in Edge Function secrets, not per account (migration 130 drops the token columns). Owner decision, 2026-12-17; the existing tokens were kept, not rotated.
 - **One key file**, `config.php`. No `.env`, no `VITE_*` keys.
 - **Auth session in `localStorage`** (Supabase default). Owner kept it, 2026-12-17.
 - **Brand manifest at the root** (`brand_manifest.ts`).
@@ -18,8 +19,7 @@ Only what the code does not show. Remove an entry when it stops being true. Task
 ## Gotchas
 
 - `bunfig.toml` sets `env = false`: the app reads no `.env`, and the Claude sandbox blocks the read, which made Bun exit silently.
-- Meta Page Insights reject the raw system-user token (`#190`); the app exchanges it for a Page token. `(#10)` means the asset is not assigned to the system user.
-- Some browsers block Google Ads REST (CORS). There is no server fallback.
+- Meta Page Insights reject the raw system-user token (`#190`); `growth-proxy` exchanges it for a Page token (`asPage`). `(#10)` means the asset is not assigned to the system user.
 - Instagram follower history is capped at 30 days by Meta.
 - A missing Supabase value in `config.php` gives a blank app. Local dev needs the `php` CLI.
 - Supabase CLI 3 targets a local stack by default; the `db:*` scripts pass `--remote`.

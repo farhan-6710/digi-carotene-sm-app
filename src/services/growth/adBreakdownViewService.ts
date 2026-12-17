@@ -1,12 +1,10 @@
 import type { CampaignDemographicTableView, DemographicBreakdown } from "@/features/growth-and-analytics/types/demographics";
 import { buildCampaignDemographicTableView } from "@/features/growth-and-analytics/utils/campaigns/campaignDemographicBreakdown";
 import { extractResultActionTypes } from "@/features/growth-and-analytics/utils/meta/metaConversions";
-import { fetchAdAccountAccessToken } from "@/services/growth/growthAccountsService";
 import { type AdBreakdownScope, fetchAdBreakdownInsights } from "@/services/growth/metaAdBreakdownService";
 
 /** Meta age / gender / placement insights for one campaign, ad set or ad, as table rows. */
 export async function fetchAdBreakdownTableView(
-  accountId: string,
   metaAdAccountId: string,
   metaRange: { from: string; to: string },
   scope: AdBreakdownScope,
@@ -14,13 +12,11 @@ export async function fetchAdBreakdownTableView(
   breakdownKey: string,
   metaBreakdownParam: string,
 ): Promise<CampaignDemographicTableView> {
-  const accessToken = await fetchAdAccountAccessToken(accountId);
   const isPlacement = breakdownKey === "placement";
 
   const [primaryInsights, resultInsights] = await Promise.all([
     fetchAdBreakdownInsights(
       metaAdAccountId,
-      accessToken,
       metaRange,
       scope,
       metaBreakdownParam,
@@ -30,7 +26,6 @@ export async function fetchAdBreakdownTableView(
     isPlacement
       ? fetchAdBreakdownInsights(
           metaAdAccountId,
-          accessToken,
           metaRange,
           scope,
           "",
@@ -42,7 +37,6 @@ export async function fetchAdBreakdownTableView(
     breakdownKey === "age,gender"
       ? await fetchAdBreakdownInsights(
           metaAdAccountId,
-          accessToken,
           metaRange,
           scope,
           "age",

@@ -15,14 +15,12 @@ export type MetaAdset = {
 
 export async function fetchAdsetMasters(
   adAccountId: string,
-  accessToken: string,
 ): Promise<MetaAdset[]> {
   const id = adAccountId.startsWith("act_") ? adAccountId : `act_${adAccountId}`;
   return graphGetAll<MetaAdset>(META_API_VERSION.ads, `${id}/adsets`, {
     fields:
       "id,name,campaign_id,status,optimization_goal,targeting,publisher_platforms,facebook_positions,instagram_positions",
     limit: "100",
-    access_token: accessToken,
   });
 }
 
@@ -41,13 +39,11 @@ export type MetaAd = {
 
 export async function fetchAdMasters(
   adAccountId: string,
-  accessToken: string,
 ): Promise<MetaAd[]> {
   const id = adAccountId.startsWith("act_") ? adAccountId : `act_${adAccountId}`;
   return graphGetAll<MetaAd>(META_API_VERSION.ads, `${id}/ads`, {
     fields:
       "id,name,adset_id,campaign_id,status,creative{thumbnail_url,body,title}",
     limit: "100",
-    access_token: accessToken,
   });
 }
