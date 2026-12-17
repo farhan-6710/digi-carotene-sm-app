@@ -81,4 +81,4 @@ docs/                 documentation
 
 [Product](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [Database](docs/DATABASE.md) · [Security](docs/SECURITY.md) · [Deploy](docs/DEPLOY.md) · [Growth setup](docs/GROWTH.md) · [Tasks](docs/TASKS.md) · [Rules](docs/RULES.md) · [Brand](brand_manifest.ts)
 
-A push to `main` deploys the live site. The repository is public: never commit secrets.
+A push to `main` deploys the live site, but deploys are paused: [docs/DEPLOY.md](docs/DEPLOY.md#deploys-paused). The repository is public: never commit secrets.
