@@ -20,3 +20,6 @@ export const AUTH_PAGE_COPY: Record<AuthFormType, { title: string; description: 
     description: `Enter a new password for your ${BRAND.name} account.`,
   },
 };
+
+export const SIGNUP_CONFIRM_MESSAGE =
+  "Check your email and open the link to finish creating your account.";

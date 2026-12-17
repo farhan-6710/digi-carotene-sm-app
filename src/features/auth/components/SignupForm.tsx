@@ -23,6 +23,7 @@ export function SignupForm() {
     setPassword,
     error,
     setError,
+    notice,
     isSubmitting,
     handleSubmit,
     clearError,
@@ -66,6 +67,7 @@ export function SignupForm() {
         />
 
         {error ? <AuthFormAlert message={error} variant="error" /> : null}
+        {notice ? <AuthFormAlert message={notice} variant="success" /> : null}
 
         <Button
           type="submit"

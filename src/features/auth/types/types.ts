@@ -1,3 +1,4 @@
+import type { AuthError } from "@supabase/supabase-js";
 export type AuthRedirectInput = {
   requestedPath: string | null | undefined;
   homePath: string;
@@ -9,3 +10,8 @@ export type AuthRedirectInput = {
 export type AuthLocationState = {
   from?: { pathname?: string; search?: string };
 } | null;
+
+export type SignUpResult = {
+  error: AuthError | null;
+  needsConfirmation: boolean;
+};

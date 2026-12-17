@@ -42,3 +42,6 @@ scripts/php/config.php
 
 # Third-party reference screenshots (contain people's names; repo is public)
 src/features/crm/ref-screenshots-from-harmony/
+
+# Replaced files awaiting review
+_to_delete/

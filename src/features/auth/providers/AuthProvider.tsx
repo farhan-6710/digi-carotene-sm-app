@@ -15,8 +15,8 @@ import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
 import {
   signInWithEmail,
   signInWithOAuthProvider,
-  signUpWithEmail,
 } from "@/services/auth/authService";
+import { signUpWithEmail } from "@/services/auth/authPasswordService";
 import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 
 export function AuthProvider({ children }: { children: ReactNode }) {

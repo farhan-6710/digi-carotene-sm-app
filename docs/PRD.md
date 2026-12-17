@@ -1,0 +1,96 @@
+# Product
+
+Service management for **Digi Carotene**, a digital marketing agency. The team plans and publishes social content, runs projects, shoots and sales, and reports on organic and ads performance. Each client has a portal for their own brand.
+
+Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](./product/specs/).
+
+## Users
+
+| User | Lands on |
+|------|----------|
+| Team member | `/team-portal` |
+| Client | `/client-portal` |
+| Signed up, not yet linked | `/user-portal` |
+| Guest with a link | view-only shared project or plan |
+| Visitor | public site and sign in |
+
+## Team portal
+
+| Area | Path under `/team-portal` | What |
+|------|------|------|
+| Dashboard | `dashboard` | client stats, publishing chart, to-dos, today's and missed posts, Needs Attention |
+| Team | `team-management` | roster; member's projects and plans |
+| Clients | `clients-management` | brands (active or not), their projects and plans |
+| Projects | `projects-management`, `dev-projects-management`, `other-projects-management` | SM, Dev, Other; optional start and ETA |
+| Commitments | `project-commitments` | committed post counts |
+| Postings | `posts-management` | month calendar; filters in the URL |
+| Tasks | `tasks`, `tasks/all` | below |
+| Production planner | `production-planner` | plans per client |
+| Shoot bookings | `shoot-bookings` | every client booking |
+| Sales CRM | `crm` | below |
+| Notifications | `notifications` | inbox and backdated-post approvals |
+| Analytics, Reports | `analytics`, `reports` | agency activity; posts per client for a date range |
+| Growth | `growth-and-analytics` | organic, ads, learning benchmarks, accounts, custom reports, assistant (Pulse) |
+| Account, Settings | `account`, `settings` | password, theme, preferences |
+
+## Client portal
+
+Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approval per item), Shoot bookings (book, cancel), Growth (own accounts), Account.
+
+## Projects and posts
+
+- One SM project is one social engagement; another set of social accounts means another project. Dev and Other are separate engagements.
+- Marking a project inactive (or a dev project completed) ends active seats. Reopening does not restore them.
+- Post statuses: Editing, Sent for approval, Changes suggested, Approved, Scheduled, Posted.
+- An SM executive's backdated post waits for approval by the project manager or an admin.
+
+## Tasks
+
+- A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
+- Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
+- **My Tasks** groups by Overdue, Today, Upcoming, Later and more; drag to reschedule (an overdue task needs a reason). Admins and managers can view as a teammate.
+- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only).
+- **Create**: quick add from a phrase, full form, duplicate with subtasks.
+- **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, checklist, dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
+- Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
+- Comments and task changes update live; rows show unread counts.
+- Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
+- Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/taskShortcuts.ts`).
+
+## Sales CRM
+
+Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%20-%20Developer%20Spec%20v1.pdf) (R1a and R1b built; R2 out of scope).
+
+| Screen | What |
+|--------|------|
+| Today | work queue and side rail; My leads, Everyone or one person |
+| Leads | status strip, filters, saved views, bulk actions, deleted leads, export, add |
+| Board | drag by stage; open and weighted value |
+| Meetings | upcoming and past |
+| Overview | funnel, lost reasons, sources, reps, activity |
+| Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
+| Lead page | key facts, contact actions, timeline, next steps |
+
+- 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
+- Win chance comes from the stage; `lead_score` is unused.
+- Fallback owner: the one in settings, else the oldest admin.
+- A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
+- Picklist values are switched off, never deleted. Deleted leads can be restored.
+- Follow-up quick picks default to 11 AM (10 AM–7 PM IST).
+- Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
+- Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
+
+## Production plans and shoots
+
+- Item: shoot date, context, content pillar, script, reference link, approvals by Manager/Admin, Client and Shoot incharge.
+- "Shoot completed" unlocks after all three approvals.
+- Clients book slots: 08:00–22:00 in 30-minute steps, at least 30 minutes, up to 60 days ahead. Others' times are hidden; 30 minutes are reserved after each booking for travel.
+
+## Share links and notifications
+
+- Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
+- Notification types: approvals, tasks, CRM.
+
+## Out of scope (V1)
+
+Facebook login, email and scheduled reminders, share-token rotation, Sales CRM R2.

@@ -3,9 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { execFileSync } from "child_process";
-import { readFileSync } from "fs";
-
-type BrandSeo = { title: string; description: string };
+import { BRAND } from "./brand_manifest";
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -16,21 +14,10 @@ function escapeHtmlAttr(value: string): string {
 }
 
 function brandIndexHtmlPlugin(): Plugin {
-  const manifestPath = path.resolve(__dirname, "brandManifest.json");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
-    seo: BrandSeo;
-  };
-
   return {
     name: "brand-index-html",
     transformIndexHtml(html) {
-      const title = manifest.seo?.title?.trim() ?? "";
-      const description = manifest.seo?.description?.trim() ?? "";
-      if (!title || !description) {
-        throw new Error(
-          "brandManifest.json seo.title and seo.description must be non-empty.",
-        );
-      }
+      const { title, description } = BRAND.seo;
       return html
         .replaceAll("%BRAND_SEO_TITLE%", escapeHtmlAttr(title))
         .replaceAll("%BRAND_SEO_DESCRIPTION%", escapeHtmlAttr(description));

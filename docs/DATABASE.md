@@ -13,7 +13,7 @@ Files live in `supabase/migrations/` as `NNN_<name>.sql` (`112`, `113`, …). Th
 3. `bun run db:push` — applies pending files to production. Non-interactive / agent runs: `bun run db:push -- --yes`.
 4. Supabase connector `apply_migration` is fine too (name = file name without `.sql`).
 
-SQL rules: [RULES.md §7](./RULES.md#7-sql-v1).
+SQL rules: plain, simple SQL; flat tables and simple filters over RPCs and triggers (tasks are the exception, [D13](./task-management.md#decisions)). Schema and RLS changes need the owner's approval.
 
 ## CLI setup (once per machine)
 
@@ -29,8 +29,8 @@ No local Docker stack in V1 — no `config.toml` / `config.jsonc` required for p
 
 ## History
 
-- `001`–`111` in [`scripts/migrations/`](../../scripts/migrations): hand-applied archive; add nothing new there.
-- Fresh database: run archive `001_initial_schema.sql` (see its [README](../../scripts/migrations/README.md)), then `bun run db:push` for `112+`.
+- `001`–`111` in [`scripts/migrations/`](../scripts/migrations): hand-applied archive; add nothing new there.
+- Fresh database: run archive `001_initial_schema.sql` (see its [README](../scripts/migrations/README.md)), then `bun run db:push` for `112+`.
 
 ---
 
@@ -72,7 +72,7 @@ leads   (flat CRM table — not tied to a client in V1)
   └── lead_calls
 ```
 
-Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#feature-rules). No SM project, no post.
+Domain rules (client, projects, posts, tasks): [PRD.md](./PRD.md). No SM project, no post.
 
 ---
 
@@ -93,6 +93,8 @@ Domain rules (client, projects, posts, tasks): [PRD.md](../product/PRD.md#featur
 | `post_approval_requests` | Executive backdated posts waiting on manager/admin |
 | `notifications` | Team inbox (`approval`, `post_digest`, `task`, `task_digest`) |
 | `tasks` | Task on **one** of SM (`sm_project_id`), Dev (`dev_project_id`), or Other (`other_project_id`); raiser, multi-assignees, priority, due date (`due_at`), status |
+| `task_checklist_items` | Checklist on a task |
+| `task_dependencies` | Task blocked by another task |
 | `task_followers` | People who follow a task (team only) |
 | `task_activity` | Task change history, written by a database trigger; the app only reads it |
 | `task_saved_views` | Saved All tasks views (URL query), private or shared with the team |
@@ -129,7 +131,7 @@ Types for the UI live in `src/features/<feature>/types/types.ts` — not duplica
 
 ## RLS
 
-Policies, roles and share-link functions: [SECURITY.md](./SECURITY.md#row-level-security-v1).
+Policies, roles and share-link functions: [SECURITY.md](./SECURITY.md#row-level-security).
 
 ---
 

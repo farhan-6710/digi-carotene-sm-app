@@ -13,21 +13,10 @@ Upload to the web root (`public_html/`):
 1. **Everything inside `dist/`** after `bun run build` (`index.html`, `assets/`, etc.).
 2. **Root `.htaccess`** from the repo (SPA fallback so React Router paths work):
 
-```apache
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-RewriteRule ^index\.html$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-l
-RewriteRule . /index.html [L]
-</IfModule>
-```
 
-`docs/` is not uploaded. There is no PHP and no cron. `public_html/php/` holds `config.php` (keys), `public-config.php` (public Supabase values) and an `.htaccess` that blocks everything else: [php-features.md](./php-features.md).
+`docs/` is not uploaded. There is no cron. `public_html/php/` holds `config.php` (keys), `public-config.php` (public Supabase values) and an `.htaccess` that blocks everything else.
 
-Do not upload `src/`, `node_modules/`, or migrations to the web root. Apply database changes with `bun run db:push` (see [database.md](./database.md)), not on Hostinger.
+Do not upload `src/`, `node_modules/`, or migrations to the web root. Apply database changes with `bun run db:push` (see [DATABASE.md](./DATABASE.md)), not on Hostinger.
 
 ## GitHub Actions deploy
 
@@ -45,7 +34,7 @@ No app keys are GitHub secrets. If `config.php` is missing a Supabase value, the
 
 Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` to Auth URL allow-list. Google OAuth: authorized redirect `https://zobqjcjljathvastszep.supabase.co/auth/v1/callback`.
 
-Meta + Google Ads connect and on-demand refetch: [growth-integrations.md](./growth-integrations.md).
+Meta + Google Ads connect and on-demand refetch: [GROWTH.md](./GROWTH.md).
 
 The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; set its `GEMINI_API_KEY` secret once, and redeploy after any change in that folder:
 
@@ -53,5 +42,5 @@ The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`
 bunx supabase functions deploy assistant --project-ref zobqjcjljathvastszep
 ```
 
-Migrations: [database.md](./database.md) (`bun run db:push`).
+Migrations: [DATABASE.md](./DATABASE.md) (`bun run db:push`).
 

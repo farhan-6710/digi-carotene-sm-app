@@ -1,6 +1,7 @@
 import type { SocialLinkItem } from "@/features/public/types/types";
 import { AUTH_FORM_TYPES } from "@/features/auth/constants/auth";
 import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
+import { BRAND } from "@/shared/constants/brand";
 
 export const footerCompanyLinks = [
   { label: "Home", to: "/" },
@@ -14,10 +15,9 @@ export const footerPortalLinks = [
 ] as const;
 
 export const socialLinks: SocialLinkItem[] = [
-  { platform: "facebook", href: "https://facebook.com", label: "Facebook" },
-  { platform: "instagram", href: "https://instagram.com", label: "Instagram" },
-  { platform: "linkedin", href: "https://linkedin.com", label: "LinkedIn" },
-  { platform: "youtube", href: "https://youtube.com", label: "YouTube" },
+  { platform: "facebook", href: BRAND.socials.facebook, label: "Facebook" },
+  { platform: "instagram", href: BRAND.socials.instagram, label: "Instagram" },
+  { platform: "linkedin", href: BRAND.socials.linkedin, label: "LinkedIn" },
 ];
 
 export const PUBLIC_INPUT_CLASS =
