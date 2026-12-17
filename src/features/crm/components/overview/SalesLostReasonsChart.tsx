@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
 import { UNSPECIFIED_LOST_REASON } from "@/features/crm/constants/salesDashboard";
 import type { SalesSectionProps } from "@/features/crm/types/salesComponents";
 import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";

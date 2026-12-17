@@ -26,12 +26,6 @@ export type AdAccount = {
   lastSyncedAt: string | null;
 };
 
-export type Currency = {
-  code: string;
-  name: string;
-  symbol: string;
-};
-
 export type OrganicAccountForm = {
   platform: GrowthPlatform;
   accountName: string;

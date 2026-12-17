@@ -5,18 +5,15 @@ import type {
   DateWindow,
 } from "@/features/growth-and-analytics/types/benchmarks";
 import { parseWindow } from "@/services/growth/learningDaterange";
-import type {
-  AdsetBenchmarkRow,
-  AdsetKpiConfigRow,
-  BenchmarkRow,
-  KpiConfigRow,
-} from "@/services/growth/learningRows";
+import type { BenchmarkRow, KpiConfigRow } from "@/services/growth/learningRows";
 
-function mapKpiConfigRow(row: KpiConfigRow, scopeId: string): CampaignKpiConfig {
+// An ad set row puts its ad set id in `campaignId`, so both levels share the learning utils.
+
+export function mapKpiConfig(row: KpiConfigRow): CampaignKpiConfig {
   return {
     id: row.id,
     adAccountId: row.ad_account_id,
-    campaignId: scopeId,
+    campaignId: row.adset_id ?? row.campaign_id,
     primaryKpi: row.primary_kpi as CampaignKpiKey,
     primaryDirection: row.primary_direction,
     secondaryKpis: (row.secondary_kpis ?? []) as CampaignKpiKey[],
@@ -26,7 +23,7 @@ function mapKpiConfigRow(row: KpiConfigRow, scopeId: string): CampaignKpiConfig 
   };
 }
 
-function mapBenchmarkRow(row: BenchmarkRow, scopeId: string): CampaignBenchmark {
+export function mapBenchmark(row: BenchmarkRow): CampaignBenchmark {
   const windows = (row.best_windows ?? [])
     .map(parseWindow)
     .filter((w): w is DateWindow => Boolean(w));
@@ -34,7 +31,7 @@ function mapBenchmarkRow(row: BenchmarkRow, scopeId: string): CampaignBenchmark 
   return {
     id: row.id,
     adAccountId: row.ad_account_id,
-    campaignId: scopeId,
+    campaignId: row.adset_id ?? row.campaign_id,
     platform: row.platform,
     mode: row.mode,
     method: row.method,
@@ -63,22 +60,4 @@ function mapBenchmarkRow(row: BenchmarkRow, scopeId: string): CampaignBenchmark 
     newBestDismissedUntil: row.new_best_dismissed_until,
     createdAt: row.created_at,
   };
-}
-
-export function mapCampaignKpiConfig(row: KpiConfigRow): CampaignKpiConfig {
-  return mapKpiConfigRow(row, row.campaign_id);
-}
-
-export function mapCampaignBenchmark(row: BenchmarkRow): CampaignBenchmark {
-  return mapBenchmarkRow(row, row.campaign_id);
-}
-
-/** Map to CampaignKpiConfig — campaignId holds adset_id for shared Learning UI. */
-export function mapAdsetKpiConfig(row: AdsetKpiConfigRow): CampaignKpiConfig {
-  return mapKpiConfigRow(row, row.adset_id);
-}
-
-/** Map to CampaignBenchmark — campaignId holds adset_id for shared Learning UI. */
-export function mapAdsetBenchmark(row: AdsetBenchmarkRow): CampaignBenchmark {
-  return mapBenchmarkRow(row, row.adset_id);
 }

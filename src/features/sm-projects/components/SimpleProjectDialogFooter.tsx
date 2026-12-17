@@ -1,4 +1,4 @@
-import type { SimpleProjectDialogFooterProps } from "@/features/sm-projects/types/projectFormFields";
+import type { SimpleProjectDialogFooterProps } from "@/features/sm-projects/types/simpleProjectDialog";
 import { Button } from "@/shared/ui/button";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 

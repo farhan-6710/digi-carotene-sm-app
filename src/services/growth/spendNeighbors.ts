@@ -1,6 +1,6 @@
 type SpendRow = { id: string; spend: number };
 
-type SpendNeighbors = { previousId: string | null; nextId: string | null };
+export type SpendNeighbors = { previousId: string | null; nextId: string | null };
 
 /** Sums spend per id, orders ids by total spend (highest first) and returns the ids around `currentId`. */
 export function findSpendNeighbors(rows: SpendRow[], currentId: string): SpendNeighbors {

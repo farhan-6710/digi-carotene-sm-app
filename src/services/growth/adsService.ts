@@ -2,6 +2,7 @@ import type { Ad } from "@/features/growth-and-analytics/types/ads";
 import { DB } from "@/services/db";
 import { mapAd, toInsertRow } from "@/services/growth/adMappers";
 import type { AdMasterInsert, AdRow } from "@/services/growth/adMappers";
+import { replaceAccountRows } from "@/services/growth/adRowsService";
 import { supabase } from "@/services/supabaseClient";
 
 export async function fetchAdsByAdset(
@@ -35,21 +36,6 @@ export async function fetchAdById(
   return mapAd(data as AdRow);
 }
 
-export async function replaceAdsForAccount(
-  adAccountId: string,
-  rows: AdMasterInsert[],
-): Promise<void> {
-  const { error: deleteError } = await supabase
-    .from(DB.GROWTH_AD_AD.TABLE)
-    .delete()
-    .eq("ad_account_id", adAccountId);
-
-  if (deleteError) throw new Error(deleteError.message);
-  if (rows.length === 0) return;
-
-  const { error: insertError } = await supabase
-    .from(DB.GROWTH_AD_AD.TABLE)
-    .insert(rows.map((row) => toInsertRow(adAccountId, row)));
-
-  if (insertError) throw new Error(insertError.message);
+export function replaceAdsForAccount(adAccountId: string, rows: AdMasterInsert[]): Promise<void> {
+  return replaceAccountRows(DB.GROWTH_AD_AD, adAccountId, rows.map((row) => toInsertRow(adAccountId, row)));
 }

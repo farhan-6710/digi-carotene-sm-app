@@ -11,6 +11,8 @@ export type KpiConfigRow = {
   id: string;
   ad_account_id: string;
   campaign_id: string;
+  /** Only in the ad set tables. */
+  adset_id?: string;
   primary_kpi: string;
   primary_direction: KpiDirection;
   secondary_kpis: string[] | null;
@@ -23,6 +25,8 @@ export type BenchmarkRow = {
   id: string;
   ad_account_id: string;
   campaign_id: string;
+  /** Only in the ad set tables. */
+  adset_id?: string;
   platform: AdAccountKind;
   mode: BenchmarkMode;
   method: BenchmarkMethod | null;
@@ -51,7 +55,3 @@ export type BenchmarkRow = {
   new_best_dismissed_until: string | null;
   created_at: string;
 };
-
-export type AdsetKpiConfigRow = KpiConfigRow & { adset_id: string };
-
-export type AdsetBenchmarkRow = BenchmarkRow & { adset_id: string };

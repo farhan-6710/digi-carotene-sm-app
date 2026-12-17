@@ -81,7 +81,3 @@ export function formatIstDateTime(iso: string | null | undefined): string {
 export function formatIstDate(iso: string | null | undefined): string {
   return iso ? dateLabel.format(new Date(iso)) : "—";
 }
-
-export function formatIstValue(value: IstDateTime): string {
-  return formatIstDateTime(istDueAt(value).toISOString());
-}

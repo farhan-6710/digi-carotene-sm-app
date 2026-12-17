@@ -26,16 +26,11 @@ dist-ssr
 *.sln
 *.sw?
 
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Hostinger / GoDaddy PHP crons — do not commit after adding secrets
+# Secrets: site keys (config.php) and edge function secrets (supabase/functions/.env)
 scripts/php/config.php
-.vercel
 .env*
+!.env.example
+.vercel
 
 # Local-only notes (this repository is public)
 *.private.md

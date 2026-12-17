@@ -2,7 +2,6 @@ import { useCallback, useMemo } from "react";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { Post } from "@/features/posts-management/types/types";
-import type { Slot } from "@/features/posts-management/types/postCalendarSlots";
 import { postsToSlots } from "@/features/posts-management/utils/postsSlots";
 import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import { fetchPostsForMonth } from "@/services/posts/postsService";
@@ -60,5 +59,3 @@ export function usePostsQuery(year: number, month: number) {
     getSlot,
   };
 }
-
-export type { Slot };

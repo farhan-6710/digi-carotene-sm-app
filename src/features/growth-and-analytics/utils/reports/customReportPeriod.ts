@@ -69,7 +69,3 @@ export function formatCustomReportPeriodLabel(from: string, to: string): string 
     return `${from} – ${to}`;
   }
 }
-
-export function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-}

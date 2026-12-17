@@ -20,82 +20,57 @@ function metaRawMessage(error: MetaGraphError | string): string {
   return apiMsg || userTitle || "Meta rejected the request.";
 }
 
-/**
- * Maps Meta Graph errors to short, actionable copy.
- * Only remaps clear cases — otherwise returns Meta’s message (not a guess).
- */
-export function formatMetaApiError(
-  errorOrMessage: MetaGraphError | string,
-  accountName?: string,
-): string {
-  const message = metaRawMessage(errorOrMessage);
-  const normalized = message.toLowerCase();
-  const code =
-    typeof errorOrMessage === "object" ? errorOrMessage.code : undefined;
-  const label = accountName ? ` (${accountName})` : "";
+const includesAny = (text: string, phrases: string[]) => phrases.some((phrase) => text.includes(phrase));
 
-  // Wrong / unknown account or object id (often looks like a permission error from Meta).
-  if (
-    normalized.includes("does not exist") ||
-    normalized.includes("unsupported get request") ||
-    normalized.includes("nonexisting field") ||
-    normalized.includes("invalid id") ||
-    normalized.includes("unknown path components") ||
-    code === 803
-  ) {
+const NOT_FOUND = [
+  "does not exist",
+  "unsupported get request",
+  "nonexisting field",
+  "invalid id",
+  "unknown path components",
+];
+const BAD_TOKEN = [
+  "session has expired",
+  "error validating access token",
+  "invalid oauth access token",
+  "access token expired",
+];
+/** Meta often says "permission" for a wrong or unlinked ad account too. */
+const NOT_ASSIGNED = ["access this object", "access the object", "not authorized", "cannot access"];
+
+/**
+ * Maps Meta Graph errors to short, actionable copy. The first match wins, so the order matters.
+ * Only clear cases are remapped; anything else keeps Meta's own message.
+ */
+export function formatMetaApiError(errorOrMessage: MetaGraphError | string, accountName?: string): string {
+  const message = metaRawMessage(errorOrMessage);
+  const text = message.toLowerCase();
+  const code = typeof errorOrMessage === "object" ? errorOrMessage.code : undefined;
+  const label = accountName ? ` (${accountName})` : "";
+  const systemUser = `${BRAND.name}’s system user`;
+
+  if (code === 803 || includesAny(text, NOT_FOUND)) {
     return `Meta could not find this account id${label}. Check the Account ID and try again.`;
   }
 
-  if (
-    normalized.includes("session has expired") ||
-    normalized.includes("error validating access token") ||
-    normalized.includes("invalid oauth access token") ||
-    normalized.includes("access token expired") ||
-    code === 190
-  ) {
-    // (#190) is also used for Page-token-required; check that next via message.
-    if (
-      normalized.includes("page access token") ||
-      normalized.includes("page access")
-    ) {
-      return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user (ANALYZE or higher).`;
-    }
+  // (#190) means a bad token, or that the call needs a Page token.
+  const isTokenError = code === 190 || includesAny(text, BAD_TOKEN);
+  if (text.includes("page access token") || (isTokenError && text.includes("page access"))) {
+    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${systemUser} (ANALYZE or higher).`;
+  }
+  if (isTokenError) {
     return `Meta access token expired${label}. An admin needs to set a new system user token in the growth-proxy secrets.`;
   }
 
-  if (
-    normalized.includes("page access token") ||
-    (code === 190 && normalized.includes("page"))
-  ) {
-    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user (ANALYZE or higher).`;
+  // (#10) almost always means the asset is not assigned to the agency system user.
+  if (code === 10 || text.includes("application does not have permission")) {
+    return `${BRAND.name}’s token cannot access this Meta account${label}. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to ${systemUser} (full control). Regenerating the same token will not fix it. Meta said: ${message}`;
   }
 
-  // (#10) = app/token cannot act on this object. Almost never “regenerate token
-  // with more scopes” — the asset is usually not assigned to the agency
-  // system user (or partner access was never accepted).
-  if (
-    code === 10 ||
-    normalized.includes("application does not have permission")
-  ) {
-    return `${BRAND.name}’s token cannot access this Meta account${label}. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to ${BRAND.name}’s system user (full control). Regenerating the same token will not fix it. Meta said: ${message}`;
-  }
-
-  // Real missing-permission cases — do not treat “object not accessible” as insights.
-  if (
-    (normalized.includes("permission") || code === 200) &&
-    !normalized.includes("does not exist") &&
-    !normalized.includes("unsupported get request")
-  ) {
-    // Meta often says “permission” for a wrong/unlinked ad account too.
-    if (
-      normalized.includes("access this object") ||
-      normalized.includes("access the object") ||
-      normalized.includes("not authorized") ||
-      normalized.includes("cannot access")
-    ) {
-      return `This Meta account id is not available with the pasted token${label}. Confirm the Account ID is correct and assigned to ${BRAND.name}’s system user.`;
-    }
-    return `Missing Meta permissions${label}. Use a token with insights access for this account. Meta said: ${message}`;
+  if (code === 200 || text.includes("permission")) {
+    return includesAny(text, NOT_ASSIGNED)
+      ? `This Meta account id is not available with the pasted token${label}. Confirm the Account ID is correct and assigned to ${systemUser}.`
+      : `Missing Meta permissions${label}. Use a token with insights access for this account. Meta said: ${message}`;
   }
 
   return message;

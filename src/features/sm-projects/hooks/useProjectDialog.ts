@@ -17,7 +17,7 @@ import {
   createProject,
   updateProject,
   updateProjectSocials,
-} from "@/services/projects/projectMutationsService";
+} from "@/services/projects/projectsService";
 
 export function useProjectDialog({ reload, setError }: ProjectDialogHookOptions) {
   const [socialsOnly, setSocialsOnly] = useState(false);

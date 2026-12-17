@@ -1,39 +1,12 @@
+import type { ProjectTableProps, ProjectTableRowProps } from "@/features/sm-projects/types/projectDirectory";
 import type { ProjectFormSeeds } from "@/features/sm-projects/types/projectDialog";
 import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
-import type {
-  CreateOtherProjectInput,
-  OtherProjectListItem,
-  UpdateOtherProjectInput,
-} from "@/features/other-projects/types/types";
+import type { OtherProjectListItem } from "@/features/other-projects/types/types";
 import type { OtherProjectFormValues } from "@/features/other-projects/utils/otherProjectFormUtils";
 
-export type OtherProjectsTableProps = {
-  projects: OtherProjectListItem[];
-  isLoading: boolean;
-  canEdit: boolean;
-  canDelete?: boolean;
-  selectedIds?: string[];
-  allVisibleSelected?: boolean;
-  isDeleting?: boolean;
-  onToggleSelect?: (projectId: string) => void;
-  onToggleAllVisible?: () => void;
-  onClearSelection?: () => void;
-  onBulkDelete?: () => void | Promise<void>;
-  onEditProject: (project: OtherProjectListItem) => void;
-  statusFilter: ActiveStatusFilterId;
-  onStatusFilterChange: (value: ActiveStatusFilterId) => void;
-  searchQuery: string;
-  onSearchQueryChange: (query: string) => void;
-};
+export type OtherProjectsTableProps = ProjectTableProps<OtherProjectListItem, ActiveStatusFilterId>;
 
-export type OtherProjectsTableRowProps = {
-  project: OtherProjectListItem;
-  canEdit: boolean;
-  canDelete?: boolean;
-  selected?: boolean;
-  onToggleSelect?: (projectId: string) => void;
-  onEditProject: (project: OtherProjectListItem) => void;
-};
+export type OtherProjectsTableRowProps = ProjectTableRowProps<OtherProjectListItem>;
 
 export type OtherProjectDialogProps = {
   open: boolean;
@@ -54,5 +27,3 @@ export type OtherProjectProfileCardProps = {
   project: OtherProjectListItem;
   hideClientLink?: boolean;
 };
-
-export type { CreateOtherProjectInput, UpdateOtherProjectInput };

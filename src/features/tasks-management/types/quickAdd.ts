@@ -4,7 +4,7 @@ import type { TaskPriority } from "@/features/tasks-management/types/types";
 
 export type TaskType = (typeof TASK_TYPES)[number];
 
-export type QuickAddDue = {
+type QuickAddDue = {
   /** `2026-12-20` */
   date: string;
   /** `5:00 PM` */

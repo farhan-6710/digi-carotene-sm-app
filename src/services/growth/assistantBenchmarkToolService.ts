@@ -3,8 +3,8 @@ import {
   text,
   withAccountParam,
 } from "@/features/growth-and-analytics/assistant/utils/assistantToolArgs";
-import { fetchActiveBenchmark } from "@/services/growth/campaignBenchmarkService";
-import { fetchCampaignKpiConfig } from "@/services/growth/campaignLearningService";
+import { fetchBenchmark } from "@/services/growth/benchmarkService";
+import { fetchKpiConfig } from "@/services/growth/kpiConfigService";
 
 export const getCampaignBenchmark: AssistantTool = async (_userId, args, ctx) => {
   const adAccountId = text(args, "ad_account_id");
@@ -13,8 +13,8 @@ export const getCampaignBenchmark: AssistantTool = async (_userId, args, ctx) =>
     return { error: "ad_account_id and campaign_id are required." };
   }
   const [benchmark, kpiConfig] = await Promise.all([
-    fetchActiveBenchmark(adAccountId, campaignId),
-    fetchCampaignKpiConfig(adAccountId, campaignId),
+    fetchBenchmark("campaign", adAccountId, campaignId, "active"),
+    fetchKpiConfig("campaign", adAccountId, campaignId),
   ]);
   return {
     campaignId,

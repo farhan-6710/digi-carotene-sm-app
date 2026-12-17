@@ -1,6 +1,6 @@
 import type { LeadOutcome } from "@/features/crm/types/leadActionTypes";
 
-export type LeadFollowUpStatus = "pending" | "didnt_respond" | "done";
+type LeadFollowUpStatus = "pending" | "didnt_respond" | "done";
 
 export type LeadFollowUp = {
   id: string;

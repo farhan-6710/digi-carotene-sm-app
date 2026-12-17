@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
-import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import { renderLearningChartReferences } from "@/features/growth-and-analytics/components/learning/learningChartReferences";
 import { learningChartConfig } from "@/features/growth-and-analytics/constants/learning/learningChart";
 import type { LearningPerformanceChartProps } from "@/features/growth-and-analytics/types/learningComponents";
@@ -34,7 +34,7 @@ export function LearningPerformanceChart({
   );
 
   return (
-    <GrowthChartCard
+    <ChartCard
       title={`${kpiLabel(chartKpi)} vs benchmark`}
       description={description}
       isEmpty={plottedCount === 0}
@@ -96,6 +96,6 @@ export function LearningPerformanceChart({
           />
         </LineChart>
       </ChartContainer>
-    </GrowthChartCard>
+    </ChartCard>
   );
 }

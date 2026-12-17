@@ -9,10 +9,10 @@ import type {
 } from "@/features/growth-and-analytics/types/benchmarks";
 import type { CampaignMetricRow } from "@/features/growth-and-analytics/types/campaigns";
 import type { CampaignLearningView } from "@/features/growth-and-analytics/types/learning";
-import type { CampaignBenchmarkFormInput } from "@/features/growth-and-analytics/types/learningHooks";
+import type { BenchmarkFormInput } from "@/features/growth-and-analytics/types/learningHooks";
 
 /** What the drawer hands to `onSave`; the learning hook adds account, scope and approval fields. */
-export type BenchmarkSaveFields = CampaignBenchmarkFormInput;
+export type BenchmarkSaveFields = BenchmarkFormInput;
 
 export type SetBenchmarkDrawerProps = {
   open: boolean;

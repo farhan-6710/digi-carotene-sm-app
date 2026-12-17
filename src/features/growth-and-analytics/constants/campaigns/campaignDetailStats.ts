@@ -1,38 +1,31 @@
-import type { GrowthCampaignDetailView } from "@/features/growth-and-analytics/types/campaigns";
-
-type GrowthCampaignDetailStatItem = {
-  label: string;
-  getValue: (view: GrowthCampaignDetailView) => number;
-  valueClassName?: string;
-  format?: "currency" | "percent" | "compact";
+/** Totals a campaign, ad set or ad detail card can show. */
+type DetailTotals = {
+  spend: number;
+  impressions: number;
+  reach: number;
+  clicks: number;
+  ctr: number;
+  conversions: number;
 };
 
-export const growthCampaignDetailStatItems: GrowthCampaignDetailStatItem[] = [
-  {
-    label: "Spend",
-    getValue: (view) => view.spend,
-    format: "currency",
-  },
-  {
-    label: "Impressions",
-    getValue: (view) => view.impressions,
-    format: "compact",
-  },
-  {
-    label: "Clicks",
-    getValue: (view) => view.clicks,
-    format: "compact",
-  },
-  {
-    label: "CTR",
-    getValue: (view) => view.ctr,
-    format: "percent",
-    valueClassName: "text-primary",
-  },
-  {
-    label: "Conversions",
-    getValue: (view) => view.conversions,
-    format: "compact",
-    valueClassName: "text-primary",
-  },
+type DetailStatItem<Key extends keyof DetailTotals = keyof DetailTotals> = {
+  key: Key;
+  label: string;
+  format: "currency" | "percent" | "compact";
+  valueClassName?: string;
+};
+
+/** Ad set and ad stats, in order. */
+export const DETAIL_STAT_ITEMS: DetailStatItem[] = [
+  { key: "spend", label: "Spend", format: "currency" },
+  { key: "impressions", label: "Impressions", format: "compact" },
+  { key: "reach", label: "Reach", format: "compact" },
+  { key: "clicks", label: "Clicks", format: "compact" },
+  { key: "ctr", label: "CTR", format: "percent", valueClassName: "text-primary" },
+  { key: "conversions", label: "Conversions", format: "compact", valueClassName: "text-primary" },
 ];
+
+/** A campaign card leaves out reach. */
+export const CAMPAIGN_DETAIL_STAT_ITEMS = DETAIL_STAT_ITEMS.filter(
+  (item): item is DetailStatItem<Exclude<keyof DetailTotals, "reach">> => item.key !== "reach",
+);

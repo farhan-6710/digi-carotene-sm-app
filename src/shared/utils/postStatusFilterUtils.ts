@@ -9,7 +9,7 @@ export type PostStatusFilterState = {
   statuses: StatusKey[];
 };
 
-export function getDefaultPostStatusFilterState(): PostStatusFilterState {
+function getDefaultPostStatusFilterState(): PostStatusFilterState {
   return { showAll: true, statuses: [] };
 }
 

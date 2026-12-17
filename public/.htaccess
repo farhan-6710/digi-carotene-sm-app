@@ -1,0 +1,9 @@
+# Single-page app: any URL that is not a real file or folder is handled by React Router.
+# Vite copies this file into dist/, so it is uploaded with the build.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+</IfModule>

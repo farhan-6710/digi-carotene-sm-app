@@ -1,26 +1,26 @@
 # Tasks
 
-Last updated: 2026-12-17 15:17 IST. Update after every change, with the date and time. History is in `git log`.
+Last updated: 2026-12-17 15:58 IST. Update after every change, with the date and time. History is in `git log`.
 
 ## Now
 
-- Team roles are enforced in the database (Done, below). Check the first manager and sales logins when they are added.
-- Tasks UI redesign (UI only): shell, All tasks, My Tasks, drawer and task page are live. Dialogs (step 4) not started.
-- Live site: runs `main`. Database: migrations through `132` applied.
+- After the simplification refactor is live: delete the old `assistant` edge function. Until then the live site still uses it.
+- Tasks UI redesign: shell, All tasks, My Tasks, drawer and task page are live. Dialogs (step 4) not started.
+- Database: migrations through `132` applied. Check the first manager and sales logins when they are added.
 
 ## Waiting on the owner
 
 - [ ] Supabase: sign up once with a new email to check the confirmation email arrives (Resend as custom SMTP, `/auth?form-type=login` allow-listed). Then review existing users.
-- [ ] Check the Tasks page on the live site, including the redesigned shell, lists, drawer and task page. Tell Sai the answers to D8–D10 and D19.
+- [ ] Check the Tasks page on the live site, including the redesigned shell, lists, drawer and task page. Tell Sai what changed: people "dependencies" became followers, clients are never assignees, clients see only tasks marked visible to them, and emoji reactions were left out.
 - [ ] Signed-in check of the CRM screens and restyled tables.
-- [ ] Ask Pulse one question on the live site.
 - [ ] Delete the Hostinger crons. Keep `public_html/php/config.php`.
-- [ ] Google Ads: set the four Google secrets before connecting the first account ([GROWTH.md](./GROWTH.md#google-ads--agency-setup-once)).
+- [ ] Google Ads: set the four Google secrets before connecting the first account ([DEPLOY.md](./DEPLOY.md#connect-google-ads)).
 
 ## Done
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-17 15:58 | Simplification refactor: edge functions cut to two small proxies (`gemini-proxy` and `growth-proxy` deployed, Pulse checked), shared project and Growth code, 7 docs, strict sandbox for Claude Code |
 | 2026-12-17 15:17 | **Confirm email** is on in Supabase (checked) |
 | 2026-12-17 15:15 | Team roles enforced in the database: migrations `131` and `132` applied, `growth-proxy` redeployed. Checked live with one login of each kind in use (admin, SM executive, editor, client, unlinked) and logged out. No manager or sales login exists yet; those roles were tested only in a local copy |
 | 2026-12-17 | Unused root `.env` and `.env.local` removed; `VITE_*` GitHub secrets deleted |
@@ -30,13 +30,23 @@ Last updated: 2026-12-17 15:17 IST. Update after every change, with the date and
 | 2026-12-17 | Website leads: migration `129` applied, test leads deleted, new Apps Script in place and `migrateOldTabs` run (confirmed by the owner). Site forms call `submit_website_lead`; every lead is also copied to the Google Sheet |
 | 2026-12-17 | `supabase_publishable_key` set in local and server `config.php` |
 | 2026-12-15 | Task manager phases 0–9 and 11 (migrations `113`–`128`) |
-| 2026-12-08 | Assistant edge function deployed |
 
 ## Planned
 
-- Task Phases 10 and 12 (inbox, reminders): parked 2026-12-15. Do not start unasked. Commit `e1783ac` is titled "phase 12" but only changed `.claude/settings.json`.
-- Task Phases 13–18: not started.
-- Pulse knowledge retrieval (RAG): proposal awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
+Nothing here starts unasked. Task spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.
+
+| Task phase | Scope |
+|------------|-------|
+| 10 (parked) | Inbox: done and snooze, more notification types, automatic followers |
+| 12 (parked) | Scheduled jobs: due reminders, overdue escalation at 0 / 24 / 48 / 72 h, 09:30 summary in the app |
+| 13 | Calendar and timeline |
+| 14 | Capacity (10:00–19:00 IST, Mon–Sat, 7 h a day) and workload grid |
+| 15 | Recurring tasks and templates |
+| 16 | Time tracking, one timer per user |
+| 17 | Automations |
+| 18 | Reports: on-time rate, throughput, ageing, CSV |
+
+- Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
 
 ## Known gaps
 

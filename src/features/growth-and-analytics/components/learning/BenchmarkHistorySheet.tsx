@@ -1,10 +1,8 @@
-import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
-import type { CampaignBenchmark } from "@/features/growth-and-analytics/types/benchmarks";
-import { fetchAdsetBenchmarkHistory } from "@/services/growth/adsetBenchmarkService";
-
 import { useCallback } from "react";
 
-import { fetchBenchmarkHistory } from "@/services/growth/campaignBenchmarkService";
+import type { CampaignBenchmark, LearningLevel } from "@/features/growth-and-analytics/types/benchmarks";
+import { fetchBenchmarkHistory } from "@/services/growth/benchmarkService";
+import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useFetch } from "@/shared/hooks/useFetch";
 import {
   Sheet,
@@ -18,7 +16,7 @@ type BenchmarkHistorySheetProps = {
   onOpenChange: (open: boolean) => void;
   adAccountId: string;
   entityId: string;
-  scope?: "campaign" | "adset";
+  level: LearningLevel;
 };
 
 export function BenchmarkHistorySheet({
@@ -26,15 +24,12 @@ export function BenchmarkHistorySheet({
   onOpenChange,
   adAccountId,
   entityId,
-  scope = "campaign",
+  level,
 }: BenchmarkHistorySheetProps) {
   const load = useCallback(async (): Promise<CampaignBenchmark[]> => {
     if (!open || !adAccountId || !entityId) return [];
-    if (scope === "adset") {
-      return fetchAdsetBenchmarkHistory(adAccountId, entityId);
-    }
-    return fetchBenchmarkHistory(adAccountId, entityId);
-  }, [open, adAccountId, entityId, scope]);
+    return fetchBenchmarkHistory(level, adAccountId, entityId);
+  }, [open, adAccountId, entityId, level]);
 
   const { data: rows, isLoading } = useFetch(load, []);
 

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { PageContent } from "@/shared/components/PageContent";
 import { AnalyticsBreakdownTable } from "@/features/analytics/components/AnalyticsBreakdownTable";
-import { HorizontalBarChart } from "@/features/analytics/components/HorizontalBarChart";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
 import type { AnalyticsPanelProps } from "@/features/analytics/types/components";
 import {
   buildClientBreakdowns,

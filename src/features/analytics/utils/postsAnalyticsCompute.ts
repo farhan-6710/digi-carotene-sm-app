@@ -1,9 +1,5 @@
-import type {
-  AnalyticsResolvedDateRange,
-  CategoryDatum,
-  LabeledValue,
-  MonthlyTrendDatum,
-} from "@/features/analytics/types/types";
+import type { AnalyticsResolvedDateRange, MonthlyTrendDatum } from "@/features/analytics/types/types";
+import type { CategoryDatum, LabeledValue } from "@/shared/types/charts";
 import {
   getMonthKey,
   getMonthsInRange,

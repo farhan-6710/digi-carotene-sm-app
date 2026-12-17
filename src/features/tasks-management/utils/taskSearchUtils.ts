@@ -17,8 +17,6 @@ export function searchEmptyMessage(isLoading: boolean, query: string): string {
   return "Type a task key, title, person or project.";
 }
 
-export const isTaskKey = (term: string): boolean => /^[a-z]+-\d+$/i.test(term.trim());
-
 const taskStatusLabel = (status: string) => TASK_STATUS_LABELS[status as TaskStatus] ?? status;
 
 /** Tasks first (the exact key at the very top), then people, then projects. */

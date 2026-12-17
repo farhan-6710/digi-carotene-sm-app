@@ -15,7 +15,7 @@ export type MobileColumnLabelProps = {
   label: string;
 };
 
-export type UnderlineTabItem = { id: string; label: string; to: string; icon?: LucideIcon };
+type UnderlineTabItem = { id: string; label: string; to: string; icon?: LucideIcon };
 
 export type UnderlineTabsProps = {
   /** Accessible name of the tab bar. */
@@ -27,7 +27,7 @@ export type UnderlineTabsProps = {
 /** Lucide icons and the brand SVG icons both fit. */
 type SegmentIcon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
 
-export type SegmentItem<T extends string> = { id: T; label: string; icon?: SegmentIcon; count?: number; disabled?: boolean };
+type SegmentItem<T extends string> = { id: T; label: string; icon?: SegmentIcon; count?: number; disabled?: boolean };
 
 export type SegmentedControlProps<T extends string> = {
   label: string;

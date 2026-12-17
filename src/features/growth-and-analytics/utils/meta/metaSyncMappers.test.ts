@@ -14,7 +14,6 @@ import { describe, expect, test } from "bun:test";
 import {
   hasAdDeliveryMetrics,
   mapCampaignStatus,
-  mapIgMediaType,
   parseMetricDecimal,
   parseMetricInt,
   parseSpend,
@@ -66,12 +65,10 @@ describe("Meta sync ranges", () => {
 });
 
 describe("Meta value parsing", () => {
-  test("statuses, media types and numbers", () => {
+  test("statuses and numbers", () => {
     expect(mapCampaignStatus("ACTIVE")).toBe("Active");
     expect(mapCampaignStatus("PAUSED")).toBe("Paused");
     expect(mapCampaignStatus(undefined)).toBe("Completed");
-    expect(mapIgMediaType("VIDEO")).toBe("Reel");
-    expect(mapIgMediaType("CAROUSEL_ALBUM")).toBe("Carousel");
     expect(parseMetricInt("2.6")).toBe(3);
     expect(parseMetricDecimal("1.234")).toBe(1.23);
     expect(parseSpend("12.456")).toBe(12.46);

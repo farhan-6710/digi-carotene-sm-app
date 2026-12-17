@@ -1,13 +1,3 @@
-export function mapIgMediaType(
-  mediaType?: string,
-  productType?: string,
-): "Reel" | "Image" | "Carousel" | "Story" {
-  if (productType === "REELS" || mediaType === "VIDEO") return "Reel";
-  if (mediaType === "CAROUSEL_ALBUM") return "Carousel";
-  if (mediaType === "STORY") return "Story";
-  return "Image";
-}
-
 export function mapCampaignStatus(status?: string): "Active" | "Paused" | "Completed" {
   if (status === "ACTIVE") return "Active";
   if (status === "PAUSED") return "Paused";

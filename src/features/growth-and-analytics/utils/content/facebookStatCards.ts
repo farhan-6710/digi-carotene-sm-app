@@ -2,7 +2,7 @@ import { Eye, Heart, MessageCircle, Share2, TrendingUp, Users } from "lucide-rea
 
 import type { OrganicAccount } from "@/features/growth-and-analytics/types/accounts";
 import type { PostRow } from "@/features/growth-and-analytics/types/content";
-import type { CategoryDatum, LabeledValue } from "@/features/growth-and-analytics/types/types";
+import type { CategoryDatum, LabeledValue } from "@/shared/types/charts";
 import type { FacebookOrganicAnalytics } from "@/features/growth-and-analytics/utils/content/facebookOrganicMetrics";
 import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
 import type { StatCardItem } from "@/shared/types/statsCards";

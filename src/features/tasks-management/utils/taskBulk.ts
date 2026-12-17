@@ -3,7 +3,7 @@ import type { Task } from "@/features/tasks-management/types/types";
 import type { TaskTransition } from "@/features/tasks-management/types/transitions";
 import { availableTaskActions } from "@/features/tasks-management/utils/taskTransitions";
 
-export const MAX_DUE_SHIFT_DAYS = 365;
+const MAX_DUE_SHIFT_DAYS = 365;
 
 /** Lifecycle actions valid for every selected task, in lifecycle order. */
 export function commonStatusActions(tasks: Task[], viewer: TaskBulkViewer): TaskTransition[] {

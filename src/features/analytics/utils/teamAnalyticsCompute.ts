@@ -1,8 +1,5 @@
-import type {
-  CategoryDatum,
-  EntityPostBreakdown,
-  LabeledValue,
-} from "@/features/analytics/types/types";
+import type { EntityPostBreakdown } from "@/features/analytics/types/types";
+import type { CategoryDatum, LabeledValue } from "@/shared/types/charts";
 import type { Post } from "@/features/posts-management/types/types";
 import type { ProjectListItem } from "@/features/sm-projects/types/types";
 import {

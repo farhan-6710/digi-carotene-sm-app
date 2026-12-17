@@ -1,4 +1,4 @@
-export type TaskShortcut = {
+type TaskShortcut = {
   keys: string[];
   description: string;
   scope: "Anywhere" | "Task drawer" | "Dialogs";

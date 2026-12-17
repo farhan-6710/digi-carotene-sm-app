@@ -1,11 +1,7 @@
-import type { ReactNode } from "react";
-
 import type { AnalyticsTabId } from "@/features/analytics/constants/analyticsTabs";
 import type {
   AnalyticsDataset,
-  CategoryDatum,
   EntityPostBreakdown,
-  LabeledValue,
   MonthlyTrendDatum,
   PostsTopClient,
 } from "@/features/analytics/types/types";
@@ -43,34 +39,6 @@ export type PostsTopClientsTableProps = {
   clients: PostsTopClient[];
   isLoading?: boolean;
   dateFilterProps?: DateFiltersTwoProps;
-};
-
-export type ChartCardProps = {
-  title: string;
-  description?: string;
-  action?: ReactNode;
-  isEmpty?: boolean;
-  emptyMessage?: string;
-  className?: string;
-  children: ReactNode;
-};
-
-export type CategoryDonutChartProps = {
-  title: string;
-  description?: string;
-  data: CategoryDatum[];
-  centerLabel?: string;
-};
-
-export type HorizontalBarChartProps = {
-  title: string;
-  description?: string;
-  data: LabeledValue[];
-  color?: string;
-  emptyMessage?: string;
-  /** Tooltip label for the bar value (default "Posts"). */
-  valueLabel?: string;
-  action?: ReactNode;
 };
 
 export type MonthlyTrendChartProps = {

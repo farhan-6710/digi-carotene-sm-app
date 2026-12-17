@@ -1,77 +1,83 @@
-# Deploy
+# Deploy and setup
 
-There is **no Node server** and **no `.env`**. Keys live in one file: `config.php` (template `scripts/php/config.example.php`, gitignored).
+## How hosting works
 
-- **Production:** `public_html/php/config.php`, edited in the Hostinger file manager. Deploy never uploads or deletes it.
-- **Local:** `scripts/php/config.php`. `bun run dev` runs `public-config.php` with the `php` CLI.
-- **Browser:** `index.html` loads `/php/public-config.php`, which sets `window.__APP_CONFIG__` to only `supabase_url` and `supabase_publishable_key`. `dist/` holds no keys, so a key change needs no rebuild.
+The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger account**, served at [digicarotene.in](https://digicarotene.in). There is no Node server and no `.env`.
 
-## What to upload
+1. You push to `main`.
+2. GitHub Actions (`.github/workflows/deploy.yml`) runs `bun run build`, adds the PHP key loader and `docs/`, and uploads `dist/` to `public_html/` over FTPS. Nothing else is needed.
+3. In the browser, `index.html` loads `/php/public-config.php`. It reads `config.php` on the server and hands over only the two public Supabase values. Then the app starts and talks to Supabase.
 
-Upload to the web root (`public_html/`):
+| On the server | Comes from |
+|---------------|------------|
+| `index.html`, `assets/`, icons | the build |
+| `.htaccess` | `public/.htaccess`, copied by the build. **Required:** without it, refreshing any page except the home page gives a 404 |
+| `php/public-config.php`, `php/.htaccess` | `scripts/php/`. The `.htaccess` blocks every other file in that folder |
+| `php/config.php` | **created by hand in the Hostinger file manager.** Deploys never upload, change or delete it |
+| `docs/` | the repo (public anyway) |
 
-1. **Everything inside `dist/`** after `bun run build` (`index.html`, `assets/`, etc.).
-2. **Root `.htaccess`** from the repo (SPA fallback so React Router paths work).
+`dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, the app stays blank.
 
-`docs/` is uploaded to `public_html/docs/` (owner's choice; the repo is public anyway). There is no cron. `public_html/php/` holds `config.php` (keys), `public-config.php` (public Supabase values) and an `.htaccess` that blocks everything else.
+## Deploys
 
-Do not upload `src/`, `node_modules/`, or migrations to the web root. Apply database changes with `bun run db:push` (see [DATABASE.md](./DATABASE.md)), not on Hostinger.
+- Check: `gh run list --limit 3`. The first upload after many changes can take about 8 minutes.
+- `connect ETIMEDOUT …:21`: Hostinger refused the FTP connection and nothing was uploaded. Run `gh run rerun <id> --failed`.
+- Pause: add `if: false` under `build-and-deploy:` and push. Resume: remove it and push.
+- **Not part of a push:** database migrations and edge functions. Run them by hand, **before** pushing app code that needs them.
 
-## GitHub Actions deploy
+## Keys
 
-Workflow: `.github/workflows/deploy.yml` (push to `main` → build → FTP to `public_html/`).
+Names, purpose and where to get each: [README](../README.md#keys). Site keys live in `config.php`: on the server in `public_html/php/`, locally in `scripts/php/` (gitignored). `FTP_HOST` is the FTP host or IP from hPanel, not the Cloudflare-proxied domain.
 
-Deploys are on. Every push to `main` updates the live site. Check a run with `gh run list --limit 3`; an upload can take about 8 minutes.
+## Database migrations
 
-To pause, add `if: false` under `build-and-deploy:` in the workflow and push. To resume, delete that line and push.
+Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one. `001`–`111` in `scripts/migrations/` were applied by hand; add nothing there.
 
-If a run fails with `connect ETIMEDOUT …:21`, Hostinger refused the FTP connection and nothing was uploaded; re-run it or push again.
+Setup and commands: [README](../README.md#database).
 
-Repo **Settings → Secrets and variables → Actions** must include:
+## Edge functions
 
-| Secret | Used for |
-|--------|----------|
-| `FTP_HOST` / `FTP_USERNAME` / `FTP_PASSWORD` | Hostinger FTP (use hPanel FTP hostname/IP, not a Cloudflare-proxied domain; CI uses FTPS on port 21) |
-
-No app keys are GitHub secrets. If `config.php` is missing a Supabase value, the app stays blank (`supabaseClient` throws).
-
-## After deploy
-
-Supabase dashboard: add the live site URL and `/auth?form-type=reset-password` to Auth URL allow-list. Google OAuth: authorized redirect `https://zobqjcjljathvastszep.supabase.co/auth/v1/callback`.
-
-Meta + Google Ads connect and on-demand refetch: [GROWTH.md](./GROWTH.md).
-
-The Growth assistant is a Supabase Edge Function (`supabase/functions/assistant`). It is not part of the FTP deploy; set its `GEMINI_API_KEY` secret once, and redeploy after any change in that folder:
+Two small Supabase functions, each there only because a key must stay off the browser ([ARCHITECTURE.md](./ARCHITECTURE.md#edge-functions)). Redeploy one after changing its folder or `_shared/`:
 
 ```bash
-bunx supabase functions deploy assistant --project-ref zobqjcjljathvastszep
-```
-
-### Growth proxy
-
-`supabase/functions/growth-proxy` makes every Meta and Google call for Growth with the agency tokens ([GROWTH.md](./GROWTH.md)). It is not part of the FTP deploy. Its secrets go in `supabase/functions/.env` (gitignored, never committed):
-
-```
-META_SYSTEM_USER_TOKEN=
-GOOGLE_ADS_DEVELOPER_TOKEN=
-GOOGLE_OAUTH_CLIENT_ID=
-GOOGLE_OAUTH_CLIENT_SECRET=
-GOOGLE_OAUTH_REFRESH_TOKEN=
-```
-
-```bash
-bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqjcjljathvastszep
+bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep
 ```
 
 ```bash
 bunx supabase functions deploy growth-proxy --project-ref zobqjcjljathvastszep
 ```
 
-Redeploy after any change in that folder. A token change needs only `secrets set`.
+Their secrets go in `supabase/functions/.env` (gitignored; copy `.env.example`). A key change needs only this:
 
-The first rollout finished on 2026-12-17: the Meta token is set, and migration `130` dropped the token columns from the database. The function secrets are now the only copy the app uses.
+```bash
+bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqjcjljathvastszep
+```
 
-The Google values are not set, because no Google account is connected. Before connecting the first one, take them from Google Ads API Center (developer token) and Google Cloud (OAuth client and refresh token): [GROWTH.md](./GROWTH.md#google-ads--agency-setup-once).
+## Supabase dashboard
 
-Migrations: [DATABASE.md](./DATABASE.md) (`bun run db:push`).
+- Authentication → URL Configuration: the live URL, `/auth?form-type=login` and `/auth?form-type=reset-password`.
+- Authentication → Sign In / Providers: **Confirm email** on.
+- Google login: OAuth redirect `https://zobqjcjljathvastszep.supabase.co/auth/v1/callback`.
 
+## New database, first data
+
+Sign up → add that email as a team member (the login links itself) → Clients → Team → Projects → Posts.
+
+## Connect Meta
+
+**Agency, once.** One Business Portfolio, one Meta app (Marketing API, Page management, Instagram), one **system user** with full control, one long-lived token stored as `META_SYSTEM_USER_TOKEN`. Never create an app or token per client.
+
+**Each client.**
+
+1. Add the client in the app.
+2. The client gives Digi Carotene's portfolio **partner access** to the Page, Instagram and ad account.
+3. Assign those assets to the **system user** (full control).
+4. Growth → Manage Accounts → connect with the account ID.
+
+Error `(#10) Application does not have permission` means step 2 or 3 was missed. A new token does not fix it.
+
+## Connect Google Ads
+
+**Agency, once.** A Manager account (MCC), a developer token ([API Center](https://ads.google.com/aw/apicenter)), and a Google Cloud OAuth client with a refresh token for the scope `https://www.googleapis.com/auth/adwords`. Store the four `GOOGLE_*` secrets.
+
+**Each client.** Link their account under the MCC, then Manage Accounts → Connect Ad Account → Google with the Customer ID and the Manager ID.

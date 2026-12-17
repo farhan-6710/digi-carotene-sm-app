@@ -21,7 +21,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 - App building blocks in `src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
 - Form controls in `src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`, `PostStatusFilter`, `TagInput`.
 - Icons: `lucide-react` only.
-- Charts: Recharts through shadcn `chart.tsx`.
+- Charts: Recharts through shadcn `chart.tsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `shared/components/charts/`.
 - Toasts: `sonner` through `showToast`.
 
 ## Patterns

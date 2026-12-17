@@ -1,6 +1,6 @@
 import type { ProjectKind } from "@/features/sm-projects/types/types";
 
-export type TaskSearchKind = "task" | "person" | "project";
+type TaskSearchKind = "task" | "person" | "project";
 
 export type TaskSearchResult = {
   id: string;

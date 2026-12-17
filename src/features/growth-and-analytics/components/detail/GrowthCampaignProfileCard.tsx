@@ -4,7 +4,7 @@ import { googleCampaignTypeSwitch } from "@/features/growth-and-analytics/compon
 import { AdsetsTable } from "@/features/growth-and-analytics/components/tables/AdsetsTable";
 import { CampaignDailyMetricsTable } from "@/features/growth-and-analytics/components/tables/CampaignDailyMetricsTable";
 import { StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
-import { growthCampaignDetailStatItems } from "@/features/growth-and-analytics/constants/campaigns/campaignDetailStats";
+import { CAMPAIGN_DETAIL_STAT_ITEMS } from "@/features/growth-and-analytics/constants/campaigns/campaignDetailStats";
 import type { GrowthCampaignProfileCardProps } from "@/features/growth-and-analytics/types/campaignComponents";
 import { formatDetailStatValue } from "@/features/growth-and-analytics/utils/shared/detailStatFormat";
 import { formatCampaignObjective } from "@/features/growth-and-analytics/utils/shared/formatters";
@@ -53,15 +53,11 @@ export function GrowthCampaignProfileCard({
         </div>
 
         <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-5">
-          {growthCampaignDetailStatItems.map((item) => (
+          {CAMPAIGN_DETAIL_STAT_ITEMS.map((item) => (
             <GrowthDetailStat
               key={item.label}
               label={item.label}
-              value={formatDetailStatValue(
-                item.format,
-                item.getValue(view),
-                view.currencyCode,
-              )}
+              value={formatDetailStatValue(item.format, view[item.key], view.currencyCode)}
               valueClassName={item.valueClassName}
               className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />

@@ -1,6 +1,6 @@
 import type { OtherProjectDialogProps } from "@/features/other-projects/types/components";
 import { SimpleProjectDialog } from "@/features/sm-projects/components/SimpleProjectDialog";
-import type { SimpleProjectFieldChange } from "@/features/sm-projects/types/projectFormFields";
+import type { SimpleProjectFieldChange } from "@/features/sm-projects/types/simpleProjectDialog";
 import { ActiveStatusSwitchField } from "@/shared/components/ActiveStatusSwitchField";
 
 export function OtherProjectDialog(props: OtherProjectDialogProps) {

@@ -7,7 +7,7 @@ import type {
   DevProjectListItem,
 } from "@/features/dev-projects/types/types";
 
-export type DevProjectRow = {
+type DevProjectRow = {
   id: string;
   project_name: string;
   client_id: string;

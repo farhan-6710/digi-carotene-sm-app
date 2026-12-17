@@ -42,18 +42,6 @@ export type AnalyticsDataset = {
   projects: ProjectListItem[];
 };
 
-export type CategoryDatum = {
-  key: string;
-  label: string;
-  value: number;
-  color: string;
-};
-
-export type LabeledValue = {
-  label: string;
-  value: number;
-};
-
 export type MonthlyTrendDatum = {
   month: string;
   posted: number;

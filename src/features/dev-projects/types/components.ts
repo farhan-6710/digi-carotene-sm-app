@@ -1,39 +1,12 @@
+import type { ProjectTableProps, ProjectTableRowProps } from "@/features/sm-projects/types/projectDirectory";
 import type { ProjectFormSeeds } from "@/features/sm-projects/types/projectDialog";
 import type { DevProjectStatusFilterId } from "@/features/dev-projects/constants/devProjectStatus";
-import type {
-  CreateDevProjectInput,
-  DevProjectListItem,
-  UpdateDevProjectInput,
-} from "@/features/dev-projects/types/types";
+import type { DevProjectListItem } from "@/features/dev-projects/types/types";
 import type { DevProjectFormValues } from "@/features/dev-projects/utils/devProjectFormUtils";
 
-export type DevProjectsTableProps = {
-  projects: DevProjectListItem[];
-  isLoading: boolean;
-  canEdit: boolean;
-  canDelete?: boolean;
-  selectedIds?: string[];
-  allVisibleSelected?: boolean;
-  isDeleting?: boolean;
-  onToggleSelect?: (projectId: string) => void;
-  onToggleAllVisible?: () => void;
-  onClearSelection?: () => void;
-  onBulkDelete?: () => void | Promise<void>;
-  onEditProject: (project: DevProjectListItem) => void;
-  statusFilter: DevProjectStatusFilterId;
-  onStatusFilterChange: (value: DevProjectStatusFilterId) => void;
-  searchQuery: string;
-  onSearchQueryChange: (query: string) => void;
-};
+export type DevProjectsTableProps = ProjectTableProps<DevProjectListItem, DevProjectStatusFilterId>;
 
-export type DevProjectsTableRowProps = {
-  project: DevProjectListItem;
-  canEdit: boolean;
-  canDelete?: boolean;
-  selected?: boolean;
-  onToggleSelect?: (projectId: string) => void;
-  onEditProject: (project: DevProjectListItem) => void;
-};
+export type DevProjectsTableRowProps = ProjectTableRowProps<DevProjectListItem>;
 
 export type DevProjectDialogProps = {
   open: boolean;
@@ -60,8 +33,6 @@ export type DevProjectProfileCardProps = {
   project: DevProjectListItem;
   hideClientLink?: boolean;
 };
-
-export type { CreateDevProjectInput, UpdateDevProjectInput };
 
 export type DevProjectExternalLinkProps = {
   href: string | null;

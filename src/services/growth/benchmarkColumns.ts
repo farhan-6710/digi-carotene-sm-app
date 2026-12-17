@@ -4,7 +4,7 @@ import type {
 } from "@/features/growth-and-analytics/types/benchmarks";
 import { toPgDaterange } from "@/services/growth/learningDaterange";
 
-/** Insert columns shared by campaign and adset benchmarks (adset adds `adset_id`). */
+/** Insert columns shared by campaign and ad set benchmarks. */
 export function toBenchmarkInsertColumns(input: SaveBenchmarkInput, status: BenchmarkStatus) {
   return {
     ad_account_id: input.adAccountId,

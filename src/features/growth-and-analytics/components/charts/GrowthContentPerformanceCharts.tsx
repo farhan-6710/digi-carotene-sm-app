@@ -1,5 +1,6 @@
-import { GrowthBarChart } from "@/features/growth-and-analytics/components/charts/GrowthBarChart";
-import { GrowthDonutChart } from "@/features/growth-and-analytics/components/charts/GrowthDonutChart";
+import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
+import { HorizontalBarChart } from "@/shared/components/charts/HorizontalBarChart";
+import { DonutChart } from "@/shared/components/charts/DonutChart";
 import { ContentPostsTable } from "@/features/growth-and-analytics/components/tables/ContentPostsTable";
 import type { GrowthContentPerformanceChartsProps } from "@/features/growth-and-analytics/types/chartComponents";
 
@@ -13,7 +14,8 @@ export function GrowthContentPerformanceCharts({
   return (
     <>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <GrowthDonutChart
+        <DonutChart
+          formatValue={formatCompact}
           title={isFacebook ? "Published Posts" : "Posts by Content Type"}
           description={
             isFacebook
@@ -23,7 +25,9 @@ export function GrowthContentPerformanceCharts({
           data={typeSplit}
           centerLabel="Posts"
         />
-        <GrowthBarChart
+        <HorizontalBarChart
+          valueLabel="Value"
+          labelWidth={110}
           title={
             isFacebook
               ? "Avg Interactions per Post"

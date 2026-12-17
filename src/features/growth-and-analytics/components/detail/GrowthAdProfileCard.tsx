@@ -2,7 +2,7 @@ import { GrowthDetailRow } from "@/features/growth-and-analytics/components/deta
 import { GrowthDetailStat } from "@/features/growth-and-analytics/components/detail/GrowthDetailStat";
 import { AdDailyMetricsTable } from "@/features/growth-and-analytics/components/tables/AdDailyMetricsTable";
 import { StatusBadge } from "@/features/growth-and-analytics/components/tables/tableBits";
-import { growthAdDetailStatItems } from "@/features/growth-and-analytics/constants/campaigns/adDetailStats";
+import { DETAIL_STAT_ITEMS } from "@/features/growth-and-analytics/constants/campaigns/campaignDetailStats";
 import type { GrowthAdProfileCardProps } from "@/features/growth-and-analytics/types/campaignComponents";
 import {
   formatDetailStatValue,
@@ -62,15 +62,11 @@ export function GrowthAdProfileCard({
         ) : null}
 
         <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
-          {growthAdDetailStatItems.map((item) => (
+          {DETAIL_STAT_ITEMS.map((item) => (
             <GrowthDetailStat
               key={item.label}
               label={item.label}
-              value={formatDetailStatValue(
-                item.format,
-                item.getValue(view),
-                view.currencyCode,
-              )}
+              value={formatDetailStatValue(item.format, view[item.key], view.currencyCode)}
               valueClassName={item.valueClassName}
               className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />

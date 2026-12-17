@@ -1,4 +1,4 @@
-import { ChartCard } from "@/features/analytics/components/ChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import { SalesKpiTile } from "@/features/crm/components/overview/SalesKpiTile";
 import { SALES_KPI_STRIP_CLASS } from "@/features/crm/constants/salesDashboard";
 import { SKELETON_SALES_CHARTS, SKELETON_SALES_KPIS, SKELETON_SALES_TABLES } from "@/features/crm/constants/skeletons";

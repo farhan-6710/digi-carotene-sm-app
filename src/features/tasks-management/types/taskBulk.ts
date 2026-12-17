@@ -1,5 +1,4 @@
 import type { Task } from "@/features/tasks-management/types/types";
-import type { TaskActionId } from "@/features/tasks-management/types/transitions";
 
 export type TaskBulkAction = "status" | "priority" | "due" | "reviewer" | "project" | "assignee" | "restore";
 
@@ -15,9 +14,6 @@ export type TaskBulkResult = {
 export type TaskBulkSnapshot = Record<string, Record<string, unknown>>;
 
 export type TaskBulkSummary = { done: number; failed: { id: string; error: string }[] };
-
-/** The change a bulk status action asks for once, for every selected task. */
-export type TaskBulkStatusInput = { action: TaskActionId; note?: string; reviewerId?: string };
 
 /** Who is picking, so the tasks they may transition can be worked out. */
 export type TaskBulkViewer = { teamMemberId: string | null; isAdminOrManager: boolean };

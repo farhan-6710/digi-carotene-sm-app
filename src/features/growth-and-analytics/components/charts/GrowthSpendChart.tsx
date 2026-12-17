@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
-import { GrowthChartCard } from "@/features/growth-and-analytics/components/charts/GrowthChartCard";
+import { ChartCard } from "@/shared/components/charts/ChartCard";
 import {
   getSpendTrendMaxAxisTicks,
   spendChartConfig,
@@ -35,7 +35,7 @@ export function GrowthSpendChart({
   const tooltipLabel = granularity === "day" ? "Date" : "Month";
 
   return (
-    <GrowthChartCard
+    <ChartCard
       title={title}
       description={description}
       isEmpty={data.length === 0}
@@ -106,6 +106,6 @@ export function GrowthSpendChart({
           </ComposedChart>
         </ChartContainer>
       </div>
-    </GrowthChartCard>
+    </ChartCard>
   );
 }

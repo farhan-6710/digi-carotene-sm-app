@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { EMPTY_TASK_FILTERS, countActiveFilters, filterTasksByFilters, splitList } from "@/features/tasks-management/utils/taskFilters";
+import { EMPTY_TASK_FILTERS, filterTasksByFilters, splitList } from "@/features/tasks-management/utils/taskFilters";
 import type { Task } from "@/features/tasks-management/types/types";
 import { makeTask } from "@/test/taskFixtures";
 
@@ -55,8 +55,7 @@ describe("filterTasksByFilters", () => {
 });
 
 describe("helpers", () => {
-  test("counts each active filter once and splits lists", () => {
-    expect(countActiveFilters({ ...EMPTY_TASK_FILTERS, assignees: ["me", "tm-1"], due: "today" })).toBe(2);
+  test("splits lists", () => {
     expect(splitList("a, b,,c")).toEqual(["a", "b", "c"]);
   });
 });

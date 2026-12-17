@@ -1,6 +1,6 @@
 import { supabase } from "@/services/supabaseClient";
 
-export type GrowthProxyRequest =
+type GrowthProxyRequest =
   | { provider: "meta"; url: string; asPage?: boolean }
   | { provider: "google"; customerId: string; managerId: string; query: string; pageToken?: string };
 

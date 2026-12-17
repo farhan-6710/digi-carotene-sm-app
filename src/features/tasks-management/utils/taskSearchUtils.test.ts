@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { cleanSearchTerm, isTaskKey, searchEmptyMessage, toSearchResults } from "@/features/tasks-management/utils/taskSearchUtils";
+import { cleanSearchTerm, searchEmptyMessage, toSearchResults } from "@/features/tasks-management/utils/taskSearchUtils";
 
 describe("cleanSearchTerm", () => {
   test("removes characters that would break the filter", () => {
@@ -13,14 +13,6 @@ describe("searchEmptyMessage", () => {
     expect(searchEmptyMessage(true, "x")).toBe("Searching…");
     expect(searchEmptyMessage(false, "x")).toBe("Nothing found.");
     expect(searchEmptyMessage(false, "")).toContain("Type");
-  });
-});
-
-describe("isTaskKey", () => {
-  test("recognises keys such as DC-142", () => {
-    expect(isTaskKey("DC-142")).toBe(true);
-    expect(isTaskKey("dc-7")).toBe(true);
-    expect(isTaskKey("design")).toBe(false);
   });
 });
 

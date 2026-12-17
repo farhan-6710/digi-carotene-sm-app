@@ -12,7 +12,7 @@ import { filterCampaignMetricsByRange } from "@/features/growth-and-analytics/ut
 import { enrichCampaignRowsWithLearning } from "@/features/growth-and-analytics/utils/learning/enrichCampaignRowsWithLearning";
 import { isAdAnalyticsReady } from "@/features/growth-and-analytics/utils/shared/platformConfig";
 import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
-import { fetchActiveBenchmarksForAccount } from "@/services/growth/campaignBenchmarkService";
+import { fetchActiveBenchmarksForAccount } from "@/services/growth/benchmarkService";
 import { useFetch } from "@/shared/hooks/useFetch";
 
 export function useGrowthCampaigns() {
