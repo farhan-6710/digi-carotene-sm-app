@@ -4,13 +4,15 @@ Update after every change. History is in `git log`.
 
 ## Now
 
-- Task manager rebuild: Phases 0–9 and 11 built, migrations through `128` applied ([task-management.md](./task-management.md)).
-- UI redesign (UI only): All tasks and My Tasks pushed; drawer and task page awaiting owner review; dialogs next.
+- Task manager rebuild: Phases 0–9 and 11 built, migrations through `128` applied ([task-management.md](./task-management.md)). Phases 10 and 12 parked.
+- Tasks UI redesign (UI only): shell, All tasks, My Tasks, drawer and task page pushed. Dialogs (step 4) not started.
+- Deploys paused by the owner on 2026-12-17 ([DEPLOY.md](./DEPLOY.md#deploys-paused)). The live site runs `a253b6e`, which includes the redesign: the redesign pushes (`563e7aa`, `ec514d7`) failed with an FTP timeout on port 21, then the `a253b6e` deploy succeeded.
 
 ## Waiting on the owner
 
 - [ ] Supabase: set Resend as custom SMTP, turn on **Confirm email**, allow-list `/auth?form-type=login`, and review existing users.
-- [ ] Check the Tasks page on the live site. Tell Sai the answers to D8–D10 and D19.
+- [ ] Check the Tasks page on the live site, including the redesigned shell, lists, drawer and task page. Tell Sai the answers to D8–D10 and D19.
+- [ ] Resume deploys when ready ([DEPLOY.md](./DEPLOY.md#deploys-paused)).
 - [ ] Signed-in check of the CRM screens, restyled tables and Growth pages.
 - [ ] Deploy the assistant edge function ([DEPLOY.md](./DEPLOY.md)), then ask Pulse one question.
 - [ ] Delete the Hostinger crons. Keep `public_html/php/config.php`.
@@ -18,7 +20,7 @@ Update after every change. History is in `git log`.
 
 ## Planned
 
-- Task Phases 10 and 12 (inbox, reminders): parked 2026-12-15. Do not start unasked.
+- Task Phases 10 and 12 (inbox, reminders): parked 2026-12-15. Do not start unasked. Commit `e1783ac` is titled "phase 12" but only changed `.claude/settings.json`.
 - Task Phases 13–18: not started.
 - Pulse knowledge retrieval (RAG): proposal awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
 

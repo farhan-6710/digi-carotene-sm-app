@@ -24,7 +24,7 @@ For every change. If a rule blocks you, stop and ask the owner.
 - Auth sessions use Supabase's default storage (`localStorage`). Keep it that way.
 - Build only what [PRD.md](./PRD.md) covers. No drive-by refactors. Keep behaviour unchanged in a refactor.
 - Ask before schema, RLS, auth or integration changes, and check the impact before anything destructive.
-- Commit and push only when asked. A push to `main` deploys the live site, and the repo is public.
+- Commit and push only when asked. A push to `main` deploys the live site (paused now: [DEPLOY.md](./DEPLOY.md#deploys-paused)), and the repo is public.
 
 ## Done means verified
 
