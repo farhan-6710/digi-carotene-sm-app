@@ -81,15 +81,17 @@ export function LearningBenchmarkStrip({
                 Review
               </Button>
             ) : null}
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              className="rounded-full"
-              onClick={onDismissNewBest}
-            >
-              Dismiss
-            </Button>
+            {canApprove ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="rounded-full"
+                onClick={onDismissNewBest}
+              >
+                Dismiss
+              </Button>
+            ) : null}
           </div>
         </div>
       ) : null}

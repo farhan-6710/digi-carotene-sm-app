@@ -42,7 +42,7 @@ export async function countPendingApprovalsForReviewer(
   if (teamRole === "manager") {
     const { count, error } = await supabase
       .from(DB.POST_APPROVAL_REQUESTS.TABLE)
-      .select("id, projects!inner(manager_id)", { count: "exact", head: true })
+      .select("id, projects:sm_projects!inner(manager_id)", { count: "exact", head: true })
       .eq("status", "pending")
       .eq("projects.manager_id", teamMemberId);
 

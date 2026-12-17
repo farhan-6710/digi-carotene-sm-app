@@ -2,7 +2,8 @@ import type { TeamMemberRole } from "@/features/team-management/constants/teamMe
 import type { RoleAccess } from "@/shared/types/rbac";
 
 /**
- * Team portal RBAC — frontend only (from `team_members.team_role`).
+ * Team portal RBAC for the UI (from `team_members.team_role`).
+ * The database enforces the same rules (migrations 108, 118, 131, 132): change both together.
  *
  * HOW TO CHANGE ACCESS
  * 1. Find the role in ROLE_ACCESS below.

@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { clientSaveError, toClientColumns } from "@/services/clients/clientMappers";
 import { supabase } from "@/services/supabaseClient";
-import { linkProfileByEmail, resetProfilesForClient } from "@/services/auth/profilesService";
+import { linkProfileByEmail } from "@/services/auth/profilesService";
 import type { Client, CreateClientInput, UpdateClientInput } from "@/features/clients-management/types/types";
 
 export async function fetchClients(): Promise<Client[]> {
@@ -67,9 +67,6 @@ export async function updateClient(
 }
 
 export async function deleteClient(clientId: string): Promise<void> {
-  // Unlink portal logins first; ignore failures since the FK is ON DELETE SET NULL.
-  await resetProfilesForClient(clientId).catch(() => {});
-
   const { error } = await supabase.from(DB.CLIENTS.TABLE).delete().eq("id", clientId);
 
   if (error) {

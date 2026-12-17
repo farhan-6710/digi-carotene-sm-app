@@ -1,7 +1,7 @@
 /**
  * Growth proxy: calls Meta Graph or Google Ads for the signed-in user, adding the
  * agency's shared tokens here so they never reach the browser.
- * Team users may call any id; a client only ids of their own Growth accounts (RLS decides).
+ * Delivery team (not sales roles) may call any id; a client only ids of their own Growth accounts (RLS decides).
  * Always replies 200 with the upstream JSON, or `{ error: { message } }`.
  *
  * Deploy:  bunx supabase functions deploy growth-proxy --project-ref zobqjcjljathvastszep
@@ -29,10 +29,10 @@ function fail(message: string): Response {
   return reply({ error: { message } });
 }
 
-/** Team: any id. Client: only an id of a Growth account RLS lets them read. */
+/** Delivery team: any id. Client: only an id of a Growth account RLS lets them read. */
 async function canUse(supabase: SupabaseClient, externalId: string): Promise<boolean> {
-  const { data: isTeam } = await supabase.rpc("is_team_profile");
-  if (isTeam === true) return true;
+  const { data: isDeliveryTeam } = await supabase.rpc("is_delivery_team");
+  if (isDeliveryTeam === true) return true;
 
   const [organic, ads] = await Promise.all([
     supabase.from("growth_organic_accounts").select("id").eq("account_id", externalId).limit(1),

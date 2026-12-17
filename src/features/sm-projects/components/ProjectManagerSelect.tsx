@@ -1,6 +1,7 @@
 import { UserRound } from "lucide-react";
 import { useMemo } from "react";
 
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { ProjectManagerSelectProps } from "@/features/sm-projects/types/projectDialog";
 import { fetchProjectManagers } from "@/services/team/teamMembersService";
 import { useLazyEntityList } from "@/shared/hooks/useLazyEntityList";
@@ -14,6 +15,7 @@ export function ProjectManagerSelect({
   preload = false,
   seedManager = null,
 }: ProjectManagerSelectProps) {
+  const { teamRole, teamMemberId } = useAuth();
   const { items: members, isLoading, handleOpenChange } = useLazyEntityList(
     fetchProjectManagers,
     { preload },
@@ -31,14 +33,17 @@ export function ProjectManagerSelect({
           ]
         : [];
 
-    const fetchedOptions = members.map((member) => ({
+    // The database lets a manager create only projects they manage; a hand-over is an edit (seeded).
+    const onlySelf = teamRole === "manager" && !seedManager;
+    const selectable = onlySelf ? members.filter((member) => member.id === teamMemberId) : members;
+    const fetchedOptions = selectable.map((member) => ({
       value: member.id,
       label: member.member_name,
       icon: <UserRound className="size-3.5 opacity-70" />,
     }));
 
     return mergeOptionsByValue(seedOptions, fetchedOptions);
-  }, [members, seedManager, value]);
+  }, [members, seedManager, teamMemberId, teamRole, value]);
 
   return (
     <ComboBox

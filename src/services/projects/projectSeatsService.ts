@@ -74,10 +74,11 @@ export async function syncProjectSeats(
   // End assignments that are no longer wanted.
   for (const row of activeRows) {
     if (!desiredSet.has(row.member_id)) {
-      await supabase
+      const { error: endError } = await supabase
         .from(tables.seats)
         .update({ ended_at: new Date().toISOString() })
         .eq("id", row.id);
+      if (endError) throw endError;
     }
   }
 
@@ -89,16 +90,13 @@ export async function syncProjectSeats(
       (row) => row.member_id === memberId && row.ended_at !== null,
     );
 
-    if (endedRow) {
-      await supabase
-        .from(tables.seats)
-        .update({ ended_at: null, started_at: new Date().toISOString() })
-        .eq("id", endedRow.id);
-    } else {
-      await supabase
-        .from(tables.seats)
-        .insert({ project_id: projectId, member_id: memberId });
-    }
+    const { error: seatError } = endedRow
+      ? await supabase
+          .from(tables.seats)
+          .update({ ended_at: null, started_at: new Date().toISOString() })
+          .eq("id", endedRow.id)
+      : await supabase.from(tables.seats).insert({ project_id: projectId, member_id: memberId });
+    if (seatError) throw seatError;
   }
 }
 

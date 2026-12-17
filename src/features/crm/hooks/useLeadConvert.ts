@@ -8,7 +8,7 @@ import type { LeadConvertDialogProps } from "@/features/crm/types/dialogComponen
 import type { LeadConvertFieldChange, LeadConvertFormValues } from "@/features/crm/types/leadFlowTypes";
 import { leadToConvertValues, toConvertLeadInput } from "@/features/crm/utils/leadConvertUtils";
 import { sendPortalInvite } from "@/services/auth/authPasswordService";
-import { convertLeadToClient, updateClientContractDates } from "@/services/crm/leadActionsService";
+import { convertLeadToClient } from "@/services/crm/leadActionsService";
 import { isSalesRole } from "@/shared/utils/salesRoleAccess";
 import { showToast } from "@/shared/utils/showToast";
 
@@ -32,7 +32,6 @@ export function useLeadConvert({ lead, onOpenChange, onConverted }: Omit<LeadCon
     setIsSaving(true);
     try {
       const clientId = await convertLeadToClient(toConvertLeadInput(lead, values, existingId));
-      await updateClientContractDates(clientId, null, null);
       if (values.invite && email) await sendPortalInvite(values.email);
       showToast("success", existingId ? "Linked to the existing client." : "Lead converted to a client.");
       onOpenChange(false);
