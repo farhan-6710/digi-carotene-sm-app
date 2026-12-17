@@ -58,16 +58,16 @@ export function formatMetaApiError(
       normalized.includes("page access token") ||
       normalized.includes("page access")
     ) {
-      return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user, then reconnect with ${BRAND.name}’s long-lived token.`;
+      return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user (ANALYZE or higher).`;
     }
-    return `Meta access token expired${label}. Open Manage Accounts, edit the account, and paste a new token.`;
+    return `Meta access token expired${label}. An admin needs to set a new system user token in the growth-proxy secrets.`;
   }
 
   if (
     normalized.includes("page access token") ||
     (code === 190 && normalized.includes("page"))
   ) {
-    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user, then reconnect with ${BRAND.name}’s long-lived token.`;
+    return `Facebook Page Insights need a Page Access Token${label}. Assign the Page to ${BRAND.name}’s system user (ANALYZE or higher).`;
   }
 
   // (#10) = app/token cannot act on this object. Almost never “regenerate token

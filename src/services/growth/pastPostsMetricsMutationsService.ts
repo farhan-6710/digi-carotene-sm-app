@@ -36,23 +36,3 @@ export async function replacePastPostsForProfile(
 
   if (insertError) throw new Error(insertError.message);
 }
-
-export async function clearPastPostsForOrganicAccount(
-  organicAccountId: string,
-): Promise<void> {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
-    .select("id")
-    .eq("organic_account_id", organicAccountId)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  if (!data) return;
-
-  const { error: deleteError } = await supabase
-    .from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE)
-    .delete()
-    .eq("account_id", (data as { id: string }).id);
-
-  if (deleteError) throw new Error(deleteError.message);
-}

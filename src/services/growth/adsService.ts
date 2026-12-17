@@ -53,12 +53,3 @@ export async function replaceAdsForAccount(
 
   if (insertError) throw new Error(insertError.message);
 }
-
-export async function clearAdsForAccount(adAccountId: string): Promise<void> {
-  const { error } = await supabase
-    .from(DB.GROWTH_AD_AD.TABLE)
-    .delete()
-    .eq("ad_account_id", adAccountId);
-
-  if (error) throw new Error(error.message);
-}

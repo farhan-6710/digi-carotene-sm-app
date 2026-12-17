@@ -68,16 +68,8 @@ export type AdAccountFieldsProps = {
   onFieldChange: AdAccountDialogProps["onFieldChange"];
 };
 
-export type GoogleAdsCredentialField = {
-  field: "developerToken" | "oauthClientId" | "oauthClientSecret" | "oauthRefreshToken";
-  label: string;
-  editPlaceholder: string;
-  newPlaceholder: string;
-};
-
 export type OrganicAccountFieldsProps = {
   values: OrganicAccountForm;
-  isEditing: boolean;
   onFieldChange: OrganicAccountDialogProps["onFieldChange"];
 };
 

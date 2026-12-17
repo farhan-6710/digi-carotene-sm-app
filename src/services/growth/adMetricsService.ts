@@ -83,12 +83,3 @@ export async function replaceAdMetricsForAccount(
 
   if (insertError) throw new Error(insertError.message);
 }
-
-export async function clearAdMetricsForAccount(adAccountId: string): Promise<void> {
-  const { error } = await supabase
-    .from(DB.GROWTH_AD_DAILY_METRICS.TABLE)
-    .delete()
-    .eq("ad_account_id", adAccountId);
-
-  if (error) throw new Error(error.message);
-}

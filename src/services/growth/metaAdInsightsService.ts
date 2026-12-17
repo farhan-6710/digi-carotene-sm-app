@@ -11,13 +11,11 @@ export type AdCampaignStatus = {
 
 export async function fetchAdCampaignStatuses(
   adAccountId: string,
-  accessToken: string,
 ): Promise<AdCampaignStatus[]> {
   const id = adAccountId.startsWith("act_") ? adAccountId : `act_${adAccountId}`;
   return graphGetAll<AdCampaignStatus>(META_API_VERSION.ads, `${id}/campaigns`, {
     fields: "id,name,status,objective",
     limit: "100",
-    access_token: accessToken,
   });
 }
 
@@ -60,7 +58,6 @@ export type AdHierarchyInsight = AdDailyInsight & {
 
 export async function fetchAdDailyInsights(
   adAccountId: string,
-  accessToken: string,
   range: MetaSyncRange,
   level: AdInsightLevel = "campaign",
 ): Promise<AdHierarchyInsight[]> {
@@ -73,6 +70,5 @@ export async function fetchAdDailyInsights(
     time_increment: "1",
     level,
     use_unified_attribution_setting: "true",
-    access_token: accessToken,
   });
 }

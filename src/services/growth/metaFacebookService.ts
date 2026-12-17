@@ -5,10 +5,9 @@ import {
 import { type MetaSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
 import { graphGet, graphGetAll } from "@/services/growth/metaService";
 
-/** Dashboard: media views, engagement, and new follows in one Graph request. */
+/** Page calls use the Page token (`asPage`). Dashboard: media views, engagement, and new follows in one Graph request. */
 export async function fetchFacebookDashboardInsights(
   pageId: string,
-  accessToken: string,
   range: MetaSyncRange,
 ) {
   const data = (await graphGet(META_API_VERSION.facebook, `${pageId}/insights`, {
@@ -16,8 +15,7 @@ export async function fetchFacebookDashboardInsights(
     period: "day",
     since: range.sinceUnix,
     until: range.untilUnix,
-    access_token: accessToken,
-  })) as { data?: Array<{ name?: string; values?: Array<{ value?: number; end_time?: string }> }> };
+  }, true)) as { data?: Array<{ name?: string; values?: Array<{ value?: number; end_time?: string }> }> };
 
   return data.data ?? [];
 }
@@ -33,12 +31,10 @@ export type FbPostItem = {
 
 export async function fetchFacebookPosts(
   pageId: string,
-  accessToken: string,
 ): Promise<FbPostItem[]> {
   return graphGetAll<FbPostItem>(META_API_VERSION.facebook, `${pageId}/posts`, {
     fields:
       "id,message,created_time,shares,comments.summary(total_count),reactions.summary(total_count)",
     limit: "50",
-    access_token: accessToken,
-  });
+  }, true);
 }

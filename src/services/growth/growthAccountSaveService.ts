@@ -12,8 +12,8 @@ export async function saveOrganicAccount(
   options?: BackfillProgressOptions,
 ): Promise<string> {
   if (editId) {
-    await updateOrganicAccount(editId, form, options);
-    return form.accessToken.trim() ? "Account updated and data synced." : "Organic account updated.";
+    await updateOrganicAccount(editId, form);
+    return "Organic account updated.";
   }
   await connectOrganicAccount(form, options);
   return "Account connected and data synced.";
@@ -23,12 +23,11 @@ export async function saveOrganicAccount(
 export async function saveAdAccount(
   form: AdAccountForm,
   editId: string | null,
-  refreshingCreds: boolean,
   options?: BackfillProgressOptions,
 ): Promise<string> {
   if (editId) {
-    await updateAdAccount(editId, form, options);
-    return refreshingCreds ? "Ad account updated and data synced." : "Ad account updated.";
+    await updateAdAccount(editId, form);
+    return "Ad account updated.";
   }
   await connectAdAccount(form, options);
   return "Ad account connected and data synced.";

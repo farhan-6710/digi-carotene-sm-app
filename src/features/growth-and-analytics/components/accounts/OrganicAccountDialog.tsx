@@ -40,7 +40,6 @@ export function OrganicAccountDialog({
 
           <OrganicAccountFields
             values={values}
-            isEditing={isEditing}
             onFieldChange={onFieldChange}
           />
 

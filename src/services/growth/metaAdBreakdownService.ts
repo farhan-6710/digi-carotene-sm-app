@@ -18,7 +18,6 @@ export type AdBreakdownScope = {
 
 export async function fetchAdBreakdownInsights(
   adAccountId: string,
-  accessToken: string,
   range: Pick<MetaSyncRange, "from" | "to">,
   scope: AdBreakdownScope,
   breakdowns: string,
@@ -44,7 +43,6 @@ export async function fetchAdBreakdownInsights(
     time_range: timeRange,
     level: scope.level,
     filtering,
-    access_token: accessToken,
   };
 
   // An empty breakdown fetches scope-level totals (used to read the true

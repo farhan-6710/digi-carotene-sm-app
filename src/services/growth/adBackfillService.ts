@@ -22,7 +22,6 @@ import { fetchAdMasters, fetchAdsetMasters } from "@/services/growth/metaAdMaste
 export async function runAdBackfill(
   adAccountId: string,
   metaAdAccountId: string,
-  accessToken: string,
   options?: BackfillProgressOptions,
 ): Promise<number> {
   assertBackfillNotAborted(options?.signal);
@@ -38,14 +37,14 @@ export async function runAdBackfill(
     label: "Loading campaigns and ads…",
   });
 
-  const campaigns = await fetchAdCampaignStatuses(metaAdAccountId, accessToken);
+  const campaigns = await fetchAdCampaignStatuses(metaAdAccountId);
   assertBackfillNotAborted(options?.signal);
 
   const { statusByCampaignId, objectiveByCampaignId } = buildCampaignLookups(campaigns);
 
   const [adsetMasters, adMasters] = await Promise.all([
-    fetchAdsetMasters(metaAdAccountId, accessToken),
-    fetchAdMasters(metaAdAccountId, accessToken),
+    fetchAdsetMasters(metaAdAccountId),
+    fetchAdMasters(metaAdAccountId),
   ]);
   assertBackfillNotAborted(options?.signal);
 
@@ -70,9 +69,9 @@ export async function runAdBackfill(
     assertBackfillNotAborted(options?.signal);
     const chunk = chunks[index];
     const [campaignInsights, adsetInsights, adInsights] = await Promise.all([
-      fetchAdDailyInsights(metaAdAccountId, accessToken, chunk, "campaign"),
-      fetchAdDailyInsights(metaAdAccountId, accessToken, chunk, "adset"),
-      fetchAdDailyInsights(metaAdAccountId, accessToken, chunk, "ad"),
+      fetchAdDailyInsights(metaAdAccountId, chunk, "campaign"),
+      fetchAdDailyInsights(metaAdAccountId, chunk, "adset"),
+      fetchAdDailyInsights(metaAdAccountId, chunk, "ad"),
     ]);
 
     const chunkRows = mapAdChunkInsights(
@@ -113,8 +112,7 @@ export async function runAdBackfill(
 export async function rerunAdBackfillForAccount(
   adAccountId: string,
   metaAdAccountId: string,
-  accessToken: string,
   options?: BackfillProgressOptions,
 ): Promise<number> {
-  return runAdBackfill(adAccountId, metaAdAccountId, accessToken, options);
+  return runAdBackfill(adAccountId, metaAdAccountId, options);
 }

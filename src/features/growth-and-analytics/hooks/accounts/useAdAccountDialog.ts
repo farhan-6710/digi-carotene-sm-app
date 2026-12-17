@@ -5,7 +5,6 @@ import { notifyGrowthAccountsUpdated } from "@/features/growth-and-analytics/con
 import type { BackfillModalControls } from "@/features/growth-and-analytics/types/accountHooks";
 import type { AdAccount, AdAccountForm } from "@/features/growth-and-analytics/types/accounts";
 import {
-  adSaveRefreshesCreds,
   toAdAccountForm,
 } from "@/features/growth-and-analytics/utils/accounts/accountFormUtils";
 import { showAccountSaveError } from "@/features/growth-and-analytics/utils/accounts/accountSaveFeedback";
@@ -42,8 +41,7 @@ export function useAdAccountDialog(backfill: BackfillModalControls, reloadAds: (
   );
 
   const saveAd = useCallback(async () => {
-    const refreshingCreds = adSaveRefreshesCreds(adForm);
-    const willBackfill = !adEditId || refreshingCreds;
+    const willBackfill = !adEditId;
 
     setIsAdSaving(true);
     try {
@@ -55,7 +53,6 @@ export function useAdAccountDialog(backfill: BackfillModalControls, reloadAds: (
       const message = await saveAdAccount(
         adForm,
         adEditId,
-        refreshingCreds,
         willBackfill ? progressOptions() : undefined,
       );
       showToast("success", message);

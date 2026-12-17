@@ -1,10 +1,7 @@
 import { searchGoogleAds } from "@/services/growth/googleAdsSearchService";
-import {
-  exchangeGoogleRefreshToken,
-  normalizeGoogleCustomerId,
-} from "@/services/growth/googleAdsService";
+import { normalizeGoogleCustomerId } from "@/services/growth/googleAdsService";
 import type {
-  GoogleAdsConnectCredentials,
+  GoogleAdsApiSession,
   GoogleAdsCustomerInfo,
 } from "@/services/growth/googleAdsService";
 import { BRAND } from "@/shared/constants/brand";
@@ -29,7 +26,7 @@ type GoogleAdsSearchRow = {
  * credentials (same pattern as Meta system-user token + act_…).
  */
 export async function fetchGoogleAdsCustomerInfo(
-  creds: GoogleAdsConnectCredentials,
+  creds: GoogleAdsApiSession,
 ): Promise<GoogleAdsCustomerInfo> {
   const customerId = normalizeGoogleCustomerId(creds.customerId);
   if (!/^\d{6,12}$/.test(customerId)) {
@@ -45,24 +42,8 @@ export async function fetchGoogleAdsCustomerInfo(
     );
   }
 
-  const developerToken = creds.developerToken.trim();
-  if (!developerToken) {
-    throw new Error("Paste the Google Ads API developer token.");
-  }
-
-  const accessToken = await exchangeGoogleRefreshToken({
-    oauthClientId: creds.oauthClientId,
-    oauthClientSecret: creds.oauthClientSecret,
-    oauthRefreshToken: creds.oauthRefreshToken,
-  });
-
   const rows = await searchGoogleAds(
-    {
-      customerId,
-      managerId,
-      developerToken,
-      accessToken,
-    },
+    { customerId, managerId },
     "SELECT customer.id, customer.descriptive_name, customer.currency_code FROM customer LIMIT 1",
   );
 

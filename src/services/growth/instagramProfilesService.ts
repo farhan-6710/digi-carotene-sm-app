@@ -33,7 +33,6 @@ export async function fetchInstagramProfiles(): Promise<InstagramProfile[]> {
 type CreateInstagramProfileInput = {
   instagramId: string;
   username: string;
-  accessToken: string;
   followersCount: number;
   organicAccountId: string;
 };
@@ -46,7 +45,6 @@ export async function createInstagramProfile(
     .insert({
       instagram_id: input.instagramId,
       username: input.username,
-      access_token: input.accessToken,
       followers_count: input.followersCount,
       organic_account_id: input.organicAccountId,
     })
@@ -57,16 +55,14 @@ export async function createInstagramProfile(
   return mapProfile(data as ProfileRow);
 }
 
-export async function updateInstagramProfileToken(
+export async function updateInstagramProfileStats(
   profileId: string,
-  accessToken: string,
   followersCount: number,
   username: string,
 ): Promise<void> {
   const { error } = await supabase
     .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
     .update({
-      access_token: accessToken,
       followers_count: followersCount,
       username,
     })

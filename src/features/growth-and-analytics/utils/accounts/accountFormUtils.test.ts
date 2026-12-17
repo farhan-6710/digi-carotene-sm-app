@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 
 import { emptyAdForm, emptyOrganicForm } from "@/features/growth-and-analytics/constants/accounts/accountsData";
 import {
-  adSaveRefreshesCreds,
   canSaveAdAccount,
   canSaveOrganicAccount,
   organicSaveWillBackfill,
@@ -14,7 +13,7 @@ const META_FORM = { ...emptyAdForm, clientId: "c", accountName: "A", adAccountId
 const GOOGLE_FORM = { ...META_FORM, platform: "google_ads" as const, managerId: "m" };
 
 describe("edit forms", () => {
-  test("organic form keeps ids and clears the token", () => {
+  test("organic form keeps ids", () => {
     const form = toOrganicAccountForm({
       id: "1",
       platform: "facebook",
@@ -25,10 +24,10 @@ describe("edit forms", () => {
       clientId: null,
       lastSyncedAt: null,
     });
-    expect(form).toEqual({ platform: "facebook", accountName: "Page", accountId: "p1", accessToken: "", clientId: "", clientName: "" });
+    expect(form).toEqual({ platform: "facebook", accountName: "Page", accountId: "p1", clientId: "", clientName: "" });
   });
 
-  test("ad form clears every secret", () => {
+  test("ad form keeps its fields", () => {
     const form = toAdAccountForm({
       id: "1",
       clientId: "c",
@@ -40,24 +39,15 @@ describe("edit forms", () => {
       managerId: "",
       lastSyncedAt: null,
     });
-    expect(form.accessToken).toBe("");
-    expect(form.oauthRefreshToken).toBe("");
     expect(form.currencyCode).toBe("USD");
   });
 });
 
 describe("backfill checks", () => {
-  test("instagram backfills on connect or with a new token", () => {
+  test("instagram backfills on connect only", () => {
     expect(organicSaveWillBackfill(emptyOrganicForm, null)).toBe(true);
     expect(organicSaveWillBackfill(emptyOrganicForm, "id")).toBe(false);
-    expect(organicSaveWillBackfill({ ...emptyOrganicForm, accessToken: " t " }, "id")).toBe(true);
     expect(organicSaveWillBackfill({ ...emptyOrganicForm, platform: "facebook" }, null)).toBe(false);
-  });
-
-  test("ad credentials refresh by platform", () => {
-    expect(adSaveRefreshesCreds({ ...META_FORM, accessToken: "t" })).toBe(true);
-    expect(adSaveRefreshesCreds({ ...GOOGLE_FORM, accessToken: "t" })).toBe(false);
-    expect(adSaveRefreshesCreds({ ...GOOGLE_FORM, oauthRefreshToken: "r" })).toBe(true);
   });
 });
 
@@ -67,17 +57,13 @@ describe("canSave", () => {
     expect(canSaveOrganicAccount({ ...emptyOrganicForm, clientId: "c", accountName: "A", accountId: "1" })).toBe(true);
   });
 
-  test("meta needs a token only on connect", () => {
-    expect(canSaveAdAccount(META_FORM, false)).toBe(false);
-    expect(canSaveAdAccount({ ...META_FORM, accessToken: "t" }, false)).toBe(true);
-    expect(canSaveAdAccount(META_FORM, true)).toBe(true);
+  test("meta needs client, name and id", () => {
+    expect(canSaveAdAccount(emptyAdForm)).toBe(false);
+    expect(canSaveAdAccount(META_FORM)).toBe(true);
   });
 
-  test("google needs a manager id and all four secrets on connect", () => {
-    const secrets = { developerToken: "d", oauthClientId: "i", oauthClientSecret: "s", oauthRefreshToken: "r" };
-    expect(canSaveAdAccount({ ...GOOGLE_FORM, ...secrets, oauthClientSecret: "" }, false)).toBe(false);
-    expect(canSaveAdAccount({ ...GOOGLE_FORM, ...secrets }, false)).toBe(true);
-    expect(canSaveAdAccount({ ...GOOGLE_FORM, managerId: "" }, true)).toBe(false);
-    expect(canSaveAdAccount(GOOGLE_FORM, true)).toBe(true);
+  test("google also needs a manager id", () => {
+    expect(canSaveAdAccount({ ...GOOGLE_FORM, managerId: "" })).toBe(false);
+    expect(canSaveAdAccount(GOOGLE_FORM)).toBe(true);
   });
 });

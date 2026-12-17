@@ -2,7 +2,6 @@ import type { OrganicAccount } from "@/features/growth-and-analytics/types/accou
 
 import { useCallback } from "react";
 
-import { fetchOrganicAccessToken } from "@/services/growth/growthAccountsService";
 import { useFetch } from "@/shared/hooks/useFetch";
 import type { GrowthDateRange } from "@/features/growth-and-analytics/types/types";
 import {
@@ -13,7 +12,6 @@ import {
   getMetaInsightChunksForSpan,
   resolveGrowthMetaSpan,
 } from "@/features/growth-and-analytics/utils/meta/metaInsightChunks";
-import { fetchFacebookPageAccessToken } from "@/services/growth/metaAccountService";
 import {
   fetchFacebookDashboardInsights,
   fetchFacebookPosts,
@@ -40,25 +38,22 @@ export function useFacebookOrganicAnalytics(
   account: OrganicAccount | undefined,
   range: GrowthDateRange,
 ) {
-  const accountId = account?.id ?? "";
   const pageId = account?.accountId ?? "";
   const enabled = Boolean(account && account.platform === "facebook" && pageId);
 
   const load = useCallback(async (): Promise<FacebookOrganicAnalytics> => {
     if (!enabled || !account) return EMPTY;
 
-    const token = await fetchOrganicAccessToken(accountId);
-    const pageToken = await fetchFacebookPageAccessToken(pageId, token);
     const span = resolveGrowthMetaSpan(range);
     const chunks = getMetaInsightChunksForSpan(span.from, span.to);
 
     const insightBatches = await Promise.all(
       chunks.map((chunk) =>
-        fetchFacebookDashboardInsights(pageId, pageToken, chunk),
+        fetchFacebookDashboardInsights(pageId, chunk),
       ),
     );
     const insights = insightBatches.flat();
-    const fbPosts = await fetchFacebookPosts(pageId, pageToken);
+    const fbPosts = await fetchFacebookPosts(pageId);
 
     return buildFacebookOrganicAnalytics({
       account,
@@ -66,7 +61,7 @@ export function useFacebookOrganicAnalytics(
       insights,
       fbPosts,
     });
-  }, [account, accountId, enabled, pageId, range]);
+  }, [account, enabled, pageId, range]);
 
   const { data, isLoading, error } = useFetch(
     load,

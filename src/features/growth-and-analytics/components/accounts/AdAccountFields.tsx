@@ -1,5 +1,4 @@
 import { AccountClientField } from "@/features/growth-and-analytics/components/accounts/AccountClientField";
-import { AdAccountSecretFields } from "@/features/growth-and-analytics/components/accounts/AdAccountSecretFields";
 import { GrowthAdsPlatformToggle } from "@/features/growth-and-analytics/components/accounts/GrowthAdsPlatformToggle";
 import { GrowthStaticComboBox } from "@/features/growth-and-analytics/components/shared/GrowthStaticComboBox";
 import { currencyOptions } from "@/features/growth-and-analytics/constants/accounts/accountsData";
@@ -82,12 +81,6 @@ export function AdAccountFields({ values, isEditing, onFieldChange }: AdAccountF
         options={currencyOptions}
         onChange={(value) => onFieldChange("currencyCode", value)}
         placeholder="Select currency"
-      />
-
-      <AdAccountSecretFields
-        values={values}
-        isEditing={isEditing}
-        onFieldChange={onFieldChange}
       />
     </div>
   );

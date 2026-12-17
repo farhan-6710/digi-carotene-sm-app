@@ -43,7 +43,6 @@ export function useGrowthAdEntityBreakdown(
     }
 
     return fetchAdBreakdownTableView(
-      accountId,
       activeAccount.adAccountId,
       metaRange,
       scope,

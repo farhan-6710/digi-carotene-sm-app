@@ -7,13 +7,11 @@ import { fetchInstagramBackfillFollowerGainByDay } from "@/services/growth/metaI
 export async function backfillInstagramFollowerHistory(
   profileId: string,
   instagramId: string,
-  accessToken: string,
   signal?: AbortSignal,
 ): Promise<void> {
   const followerRange = getMetaFollowerCountSyncRange();
   const dailyFollowers = await fetchInstagramBackfillFollowerGainByDay(
     instagramId,
-    accessToken,
     followerRange,
   );
   assertBackfillNotAborted(signal);
