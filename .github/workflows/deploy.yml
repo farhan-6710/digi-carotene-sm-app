@@ -6,6 +6,7 @@ on:
 
 jobs:
   build-and-deploy:
+    if: false # deploys paused by the owner; remove this line to resume
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
