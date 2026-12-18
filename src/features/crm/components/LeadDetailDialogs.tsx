@@ -27,12 +27,15 @@ export function LeadDetailDialogs({ page, lead }: LeadDetailDialogsProps) {
         loading={stage.isSaving}
         onConfirm={stage.confirm.onConfirm}
       />
-      <LeadNextStepDialog
-        open={open.followUp}
-        title="Set next follow-up"
-        onCancel={() => setDialog("followUp", false)}
-        onSave={page.saveFollowUp}
-      />
+      {open.followUp ? (
+        <LeadNextStepDialog
+          open
+          title="Set next follow-up"
+          initial={page.followUpDraft}
+          onCancel={() => setDialog("followUp", false)}
+          onSave={page.saveFollowUp}
+        />
+      ) : null}
       <LeadCloseFlowDialogs flow={page.closeFlow} />
       <LeadHistorySheet open={open.history} onOpenChange={(value) => setDialog("history", value)} entries={detail.audit} />
       <LeadMergeDialog

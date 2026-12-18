@@ -65,7 +65,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Helpers: `current_team_role()`, `is_delivery_team()` (all but sales), `my_project_ids()`, `my_plan_ids()`.
 - RLS picks rows, not columns. Triggers `guard_assigned_work` (projects, plans) and `guard_plan_item_approvals` limit the columns a role, or a client, may change.
 - `team_members`: only admins write. `profiles`: nobody writes from the browser; `link_profile_by_email` and the delete triggers do.
-- Shoot bookings: only admin and manager update.
+- Shoot bookings: only admin and manager update or delete (delete: migration 134). A client can cancel their own.
 - Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch runs in the browser. Only admins and managers activate benchmarks.
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
 - `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.

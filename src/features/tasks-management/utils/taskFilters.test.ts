@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { EMPTY_TASK_FILTERS, filterTasksByFilters, splitList } from "@/features/tasks-management/utils/taskFilters";
+import { EMPTY_TASK_FILTERS, filterTasksByFilters, filterTasksByPeriod, splitList } from "@/features/tasks-management/utils/taskFilters";
 import type { Task } from "@/features/tasks-management/types/types";
 import { makeTask } from "@/test/taskFixtures";
 
@@ -51,6 +51,25 @@ describe("filterTasksByFilters", () => {
     expect(due("next_week")).toEqual(["nextMon"]);
     expect(due("tomorrow")).toEqual([]);
     expect(due("no_date")).toEqual(["none"]);
+  });
+});
+
+describe("filterTasksByPeriod", () => {
+  const tasks = [
+    makeTask({ id: "before", eta_date: "2026-11-30" }),
+    makeTask({ id: "first", eta_date: "2026-12-01" }),
+    makeTask({ id: "last", eta_date: "2026-12-31" }),
+    makeTask({ id: "after", eta_date: "2027-01-01" }),
+    makeTask({ id: "undated", eta_date: "" }),
+  ];
+
+  test("keeps tasks due inside the range, ends included, and undated tasks", () => {
+    const range = { from: new Date(2026, 11, 1), to: new Date(2026, 11, 31, 23, 59) };
+    expect(filterTasksByPeriod(tasks, range).map((task) => task.id)).toEqual(["first", "last", "undated"]);
+  });
+
+  test("keeps everything when no range is set", () => {
+    expect(filterTasksByPeriod(tasks, null)).toEqual(tasks);
   });
 });
 

@@ -36,6 +36,8 @@ export type LeadFormValues = {
   stage: LeadStage;
   ownerId: string;
   followUp: IstDateTime | null;
+  /** Asked only when adding a lead. */
+  followUpNote: string;
   serviceInterest: string[];
   expectedValue: string;
   dealType: LeadDealType;

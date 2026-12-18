@@ -1,5 +1,5 @@
 import type { LeadDuplicate, LeadOutcome } from "@/features/crm/types/leadActionTypes";
-import type { IstDateTime } from "@/features/crm/types/timelineTypes";
+import type { FollowUpDraft, IstDateTime } from "@/features/crm/types/timelineTypes";
 import type { CountryCode } from "libphonenumber-js";
 import type { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 
@@ -17,6 +17,9 @@ export type LeadFollowUpPickerProps = {
   label?: string;
   value: IstDateTime | null;
   onChange: (value: IstDateTime | null) => void;
+  note?: string;
+  /** Shows the optional note field when set. */
+  onNoteChange?: (note: string) => void;
   disabled?: boolean;
 };
 
@@ -33,10 +36,13 @@ export type LeadOutcomePickerProps = {
 export type LeadNextStepDialogProps = {
   open: boolean;
   title?: string;
+  description?: string;
+  /** The follow-up being changed; a new one starts at tomorrow with no note. */
+  initial?: FollowUpDraft;
   isSaving?: boolean;
   /** When set, the follow-up is optional and Cancel closes the dialog. */
   onCancel?: () => void;
-  onSave: (value: IstDateTime) => void | Promise<void>;
+  onSave: (value: FollowUpDraft) => void | Promise<void>;
 };
 
 export type LeadCloseFlowDialogsProps = {

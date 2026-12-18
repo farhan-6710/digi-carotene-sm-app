@@ -37,6 +37,9 @@ export type ShootSlotSelection = {
   end: string;
 };
 
+/** Team edit: the slot (upcoming shoots only) and the notes. */
+export type ShootEditValues = ShootSlotSelection & { notes: string };
+
 export type ShootBookingStatusFilter = ShootBookingStatus | "all";
 
 export type ShootSlotFormValues = ShootSlotSelection & {

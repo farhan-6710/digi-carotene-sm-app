@@ -49,6 +49,7 @@ Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approv
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
+- Both task pages have the period filter in the header (All, This Month, Last Month, Last 3 Months, date range), on This Month by default. It goes by due date, for List and Board; tasks with no due date always show.
 - **My Tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
@@ -76,7 +77,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Fallback owner: the one in settings, else the oldest admin.
 - A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
 - Picklist values are switched off, never deleted. Deleted leads can be restored.
-- Follow-up quick picks default to 11 AM (10 AM–7 PM IST).
+- Follow-up quick picks default to 11 AM (10 AM–7 PM IST). Each follow-up can carry an optional note, shown on Today, in Up next and on the timeline.
 - Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
 - Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
 
@@ -94,6 +95,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Item: shoot date, context, content pillar, script, reference link, approvals by Manager/Admin, Client and Shoot incharge.
 - "Shoot completed" unlocks after all three approvals.
 - Clients book slots: 08:00–22:00 in 30-minute steps, at least 30 minutes, up to 60 days ahead. Others' times are hidden; 30 minutes are reserved after each booking for travel.
+- Admins and managers edit any booking (time only while it is upcoming, notes always), complete or cancel a booked one, and delete any.
 
 ## Share links and notifications
 

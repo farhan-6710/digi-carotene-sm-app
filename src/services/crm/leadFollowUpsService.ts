@@ -74,11 +74,12 @@ export async function deleteLeadFollowUp(followUpId: string): Promise<void> {
   if (error) throw new Error(error.message ?? "Failed to delete follow-up.");
 }
 
-/** Moves the earliest pending follow-up to the given IST date/time, or creates one (E4-S1). */
+/** Moves the earliest pending follow-up to the given IST date/time, or creates one (E4-S1). Omit `note` to keep the saved one. */
 export async function setNextFollowUp(
   leadId: string,
   followUpDate: string,
   followUpTime: string,
+  note?: string,
 ): Promise<void> {
   const { data, error } = await supabase
     .from(DB.LEAD_FOLLOW_UPS.TABLE)
@@ -91,8 +92,8 @@ export async function setNextFollowUp(
 
   const pendingId = (data?.[0] as { id: string } | undefined)?.id;
   if (pendingId) {
-    await updateLeadFollowUp(pendingId, { followUpDate, followUpTime });
+    await updateLeadFollowUp(pendingId, { followUpDate, followUpTime, note });
   } else {
-    await createLeadFollowUp(leadId, { followUpDate, followUpTime, status: "pending" });
+    await createLeadFollowUp(leadId, { followUpDate, followUpTime, note, status: "pending" });
   }
 }

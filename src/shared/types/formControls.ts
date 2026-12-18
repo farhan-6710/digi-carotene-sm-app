@@ -22,6 +22,9 @@ export type DateFiltersTwoFilterState =
   | { mode: "period"; period: DateFiltersTwoPeriodId }
   | { mode: "range"; from: Date; to: Date };
 
+/** The dates a period covers, both ends included. */
+export type DateRangeBounds = { from: Date; to: Date };
+
 export type DateFiltersTwoProps = {
   activeQuickPeriod: DateFiltersTwoPeriodId | null;
   isDateRangeActive: boolean;

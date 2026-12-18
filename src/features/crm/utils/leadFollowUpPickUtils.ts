@@ -1,5 +1,6 @@
 import { DEFAULT_FOLLOW_UP_TIME } from "@/features/crm/constants/leadFollowUpPicks";
-import type { FollowUpQuickPick, IstDateTime } from "@/features/crm/types/timelineTypes";
+import type { LeadFollowUp } from "@/features/crm/types/followUpTypes";
+import type { FollowUpDraft, FollowUpQuickPick, IstDateTime } from "@/features/crm/types/timelineTypes";
 import {
   addDaysToDate,
   istDateString,
@@ -18,6 +19,14 @@ export function quickPickValue(pick: FollowUpQuickPick, time = DEFAULT_FOLLOW_UP
 /** Default next step for a new lead: today + the CRM settings offset, 11 AM. */
 export function defaultFollowUp(offsetDays: number): IstDateTime {
   return { date: addDaysToDate(istDateString(), Math.max(1, offsetDays)), time: DEFAULT_FOLLOW_UP_TIME };
+}
+
+/** The earliest pending follow-up as form values (the one `setNextFollowUp` changes); undefined when none is pending. */
+export function nextFollowUpDraft(followUps: LeadFollowUp[]): FollowUpDraft | undefined {
+  const [next] = followUps
+    .filter((followUp) => followUp.status === "pending")
+    .sort((a, b) => (a.due_at ?? "").localeCompare(b.due_at ?? ""));
+  return next && { date: next.follow_up_date, time: next.follow_up_time, note: next.note ?? "" };
 }
 
 export function toPickerValue(value: IstDateTime | null): PostDateTimeValue | null {

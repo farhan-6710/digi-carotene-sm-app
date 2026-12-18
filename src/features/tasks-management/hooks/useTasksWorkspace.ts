@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useListDrop } from "@/features/tasks-management/hooks/useListDrop";
 import { useTaskDialog } from "@/features/tasks-management/hooks/useTaskDialog";
@@ -8,13 +10,17 @@ import type { TasksSource } from "@/features/tasks-management/types/taskList";
 import type { Task } from "@/features/tasks-management/types/types";
 import { canEditTaskAccess } from "@/features/tasks-management/utils/taskAccessUtils";
 import { countTaskFilters } from "@/features/tasks-management/utils/taskFilterCounts";
+import { filterTasksByPeriod } from "@/features/tasks-management/utils/taskFilters";
+import { useDateFiltersTwo } from "@/shared/hooks/useDateFiltersTwo";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 
 /** Everything the All tasks and My Tasks pages share: filters, view, layout, dialogs and drag and drop. */
 export function useTasksWorkspace(source: TasksSource) {
   const { can } = usePermissions();
   const { teamMemberId, teamRole } = useAuth();
-  const list = useTasksManagementList(source);
+  const { resolvedRange, dateFilterProps } = useDateFiltersTwo();
+  const tasksInPeriod = useMemo(() => filterTasksByPeriod(source.tasks, resolvedRange), [source.tasks, resolvedRange]);
+  const list = useTasksManagementList({ ...source, tasks: tasksInPeriod });
   const { openAddDialog, openEditDialog, dialog } = useTaskDialog({ reload: list.reload, setError: list.setError });
   const layout = useTaskListLayout();
   const savedViews = useTaskSavedViews();
@@ -46,7 +52,8 @@ export function useTasksWorkspace(source: TasksSource) {
     savedViews,
     listDrop,
     filterProps,
-    hasFilters: countTaskFilters(filterProps).total > 0,
+    dateFilterProps,
+    hasFilters: countTaskFilters(filterProps).total > 0 || tasksInPeriod.length < source.tasks.length,
     dialog,
     openAddDialog,
     openEditDialog,

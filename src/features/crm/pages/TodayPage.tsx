@@ -8,13 +8,14 @@ import { LeadLogCallDialog } from "@/features/crm/components/LeadLogCallDialog";
 import { LeadNextStepDialog } from "@/features/crm/components/LeadNextStepDialog";
 import { TodayContent } from "@/features/crm/components/TodayContent";
 import { TodayToolbar } from "@/features/crm/components/TodayToolbar";
+import { quickPickValue } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { buildLeadDetailPath } from "@/features/crm/constants/routes";
 import { FIRST_CONTACT_PROMPT } from "@/features/crm/constants/today";
 import { useLeadCloseFlow } from "@/features/crm/hooks/useLeadCloseFlow";
 import { useLeadComposer } from "@/features/crm/hooks/useLeadComposer";
 import { useTodayPage } from "@/features/crm/hooks/useTodayPage";
 import type { MyDayFollowUp, MyDayMeeting, MyDayNewLead } from "@/features/crm/types/timelineTypes";
-import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
+import { updateLeadFollowUp } from "@/services/crm/leadFollowUpsService";
 import { showToast } from "@/shared/utils/showToast";
 
 /** Default landing for sales roles: what to do today (E4-S2). */
@@ -23,7 +24,7 @@ export function TodayPage() {
   const { teamMemberId } = useAuth();
   const today = useTodayPage();
   const flow = useLeadCloseFlow(today.reload);
-  const [rescheduleLeadId, setRescheduleLeadId] = useState<string | null>(null);
+  const [rescheduling, setRescheduling] = useState<MyDayFollowUp | null>(null);
   const [firstContactLead, setFirstContactLead] = useState<MyDayNewLead | null>(null);
   const composer = useLeadComposer(firstContactLead?.id ?? "", today.reload);
 
@@ -63,22 +64,24 @@ export function TodayPage() {
               navigate(buildLeadDetailPath(leadId));
             }}
           />
-          <LeadNextStepDialog
-            open={rescheduleLeadId !== null}
-            title="Reschedule follow-up"
-            onCancel={() => setRescheduleLeadId(null)}
-            onSave={async (value) => {
-              if (!rescheduleLeadId) return;
-              try {
-                await setNextFollowUp(rescheduleLeadId, value.date, value.time);
-                showToast("success", "Follow-up rescheduled.");
-                setRescheduleLeadId(null);
-                await today.reload();
-              } catch (err) {
-                showToast("error", err instanceof Error ? err.message : "Could not reschedule.");
-              }
-            }}
-          />
+          {rescheduling ? (
+            <LeadNextStepDialog
+              open
+              title="Reschedule follow-up"
+              initial={{ ...quickPickValue("tomorrow"), note: rescheduling.note ?? "" }}
+              onCancel={() => setRescheduling(null)}
+              onSave={async ({ date, time, note }) => {
+                try {
+                  await updateLeadFollowUp(rescheduling.id, { followUpDate: date, followUpTime: time, note });
+                  showToast("success", "Follow-up rescheduled.");
+                  setRescheduling(null);
+                  await today.reload();
+                } catch (err) {
+                  showToast("error", err instanceof Error ? err.message : "Could not reschedule.");
+                }
+              }}
+            />
+          ) : null}
         </>
       }
     >
@@ -87,7 +90,7 @@ export function TodayPage() {
         today={today}
         onLog={log}
         onLogNew={setFirstContactLead}
-        onReschedule={setRescheduleLeadId}
+        onReschedule={setRescheduling}
       />
     </CrmSection>
   );

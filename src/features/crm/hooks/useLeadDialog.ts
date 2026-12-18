@@ -75,7 +75,8 @@ export function useLeadDialog({ reload, setError }: UseLeadDialogOptions) {
         ? await updateLead(editingLead.id, input, input.ownerId !== editingLead.owner_id)
         : await createLead(input);
       if (isOpenStage(values.stage) && values.followUp) {
-        await setNextFollowUp(lead.id, values.followUp.date, values.followUp.time);
+        const note = editingLead ? undefined : values.followUpNote;
+        await setNextFollowUp(lead.id, values.followUp.date, values.followUp.time, note);
       }
       if (!editingLead && values.firstNote.trim()) {
         await createLeadNote(lead.id, values.firstNote);

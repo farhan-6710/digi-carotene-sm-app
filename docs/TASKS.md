@@ -6,7 +6,7 @@ Last updated: 2026-12-18 IST. Update after every change, with the date and time.
 
 - After the simplification refactor is live: delete the old `assistant` edge function. Until then the live site still uses it.
 - Tasks UI redesign: shell, All tasks, My Tasks, drawer and task page are live. Dialogs (step 4) not started.
-- Database: migrations through `133` applied. Check the first manager and sales logins when they are added.
+- Database: migrations through `133` applied; `134` (delete shoot bookings) is written, not applied. Until then Delete on a shoot shows an error. Check the first manager and sales logins when they are added.
 
 ## Waiting on the owner
 
@@ -20,6 +20,7 @@ Last updated: 2026-12-18 IST. Update after every change, with the date and time.
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-18 18:05 | Shoot bookings: Edit (time while upcoming, notes always) and Delete buttons on every row for admins and managers. CRM: optional note on each follow-up (column existed since `084`). Tasks: period filter in the header of My Tasks and All tasks, This Month by default |
 | 2026-12-18 | Tasks: My Tasks now uses the All tasks List and Board (`TasksWorkspace`), scoped to the person (view as kept). Its old section list, calendar move menu and "clear for today" line are gone. Boards show every status column, Done and Cancelled included, with no Status filter. List rows drag between Status, Priority and Due groups. Not yet checked in a browser |
 | 2026-12-17 19:19 | My Tasks has a List / Board switch (`?view=board`); its board shows the open-status columns |
 | 2026-12-17 19:15 | Checklist items private to whoever added them: migration `133` applied, panel says "Only you see these" |

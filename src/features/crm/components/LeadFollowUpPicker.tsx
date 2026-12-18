@@ -6,13 +6,16 @@ import {
   toPickerValue,
 } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/features/posts-management/components/PostDateTimePicker";
+import { formFieldClassName } from "@/shared/constants/formStyles";
 import { Button } from "@/shared/ui/button";
 
-/** Next follow-up: quick date picks, then any date and time (IST). */
+/** Next follow-up: quick date picks, then any date and time (IST), and an optional note. */
 export function LeadFollowUpPicker({
   label = "Next follow-up *",
   value,
   onChange,
+  note = "",
+  onNoteChange,
   disabled = false,
 }: LeadFollowUpPickerProps) {
   return (
@@ -40,6 +43,19 @@ export function LeadFollowUpPicker({
         required
         disabled={disabled}
       />
+      {onNoteChange ? (
+        <label className="block text-xs font-semibold text-muted-foreground">
+          Follow-up note (optional)
+          <textarea
+            value={note}
+            onChange={(event) => onNoteChange(event.target.value)}
+            placeholder="What to talk about next time"
+            className={formFieldClassName}
+            rows={2}
+            disabled={disabled}
+          />
+        </label>
+      ) : null}
     </div>
   );
 }

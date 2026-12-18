@@ -35,6 +35,9 @@ export function LeadOpenItemsCard({ entries, canClose, onCloseEntry }: LeadOpenI
                     {overdue ? "Overdue · " : ""}
                     {formatIstDateTime(entry.at)}
                   </p>
+                  {entry.followUp?.note ? (
+                    <p className="line-clamp-2 text-xs text-muted-foreground" title={entry.followUp.note}>{entry.followUp.note}</p>
+                  ) : null}
                 </div>
                 {canClose ? (
                   <Button type="button" size="xs" variant="outline" onClick={() => onCloseEntry(entry)}>
