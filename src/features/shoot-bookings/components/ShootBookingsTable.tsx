@@ -24,6 +24,7 @@ export function ShootBookingsTable({
   canComplete = false,
   canCancel = true,
   onEdit,
+  onDelete,
   onStatusChange,
   filters,
 }: ShootBookingsTableProps) {
@@ -80,6 +81,7 @@ export function ShootBookingsTable({
               canComplete={canComplete}
               canCancel={canCancel}
               onEdit={onEdit}
+              onDelete={onDelete}
               onStatusChange={onStatusChange}
             />
           </div>

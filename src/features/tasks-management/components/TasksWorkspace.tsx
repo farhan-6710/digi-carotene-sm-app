@@ -14,6 +14,8 @@ import { ViewAsPicker } from "@/features/tasks-management/components/ViewAsPicke
 import { TASKS_ALL_PROJECTS } from "@/features/tasks-management/constants/taskProjectFilter";
 import { useTasksWorkspace } from "@/features/tasks-management/hooks/useTasksWorkspace";
 import type { TasksWorkspaceProps } from "@/features/tasks-management/types/taskList";
+import { DateFiltersTwo } from "@/shared/components/DateFiltersTwo";
+import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { PageShell } from "@/shared/components/PageShell";
 import { Button } from "@/shared/ui/button";
 
@@ -29,15 +31,20 @@ export function TasksWorkspace({ source, activeTab, description, viewAs = null }
       error={list.error}
       onRetry={() => void list.reload()}
       actions={
-        canCreate ? (
-          <>
-            <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} />
-            <Button onClick={() => workspace.openAddDialog()}>
-              <Plus aria-hidden="true" />
-              Add task
-            </Button>
-          </>
-        ) : null
+        <>
+          <ListingFiltersChrome title="Date filters" activeCount={1} className="w-full sm:w-auto">
+            <DateFiltersTwo {...workspace.dateFilterProps} />
+          </ListingFiltersChrome>
+          {canCreate ? (
+            <>
+              <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} />
+              <Button onClick={() => workspace.openAddDialog()}>
+                <Plus aria-hidden="true" />
+                Add task
+              </Button>
+            </>
+          ) : null}
+        </>
       }
       dialog={
         <>

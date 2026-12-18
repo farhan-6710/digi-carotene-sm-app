@@ -8,17 +8,12 @@ import {
 } from "date-fns";
 
 import type { DateFiltersTwoPeriodId } from "@/shared/constants/dateFiltersTwo";
-import type { DateFiltersTwoFilterState } from "@/shared/types/formControls";
-
-type DateFiltersTwoResolvedRange = {
-  from: Date;
-  to: Date;
-};
+import type { DateFiltersTwoFilterState, DateRangeBounds } from "@/shared/types/formControls";
 
 export function resolveDateFiltersTwoRange(
   filter: DateFiltersTwoFilterState,
   referenceDate = new Date(),
-): DateFiltersTwoResolvedRange | null {
+): DateRangeBounds | null {
   const today = endOfDay(referenceDate);
 
   if (filter.mode === "all") {

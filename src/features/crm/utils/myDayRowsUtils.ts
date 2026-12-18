@@ -19,9 +19,10 @@ export function buildMyDaySections({
     phone: row.lead?.phone_e164 ?? null,
     stage: row.lead?.stage,
     meta: formatIstDateTime(row.due_at) || "No time",
+    note: row.note,
     overdue: isOverdue,
     onLog: () => onLog(row),
-    onReschedule: () => onReschedule(row.lead_id),
+    onReschedule: () => onReschedule(row),
   });
 
   return [

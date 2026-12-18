@@ -24,6 +24,7 @@ export function MyDayRowItem({ row }: MyDayRowItemProps) {
         <p className={cn("truncate text-xs", row.overdue ? "font-medium text-destructive" : "text-muted-foreground")}>
           {row.meta}
         </p>
+        {row.note ? <p className="line-clamp-2 text-xs text-muted-foreground" title={row.note}>{row.note}</p> : null}
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         {row.phone ? (

@@ -1,11 +1,13 @@
 import { ShootBookingStatusFilter } from "@/features/shoot-bookings/components/ShootBookingStatusFilter";
 import { ShootBookingsTable } from "@/features/shoot-bookings/components/ShootBookingsTable";
+import { ShootDeleteConfirmModal } from "@/features/shoot-bookings/components/ShootDeleteConfirmModal";
+import { ShootEditDialog } from "@/features/shoot-bookings/components/ShootEditDialog";
 import { ShootStatusConfirmModal } from "@/features/shoot-bookings/components/ShootStatusConfirmModal";
-import { ShootTimeEditDialog } from "@/features/shoot-bookings/components/ShootTimeEditDialog";
 import { useShootBookingFilters } from "@/features/shoot-bookings/hooks/useShootBookingFilters";
 import { useShootBookingsQuery } from "@/features/shoot-bookings/hooks/useShootBookingsQuery";
+import { useShootDelete } from "@/features/shoot-bookings/hooks/useShootDelete";
+import { useShootEdit } from "@/features/shoot-bookings/hooks/useShootEdit";
 import { useShootStatusChange } from "@/features/shoot-bookings/hooks/useShootStatusChange";
-import { useShootTimeEdit } from "@/features/shoot-bookings/hooks/useShootTimeEdit";
 import { ListingFiltersChrome } from "@/shared/components/ListingFiltersChrome";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
 import { PageShell } from "@/shared/components/PageShell";
@@ -18,27 +20,35 @@ export function ShootBookingsPage() {
   const { bookings, isLoading, error, reload } = useShootBookingsQuery();
   const filters = useShootBookingFilters(bookings);
   const statusChange = useShootStatusChange(reload);
-  const timeEdit = useShootTimeEdit(reload);
+  const edit = useShootEdit(reload);
+  const deletion = useShootDelete(reload);
 
   return (
     <PageShell
       heading="Shoot Bookings"
-      description="Shoot slots booked by clients from their portal. Admins and managers can change times, mark shoots completed or cancel them."
+      description="Shoot slots booked by clients from their portal. Admins and managers can edit, complete, cancel or delete them."
       error={error && !isLoading ? error : null}
       dialog={
         <>
-          <ShootTimeEditDialog
-            booking={timeEdit.booking}
-            onOpenChange={timeEdit.onOpenChange}
-            values={timeEdit.values}
-            onFieldChange={timeEdit.onFieldChange}
-            startOptions={timeEdit.startOptions}
-            endOptions={timeEdit.endOptions}
-            busy={timeEdit.busy}
-            isLoadingSlots={timeEdit.isLoadingSlots}
-            slotsError={timeEdit.slotsError}
-            isSaving={timeEdit.isSaving}
-            onConfirm={() => void timeEdit.confirm()}
+          <ShootEditDialog
+            booking={edit.booking}
+            canEditTime={edit.canEditTime}
+            onOpenChange={edit.onOpenChange}
+            values={edit.values}
+            onFieldChange={edit.onFieldChange}
+            startOptions={edit.startOptions}
+            endOptions={edit.endOptions}
+            busy={edit.busy}
+            isLoadingSlots={edit.isLoadingSlots}
+            slotsError={edit.slotsError}
+            isSaving={edit.isSaving}
+            onConfirm={() => void edit.confirm()}
+          />
+          <ShootDeleteConfirmModal
+            booking={deletion.booking}
+            onOpenChange={(open) => !open && deletion.setBooking(null)}
+            isDeleting={deletion.isDeleting}
+            onConfirm={deletion.confirm}
           />
           <ShootStatusConfirmModal
             pending={statusChange.pending}
@@ -59,7 +69,8 @@ export function ShootBookingsPage() {
           showClient
           canComplete={canManage}
           canCancel={canManage}
-          onEdit={canManage ? timeEdit.openEdit : undefined}
+          onEdit={canManage ? edit.openEdit : undefined}
+          onDelete={canManage ? deletion.setBooking : undefined}
           onStatusChange={statusChange.setPending}
           filters={
             <ListingFiltersChrome

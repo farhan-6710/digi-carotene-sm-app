@@ -9,6 +9,8 @@ export type MyDayRow = {
   phone: string | null;
   stage?: LeadStage;
   meta: string;
+  /** The follow-up's own note. */
+  note?: string | null;
   overdue?: boolean;
   onLog?: () => void;
   onReschedule?: () => void;
@@ -32,7 +34,7 @@ export type MyDaySectionsProps = {
   meetings: MyDayMeeting[];
   onLog: (row: MyDayFollowUp | MyDayMeeting) => void;
   onLogNew: (lead: MyDayNewLead) => void;
-  onReschedule: (leadId: string) => void;
+  onReschedule: (row: MyDayFollowUp) => void;
 };
 
 export type MyDayRowItemProps = {

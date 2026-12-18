@@ -14,15 +14,18 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 
-/** Open leads can't be left without a next step (E4-S1), so this has no Cancel. */
+/** Pick when to follow up next, with an optional note. Mount it only while open, so it starts from `initial` each time. */
 export function LeadNextStepDialog({
   open,
   title = "Schedule the next follow-up",
+  description = "Pick when to contact this lead next.",
+  initial,
   isSaving = false,
   onCancel,
   onSave,
 }: LeadNextStepDialogProps) {
-  const [value, setValue] = useState<IstDateTime | null>(() => quickPickValue("tomorrow"));
+  const [value, setValue] = useState<IstDateTime | null>(() => initial ?? quickPickValue("tomorrow"));
+  const [note, setNote] = useState(initial?.note ?? "");
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onCancel?.()}>
@@ -34,16 +37,16 @@ export function LeadNextStepDialog({
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>This lead is still open and has no follow-up left.</DialogDescription>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <LeadFollowUpPicker value={value} onChange={setValue} disabled={isSaving} />
+        <LeadFollowUpPicker value={value} onChange={setValue} note={note} onNoteChange={setNote} disabled={isSaving} />
         <DialogFooter>
           {onCancel ? (
             <Button type="button" variant="outline" disabled={isSaving} onClick={onCancel}>
               Cancel
             </Button>
           ) : null}
-          <Button type="button" disabled={isSaving || !value?.date} onClick={() => value && void onSave(value)}>
+          <Button type="button" disabled={isSaving || !value?.date} onClick={() => value && void onSave({ date: value.date, time: value.time, note })}>
             {isSaving ? "Saving..." : "Save follow-up"}
           </Button>
         </DialogFooter>

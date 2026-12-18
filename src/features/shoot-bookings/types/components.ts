@@ -5,6 +5,7 @@ import type {
   ShootBookingStatus,
   ShootBookingStatusFilter,
   ShootBusySlot,
+  ShootEditValues,
   ShootSlotFormValues,
   ShootSlotSelection,
   ShootStatusChange,
@@ -44,8 +45,12 @@ export type ShootSlotDialogProps = Omit<
   onConfirm: () => void;
 };
 
-export type ShootTimeEditDialogProps = Omit<ShootSlotPickerProps, "disabled"> & {
+export type ShootEditDialogProps = Omit<ShootSlotPickerProps, "values" | "disabled" | "onFieldChange"> & {
   booking: ShootBooking | null;
+  /** False once the shoot has started, is completed or is cancelled: only the notes can change. */
+  canEditTime: boolean;
+  values: ShootEditValues;
+  onFieldChange: (field: keyof ShootEditValues, value: string) => void;
   onOpenChange: (open: boolean) => void;
   isSaving: boolean;
   onConfirm: () => void;
@@ -66,8 +71,9 @@ export type ShootBookingsTableProps = {
   /** Team view can mark a booking completed. */
   canComplete?: boolean;
   canCancel?: boolean;
-  /** Team view can change the time of upcoming shoots. */
+  /** Team view (admin, manager) can edit and delete any booking. */
   onEdit?: (booking: ShootBooking) => void;
+  onDelete?: (booking: ShootBooking) => void;
   onStatusChange: (change: ShootStatusChange) => void;
   filters?: ReactNode;
 };
@@ -78,6 +84,7 @@ export type ShootBookingActionsProps = {
   canComplete: boolean;
   canCancel: boolean;
   onEdit?: (booking: ShootBooking) => void;
+  onDelete?: (booking: ShootBooking) => void;
   onStatusChange: (change: ShootStatusChange) => void;
 };
 
@@ -85,6 +92,13 @@ export type ShootBookingStatusFilterProps = {
   value: ShootBookingStatusFilter;
   onChange: (value: ShootBookingStatusFilter) => void;
   disabled?: boolean;
+};
+
+export type ShootDeleteConfirmModalProps = {
+  booking: ShootBooking | null;
+  onOpenChange: (open: boolean) => void;
+  isDeleting: boolean;
+  onConfirm: () => void | Promise<void>;
 };
 
 export type ShootStatusConfirmModalProps = {

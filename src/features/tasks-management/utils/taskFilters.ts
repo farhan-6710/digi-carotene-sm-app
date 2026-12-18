@@ -1,6 +1,8 @@
 import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/features/tasks-management/constants/taskFilters";
 import type { TaskDueFilterId, TaskFilters } from "@/features/tasks-management/types/taskFilters";
 import type { Task } from "@/features/tasks-management/types/types";
+import type { DateRangeBounds } from "@/shared/types/formControls";
+import { serializeUrlDate } from "@/shared/utils/urlDateParams";
 import { fromTaskDueAt, toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 
 const DAY_MS = 86_400_000;
@@ -37,6 +39,14 @@ function matchesDue(task: Task, due: TaskDueFilterId, now: Date): boolean {
   };
   const [from, to] = ranges[due];
   return task.eta_date >= from && task.eta_date <= to;
+}
+
+/** Tasks due inside the page's period. Null range = all; a task with no due date shows in every period. */
+export function filterTasksByPeriod(tasks: Task[], range: DateRangeBounds | null): Task[] {
+  if (!range) return tasks;
+  const from = serializeUrlDate(range.from);
+  const to = serializeUrlDate(range.to);
+  return tasks.filter((task) => !task.eta_date || (task.eta_date >= from && task.eta_date <= to));
 }
 
 const resolve = (ids: string[], meId: string | null) => ids.map((id) => (id === ME_FILTER_VALUE ? meId : id));

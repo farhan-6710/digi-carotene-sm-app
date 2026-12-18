@@ -78,13 +78,18 @@ export async function createShootBooking(input: CreateShootBookingInput): Promis
   if (error) throw error;
 }
 
-export async function updateShootBookingTime(
+/** Saves the notes, and the new slot when the time changed (`slot` null = keep it). */
+export async function updateShootBooking(
   id: string,
-  slot: ShootSlotSelection,
+  notes: string,
+  slot: ShootSlotSelection | null,
 ): Promise<void> {
   const { error } = await supabase
     .from(DB.SHOOT_BOOKINGS.TABLE)
-    .update({ shoot_date: slot.date, start_time: slot.start, end_time: slot.end })
+    .update({
+      notes: notes.trim() || null,
+      ...(slot ? { shoot_date: slot.date, start_time: slot.start, end_time: slot.end } : {}),
+    })
     .eq("id", id);
   if (error?.code === OVERLAP_ERROR_CODE) throw new Error(SHOOT_SLOT_TAKEN_MESSAGE);
   if (error) throw error;
@@ -99,4 +104,11 @@ export async function updateShootBookingStatus(
     .update({ status })
     .eq("id", id);
   if (error) throw error;
+}
+
+export async function deleteShootBooking(id: string): Promise<void> {
+  // A delete blocked by RLS returns no error, only no rows.
+  const { data, error } = await supabase.from(DB.SHOOT_BOOKINGS.TABLE).delete().eq("id", id).select("id");
+  if (error) throw error;
+  if (!data?.length) throw new Error("This shoot could not be deleted. It may already be gone, or you may not have access.");
 }

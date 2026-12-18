@@ -11,7 +11,8 @@ import { useLeadDialog } from "@/features/crm/hooks/useLeadDialog";
 import { useLeadStageChange } from "@/features/crm/hooks/useLeadStageChange";
 import { useLeadTimelineActions } from "@/features/crm/hooks/useLeadTimelineActions";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
-import type { LeadTimelineEntry } from "@/features/crm/types/timelineTypes";
+import type { FollowUpDraft, LeadTimelineEntry } from "@/features/crm/types/timelineTypes";
+import { nextFollowUpDraft } from "@/features/crm/utils/leadFollowUpPickUtils";
 import { buildLeadTimeline } from "@/features/crm/utils/leadTimelineUtils";
 import { bulkUpdateLeads } from "@/services/crm/leadActionsService";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
@@ -62,10 +63,10 @@ export function useLeadDetailPage(leadId: string) {
     }
   };
 
-  const saveFollowUp = async (value: { date: string; time: string }) => {
+  const saveFollowUp = async (value: FollowUpDraft) => {
     if (!lead) return;
     try {
-      await setNextFollowUp(lead.id, value.date, value.time);
+      await setNextFollowUp(lead.id, value.date, value.time, value.note);
       showToast("success", "Follow-up updated.");
       setDialog("followUp", false);
       await detail.reload();
@@ -97,6 +98,7 @@ export function useLeadDetailPage(leadId: string) {
     open,
     setDialog,
     closeEntry,
+    followUpDraft: nextFollowUpDraft(detail.followUps),
     changeOwner,
     saveFollowUp,
     deleteLead,

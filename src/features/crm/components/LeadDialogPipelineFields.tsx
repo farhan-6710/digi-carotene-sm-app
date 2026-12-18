@@ -1,16 +1,15 @@
-import { LeadFollowUpPicker } from "@/features/crm/components/LeadFollowUpPicker";
 import { OTHER_LOST_REASON } from "@/features/crm/constants/crmSettings";
 import { lostReasonOptions } from "@/features/crm/utils/lostReasonUtils";
 import { useCrmConfig } from "@/features/crm/providers/crmConfigContext";
 import { LEAD_FIELD_LABEL_CLASS } from "@/features/crm/constants/leadFormOptions";
 import type { LeadDialogFieldsProps } from "@/features/crm/types/components";
 import type { LeadStage } from "@/features/crm/types/types";
-import { isOpenStage, needsLostReason } from "@/features/crm/utils/leadStageUtils";
+import { needsLostReason } from "@/features/crm/utils/leadStageUtils";
 import { formFieldClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
 import { ComboBox } from "@/shared/components/ComboBox";
 
-/** Source · Campaign · Stage · Owner · Next follow-up · Lost reason. */
+/** Source · Campaign · Stage · Owner · Lost reason. */
 export function LeadDialogPipelineFields({
   values,
   onFieldChange,
@@ -75,15 +74,6 @@ export function LeadDialogPipelineFields({
           />
         </div>
       </div>
-      {isOpenStage(values.stage) ? (
-        <div className="sm:col-span-2">
-          <LeadFollowUpPicker
-            value={values.followUp}
-            onChange={(followUp) => onFieldChange("followUp", followUp)}
-            disabled={disabled}
-          />
-        </div>
-      ) : null}
       {needsLostReason(values.stage) ? (
         <div className={cn(LEAD_FIELD_LABEL_CLASS, "sm:col-span-2")}>
           <span>Lost reason *</span>
