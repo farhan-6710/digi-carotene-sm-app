@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 
 import type { TASK_GROUPS } from "@/features/tasks-management/constants/taskGrouping";
-import type { Task } from "@/features/tasks-management/types/types";
+import type { useTasksWorkspace } from "@/features/tasks-management/hooks/useTasksWorkspace";
+import type { DueMoveTarget, TasksTabsProps, ViewAsPickerProps } from "@/features/tasks-management/types/myTasks";
+import type { Task, TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
 
 export type TaskColumnId =
   | "key" | "title" | "project" | "raised_by" | "assignees" | "priority" | "due" | "status" | "updated";
@@ -32,6 +34,10 @@ export type TaskListRowProps = {
   selected: boolean;
   onToggleSelect?: (taskId: string) => void;
   onEdit: (task: Task) => void;
+  /** Desktop drag onto another group. */
+  draggable?: boolean;
+  /** A move is saving: the row dims and cannot be dragged. */
+  isMoving?: boolean;
 };
 
 export type TaskListCardProps = Pick<TaskListRowProps, "task" | "canEdit" | "selected" | "onToggleSelect" | "onEdit">;
@@ -43,3 +49,46 @@ export type TaskListCellProps = { task: Task; column: TaskColumnId };
 export type TaskGroupHeaderProps = { label: string; count: number };
 
 export type MutedCellProps = { text: string };
+
+/** What dropping a row on a list group changes. */
+export type ListDropTarget =
+  | { kind: "status"; status: TaskStatus }
+  | { kind: "priority"; priority: TaskPriority }
+  | { kind: "due"; due: DueMoveTarget };
+
+export type TaskListDropProps = {
+  /** Null when the group takes no drops (assignee, project, no grouping, past due groups). */
+  dropTargetFor: (groupId: string) => ListDropTarget | null;
+  onDropTask: (taskId: string, groupId: string) => void;
+  /** The row whose move is saving. */
+  movingId: string | null;
+};
+
+export type TaskListGroupProps = {
+  group: TaskGroup;
+  rowProps: (task: Task) => Omit<TaskListRowProps, "columns" | "gridStyle" | "selectable">;
+  columns: TaskColumnId[];
+  gridStyle: CSSProperties;
+  drop?: TaskListDropProps;
+};
+
+/** The tasks a list page works on, and how to reload them. */
+export type TasksSource = {
+  tasks: Task[];
+  isLoading: boolean;
+  error: string | null;
+  setError: (error: string | null) => void;
+  reload: () => Promise<void>;
+};
+
+export type TasksWorkspaceState = ReturnType<typeof useTasksWorkspace>;
+
+export type TasksWorkspaceProps = {
+  source: TasksSource;
+  activeTab: TasksTabsProps["activeId"];
+  description: string;
+  /** Admins and managers on My Tasks: whose tasks are shown. */
+  viewAs?: ViewAsPickerProps | null;
+};
+
+export type TasksWorkspaceTableProps = { workspace: TasksWorkspaceState };

@@ -40,15 +40,17 @@ export function TasksFilterBar(props: TasksFilterBarProps) {
           <ListingSearchInput value={props.searchQuery} onChange={props.onSearchQueryChange} placeholder="Search tasks" disabled={isLoading} />
         }
       >
-        <FilterSelect
-          label="Status"
-          value={props.statusFilter}
-          options={TASK_STATUS_FILTERS}
-          optionLabel={(id) => `Status: ${TASK_STATUS_FILTER_LABELS[id]}`}
-          onChange={props.onStatusFilterChange}
-          isActive={props.statusFilter !== DEFAULT_TASK_STATUS_FILTER}
-          disabled={isLoading}
-        />
+        {props.hideStatusFilter ? null : (
+          <FilterSelect
+            label="Status"
+            value={props.statusFilter}
+            options={TASK_STATUS_FILTERS}
+            optionLabel={(id) => `Status: ${TASK_STATUS_FILTER_LABELS[id]}`}
+            onChange={props.onStatusFilterChange}
+            isActive={props.statusFilter !== DEFAULT_TASK_STATUS_FILTER}
+            disabled={isLoading}
+          />
+        )}
         <FilterMenu label="Assignee" options={people.people} value={filters.assignees} onChange={(assignees) => onChange({ ...filters, assignees })} disabled={isLoading} />
         <FilterSelect
           label="Project"

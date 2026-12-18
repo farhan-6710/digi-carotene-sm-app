@@ -1,5 +1,3 @@
-import { MOVE_TARGETS } from "@/features/tasks-management/constants/myTasks";
-import type { MoveTargetId } from "@/features/tasks-management/types/myTasks";
 import type { Task } from "@/features/tasks-management/types/types";
 import { fromTaskDueAt, toTaskDueColumns, type TaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
 
@@ -12,9 +10,8 @@ export function isTaskOverdue(task: Pick<Task, "eta_date" | "eta_time" | "status
   return Date.parse(toTaskDueColumns(task.eta_date, task.eta_time).due_at) < now.getTime();
 }
 
-/** New due date for a move: the same time of day, never already in the past. */
-export function rescheduledDue(task: Task, target: MoveTargetId, now: Date): TaskDueColumns {
-  const days = MOVE_TARGETS.find((item) => item.id === target)?.days ?? 0;
+/** New due date `days` from today: the same time of day, never already in the past. */
+export function rescheduledDue(task: Task, days: number, now: Date): TaskDueColumns {
   const date = fromTaskDueAt(new Date(now.getTime() + days * DAY_MS).toISOString()).eta_date;
 
   const times = [task.eta_time || END_OF_DAY, END_OF_DAY, LAST_MINUTE];

@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-12-17 19:25 IST. Update after every change, with the date and time. History is in `git log`.
+Last updated: 2026-12-18 IST. Update after every change, with the date and time. History is in `git log`.
 
 ## Now
 
@@ -20,6 +20,7 @@ Last updated: 2026-12-17 19:25 IST. Update after every change, with the date and
 
 | When (IST) | What |
 |------------|------|
+| 2026-12-18 | Tasks: My Tasks now uses the All tasks List and Board (`TasksWorkspace`), scoped to the person (view as kept). Its old section list, calendar move menu and "clear for today" line are gone. Boards show every status column, Done and Cancelled included, with no Status filter. List rows drag between Status, Priority and Due groups. Not yet checked in a browser |
 | 2026-12-17 19:19 | My Tasks has a List / Board switch (`?view=board`); its board shows the open-status columns |
 | 2026-12-17 19:15 | Checklist items private to whoever added them: migration `133` applied, panel says "Only you see these" |
 | 2026-12-17 18:25 | Audit Low items (local, not pushed): reloads keep content app-wide (`useFetch` `isRefreshing`); "Add …" button on empty tables; Phantom skips its block merge if phantom-ui internals change; no types or constants left in `.tsx`; seven single-feature files moved from `shared/` into their feature |

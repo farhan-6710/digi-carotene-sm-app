@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import { TaskGroupHeader } from "@/features/tasks-management/components/TaskGroupHeader";
 import { TaskListCard } from "@/features/tasks-management/components/TaskListCard";
+import { TaskListGroup } from "@/features/tasks-management/components/TaskListGroup";
 import { TaskListRow } from "@/features/tasks-management/components/TaskListRow";
 import { TASK_COLUMN_MIN_PX } from "@/features/tasks-management/constants/taskColumns";
 import { tasksDirectoryConfig } from "@/features/tasks-management/constants/tasksDirectory";
@@ -14,9 +15,9 @@ import { DirectoryTableEmpty } from "@/shared/components/DirectoryTableEmpty";
 import { RowsSkeleton } from "@/shared/components/skeletons/RowsSkeleton";
 import { useBulkSelectColumns } from "@/shared/hooks/useBulkSelectColumns";
 
-/** All tasks as a grouped table (cards below md). Bulk actions take the card header while rows are selected. */
+/** Tasks as a grouped table (cards below md). Bulk actions take the card header while rows are selected; rows drag between groups on desktop. */
 export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
-  const { title, tasks, isLoading, hasFilters, canEditTask, selectedIds, allVisibleSelected, onToggleSelect, onToggleAllVisible, onEditTask, bulkBar, columnIds, groupBy } = props;
+  const { title, tasks, isLoading, hasFilters, canEditTask, selectedIds, allVisibleSelected, onToggleSelect, onToggleAllVisible, onEditTask, bulkBar, columnIds, groupBy, drop } = props;
   const emptyAction = hasFilters ? undefined : props.emptyAction;
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -70,12 +71,11 @@ export function TasksTable(props: TasksTableProps & TasksListLayoutProps) {
         )
       }
     >
-      {groups.flatMap((group) => [
-        group.label ? <TaskGroupHeader key={`group-${group.id}`} label={group.label} count={group.tasks.length} /> : null,
-        ...group.tasks.map((task) => (
-          <TaskListRow key={task.id} {...rowProps(task)} columns={columnIds} gridStyle={gridStyle} selectable />
-        )),
-      ])}
+      {groupBy === "none"
+        ? tasks.map((task) => <TaskListRow key={task.id} {...rowProps(task)} columns={columnIds} gridStyle={gridStyle} selectable />)
+        : groups.map((group) => (
+            <TaskListGroup key={group.id} group={group} rowProps={rowProps} columns={columnIds} gridStyle={gridStyle} drop={drop} />
+          ))}
     </DirectoryTable>
   );
 }

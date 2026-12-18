@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ProjectKind } from "@/features/sm-projects/types/types";
 
 import type { Subtask, Task, TaskPriority, TaskStatus } from "@/features/tasks-management/types/types";
+import type { TaskListDropProps } from "@/features/tasks-management/types/taskList";
 import type { DirectoryEmptyAction } from "@/shared/types/directoryEmpty";
 
 export type TasksTableProps = {
@@ -21,6 +22,8 @@ export type TasksTableProps = {
   onEditTask: (task: Task) => void;
   /** Bulk actions, shown in the card header while tasks are selected. */
   bulkBar?: ReactNode;
+  /** Drag rows between groups (desktop). */
+  drop?: TaskListDropProps;
 };
 
 export type TasksTableRowProps = {
