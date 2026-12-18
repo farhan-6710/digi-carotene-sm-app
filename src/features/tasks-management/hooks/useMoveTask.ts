@@ -1,27 +1,26 @@
 import { useState } from "react";
 
-import { MOVE_TARGETS } from "@/features/tasks-management/constants/myTasks";
-import type { MoveTargetId } from "@/features/tasks-management/types/myTasks";
+import type { DueMoveTarget } from "@/features/tasks-management/types/myTasks";
 import type { Task } from "@/features/tasks-management/types/types";
 import { isTaskOverdue, rescheduledDue } from "@/features/tasks-management/utils/rescheduleUtils";
 import { rescheduleTask } from "@/services/tasks/taskRescheduleService";
 import { errorMessage } from "@/shared/utils/errorMessage";
 import { showToast } from "@/shared/utils/showToast";
 
-export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Promise<void> }) {
-  const [pending, setPending] = useState<{ task: Task; target: MoveTargetId } | null>(null);
+/** Reschedules a task; an overdue one asks for a reason first. */
+export function useMoveTask({ reload }: { reload: () => Promise<void> }) {
+  const [pending, setPending] = useState<{ task: Task; target: DueMoveTarget } | null>(null);
   const [reason, setReason] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   /** The task being moved: its row shows a spinner until the list reloads. */
   const [movingId, setMovingId] = useState<string | null>(null);
 
-  const save = async (task: Task, target: MoveTargetId, why?: string) => {
+  const save = async (task: Task, target: DueMoveTarget, why?: string) => {
     setIsSaving(true);
     setMovingId(task.id);
     try {
-      await rescheduleTask(task.id, rescheduledDue(task, target, new Date()), why);
-      const label = MOVE_TARGETS.find((item) => item.id === target)?.label.toLowerCase();
-      showToast("success", `"${task.title}" moved to ${label}.`);
+      await rescheduleTask(task.id, rescheduledDue(task, target.days, new Date()), why);
+      showToast("success", `"${task.title}" moved to ${target.label}.`);
       setPending(null);
       await reload();
     } catch (error) {
@@ -32,8 +31,7 @@ export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Pr
     }
   };
 
-  /** An overdue task asks for a reason first. */
-  const move = (task: Task, target: MoveTargetId) => {
+  const move = (task: Task, target: DueMoveTarget) => {
     if (!isTaskOverdue(task, new Date())) {
       void save(task, target);
       return;
@@ -45,10 +43,6 @@ export function useMoveTask({ tasks, reload }: { tasks: Task[]; reload: () => Pr
   return {
     move,
     movingId,
-    drop: (taskId: string, target: MoveTargetId) => {
-      const task = tasks.find((item) => item.id === taskId);
-      if (task) move(task, target);
-    },
     modal: {
       task: pending?.task ?? null,
       reason,

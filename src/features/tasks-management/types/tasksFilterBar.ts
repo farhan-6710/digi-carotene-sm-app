@@ -9,6 +9,8 @@ export type TasksFilterBarProps = {
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   statusFilter: TaskStatusFilterId;
+  /** The Board: its columns are the statuses, so the Status filter is hidden and not counted. */
+  hideStatusFilter?: boolean;
   onStatusFilterChange: (filter: TaskStatusFilterId) => void;
   clientFilter: string;
   onClientFilterChange: (clientId: string) => void;

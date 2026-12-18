@@ -48,8 +48,8 @@ Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approv
 
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
-- **My Tasks** groups by Overdue, Today, Upcoming, Later and more; drag to reschedule (an overdue task needs a reason). Admins and managers can view as a teammate. A Board view shows the same open tasks by status (done and cancelled live under All tasks).
-- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only).
+- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
+- **My Tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.

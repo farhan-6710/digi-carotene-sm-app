@@ -6,7 +6,7 @@ import type { TaskFilterCounts, TasksFilterBarProps } from "@/features/tasks-man
 
 type CountInput = Pick<
   TasksFilterBarProps,
-  "searchQuery" | "statusFilter" | "clientFilter" | "projectFilter" | "tab" | "advancedFilters"
+  "searchQuery" | "statusFilter" | "hideStatusFilter" | "clientFilter" | "projectFilter" | "tab" | "advancedFilters"
 >;
 
 const flag = (isSet: boolean) => (isSet ? 1 : 0);
@@ -15,7 +15,7 @@ const flag = (isSet: boolean) => (isSet ? 1 : 0);
 export function countTaskFilters(input: CountInput): TaskFilterCounts {
   const { advancedFilters: filters } = input;
   const primary =
-    flag(input.statusFilter !== DEFAULT_TASK_STATUS_FILTER) +
+    flag(!input.hideStatusFilter && input.statusFilter !== DEFAULT_TASK_STATUS_FILTER) +
     flag(filters.assignees.length > 0) +
     flag(input.projectFilter !== TASKS_ALL_PROJECTS) +
     flag(Boolean(filters.due));

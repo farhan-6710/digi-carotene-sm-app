@@ -11,9 +11,9 @@ import {
   TASK_STATUS_FILTERS,
 } from "@/features/tasks-management/constants/taskStatusFilter";
 import { DEFAULT_TASK_TAB, TASK_TAB_PARAM, TASK_TABS } from "@/features/tasks-management/constants/taskTabs";
+import type { TasksSource } from "@/features/tasks-management/types/taskList";
 import { filterTasksByFilters } from "@/features/tasks-management/utils/taskFilters";
 import { useTaskAdvancedFilters } from "@/features/tasks-management/hooks/useTaskAdvancedFilters";
-import { useTasksQuery } from "@/features/tasks-management/hooks/useTasksQuery";
 import { buildTaskClientFilterOptions, filterTasksByClient } from "@/features/tasks-management/utils/taskClientFilterUtils";
 import { buildTaskProjectFilterOptions } from "@/features/tasks-management/utils/taskProjectFilterUtils";
 import { filterTasksList } from "@/features/tasks-management/utils/taskListUtils";
@@ -22,10 +22,10 @@ import { useDirectoryBulkSelection } from "@/shared/hooks/useDirectoryBulkSelect
 import { useUrlParam } from "@/shared/hooks/useUrlParam";
 import { deleteTasksByIds } from "@/services/tasks/taskMutationsService";
 
-/** Filters, sort, search and bulk selection for the tasks management page. */
-export function useTasksManagementList() {
+/** Filters, sort, search and bulk selection for a tasks list (All tasks or My Tasks). */
+export function useTasksManagementList(source: TasksSource) {
   const { teamMemberId } = useAuth();
-  const { tasks, isLoading, error, setError, reload } = useTasksQuery();
+  const { tasks, isLoading, error, setError, reload } = source;
   const [view, setView] = useUrlParam(TASK_VIEW_PARAM, DEFAULT_TASK_VIEW, TASK_VIEWS);
   const [tab, setTab] = useUrlParam(TASK_TAB_PARAM, DEFAULT_TASK_TAB, TASK_TABS);
   const [sort, setSort] = useUrlParam(TASK_SORT_PARAM, DEFAULT_TASK_SORT, TASK_SORTS);
@@ -66,11 +66,12 @@ export function useTasksManagementList() {
         teamMemberId,
         clientFilter,
         projectFilter,
-        statusFilter,
+        // The Board's columns are the statuses, so it shows every status and has no status filter.
+        statusFilter: view === "board" ? "all" : statusFilter,
         searchQuery,
         sort,
       }), advancedFilters, teamMemberId, new Date()),
-    [tasks, tab, teamMemberId, sort, searchQuery, statusFilter, clientFilter, projectFilter, advancedFilters],
+    [tasks, view, tab, teamMemberId, sort, searchQuery, statusFilter, clientFilter, projectFilter, advancedFilters],
   );
 
   const filteredIds = useMemo(
