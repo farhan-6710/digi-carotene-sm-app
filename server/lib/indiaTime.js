@@ -8,6 +8,10 @@ export const isPostTime = (value) => TIME_PATTERN.test(value);
 // Today's date in India, such as "2026-12-31". Swedish writes dates this way
 export const dateInIndia = () => new Date().toLocaleDateString("sv-SE", INDIA);
 
+// The time in India now on a 24-hour clock, such as "09:30"
+export const clockInIndia = () =>
+  new Date().toLocaleTimeString("sv-SE", { ...INDIA, hour: "2-digit", minute: "2-digit" });
+
 // The time in India now, such as "9:30 AM". Some versions put a special space before AM, so make it a normal one
 export const timeInIndia = () =>
   new Date().toLocaleTimeString("en-US", { ...INDIA, hour: "numeric", minute: "2-digit" }).replace(/\s/g, " ");

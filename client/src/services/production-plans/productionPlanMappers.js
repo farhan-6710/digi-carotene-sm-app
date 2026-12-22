@@ -1,5 +1,7 @@
 import { pickRelation } from "@/utils/shared/pickRelation";
 
+// A production plan of a share link, in the shape that our server gives a plan.
+// Supabase returns nested relations as either an object or an array
 export function mapProductionPlanRow(row) {
   const client = pickRelation(row.clients);
   const manager = pickRelation(row.manager);
@@ -28,36 +30,4 @@ export function mapProductionPlanRow(row) {
       ? { id: shootIncharge.id, member_name: shootIncharge.member_name }
       : null,
   };
-}
-
-export function toProductionPlanColumns(input) {
-  return {
-    client_id: input.clientId,
-    plan_name: input.planName,
-    plan_description: input.planDescription || null,
-    shoot_date: input.shootDate,
-    reels_count: input.reelsCount,
-    images_count: input.imagesCount,
-    carousels_count: input.carouselsCount,
-    manager_id: input.managerId,
-    shoot_incharge_id: input.shootInchargeId,
-  };
-}
-
-/** Only the fields present in the input. */
-export function toProductionPlanUpdateColumns(input) {
-  const cols = {};
-  if (input.clientId !== undefined) cols.client_id = input.clientId;
-  if (input.planName !== undefined) cols.plan_name = input.planName;
-  if (input.planDescription !== undefined)
-    cols.plan_description = input.planDescription;
-  if (input.shootDate !== undefined) cols.shoot_date = input.shootDate;
-  if (input.reelsCount !== undefined) cols.reels_count = input.reelsCount;
-  if (input.imagesCount !== undefined) cols.images_count = input.imagesCount;
-  if (input.carouselsCount !== undefined)
-    cols.carousels_count = input.carouselsCount;
-  if (input.managerId !== undefined) cols.manager_id = input.managerId;
-  if (input.shootInchargeId !== undefined)
-    cols.shoot_incharge_id = input.shootInchargeId;
-  return cols;
 }

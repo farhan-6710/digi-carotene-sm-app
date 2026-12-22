@@ -26,7 +26,6 @@ export const ROLE_ACCESS = {
     leads: "full",
     crm: "full",
     seeAllProjects: true,
-    seeAllProductionPlans: true,
     socialsOnly: false,
   },
   manager: {
@@ -39,7 +38,6 @@ export const ROLE_ACCESS = {
     leads: "none",
     crm: "none",
     seeAllProjects: false,
-    seeAllProductionPlans: false,
     socialsOnly: false,
   },
   sm_executive: {
@@ -53,7 +51,6 @@ export const ROLE_ACCESS = {
     leads: "none",
     crm: "none",
     seeAllProjects: false,
-    seeAllProductionPlans: false,
     socialsOnly: true,
   },
   editor: {
@@ -66,7 +63,6 @@ export const ROLE_ACCESS = {
     leads: "none",
     crm: "none",
     seeAllProjects: false,
-    seeAllProductionPlans: false,
     socialsOnly: false,
   },
   // Sales roles: CRM only. Row-level limits (own leads for executives) live in RLS.
@@ -80,7 +76,6 @@ export const ROLE_ACCESS = {
     leads: "full",
     crm: "full",
     seeAllProjects: false,
-    seeAllProductionPlans: false,
     socialsOnly: false,
   },
   sales_executive: {
@@ -93,7 +88,6 @@ export const ROLE_ACCESS = {
     leads: "full",
     crm: "full",
     seeAllProjects: false,
-    seeAllProductionPlans: false,
     socialsOnly: false,
   },
 };

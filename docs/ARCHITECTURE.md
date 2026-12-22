@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, notifications, to-dos; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications, to-dos; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -95,7 +95,7 @@ Browser (React app, static files on Hostinger)
 
 - Saving a client or a team member also links a login with the same email. If linking fails, the save stands and the server logs it.
 - `DELETE /team-members/:id` answers 409 with the code `TEAM_MEMBER_STILL_LINKED` while other records point to the member. The app then asks a second time and sends `?force=true`, which hands the work to another member first. The steps are separate queries, not one transaction.
-- Still on the bridge until their areas move: the production plans and lead sales history of a client (`clientWorkService`), and the production plans of a member (`teamMemberWorkService`).
+- Still on the bridge until the CRM moves: the lead sales history of a client (`clientWorkService`).
 
 ## Projects
 
@@ -132,7 +132,40 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - `GET /posts` reads 1,000 rows at a time until it has them all (`lib/getAllRows.js`).
 - The Add Posts page saves one by one. When one fails, the ones before it leave the page, so a second try does not add them twice.
 - After any change, call `refreshPosts(queryClient)`: it refreshes the posts, the project pages, the bell and the approvals.
-- Still on the bridge until their areas move: the production plan content on the post page (`postDetailService`), and the posts in reports and share links.
+- `GET /posts/:id` also gives `plan_content`: the production plan content that the post was made from, or null.
+- Still on the bridge until their areas move: the posts in reports and share links.
+
+## Production plans
+
+| Address | Does |
+|---------|------|
+| `GET /production-plans` | the plans the user may open. `?client_id=` gives those of one client |
+| `POST /production-plans`, `GET`, `PUT`, `DELETE /production-plans/:id` | add, read (with its contents), change and delete a plan |
+| `DELETE /production-plans` | delete several: `{ ids }` |
+| `POST /production-plans/:id/contents`, `PUT`, `DELETE /production-plans/contents/:id` | add, change and delete one piece of content |
+| `POST /production-plans/contents/:id/post` | move content to the postings calendar: `{ project_id }` |
+| `POST /production-plans/assignments`, `DELETE /production-plans/assignments/:id` | put a member on a plan, and end that |
+| `GET /team-members/:id/production-plans` | the plans a member works on, manages or shoots |
+
+- An update of content changes only what was sent. The client portal sends only the client approval.
+- "Shoot completed" can be switched on only when all three approvals are approved. Taking back an approval later leaves it on.
+- Moving content first creates the post, then marks the content, but only while it is not moved yet. When the mark fails, the post is deleted again. The page moves the selected contents one by one, and those that were moved leave the selection.
+- After any change, call `refreshProductionPlans(queryClient)`: it refreshes the plan pages, and the client and team member pages that show plans.
+- Still on the bridge until share links move: the shared plan page. It is the only user of `mapProductionPlanRow`.
+
+## Shoot bookings
+
+| Address | Does |
+|---------|------|
+| `GET /shoot-bookings` | the shoots the user may see: all for the team, for a client their own |
+| `GET /shoot-bookings/busy-slots` | the times that are taken, without names |
+| `POST /shoot-bookings` | a client books a shoot |
+| `PUT`, `DELETE /shoot-bookings/:id` | change the time or notes, and delete: admins and managers |
+| `PUT /shoot-bookings/:id/status` | `{ status: "completed" }` or `{ status: "cancelled" }`, for a shoot that is still booked |
+
+- **The server decides if a time is free**, in India time (`lib/shootSlots.js`): the studio hours, steps of 30 minutes, travel time between shoots, and 60 days ahead. The calendar uses the same numbers from `constants/shoot-bookings/shootBookings.js` to show only free times: change both together.
+- A time that is not free is a 409. The form then clears the times and loads the taken ones again.
+- Both query keys start with `shoot-bookings`, so one `invalidateQueries` refreshes the list and the calendar.
 
 ## Notifications and to-dos
 

@@ -1,6 +1,6 @@
 import { ContentApprovalField } from "@/components/production-plans/ContentApprovalField";
 
-/** Manager, shoot incharge and client approvals side by side. */
+// Manager, shoot incharge and client approvals side by side.
 export function ContentCardApprovals({
   values,
   isSaving,

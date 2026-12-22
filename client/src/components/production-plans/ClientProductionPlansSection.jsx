@@ -6,6 +6,7 @@ import {
   PRODUCTION_PLANNER_PATH,
 } from "@/constants/routes/productionPlansRoutes";
 
+// The production plans of a client, on the client page of the team portal
 export function ClientProductionPlansSection({ plans }) {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm">

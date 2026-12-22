@@ -1,9 +1,9 @@
 import { ProductionPlanContentCard } from "@/components/production-plans/ProductionPlanContentCard";
 import { useProductionPlanLightbox } from "@/hooks/production-plans/useProductionPlanLightbox";
 import { useScrollToDraft } from "@/hooks/production-plans/useScrollToDraft";
-import { canMoveContentToPosts } from "@/utils/production-plans/moveContentsToPostsUtils";
+import { canMoveContentToPosts } from "@/utils/production-plans/contentApprovalUtils";
 
-/** The visible content cards, plus the unsaved draft card at the end. */
+// The visible content cards, plus the unsaved draft card at the end.
 export function ProductionPlanContentCards({
   list,
   filteredContents,

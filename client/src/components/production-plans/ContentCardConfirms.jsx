@@ -1,6 +1,6 @@
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
-/** Delete-content and shoot-completed confirmations. */
+// Delete-content and shoot-completed confirmations.
 export function ContentCardConfirms({ itemName, card }) {
   const marking = card.pendingShootCompleted === true;
 

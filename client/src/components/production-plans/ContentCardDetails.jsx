@@ -6,7 +6,7 @@ import { ContentDetailField } from "@/components/production-plans/ContentDetailF
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 
-/** All editable detail fields of a content card. */
+// All editable detail fields of a content card.
 export function ContentCardDetails(props) {
   const { content, values, setField, editingDetails, isSaving } = props;
   const socials = content.socials ?? [];

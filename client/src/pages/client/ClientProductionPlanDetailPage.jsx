@@ -4,7 +4,7 @@ import { CLIENT_PRODUCTION_PLANNER_PATH } from "@/constants/routes/clientPortalR
 import { useClientProductionPlanDetailQuery } from "@/hooks/client-portal/useClientProductionPlanDetailQuery";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { updateProductionPlanItem } from "@/services/production-plans/productionPlanItemsService";
+import { updatePlanContent } from "@/services/production-plans/planContentsService";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
@@ -17,11 +17,9 @@ export function ClientProductionPlanDetailPage() {
   const { plan, contents, isLoading, error, setError, reload } =
     useClientProductionPlanDetailQuery(planId);
 
-  const handleSave = async (id, payload) => {
+  const handleSave = async (content, data) => {
     try {
-      await updateProductionPlanItem(id, {
-        clientApproval: payload.clientApproval,
-      });
+      await updatePlanContent(content.id, { client_approval: data.client_approval });
       showToast("success", "Client approval updated.");
       await reload();
     } catch (err) {
@@ -57,7 +55,6 @@ export function ClientProductionPlanDetailPage() {
       <ProductionPlanSummaryCard plan={plan} />
       <ProductionPlanContentsList
         contents={contents}
-        isLoading={false}
         canEdit
         canEditManagerApproval={false}
         canEditShootInchargeApproval={false}

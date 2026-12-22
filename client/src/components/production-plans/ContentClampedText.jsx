@@ -1,4 +1,4 @@
-/** Multi-line text cut to `lines` lines unless `expand` is set. */
+// Multi-line text cut to `lines` lines unless `expand` is set.
 export function ContentClampedText({ text, lines, expand }) {
   return (
     <p

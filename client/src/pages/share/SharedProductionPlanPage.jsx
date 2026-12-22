@@ -35,7 +35,6 @@ export function SharedProductionPlanPage() {
       <ProductionPlanSummaryCard plan={view.plan} />
       <ProductionPlanContentsList
         contents={view.contents}
-        isLoading={false}
         canEdit={false}
         canEditManagerApproval={false}
         canEditShootInchargeApproval={false}

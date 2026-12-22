@@ -9,10 +9,11 @@ const TYPES = ["single_post", "carousel", "reel", "story", "video"];
 const STATUSES = ["editing", "sent_for_approval", "changes_suggested", "approved", "scheduled", "posted"];
 
 export const isPostStatus = (value) => STATUSES.includes(value);
+export const isPostType = (value) => TYPES.includes(value);
 
 const isTextOrEmpty = (value) => value == null || typeof value === "string";
 const isDateTime = (value) => isDate(value?.date) && isPostTime(value?.time);
-const isPlatformList = (value) => Array.isArray(value) && value.every((platform) => PLATFORMS.includes(platform));
+export const isPlatformList = (value) => Array.isArray(value) && value.every((platform) => PLATFORMS.includes(platform));
 const isLinkList = (value) =>
   typeof value === "object" && !Array.isArray(value) && Object.values(value).every(isTextOrEmpty);
 
@@ -24,7 +25,7 @@ export function findPostProblem(post) {
   if (!post.projectId) return "Project is required.";
   if (!isId(post.projectId)) return "Please select a valid project or create one first.";
   if (!isTextOrEmpty(post.postTitle)) return "Enter a valid post title.";
-  if (!TYPES.includes(post.postType)) return "Pick a post type from the list.";
+  if (!isPostType(post.postType)) return "Pick a post type from the list.";
   if (post.socials != null && !isPlatformList(post.socials)) return "Pick platforms from the list.";
   if (!isDateTime(post.toBePostedOn)) return "To be posted on requires both date and time.";
   if (!isPostStatus(post.status)) return "Pick a status from the list.";

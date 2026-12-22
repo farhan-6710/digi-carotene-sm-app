@@ -1,18 +1,19 @@
 import { ShootBookingActions } from "@/components/shoot-bookings/ShootBookingActions";
 import { ShootBookingStatusBadge } from "@/components/shoot-bookings/ShootBookingStatusBadge";
 import {
-  shootBookingsDirectoryConfig,
-  teamShootBookingsDirectoryConfig,
+  SHOOT_BOOKINGS_TABLE,
+  TEAM_SHOOT_BOOKINGS_TABLE,
 } from "@/constants/shoot-bookings/shootBookings";
 import {
-  formatClock,
   formatDuration,
   formatShootDate,
+  formatShootTime,
   hasShootStarted,
 } from "@/utils/shoot-bookings/shootClockUtils";
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
+// The list of shoots with their buttons. showClient: with the client of each shoot, for the team
 export function ShootBookingsTable({
   title,
   description,
@@ -27,14 +28,14 @@ export function ShootBookingsTable({
   onStatusChange,
   filters,
 }) {
-  const config = showClient ? teamShootBookingsDirectoryConfig : shootBookingsDirectoryConfig;
+  const table = showClient ? TEAM_SHOOT_BOOKINGS_TABLE : SHOOT_BOOKINGS_TABLE;
 
   return (
     <DataTable
       title={title}
       description={description}
-      gridClass={config.gridClass}
-      columns={[...config.columns]}
+      gridClass={table.gridClass}
+      columns={table.columns}
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={bookings.length === 0}
@@ -45,7 +46,7 @@ export function ShootBookingsTable({
         return (
           <div
             key={booking.id}
-            className={cn("grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4", config.gridClass)}
+            className={cn("grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4", table.gridClass)}
           >
             {showClient ? (
               <p className="truncate text-sm font-medium text-foreground">
@@ -63,7 +64,7 @@ export function ShootBookingsTable({
               ) : null}
             </div>
             <p className="text-sm text-muted-foreground">
-              {formatClock(booking.start_time)} – {formatClock(booking.end_time)}
+              {formatShootTime(booking)}
             </p>
             {showClient ? null : (
               <p className="text-sm text-muted-foreground">

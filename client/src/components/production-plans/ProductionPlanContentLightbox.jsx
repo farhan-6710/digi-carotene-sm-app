@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+// Content cards at full screen, one at a time, with arrows between them
 export function ProductionPlanContentLightbox() {
   const { items, activeIndex, isOpen, close, actions } = useProductionPlanLightbox();
   const { emblaRef, selectedIndex, scrollPrev, scrollNext } = useLightboxCarousel(isOpen, activeIndex);

@@ -6,6 +6,7 @@ import {
 } from "@/constants/production-plans/approvalStatus";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Picks an approval status: pending, approved or rejected
 export function ApprovalStatusSelect({
   id,
   value,

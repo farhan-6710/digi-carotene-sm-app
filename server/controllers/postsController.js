@@ -1,6 +1,7 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { isDate } from "../lib/isDate";
+import { findContentOfPost } from "../lib/planContentColumns";
 import { isPostStatus } from "../lib/postColumns";
 import { getWantedProjectIds } from "../lib/postProjects";
 import { POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postRow";
@@ -42,16 +43,17 @@ export async function getPosts(req, res) {
   res.json(rows.map(toPost));
 }
 
-// Get one post
+// Get one post, with the production plan content it was made from as plan_content
 export async function getPost(req, res) {
-  const { data } = await res.locals.supabase
+  const { supabase } = res.locals;
+  const { data } = await supabase
     .from("posts")
     .select(POST_COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()
     .throwOnError();
   if (!data) return res.status(404).json(POST_NOT_FOUND);
-  res.json(toPost(data));
+  res.json({ ...toPost(data), plan_content: await findContentOfPost(supabase, data) });
 }
 
 // Delete a post. Content of a production plan that was moved to it can then be moved again

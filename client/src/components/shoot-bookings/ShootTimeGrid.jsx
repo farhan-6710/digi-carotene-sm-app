@@ -1,6 +1,7 @@
 import { formatClock } from "@/utils/shoot-bookings/shootClockUtils";
 import { cn } from "@/lib/utils";
 
+// A grid of times to pick one from
 export function ShootTimeGrid({
   label,
   times,

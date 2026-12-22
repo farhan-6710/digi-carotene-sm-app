@@ -1,101 +1,83 @@
-import { useCallback, useMemo } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { ProductionPlanDialog } from "@/components/production-plans/ProductionPlanDialog";
-import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
-import { PRODUCTION_PLANNER_ALL_CLIENTS } from "@/constants/routes/productionPlansRoutes";
-import { useProductionPlanDialog } from "@/hooks/production-plans/useProductionPlanDialog";
-import { useProductionPlannerClientFilter } from "@/hooks/production-plans/useProductionPlannerClientFilter";
-import { useProductionPlansQuery } from "@/hooks/production-plans/useProductionPlansQuery";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { useBulkDelete } from "@/hooks/shared/useBulkDelete";
-import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
+import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
 import { Button } from "@/components/ui/button";
-import { deleteProductionPlansByIds } from "@/services/production-plans/productionPlansService";
+import {
+  PRODUCTION_PLANNER_ALL_CLIENTS,
+  PRODUCTION_PLANNER_CLIENT_PARAM,
+} from "@/constants/routes/productionPlansRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { fetchClients } from "@/services/clients/clientsService";
+import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
 
+// The list of production plans
 export function ProductionPlannerPage() {
   const { can } = usePermissions();
   const canCreate = can("productionPlans.create");
-  const canUpdate = can("productionPlans.update");
-  const canManage = canCreate || canUpdate;
-  const canDelete = can("productionPlans.delete");
+  const canEdit = can("productionPlans.update");
 
-  const { plans, clients, isLoading, error, setError, reload } =
-    useProductionPlansQuery();
-  const { selectedClientId, setSelectedClientId } =
-    useProductionPlannerClientFilter();
-  const { openAddDialog, openEditDialog, dialog } = useProductionPlanDialog({
-    reload,
-    setError,
-  });
+  // The client filter, kept in the address
+  const [clientFilter, setClientFilter] = useUrlParam(PRODUCTION_PLANNER_CLIENT_PARAM, PRODUCTION_PLANNER_ALL_CLIENTS);
 
-  const clientOptions = useMemo(
-    () =>
-      [...clients]
-        .sort((a, b) => a.client_name.localeCompare(b.client_name))
-        .map((client) => ({ value: client.id, label: client.client_name })),
-    [clients],
+  // The form dialog. No plan means a new one
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingPlan, setEditingPlan] = useState(null);
+
+  // Fetch the plans, and the clients for the filter
+  const plans = useQuery({ queryKey: QUERY_KEYS.PRODUCTION_PLANS, queryFn: fetchProductionPlans });
+  const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
+
+  const openForm = (plan) => {
+    setEditingPlan(plan);
+    setIsFormOpen(true);
+  };
+
+  const reload = () => {
+    void plans.refetch();
+    void clients.refetch();
+  };
+
+  const shownPlans = (plans.data ?? []).filter(
+    (plan) => clientFilter === PRODUCTION_PLANNER_ALL_CLIENTS || plan.client_id === clientFilter,
   );
-
-  const filteredPlans = useMemo(() => {
-    if (selectedClientId === PRODUCTION_PLANNER_ALL_CLIENTS) {
-      return plans;
-    }
-    return plans.filter((plan) => plan.client_id === selectedClientId);
-  }, [plans, selectedClientId]);
-
-  const filteredIds = useMemo(
-    () => filteredPlans.map((plan) => plan.id),
-    [filteredPlans],
-  );
-  const bulk = useBulkSelection(filteredIds);
-  const deleteByIds = useCallback(
-    (ids) => deleteProductionPlansByIds(ids),
-    [],
-  );
-  const { isDeleting, runBulkDelete } = useBulkDelete({
-    deleteByIds,
-    reload,
-    clearSelection: bulk.clear,
-    successMessage: "Selected production plans deleted.",
-  });
 
   return (
     <PageLayout
       heading="Production Planner"
       description="Create production plans for clients, then open a plan to add content and track approvals."
-      error={error}
+      error={plans.error?.message ?? clients.error?.message}
+      onRetry={reload}
       actions={
         canCreate ? (
-          <Button
-            onClick={openAddDialog}
-          >
+          <Button onClick={() => openForm(null)}>
             <Plus className="mr-2 size-4" />
             Add Plan
           </Button>
         ) : null
       }
-      dialog={canManage ? <ProductionPlanDialog {...dialog} /> : null}
+      dialog={
+        canCreate || canEdit ? (
+          <ProductionPlanFormDialog plan={editingPlan} open={isFormOpen} onOpenChange={setIsFormOpen} />
+        ) : null
+      }
     >
-      {error && plans.length === 0 ? null : (
+      {plans.isLoadingError ? null : (
         <ProductionPlansTable
-          emptyAction={canCreate ? { label: "Add plan", onClick: openAddDialog } : undefined}
-          plans={filteredPlans}
-          isLoading={isLoading}
-          canEdit={canUpdate}
-          canDelete={canDelete}
-          selectedIds={bulk.selectedIds}
-          allVisibleSelected={bulk.allVisibleSelected}
-          isDeleting={isDeleting}
-          onToggleSelect={bulk.toggle}
-          onToggleAllVisible={bulk.toggleAllVisible}
-          onClearSelection={bulk.clear}
-          onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-          onEdit={openEditDialog}
-          clientFilter={selectedClientId}
-          onClientFilterChange={setSelectedClientId}
-          clientOptions={clientOptions}
+          plans={shownPlans}
+          clients={clients.data ?? []}
+          isLoading={plans.isPending}
+          canEdit={canEdit}
+          canDelete={can("productionPlans.delete")}
+          onEditPlan={openForm}
+          clientFilter={clientFilter}
+          onClientFilterChange={setClientFilter}
+          emptyAction={canCreate ? { label: "Add plan", onClick: () => openForm(null) } : undefined}
         />
       )}
     </PageLayout>

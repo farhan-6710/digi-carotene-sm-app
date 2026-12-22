@@ -22,6 +22,7 @@ export const QUERY_KEYS = {
   PROJECTS: ["projects"],
   SM_PROJECTS: ["projects", "sm"],
   SM_PROJECT: (projectId) => ["projects", "sm", "one", projectId],
+  CLIENT_SM_PROJECTS: (clientId) => ["projects", "sm", "client", clientId],
   DEV_PROJECTS: ["projects", "dev"],
   DEV_PROJECT: (projectId) => ["projects", "dev", "one", projectId],
   OTHER_PROJECTS: ["projects", "other"],
@@ -31,6 +32,14 @@ export const QUERY_KEYS = {
   POSTS: ["posts"],
   POSTS_LIST: (from, to) => ["posts", "list", from, to],
   POST: (postId) => ["posts", "one", postId],
+
+  // PRODUCTION_PLAN also holds the contents of the plan
+  PRODUCTION_PLANS: ["production-plans"],
+  PRODUCTION_PLAN: (planId) => ["production-plans", "one", planId],
+
+  // The busy slots are the times that are taken, for the booking calendar
+  SHOOT_BOOKINGS: ["shoot-bookings"],
+  SHOOT_BUSY_SLOTS: ["shoot-bookings", "busy-slots"],
 
   // The number on the bell also counts the pending approvals
   NOTIFICATIONS: ["notifications"],

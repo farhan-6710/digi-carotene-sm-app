@@ -1,4 +1,4 @@
-/** A labelled detail: the input while editing, else the value or an italic "empty" note. */
+// A labelled detail: the input while editing, else the value or an italic "empty" note.
 export function ContentDetailField({ label, editing, input, view, emptyText }) {
   return (
     <div>

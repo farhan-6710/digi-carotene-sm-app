@@ -8,3 +8,6 @@ export async function getTeamMember({ supabase, userId }) {
     .throwOnError();
   return data?.team_members ?? null;
 }
+
+// True for a team member who is an admin or a manager
+export const isAdminOrManager = (member) => ["admin", "manager"].includes(member?.team_role);

@@ -1,4 +1,4 @@
-import { PLAN_ASSIGNMENT_SELECT, POST_SELECT, PRODUCTION_PLAN_ITEM_SELECT, PRODUCTION_PLAN_SELECT } from "@/services/db/contentSelects";
+import { POST_SELECT } from "@/services/db/contentSelects";
 import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT } from "@/services/db/messageSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
@@ -25,20 +25,6 @@ export const CORE_TABLES = {
   },
   PRODUCTION_PLANS: {
     TABLE: "production_plans",
-    SELECT: PRODUCTION_PLAN_SELECT,
-  },
-  PRODUCTION_PLAN_ITEMS: {
-    TABLE: "production_plan_items",
-    SELECT: PRODUCTION_PLAN_ITEM_SELECT,
-  },
-  PRODUCTION_PLAN_TEAM_MEMBERS: {
-    TABLE: "production_plan_team_members",
-    SELECT: PLAN_ASSIGNMENT_SELECT,
-  },
-  SHOOT_BOOKINGS: {
-    TABLE: "shoot_bookings",
-    SELECT:
-      "id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at, clients ( client_name ), production_plans ( plan_name )",
   },
   TASKS: {
     TABLE: "tasks",

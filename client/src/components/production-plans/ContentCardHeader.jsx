@@ -2,6 +2,7 @@ import { ApprovalStatusBadge } from "@/components/production-plans/ApprovalStatu
 import { formatContentIndex } from "@/utils/production-plans/contentApprovalUtils";
 import { Checkbox } from "@/components/ui/checkbox";
 
+// The number, title and overall approval of a content card
 export function ContentCardHeader({
   content,
   index,
