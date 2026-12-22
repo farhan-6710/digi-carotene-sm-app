@@ -11,6 +11,7 @@ import {
   getPlans,
   updatePlan,
 } from "../controllers/productionPlansController";
+import { createPlanShareLink } from "../controllers/shareLinksController";
 import { checkId } from "../lib/checkId";
 
 // Addresses for production plans, under /production-plans
@@ -22,6 +23,7 @@ router.get("/", getPlans);
 router.get("/:id", getPlan);
 router.post("/", createPlan);
 router.put("/:id", updatePlan);
+router.post("/:id/share-link", createPlanShareLink);
 router.delete("/:id", deletePlan);
 router.delete("/", deletePlans);
 

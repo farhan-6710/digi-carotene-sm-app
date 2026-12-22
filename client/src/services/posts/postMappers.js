@@ -1,4 +1,4 @@
-// A post of a share link or a report, in the shape that our server gives a post.
+// A post of a report, in the shape that our server gives a post.
 // Supabase returns nested relations as either an object or an array
 export function mapPostRow(row) {
   const project = Array.isArray(row.projects) ? row.projects[0] ?? null : row.projects;

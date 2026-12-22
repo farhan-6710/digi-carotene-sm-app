@@ -1,8 +1,9 @@
 import { Pencil, Plus } from "lucide-react";
 
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
-import { copyProductionPlanShareLink } from "@/services/share/shareLinkService";
 import { Button } from "@/components/ui/button";
+import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
+import { createPlanShareLink } from "@/services/share/shareService";
 
 // Edit, share and "Add Content" at the top of a production plan
 export function ProductionPlanDetailActions({
@@ -20,7 +21,11 @@ export function ProductionPlanDetailActions({
           Edit Plan
         </Button>
       ) : null}
-      <ShareLinkButton canShare={canShare} onCopy={() => copyProductionPlanShareLink(plan.id)} />
+      <ShareLinkButton
+        canShare={canShare}
+        createShareLink={() => createPlanShareLink(plan.id)}
+        buildPath={buildSharedPlanPath}
+      />
       <Button onClick={onAddContent}>
         <Plus className="mr-2 size-4" />
         Add Content

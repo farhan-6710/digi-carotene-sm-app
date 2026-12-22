@@ -23,9 +23,6 @@ export const CORE_TABLES = {
     TABLE: "posts",
     SELECT: POST_SELECT,
   },
-  PRODUCTION_PLANS: {
-    TABLE: "production_plans",
-  },
   TASKS: {
     TABLE: "tasks",
     SELECT: TASK_SELECT,

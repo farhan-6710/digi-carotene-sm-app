@@ -8,6 +8,7 @@ import {
   updateProject,
   updateProjectSocials,
 } from "../controllers/projectsController";
+import { createProjectShareLink } from "../controllers/shareLinksController";
 import { checkId } from "../lib/checkId";
 
 // Addresses for social media projects, under /projects/sm
@@ -20,6 +21,7 @@ router.get("/:id", getProject);
 router.post("/", createProject);
 router.put("/:id", updateProject);
 router.put("/:id/socials", updateProjectSocials);
+router.post("/:id/share-link", createProjectShareLink);
 router.delete("/:id", deleteProject);
 
 export default router;

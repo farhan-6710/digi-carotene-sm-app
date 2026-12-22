@@ -1,41 +1,49 @@
-import { mapPostRow } from "@/services/posts/postMappers";
-import { mapProductionPlanRow } from "@/services/production-plans/productionPlanMappers";
-import { normalizeProjectRow } from "@/services/projects/projectMappers";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-const toClient = (client) =>
-  client?.id ? { id: client.id, client_name: client.client_name ?? "—" } : null;
-const toMember = (member) =>
-  member?.id ? { id: member.id, member_name: member.member_name ?? "—" } : null;
+import { API_URL } from "@/constants/API";
 
-async function fetchShared(rpc, token) {
-  const { data, error } = await supabase.rpc(rpc, { p_token: token });
-  if (error) throw error;
-  return data;
-}
-
-/** A project and its posts for a guest with a share link. Null when the link is unknown. */
+// Get the project behind a share link with its posts. Null when the link is unknown
 export async function fetchSharedProject(token) {
-  const shared = await fetchShared("fetch_shared_project", token);
-  if (!shared?.project) return null;
-
-  const clients = toClient(shared.client);
-  const team_members = shared.manager?.id ? shared.manager : null;
-  const project = normalizeProjectRow({ ...shared.project, clients, team_members }, []);
-  const projects = { project_name: project.project_name, clients };
-  return { project, posts: (shared.posts ?? []).map((row) => mapPostRow({ ...row, projects })) };
+  try {
+    const res = await axios({
+      url: `${API_URL.GET_SHARED_PROJECT.url}/${encodeURIComponent(token)}`,
+      method: API_URL.GET_SHARED_PROJECT.type,
+    });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
 }
 
-/** A production plan and its content for a guest with a share link. */
-export async function fetchSharedProductionPlan(token) {
-  const shared = await fetchShared("fetch_shared_production_plan", token);
-  if (!shared?.plan) return null;
+// Get the production plan behind a share link with its contents. Null when the link is unknown
+export async function fetchSharedPlan(token) {
+  try {
+    const res = await axios({
+      url: `${API_URL.GET_SHARED_PLAN.url}/${encodeURIComponent(token)}`,
+      method: API_URL.GET_SHARED_PLAN.type,
+    });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
 
-  const plan = mapProductionPlanRow({
-    ...shared.plan,
-    clients: toClient(shared.client),
-    manager: toMember(shared.manager),
-    shoot_incharge: toMember(shared.shoot_incharge),
+// Get the share token of a project. The server makes it the first time
+export async function createProjectShareLink(projectId) {
+  const res = await axios({
+    url: `${API_URL.CREATE_PROJECT_SHARE_LINK.url}/${projectId}/share-link`,
+    method: API_URL.CREATE_PROJECT_SHARE_LINK.type,
   });
-  return { plan, contents: shared.items ?? [] };
+  return res.data;
+}
+
+// Get the share token of a production plan. The server makes it the first time
+export async function createPlanShareLink(planId) {
+  const res = await axios({
+    url: `${API_URL.CREATE_PLAN_SHARE_LINK.url}/${planId}/share-link`,
+    method: API_URL.CREATE_PLAN_SHARE_LINK.type,
+  });
+  return res.data;
 }

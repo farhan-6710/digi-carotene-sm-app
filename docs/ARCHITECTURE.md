@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -133,7 +133,7 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - The Add Posts page saves one by one. When one fails, the ones before it leave the page, so a second try does not add them twice.
 - After any change, call `refreshPosts(queryClient)`: it refreshes the posts, the project pages, the bell and the approvals.
 - `GET /posts/:id` also gives `plan_content`: the production plan content that the post was made from, or null.
-- Still on the bridge until their areas move: the posts in reports and share links.
+- Still on the bridge until reports move: the posts in them.
 
 ## Production plans
 
@@ -151,7 +151,6 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - "Shoot completed" can be switched on only when all three approvals are approved. Taking back an approval later leaves it on.
 - Moving content first creates the post, then marks the content, but only while it is not moved yet. When the mark fails, the post is deleted again. The page moves the selected contents one by one, and those that were moved leave the selection.
 - After any change, call `refreshProductionPlans(queryClient)`: it refreshes the plan pages, and the client and team member pages that show plans.
-- Still on the bridge until share links move: the shared plan page. It is the only user of `mapProductionPlanRow`.
 
 ## Shoot bookings
 
@@ -166,6 +165,20 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - **The server decides if a time is free**, in India time (`lib/shootSlots.js`): the studio hours, steps of 30 minutes, travel time between shoots, and 60 days ahead. The calendar uses the same numbers from `constants/shoot-bookings/shootBookings.js` to show only free times: change both together.
 - A time that is not free is a 409. The form then clears the times and loads the taken ones again.
 - Both query keys start with `shoot-bookings`, so one `invalidateQueries` refreshes the list and the calendar.
+
+## Share links
+
+An admin, or the manager of a social media project or production plan, copies a link that a guest opens without a login.
+
+| Address | Does |
+|---------|------|
+| `GET /share/projects/:token` | the project and its posts, newest planned date first. No login |
+| `GET /share/plans/:token` | the plan and its contents, oldest first. No login |
+| `POST /projects/sm/:id/share-link`, `POST /production-plans/:id/share-link` | the token of the link: `{ share_token }` |
+
+- The token is made the first time and then stays the same, so links that were sent out keep working. It is saved only while there is none, then read again: two people at the same moment get the same link.
+- When a component on a shared page starts to use another field, add the field in `sharedPagesController.js` too.
+- The shared pages send no login (`WITHOUT_LOGIN` in `lib/axios.js`), and their data stays when someone signs out (`forgetAccountData` in `lib/queryClient.js`). An old login in the browser therefore never stops them.
 
 ## Notifications and to-dos
 

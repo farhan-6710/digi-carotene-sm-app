@@ -1,14 +1,6 @@
-// The HTTP methods used below
-const REQUEST_TYPE = {
-  GET: "get",
-  POST: "post",
-  PUT: "put",
-  DELETE: "delete",
-};
+import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
 
-// Address of the server. The live build gets VITE_API_URL from GitHub Actions
-const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
-
+// The address and method of every request to our server
 export const API_URL = {
   // Login
   LOGIN: { url: `${BASE}/auth/login`, type: REQUEST_TYPE.POST },
@@ -105,6 +97,12 @@ export const API_URL = {
   UPDATE_SHOOT_BOOKING: { url: `${BASE}/shoot-bookings`, type: REQUEST_TYPE.PUT },
   UPDATE_SHOOT_BOOKING_STATUS: { url: `${BASE}/shoot-bookings`, type: REQUEST_TYPE.PUT },
   DELETE_SHOOT_BOOKING: { url: `${BASE}/shoot-bookings`, type: REQUEST_TYPE.DELETE },
+
+  // Share links. Opening one needs no login
+  GET_SHARED_PROJECT: { url: `${BASE}/share/projects`, type: REQUEST_TYPE.GET },
+  GET_SHARED_PLAN: { url: `${BASE}/share/plans`, type: REQUEST_TYPE.GET },
+  CREATE_PROJECT_SHARE_LINK: { url: `${BASE}/projects/sm`, type: REQUEST_TYPE.POST },
+  CREATE_PLAN_SHARE_LINK: { url: `${BASE}/production-plans`, type: REQUEST_TYPE.POST },
 
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },

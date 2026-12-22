@@ -2,6 +2,7 @@
 const MISSING_DETAILS = [400, "Some details are missing or not valid."];
 const ANSWERS = {
   "22P02": MISSING_DETAILS, // text where a number or id belongs
+  "22P05": MISSING_DETAILS, // a character that text can't hold
   22003: MISSING_DETAILS, // a number that is too large
   22007: MISSING_DETAILS, // not a date
   22008: MISSING_DETAILS, // a date that does not exist

@@ -41,6 +41,11 @@ export const QUERY_KEYS = {
   SHOOT_BOOKINGS: ["shoot-bookings"],
   SHOOT_BUSY_SLOTS: ["shoot-bookings", "busy-slots"],
 
+  // What a guest with a share link sees. It belongs to no account, so it stays when someone signs out
+  SHARED: ["shared"],
+  SHARED_PROJECT: (token) => ["shared", "project", token],
+  SHARED_PLAN: (token) => ["shared", "plan", token],
+
   // The number on the bell also counts the pending approvals
   NOTIFICATIONS: ["notifications"],
   NOTIFICATIONS_LIST: ["notifications", "list"],
