@@ -1,24 +1,28 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-/** Own views and the ones teammates shared (row-level security does the filtering). */
+import { API_URL } from "@/constants/API";
+
+// Get the member's own saved views and those that teammates share
 export async function fetchTaskSavedViews() {
-  const { data, error } = await supabase
-    .from(DB.TASK_SAVED_VIEWS.TABLE)
-    .select(DB.TASK_SAVED_VIEWS.SELECT)
-    .order("created_at", { ascending: true });
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  const res = await axios({ url: API_URL.GET_TASK_SAVED_VIEWS.url, method: API_URL.GET_TASK_SAVED_VIEWS.type });
+  return res.data;
 }
 
-export async function createTaskSavedView(teamMemberId, view) {
-  const { error } = await supabase
-    .from(DB.TASK_SAVED_VIEWS.TABLE)
-    .insert({ team_member_id: teamMemberId, name: view.name.trim(), query: view.query, shared: view.shared });
-  if (error) throw new Error(error.message);
+// Save the filters of the task list under a name. data: { name, query, shared }
+export async function createTaskSavedView(data) {
+  const res = await axios({
+    url: API_URL.CREATE_TASK_SAVED_VIEW.url,
+    method: API_URL.CREATE_TASK_SAVED_VIEW.type,
+    data,
+  });
+  return res.data;
 }
 
+// Delete a saved view
 export async function deleteTaskSavedView(id) {
-  const { error } = await supabase.from(DB.TASK_SAVED_VIEWS.TABLE).delete().eq("id", id);
-  if (error) throw new Error(error.message);
+  const res = await axios({
+    url: `${API_URL.DELETE_TASK_SAVED_VIEW.url}/${id}`,
+    method: API_URL.DELETE_TASK_SAVED_VIEW.type,
+  });
+  return res.data;
 }

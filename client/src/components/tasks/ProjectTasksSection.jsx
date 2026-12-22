@@ -8,12 +8,8 @@ import { TaskDialog } from "@/components/tasks/TaskDialog";
 import { TasksTableRow } from "@/components/tasks/TasksTableRow";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
-import {
-  TASKS_GRID_CLASS,
-  tasksColumns,
-} from "@/constants/tasks/tasksDirectory";
-import { useTaskDialog } from "@/hooks/tasks/useTaskDialog";
-import { useTasksQuery } from "@/hooks/tasks/useTasksQuery";
+import { TASKS_COLUMNS, TASKS_GRID_CLASS } from "@/constants/tasks/tasksTable";
+import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
 import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
@@ -22,12 +18,15 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { Button } from "@/components/ui/button";
 
-/** Project detail tasks list (RBAC fetch, then filtered to this project). */
+const NO_TASKS = [];
+
+// The tasks of one project on its page, from the tasks this member works with
 export function ProjectTasksSection({ projectId, projectKind }) {
   const { can } = usePermissions();
   const { teamMemberId, teamRole } = useAuth();
-  const { tasks, isLoading, error, setError, reload } = useTasksQuery();
-  const { openAddDialog, openEditDialog, dialog } = useTaskDialog({ reload, setError });
+  const tasksQuery = useAllTasks();
+  const tasks = tasksQuery.data ?? NO_TASKS;
+  const [dialog, setDialog] = useState({ isOpen: false, task: null });
   const [sort, setSort] = useState(DEFAULT_TASK_SORT);
   const [statusFilter, setStatusFilter] = useState(DEFAULT_TASK_STATUS_FILTER);
   const [searchQuery, setSearchQuery] = useState("");
@@ -39,25 +38,27 @@ export function ProjectTasksSection({ projectId, projectKind }) {
 
   if (!can("tasks.read")) return null;
 
-  const projectKey = encodeProjectKey(projectKind, projectId);
   const hasFilters =
     Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
 
   return (
     <div className="space-y-3">
-      {error ? <ErrorBanner message={error} /> : null}
+      {tasksQuery.error ? (
+        <ErrorBanner message={tasksQuery.error.message} onRetry={() => void tasksQuery.refetch()} />
+      ) : null}
+      {tasksQuery.isLoadingError ? null : (
       <DataTable
         title="Project tasks"
         description="Tasks linked to this project that you can access. Visibility follows your role and assignments."
         gridClass={TASKS_GRID_CLASS}
-        columns={tasksColumns}
+        columns={TASKS_COLUMNS}
         emptyMessage={hasFilters ? "No tasks match those filters." : "No tasks on this project yet."}
-        isLoading={isLoading}
+        isLoading={tasksQuery.isPending}
         isEmpty={projectTasks.length === 0}
         count={projectTasks.length}
         headerAside={
           can("tasks.create") ? (
-            <Button type="button" size="sm" className="w-full sm:w-auto" onClick={() => openAddDialog({ projectKey })}>
+            <Button type="button" size="sm" className="w-full sm:w-auto" onClick={() => setDialog({ isOpen: true, task: null })}>
               <Plus aria-hidden="true" />
               Add Task
             </Button>
@@ -65,7 +66,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         }
         filters={
           <TaskListFilters
-            isLoading={isLoading}
+            isLoading={tasksQuery.isPending}
             searchQuery={searchQuery}
             onSearchQueryChange={setSearchQuery}
             statusFilter={statusFilter}
@@ -80,12 +81,18 @@ export function ProjectTasksSection({ projectId, projectKind }) {
             key={task.id}
             task={task}
             canEdit={canEditTaskAccess({ task, teamRole, teamMemberId })}
-            onEdit={openEditDialog}
+            onEdit={(item) => setDialog({ isOpen: true, task: item })}
           />
         ))}
       </DataTable>
-      {can("tasks.create") || can("tasks.update") ? <TaskDialog {...dialog} /> : null}
-      <TaskDrawer keys={projectTasks.map((task) => task.key)} onChanged={reload} />
+      )}
+      <TaskDialog
+        task={dialog.task}
+        projectKey={encodeProjectKey(projectKind, projectId)}
+        open={dialog.isOpen}
+        onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })}
+      />
+      <TaskDrawer keys={projectTasks.map((task) => task.key)} />
     </div>
   );
 }

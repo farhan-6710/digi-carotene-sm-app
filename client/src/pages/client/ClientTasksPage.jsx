@@ -1,20 +1,24 @@
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { ClientTasksTable } from "@/components/client-portal/ClientTasksTable";
-import { useClientTasksQuery } from "@/hooks/client-portal/useClientTasksQuery";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { BRAND } from "@/constants/shared/brand";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
 import {
   DEFAULT_TASK_STATUS_FILTER,
   TASK_STATUS_FILTER_PARAM,
   TASK_STATUS_FILTERS,
 } from "@/constants/tasks/taskStatusFilter";
-import { filterClientTasks } from "@/utils/tasks/taskListUtils";
-import { PageLayout } from "@/components/layout/PageLayout";
-import { BRAND } from "@/constants/shared/brand";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { fetchClientTasks } from "@/services/tasks/taskPageService";
+import { filterClientTasks } from "@/utils/tasks/taskListUtils";
 
+const NO_TASKS = [];
+
+// The tasks of the signed-in client, view only
 export function ClientTasksPage() {
-  const { tasks, isLoading, error } = useClientTasksQuery();
   const [searchQuery, setSearchQuery] = useState("");
   const [sort, setSort] = useUrlParam(TASK_SORT_PARAM, DEFAULT_TASK_SORT, TASK_SORTS);
   const [statusFilter, setStatusFilter] = useUrlParam(
@@ -23,6 +27,9 @@ export function ClientTasksPage() {
     TASK_STATUS_FILTERS,
   );
 
+  // Fetch the tasks using the tasks API
+  const tasksQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT_TASKS, queryFn: fetchClientTasks });
+  const tasks = tasksQuery.data ?? NO_TASKS;
   const filteredTasks = useMemo(
     () => filterClientTasks(tasks, { statusFilter, searchQuery, sort }),
     [searchQuery, sort, statusFilter, tasks],
@@ -32,12 +39,13 @@ export function ClientTasksPage() {
     <PageLayout
       heading="Task Management"
       description={`See requests from the ${BRAND.name} team and reply in chat.`}
-      error={error && !isLoading ? error : null}
+      error={tasksQuery.error?.message}
+      onRetry={() => void tasksQuery.refetch()}
     >
-      {error && tasks.length === 0 ? null : (
+      {tasksQuery.isLoadingError ? null : (
         <ClientTasksTable
           tasks={filteredTasks}
-          isLoading={isLoading}
+          isLoading={tasksQuery.isPending}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
           sort={sort}

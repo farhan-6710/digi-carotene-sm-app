@@ -7,14 +7,6 @@ const PROFILES = "/rest/v1/profiles";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const OTHER = "6f1c1d5e-0000-4000-8000-0000000000a2";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000b1";
-const TASK_ID = "6f1c1d5e-0000-4000-8000-0000000000d1";
-const NEW_TASK = {
-  recipient_team_member_id: OTHER,
-  notification_type: "task",
-  title: "New task",
-  message: "Asha raised “Reel”.",
-  related_id: TASK_ID,
-};
 
 const token = await makeToken();
 const signedInAs = (team_member_id) => ({ [PROFILES]: [200, [{ team_member_id }]] });
@@ -67,47 +59,6 @@ describe("the count for the bell", () => {
   test("is an error, not 0, when the database fails", async () => {
     fakeSupabase({ ...signedInAs(ME), [NOTIFICATIONS]: [500, { code: "XX000", message: "boom" }] });
     expect((await send("GET", "/notifications/count", { token })).statusCode).toBe(500);
-  });
-});
-
-describe("creating notifications", () => {
-  test("saves the known columns as unread, for others too, without reading them back", async () => {
-    const calls = fakeSupabase({ [NOTIFICATIONS]: [201, null] });
-    const body = [{ ...NEW_TASK, status: "read", id: ID }, { ...NEW_TASK, recipient_team_member_id: ME, related_id: undefined }];
-    const answer = await send("POST", "/notifications", { token, body });
-    expect(answer.statusCode).toBe(201);
-    expect(calls).toHaveLength(1);
-    expect(calls[0].body).toEqual([
-      { ...NEW_TASK, status: "unread" },
-      { ...NEW_TASK, recipient_team_member_id: ME, related_id: null, status: "unread" },
-    ]);
-    expect(params(calls[0]).has("select")).toBe(false);
-  });
-
-  test("cuts a long text instead of refusing it, because the task is already saved", async () => {
-    const calls = fakeSupabase({ [NOTIFICATIONS]: [201, null] });
-    const answer = await send("POST", "/notifications", { token, body: [{ ...NEW_TASK, message: "a".repeat(5000) }] });
-    expect(answer.statusCode).toBe(201);
-    expect(calls[0].body[0].message).toHaveLength(2000);
-  });
-
-  test("refuses other types, broken ids, empty texts and too many rows", async () => {
-    const calls = fakeSupabase();
-    const bodies = [
-      {},
-      [],
-      [null],
-      [{ ...NEW_TASK, notification_type: "lead_assigned" }],
-      [{ ...NEW_TASK, recipient_team_member_id: "me" }],
-      [{ ...NEW_TASK, related_id: "task" }],
-      [{ ...NEW_TASK, title: " " }],
-      [NEW_TASK, { ...NEW_TASK, message: null }],
-      Array(501).fill(NEW_TASK),
-    ];
-    for (const body of bodies) {
-      expect((await send("POST", "/notifications", { token, body })).statusCode).toBe(400);
-    }
-    expect(calls).toHaveLength(0);
   });
 });
 

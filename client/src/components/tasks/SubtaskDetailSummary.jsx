@@ -5,23 +5,20 @@ import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { CLIENT_NAME_SUFFIX } from "@/constants/tasks/taskDrawer";
 
-export function SubtaskDetailSummary({ subtask, parentTaskTitle }) {
-  const raiserLabel =
-    subtask.created_by?.member_name ??
-    (subtask.created_by_client ? `${subtask.created_by_client.client_name}${CLIENT_NAME_SUFFIX}` : "—");
-
+// The details of a subtask, with the title of the task above it
+export function SubtaskDetailSummary({ subtask }) {
   return (
     <TaskDetailCard
       heading="Details"
       description={subtask.description}
       rows={[
-        ...(parentTaskTitle ? [{ label: "Parent task", value: parentTaskTitle }] : []),
-        { label: "Raised by", value: raiserLabel },
+        { label: "Parent task", value: subtask.parent.title },
+        { label: "Raised by", value: subtask.created_by?.member_name ?? "—" },
         {
           label: "Assigned to",
           value: formatAssigneeLabel(
             subtask.assignees,
-            { member: subtask.assigned_to, client: subtask.assigned_to_client },
+            { member: subtask.assigned_to, client: subtask.client },
             { clientSuffix: CLIENT_NAME_SUFFIX },
           ),
         },

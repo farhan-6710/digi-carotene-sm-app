@@ -1,69 +1,54 @@
-import { useAuth } from "@/hooks/auth/useAuth";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QuickSubtaskInput } from "@/components/tasks/QuickSubtaskInput";
 import { SubtaskDialog } from "@/components/tasks/SubtaskDialog";
 import { SubtasksTable } from "@/components/tasks/SubtasksTable";
-import { useQuickSubtask } from "@/hooks/tasks/useQuickSubtask";
-import { useSubtaskDialog } from "@/hooks/tasks/useSubtaskDialog";
-import { useSubtasksQuery } from "@/hooks/tasks/useSubtasksQuery";
-import { useTaskSubtaskAssigneeScope } from "@/hooks/tasks/useTaskSubtaskAssigneeScope";
-import { canCreateSubtaskAccess, canFullyEditSubtaskAccess } from "@/utils/tasks/subtaskAccessUtils";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { fetchSubtasks } from "@/services/tasks/taskPageService";
+import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
 
-export function SubtasksSection({
-  parentTask,
-  buildDetailPath,
-  readOnly = false,
-}) {
-  const { teamRole, teamMemberId, clientId } = useAuth();
-  const { subtasks, isLoading, error, setError, reload } = useSubtasksQuery(
-    parentTask.id,
-  );
-  const { openAddDialog, openEditDialog, dialog } = useSubtaskDialog({
-    parentTaskId: parentTask.id,
-    reload,
-    setError,
-  });
-  const quickAdd = useQuickSubtask(parentTask, reload);
-  const { allowedMemberIds, allowedClientIds } =
-    useTaskSubtaskAssigneeScope(parentTask);
+const NO_SUBTASKS = [];
 
-  const canAdd = !readOnly && canCreateSubtaskAccess({
-    task: parentTask,
-    teamRole,
-    teamMemberId,
-    clientId,
+// The subtasks of an open task. Everyone on the team who can open the task can add one.
+// readOnly: for the client portal
+export function SubtasksSection({ parentTask, buildDetailPath, readOnly = false }) {
+  const { teamRole, teamMemberId } = useAuth();
+  const [dialog, setDialog] = useState({ isOpen: false, subtask: null });
+
+  // Fetch the subtasks using the tasks API
+  const subtasksQuery = useQuery({
+    queryKey: QUERY_KEYS.SUBTASKS(parentTask.id),
+    queryFn: () => fetchSubtasks(parentTask.id),
   });
 
   return (
     <div className="space-y-3">
-      {error ? <ErrorBanner message={error} /> : null}
-      {canAdd && teamMemberId ? <QuickSubtaskInput onAdd={quickAdd} /> : null}
-      {error && subtasks.length === 0 ? null : (
+      {subtasksQuery.isError ? (
+        <ErrorBanner message={subtasksQuery.error.message} onRetry={() => void subtasksQuery.refetch()} />
+      ) : null}
+      {readOnly ? null : <QuickSubtaskInput parentTask={parentTask} />}
+      {subtasksQuery.isLoadingError ? null : (
         <SubtasksTable
-          subtasks={subtasks}
-          isLoading={isLoading}
-          canAdd={canAdd}
-          onAddSubtask={openAddDialog}
-          canEditSubtask={(subtask) =>
-            !readOnly && canFullyEditSubtaskAccess({
-              subtask,
-              parentTask,
-              teamRole,
-              teamMemberId,
-              clientId,
-            })
-          }
-          onEditSubtask={openEditDialog}
+          subtasks={subtasksQuery.data ?? NO_SUBTASKS}
+          isLoading={subtasksQuery.isPending}
+          canAdd={!readOnly}
+          onAddSubtask={() => setDialog({ isOpen: true, subtask: null })}
+          canEditSubtask={(subtask) => !readOnly && canEditTaskAccess({ task: subtask, teamRole, teamMemberId })}
+          onEditSubtask={(subtask) => setDialog({ isOpen: true, subtask })}
           buildDetailPath={buildDetailPath}
         />
       )}
-      {canAdd ? (
+      {readOnly ? null : (
         <SubtaskDialog
-          {...dialog}
-          allowedMemberIds={allowedMemberIds}
-          allowedClientIds={allowedClientIds}
+          subtask={dialog.subtask}
+          parentTask={parentTask}
+          open={dialog.isOpen}
+          onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })}
         />
-      ) : null}
+      )}
     </div>
   );
 }

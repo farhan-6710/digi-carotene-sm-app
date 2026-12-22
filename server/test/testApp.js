@@ -32,6 +32,10 @@ import projects from "../routes/projects";
 import salesOverview from "../routes/salesOverview";
 import share from "../routes/share";
 import shootBookings from "../routes/shootBookings";
+import taskChecklistItems from "../routes/taskChecklistItems";
+import taskDependencies from "../routes/taskDependencies";
+import taskSavedViews from "../routes/taskSavedViews";
+import tasks from "../routes/tasks";
 import teamMembers from "../routes/teamMembers";
 import todos from "../routes/todos";
 
@@ -52,8 +56,7 @@ export function makeToken({ key = privateKey, expires = "1h" } = {}) {
     .sign(key);
 }
 
-// Stands in for Supabase. `answers` maps the start of a path, or "METHOD /path", to [status, body, headers].
-// Returns the calls it got
+// Stands in for Supabase and returns the calls it got. `answers`: "/path" or "METHOD /path" to [status, body, headers]
 export function fakeSupabase(answers = {}) {
   const calls = [];
   vi.stubGlobal("fetch", async (input, options = {}) => {
@@ -105,6 +108,10 @@ app.use("/lead-follow-ups", requireUser, leadFollowUps);
 app.use("/lead-meetings", requireUser, leadMeetings);
 app.use("/lead-notes", requireUser, leadNotes);
 app.use("/sales-overview", requireUser, salesOverview);
+app.use("/task-checklist-items", requireUser, taskChecklistItems);
+app.use("/task-dependencies", requireUser, taskDependencies);
+app.use("/task-saved-views", requireUser, taskSavedViews);
+app.use("/tasks", requireUser, tasks);
 app.use(handleErrors);
 
 export function send(method, url, { body, token, address = "10.0.0.1" } = {}) {

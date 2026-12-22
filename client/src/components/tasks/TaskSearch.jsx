@@ -67,7 +67,9 @@ export function TaskSearch() {
             onKeyDown={onKeyDown}
           />
           {error ? <p className="px-2 text-sm text-destructive">{error}</p> : null}
-          <TaskSearchResults results={results} activeIndex={activeIndex} isLoading={isLoading} query={query.trim()} onSelect={choose} onHover={setActiveIndex} />
+          {error ? null : (
+            <TaskSearchResults results={results} activeIndex={activeIndex} isLoading={isLoading} query={query.trim()} onSelect={choose} onHover={setActiveIndex} />
+          )}
         </DialogContent>
       </Dialog>
     </>

@@ -1,51 +1,6 @@
-import { SUBTASK_SELECT } from "@/services/db/messageSelects";
-import { TASK_SELECT } from "@/services/db/taskSelects";
-
-/** Team, clients, projects, tasks. */
+/** The table of tasks, for live updates. */
 export const CORE_TABLES = {
-  TEAM_MEMBERS: {
-    TABLE: "team_members",
-  },
-  CLIENTS: {
-    TABLE: "clients",
-  },
-  PROJECTS: {
-    TABLE: "sm_projects",
-  },
-  DEV_PROJECTS: {
-    TABLE: "dev_projects",
-  },
-  OTHER_PROJECTS: {
-    TABLE: "other_projects",
-  },
   TASKS: {
     TABLE: "tasks",
-    SELECT: TASK_SELECT,
-  },
-  TASK_SAVED_VIEWS: {
-    TABLE: "task_saved_views",
-    SELECT: "id, name, query, shared, team_member_id",
-  },
-  TASK_CHECKLIST: { TABLE: "task_checklist_items", SELECT: "id, task_id, title, is_done, sort_order, done_at, created_at" },
-  TASK_SEARCH: {
-    TASK: "id, key, title, status",
-    PERSON: "id, member_name",
-    PROJECT: "id, project_name",
-  },
-  TASK_ACTIVITY: {
-    TABLE: "task_activity",
-    SELECT: "id, action, field, old_value, new_value, created_at, actor:team_members!actor_id ( member_name )",
-  },
-  TASK_FOLLOWERS: {
-    TABLE: "task_followers",
-    SELECT: "task_id, team_member_id, created_at",
-  },
-  TASK_ASSIGNEES: {
-    TABLE: "task_assignees",
-    SELECT: "id, task_id, team_member_id, client_id, created_at",
-  },
-  SUBTASKS: {
-    TABLE: "tasks",
-    SELECT: SUBTASK_SELECT,
   },
 };

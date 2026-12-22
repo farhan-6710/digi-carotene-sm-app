@@ -32,6 +32,10 @@ import projects from "./routes/projects";
 import salesOverview from "./routes/salesOverview";
 import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
+import taskChecklistItems from "./routes/taskChecklistItems";
+import taskDependencies from "./routes/taskDependencies";
+import taskSavedViews from "./routes/taskSavedViews";
+import tasks from "./routes/tasks";
 import teamMembers from "./routes/teamMembers";
 import todos from "./routes/todos";
 
@@ -91,6 +95,10 @@ app.use("/lead-follow-ups", leadFollowUps);
 app.use("/lead-meetings", leadMeetings);
 app.use("/lead-notes", leadNotes);
 app.use("/sales-overview", salesOverview);
+app.use("/task-checklist-items", taskChecklistItems);
+app.use("/task-dependencies", taskDependencies);
+app.use("/task-saved-views", taskSavedViews);
+app.use("/tasks", tasks);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "This address does not exist." });

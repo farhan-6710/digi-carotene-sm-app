@@ -1,8 +1,11 @@
 import { TasksWorkspace } from "@/components/tasks/TasksWorkspace";
-import { useTasksQuery } from "@/hooks/tasks/useTasksQuery";
+import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 
+// All tasks the member works with, across projects
 export function TasksManagementPage() {
-  const source = useTasksQuery();
+  const tasksQuery = useAllTasks();
 
-  return <TasksWorkspace source={source} activeTab="all" description="Every task you can see, across projects." />;
+  return (
+    <TasksWorkspace tasksQuery={tasksQuery} activeTab="all" description="Every task you can see, across projects." />
+  );
 }

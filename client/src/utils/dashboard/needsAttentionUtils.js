@@ -22,24 +22,13 @@ function toItem(work, kind, label, href) {
   };
 }
 
-/**
- * Open tasks and subtasks as one list: highest priority first, then earliest ETA
- */
-export function toNeedsAttentionItems(tasks, subtasks) {
-  const entries = [
-    ...tasks.map((task) => ({
-      work: task,
-      item: toItem(task, "task", `${task.projects?.project_name ?? "Task"} · ${task.title}`, buildTaskDetailPath(task.id)),
-    })),
-    ...subtasks.map((subtask) => ({
-      work: subtask,
-      item: toItem(
-        subtask,
-        "subtask",
-        `Subtask · ${subtask.title}`,
-        buildSubtaskDetailPath(subtask.parent_task_id, subtask.id),
-      ),
-    })),
-  ];
-  return entries.sort((a, b) => compareByPriority(a.work, b.work)).map((entry) => entry.item);
+/** Open tasks and subtasks, a subtask being a task with a parent: highest priority first, then earliest ETA. */
+export function toNeedsAttentionItems(tasks) {
+  return [...tasks]
+    .sort(compareByPriority)
+    .map((task) =>
+      task.parent_id
+        ? toItem(task, "subtask", `Subtask · ${task.title}`, buildSubtaskDetailPath(task.parent_id, task.id))
+        : toItem(task, "task", `${task.projects?.project_name ?? "Task"} · ${task.title}`, buildTaskDetailPath(task.id)),
+    );
 }

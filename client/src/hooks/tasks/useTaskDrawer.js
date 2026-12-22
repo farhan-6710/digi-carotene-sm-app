@@ -1,13 +1,11 @@
 import { useEffect } from "react";
 
 import { TASK_DRAWER_PARAM, TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
-import { useTaskRef } from "@/hooks/tasks/useTaskRef";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 
 /** Which task the drawer shows, plus J / K to move through the list behind it. */
 export function useTaskDrawer(keys) {
   const [openKey, setOpenKey] = useUrlParam(TASK_DRAWER_PARAM, "");
-  const { taskRef, isLoading, error } = useTaskRef(openKey);
 
   useEffect(() => {
     if (!openKey) return;
@@ -22,5 +20,5 @@ export function useTaskDrawer(keys) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [keys, openKey, setOpenKey]);
 
-  return { openKey, close: () => setOpenKey(""), taskRef, isLoading, error };
+  return { openKey, close: () => setOpenKey("") };
 }

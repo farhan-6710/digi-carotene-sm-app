@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
@@ -11,16 +11,17 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useWindowEvents } from "@/hooks/shared/useWindowEvents";
 import { cn } from "@/lib/utils";
-import { fetchTeamNeedsAttentionItems } from "@/services/dashboard/teamNeedsAttentionService";
+import { fetchNeedsAttention } from "@/services/tasks/tasksService";
+import { toNeedsAttentionItems } from "@/utils/dashboard/needsAttentionUtils";
 
 // The open tasks and subtasks of the signed-in member, highest priority first
 export function TeamNeedsAttention() {
   const { teamMemberId } = useAuth();
 
-  // Fetch the tasks. Again when the page becomes visible: a task may be deleted in another tab
+  // Fetch the tasks using the tasks API. Again when the page becomes visible: a task may be deleted in another tab
   const tasks = useQuery({
-    queryKey: QUERY_KEYS.NEEDS_ATTENTION(teamMemberId),
-    queryFn: () => fetchTeamNeedsAttentionItems(teamMemberId),
+    queryKey: QUERY_KEYS.NEEDS_ATTENTION,
+    queryFn: fetchNeedsAttention,
     enabled: Boolean(teamMemberId),
     refetchOnWindowFocus: "always",
   });
@@ -32,7 +33,10 @@ export function TeamNeedsAttention() {
   }, [teamMemberId, refetch]);
   useWindowEvents(["focus"], loadAgain);
 
-  const rows = (tasks.data ?? []).slice(0, NEEDS_ATTENTION_LIMIT);
+  const rows = useMemo(
+    () => toNeedsAttentionItems(tasks.data ?? []).slice(0, NEEDS_ATTENTION_LIMIT),
+    [tasks.data],
+  );
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">

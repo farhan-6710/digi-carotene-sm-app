@@ -1,36 +1,40 @@
+import { useState } from "react";
+
 import { SubtaskDetailSummary } from "@/components/tasks/SubtaskDetailSummary";
-import { SubtaskEditDialog } from "@/components/tasks/SubtaskEditDialog";
-import { TaskActions } from "@/components/tasks/TaskActions";
+import { SubtaskDialog } from "@/components/tasks/SubtaskDialog";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
-import { useSubtaskView } from "@/hooks/tasks/useSubtaskView";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
 
-/** A subtask has no chat of its own. */
-export function SubtaskView(props) {
-  const view = useSubtaskView(props);
-  const { parentTask, subtask, canEdit } = view;
-
-  if (!parentTask || !subtask) {
-    return view.isLoading ? <RowsSkeleton rows={8} /> : <p className="text-muted-foreground">{view.error ?? "Subtask not found."}</p>;
-  }
+// An open subtask: details and activity. A subtask has no chat of its own
+export function SubtaskView({ task: subtask, isDrawer, onDeleted }) {
+  const { teamRole, teamMemberId } = useAuth();
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const canEdit = canEditTaskAccess({ task: subtask, teamRole, teamMemberId });
 
   return (
     <div className="space-y-5">
       <TaskHeader
-        taskKey={props.taskKey} title={subtask.title} status={subtask.status} priority={subtask.priority} pagePath={props.pagePath}
-        isOverdue={isTaskOverdue(subtask, new Date())} canEdit={canEdit} onSave={view.save}
-        onEdit={canEdit ? () => view.openEditDialog(subtask) : undefined}
-        onDelete={canEdit ? view.remove : undefined}
-        actions={<TaskActions task={subtask} projectManagerId={parentTask.projects?.manager_id ?? null} onDone={view.reload} />}
+        task={subtask}
+        isDrawer={isDrawer}
+        canEdit={canEdit}
+        onEdit={() => setIsEditOpen(true)}
+        onDeleted={onDeleted}
       />
-      <SubtaskDetailSummary subtask={subtask} parentTaskTitle={parentTask.title} />
+      <SubtaskDetailSummary subtask={subtask} />
       <TaskPanel title="Activity">
         <TaskActivityList taskId={subtask.id} version={subtask.version} />
       </TaskPanel>
-      {canEdit ? <SubtaskEditDialog parentTask={parentTask} dialog={view.dialog} /> : null}
+      {canEdit ? (
+        <SubtaskDialog
+          subtask={subtask}
+          open={isEditOpen}
+          onOpenChange={setIsEditOpen}
+          onDeleted={onDeleted}
+        />
+      ) : null}
     </div>
   );
 }

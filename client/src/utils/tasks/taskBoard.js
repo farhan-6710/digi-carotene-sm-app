@@ -1,5 +1,5 @@
 import { TASK_STATUSES } from "@/constants/tasks/taskStatuses";
-import { availableTaskActions } from "@/utils/tasks/taskTransitions";
+import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 export function groupTasksByStatus(tasks) {
   const groups = new Map(TASK_STATUSES.map((status) => [status, []]));

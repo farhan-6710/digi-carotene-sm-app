@@ -1,4 +1,4 @@
-import { availableTaskActions } from "@/utils/tasks/taskTransitions";
+import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 const MAX_DUE_SHIFT_DAYS = 365;
 

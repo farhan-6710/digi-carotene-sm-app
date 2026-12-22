@@ -24,7 +24,7 @@ export function TaskListCard({ task, canEdit, selected, onToggleSelect, onEdit }
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
           <span className="min-w-0 truncate">{task.title}</span>
-          <TaskBlockedLock taskId={task.id} />
+          <TaskBlockedLock blockers={task.blocked_by} />
           <TaskUnreadBadge taskId={task.id} />
         </p>
         <p className="truncate text-xs text-muted-foreground">

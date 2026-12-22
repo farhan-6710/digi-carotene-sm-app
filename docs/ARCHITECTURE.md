@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos and the [CRM](#crm) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Tasks and Growth still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but Growth. Comments, unread numbers, files and live updates of tasks, and Growth still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,7 +46,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports and the [CRM](#crm) go through our Express server; tasks and Growth still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm) and [tasks](#tasks) go through our Express server; task comments, files and live updates, and Growth still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
@@ -184,12 +184,11 @@ An admin, or the manager of a social media project or production plan, copies a 
 |---------|------|
 | `GET /notifications` | the member's own unread notifications, newest first |
 | `GET /notifications/count` | how many of them the bell counts: all but approvals |
-| `POST /notifications` | send up to 500 notifications to team members |
 | `PUT /notifications/:id` | mark one as read |
 | `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
 
 - The bell shows the pending approvals plus `GET /notifications/count`. When either fails on the first load, it shows no number.
-- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. `createNotifications` does that itself, for tasks.
+- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. The server sends the notifications of a new task itself.
 - Reviewing a post approval also marks its notifications as read, for every reviewer.
 
 ## Chat
@@ -204,7 +203,8 @@ An admin, or the manager of a social media project or production plan, copies a 
 - `projects` and `tasks` have one row for each project or task where the person wrote, with their latest message. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
 - The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
 - Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
-- The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still on the bridge until tasks move. So are the task names behind task keys in a project message.
+- The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still [on the bridge](#tasks).
+- A task key such as `DC-12` in a message is a link with the status of the task. All keys of a chat are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
 
 ## Client portal
 
@@ -214,7 +214,8 @@ It has no addresses of its own: each page loads what it shows with the same serv
 - `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Retry" loads that list again.
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
-- Tasks and Growth are still on the bridge.
+- `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
+- Growth is still on the bridge.
 
 ## Dashboard, Analytics and Reports
 
@@ -225,7 +226,7 @@ They have no addresses of their own either: they count and sort what the other a
 - Analytics loads its lists once. Changing the tab or the period loads nothing, and only a list that the open tab needs can show an error.
 - A report is in its address, so it can be shared: `/team-portal/reports?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
 - Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)).
-- Still on the bridge: the tasks in Needs Attention, until tasks move.
+- Needs Attention loads `GET /tasks/needs-attention` ([Tasks](#tasks)).
 
 ## CRM
 
@@ -274,6 +275,41 @@ They have no addresses of their own either: they count and sort what the other a
 - `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
 - The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
 - "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
+
+## Tasks
+
+A subtask is a task with a parent, so changing, deleting and moving one to another status use the same addresses.
+
+| Address | Does |
+|---------|------|
+| `GET /tasks` | the tasks the member works with, without subtasks, for All tasks, project pages and the Work panel |
+| `GET /tasks/mine` | what one person is assigned, subtasks too, and what waits on their review. `?member_id=` shows a teammate, for admins and managers only |
+| `GET /tasks/needs-attention` | the open tasks and subtasks for the dashboard |
+| `GET /tasks/client` | the tasks a client sees, without subtasks |
+| `GET /tasks/search?q=` | tasks, people and projects for the search in the header |
+| `GET /tasks/:idOrKey` | one task or subtask, by id or by key (`DC-12`, any case), with its `parent` |
+| `POST /tasks/by-key` | key, title and status of the tasks behind the keys in a text |
+| `GET /tasks/:id/subtasks`, `GET /tasks/:id/activity` | its subtasks, oldest first; its history, newest first |
+| `GET`, `POST /tasks/:id/checklist`, `PUT`, `DELETE /task-checklist-items/:id` | the member's own checklist of a task |
+| `POST /task-checklist-items/:id/subtask` | turn an item into a subtask. `item_removed` is false when the item could not be removed after that |
+| `GET`, `POST /tasks/:id/dependencies`, `DELETE /task-dependencies/:id` | what blocks the task and what it blocks |
+| `POST /tasks`, `POST /tasks/:id/subtasks` | create a task or a subtask |
+| `PUT`, `DELETE /tasks/:id`, `DELETE /tasks` | change or delete one; delete several |
+| `POST /tasks/:id/copy` | copy a task with its subtasks. `failed_subtasks` counts those that could not be copied |
+| `PUT /tasks/:id/status`, `PUT /tasks/:id/due` | change the status; change the due time, with a reason when it is overdue |
+| `PUT /tasks/bulk` | change many. Answers for each task if it worked, with its old values for "Undo" |
+| `GET`, `POST /task-saved-views`, `DELETE /task-saved-views/:id` | the member's own saved views and those that teammates share |
+
+- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, and tells the unread numbers, which are still on the bridge, with a window event. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
+- `OpenTask` loads one task by id or key and shows it, on the page and in the drawer. A missing task and one the person may not open give the same "Task not found."
+- The title and the priority are saved at once with the new value on screen. A failed save puts the old value back.
+- The lists load everything once and filter in the browser. The filters live in the address (`useTaskListFilters`).
+- An edit sends the `version` the form was opened with. When someone else saved in between, the answer is a 409 and nothing is saved.
+- A completion that open blockers or subtasks stop is a 409 whose `code` names them. The dialog then offers only what the role may do.
+- A new task whose people can't be saved is removed again, so trying again never makes a second one.
+- Due times are saved as one moment (`due_at`). 7:00 PM means the end of the day (`due_has_time` is false).
+- The shape of a task is made in one place, `server/lib/taskRow.js`.
+- **Still on the bridge:** comments (`taskCommentsService`), unread numbers (`taskReadsService`), files (`taskAttachmentsService`) and live updates (`taskRealtimeService`).
 
 ## Edge functions
 
@@ -325,14 +361,16 @@ UI components: [DESIGN.md](./DESIGN.md).
 |------|-----|
 | Load data, in an area that has not moved | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
 | One async action, in an area that has not moved | `hooks/shared/useAsyncAction` |
-| Add / edit / delete dialog | `hooks/shared/useFormDialogState`; confirm with `useDialogConfirm` |
+| Confirm in a dialog, in an area that has not moved | `hooks/shared/useDialogConfirm` |
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
-| Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkDelete`, `useBulkSelectColumns` |
+| Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
 | Toast, error text | `utils/shared/showToast`, `errorMessage` |
-| Supabase relation, URL without scheme | `utils/shared/pickRelation`, `externalUrl` |
+| URL without scheme | `utils/shared/externalUrl` |
 | SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
-| Task status change | `hooks/tasks/useTransitionFlow` |
+| Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
+| After any change of a task | `utils/tasks/refreshTasks` |
+| All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
 | Growth sync progress | `hooks/growth/shared/useBackfillModal` |
@@ -349,6 +387,7 @@ On the server, in `server/lib/`:
 | Check a date, or an exact time | `isDate`, `isExactTime` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
+| Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
 
 ## Growth data
@@ -418,4 +457,3 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 - `cn` lets a later class win, so pass overrides last.
 - Post times must come from `constants/posts/postSchedule.js`, in tests too.
 - `supabase/functions/growth-proxy/proxy.test.ts` imports `bun:test`; `client/vite.config.js` points that name at Vitest, so `bun run test` runs it too.
-- `useFormDialogState().openAdd(values?)` takes optional values: wrap it (`() => openAdd()`) before it reaches an `onClick`, or the click event becomes the form values.

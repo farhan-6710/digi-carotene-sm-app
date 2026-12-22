@@ -24,17 +24,17 @@ export function parseProjectKey(value) {
   return null;
 }
 
-/** Encoded project key → XOR project id fields for task create/update. */
+/** The three project columns of a task, with only the chosen project filled. Null without a project. */
 export function projectKeyToTaskProjectIds(key) {
   const parsed = parseProjectKey(key);
   if (!parsed) return null;
   if (parsed.kind === "sm") {
-    return { smProjectId: parsed.id, devProjectId: null, otherProjectId: null };
+    return { sm_project_id: parsed.id, dev_project_id: null, other_project_id: null };
   }
   if (parsed.kind === "dev") {
-    return { smProjectId: null, devProjectId: parsed.id, otherProjectId: null };
+    return { sm_project_id: null, dev_project_id: parsed.id, other_project_id: null };
   }
-  return { smProjectId: null, devProjectId: null, otherProjectId: parsed.id };
+  return { sm_project_id: null, dev_project_id: null, other_project_id: parsed.id };
 }
 
 export function projectKindLabel(kind) {

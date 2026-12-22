@@ -1,7 +1,6 @@
 import { Router } from "express";
 
 import {
-  createNotifications,
   getNotifications,
   getNotificationsCount,
   markNotificationRead,
@@ -15,7 +14,6 @@ router.param("id", checkId);
 
 router.get("/", getNotifications);
 router.get("/count", getNotificationsCount);
-router.post("/", createNotifications);
 router.put("/:id", markNotificationRead);
 
 export default router;

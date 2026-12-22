@@ -2,7 +2,7 @@
 
 Team and client portal for a digital marketing agency. React 19, Vite, Supabase, shadcn/ui, Bun.
 
-**Being refactored** to a plain JavaScript `client/` (React, axios, TanStack Query) and `server/` (Express), with no edge functions. Work on the `dev` branch; no database changes. Most areas already go through the server; tasks and Growth still talk straight to Supabase, through the bridge `client/src/services/supabaseClient.js`. Read [the refactor](docs/ARCHITECTURE.md#the-refactor) before writing code. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
+**Being refactored** to a plain JavaScript `client/` (React, axios, TanStack Query) and `server/` (Express), with no edge functions. Work on the `dev` branch; no database changes. Most areas already go through the server; task comments, files and live updates, and Growth still talk straight to Supabase, through the bridge `client/src/services/supabaseClient.js`. Read [the refactor](docs/ARCHITECTURE.md#the-refactor) before writing code. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
 
 @docs/RULES.md
 

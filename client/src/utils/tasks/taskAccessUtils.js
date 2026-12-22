@@ -23,7 +23,7 @@ export function filterTasksByTab(tasks, tab, teamMemberId) {
  * Full oversight edit: admin, team-role manager, or this project's manager_id.
  * Used for tasks and subtasks.
  */
-export function hasTaskOversightEdit(input) {
+function hasTaskOversightEdit(input) {
   const { task, teamRole, teamMemberId } = input;
   if (isAdminOrManagerRole(teamRole)) return true;
   return Boolean(teamMemberId && task.projects?.manager_id === teamMemberId);
@@ -49,26 +49,4 @@ function isTaskTeamAssignee(task, teamMemberId) {
 export function canEditTaskChecklist(input) {
   if (canEditTaskAccess(input)) return true;
   return Boolean(input.teamMemberId && isTaskTeamAssignee(input.task, input.teamMemberId));
-}
-
-/** View + chat + raise subtasks: oversight roles, raiser, assignee, deps, PM. */
-export function canAccessTask(input) {
-  const { task, teamRole, teamMemberId } = input;
-  if (!teamMemberId) return false;
-  if (isAdminOrManagerRole(teamRole)) return true;
-  if (task.projects?.manager_id === teamMemberId) return true;
-  if (task.created_by_team_member_id === teamMemberId) return true;
-  if (task.reviewer_id === teamMemberId) return true;
-  if (isTaskTeamAssignee(task, teamMemberId)) return true;
-  return task.followers.some((member) => member.id === teamMemberId);
-}
-
-/** Client portal: any task on this client's SM or Dev projects. */
-export function canClientAccessTask(task, clientId) {
-  if (!clientId) return false;
-  if (task.projects?.clients?.id === clientId) return true;
-  // Fallbacks when project embed is incomplete.
-  if (task.client_id === clientId) return true;
-  if (task.dependency_client_id === clientId) return true;
-  return task.assignees.some((assignee) => assignee.client_id === clientId);
 }

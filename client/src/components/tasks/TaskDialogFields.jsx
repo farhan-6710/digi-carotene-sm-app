@@ -3,19 +3,17 @@ import { TaskFollowersSelect } from "@/components/tasks/TaskFollowersSelect";
 import { TaskDialogMetaFields } from "@/components/tasks/TaskDialogMetaFields";
 import { TaskProjectSelect } from "@/components/tasks/TaskProjectSelect";
 import { formFieldClassName } from "@/constants/shared/formStyles";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
+import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
 import { Button } from "@/components/ui/button";
 
-export function TaskDialogFields({
-  open,
-  isSaving,
-  values,
-  projectMemberIds,
-  projectClientId,
-  myselfKey,
-  canAssignMyself,
-  onFieldChange,
-}) {
+// The fields of a task. projectMemberIds: who can be assigned, null while no project is chosen
+export function TaskDialogFields({ isSaving, values, projectMemberIds, onFieldChange }) {
+  const { teamMemberId } = useAuth();
+  const myselfKey = teamMemberId ? encodeTaskAssignee("team", teamMemberId) : null;
+  const canAssignMyself = Boolean(projectMemberIds?.includes(teamMemberId));
+
   return (
     <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
       <label className="block text-xs font-semibold text-muted-foreground">
@@ -45,9 +43,8 @@ export function TaskDialogFields({
         <div className="mt-2">
           <TaskProjectSelect
             value={values.projectKey}
-            onChange={({ projectKey }) => onFieldChange("projectKey", projectKey)}
+            onChange={(projectKey) => onFieldChange("projectKey", projectKey)}
             disabled={isSaving}
-            preload={open}
           />
         </div>
       </label>
@@ -57,9 +54,7 @@ export function TaskDialogFields({
           value={values.assigneeKeys}
           onChange={(keys) => onFieldChange("assigneeKeys", keys)}
           allowedMemberIds={projectMemberIds}
-          allowedClientId={projectClientId}
           disabled={isSaving}
-          preload={open}
         />
         {myselfKey ? (
           <Button
@@ -84,10 +79,8 @@ export function TaskDialogFields({
         value={values.followerKeys}
         onChange={(keys) => onFieldChange("followerKeys", keys)}
         allowedMemberIds={projectMemberIds}
-        allowedClientId={projectClientId}
         excludeKeys={values.assigneeKeys}
         disabled={isSaving}
-        preload={open}
       />
 
       <TaskDialogMetaFields

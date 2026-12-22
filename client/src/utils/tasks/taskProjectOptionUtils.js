@@ -11,7 +11,6 @@ export function buildTaskProjectOptions(projects) {
         value: encodeProjectKey(kind, project.id),
         label: getProjectDisplayLabel(project),
         group: TASK_PROJECT_GROUPS[kind],
-        clientId: project.client_id ?? project.clients?.id ?? null,
       })),
   );
 }

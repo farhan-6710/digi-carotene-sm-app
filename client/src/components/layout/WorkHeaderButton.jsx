@@ -3,7 +3,7 @@ import { ListTodo } from "lucide-react";
 
 import { CrmActivitiesSheetList } from "@/components/crm/CrmActivitiesSheetList";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
-import { TasksSheetList } from "@/components/tasks/TasksSheetList";
+import { WorkTasksList } from "@/components/tasks/WorkTasksList";
 import { TodoList } from "@/components/todos/TodoList";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -45,7 +45,7 @@ export function WorkHeaderButton() {
               {activeTab.id === "todos" ? (
                 <TodoList hideHeading listClassName="max-h-[min(62vh,calc(100vh-16rem))]" />
               ) : null}
-              {activeTab.id === "tasks" ? <TasksSheetList onNavigate={close} /> : null}
+              {activeTab.id === "tasks" ? <WorkTasksList onNavigate={close} /> : null}
               {activeTab.id === "activities" ? <CrmActivitiesSheetList onNavigate={close} /> : null}
             </div>
           </div>

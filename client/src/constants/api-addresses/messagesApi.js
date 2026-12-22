@@ -14,7 +14,6 @@ export const MESSAGES_API = {
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
   GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },
-  CREATE_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.POST },
   MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PUT },
 
   // To-dos

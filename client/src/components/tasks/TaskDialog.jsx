@@ -1,114 +1,45 @@
 import { useState } from "react";
+import { useIsMutating } from "@tanstack/react-query";
 
-import { TaskDialogFields } from "@/components/tasks/TaskDialogFields";
-import { TaskDialogFooterBar } from "@/components/tasks/TaskDialogFooter";
-import { TaskOverdueConfirm } from "@/components/tasks/TaskOverdueConfirm";
-import { useTaskDialogProjects } from "@/hooks/tasks/useTaskDialogProjects";
-import { isFormDuePast } from "@/utils/tasks/taskFormUtils";
-import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { useDialogConfirm } from "@/hooks/shared/useDialogConfirm";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { DeleteTaskDialog } from "@/components/tasks/DeleteTaskDialog";
+import { TaskForm } from "@/components/tasks/TaskForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { SAVE_TASK } from "@/constants/tasks/taskForm";
 
-export function TaskDialog({
-  open,
-  onOpenChange,
-  isEditing,
-  isSaving = false,
-  values,
-  currentTeamMemberId = null,
-  onFieldChange,
-  onSave,
-  onDelete,
-}) {
-  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
-  const [isOverdueOpen, setIsOverdueOpen] = useState(false);
-  const { projectMemberIds, projectClientId } = useTaskDialogProjects(
-    values.projectKey,
-    open,
-  );
-
-  const myselfKey = currentTeamMemberId
-    ? encodeTaskAssignee("team", currentTeamMemberId)
-    : null;
-  const canAssignMyself =
-    Boolean(myselfKey) &&
-    Boolean(projectMemberIds?.includes(currentTeamMemberId ?? ""));
-  /** A new task with a past ETA asks first; it is still allowed. */
-  const save = () => {
-    if (!isEditing && isFormDuePast(values, new Date())) {
-      setIsOverdueOpen(true);
-      return;
-    }
-    onSave();
-  };
-  const canSave =
-    values.projectKey.length > 0 &&
-    values.title.trim().length > 0 &&
-    values.assigneeKeys.length > 0 &&
-    Boolean(
-      values.eta?.time.trim() &&
-        values.eta.day &&
-        values.eta.month &&
-        values.eta.year,
-    );
+// Adds or edits a task. task: null adds a new one, on the project of projectKey if there is one.
+// onDeleted: for an open task, which has to close
+export function TaskDialog({ task, projectKey = "", open, onOpenChange, onDeleted }) {
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  // Closing while it saves would hide what happened to the task
+  const isSaving = useIsMutating({ mutationKey: SAVE_TASK }) > 0;
+  const close = () => onOpenChange(false);
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
         <DialogContent className="flex max-h-[85vh] w-[calc(100vw-1.5rem)] max-w-lg! flex-col overflow-hidden sm:w-full sm:max-w-xl!">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>{isEditing ? "Edit Task" : "Add Task"}</DialogTitle>
-            <DialogDescription>
-              Tie the task to a project, assign one or more people, set
-              priority, and set an ETA deadline.
-            </DialogDescription>
-          </DialogHeader>
-
-          <TaskDialogFields
-            open={open}
-            isEditing={isEditing}
-            isSaving={isSaving}
-            values={values}
-            projectMemberIds={projectMemberIds}
-            projectClientId={projectClientId}
-            myselfKey={myselfKey}
-            canAssignMyself={canAssignMyself}
-            onFieldChange={onFieldChange}
-          />
-
-          <TaskDialogFooterBar
-            isEditing={isEditing}
-            isSaving={isSaving}
-            canSave={canSave}
-            showDelete={Boolean(onDelete)}
-            onDeleteClick={() => setIsConfirmOpen(true)}
-            onSave={save}
+          {/* key: another task starts with a fresh form */}
+          <TaskForm
+            key={task?.id ?? "new"}
+            task={task}
+            projectKey={projectKey}
+            onClose={close}
+            onDelete={() => setIsDeleteOpen(true)}
           />
         </DialogContent>
       </Dialog>
 
-      <TaskOverdueConfirm open={isOverdueOpen} onOpenChange={setIsOverdueOpen} onConfirm={onSave} />
-
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Delete task?"
-        description="This cannot be undone."
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          await onDelete?.();
-          setIsConfirmOpen(false);
-        }}
-      />
+      {task ? (
+        <DeleteTaskDialog
+          taskId={task.id}
+          open={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+          onDeleted={() => {
+            close();
+            onDeleted?.();
+          }}
+        />
+      ) : null}
     </>
   );
 }

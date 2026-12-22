@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildQuickAddInput, isQuickAddDuePast } from "@/utils/tasks/quickAddInput";
+import { toQuickAddTask, isQuickAddDuePast } from "@/utils/tasks/quickAddTask";
 import { resolveMentions } from "@/utils/tasks/quickAddMentions";
 import { parseQuickAdd } from "@/utils/tasks/quickAddParser";
 
@@ -92,7 +92,7 @@ describe("resolveMentions", () => {
   });
 });
 
-describe("buildQuickAddInput", () => {
+describe("toQuickAddTask", () => {
   const parsed = (phrase) => {
     const result = parseQuickAdd(phrase, now);
     if (!result.ok) throw new Error(result.error);
@@ -100,28 +100,29 @@ describe("buildQuickAddInput", () => {
   };
 
   test("needs a project", () => {
-    expect(buildQuickAddInput(parsed("Write caption"), [], "", "me-1")).toEqual({ ok: false, error: "Select a project." });
+    expect(toQuickAddTask(parsed("Write caption"), [], "", "me-1")).toEqual({ ok: false, error: "Select a project." });
   });
 
   test("assigns the signed-in person when nobody is named", () => {
-    const result = buildQuickAddInput(parsed("Write caption !high #copy"), [], "sm:p1", "me-1");
+    const result = toQuickAddTask(parsed("Write caption !high #copy"), [], "sm:p1", "me-1");
     expect(result.ok && result.value).toMatchObject({
-      smProjectId: "p1",
+      sm_project_id: "p1",
       title: "Write caption",
-      assigneeTeamMemberIds: ["me-1"],
+      assignee_ids: ["me-1"],
       priority: "high",
       type: "copy",
-      etaDate: "2026-12-14",
+      due_at: "2026-12-14T13:30:00.000Z",
+      due_has_time: false,
     });
   });
 
   test("uses the named people and medium priority by default", () => {
-    const result = buildQuickAddInput(parsed("Write caption"), ["a", "b"], "dev:p2", null);
-    expect(result.ok && result.value).toMatchObject({ devProjectId: "p2", assigneeTeamMemberIds: ["a", "b"], priority: "medium" });
+    const result = toQuickAddTask(parsed("Write caption"), ["a", "b"], "dev:p2", null);
+    expect(result.ok && result.value).toMatchObject({ dev_project_id: "p2", assignee_ids: ["a", "b"], priority: "medium" });
   });
 
   test("asks for someone when nobody can be assigned", () => {
-    expect(buildQuickAddInput(parsed("Write caption"), [], "sm:p1", null)).toEqual({ ok: false, error: "Name someone with @." });
+    expect(toQuickAddTask(parsed("Write caption"), [], "sm:p1", null)).toEqual({ ok: false, error: "Name someone with @." });
   });
 
   test("warns only when the time has passed", () => {

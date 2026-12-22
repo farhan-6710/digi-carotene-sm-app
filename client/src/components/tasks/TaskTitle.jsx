@@ -10,7 +10,7 @@ export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
   const finish = () => {
     const next = draft?.trim();
     setDraft(null);
-    if (next && next !== title) void onSave(next);
+    if (next && next !== title) onSave(next);
   };
 
   if (draft !== null) {

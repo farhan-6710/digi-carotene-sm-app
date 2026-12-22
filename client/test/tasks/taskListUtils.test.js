@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { filterProjectTasks, taskMatchesProject } from "@/utils/tasks/taskListUtils";
+import { filterProjectTasks, filterWorkPanelTasks, taskMatchesProject } from "@/utils/tasks/taskListUtils";
 import { makeTask } from "./taskFixtures";
 
 const view = { statusFilter: "incomplete", searchQuery: "", sort: "eta_asc" };
@@ -33,5 +33,19 @@ describe("filterProjectTasks", () => {
       projectId: "p1",
     });
     expect(result).toEqual([]);
+  });
+});
+
+describe("filterWorkPanelTasks", () => {
+  const all = { tab: "all", teamMemberId: "me", searchQuery: "" };
+
+  test("shows only open tasks", () => {
+    const tasks = [makeTask({ id: "open" }), makeTask({ id: "done", status: "done" })];
+    expect(filterWorkPanelTasks(tasks, all).map((task) => task.id)).toEqual(["open"]);
+  });
+
+  test("searches the title and the project", () => {
+    const tasks = [makeTask({ id: "a", title: "Menu design" }), makeTask({ id: "b", title: "Caption" })];
+    expect(filterWorkPanelTasks(tasks, { ...all, searchQuery: "menu" }).map((task) => task.id)).toEqual(["a"]);
   });
 });
