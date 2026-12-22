@@ -7,7 +7,11 @@ import { handleErrors } from "../lib/handleErrors";
 import { requireUser } from "../lib/requireUser";
 import auth from "../routes/auth";
 import clients from "../routes/clients";
+import devProjects from "../routes/devProjects";
 import notifications from "../routes/notifications";
+import otherProjects from "../routes/otherProjects";
+import projectAssignments from "../routes/projectAssignments";
+import projects from "../routes/projects";
 import teamMembers from "../routes/teamMembers";
 import todos from "../routes/todos";
 
@@ -55,6 +59,10 @@ app.use((req, _res, next) => {
 app.use("/auth", auth);
 app.use("/clients", requireUser, clients);
 app.use("/team-members", requireUser, teamMembers);
+app.use("/projects/sm", requireUser, projects);
+app.use("/projects/dev", requireUser, devProjects);
+app.use("/projects/other", requireUser, otherProjects);
+app.use("/projects", requireUser, projectAssignments);
 app.use("/notifications", requireUser, notifications);
 app.use("/todos", requireUser, todos);
 app.use(handleErrors);

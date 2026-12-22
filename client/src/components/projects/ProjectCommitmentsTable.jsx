@@ -2,9 +2,9 @@ import { Link } from "react-router";
 
 import {
   PROJECT_COMMITMENTS_GRID_CLASS,
-  projectCommitmentsColumns,
-  projectCommitmentsDirectoryConfig,
-} from "@/constants/projects/projectCommitmentsDirectory";
+  PROJECT_COMMITMENTS_COLUMNS,
+  PROJECT_COMMITMENTS_TABLE,
+} from "@/constants/projects/projectCommitmentsTable";
 import { ProjectCommitmentCells } from "@/components/projects/ProjectCommitmentCells";
 import { DateFilters } from "@/components/shared/DateFilters";
 import { DataTable } from "@/components/shared/DataTable";
@@ -17,20 +17,20 @@ export function ProjectCommitmentsTable({
   isLoading = false,
   dateFilterProps,
   viewAllPath,
-  title = projectCommitmentsDirectoryConfig.title,
-  description = projectCommitmentsDirectoryConfig.description,
+  title = PROJECT_COMMITMENTS_TABLE.title,
+  description = PROJECT_COMMITMENTS_TABLE.description,
   paginated = true,
   showRank = true,
   headerAsideExtra,
   filters,
-  emptyMessage = projectCommitmentsDirectoryConfig.emptyMessage,
+  emptyMessage = PROJECT_COMMITMENTS_TABLE.emptyMessage,
 }) {
   return (
     <DataTable
       title={title}
       description={description}
       gridClass={PROJECT_COMMITMENTS_GRID_CLASS}
-      columns={projectCommitmentsColumns}
+      columns={PROJECT_COMMITMENTS_COLUMNS}
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={rows.length === 0}

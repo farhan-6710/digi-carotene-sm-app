@@ -1,16 +1,16 @@
 import { cleanText } from "../lib/cleanText";
 import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { isDate } from "../lib/isDate";
 import { isFilled } from "../lib/isFilled";
 
 const COLUMNS = "id, title, description, eta_date, eta_time, status";
 const STATUSES = ["pending", "in_progress", "completed"];
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_PATTERN = /^\d{1,2}:\d{2} (AM|PM)$/;
 
 // Why these values can't be saved, or null when they can. A value that was not sent is skipped
 function findProblem({ title, eta_date, eta_time, status }) {
   if (title !== undefined && !isFilled(title)) return "To-do title is required.";
-  if (eta_date !== undefined && !DATE_PATTERN.test(eta_date)) return "Pick an ETA date.";
+  if (eta_date !== undefined && !isDate(eta_date)) return "Pick an ETA date.";
   if (eta_time !== undefined && !TIME_PATTERN.test(eta_time)) return "Pick an ETA time.";
   if (status !== undefined && !STATUSES.includes(status)) return "Pick a status from the list.";
   return null;

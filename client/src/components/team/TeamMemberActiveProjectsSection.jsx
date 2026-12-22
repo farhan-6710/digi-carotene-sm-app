@@ -6,7 +6,7 @@ import {
   getManagedProjectKindMeta,
   getManagedProjectLabel,
 } from "@/utils/team/teamMemberAssignmentUtils";
-import { endProjectAssignment } from "@/services/projects/projectTeamMembersService";
+import { endProjectAssignment } from "@/services/projects/projectAssignmentsService";
 import { encodeProjectKey, parseProjectKey } from "@/utils/projects/projectKindUtils";
 
 // key: made with encodeProjectKey below

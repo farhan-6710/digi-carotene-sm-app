@@ -1,6 +1,5 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 
-import { useAuth } from "@/hooks/auth/useAuth";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
 import { fetchDevProjectsScoped } from "@/services/projects/devProjectsService";
@@ -17,36 +16,21 @@ export function ProjectMultiSelect({
   placeholder = "Select projects",
   preload = false,
 }) {
-  const { teamRole, teamMemberId } = useAuth();
-
-  const loadSm = useCallback(
-    () => fetchProjectsScoped(teamRole, teamMemberId),
-    [teamMemberId, teamRole],
-  );
-  const loadDev = useCallback(
-    () => fetchDevProjectsScoped(teamRole, teamMemberId),
-    [teamMemberId, teamRole],
-  );
-  const loadOther = useCallback(
-    () => fetchOtherProjectsScoped(teamRole, teamMemberId),
-    [teamMemberId, teamRole],
-  );
-
   const {
     items: smProjects,
     isLoading: smLoading,
     handleOpenChange: onSmOpen,
-  } = useLazyEntityList(loadSm, { preload });
+  } = useLazyEntityList(fetchProjectsScoped, { preload });
   const {
     items: devProjects,
     isLoading: devLoading,
     handleOpenChange: onDevOpen,
-  } = useLazyEntityList(loadDev, { preload });
+  } = useLazyEntityList(fetchDevProjectsScoped, { preload });
   const {
     items: otherProjects,
     isLoading: otherLoading,
     handleOpenChange: onOtherOpen,
-  } = useLazyEntityList(loadOther, { preload });
+  } = useLazyEntityList(fetchOtherProjectsScoped, { preload });
 
   const options = useMemo(() => {
     const smOptions = smProjects

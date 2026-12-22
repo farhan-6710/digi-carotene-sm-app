@@ -7,7 +7,7 @@ export function SidebarLogo({ config, collapsed, onNavigate }) {
     <TransitionLink
       to={config.homeLink}
       onClick={onNavigate}
-      className="flex h-16 shrink-0 items-center justify-center border-b border-sidebar-border/80 px-4"
+      className="flex h-16 shrink-0 items-center justify-center border-b border-border px-4"
     >
       <div
         className={

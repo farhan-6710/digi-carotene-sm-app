@@ -1,8 +1,5 @@
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import {
-  PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS,
-  PROJECTS_DIRECTORY_ROW_GRID_CLASS,
-} from "@/constants/projects/projectsDirectory";
+import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
 import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
@@ -11,11 +8,12 @@ import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons
 import { cn } from "@/lib/utils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One social media project in the list
 export function ProjectsTableRow({
   project,
   canEdit,
-  canDelete = false,
-  selected = false,
+  canDelete,
+  selected,
   onToggleSelect,
   onEditProject,
 }) {
@@ -24,12 +22,10 @@ export function ProjectsTableRow({
       to={buildProjectDetailPath(project.id)}
       className={cn(
         "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-        canDelete
-          ? PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS
-          : PROJECTS_DIRECTORY_ROW_GRID_CLASS,
+        canDelete ? PROJECTS_TABLE.bulkGridClass : PROJECTS_TABLE.gridClass,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(project.id)}

@@ -1,9 +1,7 @@
 import { Pencil, ChevronRight } from "lucide-react";
 
-import {
-  PROJECT_POSTS_BULK_ROW_GRID_CLASS,
-  PROJECT_POSTS_ROW_GRID_CLASS,
-} from "@/constants/projects/projectPostsDirectory";
+import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import {
   formatPostedOnLabel,
@@ -15,12 +13,13 @@ import {
 } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
+// One post on a project page. With a postPath, a click opens the post
 export function ProjectPostsTableRow({
   post,
   canDelete = false,
   selected = false,
   onToggleSelect,
-  onOpenPost,
+  postPath,
   onEditPost,
 }) {
   const toBePostedLabel = formatToBePostedOnLabel(
@@ -34,9 +33,7 @@ export function ProjectPostsTableRow({
 
   const rowClassName = cn(
     "grid gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
-    canDelete ? PROJECT_POSTS_BULK_ROW_GRID_CLASS : PROJECT_POSTS_ROW_GRID_CLASS,
-    onOpenPost &&
-      "w-full cursor-pointer text-left transition-colors hover:bg-muted/40",
+    canDelete ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass,
   );
 
   const cells = (
@@ -80,7 +77,7 @@ export function ProjectPostsTableRow({
             <span className="sr-only">Edit post</span>
           </button>
         ) : null}
-        {onOpenPost ? (
+        {postPath ? (
           <>
             <ChevronRight
               className="size-4 text-muted-foreground"
@@ -93,15 +90,12 @@ export function ProjectPostsTableRow({
     </>
   );
 
-  if (onOpenPost) {
+  // Not a <button>: the row holds a checkbox and an edit button, and a button inside a button is not valid HTML
+  if (postPath) {
     return (
-      <button
-        type="button"
-        onClick={() => onOpenPost(post)}
-        className={rowClassName}
-      >
+      <DataTableRow to={postPath} className={rowClassName}>
         {cells}
-      </button>
+      </DataTableRow>
     );
   }
 

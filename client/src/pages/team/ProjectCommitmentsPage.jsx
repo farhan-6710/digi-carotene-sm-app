@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { useProjectsQuery } from "@/hooks/projects/useProjectsQuery";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchProjectsScoped } from "@/services/projects/projectsService";
 import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
 import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
 import { TableFilters } from "@/components/shared/TableFilters";
@@ -12,31 +14,29 @@ import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFi
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+// How many posts of each type every social media project promises
 export function ProjectCommitmentsPage() {
-  const { projects, isLoading, error } = useProjectsQuery();
   const [statusFilter, setStatusFilter] = useState("active");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const rows = useMemo(() => {
-    const filtered = filterByActiveStatus(projects, statusFilter).filter(
-      (project) =>
-        matchesTableSearch(searchQuery, [
-          project.project_name,
-          project.clients?.client_name,
-        ]),
-    );
-    return buildProjectCommitmentRows(filtered, buildProjectDetailPath);
-  }, [projects, searchQuery, statusFilter]);
+  // Fetch the projects using the projects API
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const isLoading = projects.isPending;
+
+  const shownProjects = filterByActiveStatus(projects.data ?? [], statusFilter).filter((project) =>
+    matchesTableSearch(searchQuery, [project.project_name, project.clients?.client_name]),
+  );
 
   return (
     <PageLayout
       heading="Project commitments"
       description="Committed content counts across social media projects."
-      error={error}
+      error={projects.error?.message}
+      onRetry={() => void projects.refetch()}
     >
-      {error && projects.length === 0 ? null : (
+      {projects.isLoadingError ? null : (
         <ProjectCommitmentsTable
-          rows={rows}
+          rows={buildProjectCommitmentRows(shownProjects, buildProjectDetailPath)}
           isLoading={isLoading}
           showRank={false}
           emptyMessage={
@@ -59,9 +59,7 @@ export function ProjectCommitmentsPage() {
               />
               <ActiveStatusFilter
                 value={statusFilter}
-                onChange={(value) =>
-                  setStatusFilter(value)
-                }
+                onChange={setStatusFilter}
                 options={PROJECT_STATUS_FILTER_OPTIONS}
                 disabled={isLoading}
                 placeholder="Filter projects"

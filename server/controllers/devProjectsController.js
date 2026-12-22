@@ -1,0 +1,119 @@
+import { isId } from "../lib/checkId";
+import { cleanText } from "../lib/cleanText";
+import { getTeamMember } from "../lib/getTeamMember";
+import { findProjectProblem, isCodeLink, toProjectColumns } from "../lib/projectColumns";
+import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+
+const TEAM_TABLE = "dev_project_team_members";
+const COLUMNS = `id, project_name, client_id, manager_id, description, repo_url, staging_url, production_url,
+  start_date, eta_date, status, created_at, updated_at, clients ( id, client_name ),
+  team_members:manager_id ( id, member_name, team_role ), team:${TEAM_TABLE} ( member_id )`;
+
+const STATUSES = ["active", "inactive", "completed"];
+const NOT_FOUND = { error: "Project not found." };
+
+// Projects with their active team
+const selectProjects = (supabase) => supabase.from("dev_projects").select(COLUMNS).is("team.ended_at", null);
+
+// Development projects have a status. is_active says the same as for the other kinds
+const toProject = (row) => ({ ...withTeamMemberIds(row), is_active: row.status === "active" });
+
+function findProblem(body) {
+  const { status, repo_url, staging_url, production_url } = body;
+  if (!STATUSES.includes(status)) return "Pick a status from the list.";
+  if ([repo_url, staging_url, production_url].some(isCodeLink)) return "Enter a valid web address.";
+  return findProjectProblem(body);
+}
+
+// The columns to save
+const toColumns = (body) => ({
+  ...toProjectColumns(body),
+  description: cleanText(body.description),
+  repo_url: cleanText(body.repo_url),
+  staging_url: cleanText(body.staging_url),
+  production_url: cleanText(body.production_url),
+  status: body.status,
+});
+
+// Get the user's own projects: all for an admin, the last changed on top, else those they manage or work on.
+// ?client_id= gets the projects of one client
+export async function getDevProjects(req, res) {
+  const { client_id } = req.query;
+  const query = selectProjects(res.locals.supabase);
+
+  if (client_id !== undefined) {
+    if (!isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
+    const { data } = await query.eq("client_id", client_id).order("project_name").throwOnError();
+    return res.json(data.map(toProject));
+  }
+
+  const member = await getTeamMember(res.locals);
+  if (!member) return res.json([]);
+
+  if (member.team_role === "admin") {
+    const { data } = await query.order("updated_at", { ascending: false }).throwOnError();
+    return res.json(data.map(toProject));
+  }
+
+  const { data } = await query.order("project_name").throwOnError();
+  res.json(data.map(toProject).filter((project) => isOwnProject(project, member.id)));
+}
+
+// Get one project
+export async function getDevProject(req, res) {
+  const { data } = await selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError();
+  if (!data) return res.status(404).json(NOT_FOUND);
+  res.json(toProject(data));
+}
+
+// Create a project, then its team
+export async function createDevProject(req, res) {
+  const problem = findProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const { supabase } = res.locals;
+  const { data } = await supabase
+    .from("dev_projects")
+    .insert(toColumns(req.body))
+    .select("id")
+    .single()
+    .throwOnError();
+  await saveProjectTeam(supabase, TEAM_TABLE, data.id, req.body);
+  res.status(201).json({ id: data.id });
+}
+
+// Update a project. The team comes first: a manager who hands the project over may not change it afterwards
+export async function updateDevProject(req, res) {
+  const problem = findProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const { supabase } = res.locals;
+  const { id } = req.params;
+  const { data: project } = await supabase.from("dev_projects").select("id").eq("id", id).maybeSingle().throwOnError();
+  if (!project) return res.status(404).json(NOT_FOUND);
+
+  if (req.body.status === "active") await saveProjectTeam(supabase, TEAM_TABLE, id, req.body);
+  else await endProjectTeam(supabase, TEAM_TABLE, id);
+
+  // The answer holds no project, because the old manager may no longer see it
+  const { data } = await supabase
+    .from("dev_projects")
+    .update(toColumns(req.body))
+    .eq("id", id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json({ success: true });
+}
+
+// Delete a project
+export async function deleteDevProject(req, res) {
+  const { data } = await res.locals.supabase
+    .from("dev_projects")
+    .delete()
+    .eq("id", req.params.id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json({ success: true });
+}

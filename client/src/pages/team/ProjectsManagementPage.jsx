@@ -1,43 +1,87 @@
-import { ProjectDialog } from "@/components/projects/ProjectDialog";
-import { ProjectDirectoryPage } from "@/components/projects/ProjectDirectoryPage";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
+
+import { PageLayout } from "@/components/layout/PageLayout";
+import { ProjectFormDialog } from "@/components/projects/ProjectFormDialog";
 import { ProjectsTable } from "@/components/projects/ProjectsTable";
-import { useProjectDialog } from "@/hooks/projects/useProjectDialog";
-import { useProjectDirectory } from "@/hooks/projects/useProjectDirectory";
-import { useProjectsQuery } from "@/hooks/projects/useProjectsQuery";
-import { deleteProjectsByIds } from "@/services/projects/projectDeleteService";
-import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { ProjectsTableRow } from "@/components/projects/ProjectsTableRow";
+import { Button } from "@/components/ui/button";
+import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { deleteProjectsByIds, fetchProjectsScoped } from "@/services/projects/projectsService";
+import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+// The list of social media projects
 export function ProjectsManagementPage() {
-  const { projects, isLoading, error, setError, reload } = useProjectsQuery();
-  const { openAddDialog, openEditDialog, dialog } = useProjectDialog({ reload, setError });
-  const directory = useProjectDirectory({
-    projects,
-    reload,
-    filterByStatus: filterByActiveStatus,
-    initialFilter: "active",
-    deleteByIds: deleteProjectsByIds,
-    deletedMessage: "Selected projects deleted.",
-  });
-
   const { can } = usePermissions();
+  const canCreate = can("projects.create");
+  const canEdit = can("projects.update");
+
+  // The filters
+  const [statusFilter, setStatusFilter] = useState("active");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // The form dialog. No project means a new one
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState(null);
+
+  // Fetch the projects using the projects API
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+
+  const openForm = (project) => {
+    setEditingProject(project);
+    setIsFormOpen(true);
+  };
+
+  const shownProjects = filterByActiveStatus(projects.data ?? [], statusFilter).filter((project) =>
+    matchesTableSearch(searchQuery, [
+      project.project_name,
+      project.clients?.client_name,
+      project.team_members?.member_name,
+    ]),
+  );
 
   return (
-    <ProjectDirectoryPage
+    <PageLayout
       heading="Social Media Projects"
       description="Manage client SM projects, social profile URLs, and team assignments. Posts are scheduled per project."
-      error={error}
-      onAdd={openAddDialog}
-      dialog={<ProjectDialog {...dialog} />}
+      error={projects.error?.message}
+      onRetry={() => void projects.refetch()}
+      actions={
+        canCreate ? (
+          <Button onClick={() => openForm(null)}>
+            <Plus className="mr-2 size-4" />
+            Add Project
+          </Button>
+        ) : null
+      }
+      dialog={
+        canCreate || canEdit ? (
+          <ProjectFormDialog project={editingProject} open={isFormOpen} onOpenChange={setIsFormOpen} />
+        ) : null
+      }
     >
-      {error && projects.length === 0 ? null : (
+      {projects.isLoadingError ? null : (
         <ProjectsTable
-          {...directory}
-          isLoading={isLoading}
-          onEditProject={openEditDialog}
-          emptyAction={can("projects.create") ? { label: "Add project", onClick: openAddDialog } : undefined}
+          table={PROJECTS_TABLE}
+          Row={ProjectsTableRow}
+          projects={shownProjects}
+          isLoading={projects.isPending}
+          canEdit={canEdit}
+          canDelete={can("projects.delete")}
+          onEditProject={openForm}
+          deleteByIds={deleteProjectsByIds}
+          deletedMessage="Selected projects deleted."
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          emptyAction={canCreate ? { label: "Add project", onClick: () => openForm(null) } : undefined}
         />
       )}
-    </ProjectDirectoryPage>
+    </PageLayout>
   );
 }

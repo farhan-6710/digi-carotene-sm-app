@@ -3,11 +3,7 @@ import { Link } from "react-router";
 import { Plus } from "lucide-react";
 
 import { ProjectPostsTableRow } from "@/components/projects/ProjectPostsTableRow";
-import {
-  PROJECT_POSTS_BULK_GRID_CLASS,
-  projectPostsColumns,
-  projectPostsDirectoryConfig,
-} from "@/constants/projects/projectPostsDirectory";
+import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
@@ -20,13 +16,14 @@ import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 import { Button } from "@/components/ui/button";
 import { deletePostsByIds } from "@/services/posts/postMutationsService";
 
+// The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it
 export function ProjectPostsTable({
   posts,
   isLoading,
   canDelete = false,
   addPostHref,
   reload,
-  onOpenPost,
+  getPostPath,
   onEditPost,
 }) {
   const { filteredPosts, statusFilter, setStatusFilter } =
@@ -49,7 +46,7 @@ export function ProjectPostsTable({
     successMessage: "Selected posts deleted.",
   });
 
-  const columns = useBulkSelectColumns(projectPostsColumns, {
+  const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {
     enabled: showBulk,
     allVisibleSelected: bulk.allVisibleSelected,
     onToggleAllVisible: bulk.toggleAllVisible,
@@ -59,15 +56,11 @@ export function ProjectPostsTable({
 
   return (
     <DataTable
-      title={projectPostsDirectoryConfig.title}
-      description={projectPostsDirectoryConfig.description}
-      gridClass={
-        showBulk
-          ? PROJECT_POSTS_BULK_GRID_CLASS
-          : projectPostsDirectoryConfig.gridClass
-      }
+      title={PROJECT_POSTS_TABLE.title}
+      description={PROJECT_POSTS_TABLE.description}
+      gridClass={showBulk ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass}
       columns={columns}
-      emptyMessage={projectPostsDirectoryConfig.emptyMessage}
+      emptyMessage={PROJECT_POSTS_TABLE.emptyMessage}
       isLoading={isLoading}
       isEmpty={filteredPosts.length === 0}
       count={filteredPosts.length}
@@ -109,7 +102,7 @@ export function ProjectPostsTable({
           canDelete={showBulk}
           selected={selectedSet.has(post.id)}
           onToggleSelect={bulk.toggle}
-          onOpenPost={onOpenPost}
+          postPath={getPostPath?.(post.id)}
           onEditPost={onEditPost}
         />
       ))}

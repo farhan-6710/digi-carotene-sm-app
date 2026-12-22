@@ -18,7 +18,7 @@ export function usePostsDayQuery(date) {
     const projectIds = await resolveScopedProjectIds(teamRole, teamMemberId);
     const [posts, projects] = await Promise.all([
       fetchPostsForDate(dateKey, projectIds),
-      fetchProjectsScoped(teamRole, teamMemberId),
+      fetchProjectsScoped(),
     ]);
 
     return { posts, projects };

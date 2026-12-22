@@ -16,6 +16,8 @@ export function DataTableRow({
   const go = () => navigate(to);
 
   const onKeyDown = (event) => {
+    // Enter on a button or link inside the row belongs to that button
+    if (event.target !== event.currentTarget) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       go();

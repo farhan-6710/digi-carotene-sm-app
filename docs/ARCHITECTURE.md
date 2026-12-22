@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -95,7 +95,25 @@ Browser (React app, static files on Hostinger)
 
 - Saving a client or a team member also links a login with the same email. If linking fails, the save stands and the server logs it.
 - `DELETE /team-members/:id` answers 409 with the code `TEAM_MEMBER_STILL_LINKED` while other records point to the member. The app then asks a second time and sends `?force=true`, which hands the work to another member first. The steps are separate queries, not one transaction.
-- Still on the bridge until their areas move: a client's projects, plans and lead sales history (`clientWorkService`), and a member's projects, seats and plans (`teamMemberWorkService`).
+- Still on the bridge until their areas move: the production plans and lead sales history of a client (`clientWorkService`), and the production plans of a member (`teamMemberWorkService`).
+
+## Projects
+
+There are three kinds, each with its own tables, controller and service: `sm` (social media), `dev` (development) and `other`.
+
+| Address | Does |
+|---------|------|
+| `GET /projects/<kind>` | the member's own projects: all for an admin, else those they manage or work on. `?client_id=` gives the projects of one client, and `/projects/sm?all=true` every social media project they may open |
+| `POST /projects/<kind>`, `GET`, `PUT`, `DELETE /projects/<kind>/:id` | add, read, change and delete a project |
+| `PUT /projects/sm/:id/socials` | change only the social links, the one part an SM executive may change |
+| `POST /projects/:kind/assignments`, `DELETE /projects/:kind/assignments/:id` | put a member on a project, and end that |
+| `GET /team-members/:id/projects` | the projects a member works on, now and before, and those they manage |
+
+- The team of a project: every admin is always on it, the manager never is. Someone who leaves keeps their row with an `ended_at`. Closing a project ends its whole team.
+- An update changes the team first and then the project, because a manager who hands the project over may no longer change it afterwards. For the same reason the answer is `{ success: true }`, not the project. The steps are separate queries, not one transaction.
+- Someone can read a project through one of its tasks. It is not in their list, and the project page says "Project not found."
+- After any change, call `refreshProjects(queryClient)`: it refreshes the project pages, and the client and team member pages that show projects.
+- Still on the bridge until posts move: the posts on the project page (`projectDetailService`).
 
 ## Notifications and to-dos
 
@@ -167,7 +185,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkDelete`, `useBulkSelectColumns` |
 | Toast, error text | `utils/shared/showToast`, `errorMessage` |
 | Supabase relation, URL without scheme | `utils/shared/pickRelation`, `externalUrl` |
-| SM, dev and other projects | `services/projects/projectStoreService`; `useProjectDirectory`, `ProjectDirectoryPage`, `useSimpleProjectDialog` in the `projects` folders |
+| SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Chat thread | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useTransitionFlow` |
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
@@ -182,7 +200,9 @@ On the server, in `server/lib/`:
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
-| The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team |
+| The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
+| Check a date | `isDate` |
+| The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
 
 ## Growth data

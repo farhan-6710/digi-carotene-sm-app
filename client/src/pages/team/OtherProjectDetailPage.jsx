@@ -1,47 +1,50 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { Pencil } from "lucide-react";
 
-import { OtherProjectDialog } from "@/components/projects/OtherProjectDialog";
+import { PageContent } from "@/components/layout/PageContent";
+import { OtherProjectFormDialog } from "@/components/projects/OtherProjectFormDialog";
 import { OtherProjectProfileCard } from "@/components/projects/OtherProjectProfileCard";
-import { OTHER_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/otherProjectsRoutes";
-import { useOtherProjectDetailQuery } from "@/hooks/projects/useOtherProjectDetailQuery";
-import { useOtherProjectDialog } from "@/hooks/projects/useOtherProjectDialog";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { usePermissions } from "@/hooks/shared/usePermissions";
-import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
+import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { Button } from "@/components/ui/button";
+import { OTHER_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/otherProjectsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchOtherProjectById } from "@/services/projects/otherProjectsService";
+import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
 
+const backButton = <BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />;
+
+// An other project: profile and tasks
 export function OtherProjectDetailPage() {
-  const { projectId = "" } = useParams();
+  const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
-  const { project, isLoading, error, setError, reload } =
-    useOtherProjectDetailQuery(projectId);
-  const { openEditDialog, dialog } = useOtherProjectDialog({
-    reload,
-    setError,
-  });
   const canEdit = can("projects.update");
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
-  if (isLoading && !project) {
-    return <DetailPageLoading backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />} />;
-  }
+  // Fetch the project
+  const projectQuery = useQuery({
+    queryKey: QUERY_KEYS.OTHER_PROJECT(projectId),
+    queryFn: () => fetchOtherProjectById(projectId),
+  });
+  const project = projectQuery.data;
+  const error = projectQuery.error?.message;
+  const reload = () => void projectQuery.refetch();
+
+  if (projectQuery.isPending) return <DetailPageLoading backButton={backButton} />;
 
   if (!project) {
     return (
       <section className="space-y-4">
-        <PageHeader
-          heading="Other project"
-          description="Project details."
-          backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />}
-        />
-        <ErrorBanner message={error ?? "Project not found."} />
+        <PageHeader heading="Other project" description="Project details." backButton={backButton} />
+        <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
       </section>
     );
   }
@@ -51,15 +54,10 @@ export function OtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="Review other project details, start date, and ETA."
-        backButton={<BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />}
+        backButton={backButton}
         actions={
           canEdit ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-full"
-              onClick={() => openEditDialog(project)}
-            >
+            <Button type="button" variant="outline" className="rounded-full" onClick={() => setIsFormOpen(true)}>
               <Pencil className="mr-2 size-4" />
               Edit
             </Button>
@@ -67,27 +65,17 @@ export function OtherProjectDetailPage() {
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
       <OtherProjectProfileCard project={project} />
-
       <ProjectTasksSection projectId={project.id} projectKind="other" />
 
       {canEdit ? (
-        <OtherProjectDialog
-          {...dialog}
-          onDelete={
-            dialog.onDelete
-              ? async () => {
-                  await dialog.onDelete?.();
-                  navigateBackOrFallback(
-                    navigate,
-                    location,
-                    OTHER_PROJECTS_MANAGEMENT_PATH,
-                  );
-                }
-              : undefined
-          }
+        <OtherProjectFormDialog
+          project={project}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+          onDeleted={() => navigateBackOrFallback(navigate, location, OTHER_PROJECTS_MANAGEMENT_PATH)}
         />
       ) : null}
     </PageContent>

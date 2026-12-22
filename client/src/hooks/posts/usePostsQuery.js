@@ -13,7 +13,7 @@ export function usePostsQuery(year, month) {
     const projectIds = await resolveScopedProjectIds(teamRole, teamMemberId);
     const [posts, projects] = await Promise.all([
       fetchPostsForMonth(year, month, projectIds),
-      fetchProjectsScoped(teamRole, teamMemberId),
+      fetchProjectsScoped(),
     ]);
 
     return { posts, projects };
