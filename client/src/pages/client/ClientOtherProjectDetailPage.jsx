@@ -13,6 +13,9 @@ import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
+const backButton = <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />;
+
+// One other project of the client, view only, with its tasks
 export function ClientOtherProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
@@ -24,18 +27,13 @@ export function ClientOtherProjectDetailPage() {
   });
   const project = projectQuery.data;
   const error = projectQuery.error?.message;
-  const belongsToClient = Boolean(
-    project && clientId && project.client_id === clientId,
-  );
 
-  if (projectQuery.isPending) {
-    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />;
-  }
+  if (projectQuery.isPending) return <DetailPageLoading backButton={backButton} />;
 
-  if (!project || !belongsToClient) {
+  if (!project || !clientId || project.client_id !== clientId) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />
+        <PageHeader backButton={backButton} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void projectQuery.refetch()} />
       </section>
     );
@@ -46,7 +44,7 @@ export function ClientOtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="View-only other project details for your brand."
-        backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />}
+        backButton={backButton}
       />
       {error ? <ErrorBanner message={error} onRetry={() => void projectQuery.refetch()} /> : null}
       <OtherProjectProfileCard project={project} hideClientLink />

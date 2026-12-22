@@ -18,24 +18,35 @@ export const QUERY_KEYS = {
   ALL_TEAM_MEMBER_WORK: ["team-members", "work"],
   TEAM_MEMBER_WORK: (memberId) => ["team-members", "work", memberId],
 
-  // PROJECTS is all three kinds. SM_PROJECT also holds the posts and team members of its page
+  // PROJECTS is all three kinds. SM_PROJECTS is the user's own list, ALL_SM_PROJECTS every one they may open.
+  // SM_PROJECT also holds the posts and team members of its page
   PROJECTS: ["projects"],
   SM_PROJECTS: ["projects", "sm"],
+  ALL_SM_PROJECTS: ["projects", "sm", "all"],
   SM_PROJECT: (projectId) => ["projects", "sm", "one", projectId],
   CLIENT_SM_PROJECTS: (clientId) => ["projects", "sm", "client", clientId],
   DEV_PROJECTS: ["projects", "dev"],
   DEV_PROJECT: (projectId) => ["projects", "dev", "one", projectId],
+  CLIENT_DEV_PROJECTS: (clientId) => ["projects", "dev", "client", clientId],
   OTHER_PROJECTS: ["projects", "other"],
   OTHER_PROJECT: (projectId) => ["projects", "other", "one", projectId],
+  CLIENT_OTHER_PROJECTS: (clientId) => ["projects", "other", "client", clientId],
 
-  // A list holds the posts of these days, such as a month of the calendar
+  // POSTS_LIST holds the user's own posts of these days, such as a month of the calendar.
+  // The next four hold every post the user may open
   POSTS: ["posts"],
   POSTS_LIST: (from, to) => ["posts", "list", from, to],
+  ALL_POSTS: ["posts", "all"],
+  TODAYS_POSTS: (day) => ["posts", "today", day],
+  POSTED_POSTS: (year, month) => ["posts", "posted", year, month],
+  REPORT_POSTS: (from, to) => ["posts", "report", from, to],
   POST: (postId) => ["posts", "one", postId],
+  CLIENT_POSTS: (clientId) => ["posts", "client", clientId],
 
   // PRODUCTION_PLAN also holds the contents of the plan
   PRODUCTION_PLANS: ["production-plans"],
   PRODUCTION_PLAN: (planId) => ["production-plans", "one", planId],
+  CLIENT_PRODUCTION_PLANS: (clientId) => ["production-plans", "client", clientId],
 
   // The busy slots are the times that are taken, for the booking calendar
   SHOOT_BOOKINGS: ["shoot-bookings"],
@@ -57,4 +68,9 @@ export const QUERY_KEYS = {
   NOTIFICATIONS_APPROVALS: ["notifications", "approvals"],
 
   TODOS: ["todos"],
+
+  // The two CRM cards and the open tasks on the dashboard. No owner means the leads of everyone
+  NEW_LEADS_COUNT: (ownerId) => ["leads", "new-count", ownerId],
+  OVERDUE_LEADS_COUNT: (ownerId) => ["leads", "overdue-count", ownerId],
+  NEEDS_ATTENTION: (teamMemberId) => ["tasks", "needs-attention", teamMemberId],
 };

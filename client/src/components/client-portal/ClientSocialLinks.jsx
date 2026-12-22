@@ -4,6 +4,7 @@ import {
   LinkedinIcon,
   YoutubeIcon,
 } from "@/constants/shared/socialIcons";
+import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
 import { formatSocialUrl } from "@/utils/shared/formatSocialUrl";
 
 const socialEntries = [
@@ -13,30 +14,10 @@ const socialEntries = [
   { key: "youtube", label: "YouTube", Icon: YoutubeIcon },
 ];
 
-function mergeProjectSocials(projects) {
-  const merged = {};
-
-  for (const project of projects) {
-    for (const { key } of socialEntries) {
-      const url = project.socials?.[key]?.trim();
-      if (url && !merged[key]) {
-        merged[key] = url;
-      }
-    }
-  }
-
-  return merged;
-}
-
+// Buttons to the social profiles of the client, from the links on their projects
 export function ClientSocialLinks({ projects }) {
   const socials = mergeProjectSocials(projects);
-  const links = socialEntries
-    .map(({ key, label, Icon }) => {
-      const url = socials[key];
-      if (!url?.trim()) return null;
-      return { label, Icon, href: formatSocialUrl(url) };
-    })
-    .filter(Boolean);
+  const links = socialEntries.filter(({ key }) => socials[key]);
 
   if (links.length === 0) {
     return (
@@ -48,10 +29,10 @@ export function ClientSocialLinks({ projects }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {links.map(({ label, Icon, href }) => (
+      {links.map(({ key, label, Icon }) => (
         <a
-          key={label}
-          href={href}
+          key={key}
+          href={formatSocialUrl(socials[key])}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-foreground transition hover:bg-muted/60"

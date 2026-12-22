@@ -10,22 +10,16 @@ import {
   buildRoleDistribution,
 } from "@/utils/analytics/teamAnalyticsCompute";
 
-export function EmployeesAnalyticsPanel({
-  data,
-  filteredPosts,
-  periodLabel,
-  isLoading,
-}) {
-  const { projects, teamMembers } = data;
-
+// The Team tab: members by role, and the posts on the projects of each manager
+export function EmployeesAnalyticsPanel({ posts, projects, teamMembers, periodLabel }) {
   const view = useMemo(() => {
-    const workload = buildManagerWorkload(filteredPosts, projects, teamMembers);
+    const workload = buildManagerWorkload(posts, projects, teamMembers);
     return {
       roleDistribution: buildRoleDistribution(teamMembers),
       workloadChart: buildManagerWorkloadChart(workload),
       workload,
     };
-  }, [filteredPosts, projects, teamMembers]);
+  }, [posts, projects, teamMembers]);
 
   return (
     <PageContent className="space-y-6">
@@ -49,7 +43,6 @@ export function EmployeesAnalyticsPanel({
         title="Manager Output Breakdown"
         nameHeader="Manager"
         rows={view.workload}
-        isLoading={isLoading}
         emptyMessage="No managed posts in this period."
       />
     </PageContent>

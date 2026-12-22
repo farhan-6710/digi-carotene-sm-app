@@ -1,33 +1,17 @@
-import { format, parseISO } from "date-fns";
+import { format, isSameDay, parseISO } from "date-fns";
 
-export function toReportDateString(date) {
-  return format(date, "yyyy-MM-dd");
+const formatDay = (date) => format(date, "MMM d, yyyy");
+
+// "Mar 1, 2026 – Mar 5, 2026", or one day
+export function formatReportRange(range) {
+  if (!range) return "Select date range";
+  if (isSameDay(range.from, range.to)) return formatDay(range.from);
+  return `${formatDay(range.from)} – ${formatDay(range.to)}`;
 }
 
-export function formatReportDateRangeLabel(from, to) {
-  if (!from) {
-    return "Select date range";
-  }
-
-  if (!to) {
-    return format(from, "MMM d, yyyy");
-  }
-
-  if (format(from, "yyyy-MM-dd") === format(to, "yyyy-MM-dd")) {
-    return format(from, "MMM d, yyyy");
-  }
-
-  return `${format(from, "MMM d, yyyy")} – ${format(to, "MMM d, yyyy")}`;
-}
-
-export function formatReportTableDate(dateValue) {
-  return format(parseISO(dateValue), "MMM d, yyyy");
-}
+export const formatReportTableDate = (dateValue) => formatDay(parseISO(dateValue));
 
 export function formatPostedOn(postedDate, postedTime) {
-  if (!postedDate || !postedTime) {
-    return "—";
-  }
-
+  if (!postedDate || !postedTime) return "—";
   return `${formatReportTableDate(postedDate)} · ${postedTime}`;
 }

@@ -8,33 +8,22 @@ import { SessionActivityGraph } from "@/components/analytics/SessionActivityGrap
 import { PostsTopClientsTable } from "@/components/analytics/PostsTopClientsTable";
 import {
   buildMonthlyTrend,
-  buildMonthlyTrendForRange,
   buildPlatformDistribution,
+  buildPostsTopClients,
   buildStatusBreakdown,
 } from "@/utils/analytics/postsAnalyticsCompute";
-import { buildPostsTopClients } from "@/utils/analytics/postsAnalyticsUtils";
 import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 
-export function PostsAnalyticsPanel({
-  data,
-  filteredPosts,
-  filter,
-  periodLabel,
-  isLoading,
-}) {
+// The Posts tab: posts by status, platform, month and client, and the activity of this year
+export function PostsAnalyticsPanel({ posts, allPosts, filter, periodLabel }) {
   const view = useMemo(() => {
-    const resolvedRange = resolveDateFiltersRange(filter);
-    const trend = resolvedRange
-      ? buildMonthlyTrendForRange(filteredPosts, resolvedRange)
-      : buildMonthlyTrend(filteredPosts, 12);
-
     return {
-      topClients: buildPostsTopClients(filteredPosts),
-      statusBreakdown: buildStatusBreakdown(filteredPosts),
-      platforms: buildPlatformDistribution(filteredPosts),
-      trend,
+      topClients: buildPostsTopClients(posts),
+      statusBreakdown: buildStatusBreakdown(posts),
+      platforms: buildPlatformDistribution(posts),
+      trend: buildMonthlyTrend(posts, resolveDateFiltersRange(filter)),
     };
-  }, [filteredPosts, filter]);
+  }, [posts, filter]);
 
   const scopeLabel =
     filter.mode === "all" ? "All scheduled posts." : `Posts in ${periodLabel.toLowerCase()}.`;
@@ -62,8 +51,8 @@ export function PostsAnalyticsPanel({
         data={view.trend}
       />
 
-      <PostsTopClientsTable clients={view.topClients} isLoading={isLoading} />
-      <SessionActivityGraph posts={data.posts} />
+      <PostsTopClientsTable clients={view.topClients} />
+      <SessionActivityGraph posts={allPosts} />
     </PageContent>
   );
 }

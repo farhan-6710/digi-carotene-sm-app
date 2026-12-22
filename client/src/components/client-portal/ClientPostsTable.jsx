@@ -1,11 +1,12 @@
 import { ClientPostsTableRow } from "@/components/client-portal/ClientPostsTableRow";
-import { clientPostsDirectoryConfig } from "@/constants/client-portal/postsDirectory";
+import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
 import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { DataTable } from "@/components/shared/DataTable";
 
+// The posts of the client, view only
 export function ClientPostsTable({
   posts,
   isLoading,
@@ -18,14 +19,14 @@ export function ClientPostsTable({
 
   return (
     <DataTable
-      title={clientPostsDirectoryConfig.title}
-      description={clientPostsDirectoryConfig.description}
-      gridClass={clientPostsDirectoryConfig.gridClass}
-      columns={clientPostsDirectoryConfig.columns}
+      title={CLIENT_POSTS_TABLE.title}
+      description={CLIENT_POSTS_TABLE.description}
+      gridClass={CLIENT_POSTS_TABLE.gridClass}
+      columns={CLIENT_POSTS_TABLE.columns}
       emptyMessage={
         searchQuery.trim() || hasStatusFilter
           ? "No posts match those filters."
-          : clientPostsDirectoryConfig.emptyMessage
+          : CLIENT_POSTS_TABLE.emptyMessage
       }
       isLoading={isLoading}
       isEmpty={posts.length === 0}

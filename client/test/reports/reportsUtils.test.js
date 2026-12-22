@@ -1,12 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  buildClientReportSummaries,
-  buildReportStatsFromSummaries,
-  flattenReportRows,
-} from "@/utils/reports/reportsUtils";
+import { buildClientReportSummaries, buildReportStatsFromSummaries } from "@/utils/reports/reportsUtils";
 import { buildReportStatCards } from "@/utils/reports/reportStatCards";
-import { formatPostedOn, formatReportTableDate } from "@/utils/reports/reportsFormat";
+import { formatPostedOn, formatReportRange, formatReportTableDate } from "@/utils/reports/reportsFormat";
 
 const BASE_POST = {
   id: "post",
@@ -48,7 +44,7 @@ describe("buildClientReportSummaries", () => {
       scheduledCount: 1,
       inProgressCount: 2,
     });
-    expect(summary.posts[0]).toMatchObject({ clientTotalPosts: 4, clientPostedCount: 1 });
+    expect(summary.posts).toHaveLength(4);
   });
 
   test("sorts rows by date, then by post time", () => {
@@ -75,13 +71,12 @@ describe("buildClientReportSummaries", () => {
   });
 });
 
-describe("flattenReportRows / buildReportStatsFromSummaries", () => {
-  test("flatten rows and total the summaries", () => {
+describe("buildReportStatsFromSummaries", () => {
+  test("totals the summaries", () => {
     const summaries = buildClientReportSummaries([
       post({ id: "a", status: "posted" }),
       post({ id: "b", client_name: "Beta", status: "scheduled" }),
     ]);
-    expect(flattenReportRows(summaries).map((row) => row.id)).toEqual(["a", "b"]);
     expect(buildReportStatsFromSummaries(summaries)).toEqual({
       clients: 2,
       totalPosts: 2,
@@ -93,10 +88,14 @@ describe("flattenReportRows / buildReportStatsFromSummaries", () => {
 });
 
 describe("buildReportStatCards", () => {
-  test("shows placeholders before a report is generated", () => {
-    const cards = buildReportStatCards([], false, "Mar 2026");
+  test("shows a dash, never 0, while there is no report", () => {
+    const cards = buildReportStatCards(undefined, "Select date range");
     expect(cards.map((card) => card.value)).toEqual(["—", "—", "—", "—"]);
     expect(cards[0].delta).toBe("Select a date range");
+  });
+
+  test("shows 0 for a report without posts", () => {
+    expect(buildReportStatCards([], "Mar 2026").map((card) => card.value)).toEqual(["0", "0", "0", "0"]);
   });
 
   test("shows totals and marks Posted negative when in-progress posts outnumber it", () => {
@@ -105,7 +104,7 @@ describe("buildReportStatCards", () => {
       post({ id: "b", status: "editing" }),
       post({ id: "c", status: "posted" }),
     ]);
-    const cards = buildReportStatCards(summaries, true, "Mar 2026");
+    const cards = buildReportStatCards(summaries, "Mar 2026");
     expect(cards.map((card) => card.value)).toEqual(["1", "3", "1", "0"]);
     expect(cards[0].delta).toBe("Mar 2026");
     expect(cards[2]).toMatchObject({ delta: "2 in progress", trend: "negative" });
@@ -117,5 +116,12 @@ describe("formatters", () => {
     expect(formatReportTableDate("2026-03-10")).toBe("Mar 10, 2026");
     expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00 AM");
     expect(formatPostedOn(null, "10:00 AM")).toBe("—");
+  });
+
+  test("name the range, one day, or ask for one", () => {
+    const from = new Date(2026, 2, 1);
+    expect(formatReportRange(null)).toBe("Select date range");
+    expect(formatReportRange({ from, to: from })).toBe("Mar 1, 2026");
+    expect(formatReportRange({ from, to: new Date(2026, 2, 5) })).toBe("Mar 1, 2026 – Mar 5, 2026");
   });
 });

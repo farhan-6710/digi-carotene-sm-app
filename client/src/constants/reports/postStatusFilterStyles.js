@@ -1,7 +1,7 @@
 export const postStatusFilterAllActiveStyle =
   "border-primary/50 bg-primary/10 text-primary ring-1 ring-primary/25";
 
-export const postStatusFilterAllInactiveStyle =
+export const postStatusFilterInactiveStyle =
   "border-border/60 bg-muted/30 text-muted-foreground/55";
 
 export const postStatusFilterActiveStyles = {
@@ -17,13 +17,4 @@ export const postStatusFilterActiveStyles = {
     "border-status-scheduled/50 bg-status-scheduled/20 text-status-scheduled ring-1 ring-status-scheduled/25",
   posted:
     "border-status-posted/50 bg-status-posted/20 text-status-posted ring-1 ring-status-posted/25",
-};
-
-export const postStatusFilterInactiveStyles = {
-  editing: "border-border/60 bg-muted/30 text-muted-foreground/55",
-  sent_for_approval: "border-border/60 bg-muted/30 text-muted-foreground/55",
-  changes_suggested: "border-border/60 bg-muted/30 text-muted-foreground/55",
-  approved: "border-border/60 bg-muted/30 text-muted-foreground/55",
-  scheduled: "border-border/60 bg-muted/30 text-muted-foreground/55",
-  posted: "border-border/60 bg-muted/30 text-muted-foreground/55",
 };

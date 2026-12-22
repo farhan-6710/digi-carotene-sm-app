@@ -1,5 +1,7 @@
+import { useMemo } from "react";
+
 import { weekdayLabels, SESSION_CELL_SIZE_CLASS } from "@/constants/analytics/sessionActivity";
-import { useYearContribution } from "@/hooks/analytics/useYearContribution";
+import { buildYearActivity } from "@/utils/analytics/contributionGrid";
 import {
   formatPostActivityDate,
   postActivityLevelClasses,
@@ -29,7 +31,7 @@ function ActivityCell({ day }) {
 
 /** Current-year grid of posts published per day (status `posted`, by `posted_date`). */
 export function SessionActivityGraph({ posts }) {
-  const { year, weeks, monthLabels } = useYearContribution(posts);
+  const { year, weeks, monthLabels } = useMemo(() => buildYearActivity(posts), [posts]);
   const weekCount = weeks.length;
 
   return (

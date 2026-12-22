@@ -3,17 +3,17 @@ import {
   statusLabels,
   statusText,
 } from "@/constants/posts/postsManagement";
-import { REPORTS_DIRECTORY_ROW_GRID_CLASS } from "@/constants/reports/reportsDirectory";
+import { REPORTS_TABLE } from "@/constants/reports/reportsTable";
 import { formatPostedOn, formatReportTableDate } from "@/utils/reports/reportsFormat";
 import { cn } from "@/lib/utils";
 
-/** One post line under a client in the report table. */
-export function ReportsTableRow({ row, clientName }) {
+// One post under a client in the report
+export function ReportsTableRow({ post, clientName }) {
   return (
     <div
       className={cn(
         "grid gap-3 px-4 py-3 sm:px-5 max-lg:space-y-2 lg:items-center lg:gap-4",
-        REPORTS_DIRECTORY_ROW_GRID_CLASS,
+        REPORTS_TABLE.gridClass,
       )}
     >
       <div className="text-sm text-muted-foreground max-lg:hidden">
@@ -24,24 +24,24 @@ export function ReportsTableRow({ row, clientName }) {
         <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
           DATE{" "}
         </span>
-        {formatReportTableDate(row.toBePostedDate)}
+        {formatReportTableDate(post.to_be_posted_date)}
       </div>
 
       <div className="font-mono text-sm text-muted-foreground max-lg:text-xs">
         <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
           TIME{" "}
         </span>
-        {row.toBePostedTime}
+        {post.to_be_posted_time}
       </div>
 
       <div>
         <span
-          className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusText[row.status]}`}
+          className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusText[post.status]}`}
         >
           <span
-            className={`size-2 rounded-full ${statusColors[row.status]}`}
+            className={`size-2 rounded-full ${statusColors[post.status]}`}
           />
-          {statusLabels[row.status]}
+          {statusLabels[post.status]}
         </span>
       </div>
 
@@ -49,7 +49,7 @@ export function ReportsTableRow({ row, clientName }) {
         <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
           POSTED ON{" "}
         </span>
-        {formatPostedOn(row.postedDate, row.postedTime)}
+        {formatPostedOn(post.posted_date, post.posted_time)}
       </div>
     </div>
   );

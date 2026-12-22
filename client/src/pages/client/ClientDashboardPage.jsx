@@ -1,118 +1,80 @@
 import { useQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
 import { Link } from "react-router";
 
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
-import {
-  buildClientStatCards,
-  getUpcomingPosts,
-} from "@/utils/client-portal/clientStats";
-import {
-  statusBadgeStyles,
-  statusLabels,
-} from "@/constants/posts/postsManagement";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
-import { countUpcomingShoots } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { ClientUpcomingPosts } from "@/components/client-portal/ClientUpcomingPosts";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
+import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useClientStatCards } from "@/hooks/client-portal/useClientStatCards";
+import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
+import { fetchPostsForClientId } from "@/services/posts/postsService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
+const DESCRIPTION = "Overview of your content schedule, projects, production plans, and social profiles.";
+
+// The first page of the client portal: numbers, upcoming posts and social profiles.
+// Each part loads and fails on its own
 export function ClientDashboardPage() {
-  const {
-    client,
-    projects,
-    devProjects,
-    otherProjects,
-    posts,
-    productionPlans,
-    loading,
-    error,
-  } = useClientPortal();
-  const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
-  const statCards = buildClientStatCards(
-    posts,
-    projects,
-    productionPlans,
-    devProjects,
-    otherProjects,
-    countUpcomingShoots(bookings.data ?? []),
-  );
-  const upcoming = getUpcomingPosts(posts);
+  const { clientId, clientQuery, problem } = useOwnClient();
+  const stats = useClientStatCards(clientId);
+
+  // Fetch the posts, and the social media projects with their social links
+  const posts = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
+    queryFn: () => fetchPostsForClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const smProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_SM_PROJECTS(clientId),
+    queryFn: () => fetchProjectsByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+
+  if (problem) return <PageLayout heading="Your brand" description={DESCRIPTION} error={problem} />;
 
   return (
     <PageLayout
-      heading={client?.client_name ?? "Your brand"}
-      description="Overview of your content schedule, projects, production plans, and social profiles."
-      error={error && !loading ? error : null}
+      heading={clientQuery.data?.client_name ?? "Your brand"}
+      description={DESCRIPTION}
+      error={clientQuery.error?.message}
+      onRetry={() => void clientQuery.refetch()}
     >
-      <StatsCards cards={statCards} isLoading={loading} />
+      {stats.error ? <ErrorBanner message={stats.error} onRetry={stats.reload} /> : null}
+      <StatsCards cards={stats.cards} isLoading={stats.isLoading} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <PageHeader
             heading="Upcoming posts"
             actions={
-              <Link
-                to="/client-portal/posts"
-                className="text-xs font-semibold text-primary hover:underline"
-              >
+              <Link to={CLIENT_POSTS_PATH} className="text-xs font-semibold text-primary hover:underline">
                 View all
               </Link>
             }
           />
-
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-            {loading ? (
-              <RowsSkeleton className="px-6" />
-            ) : upcoming.length === 0 ? (
-              <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-                No upcoming posts on the calendar.
-              </p>
-            ) : (
-              <ul className="divide-y divide-border">
-                {upcoming.map((post) => (
-                  <li
-                    key={post.id}
-                    className="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-foreground">
-                        {post.post_title?.trim() || "Untitled post"}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {post.project_name ? `${post.project_name} · ` : ""}
-                        {format(parseISO(post.to_be_posted_date), "MMM d, yyyy")}
-                        {post.to_be_posted_time ? ` · ${post.to_be_posted_time}` : ""}
-                      </p>
-                    </div>
-                    <span
-                      className={[
-                        "rounded-full px-2.5 py-1 text-xs font-semibold",
-                        statusBadgeStyles[post.status],
-                      ].join(" ")}
-                    >
-                      {statusLabels[post.status]}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
+          {posts.isLoadingError ? null : (
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              <ClientUpcomingPosts posts={posts.data ?? []} isLoading={posts.isPending} />
+            </div>
+          )}
         </div>
 
         <div className="space-y-4">
           <PageHeader heading="Social profiles" />
-
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-            {loading || !client ? (
-              <RowsSkeleton rows={2} />
-            ) : (
-              <ClientSocialLinks projects={projects} />
-            )}
-          </div>
+          {smProjects.error ? (
+            <ErrorBanner message={smProjects.error.message} onRetry={() => void smProjects.refetch()} />
+          ) : null}
+          {smProjects.isLoadingError ? null : (
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              {smProjects.isPending ? <RowsSkeleton rows={2} /> : <ClientSocialLinks projects={smProjects.data} />}
+            </div>
+          )}
         </div>
       </div>
     </PageLayout>

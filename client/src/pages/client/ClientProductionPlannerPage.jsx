@@ -1,31 +1,39 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { ClientProductionPlansTable } from "@/components/client-portal/ClientProductionPlansTable";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
+import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+// The production plans of the client
 export function ClientProductionPlannerPage() {
-  const { productionPlans, loading, error } = useClientPortal();
+  const { clientId, clientQuery, problem } = useOwnClient();
   const [searchQuery, setSearchQuery] = useState("");
-  const filteredPlans = useMemo(
-    () =>
-      productionPlans.filter((plan) =>
-        matchesTableSearch(searchQuery, [plan.plan_name, plan.plan_description]),
-      ),
-    [productionPlans, searchQuery],
+
+  // Fetch the plans
+  const plans = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_PRODUCTION_PLANS(clientId),
+    queryFn: () => fetchProductionPlansByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const shownPlans = (plans.data ?? []).filter((plan) =>
+    matchesTableSearch(searchQuery, [plan.plan_name, plan.plan_description]),
   );
 
   return (
     <PageLayout
       heading="Production Planner"
       description="Review shoot plans for your brand. Open a plan to set Client approval on each piece of content."
-      error={error && !loading ? error : null}
+      error={problem ?? plans.error?.message}
+      onRetry={problem ? undefined : () => void plans.refetch()}
     >
-      {error && productionPlans.length === 0 ? null : (
+      {problem || plans.isLoadingError ? null : (
         <ClientProductionPlansTable
-          plans={filteredPlans}
-          isLoading={loading}
+          plans={shownPlans}
+          isLoading={plans.isPending || clientQuery.isPending}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
         />

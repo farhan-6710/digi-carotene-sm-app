@@ -4,9 +4,7 @@ import { toNeedsAttentionItems } from "@/utils/dashboard/needsAttentionUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { fetchAssignedTaskIdsForMember, fetchFollowedTaskIds } from "@/services/tasks/taskLinksService";
-import { TASK_DIGEST_OPEN_STATUSES } from "@/constants/dashboard/taskDigestEmail";
-
-const OPEN_STATUSES = [...TASK_DIGEST_OPEN_STATUSES];
+import { OPEN_TASK_STATUSES } from "@/constants/dashboard/teamDashboard";
 
 const uniqueIds = (ids) => [...new Set(ids.filter(Boolean))];
 
@@ -17,7 +15,7 @@ async function fetchOpenTasks(taskIds) {
     .select(DB.TASKS.SELECT)
     .is("parent_id", null)
     .in("id", taskIds)
-    .in("status", OPEN_STATUSES);
+    .in("status", OPEN_TASK_STATUSES);
   if (error) throw error;
   return (data ?? []).map((row) => mapTaskRow(row));
 }
@@ -29,7 +27,7 @@ async function fetchOpenSubtasks(subtaskIds) {
     .select(DB.SUBTASKS.SELECT)
     .not("parent_id", "is", null)
     .in("id", subtaskIds)
-    .in("status", OPEN_STATUSES);
+    .in("status", OPEN_TASK_STATUSES);
   if (error) throw error;
   return (data ?? []).map((row) => mapSubtaskRow(row));
 }

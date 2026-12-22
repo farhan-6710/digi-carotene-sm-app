@@ -1,5 +1,5 @@
 // Central map of database tables and the columns each service reads.
-// Use it like: DB.POSTS.TABLE and DB.POSTS.SELECT.
+// Use it like: DB.TASKS.TABLE and DB.TASKS.SELECT.
 // Each domain lives in services/db/; this file only joins them.
 
 import { CORE_TABLES } from "@/services/db/coreTables";

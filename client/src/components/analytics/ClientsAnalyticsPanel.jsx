@@ -8,21 +8,15 @@ import {
   buildTopClientsByPosts,
 } from "@/utils/analytics/clientsAnalyticsCompute";
 
-export function ClientsAnalyticsPanel({
-  data,
-  filteredPosts,
-  periodLabel,
-  isLoading,
-}) {
-  const { clients } = data;
-
+// The Clients tab: the posts of each client
+export function ClientsAnalyticsPanel({ posts, clients, periodLabel }) {
   const view = useMemo(() => {
-    const breakdowns = buildClientBreakdowns(filteredPosts, clients);
+    const breakdowns = buildClientBreakdowns(posts, clients);
     return {
       topClients: buildTopClientsByPosts(breakdowns),
       breakdowns,
     };
-  }, [filteredPosts, clients]);
+  }, [posts, clients]);
 
   return (
     <PageContent className="space-y-6">
@@ -38,7 +32,6 @@ export function ClientsAnalyticsPanel({
         title="Client Activity Breakdown"
         nameHeader="Client"
         rows={view.breakdowns}
-        isLoading={isLoading}
         emptyMessage="No client posts in this period."
       />
     </PageContent>
