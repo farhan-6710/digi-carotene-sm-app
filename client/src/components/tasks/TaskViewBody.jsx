@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { useAuth } from "@/hooks/auth/useAuth";
 import { DrawerTabs } from "@/components/tasks/DrawerTabs";
 import { TaskDependencies } from "@/components/tasks/TaskDependencies";
@@ -10,17 +12,16 @@ import { TaskDialog } from "@/components/tasks/TaskDialog";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
 import { buildSubtaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { useTaskFieldSave } from "@/hooks/tasks/useTaskFieldSave";
-import { useTaskMenuActions } from "@/hooks/tasks/useTaskMenuActions";
 import { canEditTaskChecklist } from "@/utils/tasks/taskAccessUtils";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 
 /** Drawer: one column with Details / Comments / Activity tabs. Full page: details left, discussion right. */
-export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDeleted }) {
+export function TaskViewBody({ detail, task, taskKey, pagePath, onDeleted }) {
   const { canEdit, error, teamMemberId } = detail;
   const { teamRole } = useAuth();
-  const save = useTaskFieldSave({ id: task.id, version: task.version, isSubtask: false, reload: detail.reload });
-  const menu = useTaskMenuActions({ task, onChanged, onDeleted });
+  const save = useTaskFieldSave({ id: task.id, version: task.version, reload: detail.reload });
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const canEditParts = canEditTaskChecklist({ task, teamRole, teamMemberId });
   const isDrawer = Boolean(pagePath);
 
@@ -37,11 +38,11 @@ export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDel
   return (
     <div className="space-y-5">
       <TaskHeader
-        taskKey={taskKey} title={task.title} status={task.status} priority={task.priority} pagePath={pagePath}
+        taskId={task.id} taskKey={taskKey} title={task.title} status={task.status} priority={task.priority} pagePath={pagePath}
         isOverdue={isTaskOverdue(task, new Date())} canEdit={canEdit} onSave={save}
-        onEdit={canEdit ? () => detail.openEditDialog(task) : undefined}
-        onDelete={canEdit ? menu.remove : undefined} onDuplicate={menu.duplicate}
-        actions={<TaskActions task={task} projectManagerId={task.projects?.manager_id ?? null} onDone={detail.reload} />}
+        onEdit={canEdit ? () => setIsEditOpen(true) : undefined}
+        onDeleted={onDeleted}
+        actions={<TaskActions task={task} projectManagerId={task.projects?.manager_id ?? null} onChanged={detail.reload} />}
       />
       {error ? <ErrorBanner message={error} /> : null}
       {isDrawer ? (
@@ -54,7 +55,7 @@ export function TaskViewBody({ detail, task, taskKey, pagePath, onChanged, onDel
           </div>
         </div>
       )}
-      {canEdit ? <TaskDialog {...detail.dialog} /> : null}
+      {canEdit ? <TaskDialog task={task} open={isEditOpen} onOpenChange={setIsEditOpen} onSaved={detail.reload} onDeleted={onDeleted} /> : null}
     </div>
   );
 }

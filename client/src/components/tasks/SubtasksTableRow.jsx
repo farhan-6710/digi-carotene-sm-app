@@ -1,4 +1,4 @@
-import { SUBTASKS_ROW_GRID_CLASS } from "@/constants/tasks/subtasksDirectory";
+import { SUBTASKS_ROW_GRID_CLASS } from "@/constants/tasks/subtasksTable";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";

@@ -1,0 +1,26 @@
+import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
+
+// Addresses for tasks. A subtask is a task too, so changing and deleting one works the same
+export const TASKS_API = {
+  GET_TASKS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  GET_MY_TASKS: { url: `${BASE}/tasks/mine`, type: REQUEST_TYPE.GET },
+  GET_NEEDS_ATTENTION: { url: `${BASE}/tasks/needs-attention`, type: REQUEST_TYPE.GET },
+  SEARCH_TASKS: { url: `${BASE}/tasks/search`, type: REQUEST_TYPE.GET },
+
+  // One task is at /tasks/:id, with its subtasks at /subtasks, its status at /status, its due time at /due
+  // and a copy of it at /copy
+  CREATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  CREATE_SUBTASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  COPY_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  UPDATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
+  UPDATE_TASK_STATUS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
+  UPDATE_TASK_DUE: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
+  UPDATE_TASKS_IN_BULK: { url: `${BASE}/tasks/bulk`, type: REQUEST_TYPE.PUT },
+  DELETE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.DELETE },
+  DELETE_TASKS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.DELETE },
+
+  // The saved views of the task list: the member's own and those that teammates share
+  GET_TASK_SAVED_VIEWS: { url: `${BASE}/task-saved-views`, type: REQUEST_TYPE.GET },
+  CREATE_TASK_SAVED_VIEW: { url: `${BASE}/task-saved-views`, type: REQUEST_TYPE.POST },
+  DELETE_TASK_SAVED_VIEW: { url: `${BASE}/task-saved-views`, type: REQUEST_TYPE.DELETE },
+};

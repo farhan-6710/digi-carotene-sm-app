@@ -19,7 +19,6 @@ export const TASK_TABLES = {
     /** The other task of a link: `depends_on_id` for "blocked by", `task_id` for "blocking". */
     BLOCKED_BY: "id, other:tasks!task_dependencies_depends_on_id_fkey(id, key, title, status, deleted_at)",
     BLOCKING: "id, other:tasks!task_dependencies_task_id_fkey(id, key, title, status, deleted_at)",
-    BLOCKERS_OF_MANY: "task_id, other:tasks!task_dependencies_depends_on_id_fkey(id, key, title, status, deleted_at)",
   },
   /** Files on a task or on one of its comments (migration 127). Files are in the private bucket below. */
   TASK_ATTACHMENTS: {

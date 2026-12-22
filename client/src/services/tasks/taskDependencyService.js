@@ -35,31 +35,3 @@ export async function removeTaskDependency(id) {
   const { error } = await table().delete().eq("id", id);
   if (error) throw new Error(error.message);
 }
-
-async function fetchBlockersForTasks(taskIds) {
-  const { data, error } = await table().select(DB.TASK_DEPENDENCIES.BLOCKERS_OF_MANY).in("task_id", taskIds);
-  if (error) throw new Error(error.message);
-  const byTask = new Map();
-  for (const row of (data ?? [])) {
-    const other = pickRelation(row.other);
-    if (other && row.task_id) byTask.set(row.task_id, [...(byTask.get(row.task_id) ?? []), other]);
-  }
-  return byTask;
-}
-
-let pendingIds = new Set();
-let pendingBatch = null;
-
-/**
- * Blockers of one task. Calls made in the same moment (every visible row asks) share one query.
- */
-export function fetchBlockersBatched(taskId) {
-  pendingIds.add(taskId);
-  pendingBatch ??= new Promise((resolve) => setTimeout(resolve, 0)).then(() => {
-    const ids = [...pendingIds];
-    pendingIds = new Set();
-    pendingBatch = null;
-    return fetchBlockersForTasks(ids);
-  });
-  return pendingBatch.then((byTask) => byTask.get(taskId) ?? []);
-}

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 /** Key, status and the menu on top; the title; then one row of actions with priority on the right. */
 export function TaskHeader(props) {
-  const { taskKey, title, status, priority, isOverdue, canEdit, pagePath, onSave } = props;
+  const { taskId, taskKey, title, status, priority, isOverdue, canEdit, pagePath, onSave } = props;
   /** A field save in flight: shows the new value with a spinner until the task reloads. */
   const [pending, setPending] = useState(null);
 
@@ -40,7 +40,7 @@ export function TaskHeader(props) {
               </Link>
             </Button>
           ) : null}
-          <TaskMenu taskKey={taskKey} onDelete={props.onDelete} onDuplicate={props.onDuplicate} />
+          <TaskMenu taskId={taskId} taskKey={taskKey} isSubtask={props.isSubtask} canDelete={canEdit} onDeleted={props.onDeleted} />
         </div>
       </div>
       <TaskTitle title={pending?.title ?? title} canEdit={canEdit && !pending} isSaving={Boolean(pending?.title)} onSave={(next) => saveField({ title: next }, { title })} />

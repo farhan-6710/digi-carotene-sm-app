@@ -2,8 +2,7 @@ import { useCallback } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { canAccessTask } from "@/utils/tasks/taskAccessUtils";
-import { getSubtaskById } from "@/services/tasks/subtasksService";
-import { fetchTaskById } from "@/services/tasks/tasksService";
+import { fetchTaskById, getSubtaskById } from "@/services/tasks/taskPagesService";
 import { useFetch } from "@/hooks/shared/useFetch";
 
 const EMPTY = { parentTask: null, subtask: null };

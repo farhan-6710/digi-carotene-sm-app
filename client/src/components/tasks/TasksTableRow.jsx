@@ -1,10 +1,6 @@
-import {
-  TASKS_BULK_ROW_GRID_CLASS,
-  TASKS_ROW_GRID_CLASS,
-} from "@/constants/tasks/tasksDirectory";
+import { TASKS_GRID_CLASS } from "@/constants/tasks/tasksTable";
 import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
-import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
@@ -12,27 +8,18 @@ import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
-export function TasksTableRow({
-  task, canEdit, canDelete = false, selected = false, onToggleSelect, onEdit, detailPath,
-}) {
+// One task in the list on a project page
+export function TasksTableRow({ task, canEdit, onEdit }) {
   const drawerPath = useTaskDrawerPath();
-  const href = detailPath ?? drawerPath(task.key);
 
   return (
     <DataTableRow
-      to={href}
+      to={drawerPath(task.key)}
       className={cn(
         "grid items-center gap-4 px-4 py-3 sm:px-5",
-        canDelete ? TASKS_BULK_ROW_GRID_CLASS : TASKS_ROW_GRID_CLASS,
+        TASKS_GRID_CLASS,
       )}
     >
-      {canDelete && onToggleSelect ? (
-        <RowCheckbox
-          checked={selected}
-          onCheckedChange={() => onToggleSelect(task.id)}
-          ariaLabel={`Select ${task.title}`}
-        />
-      ) : null}
       <div className="min-w-0">
         <p className="text-sm font-medium text-foreground">{task.title}</p>
         {task.description ? (

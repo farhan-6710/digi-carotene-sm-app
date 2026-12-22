@@ -42,18 +42,6 @@ export function taskToFormValues(task) {
   };
 }
 
-export function validateTaskForm(values) {
-  if (!values.projectKey) return "Select a project.";
-  if (!values.title.trim()) return "Enter a title.";
-  if (values.assigneeKeys.length === 0) {
-    return "Assign to at least one teammate or client.";
-  }
-  if (!toRepositoryDateTime(values.eta)) {
-    return "ETA requires both date and time.";
-  }
-  return null;
-}
-
 /** True when the ETA in the form has already passed. */
 export function isFormDuePast(values, now) {
   const eta = toRepositoryDateTime(values.eta);

@@ -1,26 +1,53 @@
+import { useEffect, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
-import { useEffect } from "react";
 
 import { QuickAddDialog } from "@/components/tasks/QuickAddDialog";
-import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/taskEvents";
+import { Button } from "@/components/ui/button";
 import { QUICK_ADD_HOTKEYS } from "@/constants/tasks/quickAdd";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
-import { useQuickAdd } from "@/hooks/tasks/useQuickAdd";
-import { Button } from "@/components/ui/button";
+import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/taskEvents";
+import { createTask } from "@/services/tasks/tasksService";
+import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-/** Header button, and Q or C anywhere that is not a text field. */
+// The header button that adds a task from one line. Q or C opens it too, anywhere that is not a text field
 export function QuickAdd() {
-  const quickAdd = useQuickAdd();
-  const { open, setOpen, openWith } = quickAdd;
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [projectKey, setProjectKey] = useState("");
 
+  // Create the task using the tasks API. The dialog is closed by then, so a toast says how it went
+  const createMutation = useMutation({
+    mutationFn: ({ task }) => createTask(task),
+    onSuccess: (created) => {
+      showToast("success", `${created.key} created: "${created.title}".`);
+      return refreshTasks(queryClient);
+    },
+    onError: (error, { typedText }) => {
+      showToast("error", error.message);
+      // Put the line back for another try, unless the person is typing the next one already
+      setText((current) => current || typedText);
+    },
+  });
+
+  function submit(task) {
+    setOpen(false);
+    setText("");
+    createMutation.mutate({ task, typedText: text });
+  }
+
+  // The quick add line on the All tasks page opens this with what was typed there
   useEffect(() => {
     const onOpen = (event) => {
-      const { text, projectKey } = event.detail;
-      openWith(text, projectKey);
+      setText(event.detail.text);
+      if (event.detail.projectKey) setProjectKey(event.detail.projectKey);
+      setOpen(true);
     };
     window.addEventListener(QUICK_ADD_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(QUICK_ADD_OPEN_EVENT, onOpen);
-  }, [openWith]);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -33,7 +60,7 @@ export function QuickAdd() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, setOpen]);
+  }, [open]);
 
   return (
     <>
@@ -42,17 +69,12 @@ export function QuickAdd() {
       </Button>
       <QuickAddDialog
         open={open}
-        text={quickAdd.text}
-        projectKey={quickAdd.projectKey}
-        parsed={quickAdd.parsed}
-        assigneeNames={quickAdd.assigneeNames}
-        problems={quickAdd.problems}
-        isPast={quickAdd.isPast}
-        canSubmit={quickAdd.canSubmit}
         onOpenChange={setOpen}
-        onTextChange={quickAdd.setText}
-        onProjectChange={quickAdd.setProjectKey}
-        onSubmit={quickAdd.submit}
+        text={text}
+        onTextChange={setText}
+        projectKey={projectKey}
+        onProjectChange={setProjectKey}
+        onSubmit={submit}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useSubtaskDialogSave } from "@/hooks/tasks/useSubtaskDialogSave";
@@ -6,7 +7,8 @@ import {
   emptySubtaskFormValues,
   subtaskToFormValues,
 } from "@/utils/tasks/subtaskFormUtils";
-import { deleteSubtask } from "@/services/tasks/subtasksService";
+import { deleteTask } from "@/services/tasks/tasksService";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 import { useFormDialogState } from "@/hooks/shared/useFormDialogState";
 
 export function useSubtaskDialog({
@@ -14,13 +16,14 @@ export function useSubtaskDialog({
   reload,
   setError,
 }) {
+  const queryClient = useQueryClient();
   const { teamMemberId, clientId } = useAuth();
   const {
     isOpen, editingId, values, setValues, isSaving,
     handleOpenChange, openAdd, openEdit, runSave, runRemove,
   } = useFormDialogState({
     emptyValues: emptySubtaskFormValues,
-    reload,
+    reload: () => Promise.all([refreshTasks(queryClient), reload()]),
     setError,
     saveErrorMessage: "Failed to save subtask.",
     deleteErrorMessage: "Failed to delete subtask.",
@@ -62,7 +65,7 @@ export function useSubtaskDialog({
         editingId
           ? () =>
               void runRemove(async (id) => {
-                await deleteSubtask(id);
+                await deleteTask(id);
                 return "Subtask deleted.";
               })
           : undefined,

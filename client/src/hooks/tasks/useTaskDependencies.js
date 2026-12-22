@@ -1,15 +1,17 @@
 import { useCallback, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
-import { TASKS_CHANGED_EVENT } from "@/constants/tasks/taskEvents";
 import { addTaskDependency, fetchTaskDependencies, removeTaskDependency } from "@/services/tasks/taskDependencyService";
 import { useFetch } from "@/hooks/shared/useFetch";
 import { errorMessage } from "@/utils/shared/errorMessage";
 import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
 const EMPTY = { blockedBy: [], blocking: [] };
 
-/** What blocks a task and what it blocks: load, add, remove. Lock icons in lists reload on the change event. */
+/** What blocks a task and what it blocks: load, add, remove. The locks in the lists change with it. */
 export function useTaskDependencies(taskId) {
+  const queryClient = useQueryClient();
   const load = useCallback(() => fetchTaskDependencies(taskId), [taskId]);
   const { data, isLoading, error, reload } = useFetch(load, EMPTY);
 
@@ -18,7 +20,7 @@ export function useTaskDependencies(taskId) {
     try {
       await write();
       await reload();
-      window.dispatchEvent(new Event(TASKS_CHANGED_EVENT));
+      void refreshTasks(queryClient);
       return true;
     } catch (caught) {
       showToast("error", errorMessage(caught, failure));

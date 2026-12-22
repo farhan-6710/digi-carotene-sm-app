@@ -1,25 +1,24 @@
-import { updateSubtask } from "@/services/tasks/subtasksService";
-import { updateTask } from "@/services/tasks/taskMutationsService";
-import { errorMessage } from "@/utils/shared/errorMessage";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { updateTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-/** Saves one field at once and offers to undo it. */
-export function useTaskFieldSave({ id, version, isSubtask, reload }) {
-  const update = isSubtask ? updateSubtask : updateTask;
+// Saves one field of a task or subtask at once, and offers to undo it. reload: loads the open task again
+export function useTaskFieldSave({ id, version, reload }) {
+  const queryClient = useQueryClient();
 
-  const apply = async (patch) => {
-    try {
-      await update(id, patch);
-      await reload();
-      return true;
-    } catch (error) {
-      showToast("error", errorMessage(error, "Could not save the change."));
-      return false;
-    }
-  };
+  // Save the field using the tasks API
+  const saveMutation = useMutation({
+    mutationFn: (changes) => updateTask(id, changes),
+    onSuccess: () => Promise.all([refreshTasks(queryClient), reload()]),
+    onError: (error) => showToast("error", error.message),
+  });
 
-  return async (patch, previous) => {
-    if (!(await apply({ ...patch, version }))) return;
-    showToast("success", "Saved.", { action: { label: "Undo", onClick: () => void apply(previous) } });
+  // Done when the task is loaded again. A failure has shown its message already
+  return async (changes, previous) => {
+    const isSaved = await saveMutation.mutateAsync({ ...changes, version }).then(() => true, () => false);
+    if (!isSaved) return;
+    showToast("success", "Saved.", { action: { label: "Undo", onClick: () => saveMutation.mutate(previous) } });
   };
 }

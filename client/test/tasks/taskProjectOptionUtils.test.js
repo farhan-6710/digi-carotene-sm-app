@@ -12,8 +12,7 @@ describe("buildTaskProjectOptions", () => {
       other: [{ id: "o1", project_name: "Print", is_active: true, client_id: null, clients: null }],
     });
     expect(options.map((option) => option.label)).toEqual(["Social (Acme)", "Site (Acme)", "Print"]);
-    expect(options[1]).toMatchObject({ group: "Development projects", clientId: "c1" });
-    expect(options[2].clientId).toBeNull();
+    expect(options[1]).toMatchObject({ group: "Development projects", value: "dev:d1" });
   });
 
   test("skips inactive projects", () => {

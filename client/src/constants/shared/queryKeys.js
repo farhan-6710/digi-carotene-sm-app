@@ -93,6 +93,12 @@ export const QUERY_KEYS = {
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
   SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
 
-  // The open tasks on the dashboard
-  NEEDS_ATTENTION: (teamMemberId) => ["tasks", "needs-attention", teamMemberId],
+  // TASKS is every list of tasks. ALL_TASKS is for the All tasks page, project pages and the Work panel, and
+  // NEEDS_ATTENTION for the dashboard. My Tasks can also show the tasks of a teammate
+  TASKS: ["tasks"],
+  ALL_TASKS: ["tasks", "all"],
+  MY_TASKS: (memberId) => ["tasks", "mine", memberId],
+  NEEDS_ATTENTION: ["tasks", "needs-attention"],
+  TASK_SEARCH: (term) => ["tasks", "search", term],
+  TASK_SAVED_VIEWS: ["task-saved-views"],
 };

@@ -1,68 +1,77 @@
-import { Copy, Link2, MoreHorizontal, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Copy, Link2, MoreHorizontal, Trash2 } from "lucide-react";
 
-import { buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { showToast } from "@/utils/shared/showToast";
+import { DeleteTaskDialog } from "@/components/tasks/DeleteTaskDialog";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
+import { copyTask } from "@/services/tasks/tasksService";
+import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-export function TaskMenu({ taskKey, onDelete, onDuplicate }) {
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  /** The menu action in flight: the trigger shows a spinner and the delete confirm stays open. */
-  const [busy, setBusy] = useState(null);
+// The "…" menu of an open task or subtask: copy the link, duplicate, delete
+export function TaskMenu({ taskId, taskKey, isSubtask, canDelete, onDeleted }) {
+  const queryClient = useQueryClient();
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
-  const runBusy = async (kind, work) => {
-    setBusy(kind);
-    try {
-      await work?.();
-    } finally {
-      setBusy(null);
-    }
-  };
+  // Copy the task with its subtasks, using the tasks API
+  const copyMutation = useMutation({
+    mutationFn: () => copyTask(taskId),
+    onSuccess: ({ key, failed_subtasks: failed }) => {
+      if (failed) {
+        const subtasks = failed === 1 ? "1 subtask" : `${failed} subtasks`;
+        showToast("error", `Task duplicated as ${key}, but ${subtasks} could not be copied. Add what is missing there.`);
+      } else {
+        showToast("success", "Task duplicated, with its subtasks.");
+      }
+      return refreshTasks(queryClient);
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isCopying = copyMutation.isPending;
 
-  const copyLink = async () => {
+  async function copyLink() {
     await navigator.clipboard.writeText(`${window.location.origin}${buildTaskDetailPath(taskKey)}`);
     showToast("success", "Link copied.");
-  };
+  }
 
   return (
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon-sm" aria-label="More actions" aria-busy={busy !== null} disabled={busy !== null}>
-            {busy ? <LoadingSpinner size="sm" /> : <MoreHorizontal className="size-4" />}
+          <Button type="button" variant="ghost" size="icon-sm" aria-label="More actions" aria-busy={isCopying} disabled={isCopying}>
+            {isCopying ? <LoadingSpinner size="sm" /> : <MoreHorizontal className="size-4" />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => void copyLink()}>
             <Link2 className="mr-2 size-4" /> Copy link
           </DropdownMenuItem>
-          {onDuplicate ? (
-            <DropdownMenuItem onSelect={() => void runBusy("duplicate", onDuplicate)}>
+          {isSubtask ? null : (
+            <DropdownMenuItem onSelect={() => copyMutation.mutate()}>
               <Copy className="mr-2 size-4" /> Duplicate
             </DropdownMenuItem>
-          ) : null}
-          {onDelete ? (
-            <DropdownMenuItem onSelect={() => setIsConfirmOpen(true)}>
+          )}
+          {canDelete ? (
+            <DropdownMenuItem onSelect={() => setIsDeleteOpen(true)}>
               <Trash2 className="mr-2 size-4" /> Delete
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Delete task?"
-        description="Its subtasks and comments are deleted too. This cannot be undone."
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={busy === "delete"}
-        onConfirm={async () => {
-          await runBusy("delete", onDelete);
-          setIsConfirmOpen(false);
-        }}
+      <DeleteTaskDialog
+        taskId={taskId}
+        isSubtask={isSubtask}
+        open={isDeleteOpen}
+        onOpenChange={setIsDeleteOpen}
+        onDeleted={onDeleted}
       />
     </>
   );

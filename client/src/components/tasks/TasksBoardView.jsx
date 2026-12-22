@@ -1,21 +1,26 @@
+import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { TaskBoard } from "@/components/tasks/TaskBoard";
-import { TaskActionModal } from "@/components/tasks/TaskActionModal";
-import { tasksDirectoryConfig } from "@/constants/tasks/tasksDirectory";
-import { useBoardMove } from "@/hooks/tasks/useBoardMove";
+import { NO_TASKS_MESSAGE } from "@/constants/tasks/tasksTable";
+import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
 
-/** The Board under the shared filter row: drag a card to change its status. */
-export function TasksBoardView({ tasks, isLoading, hasFilters, reload, statuses }) {
-  const move = useBoardMove({ tasks, reload });
+// The tasks as a board: drag a card to another column to change its status
+export function TasksBoardView({ tasks, isLoading, hasFilters }) {
+  const status = useChangeTaskStatus();
+
+  function dropTask(taskId, newStatus) {
+    const task = tasks.find((item) => item.id === taskId);
+    if (task) status.moveToStatus(task, newStatus);
+  }
 
   return (
     <div className="space-y-3">
       {tasks.length === 0 && !isLoading ? (
         <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
-          {hasFilters ? "No tasks match those filters." : tasksDirectoryConfig.emptyMessage}
+          {hasFilters ? "No tasks match those filters." : NO_TASKS_MESSAGE}
         </p>
       ) : null}
-      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={move.drop} movingId={move.movingId} statuses={statuses} />
-      <TaskActionModal {...move.modal} />
+      <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={dropTask} movingId={status.savingId} />
+      <ChangeTaskStatusDialogs status={status} />
     </div>
   );
 }

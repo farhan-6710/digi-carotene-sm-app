@@ -7,7 +7,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 /** Desktop: every status side by side. Mobile: a status picker and one column. */
-export function TaskBoard({ tasks, isLoading, onDropTask, movingId, statuses = TASK_STATUSES }) {
+export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
   const [draggingId, setDraggingId] = useState(null);
   const [mobileStatus, setMobileStatus] = useState("todo");
   const grouped = useMemo(() => groupTasksByStatus(tasks), [tasks]);
@@ -34,7 +34,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId, statuses = T
   return (
     <>
       <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
-        {statuses.map((status) => (
+        {TASK_STATUSES.map((status) => (
           <TaskBoardColumn key={status} status={status} tasks={grouped.get(status) ?? []} {...columnProps} />
         ))}
       </div>
@@ -44,7 +44,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId, statuses = T
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {statuses.map((status) => (
+            {TASK_STATUSES.map((status) => (
               <SelectItem key={status} value={status}>
                 {TASK_STATUS_LABELS[status]} ({grouped.get(status)?.length ?? 0})
               </SelectItem>

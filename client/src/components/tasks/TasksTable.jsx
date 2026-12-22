@@ -5,7 +5,7 @@ import { TaskListCard } from "@/components/tasks/TaskListCard";
 import { TaskListGroup } from "@/components/tasks/TaskListGroup";
 import { TaskListRow } from "@/components/tasks/TaskListRow";
 import { TASK_COLUMN_MIN_PX } from "@/constants/tasks/taskColumns";
-import { tasksDirectoryConfig } from "@/constants/tasks/tasksDirectory";
+import { NO_TASKS_MESSAGE } from "@/constants/tasks/tasksTable";
 import { groupTasks } from "@/utils/tasks/taskGrouping";
 import { taskColumnHeaders, taskGridStyle } from "@/utils/tasks/taskListLayout";
 import { DataTable } from "@/components/shared/DataTable";
@@ -28,7 +28,7 @@ export function TasksTable(props) {
     ariaLabel: "Select all tasks",
     disabled: isLoading || tasks.length === 0,
   });
-  const emptyMessage = hasFilters ? "No tasks match those filters." : tasksDirectoryConfig.emptyMessage;
+  const emptyMessage = hasFilters ? "No tasks match those filters." : NO_TASKS_MESSAGE;
   const rowProps = (task) => ({
     task,
     canEdit: canEditTask(task),

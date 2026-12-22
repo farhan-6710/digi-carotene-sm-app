@@ -1,27 +1,10 @@
-import { isId } from "../lib/checkId";
 import { getTeamMemberId } from "../lib/getTeamMemberId";
-import { isFilled } from "../lib/isFilled";
-import { saveNotifications } from "../lib/saveNotifications";
 
 const COLUMNS = "id, notification_type, title, message, related_id, created_at";
 const TYPES = ["approval", "post_digest", "task", "task_digest"];
 
 // The bell counts the pending approvals themselves, so their notifications are not counted here
 const COUNTED_TYPES = ["post_digest", "task", "task_digest"];
-
-const MAX_NOTIFICATIONS = 500;
-
-// True when this can be saved as a notification
-function isValidNotification(notification) {
-  const { recipient_team_member_id, notification_type, title, message, related_id } = notification ?? {};
-  return (
-    isId(recipient_team_member_id) &&
-    TYPES.includes(notification_type) &&
-    isFilled(title) &&
-    isFilled(message) &&
-    (related_id == null || isId(related_id))
-  );
-}
 
 // Get the signed-in member's unread notifications, newest first.
 // Admins and managers may also read the approvals of others, so ask only for their own
@@ -60,20 +43,6 @@ export async function getNotificationsCount(_req, res) {
     .in("notification_type", COUNTED_TYPES)
     .throwOnError();
   res.json({ count: count ?? 0 });
-}
-
-// Create notifications for team members
-export async function createNotifications(req, res) {
-  const notifications = req.body;
-  const isValid =
-    Array.isArray(notifications) &&
-    notifications.length > 0 &&
-    notifications.length <= MAX_NOTIFICATIONS &&
-    notifications.every(isValidNotification);
-  if (!isValid) return res.status(400).json({ error: "These notifications can't be sent." });
-
-  await saveNotifications(res.locals.supabase, notifications);
-  res.status(201).json({ success: true });
 }
 
 // Mark one notification as read. When it already was, nothing changes and that is fine

@@ -57,12 +57,9 @@ export function SubtaskDialog({
 
           <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
             <SubtaskDialogFields
-              open={open}
-              isEditing={isEditing}
               isSaving={isSaving}
               values={values}
               allowedMemberIds={allowedMemberIds}
-              allowedClientIds={allowedClientIds}
               myselfKey={myselfKey}
               canAssignMyself={canAssignMyself}
               onFieldChange={onFieldChange}

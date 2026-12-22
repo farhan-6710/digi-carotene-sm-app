@@ -5,7 +5,7 @@ import { useTaskDrawer } from "@/hooks/tasks/useTaskDrawer";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
-export function TaskDrawer({ keys, onChanged }) {
+export function TaskDrawer({ keys }) {
   const { openKey, close, taskRef, isLoading, error } = useTaskDrawer(keys);
 
   return (
@@ -22,13 +22,13 @@ export function TaskDrawer({ keys, onChanged }) {
         {!isLoading && taskRef?.parent_id ? (
           <SubtaskView
             key={taskRef.id} taskId={taskRef.id} parentId={taskRef.parent_id} taskKey={taskRef.key}
-            pagePath={buildSubtaskDetailPath(taskRef.parent_id, taskRef.id)} onChanged={onChanged} onDeleted={close}
+            pagePath={buildSubtaskDetailPath(taskRef.parent_id, taskRef.id)} onDeleted={close}
           />
         ) : null}
         {!isLoading && taskRef && !taskRef.parent_id ? (
           <TaskView
             key={taskRef.id} taskId={taskRef.id} taskKey={taskRef.key}
-            pagePath={buildTaskDetailPath(taskRef.key)} onChanged={onChanged} onDeleted={close}
+            pagePath={buildTaskDetailPath(taskRef.key)} onDeleted={close}
           />
         ) : null}
       </SheetContent>

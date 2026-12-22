@@ -1,19 +1,9 @@
-import { useTaskPeopleOptions } from "@/hooks/tasks/useTaskPeopleOptions";
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { useTaskPeopleOptions } from "@/hooks/tasks/useTaskPeopleOptions";
 
-export function TaskFollowersSelect({
-  value,
-  onChange,
-  allowedMemberIds,
-  excludeKeys = [],
-  disabled = false,
-  preload = false,
-}) {
-  const { options, isLoading, hasScope, handleOpenChange } = useTaskPeopleOptions({
-    allowedMemberIds,
-    value,
-    preload,
-  });
+// Picks who follows a task, from the teammates on its project
+export function TaskFollowersSelect({ value, onChange, allowedMemberIds, excludeKeys = [], disabled = false }) {
+  const { options, isLoading, hasProject, emptyMessage } = useTaskPeopleOptions({ allowedMemberIds, value });
 
   return (
     <MultiSelect
@@ -21,20 +11,11 @@ export function TaskFollowersSelect({
       onChange={onChange}
       options={options}
       isLoading={isLoading}
-      disabled={disabled || !hasScope}
+      disabled={disabled || !hasProject}
       label="Followers"
-      placeholder={
-        hasScope
-          ? "Add project teammates"
-          : "Select a project first"
-      }
-      emptyMessage={
-        hasScope
-          ? "No project teammates available."
-          : "Select a project first."
-      }
+      placeholder={hasProject ? "Add project teammates" : "Select a project first"}
+      emptyMessage={emptyMessage}
       excludeValues={excludeKeys}
-      onOpenChange={handleOpenChange}
     />
   );
 }

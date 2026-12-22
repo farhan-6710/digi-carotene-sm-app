@@ -1,42 +1,31 @@
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-import {
-  encodeTaskAssignee,
-  parseTaskAssignee,
-} from "@/utils/tasks/taskAssigneeUtils";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+import { encodeTaskAssignee, parseTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
 
-/** Scoped teammate MultiSelect options for task assignees and followers. */
-export function useTaskPeopleOptions(input) {
-  const {
-    items: members,
-    isLoading: membersLoading,
-    handleOpenChange: onMembersOpen,
-  } = useLazyEntityList(fetchTeamMembers, { preload: input.preload });
-  const hasScope = input.allowedMemberIds !== null;
-  const isLoading = membersLoading;
+const NO_MEMBERS = [];
+
+// The teammates to pick from as assignees or followers: those on the project, and those already picked.
+// allowedMemberIds: null while no project is chosen
+export function useTaskPeopleOptions({ allowedMemberIds, value }) {
+  const membersQuery = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+  const members = membersQuery.data ?? NO_MEMBERS;
+  const hasProject = allowedMemberIds !== null;
 
   const options = useMemo(() => {
-    if (!hasScope) return [];
-
-    const memberIdSet = new Set(input.allowedMemberIds);
-    for (const key of input.value) {
-      const parsed = parseTaskAssignee(key);
-      if (parsed?.kind === "team") memberIdSet.add(parsed.id);
-    }
-
+    if (!hasProject) return [];
+    const pickedIds = value.map(parseTaskAssignee).flatMap((picked) => (picked?.kind === "team" ? [picked.id] : []));
+    const ids = new Set([...allowedMemberIds, ...pickedIds]);
     return members
-      .filter((member) => memberIdSet.has(member.id))
-      .map((member) => ({
-        value: encodeTaskAssignee("team", member.id),
-        label: member.member_name,
-      }));
-  }, [hasScope, input.allowedMemberIds, input.value, members]);
+      .filter((member) => ids.has(member.id))
+      .map((member) => ({ value: encodeTaskAssignee("team", member.id), label: member.member_name }));
+  }, [hasProject, allowedMemberIds, value, members]);
 
-  const handleOpenChange = (nextOpen) => {
-    onMembersOpen(nextOpen);
-  };
+  let emptyMessage = "No project teammates available.";
+  if (!hasProject) emptyMessage = "Select a project first.";
+  else if (membersQuery.isLoadingError) emptyMessage = "The team could not be loaded.";
 
-  return { options, isLoading, hasScope, handleOpenChange };
+  return { options, isLoading: membersQuery.isPending, hasProject, emptyMessage };
 }

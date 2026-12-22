@@ -22,3 +22,12 @@ export function isPastInIndia({ date, time }) {
   const hour24 = (Number(hour) % 12) + (period.toUpperCase() === "PM" ? 12 : 0);
   return new Date(`${date}T${String(hour24).padStart(2, "0")}:${minute}:00+05:30`) < new Date();
 }
+
+// The day and time in India of an exact time: { date: "2026-12-31", time: "9:30 AM" }
+export function toIndiaDateAndTime(exactTime) {
+  const moment = new Date(exactTime);
+  return {
+    date: moment.toLocaleDateString("sv-SE", INDIA),
+    time: moment.toLocaleTimeString("en-US", { ...INDIA, hour: "numeric", minute: "2-digit" }).replace(/\s/g, " "),
+  };
+}

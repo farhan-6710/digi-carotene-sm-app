@@ -20,11 +20,11 @@ export function SubtaskView(props) {
   return (
     <div className="space-y-5">
       <TaskHeader
-        taskKey={props.taskKey} title={subtask.title} status={subtask.status} priority={subtask.priority} pagePath={props.pagePath}
+        taskId={subtask.id} isSubtask taskKey={props.taskKey} title={subtask.title} status={subtask.status} priority={subtask.priority} pagePath={props.pagePath}
         isOverdue={isTaskOverdue(subtask, new Date())} canEdit={canEdit} onSave={view.save}
         onEdit={canEdit ? () => view.openEditDialog(subtask) : undefined}
-        onDelete={canEdit ? view.remove : undefined}
-        actions={<TaskActions task={subtask} projectManagerId={parentTask.projects?.manager_id ?? null} onDone={view.reload} />}
+        onDeleted={props.onDeleted}
+        actions={<TaskActions task={subtask} projectManagerId={parentTask.projects?.manager_id ?? null} onChanged={view.reload} />}
       />
       <SubtaskDetailSummary subtask={subtask} parentTaskTitle={parentTask.title} />
       <TaskPanel title="Activity">

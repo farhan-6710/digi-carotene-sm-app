@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { TASKS_CHANGED_EVENT } from "@/constants/tasks/taskEvents";
 import { useQuickSubtask } from "@/hooks/tasks/useQuickSubtask";
 import { checklistProgress, nextSortOrder, orderForDrop, sortChecklist } from "@/utils/tasks/checklistOrder";
 import {
@@ -11,16 +10,12 @@ import { useFetch } from "@/hooks/shared/useFetch";
 import { errorMessage } from "@/utils/shared/errorMessage";
 import { showToast } from "@/utils/shared/showToast";
 
-const announceChange = async () => {
-  window.dispatchEvent(new Event(TASKS_CHANGED_EVENT));
-};
-
 /** A task's checklist: load, add, tick, rename, reorder, delete, turn into a subtask. */
 export function useTaskChecklist(task) {
   const { teamMemberId } = useAuth();
   const load = useCallback(() => fetchChecklist(task.id), [task.id]);
   const { data, isLoading, error, reload } = useFetch(load, []);
-  const addSubtask = useQuickSubtask(task, announceChange);
+  const addSubtask = useQuickSubtask(task);
   const items = sortChecklist(data);
   /** Items with a write in flight: their row shows a spinner and takes no input. */
   const [pendingIds, setPendingIds] = useState([]);

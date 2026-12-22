@@ -29,12 +29,6 @@ export async function fetchOtherProjectById(id) {
   }
 }
 
-// Get the ids of the projects that a member who is not an admin manages or works on
-export async function fetchAssignedOtherProjectIds() {
-  const projects = await fetchOtherProjectsScoped();
-  return projects.map((project) => project.id);
-}
-
 // Add a project
 export async function createOtherProject(data) {
   const res = await axios({ url: API_URL.CREATE_OTHER_PROJECT.url, method: API_URL.CREATE_OTHER_PROJECT.type, data });

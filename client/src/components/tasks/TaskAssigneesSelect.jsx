@@ -1,23 +1,9 @@
-import { useTaskPeopleOptions } from "@/hooks/tasks/useTaskPeopleOptions";
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { useTaskPeopleOptions } from "@/hooks/tasks/useTaskPeopleOptions";
 
-export function TaskAssigneesSelect({
-  value,
-  onChange,
-  allowedMemberIds,
-  allowedClientId = null,
-  allowedClientIds = [],
-  excludeKeys = [],
-  disabled = false,
-  preload = false,
-}) {
-  const { options, isLoading, hasScope, handleOpenChange } = useTaskPeopleOptions({
-    allowedMemberIds,
-    allowedClientId,
-    allowedClientIds,
-    value,
-    preload,
-  });
+// Picks who does a task, from the teammates on its project
+export function TaskAssigneesSelect({ value, onChange, allowedMemberIds, excludeKeys = [], disabled = false }) {
+  const { options, isLoading, hasProject, emptyMessage } = useTaskPeopleOptions({ allowedMemberIds, value });
 
   return (
     <MultiSelect
@@ -25,20 +11,11 @@ export function TaskAssigneesSelect({
       onChange={onChange}
       options={options}
       isLoading={isLoading}
-      disabled={disabled || !hasScope}
+      disabled={disabled || !hasProject}
       label="Assign to"
-      placeholder={
-        hasScope
-          ? "Add project teammates"
-          : "Select a project first"
-      }
-      emptyMessage={
-        hasScope
-          ? "No project teammates available."
-          : "Select a project first."
-      }
+      placeholder={hasProject ? "Add project teammates" : "Select a project first"}
+      emptyMessage={emptyMessage}
       excludeValues={excludeKeys}
-      onOpenChange={handleOpenChange}
     />
   );
 }

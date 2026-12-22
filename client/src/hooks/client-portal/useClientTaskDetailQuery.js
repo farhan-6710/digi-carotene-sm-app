@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { canClientAccessTask } from "@/utils/tasks/taskAccessUtils";
 import { fetchTaskComments } from "@/services/tasks/taskCommentsService";
-import { fetchTaskById } from "@/services/tasks/tasksService";
+import { fetchTaskById } from "@/services/tasks/taskPagesService";
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/hooks/shared/useFetch";
 

@@ -1,37 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { TASK_SEARCH_DEBOUNCE_MS, TASK_SEARCH_MIN_CHARS } from "@/constants/tasks/taskSearch";
+import { searchTasks } from "@/services/tasks/tasksService";
 import { cleanSearchTerm, toSearchResults } from "@/utils/tasks/taskSearchUtils";
-import { searchTasksPeopleProjects } from "@/services/tasks/taskSearchService";
-import { errorMessage } from "@/utils/shared/errorMessage";
 
-/** Searches as you type, waiting for a short pause. Only the latest search is kept. */
-export function useTaskSearch(query) {
-  const term = useMemo(() => cleanSearchTerm(query), [query]);
+const NO_RESULTS = [];
+
+// Searches tasks, people and projects while the person types, after a short pause
+export function useTaskSearch(text) {
+  const term = cleanSearchTerm(text);
   const isSearchable = term.length >= TASK_SEARCH_MIN_CHARS;
-  const [results, setResults] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [searchedTerm, setSearchedTerm] = useState("");
 
+  // Wait until the typing stops
   useEffect(() => {
-    if (!isSearchable) return;
-    let isCurrent = true;
-    const timer = setTimeout(() => {
-      setIsLoading(true);
-      searchTasksPeopleProjects(term)
-        .then((rows) => {
-          if (!isCurrent) return;
-          setResults(toSearchResults(rows, term));
-          setError(null);
-        })
-        .catch((failure) => isCurrent && setError(errorMessage(failure, "Search failed.")))
-        .finally(() => isCurrent && setIsLoading(false));
-    }, TASK_SEARCH_DEBOUNCE_MS);
-    return () => {
-      isCurrent = false;
-      clearTimeout(timer);
-    };
-  }, [isSearchable, term]);
+    const timer = setTimeout(() => setSearchedTerm(term), TASK_SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [term]);
 
-  return { results: isSearchable ? results : [], isLoading: isSearchable && isLoading, error, isSearchable };
+  // Search using the tasks API. The results of the last search stay until the new ones are there
+  const { data, error, isFetching } = useQuery({
+    queryKey: QUERY_KEYS.TASK_SEARCH(searchedTerm),
+    queryFn: () => searchTasks(searchedTerm),
+    enabled: searchedTerm.length >= TASK_SEARCH_MIN_CHARS,
+    placeholderData: keepPreviousData,
+  });
+  const results = useMemo(() => (data ? toSearchResults(data, searchedTerm) : NO_RESULTS), [data, searchedTerm]);
+
+  return {
+    results: isSearchable ? results : NO_RESULTS,
+    isLoading: isSearchable && (isFetching || term !== searchedTerm),
+    error: isSearchable ? error?.message : undefined,
+    isSearchable,
+  };
 }

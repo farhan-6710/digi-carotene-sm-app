@@ -1,12 +1,16 @@
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/constants/tasks/taskFilters";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+
+const NO_MEMBERS = [];
 
 /** Team members for the people filters: "Me" first; reviewers also get "No reviewer". */
 export function useTaskFilterPeople() {
-  const { items: members } = useLazyEntityList(fetchTeamMembers, { preload: true });
+  const membersQuery = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+  const members = membersQuery.data ?? NO_MEMBERS;
   const people = useMemo(
     () => [
       { value: ME_FILTER_VALUE, label: "Me" },

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { fetchTasksForClient } from "@/services/tasks/tasksService";
+import { fetchTasksForClient } from "@/services/tasks/taskPagesService";
 import { useFetch } from "@/hooks/shared/useFetch";
 
 export function useClientTasksQuery() {

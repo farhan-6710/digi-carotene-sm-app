@@ -18,12 +18,12 @@ import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { Button } from "@/components/ui/button";
 
-/** Search, the four everyday filters, the rest behind "Filters", and Clear all. Shared by List and Board. */
-export function TasksFilterBar(props) {
-  const { isLoading, advancedFilters: filters, onAdvancedFiltersChange: onChange } = props;
-  const people = useTaskFilterPeople();
-  const counts = countTaskFilters(props);
-  const hasScope = props.tab !== DEFAULT_TASK_TAB;
+/** Search, the four everyday filters, the rest behind "Filters", and Clear all. `list`: what useTaskListFilters returns. */
+export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading }) {
+  const { advancedFilters: filters, setAdvancedFilters: onChange } = list;
+  const { people, reviewers } = useTaskFilterPeople();
+  const counts = countTaskFilters(list);
+  const hasScope = list.tab !== DEFAULT_TASK_TAB;
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center md:w-auto">
@@ -33,30 +33,30 @@ export function TasksFilterBar(props) {
         activeCount={counts.primary + counts.more + (hasScope ? 1 : 0)}
         filterCount={VISIBLE_FILTER_COUNT}
         moreActiveCount={counts.more}
-        more={<TaskMoreFilters {...props} {...people} />}
+        more={<TaskMoreFilters list={list} clientOptions={clientOptions} people={people} reviewers={reviewers} isLoading={isLoading} />}
         search={
-          <TableSearchInput value={props.searchQuery} onChange={props.onSearchQueryChange} placeholder="Search tasks" disabled={isLoading} />
+          <TableSearchInput value={list.searchQuery} onChange={list.setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
         }
       >
-        {props.hideStatusFilter ? null : (
+        {list.view === "board" ? null : (
           <FilterSelect
             label="Status"
-            value={props.statusFilter}
+            value={list.statusFilter}
             options={TASK_STATUS_FILTERS}
             optionLabel={(id) => `Status: ${TASK_STATUS_FILTER_LABELS[id]}`}
-            onChange={props.onStatusFilterChange}
-            isActive={props.statusFilter !== DEFAULT_TASK_STATUS_FILTER}
+            onChange={list.setStatusFilter}
+            isActive={list.statusFilter !== DEFAULT_TASK_STATUS_FILTER}
             disabled={isLoading}
           />
         )}
-        <FilterMenu label="Assignee" options={people.people} value={filters.assignees} onChange={(assignees) => onChange({ ...filters, assignees })} disabled={isLoading} />
+        <FilterMenu label="Assignee" options={people} value={filters.assignees} onChange={(assignees) => onChange({ ...filters, assignees })} disabled={isLoading} />
         <FilterSelect
           label="Project"
-          value={props.projectFilter}
-          options={selectValues(TASKS_ALL_PROJECTS, props.projectOptions)}
-          optionLabel={selectLabel(TASKS_ALL_PROJECTS, "All projects", props.projectOptions)}
-          onChange={props.onProjectFilterChange}
-          isActive={props.projectFilter !== TASKS_ALL_PROJECTS}
+          value={list.projectFilter}
+          options={selectValues(TASKS_ALL_PROJECTS, projectOptions)}
+          optionLabel={selectLabel(TASKS_ALL_PROJECTS, "All projects", projectOptions)}
+          onChange={list.setProjectFilter}
+          isActive={list.projectFilter !== TASKS_ALL_PROJECTS}
           disabled={isLoading}
         />
         <FilterSelect
@@ -69,14 +69,14 @@ export function TasksFilterBar(props) {
           disabled={isLoading}
         />
         {hasScope ? (
-          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg border-primary bg-primary/10 text-xs text-primary" onClick={() => props.onTabChange(DEFAULT_TASK_TAB)}>
-            {TASK_TAB_LABELS[props.tab]}
+          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg border-primary bg-primary/10 text-xs text-primary" onClick={() => list.setTab(DEFAULT_TASK_TAB)}>
+            {TASK_TAB_LABELS[list.tab]}
             <X className="size-3.5" aria-label="Remove" />
           </Button>
         ) : null}
       </TableFilters>
       {counts.total > 0 ? (
-        <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={props.onClearAll}>
+        <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={list.clearFilters}>
           Clear all
         </Button>
       ) : null}

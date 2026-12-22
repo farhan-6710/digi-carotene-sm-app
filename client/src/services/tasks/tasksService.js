@@ -1,104 +1,93 @@
-import { mapTaskRow } from "@/utils/tasks/taskDb";
-import { DB } from "@/services/db";
-import { fetchAssignedDevProjectIds } from "@/services/projects/devProjectsService";
-import { fetchAssignedOtherProjectIds } from "@/services/projects/otherProjectsService";
-import { fetchAssignedProjectIds } from "@/services/projects/projectsService";
-import { supabase } from "@/services/supabaseClient";
-import {
-  fetchAssignedTaskIdsForMember,
-  fetchFollowedTaskIds,
-} from "@/services/tasks/taskLinksService";
-import { fetchProjectIdsWhere } from "@/services/tasks/taskProjectIdsService";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import axios from "axios";
 
-/** Top-level tasks only; child tasks are read by `subtasksService`. */
-const selectTasks = () => supabase.from(DB.TASKS.TABLE).select(DB.TASKS.SELECT).is("parent_id", null);
-const toTasks = (data) =>
-  (data ?? []).map((row) => mapTaskRow(row));
-const newestFirst = { ascending: false };
+import { API_URL } from "@/constants/API";
 
-function mergeTasksById(lists) {
-  const map = new Map();
-  for (const list of lists) {
-    for (const task of list) {
-      map.set(task.id, task);
-    }
-  }
-  return [...map.values()].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+// Get the tasks of the All tasks page: the ones the signed-in member works with, without subtasks
+export async function fetchTasks() {
+  const res = await axios({ url: API_URL.GET_TASKS.url, method: API_URL.GET_TASKS.type });
+  return res.data;
 }
 
-async function fetchTasksIn(column, ids) {
-  if (ids.length === 0) return [];
-  const { data, error } = await selectTasks().in(column, ids).order("updated_at", newestFirst);
-  if (error) throw error;
-  return toTasks(data);
+// Get the member's own tasks and subtasks. params: { member_id } gets those of a teammate
+export async function fetchMyTasks(params) {
+  const res = await axios({ url: API_URL.GET_MY_TASKS.url, method: API_URL.GET_MY_TASKS.type, params });
+  return res.data;
 }
 
-/** All tasks on one `.or()` query across the three project kinds. */
-async function fetchTasksOnProjects({ sm, dev, other }) {
-  const filters = [];
-  if (sm.length > 0) filters.push(`sm_project_id.in.(${sm.join(",")})`);
-  if (dev.length > 0) filters.push(`dev_project_id.in.(${dev.join(",")})`);
-  if (other.length > 0) filters.push(`other_project_id.in.(${other.join(",")})`);
-  if (filters.length === 0) return [];
-
-  const { data, error } = await selectTasks().or(filters.join(",")).order("updated_at", newestFirst);
-  if (error) throw error;
-  return toTasks(data);
+// Get the open tasks and subtasks for Needs Attention on the dashboard
+export async function fetchNeedsAttention() {
+  const res = await axios({ url: API_URL.GET_NEEDS_ATTENTION.url, method: API_URL.GET_NEEDS_ATTENTION.type });
+  return res.data;
 }
 
-export async function fetchTasksForClient(clientId) {
-  if (!clientId) return [];
-  const { sm, dev, other } = await fetchProjectIdsWhere("client_id", clientId);
-  const lists = await Promise.all([
-    fetchTasksIn("sm_project_id", sm),
-    fetchTasksIn("dev_project_id", dev),
-    fetchTasksIn("other_project_id", other),
-  ]);
-  return mergeTasksById(lists);
+// Search tasks, people and projects
+export async function searchTasks(term) {
+  const res = await axios({ url: API_URL.SEARCH_TASKS.url, method: API_URL.SEARCH_TASKS.type, params: { q: term } });
+  return res.data;
 }
 
-export async function fetchTasksForMember(teamRole, teamMemberId) {
-  if (!teamMemberId) return [];
-
-  if (teamRole === "admin") {
-    const { data, error } = await selectTasks().order("updated_at", newestFirst);
-    if (error) throw error;
-    return toTasks(data);
-  }
-
-  // Team-role managers: all tasks on assigned SM/Dev/Other projects.
-  if (isAdminOrManagerRole(teamRole)) {
-    const [sm, dev, other] = await Promise.all([
-      fetchAssignedProjectIds(teamMemberId),
-      fetchAssignedDevProjectIds(teamMemberId),
-      fetchAssignedOtherProjectIds(teamMemberId),
-    ]);
-    return fetchTasksOnProjects({ sm, dev, other });
-  }
-
-  // Executives (and others): raised / assigned / deps, plus projects they manage.
-  const [raisedResult, assignedIds, followerIds, managed] = await Promise.all([
-    selectTasks().eq("created_by_team_member_id", teamMemberId).order("updated_at", newestFirst),
-    fetchAssignedTaskIdsForMember(teamMemberId),
-    fetchFollowedTaskIds(teamMemberId),
-    fetchProjectIdsWhere("manager_id", teamMemberId),
-  ]);
-
-  if (raisedResult.error) throw raisedResult.error;
-
-  const [assigned, tagged, managedTasks] = await Promise.all([
-    fetchTasksIn("id", assignedIds),
-    fetchTasksIn("id", followerIds),
-    fetchTasksOnProjects(managed),
-  ]);
-
-  return mergeTasksById([toTasks(raisedResult.data), assigned, tagged, managedTasks]);
+// Create a task. Its people get a notification
+export async function createTask(data) {
+  const res = await axios({ url: API_URL.CREATE_TASK.url, method: API_URL.CREATE_TASK.type, data });
+  return res.data;
 }
 
-export async function fetchTaskById(taskId) {
-  const { data, error } = await selectTasks().eq("id", taskId).maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
-  return mapTaskRow(data);
+// Create a subtask under a task
+export async function createSubtask(taskId, data) {
+  const res = await axios({
+    url: `${API_URL.CREATE_SUBTASK.url}/${taskId}/subtasks`,
+    method: API_URL.CREATE_SUBTASK.type,
+    data,
+  });
+  return res.data;
+}
+
+// Copy a task with its subtasks
+export async function copyTask(id) {
+  const res = await axios({ url: `${API_URL.COPY_TASK.url}/${id}/copy`, method: API_URL.COPY_TASK.type });
+  return res.data;
+}
+
+// Change a task or subtask. Only what is in data changes. With a version, a task that someone else changed is left alone
+export async function updateTask(id, data) {
+  const res = await axios({ url: `${API_URL.UPDATE_TASK.url}/${id}`, method: API_URL.UPDATE_TASK.type, data });
+  return res.data;
+}
+
+// Change the status. data: { action, note, reviewer_id, override }
+export async function updateTaskStatus(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_TASK_STATUS.url}/${id}/status`,
+    method: API_URL.UPDATE_TASK_STATUS.type,
+    data,
+  });
+  return res.data;
+}
+
+// Change when a task is due. data: { due_at, due_has_time, reason }
+export async function updateTaskDue(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_TASK_DUE.url}/${id}/due`,
+    method: API_URL.UPDATE_TASK_DUE.type,
+    data,
+  });
+  return res.data;
+}
+
+// Change many tasks at once. data: { ids, action, values }. The answer says for each task if it worked
+export async function updateTasksInBulk(data) {
+  const res = await axios({ url: API_URL.UPDATE_TASKS_IN_BULK.url, method: API_URL.UPDATE_TASKS_IN_BULK.type, data });
+  return res.data;
+}
+
+// Delete a task or subtask
+export async function deleteTask(id) {
+  const res = await axios({ url: `${API_URL.DELETE_TASK.url}/${id}`, method: API_URL.DELETE_TASK.type });
+  return res.data;
+}
+
+// Delete several tasks
+export async function deleteTasks(ids) {
+  const res = await axios({ url: API_URL.DELETE_TASKS.url, method: API_URL.DELETE_TASKS.type, data: { ids } });
+  return res.data;
 }

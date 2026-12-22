@@ -9,7 +9,7 @@ const flag = (isSet) => (isSet ? 1 : 0);
 export function countTaskFilters(input) {
   const { advancedFilters: filters } = input;
   const primary =
-    flag(!input.hideStatusFilter && input.statusFilter !== DEFAULT_TASK_STATUS_FILTER) +
+    flag(input.view !== "board" && input.statusFilter !== DEFAULT_TASK_STATUS_FILTER) +
     flag(filters.assignees.length > 0) +
     flag(input.projectFilter !== TASKS_ALL_PROJECTS) +
     flag(Boolean(filters.due));

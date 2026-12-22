@@ -6,11 +6,9 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export function SubtaskDialogFields({
-  open,
   isSaving,
   values,
   allowedMemberIds,
-  allowedClientIds,
   myselfKey,
   canAssignMyself,
   onFieldChange,
@@ -44,9 +42,7 @@ export function SubtaskDialogFields({
           value={values.assigneeKeys}
           onChange={(keys) => onFieldChange("assigneeKeys", keys)}
           allowedMemberIds={allowedMemberIds}
-          allowedClientIds={allowedClientIds}
           disabled={isSaving}
-          preload={open}
         />
         {myselfKey ? (
           <Button

@@ -1,11 +1,8 @@
 import { useCallback } from "react";
 
-import { buildSubtaskSavePayload } from "@/utils/tasks/subtaskDialogSaveUtils";
+import { toSubtaskData } from "@/utils/tasks/subtaskFormData";
 import { validateSubtaskForm } from "@/utils/tasks/subtaskFormUtils";
-import {
-  createSubtask,
-  updateSubtask,
-} from "@/services/tasks/subtasksService";
+import { createSubtask, updateTask } from "@/services/tasks/tasksService";
 
 export function useSubtaskDialogSave({
   values,
@@ -23,27 +20,27 @@ export function useSubtaskDialogSave({
       return;
     }
 
-    const built = buildSubtaskSavePayload(values, parentTaskId);
+    const built = toSubtaskData(values);
     if (!built.ok) {
       setError(built.error);
       return;
     }
 
     await runSave(async () => {
-      const { value: payload } = built;
+      const { value: subtask } = built;
       if (editingId) {
-        await updateSubtask(editingId, { ...payload, version: values.version });
-        return `"${payload.title}" updated successfully.`;
+        await updateTask(editingId, { ...subtask, version: values.version });
+        return `"${subtask.title}" updated successfully.`;
       }
-      await createSubtask(payload, { teamMemberId });
-      return `"${payload.title}" created successfully.`;
+      await createSubtask(parentTaskId, subtask);
+      return `"${subtask.title}" created successfully.`;
     });
   }, [
     editingId,
     parentTaskId,
     runSave,
     setError,
-      teamMemberId,
+    teamMemberId,
     values,
   ]);
 }

@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 
 import { SubtasksTableRow } from "@/components/tasks/SubtasksTableRow";
-import { subtasksDirectoryConfig } from "@/constants/tasks/subtasksDirectory";
+import { subtasksTable } from "@/constants/tasks/subtasksTable";
 import { DataTable } from "@/components/shared/DataTable";
 import { Button } from "@/components/ui/button";
 
@@ -16,11 +16,11 @@ export function SubtasksTable({
 }) {
   return (
     <DataTable
-      title={subtasksDirectoryConfig.title}
-      description={subtasksDirectoryConfig.description}
-      gridClass={subtasksDirectoryConfig.gridClass}
-      columns={subtasksDirectoryConfig.columns}
-      emptyMessage={subtasksDirectoryConfig.emptyMessage}
+      title={subtasksTable.title}
+      description={subtasksTable.description}
+      gridClass={subtasksTable.gridClass}
+      columns={subtasksTable.columns}
+      emptyMessage={subtasksTable.emptyMessage}
       isLoading={isLoading}
       isEmpty={subtasks.length === 0}
       headerAside={
