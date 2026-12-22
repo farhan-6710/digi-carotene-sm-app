@@ -1,8 +1,10 @@
 # Deploy and setup
 
-The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server and removes the edge functions and the PHP key loader. Everything below [The server](#the-server-after-the-refactor) describes the live setup until then.
+The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server and removes the edge functions and the PHP key loader. The live site still runs the version from before it: do not merge `dev` into `main` until the server below runs, because login already needs it.
 
-## The server, after the refactor
+## The server
+
+Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `server/` ([README](../README.md#setup)). A missing Supabase value stops it at startup with the name of the value.
 
 | Part | Runs on |
 |------|---------|
@@ -30,7 +32,7 @@ A free Render workspace gets 750 hours a month for all its free services togethe
 
 **UptimeRobot:** one HTTP monitor on `https://<render address>/health`, every 5 minutes.
 
-**GitHub Actions:** add `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so push again after changing it.
+**GitHub Actions:** add `VITE_API_URL` with the Render address, without `/` at the end, and pass it to the build step in `deploy.yml`. The build puts it in the client, so push again after changing it.
 
 ## Desktop app, after the refactor
 
@@ -67,7 +69,7 @@ The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger ac
 | `php/config.php` | **created by hand in the Hostinger file manager.** Deploys never upload, change or delete it |
 | `docs/` | the repo (public anyway) |
 
-`client/dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, the app stays blank.
+`client/dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, pages with data do not open.
 
 ## Deploys
 
@@ -108,6 +110,7 @@ bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqj
 
 - Authentication → URL Configuration: the live URL, `/auth?form-type=login` and `/auth?form-type=reset-password`.
 - Authentication → Sign In / Providers: **Confirm email** on.
+- The sign-up, invite and reset links and Google (`/auth/oauth-callback`) return to addresses in that list. The server also refuses any that are not in its `CLIENT_ORIGIN`.
 - Google login: OAuth redirect `https://zobqjcjljathvastszep.supabase.co/auth/v1/callback`.
 
 ## New database, first data

@@ -5,10 +5,6 @@ import { TASK_SELECT } from "@/services/db/taskSelects";
 
 /** Team, clients, projects, posts, plans, tasks, chat, todos. */
 export const CORE_TABLES = {
-  PROFILES: {
-    TABLE: "profiles",
-    SELECT: "id, role, client_id, team_member_id",
-  },
   TEAM_MEMBERS: {
     TABLE: "team_members",
     SELECT: "*",

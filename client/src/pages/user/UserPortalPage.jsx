@@ -1,12 +1,21 @@
+import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { BRAND } from "@/constants/shared/brand";
 import { CenteredLoading } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
+import { showToast } from "@/utils/shared/showToast";
 
+// Shown to a signed-in user who is not linked to the team or a client yet
 export function UserPortalPage() {
   const { loading, signOut, refreshProfile } = useAuth();
+
+  // Load the profile again. UserRoute then opens the portal once there is access
+  const refreshMutation = useMutation({
+    mutationFn: () => refreshProfile({ throwOnError: true }),
+    onError: (error) => showToast("error", error.message),
+  });
 
   if (loading) {
     return <CenteredLoading />;
@@ -40,7 +49,8 @@ export function UserPortalPage() {
             <Button
               type="button"
               variant="secondary"
-              onClick={() => void refreshProfile()}
+              disabled={refreshMutation.isPending}
+              onClick={() => refreshMutation.mutate()}
             >
               Refresh access
             </Button>

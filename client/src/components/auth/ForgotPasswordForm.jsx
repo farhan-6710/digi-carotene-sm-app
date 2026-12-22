@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import {
@@ -6,19 +8,34 @@ import {
 } from "@/components/auth/AuthFormFields";
 import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { useForgotPasswordForm } from "@/hooks/auth/useForgotPasswordForm";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { requestPasswordReset } from "@/services/account/accountService";
 
+// Asks for the email and sends a link to choose a new password
 export function ForgotPasswordForm() {
-  const { email, setEmail, error, success, isSubmitting, handleSubmit } =
-    useForgotPasswordForm();
+  const [email, setEmail] = useState("");
+
+  // Email a link to choose a new password
+  const resetMutation = useMutation({
+    mutationFn: () =>
+      requestPasswordReset({
+        email: email.trim(),
+        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.resetPassword)}`,
+      }),
+  });
+  const isSubmitting = resetMutation.isPending;
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    resetMutation.mutate();
+  };
 
   return (
     <div className="space-y-6">
-      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
+      <form onSubmit={onSubmit} className="space-y-4">
         <AuthEmailField
           id="forgot-password-email"
           value={email}
@@ -26,8 +43,13 @@ export function ForgotPasswordForm() {
           disabled={isSubmitting}
         />
 
-        {error ? <AuthFormAlert message={error} variant="error" /> : null}
-        {success ? <AuthFormAlert message={success} variant="success" /> : null}
+        {resetMutation.isError ? <AuthFormAlert message={resetMutation.error.message} variant="error" /> : null}
+        {resetMutation.isSuccess ? (
+          <AuthFormAlert
+            message="If an account exists for that email, we sent a reset link. Check your inbox."
+            variant="success"
+          />
+        ) : null}
 
         <Button
           type="submit"

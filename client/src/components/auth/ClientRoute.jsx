@@ -1,16 +1,21 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 
 import { TEAM_HOME, USER_HOME } from "@/constants/routes/authRoutes";
+import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
 import { CenteredLoading } from "@/components/shared/LoadingSpinner";
 
 export function ClientRoute() {
-  const { loading, user, isClient, isTeam, isPending, profile } = useAuth();
+  const { loading, user, isClient, isTeam, isPending, profile, hasProfileError } = useAuth();
   const location = useLocation();
 
   if (loading) {
     return <CenteredLoading />;
+  }
+
+  if (hasProfileError) {
+    return <ProfileLoadError />;
   }
 
   if (!user || !profile) {

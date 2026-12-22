@@ -8,11 +8,11 @@ Last updated: 2026-12-22 IST.
 
 Client and Express server in plain JavaScript, no edge functions ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
 
-- [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server-after-the-refactor)). Needed at step 8
-- [ ] 3. Server base and login
+- [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server)). Needed at step 8
+- [ ] Signed-in check of step 3 with a real login: Google, password, reset and invite emails on another device, two tabs, sign out, the Account page, and Tasks, chat, attachments, Pulse and Growth after an hour
 - [ ] 4. Move each area to the API and give it simple names, simplest area first
 - [ ] 5. Tasks, with live updates and attachments
-- [ ] 6. Growth and Pulse
+- [ ] 6. Growth and Pulse. Then delete the bridge `services/supabaseClient.js`, so the client no longer loads `/php/public-config.php`
 - [ ] 7. Clean up, then check every role
 - [ ] 8. Go live, then delete the edge functions, their secrets and the PHP key loader
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-the-refactor))

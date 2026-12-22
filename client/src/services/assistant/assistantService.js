@@ -2,7 +2,8 @@ import { ORGANIC_TOOL_DECLARATIONS } from "@/constants/assistant/assistantOrgani
 import { PAID_TOOL_DECLARATIONS } from "@/constants/assistant/assistantPaidTools";
 import { buildAssistantInstructions } from "@/utils/assistant/buildAssistantInstructions";
 import { appendPart, readEvents } from "@/services/assistant/geminiStream";
-import { supabase, supabaseConfig } from "@/services/supabaseClient";
+import { freshToken } from "@/lib/axios";
+import { supabaseConfig } from "@/services/supabaseClient";
 
 const PROXY_URL = `${supabaseConfig.url}/functions/v1/gemini-proxy`;
 const UNAVAILABLE = "The assistant is unavailable right now. Try again in a moment.";
@@ -17,14 +18,14 @@ const TOOLS = [{ functionDeclarations: [...PAID_TOOL_DECLARATIONS, ...ORGANIC_TO
  * Plain fetch, because supabase.functions.invoke waits for the whole body.
  */
 export async function streamAssistantTurn(contents, context, onText) {
-  const { data } = await supabase.auth.getSession();
-  if (!data.session) throw new Error(SIGN_IN);
+  const token = await freshToken();
+  if (!token) throw new Error(SIGN_IN);
 
   const response = await fetch(PROXY_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${data.session.access_token}`,
+      Authorization: `Bearer ${token}`,
       apikey: supabaseConfig.publishableKey,
     },
     body: JSON.stringify({

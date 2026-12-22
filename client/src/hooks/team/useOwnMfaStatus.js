@@ -1,11 +1,15 @@
-import { useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-import { fetchOwnMfaEnabled } from "@/services/auth/authService";
-import { useFetch } from "@/hooks/shared/useFetch";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchUser } from "@/services/auth/authService";
 
 /** Current user's 2FA status. Other users' factors are only visible in the Supabase dashboard. */
 export function useOwnMfaStatus() {
-  const load = useCallback(() => fetchOwnMfaEnabled(), []);
-  const { data: mfaEnabled, isLoading, error, reload } = useFetch(load, false);
-  return { mfaEnabled, isLoading, error, reload };
+  const userQuery = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
+  return {
+    mfaEnabled: userQuery.data?.has_mfa ?? false,
+    isLoading: userQuery.isPending,
+    error: userQuery.isLoadingError ? userQuery.error.message : null,
+    reload: userQuery.refetch,
+  };
 }

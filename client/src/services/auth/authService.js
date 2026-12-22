@@ -1,71 +1,60 @@
-import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { OAUTH_CALLBACK_PATH, OAUTH_QUERY_PARAMS } from "@/constants/routes/oauthRoutes";
-import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { openOAuthPopup } from "@/utils/auth/oauthPopup";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-// Returns the signed-in user, or null when nobody is logged in.
-export async function getCurrentUser() {
-  const { data } = await supabase.auth.getSession();
-  return data.session?.user ?? null;
+import { API_URL } from "@/constants/API";
+
+// A sleeping server needs up to a minute to wake up
+const RENEW_TIMEOUT_MS = 90_000;
+const LOGOUT_TIMEOUT_MS = 10_000;
+
+// Sign in with email and password
+export async function login(data) {
+  const res = await axios({ url: API_URL.LOGIN.url, method: API_URL.LOGIN.type, data });
+  return res.data;
 }
 
-/** True when the signed-in user has at least one verified MFA factor. */
-export async function fetchOwnMfaEnabled() {
-  const { data, error } = await supabase.auth.mfa.listFactors();
-  if (error) throw error;
-  return data.all.some((factor) => factor.status === "verified");
+// Create an account
+export async function signup(data) {
+  const res = await axios({ url: API_URL.SIGNUP.url, method: API_URL.SIGNUP.type, data });
+  return res.data;
 }
 
-// Runs the callback whenever the user signs in or out (ignores the first replay).
-export function onAuthChange(callback) {
-  const { data } = supabase.auth.onAuthStateChange((event, session) => {
-    if (event === "INITIAL_SESSION") {
-      return;
-    }
-    callback(session?.user ?? null, event);
+// Get the address of Google's sign-in page
+export async function startGoogleLogin(data) {
+  const res = await axios({ url: API_URL.START_GOOGLE_LOGIN.url, method: API_URL.START_GOOGLE_LOGIN.type, data });
+  return res.data;
+}
+
+// Trade the code from Google for a session
+export async function exchangeCode(data) {
+  const res = await axios({ url: API_URL.EXCHANGE_CODE.url, method: API_URL.EXCHANGE_CODE.type, data });
+  return res.data;
+}
+
+// Get a new session from a refresh token. Every tab waits for it, so it may not hang forever
+export async function refreshSession(data) {
+  const res = await axios({
+    url: API_URL.REFRESH_SESSION.url,
+    method: API_URL.REFRESH_SESSION.type,
+    data,
+    timeout: RENEW_TIMEOUT_MS,
   });
-
-  return () => data.subscription.unsubscribe();
+  return res.data;
 }
 
-export async function signInWithEmail(email, password) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  return error;
+// Sign out on every device
+export async function logout() {
+  const res = await axios({ url: API_URL.LOGOUT.url, method: API_URL.LOGOUT.type, timeout: LOGOUT_TIMEOUT_MS });
+  return res.data;
 }
 
-export async function signInWithOAuthProvider(provider, isSignup) {
-  const formType = isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login;
-  const callbackUrl = new URL(`${window.location.origin}${OAUTH_CALLBACK_PATH}`);
-  callbackUrl.searchParams.set("next", buildAuthUrl(formType));
-
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: {
-      redirectTo: callbackUrl.toString(),
-      skipBrowserRedirect: true,
-      queryParams: OAUTH_QUERY_PARAMS[provider],
-    },
-  });
-
-  if (error) {
-    return { ok: false, error };
-  }
-
-  if (!data.url) {
-    return {
-      ok: false,
-      error: {
-        message: "Could not start Google sign-in.",
-        name: "OAuthError",
-        status: 400,
-      },
-    };
-  }
-
-  return openOAuthPopup(data.url);
+// Get the signed-in user as Supabase knows them now
+export async function fetchUser() {
+  const res = await axios({ url: API_URL.GET_USER.url, method: API_URL.GET_USER.type });
+  return res.data;
 }
 
-export async function signOut() {
-  await supabase.auth.signOut();
+// Email a client a sign-in link for the portal
+export async function sendInvite(data) {
+  const res = await axios({ url: API_URL.SEND_INVITE.url, method: API_URL.SEND_INVITE.type, data });
+  return res.data;
 }

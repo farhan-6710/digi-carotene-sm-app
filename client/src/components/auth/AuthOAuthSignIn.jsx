@@ -1,61 +1,41 @@
-import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { FacebookIcon } from "@/components/auth/FacebookIcon";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { showToast } from "@/utils/shared/showToast";
 import { Button } from "@/components/ui/button";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { openGooglePopup, signInWithGoogle } from "@/utils/auth/signInWithGoogle";
+import { showToast } from "@/utils/shared/showToast";
 
-// Facebook is a placeholder for now — the button renders but does nothing.
-// Portal Facebook auth is on hold until the Growth/analytics auth flow lands.
-const OAUTH_OPTIONS = [
-  { provider: "google", label: "Continue with Google", icon: <GoogleIcon />, enabled: true },
-  {
-    provider: "facebook",
-    label: "Continue with Facebook",
-    icon: <FacebookIcon />,
-    enabled: false,
-  },
-];
-
+// The Google and Facebook buttons under the sign-in and sign-up forms
 export function AuthOAuthSignIn({
   disabled = false,
   isSignup = false,
   onError,
   onBeforeSignIn,
 }) {
-  const { signInWithOAuthProvider } = useAuth();
-  const [loadingProvider, setLoadingProvider] = useState(
-    null,
-  );
+  // Sign in with Google in the popup. AuthPage then opens the right portal
+  const googleMutation = useMutation({
+    mutationFn: (popup) => signInWithGoogle(popup, isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login),
+    onSuccess: ({ ok, cancelled, message }) => {
+      if (!ok && !cancelled) onError(message ?? "Google sign-in failed.");
+    },
+  });
 
-  async function handleOAuthSignIn(provider) {
-    onBeforeSignIn?.();
-    setLoadingProvider(provider);
+  const onGoogleClick = () => {
+    onBeforeSignIn();
+    const popup = openGooglePopup();
+    if (popup) googleMutation.mutate(popup);
+    else showToast("error", "Popup blocked. Allow popups for this site and try again.");
+  };
 
-    const result = await signInWithOAuthProvider(provider, { isSignup });
-    setLoadingProvider(null);
+  // Facebook is a placeholder: portal Facebook sign-in is on hold (docs/SECURITY.md)
+  const onFacebookClick = () =>
+    showToast("info", "Facebook sign-in is coming soon. Use Google or email for now.");
 
-    if (result.ok) {
-      return;
-    }
-
-    if (result.popupBlocked) {
-      showToast(
-        "error",
-        "Popup blocked. Allow popups for this site and try again.",
-      );
-      return;
-    }
-
-    if (result.cancelled) {
-      return;
-    }
-
-    onError(result.error?.message ?? "Google sign-in failed.");
-  }
+  const isBusy = disabled || googleMutation.isPending;
 
   return (
     <>
@@ -69,35 +49,26 @@ export function AuthOAuthSignIn({
       </div>
 
       <div className="space-y-2">
-        {OAUTH_OPTIONS.map((option) => {
-          const isLoading = loadingProvider === option.provider;
-
-          return (
-            <Button
-              key={option.provider}
-              type="button"
-              variant="outline"
-              className={authFormStyles.oauthButton}
-              onClick={() => {
-                if (option.enabled) {
-                  void handleOAuthSignIn(option.provider);
-                  return;
-                }
-
-                if (option.provider === "facebook") {
-                  showToast(
-                    "info",
-                    "Facebook sign-in is coming soon. Use Google or email for now.",
-                  );
-                }
-              }}
-              disabled={disabled || loadingProvider != null}
-            >
-              {isLoading ? <LoadingSpinner size="sm" /> : option.icon}
-              {isLoading ? "Signing in..." : option.label}
-            </Button>
-          );
-        })}
+        <Button
+          type="button"
+          variant="outline"
+          className={authFormStyles.oauthButton}
+          onClick={onGoogleClick}
+          disabled={isBusy}
+        >
+          {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
+          {googleMutation.isPending ? "Signing in..." : "Continue with Google"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className={authFormStyles.oauthButton}
+          onClick={onFacebookClick}
+          disabled={isBusy}
+        >
+          <FacebookIcon />
+          Continue with Facebook
+        </Button>
       </div>
     </>
   );

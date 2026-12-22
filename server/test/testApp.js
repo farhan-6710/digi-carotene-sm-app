@@ -1,0 +1,53 @@
+import express from "express";
+import { exportJWK, generateKeyPair, SignJWT } from "jose";
+import inject from "light-my-request";
+import { vi } from "vitest";
+
+import auth from "../routes/auth";
+
+export const USER_ID = "6f1c1d5e-0000-4000-8000-000000000001";
+
+// Supabase's signing key, made for this test run
+const { publicKey, privateKey } = await generateKeyPair("ES256");
+const publicJwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "ES256" };
+
+// A login token as Supabase signs them. Pass `key` or `expires` to make a bad one
+export function makeToken({ key = privateKey, expires = "1h" } = {}) {
+  return new SignJWT({ role: "authenticated" })
+    .setProtectedHeader({ alg: "ES256", kid: "test" })
+    .setSubject(USER_ID)
+    .setIssuer(`${process.env.SUPABASE_URL}/auth/v1`)
+    .setAudience("authenticated")
+    .setExpirationTime(expires)
+    .sign(key);
+}
+
+// Stands in for Supabase. `answers` maps the start of a path to [status, body]. Returns the calls it got
+export function fakeSupabase(answers = {}) {
+  const calls = [];
+  vi.stubGlobal("fetch", async (input, options = {}) => {
+    const { pathname, search } = new URL(input);
+    if (pathname.endsWith("/jwks.json")) return Response.json({ keys: [publicJwk] });
+
+    const path = pathname + search;
+    calls.push({ method: options.method, path, body: options.body ? JSON.parse(options.body) : null });
+    const [status, body] = answers[Object.keys(answers).find((start) => path.startsWith(start))] ?? [200, {}];
+    return Response.json(body, { status });
+  });
+  return calls;
+}
+
+// Sends a request to the /auth routes without opening a port
+const app = express();
+app.use(express.json());
+app.use((req, _res, next) => {
+  req.body ??= {};
+  next();
+});
+app.use("/auth", auth);
+app.use((err, _req, res, _next) => res.status(err.status ?? 500).json({ error: err.message }));
+
+export function send(method, url, { body, token, address = "10.0.0.1" } = {}) {
+  const headers = token ? { authorization: `Bearer ${token}` } : {};
+  return inject(app, { method, url, payload: body, headers, remoteAddress: address });
+}
