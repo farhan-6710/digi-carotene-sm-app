@@ -14,6 +14,8 @@ Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](
 | Guest with a link | view-only shared project or plan |
 | Visitor | public site and sign in |
 
+Planned: a desktop app for macOS and Windows with the same portals ([steps](./TASKS.md#next-the-refactor)).
+
 ## Team portal
 
 | Area | Path under `/team-portal` | What |

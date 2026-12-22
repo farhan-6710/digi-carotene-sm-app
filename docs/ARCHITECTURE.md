@@ -21,6 +21,8 @@ Browser (React, static files on Hostinger)
 | Supabase session in the browser | Login through the server's `/auth` routes; tokens stay in `localStorage` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
+| Tests with `bun:test`, next to the code | Vitest, in `client/test/` and `server/test/` |
+| Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
 | `config.php` and `public-config.php` | `server/.env`; the client needs only `VITE_API_URL` |
 
 ```
@@ -31,6 +33,8 @@ client/src/
   services/     the API calls, one function per endpoint
   constants/    API.js (addresses), query keys, options and texts
   hooks/ utils/ providers/ lib/
+client/test/      Vitest tests of the logic with edge cases
+client/src-tauri/ the desktop app
 server/
   index.js      starts the server, lists the routes, turns errors into messages
   routes/       addresses, one file per area
@@ -38,6 +42,7 @@ server/
   lib/          what the controllers share: requireUser, supabase, rateLimits, socket
   growth/       Meta and Google calls, and the sync
   assistant/    what Pulse is told, and the call to Gemini
+  test/         Vitest tests of the server's logic
 ```
 
 Local addresses: client `http://localhost:5173`, server `http://localhost:4000`. `bun run dev` in `server/` prints `Server running on http://localhost:4000`.

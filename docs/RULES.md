@@ -50,6 +50,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - Write a custom hook only for a browser API, an animation, or logic that several screens use.
 - Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders. No barrel files.
 - Brand from the brand manifest, colours only from the theme, routes from constants.
+- The desktop app is the same client. Ask `isDesktopApp()` only where the desktop really differs, such as Google sign-in.
 
 ## Loading, error and empty: the same everywhere
 
@@ -71,6 +72,11 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - Send only the columns the screen needs. Raw database, Meta or Google errors are logged, never sent.
 - New endpoint: controller, route, `constants/API.js`, service.
 - Addresses are plain nouns, the method says the action: `GET /clients`, `POST /clients`, `PUT /clients/:id`, `DELETE /clients/:id`. At most one level below that: `/tasks/:id/comments`.
+
+## Tests
+
+- Vitest, in `client/test/<area>/` and `server/test/`. Run them with `bun run test`; plain `bun test` starts Bun's own runner instead.
+- Logic with edge cases (dates, counts, links, order, access) gets a small test, named after what it covers. The test name says the rule in plain words.
 
 ## UI
 
