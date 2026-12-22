@@ -3,6 +3,7 @@ import {
   teamMemberRoleLabel,
 } from "@/constants/team/teamMemberRoles";
 import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
+import { UserAvatar } from "@/components/shared/UserAvatar";
 import { Button } from "@/components/ui/button";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
 import { cn } from "@/lib/utils";
@@ -32,17 +33,13 @@ export function AccountHeader({
       <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
           <div className="flex min-w-0 items-start gap-4">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={displayName}
-                className="size-14 shrink-0 rounded-2xl border border-border object-cover sm:size-16"
-              />
-            ) : (
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-xl font-semibold text-primary sm:size-16 sm:text-2xl">
-                {initials}
-              </div>
-            )}
+            <UserAvatar
+              src={avatarUrl}
+              initials={initials}
+              alt={displayName}
+              className="size-14 shrink-0 rounded-2xl border border-border sm:size-16"
+              initialsClassName="border-0 bg-primary/15 text-xl sm:text-2xl"
+            />
 
             <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
               <div className="flex flex-wrap items-center gap-2">
