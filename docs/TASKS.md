@@ -21,10 +21,10 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] Signed-in check of the dashboard, Analytics and Reports, as an admin, a project manager, an SM executive and someone in sales: the numbers against the Posts, Clients and Projects pages; the status of a post of today; Needs Attention; the lead cards; every Analytics tab; a report of a month with several statuses, and its link in another tab
 - [ ] Signed-in check of the CRM settings, Overview, the audit log and the lead counts, as an admin, a sales manager and a sales executive: save, rename, reorder and switch off on test values and put them back; a test rule; the alert switch; Overview for several periods and owners; the filters and pages of the audit log; the lead cards and the badge on Today
 - [ ] Signed-in check of the lead list and board, on test records, as an admin, a sales manager and a sales executive: add, edit, duplicates; drag a card, to Lost and to Won too; every bulk action, delete and restore; merge; saved views and columns; import a small file in all three duplicate modes, export; then edit, move, merge and remove from the lead page
-- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos, projects, posts, production plans, shoot bookings, share links, project chat with the chat window, client portal, dashboard, Analytics, Reports, and of the CRM the settings, Overview, the audit log, the lead counts, and the lead list and board. Left: the lead page, Today and Meetings
+- [ ] Signed-in check of the lead page, Today and Meetings, on test records, as an admin, a sales manager and a sales executive: add a note, call, meeting and task; edit and delete a note of your own and of someone else; mark as done, reschedule, first contact; Today for everyone, one person and another day; convert a lead with a first project and an invite, and link one to a client that exists; the Activities tab of the Work panel; the sales history on the client page
 - [ ] 5. Tasks, with live updates and attachments
 - [ ] 6. Growth and Pulse. Then delete the bridge `services/supabaseClient.js`, and all PHP in the repo: `scripts/php/`, the script tag in `index.html` and the PHP plugin in `vite.config.js`
-- [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
+- [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Compare every area, client and server, with DayFlow's pattern and [RULES.md](./RULES.md), and remove what is more than it needs. Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
 - [ ] 8. Go live on Vercel and Render, then delete the edge functions, their secrets and the old site on Hostinger with its `config.php`
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-the-refactor))
 - [ ] Owner, before step 8: decide on Vercel Pro (the free Hobby plan is for non-commercial use only), and have access to the domain's DNS at Hostinger. The domain is registered at GoDaddy: do not change its nameservers
@@ -37,8 +37,6 @@ Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what ea
 | Now | New | Step |
 |-----|-----|------|
 | `tasks/tasksDirectory`, `tasks/subtasksDirectory` | `tasksTable`, `subtasksTable` | 5 |
-| `MyDay…`, `useMyDayQuery` | `Today…` (the page is called Today) | 4 |
-| `useLeadCloseFlow`, `LeadCloseFlowDialogs` | `useCloseLead`, `CloseLeadDialogs` | 4 |
 | `useTransitionFlow` | `useChangeTaskStatus` | 5 |
 | `runAdBackfill`, `runInstagramBackfill`, `useBackfillModal` | `syncMetaAds`, `syncInstagram`, `useSyncProgress` | 6 |
 | `adMasters`, `adsetMasters`, `AssistantMark` | `ads`, `adSets`, `AssistantLogo` | 6 |

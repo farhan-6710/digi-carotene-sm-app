@@ -14,6 +14,23 @@ export async function fetchDeletedLeads() {
   return res.data;
 }
 
+// Get one lead with everything on its page. Null when it does not exist or the user may not see it
+export async function fetchLead(id) {
+  try {
+    const res = await axios({ url: `${API_URL.GET_LEAD.url}/${id}`, method: API_URL.GET_LEAD.type });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+// Get the stages and notes of a lead, for the page of the client it became: { stages, notes }
+export async function fetchLeadHistory(id) {
+  const res = await axios({ url: `${API_URL.GET_LEAD_HISTORY.url}/${id}/history`, method: API_URL.GET_LEAD_HISTORY.type });
+  return res.data;
+}
+
 // Add a lead with its next follow-up and first note. Answers { id, name, not_saved }
 export async function createLead(data) {
   const res = await axios({ url: API_URL.CREATE_LEAD.url, method: API_URL.CREATE_LEAD.type, data });

@@ -10,7 +10,6 @@ export const ACCOUNT_API = {
   REFRESH_SESSION: { url: `${BASE}/auth/refresh`, type: REQUEST_TYPE.POST },
   LOGOUT: { url: `${BASE}/auth/logout`, type: REQUEST_TYPE.POST },
   GET_USER: { url: `${BASE}/auth/user`, type: REQUEST_TYPE.GET },
-  SEND_INVITE: { url: `${BASE}/auth/invite`, type: REQUEST_TYPE.POST },
 
   // Password
   REQUEST_PASSWORD_RESET: { url: `${BASE}/auth/password-reset`, type: REQUEST_TYPE.POST },

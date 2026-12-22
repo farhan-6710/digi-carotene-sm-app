@@ -1,48 +1,62 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
-import { VENUE_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
-import { defaultMeetingSlot, isValidUrl } from "@/utils/crm/leadComposerUtils";
-import { fromPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { Button } from "@/components/ui/button";
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { Button } from "@/components/ui/button";
+import { VENUE_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
+import { EMAILS_OFF_MESSAGE } from "@/constants/shared/emailsOff";
+import { formFieldClassName } from "@/constants/shared/formStyles";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { createLeadMeeting } from "@/services/crm/leadActivitiesService";
+import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
+import { showToast } from "@/utils/shared/showToast";
 
-/** Schedule a meeting with team attendees. */
-export function LeadComposerMeetingForm({
-  defaultOwnerId,
-  ownerOptions,
-  memberOptions,
-  isSaving = false,
-  onSubmit,
-}) {
+// Tomorrow from 11:00 to 11:30 AM in India
+function defaultTimes() {
+  const from = toPickerValue(quickPickValue("tomorrow"));
+  return { from, to: { ...from, time: "11:30 AM" } };
+}
+
+// Plans a meeting with a lead and members of the team
+export function LeadComposerMeetingForm({ leadId, defaultOwnerId }) {
+  const queryClient = useQueryClient();
+  const { ownerOptions, memberOptions } = useCrmMembers();
   const [title, setTitle] = useState("Discovery meeting");
-  const [slot, setSlot] = useState(defaultMeetingSlot);
+  const [times, setTimes] = useState(defaultTimes);
   const [venue, setVenue] = useState("online");
   const [link, setLink] = useState("");
   const [attendeeIds, setAttendeeIds] = useState([]);
   const [ownerId, setOwnerId] = useState(defaultOwnerId);
-  const linkError = link.trim() && !isValidUrl(link) ? "Enter a full link starting with https://" : null;
 
-  const submit = async () => {
-    const from = fromPickerValue(slot.from);
-    const to = fromPickerValue(slot.to);
-    if (!from || !to || linkError) return;
-    const saved = await onSubmit({
-      title,
-      status: "pending",
-      fromDate: from.date,
-      fromTime: from.time,
-      toDate: to.date,
-      toTime: to.time,
-      venue,
-      ownerId: ownerId || null,
-      attendeeIds,
-      meetingLink: link.trim() || null,
-    });
-    if (saved) setAttendeeIds([]);
-  };
+  // Save the meeting using the leads API
+  const meetingMutation = useMutation({
+    mutationFn: () => {
+      const from = fromPickerValue(times.from);
+      const to = fromPickerValue(times.to);
+      return createLeadMeeting(leadId, {
+        title,
+        from_date: from.date,
+        from_time: from.time,
+        to_date: to.date,
+        to_time: to.time,
+        venue,
+        meeting_link: link,
+        owner_id: ownerId || null,
+        attendee_ids: attendeeIds,
+      });
+    },
+    onSuccess: () => {
+      if (attendeeIds.length) showToast("info", `${EMAILS_OFF_MESSAGE} No invite sent.`);
+      showToast("success", "Meeting scheduled.");
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
+      setAttendeeIds([]);
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = meetingMutation.isPending;
 
   return (
     <div className="space-y-3">
@@ -51,8 +65,8 @@ export function LeadComposerMeetingForm({
         <input value={title} onChange={(event) => setTitle(event.target.value)} disabled={isSaving} className={formFieldClassName} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
-        <PostDateTimePicker label="From (IST)" value={slot.from} onChange={(from) => setSlot((s) => ({ ...s, from }))} required disabled={isSaving} />
-        <PostDateTimePicker label="To (IST)" value={slot.to} onChange={(to) => setSlot((s) => ({ ...s, to }))} required disabled={isSaving} />
+        <PostDateTimePicker label="From (IST)" value={times.from} onChange={(from) => setTimes({ ...times, from })} required disabled={isSaving} />
+        <PostDateTimePicker label="To (IST)" value={times.to} onChange={(to) => setTimes({ ...times, to })} required disabled={isSaving} />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <LeadSelectField
@@ -72,13 +86,16 @@ export function LeadComposerMeetingForm({
             disabled={isSaving}
             className={formFieldClassName}
           />
-          {linkError ? <span className="mt-1 block font-normal text-destructive">{linkError}</span> : null}
         </label>
         <LeadSelectField label="Assignee" value={ownerId} onChange={setOwnerId} options={ownerOptions} disabled={isSaving} />
       </div>
       <MultiSelect label="Attendees" value={attendeeIds} onChange={setAttendeeIds} options={memberOptions} placeholder="Pick team members" disabled={isSaving} />
       <div className="flex justify-end">
-        <Button type="button" disabled={isSaving || !title.trim() || !slot.from || !slot.to || Boolean(linkError)} onClick={() => void submit()}>
+        <Button
+          type="button"
+          disabled={isSaving || !title.trim() || !times.from || !times.to}
+          onClick={() => meetingMutation.mutate()}
+        >
           Schedule meeting
         </Button>
       </div>

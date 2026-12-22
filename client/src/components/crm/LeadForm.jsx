@@ -16,7 +16,7 @@ import { emptyLeadFormValues, leadToFormValues, toLeadData } from "@/utils/crm/l
 import { showToast } from "@/utils/shared/showToast";
 
 // The fields and buttons inside LeadDialog. lead: null adds a new one
-export function LeadForm({ lead, onClose, onSaved }) {
+export function LeadForm({ lead, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
   const { settings } = useCrmConfig();
@@ -50,7 +50,6 @@ export function LeadForm({ lead, onClose, onSaved }) {
       }
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       onClose();
-      onSaved?.();
     },
     onError: (error) => showToast("error", error.message),
   });

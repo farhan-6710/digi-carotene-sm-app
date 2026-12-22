@@ -1,31 +1,31 @@
 import { useState } from "react";
 
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { DeleteTimelineEntryDialog } from "@/components/crm/DeleteTimelineEntryDialog";
 import { LeadTimelineItem } from "@/components/crm/LeadTimelineItem";
 import { LeadTimelineSystemRun } from "@/components/crm/LeadTimelineSystemRun";
+import { SegmentedControl } from "@/components/shared/SegmentedControl";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 import { groupTimelineByDay } from "@/utils/crm/leadTimelineDayUtils";
 import { filterTimeline } from "@/utils/crm/leadTimelineUtils";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
-/** Reverse-chronological feed grouped by day, with All · Notes · Activities · System filters (E6-S3). */
-export function LeadTimeline({
-  entries,
-  memberName,
-  currentMemberId,
-  isAdmin,
-  canEdit,
-  actions,
-  onCloseEntry,
-}) {
+// Everything that happened on a lead, newest first and grouped by day, with a filter
+export function LeadTimeline({ entries, canEdit, onCloseEntry }) {
+  const { teamMemberId } = useAuth();
+  const { canCrm } = usePermissions();
+  const { memberName } = useCrmMembers();
   const [filter, setFilter] = useState("all");
+  const [deletingEntry, setDeletingEntry] = useState(null);
   const days = groupTimelineByDay(filterTimeline(entries, filter));
   const filters = TIMELINE_FILTERS.map((item) => ({ ...item, count: filterTimeline(entries, item.id).length }));
 
-  const isAuthor = (entry) =>
-    entry.kind === "note" && (isAdmin || (currentMemberId !== null && entry.authorId === currentMemberId));
+  // Only the author and admins may change a note
+  const canEditNote = (entry) =>
+    entry.kind === "note" && (canCrm("deleteLeads") || (teamMemberId && entry.authorId === teamMemberId));
   const canDelete = (entry) =>
-    entry.kind === "note" ? isAuthor(entry) : canEdit && entry.group === "activities";
+    entry.kind === "note" ? canEditNote(entry) : canEdit && entry.group === "activities";
 
   return (
     <section className="rounded-xl border border-border bg-card shadow-xs">
@@ -51,12 +51,10 @@ export function LeadTimeline({
                       entry={block.entry}
                       authorName={block.entry.authorId ? memberName(block.entry.authorId) : null}
                       canClose={canEdit && block.entry.isOpen}
-                      canEditNote={isAuthor(block.entry)}
+                      canEditNote={canEditNote(block.entry)}
                       canDelete={canDelete(block.entry)}
-                      isSaving={actions.isSaving}
                       onClose={() => onCloseEntry(block.entry)}
-                      onDelete={() => actions.setPendingDelete(block.entry)}
-                      onSaveNote={(body) => actions.editNote(block.entry.refId, body)}
+                      onDelete={() => setDeletingEntry(block.entry)}
                     />
                   ),
                 )}
@@ -66,16 +64,7 @@ export function LeadTimeline({
         </div>
       )}
 
-      <ConfirmationModal
-        open={actions.pendingDelete !== null}
-        onOpenChange={(open) => !open && actions.setPendingDelete(null)}
-        title="Delete this entry?"
-        description="It will be removed from the lead's timeline. This cannot be undone."
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={actions.isSaving}
-        onConfirm={actions.confirmDelete}
-      />
+      <DeleteTimelineEntryDialog entry={deletingEntry} onClose={() => setDeletingEntry(null)} />
     </section>
   );
 }

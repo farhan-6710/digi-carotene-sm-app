@@ -1,10 +1,11 @@
-import { MyDaySections } from "@/components/crm/MyDaySection";
 import { TodayLeadList } from "@/components/crm/TodayLeadList";
+import { TodaySections } from "@/components/crm/TodaySections";
 import { SKELETON_LEADS } from "@/constants/crm/skeletons";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
 const noop = () => {};
+const today = { overdue: [], due_today: [], meetings: [], new_leads: SKELETON_LEADS.slice(0, 4) };
 
 /** Same shape as Today: queue cards, plus the side rail when looking at today. */
 export function TodaySkeleton({ activity, showCards }) {
@@ -18,7 +19,7 @@ export function TodaySkeleton({ activity, showCards }) {
   return (
     <LoadingSkeleton>
       <div className={cn("grid items-start gap-5", showCards && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
-        <MyDaySections overdue={[]} dueToday={[]} meetings={[]} newLeads={SKELETON_LEADS.slice(0, 4).map((lead) => ({ ...lead, owner_id: null }))} onLog={noop} onLogNew={noop} onReschedule={noop} />
+        <TodaySections today={today} onLog={noop} onLogNew={noop} onReschedule={noop} />
         {showCards ? <TodayLeadList title="Going cold" empty="" leads={SKELETON_LEADS.slice(0, 4)} /> : null}
       </div>
     </LoadingSkeleton>

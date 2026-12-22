@@ -1,32 +1,39 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadOutcomePicker } from "@/components/crm/LeadOutcomePicker";
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { formFieldClassName } from "@/constants/shared/formStyles";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { cn } from "@/lib/utils";
+import { createLeadCall } from "@/services/crm/leadActivitiesService";
+import { showToast } from "@/utils/shared/showToast";
 
-/** Log a call that just happened, with its outcome. */
-export function LeadComposerCallForm({
-  defaultOwnerId,
-  ownerOptions,
-  isSaving = false,
-  onSubmit,
-}) {
+// Saves a call that just happened, with its outcome
+export function LeadComposerCallForm({ leadId, defaultOwnerId }) {
+  const queryClient = useQueryClient();
+  const { ownerOptions } = useCrmMembers();
   const [outcome, setOutcome] = useState(null);
   const [duration, setDuration] = useState("5");
   const [note, setNote] = useState("");
   const [ownerId, setOwnerId] = useState(defaultOwnerId);
   const minutes = Number(duration);
 
-  const submit = async () => {
-    if (!outcome) return;
-    const saved = await onSubmit({ title: "Call", outcome, note: note.trim(), durationMinutes: minutes, ownerId: ownerId || null });
-    if (saved) {
+  // Save the call using the leads API
+  const callMutation = useMutation({
+    mutationFn: () =>
+      createLeadCall(leadId, { outcome, duration_minutes: minutes, note, owner_id: ownerId || null }),
+    onSuccess: () => {
+      showToast("success", "Call logged.");
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       setOutcome(null);
       setNote("");
-    }
-  };
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = callMutation.isPending;
 
   return (
     <div className="space-y-3">
@@ -60,7 +67,7 @@ export function LeadComposerCallForm({
         />
       </label>
       <div className="flex justify-end">
-        <Button type="button" disabled={isSaving || !outcome || !(minutes > 0)} onClick={() => void submit()}>
+        <Button type="button" disabled={isSaving || !outcome || !(minutes > 0)} onClick={() => callMutation.mutate()}>
           Log call
         </Button>
       </div>

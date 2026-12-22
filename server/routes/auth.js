@@ -10,7 +10,6 @@ import {
   signup,
   startGoogleLogin,
 } from "../controllers/authController";
-import { sendInvite } from "../controllers/inviteController";
 import { loginLimit, refreshLimit } from "../lib/rateLimits";
 import { requireUser } from "../lib/requireUser";
 
@@ -33,6 +32,5 @@ router.post("/password-reset", requestPasswordReset);
 // Only for signed-in users
 router.put("/password", requireUser, updatePassword);
 router.delete("/password", requireUser, removePassword);
-router.post("/invite", requireUser, sendInvite);
 
 export default router;

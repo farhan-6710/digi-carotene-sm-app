@@ -6,9 +6,12 @@ export const CONVERT_PROJECT_TYPES = [
   { value: "website", label: "Website" },
 ];
 
-/** Plain text inputs at the top of the Convert to client dialog. */
+/** Inputs at the top of the Convert to client dialog. */
 export const CONVERT_TEXT_FIELDS = [
-  { field: "name", label: "Client name" },
-  { field: "email", label: "Email" },
-  { field: "retainer", label: "Retainer (₹ / month)" },
+  { field: "name", label: "Client name", type: "text" },
+  { field: "email", label: "Email", type: "text" },
+  { field: "retainer", label: "Retainer (₹ / month)", type: "number" },
 ];
+
+/** The name of converting a lead, so the dialog around the form knows that it is busy. */
+export const CONVERT_LEAD = ["convert-lead"];

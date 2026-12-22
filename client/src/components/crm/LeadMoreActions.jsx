@@ -2,9 +2,13 @@ import { MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 
-/** "…" menu: edit, merge, history, remove. */
-export function LeadMoreActions({ converted, canMerge, canDelete, onEdit, onMerge, onHistory, onDelete }) {
+// The "…" menu of a lead: edit, merge, history and remove
+export function LeadMoreActions({ lead, onOpenDialog }) {
+  const { canCrm } = usePermissions();
+  const canEdit = !lead.converted_client_id;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -13,10 +17,14 @@ export function LeadMoreActions({ converted, canMerge, canDelete, onEdit, onMerg
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {!converted ? <DropdownMenuItem onClick={onEdit}>Edit details</DropdownMenuItem> : null}
-        {canMerge ? <DropdownMenuItem onClick={onMerge}>Merge with…</DropdownMenuItem> : null}
-        <DropdownMenuItem onClick={onHistory}>View history</DropdownMenuItem>
-        {canDelete ? <DropdownMenuItem onClick={onDelete}>Remove lead</DropdownMenuItem> : null}
+        {canEdit ? <DropdownMenuItem onClick={() => onOpenDialog("edit")}>Edit details</DropdownMenuItem> : null}
+        {canEdit && canCrm("mergeLeads") ? (
+          <DropdownMenuItem onClick={() => onOpenDialog("merge")}>Merge with…</DropdownMenuItem>
+        ) : null}
+        <DropdownMenuItem onClick={() => onOpenDialog("history")}>View history</DropdownMenuItem>
+        {canCrm("deleteLeads") ? (
+          <DropdownMenuItem onClick={() => onOpenDialog("delete")}>Remove lead</DropdownMenuItem>
+        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );

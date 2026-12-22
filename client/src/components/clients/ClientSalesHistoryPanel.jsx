@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { SALES_HISTORY_NOTES_LIMIT } from "@/constants/clients/clientAccount";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchClientSalesHistory } from "@/services/clients/clientWorkService";
+import { fetchLeadHistory } from "@/services/crm/leadsService";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDateTime } from "@/utils/settings/auditLogUtils";
@@ -15,7 +15,7 @@ export function ClientSalesHistoryPanel({ lead }) {
   // Fetch the stages and notes of the lead
   const history = useQuery({
     queryKey: QUERY_KEYS.CLIENT_SALES_HISTORY(lead.id),
-    queryFn: () => fetchClientSalesHistory(lead.id),
+    queryFn: () => fetchLeadHistory(lead.id),
   });
   const { stages, notes: allNotes } = history.data ?? { stages: [], notes: [] };
   const notes = allNotes.slice(0, SALES_HISTORY_NOTES_LIMIT);

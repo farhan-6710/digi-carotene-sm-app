@@ -18,7 +18,7 @@ export function defaultFollowUp(offsetDays) {
   return { date: addDaysToDate(istDateString(), Math.max(1, offsetDays)), time: DEFAULT_FOLLOW_UP_TIME };
 }
 
-/** The earliest pending follow-up as form values (the one `setNextFollowUp` changes); undefined when none is pending. */
+/** The earliest pending follow-up as form values (the one the server changes); undefined when none is pending. */
 export function nextFollowUpDraft(followUps) {
   const [next] = followUps
     .filter((followUp) => followUp.status === "pending")

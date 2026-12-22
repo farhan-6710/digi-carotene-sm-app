@@ -52,9 +52,3 @@ export async function fetchUser() {
   const res = await axios({ url: API_URL.GET_USER.url, method: API_URL.GET_USER.type });
   return res.data;
 }
-
-// Email a client a sign-in link for the portal
-export async function sendInvite(data) {
-  const res = await axios({ url: API_URL.SEND_INVITE.url, method: API_URL.SEND_INVITE.type, data });
-  return res.data;
-}

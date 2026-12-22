@@ -45,7 +45,7 @@ function activityEntries(detail) {
       detail: join([statusText(isOpen, task.outcome), `${LEAD_ACTIVITY_PRIORITY_LABELS[task.priority]} priority`, task.description]),
     };
   });
-  const followUps = detail.followUps.map((followUp) => {
+  const followUps = detail.follow_ups.map((followUp) => {
     const isOpen = followUp.status === "pending";
     return {
       ...base, id: `follow_up-${followUp.id}`, refId: followUp.id, kind: "follow_up", isOpen,
@@ -67,7 +67,7 @@ export function buildLeadTimeline(detail, helpers) {
     id: `attachment-${file.id}`, refId: file.id, kind: "attachment", group: "activities", isOpen: false,
     at: file.created_at, authorId: null, title: `Attachment · ${file.label ?? "Link"}`, detail: null, url: file.url,
   }));
-  const stages = detail.stageHistory.map((row) => ({
+  const stages = detail.stage_history.map((row) => ({
     id: `stage-${row.id}`, refId: row.id, kind: "stage", group: "system", isOpen: false,
     at: row.changed_at, authorId: row.changed_by,
     title: row.from_stage

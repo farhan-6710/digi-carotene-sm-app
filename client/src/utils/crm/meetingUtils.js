@@ -9,7 +9,6 @@ const startsAt = (meeting) => istDueAt({ date: meeting.from_date, time: meeting.
 export function meetingDays(meetings, when, memberId, today) {
   const direction = when === "upcoming" ? 1 : -1;
   const matching = meetings
-    .filter((meeting) => meeting.lead?.deleted_at == null)
     .filter((meeting) => !memberId || meeting.owner_id === memberId || meeting.attendee_ids.includes(memberId))
     .filter((meeting) => {
       const upcoming = meeting.status !== "completed" && meeting.from_date >= today;

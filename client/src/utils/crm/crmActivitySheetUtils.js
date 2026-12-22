@@ -1,73 +1,45 @@
-import { CRM_SHEET_ACTIVITY_KIND_LABELS } from "@/constants/crm/crmActivitySheet";
+import { format } from "date-fns";
+
 import {
   LEAD_ACTIVITY_PRIORITY_LABELS,
   LEAD_ACTIVITY_STATUS_LABELS,
 } from "@/constants/crm/leadActivityStatuses";
 import { LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadMeetingVenues";
-import { formatLeadDateTime } from "@/utils/crm/leadActivityDisplayUtils";
-import { isLeadActivityOpen } from "@/utils/crm/leadActivityFormUtils";
+import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
+import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
-function leadNameById(leads) {
-  return new Map(leads.map((lead) => [lead.id, lead.name]));
+function dateTimeLabel(date, time) {
+  const parsed = parseUrlDateParam(date);
+  const trimmedTime = time?.trim() ?? "";
+  if (!parsed) return trimmedTime ? `${date} · ${trimmedTime}` : date;
+  if (!trimmedTime) return format(parsed, "MMMM do yyyy");
+  return formatPostScheduleLabel(parsed.getFullYear(), parsed.getMonth() + 1, parsed.getDate(), trimmedTime);
 }
 
-function resolveLeadName(leads, leadId) {
-  return leads.get(leadId) ?? "Lead";
-}
+const toRow = (kind, item, details) => ({
+  id: `${kind}-${item.id}`,
+  kind,
+  title: item.title,
+  leadId: item.lead_id,
+  leadName: item.lead?.name ?? "Lead",
+  isOpen: item.status !== "completed",
+  meta: [...details, LEAD_ACTIVITY_STATUS_LABELS[item.status]].join(" · "),
+});
 
-export function buildCrmSheetActivities(tasks, meetings, calls, leads) {
-  const names = leadNameById(leads);
-  const rows = [];
-
-  for (const task of tasks) {
-    rows.push({
-      id: `task-${task.id}`,
-      kind: "task",
-      title: task.title,
-      leadId: task.lead_id,
-      leadName: resolveLeadName(names, task.lead_id),
-      status: task.status,
-      meta: `${formatLeadDateTime(task.eta_date, task.eta_time)} · ${LEAD_ACTIVITY_PRIORITY_LABELS[task.priority]} · ${LEAD_ACTIVITY_STATUS_LABELS[task.status]}`,
-    });
-  }
-
-  for (const meeting of meetings) {
-    rows.push({
-      id: `meeting-${meeting.id}`,
-      kind: "meeting",
-      title: meeting.title,
-      leadId: meeting.lead_id,
-      leadName: resolveLeadName(names, meeting.lead_id),
-      status: meeting.status,
-      meta: `${formatLeadDateTime(meeting.from_date, meeting.from_time)} · ${LEAD_MEETING_VENUE_LABELS[meeting.venue]} · ${LEAD_ACTIVITY_STATUS_LABELS[meeting.status]}`,
-    });
-  }
-
-  for (const call of calls) {
-    rows.push({
-      id: `call-${call.id}`,
-      kind: "call",
-      title: call.title,
-      leadId: call.lead_id,
-      leadName: resolveLeadName(names, call.lead_id),
-      status: call.status,
-      meta: `${formatLeadDateTime(call.start_date, call.start_time)} · ${call.duration_minutes} min · ${LEAD_ACTIVITY_STATUS_LABELS[call.status]}`,
-    });
-  }
-
-  return rows;
-}
-
-export function splitCrmSheetActivities(rows) {
-  const open = [];
-  const closed = [];
-  for (const row of rows) {
-    if (isLeadActivityOpen(row.status)) open.push(row);
-    else closed.push(row);
-  }
-  return { open, closed };
-}
-
-export function crmActivityKindLabel(kind) {
-  return CRM_SHEET_ACTIVITY_KIND_LABELS[kind];
+/** One row for each task, meeting and call in the Work panel. */
+export function buildCrmSheetActivities({ tasks, meetings, calls }) {
+  return [
+    ...tasks.map((task) =>
+      toRow("task", task, [dateTimeLabel(task.eta_date, task.eta_time), LEAD_ACTIVITY_PRIORITY_LABELS[task.priority]]),
+    ),
+    ...meetings.map((meeting) =>
+      toRow("meeting", meeting, [
+        dateTimeLabel(meeting.from_date, meeting.from_time),
+        LEAD_MEETING_VENUE_LABELS[meeting.venue],
+      ]),
+    ),
+    ...calls.map((call) =>
+      toRow("call", call, [dateTimeLabel(call.start_date, call.start_time), `${call.duration_minutes} min`]),
+    ),
+  ];
 }

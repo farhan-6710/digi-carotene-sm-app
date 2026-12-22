@@ -7,13 +7,17 @@ import { LeadComposerTaskForm } from "@/components/crm/LeadComposerTaskForm";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
 import { COMPOSER_TABS } from "@/constants/crm/leadFormOptions";
 import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
+import { useAuth } from "@/hooks/auth/useAuth";
 
-/** Note | Log call | Schedule meeting | Task. Converted leads only take notes (E3-S2). */
-export function LeadComposer({ composer, defaultOwnerId, ownerOptions, memberOptions, notesOnly }) {
+const TABS = COMPOSER_TABS.map((item) => ({ ...item, icon: TIMELINE_ICONS[item.id] }));
+
+// Adds a note, call, meeting or task to a lead. A converted lead only takes notes
+export function LeadComposer({ lead }) {
+  const { teamMemberId } = useAuth();
   const [tab, setTab] = useState("note");
-  const tabs = COMPOSER_TABS.map((item) => ({ ...item, icon: TIMELINE_ICONS[item.id] }));
-  const active = notesOnly ? "note" : tab;
-  const shared = { defaultOwnerId, ownerOptions, isSaving: composer.isSaving };
+  const notesOnly = Boolean(lead.converted_client_id);
+  const activeTab = notesOnly ? "note" : tab;
+  const defaultOwnerId = lead.owner_id ?? teamMemberId ?? "";
 
   return (
     <section className="rounded-xl border border-border bg-card shadow-xs">
@@ -22,16 +26,14 @@ export function LeadComposer({ composer, defaultOwnerId, ownerOptions, memberOpt
         {notesOnly ? (
           <p className="text-xs text-muted-foreground">Converted leads take notes only.</p>
         ) : (
-          <SegmentedControl label="Activity type" items={tabs} value={active} onChange={setTab} size="sm" />
+          <SegmentedControl label="Activity type" items={TABS} value={activeTab} onChange={setTab} size="sm" />
         )}
       </div>
       <div className="p-4 sm:p-5">
-        {active === "note" ? <LeadComposerNoteForm isSaving={composer.isSaving} onSubmit={composer.addNote} /> : null}
-        {active === "call" ? <LeadComposerCallForm {...shared} onSubmit={composer.logCall} /> : null}
-        {active === "meeting" ? (
-          <LeadComposerMeetingForm {...shared} memberOptions={memberOptions} onSubmit={composer.scheduleMeeting} />
-        ) : null}
-        {active === "task" ? <LeadComposerTaskForm {...shared} onSubmit={composer.addTask} /> : null}
+        {activeTab === "note" ? <LeadComposerNoteForm leadId={lead.id} /> : null}
+        {activeTab === "call" ? <LeadComposerCallForm leadId={lead.id} defaultOwnerId={defaultOwnerId} /> : null}
+        {activeTab === "meeting" ? <LeadComposerMeetingForm leadId={lead.id} defaultOwnerId={defaultOwnerId} /> : null}
+        {activeTab === "task" ? <LeadComposerTaskForm leadId={lead.id} defaultOwnerId={defaultOwnerId} /> : null}
       </div>
     </section>
   );

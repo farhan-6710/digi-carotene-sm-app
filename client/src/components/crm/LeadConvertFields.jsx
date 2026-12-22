@@ -5,13 +5,15 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 
+// The fields of the Convert to client dialog
 export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
   return (
     <>
-      {CONVERT_TEXT_FIELDS.map(({ field, label }) => (
+      {CONVERT_TEXT_FIELDS.map(({ field, label, type }) => (
         <label key={field} className="block text-xs font-semibold text-muted-foreground">
           {label}
           <input
+            type={type}
             value={values[field]}
             onChange={(event) => onFieldChange(field, event.target.value)}
             className={cn(formFieldClassName, "mt-2")}

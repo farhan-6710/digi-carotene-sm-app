@@ -1,42 +1,7 @@
-import { cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 import { findLeadProblem, toLeadColumns } from "../lib/leadColumns";
 import { isOpenStage } from "../lib/leadStages";
-
-// Move the earliest open follow-up of a lead to this day and time, or make one.
-// A note that was not sent is undefined, and the saved note stays
-async function saveFollowUp(supabase, leadId, { date, time, note }) {
-  const { data: pending } = await supabase
-    .from("lead_follow_ups")
-    .select("id")
-    .eq("lead_id", leadId)
-    .eq("status", "pending")
-    .order("due_at")
-    .order("id")
-    .limit(1)
-    .throwOnError();
-
-  const columns = {
-    follow_up_date: date,
-    follow_up_time: isFilled(time) ? time.trim() : "",
-    note: note === undefined ? undefined : cleanText(note),
-  };
-  if (!pending.length) {
-    await supabase
-      .from("lead_follow_ups")
-      .insert({ ...columns, lead_id: leadId, status: "pending" })
-      .throwOnError();
-    return;
-  }
-
-  const { data } = await supabase
-    .from("lead_follow_ups")
-    .update(columns)
-    .eq("id", pending[0].id)
-    .select("id")
-    .throwOnError();
-  if (!data.length) throw new Error("The follow-up was not changed.");
-}
+import { saveNextFollowUp } from "../lib/saveNextFollowUp";
 
 // Save what belongs to a lead that is already saved, and give the names of what failed.
 // This must not fail the whole request: people would save again, and a new lead would be there twice
@@ -44,7 +9,8 @@ async function saveRest(supabase, leadId, { stage, follow_up, first_note }) {
   const notSaved = [];
   if (isOpenStage(stage)) {
     try {
-      await saveFollowUp(supabase, leadId, follow_up);
+      const isSaved = await saveNextFollowUp(supabase, leadId, follow_up);
+      if (!isSaved) notSaved.push("next follow-up");
     } catch (error) {
       console.error(`Follow-up of a saved lead failed: ${error.message}`);
       notSaved.push("next follow-up");

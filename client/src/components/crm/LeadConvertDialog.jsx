@@ -1,57 +1,17 @@
-import { LeadConvertFields } from "@/components/crm/LeadConvertFields";
-import { useClientMatches } from "@/hooks/crm/useClientMatches";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { useLeadConvert } from "@/hooks/crm/useLeadConvert";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useIsMutating } from "@tanstack/react-query";
 
-/** Prefills a client from a won lead, with a duplicate-client guard (E3-S1). */
-export function LeadConvertDialog({ lead, open, onOpenChange, onConverted }) {
-  const { memberOptions } = useCrmMembers();
-  const matches = useClientMatches(open, lead);
-  const { values, onFieldChange, existingId, setExistingId, isSaving, save } = useLeadConvert({
-    lead,
-    onOpenChange,
-    onConverted,
-  });
+import { LeadConvertForm } from "@/components/crm/LeadConvertForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { CONVERT_LEAD } from "@/constants/crm/leadConvert";
+
+// Turns a won lead into a client
+export function LeadConvertDialog({ lead, open, onClose }) {
+  const isSaving = useIsMutating({ mutationKey: CONVERT_LEAD }) > 0;
 
   return (
-    <Dialog open={open} onOpenChange={(next) => !isSaving && onOpenChange(next)}>
+    <Dialog open={open} onOpenChange={() => !isSaving && onClose()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Convert to client</DialogTitle>
-          <DialogDescription>Creates the client from this won lead, in one step.</DialogDescription>
-        </DialogHeader>
-        {matches.length > 0 ? (
-          <div className="space-y-2 rounded-lg border border-border p-3 text-sm">
-            <p>A client with a similar name or contact already exists.</p>
-            {matches.map((match) => (
-              <Button
-                key={match.id}
-                type="button"
-                size="sm"
-                variant={existingId === match.id ? "secondary" : "outline"}
-                onClick={() => setExistingId(existingId === match.id ? null : match.id)}
-              >
-                Link to {match.client_name}
-              </Button>
-            ))}
-          </div>
-        ) : null}
-        <LeadConvertFields values={values} onFieldChange={onFieldChange} memberOptions={memberOptions} />
-        <DialogFooter>
-          <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button type="button" disabled={isSaving || !values.name.trim()} onClick={() => void save()}>
-            {existingId ? "Link client" : "Create client"}
-          </Button>
-        </DialogFooter>
+        <LeadConvertForm lead={lead} onClose={onClose} />
       </DialogContent>
     </Dialog>
   );

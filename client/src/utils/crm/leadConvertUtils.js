@@ -15,25 +15,20 @@ export function leadToConvertValues(lead) {
   };
 }
 
-/** A project is created only when asked for and a manager is picked. */
-export function toConvertLeadInput(lead, values, existingClientId) {
-  const name = values.name.trim();
+/** The form values as the server wants them. It refuses a first project without a manager. */
+export function toConvertData(lead, values, existingClientId) {
   return {
-    leadId: lead.id,
-    existingClientId,
+    existing_client_id: existingClientId,
     client: {
-      client_name: name,
+      client_name: values.name,
       primary_contact_name: lead.name,
       mobile_number: lead.phone,
       email: values.email.trim() || null,
-      website_name: null,
       services: lead.service_interest,
-      retainer_monthly: values.retainer.trim() === "" ? null : Number(values.retainer),
+      retainer_monthly: values.retainer === "" ? null : Number(values.retainer),
       account_owner_id: values.ownerId === CONVERT_NO_OWNER ? null : values.ownerId,
     },
-    project:
-      values.makeProject && values.managerId
-        ? { type: values.projectType, project_name: name, manager_id: values.managerId }
-        : null,
+    project: values.makeProject ? { type: values.projectType, manager_id: values.managerId || null } : null,
+    invite: values.invite,
   };
 }

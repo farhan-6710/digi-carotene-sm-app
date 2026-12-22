@@ -10,7 +10,7 @@ import {
   downloadBlob,
 } from "@/utils/growth/reports/customReportPdf";
 import { buildCustomReportDocument } from "@/services/growth/customReportDocumentService";
-import { PHP_DISABLED_MESSAGE } from "@/constants/shared/phpDisabled";
+import { EMAILS_OFF_MESSAGE } from "@/constants/shared/emailsOff";
 import { showToast } from "@/utils/shared/showToast";
 
 /** Builds the report PDF for the form values, then downloads it. */
@@ -64,8 +64,8 @@ export function useCustomReportPdf(values) {
     downloadBlob(pdfBlob, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`);
   };
 
-  /** Report emails were sent by PHP, which is disabled for now. */
-  const sendEmail = () => showToast("info", PHP_DISABLED_MESSAGE);
+  /** Emails are off for now, so this only says so. */
+  const sendEmail = () => showToast("info", EMAILS_OFF_MESSAGE);
 
   return {
     isGenerating,
