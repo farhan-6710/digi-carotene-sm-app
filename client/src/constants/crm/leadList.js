@@ -95,3 +95,12 @@ export const DEFAULT_LEAD_FILTERS = {
 export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
 /** Placeholder value for "no owner" in the owner select. */
 export const LEAD_UNASSIGNED_VALUE = "unassigned";
+
+/** What the toast says after a bulk action: "Moved 3 leads." */
+export const BULK_ACTION_VERBS = {
+  stage: "Moved",
+  owner: "Reassigned",
+  tag: "Tagged",
+  delete: "Deleted",
+  restore: "Restored",
+};

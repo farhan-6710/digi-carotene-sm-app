@@ -1,36 +1,25 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
-/**
- * Bulk selection for the leads list. The header checkbox selects the rendered page;
- * "Select all N matching" selects every filtered lead. Ids that leave the filter drop out.
- */
-export function useLeadSelection(matchingIds, renderedIds) {
-  const [picked, setPicked] = useState([]);
-  const matchingSet = useMemo(() => new Set(matchingIds), [matchingIds]);
-  const selectedIds = useMemo(() => picked.filter((id) => matchingSet.has(id)), [picked, matchingSet]);
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+// Which leads of the list are selected. The header checkbox takes the page, "Select all" every matching lead.
+// A lead that no longer matches the filters is not selected any more
+export function useLeadSelection(matchingLeads, pageLeads) {
+  const [pickedIds, setPickedIds] = useState([]);
 
-  const allRenderedSelected =
-    renderedIds.length > 0 && renderedIds.every((id) => selectedSet.has(id));
-
-  const toggle = useCallback((id) => {
-    setPicked((current) =>
-      current.includes(id) ? current.filter((row) => row !== id) : [...current, id],
-    );
-  }, []);
-
-  const toggleRendered = useCallback(() => {
-    setPicked(allRenderedSelected ? [] : renderedIds);
-  }, [allRenderedSelected, renderedIds]);
+  const selectedLeads = useMemo(() => {
+    const picked = new Set(pickedIds);
+    return matchingLeads.filter((lead) => picked.has(lead.id));
+  }, [matchingLeads, pickedIds]);
+  const selectedIds = useMemo(() => new Set(selectedLeads.map((lead) => lead.id)), [selectedLeads]);
+  const isPageSelected = pageLeads.length > 0 && pageLeads.every((lead) => selectedIds.has(lead.id));
 
   return {
+    selectedLeads,
     selectedIds,
-    selectedSet,
-    allRenderedSelected,
-    allMatchingSelected: matchingIds.length > 0 && selectedIds.length === matchingIds.length,
-    toggle,
-    toggleRendered,
-    selectAllMatching: () => setPicked(matchingIds),
-    clear: () => setPicked([]),
+    isPageSelected,
+    toggleLead: (id) =>
+      setPickedIds((ids) => (ids.includes(id) ? ids.filter((pickedId) => pickedId !== id) : [...ids, id])),
+    togglePage: () => setPickedIds(isPageSelected ? [] : pageLeads.map((lead) => lead.id)),
+    selectAll: () => setPickedIds(matchingLeads.map((lead) => lead.id)),
+    clear: () => setPickedIds([]),
   };
 }

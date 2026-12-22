@@ -26,3 +26,12 @@ export function sumDealValues(leads) {
       : { ...totals, monthly: totals.monthly + amount };
   }, { monthly: 0, oneTime: 0 });
 }
+
+// The leads as the board shows them: a moved card is in its new column before the server has saved it.
+// moves: [{ leadId, stage, movedAt }], the last one counts
+export function withMovedCards(leads, moves) {
+  return leads.map((lead) => {
+    const move = moves.findLast(({ leadId }) => leadId === lead.id);
+    return move ? { ...lead, stage: move.stage, stage_changed_at: move.movedAt } : lead;
+  });
+}

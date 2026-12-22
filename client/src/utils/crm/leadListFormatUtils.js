@@ -54,3 +54,6 @@ export function formatDealTotals(totals) {
 export function isPastDue(iso, now = new Date()) {
   return iso !== null && new Date(iso).getTime() < now.getTime();
 }
+
+// "1 lead" or "12 leads"
+export const countLeads = (count) => `${count} lead${count === 1 ? "" : "s"}`;

@@ -84,3 +84,12 @@ export function savedViewQuery(params) {
   next.delete(LEAD_PARAM.CLOSED);
   return next.toString();
 }
+
+// What the empty list says: there are no leads yet, or the filters hide them all
+export function emptyListMessage(filters, showDeleted) {
+  if (showDeleted) return "No deleted leads. Deleted leads can be restored here.";
+  if (countActiveLeadFilters(filters) > 0 || filters.q) {
+    return "No leads match these filters. Clear filters to see all leads.";
+  }
+  return 'No leads yet. Click "Add lead" or import a CSV from Settings to get started.';
+}

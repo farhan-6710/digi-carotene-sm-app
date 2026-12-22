@@ -15,7 +15,12 @@ export function LeadDetailDialogs({ page, lead }) {
 
   return (
     <>
-      <LeadDialog {...page.form.dialog} />
+      <LeadDialog
+        lead={lead}
+        open={open.edit}
+        onOpenChange={(value) => setDialog("edit", value)}
+        onSaved={detail.reload}
+      />
       <LeadStageChangeDialog {...stage.dialog} />
       <ConfirmationModal
         open={stage.confirm.stage !== null}

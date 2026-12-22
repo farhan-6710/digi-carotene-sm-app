@@ -1,5 +1,4 @@
 import { META_ADS_SOURCE } from "@/constants/crm/leadImport";
-import { DEFAULT_LEAD_STAGE } from "@/constants/crm/leadStages";
 import { isValidEmail, toE164 } from "@/utils/crm/leadPhoneUtils";
 
 export function titleCase(text) {
@@ -41,7 +40,6 @@ export function toImportColumns(raw, mapping, lookup) {
     campaign: campaign || null,
     industry: lookup.industry.get(get("industry").toLowerCase()) ?? null,
     service_interest: [...new Set(services)],
-    stage: DEFAULT_LEAD_STAGE,
   };
 }
 

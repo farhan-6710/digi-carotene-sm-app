@@ -1,27 +1,13 @@
 import { isId } from "./checkId";
 import { isFilled } from "./isFilled";
-
-// The stages of a lead. Their keys never change: leads and reports hold them. The app has the same list
-const STAGES = [
-  "new",
-  "attempting",
-  "contacted",
-  "nurture",
-  "qualified",
-  "meeting",
-  "proposal_sent",
-  "negotiation",
-  "won",
-  "lost",
-  "junk",
-];
+import { LEAD_STAGES } from "./leadStages";
 
 const isBetween = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
 // Why these stages can't be saved, or null when they can. Every stage must be there once
 function findStagesProblem(stages) {
   const keys = Array.isArray(stages) ? stages.map((stage) => stage?.key) : [];
-  if (keys.length !== STAGES.length || !STAGES.every((key) => keys.includes(key))) {
+  if (keys.length !== LEAD_STAGES.length || !LEAD_STAGES.every((key) => keys.includes(key))) {
     return "The list of stages is not complete. Reload the page and try again.";
   }
   if (!stages.every((stage) => isFilled(stage.label))) return "Every stage needs a label.";

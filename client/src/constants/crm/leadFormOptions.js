@@ -36,3 +36,6 @@ export const LEAD_DEAL_SUFFIX = { retainer: "/mo", one_time: " one-time" };
 export const LEAD_DEAL_TYPE_LABELS = Object.fromEntries(
   LEAD_DEAL_TYPE_OPTIONS.map((option) => [option.id, option.label]),
 );
+
+/** The name of saving a lead, so the dialog around the form knows that it is busy. */
+export const SAVE_LEAD = ["save-lead"];

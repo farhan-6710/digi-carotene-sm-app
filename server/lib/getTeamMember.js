@@ -11,3 +11,6 @@ export async function getTeamMember({ supabase, userId }) {
 
 // True for a team member who is an admin or a manager
 export const isAdminOrManager = (member) => ["admin", "manager"].includes(member?.team_role);
+
+// True for a team member who may import and export leads
+export const canImportLeads = (member) => ["admin", "sales_manager"].includes(member?.team_role);

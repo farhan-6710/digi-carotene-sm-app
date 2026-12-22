@@ -1,0 +1,70 @@
+import { isId } from "../lib/checkId";
+import { cleanText } from "../lib/cleanText";
+import { getAllRows } from "../lib/getAllRows";
+import { isFilled } from "../lib/isFilled";
+import { findDealProblem } from "../lib/leadColumns";
+import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
+
+// What the list, the board and the edit form show
+const COLUMNS = `id, name, company, email, phone, phone_e164, website, industry, city, source, campaign, tags,
+  stage, stage_changed_at, owner_id, next_follow_up_at, last_activity_at, lost_reason, lost_note,
+  service_interest, expected_value_monthly, deal_type, converted_client_id, created_at, deleted_at,
+  owner:team_members!owner_id ( id, member_name )`;
+
+const NOT_FOUND = { error: "This lead was not found, or you can't change it." };
+
+// Get every lead the user may see, newest first. ?deleted=1 gives the deleted ones, which only admins may see
+export async function getLeads(req, res) {
+  const query = res.locals.supabase
+    .from("leads")
+    .select(COLUMNS)
+    .order("created_at", { ascending: false })
+    .order("id");
+  if (req.query.deleted === "1") query.not("deleted_at", "is", null);
+  else query.is("deleted_at", null);
+  res.json(await getAllRows(query));
+}
+
+// Move a lead to another stage, with what that stage needs: a lost reason or a deal value. Answers the lead.
+// The database refuses a stage that needs a value when the lead has none
+export async function updateLeadStage(req, res) {
+  const { stage, lost_reason, lost_note, expected_value_monthly, deal_type } = req.body;
+  if (!LEAD_STAGES.includes(stage)) return res.status(400).json({ error: "Pick a stage from the list." });
+  if (isLostStage(stage) && !isFilled(lost_reason)) return res.status(400).json({ error: "Lost reason is required." });
+  const problem = findDealProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const columns = { stage };
+  if (isLostStage(stage)) {
+    columns.lost_reason = lost_reason.trim();
+    columns.lost_note = cleanText(lost_note);
+  }
+  if (expected_value_monthly != null) {
+    columns.expected_value_monthly = expected_value_monthly;
+    columns.deal_type = deal_type;
+  }
+
+  const { data } = await res.locals.supabase
+    .from("leads")
+    .update(columns)
+    .eq("id", req.params.id)
+    .select(COLUMNS)
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json(data[0]);
+}
+
+// Give a lead another owner. The database lets only admins and sales managers do this
+export async function updateLeadOwner(req, res) {
+  const { owner_id } = req.body;
+  if (!isId(owner_id)) return res.status(400).json({ error: "Pick an owner from the list." });
+
+  const { data } = await res.locals.supabase
+    .from("leads")
+    .update({ owner_id })
+    .eq("id", req.params.id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json({ success: true });
+}

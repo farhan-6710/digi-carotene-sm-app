@@ -1,47 +1,19 @@
-import { LeadDialogFields } from "@/components/crm/LeadDialogFields";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useIsMutating } from "@tanstack/react-query";
 
-export function LeadDialog({
-  open,
-  onOpenChange,
-  isEditing,
-  isSaving = false,
-  onSave,
-  ...fieldProps
-}) {
+import { LeadForm } from "@/components/crm/LeadForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { SAVE_LEAD } from "@/constants/crm/leadFormOptions";
+
+// Adds or edits a lead. lead: null adds a new one
+export function LeadDialog({ lead, open, onOpenChange, onSaved }) {
+  // Closing while it saves would hide what happened to the lead
+  const isSaving = useIsMutating({ mutationKey: SAVE_LEAD }) > 0;
+
   return (
-    <Dialog open={open} onOpenChange={(next) => !isSaving && onOpenChange(next)}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
       <DialogContent className="flex max-h-[90vh] max-w-lg! flex-col overflow-hidden">
-        <DialogHeader className="shrink-0">
-          <DialogTitle>{isEditing ? "Edit Lead" : "Create Lead"}</DialogTitle>
-          <DialogDescription>
-            Fields marked * are required. Open leads always need a next follow-up.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex-1 overflow-y-auto py-1 pr-1">
-          <LeadDialogFields {...fieldProps} isEditing={isEditing} disabled={isSaving} />
-        </div>
-
-        <DialogFooter className="shrink-0 border-t border-border/60 pt-4">
-          <DialogClose asChild>
-            <Button variant="outline" disabled={isSaving}>
-              Cancel
-            </Button>
-          </DialogClose>
-          <Button onClick={() => void onSave()} disabled={isSaving || !fieldProps.values.name.trim()}>
-            {isSaving ? "Saving..." : isEditing ? "Save Changes" : "Create Lead"}
-          </Button>
-        </DialogFooter>
+        {/* key: another lead starts with a fresh form */}
+        <LeadForm key={lead?.id ?? "new"} lead={lead} onClose={() => onOpenChange(false)} onSaved={onSaved} />
       </DialogContent>
     </Dialog>
   );

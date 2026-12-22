@@ -75,8 +75,15 @@ export const QUERY_KEYS = {
   CRM_PREFERENCES: ["crm-preferences"],
   AUDIT_LOG: (filters, page) => ["audit-log", filters, page],
 
-  // Every number that is counted from leads: the two dashboard cards, the badge on Today, and Overview
+  // LEAD_DUPLICATES holds the leads and clients with the same phone or email as in the lead form
+  CRM_SAVED_VIEWS: ["crm-saved-views"],
+  LEAD_DUPLICATES: (contact, leadId) => ["lead-duplicates", contact, leadId],
+
+  // LEADS is the lead list, and every number that is counted from leads: the two dashboard cards,
+  // the badge on Today, and Overview
   LEADS: ["leads"],
+  LEADS_LIST: ["leads", "list"],
+  DELETED_LEADS: ["leads", "deleted"],
   LEADS_COUNTS: ["leads", "counts"],
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
   SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],

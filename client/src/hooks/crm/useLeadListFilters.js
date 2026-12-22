@@ -1,47 +1,35 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { LEAD_PARAM } from "@/constants/crm/leadList";
-import {
-  parseLeadFilters,
-  savedViewQuery,
-  withLeadFilters,
-} from "@/utils/crm/leadListParams";
+import { parseLeadFilters, savedViewQuery, withLeadFilters } from "@/utils/crm/leadListParams";
 
-/** Filters, "show closed" and "deleted" view — all read from / written to the URL. */
+// The filters, "show closed" and "deleted" of the list and the board. They live in the address, so a link keeps them.
+// Changing one adds nothing to the browser's history, applying a view does
 export function useLeadListFilters() {
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => parseLeadFilters(params), [params]);
 
-  const setFilters = useCallback(
-    (patch) =>
-      setParams((current) => withLeadFilters(current, patch), { replace: true }),
-    [setParams],
-  );
-
-  const setFlag = useCallback(
-    (key, value) =>
-      setParams(
-        (current) => {
-          const next = new URLSearchParams(current);
-          if (value) next.set(key, value);
-          else next.delete(key);
-          return next;
-        },
-        { replace: true },
-      ),
-    [setParams],
-  );
+  const setFlag = (key, isOn) =>
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (isOn) next.set(key, "1");
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
 
   return {
     filters,
-    setFilters,
+    setFilters: (changes) => setParams((current) => withLeadFilters(current, changes), { replace: true }),
     clearFilters: () => setParams(new URLSearchParams(), { replace: true }),
     applyView: (query) => setParams(new URLSearchParams(query)),
     currentViewQuery: savedViewQuery(params),
     showClosed: params.get(LEAD_PARAM.CLOSED) === "1",
-    setShowClosed: (on) => setFlag(LEAD_PARAM.CLOSED, on ? "1" : null),
+    setShowClosed: (isOn) => setFlag(LEAD_PARAM.CLOSED, isOn),
     showDeleted: params.get(LEAD_PARAM.DELETED) === "1",
-    setShowDeleted: (on) => setFlag(LEAD_PARAM.DELETED, on ? "1" : null),
+    setShowDeleted: (isOn) => setFlag(LEAD_PARAM.DELETED, isOn),
   };
 }

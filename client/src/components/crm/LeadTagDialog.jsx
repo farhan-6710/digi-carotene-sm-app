@@ -10,22 +10,17 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { countLeads } from "@/utils/crm/leadListFormatUtils";
 
-export function LeadTagDialog({ open, count, isSaving, onCancel, onConfirm }) {
+// Asks for a tag to add to the selected leads. Show it only while it is open, so it starts empty
+export function LeadTagDialog({ count, isSaving, onCancel, onConfirm }) {
   const [tag, setTag] = useState("");
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (next || isSaving) return;
-        setTag("");
-        onCancel();
-      }}
-    >
+    <Dialog open onOpenChange={() => !isSaving && onCancel()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Add tag to {count} lead{count === 1 ? "" : "s"}</DialogTitle>
+          <DialogTitle>Add tag to {countLeads(count)}</DialogTitle>
           <DialogDescription>Leads that already have this tag are left as they are.</DialogDescription>
         </DialogHeader>
         <label className="block text-xs font-semibold text-muted-foreground">
@@ -36,14 +31,7 @@ export function LeadTagDialog({ open, count, isSaving, onCancel, onConfirm }) {
           <Button type="button" variant="outline" disabled={isSaving} onClick={onCancel}>
             Cancel
           </Button>
-          <Button
-            type="button"
-            disabled={isSaving || !tag.trim()}
-            onClick={() => {
-              onConfirm(tag.trim());
-              setTag("");
-            }}
-          >
+          <Button type="button" disabled={isSaving || !tag.trim()} onClick={() => onConfirm(tag.trim())}>
             Add tag
           </Button>
         </DialogFooter>

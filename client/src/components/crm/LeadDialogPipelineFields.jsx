@@ -1,6 +1,8 @@
 import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
 import { lostReasonOptions } from "@/utils/crm/lostReasonUtils";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import { needsLostReason } from "@/utils/crm/leadStageUtils";
 import { formFieldClassName } from "@/constants/shared/formStyles";
@@ -11,11 +13,11 @@ import { ComboBox } from "@/components/shared/ComboBox";
 export function LeadDialogPipelineFields({
   values,
   onFieldChange,
-  ownerOptions,
-  canChangeOwner,
   disabled = false,
 }) {
   const { stages, picklistOptions } = useCrmConfig();
+  const { ownerOptions } = useCrmMembers();
+  const { canCrm } = usePermissions();
   const toOptions = (type) =>
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
@@ -67,7 +69,7 @@ export function LeadDialogPipelineFields({
             options={ownerOptions}
             placeholder="Pick an owner"
             listTitle="Owner"
-            disabled={disabled || !canChangeOwner}
+            disabled={disabled || !canCrm("reassignLeads")}
             openDownward
           />
         </div>

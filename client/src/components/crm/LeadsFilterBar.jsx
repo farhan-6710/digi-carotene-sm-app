@@ -8,24 +8,28 @@ import {
   LEAD_DATE_PRESETS,
   LEAD_FOLLOW_UP_FILTER_OPTIONS,
   LEAD_FOLLOW_UP_FILTER_TEXT,
+  OWNER_ME,
 } from "@/constants/crm/leadList";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { countActiveLeadFilters } from "@/utils/crm/leadListParams";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 
-export function LeadsFilterBar({
-  filters,
-  onChange,
-  onClear,
-  ownerOptions,
-  activeCount,
-  trailing,
-  showSort = true,
-  isLoading = false,
-}) {
+// The search and the filters of the list and the board. The list shows the sorting elsewhere
+export function LeadsFilterBar({ filters, onChange, onClear, showSort = true }) {
+  const { teamMemberId } = useAuth();
   const { stages, picklistOptions, isLoading: isConfigLoading } = useCrmConfig();
+  const members = useCrmMembers();
+  const activeCount = countActiveLeadFilters(filters);
+
+  // "Me" comes first, so leave the user's own name out
+  const others = members.ownerOptions.filter((option) => option.value !== teamMemberId);
+  const ownerOptions = [{ value: OWNER_ME, label: "Me" }, ...others];
+
   const options = (type) =>
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
@@ -80,10 +84,9 @@ export function LeadsFilterBar({
           </Button>
         ) : null}
       </TableFilters>
-      {trailing ? <div className="flex flex-wrap items-center gap-2">{trailing}</div> : null}
     </div>
   );
 
   // Dropdown options (owners, picklists) are still loading.
-  return isLoading || isConfigLoading ? <LoadingSkeleton>{bar}</LoadingSkeleton> : bar;
+  return members.isLoading || isConfigLoading ? <LoadingSkeleton>{bar}</LoadingSkeleton> : bar;
 }

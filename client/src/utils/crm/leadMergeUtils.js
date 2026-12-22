@@ -1,12 +1,18 @@
 import { LEAD_MERGE_FIELDS } from "@/constants/crm/leadMergeFields";
 
-/** The winning value per field; picking the other phone also takes its E.164 form. */
+const MAX_MATCHES = 8;
+
+// The chosen value of each field, for the lead that stays. picked: { phone: "other" } takes the other lead's phone
 export function buildMergeFields(lead, other, picked) {
-  const fields = {};
-  for (const field of LEAD_MERGE_FIELDS) {
-    const choice = picked[field] === "other" ? other[field] : lead[field];
-    fields[field] = typeof choice === "string" ? choice : null;
-  }
-  if (other.phone_e164 && picked.phone === "other") fields.phone_e164 = other.phone_e164;
-  return fields;
+  const chosen = LEAD_MERGE_FIELDS.map((field) => [field, (picked[field] === "other" ? other : lead)[field]]);
+  return Object.fromEntries(chosen);
+}
+
+// The first leads whose name or company has the search text. A converted lead can't be merged away
+export function findMergeableLeads(leads, leadId, search) {
+  const text = search.trim().toLowerCase();
+  return leads
+    .filter((lead) => lead.id !== leadId && !lead.converted_client_id)
+    .filter((lead) => `${lead.name}\n${lead.company ?? ""}`.toLowerCase().includes(text))
+    .slice(0, MAX_MATCHES);
 }

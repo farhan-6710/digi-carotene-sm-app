@@ -1,13 +1,16 @@
+import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
-import { leadsInStages, pipelineTotals, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
+import { leadsInStages, pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
 import { STAT_CARD_HOVER_CLASS } from "@/constants/shared/statCard";
 import { cn } from "@/lib/utils";
 
-/** Status counts that double as the list's status filter, plus the open pipeline's value. */
-export function LeadsStatusStrip({ leads, active, onSelect }) {
+// The number of leads by status, which also filters the list, and the value of the open pipeline.
+// They count every lead, whatever the filters say
+export function LeadStatusCounts({ leads, isLoading, selectedStages, onStagesChange }) {
   const { stages } = useCrmConfig();
+  const active = statusChipFor(selectedStages);
   const open = leadsInStages(leads, LEAD_STATUS_STAGES.active);
   const pipeline = pipelineTotals(open, stages);
   const cells = [
@@ -23,7 +26,7 @@ export function LeadsStatusStrip({ leads, active, onSelect }) {
     { label: "Open pipeline", value: formatDealTotals(pipeline.value), hint: `${formatDealTotals(pipeline.weighted)} weighted` },
   ];
 
-  return (
+  const counts = (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs lg:grid-cols-5">
       {cells.map((cell, index) => {
         const isActive = Boolean(cell.status) && cell.status === active;
@@ -42,12 +45,12 @@ export function LeadsStatusStrip({ leads, active, onSelect }) {
           isActive && "bg-muted shadow-[inset_0_-2px_0_0_var(--color-primary)]",
         );
         const status = cell.status;
-        return status && onSelect ? (
+        return status ? (
           <button
             key={cell.label}
             type="button"
             aria-pressed={isActive}
-            onClick={() => onSelect(status)}
+            onClick={() => onStagesChange(LEAD_STATUS_STAGES[status])}
             className={cn(className, "cursor-pointer", STAT_CARD_HOVER_CLASS)}
           >
             {body}
@@ -58,4 +61,6 @@ export function LeadsStatusStrip({ leads, active, onSelect }) {
       })}
     </div>
   );
+
+  return isLoading ? <LoadingSkeleton>{counts}</LoadingSkeleton> : counts;
 }

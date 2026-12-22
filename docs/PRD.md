@@ -67,7 +67,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Screen | What |
 |--------|------|
 | Today | work queue and side rail; My leads, Everyone or one person |
-| Leads | status strip, filters, saved views, bulk actions, deleted leads, export, add |
+| Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
 | Board | drag by stage; open and weighted value |
 | Meetings | upcoming and past |
 | Overview | funnel, lost reasons, sources, reps, activity |

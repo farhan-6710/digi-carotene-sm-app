@@ -12,11 +12,11 @@ import { cn } from "@/lib/utils";
 export function TodayContent({ today, onLog, onLogNew, onReschedule }) {
   const { data, isLoading } = today.day;
 
-  if (isLoading || today.leadsQuery.isLoading) {
+  if (isLoading || today.leadsQuery.isPending) {
     return <TodaySkeleton activity={today.tab === "activity"} showCards={!today.date} />;
   }
   // The page shows the error banner; empty lists here would read as "All caught up".
-  if (today.day.error || today.leadsQuery.error) return null;
+  if (today.day.error || today.leadsQuery.isLoadingError) return null;
   if (today.tab === "activity") {
     return (
       <TodayLeadList title="Recent activity" empty="Nothing logged yet." leads={recentlyActive(today.leads, RECENT_ACTIVITY_LIMIT)} />

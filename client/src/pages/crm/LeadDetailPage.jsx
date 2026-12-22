@@ -18,7 +18,7 @@ export function LeadDetailPage() {
   const { canCrm } = usePermissions();
   const page = useLeadDetailPage(leadId);
   const { lead, detail, members, converted, setDialog } = page;
-  const editLead = lead && !converted ? () => page.form.openEditDialog(lead) : undefined;
+  const editLead = lead && !converted ? () => setDialog("edit", true) : undefined;
   const backButton = <BackLinkButton to={LEADS_MANAGEMENT_PATH} label="Back to leads" />;
 
   // Reloads after a save keep the page on screen; the spinner is only for the first load of a lead.
@@ -62,7 +62,7 @@ export function LeadDetailPage() {
         ownerOptions={members.ownerOptions}
         onStage={page.stage.requestStage}
         onOwner={(ownerId) => void page.changeOwner(ownerId)}
-        onEdit={() => page.form.openEditDialog(lead)}
+        onEdit={() => setDialog("edit", true)}
         onMerge={() => setDialog("merge", true)}
         onHistory={() => setDialog("history", true)}
         onDelete={() => setDialog("delete", true)}
