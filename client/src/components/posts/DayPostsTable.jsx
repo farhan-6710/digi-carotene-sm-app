@@ -1,92 +1,46 @@
-import { useCallback, useMemo } from "react";
-
 import { ClientProjectFilters } from "@/components/posts/ClientProjectFilters";
 import { DayPostsTableRow } from "@/components/posts/DayPostsTableRow";
+import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
 import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
-import {
-  DAY_POSTS_BULK_GRID_CLASS,
-  dayPostsColumns,
-  dayPostsDirectoryConfig,
-} from "@/constants/posts/dayPostsDirectory";
+import { DAY_POSTS_TABLE } from "@/constants/posts/dayPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
-import { BulkDeleteBar } from "@/components/shared/BulkDeleteBar";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { useBulkDelete } from "@/hooks/shared/useBulkDelete";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
-import { deletePostsByIds } from "@/services/posts/postMutationsService";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 
-export function DayPostsTable({
-  posts,
-  projects,
-  isLoading,
-  canDelete = false,
-  reload,
-  selectedClientIds,
-  selectedProjectIds,
-  onClientChange,
-  onProjectChange,
-  onOpenPost,
-}) {
-  const { filteredPosts, statusFilter, setStatusFilter } =
-    useProjectPostsFilters(posts);
-
-  const showBulk = canDelete && Boolean(reload);
-  const visibleIds = useMemo(
-    () => filteredPosts.map((post) => post.id),
-    [filteredPosts],
-  );
-  const bulk = useBulkSelection(showBulk ? visibleIds : []);
-  const selectedSet = useMemo(() => new Set(bulk.selectedIds), [bulk.selectedIds]);
-
-  const deleteByIds = useCallback((ids) => deletePostsByIds(ids), []);
-  const safeReload = reload ?? (async () => {});
-  const { isDeleting, runBulkDelete } = useBulkDelete({
-    deleteByIds,
-    reload: safeReload,
-    clearSelection: bulk.clear,
-    successMessage: "Selected posts deleted.",
-  });
-
-  const columns = useBulkSelectColumns(dayPostsColumns, {
-    enabled: showBulk,
-    allVisibleSelected: bulk.allVisibleSelected,
-    onToggleAllVisible: bulk.toggleAllVisible,
+// The posts of one day, with the filters and a checkbox per row for those who may delete
+export function DayPostsTable({ posts, projects, canDelete, filters }) {
+  const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
+  const selection = useBulkSelection(canDelete ? filteredPosts.map((post) => post.id) : []);
+  const columns = useBulkSelectColumns(DAY_POSTS_TABLE.columns, {
+    enabled: canDelete,
+    allVisibleSelected: selection.allVisibleSelected,
+    onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all posts",
-    disabled: isLoading || filteredPosts.length === 0,
+    disabled: filteredPosts.length === 0,
   });
 
   return (
     <DataTable
-      title={dayPostsDirectoryConfig.title}
-      description={dayPostsDirectoryConfig.description}
-      gridClass={
-        showBulk ? DAY_POSTS_BULK_GRID_CLASS : dayPostsDirectoryConfig.gridClass
-      }
+      title={DAY_POSTS_TABLE.title}
+      description={DAY_POSTS_TABLE.description}
+      gridClass={canDelete ? DAY_POSTS_TABLE.bulkGridClass : DAY_POSTS_TABLE.gridClass}
       columns={columns}
-      emptyMessage={dayPostsDirectoryConfig.emptyMessage}
-      isLoading={isLoading}
+      emptyMessage={DAY_POSTS_TABLE.emptyMessage}
       isEmpty={filteredPosts.length === 0}
       headerAside={
-        showBulk ? (
-          <BulkDeleteBar
-            selectedCount={bulk.selectedIds.length}
-            singularLabel="post"
-            pluralLabel="posts"
-            isDeleting={isDeleting}
-            onClear={bulk.clear}
-            onConfirmDelete={() => runBulkDelete(bulk.selectedIds)}
-          />
+        canDelete ? (
+          <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} />
         ) : null
       }
       filters={
         <TableFilters
           title="Day post filters"
           activeCount={
-            selectedClientIds.length +
-            selectedProjectIds.length +
+            filters.selectedClientIds.length +
+            filters.selectedProjectIds.length +
             (statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0)
           }
           filterCount={3}
@@ -94,10 +48,10 @@ export function DayPostsTable({
         >
           <ClientProjectFilters
             projects={projects}
-            selectedClientIds={selectedClientIds}
-            selectedProjectIds={selectedProjectIds}
-            onClientChange={onClientChange}
-            onProjectChange={onProjectChange}
+            selectedClientIds={filters.selectedClientIds}
+            selectedProjectIds={filters.selectedProjectIds}
+            onClientChange={filters.setSelectedClientIds}
+            onProjectChange={filters.setSelectedProjectIds}
           />
           <PostStatusSelect value={statusFilter} onChange={setStatusFilter} />
         </TableFilters>
@@ -107,10 +61,9 @@ export function DayPostsTable({
         <DayPostsTableRow
           key={post.id}
           post={post}
-          canDelete={showBulk}
-          selected={selectedSet.has(post.id)}
-          onToggleSelect={bulk.toggle}
-          onOpenPost={onOpenPost}
+          canDelete={canDelete}
+          selected={selection.isSelected(post.id)}
+          onToggleSelect={selection.toggle}
         />
       ))}
     </DataTable>

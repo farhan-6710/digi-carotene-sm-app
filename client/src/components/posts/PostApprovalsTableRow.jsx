@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Loader2, X } from "lucide-react";
 
-import { postApprovalsDirectoryConfig } from "@/constants/posts/postApprovals";
+import { POST_APPROVALS_TABLE } from "@/constants/posts/postApprovalsTable";
 import {
   formatApprovalPostLabel,
   formatApprovalPostingTimeLabel,
@@ -23,7 +23,7 @@ export function PostApprovalsTableRow({
     <div
       className={cn(
         "grid items-center gap-4 px-4 py-3 sm:px-5",
-        postApprovalsDirectoryConfig.gridClass,
+        POST_APPROVALS_TABLE.gridClass,
       )}
     >
       <div className="min-w-0">

@@ -1,4 +1,3 @@
-import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import {
@@ -10,72 +9,26 @@ import {
   setPostsStatusParam,
 } from "@/utils/posts/postsManagementUrlParams";
 
+// The client, project and status filters of the calendar and the day page. They are in the address, so a link keeps them
 export function usePostsFilterParams() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const selectedClientIds = useMemo(
-    () => parseFilterIdsParam(searchParams, POSTS_CLIENTS_PARAM),
-    [searchParams],
-  );
-
-  const selectedProjectIds = useMemo(
-    () => parseFilterIdsParam(searchParams, POSTS_PROJECTS_PARAM),
-    [searchParams],
-  );
-
-  const statusFilter = useMemo(
-    () => parsePostsStatusParam(searchParams),
-    [searchParams],
-  );
-
-  const setSelectedClientIds = useCallback(
-    (ids) => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          setFilterIdsParam(next, POSTS_CLIENTS_PARAM, ids);
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
-
-  const setSelectedProjectIds = useCallback(
-    (ids) => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          setFilterIdsParam(next, POSTS_PROJECTS_PARAM, ids);
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
-
-  const setStatusFilter = useCallback(
-    (status) => {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          setPostsStatusParam(next, status);
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setSearchParams],
-  );
+  const changeAddress = (change) =>
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        change(next);
+        return next;
+      },
+      { replace: true },
+    );
 
   return {
-    selectedClientIds,
-    selectedProjectIds,
-    statusFilter,
-    setSelectedClientIds,
-    setSelectedProjectIds,
-    setStatusFilter,
+    selectedClientIds: parseFilterIdsParam(searchParams, POSTS_CLIENTS_PARAM),
+    selectedProjectIds: parseFilterIdsParam(searchParams, POSTS_PROJECTS_PARAM),
+    statusFilter: parsePostsStatusParam(searchParams),
+    setSelectedClientIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_CLIENTS_PARAM, ids)),
+    setSelectedProjectIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_PROJECTS_PARAM, ids)),
+    setStatusFilter: (status) => changeAddress((params) => setPostsStatusParam(params, status)),
   };
 }

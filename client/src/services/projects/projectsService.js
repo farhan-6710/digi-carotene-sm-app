@@ -1,7 +1,6 @@
 import axios from "axios";
 
 import { API_URL } from "@/constants/API";
-import { seesAllProjects } from "@/utils/shared/rbac";
 
 // Get the social media projects of the signed-in user: all for an admin, else those they manage or work on
 export async function fetchProjectsScoped() {
@@ -44,11 +43,6 @@ export async function fetchProjectById(id) {
 export async function fetchAssignedProjectIds() {
   const projects = await fetchProjectsScoped();
   return projects.map((project) => project.id);
-}
-
-// The ids of the projects whose posts a user may see. Null means all of them
-export async function resolveScopedProjectIds(teamRole) {
-  return seesAllProjects(teamRole) ? null : fetchAssignedProjectIds();
 }
 
 // Add a project

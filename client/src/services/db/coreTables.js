@@ -1,4 +1,4 @@
-import { APPROVAL_SELECT, PLAN_ASSIGNMENT_SELECT, POST_SELECT, PRODUCTION_PLAN_ITEM_SELECT, PRODUCTION_PLAN_SELECT } from "@/services/db/contentSelects";
+import { PLAN_ASSIGNMENT_SELECT, POST_SELECT, PRODUCTION_PLAN_ITEM_SELECT, PRODUCTION_PLAN_SELECT } from "@/services/db/contentSelects";
 import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT } from "@/services/db/messageSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
@@ -22,10 +22,6 @@ export const CORE_TABLES = {
   POSTS: {
     TABLE: "posts",
     SELECT: POST_SELECT,
-  },
-  POST_APPROVAL_REQUESTS: {
-    TABLE: "post_approval_requests",
-    SELECT: APPROVAL_SELECT,
   },
   PRODUCTION_PLANS: {
     TABLE: "production_plans",

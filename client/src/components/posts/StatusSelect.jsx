@@ -10,14 +10,15 @@ import {
 import {
   statusColors,
   statusLabels,
+  statusOptions,
   statusText,
 } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
+// Picks the status of a post in its form
 export function StatusSelect({
   value,
   onChange,
-  options,
   disabled = false,
 }) {
   const [open, setOpen] = useState(false);
@@ -58,7 +59,7 @@ export function StatusSelect({
           align="start"
         >
           <div className="flex flex-col gap-0.5">
-            {options.map((option) => {
+            {statusOptions.map((option) => {
               const isSelected = option === value;
 
               return (

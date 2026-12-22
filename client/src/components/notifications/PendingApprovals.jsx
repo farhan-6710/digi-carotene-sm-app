@@ -3,29 +3,28 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { PostApprovalRejectDialog } from "@/components/posts/PostApprovalRejectDialog";
 import { PostApprovalsTable } from "@/components/posts/PostApprovalsTable";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { approvePostApprovalRequest, rejectPostApprovalRequest } from "@/services/posts/postApprovalReviewService";
+import { reviewPostApproval } from "@/services/posts/postApprovalsService";
+import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
 
 // The posts that wait for this member's approval, with approve, reject and dismiss
 export function PendingApprovals({ requests, isLoading, notificationIds, dismissingId, onDismiss }) {
-  const { teamMemberId } = useAuth();
   const queryClient = useQueryClient();
   const [rejectingRequest, setRejectingRequest] = useState(null);
 
   // Approve or reject a request. It stays busy until the list is loaded again without the request
   const reviewMutation = useMutation({
-    mutationFn: ({ requestId, isApproved, reason }) =>
-      isApproved
-        ? approvePostApprovalRequest(requestId, teamMemberId)
-        : rejectPostApprovalRequest(requestId, teamMemberId, reason),
-    onSuccess: async (_request, { isApproved }) => {
-      showToast("success", `Post approval request ${isApproved ? "approved" : "rejected"}.`);
-      await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
-      if (!isApproved) setRejectingRequest(null);
+    mutationFn: ({ requestId, ...review }) => reviewPostApproval(requestId, review),
+    onSuccess: async (_answer, { status }) => {
+      showToast("success", `Post approval request ${status}.`);
+      await refreshPosts(queryClient);
+      if (status === "rejected") setRejectingRequest(null);
     },
-    onError: (error) => showToast("error", error.message),
+    onError: (error) => {
+      showToast("error", error.message);
+      // Someone else may have reviewed it first: then it leaves the list
+      void refreshPosts(queryClient);
+    },
   });
   const reviewingId = reviewMutation.isPending ? reviewMutation.variables.requestId : null;
 
@@ -42,7 +41,7 @@ export function PendingApprovals({ requests, isLoading, notificationIds, dismiss
         isReviewingId={reviewingId}
         dismissingId={dismissingId}
         notificationIdByRequestId={notificationIds}
-        onApprove={(requestId) => review({ requestId, isApproved: true })}
+        onApprove={(requestId) => review({ requestId, status: "approved" })}
         onReject={(requestId) => setRejectingRequest(requests.find((request) => request.id === requestId))}
         onDismiss={(requestId) => onDismiss(notificationIds[requestId])}
       />
@@ -54,7 +53,7 @@ export function PendingApprovals({ requests, isLoading, notificationIds, dismiss
         }}
         request={rejectingRequest}
         isSubmitting={reviewingId !== null && reviewingId === rejectingRequest?.id}
-        onConfirm={(reason) => review({ requestId: rejectingRequest.id, isApproved: false, reason })}
+        onConfirm={(reason) => review({ requestId: rejectingRequest.id, status: "rejected", rejection_reason: reason })}
       />
     </>
   );

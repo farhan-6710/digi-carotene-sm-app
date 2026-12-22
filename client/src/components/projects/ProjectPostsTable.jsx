@@ -1,67 +1,37 @@
-import { useCallback, useMemo } from "react";
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
 
 import { ProjectPostsTableRow } from "@/components/projects/ProjectPostsTableRow";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
+import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
 import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
-import { BulkDeleteBar } from "@/components/shared/BulkDeleteBar";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { useBulkDelete } from "@/hooks/shared/useBulkDelete";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 import { Button } from "@/components/ui/button";
-import { deletePostsByIds } from "@/services/posts/postMutationsService";
 
 // The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it
-export function ProjectPostsTable({
-  posts,
-  isLoading,
-  canDelete = false,
-  addPostHref,
-  reload,
-  getPostPath,
-  onEditPost,
-}) {
-  const { filteredPosts, statusFilter, setStatusFilter } =
-    useProjectPostsFilters(posts);
-
-  const showBulk = canDelete && Boolean(reload);
-  const visibleIds = useMemo(
-    () => filteredPosts.map((post) => post.id),
-    [filteredPosts],
-  );
-  const bulk = useBulkSelection(showBulk ? visibleIds : []);
-  const selectedSet = useMemo(() => new Set(bulk.selectedIds), [bulk.selectedIds]);
-
-  const deleteByIds = useCallback((ids) => deletePostsByIds(ids), []);
-  const safeReload = reload ?? (async () => {});
-  const { isDeleting, runBulkDelete } = useBulkDelete({
-    deleteByIds,
-    reload: safeReload,
-    clearSelection: bulk.clear,
-    successMessage: "Selected posts deleted.",
-  });
-
+export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPostPath, onEditPost }) {
+  const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
+  const selection = useBulkSelection(canDelete ? filteredPosts.map((post) => post.id) : []);
   const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {
-    enabled: showBulk,
-    allVisibleSelected: bulk.allVisibleSelected,
-    onToggleAllVisible: bulk.toggleAllVisible,
+    enabled: canDelete,
+    allVisibleSelected: selection.allVisibleSelected,
+    onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all posts",
-    disabled: isLoading || filteredPosts.length === 0,
+    disabled: filteredPosts.length === 0,
   });
 
   return (
     <DataTable
       title={PROJECT_POSTS_TABLE.title}
       description={PROJECT_POSTS_TABLE.description}
-      gridClass={showBulk ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass}
+      gridClass={canDelete ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass}
       columns={columns}
       emptyMessage={PROJECT_POSTS_TABLE.emptyMessage}
-      isLoading={isLoading}
       isEmpty={filteredPosts.length === 0}
       count={filteredPosts.length}
       headerAside={
@@ -70,15 +40,8 @@ export function ProjectPostsTable({
           activeCount={statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0}
           leading={
             <>
-              {showBulk ? (
-                <BulkDeleteBar
-                  selectedCount={bulk.selectedIds.length}
-                  singularLabel="post"
-                  pluralLabel="posts"
-                  isDeleting={isDeleting}
-                  onClear={bulk.clear}
-                  onConfirmDelete={() => runBulkDelete(bulk.selectedIds)}
-                />
+              {canDelete ? (
+                <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} />
               ) : null}
               {addPostHref ? (
                 <Button asChild size="sm" className="w-full sm:w-auto">
@@ -99,9 +62,9 @@ export function ProjectPostsTable({
         <ProjectPostsTableRow
           key={post.id}
           post={post}
-          canDelete={showBulk}
-          selected={selectedSet.has(post.id)}
-          onToggleSelect={bulk.toggle}
+          canDelete={canDelete}
+          selected={selection.isSelected(post.id)}
+          onToggleSelect={selection.toggle}
           postPath={getPostPath?.(post.id)}
           onEditPost={onEditPost}
         />

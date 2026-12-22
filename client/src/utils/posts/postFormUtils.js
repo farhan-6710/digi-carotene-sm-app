@@ -1,68 +1,78 @@
-import {
-  DEFAULT_POST_STATUS,
-  DEFAULT_POST_TYPE,
-} from "@/constants/posts/postsManagement";
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { toPostDateTimeValue } from "@/utils/posts/postScheduleUtils";
+import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
+import { toPostDateTimeValue, toRepositoryDateTime } from "@/utils/posts/postScheduleUtils";
 import { normalizePostTime } from "@/utils/posts/postTimeUtils";
 
-export const emptyPostFormValues = () => ({
-  projectId: "",
-  projectName: "",
-  postTitle: "",
-  postType: DEFAULT_POST_TYPE,
-  socials: [],
-  postLinks: {},
-  toBePostedOn: null,
-  postedOn: null,
-  clientStatus: DEFAULT_POST_STATUS,
+// The form of a new post on this day, with the project already chosen when it is opened from one
+export function newPostForm(date, project) {
+  return {
+    projectId: project?.projectId ?? "",
+    projectName: project?.projectName ?? "",
+    postTitle: "",
+    postType: DEFAULT_POST_TYPE,
+    socials: [],
+    postLinks: {},
+    toBePostedOn: toDayAndTime(date, DEFAULT_POST_TIME),
+    postedOn: null,
+    status: DEFAULT_POST_STATUS,
+  };
+}
+
+// The form of a saved post
+export function toPostForm(post) {
+  const [year, month, day] = post.to_be_posted_date.split("-").map(Number);
+  const projectName = post.project_name ?? "Unknown project";
+
+  return {
+    projectId: post.project_id,
+    projectName: post.client_name ? `${projectName} (${post.client_name})` : projectName,
+    postTitle: post.post_title ?? "",
+    postType: post.post_type,
+    socials: post.socials ?? [],
+    postLinks: post.post_links ?? {},
+    toBePostedOn: { year, month, day, time: normalizePostTime(post.to_be_posted_time) },
+    postedOn: toPostDateTimeValue(post.posted_date, post.posted_time),
+    status: post.status,
+  };
+}
+
+const toDayAndTime = (date, time) => ({
+  year: date.getFullYear(),
+  month: date.getMonth() + 1,
+  day: date.getDate(),
+  time,
 });
 
-export function buildAddFormValues(slotYear, slotMonth, date) {
+// The same post one day later. It keeps the time and clears the posted date
+export function moveToNextDay(form) {
+  const { year, month, day, time } = form.toBePostedOn;
+  return { ...form, toBePostedOn: toDayAndTime(new Date(year, month - 1, day + 1), time), postedOn: null };
+}
+
+// Save is possible once a project, a day and a time are set
+export function hasRequiredPostFields({ projectId, toBePostedOn }) {
+  return Boolean(projectId && toBePostedOn?.time.trim());
+}
+
+// Why the dates can't be sent, or null. The server checks everything else
+export function findPostDateProblem({ toBePostedOn, status, postedOn }) {
+  if (!toRepositoryDateTime(toBePostedOn)) return "To be posted on requires both date and time.";
+  if (status === "posted" && postedOn && !toRepositoryDateTime(postedOn)) {
+    return "Posted on requires both date and time, or leave both empty.";
+  }
+  return null;
+}
+
+// What the server saves. It checks every value
+export function toPostData(form) {
   return {
-    ...emptyPostFormValues(),
-    toBePostedOn: {
-      year: slotYear,
-      month: slotMonth,
-      day: date,
-      time: DEFAULT_POST_TIME,
-    },
-  };
-}
-
-function getSlotProjectLabel(client) {
-  return client.clientName
-    ? `${client.name} (${client.clientName})`
-    : client.name;
-}
-
-export function buildEditFormValues(client, slotYear, slotMonth, date) {
-  return {
-    projectId: client.projectId,
-    projectName: getSlotProjectLabel(client),
-    postTitle: client.postTitle ?? "",
-    postType: client.postType,
-    socials: client.socials ?? [],
-    postLinks: client.postLinks ?? {},
-    toBePostedOn:
-      toPostDateTimeValue(client.toBePostedDate, client.toBePostedTime) ?? {
-        year: slotYear,
-        month: slotMonth,
-        day: date,
-        time: normalizePostTime(client.toBePostedTime),
-      },
-    postedOn: toPostDateTimeValue(client.postedDate, client.postedTime),
-    clientStatus: client.status,
-  };
-}
-
-function createDraftDayId() {
-  return `day-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-export function createDraftDay(values) {
-  return {
-    id: createDraftDayId(),
-    values,
+    projectId: form.projectId,
+    postTitle: form.postTitle.trim() || null,
+    postType: form.postType,
+    socials: form.socials.length > 0 ? form.socials : null,
+    postLinks: form.postLinks,
+    toBePostedOn: toRepositoryDateTime(form.toBePostedOn),
+    posted: form.status === "posted" ? toRepositoryDateTime(form.postedOn) : null,
+    status: form.status,
   };
 }

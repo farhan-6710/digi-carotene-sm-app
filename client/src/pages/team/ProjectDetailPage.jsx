@@ -36,7 +36,6 @@ export function ProjectDetailPage() {
   const { can, canFullyEditProject, canEditProjectSocials, seesAllProjects } = usePermissions();
   const { filter, dateFilterProps } = useDateFilters();
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [postError, setPostError] = useState(null);
 
   // Fetch the project with its posts and team members
   const detail = useQuery({
@@ -79,7 +78,6 @@ export function ProjectDetailPage() {
       <ProjectDetailHeaderActions dateFilterProps={dateFilterProps} />
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
-      {postError ? <ErrorBanner message={postError} /> : null}
 
       <ProjectProfileCard
         project={project}
@@ -89,7 +87,7 @@ export function ProjectDetailPage() {
       />
 
       {can("posts.read") ? (
-        <ProjectPostsSection project={project} posts={shownPosts} reload={detail.refetch} setError={setPostError} />
+        <ProjectPostsSection project={project} posts={shownPosts} />
       ) : null}
       {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
       <ProjectChatSection project={project} teamMembers={detail.data.teamMembers} />

@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { useContentSelection } from "@/hooks/production-plans/useContentSelection";
 import { canMoveContentToPosts, toPostFromContent } from "@/utils/production-plans/moveContentsToPostsUtils";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
-import { createPost } from "@/services/posts/postMutationsService";
+import { createPost } from "@/services/posts/postsService";
 import { updateProductionPlanItem } from "@/services/production-plans/productionPlanItemsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { useAsyncAction } from "@/hooks/shared/useAsyncAction";

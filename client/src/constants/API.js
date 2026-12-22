@@ -71,12 +71,24 @@ export const API_URL = {
   CREATE_PROJECT_ASSIGNMENT: { url: `${BASE}/projects`, type: REQUEST_TYPE.POST },
   END_PROJECT_ASSIGNMENT: { url: `${BASE}/projects`, type: REQUEST_TYPE.DELETE },
 
+  // Social media posts
+  GET_POSTS: { url: `${BASE}/posts`, type: REQUEST_TYPE.GET },
+  GET_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.GET },
+  CREATE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.POST },
+  UPDATE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.PUT },
+  UPDATE_POST_STATUS: { url: `${BASE}/posts`, type: REQUEST_TYPE.PUT },
+  DELETE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.DELETE },
+
+  // Posts that wait for approval
+  GET_POST_APPROVALS: { url: `${BASE}/post-approvals`, type: REQUEST_TYPE.GET },
+  GET_POST_APPROVALS_COUNT: { url: `${BASE}/post-approvals/count`, type: REQUEST_TYPE.GET },
+  REVIEW_POST_APPROVAL: { url: `${BASE}/post-approvals`, type: REQUEST_TYPE.PUT },
+
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
   GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },
   CREATE_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.POST },
   MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PUT },
-  MARK_RELATED_NOTIFICATIONS_READ: { url: `${BASE}/notifications/related`, type: REQUEST_TYPE.PUT },
 
   // To-dos
   GET_TODOS: { url: `${BASE}/todos`, type: REQUEST_TYPE.GET },

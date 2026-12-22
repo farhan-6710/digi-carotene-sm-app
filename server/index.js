@@ -9,6 +9,8 @@ import clients from "./routes/clients";
 import devProjects from "./routes/devProjects";
 import notifications from "./routes/notifications";
 import otherProjects from "./routes/otherProjects";
+import postApprovals from "./routes/postApprovals";
+import posts from "./routes/posts";
 import profile from "./routes/profile";
 import projectAssignments from "./routes/projectAssignments";
 import projects from "./routes/projects";
@@ -49,6 +51,8 @@ app.use("/projects/sm", projects);
 app.use("/projects/dev", devProjects);
 app.use("/projects/other", otherProjects);
 app.use("/projects", projectAssignments);
+app.use("/posts", posts);
+app.use("/post-approvals", postApprovals);
 app.use("/notifications", notifications);
 app.use("/todos", todos);
 

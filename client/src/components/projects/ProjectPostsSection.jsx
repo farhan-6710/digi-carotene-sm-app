@@ -1,16 +1,16 @@
-import { PostDialog } from "@/components/posts/PostDialog";
+import { useState } from "react";
+
+import { PostFormDialog } from "@/components/posts/PostFormDialog";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { buildAddPostsPath, buildPostDetailPath } from "@/constants/routes/postsRoutes";
-import { usePostDialog } from "@/hooks/posts/usePostDialog";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 
-// The posts of a social media project, with adding, editing and deleting. reload: fetches the project page again
-export function ProjectPostsSection({ project, posts, reload, setError }) {
+// The posts of a social media project, with adding, editing and deleting
+export function ProjectPostsSection({ project, posts }) {
   const { can } = usePermissions();
-  const postDialog = usePostDialog({ slots: [], reload, setError });
-  const canCreate = can("posts.create");
-  const canUpdate = can("posts.update");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState(null);
 
   const addPostPath = buildAddPostsPath({
     date: new Date(),
@@ -19,18 +19,21 @@ export function ProjectPostsSection({ project, posts, reload, setError }) {
     returnToProject: true,
   });
 
+  const openForm = (post) => {
+    setEditingPost(post);
+    setIsFormOpen(true);
+  };
+
   return (
     <>
       <ProjectPostsTable
         posts={posts}
-        isLoading={false}
         canDelete={can("posts.delete")}
-        addPostHref={canCreate ? addPostPath : undefined}
-        reload={reload}
+        addPostHref={can("posts.create") ? addPostPath : undefined}
         getPostPath={buildPostDetailPath}
-        onEditPost={canUpdate ? postDialog.openEditDialogFromPost : undefined}
+        onEditPost={can("posts.update") ? openForm : undefined}
       />
-      {canUpdate ? <PostDialog {...postDialog.dialog} /> : null}
+      {editingPost ? <PostFormDialog post={editingPost} open={isFormOpen} onOpenChange={setIsFormOpen} /> : null}
     </>
   );
 }

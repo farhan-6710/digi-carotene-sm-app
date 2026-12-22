@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
+// Filters posts by client and project. Choosing clients leaves only their projects to choose
 export function ClientProjectFilters({
   projects,
   selectedClientIds,
@@ -25,12 +26,12 @@ export function ClientProjectFilters({
   }, [projects]);
 
   const projectOptions = useMemo(() => {
-    const filtered =
+    const shownProjects =
       selectedClientIds.length > 0
         ? projects.filter((p) => selectedClientIds.includes(p.client_id))
         : projects;
 
-    return filtered
+    return [...shownProjects]
       .sort((a, b) => a.project_name.localeCompare(b.project_name))
       .map((project) => ({
         value: project.id,

@@ -26,27 +26,6 @@ export const POST_SELECT = `
   )
 `;
 
-export const APPROVAL_SELECT = `
-  id,
-  status,
-  project_id,
-  requested_by_team_member_id,
-  reviewed_by_team_member_id,
-  reviewed_at,
-  rejection_reason,
-  approved_post_id,
-  post_payload,
-  created_at,
-  projects:sm_projects (
-    project_name,
-    manager_id,
-    clients ( client_name )
-  ),
-  requester:team_members!requested_by_team_member_id (
-    member_name
-  )
-`;
-
 export const PRODUCTION_PLAN_SELECT = `
   id,
   client_id,
