@@ -1,9 +1,8 @@
 import { ChevronRight } from "lucide-react";
 
-import {
-  DAY_POSTS_BULK_ROW_GRID_CLASS,
-  DAY_POSTS_ROW_GRID_CLASS,
-} from "@/constants/posts/dayPostsDirectory";
+import { DataTableRow } from "@/components/shared/DataTableRow";
+import { DAY_POSTS_TABLE } from "@/constants/posts/dayPostsTable";
+import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import {
   statusBadgeStyles,
@@ -11,28 +10,22 @@ import {
 } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
-export function DayPostsTableRow({
-  post,
-  canDelete = false,
-  selected = false,
-  onToggleSelect,
-  onOpenPost,
-}) {
+// One post of the day. A click opens the post
+export function DayPostsTableRow({ post, canDelete, selected, onToggleSelect }) {
   const projectName = post.project_name?.trim() || "Unknown project";
   const projectLabel = post.client_name?.trim()
     ? `${projectName} (${post.client_name.trim()})`
     : projectName;
 
   return (
-    <button
-      type="button"
-      onClick={() => onOpenPost(post)}
+    <DataTableRow
+      to={buildPostDetailPath(post.id)}
       className={cn(
-        "grid w-full gap-2 px-4 py-3 sm:px-5 text-left transition-colors hover:bg-muted/40 sm:items-center sm:gap-4",
-        canDelete ? DAY_POSTS_BULK_ROW_GRID_CLASS : DAY_POSTS_ROW_GRID_CLASS,
+        "grid w-full gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
+        canDelete ? DAY_POSTS_TABLE.bulkGridClass : DAY_POSTS_TABLE.gridClass,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(post.id)}
@@ -65,6 +58,6 @@ export function DayPostsTableRow({
         <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
         <span className="sr-only">View post details</span>
       </div>
-    </button>
+    </DataTableRow>
   );
 }

@@ -1,113 +1,119 @@
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useSearchParams } from "react-router";
 
-import { AddPostsDayList } from "@/components/posts/AddPostsDayList";
-import { PostDialogFormFields } from "@/components/posts/PostDialogFormFields";
-import { useAddPostsPage } from "@/hooks/posts/useAddPostsPage";
-import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
+import { AddPostsList } from "@/components/posts/AddPostsList";
+import { PostFormFields } from "@/components/posts/PostFormFields";
+import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
+import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
+import { createPost } from "@/services/posts/postsService";
+import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
+import { showPostsSavedToast } from "@/utils/posts/postsSavedToast";
+import { refreshPosts } from "@/utils/posts/refreshPosts";
+import { showToast } from "@/utils/shared/showToast";
 
+// One post that is not saved yet. The id only tells the posts on this page apart
+const newDraft = (form) => ({ id: crypto.randomUUID(), form });
+
+// Adds one or several posts at once
 export function AddPostsPage() {
-  const {
-    drafts,
-    activeDayId,
-    activeDraft,
-    pageHeading,
-    pageDescription,
-    statusOptions,
-    isSaving,
-    error,
-    removeDayId,
-    setRemoveDayId,
-    selectDay,
-    addDay,
-    confirmRemoveDay,
-    patchActiveValues,
-    saveAll,
-    canSave,
-    backPath,
-    backLabel,
-    lockProject,
-  } = useAddPostsPage();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const { date, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
 
-  const removeDraft = drafts.find((draft) => draft.id === removeDayId);
-  const removeLabel = removeDraft?.values.toBePostedOn
-    ? formatPostScheduleLabel(
-        removeDraft.values.toBePostedOn.year,
-        removeDraft.values.toBePostedOn.month,
-        removeDraft.values.toBePostedOn.day,
-        removeDraft.values.toBePostedOn.time || "—",
-      )
-    : "this post";
+  // The posts to add, and the one that is open in the form
+  const [drafts, setDrafts] = useState(() => [newDraft(newPostForm(date ?? new Date(), project))]);
+  const [activeId, setActiveId] = useState(drafts[0].id);
+  const [removingDraft, setRemovingDraft] = useState(null);
+  const activeDraft = drafts.find((draft) => draft.id === activeId) ?? drafts[0];
+  const projectName = activeDraft.form.projectName.trim();
+
+  // Save the posts one by one, in order. When one fails, those before it are saved, so they leave the page:
+  // pressing the button again must not add them twice
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      let created = 0;
+      let requested = 0;
+      try {
+        for (const draft of drafts) {
+          const saved = await createPost(toPostData(draft.form));
+          if (saved.needs_approval) requested += 1;
+          else created += 1;
+        }
+      } catch (error) {
+        setDrafts(drafts.slice(created + requested));
+        if (created + requested > 0) showPostsSavedToast(created, requested);
+        throw error;
+      }
+      showPostsSavedToast(created, requested);
+    },
+    onSuccess: () => navigate(backPath),
+    onError: (error) => showToast("error", error.message),
+    onSettled: () => void refreshPosts(queryClient),
+  });
+  const isSaving = saveMutation.isPending;
+
+  // Check every post first, so nothing is saved while one of them is not complete
+  const save = () => {
+    const problem = drafts.map((draft) => findPostDateProblem(draft.form)).find(Boolean);
+    if (problem) return showToast("error", `Day form: ${problem}`);
+    saveMutation.mutate();
+  };
+
+  // Add a copy of the open post, one day later
+  const addDraft = () => {
+    const draft = newDraft(moveToNextDay(activeDraft.form));
+    setDrafts([...drafts, draft]);
+    setActiveId(draft.id);
+  };
+
+  // Change the open post. change: gets its form and returns the new one
+  const setActiveForm = (change) =>
+    setDrafts((current) =>
+      current.map((draft) => (draft.id === activeDraft.id ? { ...draft, form: change(draft.form) } : draft)),
+    );
 
   return (
     <PageContent>
       <PageHeader
-        heading={pageHeading}
-        description={pageDescription}
-        backButton={
-          <BackLinkButton to={backPath} label={backLabel} />
-        }
+        heading={projectName ? `Add Posts for ${projectName}` : "Add posts"}
+        description={projectName ? `Create and schedule posts for ${projectName}.` : "Create and schedule multiple posts in one go."}
+        backButton={<BackLinkButton to={backPath} label={backLabel} />}
         actions={
-          <Button
-            className="rounded-full"
-            onClick={() => void saveAll()}
-            disabled={!canSave || isSaving}
-          >
-            {isSaving
-              ? "Creating..."
-              : drafts.length > 1
-                ? `Save ${drafts.length} posts`
-                : "Save post"}
+          <Button className="rounded-full" onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
+            {isSaving ? "Creating..." : drafts.length > 1 ? `Save ${drafts.length} posts` : "Save post"}
           </Button>
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
-
       <div className="grid min-h-[28rem] gap-6 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-border bg-card p-4 shadow-xs">
-          <AddPostsDayList
+          <AddPostsList
             drafts={drafts}
-            activeDayId={activeDayId}
+            activeId={activeDraft.id}
             disabled={isSaving}
-            onSelectDay={selectDay}
-            onAddDay={addDay}
-            onRequestRemoveDay={setRemoveDayId}
+            onSelect={setActiveId}
+            onAdd={addDraft}
+            onRemove={setRemovingDraft}
           />
         </aside>
 
         <section className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
-          {activeDraft ? (
-            <PostDialogFormFields
-              values={activeDraft.values}
-              statusOptions={statusOptions}
-              disabled={isSaving}
-              preloadOptions
-              lockProject={lockProject}
-              patchValues={patchActiveValues}
-            />
-          ) : null}
+          <PostFormFields form={activeDraft.form} setForm={setActiveForm} disabled={isSaving} lockProject={isProjectLocked} />
         </section>
       </div>
 
-      <ConfirmationModal
-        open={removeDayId != null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setRemoveDayId(null);
-          }
-        }}
-        title="Remove this post?"
-        description={`Remove ${removeLabel} from this batch? Unsaved details for that post will be lost.`}
-        confirmLabel="Remove"
-        confirmVariant="destructive"
-        onConfirm={async () => {
-          confirmRemoveDay();
-        }}
+      <RemoveDraftDialog
+        draft={removingDraft}
+        onClose={() => setRemovingDraft(null)}
+        onRemove={() => setDrafts(drafts.filter((draft) => draft.id !== removingDraft.id))}
       />
     </PageContent>
   );

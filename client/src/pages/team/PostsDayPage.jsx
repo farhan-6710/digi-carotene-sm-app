@@ -1,45 +1,40 @@
+import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Plus } from "lucide-react";
-import { useMemo } from "react";
+import { Link, useParams, useSearchParams } from "react-router";
 
+import { PageContent } from "@/components/layout/PageContent";
 import { DayPostsTable } from "@/components/posts/DayPostsTable";
-import {
-  buildAddPostsPath,
-  buildPostDetailPath,
-  buildPostsManagementPath,
-  parsePostsDayDateParam,
-} from "@/constants/routes/postsRoutes";
-import { usePostsDayQuery } from "@/hooks/posts/usePostsDayQuery";
-import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
-import { usePermissions } from "@/hooks/shared/usePermissions";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { buildAddPostsPath, buildPostsManagementPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchPosts } from "@/services/posts/postsService";
+import { fetchProjectsScoped } from "@/services/projects/projectsService";
+import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 
+// The posts of one day
 export function PostsDayPage() {
-  const navigate = useNavigate();
-  const { date: dateParam } = useParams();
+  const { date } = useParams();
   const [searchParams] = useSearchParams();
-  const day = parsePostsDayDateParam(dateParam);
   const { can } = usePermissions();
-  const {
-    selectedClientIds,
-    selectedProjectIds,
-    setSelectedClientIds,
-    setSelectedProjectIds,
-  } = usePostsFilterParams();
+  const filters = usePostsFilterParams();
+  const day = parsePostsDayDateParam(date);
 
-  const { posts, projects, isLoading, error, reload } = usePostsDayQuery(day);
+  // Fetch the posts of this day, and the projects for the filters
+  const posts = useQuery({
+    queryKey: QUERY_KEYS.POSTS_LIST(date, date),
+    queryFn: () => fetchPosts({ from: date, to: date }),
+    enabled: day !== null,
+  });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const error = posts.error ?? projects.error;
 
-  const filteredPosts = useMemo(
-    () => filterPostsByScope(posts, projects, { clientIds: selectedClientIds, projectIds: selectedProjectIds }),
-    [posts, projects, selectedClientIds, selectedProjectIds],
-  );
   const backButton = (
     <BackLinkButton to={buildPostsManagementPath(day ?? undefined, searchParams)} label="Back to posts" />
   );
@@ -47,28 +42,18 @@ export function PostsDayPage() {
   if (!day) {
     return (
       <section className="space-y-4">
-        <PageHeader
-          backButton={backButton}
-        />
+        <PageHeader backButton={backButton} />
         <ErrorBanner message="That date is invalid. Pick a day from the posts calendar." />
       </section>
     );
   }
 
-  if (isLoading) {
-    return (
-      <DetailPageLoading
-        backButton={backButton}
-      />
-    );
-  }
-
-  const dayLabel = format(day, "EEEE, MMMM d, yyyy");
+  if (posts.isPending || projects.isPending) return <DetailPageLoading backButton={backButton} />;
 
   return (
     <PageContent>
       <PageHeader
-        heading={dayLabel}
+        heading={format(day, "EEEE, MMMM d, yyyy")}
         description={`Review and manage every post scheduled for ${format(day, "MMMM d")}.`}
         backButton={backButton}
         actions={
@@ -83,20 +68,19 @@ export function PostsDayPage() {
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? (
+        <ErrorBanner message={error.message} onRetry={() => void Promise.all([posts.refetch(), projects.refetch()])} />
+      ) : null}
 
-      {error && posts.length === 0 ? null : (
+      {posts.isLoadingError || projects.isLoadingError ? null : (
         <DayPostsTable
-          posts={filteredPosts}
-          projects={projects}
-          isLoading={isLoading}
+          posts={filterPostsByScope(posts.data, projects.data, {
+            clientIds: filters.selectedClientIds,
+            projectIds: filters.selectedProjectIds,
+          })}
+          projects={projects.data}
           canDelete={can("posts.delete")}
-          reload={reload}
-          selectedClientIds={selectedClientIds}
-          selectedProjectIds={selectedProjectIds}
-          onClientChange={setSelectedClientIds}
-          onProjectChange={setSelectedProjectIds}
-          onOpenPost={(post) => navigate(buildPostDetailPath(post.id))}
+          filters={filters}
         />
       )}
     </PageContent>

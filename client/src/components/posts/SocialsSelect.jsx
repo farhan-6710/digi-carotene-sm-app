@@ -18,6 +18,9 @@ export function SocialsSelect({
   const [open, setOpen] = useState(false);
   const safeValue = Array.isArray(value) ? value : [];
 
+  // An old post can have a platform that is no longer in the list. It is shown too, so it can be taken off
+  const platforms = [...new Set([...SOCIAL_PLATFORMS, ...safeValue])];
+
   const togglePlatform = (platform) => {
     if (safeValue.includes(platform)) {
       onChange(safeValue.filter((p) => p !== platform));
@@ -67,7 +70,7 @@ export function SocialsSelect({
           align="start"
         >
           <div className="flex flex-col gap-1">
-            {SOCIAL_PLATFORMS.map((platform) => {
+            {platforms.map((platform) => {
               const isSelected = safeValue.includes(platform);
 
               return (

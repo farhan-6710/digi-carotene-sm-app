@@ -5,9 +5,8 @@ import { NotificationsTable } from "@/components/notifications/NotificationsTabl
 import { PendingApprovals } from "@/components/notifications/PendingApprovals";
 import { buildTaskDetailPath, TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchNotifications, markNotificationRead } from "@/services/notifications/notificationsService";
-import { fetchPendingApprovalsForReviewer } from "@/services/posts/postApprovalsService";
+import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import {
   getApprovalNotificationIds,
   getPostDigestNotifications,
@@ -19,17 +18,13 @@ const getTaskPath = ({ related_id }) => (related_id ? buildTaskDetailPath(relate
 
 // Post approvals to review, and the unread notifications about tasks and posts
 export function NotificationsPage() {
-  const { teamMemberId, teamRole } = useAuth();
   const queryClient = useQueryClient();
 
   // Fetch the unread notifications using the notifications API
   const notifications = useQuery({ queryKey: QUERY_KEYS.NOTIFICATIONS_LIST, queryFn: fetchNotifications });
 
-  // Fetch the pending approvals. Someone without a team member id or role reviews nothing
-  const approvals = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_APPROVALS(teamMemberId, teamRole),
-    queryFn: () => (teamMemberId && teamRole ? fetchPendingApprovalsForReviewer(teamMemberId, teamRole) : []),
-  });
+  // Fetch the posts that wait for this member's approval
+  const approvals = useQuery({ queryKey: QUERY_KEYS.NOTIFICATIONS_APPROVALS, queryFn: fetchPostApprovals });
 
   // Dismiss a notification. It stays busy until the list is loaded again without it
   const dismissMutation = useMutation({

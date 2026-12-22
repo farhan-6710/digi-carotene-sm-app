@@ -1,45 +1,43 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { Pencil } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
+import { PageContent } from "@/components/layout/PageContent";
 import { PostContentDetails } from "@/components/posts/PostContentDetails";
-import { PostDetailSummary } from "@/components/posts/PostDetailSummary";
 import { PostDetailBackButton } from "@/components/posts/PostDetailBackButton";
-import { PostDialog } from "@/components/posts/PostDialog";
-import {
-  buildPostsDayPath,
-  buildPostsManagementPath,
-  POSTS_MANAGEMENT_PATH,
-} from "@/constants/routes/postsRoutes";
-import { usePostDetailQuery } from "@/hooks/posts/usePostDetailQuery";
-import { usePostDialog } from "@/hooks/posts/usePostDialog";
+import { PostDetailSummary } from "@/components/posts/PostDetailSummary";
+import { PostFormDialog } from "@/components/posts/PostFormDialog";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { Button } from "@/components/ui/button";
+import { buildPostsDayPath, buildPostsManagementPath, POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchPostDetail } from "@/services/posts/postDetailService";
 import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
-import { Button } from "@/components/ui/button";
 
+// One post: its schedule, platforms and links, and the content from its production plan
 export function PostDetailPage() {
-  const { postId = "" } = useParams();
+  const { postId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
-  const { post, contentView, isLoading, error, setError, reload } =
-    usePostDetailQuery(postId);
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
-  const scheduleDate = post ? parseUrlDateParam(post.to_be_posted_date) : null;
-  const fallbackTo = scheduleDate ? buildPostsDayPath(scheduleDate) : POSTS_MANAGEMENT_PATH;
-  const backLabel = scheduleDate ? "Back" : "Back to calendar";
+  // Fetch the post with its content
+  const detail = useQuery({ queryKey: QUERY_KEYS.POST(postId), queryFn: () => fetchPostDetail(postId) });
+  const post = detail.data?.post;
+  const error = detail.error?.message;
+  const retry = () => void detail.refetch();
 
-  const { openEditDialogFromPost, dialog } = usePostDialog({ slots: [], reload, setError });
-
-  const backButton = <PostDetailBackButton fallbackTo={fallbackTo} label={backLabel} />;
-
-  if (isLoading && !post) {
-    return <DetailPageLoading backButton={backButton} />;
+  if (detail.isPending) {
+    return (
+      <DetailPageLoading backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />} />
+    );
   }
 
   if (!post) {
@@ -50,42 +48,27 @@ export function PostDetailPage() {
           description="Post details and schedule."
           backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />}
         />
-        <ErrorBanner message={error ?? "Post not found."} />
+        <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
       </section>
     );
   }
 
-  const heading = post.post_title?.trim() || "Untitled post";
-  const description = scheduleDate
-    ? `Scheduled for ${format(scheduleDate, "MMMM d, yyyy")}.`
-    : "Review schedule, platforms, and publish details for this post.";
+  const day = parseUrlDateParam(post.to_be_posted_date);
+  const dayPath = buildPostsDayPath(day);
 
   return (
     <PageContent>
       <PageHeader
-        heading={heading}
-        description={description}
-        backButton={backButton}
+        heading={post.post_title?.trim() || "Untitled post"}
+        description={`Scheduled for ${format(day, "MMMM d, yyyy")}.`}
+        backButton={<PostDetailBackButton fallbackTo={dayPath} label="Back" />}
         actions={
           <>
             <Button asChild variant="outline">
-              <Link
-                to={
-                  scheduleDate
-                    ? buildPostsManagementPath(scheduleDate)
-                    : POSTS_MANAGEMENT_PATH
-                }
-              >
-                Calendar
-              </Link>
+              <Link to={buildPostsManagementPath(day)}>Calendar</Link>
             </Button>
             {can("posts.update") ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="rounded-full"
-                onClick={() => openEditDialogFromPost(post)}
-              >
+              <Button type="button" variant="outline" className="rounded-full" onClick={() => setIsFormOpen(true)}>
                 <Pencil className="mr-2 size-4" />
                 Edit
               </Button>
@@ -94,23 +77,18 @@ export function PostDetailPage() {
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
         <PostDetailSummary post={post} />
-        {contentView ? <PostContentDetails content={contentView} /> : null}
+        {detail.data.content ? <PostContentDetails content={detail.data.content} /> : null}
       </div>
 
-      <PostDialog
-        {...dialog}
-        onDelete={
-          dialog.onDelete
-            ? async () => {
-                await dialog.onDelete?.();
-                navigateBackOrFallback(navigate, location, fallbackTo);
-              }
-            : undefined
-        }
+      <PostFormDialog
+        post={post}
+        open={isFormOpen}
+        onOpenChange={setIsFormOpen}
+        onDeleted={() => navigateBackOrFallback(navigate, location, dayPath)}
       />
     </PageContent>
   );

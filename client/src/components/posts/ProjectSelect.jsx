@@ -1,31 +1,15 @@
 import { FolderKanban } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 
-import { useAuth } from "@/hooks/auth/useAuth";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 import { fetchProjectsScoped } from "@/services/projects/projectsService";
 import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
 import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { ComboBox } from "@/components/shared/ComboBox";
 
-export function ProjectSelect({
-  id,
-  value,
-  onChange,
-  disabled = false,
-  preload = false,
-  selectedLabel,
-}) {
-  const { teamRole, teamMemberId } = useAuth();
-  const loadProjects = useCallback(
-    () => fetchProjectsScoped(teamRole, teamMemberId),
-    [teamRole, teamMemberId],
-  );
-
-  const { items: projects, isLoading, handleOpenChange } = useLazyEntityList(
-    loadProjects,
-    { preload },
-  );
+// Picks one of the user's own social media projects, for a post. The list loads at once
+export function ProjectSelect({ value, onChange, disabled = false, selectedLabel }) {
+  const { items: projects, isLoading, handleOpenChange } = useLazyEntityList(fetchProjectsScoped, { preload: true });
 
   const options = useMemo(() => {
     const seedOptions = value
@@ -49,7 +33,6 @@ export function ProjectSelect({
 
   return (
     <ComboBox
-      id={id}
       value={value}
       onChange={(projectId) => {
         const label =

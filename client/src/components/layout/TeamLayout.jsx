@@ -11,7 +11,6 @@ import { QuickAdd } from "@/components/tasks/QuickAdd";
 import { TaskShortcutsSheet } from "@/components/tasks/TaskShortcutsSheet";
 import { TaskSearch } from "@/components/tasks/TaskSearch";
 import { TeamHeaderActions } from "@/components/layout/TeamHeaderActions";
-import { TeamReviewerAccessProvider } from "@/providers/TeamReviewerAccessProvider";
 import { useTeamSidebar } from "@/hooks/layout/useTeamSidebar";
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/utils/shared/salesRoleAccess";
@@ -45,19 +44,17 @@ function TeamSidebarLayout() {
 
 export function TeamLayout() {
   return (
-    <TeamReviewerAccessProvider>
-      <GrowthPortalProvider
-        basePath={teamGrowthBasePath}
-        canManageAccounts={true}
-      >
-        <GrowthSelectedAccountProvider>
-          <GrowthSelectedAdAccountProvider>
-            <ChatPanelProvider>
-              <TeamSidebarLayout />
-            </ChatPanelProvider>
-          </GrowthSelectedAdAccountProvider>
-        </GrowthSelectedAccountProvider>
-      </GrowthPortalProvider>
-    </TeamReviewerAccessProvider>
+    <GrowthPortalProvider
+      basePath={teamGrowthBasePath}
+      canManageAccounts={true}
+    >
+      <GrowthSelectedAccountProvider>
+        <GrowthSelectedAdAccountProvider>
+          <ChatPanelProvider>
+            <TeamSidebarLayout />
+          </ChatPanelProvider>
+        </GrowthSelectedAdAccountProvider>
+      </GrowthSelectedAccountProvider>
+    </GrowthPortalProvider>
   );
 }

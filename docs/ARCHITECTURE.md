@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, notifications, to-dos; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, notifications, to-dos; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -113,7 +113,26 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - An update changes the team first and then the project, because a manager who hands the project over may no longer change it afterwards. For the same reason the answer is `{ success: true }`, not the project. The steps are separate queries, not one transaction.
 - Someone can read a project through one of its tasks. It is not in their list, and the project page says "Project not found."
 - After any change, call `refreshProjects(queryClient)`: it refreshes the project pages, and the client and team member pages that show projects.
-- Still on the bridge until posts move: the posts on the project page (`projectDetailService`).
+
+## Posts and approvals
+
+| Address | Does |
+|---------|------|
+| `GET /posts` | the posts of the member's own projects: all for an admin. `?all=true` gives every post they may open. Filters: `project_id`, `client_id`, `from`, `to`, `status` |
+| `POST /posts` | add a post. Answers the post, or `{ needs_approval: true }` when it became an approval request |
+| `GET`, `PUT`, `DELETE /posts/:id` | one post |
+| `PUT /posts/:id/status` | change only the status |
+| `GET /post-approvals`, `GET /post-approvals/count` | the requests that wait for the member's review: all for an admin, else those of the projects they manage |
+| `PUT /post-approvals/:id` | `{ status: "approved" }`, or `{ status: "rejected", rejection_reason }` |
+
+- **India time decides.** The server compares a new post with its own clock in Asia/Kolkata (`lib/indiaTime.js`). An SM executive's post in the past becomes a request, and the admins and the project manager get a notification. If that notification fails, the request stays.
+- Changing the status to posted saves the date and time of that moment; every other status clears them.
+- `post_payload` of a request keeps its old shape, with names such as `toBePostedOn`: live rows hold it. Approving checks those values again.
+- Approving first creates the post, then marks the request, but only while it is pending. When two people review at once, the second answer is 409 and its post is deleted again.
+- `GET /posts` reads 1,000 rows at a time until it has them all (`lib/getAllRows.js`).
+- The Add Posts page saves one by one. When one fails, the ones before it leave the page, so a second try does not add them twice.
+- After any change, call `refreshPosts(queryClient)`: it refreshes the posts, the project pages, the bell and the approvals.
+- Still on the bridge until their areas move: the production plan content on the post page (`postDetailService`), and the posts in reports and share links.
 
 ## Notifications and to-dos
 
@@ -123,12 +142,11 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 | `GET /notifications/count` | how many of them the bell counts: all but approvals |
 | `POST /notifications` | send up to 500 notifications to team members |
 | `PUT /notifications/:id` | mark one as read |
-| `PUT /notifications/related/:relatedId` | mark all about one post approval as read, for every reviewer |
 | `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
 
 - The bell shows the pending approvals plus `GET /notifications/count`. When either fails on the first load, it shows no number.
-- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. `createNotifications` and `markNotificationsReadByRelatedId` do that themselves, for posts and tasks. The bell also listens to `POST_APPROVALS_UPDATED_EVENT`.
-- Still on the bridge until posts move: loading, counting and reviewing the pending approvals (`services/posts/`).
+- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. `createNotifications` does that itself, for tasks.
+- Reviewing a post approval also marks its notifications as read, for every reviewer.
 
 ## Edge functions
 

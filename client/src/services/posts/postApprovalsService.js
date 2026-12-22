@@ -1,58 +1,28 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
-import { mapDbRowToPostApprovalRequest } from "@/utils/posts/postApprovalDb";
-import { canReviewPostApprovalRequest } from "@/utils/posts/postApprovalRules";
+import axios from "axios";
 
-export async function fetchPendingApprovalsForReviewer(teamMemberId, teamRole) {
-  const { data, error } = await supabase
-    .from(DB.POST_APPROVAL_REQUESTS.TABLE)
-    .select(DB.POST_APPROVAL_REQUESTS.SELECT)
-    .eq("status", "pending")
-    .order("created_at", { ascending: true });
+import { API_URL } from "@/constants/API";
 
-  if (error) throw error;
-
-  const requests = (data ?? []).map((row) => mapDbRowToPostApprovalRequest(row));
-
-  return requests.filter((request) =>
-    canReviewPostApprovalRequest(teamRole, teamMemberId, request.project_manager_id),
-  );
+// Get the posts that wait for the signed-in member's approval, oldest first
+export async function fetchPostApprovals() {
+  const res = await axios({ url: API_URL.GET_POST_APPROVALS.url, method: API_URL.GET_POST_APPROVALS.type });
+  return res.data;
 }
 
-export async function countPendingApprovalsForReviewer(teamMemberId, teamRole) {
-  if (teamRole === "admin") {
-    const { count, error } = await supabase
-      .from(DB.POST_APPROVAL_REQUESTS.TABLE)
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending");
-
-    if (error) throw error;
-
-    return count ?? 0;
-  }
-
-  if (teamRole === "manager") {
-    const { count, error } = await supabase
-      .from(DB.POST_APPROVAL_REQUESTS.TABLE)
-      .select("id, projects:sm_projects!inner(manager_id)", { count: "exact", head: true })
-      .eq("status", "pending")
-      .eq("projects.manager_id", teamMemberId);
-
-    if (error) throw error;
-
-    return count ?? 0;
-  }
-
-  return 0;
+// Count them for the bell
+export async function fetchPostApprovalsCount() {
+  const res = await axios({
+    url: API_URL.GET_POST_APPROVALS_COUNT.url,
+    method: API_URL.GET_POST_APPROVALS_COUNT.type,
+  });
+  return res.data.count;
 }
 
-export async function managesAnyProject(teamMemberId) {
-  const { count, error } = await supabase
-    .from(DB.PROJECTS.TABLE)
-    .select("id", { count: "exact", head: true })
-    .eq("manager_id", teamMemberId);
-
-  if (error) throw error;
-
-  return (count ?? 0) > 0;
+// Approve or reject a request. data: { status: "approved" } or { status: "rejected", rejection_reason }
+export async function reviewPostApproval(id, data) {
+  const res = await axios({
+    url: `${API_URL.REVIEW_POST_APPROVAL.url}/${id}`,
+    method: API_URL.REVIEW_POST_APPROVAL.type,
+    data,
+  });
+  return res.data;
 }

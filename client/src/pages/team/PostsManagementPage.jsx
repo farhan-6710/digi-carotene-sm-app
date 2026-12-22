@@ -1,94 +1,115 @@
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router";
 
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { PostsCalendar } from "@/components/posts/PostsCalendar";
 import { PostsCalendarToolbar } from "@/components/posts/PostsCalendarToolbar";
 import { PostsDaysListTable } from "@/components/posts/PostsDaysListTable";
-import { PostsManagementFiltersBar } from "@/components/posts/PostsManagementFiltersBar";
-import { PostsManagementWeeksTable } from "@/components/posts/PostsManagementWeeksTable";
-import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
-import { statusColors, statusText } from "@/constants/posts/postsManagement";
-import { usePostsManagementPage } from "@/hooks/posts/usePostsManagementPage";
-import { usePermissions } from "@/hooks/shared/usePermissions";
-import { PageContent } from "@/components/layout/PageContent";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { PostsFilters } from "@/components/posts/PostsFilters";
+import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
+import { buildAddPostsPath, buildPostDetailPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchPosts, getMonthDays } from "@/services/posts/postsService";
+import { fetchProjectsScoped } from "@/services/projects/projectsService";
+import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
+import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import {
+  buildPostsDateSearchParams,
+  parsePostsDateFromSearchParams,
+  parsePostsListDateRange,
+  setPostsListDateRange,
+} from "@/utils/posts/postsManagementUrlParams";
 
+// The Postings Calendar: the posts of a month, as a calendar or as a list of days
 export function PostsManagementPage() {
+  const navigate = useNavigate();
   const { can } = usePermissions();
-  const { listView, setListView, filters, listDateRange, calendar, isLoading, error, projects, getSlot, goToDay, goToPost } =
-    usePostsManagementPage();
-  const { year, month } = calendar;
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [listView, setListView] = useState(false);
+  const filters = usePostsFilterParams();
+  const listRange = parsePostsListDateRange(searchParams);
 
-  const weeksTable = (
-    <PostsManagementWeeksTable
+  // The day in the address decides the month. Without one, it is today
+  const dateInAddress = parsePostsDateFromSearchParams(searchParams);
+  const selectedDate = dateInAddress ?? new Date();
+  const year = selectedDate.getFullYear();
+  const month = selectedDate.getMonth() + 1;
+  const { from, to } = getMonthDays(year, month);
+
+  const selectDate = (date) => setSearchParams(buildPostsDateSearchParams(date, searchParams), { replace: true });
+
+  // Put today in the address when it has no day yet
+  useEffect(() => {
+    if (dateInAddress) return;
+    setSearchParams(buildPostsDateSearchParams(new Date(), searchParams), { replace: true });
+  }, [dateInAddress, searchParams, setSearchParams]);
+
+  // Fetch the posts of this month, and the projects for the filters
+  const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const isLoading = posts.isPending || projects.isPending;
+
+  const changeListRange = (range) => {
+    const next = new URLSearchParams(searchParams);
+    setPostsListDateRange(next, range);
+    setSearchParams(next, { replace: true });
+  };
+
+  // Keep the day in the address, so "Back" returns to it
+  const openDay = (date) => {
+    selectDate(date);
+    navigate(buildPostsDayPath(date, searchParams));
+  };
+
+  const postsByDate = groupPostsByDate(
+    filterPostsByScope(posts.data ?? [], projects.data ?? [], {
+      clientIds: filters.selectedClientIds,
+      projectIds: filters.selectedProjectIds,
+      status: filters.statusFilter,
+    }),
+  );
+  const calendar = (
+    <PostsCalendar
       year={year}
       month={month}
-      weeks={calendar.calendarWeeks}
-      selectedDate={calendar.selectedDate}
-      getSlot={getSlot}
-      onOpenDay={goToDay}
-      onOpenPost={goToPost}
-      statusColors={statusColors}
-      statusText={statusText}
+      selectedDate={selectedDate}
+      postsByDate={postsByDate}
+      onOpenDay={openDay}
+      onOpenPost={(postId) => navigate(buildPostDetailPath(postId))}
     />
+  );
+  const list = (
+    <PostsDaysListTable year={year} month={month} isLoading={isLoading} listRange={listRange} postsByDate={postsByDate} />
   );
 
   return (
-    <PageContent>
-      <PageHeader
-        heading="Postings Calendar"
-        description="Browse the content calendar by month. Open any day to review its posts, or open a post for full details."
-        actions={
-          can("posts.create") ? (
-            <Button asChild>
-              <Link to={buildAddPostsPath({ date: new Date() })}>
-                <Plus aria-hidden="true" />
-                Add Post
-              </Link>
-            </Button>
-          ) : null
-        }
-      />
-
+    <PageLayout
+      heading="Postings Calendar"
+      description="Browse the content calendar by month. Open any day to review its posts, or open a post for full details."
+      error={(posts.error ?? projects.error)?.message}
+      onRetry={() => void Promise.all([posts.refetch(), projects.refetch()])}
+      actions={
+        can("posts.create") ? (
+          <Button asChild>
+            <Link to={buildAddPostsPath({ date: new Date() })}>
+              <Plus aria-hidden="true" />
+              Add Post
+            </Link>
+          </Button>
+        ) : null
+      }
+    >
       <div className="flex flex-col gap-3">
-        <PostsCalendarToolbar
-          listView={listView}
-          onListViewChange={setListView}
-          year={year}
-          month={month}
-          onMonthSelect={calendar.selectDate}
-        />
-
-        <PostsManagementFiltersBar
-          projects={projects}
-          selectedClientIds={filters.selectedClientIds}
-          selectedProjectIds={filters.selectedProjectIds}
-          statusFilter={filters.statusFilter}
-          onClientChange={filters.setSelectedClientIds}
-          onProjectChange={filters.setSelectedProjectIds}
-          onStatusChange={filters.setStatusFilter}
-          listView={listView}
-          listDateRange={listDateRange}
-        />
+        <PostsCalendarToolbar listView={listView} onListViewChange={setListView} year={year} month={month} onMonthSelect={selectDate} />
+        <PostsFilters projects={projects.data ?? []} filters={filters} listView={listView} listRange={listRange} onListRangeChange={changeListRange} />
       </div>
 
-      {error ? <ErrorBanner message={error} /> : null}
-
-      {listView ? (
-        <PostsDaysListTable
-          year={year}
-          month={month}
-          isLoading={isLoading}
-          listDateRange={listDateRange.appliedRange}
-          getSlot={getSlot}
-        />
-      ) : isLoading ? (
-        <LoadingSkeleton>{weeksTable}</LoadingSkeleton>
-      ) : (
-        weeksTable
-      )}
-    </PageContent>
+      {posts.isLoadingError || projects.isLoadingError ? null : listView ? list : isLoading ? <LoadingSkeleton>{calendar}</LoadingSkeleton> : calendar}
+    </PageLayout>
   );
 }

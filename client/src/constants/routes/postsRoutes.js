@@ -1,3 +1,4 @@
+import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import {
   parseUrlDateParam,
   serializeUrlDate,
@@ -67,26 +68,21 @@ export function parsePostsDayDateParam(dateParam) {
   return parseUrlDateParam(dateParam ?? null) ?? null;
 }
 
-export function parseAddPostPrefillDate(searchParams) {
-  return parseUrlDateParam(searchParams.get(POSTS_DATE_PARAM)) ?? null;
-}
-
-export function parseAddPostReturnToDay(searchParams) {
-  return searchParams.get(POSTS_FROM_PARAM) === POSTS_FROM_DAY;
-}
-
-export function parseAddPostReturnToProject(searchParams) {
-  return searchParams.get(POSTS_FROM_PARAM) === POSTS_FROM_PROJECT;
-}
-
-export function parseAddPostPrefillProject(searchParams) {
+// What the address of the Add Posts page says: the day and project to start with, and where "Back" goes
+export function readAddPostsAddress(searchParams) {
+  const date = parseUrlDateParam(searchParams.get(POSTS_DATE_PARAM)) ?? null;
+  const openedFrom = searchParams.get(POSTS_FROM_PARAM);
   const projectId = searchParams.get(POSTS_PROJECT_PARAM)?.trim();
-  if (!projectId) {
-    return null;
-  }
+  const project = projectId
+    ? { projectId, projectName: searchParams.get(POSTS_PROJECT_NAME_PARAM)?.trim() ?? "" }
+    : null;
 
-  return {
-    projectId,
-    projectName: searchParams.get(POSTS_PROJECT_NAME_PARAM)?.trim() ?? "",
-  };
+  if (openedFrom === POSTS_FROM_PROJECT) {
+    const backPath = project ? buildProjectDetailPath(projectId) : POSTS_MANAGEMENT_PATH;
+    return { date, project, isProjectLocked: project !== null, backPath, backLabel: "Back to project" };
+  }
+  if (openedFrom === POSTS_FROM_DAY && date) {
+    return { date, project, isProjectLocked: false, backPath: buildPostsDayPath(date), backLabel: "Back to day" };
+  }
+  return { date, project, isProjectLocked: false, backPath: POSTS_MANAGEMENT_PATH, backLabel: "Back to posts" };
 }

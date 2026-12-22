@@ -1,4 +1,4 @@
-import { postApprovalsDirectoryConfig } from "@/constants/posts/postApprovals";
+import { POST_APPROVALS_TABLE } from "@/constants/posts/postApprovalsTable";
 import { PostApprovalsTableRow } from "@/components/posts/PostApprovalsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 
@@ -14,11 +14,11 @@ export function PostApprovalsTable({
 }) {
   return (
     <DataTable
-      title={postApprovalsDirectoryConfig.title}
-      description={postApprovalsDirectoryConfig.description}
-      gridClass={postApprovalsDirectoryConfig.gridClass}
-      columns={[...postApprovalsDirectoryConfig.columns]}
-      emptyMessage={postApprovalsDirectoryConfig.emptyMessage}
+      title={POST_APPROVALS_TABLE.title}
+      description={POST_APPROVALS_TABLE.description}
+      gridClass={POST_APPROVALS_TABLE.gridClass}
+      columns={POST_APPROVALS_TABLE.columns}
+      emptyMessage={POST_APPROVALS_TABLE.emptyMessage}
       isLoading={isLoading}
       isEmpty={requests.length === 0}
     >

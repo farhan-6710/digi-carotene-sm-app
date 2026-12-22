@@ -112,29 +112,22 @@ describe("creating notifications", () => {
 });
 
 describe("marking as read", () => {
-  test("touches only unread rows, sets when, and is fine when nothing was left to mark", async () => {
+  test("touches only the unread row, sets when, and is fine when nothing was left to mark", async () => {
     const calls = fakeSupabase({ [NOTIFICATIONS]: [200, null] });
-    for (const [address, column, id] of [
-      [`/notifications/${ID}`, "id", ID],
-      [`/notifications/related/${TASK_ID}`, "related_id", TASK_ID],
-    ]) {
-      const answer = await send("PUT", address, { token });
-      expect(answer.statusCode).toBe(200);
+    const answer = await send("PUT", `/notifications/${ID}`, { token });
+    expect(answer.statusCode).toBe(200);
 
-      const call = calls.pop();
-      expect(call.method).toBe("PATCH");
-      expect(params(call).get(column)).toBe(`eq.${id}`);
-      expect(params(call).get("status")).toBe("eq.unread");
-      expect(params(call).has("recipient_team_member_id")).toBe(false);
-      expect(call.body).toEqual({ status: "read", read_at: expect.any(String) });
-    }
+    const [call] = calls;
+    expect(call.method).toBe("PATCH");
+    expect(params(call).get("id")).toBe(`eq.${ID}`);
+    expect(params(call).get("status")).toBe("eq.unread");
+    expect(params(call).has("recipient_team_member_id")).toBe(false);
+    expect(call.body).toEqual({ status: "read", read_at: expect.any(String) });
   });
 
   test("is a 404 for a broken id, without asking the database", async () => {
     const calls = fakeSupabase();
-    for (const address of ["/notifications/abc", "/notifications/related/abc"]) {
-      expect((await send("PUT", address, { token })).statusCode).toBe(404);
-    }
+    expect((await send("PUT", "/notifications/abc", { token })).statusCode).toBe(404);
     expect(calls).toHaveLength(0);
   });
 });

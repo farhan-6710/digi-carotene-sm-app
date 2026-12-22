@@ -27,11 +27,16 @@ export const QUERY_KEYS = {
   OTHER_PROJECTS: ["projects", "other"],
   OTHER_PROJECT: (projectId) => ["projects", "other", "one", projectId],
 
-  // The bell and the Notifications page also show the pending approvals, which depend on who reviews them
+  // A list holds the posts of these days, such as a month of the calendar
+  POSTS: ["posts"],
+  POSTS_LIST: (from, to) => ["posts", "list", from, to],
+  POST: (postId) => ["posts", "one", postId],
+
+  // The number on the bell also counts the pending approvals
   NOTIFICATIONS: ["notifications"],
   NOTIFICATIONS_LIST: ["notifications", "list"],
-  NOTIFICATIONS_COUNT: (teamMemberId, teamRole) => ["notifications", "count", teamMemberId, teamRole],
-  NOTIFICATIONS_APPROVALS: (teamMemberId, teamRole) => ["notifications", "approvals", teamMemberId, teamRole],
+  NOTIFICATIONS_COUNT: ["notifications", "count"],
+  NOTIFICATIONS_APPROVALS: ["notifications", "approvals"],
 
   TODOS: ["todos"],
 };

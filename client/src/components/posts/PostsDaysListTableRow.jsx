@@ -1,4 +1,4 @@
-import { POSTS_DAYS_LIST_ROW_GRID_CLASS } from "@/constants/posts/postsDaysListDirectory";
+import { POSTS_DAYS_LIST_TABLE } from "@/constants/posts/postsDaysListTable";
 import {
   statusColors,
   statusLabels,
@@ -19,7 +19,7 @@ export function PostsDaysListTableRow({
       to={href}
       className={cn(
         "grid grid-cols-1 items-center gap-2 px-4 py-3 sm:items-center sm:gap-4 sm:px-6 sm:py-4",
-        POSTS_DAYS_LIST_ROW_GRID_CLASS,
+        POSTS_DAYS_LIST_TABLE.gridClass,
       )}
     >
       <div className="min-w-0">

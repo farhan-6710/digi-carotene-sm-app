@@ -1,6 +1,7 @@
 import { isId } from "../lib/checkId";
 import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { isFilled } from "../lib/isFilled";
+import { saveNotifications } from "../lib/saveNotifications";
 
 const COLUMNS = "id, notification_type, title, message, related_id, created_at";
 const TYPES = ["approval", "post_digest", "task", "task_digest"];
@@ -9,8 +10,6 @@ const TYPES = ["approval", "post_digest", "task", "task_digest"];
 const COUNTED_TYPES = ["post_digest", "task", "task_digest"];
 
 const MAX_NOTIFICATIONS = 500;
-const MAX_TITLE_LENGTH = 200;
-const MAX_MESSAGE_LENGTH = 2000;
 
 // True when this can be saved as a notification
 function isValidNotification(notification) {
@@ -22,18 +21,6 @@ function isValidNotification(notification) {
     isFilled(message) &&
     (related_id == null || isId(related_id))
   );
-}
-
-// The columns to save. A text that is too long is cut, because the task or post it is about is already saved
-function toColumns({ recipient_team_member_id, notification_type, title, message, related_id }) {
-  return {
-    recipient_team_member_id,
-    notification_type,
-    title: title.slice(0, MAX_TITLE_LENGTH),
-    message: message.slice(0, MAX_MESSAGE_LENGTH),
-    related_id: related_id ?? null,
-    status: "unread",
-  };
 }
 
 // Get the signed-in member's unread notifications, newest first.
@@ -75,7 +62,7 @@ export async function getNotificationsCount(_req, res) {
   res.json({ count: count ?? 0 });
 }
 
-// Create notifications for team members. The rows are not read back: the sender may not see them
+// Create notifications for team members
 export async function createNotifications(req, res) {
   const notifications = req.body;
   const isValid =
@@ -85,7 +72,7 @@ export async function createNotifications(req, res) {
     notifications.every(isValidNotification);
   if (!isValid) return res.status(400).json({ error: "These notifications can't be sent." });
 
-  await res.locals.supabase.from("notifications").insert(notifications.map(toColumns)).throwOnError();
+  await saveNotifications(res.locals.supabase, notifications);
   res.status(201).json({ success: true });
 }
 
@@ -95,18 +82,6 @@ export async function markNotificationRead(req, res) {
     .from("notifications")
     .update({ status: "read", read_at: new Date().toISOString() })
     .eq("id", req.params.id)
-    .eq("status", "unread")
-    .throwOnError();
-  res.json({ success: true });
-}
-
-// Mark every notification about one thing as read, such as a reviewed post approval.
-// Admins and managers do this for all reviewers, so it does not ask only for their own
-export async function markRelatedNotificationsRead(req, res) {
-  await res.locals.supabase
-    .from("notifications")
-    .update({ status: "read", read_at: new Date().toISOString() })
-    .eq("related_id", req.params.relatedId)
     .eq("status", "unread")
     .throwOnError();
   res.json({ success: true });

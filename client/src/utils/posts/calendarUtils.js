@@ -6,22 +6,6 @@ import {
   startOfMonth,
 } from "date-fns";
 
-export function toCalendarParts(date) {
-  return {
-    year: date.getFullYear(),
-    month: date.getMonth() + 1,
-    date: date.getDate(),
-  };
-}
-
-export function isSameCalendarDay(a, year, month, date) {
-  return (
-    a.getFullYear() === year &&
-    a.getMonth() + 1 === month &&
-    a.getDate() === date
-  );
-}
-
 export function getDayLabel(year, month, date) {
   return format(new Date(year, month - 1, date), "EEE");
 }
@@ -63,8 +47,4 @@ export function buildMonthWeeks(year, month) {
       dates,
     };
   });
-}
-
-export function formatMonthDayLabel(year, month, date) {
-  return format(new Date(year, month - 1, date), "MMMM d");
 }

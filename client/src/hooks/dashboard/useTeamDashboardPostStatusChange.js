@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { updatePostStatus } from "@/services/posts/postMutationsService";
+import { updatePostStatus } from "@/services/posts/postsService";
 import { showToast } from "@/utils/shared/showToast";
 
 export function useTeamDashboardPostStatusChange() {
