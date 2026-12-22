@@ -52,10 +52,10 @@ export function buildCampaignLearningView(input) {
 
   // Same window as KPI cards — chart used to ignore rangeDays and looked empty/odd.
   const chartSource = [...currentRows].sort((a, b) =>
-    a.date.localeCompare(b.date),
+    a.metric_date.localeCompare(b.metric_date),
   );
   const chartPoints = chartSource.map((row) => ({
-    date: row.date.slice(0, 10),
+    date: row.metric_date.slice(0, 10),
     value: readKpiValue(kpisFromMetricRows([row]), input.chartKpi),
   }));
 
@@ -65,10 +65,10 @@ export function buildCampaignLearningView(input) {
     platform: input.account.platform,
     status: input.status,
     objective: input.objective,
-    clientName: input.account.clientName,
-    currencyCode: input.account.currencyCode,
-    lastSyncedAt: input.account.lastSyncedAt,
-    isStale: isSyncStale(input.account.lastSyncedAt),
+    clientName: input.account.client_name,
+    currencyCode: input.account.currency_code,
+    lastSyncedAt: input.account.last_synced_at,
+    isStale: isSyncStale(input.account.last_synced_at),
     learningMode,
     kpiConfig: input.kpiConfig,
     benchmark: input.benchmark,

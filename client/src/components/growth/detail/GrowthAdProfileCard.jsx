@@ -8,6 +8,7 @@ import {
   summaryOrDash,
 } from "@/utils/growth/shared/detailStatFormat";
 
+// The card of one ad: its creative and totals, then its days
 export function GrowthAdProfileCard({
   view,
   platform = "meta_ads",
@@ -20,14 +21,14 @@ export function GrowthAdProfileCard({
   const isGoogle = platform === "google_ads";
   const details = isGoogle
     ? [
-        { label: "Ad account", value: view.adAccountName },
-        { label: "Ad ID", value: view.adId },
+        { label: "Ad account", value: view.account_name },
+        { label: "Ad ID", value: view.ad_id },
       ]
     : [
-        { label: "Ad account", value: view.adAccountName },
-        { label: "Primary text", value: summaryOrDash(view.primaryText) },
+        { label: "Ad account", value: view.account_name },
+        { label: "Primary text", value: summaryOrDash(view.primary_text) },
         { label: "Headline", value: summaryOrDash(view.headline) },
-        { label: "Ad ID", value: view.adId },
+        { label: "Ad ID", value: view.ad_id },
       ];
 
   return (
@@ -39,7 +40,7 @@ export function GrowthAdProfileCard({
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold tracking-tight">
-              {view.adName}
+              {view.ad_name}
             </h2>
             <StatusBadge status={view.status} />
           </div>
@@ -50,11 +51,11 @@ export function GrowthAdProfileCard({
           </p>
         </div>
 
-        {view.thumbnailUrl ? (
+        {view.thumbnail_url ? (
           <div className="border-b border-border px-4 py-4 sm:px-5">
             <img
-              src={view.thumbnailUrl}
-              alt={view.adName}
+              src={view.thumbnail_url}
+              alt={view.ad_name}
               className="max-h-56 rounded-lg border border-border object-cover"
             />
           </div>
@@ -65,7 +66,7 @@ export function GrowthAdProfileCard({
             <GrowthDetailStat
               key={item.label}
               label={item.label}
-              value={formatDetailStatValue(item.format, view[item.key], view.currencyCode)}
+              value={formatDetailStatValue(item.format, view[item.key], view.currency_code)}
               valueClassName={item.valueClassName}
               className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />
@@ -86,7 +87,7 @@ export function GrowthAdProfileCard({
 
       <AdDailyMetricsTable
         rows={view.dailyRows}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         breakdowns={breakdowns}
         onBreakdownsChange={onBreakdownsChange}
         demographicView={demographicView}

@@ -18,8 +18,8 @@ export function buildCampaignRows(rows) {
   const byCampaign = new Map();
 
   for (const row of rows) {
-    const current = byCampaign.get(row.campaignId) ?? {
-      name: row.campaignName,
+    const current = byCampaign.get(row.campaign_id) ?? {
+      name: row.campaign_name,
       status: row.status,
       objective: row.objective,
       spend: 0,
@@ -27,14 +27,14 @@ export function buildCampaignRows(rows) {
       clicks: 0,
       conversions: 0,
     };
-    current.name = row.campaignName;
+    current.name = row.campaign_name;
     current.status = row.status;
     if (row.objective) current.objective = row.objective;
     current.spend += row.spend;
     current.impressions += row.impressions;
     current.clicks += row.clicks;
     current.conversions += row.conversions;
-    byCampaign.set(row.campaignId, current);
+    byCampaign.set(row.campaign_id, current);
   }
 
   return [...byCampaign.entries()]

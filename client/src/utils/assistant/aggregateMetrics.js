@@ -1,6 +1,6 @@
 export function filterByDateRange(rows, from, to) {
   return rows.filter((row) => {
-    const day = row.metricDate ?? row.date ?? "";
+    const day = row.metric_date ?? "";
     if (!day) return true;
     if (from && day < from) return false;
     if (to && day > to) return false;

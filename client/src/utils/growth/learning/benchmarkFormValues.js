@@ -17,7 +17,7 @@ export function currentWindowKpis(dailyRows) {
   const from = new Date(`${today}T00:00:00Z`);
   from.setUTCDate(from.getUTCDate() - 6);
   const fromStr = from.toISOString().slice(0, 10);
-  const rows = dailyRows.filter((r) => r.date.slice(0, 10) >= fromStr);
+  const rows = dailyRows.filter((r) => r.metric_date.slice(0, 10) >= fromStr);
   return kpisFromMetricRows(rows);
 }
 

@@ -16,7 +16,7 @@ function addDays(dateStr, days) {
 function lastNCompleteDays(dailyRows, n) {
   const today = new Date().toISOString().slice(0, 10);
   const latestAllowed = addDays(today, -1);
-  const byDate = new Map(dailyRows.map((r) => [r.date.slice(0, 10), r]));
+  const byDate = new Map(dailyRows.map((r) => [r.metric_date.slice(0, 10), r]));
   const rows = [];
   let cursor = latestAllowed;
   while (rows.length < n) {

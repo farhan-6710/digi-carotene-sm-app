@@ -39,15 +39,15 @@ export function sumCampaignRows(rows) {
       acc.reach += row.reach;
       acc.clicks += row.clicks;
       acc.conversions += row.conversions;
-      acc.conversionValue += row.conversionValue;
-      acc.videoViews += row.videoViews;
-      acc.localShopVisits += row.localShopVisits;
-      acc.localWebsiteVisits += row.localWebsiteVisits;
-      acc.localDirectionViews += row.localDirectionViews;
-      acc.localCalls += row.localCalls;
-      acc.localOrders += row.localOrders;
-      acc.localMenuViews += row.localMenuViews;
-      acc.localOtherActions += row.localOtherActions;
+      acc.conversionValue += row.conversion_value;
+      acc.videoViews += row.video_views;
+      acc.localShopVisits += row.local_shop_visits;
+      acc.localWebsiteVisits += row.local_website_visits;
+      acc.localDirectionViews += row.local_direction_views;
+      acc.localCalls += row.local_calls;
+      acc.localOrders += row.local_orders;
+      acc.localMenuViews += row.local_menu_views;
+      acc.localOtherActions += row.local_other_actions;
       return acc;
     },
     {

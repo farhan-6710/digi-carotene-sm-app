@@ -20,7 +20,7 @@ export async function buildOrganicSection(account, from, to) {
       "Facebook post history is live Graph only — use Content Performance for live Facebook posts.";
     return {
       accountId: account.id,
-      accountName: account.accountName,
+      accountName: account.account_name,
       platformLabel: organicPlatformLabel(account.platform),
       kind: "organic",
       stats,
@@ -33,7 +33,7 @@ export async function buildOrganicSection(account, from, to) {
   if (!profile) {
     return {
       accountId: account.id,
-      accountName: account.accountName,
+      accountName: account.account_name,
       platformLabel: organicPlatformLabel(account.platform),
       kind: "organic",
       stats: [{ label: "Followers", value: formatCompact(account.followers) }],
@@ -76,7 +76,7 @@ export async function buildOrganicSection(account, from, to) {
 
   return {
     accountId: account.id,
-    accountName: account.accountName,
+    accountName: account.account_name,
     platformLabel: organicPlatformLabel(account.platform),
     kind: "organic",
     stats,

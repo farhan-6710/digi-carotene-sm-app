@@ -45,9 +45,9 @@ export function AdAccountsList({
         >
           <div className="text-sm font-medium text-foreground">
             <MobileLabel>ACCOUNT</MobileLabel>
-            {account.accountName}
+            {account.account_name}
             <span className="block font-mono text-xs text-muted-foreground">
-              {account.adAccountId}
+              {account.ad_account_id}
             </span>
           </div>
           <div>
@@ -56,11 +56,11 @@ export function AdAccountsList({
           </div>
           <div className="text-sm font-medium text-foreground">
             <MobileLabel>CLIENT</MobileLabel>
-            {account.clientName}
+            {account.client_name}
           </div>
           <div className="text-sm text-foreground">
             <MobileLabel>CURRENCY</MobileLabel>
-            {account.currencyCode}
+            {account.currency_code}
           </div>
           <div className="flex justify-end">
             <Button

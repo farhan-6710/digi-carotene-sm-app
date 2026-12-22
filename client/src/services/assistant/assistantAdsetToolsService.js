@@ -7,8 +7,7 @@ import {
   text,
   withAccountParam,
 } from "@/utils/assistant/assistantToolArgs";
-import { fetchAdsetMetricsByAdsetId } from "@/services/growth/adsetMetricsService";
-import { fetchAdsetsByCampaign } from "@/services/growth/adsetsService";
+import { fetchAdsetDays, fetchAdsets } from "@/services/growth/adDaysService";
 
 export const listAdsets = async (_userId, args, ctx) => {
   const adAccountId = text(args, "ad_account_id");
@@ -16,14 +15,14 @@ export const listAdsets = async (_userId, args, ctx) => {
   if (!adAccountId || !campaignId) {
     return { error: "ad_account_id and campaign_id are required." };
   }
-  const adsets = await fetchAdsetsByCampaign(adAccountId, campaignId);
+  const adsets = await fetchAdsets(adAccountId, campaignId);
   return {
     adsets: adsets.slice(0, MAX_RESULTS).map((adset) => ({
-      adsetId: adset.adsetId,
-      name: adset.adsetName,
-      status: adset.status,
+      adsetId: adset.adset_id,
+      name: adset.adset_name,
+      status: adset.status ?? "Active",
       link: withAccountParam(
-        `${ctx.basePath}/campaigns/${campaignId}/adsets/${adset.adsetId}`,
+        `${ctx.basePath}/campaigns/${campaignId}/adsets/${adset.adset_id}`,
         adAccountId,
       ),
     })),
@@ -40,7 +39,7 @@ export const getAdsetPerformance = async (_userId, args) => {
   const from = text(args, "from");
   const to = text(args, "to");
   const rows = filterByDateRange(
-    await fetchAdsetMetricsByAdsetId(adAccountId, adsetId),
+    await fetchAdsetDays(adAccountId, adsetId),
     from,
     to,
   );
@@ -54,13 +53,13 @@ export const getAdsetPerformance = async (_userId, args) => {
   const sample = rows[0];
   return {
     adsetId,
-    name: sample.adsetName,
-    campaignId: sample.campaignId,
+    name: sample.adset_name,
+    campaignId: sample.campaign_id,
     from: from ?? null,
     to: to ?? null,
     totals: aggregateMetricRows(rows),
     recentDays: rows.slice(0, 7).map((row) => ({
-      date: row.date,
+      date: row.metric_date,
       spend: row.spend,
       clicks: row.clicks,
       conversions: row.conversions,

@@ -30,7 +30,7 @@ export function buildCampaignStatCards(rows, currency, platform = "meta_ads") {
   const impressions = rows.reduce((sum, row) => sum + row.impressions, 0);
   const clicks = rows.reduce((sum, row) => sum + row.clicks, 0);
   const conversions = rows.reduce((sum, row) => sum + row.conversions, 0);
-  const campaignCount = new Set(rows.map((row) => row.campaignId)).size;
+  const campaignCount = new Set(rows.map((row) => row.campaign_id)).size;
   const description = `Across ${campaignCount} campaigns`;
   const showCpc = platform === "google_ads" && rowsSupportAvgCpc(rows);
   const avgCpc = clicks > 0 ? spend / clicks : 0;

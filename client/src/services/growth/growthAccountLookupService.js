@@ -1,6 +1,5 @@
 import { fetchClientById } from "@/services/clients/clientsService";
 import { DB } from "@/services/db";
-import { mapAd, mapOrganic } from "@/services/growth/growthAccountMappers";
 import { supabase } from "@/services/supabaseClient";
 
 // Resolves the display name for a linked client. Ad accounts keep a client_name
@@ -19,7 +18,7 @@ export async function findOrganicByMetaId(platform, metaAccountId) {
     .maybeSingle();
 
   if (error) throw new Error(error.message);
-  return data ? mapOrganic(data) : null;
+  return data;
 }
 
 export async function findAdByExternalId(platform, externalAdAccountId) {
@@ -31,5 +30,5 @@ export async function findAdByExternalId(platform, externalAdAccountId) {
     .maybeSingle();
 
   if (error) throw new Error(error.message);
-  return data ? mapAd(data) : null;
+  return data;
 }

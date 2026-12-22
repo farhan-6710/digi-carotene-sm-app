@@ -1,6 +1,6 @@
 import { GrowthDetailRow } from "@/components/growth/detail/GrowthDetailRow";
 import { GrowthDetailStat } from "@/components/growth/detail/GrowthDetailStat";
-import { googleCampaignTypeSwitch } from "@/components/growth/google-campaigns/googleCampaignTypeSwitch";
+import { GoogleCampaignProfileCard } from "@/components/growth/google-campaigns/GoogleCampaignProfileCard";
 import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
 import { CampaignDailyMetricsTable } from "@/components/growth/tables/CampaignDailyMetricsTable";
 import { StatusBadge } from "@/components/growth/tables/tableBits";
@@ -8,6 +8,7 @@ import { CAMPAIGN_DETAIL_STAT_ITEMS } from "@/constants/growth/campaigns/campaig
 import { formatDetailStatValue } from "@/utils/growth/shared/detailStatFormat";
 import { formatCampaignObjective } from "@/utils/growth/shared/formatters";
 
+// The card of one campaign: its totals, then its ad sets and days. Google campaigns have their own card
 export function GrowthCampaignProfileCard({
   view,
   adAccountId,
@@ -19,17 +20,13 @@ export function GrowthCampaignProfileCard({
   isDemographicLoading,
 }) {
   if (platform === "google_ads") {
-    return googleCampaignTypeSwitch({
-      view,
-      adAccountId,
-      periodLabel,
-    });
+    return <GoogleCampaignProfileCard view={view} adAccountId={adAccountId} periodLabel={periodLabel} />;
   }
 
   const details = [
-    { label: "Ad account", value: view.adAccountName },
+    { label: "Ad account", value: view.account_name },
     { label: "Objective", value: formatCampaignObjective(view.objective) },
-    { label: "Campaign ID", value: view.campaignId },
+    { label: "Campaign ID", value: view.campaign_id },
     { label: "Days in period", value: String(view.dailyRows.length) },
   ];
 
@@ -42,7 +39,7 @@ export function GrowthCampaignProfileCard({
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold tracking-tight">
-              {view.campaignName}
+              {view.campaign_name}
             </h2>
             <StatusBadge status={view.status} />
           </div>
@@ -56,7 +53,7 @@ export function GrowthCampaignProfileCard({
             <GrowthDetailStat
               key={item.label}
               label={item.label}
-              value={formatDetailStatValue(item.format, view[item.key], view.currencyCode)}
+              value={formatDetailStatValue(item.format, view[item.key], view.currency_code)}
               valueClassName={item.valueClassName}
               className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />
@@ -76,15 +73,15 @@ export function GrowthCampaignProfileCard({
 
       <AdsetsTable
         rows={view.adsetRows}
-        campaignId={view.campaignId}
+        campaignId={view.campaign_id}
         adAccountId={adAccountId}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         platform={platform}
       />
 
       <CampaignDailyMetricsTable
         rows={view.dailyRows}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         breakdowns={breakdowns}
         onBreakdownsChange={onBreakdownsChange}
         demographicView={demographicView}

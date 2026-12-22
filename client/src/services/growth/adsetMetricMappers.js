@@ -1,19 +1,3 @@
-export function mapMetric(row) {
-  return {
-    adsetId: row.adset_id,
-    adsetName: row.adset_name,
-    campaignId: row.campaign_id,
-    spend: Number(row.spend),
-    impressions: row.impressions,
-    reach: row.reach,
-    clicks: row.clicks,
-    cpm: Number(row.cpm),
-    frequency: Number(row.frequency),
-    conversions: row.conversions,
-    date: row.metric_date,
-  };
-}
-
 export function toInsertRow(adAccountId, row) {
   return {
     ad_account_id: adAccountId,

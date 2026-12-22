@@ -1,3 +1,4 @@
+import { GROWTH_QUERY_KEYS } from "@/constants/shared/growthQueryKeys";
 import { TASK_QUERY_KEYS } from "@/constants/shared/taskQueryKeys";
 
 // The name of each thing loaded from the server. The first word says what it holds, so after a change,
@@ -98,4 +99,5 @@ export const QUERY_KEYS = {
   SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
 
   ...TASK_QUERY_KEYS,
+  ...GROWTH_QUERY_KEYS,
 };

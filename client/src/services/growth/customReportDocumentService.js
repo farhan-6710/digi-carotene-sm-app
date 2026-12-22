@@ -13,7 +13,7 @@ export async function listCustomReportAccounts(kind) {
     const accounts = await fetchOrganicAccounts();
     return accounts.map((account) => ({
       id: account.id,
-      label: account.accountName,
+      label: account.account_name,
       caption: organicPlatformLabel(account.platform),
       platform: account.platform,
     }));
@@ -22,8 +22,8 @@ export async function listCustomReportAccounts(kind) {
   const accounts = await fetchAdAccounts();
   return accounts.map((account) => ({
     id: account.id,
-    label: account.accountName,
-    caption: `${adAccountKindLabel(account.platform)} · ${account.clientName}`,
+    label: account.account_name,
+    caption: `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
     platform: account.platform,
   }));
 }

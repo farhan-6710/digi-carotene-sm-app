@@ -14,9 +14,9 @@ import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFro
 export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platform) {
   const byCampaign = new Map();
   for (const row of metrics) {
-    const list = byCampaign.get(row.campaignId) ?? [];
+    const list = byCampaign.get(row.campaign_id) ?? [];
     list.push(row);
-    byCampaign.set(row.campaignId, list);
+    byCampaign.set(row.campaign_id, list);
   }
 
   const benchByCampaign = new Map(

@@ -24,18 +24,18 @@ export function AdAccountFields({ values, isEditing, onFieldChange }) {
       ) : null}
 
       <AccountClientField
-        clientId={values.clientId}
-        clientName={values.clientName}
+        clientId={values.client_id}
+        clientName={values.client_name}
         placeholder="Select the client this ad account belongs to"
-        onChange={(clientId) => onFieldChange("clientId", clientId)}
+        onChange={(clientId) => onFieldChange("client_id", clientId)}
       />
 
       <label className="block text-xs font-semibold text-muted-foreground">
         Ad account name
         <input
-          value={values.accountName}
+          value={values.account_name}
           onChange={(event) =>
-            onFieldChange("accountName", event.target.value)
+            onFieldChange("account_name", event.target.value)
           }
           placeholder={
             isGoogle
@@ -49,9 +49,9 @@ export function AdAccountFields({ values, isEditing, onFieldChange }) {
       <label className="block text-xs font-semibold text-muted-foreground">
         {isGoogle ? "Customer ID" : "Ad account ID"}
         <input
-          value={values.adAccountId}
+          value={values.ad_account_id}
           onChange={(event) =>
-            onFieldChange("adAccountId", event.target.value)
+            onFieldChange("ad_account_id", event.target.value)
           }
           placeholder={
             isGoogle ? "e.g. 123-456-7890" : "e.g. act_1234567890"
@@ -64,9 +64,9 @@ export function AdAccountFields({ values, isEditing, onFieldChange }) {
         <label className="block text-xs font-semibold text-muted-foreground">
           Manager ID
           <input
-            value={values.managerId}
+            value={values.manager_id}
             onChange={(event) =>
-              onFieldChange("managerId", event.target.value)
+              onFieldChange("manager_id", event.target.value)
             }
             placeholder={`${BRAND.name} MCC id, e.g. 987-654-3210`}
             className={formFieldClassName}
@@ -76,9 +76,9 @@ export function AdAccountFields({ values, isEditing, onFieldChange }) {
 
       <GrowthStaticComboBox
         label="Currency"
-        value={values.currencyCode}
+        value={values.currency_code}
         options={currencyOptions}
-        onChange={(value) => onFieldChange("currencyCode", value)}
+        onChange={(value) => onFieldChange("currency_code", value)}
         placeholder="Select currency"
       />
     </div>

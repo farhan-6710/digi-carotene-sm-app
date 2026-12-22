@@ -27,14 +27,14 @@ export function GrowthAdAccountSelect() {
         AD_PLATFORM_LIST_ORDER.indexOf(a.platform) -
         AD_PLATFORM_LIST_ORDER.indexOf(b.platform);
       if (platformDiff !== 0) return platformDiff;
-      return a.accountName.localeCompare(b.accountName);
+      return a.account_name.localeCompare(b.account_name);
     });
 
     return sorted.map((account) => {
       const platformName = adAccountKindLabel(account.platform);
       return {
         value: account.id,
-        label: `${account.accountName} · ${account.clientName}`,
+        label: `${account.account_name} · ${account.client_name}`,
         group: platformName,
         badge: (
           <span className={AD_PLATFORM_BADGE_CLASS[account.platform]}>

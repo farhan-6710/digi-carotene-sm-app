@@ -5,11 +5,11 @@ function sumMetrics(rows) {
       acc.impressions += row.impressions;
       acc.clicks += row.clicks;
       acc.conversions += row.conversions;
-      acc.conversionValue += row.conversionValue;
+      acc.conversionValue += row.conversion_value ?? 0; // only campaigns have it
       acc.frequencySum += row.frequency;
       acc.cpmSum += row.cpm;
-      acc.searchIsSum += row.searchImpressionShare ?? 0;
-      acc.searchIsCount += row.searchImpressionShare == null ? 0 : 1;
+      acc.searchIsSum += row.search_impression_share ?? 0;
+      acc.searchIsCount += row.search_impression_share == null ? 0 : 1;
       acc.days += 1;
       return acc;
     },

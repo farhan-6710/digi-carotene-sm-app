@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
+import { fillEmptyBody } from "./lib/fillEmptyBody";
 import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
 import { io } from "./lib/socket";
@@ -16,6 +17,7 @@ import crmSavedViews from "./routes/crmSavedViews";
 import crmSettings from "./routes/crmSettings";
 import crmToday from "./routes/crmToday";
 import devProjects from "./routes/devProjects";
+import growth from "./routes/growth";
 import leadActivities from "./routes/leadActivities";
 import leadFollowUps from "./routes/leadFollowUps";
 import leadMeetings from "./routes/leadMeetings";
@@ -56,12 +58,7 @@ app.get("/health", (_req, res) => {
 // Browsers may call this API only from the client addresses. Bodies are JSON
 app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: "1mb" }));
-
-// A request without a body gets an empty one, so every controller can read req.body
-app.use((req, _res, next) => {
-  req.body ??= {};
-  next();
-});
+app.use(fillEmptyBody);
 
 app.use("/auth", auth);
 app.use("/share", share);
@@ -92,6 +89,7 @@ app.use("/crm-preferences", crmPreferences);
 app.use("/crm-saved-views", crmSavedViews);
 app.use("/crm-settings", crmSettings);
 app.use("/crm-today", crmToday);
+app.use("/growth", growth);
 app.use("/leads", leads);
 app.use("/lead-activities", leadActivities);
 app.use("/lead-follow-ups", leadFollowUps);

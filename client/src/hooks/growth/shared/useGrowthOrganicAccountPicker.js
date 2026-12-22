@@ -7,7 +7,7 @@ export function useGrowthOrganicAccountPicker() {
   return {
     accountOptions: selected.accounts.map((account) => ({
       value: account.id,
-      label: `${account.accountName} (${account.platform === "instagram" ? "Instagram" : "Facebook"})`,
+      label: `${account.account_name} (${account.platform === "instagram" ? "Instagram" : "Facebook"})`,
     })),
     accountId: selected.accountId,
     setAccountId: selected.setAccountId,

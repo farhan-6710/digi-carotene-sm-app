@@ -83,7 +83,7 @@ export function CampaignDailyMetricsTable({
           ))
         : rows.map((row) => (
             <div
-              key={row.date}
+              key={row.metric_date}
               className={cn(
                 "items-center gap-4 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40",
                 layout.gridClass,
@@ -92,7 +92,7 @@ export function CampaignDailyMetricsTable({
             >
               <div className="text-sm font-medium text-foreground">
                 <MobileLabel>DATE</MobileLabel>
-                {dayLabel(row.date)}
+                {dayLabel(row.metric_date)}
               </div>
               <MetaDailyMetricCells
                 metrics={row}

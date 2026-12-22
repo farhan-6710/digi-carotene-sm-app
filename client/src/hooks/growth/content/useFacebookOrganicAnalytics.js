@@ -31,7 +31,7 @@ const EMPTY = {
 };
 
 export function useFacebookOrganicAnalytics(account, range) {
-  const pageId = account?.accountId ?? "";
+  const pageId = account?.account_id ?? "";
   const enabled = Boolean(account && account.platform === "facebook" && pageId);
 
   const load = useCallback(async () => {

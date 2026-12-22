@@ -1,6 +1,7 @@
 import express from "express";
 import inject from "light-my-request";
 
+import { fillEmptyBody } from "../lib/fillEmptyBody";
 import { handleErrors } from "../lib/handleErrors";
 import { requireUser } from "../lib/requireUser";
 import assignmentRules from "../routes/assignmentRules";
@@ -14,6 +15,7 @@ import crmSavedViews from "../routes/crmSavedViews";
 import crmSettings from "../routes/crmSettings";
 import crmToday from "../routes/crmToday";
 import devProjects from "../routes/devProjects";
+import growth from "../routes/growth";
 import leadActivities from "../routes/leadActivities";
 import leadFollowUps from "../routes/leadFollowUps";
 import leadMeetings from "../routes/leadMeetings";
@@ -44,10 +46,7 @@ export { fakeSupabase, makeToken, USER_ID } from "./fakeSupabase";
 // Sends a request to the routes without opening a port
 const app = express();
 app.use(express.json());
-app.use((req, _res, next) => {
-  req.body ??= {};
-  next();
-});
+app.use(fillEmptyBody);
 app.use("/auth", auth);
 app.use("/share", share);
 app.use("/clients", requireUser, clients);
@@ -71,6 +70,7 @@ app.use("/crm-preferences", requireUser, crmPreferences);
 app.use("/crm-saved-views", requireUser, crmSavedViews);
 app.use("/crm-settings", requireUser, crmSettings);
 app.use("/crm-today", requireUser, crmToday);
+app.use("/growth", requireUser, growth);
 app.use("/leads", requireUser, leads);
 app.use("/lead-activities", requireUser, leadActivities);
 app.use("/lead-follow-ups", requireUser, leadFollowUps);

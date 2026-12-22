@@ -12,22 +12,19 @@ import {
   formatPercent,
 } from "@/utils/growth/shared/formatters";
 import { adAccountKindLabel } from "@/utils/growth/shared/platformConfig";
-import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
+import { fetchCampaigns } from "@/services/growth/adNumbersService";
 
 export async function buildAdSection(account, from, to) {
   // Same API + date filter as Campaign Analytics.
-  const rows = await fetchAdCampaignMetricsForAccount(account.id, {
-    from,
-    to,
-  });
-  const currency = account.currencyCode || "INR";
+  const rows = await fetchCampaigns(account.id, { from, to });
+  const currency = account.currency_code || "INR";
   const stats = [];
 
   if (rows.length === 0) {
     return {
       accountId: account.id,
-      accountName: account.accountName,
-      platformLabel: `${adAccountKindLabel(account.platform)} · ${account.clientName}`,
+      accountName: account.account_name,
+      platformLabel: `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
       kind: "ad",
       stats,
       topPosts: [],
@@ -81,8 +78,8 @@ export async function buildAdSection(account, from, to) {
 
   return {
     accountId: account.id,
-    accountName: account.accountName,
-    platformLabel: `${adAccountKindLabel(account.platform)} · ${account.clientName}`,
+    accountName: account.account_name,
+    platformLabel: `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
     kind: "ad",
     stats,
     topPosts: [],

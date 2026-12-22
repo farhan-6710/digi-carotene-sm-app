@@ -53,7 +53,7 @@ export function useAccountRefetch() {
         return;
       }
 
-      await rerunAdBackfillForAccount(account.id, account.adAccountId, progressOptions());
+      await rerunAdBackfillForAccount(account.id, account.ad_account_id, progressOptions());
       await finishSuccess();
     } catch (error) {
       await finishError(error);

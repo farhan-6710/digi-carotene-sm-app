@@ -1,13 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { fetchAdMetricsByAdId } from "@/services/growth/adMetricsService";
-import { fetchAdById } from "@/services/growth/adsService";
-import { fetchAdsetById } from "@/services/growth/adsetsService";
+import { fetchAdDays } from "@/services/growth/adDaysService";
+import { fetchAd, fetchAdset } from "@/services/growth/adNumbersService";
 import { useFetch } from "@/hooks/shared/useFetch";
 import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/constants/growth/learning/campaignLearning";
 import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
 import { defaultKpisForCampaign } from "@/utils/growth/learning/defaultCampaignKpis";
-import { toLearningRows } from "@/utils/growth/learning/toLearningRows";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 
 const EMPTY = null;
@@ -19,17 +17,16 @@ export function useAdLearning(adsetId, adId) {
 
   const load = useCallback(async () => {
     if (!adId || !accountId) return EMPTY;
-    const [metrics, ad, adset] = await Promise.all([
-      fetchAdMetricsByAdId(accountId, adId),
-      fetchAdById(accountId, adId),
-      adsetId ? fetchAdsetById(accountId, adsetId) : Promise.resolve(null),
+    const [dailyRows, adPage, adsetPage] = await Promise.all([
+      fetchAdDays(accountId, adId),
+      fetchAd(accountId, adId),
+      adsetId ? fetchAdset(accountId, adsetId) : Promise.resolve(null),
     ]);
-    if (!ad && metrics.length === 0) return EMPTY;
-    const objective = adset?.performanceGoal ?? null;
+    if (!adPage && dailyRows.length === 0) return EMPTY;
     return {
-      dailyRows: toLearningRows(metrics, objective, (row) => ({ campaignId: row.adId, campaignName: row.adName })),
-      adName: ad?.adName ?? metrics[0]?.adName ?? "Ad",
-      objective,
+      dailyRows,
+      adName: adPage?.ad.ad_name ?? dailyRows[0]?.ad_name ?? "Ad",
+      objective: adsetPage?.adset.performance_goal ?? null,
     };
   }, [adId, adsetId, accountId]);
 

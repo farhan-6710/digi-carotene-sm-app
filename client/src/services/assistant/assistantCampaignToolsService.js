@@ -8,10 +8,8 @@ import {
   text,
   withAccountParam,
 } from "@/utils/assistant/assistantToolArgs";
-import {
-  fetchAdCampaignMetricsByCampaignId,
-  fetchAdCampaignMetricsForAccount,
-} from "@/services/growth/adCampaignMetricsService";
+import { fetchCampaignDays } from "@/services/growth/adDaysService";
+import { fetchCampaigns } from "@/services/growth/adNumbersService";
 
 export const listCampaigns = async (_userId, args, ctx) => {
   const adAccountId = text(args, "ad_account_id");
@@ -20,21 +18,21 @@ export const listCampaigns = async (_userId, args, ctx) => {
   const from = text(args, "from");
   const to = text(args, "to");
   const rows = filterByDateRange(
-    await fetchAdCampaignMetricsForAccount(adAccountId, { from, to }),
+    await fetchCampaigns(adAccountId, { from, to }),
     from,
     to,
   );
 
   const byCampaign = new Map();
   for (const row of rows) {
-    const current = byCampaign.get(row.campaignId) ?? {
-      name: row.campaignName,
+    const current = byCampaign.get(row.campaign_id) ?? {
+      name: row.campaign_name,
       status: row.status,
       objective: row.objective,
       rows: [],
     };
     current.rows.push(row);
-    byCampaign.set(row.campaignId, current);
+    byCampaign.set(row.campaign_id, current);
   }
 
   const campaigns = [...byCampaign.entries()]
@@ -69,7 +67,7 @@ export const getCampaignPerformance = async (_userId, args, ctx) => {
   const from = text(args, "from");
   const to = text(args, "to");
   const rows = filterByDateRange(
-    await fetchAdCampaignMetricsByCampaignId(adAccountId, campaignId),
+    await fetchCampaignDays(adAccountId, campaignId),
     from,
     to,
   );
@@ -83,14 +81,14 @@ export const getCampaignPerformance = async (_userId, args, ctx) => {
   const sample = rows[0];
   return {
     campaignId,
-    name: sample.campaignName,
+    name: sample.campaign_name,
     status: sample.status,
     objective: sample.objective,
     from: from ?? null,
     to: to ?? null,
     totals: aggregateMetricRows(rows),
     recentDays: rows.slice(0, 7).map((row) => ({
-      date: row.date,
+      date: row.metric_date,
       spend: row.spend,
       clicks: row.clicks,
       conversions: row.conversions,

@@ -7,7 +7,6 @@ import {
 } from "@/services/growth/growthAccountLookupService";
 import {
   isDuplicateAccountError,
-  mapAd,
   normalizeClientId,
   normalizeMetaAdAccountId,
 } from "@/services/growth/growthAccountMappers";
@@ -22,26 +21,26 @@ export async function connectAdAccount(form, options) {
 }
 
 async function connectMetaAdAccount(form, options) {
-  const metaAdAccountId = normalizeMetaAdAccountId(form.adAccountId);
+  const metaAdAccountId = normalizeMetaAdAccountId(form.ad_account_id);
   const existing = await findAdByExternalId("meta_ads", metaAdAccountId);
   if (existing) {
     throw new Error(
-      `"${existing.accountName}" is already connected.`,
+      `"${existing.account_name}" is already connected.`,
     );
   }
 
   const info = await fetchMetaAdInfo(metaAdAccountId);
-  const currencyCode = form.currencyCode.trim() || info.currency || "INR";
-  const clientId = normalizeClientId(form.clientId);
+  const currencyCode = form.currency_code.trim() || info.currency || "INR";
+  const clientId = normalizeClientId(form.client_id);
   const clientName = clientId ? await resolveClientName(clientId) : "";
 
-  const { data, error } = await supabase
+  const { data: account, error } = await supabase
     .from(DB.GROWTH_AD_ACCOUNTS.TABLE)
     .insert({
       platform: "meta_ads",
       client_id: clientId,
       client_name: clientName,
-      account_name: form.accountName.trim() || info.accountName,
+      account_name: form.account_name.trim() || info.accountName,
       ad_account_id: metaAdAccountId,
       currency_code: currencyCode,
     })
@@ -55,7 +54,6 @@ async function connectMetaAdAccount(form, options) {
     throw new Error(error.message);
   }
 
-  const account = mapAd(data);
   await runAdBackfill(account.id, metaAdAccountId, options);
 
   return account;

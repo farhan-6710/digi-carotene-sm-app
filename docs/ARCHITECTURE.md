@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but Growth. Only Growth and Pulse still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way. Of Growth, the [accounts and the ad numbers](#growth-accounts-and-ad-numbers) have moved. The rest of Growth, and Pulse, still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -45,7 +45,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm) and [tasks](#tasks) go through our Express server; only Growth and Pulse still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm), [tasks](#tasks) and the [Growth accounts and ad numbers](#growth-accounts-and-ad-numbers) go through our Express server; only the rest of Growth, and Pulse, still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
@@ -214,7 +214,7 @@ It has no addresses of its own: each page loads what it shows with the same serv
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
-- Growth is still on the bridge.
+- [Growth](#growth-accounts-and-ad-numbers) shows the accounts of this client only.
 
 ## Dashboard, Analytics and Reports
 
@@ -354,7 +354,7 @@ Areas that have moved: `page or component → useQuery / useMutation → service
 | `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
-- One service function does one job: query, throw on error, map to a domain type. Only the services of Growth and Pulse import `supabaseClient.js`.
+- One service function does one job: query, throw on error, map to a domain type. Only services of Growth and Pulse that have not moved import `supabaseClient.js`.
 - Table names and selects of Growth: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
@@ -375,7 +375,6 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Need | Use |
 |------|-----|
 | Load data, in an area that has not moved | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
-| Confirm in a dialog, in an area that has not moved | `hooks/shared/useDialogConfirm` |
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
 | Toast, error text | `utils/shared/showToast`, `errorMessage` |
@@ -387,7 +386,10 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
 | Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
-| Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
+| The chosen Growth account | `useGrowthSelectedAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
+| The Growth accounts of one client | `hooks/growth/shared/useGrowthAccountsByClientId` |
+| After any change of a Growth account | `utils/growth/refreshGrowth` |
+| Campaign, ad set and ad numbers | `services/growth/`: `adNumbersService` for the pages, `adDaysService` for learning and Pulse; `filterDaysByRange` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
 | Growth sync progress | `hooks/growth/shared/useBackfillModal` |
 
@@ -404,6 +406,8 @@ On the server, in `server/lib/`:
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
+| Read the stored days of campaigns, ad sets or ads, as numbers | `getDays` from `growthDays` |
+| The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/fakeSupabase.js` |
 
@@ -412,6 +416,26 @@ On the server, in `server/lib/`:
 Connect and **Refetch** pull data in the browser through `growth-proxy` and store it; dashboards read the stored rows. Windows: posts and ads 90 days, Instagram followers 30 days (Meta's limit). `last_synced_at` changes only after a full sync.
 
 Google ad groups and ads are stored as ad sets and ads, so both platforms share the screens. Google has no reach or frequency; age, gender and placement are Meta only.
+
+### Growth accounts and ad numbers
+
+Every address with numbers needs `?ad_account_id=`. What the user may not see is a 404.
+
+| Address | Does |
+|---------|------|
+| `GET /growth/organic-accounts`, `GET /growth/ad-accounts` | the accounts the user may see; `?client_id=` gives those of one client |
+| `PUT` and `DELETE` on `/growth/organic-accounts/:id` and `/growth/ad-accounts/:id` | change or remove an account |
+| `GET /growth/campaigns?from=&to=` | the days of all campaigns in a period, both ends included. No period: every day |
+| `GET /growth/campaigns/:id`, `/growth/adsets/:id`, `/growth/ads/:id` | everything on one page: the item, all its days, what is inside it, and the previous and next one |
+| `GET /growth/adsets?campaign_id=`, `GET /growth/ads?adset_id=` | names and status, for Pulse |
+| `GET /growth/campaigns/:id/days`, and the same for ad sets and ads | only the days, for the learning tabs and Pulse. They also work for an ad set or ad without its own row |
+
+- A field has the name of its database column on the server and in the client. `growthDays` is the only place that turns text into numbers. An unknown Google share stays null, which is not 0: it is left out of an average and shows "—".
+- The campaign list asks again for another period. The three detail pages load every day once and filter in the browser, so another period shows at once.
+- Previous and next follow the total spend of all stored days; equal spend goes by id. A campaign opens when it, or one of its ad sets, has a day. An ad set or ad needs its own row.
+- An edit only changes our own record: it calls neither Meta nor Google. Connecting an account and Refetch still run in the browser, through the bridge.
+- The chosen account is in the address: `?account=` or `?adAccount=`. An unknown one falls back to the first.
+- All query keys start with `growth`, so `refreshGrowth` updates every list, choice and link after an account changes.
 
 ## Database
 

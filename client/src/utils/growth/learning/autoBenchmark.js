@@ -25,7 +25,7 @@ export function computeAutoBenchmark(dailyRows, cfg) {
   const learningDates = cfg.learningDates ?? new Set();
   const byDate = new Map();
   for (const row of dailyRows) {
-    byDate.set(toDateOnly(row.date), row);
+    byDate.set(toDateOnly(row.metric_date), row);
   }
 
   const dates = buildLookbackDates(lookbackDays);

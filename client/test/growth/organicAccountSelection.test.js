@@ -5,12 +5,12 @@ import { resolveOrganicAccount } from "@/utils/growth/accounts/organicAccountSel
 const account = (id) => ({
   id,
   platform: "instagram",
-  accountName: id,
-  accountId: id,
+  account_name: id,
+  account_id: id,
   followers: 0,
-  isActive: true,
-  clientId: null,
-  lastSyncedAt: null,
+  is_active: true,
+  client_id: null,
+  last_synced_at: null,
 });
 
 const ACCOUNTS = [account("a"), account("b")];

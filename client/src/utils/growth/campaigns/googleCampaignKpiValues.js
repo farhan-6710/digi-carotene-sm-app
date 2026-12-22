@@ -10,7 +10,7 @@ export function buildGoogleCampaignKpiValues(view) {
   const clicks = view.clicks;
   const impressions = view.impressions;
   const conversions = view.conversions;
-  const conversionValue = view.conversionValue;
+  const conversionValue = view.conversion_value;
   const ctr = view.ctr;
   const avgCpc = clicks > 0 ? spend / clicks : null;
   const costPerConversion = conversions > 0 ? spend / conversions : null;
@@ -29,24 +29,24 @@ export function buildGoogleCampaignKpiValues(view) {
     cost_per_conversion: costPerConversion,
     conversion_rate: conversionRate,
     roas,
-    search_impression_share: shareAsPercent(view.searchImpressionShare),
-    search_lost_is_budget: shareAsPercent(view.searchBudgetLostImpressionShare),
-    search_lost_is_rank: shareAsPercent(view.searchRankLostImpressionShare),
-    viewability_rate: shareAsPercent(view.activeViewViewability),
+    search_impression_share: shareAsPercent(view.search_impression_share),
+    search_lost_is_budget: shareAsPercent(view.search_budget_lost_impression_share),
+    search_lost_is_rank: shareAsPercent(view.search_rank_lost_impression_share),
+    viewability_rate: shareAsPercent(view.active_view_viewability),
     avg_cpm: view.cpm > 0 ? view.cpm : null,
-    video_views: view.videoViews > 0 ? view.videoViews : null,
-    avg_cpv: view.averageCpv,
-    video_quartile: shareAsPercent(view.videoQuartileP100Rate),
+    video_views: view.video_views > 0 ? view.video_views : null,
+    avg_cpv: view.average_cpv,
+    video_quartile: shareAsPercent(view.video_quartile_p100_rate),
     call_count: null,
     call_duration: null,
     direction_requests: null,
-    local_shop_visits: view.localShopVisits,
-    local_website_visits: view.localWebsiteVisits,
-    local_direction_views: view.localDirectionViews,
-    local_calls: view.localCalls,
-    local_orders: view.localOrders,
-    local_menu_views: view.localMenuViews,
-    local_other_actions: view.localOtherActions,
+    local_shop_visits: view.local_shop_visits,
+    local_website_visits: view.local_website_visits,
+    local_direction_views: view.local_direction_views,
+    local_calls: view.local_calls,
+    local_orders: view.local_orders,
+    local_menu_views: view.local_menu_views,
+    local_other_actions: view.local_other_actions,
     quality_score: null,
     installs: null,
   };

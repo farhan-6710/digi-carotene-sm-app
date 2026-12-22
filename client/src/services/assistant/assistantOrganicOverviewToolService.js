@@ -4,7 +4,7 @@ import {
   text,
   withOrganicParam,
 } from "@/utils/assistant/assistantToolArgs";
-import { fetchOrganicAccountById } from "@/services/growth/growthAccountsService";
+import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
 import {
   fetchDailyFollowersForProfile,
   sumFollowersGained,
@@ -18,7 +18,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
 
   const from = text(args, "from");
   const to = text(args, "to");
-  const account = await fetchOrganicAccountById(organicAccountId);
+  const account = (await fetchOrganicAccounts()).find((one) => one.id === organicAccountId);
   if (!account) return { error: "Organic account not found." };
 
   const profile = await fetchInstagramProfileByOrganicAccountId(organicAccountId);
@@ -26,7 +26,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
     return {
       organicAccountId,
       platform: account.platform,
-      name: account.accountName,
+      name: account.account_name,
       followers: account.followers,
       note:
         account.platform === "facebook"
@@ -49,7 +49,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
   return {
     organicAccountId,
     platform: account.platform,
-    name: account.accountName,
+    name: account.account_name,
     username: profile.username,
     followers: profile.followersCount || account.followers,
     followersGained: sumFollowersGained(followerRows),

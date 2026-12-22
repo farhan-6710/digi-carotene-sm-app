@@ -8,10 +8,7 @@ import {
   text,
   withOrganicParam,
 } from "@/utils/assistant/assistantToolArgs";
-import {
-  fetchOrganicAccountById,
-  fetchOrganicAccounts,
-} from "@/services/growth/growthAccountsService";
+import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
 import { fetchInstagramProfileById } from "@/services/growth/instagramProfilesService";
 import {
   fetchPastPostById,
@@ -45,7 +42,7 @@ const listOrganicAccounts = async (_userId, args, ctx) => {
   const accounts = await fetchOrganicAccounts();
   const filtered = accounts.filter((account) => {
     if (!query) return true;
-    return `${account.accountName} ${account.platform}`
+    return `${account.account_name} ${account.platform}`
       .toLowerCase()
       .includes(query);
   });
@@ -54,9 +51,9 @@ const listOrganicAccounts = async (_userId, args, ctx) => {
     accounts: filtered.slice(0, MAX_POSTS).map((account) => ({
       organicAccountId: account.id,
       platform: account.platform,
-      name: account.accountName,
+      name: account.account_name,
       followers: account.followers,
-      lastSyncedAt: account.lastSyncedAt,
+      lastSyncedAt: account.last_synced_at,
       link: withOrganicParam(ctx.basePath, account.id),
       contentLink: withOrganicParam(
         `${ctx.basePath}/content-performance`,
@@ -76,14 +73,14 @@ const getOrganicPostPerformance = async (_userId, args, ctx) => {
   const profile = await fetchInstagramProfileById(post.accountId);
   const organicAccountId = profile?.organicAccountId ?? "";
   const account = organicAccountId
-    ? await fetchOrganicAccountById(organicAccountId)
+    ? (await fetchOrganicAccounts()).find((one) => one.id === organicAccountId)
     : null;
 
   return {
     postId: post.id,
     metaPostId: post.postId,
     organicAccountId: organicAccountId || null,
-    accountName: account?.accountName ?? profile?.username ?? null,
+    accountName: account?.account_name ?? profile?.username ?? null,
     caption: post.caption.slice(0, 240),
     mediaType: post.mediaType,
     createdAt: post.createdAt,

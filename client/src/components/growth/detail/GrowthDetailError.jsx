@@ -2,8 +2,9 @@ import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager"
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 
-/** Detail page body when the item is missing: back link, disabled pager and the error. */
-export function GrowthDetailNotFound({ backButton, entity, message }) {
+// A detail page whose item is missing or did not load: the back link, a disabled pager and the message.
+// onRetry: only when it did not load
+export function GrowthDetailError({ backButton, entity, message, onRetry }) {
   return (
     <section className="space-y-4">
       <PageHeader
@@ -18,7 +19,7 @@ export function GrowthDetailNotFound({ backButton, entity, message }) {
           </div>
         }
       />
-      <ErrorBanner message={message} />
+      <ErrorBanner message={message} onRetry={onRetry} />
     </section>
   );
 }

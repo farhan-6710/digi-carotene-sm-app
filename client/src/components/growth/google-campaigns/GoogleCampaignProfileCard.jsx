@@ -11,15 +11,12 @@ import { formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiFormat";
 import {
   googleCampaignChildEntityLabel,
   googleCampaignRenderableKpis,
+  resolveGoogleCampaignType,
 } from "@/utils/growth/campaigns/resolveGoogleCampaignType";
 
-/** Shared Google campaign detail — fixed summary rows + daily column picker. */
-export function GoogleCampaignTypeShell({
-  typeId,
-  view,
-  adAccountId,
-  periodLabel = "All time",
-}) {
+// The card of one Google campaign: the numbers that fit its type, then its ad groups and days
+export function GoogleCampaignProfileCard({ view, adAccountId, periodLabel = "All time" }) {
+  const typeId = resolveGoogleCampaignType(view.objective);
   const typeLabel = GOOGLE_CAMPAIGN_TYPE_LABEL[typeId];
   const childEntity = googleCampaignChildEntityLabel(typeId);
   const values = buildGoogleCampaignKpiValues(view);
@@ -31,9 +28,9 @@ export function GoogleCampaignTypeShell({
   ).map((id) => GOOGLE_CAMPAIGN_KPI_DEFS[id]);
 
   const details = [
-    { label: "Ad account", value: view.adAccountName },
+    { label: "Ad account", value: view.account_name },
     { label: "Campaign type", value: typeLabel },
-    { label: "Campaign ID", value: view.campaignId },
+    { label: "Campaign ID", value: view.campaign_id },
     { label: "Days in period", value: String(view.dailyRows.length) },
   ];
 
@@ -46,7 +43,7 @@ export function GoogleCampaignTypeShell({
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold tracking-tight">
-              {view.campaignName}
+              {view.campaign_name}
             </h2>
             <StatusBadge status={view.status} />
           </div>
@@ -63,7 +60,7 @@ export function GoogleCampaignTypeShell({
             >
               <span className="text-sm text-muted-foreground">{kpi.label}</span>
               <span className="font-mono text-sm font-medium text-foreground">
-                {formatGoogleKpiValue(kpi.format, values[kpi.id], view.currencyCode)}
+                {formatGoogleKpiValue(kpi.format, values[kpi.id], view.currency_code)}
               </span>
             </div>
           ))}
@@ -86,16 +83,16 @@ export function GoogleCampaignTypeShell({
 
       <AdsetsTable
         rows={view.adsetRows}
-        campaignId={view.campaignId}
+        campaignId={view.campaign_id}
         adAccountId={adAccountId}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         platform="google_ads"
         entityLabel={childEntity}
       />
 
       <GoogleCampaignDailyMetricsTable
         rows={view.dailyRows}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         typeId={typeId}
       />
     </div>

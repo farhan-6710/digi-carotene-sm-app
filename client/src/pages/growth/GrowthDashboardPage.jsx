@@ -34,6 +34,7 @@ export function GrowthDashboardPage() {
     showComingSoon,
     showLive: showLiveDashboard,
     canRefetch,
+    retryAccounts,
   } = useOrganicPageState(hasAccounts, isLoading);
 
   return (
@@ -67,8 +68,8 @@ export function GrowthDashboardPage() {
 
       {canRefetch && activeAccount ? (
         <GrowthStaleDataBanner
-          lastSyncedAt={activeAccount.lastSyncedAt}
-          isStale={isSyncStale(activeAccount.lastSyncedAt)}
+          lastSyncedAt={activeAccount.last_synced_at}
+          isStale={isSyncStale(activeAccount.last_synced_at)}
           onRefetch={() => void refetchOrganic(activeAccount)}
           refetchDisabled={modalProps.open}
         />
@@ -79,9 +80,9 @@ export function GrowthDashboardPage() {
         footnote="Follower history covers about the last 30 days (Meta limit)."
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={retryAccounts} /> : null}
 
-      {showNoAccounts ? (
+      {!hasAccounts && retryAccounts ? null : showNoAccounts ? (
         <GrowthNoAccountsEmpty accountKind="organic" />
       ) : showComingSoon && activeAccount ? (
         <GrowthPlatformComingSoon

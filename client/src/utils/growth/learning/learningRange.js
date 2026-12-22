@@ -4,7 +4,7 @@ function latestOnOrBeforeToday(rows) {
   const today = new Date().toISOString().slice(0, 10);
   let latest = null;
   for (const row of rows) {
-    const date = row.date.slice(0, 10);
+    const date = row.metric_date.slice(0, 10);
     if (date > today) continue;
     if (!latest || date > latest) latest = date;
   }
@@ -19,7 +19,7 @@ export function filterRowsByRange(rows, rangeDays) {
   return {
     end,
     rows: rows.filter((row) => {
-      const date = row.date.slice(0, 10);
+      const date = row.metric_date.slice(0, 10);
       return date >= fromStr && date <= end;
     }),
   };

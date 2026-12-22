@@ -75,7 +75,7 @@ export function AdDailyMetricsTable({
           ))
         : rows.map((row) => (
             <div
-              key={row.date}
+              key={row.metric_date}
               className={cn(
                 "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
                 gridClass,
@@ -83,7 +83,7 @@ export function AdDailyMetricsTable({
             >
               <div className="text-sm font-medium text-foreground">
                 <MobileLabel>DATE</MobileLabel>
-                {dayLabel(row.date)}
+                {dayLabel(row.metric_date)}
               </div>
               <AdMetricCells metrics={row} currencyCode={currencyCode} />
             </div>

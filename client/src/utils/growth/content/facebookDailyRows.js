@@ -6,7 +6,7 @@ export function buildFacebookDailyRowsFromInsights(account, insights) {
     if (existing) return existing;
     const row = {
       accountId: account.id,
-      accountName: account.accountName,
+      accountName: account.account_name,
       platform: "facebook",
       date,
       followers: account.followers,

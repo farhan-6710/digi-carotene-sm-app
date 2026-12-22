@@ -1,16 +1,3 @@
-export function mapAd(row) {
-  return {
-    adId: row.ad_id,
-    adsetId: row.adset_id,
-    campaignId: row.campaign_id,
-    adName: row.ad_name,
-    status: row.status ?? "Active",
-    thumbnailUrl: row.thumbnail_url,
-    primaryText: row.primary_text,
-    headline: row.headline,
-  };
-}
-
 export function toInsertRow(adAccountId, row) {
   return {
     ad_account_id: adAccountId,

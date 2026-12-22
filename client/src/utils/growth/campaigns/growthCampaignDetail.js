@@ -1,110 +1,48 @@
 import { buildAdsetRows } from "@/utils/growth/campaigns/adHierarchyMetrics";
+import { filterDaysByRange } from "@/utils/growth/campaigns/filterDaysByRange";
 
-function averageNullable(rows, get) {
-  const values = rows
-    .map(get)
-    .filter((value) => value !== null && !Number.isNaN(value));
-  if (values.length === 0) return null;
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
+// Columns that add up over the days
+const SUMMED = [
+  "spend", "impressions", "clicks", "conversions", "conversion_value", "video_views",
+  "local_shop_visits", "local_website_visits", "local_direction_views", "local_calls",
+  "local_orders", "local_menu_views", "local_other_actions",
+];
+
+// Columns that show their average. Google leaves out the days it does not know
+const AVERAGED = [
+  "search_impression_share", "search_budget_lost_impression_share", "search_rank_lost_impression_share",
+  "active_view_viewability", "average_cpv", "video_quartile_p25_rate", "video_quartile_p50_rate",
+  "video_quartile_p75_rate", "video_quartile_p100_rate",
+];
+
+const sumColumn = (days, column) => days.reduce((sum, day) => sum + day[column], 0);
+
+function averageColumn(days, column) {
+  const known = days.filter((day) => day[column] !== null);
+  return known.length === 0 ? null : sumColumn(known, column) / known.length;
 }
 
-export function buildGrowthCampaignDetailView(
-  dailyRows,
-  adsets,
-  adsetMetricRows,
-  account,
-  neighbors,
-  metadata,
-) {
-  const metaDaily = metadata?.dailyRows ?? dailyRows;
-  const metaAdset = metadata?.adsetMetricRows ?? adsetMetricRows;
-  const latestRow = metaDaily[0];
-  const spend = dailyRows.reduce((sum, row) => sum + row.spend, 0);
-  const impressions = dailyRows.reduce((sum, row) => sum + row.impressions, 0);
-  const clicks = dailyRows.reduce((sum, row) => sum + row.clicks, 0);
-  const conversions = dailyRows.reduce((sum, row) => sum + row.conversions, 0);
-  const conversionValue = dailyRows.reduce(
-    (sum, row) => sum + row.conversionValue,
-    0,
-  );
-  const videoViews = dailyRows.reduce((sum, row) => sum + row.videoViews, 0);
-
-  const campaignId =
-    latestRow?.campaignId ??
-    metaAdset[0]?.campaignId ??
-    adsetMetricRows[0]?.campaignId ??
-    "";
-  const campaignName = latestRow?.campaignName ?? "Campaign";
-  const status = latestRow?.status ?? "Completed";
-  const objective = latestRow?.objective ?? null;
+// What the campaign page shows for the period. The name and status come from the newest day of all,
+// so they stay when the period has no days. `page` is the answer of fetchCampaign
+export function buildGrowthCampaignDetailView(page, account, range) {
+  const days = filterDaysByRange(page.campaign_days, range);
+  const newestDay = page.campaign_days[0];
+  const totals = Object.fromEntries(SUMMED.map((column) => [column, sumColumn(days, column)]));
+  const averages = Object.fromEntries(AVERAGED.map((column) => [column, averageColumn(days, column)]));
+  const { spend, impressions, clicks } = totals;
 
   return {
-    campaignId,
-    campaignName,
-    status,
-    objective,
-    adAccountName: account.accountName,
-    currencyCode: account.currencyCode,
-    spend,
-    impressions,
-    clicks,
-    conversions,
-    conversionValue,
+    campaign_id: (newestDay ?? page.adset_days[0]).campaign_id,
+    campaign_name: newestDay?.campaign_name ?? "Campaign",
+    status: newestDay?.status ?? "Completed",
+    objective: newestDay?.objective ?? null,
+    account_name: account.account_name,
+    currency_code: account.currency_code,
+    ...totals,
+    ...averages,
     ctr: impressions ? Number(((clicks / impressions) * 100).toFixed(2)) : 0,
-    searchImpressionShare: averageNullable(
-      dailyRows,
-      (row) => row.searchImpressionShare,
-    ),
-    searchBudgetLostImpressionShare: averageNullable(
-      dailyRows,
-      (row) => row.searchBudgetLostImpressionShare,
-    ),
-    searchRankLostImpressionShare: averageNullable(
-      dailyRows,
-      (row) => row.searchRankLostImpressionShare,
-    ),
-    activeViewViewability: averageNullable(
-      dailyRows,
-      (row) => row.activeViewViewability,
-    ),
-    videoViews,
-    averageCpv: averageNullable(dailyRows, (row) => row.averageCpv),
-    videoQuartileP25Rate: averageNullable(
-      dailyRows,
-      (row) => row.videoQuartileP25Rate,
-    ),
-    videoQuartileP50Rate: averageNullable(
-      dailyRows,
-      (row) => row.videoQuartileP50Rate,
-    ),
-    videoQuartileP75Rate: averageNullable(
-      dailyRows,
-      (row) => row.videoQuartileP75Rate,
-    ),
-    videoQuartileP100Rate: averageNullable(
-      dailyRows,
-      (row) => row.videoQuartileP100Rate,
-    ),
-    localShopVisits: dailyRows.reduce((sum, row) => sum + row.localShopVisits, 0),
-    localWebsiteVisits: dailyRows.reduce(
-      (sum, row) => sum + row.localWebsiteVisits,
-      0,
-    ),
-    localDirectionViews: dailyRows.reduce(
-      (sum, row) => sum + row.localDirectionViews,
-      0,
-    ),
-    localCalls: dailyRows.reduce((sum, row) => sum + row.localCalls, 0),
-    localOrders: dailyRows.reduce((sum, row) => sum + row.localOrders, 0),
-    localMenuViews: dailyRows.reduce((sum, row) => sum + row.localMenuViews, 0),
-    localOtherActions: dailyRows.reduce(
-      (sum, row) => sum + row.localOtherActions,
-      0,
-    ),
     cpm: impressions > 0 ? Number(((spend / impressions) * 1000).toFixed(2)) : 0,
-    dailyRows,
-    adsetRows: buildAdsetRows(adsets, adsetMetricRows),
-    previousCampaignId: neighbors.previousCampaignId,
-    nextCampaignId: neighbors.nextCampaignId,
+    dailyRows: days,
+    adsetRows: buildAdsetRows(page.adsets, filterDaysByRange(page.adset_days, range)),
   };
 }

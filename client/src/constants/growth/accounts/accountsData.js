@@ -9,22 +9,22 @@ export const currencyOptions = [
   { value: "INR", label: "INR — Indian Rupee" },
 ];
 
+// The forms use the column names of the database, so a form can be sent as it is
 export const emptyOrganicForm = {
   platform: "instagram",
-  accountName: "",
-  accountId: "",
-  clientId: "",
-  clientName: "",
+  account_name: "",
+  account_id: "",
+  client_id: "",
 };
 
 export const emptyAdForm = {
   platform: "meta_ads",
-  clientId: "",
-  clientName: "",
-  accountName: "",
-  adAccountId: "",
-  currencyCode: "INR",
-  managerId: "",
+  client_id: "",
+  client_name: "",
+  account_name: "",
+  ad_account_id: "",
+  currency_code: "INR",
+  manager_id: "",
 };
 
 export const ACCOUNT_SYNC_CANCELLED_MESSAGE =

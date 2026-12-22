@@ -57,7 +57,7 @@ export function useLearning(level, campaignId, entityId) {
       adAccountId: accountId,
       campaignId,
       platform: activeAccount.platform,
-      currency: activeAccount.currencyCode,
+      currency: activeAccount.currency_code,
       requireApproval: EXECUTIVE_BENCHMARK_NEEDS_APPROVAL && !canApprove,
       createdBy: userId,
     });
