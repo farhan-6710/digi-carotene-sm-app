@@ -1,5 +1,37 @@
 # Deploy and setup
 
+The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server and removes the edge functions and the PHP key loader. Everything below [The server](#the-server-after-the-refactor) describes the live setup until then.
+
+## The server, after the refactor
+
+| Part | Runs on |
+|------|---------|
+| Client (`client/`) | Hostinger, as now |
+| Server (`server/`) | Render |
+| Database, logins, files | Supabase, unchanged |
+| Pinger | UptimeRobot calls the server's `/health` every 5 minutes, so a free server does not go to sleep |
+
+Work happens on `dev`. Only a push to `main` goes live, for the client and the server.
+
+**Render**, one Web Service:
+
+| Setting | Value |
+|---------|-------|
+| Branch | `main` |
+| Root Directory | `server` |
+| Build Command | `bun install --frozen-lockfile` |
+| Start Command | `bun run start` |
+| Health Check Path | `/health` |
+| Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
+| Instances | 1. Live connections are kept in memory |
+| Environment | every value in `server/.env.example`, with `CLIENT_ORIGIN=https://digicarotene.in`, plus `BUN_VERSION` (the local `bun --version`). Do not set `PORT`: Render does that |
+
+A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. DayFlow already uses them, so this server needs its own Render workspace or a paid instance.
+
+**UptimeRobot:** one HTTP monitor on `https://<render address>/health`, every 5 minutes.
+
+**GitHub Actions:** add `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so push again after changing it.
+
 ## How hosting works
 
 The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger account**, served at [digicarotene.in](https://digicarotene.in). There is no Node server and no `.env`.
@@ -47,7 +79,7 @@ bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep
 bunx supabase functions deploy growth-proxy --project-ref zobqjcjljathvastszep
 ```
 
-Their secrets go in `supabase/functions/.env` (gitignored; copy `.env.example`). A key change needs only this:
+Their secrets go in `supabase/functions/.env` (gitignored; copy `.env.example`), and also in `server/.env` for the new server. Supabase never shows a stored secret again, so do not delete one there before the new server works with its copy. A key change needs only this:
 
 ```bash
 bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqjcjljathvastszep
