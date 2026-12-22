@@ -1,0 +1,41 @@
+import { searchGoogleAds } from "@/services/growth/googleAdsSearchService";
+import { normalizeGoogleCustomerId } from "@/services/growth/googleAdsService";
+import { BRAND } from "@/shared/constants/brand";
+
+/**
+ * Validates the agency can reach the client Google ad account via MCC
+ * credentials (same pattern as Meta system-user token + act_…).
+ */
+export async function fetchGoogleAdsCustomerInfo(creds) {
+  const customerId = normalizeGoogleCustomerId(creds.customerId);
+  if (!/^\d{6,12}$/.test(customerId)) {
+    throw new Error(
+      "Google Ads Customer ID should be digits only (e.g. 1234567890).",
+    );
+  }
+
+  const managerId = normalizeGoogleCustomerId(creds.managerId);
+  if (!managerId) {
+    throw new Error(
+      `Manager ID is required when connecting via ${BRAND.name}’s MCC.`,
+    );
+  }
+
+  const rows = await searchGoogleAds(
+    { customerId, managerId },
+    "SELECT customer.id, customer.descriptive_name, customer.currency_code FROM customer LIMIT 1",
+  );
+
+  const customer = rows[0]?.customer;
+  if (!customer?.id) {
+    throw new Error(
+      `Google Ads returned no customer. Confirm the account is linked under ${BRAND.name}’s manager account.`,
+    );
+  }
+
+  return {
+    customerId: String(customer.id),
+    accountName: customer.descriptiveName?.trim() || "",
+    currency: customer.currencyCode?.trim() || "",
+  };
+}

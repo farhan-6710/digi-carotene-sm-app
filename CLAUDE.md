@@ -2,17 +2,17 @@
 
 Team and client portal for a digital marketing agency. React 19, Vite, Supabase, shadcn/ui, Bun.
 
-**Being refactored** to a plain JavaScript `client/` (React, axios, TanStack Query) and `server/` (Express), with no edge functions. Work on the `dev` branch; no database changes. Today the app is still TypeScript in `src/`. Read [the refactor](docs/ARCHITECTURE.md#the-refactor) before writing code. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
+**Being refactored** to a plain JavaScript `client/` (React, axios, TanStack Query) and `server/` (Express), with no edge functions. Work on the `dev` branch; no database changes. The app is already JavaScript in `client/`, but still talks straight to Supabase. Read [the refactor](docs/ARCHITECTURE.md#the-refactor) before writing code. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
 
 @docs/RULES.md
 
 ## Commands
 
-`bun run dev` · `bun run build` · `bun run lint` · `bun run typecheck` · `bun test`
+In `client/`: `bun run dev` · `bun run build` · `bun run lint` · `bun run test`
 
 ## Read when needed
 
-- Brand values (name, copy, colours, contact): brand_manifest.ts
+- Brand values (name, copy, colours, contact): client/brand_manifest.js
 - What the product does: docs/PRD.md
 - How it works, code layout, data, decisions, gotchas: docs/ARCHITECTURE.md
 - UI work: docs/DESIGN.md

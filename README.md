@@ -12,21 +12,25 @@ Team and client portal for Digi Carotene, a digital marketing agency.
 
 ## Stack
 
-React 19, Vite, TypeScript, Tailwind 4, shadcn/ui, Supabase, Bun. Static hosting on Hostinger; every push to `main` goes live.
+React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Supabase, Bun. Static hosting on Hostinger; every push to `main` goes live.
 
 ## Setup
 
 Needs Bun and the `php` CLI. The app reads no `.env`; its keys are in `config.php`.
 
 ```bash
-bun install
-```
-
-```bash
 cp scripts/php/config.example.php scripts/php/config.php
 ```
 
 Fill in the two `supabase_*` public keys below, then:
+
+```bash
+cd client
+```
+
+```bash
+bun install
+```
 
 ```bash
 bun run dev
@@ -53,7 +57,7 @@ The new Express server ([refactor](docs/ARCHITECTURE.md#the-refactor)) reads onl
 
 ## Database
 
-Once per machine:
+Run `bunx supabase` in the project root, next to `supabase/`, and the `db:*` scripts in `client/`. Once per machine:
 
 ```bash
 bunx supabase login
@@ -67,19 +71,23 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 
 ## Commands
 
+In `client/`:
+
 | Command | Does |
 |---------|------|
 | `bun run dev` | dev server at http://localhost:5173 |
-| `bun run build` | type check and build to `dist/` |
-| `bun run typecheck`, `bun run lint`, `bun test` | checks |
+| `bun run build` | build to `client/dist/` |
+| `bun run lint`, `bun run test` | checks |
 
 ## Layout
 
 ```
-brand_manifest.ts     brand values
-public/               copied into the build as is (icons, .htaccess)
-src/                  the app: app, features, services, shared
-client/, server/      only env examples so far; the refactor moves the app here
+client/               the app, with its own package.json
+  brand_manifest.js   brand values
+  public/             copied into the build as is (icons, .htaccess)
+  src/                app, features, services, shared
+  test/               Vitest tests, one folder per area
+server/               only an env example so far; the refactor adds the server
 supabase/             migrations and two edge functions
 scripts/              PHP key loader, old migrations
 docs/                 documentation
@@ -87,7 +95,7 @@ docs/                 documentation
 
 ## Docs
 
-Brand values: [brand_manifest.ts](brand_manifest.ts).
+Brand values: [client/brand_manifest.js](client/brand_manifest.js).
 
 | File | Read it for |
 |------|-------------|

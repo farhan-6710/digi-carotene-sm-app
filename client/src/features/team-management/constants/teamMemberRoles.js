@@ -1,0 +1,58 @@
+export const TEAM_MEMBER_ROLES = [
+  "sm_executive",
+  "editor",
+  "manager",
+  "admin",
+  "sales_manager",
+  "sales_executive",
+];
+
+export const TEAM_MEMBER_ROLE_LABELS = {
+  sm_executive: "SM Executive",
+  editor: "Editor/Designer",
+  manager: "Manager",
+  admin: "Admin",
+  sales_manager: "Sales Manager",
+  sales_executive: "Sales Executive",
+};
+
+const TEAM_MEMBER_ROLE_BADGE_CLASS = {
+  sm_executive: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+  editor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  manager: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  admin: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  sales_manager: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  sales_executive: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
+};
+
+export const DEFAULT_TEAM_MEMBER_ROLE = "sm_executive";
+
+/** Roles eligible to be assigned as a project manager. */
+export function isProjectManagerRole(role) {
+  return role === "manager" || role === "admin";
+}
+
+const TEAM_MEMBER_ROLE_SET = new Set(TEAM_MEMBER_ROLES);
+
+/**
+ * Map DB / legacy values to the current role union.
+ * Production DBs that have not run migration 071 still store `executive`.
+ */
+export function normalizeTeamMemberRole(role) {
+  if (!role) return null;
+  if (role === "executive") return "sm_executive";
+  if (TEAM_MEMBER_ROLE_SET.has(role)) return role;
+  return null;
+}
+
+export function teamMemberRoleLabel(role) {
+  const normalized = normalizeTeamMemberRole(role);
+  if (!normalized) return "Unknown role";
+  return TEAM_MEMBER_ROLE_LABELS[normalized];
+}
+
+export function teamMemberRoleBadgeClass(role) {
+  const normalized = normalizeTeamMemberRole(role);
+  if (!normalized) return "bg-muted text-muted-foreground";
+  return TEAM_MEMBER_ROLE_BADGE_CLASS[normalized];
+}

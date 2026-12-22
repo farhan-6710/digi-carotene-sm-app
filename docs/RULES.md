@@ -91,4 +91,4 @@ Name a thing after **what the user sees or does**, not how the code works inside
 
 ## Done means checked
 
-Lint, tests and build pass (typecheck too, while TypeScript is left), you have seen the actual result on phone and desktop, and the docs match the code. Each fact lives in one doc; link to it instead of repeating it.
+Lint, tests and build pass, you have seen the actual result on phone and desktop, and the docs match the code. Each fact lives in one doc; link to it instead of repeating it.

@@ -1,0 +1,58 @@
+import { DB } from "@/services/db";
+import { supabase } from "@/services/supabaseClient";
+import { mapDbRowToPostApprovalRequest } from "@/features/post-approvals/utils/postApprovalDb";
+import { canReviewPostApprovalRequest } from "@/features/post-approvals/utils/postApprovalRules";
+
+export async function fetchPendingApprovalsForReviewer(teamMemberId, teamRole) {
+  const { data, error } = await supabase
+    .from(DB.POST_APPROVAL_REQUESTS.TABLE)
+    .select(DB.POST_APPROVAL_REQUESTS.SELECT)
+    .eq("status", "pending")
+    .order("created_at", { ascending: true });
+
+  if (error) throw error;
+
+  const requests = (data ?? []).map((row) => mapDbRowToPostApprovalRequest(row));
+
+  return requests.filter((request) =>
+    canReviewPostApprovalRequest(teamRole, teamMemberId, request.project_manager_id),
+  );
+}
+
+export async function countPendingApprovalsForReviewer(teamMemberId, teamRole) {
+  if (teamRole === "admin") {
+    const { count, error } = await supabase
+      .from(DB.POST_APPROVAL_REQUESTS.TABLE)
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending");
+
+    if (error) throw error;
+
+    return count ?? 0;
+  }
+
+  if (teamRole === "manager") {
+    const { count, error } = await supabase
+      .from(DB.POST_APPROVAL_REQUESTS.TABLE)
+      .select("id, projects:sm_projects!inner(manager_id)", { count: "exact", head: true })
+      .eq("status", "pending")
+      .eq("projects.manager_id", teamMemberId);
+
+    if (error) throw error;
+
+    return count ?? 0;
+  }
+
+  return 0;
+}
+
+export async function managesAnyProject(teamMemberId) {
+  const { count, error } = await supabase
+    .from(DB.PROJECTS.TABLE)
+    .select("id", { count: "exact", head: true })
+    .eq("manager_id", teamMemberId);
+
+  if (error) throw error;
+
+  return (count ?? 0) > 0;
+}

@@ -36,7 +36,7 @@ scripts/php/config.php
 *.private.md
 
 # Third-party reference screenshots (contain people's names; repo is public)
-src/features/crm/ref-screenshots-from-harmony/
+client/src/features/crm/ref-screenshots-from-harmony/
 
 # Replaced files awaiting review
 _to_delete/

@@ -9,7 +9,6 @@ Last updated: 2026-12-22 IST.
 Client and Express server in plain JavaScript, no edge functions ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
 
 - [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server-after-the-refactor)). Needed at step 8
-- [ ] 1. Move the app to `client/` and convert it to JavaScript, the 17 shadcn files too (`.tsx` to `.jsx`, and `"tsx": false` in `components.json`, which is `true` now). Tests move to Vitest in `client/test/`
 - [ ] 2. New folders and simple names for the shared parts
 - [ ] 3. Server base and login
 - [ ] 4. Move each area to the API and give it simple names, simplest area first

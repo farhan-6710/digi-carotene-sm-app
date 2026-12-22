@@ -4,7 +4,7 @@ Visual and UX system for both portals. Code structure: [ARCHITECTURE.md](./ARCHI
 
 ## Tokens
 
-Brand values (name, colours, fonts): `brand_manifest.ts`. Tokens live in `src/index.css` (`:root` and `.dark`) and mirror the manifest's colours and fonts: change both together. Never hard-code hex values in components.
+Brand values (name, colours, fonts): `client/brand_manifest.js`. Tokens live in `client/src/index.css` (`:root` and `.dark`) and mirror the manifest's colours and fonts: change both together. Never hard-code hex values in components.
 
 | Token | Use |
 |-------|-----|
@@ -17,11 +17,11 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 
 ## Components
 
-- Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `src/shared/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `shared/ui/` holds shadcn files only.
-- App building blocks in `src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
-- Form controls in `src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`. A control used by one feature lives in that feature (for example `TagInput` in CRM).
+- Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `client/src/shared/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `shared/ui/` holds shadcn files only.
+- App building blocks in `client/src/shared/components/`: `PageHeader`, `PageShell`, `PageContent`, `StatsCards`, `DirectoryTable` + `DirectoryPagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `Listing*` filters, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `SignOutConfirmationModal`.
+- Form controls in `client/src/shared/components/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`. A control used by one feature lives in that feature (for example `TagInput` in CRM).
 - Icons: `lucide-react` only.
-- Charts: Recharts through shadcn `chart.tsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `shared/components/charts/`.
+- Charts: Recharts through shadcn `chart.jsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `shared/components/charts/`.
 - Toasts: `sonner` through `showToast`.
 
 ## Patterns
@@ -57,7 +57,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 
 ## Motion
 
-- All values in `src/shared/constants/pageMotion.ts` (`MOTION_EASE`, `PAGE_MAIN_MOTION`, shell motions).
+- All values in `client/src/shared/constants/pageMotion.js` (`MOTION_EASE`, `PAGE_MAIN_MOTION`, shell motions).
 - Route transitions: `PageTransitionProvider` + `TransitionLink`. Section stagger: `PageContent`.
 - No motion inside presentational components (e.g. stat cards).
 

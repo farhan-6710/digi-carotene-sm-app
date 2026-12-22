@@ -4,7 +4,7 @@
     {
       "name": "dev",
       "runtimeExecutable": "bun",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["run", "--cwd", "client", "dev"],
       "port": 5173
     }
   ]
