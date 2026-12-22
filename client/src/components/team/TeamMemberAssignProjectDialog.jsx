@@ -12,9 +12,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { assignMemberToProject } from "@/services/projects/projectTeamMembersService";
+import { assignMemberToProject } from "@/services/projects/projectAssignmentsService";
 import { parseProjectKey } from "@/utils/projects/projectKindUtils";
+import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
 
 // Puts a team member on one or more projects. activeProjectIds: the ones they already have, left out of the list
@@ -43,7 +43,7 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
     },
     onError: (error) => showToast("error", error.message),
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId) });
+      refreshProjects(queryClient);
       handleOpenChange(false);
     },
   });

@@ -28,15 +28,16 @@ export function TeamMemberAssignmentsCard({
   const [endingKey, setEndingKey] = useState(null);
   const ending = items.find((item) => item.key === endingKey);
 
-  // End the assignment, then refresh the work of this team member
+  // End the assignment, then refresh the work of this team member and the projects that show them
   const endMutation = useMutation({
     mutationFn: () => endAssignment(endingKey),
-    onSuccess: () => {
-      showToast("success", endedMessage);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId) });
-    },
+    onSuccess: () => showToast("success", endedMessage),
     onError: (error) => showToast("error", error.message),
-    onSettled: () => setEndingKey(null),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId) });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
+      setEndingKey(null);
+    },
   });
 
   return (

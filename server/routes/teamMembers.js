@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { getTeamMemberProjects } from "../controllers/projectAssignmentsController";
 import { deleteTeamMember } from "../controllers/teamMemberDeleteController";
 import {
   createTeamMember,
@@ -18,6 +19,7 @@ router.param("id", checkId);
 router.get("/", getTeamMembers);
 router.get("/admins", getAdminTeamMembers);
 router.get("/:id", getTeamMember);
+router.get("/:id/projects", getTeamMemberProjects);
 router.post("/", createTeamMember);
 router.put("/:id", updateTeamMember);
 router.delete("/:id", deleteTeamMember);

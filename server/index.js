@@ -6,8 +6,12 @@ import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
 import auth from "./routes/auth";
 import clients from "./routes/clients";
+import devProjects from "./routes/devProjects";
 import notifications from "./routes/notifications";
+import otherProjects from "./routes/otherProjects";
 import profile from "./routes/profile";
+import projectAssignments from "./routes/projectAssignments";
+import projects from "./routes/projects";
 import teamMembers from "./routes/teamMembers";
 import todos from "./routes/todos";
 
@@ -41,6 +45,10 @@ app.use(requireUser);
 app.use("/profile", profile);
 app.use("/clients", clients);
 app.use("/team-members", teamMembers);
+app.use("/projects/sm", projects);
+app.use("/projects/dev", devProjects);
+app.use("/projects/other", otherProjects);
+app.use("/projects", projectAssignments);
 app.use("/notifications", notifications);
 app.use("/todos", todos);
 

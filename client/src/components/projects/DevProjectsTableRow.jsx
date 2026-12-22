@@ -1,7 +1,4 @@
-import {
-  DEV_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS,
-  DEV_PROJECTS_DIRECTORY_ROW_GRID_CLASS,
-} from "@/constants/projects/devProjectsDirectory";
+import { DEV_PROJECTS_TABLE } from "@/constants/projects/devProjectsTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
@@ -12,11 +9,12 @@ import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One development project in the list
 export function DevProjectsTableRow({
   project,
   canEdit,
-  canDelete = false,
-  selected = false,
+  canDelete,
+  selected,
   onToggleSelect,
   onEditProject,
 }) {
@@ -25,12 +23,10 @@ export function DevProjectsTableRow({
       to={buildDevProjectDetailPath(project.id)}
       className={cn(
         "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-        canDelete
-          ? DEV_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS
-          : DEV_PROJECTS_DIRECTORY_ROW_GRID_CLASS,
+        canDelete ? DEV_PROJECTS_TABLE.bulkGridClass : DEV_PROJECTS_TABLE.gridClass,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(project.id)}

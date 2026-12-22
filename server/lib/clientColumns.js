@@ -1,13 +1,12 @@
 import { isId } from "./checkId";
 import { cleanEmail, cleanText } from "./cleanText";
+import { isDate } from "./isDate";
 import { isFilled } from "./isFilled";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const LIFECYCLES = ["onboarding", "active", "at_risk", "paused", "churned"];
 
 const isAmount = (value) => Number.isFinite(value) && value >= 0;
-const isDate = (value) => DATE_PATTERN.test(value);
 const isTextList = (value) => Array.isArray(value) && value.every(isFilled);
 
 // Why this client can't be saved, or null when it can. The form shows this text in a toast.

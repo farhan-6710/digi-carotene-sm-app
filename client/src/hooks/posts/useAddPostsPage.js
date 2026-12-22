@@ -78,7 +78,7 @@ export function useAddPostsPage() {
     }
     const saved = await run(
       async () => {
-        const projects = await fetchProjectsScoped(teamRole, teamMemberId);
+        const projects = await fetchProjectsScoped();
         const plan = planPostSaves(
           drafts.map((draft) => draft.values),
           { projects, teamRole, teamMemberId, isEditing: false },

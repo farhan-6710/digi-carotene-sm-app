@@ -1,28 +1,35 @@
 import { Pencil } from "lucide-react";
 
-import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
-import { copyProjectShareLink } from "@/services/share/shareLinkService";
+import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { copyProjectShareLink } from "@/services/share/shareLinkService";
+import { buildProjectCampaignAnalyticsPath, buildProjectContentPerformancePath } from "@/utils/projects/projectGrowthPaths";
+import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
-/** Project actions in the profile card header: Growth links, share, edit. */
-export function ProjectDetailActions({
-  projectId,
-  canEditProject,
-  editProjectLabel,
-  canShare,
-  contentPerformanceHref,
-  campaignAnalyticsHref,
-  onEditProject,
-}) {
+// The buttons on the profile card of a social media project: Growth links, share and edit
+export function ProjectDetailActions({ project, onEdit }) {
+  const { teamRole, teamMemberId } = useAuth();
+  const { canFullyEditProject, canEditProjectSocials } = usePermissions();
+  const { organic, ads, hasOrganic, hasAds } = useGrowthAccountsByClientId(project.client_id);
+
   return (
     <>
-      <ProjectGrowthNavButtons contentPerformanceHref={contentPerformanceHref} campaignAnalyticsHref={campaignAnalyticsHref} />
-      <ShareLinkButton canShare={canShare} onCopy={() => copyProjectShareLink(projectId)} />
-      {canEditProject ? (
-        <Button type="button" size="sm" variant="outline" onClick={onEditProject}>
+      <ProjectGrowthNavButtons
+        contentPerformanceHref={hasOrganic ? buildProjectContentPerformancePath("team", organic[0].id) : undefined}
+        campaignAnalyticsHref={hasAds ? buildProjectCampaignAnalyticsPath("team", ads[0].id) : undefined}
+      />
+      <ShareLinkButton
+        canShare={canGenerateShareLink(teamRole, teamMemberId, project.manager_id)}
+        onCopy={() => copyProjectShareLink(project.id)}
+      />
+      {canEditProjectSocials ? (
+        <Button type="button" size="sm" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
-          {editProjectLabel}
+          {canFullyEditProject ? "Edit project" : "Edit social links"}
         </Button>
       ) : null}
     </>

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -10,7 +11,8 @@ import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAcco
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
-import { useProjectDetailQuery } from "@/hooks/projects/useProjectDetailQuery";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import {
   buildProjectCampaignAnalyticsPath,
   buildProjectContentPerformancePath,
@@ -26,11 +28,22 @@ import { useDateFilters } from "@/hooks/shared/useDateFilters";
 import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
+const NO_POSTS = [];
+
 export function ClientProjectDetailPage() {
-  const { projectId = "" } = useParams();
+  const { projectId } = useParams();
   const { clientId } = useAuth();
-  const { project, posts, teamMembers, isLoading, error } =
-    useProjectDetailQuery(projectId);
+
+  // Fetch the project with its posts and team members
+  const detail = useQuery({
+    queryKey: QUERY_KEYS.SM_PROJECT(projectId),
+    queryFn: () => fetchProjectDetail(projectId),
+  });
+  const project = detail.data?.project;
+  const posts = detail.data?.posts ?? NO_POSTS;
+  const teamMembers = detail.data?.teamMembers;
+  const error = detail.error?.message;
+
   const { organic, ads, hasOrganic, hasAds } =
     useGrowthAccountsByClientId(clientId);
   const contentPerformanceHref = hasOrganic
@@ -52,7 +65,7 @@ export function ClientProjectDetailPage() {
     [dateFilteredPosts],
   );
 
-  if (isLoading) {
+  if (detail.isPending) {
     return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />;
   }
 
@@ -60,7 +73,7 @@ export function ClientProjectDetailPage() {
     return (
       <section className="space-y-4">
         <PageHeader backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />
-        <ErrorBanner message={error ?? "Project not found."} />
+        <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
       </section>
     );
   }
@@ -73,7 +86,7 @@ export function ClientProjectDetailPage() {
           <DateFilters {...dateFilterProps} />
         </TableFilters>
       </div>
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <ProjectProfileCard
         project={project}
         postStats={postStats}

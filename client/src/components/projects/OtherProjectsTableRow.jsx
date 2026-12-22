@@ -1,7 +1,4 @@
-import {
-  OTHER_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS,
-  OTHER_PROJECTS_DIRECTORY_ROW_GRID_CLASS,
-} from "@/constants/projects/otherProjectsDirectory";
+import { OTHER_PROJECTS_TABLE } from "@/constants/projects/otherProjectsTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
@@ -9,11 +6,12 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One other project in the list
 export function OtherProjectsTableRow({
   project,
   canEdit,
-  canDelete = false,
-  selected = false,
+  canDelete,
+  selected,
   onToggleSelect,
   onEditProject,
 }) {
@@ -22,12 +20,10 @@ export function OtherProjectsTableRow({
       to={buildOtherProjectDetailPath(project.id)}
       className={cn(
         "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-        canDelete
-          ? OTHER_PROJECTS_DIRECTORY_BULK_ROW_GRID_CLASS
-          : OTHER_PROJECTS_DIRECTORY_ROW_GRID_CLASS,
+        canDelete ? OTHER_PROJECTS_TABLE.bulkGridClass : OTHER_PROJECTS_TABLE.gridClass,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(project.id)}

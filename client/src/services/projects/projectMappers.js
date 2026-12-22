@@ -1,3 +1,4 @@
+// The project of a share link, in the shape that our server gives a project
 export function normalizeProjectRow(row, teamMemberIds) {
   const client = Array.isArray(row.clients) ? row.clients[0] ?? null : row.clients;
   const manager = Array.isArray(row.team_members)
@@ -23,22 +24,5 @@ export function normalizeProjectRow(row, teamMemberIds) {
     clients: client,
     team_members: manager,
     team_member_ids: teamMemberIds,
-  };
-}
-
-/** Columns written on both create and update. */
-export function toProjectColumns(input) {
-  return {
-    project_name: input.projectName,
-    client_id: input.clientId,
-    manager_id: input.managerId,
-    socials: input.socials || {},
-    start_date: input.startDate || null,
-    eta_date: input.etaDate || null,
-    committed_single_posts: input.committedSinglePosts ?? 0,
-    committed_carousels: input.committedCarousels ?? 0,
-    committed_reels: input.committedReels ?? 0,
-    committed_stories: input.committedStories ?? 0,
-    committed_videos: input.committedVideos ?? 0,
   };
 }

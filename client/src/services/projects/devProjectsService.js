@@ -1,21 +1,63 @@
-import { DB } from "@/services/db";
-import { DEV_PROJECT_TABLES } from "@/services/db/projectTables";
-import { normalizeDevProjectRow, toDevProjectColumns } from "@/services/projects/devProjectMappers";
-import { createProjectStore } from "@/services/projects/projectStoreService";
+import axios from "axios";
 
-const store = createProjectStore({
-  tables: DEV_PROJECT_TABLES,
-  select: DB.DEV_PROJECTS.SELECT,
-  toItem: normalizeDevProjectRow,
-  listOrder: { column: "updated_at", ascending: false },
-});
+import { API_URL } from "@/constants/API";
 
-export const fetchDevProjectsScoped = store.fetchScoped;
-export const fetchDevProjectsByClientId = store.fetchByClientId;
-export const fetchDevProjectById = store.fetchById;
-export const fetchAssignedDevProjectIds = store.fetchAssignedIds;
+// Get the development projects of the signed-in user: all for an admin, else those they manage or work on
+export async function fetchDevProjectsScoped() {
+  const res = await axios({ url: API_URL.GET_DEV_PROJECTS.url, method: API_URL.GET_DEV_PROJECTS.type });
+  return res.data;
+}
 
-export const createDevProject = (input) => store.create(toDevProjectColumns(input), input);
+// Get the development projects of a client
+export async function fetchDevProjectsByClientId(clientId) {
+  const res = await axios({
+    url: API_URL.GET_DEV_PROJECTS.url,
+    method: API_URL.GET_DEV_PROJECTS.type,
+    params: { client_id: clientId },
+  });
+  return res.data;
+}
 
-export const updateDevProject = (projectId, input) =>
-  store.update(projectId, toDevProjectColumns(input), input, input.status === "inactive" || input.status === "completed");
+// Get one project. Null when it does not exist or the user may not see it
+export async function fetchDevProjectById(id) {
+  try {
+    const res = await axios({ url: `${API_URL.GET_DEV_PROJECT.url}/${id}`, method: API_URL.GET_DEV_PROJECT.type });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+// Get the ids of the projects that a member who is not an admin manages or works on
+export async function fetchAssignedDevProjectIds() {
+  const projects = await fetchDevProjectsScoped();
+  return projects.map((project) => project.id);
+}
+
+// Add a project
+export async function createDevProject(data) {
+  const res = await axios({ url: API_URL.CREATE_DEV_PROJECT.url, method: API_URL.CREATE_DEV_PROJECT.type, data });
+  return res.data;
+}
+
+// Change a project
+export async function updateDevProject(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_DEV_PROJECT.url}/${id}`,
+    method: API_URL.UPDATE_DEV_PROJECT.type,
+    data,
+  });
+  return res.data;
+}
+
+// Delete a project
+export async function deleteDevProject(id) {
+  const res = await axios({ url: `${API_URL.DELETE_DEV_PROJECT.url}/${id}`, method: API_URL.DELETE_DEV_PROJECT.type });
+  return res.data;
+}
+
+// Delete projects one by one. Stops at the first one that fails
+export async function deleteDevProjectsByIds(ids) {
+  for (const id of new Set(ids)) await deleteDevProject(id);
+}

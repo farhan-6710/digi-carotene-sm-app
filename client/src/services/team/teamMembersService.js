@@ -44,12 +44,6 @@ export async function fetchProjectManagers() {
   return members.filter((member) => isProjectManagerRole(member.team_role));
 }
 
-// Add every admin to a list of team members, because admins are on every project
-export async function withAdminTeamMemberIds(teamMemberIds) {
-  const admins = await fetchAdminTeamMembers();
-  return [...new Set([...teamMemberIds, ...admins.map((admin) => admin.id)])];
-}
-
 // Add a team member
 export async function createTeamMember(data) {
   const res = await axios({ url: API_URL.CREATE_TEAM_MEMBER.url, method: API_URL.CREATE_TEAM_MEMBER.type, data });

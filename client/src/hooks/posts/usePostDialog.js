@@ -67,7 +67,7 @@ export function usePostDialog({ slots, reload, setError }) {
       return;
     }
     await runSave(async () => {
-      const projects = await fetchProjectsScoped(teamRole, teamMemberId);
+      const projects = await fetchProjectsScoped();
       const plan = planPostSaves([values], { projects, teamRole, teamMemberId, isEditing: editingId !== null });
       if (!plan.ok) throw new Error(plan.error);
       const label = values.postTitle.trim() || "Post";

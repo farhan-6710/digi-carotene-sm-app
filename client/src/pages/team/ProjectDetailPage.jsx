@@ -1,109 +1,105 @@
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
-import { PostDialog } from "@/components/posts/PostDialog";
-import { buildAddPostsPath, buildPostDetailPath } from "@/constants/routes/postsRoutes";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { PageContent } from "@/components/layout/PageContent";
 import { ProjectDetailActions } from "@/components/projects/ProjectDetailActions";
 import { ProjectDetailHeaderActions } from "@/components/projects/ProjectDetailHeaderActions";
-import { ProjectDialog } from "@/components/projects/ProjectDialog";
-import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
+import { ProjectFormDialog } from "@/components/projects/ProjectFormDialog";
+import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
 import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
-import { PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/projectsRoutes";
-import { useProjectDetailPage } from "@/hooks/projects/useProjectDetailPage";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
-import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
+import { ProjectSocialsDialog } from "@/components/projects/ProjectSocialsDialog";
+import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
+import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
+import { PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/projectsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useDateFilters } from "@/hooks/shared/useDateFilters";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchProjectDetail } from "@/services/projects/projectDetailService";
+import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
+import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
+import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
 
+const NO_POSTS = [];
+
+// One social media project: profile with post counts, posts, tasks and chat
 export function ProjectDetailPage() {
-  const { projectId = "" } = useParams();
+  const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const page = useProjectDetailPage(projectId);
-  const { project, projectDialog } = page;
-  const { openEditDialogFromPost, dialog: postDialog } = page.postDialog;
+  const { teamMemberId } = useAuth();
+  const { can, canFullyEditProject, canEditProjectSocials, seesAllProjects } = usePermissions();
+  const { filter, dateFilterProps } = useDateFilters();
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [postError, setPostError] = useState(null);
 
-  if (page.isLoading) {
-    return (
-      <DetailPageLoading
-        backButton={<BackLinkButton to={PROJECTS_MANAGEMENT_PATH} label="Back to SM projects" />}
-      />
-    );
+  // Fetch the project with its posts and team members
+  const detail = useQuery({
+    queryKey: QUERY_KEYS.SM_PROJECT(projectId),
+    queryFn: () => fetchProjectDetail(projectId),
+  });
+  const project = detail.data?.project;
+  const posts = detail.data?.posts ?? NO_POSTS;
+  const error = detail.error?.message;
+
+  // The posts in the chosen period
+  const shownPosts = useMemo(() => {
+    const range = resolveDateFiltersRange(filter);
+    return range ? filterPostsByDateRange(posts, range) : posts;
+  }, [filter, posts]);
+
+  if (detail.isPending) {
+    return <DetailPageLoading backButton={<BackLinkButton to={PROJECTS_MANAGEMENT_PATH} label="Back to SM projects" />} />;
   }
 
-  if (!project || !page.canViewProject) {
+  // A task can make a project readable for someone who does not work on it. This page is only for its own people
+  const canViewProject =
+    project &&
+    (seesAllProjects ||
+      (teamMemberId && (project.manager_id === teamMemberId || project.team_member_ids.includes(teamMemberId))));
+
+  if (!canViewProject) {
     return (
       <section className="space-y-4">
-        <ProjectDetailHeaderActions dateFilterProps={page.dateFilterProps} />
-        <ErrorBanner message={page.error ?? "Project not found."} />
+        <ProjectDetailHeaderActions dateFilterProps={dateFilterProps} />
+        <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
       </section>
     );
   }
 
+  const EditDialog = canFullyEditProject ? ProjectFormDialog : ProjectSocialsDialog;
+
   return (
     <PageContent>
-      <ProjectDetailHeaderActions dateFilterProps={page.dateFilterProps} />
+      <ProjectDetailHeaderActions dateFilterProps={dateFilterProps} />
 
-      {page.error ? <ErrorBanner message={page.error} /> : null}
-      {page.dialogError ? <ErrorBanner message={page.dialogError} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
+      {postError ? <ErrorBanner message={postError} /> : null}
 
       <ProjectProfileCard
         project={project}
-        postStats={page.postStats}
-        teamMembers={page.teamMembers}
-        actions={
-          <ProjectDetailActions
-            projectId={project.id}
-            canEditProject={page.showProjectEdit}
-            editProjectLabel={page.socialsOnlyEdit ? "Edit social links" : "Edit project"}
-            canShare={page.canShare}
-            contentPerformanceHref={page.contentPerformanceHref}
-            campaignAnalyticsHref={page.campaignAnalyticsHref}
-            onEditProject={() => projectDialog.openEditDialog(project, { socialsOnly: page.socialsOnlyEdit })}
-          />
-        }
+        postStats={buildProjectPostStats(shownPosts)}
+        teamMembers={detail.data.teamMembers}
+        actions={<ProjectDetailActions project={project} onEdit={() => setIsFormOpen(true)} />}
       />
 
-      {page.canReadPosts ? (
-        <ProjectPostsTable
-          posts={page.dateFilteredPosts}
-          isLoading={page.isLoading}
-          canDelete={page.canDeletePosts}
-          addPostHref={
-            page.canCreatePosts
-              ? buildAddPostsPath({
-                  date: new Date(),
-                  projectId: project.id,
-                  projectName: getProjectDisplayLabel(project),
-                  returnToProject: true,
-                })
-              : undefined
-          }
-          reload={page.reload}
-          onOpenPost={(post) => navigate(buildPostDetailPath(post.id))}
-          onEditPost={page.canUpdatePosts ? openEditDialogFromPost : undefined}
-        />
+      {can("posts.read") ? (
+        <ProjectPostsSection project={project} posts={shownPosts} reload={detail.refetch} setError={setPostError} />
       ) : null}
+      {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
+      <ProjectChatSection project={project} teamMembers={detail.data.teamMembers} />
 
-      {page.canReadTasks ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
-
-      <ProjectChatSection project={project} teamMembers={page.teamMembers} />
-
-      {page.canUpdatePosts || page.canCreatePosts ? <PostDialog {...postDialog} /> : null}
-      {page.showProjectEdit ? (
-        <ProjectDialog
-          {...projectDialog.dialog}
-          onDelete={
-            projectDialog.dialog.onDelete
-              ? async () => {
-                  await projectDialog.dialog.onDelete?.();
-                  navigateBackOrFallback(navigate, location, PROJECTS_MANAGEMENT_PATH);
-                }
-              : undefined
-          }
+      {canEditProjectSocials ? (
+        <EditDialog
+          project={project}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+          onDeleted={() => navigateBackOrFallback(navigate, location, PROJECTS_MANAGEMENT_PATH)}
         />
       ) : null}
     </PageContent>

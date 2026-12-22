@@ -7,13 +7,25 @@ export const QUERY_KEYS = {
 
   CLIENTS: ["clients"],
   CLIENT: (clientId) => ["clients", "one", clientId],
+  ALL_CLIENT_WORK: ["clients", "work"],
   CLIENT_WORK: (clientId) => ["clients", "work", clientId],
   CLIENT_HISTORY: (clientId) => ["clients", "history", clientId],
   CLIENT_SALES_HISTORY: (leadId) => ["clients", "sales-history", leadId],
 
   TEAM_MEMBERS: ["team-members"],
   TEAM_MEMBER: (memberId) => ["team-members", "one", memberId],
+  TEAM_MEMBER_NAMES: (memberIds) => ["team-members", "names", memberIds],
+  ALL_TEAM_MEMBER_WORK: ["team-members", "work"],
   TEAM_MEMBER_WORK: (memberId) => ["team-members", "work", memberId],
+
+  // PROJECTS is all three kinds. SM_PROJECT also holds the posts and team members of its page
+  PROJECTS: ["projects"],
+  SM_PROJECTS: ["projects", "sm"],
+  SM_PROJECT: (projectId) => ["projects", "sm", "one", projectId],
+  DEV_PROJECTS: ["projects", "dev"],
+  DEV_PROJECT: (projectId) => ["projects", "dev", "one", projectId],
+  OTHER_PROJECTS: ["projects", "other"],
+  OTHER_PROJECT: (projectId) => ["projects", "other", "one", projectId],
 
   // The bell and the Notifications page also show the pending approvals, which depend on who reviews them
   NOTIFICATIONS: ["notifications"],

@@ -1,86 +1,31 @@
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-function normalizeAssignment(row) {
-  const project = Array.isArray(row.projects)
-    ? (row.projects[0] ?? null)
-    : row.projects;
-  return { ...row, projects: project };
-}
+import { API_URL } from "@/constants/API";
 
-export async function fetchMemberProjectAssignments(tables, memberId) {
-  const { data, error } = await supabase
-    .from(tables.seats)
-    .select(tables.seatSelect)
-    .eq("member_id", memberId)
-    .order("started_at", { ascending: false });
-
-  if (error) throw error;
-  return (data ?? []).map((row) =>
-    normalizeAssignment(row),
-  );
-}
-
-export async function fetchManagedProjectsFor(tables, memberId) {
-  const { data, error } = await supabase
-    .from(tables.projects)
-    .select("id, project_name, client_id, manager_id, clients ( id, client_name )")
-    .eq("manager_id", memberId)
-    .order("project_name", { ascending: true });
-
-  if (error) throw error;
-
-  return (data ?? []).map((row) => {
-    const client = Array.isArray(row.clients)
-      ? (row.clients[0] ?? null)
-      : row.clients;
-    return {
-      id: row.id,
-      project_name: row.project_name,
-      client_id: row.client_id,
-      manager_id: row.manager_id,
-      clients: client,
-    };
+// Get the projects a team member works on, now and before, and those they manage: { assignments, managedProjects }
+export async function fetchTeamMemberProjects(memberId) {
+  const res = await axios({
+    url: `${API_URL.GET_TEAM_MEMBER_PROJECTS.url}/${memberId}/projects`,
+    method: API_URL.GET_TEAM_MEMBER_PROJECTS.type,
   });
+  return res.data;
 }
 
-export async function assignMemberToProjectIn(tables, memberId, projectId) {
-  const { data: project, error: projectError } = await supabase
-    .from(tables.projects)
-    .select("manager_id")
-    .eq("id", projectId)
-    .maybeSingle();
-
-  if (projectError) throw projectError;
-  if (!project) throw new Error(`${tables.label} not found.`);
-
-  if (project.manager_id === memberId) {
-    throw new Error("This member is already the project manager.");
-  }
-
-  const { data, error } = await supabase
-    .from(tables.seats)
-    .insert({ project_id: projectId, member_id: memberId })
-    .select(tables.seatSelect)
-    .single();
-
-  if (error) {
-    if (error.code === "23505") {
-      throw new Error("This team member is already actively assigned to this project.");
-    }
-    throw new Error(error.message ?? "Failed to save assignment.");
-  }
-
-  return normalizeAssignment(data);
+// Put a team member on a project. kind: "sm", "dev" or "other"
+export async function assignMemberToProject(kind, memberId, projectId) {
+  const res = await axios({
+    url: `${API_URL.CREATE_PROJECT_ASSIGNMENT.url}/${kind}/assignments`,
+    method: API_URL.CREATE_PROJECT_ASSIGNMENT.type,
+    data: { member_id: memberId, project_id: projectId },
+  });
+  return res.data;
 }
 
-export async function endProjectSeat(tables, assignmentId) {
-  const { error } = await supabase
-    .from(tables.seats)
-    .update({ ended_at: new Date().toISOString() })
-    .eq("id", assignmentId)
-    .is("ended_at", null);
-
-  if (error) {
-    throw new Error(error.message ?? "Failed to end assignment.");
-  }
+// End the work of a team member on a project
+export async function endProjectAssignment(kind, assignmentId) {
+  const res = await axios({
+    url: `${API_URL.END_PROJECT_ASSIGNMENT.url}/${kind}/assignments/${assignmentId}`,
+    method: API_URL.END_PROJECT_ASSIGNMENT.type,
+  });
+  return res.data;
 }
