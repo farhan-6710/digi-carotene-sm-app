@@ -7,9 +7,9 @@ import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
 import {
-  TEAM_DIRECTORY_BULK_ROW_GRID_CLASS,
-  TEAM_DIRECTORY_ROW_GRID_CLASS,
-} from "@/constants/team/teamDirectory";
+  TEAM_TABLE_BULK_GRID_CLASS,
+  TEAM_TABLE_GRID_CLASS,
+} from "@/constants/team/teamTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { ShieldAlert } from "lucide-react";
 import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
@@ -19,8 +19,8 @@ import { RowEditButton } from "@/components/shared/RowEditButton";
 export function TeamMembersTableRow({
   member,
   canEdit,
-  canDelete = false,
-  selected = false,
+  canDelete,
+  selected,
   onToggleSelect,
   onEditMember,
 }) {
@@ -30,11 +30,11 @@ export function TeamMembersTableRow({
       className={cn(
         "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
         canDelete
-          ? TEAM_DIRECTORY_BULK_ROW_GRID_CLASS
-          : TEAM_DIRECTORY_ROW_GRID_CLASS,
+          ? TEAM_TABLE_BULK_GRID_CLASS
+          : TEAM_TABLE_GRID_CLASS,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(member.id)}

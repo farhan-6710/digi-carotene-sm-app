@@ -1,98 +1,82 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
-import { teamMemberSaveError, toTeamMemberColumns } from "@/services/team/teamMemberMappers";
-import { linkProfileByEmail } from "@/services/team/profileLinkService";
+import axios from "axios";
+
+import { API_URL } from "@/constants/API";
 import { isProjectManagerRole } from "@/constants/team/teamMemberRoles";
-import { mapDbRowToTeamMember } from "@/utils/team/teamMemberDb";
 
+// Get all team members
 export async function fetchTeamMembers() {
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .select(DB.TEAM_MEMBERS.SELECT)
-    .order("member_name", { ascending: true });
-
-  if (error) throw error;
-
-  return (data ?? []).map((row) => mapDbRowToTeamMember(row));
+  const res = await axios({ url: API_URL.GET_TEAM_MEMBERS.url, method: API_URL.GET_TEAM_MEMBERS.type });
+  return res.data;
 }
 
-export async function fetchTeamMemberById(memberId) {
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .select(DB.TEAM_MEMBERS.SELECT)
-    .eq("id", memberId)
-    .maybeSingle();
+// Get the team members with these ids
+export async function fetchTeamMembersByIds(ids) {
+  if (ids.length === 0) return [];
 
-  if (error) throw error;
-
-  return data ? mapDbRowToTeamMember(data) : null;
+  const res = await axios({
+    url: API_URL.GET_TEAM_MEMBERS.url,
+    method: API_URL.GET_TEAM_MEMBERS.type,
+    params: { ids: ids.join(",") },
+  });
+  return res.data;
 }
 
-export async function fetchTeamMembersByIds(memberIds) {
-  if (memberIds.length === 0) {
-    return [];
+// Get one team member. Null when they do not exist or the user may not see them
+export async function fetchTeamMemberById(id) {
+  try {
+    const res = await axios({ url: `${API_URL.GET_TEAM_MEMBER.url}/${id}`, method: API_URL.GET_TEAM_MEMBER.type });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
   }
-
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .select(DB.TEAM_MEMBERS.SELECT)
-    .in("id", memberIds);
-
-  if (error) throw error;
-
-  return (data ?? []).map((row) => mapDbRowToTeamMember(row));
 }
 
+// Get the id and name of every admin
+export async function fetchAdminTeamMembers() {
+  const res = await axios({ url: API_URL.GET_ADMIN_TEAM_MEMBERS.url, method: API_URL.GET_ADMIN_TEAM_MEMBERS.type });
+  return res.data;
+}
+
+// Get the team members who can manage a project
 export async function fetchProjectManagers() {
   const members = await fetchTeamMembers();
   return members.filter((member) => isProjectManagerRole(member.team_role));
 }
 
-export async function fetchAdminTeamMembers() {
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .select("id, member_name")
-    .eq("team_role", "admin")
-    .order("member_name", { ascending: true });
-
-  if (error) throw error;
-  return (data ?? []).map((row) => ({
-    id: row.id,
-    member_name: row.member_name,
-  }));
-}
-
-/** Ensures every admin is included in project extra-team assignments. */
+// Add every admin to a list of team members, because admins are on every project
 export async function withAdminTeamMemberIds(teamMemberIds) {
   const admins = await fetchAdminTeamMembers();
   return [...new Set([...teamMemberIds, ...admins.map((admin) => admin.id)])];
 }
 
-export async function createTeamMember(input) {
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .insert(toTeamMemberColumns(input))
-    .select(DB.TEAM_MEMBERS.SELECT)
-    .single();
-
-  if (error) throw teamMemberSaveError(error);
-
-  await linkProfileByEmail(input.email).catch(() => {});
-
-  return mapDbRowToTeamMember(data);
+// Add a team member
+export async function createTeamMember(data) {
+  const res = await axios({ url: API_URL.CREATE_TEAM_MEMBER.url, method: API_URL.CREATE_TEAM_MEMBER.type, data });
+  return res.data;
 }
 
-export async function updateTeamMember(memberId, input) {
-  const { data, error } = await supabase
-    .from(DB.TEAM_MEMBERS.TABLE)
-    .update(toTeamMemberColumns(input))
-    .eq("id", memberId)
-    .select(DB.TEAM_MEMBERS.SELECT)
-    .single();
+// Change a team member
+export async function updateTeamMember(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_TEAM_MEMBER.url}/${id}`,
+    method: API_URL.UPDATE_TEAM_MEMBER.type,
+    data,
+  });
+  return res.data;
+}
 
-  if (error) throw teamMemberSaveError(error);
+// Delete a team member. params: { force: true } also ends and hands over their work
+export async function deleteTeamMember(id, params) {
+  const res = await axios({
+    url: `${API_URL.DELETE_TEAM_MEMBER.url}/${id}`,
+    method: API_URL.DELETE_TEAM_MEMBER.type,
+    params,
+  });
+  return res.data;
+}
 
-  await linkProfileByEmail(input.email).catch(() => {});
-
-  return mapDbRowToTeamMember(data);
+// Delete team members one by one. Stops at the first one that fails
+export async function deleteTeamMembersByIds(ids) {
+  for (const id of new Set(ids)) await deleteTeamMember(id);
 }

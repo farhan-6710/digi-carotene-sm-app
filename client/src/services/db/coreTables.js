@@ -7,12 +7,9 @@ import { TASK_SELECT } from "@/services/db/taskSelects";
 export const CORE_TABLES = {
   TEAM_MEMBERS: {
     TABLE: "team_members",
-    SELECT: "*",
   },
   CLIENTS: {
     TABLE: "clients",
-    SELECT:
-      "*, account_owner:team_members!account_owner_id ( id, member_name ), source_lead:leads!source_lead_id ( id, name )",
   },
   PROJECTS: {
     TABLE: "sm_projects",

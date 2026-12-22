@@ -2,16 +2,6 @@ import { format } from "date-fns";
 
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 
-function isActiveAssignment(assignment) {
-  return assignment.ended_at === null;
-}
-
-export function splitMemberAssignments(assignments) {
-  const active = assignments.filter(isActiveAssignment);
-  const past = assignments.filter((assignment) => !isActiveAssignment(assignment));
-  return { active, past };
-}
-
 export function formatAssignmentDate(value) {
   if (!value) {
     return "—";
@@ -50,12 +40,6 @@ export function getAssignmentKindMeta(assignment) {
 
 export function getManagedProjectKindMeta(project) {
   return `${projectKindLabel(project.project_kind)} · Project manager`;
-}
-
-export function splitMemberPlanAssignments(assignments) {
-  const active = assignments.filter((assignment) => assignment.ended_at === null);
-  const past = assignments.filter((assignment) => assignment.ended_at !== null);
-  return { active, past };
 }
 
 export function getAssignmentPlanName(assignment) {

@@ -1,38 +1,56 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 import { Pencil } from "lucide-react";
 
-import { TeamMemberActiveProductionPlansSection } from "@/components/team/TeamMemberActiveProductionPlansSection";
-import { TeamMemberActiveProjectsSection } from "@/components/team/TeamMemberActiveProjectsSection";
-import { TeamMemberAssignProductionPlanDialog } from "@/components/team/TeamMemberAssignProductionPlanDialog";
-import { TeamMemberAssignProjectDialog } from "@/components/team/TeamMemberAssignProjectDialog";
-import { TeamMemberDialog } from "@/components/team/TeamMemberDialog";
-import { TeamMemberProjectHistorySection } from "@/components/team/TeamMemberProjectHistorySection";
-import { TeamMemberProfileCard } from "@/components/team/TeamMemberProfileCard";
-import { TEAM_MANAGEMENT_PATH } from "@/constants/routes/teamMembersRoutes";
-import { useTeamMemberDetailPage } from "@/hooks/team/useTeamMemberDetailPage";
+import { PageContent } from "@/components/layout/PageContent";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
+import { TeamMemberProfileCard } from "@/components/team/TeamMemberProfileCard";
+import { TeamMemberWork } from "@/components/team/TeamMemberWork";
 import { Button } from "@/components/ui/button";
+import { TEAM_MANAGEMENT_PATH } from "@/constants/routes/teamMembersRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchTeamMemberById } from "@/services/team/teamMembersService";
+import { fetchTeamMemberWork } from "@/services/team/teamMemberWorkService";
 
 const backButton = <BackLinkButton to={TEAM_MANAGEMENT_PATH} label="Back to team" />;
 
+// One team member: profile, and the projects and plans they work on
 export function TeamMemberDetailPage() {
-  const { memberId = "" } = useParams();
-  const page = useTeamMemberDetailPage(memberId);
-  const { member, projectActions, planActions, canManageTeam } = page;
+  const { memberId } = useParams();
+  const { can } = usePermissions();
+  const canManage = can("team.update");
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
-  if (page.isLoading) {
-    return <DetailPageLoading backButton={backButton} />;
-  }
+  // Fetch the team member, and their projects and production plans
+  const memberQuery = useQuery({
+    queryKey: QUERY_KEYS.TEAM_MEMBER(memberId),
+    queryFn: () => fetchTeamMemberById(memberId),
+  });
+  const workQuery = useQuery({
+    queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId),
+    queryFn: () => fetchTeamMemberWork(memberId),
+  });
+  const member = memberQuery.data;
+  const error = memberQuery.error ?? workQuery.error;
 
-  if (!member) {
+  const reload = () => {
+    void memberQuery.refetch();
+    void workQuery.refetch();
+  };
+
+  if (memberQuery.isPending || workQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+
+  if (!member || workQuery.isLoadingError) {
     return (
       <section className="space-y-4">
         <PageHeader backButton={backButton} />
-        <ErrorBanner message={page.error ?? "Not found."} />
+        <ErrorBanner message={error?.message ?? "Not found."} onRetry={reload} />
       </section>
     );
   }
@@ -43,8 +61,8 @@ export function TeamMemberDetailPage() {
         actions={
           <div className="flex w-full items-center justify-between gap-4">
             {backButton}
-            {canManageTeam ? (
-              <Button onClick={() => page.memberDialog.openEditDialog(member)}>
+            {canManage ? (
+              <Button onClick={() => setIsFormOpen(true)}>
                 <Pencil className="mr-2 size-4" />
                 Edit Profile
               </Button>
@@ -53,51 +71,12 @@ export function TeamMemberDetailPage() {
         }
       />
 
-      {page.error ? <ErrorBanner message={page.error} /> : null}
+      {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
       <TeamMemberProfileCard member={member} />
+      <TeamMemberWork memberId={member.id} work={workQuery.data} canManage={canManage} />
 
-      <TeamMemberActiveProjectsSection
-        assignments={page.activeAssignments}
-        managedProjects={page.managedProjects}
-        isLoading={page.isLoading}
-        isSaving={projectActions.isSaving}
-        canManage={canManageTeam}
-        onAssignClick={() => page.setIsAssignProjectOpen(true)}
-        onEndAssignment={projectActions.endAssignment}
-      />
-
-      <TeamMemberActiveProductionPlansSection
-        assignments={page.activePlanAssignments}
-        roleAssignments={page.roleAssignedPlans}
-        isLoading={page.isLoading}
-        isSaving={planActions.isSaving}
-        canManage={canManageTeam}
-        onAssignClick={() => page.setIsAssignPlanOpen(true)}
-        onEndAssignment={planActions.endAssignment}
-      />
-
-      <TeamMemberProjectHistorySection assignments={page.assignments} isLoading={page.isLoading} />
-
-      {canManageTeam ? (
-        <>
-          <TeamMemberAssignProjectDialog
-            open={page.isAssignProjectOpen}
-            onOpenChange={page.setIsAssignProjectOpen}
-            activeProjectIds={page.activeProjectKeys}
-            isSaving={projectActions.isSaving}
-            onAssign={projectActions.assignProject}
-          />
-          <TeamMemberAssignProductionPlanDialog
-            open={page.isAssignPlanOpen}
-            onOpenChange={page.setIsAssignPlanOpen}
-            activePlanIds={page.activePlanIds}
-            isSaving={planActions.isSaving}
-            onAssign={planActions.assignPlan}
-          />
-          <TeamMemberDialog {...page.memberDialog.dialog} />
-        </>
-      ) : null}
+      {canManage ? <TeamMemberFormDialog member={member} open={isFormOpen} onOpenChange={setIsFormOpen} /> : null}
     </PageContent>
   );
 }

@@ -1,54 +1,65 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { ClientAccountCard } from "@/components/clients/ClientAccountCard";
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
-import { ClientDialog } from "@/components/clients/ClientDialog";
+import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
 import { ClientHistorySheet } from "@/components/clients/ClientHistorySheet";
 import { ClientProfileCard } from "@/components/clients/ClientProfileCard";
 import { ClientSalesHistoryPanel } from "@/components/clients/ClientSalesHistoryPanel";
-import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
-import { useClientDetailQuery } from "@/hooks/clients/useClientDetailQuery";
-import { useClientDialog } from "@/hooks/clients/useClientDialog";
-import { CrmConfigProvider } from "@/providers/CrmConfigProvider";
+import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
-import { PageContent } from "@/components/layout/PageContent";
+import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { CrmConfigProvider } from "@/providers/CrmConfigProvider";
+import { fetchClientById } from "@/services/clients/clientsService";
+import { fetchClientWork } from "@/services/clients/clientWorkService";
+
+const backButton = <BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />;
+
+// One client: profile, account, sales history, projects and production plans
+export function ClientDetailPage() {
+  return (
+    <CrmConfigProvider>
+      <ClientDetailContent />
+    </CrmConfigProvider>
+  );
+}
 
 function ClientDetailContent() {
-  const { clientId = "" } = useParams();
+  const { clientId } = useParams();
   const { can } = usePermissions();
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const {
-    client,
-    projects,
-    devProjects,
-    otherProjects,
-    productionPlans,
-    isLoading,
-    error,
-    setError,
-    reload,
-  } = useClientDetailQuery(clientId);
-  const { openEditDialog, dialog } = useClientDialog({
-    reload,
-    setError,
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
+  // Fetch the client, and their projects and production plans
+  const clientQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT(clientId), queryFn: () => fetchClientById(clientId) });
+  const workQuery = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_WORK(clientId),
+    queryFn: () => fetchClientWork(clientId),
   });
+  const client = clientQuery.data;
+  const error = clientQuery.error ?? workQuery.error;
 
-  if (isLoading) {
-    return <DetailPageLoading backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />} />;
-  }
+  const reload = () => {
+    void clientQuery.refetch();
+    void workQuery.refetch();
+  };
 
-  if (!client) {
+  if (clientQuery.isPending || workQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+
+  if (!client || workQuery.isLoadingError) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />} />
-        <ErrorBanner message={error ?? "Client not found."} onRetry={() => void reload()} />
+        <PageHeader backButton={backButton} />
+        <ErrorBanner message={error?.message ?? "Client not found."} onRetry={reload} />
       </section>
     );
   }
@@ -56,17 +67,17 @@ function ClientDetailContent() {
   return (
     <PageContent>
       <PageHeader
-        backButton={<BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />}
+        backButton={backButton}
         actions={
           <ClientDetailActions
             canEdit={can("clients.update")}
-            onEdit={() => openEditDialog(client)}
+            onEdit={() => setIsFormOpen(true)}
             onOpenHistory={() => setIsHistoryOpen(true)}
           />
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ClientProfileCard client={client} />
@@ -76,31 +87,17 @@ function ClientDetailContent() {
       {client.source_lead ? <ClientSalesHistoryPanel lead={client.source_lead} /> : null}
 
       <ClientProjectsSection
-        projects={projects}
-        devProjects={devProjects}
-        otherProjects={otherProjects}
-        isLoading={isLoading}
+        projects={workQuery.data.projects}
+        devProjects={workQuery.data.devProjects}
+        otherProjects={workQuery.data.otherProjects}
       />
 
-      <ClientProductionPlansSection
-        plans={productionPlans}
-        isLoading={isLoading}
-      />
+      <ClientProductionPlansSection plans={workQuery.data.productionPlans} />
 
-      {can("clients.update") ? <ClientDialog {...dialog} /> : null}
-      <ClientHistorySheet
-        clientId={client.id}
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-      />
+      {can("clients.update") ? (
+        <ClientFormDialog client={client} open={isFormOpen} onOpenChange={setIsFormOpen} />
+      ) : null}
+      <ClientHistorySheet clientId={client.id} open={isHistoryOpen} onOpenChange={setIsHistoryOpen} />
     </PageContent>
-  );
-}
-
-export function ClientDetailPage() {
-  return (
-    <CrmConfigProvider>
-      <ClientDetailContent />
-    </CrmConfigProvider>
   );
 }

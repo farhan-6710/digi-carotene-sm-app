@@ -1,13 +1,16 @@
+import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 
 import { COMPANY_EMAIL_DOMAINS } from "@/constants/team/adminSecurity";
-import { useOwnMfaStatus } from "@/hooks/team/useOwnMfaStatus";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchUser } from "@/services/auth/authService";
 import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 
 /** Spec E7-S1: admins need a company-domain email and 2FA. */
 export function AdminSecurityNotice({ members }) {
   const flagged = members.filter(isFlaggedAdmin);
-  const mfa = useOwnMfaStatus();
+  // Fetch the user's own 2FA status. That of other users is only in the Supabase dashboard
+  const user = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
   const domains = COMPANY_EMAIL_DOMAINS.map((domain) => `@${domain}`).join(" or ");
 
   return (
@@ -27,14 +30,14 @@ export function AdminSecurityNotice({ members }) {
           All admins use a company email ({domains}).
         </p>
       )}
-      {mfa.isLoading ? null : (
+      {user.isPending ? null : (
         <p className="text-muted-foreground">
           Your 2FA:{" "}
-          {mfa.error ? (
-            <button type="button" className="text-primary underline" onClick={() => void mfa.reload()}>
+          {user.isLoadingError ? (
+            <button type="button" className="text-primary underline" onClick={() => void user.refetch()}>
               couldn’t check — retry
             </button>
-          ) : mfa.mfaEnabled ? (
+          ) : user.data.has_mfa ? (
             <span className="text-emerald-700 dark:text-emerald-300">enabled</span>
           ) : (
             <span className="text-amber-700 dark:text-amber-300">not enabled</span>

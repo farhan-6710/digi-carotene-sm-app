@@ -1,0 +1,83 @@
+// Seats on projects and plans. A seat is active while ended_at is null
+const SEAT_TABLES = [
+  "sm_project_team_members",
+  "dev_project_team_members",
+  "other_project_team_members",
+  "production_plan_team_members",
+];
+
+// What someone else takes over: [table, column that names the member, values to save]
+const toHandOffs = (newOwnerId) => [
+  ["sm_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
+  ["other_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
+  ["dev_projects", "manager_id", { status: "inactive", manager_id: newOwnerId }],
+  ["production_plans", "manager_id", { manager_id: newOwnerId }],
+  ["production_plans", "shoot_incharge_id", { shoot_incharge_id: null }],
+  ["leads", "owner_id", { owner_id: newOwnerId }],
+  ["tasks", "assigned_to_team_member_id", { status: "done", assigned_to_team_member_id: newOwnerId }],
+  ["tasks", "created_by_team_member_id", { created_by_team_member_id: newOwnerId }],
+];
+
+// What goes with the member: [table, column that names the member]
+const APPROVAL_REQUESTS = ["post_approval_requests", "requested_by_team_member_id"];
+const ROWS_TO_DELETE = [
+  ["task_assignees", "team_member_id"],
+  ["task_comments", "author_team_member_id"],
+  ["project_messages", "author_team_member_id"],
+  APPROVAL_REQUESTS,
+];
+
+// Who takes over: another admin, else the first other member by name
+async function findNewOwnerId(supabase, memberId) {
+  const others = () => supabase.from("team_members").select("id").neq("id", memberId).order("member_name").limit(1);
+
+  const { data: admins } = await others().eq("team_role", "admin").throwOnError();
+  if (admins.length) return admins[0].id;
+
+  const { data: members } = await others().throwOnError();
+  return members[0]?.id;
+}
+
+// End the member's seats, hand over their work and delete what is only theirs. Each step waits for the one before
+async function endWork(supabase, memberId, newOwnerId) {
+  const ended_at = new Date().toISOString();
+  for (const table of SEAT_TABLES) {
+    await supabase.from(table).update({ ended_at }).eq("member_id", memberId).is("ended_at", null).throwOnError();
+  }
+  for (const [table, column, values] of toHandOffs(newOwnerId)) {
+    await supabase.from(table).update(values).eq(column, memberId).throwOnError();
+  }
+  for (const [table, column] of ROWS_TO_DELETE) {
+    await supabase.from(table).delete().eq(column, memberId).throwOnError();
+  }
+}
+
+// Delete a team member. When they still have work, the answer has the code TEAM_MEMBER_STILL_LINKED;
+// ?force=true ends and hands over that work first
+export async function deleteTeamMember(req, res) {
+  const { supabase } = res.locals;
+  const { id } = req.params;
+
+  if (req.query.force === "true") {
+    const newOwnerId = await findNewOwnerId(supabase, id);
+    if (!newOwnerId) {
+      return res.status(409).json({ error: "Add another team member first so ownership can be reassigned." });
+    }
+    await endWork(supabase, id, newOwnerId);
+  } else {
+    // Approval requests would block the delete
+    const [table, column] = APPROVAL_REQUESTS;
+    await supabase.from(table).delete().eq(column, id).throwOnError();
+  }
+
+  const { data, error } = await supabase.from("team_members").delete().eq("id", id).select("id");
+  if (error?.code === "23503") {
+    return res.status(409).json({
+      code: "TEAM_MEMBER_STILL_LINKED",
+      error: "This team member is still linked to projects, tasks, or plans. Reassign or remove those first.",
+    });
+  }
+  if (error) throw error;
+  if (!data.length) return res.status(404).json({ error: "Team member not found." });
+  res.json({ success: true });
+}

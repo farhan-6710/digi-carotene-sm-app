@@ -1,7 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import { SALES_HISTORY_NOTES_LIMIT } from "@/constants/clients/clientAccount";
-import { useClientSalesHistory } from "@/hooks/clients/useClientSalesHistory";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchClientSalesHistory } from "@/services/clients/clientWorkService";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDateTime } from "@/utils/settings/auditLogUtils";
@@ -10,9 +12,14 @@ import { TableLoadingState } from "@/components/shared/LoadingSpinner";
 
 /** Read-only "Sales history" of the source lead (E3-S2). */
 export function ClientSalesHistoryPanel({ lead }) {
-  const history = useClientSalesHistory(lead.id);
-  const notes = history.notes.slice(0, SALES_HISTORY_NOTES_LIMIT);
-  const hiddenNotes = history.notes.length - notes.length;
+  // Fetch the stages and notes of the lead
+  const history = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_SALES_HISTORY(lead.id),
+    queryFn: () => fetchClientSalesHistory(lead.id),
+  });
+  const { stages, notes: allNotes } = history.data ?? { stages: [], notes: [] };
+  const notes = allNotes.slice(0, SALES_HISTORY_NOTES_LIMIT);
+  const hiddenNotes = allNotes.length - notes.length;
 
   return (
     <section className="rounded-2xl border border-border bg-card shadow-sm">
@@ -26,19 +33,19 @@ export function ClientSalesHistoryPanel({ lead }) {
       </div>
 
       <div className="space-y-6 px-6 py-5">
-        {history.isLoading ? <TableLoadingState minHeight={120} /> : null}
-        {!history.isLoading && history.error ? (
-          <ErrorBanner message={history.error} onRetry={() => void history.reload()} />
+        {history.isPending ? <TableLoadingState minHeight={120} /> : null}
+        {history.isError ? (
+          <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />
         ) : null}
-        {!history.isLoading && !history.error ? (
+        {history.data ? (
           <>
             <div className="space-y-2">
               <h3 className="text-sm font-semibold">Stage history</h3>
-              {history.stages.length === 0 ? (
+              {stages.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No stage changes recorded.</p>
               ) : (
                 <ol className="space-y-2">
-                  {history.stages.map((entry) => (
+                  {stages.map((entry) => (
                     <li key={entry.id} className="flex flex-wrap items-center gap-2 text-sm">
                       <LeadStageBadge stage={entry.to_stage} />
                       <span className="text-muted-foreground">

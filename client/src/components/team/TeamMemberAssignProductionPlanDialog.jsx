@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProductionPlanMultiSelect } from "@/components/production-plans/ProductionPlanMultiSelect";
 import { Button } from "@/components/ui/button";
@@ -11,14 +12,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { assignMemberToProductionPlan } from "@/services/production-plans/productionPlanTeamMembersService";
+import { showToast } from "@/utils/shared/showToast";
 
-export function TeamMemberAssignProductionPlanDialog({
-  open,
-  onOpenChange,
-  activePlanIds,
-  isSaving,
-  onAssign,
-}) {
+// Puts a team member on one or more plans. activePlanIds: the ones they already have, left out of the list
+export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenChange, activePlanIds }) {
+  const queryClient = useQueryClient();
   const [selectedPlanIds, setSelectedPlanIds] = useState([]);
 
   const handleOpenChange = (nextOpen) => {
@@ -27,6 +27,23 @@ export function TeamMemberAssignProductionPlanDialog({
     }
     onOpenChange(nextOpen);
   };
+
+  // Assign the plans one by one. When one fails, the ones before it are already assigned, so always refresh
+  const assignMutation = useMutation({
+    mutationFn: async () => {
+      for (const planId of selectedPlanIds) await assignMemberToProductionPlan(memberId, planId);
+    },
+    onSuccess: () => {
+      const count = selectedPlanIds.length;
+      showToast("success", count > 1 ? `${count} plans assigned successfully.` : "Plan assigned successfully.");
+    },
+    onError: (error) => showToast("error", error.message),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId) });
+      handleOpenChange(false);
+    },
+  });
+  const isSaving = assignMutation.isPending;
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -61,10 +78,7 @@ export function TeamMemberAssignProductionPlanDialog({
           <Button
             className="rounded-full"
             disabled={selectedPlanIds.length === 0 || isSaving}
-            onClick={async () => {
-              await onAssign(selectedPlanIds);
-              handleOpenChange(false);
-            }}
+            onClick={() => assignMutation.mutate()}
           >
             {isSaving
               ? "Assigning..."

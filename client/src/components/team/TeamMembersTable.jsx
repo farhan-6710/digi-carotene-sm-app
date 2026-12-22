@@ -1,74 +1,53 @@
-import { useMemo } from "react";
-
+import { DeleteTeamMembersBar } from "@/components/team/DeleteTeamMembersBar";
 import { TeamMembersTableRow } from "@/components/team/TeamMembersTableRow";
-import {
-  TEAM_DIRECTORY_BULK_GRID_CLASS,
-  teamDirectoryColumns,
-  teamDirectoryConfig,
-} from "@/constants/team/teamDirectory";
-import { BulkDeleteBar } from "@/components/shared/BulkDeleteBar";
+import { TEAM_TABLE_BULK_GRID_CLASS, TEAM_TABLE_COLUMNS, TEAM_TABLE_GRID_CLASS } from "@/constants/team/teamTable";
+import { BRAND } from "@/constants/shared/brand";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { DataTable } from "@/components/shared/DataTable";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
+import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
+// The list of team members, with a search and a checkbox per row for those who may delete
 export function TeamMembersTable({
   members,
   isLoading,
   canEdit,
-  canDelete = false,
-  selectedIds = [],
-  allVisibleSelected = false,
-  isDeleting = false,
-  onToggleSelect,
-  onToggleAllVisible,
-  onClearSelection,
-  onBulkDelete,
+  canDelete,
   onEditMember,
   searchQuery,
   onSearchQueryChange,
   emptyAction,
 }) {
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
-
-  const columns = useBulkSelectColumns(teamDirectoryColumns, {
+  const selection = useBulkSelection(members.map((member) => member.id));
+  const columns = useBulkSelectColumns(TEAM_TABLE_COLUMNS, {
     enabled: canDelete,
-    allVisibleSelected: allVisibleSelected,
-    onToggleAllVisible: onToggleAllVisible,
+    allVisibleSelected: selection.allVisibleSelected,
+    onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all team members",
     disabled: isLoading || members.length === 0,
   });
+  const isFiltered = searchQuery.trim() !== "";
 
   return (
     <DataTable
-      title={teamDirectoryConfig.title}
-      description={teamDirectoryConfig.description}
-      gridClass={
-        canDelete ? TEAM_DIRECTORY_BULK_GRID_CLASS : teamDirectoryConfig.gridClass
-      }
+      title="Team Directory"
+      description={`${BRAND.name} team and their roles.`}
+      gridClass={canDelete ? TEAM_TABLE_BULK_GRID_CLASS : TEAM_TABLE_GRID_CLASS}
       columns={columns}
       emptyMessage={
-        searchQuery.trim()
+        isFiltered
           ? "No team members match that search."
-          : teamDirectoryConfig.emptyMessage
+          : 'No team members found. Click "Add Team Member" to get started.'
       }
       isLoading={isLoading}
-      emptyAction={searchQuery.trim() ? undefined : emptyAction}
+      emptyAction={isFiltered ? undefined : emptyAction}
       isEmpty={members.length === 0}
       headerAside={
         <TableFilters
           title="Team filters"
           leading={
-            canDelete && onClearSelection && onBulkDelete ? (
-              <BulkDeleteBar
-                selectedCount={selectedIds.length}
-                singularLabel="team member"
-                pluralLabel="team members"
-                isDeleting={isDeleting}
-                onClear={onClearSelection}
-                onConfirmDelete={onBulkDelete}
-              />
-            ) : null
+            canDelete ? <DeleteTeamMembersBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null
           }
           search={
             <TableSearchInput
@@ -87,8 +66,8 @@ export function TeamMembersTable({
           member={member}
           canEdit={canEdit}
           canDelete={canDelete}
-          selected={selectedSet.has(member.id)}
-          onToggleSelect={onToggleSelect}
+          selected={selection.isSelected(member.id)}
+          onToggleSelect={selection.toggle}
           onEditMember={onEditMember}
         />
       ))}

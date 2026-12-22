@@ -1,8 +1,8 @@
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import {
-  CLIENTS_DIRECTORY_BULK_ROW_GRID_CLASS,
-  CLIENTS_DIRECTORY_ROW_GRID_CLASS,
-} from "@/constants/clients/clientsDirectory";
+  CLIENTS_TABLE_BULK_GRID_CLASS,
+  CLIENTS_TABLE_GRID_CLASS,
+} from "@/constants/clients/clientsTable";
 import {
   formatClientDate,
   isRenewalDueSoon,
@@ -20,8 +20,8 @@ import { RowEditButton } from "@/components/shared/RowEditButton";
 export function ClientsTableRow({
   client,
   canEdit,
-  canDelete = false,
-  selected = false,
+  canDelete,
+  selected,
   onToggleSelect,
   onEditClient,
 }) {
@@ -33,11 +33,11 @@ export function ClientsTableRow({
       className={cn(
         "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
         canDelete
-          ? CLIENTS_DIRECTORY_BULK_ROW_GRID_CLASS
-          : CLIENTS_DIRECTORY_ROW_GRID_CLASS,
+          ? CLIENTS_TABLE_BULK_GRID_CLASS
+          : CLIENTS_TABLE_GRID_CLASS,
       )}
     >
-      {canDelete && onToggleSelect ? (
+      {canDelete ? (
         <RowCheckbox
           checked={selected}
           onCheckedChange={() => onToggleSelect(client.id)}

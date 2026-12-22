@@ -1,29 +1,22 @@
-import { useMemo } from "react";
-
 import { ClientsTableFilters } from "@/components/clients/ClientsTableFilters";
 import { ClientsTableRow } from "@/components/clients/ClientsTableRow";
+import { DeleteClientsBar } from "@/components/clients/DeleteClientsBar";
 import {
-  CLIENTS_DIRECTORY_BULK_GRID_CLASS,
-  CLIENTS_DIRECTORY_MIN_WIDTH_PX,
-  clientsDirectoryColumns,
-  clientsDirectoryConfig,
-} from "@/constants/clients/clientsDirectory";
-import { BulkDeleteBar } from "@/components/shared/BulkDeleteBar";
+  CLIENTS_TABLE_BULK_GRID_CLASS,
+  CLIENTS_TABLE_COLUMNS,
+  CLIENTS_TABLE_GRID_CLASS,
+  CLIENTS_TABLE_MIN_WIDTH_PX,
+} from "@/constants/clients/clientsTable";
 import { DataTable } from "@/components/shared/DataTable";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
+import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
+// The list of clients, with its filters and a checkbox per row for those who may delete
 export function ClientsTable({
   clients,
   isLoading,
   canEdit,
-  canDelete = false,
-  selectedIds = [],
-  allVisibleSelected = false,
-  isDeleting = false,
-  onToggleSelect,
-  onToggleAllVisible,
-  onClearSelection,
-  onBulkDelete,
+  canDelete,
   onEditClient,
   statusFilter,
   onStatusFilterChange,
@@ -33,34 +26,30 @@ export function ClientsTable({
   onRenewalOnlyChange,
   emptyAction,
 }) {
-  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
-
-  const columns = useBulkSelectColumns(clientsDirectoryColumns, {
+  const selection = useBulkSelection(clients.map((client) => client.id));
+  const columns = useBulkSelectColumns(CLIENTS_TABLE_COLUMNS, {
     enabled: canDelete,
-    allVisibleSelected,
-    onToggleAllVisible,
+    allVisibleSelected: selection.allVisibleSelected,
+    onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all clients",
     disabled: isLoading || clients.length === 0,
   });
+  const isFiltered = searchQuery.trim() !== "" || renewalOnly;
 
   return (
     <DataTable
-      title={clientsDirectoryConfig.title}
-      description={clientsDirectoryConfig.description}
-      gridClass={
-        canDelete
-          ? CLIENTS_DIRECTORY_BULK_GRID_CLASS
-          : clientsDirectoryConfig.gridClass
-      }
+      title="Clients Directory"
+      description="Company registry for portal access. Social accounts live on projects."
+      gridClass={canDelete ? CLIENTS_TABLE_BULK_GRID_CLASS : CLIENTS_TABLE_GRID_CLASS}
       columns={columns}
-      contentMinWidthPx={CLIENTS_DIRECTORY_MIN_WIDTH_PX}
+      contentMinWidthPx={CLIENTS_TABLE_MIN_WIDTH_PX}
       emptyMessage={
-        searchQuery.trim() || renewalOnly
+        isFiltered
           ? "No clients match these filters. Clear the search or the renewal filter."
-          : clientsDirectoryConfig.emptyMessage
+          : 'No clients found. Click "Add Client" to register your first client.'
       }
       isLoading={isLoading}
-      emptyAction={searchQuery.trim() || renewalOnly ? undefined : emptyAction}
+      emptyAction={isFiltered ? undefined : emptyAction}
       isEmpty={clients.length === 0}
       headerAside={
         <ClientsTableFilters
@@ -72,16 +61,7 @@ export function ClientsTable({
           renewalOnly={renewalOnly}
           onRenewalOnlyChange={onRenewalOnlyChange}
           bulkBar={
-            canDelete && onClearSelection && onBulkDelete ? (
-              <BulkDeleteBar
-                selectedCount={selectedIds.length}
-                singularLabel="client"
-                pluralLabel="clients"
-                isDeleting={isDeleting}
-                onClear={onClearSelection}
-                onConfirmDelete={onBulkDelete}
-              />
-            ) : null
+            canDelete ? <DeleteClientsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null
           }
         />
       }
@@ -92,8 +72,8 @@ export function ClientsTable({
           client={client}
           canEdit={canEdit}
           canDelete={canDelete}
-          selected={selectedSet.has(client.id)}
-          onToggleSelect={onToggleSelect}
+          selected={selection.isSelected(client.id)}
+          onToggleSelect={selection.toggle}
           onEditClient={onEditClient}
         />
       ))}

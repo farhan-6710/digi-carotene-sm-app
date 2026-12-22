@@ -2,9 +2,12 @@ import cors from "cors";
 import express from "express";
 
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
+import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
 import auth from "./routes/auth";
+import clients from "./routes/clients";
 import profile from "./routes/profile";
+import teamMembers from "./routes/teamMembers";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -34,20 +37,14 @@ app.use(requireUser);
 
 // Each address goes to its route file, which picks the function in controllers/
 app.use("/profile", profile);
+app.use("/clients", clients);
+app.use("/team-members", teamMembers);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "This address does not exist." });
 });
 
-// Turns any error into a clean answer. Express sends the errors of every route here
-app.use((err, _req, res, _next) => {
-  // Supabase refused the login request, or the body is too large or not JSON
-  if (err.status < 500) return res.status(err.status).json({ error: err.publicMessage ?? "The request is not valid." });
-
-  // Everything else is logged here and never sent
-  console.error(err);
-  res.status(500).json({ error: "Something went wrong. Please try again." });
-});
+app.use(handleErrors);
 
 app.listen(PORT, (error) => {
   if (error) throw error; // such as a port that is already in use

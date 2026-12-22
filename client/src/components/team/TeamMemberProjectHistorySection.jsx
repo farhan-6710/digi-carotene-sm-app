@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import {
   formatAssignmentPeriod,
   getAssignmentKindMeta,
@@ -8,10 +7,7 @@ import {
 } from "@/utils/team/teamMemberAssignmentUtils";
 import { MonthSelector } from "@/components/shared/MonthSelector";
 
-export function TeamMemberProjectHistorySection({
-  assignments,
-  isLoading,
-}) {
+export function TeamMemberProjectHistorySection({ assignments }) {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
 
   const filteredAssignments = useMemo(() => {
@@ -48,9 +44,7 @@ export function TeamMemberProjectHistorySection({
         />
       </div>
 
-      {isLoading ? (
-        <RowsSkeleton rows={3} className="px-6" />
-      ) : filteredAssignments.length === 0 ? (
+      {filteredAssignments.length === 0 ? (
         <div className="px-6 py-10 text-center text-sm text-muted-foreground">
           No project assignments for the selected month.
         </div>

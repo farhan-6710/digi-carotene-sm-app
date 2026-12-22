@@ -1,27 +1,43 @@
-import { Plus } from "lucide-react";
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 
-import { ActiveAssignmentTag, ActiveAssignmentTags } from "@/components/team/ActiveAssignmentTag";
+import { ActiveAssignmentTag } from "@/components/team/ActiveAssignmentTag";
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { Button } from "@/components/ui/button";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { showToast } from "@/utils/shared/showToast";
 
-/** Card of active assignments: read-only tags, plus endable tags that open an "End assignment?" confirm. */
+// Card of active projects or plans. Items with an endDescription can be ended, after a question.
+// endAssignment: ends the item with this key
 export function TeamMemberAssignmentsCard({
+  memberId,
   title,
   description,
   assignLabel,
   emptyMessage,
   endTitle,
   fallbackEndDescription,
+  endedMessage,
   items,
-  isLoading,
-  isSaving,
   canManage,
   onAssignClick,
-  onEnd,
+  endAssignment,
 }) {
+  const queryClient = useQueryClient();
   const [endingKey, setEndingKey] = useState(null);
   const ending = items.find((item) => item.key === endingKey);
+
+  // End the assignment, then refresh the work of this team member
+  const endMutation = useMutation({
+    mutationFn: () => endAssignment(endingKey),
+    onSuccess: () => {
+      showToast("success", endedMessage);
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId) });
+    },
+    onError: (error) => showToast("error", error.message),
+    onSettled: () => setEndingKey(null),
+  });
 
   return (
     <>
@@ -32,44 +48,38 @@ export function TeamMemberAssignmentsCard({
             <p className="mt-1 text-xs text-muted-foreground">{description}</p>
           </div>
           {canManage ? (
-            <Button onClick={onAssignClick} disabled={isSaving}>
+            <Button onClick={onAssignClick}>
               <Plus className="mr-2 size-4" />
               {assignLabel}
             </Button>
           ) : null}
         </div>
 
-        <ActiveAssignmentTags isLoading={isLoading} emptyMessage={emptyMessage}>
-          {items.map((item) => {
-            const endable = item.endDescription !== undefined;
-            return (
+        <div className="px-6 py-5">
+          {items.length === 0 ? <p className="text-sm text-muted-foreground">{emptyMessage}</p> : null}
+          <div className="flex flex-wrap gap-2">
+            {items.map((item) => (
               <ActiveAssignmentTag
                 key={item.key}
                 label={item.label}
                 meta={item.meta}
-                disabled={!endable || isSaving || !canManage}
-                onSelect={() => (endable && canManage ? setEndingKey(item.key) : undefined)}
+                disabled={!item.endDescription || !canManage}
+                onSelect={() => setEndingKey(item.key)}
               />
-            );
-          })}
-        </ActiveAssignmentTags>
+            ))}
+          </div>
+        </div>
       </div>
 
       <ConfirmationModal
         open={endingKey !== null}
-        onOpenChange={(open) => {
-          if (!open) setEndingKey(null);
-        }}
+        onOpenChange={() => setEndingKey(null)}
         title={endTitle}
         description={ending?.endDescription ?? fallbackEndDescription}
         confirmLabel="End assignment"
         confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          if (!endingKey) return;
-          await onEnd(endingKey);
-          setEndingKey(null);
-        }}
+        loading={endMutation.isPending}
+        onConfirm={() => endMutation.mutate()}
       />
     </>
   );

@@ -1,97 +1,73 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
 
-import { AdminSecurityNotice } from "@/components/team/AdminSecurityNotice";
-import { TeamMemberDialog } from "@/components/team/TeamMemberDialog";
-import { TeamMembersTable } from "@/components/team/TeamMembersTable";
-import { useTeamMemberDialog } from "@/hooks/team/useTeamMemberDialog";
-import { useTeamMembersQuery } from "@/hooks/team/useTeamMembersQuery";
-import { useBulkDelete } from "@/hooks/shared/useBulkDelete";
-import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
-import { usePermissions } from "@/hooks/shared/usePermissions";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { BRAND } from "@/constants/shared/brand";
+import { AdminSecurityNotice } from "@/components/team/AdminSecurityNotice";
+import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
+import { TeamMembersTable } from "@/components/team/TeamMembersTable";
 import { Button } from "@/components/ui/button";
+import { BRAND } from "@/constants/shared/brand";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { deleteTeamMembersByIds } from "@/services/team/teamMemberDeleteService";
 
+// The list of team members
 export function TeamManagementPage() {
   const { can } = usePermissions();
-  const { members, isLoading, error, setError, reload } = useTeamMembersQuery();
-  const { openAddDialog, openEditDialog, dialog } = useTeamMemberDialog({
-    reload,
-    setError,
-  });
+  const canCreate = can("team.create");
+  const canEdit = can("team.update");
   const [searchQuery, setSearchQuery] = useState("");
-  const canDelete = can("team.delete");
 
-  const filteredMembers = useMemo(
-    () =>
-      members.filter((member) =>
-        matchesTableSearch(searchQuery, [
-          member.member_name,
-          member.email,
-          member.mobile_number,
-          member.team_role,
-        ]),
-      ),
-    [members, searchQuery],
-  );
+  // The form dialog. No team member means a new one
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState(null);
 
-  const filteredIds = useMemo(
-    () => filteredMembers.map((member) => member.id),
-    [filteredMembers],
+  // Fetch the team members using the team members API
+  const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+
+  const openForm = (member) => {
+    setEditingMember(member);
+    setIsFormOpen(true);
+  };
+
+  const shownMembers = (members.data ?? []).filter((member) =>
+    matchesTableSearch(searchQuery, [member.member_name, member.email, member.mobile_number, member.team_role]),
   );
-  const bulk = useBulkSelection(filteredIds);
-  const deleteByIds = useCallback(
-    (ids) => deleteTeamMembersByIds(ids),
-    [],
-  );
-  const { isDeleting, runBulkDelete } = useBulkDelete({
-    deleteByIds,
-    reload,
-    clearSelection: bulk.clear,
-    successMessage: "Selected team members deleted.",
-  });
 
   return (
     <PageLayout
       heading="Team Management"
       description={`Manage ${BRAND.name} specialists — SM executives, editors/designers, managers, sales managers/executives, and admins — with roles and contact details.`}
-      error={error}
+      error={members.error?.message}
+      onRetry={() => void members.refetch()}
       actions={
-        can("team.create") ? (
-          <Button onClick={openAddDialog}>
+        canCreate ? (
+          <Button onClick={() => openForm(null)}>
             <Plus className="mr-2 size-4" />
             Add Team Member
           </Button>
         ) : null
       }
       dialog={
-        can("team.create") || can("team.update") ? (
-          <TeamMemberDialog {...dialog} />
+        canCreate || canEdit ? (
+          <TeamMemberFormDialog member={editingMember} open={isFormOpen} onOpenChange={setIsFormOpen} />
         ) : null
       }
     >
-      {!isLoading && !error ? <AdminSecurityNotice members={members} /> : null}
+      {members.isSuccess ? <AdminSecurityNotice members={members.data} /> : null}
 
-      {error && members.length === 0 ? null : (
+      {members.isLoadingError ? null : (
         <TeamMembersTable
-          emptyAction={can("team.create") ? { label: "Add team member", onClick: openAddDialog } : undefined}
-          members={filteredMembers}
-          isLoading={isLoading}
-          canEdit={can("team.update")}
-          canDelete={canDelete}
-          selectedIds={bulk.selectedIds}
-          allVisibleSelected={bulk.allVisibleSelected}
-          isDeleting={isDeleting}
-          onToggleSelect={bulk.toggle}
-          onToggleAllVisible={bulk.toggleAllVisible}
-          onClearSelection={bulk.clear}
-          onBulkDelete={() => runBulkDelete(bulk.selectedIds)}
-          onEditMember={openEditDialog}
+          members={shownMembers}
+          isLoading={members.isPending}
+          canEdit={canEdit}
+          canDelete={can("team.delete")}
+          onEditMember={openForm}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
+          emptyAction={canCreate ? { label: "Add team member", onClick: () => openForm(null) } : undefined}
         />
       )}
     </PageLayout>

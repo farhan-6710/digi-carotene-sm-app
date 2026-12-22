@@ -1,13 +1,10 @@
-import { Children } from "react";
-
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
+// One project or plan on the team member page. A click ends it, unless it is disabled
 export function ActiveAssignmentTag({
   label,
   meta,
-  badge,
-  disabled = false,
+  disabled,
   onSelect,
 }) {
   return (
@@ -23,42 +20,11 @@ export function ActiveAssignmentTag({
       )}
     >
       <span className="truncate">{label}</span>
-      {badge}
       {meta ? (
         <span className="hidden shrink-0 text-[11px] font-normal text-muted-foreground sm:inline">
           {meta}
         </span>
       ) : null}
     </button>
-  );
-}
-
-export function ActiveAssignmentTags({
-  children,
-  emptyMessage,
-  isLoading,
-}) {
-  const hasItems = Children.count(children) > 0;
-
-  if (isLoading) {
-    return (
-      <LoadingSkeleton>
-        <div className="flex flex-wrap gap-2 px-6 py-5">
-          {["Assignment name", "Another assignment", "One more"].map((label) => (
-            <span key={label} className="rounded-full border px-3 py-1.5 text-sm">{label}</span>
-          ))}
-        </div>
-      </LoadingSkeleton>
-    );
-  }
-
-  return (
-    <div className="px-6 py-5">
-      {hasItems ? (
-        <div className="flex flex-wrap gap-2">{children}</div>
-      ) : (
-        <p className="text-sm text-muted-foreground">{emptyMessage}</p>
-      )}
-    </div>
   );
 }

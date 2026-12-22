@@ -1,90 +1,42 @@
 import { DEFAULT_CLIENT_LIFECYCLE } from "@/constants/clients/clientAccount";
 
-export const emptyClientFormValues = () => ({
-  clientName: "",
-  email: "",
-  primaryContactName: "",
-  mobileNumber: "",
-  secondaryContactName: "",
-  secondaryMobileNumber: "",
-  websiteName: "",
-  isActive: true,
-  accountOwnerId: "",
-  services: [],
-  retainerMonthly: "",
-  contractStart: "",
-  renewalDate: "",
-  lifecycle: DEFAULT_CLIENT_LIFECYCLE,
-});
-
-export function clientToFormValues(client) {
+/** The form starts from the saved client, or empty for a new one (client: null). */
+export function toClientForm(client) {
   return {
-    clientName: client.client_name,
-    email: client.email ?? "",
-    primaryContactName: client.primary_contact_name ?? "",
-    mobileNumber: client.mobile_number ?? "",
-    secondaryContactName: client.secondary_contact_name ?? "",
-    secondaryMobileNumber: client.secondary_mobile_number ?? "",
-    websiteName: client.website_name ?? "",
-    isActive: client.is_active ?? true,
-    accountOwnerId: client.account_owner_id ?? "",
-    services: client.services ?? [],
-    retainerMonthly: client.retainer_monthly === null ? "" : String(client.retainer_monthly),
-    contractStart: client.contract_start ?? "",
-    renewalDate: client.renewal_date ?? "",
-    lifecycle: client.lifecycle ?? DEFAULT_CLIENT_LIFECYCLE,
+    clientName: client?.client_name ?? "",
+    email: client?.email ?? "",
+    primaryContactName: client?.primary_contact_name ?? "",
+    mobileNumber: client?.mobile_number ?? "",
+    secondaryContactName: client?.secondary_contact_name ?? "",
+    secondaryMobileNumber: client?.secondary_mobile_number ?? "",
+    websiteName: client?.website_name ?? "",
+    isActive: client?.is_active ?? true,
+    accountOwnerId: client?.account_owner_id ?? "",
+    services: client?.services ?? [],
+    retainerMonthly: String(client?.retainer_monthly ?? ""),
+    contractStart: client?.contract_start ?? "",
+    renewalDate: client?.renewal_date ?? "",
+    lifecycle: client?.lifecycle ?? DEFAULT_CLIENT_LIFECYCLE,
   };
 }
 
-export function validateClientForm(values) {
-  if (!values.clientName.trim()) {
-    return "Client name is required.";
-  }
-
-  const email = values.email.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return "Enter a valid portal user email.";
-  }
-
-  const retainer = values.retainerMonthly.trim();
-  if (retainer && !(Number(retainer) >= 0)) {
-    return "Monthly retainer must be a positive amount.";
-  }
-
-  if (values.contractStart && values.renewalDate && values.renewalDate < values.contractStart) {
-    return "Renewal date can't be before the contract start.";
-  }
-
-  return null;
-}
-
-function normalizeClientEmail(email) {
-  const trimmed = email.trim().toLowerCase();
-  return trimmed.length > 0 ? trimmed : null;
-}
-
-function toClientAccountInput(values) {
-  const retainer = values.retainerMonthly.trim();
+/** What the server saves. It trims the text and checks every value. */
+export function toClientData(form) {
+  const retainer = form.retainerMonthly.trim();
   return {
-    accountOwnerId: values.accountOwnerId || null,
-    services: values.services,
-    retainerMonthly: retainer ? Number(retainer) : null,
-    contractStart: values.contractStart || null,
-    renewalDate: values.renewalDate || null,
-    lifecycle: values.lifecycle,
-  };
-}
-
-/** Trimmed create payload from the dialog form (blank optional fields → null). */
-export function toClientInput(values) {
-  return {
-    clientName: values.clientName.trim(),
-    email: normalizeClientEmail(values.email),
-    primaryContactName: values.primaryContactName.trim() || null,
-    mobileNumber: values.mobileNumber.trim() || null,
-    secondaryContactName: values.secondaryContactName.trim() || null,
-    secondaryMobileNumber: values.secondaryMobileNumber.trim() || null,
-    websiteName: values.websiteName.trim() || null,
-    account: toClientAccountInput(values),
+    client_name: form.clientName,
+    email: form.email,
+    primary_contact_name: form.primaryContactName,
+    mobile_number: form.mobileNumber,
+    secondary_contact_name: form.secondaryContactName,
+    secondary_mobile_number: form.secondaryMobileNumber,
+    website_name: form.websiteName,
+    is_active: form.isActive,
+    account_owner_id: form.accountOwnerId || null,
+    services: form.services,
+    retainer_monthly: retainer ? Number(retainer) : null,
+    contract_start: form.contractStart || null,
+    renewal_date: form.renewalDate || null,
+    lifecycle: form.lifecycle,
   };
 }

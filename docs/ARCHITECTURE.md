@@ -2,10 +2,10 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account and profile go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients and team members go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
-Browser (React, static files on Hostinger)
+Browser (React, static files on Vercel)
   └─► Express server on Render ─┬─► Supabase: logins, Postgres, files (as the signed-in user, so RLS applies)
                                 ├─► Meta and Google Ads
                                 └─► Gemini: Pulse
@@ -13,13 +13,14 @@ Browser (React, static files on Hostinger)
 
 | Now | After |
 |-----|-------|
-| Services call Supabase (all but login, account and profile) | Services call our API with axios |
+| Services call Supabase (all but the areas that have moved) | Services call our API with axios |
 | `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
-| Area names such as `isDirty`, `MyDay`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `hasUnsavedChanges`, `Today`, `syncMetaAds` |
+| Area names such as `MyDay`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `Today`, `syncMetaAds` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
-| `config.php` and `public-config.php` | `server/.env`; the client needs only `VITE_API_URL` |
+| `config.php` and `public-config.php` | No PHP. The Supabase values are only in `server/.env`; the client needs only `VITE_API_URL` |
+| Client on Hostinger | Client on Vercel, server on Render |
 
 ```
 client/src/
@@ -45,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account and profile go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients and team members go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -79,7 +80,22 @@ Browser (React app, static files on Hostinger)
 - `lib/session.js` keeps the user and tokens in `localStorage` and tells every tab about a change. `AuthProvider` follows it, loads the profile with `useQuery`, and empties the query cache when another person signs in.
 - `freshToken()` in `lib/axios.js` is the only place that renews a login. Requests at the same moment share one renewal, and a browser lock lets one tab at a time do it. Only a refused renewal signs out; no connection, a 429 or a server fault keeps the login.
 - **Email links** (sign-up, invite, reset) return tokens after the `#`, so they work on another device. **Google** returns a code that works only in the browser that started the sign-in. `utils/auth/finishAuthLink.js` handles both.
-- **The bridge:** `services/supabaseClient.js` gives the areas that have not moved a Supabase client that uses `freshToken()`. `supabase.auth` throws there. It goes when the last area has moved. The PHP key loader itself goes after go-live.
+- **The bridge:** `services/supabaseClient.js` gives the areas that have not moved a Supabase client that uses `freshToken()`. `supabase.auth` throws there. It goes, with all PHP in the repo, when the last area has moved.
+
+## Clients and team members
+
+| Address | Does |
+|---------|------|
+| `GET`, `POST /clients` | list and add clients |
+| `GET`, `PUT`, `DELETE /clients/:id` | one client |
+| `GET /clients/:id/history` | the newest 500 changes to a client |
+| `GET`, `POST /team-members` | list and add team members. `?ids=a,b` returns only those |
+| `GET /team-members/admins` | id and name of the admins, also for the client portal |
+| `GET`, `PUT`, `DELETE /team-members/:id` | one team member |
+
+- Saving a client or a team member also links a login with the same email. If linking fails, the save stands and the server logs it.
+- `DELETE /team-members/:id` answers 409 with the code `TEAM_MEMBER_STILL_LINKED` while other records point to the member. The app then asks a second time and sends `?force=true`, which hands the work to another member first. The steps are separate queries, not one transaction.
+- Still on the bridge until their areas move: a client's projects, plans and lead sales history (`clientWorkService`), and a member's projects, seats and plans (`teamMemberWorkService`).
 
 ## Edge functions
 
@@ -142,6 +158,16 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
 | Growth sync progress | `hooks/growth/shared/useBackfillModal` |
+
+On the server, in `server/lib/`:
+
+| Need | Use |
+|------|-----|
+| An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value |
+| A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
+| Trim text, save empty text as null | `cleanText`, `cleanEmail` |
+| Link a login after saving an email | `linkLogin` |
+| Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
 
 ## Growth data
 
