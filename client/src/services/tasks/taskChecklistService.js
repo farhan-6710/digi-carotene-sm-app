@@ -1,46 +1,50 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-const table = () => supabase.from(DB.TASK_CHECKLIST.TABLE);
+import { API_URL } from "@/constants/API";
 
+// Get the member's own checklist items of a task
 export async function fetchChecklist(taskId) {
-  const { data, error } = await table().select(DB.TASK_CHECKLIST.SELECT).eq("task_id", taskId).order("sort_order");
-  if (error) throw new Error(error.message);
-  return data ?? [];
-}
-
-export async function addChecklistItem(input) {
-  const { error } = await table().insert({
-    task_id: input.taskId,
-    title: input.title.trim(),
-    sort_order: input.sortOrder,
-    created_by: input.teamMemberId,
+  const res = await axios({
+    url: `${API_URL.GET_CHECKLIST.url}/${taskId}/checklist`,
+    method: API_URL.GET_CHECKLIST.type,
   });
-  if (error) throw new Error(error.message);
+  return res.data;
 }
 
-export async function setChecklistItemDone(id, isDone, teamMemberId) {
-  const { error } = await table()
-    .update({
-      is_done: isDone,
-      done_by: isDone ? teamMemberId : null,
-      done_at: isDone ? new Date().toISOString() : null,
-    })
-    .eq("id", id);
-  if (error) throw new Error(error.message);
+// Add an item. data: { title, sort_order }
+export async function createChecklistItem(taskId, data) {
+  const res = await axios({
+    url: `${API_URL.CREATE_CHECKLIST_ITEM.url}/${taskId}/checklist`,
+    method: API_URL.CREATE_CHECKLIST_ITEM.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function renameChecklistItem(id, title) {
-  const { error } = await table().update({ title: title.trim() }).eq("id", id);
-  if (error) throw new Error(error.message);
+// Rename, tick or move an item. data: { title, is_done, sort_order }. Only what is in data changes
+export async function updateChecklistItem(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_CHECKLIST_ITEM.url}/${id}`,
+    method: API_URL.UPDATE_CHECKLIST_ITEM.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function reorderChecklistItem(id, sortOrder) {
-  const { error } = await table().update({ sort_order: sortOrder }).eq("id", id);
-  if (error) throw new Error(error.message);
-}
-
+// Delete an item
 export async function deleteChecklistItem(id) {
-  const { error } = await table().delete().eq("id", id);
-  if (error) throw new Error(error.message);
+  const res = await axios({
+    url: `${API_URL.DELETE_CHECKLIST_ITEM.url}/${id}`,
+    method: API_URL.DELETE_CHECKLIST_ITEM.type,
+  });
+  return res.data;
+}
+
+// Turn an item into a subtask. The answer says in item_removed if the item itself is gone
+export async function turnItemIntoSubtask(id) {
+  const res = await axios({
+    url: `${API_URL.TURN_ITEM_INTO_SUBTASK.url}/${id}/subtask`,
+    method: API_URL.TURN_ITEM_INTO_SUBTASK.type,
+  });
+  return res.data;
 }

@@ -6,6 +6,26 @@ export const TASKS_API = {
   GET_MY_TASKS: { url: `${BASE}/tasks/mine`, type: REQUEST_TYPE.GET },
   GET_NEEDS_ATTENTION: { url: `${BASE}/tasks/needs-attention`, type: REQUEST_TYPE.GET },
   SEARCH_TASKS: { url: `${BASE}/tasks/search`, type: REQUEST_TYPE.GET },
+  GET_CLIENT_TASKS: { url: `${BASE}/tasks/client`, type: REQUEST_TYPE.GET },
+  FIND_TASKS_BY_KEY: { url: `${BASE}/tasks/by-key`, type: REQUEST_TYPE.POST },
+
+  // The page of a task is at /tasks/:id, or at its key such as /tasks/DC-12. Its subtasks are at /subtasks
+  // and what happened to it at /activity
+  GET_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  GET_SUBTASKS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  GET_TASK_ACTIVITY: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+
+  // The checklist of a task is at /tasks/:id/checklist, and one item at /task-checklist-items/:id
+  GET_CHECKLIST: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  CREATE_CHECKLIST_ITEM: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  UPDATE_CHECKLIST_ITEM: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.PUT },
+  DELETE_CHECKLIST_ITEM: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.DELETE },
+  TURN_ITEM_INTO_SUBTASK: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.POST },
+
+  // What blocks a task is at /tasks/:id/dependencies, and one link between two tasks at /task-dependencies/:id
+  GET_TASK_DEPENDENCIES: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  ADD_TASK_DEPENDENCY: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  DELETE_TASK_DEPENDENCY: { url: `${BASE}/task-dependencies`, type: REQUEST_TYPE.DELETE },
 
   // One task is at /tasks/:id, with its subtasks at /subtasks, its status at /status, its due time at /due
   // and a copy of it at /copy

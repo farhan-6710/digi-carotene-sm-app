@@ -8,12 +8,12 @@ import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-// The next step of a task as the main button, and the other steps in a "More" menu. onChanged: loads the open task again
-export function TaskActions({ task, projectManagerId, onChanged }) {
+// The next step of a task as the main button, and the other steps in a "More" menu.
+export function TaskActions({ task }) {
   const { teamRole, teamMemberId } = useAuth();
-  const status = useChangeTaskStatus(onChanged);
+  const status = useChangeTaskStatus();
   const { isSaving } = status;
-  const isManager = isAdminOrManagerRole(teamRole) || projectManagerId === teamMemberId;
+  const isManager = isAdminOrManagerRole(teamRole) || task.projects?.manager_id === teamMemberId;
   const actions = availableTaskActions(task, { teamMemberId, isManager });
   const primary = actions[0] && actions[0].id !== "cancel" ? actions[0] : null;
   const rest = primary ? actions.slice(1) : actions;

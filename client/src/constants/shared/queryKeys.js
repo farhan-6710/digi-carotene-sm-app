@@ -12,13 +12,14 @@ export const QUERY_KEYS = {
   CLIENT_HISTORY: (clientId) => ["clients", "history", clientId],
 
   TEAM_MEMBERS: ["team-members"],
+  ADMINS: ["team-members", "admins"],
   TEAM_MEMBER: (memberId) => ["team-members", "one", memberId],
   TEAM_MEMBER_NAMES: (memberIds) => ["team-members", "names", memberIds],
   ALL_TEAM_MEMBER_WORK: ["team-members", "work"],
   TEAM_MEMBER_WORK: (memberId) => ["team-members", "work", memberId],
 
   // PROJECTS is all three kinds. SM_PROJECTS is the user's own list, ALL_SM_PROJECTS every one they may open.
-  // SM_PROJECT also holds the posts and team members of its page
+  // SM_PROJECT also holds the posts and team members of its page. TASK_PROJECT is the project of an open task, any kind
   PROJECTS: ["projects"],
   SM_PROJECTS: ["projects", "sm"],
   ALL_SM_PROJECTS: ["projects", "sm", "all"],
@@ -30,6 +31,7 @@ export const QUERY_KEYS = {
   OTHER_PROJECTS: ["projects", "other"],
   OTHER_PROJECT: (projectId) => ["projects", "other", "one", projectId],
   CLIENT_OTHER_PROJECTS: (clientId) => ["projects", "other", "client", clientId],
+  TASK_PROJECT: (projectId) => ["projects", "of-task", projectId],
 
   // POSTS_LIST holds the user's own posts of these days, such as a month of the calendar.
   // The next four hold every post the user may open
@@ -100,5 +102,19 @@ export const QUERY_KEYS = {
   MY_TASKS: (memberId) => ["tasks", "mine", memberId],
   NEEDS_ATTENTION: ["tasks", "needs-attention"],
   TASK_SEARCH: (term) => ["tasks", "search", term],
+  CLIENT_TASKS: ["tasks", "client"],
+
+  // An open task (by its id or key) and its parts. TASK_KEYS is what the task keys in a chat stand for
+  OPEN_TASKS: ["tasks", "one"],
+  TASK: (idOrKey) => ["tasks", "one", idOrKey],
+  SUBTASKS: (taskId) => ["tasks", "subtasks", taskId],
+  TASK_COMMENTS: (taskId) => ["tasks", "comments", taskId],
+  TASK_DEPENDENCIES: (taskId) => ["tasks", "dependencies", taskId],
+  TASK_KEYS: (keys) => ["tasks", "keys", keys],
+
+  // Not in TASKS: the version of the task loads its activity again, and only its owner changes a checklist
+  TASK_ACTIVITY: (taskId, version) => ["task-activity", taskId, version],
+  TASK_CHECKLIST: (taskId) => ["task-checklist", taskId],
+
   TASK_SAVED_VIEWS: ["task-saved-views"],
 };

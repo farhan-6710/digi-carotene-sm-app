@@ -13,13 +13,10 @@ export function SubtasksTableRow({
   onEdit,
   detailPath,
 }) {
-  const raiserLabel =
-    subtask.created_by?.member_name ??
-    subtask.created_by_client?.client_name ??
-    "—";
+  const raiserLabel = subtask.created_by?.member_name ?? "—";
   const assigneeLabel = formatAssigneeLabel(subtask.assignees, {
     member: subtask.assigned_to,
-    client: subtask.assigned_to_client,
+    client: subtask.client,
   });
 
   const cells = (

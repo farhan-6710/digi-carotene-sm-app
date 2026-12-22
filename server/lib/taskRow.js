@@ -28,19 +28,20 @@ export function mergeTasks(lists) {
 
 // A person or client whose name this user may not see still counts, with a dash for a name
 const toMember = (id, member) => (id ? (member ?? { id, member_name: "—" }) : null);
-const toClient = (id, client) => (id ? (client ?? { id, client_name: "—" }) : null);
+const toClient = (id, client) => (id ? { id, client_name: client?.client_name ?? "—" } : null);
 
 // Old tasks have their only assignee on the task itself
 function toAssignees(row) {
   const { assigned_to_team_member_id, assigned_to, client_id, client } = row;
-  const isOnTask = !row.task_assignees.length && (assigned_to_team_member_id || client_id);
+  const saved = row.task_assignees.filter((assignee) => assignee.team_member_id || assignee.client_id);
+  const isOnTask = !saved.length && (assigned_to_team_member_id || client_id);
   const rows = isOnTask
     ? [
         assigned_to_team_member_id
           ? { team_member_id: assigned_to_team_member_id, client_id: null, team_members: assigned_to }
           : { team_member_id: null, client_id, clients: client },
       ]
-    : row.task_assignees;
+    : saved;
   return rows.map((assignee) => ({
     team_member_id: assignee.team_member_id,
     client_id: assignee.client_id,
@@ -70,5 +71,35 @@ export function toTask(row) {
     followers: row.task_followers.map((follower) => toMember(follower.team_member_id, follower.team_members)),
     assignees: toAssignees(row),
     blocked_by: row.blocked_by.map((link) => link.task).filter(Boolean),
+  };
+}
+
+// A task as the client portal shows it. Everything else stays with the team, such as why a task is blocked.
+// Only the page of a subtask shows that
+export function toClientTask(task) {
+  return {
+    id: task.id,
+    parent_id: task.parent_id,
+    title: task.title,
+    description: task.description,
+    type: task.type,
+    priority: task.priority,
+    status: task.status,
+    blocked_reason: task.parent_id ? task.blocked_reason : undefined,
+    waiting_note: task.waiting_note,
+    eta_date: task.eta_date,
+    eta_time: task.eta_time,
+    created_at: task.created_at,
+    updated_at: task.updated_at,
+    sm_project_id: task.sm_project_id,
+    dev_project_id: task.dev_project_id,
+    other_project_id: task.other_project_id,
+    projects: task.projects,
+    client_id: task.client_id,
+    client: task.client,
+    created_by: task.created_by,
+    assigned_to: task.assigned_to,
+    assignees: task.assignees,
+    followers: task.followers,
   };
 }

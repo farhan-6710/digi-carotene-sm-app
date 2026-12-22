@@ -1,68 +1,97 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Maximize2, Pencil } from "lucide-react";
-import { useState } from "react";
 import { Link } from "react-router";
 
+import { FilterSelect } from "@/components/shared/FilterSelect";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { TaskActions } from "@/components/tasks/TaskActions";
 import { TaskMenu } from "@/components/tasks/TaskMenu";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
 import { TaskTitle } from "@/components/tasks/TaskTitle";
-import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
-import { FilterSelect } from "@/components/shared/FilterSelect";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { buildSubtaskDetailPath, buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
+import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
+import { cn } from "@/lib/utils";
+import { updateTask } from "@/services/tasks/tasksService";
+import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
+import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
-/** Key, status and the menu on top; the title; then one row of actions with priority on the right. */
-export function TaskHeader(props) {
-  const { taskId, taskKey, title, status, priority, isOverdue, canEdit, pagePath, onSave } = props;
-  /** A field save in flight: shows the new value with a spinner until the task reloads. */
-  const [pending, setPending] = useState(null);
+// The top of an open task or subtask: key, status and menu; the title; then the actions with the priority on the right.
+// Title and priority save at once
+export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
+  const queryClient = useQueryClient();
+  const pagePath = task.parent_id ? buildSubtaskDetailPath(task.parent_id, task.id) : buildTaskDetailPath(task.key);
 
-  const saveField = async (patch, previous) => {
-    setPending(patch);
-    try {
-      await onSave(patch, previous);
-    } finally {
-      setPending(null);
-    }
-  };
+  // Save the title or priority using the tasks API. previous: what "Undo" puts back
+  const saveMutation = useMutation({
+    mutationFn: ({ changes }) => updateTask(task.id, changes),
+    onSuccess: async (_answer, { previous }) => {
+      await refreshTasks(queryClient);
+      if (!previous) return;
+      const undo = { label: "Undo", onClick: () => saveMutation.mutate({ changes: previous }) };
+      showToast("success", "Saved.", { action: undo });
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+
+  // The new value is on screen while it saves. After a failure the old one is back
+  const isSaving = saveMutation.isPending;
+  const saving = isSaving ? saveMutation.variables.changes : {};
+
+  // With the version, a task that someone else changed is left alone
+  function save(changes, previous) {
+    saveMutation.mutate({ changes: { ...changes, version: task.version }, previous });
+  }
 
   return (
     <header className="space-y-3">
-      <div className={cn("flex items-center gap-2", pagePath && "pr-10")}>
-        <span className="rounded-md border border-border px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">{taskKey}</span>
-        <TaskStatusBadge status={status} />
-        {isOverdue ? <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">Overdue</span> : null}
+      <div className={cn("flex items-center gap-2", isDrawer && "pr-10")}>
+        <span className="rounded-md border border-border px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
+          {task.key}
+        </span>
+        <TaskStatusBadge status={task.status} />
+        {isTaskOverdue(task, new Date()) ? (
+          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">Overdue</span>
+        ) : null}
         <div className="ml-auto flex items-center gap-1">
-          {pagePath ? (
+          {isDrawer ? (
             <Button asChild variant="ghost" size="icon-sm" title="Open full page">
               <Link to={pagePath} aria-label="Open full page">
                 <Maximize2 />
               </Link>
             </Button>
           ) : null}
-          <TaskMenu taskId={taskId} taskKey={taskKey} isSubtask={props.isSubtask} canDelete={canEdit} onDeleted={props.onDeleted} />
+          <TaskMenu task={task} canDelete={canEdit} onDeleted={onDeleted} />
         </div>
       </div>
-      <TaskTitle title={pending?.title ?? title} canEdit={canEdit && !pending} isSaving={Boolean(pending?.title)} onSave={(next) => saveField({ title: next }, { title })} />
+      <TaskTitle
+        title={saving.title ?? task.title}
+        canEdit={canEdit && !isSaving}
+        isSaving={Boolean(saving.title)}
+        onSave={(title) => save({ title }, { title: task.title })}
+      />
       <div className="flex flex-wrap items-center gap-2">
-        {props.actions}
-        {props.onEdit ? (
-          <Button type="button" variant="outline" size="sm" onClick={props.onEdit}>
-            <Pencil /> Edit
-          </Button>
-        ) : null}
+        <TaskActions task={task} />
         {canEdit ? (
-          <div className="flex items-center gap-2 sm:ml-auto">
-            {pending?.priority ? <span role="status" aria-label="Saving priority"><LoadingSpinner size="sm" /></span> : null}
-            <FilterSelect
-              label="Priority"
-              value={pending?.priority ?? priority}
-              disabled={Boolean(pending)}
-              options={TASK_PRIORITIES}
-              optionLabel={(id) => `Priority: ${TASK_PRIORITY_LABELS[id]}`}
-              onChange={(next) => void saveField({ priority: next }, { priority })}
-            />
-          </div>
+          <>
+            <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+              <Pencil /> Edit
+            </Button>
+            <div className="flex items-center gap-2 sm:ml-auto">
+              {saving.priority ? (
+                <span role="status" aria-label="Saving priority"><LoadingSpinner size="sm" /></span>
+              ) : null}
+              <FilterSelect
+                label="Priority"
+                value={saving.priority ?? task.priority}
+                disabled={isSaving}
+                options={TASK_PRIORITIES}
+                optionLabel={(id) => `Priority: ${TASK_PRIORITY_LABELS[id]}`}
+                onChange={(priority) => save({ priority }, { priority: task.priority })}
+              />
+            </div>
+          </>
         ) : null}
       </div>
     </header>

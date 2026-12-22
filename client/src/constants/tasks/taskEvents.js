@@ -1,4 +1,4 @@
-/** Fired by `refreshTasks`, for the parts that do not use TanStack Query yet. */
+/** Fired by `refreshTasks`, for the unread numbers, which do not use TanStack Query yet. */
 export const TASKS_CHANGED_EVENT = "dc:tasks-changed";
 export const TASKS_CHANGED_EVENTS = [TASKS_CHANGED_EVENT];
 

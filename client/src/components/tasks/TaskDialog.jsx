@@ -7,8 +7,8 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { SAVE_TASK } from "@/constants/tasks/taskForm";
 
 // Adds or edits a task. task: null adds a new one, on the project of projectKey if there is one.
-// onSaved and onDeleted: for an open task page, which has to load again or close
-export function TaskDialog({ task, projectKey = "", open, onOpenChange, onSaved, onDeleted }) {
+// onDeleted: for an open task, which has to close
+export function TaskDialog({ task, projectKey = "", open, onOpenChange, onDeleted }) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   // Closing while it saves would hide what happened to the task
   const isSaving = useIsMutating({ mutationKey: SAVE_TASK }) > 0;
@@ -24,7 +24,6 @@ export function TaskDialog({ task, projectKey = "", open, onOpenChange, onSaved,
             task={task}
             projectKey={projectKey}
             onClose={close}
-            onSaved={onSaved}
             onDelete={() => setIsDeleteOpen(true)}
           />
         </DialogContent>

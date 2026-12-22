@@ -1,21 +1,31 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { useTaskSearch } from "@/hooks/tasks/useTaskSearch";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Input } from "@/components/ui/input";
+import { useTaskSearch } from "@/hooks/tasks/useTaskSearch";
+import { addTaskDependency } from "@/services/tasks/taskDependenciesService";
+import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-/** Search by key or title; clicking a result adds it. Reuses the Ctrl+K task search. */
-export function DependencyPicker({ excludeIds, onPick }) {
+// Search by key or title; clicking a result makes the task wait for it. Uses the search of Ctrl+K
+export function DependencyPicker({ taskId, excludeIds }) {
+  const queryClient = useQueryClient();
   const [query, setQuery] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
   const { results, isLoading, error, isSearchable } = useTaskSearch(query);
   const tasks = results.filter((result) => result.kind === "task" && !excludeIds.includes(result.id));
 
-  const pick = async (id) => {
-    setIsSaving(true);
-    if (await onPick(id)) setQuery("");
-    setIsSaving(false);
-  };
+  // Add the blocker using the tasks API. The locks in the lists change with it.
+  // The database refuses a loop or a duplicate, and its message is shown
+  const addMutation = useMutation({
+    mutationFn: (depends_on_id) => addTaskDependency(taskId, { depends_on_id }),
+    onSuccess: async () => {
+      await refreshTasks(queryClient);
+      setQuery("");
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = addMutation.isPending;
 
   return (
     <div className="space-y-1">
@@ -28,7 +38,7 @@ export function DependencyPicker({ excludeIds, onPick }) {
         <ul className="max-h-48 overflow-y-auto rounded-md border border-border" onWheel={(event) => event.stopPropagation()}>
           {tasks.map((task) => (
             <li key={task.id}>
-              <button type="button" disabled={isSaving} onClick={() => void pick(task.id)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-muted">
+              <button type="button" disabled={isSaving} onClick={() => addMutation.mutate(task.id)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-muted">
                 <span className="truncate font-medium text-foreground">{task.label}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">{task.hint}</span>
               </button>

@@ -1,13 +1,25 @@
-import { useTaskActivity } from "@/hooks/tasks/useTaskActivity";
-import { describeTaskActivity } from "@/utils/tasks/taskActivityUtils";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchTaskActivity } from "@/services/tasks/taskPageService";
+import { describeTaskActivity } from "@/utils/tasks/taskActivityUtils";
 
+// What happened to a task, the newest first. A new version of the task loads it again and keeps the list on screen
 export function TaskActivityList({ taskId, version }) {
-  const { entries, isLoading, error } = useTaskActivity(taskId, version);
+  // Fetch the activity using the tasks API
+  const activityQuery = useQuery({
+    queryKey: QUERY_KEYS.TASK_ACTIVITY(taskId, version),
+    queryFn: () => fetchTaskActivity(taskId),
+    placeholderData: keepPreviousData,
+  });
+  const entries = activityQuery.data;
 
-  if (isLoading) return <RowsSkeleton rows={3} />;
-  if (error) return <ErrorBanner message={error} />;
+  if (activityQuery.isPending) return <RowsSkeleton rows={3} />;
+  if (activityQuery.isError) {
+    return <ErrorBanner message={activityQuery.error.message} onRetry={() => void activityQuery.refetch()} />;
+  }
   if (entries.length === 0) return <p className="text-muted-foreground">No activity yet.</p>;
 
   return (

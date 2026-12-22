@@ -4,6 +4,8 @@ import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
 /** The form as the tasks API wants it, or what is still missing. */
 export function toSubtaskData(values) {
+  if (!values.title.trim()) return { ok: false, error: "Enter a title." };
+
   const eta = toRepositoryDateTime(values.eta);
   if (!eta) {
     return { ok: false, error: "ETA requires both date and time." };

@@ -11,8 +11,8 @@ import { dropOnColumn } from "@/utils/tasks/taskBoard";
 import { completionOverrides, parseOpenItems } from "@/utils/tasks/taskOpenItems";
 
 // Changes the status of a task, for the buttons of a task and for dragging on the board and in the list.
-// ChangeTaskStatusDialogs shows its questions. onChanged: reloads a task page, which is not in the lists
-export function useChangeTaskStatus(onChanged) {
+// ChangeTaskStatusDialogs shows its questions
+export function useChangeTaskStatus() {
   const queryClient = useQueryClient();
   const { teamRole, teamMemberId } = useAuth();
   const [asking, setAsking] = useState(null); // { task, action } that needs a reviewer, a reason or a yes first
@@ -26,7 +26,7 @@ export function useChangeTaskStatus(onChanged) {
       showToast("success", `"${task.title}": ${action.label.toLowerCase()} done.`);
       setAsking(null);
       setStopped(null);
-      return Promise.all([refreshTasks(queryClient), onChanged?.()]);
+      return refreshTasks(queryClient);
     },
     onError: (error, change) => {
       const openItems = parseOpenItems(error.code);

@@ -1,95 +1,45 @@
-import { SubtaskDialogFields } from "@/components/tasks/SubtaskDialogFields";
-import { TaskDialogFooterBar } from "@/components/tasks/TaskDialogFooter";
-import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
-import {
-  canSaveSubtaskDialog,
-  subtaskDialogTitle,
-} from "@/utils/tasks/subtaskDialogUtils";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { useDialogConfirm } from "@/hooks/shared/useDialogConfirm";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useState } from "react";
+import { useIsMutating } from "@tanstack/react-query";
 
-export function SubtaskDialog({
-  open,
-  onOpenChange,
-  isEditing,
-  isSaving = false,
-  values,
-  allowedMemberIds,
-  allowedClientIds,
-  currentTeamMemberId = null,
-  currentClientId = null,
-  onFieldChange,
-  onSave,
-  onDelete,
-}) {
-  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
+import { DeleteTaskDialog } from "@/components/tasks/DeleteTaskDialog";
+import { SubtaskForm } from "@/components/tasks/SubtaskForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { SAVE_TASK } from "@/constants/tasks/taskForm";
 
-  const myselfKey = currentTeamMemberId
-    ? encodeTaskAssignee("team", currentTeamMemberId)
-    : currentClientId
-      ? encodeTaskAssignee("client", currentClientId)
-      : null;
-  const canAssignMyself = currentTeamMemberId
-    ? allowedMemberIds.includes(currentTeamMemberId)
-    : currentClientId
-      ? allowedClientIds.includes(currentClientId)
-      : false;
+// Adds or edits a subtask. subtask: null adds a new one to parentTask. onDeleted: for an open subtask, which has to close
+export function SubtaskDialog({ subtask, parentTask, open, onOpenChange, onDeleted }) {
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  // Closing while it saves would hide what happened to the subtask
+  const isSaving = useIsMutating({ mutationKey: SAVE_TASK }) > 0;
+  const close = () => onOpenChange(false);
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
         <DialogContent className="flex max-h-[85vh] w-[calc(100vw-1.5rem)] max-w-lg! flex-col overflow-hidden sm:w-full sm:max-w-xl!">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>
-              {subtaskDialogTitle(isEditing)}
-            </DialogTitle>
-            <DialogDescription>
-              Explain what is needed, assign project teammates, set priority, and set an ETA.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
-            <SubtaskDialogFields
-              isSaving={isSaving}
-              values={values}
-              allowedMemberIds={allowedMemberIds}
-              myselfKey={myselfKey}
-              canAssignMyself={canAssignMyself}
-              onFieldChange={onFieldChange}
-            />
-          </div>
-
-          <TaskDialogFooterBar
-            isEditing={isEditing}
-            isSaving={isSaving}
-            canSave={canSaveSubtaskDialog(values)}
-            showDelete={Boolean(onDelete)}
-            onDeleteClick={() => setIsConfirmOpen(true)}
-            onSave={onSave}
+          {/* key: another subtask starts with a fresh form */}
+          <SubtaskForm
+            key={subtask?.id ?? "new"}
+            subtask={subtask}
+            parentTask={parentTask}
+            onClose={close}
+            onDelete={() => setIsDeleteOpen(true)}
           />
         </DialogContent>
       </Dialog>
 
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Delete subtask?"
-        description="This cannot be undone."
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          await onDelete?.();
-          setIsConfirmOpen(false);
-        }}
-      />
+      {subtask ? (
+        <DeleteTaskDialog
+          taskId={subtask.id}
+          isSubtask
+          open={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+          onDeleted={() => {
+            close();
+            onDeleted?.();
+          }}
+        />
+      ) : null}
     </>
   );
 }

@@ -18,36 +18,3 @@ export const TASK_MESSAGE_SELECT = `
     client_name
   )
 `;
-
-/** A subtask is a `tasks` row with a `parent_id`. */
-export const SUBTASK_SELECT = `
-  id,
-  parent_id,
-  title,
-  description,
-  created_by_team_member_id,
-  assigned_to_team_member_id,
-  priority,
-  due_at,
-  status,
-  reviewer_id,
-  blocked_reason,
-  waiting_note,
-  version,
-  created_at,
-  updated_at,
-  created_by:team_members!created_by_team_member_id (
-    id,
-    member_name
-  ),
-  assigned_to:team_members!assigned_to_team_member_id (
-    id,
-    member_name
-  ),
-  task_assignees (
-    team_member_id,
-    client_id,
-    team_members ( id, member_name ),
-    clients ( id, client_name )
-  )
-`;

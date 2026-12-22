@@ -17,7 +17,7 @@ import { emptyTaskFormValues, isFormDuePast, taskToFormValues } from "@/utils/ta
 import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectPeopleUtils";
 
 // The fields and buttons inside TaskDialog. task: null adds a new one
-export function TaskForm({ task, projectKey, onClose, onSaved, onDelete }) {
+export function TaskForm({ task, projectKey, onClose, onDelete }) {
   const queryClient = useQueryClient();
   // The version of the task is kept as it was when the form opened, so a save can't hide what someone else changed since
   const [values, setValues] = useState(() =>
@@ -37,7 +37,7 @@ export function TaskForm({ task, projectKey, onClose, onSaved, onDelete }) {
     mutationFn: (data) => (task ? updateTask(task.id, { ...data, version: values.version }) : createTask(data)),
     onSuccess: async (_answer, data) => {
       showToast("success", `"${data.title}" ${task ? "updated" : "created"} successfully.`);
-      await Promise.all([refreshTasks(queryClient), onSaved?.()]);
+      await refreshTasks(queryClient);
       onClose();
     },
     onError: (error) => showToast("error", error.message),

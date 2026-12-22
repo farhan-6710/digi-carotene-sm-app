@@ -1,11 +1,6 @@
 import { TASK_ACTIVITY_FIELD_LABELS } from "@/constants/tasks/taskDrawer";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { fromTaskDueAt } from "@/utils/tasks/taskDueUtils";
-import { pickRelation } from "@/utils/shared/pickRelation";
-
-export function mapTaskActivityRow(row) {
-  return { ...row, actor: pickRelation(row.actor)?.member_name ?? null };
-}
 
 function valueLabel(field, value) {
   if (field === "status") return TASK_STATUS_LABELS[value] ?? value;

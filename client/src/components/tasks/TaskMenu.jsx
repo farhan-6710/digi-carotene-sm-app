@@ -17,13 +17,14 @@ import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
 // The "…" menu of an open task or subtask: copy the link, duplicate, delete
-export function TaskMenu({ taskId, taskKey, isSubtask, canDelete, onDeleted }) {
+export function TaskMenu({ task, canDelete, onDeleted }) {
   const queryClient = useQueryClient();
+  const isSubtask = Boolean(task.parent_id);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   // Copy the task with its subtasks, using the tasks API
   const copyMutation = useMutation({
-    mutationFn: () => copyTask(taskId),
+    mutationFn: () => copyTask(task.id),
     onSuccess: ({ key, failed_subtasks: failed }) => {
       if (failed) {
         const subtasks = failed === 1 ? "1 subtask" : `${failed} subtasks`;
@@ -38,7 +39,7 @@ export function TaskMenu({ taskId, taskKey, isSubtask, canDelete, onDeleted }) {
   const isCopying = copyMutation.isPending;
 
   async function copyLink() {
-    await navigator.clipboard.writeText(`${window.location.origin}${buildTaskDetailPath(taskKey)}`);
+    await navigator.clipboard.writeText(`${window.location.origin}${buildTaskDetailPath(task.key)}`);
     showToast("success", "Link copied.");
   }
 
@@ -67,7 +68,7 @@ export function TaskMenu({ taskId, taskKey, isSubtask, canDelete, onDeleted }) {
         </DropdownMenuContent>
       </DropdownMenu>
       <DeleteTaskDialog
-        taskId={taskId}
+        taskId={task.id}
         isSubtask={isSubtask}
         open={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}
