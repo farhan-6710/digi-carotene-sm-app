@@ -11,7 +11,7 @@ The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it do
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals, counted apart because a whole office shares one address. Share links and Pulse get limits when they move.
 - Invites are only for signed-in team members.
-- Supabase's own login messages (such as "Invalid login credentials") are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
+- Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
 - After the move, Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
 - `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.
 

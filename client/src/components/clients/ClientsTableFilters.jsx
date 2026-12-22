@@ -1,9 +1,10 @@
-import { ClientsRenewalFilter } from "@/components/clients/ClientsRenewalFilter";
 import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { Switch } from "@/components/ui/switch";
 import { ACTIVE_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 
+// The status, renewal and search filters above the clients table
 export function ClientsTableFilters({
   isLoading,
   statusFilter,
@@ -30,18 +31,15 @@ export function ClientsTableFilters({
     >
       <ActiveStatusFilter
         value={statusFilter}
-        onChange={(value) =>
-          onStatusFilterChange(value)
-        }
+        onChange={onStatusFilterChange}
         options={ACTIVE_STATUS_FILTER_OPTIONS}
         disabled={isLoading}
         placeholder="Filter clients"
       />
-      <ClientsRenewalFilter
-        checked={renewalOnly}
-        onCheckedChange={onRenewalOnlyChange}
-        disabled={isLoading}
-      />
+      <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm text-foreground">
+        <Switch checked={renewalOnly} onCheckedChange={onRenewalOnlyChange} disabled={isLoading} />
+        Renewal in next 30 days
+      </label>
     </TableFilters>
   );
 }

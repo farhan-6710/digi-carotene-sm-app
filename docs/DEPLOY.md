@@ -1,6 +1,6 @@
 # Deploy and setup
 
-The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server and removes the edge functions and the PHP key loader. The live site still runs the version from before it: do not merge `dev` into `main` until the server below runs, because login already needs it.
+The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server on Render, moves the client from Hostinger to Vercel, and removes the edge functions and all PHP. The live site still runs the version from before it: do not merge `dev` into `main` until the server below runs, because login already needs it.
 
 ## The server
 
@@ -8,7 +8,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 
 | Part | Runs on |
 |------|---------|
-| Client (`client/`) | Hostinger, as now |
+| Client (`client/`) | Vercel, deployed from `main`. Its only value is `VITE_API_URL`. Until go-live: Hostinger |
 | Server (`server/`) | Render |
 | Database, logins, files | Supabase, unchanged |
 | Pinger | UptimeRobot calls the server's `/health` every 5 minutes, so a free server does not go to sleep |
@@ -32,7 +32,7 @@ A free Render workspace gets 750 hours a month for all its free services togethe
 
 **UptimeRobot:** one HTTP monitor on `https://<render address>/health`, every 5 minutes.
 
-**GitHub Actions:** add `VITE_API_URL` with the Render address, without `/` at the end, and pass it to the build step in `deploy.yml`. The build puts it in the client, so push again after changing it.
+**Vercel:** add `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so deploy again after changing it. `deploy.yml` must be deleted before `dev` is merged into `main`, or it uploads the new client to Hostinger.
 
 ## Desktop app, after the refactor
 

@@ -1,84 +1,52 @@
-import { DB } from "@/services/db";
-import { clientSaveError, toClientColumns } from "@/services/clients/clientMappers";
-import { supabase } from "@/services/supabaseClient";
-import { linkProfileByEmail } from "@/services/team/profileLinkService";
+import axios from "axios";
 
+import { API_URL } from "@/constants/API";
+
+// Get all clients the user may see
 export async function fetchClients() {
-  const { data, error } = await supabase
-    .from(DB.CLIENTS.TABLE)
-    .select(DB.CLIENTS.SELECT)
-    .order("client_name", { ascending: true });
-
-  if (error) throw error;
-
-  return data ?? [];
+  const res = await axios({ url: API_URL.GET_CLIENTS.url, method: API_URL.GET_CLIENTS.type });
+  return res.data;
 }
 
-export async function fetchClientById(clientId) {
-  const { data, error } = await supabase
-    .from(DB.CLIENTS.TABLE)
-    .select(DB.CLIENTS.SELECT)
-    .eq("id", clientId)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  return data ?? null;
-}
-
-export async function createClient(input) {
-  const { data, error } = await supabase
-    .from(DB.CLIENTS.TABLE)
-    .insert(toClientColumns(input))
-    .select(DB.CLIENTS.SELECT)
-    .single();
-
-  if (error) throw clientSaveError(error);
-
-  if (input.email?.trim()) {
-    await linkProfileByEmail(input.email).catch(() => {});
-  }
-
-  return data;
-}
-
-export async function updateClient(clientId, input) {
-  const { data, error } = await supabase
-    .from(DB.CLIENTS.TABLE)
-    .update({
-      ...toClientColumns(input),
-      ...(input.isActive !== undefined ? { is_active: input.isActive } : {}),
-    })
-    .eq("id", clientId)
-    .select(DB.CLIENTS.SELECT)
-    .single();
-
-  if (error) throw clientSaveError(error);
-
-  if (input.email?.trim()) {
-    await linkProfileByEmail(input.email).catch(() => {});
-  }
-
-  return data;
-}
-
-export async function deleteClient(clientId) {
-  const { error } = await supabase.from(DB.CLIENTS.TABLE).delete().eq("id", clientId);
-
-  if (error) {
-    if (error.code === "23503") {
-      throw new Error(
-        "This client is linked to portal logins or projects. Remove those first, then try again.",
-      );
-    }
-    throw new Error(error.message ?? "Failed to delete client.");
+// Get one client. Null when it does not exist or the user may not see it
+export async function fetchClientById(id) {
+  try {
+    const res = await axios({ url: `${API_URL.GET_CLIENT.url}/${id}`, method: API_URL.GET_CLIENT.type });
+    return res.data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
   }
 }
 
+// Get who changed what on a client, newest first
+export async function fetchClientHistory(id) {
+  const res = await axios({
+    url: `${API_URL.GET_CLIENT_HISTORY.url}/${id}/history`,
+    method: API_URL.GET_CLIENT_HISTORY.type,
+  });
+  return res.data;
+}
+
+// Add a client
+export async function createClient(data) {
+  const res = await axios({ url: API_URL.CREATE_CLIENT.url, method: API_URL.CREATE_CLIENT.type, data });
+  return res.data;
+}
+
+// Change a client
+export async function updateClient(id, data) {
+  const res = await axios({ url: `${API_URL.UPDATE_CLIENT.url}/${id}`, method: API_URL.UPDATE_CLIENT.type, data });
+  return res.data;
+}
+
+// Delete a client
+export async function deleteClient(id) {
+  const res = await axios({ url: `${API_URL.DELETE_CLIENT.url}/${id}`, method: API_URL.DELETE_CLIENT.type });
+  return res.data;
+}
+
+// Delete clients one by one. Stops at the first one that fails
 export async function deleteClientsByIds(ids) {
-  const unique = [...new Set(ids.filter(Boolean))];
-  if (unique.length === 0) return;
-  for (const id of unique) {
-    await deleteClient(id);
-  }
+  for (const id of new Set(ids)) await deleteClient(id);
 }

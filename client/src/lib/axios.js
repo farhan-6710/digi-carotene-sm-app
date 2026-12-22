@@ -66,5 +66,6 @@ axios.interceptors.response.use(undefined, (axiosError) => {
 
   const error = new Error(response?.data?.error ?? NO_CONNECTION);
   error.status = response?.status;
+  error.code = response?.data?.code; // only when the app must tell this failure apart
   throw error;
 });

@@ -1,13 +1,11 @@
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { TeamMemberRoleSelect } from "@/components/team/TeamMemberRoleSelect";
+import { Switch } from "@/components/ui/switch";
 
-export function TeamMemberDialogFormFields({
-  values,
-  onFieldChange,
-  disabled = false,
-}) {
+// Name, email, phone, role and leave of the team member form
+export function TeamMemberFormFields({ values, onFieldChange, disabled }) {
   return (
-    <div className="space-y-4">
+    <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
       <label className="block text-xs font-semibold text-muted-foreground">
         Name
         <input
@@ -51,6 +49,21 @@ export function TeamMemberDialogFormFields({
             disabled={disabled}
           />
         </div>
+      </label>
+
+      <label className="flex items-start justify-between gap-4 rounded-lg border border-border px-3 py-3">
+        <span className="space-y-1">
+          <span className="block text-sm font-medium">On leave</span>
+          <span className="block text-xs text-muted-foreground">
+            Round-robin lead assignment skips members on leave.
+          </span>
+        </span>
+        <Switch
+          checked={values.onLeave}
+          onCheckedChange={(onLeave) => onFieldChange("onLeave", onLeave)}
+          disabled={disabled}
+          aria-label="On leave"
+        />
       </label>
     </div>
   );

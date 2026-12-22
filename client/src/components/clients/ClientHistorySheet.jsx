@@ -1,4 +1,5 @@
-import { useClientAuditHistory } from "@/hooks/clients/useClientAuditHistory";
+import { useQuery } from "@tanstack/react-query";
+
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -10,10 +11,17 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchClientHistory } from "@/services/clients/clientsService";
 
 /** ⋯ → History drawer on the client page (E7-S3). */
 export function ClientHistorySheet({ clientId, open, onOpenChange }) {
-  const history = useClientAuditHistory(clientId, open);
+  // Fetch who changed what, each time the drawer opens
+  const history = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_HISTORY(clientId),
+    queryFn: () => fetchClientHistory(clientId),
+    enabled: open,
+  });
   const { lookups } = useAuditValueLookups();
 
   return (
@@ -26,20 +34,20 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
           </SheetDescription>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto px-4 pb-6">
-          {history.isLoading ? <TableLoadingState minHeight={160} /> : null}
-          {!history.isLoading && history.error ? (
+          {history.isPending ? <TableLoadingState minHeight={160} /> : null}
+          {history.isError ? (
             <div className="pt-4">
-              <ErrorBanner message={history.error} onRetry={() => void history.reload()} />
+              <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />
             </div>
           ) : null}
-          {!history.isLoading && !history.error && history.entries.length === 0 ? (
+          {history.data?.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
               No recorded changes yet. Edits to account fields will show up here.
             </p>
           ) : null}
-          {!history.isLoading && !history.error && history.entries.length > 0 ? (
+          {history.data?.length > 0 ? (
             <ul className="divide-y divide-border">
-              {history.entries.map((entry) => (
+              {history.data.map((entry) => (
                 <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />
               ))}
             </ul>

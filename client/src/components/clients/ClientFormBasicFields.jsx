@@ -1,6 +1,7 @@
 import { formFieldClassName } from "@/constants/shared/formStyles";
 
-export function ClientDialogBasicFields({
+// Name, portal email, contacts and website of the client form
+export function ClientFormBasicFields({
   values,
   onFieldChange,
   disabled = false,

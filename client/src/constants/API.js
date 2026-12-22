@@ -27,4 +27,20 @@ export const API_URL = {
 
   // Profile
   GET_PROFILE: { url: `${BASE}/profile`, type: REQUEST_TYPE.GET },
+
+  // Clients
+  GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
+  GET_CLIENT: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
+  GET_CLIENT_HISTORY: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
+  CREATE_CLIENT: { url: `${BASE}/clients`, type: REQUEST_TYPE.POST },
+  UPDATE_CLIENT: { url: `${BASE}/clients`, type: REQUEST_TYPE.PUT },
+  DELETE_CLIENT: { url: `${BASE}/clients`, type: REQUEST_TYPE.DELETE },
+
+  // Team members
+  GET_TEAM_MEMBERS: { url: `${BASE}/team-members`, type: REQUEST_TYPE.GET },
+  GET_ADMIN_TEAM_MEMBERS: { url: `${BASE}/team-members/admins`, type: REQUEST_TYPE.GET },
+  GET_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.GET },
+  CREATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.POST },
+  UPDATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.PUT },
+  DELETE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.DELETE },
 };

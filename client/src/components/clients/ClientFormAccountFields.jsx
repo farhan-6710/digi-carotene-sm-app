@@ -1,24 +1,24 @@
-import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { CLIENT_LIFECYCLE_OPTIONS } from "@/constants/clients/clientAccount";
 import { useCrmConfig } from "@/providers/crmConfigContext";
-import { useTeamMembersQuery } from "@/hooks/team/useTeamMembersQuery";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
 /** Account fields (E3-S3): owner, services, retainer, contract dates, lifecycle. */
-export function ClientDialogAccountFields({
+export function ClientFormAccountFields({
   values,
   onFieldChange,
   disabled = false,
 }) {
   const { picklistOptions } = useCrmConfig();
-  const { members, isLoading } = useTeamMembersQuery();
-  const ownerOptions = useMemo(
-    () => members.map((member) => ({ value: member.id, label: member.member_name })),
-    [members],
-  );
+
+  // Fetch the team members, who can be the account owner
+  const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+  const ownerOptions = (members.data ?? []).map((member) => ({ value: member.id, label: member.member_name }));
   const serviceOptions = picklistOptions("service").map((item) => ({
     value: item.key,
     label: item.label,
@@ -33,7 +33,7 @@ export function ClientDialogAccountFields({
           value={values.accountOwnerId}
           onChange={(next) => onFieldChange("accountOwnerId", next)}
           options={ownerOptions}
-          isLoading={isLoading}
+          isLoading={members.isPending}
           disabled={disabled}
           mode="value"
           placeholder="Select team member"

@@ -1,0 +1,22 @@
+// What people see for a database error, by its Postgres code: [status, text]
+const MISSING_DETAILS = [400, "Some details are missing or not valid."];
+const ANSWERS = {
+  "22P02": MISSING_DETAILS, // text where a number or id belongs
+  22003: MISSING_DETAILS, // a number that is too large
+  22007: MISSING_DETAILS, // not a date
+  22008: MISSING_DETAILS, // a date that does not exist
+  23502: MISSING_DETAILS, // an empty required column
+  23514: MISSING_DETAILS, // a value the column does not allow
+  23503: [409, "This is still linked to other records, so it can't be changed or removed."],
+  23505: [409, "This already exists."],
+  42501: [403, "You don't have permission to do that."],
+};
+
+// Our own rules in the database (raise exception) write their messages for people
+const OWN_RULE = "P0001";
+
+// The [status, text] to send for a database error, or undefined when it says nothing useful to people
+export function toDatabaseAnswer(error) {
+  if (error.code === OWN_RULE) return [400, error.message];
+  return ANSWERS[error.code];
+}

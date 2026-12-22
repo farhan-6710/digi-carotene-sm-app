@@ -6,16 +6,22 @@ import {
   getManagedProjectKindMeta,
   getManagedProjectLabel,
 } from "@/utils/team/teamMemberAssignmentUtils";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { endProjectAssignment } from "@/services/projects/projectTeamMembersService";
+import { encodeProjectKey, parseProjectKey } from "@/utils/projects/projectKindUtils";
 
+// key: made with encodeProjectKey below
+function endAssignment(key) {
+  const { kind, id } = parseProjectKey(key);
+  return endProjectAssignment(kind, id);
+}
+
+// The projects a team member works on or manages
 export function TeamMemberActiveProjectsSection({
+  memberId,
   assignments,
   managedProjects,
-  isLoading,
-  isSaving,
   canManage,
   onAssignClick,
-  onEndAssignment,
 }) {
   const items = [
     ...managedProjects.map((project) => ({
@@ -36,6 +42,7 @@ export function TeamMemberActiveProjectsSection({
 
   return (
     <TeamMemberAssignmentsCard
+      memberId={memberId}
       title="Active projects"
       description={
         canManage
@@ -47,11 +54,10 @@ export function TeamMemberActiveProjectsSection({
       endTitle="End project assignment?"
       fallbackEndDescription="Stop this project assignment?"
       items={items}
-      isLoading={isLoading}
-      isSaving={isSaving}
       canManage={canManage}
       onAssignClick={onAssignClick}
-      onEnd={onEndAssignment}
+      endAssignment={endAssignment}
+      endedMessage="Project assignment ended successfully."
     />
   );
 }

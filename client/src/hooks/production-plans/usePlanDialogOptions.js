@@ -1,12 +1,12 @@
 import { useCallback, useMemo } from "react";
 
-import { useClientsQuery } from "@/hooks/clients/useClientsQuery";
+import { fetchClients } from "@/services/clients/clientsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { useFetch } from "@/hooks/shared/useFetch";
 
 /** Client and team member choices for the plan dialog. */
 export function usePlanDialogOptions() {
-  const { clients, isLoading: isClientsLoading } = useClientsQuery();
+  const { data: clients, isLoading: isClientsLoading } = useFetch(fetchClients, []);
   const loadTeamMembers = useCallback(() => fetchTeamMembers(), []);
   const { data: teamMembers, isLoading: isTeamLoading } = useFetch(loadTeamMembers, []);
 

@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import {
   buildDevProjectDetailPath,
   DEV_PROJECTS_MANAGEMENT_PATH,
@@ -19,7 +18,6 @@ export function ClientProjectsSection({
   projects,
   devProjects,
   otherProjects,
-  isLoading,
 }) {
   const hasAny =
     projects.length > 0 || devProjects.length > 0 || otherProjects.length > 0;
@@ -33,9 +31,7 @@ export function ClientProjectsSection({
         </p>
       </div>
 
-      {isLoading ? (
-        <RowsSkeleton className="px-6" />
-      ) : !hasAny ? (
+      {!hasAny ? (
         <div className="px-6 py-8 text-sm text-muted-foreground">
           No projects yet.{" "}
           <Link

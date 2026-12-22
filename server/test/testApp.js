@@ -3,7 +3,11 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import inject from "light-my-request";
 import { vi } from "vitest";
 
+import { handleErrors } from "../lib/handleErrors";
+import { requireUser } from "../lib/requireUser";
 import auth from "../routes/auth";
+import clients from "../routes/clients";
+import teamMembers from "../routes/teamMembers";
 
 export const USER_ID = "6f1c1d5e-0000-4000-8000-000000000001";
 
@@ -22,7 +26,8 @@ export function makeToken({ key = privateKey, expires = "1h" } = {}) {
     .sign(key);
 }
 
-// Stands in for Supabase. `answers` maps the start of a path to [status, body]. Returns the calls it got
+// Stands in for Supabase. `answers` maps the start of a path, or "METHOD /path", to [status, body].
+// Returns the calls it got
 export function fakeSupabase(answers = {}) {
   const calls = [];
   vi.stubGlobal("fetch", async (input, options = {}) => {
@@ -31,13 +36,14 @@ export function fakeSupabase(answers = {}) {
 
     const path = pathname + search;
     calls.push({ method: options.method, path, body: options.body ? JSON.parse(options.body) : null });
-    const [status, body] = answers[Object.keys(answers).find((start) => path.startsWith(start))] ?? [200, {}];
+    const isMatch = (start) => path.startsWith(start) || `${options.method} ${path}`.startsWith(start);
+    const [status, body] = answers[Object.keys(answers).find(isMatch)] ?? [200, {}];
     return Response.json(body, { status });
   });
   return calls;
 }
 
-// Sends a request to the /auth routes without opening a port
+// Sends a request to the routes without opening a port
 const app = express();
 app.use(express.json());
 app.use((req, _res, next) => {
@@ -45,7 +51,9 @@ app.use((req, _res, next) => {
   next();
 });
 app.use("/auth", auth);
-app.use((err, _req, res, _next) => res.status(err.status ?? 500).json({ error: err.message }));
+app.use("/clients", requireUser, clients);
+app.use("/team-members", requireUser, teamMembers);
+app.use(handleErrors);
 
 export function send(method, url, { body, token, address = "10.0.0.1" } = {}) {
   const headers = token ? { authorization: `Bearer ${token}` } : {};
