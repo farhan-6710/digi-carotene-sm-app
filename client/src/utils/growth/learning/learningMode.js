@@ -16,7 +16,7 @@ function addDays(dateStr, days) {
 function lastNCompleteDays(dailyRows, n) {
   const today = new Date().toISOString().slice(0, 10);
   const latestAllowed = addDays(today, -1);
-  const byDate = new Map(dailyRows.map((r) => [r.date.slice(0, 10), r]));
+  const byDate = new Map(dailyRows.map((r) => [r.metric_date.slice(0, 10), r]));
   const rows = [];
   let cursor = latestAllowed;
   while (rows.length < n) {
@@ -70,9 +70,9 @@ export function resolveLearningMode(input) {
 
 function detectNewBest(input) {
   if (input.inPlatformLearning) return false;
-  if (input.benchmark.newBestDismissedUntil) {
+  if (input.benchmark.new_best_dismissed_until) {
     const today = new Date().toISOString().slice(0, 10);
-    if (today <= input.benchmark.newBestDismissedUntil) return false;
+    if (today <= input.benchmark.new_best_dismissed_until) return false;
   }
 
   const recent = lastNCompleteDays(input.dailyRows, LEARNING_NEW_BEST_DAYS);

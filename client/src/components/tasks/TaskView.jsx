@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 
 import { DrawerTabs } from "@/components/tasks/DrawerTabs";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
@@ -10,25 +9,19 @@ import { TaskDetailSummary } from "@/components/tasks/TaskDetailSummary";
 import { TaskDialog } from "@/components/tasks/TaskDialog";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
 import { buildSubtaskDetailPath } from "@/constants/routes/tasksRoutes";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useTaskRealtime } from "@/hooks/tasks/useTaskRealtime";
+import { listenForTaskChanges } from "@/lib/socket";
 import { canEditTaskAccess, canEditTaskChecklist } from "@/utils/tasks/taskAccessUtils";
 
 // An open task. Drawer: one column with Details / Comments / Activity tabs. Page: details left, discussion right
 export function TaskView({ task, isDrawer, onDeleted }) {
-  const queryClient = useQueryClient();
   const { teamRole, teamMemberId } = useAuth();
   const [isEditOpen, setIsEditOpen] = useState(false);
   const canEdit = canEditTaskAccess({ task, teamRole, teamMemberId });
   const canEditParts = canEditTaskChecklist({ task, teamRole, teamMemberId });
 
-  // Load the task or its comments again when someone else changes them
-  useTaskRealtime({
-    taskId: task.id,
-    onTaskChange: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.OPEN_TASKS }),
-    onCommentChange: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASK_COMMENTS(task.id) }),
-  });
+  // Load the task and its comments again when someone else changes them
+  useEffect(listenForTaskChanges, []);
 
   const details = (
     <div className="min-w-0 space-y-4">

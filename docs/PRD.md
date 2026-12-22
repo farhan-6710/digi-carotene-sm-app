@@ -69,7 +69,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Today | work queue and side rail; My leads, Everyone or one person |
 | Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
 | Board | drag by stage; open and weighted value |
-| Meetings | upcoming and past |
+| Meetings | upcoming and past. Attendees get an email with a calendar file |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
 | Lead page | key facts, contact actions, timeline, next steps |
@@ -90,7 +90,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Gap to benchmark: on track from −10%, below from −25%, then off track. Frequency uses an ideal range.
 - An SM executive's, editor's or client's benchmark waits for an admin or manager.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything.
-- Custom report: PDF for an organic or ad account.
+- Custom report: PDF for an organic or ad account, to download or to email to up to 10 addresses.
 
 ## Production plans and shoots
 
@@ -106,4 +106,4 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Out of scope (V1)
 
-Facebook login, email and scheduled reminders, share-token rotation, Sales CRM R2.
+Facebook login, scheduled emails and reminders, share-token rotation, Sales CRM R2.

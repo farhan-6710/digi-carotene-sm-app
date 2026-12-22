@@ -1,18 +1,19 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { GrowthCampaignDetailBackButton } from "@/components/growth/detail/GrowthCampaignDetailBackButton";
 import { GrowthCampaignProfileCard } from "@/components/growth/detail/GrowthCampaignProfileCard";
 import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDetailHeaderActions";
-import { GrowthDetailNotFound } from "@/components/growth/detail/GrowthDetailNotFound";
+import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { CampaignDetailTabs } from "@/components/growth/learning/CampaignDetailTabs";
-import { LearningStaleDataBanner } from "@/components/growth/learning/LearningStaleDataBanner";
+import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { useGrowthCampaignDemographicBreakdown } from "@/hooks/growth/campaigns/useGrowthCampaignDemographicBreakdown";
-import { useGrowthCampaignDetailQuery } from "@/hooks/growth/campaigns/useGrowthCampaignDetailQuery";
+import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
@@ -20,36 +21,50 @@ import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchCampaign } from "@/services/growth/adNumbersService";
+import { buildGrowthCampaignDetailView } from "@/utils/growth/campaigns/growthCampaignDetail";
 
+// One campaign, with its numbers in the chosen period
 export function GrowthCampaignDetailPage() {
   const { buildCampaignDetailPath } = useGrowthPaths();
   const { campaignId = "" } = useParams();
-  const { accountId, activeAccount } = useGrowthSelectedAdAccount();
+  const accounts = useGrowthSelectedAdAccount();
+  const { accountId, activeAccount } = accounts;
   const { refetchAd, modalProps } = useAccountRefetch();
   const platform = activeAccount?.platform ?? "meta_ads";
   const [breakdowns, setBreakdowns] = useState([]);
-  const { view, isLoading, error, dateFilterProps, periodLabel, range } =
-    useGrowthCampaignDetailQuery(campaignId);
-  const {
-    view: demographicView,
-    isLoading: isDemographicLoading,
-    error: demographicError,
-  } = useGrowthCampaignDemographicBreakdown(campaignId, range, breakdowns);
+  const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
 
-  if (isLoading) {
-    return (
-      <DetailPageLoading
-        backButton={<GrowthCampaignDetailBackButton adAccountId={accountId} />}
-      />
-    );
+  // Fetch every stored day once. Another period only filters them here
+  const query = useQuery({
+    queryKey: QUERY_KEYS.CAMPAIGN(accountId, campaignId),
+    queryFn: () => fetchCampaign(accountId, campaignId),
+    enabled: Boolean(accountId),
+  });
+  const page = query.data;
+  const view = useMemo(
+    () => (page && activeAccount ? buildGrowthCampaignDetailView(page, activeAccount, range) : null),
+    [page, activeAccount, range],
+  );
+  const error = accounts.error ?? query.error?.message;
+  const retry = accounts.error ? accounts.retry : () => void query.refetch();
+
+  const breakdownNumbers = useAdBreakdown("campaign", campaignId, range, breakdowns);
+
+  const backButton = <GrowthCampaignDetailBackButton adAccountId={accountId} />;
+
+  if (accounts.isLoading || (accountId && query.isPending)) {
+    return <DetailPageLoading backButton={backButton} />;
   }
 
   if (!view) {
     return (
-      <GrowthDetailNotFound
-        backButton={<GrowthCampaignDetailBackButton adAccountId={accountId} />}
+      <GrowthDetailError
+        backButton={backButton}
         entity="campaign"
         message={error ?? "Campaign not found."}
+        onRetry={error ? retry : undefined}
       />
     );
   }
@@ -59,46 +74,35 @@ export function GrowthCampaignDetailPage() {
       <PageHeader
         actions={
           <GrowthDetailHeaderActions
-            backButton={<GrowthCampaignDetailBackButton adAccountId={accountId} />}
+            backButton={backButton}
             pager={
               <GrowthDetailPager
                 entity="campaign"
-                previousHref={view.previousCampaignId ? buildCampaignDetailPath(view.previousCampaignId, accountId) : null}
-                nextHref={view.nextCampaignId ? buildCampaignDetailPath(view.nextCampaignId, accountId) : null}
+                previousHref={page.previous_id ? buildCampaignDetailPath(page.previous_id, accountId) : null}
+                nextHref={page.next_id ? buildCampaignDetailPath(page.next_id, accountId) : null}
               />
             }
-          leading={
-              activeAccount ? (
-                <GrowthRefetchButton
-                  disabled={modalProps.open}
-                  onClick={() => void refetchAd(activeAccount)}
-                />
-              ) : null
-          }
+            leading={<GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />}
             dateFilterProps={dateFilterProps}
           />
         }
       />
 
-      <CampaignDetailTabs
-        campaignId={campaignId}
-        adAccountId={accountId}
-        active="overview"
-      />
+      <CampaignDetailTabs campaignId={campaignId} adAccountId={accountId} active="overview" />
 
-      <LearningStaleDataBanner
-        lastSyncedAt={activeAccount?.lastSyncedAt ?? null}
-        isStale={isSyncStale(activeAccount?.lastSyncedAt)}
-        onRefetch={
-          activeAccount ? () => void refetchAd(activeAccount) : undefined
-        }
+      <GrowthStaleDataBanner
+        lastSyncedAt={activeAccount.last_synced_at}
+        isStale={isSyncStale(activeAccount.last_synced_at)}
+        onRefetch={() => refetchAd(activeAccount)}
         refetchDisabled={modalProps.open}
       />
 
       <GrowthRefetchModal {...modalProps} />
 
-      {error ? <ErrorBanner message={error} /> : null}
-      {demographicError ? <ErrorBanner message={demographicError} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
+      {breakdownNumbers.error ? (
+        <ErrorBanner message={breakdownNumbers.error} onRetry={breakdownNumbers.retry} />
+      ) : null}
 
       <GrowthCampaignProfileCard
         view={view}
@@ -107,8 +111,7 @@ export function GrowthCampaignDetailPage() {
         periodLabel={periodLabel}
         breakdowns={breakdowns}
         onBreakdownsChange={setBreakdowns}
-        demographicView={demographicView}
-        isDemographicLoading={isDemographicLoading}
+        breakdownNumbers={breakdownNumbers}
       />
     </PageContent>
   );

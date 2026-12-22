@@ -1,100 +1,28 @@
-import { buildAdRows } from "@/utils/growth/campaigns/adHierarchyMetrics";
+import { buildAdRows, sumAdDays } from "@/utils/growth/campaigns/adHierarchyMetrics";
+import { filterDaysByRange } from "@/utils/growth/campaigns/filterDaysByRange";
 
-function aggregateMetricTotals(rows) {
-  const totals = {
-    spend: 0,
-    impressions: 0,
-    reach: 0,
-    clicks: 0,
-    conversions: 0,
-    cpmWeighted: 0,
-    freqWeighted: 0,
-  };
-
-  for (const row of rows) {
-    totals.spend += row.spend;
-    totals.impressions += row.impressions;
-    totals.reach += row.reach;
-    totals.clicks += row.clicks;
-    totals.conversions += row.conversions;
-    totals.cpmWeighted += row.cpm * row.impressions;
-    totals.freqWeighted += row.frequency * row.impressions;
-  }
-
-  const cpm = totals.impressions
-    ? Number((totals.cpmWeighted / totals.impressions).toFixed(2))
-    : 0;
-  const frequency = totals.impressions
-    ? Number((totals.freqWeighted / totals.impressions).toFixed(2))
-    : 0;
-  const ctr = totals.impressions
-    ? Number(((totals.clicks / totals.impressions) * 100).toFixed(2))
-    : 0;
-
-  return { ...totals, cpm, frequency, ctr };
-}
-
-export function buildGrowthAdsetDetailView(
-  adset,
-  metricRows,
-  ads,
-  adMetricRows,
-  account,
-  neighbors,
-) {
-  const totals = aggregateMetricTotals(metricRows);
-
+// What the ad set page shows for the period. `page` is the answer of fetchAdset
+export function buildGrowthAdsetDetailView(page, account, range) {
   return {
-    campaignId: adset.campaignId,
-    adsetId: adset.adsetId,
-    adsetName: adset.adsetName,
-    status: adset.status,
-    performanceGoal: adset.performanceGoal,
-    locationSummary: adset.locationSummary,
-    ageSummary: adset.ageSummary,
-    customTargetingSummary: adset.customTargetingSummary,
-    detailedTargetingSummary: adset.detailedTargetingSummary,
-    placementsSummary: adset.placementsSummary,
-    adAccountName: account.accountName,
-    currencyCode: account.currencyCode,
-    spend: totals.spend,
-    impressions: totals.impressions,
-    reach: totals.reach,
-    clicks: totals.clicks,
-    ctr: totals.ctr,
-    cpm: totals.cpm,
-    frequency: totals.frequency,
-    conversions: totals.conversions,
-    adRows: buildAdRows(ads, adMetricRows),
-    previousAdsetId: neighbors.previousAdsetId,
-    nextAdsetId: neighbors.nextAdsetId,
+    ...page.adset,
+    status: page.adset.status ?? "Active",
+    account_name: account.account_name,
+    currency_code: account.currency_code,
+    ...sumAdDays(filterDaysByRange(page.adset_days, range)),
+    adRows: buildAdRows(page.ads, filterDaysByRange(page.ad_days, range)),
   };
 }
 
-export function buildGrowthAdDetailView(ad, dailyRows, account, neighbors) {
-  const totals = aggregateMetricTotals(dailyRows);
+// What the ad page shows for the period. `page` is the answer of fetchAd
+export function buildGrowthAdDetailView(page, account, range) {
+  const days = filterDaysByRange(page.ad_days, range);
 
   return {
-    campaignId: ad.campaignId,
-    adsetId: ad.adsetId,
-    adId: ad.adId,
-    adName: ad.adName,
-    status: ad.status,
-    thumbnailUrl: ad.thumbnailUrl,
-    primaryText: ad.primaryText,
-    headline: ad.headline,
-    adAccountName: account.accountName,
-    currencyCode: account.currencyCode,
-    spend: totals.spend,
-    impressions: totals.impressions,
-    reach: totals.reach,
-    clicks: totals.clicks,
-    ctr: totals.ctr,
-    cpm: totals.cpm,
-    frequency: totals.frequency,
-    conversions: totals.conversions,
-    dailyRows,
-    previousAdId: neighbors.previousAdId,
-    nextAdId: neighbors.nextAdId,
+    ...page.ad,
+    status: page.ad.status ?? "Active",
+    account_name: account.account_name,
+    currency_code: account.currency_code,
+    ...sumAdDays(days),
+    dailyRows: days,
   };
 }

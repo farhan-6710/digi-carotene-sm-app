@@ -8,10 +8,10 @@ export function buildSpendTrend(rows) {
   const byDate = new Map();
 
   for (const row of rows) {
-    const current = byDate.get(row.date) ?? { spend: 0, conversions: 0 };
+    const current = byDate.get(row.metric_date) ?? { spend: 0, conversions: 0 };
     current.spend += row.spend;
     current.conversions += row.conversions;
-    byDate.set(row.date, current);
+    byDate.set(row.metric_date, current);
   }
 
   const sortedDates = [...byDate.keys()].sort();

@@ -14,21 +14,21 @@ import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFro
 export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platform) {
   const byCampaign = new Map();
   for (const row of metrics) {
-    const list = byCampaign.get(row.campaignId) ?? [];
+    const list = byCampaign.get(row.campaign_id) ?? [];
     list.push(row);
-    byCampaign.set(row.campaignId, list);
+    byCampaign.set(row.campaign_id, list);
   }
 
   const benchByCampaign = new Map(
-    benchmarks.map((b) => [b.campaignId, b]),
+    benchmarks.map((b) => [b.campaign_id, b]),
   );
 
   return rows.map((row) => {
     const campaignMetrics = byCampaign.get(row.id) ?? [];
     const benchmark = benchByCampaign.get(row.id) ?? null;
     const defaults = defaultKpisForCampaign(platform, row.objective);
-    const primaryKpi = defaults.primaryKpi;
-    const direction = defaults.primaryDirection;
+    const primaryKpi = defaults.primary_kpi;
+    const direction = defaults.primary_direction;
     const currentValues = kpisFromMetricRows(campaignMetrics);
     const current = readKpiValue(currentValues, primaryKpi);
     const defaultValues = benchmark
@@ -65,6 +65,7 @@ export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platfo
     return {
       ...row,
       primaryKpiCurrent: current,
+      primaryKpiKey: primaryKpi,
       primaryKpiLabel: kpiLabel(primaryKpi),
       benchmarkValue,
       gap,

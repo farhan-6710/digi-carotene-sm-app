@@ -1,56 +1,37 @@
+// Every chat with Pulse in this tab, by what was open: { sessions: { [chatScope]: { messages, history } } }.
+// They survive a reload and go when the tab closes, or when someone signs out
 const STORAGE_KEY = "digi-carotene-pulse-chats";
 
-const EMPTY = {
-  messages: [],
-  history: [],
-};
+const toList = (value) => (Array.isArray(value) ? value : []);
 
-function readStore() {
+function readSessions() {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return { sessions: {} };
-    const parsed = JSON.parse(raw);
-    if (!parsed.sessions || typeof parsed.sessions !== "object") {
-      return { sessions: {} };
-    }
-    return { sessions: parsed.sessions };
+    return JSON.parse(sessionStorage.getItem(STORAGE_KEY))?.sessions ?? {};
   } catch {
-    return { sessions: {} };
+    return {}; // the browser blocks storage, or the text is broken: start with no chats
   }
 }
 
-function writeStore(store) {
+export function loadChat(chatScope) {
+  const saved = readSessions()[chatScope];
+  return { messages: toList(saved?.messages), history: toList(saved?.history) };
+}
+
+// An empty chat is removed
+export function saveChat(chatScope, { messages, history }) {
+  const sessions = { ...readSessions(), [chatScope]: messages.length ? { messages, history } : undefined };
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ sessions }));
   } catch {
-    // Quota / private mode — chat still works in memory.
+    // The browser blocks storage or it is full: the chat still works until the page is left
   }
 }
 
-function normalizeSession(value) {
-  if (!value) return EMPTY;
-  return {
-    messages: Array.isArray(value.messages) ? value.messages : [],
-    history: Array.isArray(value.history) ? value.history : [],
-  };
-}
-
-/** Per-tab, per-entity chat: survives reload, cleared when the tab closes. */
-export function loadAssistantSession(scopeKey) {
-  return normalizeSession(readStore().sessions[scopeKey]);
-}
-
-export function saveAssistantSession(scopeKey, state) {
-  const store = readStore();
-  store.sessions[scopeKey] = {
-    messages: state.messages,
-    history: state.history,
-  };
-  writeStore(store);
-}
-
-export function clearAssistantSession(scopeKey) {
-  const store = readStore();
-  delete store.sessions[scopeKey];
-  writeStore(store);
+// Removes every chat, so the next person who signs in in this tab can't read them
+export function removeChats() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // The browser blocks storage, so there is nothing to remove
+  }
 }

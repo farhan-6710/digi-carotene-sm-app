@@ -1,6 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { removeChats } from "@/utils/assistant/assistantSessionStorage";
 
 // Holds everything loaded from the server. Every failure is logged here, so pages only show a message.
 export const queryClient = new QueryClient({
@@ -22,4 +23,5 @@ export const queryClient = new QueryClient({
 export function forgetAccountData() {
   queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== QUERY_KEYS.SHARED[0] });
   queryClient.getMutationCache().clear();
+  removeChats();
 }

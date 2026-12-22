@@ -8,10 +8,10 @@ export function OrganicAccountFields({ values, onFieldChange }) {
   return (
     <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
       <AccountClientField
-        clientId={values.clientId}
-        clientName={values.clientName}
+        clientId={values.client_id}
+        clientName=""
         placeholder="Select the client this account belongs to"
-        onChange={(clientId) => onFieldChange("clientId", clientId)}
+        onChange={(clientId) => onFieldChange("client_id", clientId)}
       />
 
       <GrowthStaticComboBox
@@ -27,8 +27,8 @@ export function OrganicAccountFields({ values, onFieldChange }) {
       <label className="block text-xs font-semibold text-muted-foreground">
         Account name
         <input
-          value={values.accountName}
-          onChange={(event) => onFieldChange("accountName", event.target.value)}
+          value={values.account_name}
+          onChange={(event) => onFieldChange("account_name", event.target.value)}
           placeholder="e.g. Armario Pro"
           className={formFieldClassName}
         />
@@ -37,8 +37,8 @@ export function OrganicAccountFields({ values, onFieldChange }) {
       <label className="block text-xs font-semibold text-muted-foreground">
         Account ID
         <input
-          value={values.accountId}
-          onChange={(event) => onFieldChange("accountId", event.target.value)}
+          value={values.account_id}
+          onChange={(event) => onFieldChange("account_id", event.target.value)}
           placeholder="e.g. 17841400000000001"
           className={formFieldClassName}
         />

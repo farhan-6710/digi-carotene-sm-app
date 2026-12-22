@@ -8,8 +8,8 @@ import {
 import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
 
 const BASE = {
-  campaignId: "c1",
-  campaignName: "One",
+  campaign_id: "c1",
+  campaign_name: "One",
   status: "Active",
   objective: null,
   spend: 0,
@@ -19,25 +19,25 @@ const BASE = {
   cpm: 0,
   frequency: 0,
   conversions: 0,
-  conversionValue: 0,
-  searchImpressionShare: null,
-  searchBudgetLostImpressionShare: null,
-  searchRankLostImpressionShare: null,
-  activeViewViewability: null,
-  videoViews: 0,
-  averageCpv: null,
-  videoQuartileP25Rate: null,
-  videoQuartileP50Rate: null,
-  videoQuartileP75Rate: null,
-  videoQuartileP100Rate: null,
-  localShopVisits: 0,
-  localWebsiteVisits: 0,
-  localDirectionViews: 0,
-  localCalls: 0,
-  localOrders: 0,
-  localMenuViews: 0,
-  localOtherActions: 0,
-  date: "2026-03-01",
+  conversion_value: 0,
+  search_impression_share: null,
+  search_budget_lost_impression_share: null,
+  search_rank_lost_impression_share: null,
+  active_view_viewability: null,
+  video_views: 0,
+  average_cpv: null,
+  video_quartile_p25_rate: null,
+  video_quartile_p50_rate: null,
+  video_quartile_p75_rate: null,
+  video_quartile_p100_rate: null,
+  local_shop_visits: 0,
+  local_website_visits: 0,
+  local_direction_views: 0,
+  local_calls: 0,
+  local_orders: 0,
+  local_menu_views: 0,
+  local_other_actions: 0,
+  metric_date: "2026-03-01",
 };
 
 const row = (patch) => ({ ...BASE, ...patch });
@@ -45,7 +45,7 @@ const row = (patch) => ({ ...BASE, ...patch });
 describe("buildCampaignStatCards", () => {
   const rows = [
     row({ spend: 100, impressions: 1000, clicks: 10, conversions: 2 }),
-    row({ campaignId: "c2", spend: 50, impressions: 500, clicks: 5, conversions: 1 }),
+    row({ campaign_id: "c2", spend: 50, impressions: 500, clicks: 5, conversions: 1 }),
   ];
 
   test("Meta shows conversions as the last card", () => {
@@ -69,9 +69,9 @@ describe("buildSpendTrend", () => {
 
   test("fills every day of a short span", () => {
     const trend = buildSpendTrend([
-      row({ date: "2026-03-01", spend: 5, conversions: 1 }),
-      row({ date: "2026-03-01", spend: 5 }),
-      row({ date: "2026-03-03", spend: 2 }),
+      row({ metric_date: "2026-03-01", spend: 5, conversions: 1 }),
+      row({ metric_date: "2026-03-01", spend: 5 }),
+      row({ metric_date: "2026-03-03", spend: 2 }),
     ]);
     expect(trend.granularity).toBe("day");
     expect(trend.points.map((point) => [point.date, point.spend, point.conversions])).toEqual([
@@ -83,9 +83,9 @@ describe("buildSpendTrend", () => {
 
   test("groups by month for long spans", () => {
     const trend = buildSpendTrend([
-      row({ date: "2026-01-05", spend: 1 }),
-      row({ date: "2026-01-20", spend: 2 }),
-      row({ date: "2026-04-01", spend: 4 }),
+      row({ metric_date: "2026-01-05", spend: 1 }),
+      row({ metric_date: "2026-01-20", spend: 2 }),
+      row({ metric_date: "2026-04-01", spend: 4 }),
     ]);
     expect(trend.granularity).toBe("month");
     expect(trend.points.map((point) => [point.date, point.spend])).toEqual([
@@ -100,7 +100,7 @@ describe("buildCampaignRows", () => {
   test("totals per campaign, keeps the last name and objective, and computes CTR", () => {
     const [first] = buildCampaignRows([
       row({ objective: "LEADS", spend: 10, impressions: 300, clicks: 4 }),
-      row({ campaignName: "Renamed", spend: 5, impressions: 100, clicks: 1 }),
+      row({ campaign_name: "Renamed", spend: 5, impressions: 100, clicks: 1 }),
     ]);
     expect(first).toEqual({
       id: "c1",
@@ -117,9 +117,9 @@ describe("buildCampaignRows", () => {
 
   test("sorts active first, then by spend", () => {
     const rows = buildCampaignRows([
-      row({ campaignId: "paused", status: "Paused", spend: 999 }),
-      row({ campaignId: "small", spend: 1 }),
-      row({ campaignId: "big", spend: 50 }),
+      row({ campaign_id: "paused", status: "Paused", spend: 999 }),
+      row({ campaign_id: "small", spend: 1 }),
+      row({ campaign_id: "big", spend: 50 }),
     ]);
     expect(rows.map((item) => item.id)).toEqual(["big", "small", "paused"]);
   });

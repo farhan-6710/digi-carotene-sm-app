@@ -1,4 +1,4 @@
-import { UNREAD_BADGE_MAX } from "@/constants/tasks/taskRealtime";
+import { UNREAD_BADGE_MAX } from "@/constants/tasks/unreadComments";
 
 /** A comment is unread when someone else wrote it after `lastReadAt` (never read: all of theirs). Deleted ones do not count. */
 export function unreadComments({ messages, lastReadAt, teamMemberId }) {

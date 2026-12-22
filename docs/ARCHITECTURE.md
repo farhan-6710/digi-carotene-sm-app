@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but Growth. Comments, unread numbers, files and live updates of tasks, and Growth still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** all code is JavaScript in `client/` and `server/`, and every area goes through the server. The client knows only the address of the server, and the edge functions and all PHP are gone from the repo. The live site still runs the version from before, until go-live. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -13,13 +13,7 @@ Browser (React, static files on Vercel)
 
 | Now | After |
 |-----|-------|
-| Services call Supabase (all but the areas that have moved) | Services call our API with axios |
-| `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
-| Area names such as `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `syncMetaAds` |
-| Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
-| Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
-| `config.php` and `public-config.php` | No PHP. The Supabase values are only in `server/.env`; the client needs only `VITE_API_URL` |
 | Client on Hostinger | Client on Vercel, server on Render |
 
 ```
@@ -38,7 +32,7 @@ server/
   controllers/  what each address does
   lib/          what the controllers share: requireUser, supabase, rateLimits, socket
   growth/       Meta and Google calls, and the sync
-  assistant/    what Pulse is told, and the call to Gemini
+  assistant/    what Pulse is told, its tools, and the call to Gemini
   test/         Vitest tests of the server's logic
 ```
 
@@ -46,25 +40,16 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm) and [tasks](#tasks) go through our Express server; task comments, files and live updates, and Growth still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
-
-```
-Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos and the CRM; asks Supabase as the signed-in user
-  ├─ /php/public-config.php   → Supabase URL and public key
-  ├─ Supabase                 → data, files, realtime; row level security decides access
-  ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
-  └─ growth-proxy  (edge)     → Meta and Google Ads, with the hidden tokens
-```
+A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 | Layer | Choice |
 |-------|--------|
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
-| Language, build | JavaScript, Vite 8, Bun. Only the edge functions are TypeScript |
-| Backend | Supabase: Postgres, Auth, Storage, Realtime |
-| Server | Express 5 on Bun. Until the refactor is done also one PHP file and two edge functions. No crons |
+| Language, build | JavaScript, Vite 8, Bun |
+| Backend | Supabase: Postgres, Auth, Storage |
+| Server | Express 5 on Bun. No crons |
 
-## Login and the bridge
+## Login
 
 | Address | Does |
 |---------|------|
@@ -79,7 +64,6 @@ Browser (React app, static files on Hostinger)
 - `lib/session.js` keeps the user and tokens in `localStorage` and tells every tab about a change. `AuthProvider` follows it, loads the profile with `useQuery`, and empties the query cache when another person signs in.
 - `freshToken()` in `lib/axios.js` is the only place that renews a login. Requests at the same moment share one renewal, and a browser lock lets one tab at a time do it. Only a refused renewal signs out; no connection, a 429 or a server fault keeps the login.
 - **Email links** (sign-up, invite, reset) return tokens after the `#`, so they work on another device. **Google** returns a code that works only in the browser that started the sign-in. `utils/auth/finishAuthLink.js` handles both.
-- **The bridge:** `services/supabaseClient.js` gives the areas that have not moved a Supabase client that uses `freshToken()`. `supabase.auth` throws there. It goes, with all PHP in the repo, when the last area has moved.
 
 ## Clients and team members
 
@@ -203,7 +187,7 @@ An admin, or the manager of a social media project or production plan, copies a 
 - `projects` and `tasks` have one row for each project or task where the person wrote, with their latest message. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
 - The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
 - Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
-- The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still [on the bridge](#tasks).
+- The chat of a [task](#comments-files-and-live-updates) looks the same and shares `TaskChat` and `useChatThread`.
 - A task key such as `DC-12` in a message is a link with the status of the task. All keys of a chat are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
 
 ## Client portal
@@ -215,7 +199,7 @@ It has no addresses of its own: each page loads what it shows with the same serv
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
-- Growth is still on the bridge.
+- [Growth](#growth-accounts-and-ad-numbers) shows the accounts of this client only.
 
 ## Dashboard, Analytics and Reports
 
@@ -242,7 +226,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
 | `GET /leads/:id` | one lead with everything on its timeline |
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
-| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline |
+| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
 | `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
 | `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
@@ -300,7 +284,7 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 | `PUT /tasks/bulk` | change many. Answers for each task if it worked, with its old values for "Undo" |
 | `GET`, `POST /task-saved-views`, `DELETE /task-saved-views/:id` | the member's own saved views and those that teammates share |
 
-- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, and tells the unread numbers, which are still on the bridge, with a window event. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
+- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, with the unread numbers, comments and files. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
 - `OpenTask` loads one task by id or key and shows it, on the page and in the drawer. A missing task and one the person may not open give the same "Task not found."
 - The title and the priority are saved at once with the new value on screen. A failed save puts the old value back.
 - The lists load everything once and filter in the browser. The filters live in the address (`useTaskListFilters`).
@@ -309,24 +293,29 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 - A new task whose people can't be saved is removed again, so trying again never makes a second one.
 - Due times are saved as one moment (`due_at`). 7:00 PM means the end of the day (`due_has_time` is false).
 - The shape of a task is made in one place, `server/lib/taskRow.js`.
-- **Still on the bridge:** comments (`taskCommentsService`), unread numbers (`taskReadsService`), files (`taskAttachmentsService`) and live updates (`taskRealtimeService`).
 
-## Edge functions
+### Comments, files and live updates
 
-Everything that can run in the browser does. A function only checks the caller, adds a key and passes the reply on.
+| Address | Does |
+|---------|------|
+| `GET`, `POST /tasks/:id/comments`, `PUT`, `DELETE /task-comments/:id` | read, write, edit and delete. A deleted comment stays in the list without its text, so its replies keep their place |
+| `POST /tasks/unread` | the number of unread comments of each task in a list: `{ task id: number }` |
+| `GET`, `PUT /tasks/:id/last-read` | when the member last read the comments of a task; mark them as read now |
+| `POST /tasks/:id/upload-link` | a link that takes one file: `{ url, storage_path }`. Checks the name and size |
+| `GET`, `POST /tasks/:id/attachments`, `DELETE /task-attachments/:id` | the files of a task and its comments; add an uploaded file; delete one |
+| `GET /task-attachments/:id/link` | a link to open the file, which works for ten minutes. `?download=true` gives one that saves it, for one minute |
 
-| Function | Adds | Stays in the app |
-|----------|------|------------------|
-| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/assistant/assistantService.js` |
-| `growth-proxy` | the Meta token (or a Page token for Page Insights) and Google sign-in; removes tokens from replies | all queries, syncing and mapping: `services/growth/` |
-
-`_shared/http.ts` holds CORS and the signed-in check.
+- **Unread:** comments of others after the last read time. Comments count as read one second after their tab is shown. The first unread one is decided when the task is opened, and the chat scrolls to it. Clients have no unread numbers.
+- **Files** go straight from the browser to Supabase Storage, so they never pass our server, and without the login token. They go one after another (`utils/tasks/uploadTaskFiles.js`); one that fails has its own message and does not stop the rest. Files of a comment are added after the comment is saved.
+- **Live updates:** after a change of a task or comment the server sends `tasks-changed`, without any content, to every connected team member (`server/lib/socket.js`). The client then loads what is on the screen again, so row level security still decides what each person sees. Many messages within half a second cause one reload.
+- `listenForTaskChanges()` in `client/src/lib/socket.js` opens the connection with the first screen that shows tasks and closes it with the last. After a lost connection everything loads once. Without a connection the app works as usual.
+- A new endpoint that changes what a task list or the open task shows must call `io.emit("tasks-changed")`. Only changes through our server are seen live.
 
 ## Code layers
 
 Paths here are inside `client/`.
 
-Areas that have moved: `page or component → useQuery / useMutation → service → our server` ([RULES](./RULES.md#client)). The others: `page → hook → service → Supabase / edge function`, with presentational components under the page.
+Every area: `page or component → useQuery / useMutation → service → our server` ([RULES](./RULES.md#client)).
 
 | Folder in `src/` | Holds |
 |------------------|-------|
@@ -336,11 +325,10 @@ Areas that have moved: `page or component → useQuery / useMutation → service
 | `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
 | `services/<area>/` | every external call |
 | `providers/` | React contexts and their providers |
-| `lib/` | `cn` for class names, `axios`, `session` and `queryClient` |
+| `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
-- One service function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
-- Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
+- One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
 - `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/constants/shared/brand`.
@@ -359,9 +347,6 @@ UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
 |------|-----|
-| Load data, in an area that has not moved | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
-| One async action, in an area that has not moved | `hooks/shared/useAsyncAction` |
-| Confirm in a dialog, in an area that has not moved | `hooks/shared/useDialogConfirm` |
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
 | Toast, error text | `utils/shared/showToast`, `errorMessage` |
@@ -370,31 +355,142 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |
+| Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
+| Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
-| Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
-| Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
-| Growth sync progress | `hooks/growth/shared/useBackfillModal` |
+| The chosen Growth account | `useGrowthSelectedAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
+| The Growth accounts of one client | `hooks/growth/shared/useGrowthAccountsByClientId` |
+| After any change of a Growth account | `utils/growth/refreshGrowth` |
+| Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
+| Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
+| Growth learning tabs | `LearningPageLayout` with a `level` and an `itemId`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
+| The Growth PDF report | `utils/growth/reports/buildCustomReport` |
+| Type several addresses or tags | `components/shared/TagInput` |
+| Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
+| Age, gender and placement numbers | `hooks/growth/campaigns/useAdBreakdown` |
 
 On the server, in `server/lib/`:
 
 | Need | Use |
 |------|-----|
-| An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value |
+| An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value, `isIdList` a list |
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
 | The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
-| Check a date, or an exact time | `isDate`, `isExactTime` |
+| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February), `isExactTime` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
-| Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
+| Read the stored days of campaigns, ad sets or ads, as numbers | `getDays` from `growthDays` |
+| The tables, columns and answers of a campaign's or ad set's settings and benchmarks | `learningLevels`; `benchmarkRow` checks and fills a new one, `bestWindows` reads and writes its periods |
+| Make a benchmark the active one | `makeBenchmarkActive` |
+| Read Instagram posts, followers and profiles | `instagramPosts` |
+| The settings and benchmarks of a campaign, ad set or ad | `getSavedLearning` from `savedLearning` |
+| Is the caller in the team, except sales? | `isDeliveryTeam` |
+| The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
+| Answer a long job in parts, and stop it when the browser goes away | `sendSteps` |
+| Call Meta or Google Ads | `getFromMeta` and `getAllFromMeta` (follows all pages) from `callMeta`, `searchGoogle` from `callGoogle`, in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
+| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml` |
+| A day as people read it, or the exact moment of a day and time in India | `formatDay`, `toExactTime` from `indiaTime` |
+| Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
+| Test an endpoint without the database, Meta, Google, Gemini or Resend | `fakeSupabase`, `fakeProviders` and `fakeEmail` in `server/test/` |
 
 ## Growth data
 
-Connect and **Refetch** pull data in the browser through `growth-proxy` and store it; dashboards read the stored rows. Windows: posts and ads 90 days, Instagram followers 30 days (Meta's limit). `last_synced_at` changes only after a full sync.
+Connect and **Refetch** make our server load the data and store it; dashboards read the stored rows. Windows: posts and ads 90 days, Instagram followers 30 days (Meta's limit). `last_synced_at` changes only after a full sync.
 
 Google ad groups and ads are stored as ad sets and ads, so both platforms share the screens. Google has no reach or frequency; age, gender and placement are Meta only.
+
+### Growth accounts and ad numbers
+
+Every address with numbers needs `?ad_account_id=`. What the user may not see is a 404.
+
+| Address | Does |
+|---------|------|
+| `GET /growth/organic-accounts`, `GET /growth/ad-accounts` | the accounts the user may see; `?client_id=` gives those of one client |
+| `PUT` and `DELETE` on `/growth/organic-accounts/:id` and `/growth/ad-accounts/:id` | change or remove an account |
+| `GET /growth/campaigns?from=&to=` | the days of all campaigns in a period, both ends included. No period: every day |
+| `GET /growth/campaigns/:id`, `/growth/adsets/:id`, `/growth/ads/:id` | everything on one page: the item, all its days, what is inside it, and the previous and next one |
+
+- A field has the name of its database column on the server and in the client. `growthDays` is the only place that turns text into numbers. An unknown Google share stays null, which is not 0: it is left out of an average and shows "—".
+- The campaign list asks again for another period. The three detail pages load every day once and filter in the browser, so another period shows at once.
+- Previous and next follow the total spend of all stored days; equal spend goes by id. A campaign opens when it, or one of its ad sets, has a day. An ad set or ad needs its own row.
+- An edit only changes our own record: it calls neither Meta nor Google.
+- The chosen account is in the address: `?account=` or `?adAccount=`. An unknown one falls back to the first.
+- All query keys start with `growth`, so `refreshGrowth` updates every list, choice and link after an account changes.
+
+### Instagram, learning and reports
+
+| Address | Does |
+|---------|------|
+| `GET /growth/instagram-profiles` | the profiles of the Instagram accounts the user may see |
+| `GET /growth/instagram-posts?profile_id=&from=&to=`, and `/growth/instagram-followers` | the posts, or the followers gained per day, both ends included. No period: everything |
+| `GET /growth/instagram-posts/:postId` | one post, its profile, and the id of the previous (newer) and next (older) post |
+| `GET /growth/campaigns/:id/learning`, and the same for ad sets and ads | everything on a learning tab: name, status, goal, all days, settings, and the active and the waiting benchmark |
+| `POST /growth/kpi-settings` | save the settings of a first visit. Settings that exist stay, and the answer is what is saved |
+| `GET /growth/active-benchmarks`, `GET /growth/benchmarks?level=&item_id=` | the active ones, for the campaign list, and the history of one campaign or ad set |
+| `POST /growth/benchmarks` | save a new benchmark. The answer says whether it is active or waits for approval |
+| `PUT /growth/benchmarks/:id/status` | approve or reject a waiting one |
+| `PUT /growth/benchmarks/:id/new-best-dismissal` | hide "New best" for 14 days |
+
+- A `GET` never writes. When a campaign or ad set has no settings yet, the page works out the defaults from its goal and saves them once.
+- A new benchmark is always saved as waiting. For an admin or manager the server then retires the old one and activates the new one, the same way as "Approve". If a step fails, the message says which benchmark is active now.
+- The server takes the platform, currency and campaign of a benchmark from the database, and the role from the login.
+- An ad has no benchmark of its own: it uses the goal of its ad set and a default from its own history.
+- The overview, content and report pages of Facebook show live numbers from Meta ([below](#meta-and-google)); none of it is stored.
+- A report is built in the browser from the same numbers as the pages. If one part fails to load there is no PDF.
+
+### Meta and Google
+
+Everything that calls Meta or Google is in `server/growth/`: plain functions, one file per job.
+
+| Address | Does |
+|---------|------|
+| `POST /growth/organic-accounts`, `POST /growth/ad-accounts` | connect an account, then load its numbers. A Facebook Page has nothing to load |
+| `POST /growth/organic-accounts/:id/sync`, `POST /growth/ad-accounts/:id/sync` | Refetch |
+| `GET /growth/campaigns/:id/breakdown?ad_account_id=&breakdowns=&from=&to=`, and the same for ad sets and ads | the numbers by `age`, `gender`, `age,gender` or `placement`. Meta only, not stored |
+| `GET /growth/organic-accounts/:id/facebook-numbers?from=&to=` | posts, days and totals of a Facebook Page. Not stored |
+
+- **The answer of the first two** comes in parts: one line of JSON per step (`completed`, `total`, `label`), then a last line with `result` or `error`. What is wrong before the first step is a normal 400, 403, 404 or 409. An answer without a last line is an error in the browser. An empty line every 15 seconds keeps a quiet connection open.
+- **Cancel**, a closed tab and a lost connection stop the calls to Meta and Google. Everything is loaded before anything is saved, so a failed or cancelled load keeps the old numbers. A save that has started is finished.
+- **Saving** writes the new rows over the old ones first and then deletes what is left over, so a refused write loses nothing.
+- An account that is being loaded cannot be loaded a second time; the second person gets a message. This is kept in memory, so it needs one server instance.
+- A login lasts an hour and one load takes minutes. `freshToken()` renews a login with less than 15 minutes left, so it stays valid until the save.
+- "Today" is the day in India, also on a server in another time zone. A Facebook Page shows the part of the chosen period that lies in the last 90 days, without today.
+- When Meta refuses one Instagram number, it counts as 0. An expired key, a limit or a cancel stops the load.
+
+## Emails
+
+The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`). Login emails come from Supabase.
+
+| Email | Sent by | To |
+|-------|---------|-----|
+| Meeting invite with a calendar file | `POST /leads/:id/meetings`, after saving | the attendees, at their address in `team_members`, one email each |
+| Growth report | `POST /growth/report-emails`, a form with `to` (once for each address), `from_date`, `to_date`, `account_count` and the file `pdf` | 1 to 10 addresses that the user types. They see each other |
+
+- **A failed invite never undoes the meeting.** The answer has `invites_sent`, `invites_failed` and `invite_error`, and the form says what happened. An attendee without an address is skipped.
+- **The calendar file** (`lib/calendarFile.js`) has the meeting's own times, written in UTC. It is a `PUBLISH` file: "here is an event, add it". A `REQUEST` needs an organizer, and the answers would go to our sender address, which nobody reads.
+- **The report** is made in the browser. It is sent as a form with a file, not as JSON, so the 1 MB limit of every other address stays, and the file is read only after the login check. The PDF can be up to 5 MB; a real one is far below 1 MB. The server gives it its name.
+- Port 2465, because Render blocks 465 and 587 on free servers. A connection that does not answer is given up after 10 to 20 seconds.
+- Resend's free plan stops at 100 emails a day and 3,000 a month, together with the login emails when both use one account. Each address counts.
+
+## Pulse
+
+The assistant behind the round button on the Growth pages, in both portals. Everything it does is in `server/assistant/`; the browser only shows the chat.
+
+| Address | Does |
+|---------|------|
+| `POST /assistant/questions` | one question: `{ question, history, page }`. `page` says what is open: the address and the ids of the account, campaign, ad set, ad or post |
+
+- **One question, step by step:** `readQuestion` checks what was sent, `buildInstructions` writes what Pulse is told, `askGemini` asks Gemini, and `tools` runs what Gemini wants to look up. `answerQuestion` repeats the last two until there is an answer, 8 times at most.
+- **The answer** comes in parts, like [Refetch](#meta-and-google): `{ text }` for each piece of text, `{ contents }` for each finished step with data, and a last line with `result` or `error`. Because the steps arrive on the way, an answer that fails halfway still leaves a chat that can go on.
+- **Tools** only read, with the same queries as the pages and as the signed-in user. A tool that fails is an answer to Gemini, not an error on the screen. A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`.
+- The server decides which portal the links in an answer open.
+- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. The database holds none.
+- "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel or going to another page does not: a toast says when the answer is there.
+- The history has 30 entries at most. The client leaves out the oldest questions; the server refuses a longer one.
+- The model is free and fixed in `askGemini`. When its daily quota is used up, Pulse says so.
 
 ## Database
 
@@ -434,7 +530,7 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 |----------|-----|
 | Move to an Express server (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow. It replaces "server code only to hide a key" |
 | The new server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
-| Keys in `config.php`, not in the build | A key change needs no rebuild, and the public repo holds no values |
+| Keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
 | One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
 | The database enforces roles; the UI only hides | Anyone can call the API directly |
@@ -442,18 +538,16 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
 | Subtasks one level deep; clients are never assignees | Not recorded |
 | A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
-| No emails, reminders or digests since 2026-12-08 | Removed with PHP. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
+| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
 
 ## Gotchas
 
 - `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or GitHub Actions.
 - `server/bunfig.toml` also sets `env = false`, so lint and tests need no `.env`. `bun run dev` names the file itself (`--env-file=.env`); `bun run start` reads only the values that the host sets.
-- With the `accessToken` option, supabase-js keeps its first token for live updates for good. `supabaseClient.js` therefore calls `realtime.setAuth()` on every heartbeat and login change.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
-- Meta Page Insights reject the system user token (`#190`), so calls pass `asPage` and the proxy swaps in a Page token.
+- Meta Page Insights reject the system user token (`#190`), so `server/growth/facebookPage.js` first asks for a token of the Page and uses that one.
 - Lazy route imports need a literal path.
 - Recharts children must be direct children of the chart.
 - `cn` lets a later class win, so pass overrides last.
 - Post times must come from `constants/posts/postSchedule.js`, in tests too.
-- `supabase/functions/growth-proxy/proxy.test.ts` imports `bun:test`; `client/vite.config.js` points that name at Vitest, so `bun run test` runs it too.

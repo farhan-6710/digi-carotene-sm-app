@@ -59,7 +59,7 @@ describe("scheduling a meeting", () => {
   };
 
   test("saves an open meeting, and nothing that was not asked for", async () => {
-    const calls = fakeSupabase({ "/rest/v1/lead_meetings": [201, null] });
+    const calls = fakeSupabase({ "/rest/v1/lead_meetings": [201, { attendee_ids: [] }] });
     const body = { ...MEETING, created_by: OWNER_ID };
     const answer = await send("POST", `/leads/${LEAD_ID}/meetings`, { token: await makeToken(), body });
     expect(answer.statusCode).toBe(201);

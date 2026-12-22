@@ -4,7 +4,8 @@ import { API_URL } from "@/constants/API";
 import { clearSession, getSession, saveSession } from "@/lib/session";
 import { refreshSession } from "@/services/auth/authService";
 
-const RENEW_EARLY_MS = 60_000;
+// Early enough for a Refetch that runs for minutes: the server saves its numbers with the login it was sent
+const RENEW_EARLY_MS = 15 * 60_000;
 const NO_CONNECTION = "Could not reach the server. Check your connection and try again.";
 
 // The renewal that is running now, so requests at the same moment share it

@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import {
   CHAR_CLASS,
+  IN_APP_LINK,
   INLINE,
   WORD_CLASS,
 } from "@/constants/assistant/assistantRichText";
@@ -43,7 +44,7 @@ export function renderInline(text, keyPrefix, onNavigate) {
           {bold}
         </strong>,
       );
-    } else if (href?.startsWith("/") && !href.startsWith("//")) {
+    } else if (IN_APP_LINK.test(href)) {
       nodes.push(
         <Link
           key={key}

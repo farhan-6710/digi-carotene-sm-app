@@ -37,7 +37,7 @@ export function DateRangePicker({
               className={cn("inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 transition", bare ? "pl-3.5 hover:bg-white/10" : "hover:bg-primary/15")}
             >
               <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>{rangeLabel}</span>
+              <span className="whitespace-nowrap">{rangeLabel}</span>
             </button>
           </PopoverTrigger>
           <button
@@ -63,7 +63,7 @@ export function DateRangePicker({
             )}
           >
             <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{rangeLabel}</span>
+            <span className="whitespace-nowrap">{rangeLabel}</span>
           </button>
         </PopoverTrigger>
       )}

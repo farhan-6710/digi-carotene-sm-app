@@ -10,7 +10,6 @@ import {
 export function AssistantMessages({
   messages,
   status,
-  streamingId,
   error,
   onNavigate,
 }) {
@@ -38,7 +37,7 @@ export function AssistantMessages({
 
   return (
     <div ref={listRef} className="flex-1 space-y-4 px-4 py-5">
-      {messages.map((message) =>
+      {messages.map((message, index) =>
         message.role === "user" ? (
           <div key={message.id} className="flex animate-message-in justify-end">
             <p
@@ -51,7 +50,7 @@ export function AssistantMessages({
           <AssistantReply
             key={message.id}
             message={message}
-            live={message.id === streamingId}
+            live={status !== "idle" && index === messages.length - 1}
             onNavigate={onNavigate}
           />
         ),

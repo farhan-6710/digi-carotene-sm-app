@@ -1,86 +1,107 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useAsyncAction } from "@/hooks/shared/useAsyncAction";
 import { extractMentionedIds } from "@/utils/chat/mentionIds";
+import { showToast } from "@/utils/shared/showToast";
 
-// Draft, send, edit and delete for the chat of a task or a project. `api` holds create, update and remove
-export function useChatThread({ api, chatParticipants, reload, setError }) {
-  const { teamMemberId, clientId } = useAuth();
+// Draft, send, edit and delete for the chat of a task or a project. Returns the props of TaskChat for it.
+// createMessage(data, parentId), updateMessage(id, data) and deleteMessage(id) call the API. reload loads the messages.
+// setError: for a screen that also shows a failure above the chat
+export function useChatThread({
+  createMessage, updateMessage, deleteMessage, canReply = false, chatParticipants, reload, setError,
+}) {
   const [draft, setDraft] = useState("");
   const [editingMessageId, setEditingMessageId] = useState(null);
   const [replyingTo, setReplyingTo] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
-  const { run: runSend, isRunning: isSending } = useAsyncAction(setError);
-  const { run: runDelete, isRunning: isDeleting } = useAsyncAction(setError);
 
-  const cancelEdit = () => {
-    setEditingMessageId(null);
-    setDraft("");
+  // True from the click until the answer. isPending comes too late to stop the second click of a double-click
+  const isBusy = useRef(false);
+  const finish = () => {
+    isBusy.current = false;
   };
 
-  const startReply = (message) => {
+  function showError(error) {
+    setError?.(error.message);
+    showToast("error", error.message);
+  }
+
+  // Save the draft as a new message, or as the new text of the message that is being edited. A failure keeps the draft
+  const sendMutation = useMutation({
+    mutationFn: ({ messageId, parentId, data }) =>
+      messageId ? updateMessage(messageId, data) : createMessage(data, parentId),
+    onMutate: () => setError?.(null),
+    onSuccess: async (_answer, { messageId }) => {
+      setEditingMessageId(null);
+      setReplyingTo(null);
+      setDraft("");
+      await reload();
+      if (messageId) showToast("success", "Message updated.");
+    },
+    onError: showError,
+    onSettled: finish,
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteMessage,
+    onMutate: () => setError?.(null),
+    onSuccess: async () => {
+      setPendingDeleteId(null);
+      await reload();
+      showToast("success", "Message deleted.");
+    },
+    onError: showError,
+    onSettled: finish,
+  });
+
+  function sendMessage() {
+    const body = draft.trim();
+    if (!body || isBusy.current) return;
+    isBusy.current = true;
+    const people = chatParticipants.map(({ id, member_name, kind }) => ({ id, name: member_name, kind }));
+    const { mentionedTeamMemberIds, mentionedClientIds } = extractMentionedIds(body, people);
+    sendMutation.mutate({
+      messageId: editingMessageId,
+      parentId: replyingTo?.id ?? null,
+      data: { body, mentioned_team_member_ids: mentionedTeamMemberIds, mentioned_client_ids: mentionedClientIds },
+    });
+  }
+
+  function confirmDelete() {
+    if (isBusy.current) return;
+    isBusy.current = true;
+    deleteMutation.mutate(pendingDeleteId);
+  }
+
+  function cancelEdit() {
     setEditingMessageId(null);
     setDraft("");
+  }
+
+  function startReply(message) {
+    cancelEdit();
     setReplyingTo(message);
-  };
+  }
 
-  const startEdit = (message) => {
+  function startEdit(message) {
     setPendingDeleteId(null);
     setReplyingTo(null);
     setEditingMessageId(message.id);
     setDraft(message.body);
-  };
+  }
 
-  // Send the draft as a new message, or save it when a message is being edited. A failed one keeps the draft
-  const sendMessage = async () => {
-    const body = draft.trim();
-    if (!body || (!teamMemberId && !clientId)) return;
-    const people = chatParticipants.map(({ id, member_name, kind }) => ({ id, name: member_name, kind }));
-    const mentions = extractMentionedIds(body, people);
-
-    await runSend(
-      async () => {
-        if (editingMessageId) {
-          await api.update(editingMessageId, body, mentions);
-          setEditingMessageId(null);
-        } else {
-          await api.create(body, mentions, replyingTo?.id ?? null);
-          setReplyingTo(null);
-        }
-        setDraft("");
-        await reload();
-        return editingMessageId ? "Message updated." : undefined;
-      },
-      { errorMessage: editingMessageId ? "Failed to update message." : "Failed to send message." },
-    );
-  };
-
-  const requestDelete = (messageId) => {
+  function requestDelete(messageId) {
     if (editingMessageId === messageId) cancelEdit();
     setPendingDeleteId(messageId);
-  };
+  }
 
-  const confirmDelete = async () => {
-    if (!pendingDeleteId) return;
-    await runDelete(
-      async () => {
-        await api.remove(pendingDeleteId);
-        setPendingDeleteId(null);
-        await reload();
-        return "Message deleted.";
-      },
-      { errorMessage: "Failed to delete message." },
-    );
-  };
-
-  const threadProps = {
+  return {
     draft,
     onDraftChange: setDraft,
-    onSend: () => void sendMessage(),
-    isSending,
+    onSend: sendMessage,
+    isSending: sendMutation.isPending,
     editingMessageId,
-    onReplyMessage: api.supportsReplies ? startReply : undefined,
+    onReplyMessage: canReply ? startReply : undefined,
     replyingTo,
     onCancelReply: () => setReplyingTo(null),
     onEditMessage: startEdit,
@@ -88,11 +109,9 @@ export function useChatThread({ api, chatParticipants, reload, setError }) {
     onDeleteMessage: requestDelete,
     deleteConfirmOpen: Boolean(pendingDeleteId),
     onDeleteConfirmOpenChange: (open) => {
-      if (!open && !isDeleting) setPendingDeleteId(null);
+      if (!open && !deleteMutation.isPending) setPendingDeleteId(null);
     },
-    onConfirmDelete: () => void confirmDelete(),
-    isDeleting,
+    onConfirmDelete: confirmDelete,
+    isDeleting: deleteMutation.isPending,
   };
-
-  return { threadProps };
 }

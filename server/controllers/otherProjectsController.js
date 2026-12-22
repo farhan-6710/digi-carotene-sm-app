@@ -3,6 +3,7 @@ import { cleanText } from "../lib/cleanText";
 import { getTeamMember } from "../lib/getTeamMember";
 import { findProjectProblem, toProjectColumns } from "../lib/projectColumns";
 import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { io } from "../lib/socket";
 
 const TEAM_TABLE = "other_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, start_date, eta_date, is_active,
@@ -107,5 +108,6 @@ export async function deleteOtherProject(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
+  io.emit("tasks-changed"); // the tasks of the project go with it
   res.json({ success: true });
 }

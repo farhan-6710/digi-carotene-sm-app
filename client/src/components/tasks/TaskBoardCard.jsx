@@ -37,7 +37,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
         <span className="flex items-start gap-1.5 text-sm font-medium text-foreground">
           <span className="min-w-0 flex-1">{task.title}</span>
           <TaskBlockedLock blockers={task.blocked_by} />
-          <TaskUnreadBadge taskId={task.id} />
+          <TaskUnreadBadge unread={task.unread} />
           {isMoving ? <span role="status" aria-label="Moving"><LoadingSpinner size="sm" /></span> : null}
         </span>
       </Link>

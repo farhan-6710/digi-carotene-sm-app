@@ -46,9 +46,9 @@ export function OrganicAccountsList({
         >
           <div className="text-sm font-medium text-foreground">
             <MobileLabel>ACCOUNT</MobileLabel>
-            {account.accountName}
+            {account.account_name}
             <span className="block font-mono text-xs text-muted-foreground">
-              {account.accountId}
+              {account.account_id}
             </span>
           </div>
           <div>
@@ -64,12 +64,12 @@ export function OrganicAccountsList({
             <span
               className={cn(
                 "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                account.isActive
+                account.is_active
                   ? "bg-status-posted/15 text-status-posted"
                   : "bg-muted text-muted-foreground",
               )}
             >
-              {account.isActive ? "Active" : "Inactive"}
+              {account.is_active ? "Active" : "Inactive"}
             </span>
           </div>
           <div className="flex justify-end">

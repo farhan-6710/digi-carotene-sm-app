@@ -16,7 +16,7 @@ export function GrowthPageFilterActions({
         <TableFilters
           title={filtersTitle}
           activeCount={1}
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto sm:flex-wrap sm:justify-end"
           leading={leading}
         >
           <DateFilters {...dateFilterProps} />

@@ -1,70 +1,72 @@
-import { AccountDialogFooter } from "@/components/growth/accounts/AccountDialogFooter";
-import { OrganicAccountFields } from "@/components/growth/accounts/OrganicAccountFields";
-import { canSaveOrganicAccount } from "@/utils/growth/accounts/accountFormUtils";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { useDialogConfirm } from "@/hooks/shared/useDialogConfirm";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export function OrganicAccountDialog({
-  open,
-  onOpenChange,
-  isEditing,
-  isSaving = false,
-  values,
-  onFieldChange,
-  onSave,
-  onDelete,
-}) {
-  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
-  const canSave = canSaveOrganicAccount(values);
+import { ConnectProgressModal } from "@/components/growth/accounts/ConnectProgressModal";
+import { DeleteOrganicAccountDialog } from "@/components/growth/accounts/DeleteOrganicAccountDialog";
+import { OrganicAccountForm } from "@/components/growth/accounts/OrganicAccountForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
+import { connectOrganicAccount } from "@/services/growth/growthSyncService";
+import { loadsNumbersOnConnect } from "@/utils/growth/accounts/accountFormUtils";
+import { showConnectError } from "@/utils/growth/accounts/showConnectError";
+import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { showToast } from "@/utils/shared/showToast";
+
+// A Facebook Page is connected at once, so it needs no progress window and no cancelling
+const NO_PROGRESS = { signal: new AbortController().signal, onStep: () => {} };
+
+// Connects, changes or removes an Instagram or Facebook account. account: null connects a new one
+export function OrganicAccountDialog({ account, open, onOpenChange }) {
+  const queryClient = useQueryClient();
+  const progress = useSyncProgress();
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const close = () => onOpenChange(false);
+
+  // Connect the account. Instagram also loads its last 90 days, behind a progress window.
+  // A cancelled or failed load can leave a saved account, so the lists load again in every case
+  const connectMutation = useMutation({
+    mutationFn: (form) => connectOrganicAccount(form, loadsNumbersOnConnect(form) ? progress.start() : NO_PROGRESS),
+    onMutate: (form) => {
+      if (loadsNumbersOnConnect(form)) close();
+    },
+    onSuccess: () => {
+      showToast("success", "Account connected and data synced.");
+      close();
+    },
+    onError: showConnectError,
+    onSettled: () => {
+      progress.close();
+      refreshGrowth(queryClient);
+    },
+  });
 
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="flex max-h-[85vh] max-w-lg! flex-col overflow-hidden">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>
-              {isEditing ? "Edit Organic Account" : "Connect Organic Account"}
-            </DialogTitle>
-            <DialogDescription>
-              Link an Instagram or Facebook account to pull organic insights from Meta.
-            </DialogDescription>
-          </DialogHeader>
-
-          <OrganicAccountFields
-            values={values}
-            onFieldChange={onFieldChange}
-          />
-
-          <AccountDialogFooter
-            isEditing={isEditing}
-            isSaving={isSaving}
-            canSave={canSave}
-            canRemove={Boolean(onDelete)}
-            onRemove={() => setIsConfirmOpen(true)}
-            onSave={onSave}
+          {/* key: another account starts with a fresh form */}
+          <OrganicAccountForm
+            key={account?.id ?? "new"}
+            account={account}
+            isConnecting={connectMutation.isPending}
+            onConnect={connectMutation.mutate}
+            onClose={close}
+            onRemove={() => setIsDeleteOpen(true)}
           />
         </DialogContent>
       </Dialog>
 
-      <ConfirmationModal
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title="Remove organic account?"
-        description="This removes the account and its stored metrics from the dashboards."
-        confirmLabel="Remove account"
-        confirmVariant="destructive"
-        loading={isSaving}
-        onConfirm={async () => {
-          await onDelete?.();
-          setIsConfirmOpen(false);
-        }}
+      {account ? (
+        <DeleteOrganicAccountDialog
+          account={account}
+          open={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+          onDeleted={close}
+        />
+      ) : null}
+      <ConnectProgressModal
+        modalProps={progress.modalProps}
+        footnote="Follower history covers about the last 30 days (Meta limit)."
       />
     </>
   );

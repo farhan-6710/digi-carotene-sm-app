@@ -15,6 +15,7 @@ import { useDateFilters } from "@/hooks/shared/useDateFilters";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { useTaskListLayout } from "@/hooks/tasks/useTaskListLayout";
+import { useTasksWithUnread } from "@/hooks/tasks/useTasksWithUnread";
 import { buildTaskClientFilterOptions, filterTasksByClient } from "@/utils/tasks/taskClientFilterUtils";
 import { countTaskFilters } from "@/utils/tasks/taskFilterCounts";
 import { filterTasksByFilters, filterTasksByPeriod } from "@/utils/tasks/taskFilters";
@@ -60,7 +61,7 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
   }, [isUnknownProject, setProjectFilter]);
 
   const openAddDialog = () => setDialog({ isOpen: true, task: null });
-  const viewProps = { tasks: shownTasks, isLoading: tasksQuery.isPending, hasFilters };
+  const viewProps = { tasks: useTasksWithUnread(shownTasks), isLoading: tasksQuery.isPending, hasFilters };
 
   return (
     <PageLayout

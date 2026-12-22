@@ -28,8 +28,7 @@ export function AdsTable({
   platform = "meta_ads",
   breakdowns,
   onBreakdownsChange,
-  demographicView,
-  isDemographicLoading,
+  breakdownNumbers,
   showDemographicBreakdown = true,
 }) {
   const { buildAdDetailPath } = useGrowthPaths();
@@ -37,7 +36,7 @@ export function AdsTable({
   const parentLabel = isGoogle ? "ad group" : "ad set";
   const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "AD" }, { label: "STATUS" }]);
   const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
-  const total = isBreakdown ? demographicView.rows.length : rows.length;
+  const total = isBreakdown ? breakdownNumbers.rows.length : rows.length;
   const breakdownGrid = isBreakdown ? ADS_BREAKDOWN_GRID_CLASS : ADS_TABLE_GRID_CLASS;
   const gridClass = isTwoDimensional ? AD_METRICS_DOUBLE_GRID_CLASS : breakdownGrid;
 
@@ -66,17 +65,19 @@ export function AdsTable({
           </TableFilters>
         ) : undefined
       }
-      isLoading={isBreakdown ? isDemographicLoading : false}
+      isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
       count={total}
       isEmpty={total === 0}
       emptyMessage={
         isBreakdown
-          ? `This ${parentLabel} has no ${breakdownTitle.toLowerCase()} results in the selected period.`
+          ? breakdownNumbers.isLoadingError
+            ? "These numbers could not be loaded."
+            : `This ${parentLabel} has no ${breakdownTitle.toLowerCase()} results in the selected period.`
           : `This ${parentLabel} has no ads in the selected period.`
       }
     >
       {isBreakdown
-        ? demographicView.rows.map((row) => (
+        ? breakdownNumbers.rows.map((row) => (
             <div
               key={row.id}
               className={cn(

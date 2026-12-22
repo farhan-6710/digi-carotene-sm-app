@@ -30,3 +30,27 @@ export const shareLimit = rateLimit({
   legacyHeaders: false,
   message,
 });
+
+// Questions to Pulse, because Gemini's free quota is shared by everyone. Counted per signed-in user, not per address
+export const assistantLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  message: { error: "You asked a lot of questions in a short time. Wait a few minutes and try again." },
+});
+
+// Emails that a person sends: meeting invites and Growth reports together. Resend's free plan stops at 100 a day.
+// Counted per signed-in user. A meeting without attendees sends nothing, so it does not count
+export const emailLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  skip: (req) => req.body?.attendee_ids?.length === 0,
+  message: {
+    error: "You sent a lot of emails in a short time, so nothing was saved or sent. Wait a few minutes and try again.",
+  },
+});

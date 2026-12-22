@@ -30,6 +30,6 @@ export function learningOverlapDays(start, end, learningDates) {
 }
 
 export function countDaysOfData(dailyRows) {
-  const dates = new Set(dailyRows.map((r) => toDateOnly(r.date)));
+  const dates = new Set(dailyRows.map((r) => toDateOnly(r.metric_date)));
   return dates.size;
 }

@@ -1,6 +1,7 @@
 import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { isFilled } from "../lib/isFilled";
 import { insertTask } from "../lib/saveTask";
+import { io } from "../lib/socket";
 import { toTaskColumns } from "../lib/taskColumns";
 
 // Each person sees and changes only their own items: the database decides that
@@ -96,6 +97,7 @@ export async function turnItemIntoSubtask(req, res) {
     created_by_team_member_id: teamMemberId,
   };
   const subtask = await insertTask(supabase, columns, people);
+  io.emit("tasks-changed");
 
   const { data, error } = await supabase.from(TABLE).delete().eq("id", item.id).select("id");
   if (error) console.error(`Removing a checklist item failed: ${error.message}`);

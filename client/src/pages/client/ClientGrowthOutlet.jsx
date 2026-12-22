@@ -7,20 +7,20 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
 
-/** Gates client Growth routes: redirects when the needed account type is missing. */
+// The Growth pages of the client portal. Sends the client to the overview when a page needs an account they do not have
 export function ClientGrowthOutlet() {
   const { pathname } = useLocation();
-  const { hasOrganic, hasAds, isLoading, error } = useClientGrowthAccounts();
+  const { hasOrganic, hasAds, isLoading, error, retry } = useClientGrowthAccounts();
 
   if (isLoading) {
     return <DetailPageLoading />;
   }
 
-  // Without the account list the gates below would guess, so stop here.
+  // Without the account list the checks below would guess, so stop here.
   if (error) {
     return (
       <PageContent>
-        <ErrorBanner message={error} />
+        <ErrorBanner message={error} onRetry={retry} />
       </PageContent>
     );
   }

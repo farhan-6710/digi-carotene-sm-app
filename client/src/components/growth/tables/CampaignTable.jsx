@@ -16,11 +16,8 @@ import {
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
-export function CampaignTable({
-  rows,
-  adAccountId,
-  platform = "meta_ads",
-}) {
+// A row for each campaign: its spend, its main number against the benchmark, and a link to its learning tab
+export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
   const { buildCampaignDetailPath, buildCampaignLearningPath } = useGrowthPaths();
   const isGoogle = platform === "google_ads";
   const objectiveLabel = isGoogle ? "CAMPAIGN TYPE" : "OBJECTIVE";
@@ -71,9 +68,9 @@ export function CampaignTable({
           </div>
           <div className="text-right font-mono text-sm text-foreground">
             <MobileLabel>SPEND</MobileLabel>
-            {formatCurrency(row.spend)}
+            {formatCurrency(row.spend, currencyCode)}
           </div>
-          <CampaignTableKpiCells row={row} />
+          <CampaignTableKpiCells row={row} currencyCode={currencyCode} />
           <div className="text-sm">
             <MobileLabel>LEARNING</MobileLabel>
             <Link

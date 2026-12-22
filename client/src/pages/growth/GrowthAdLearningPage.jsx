@@ -2,10 +2,10 @@ import { useParams } from "react-router";
 
 import { AdDetailTabs } from "@/components/growth/learning/AdDetailTabs";
 import { LearningPageLayout } from "@/components/growth/learning/LearningPageLayout";
-import { useAdLearning } from "@/hooks/growth/learning/useAdLearning";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 
+// The learning tab of one ad
 export function GrowthAdLearningPage() {
   const { campaignId = "", adsetId = "", adId = "" } = useParams();
   const { accountId } = useGrowthSelectedAdAccount();
@@ -13,7 +13,8 @@ export function GrowthAdLearningPage() {
 
   return (
     <LearningPageLayout
-      learning={useAdLearning(adsetId, adId)}
+      level="ad"
+      itemId={adId}
       tabs={
         <AdDetailTabs campaignId={campaignId} adsetId={adsetId} adId={adId} adAccountId={accountId} active="learning" />
       }

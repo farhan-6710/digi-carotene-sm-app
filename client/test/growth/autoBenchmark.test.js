@@ -4,8 +4,8 @@ import { computeAutoBenchmark } from "@/utils/growth/learning/autoBenchmark";
 import { countDaysOfData } from "@/utils/growth/learning/autoBenchmarkDates";
 
 const BASE = {
-  campaignId: "c1",
-  campaignName: "One",
+  campaign_id: "c1",
+  campaign_name: "One",
   status: "Active",
   objective: null,
   spend: 100,
@@ -15,25 +15,25 @@ const BASE = {
   cpm: 0,
   frequency: 1.5,
   conversions: 2,
-  conversionValue: 0,
-  searchImpressionShare: null,
-  searchBudgetLostImpressionShare: null,
-  searchRankLostImpressionShare: null,
-  activeViewViewability: null,
-  videoViews: 0,
-  averageCpv: null,
-  videoQuartileP25Rate: null,
-  videoQuartileP50Rate: null,
-  videoQuartileP75Rate: null,
-  videoQuartileP100Rate: null,
-  localShopVisits: 0,
-  localWebsiteVisits: 0,
-  localDirectionViews: 0,
-  localCalls: 0,
-  localOrders: 0,
-  localMenuViews: 0,
-  localOtherActions: 0,
-  date: "",
+  conversion_value: 0,
+  search_impression_share: null,
+  search_budget_lost_impression_share: null,
+  search_rank_lost_impression_share: null,
+  active_view_viewability: null,
+  video_views: 0,
+  average_cpv: null,
+  video_quartile_p25_rate: null,
+  video_quartile_p50_rate: null,
+  video_quartile_p75_rate: null,
+  video_quartile_p100_rate: null,
+  local_shop_visits: 0,
+  local_website_visits: 0,
+  local_direction_views: 0,
+  local_calls: 0,
+  local_orders: 0,
+  local_menu_views: 0,
+  local_other_actions: 0,
+  metric_date: "",
 };
 
 function daysAgo(days) {
@@ -46,12 +46,12 @@ function daysAgo(days) {
 function rows(count, patch = () => ({})) {
   return Array.from({ length: count }, (_, index) => ({
     ...BASE,
-    date: daysAgo(3 + (count - 1 - index)),
+    metric_date: daysAgo(3 + (count - 1 - index)),
     ...patch(index),
   }));
 }
 
-const CONFIG = { primaryKpi: "cost_per_result", primaryDirection: "lower" };
+const CONFIG = { primary_kpi: "cost_per_result", primary_direction: "lower" };
 
 describe("computeAutoBenchmark", () => {
   test("no data is insufficient", () => {
@@ -73,7 +73,7 @@ describe("computeAutoBenchmark", () => {
     // Days 7-13 convert twice as well, so the window covering them wins.
     const data = rows(21, (index) => ({ conversions: index >= 7 && index <= 13 ? 4 : 2 }));
     const preview = computeAutoBenchmark(data, { ...CONFIG, method: "best" });
-    expect(preview.windows).toEqual([{ start: data[7].date, end: data[13].date }]);
+    expect(preview.windows).toEqual([{ start: data[7].metric_date, end: data[13].metric_date }]);
     expect(preview.values.cost_per_result).toBe(25);
   });
 
@@ -82,20 +82,20 @@ describe("computeAutoBenchmark", () => {
   });
 
   test("counts windows excluded for low volume", () => {
-    const preview = computeAutoBenchmark(rows(10), { ...CONFIG, minResults: 100 });
+    const preview = computeAutoBenchmark(rows(10), { ...CONFIG, min_results: 100 });
     expect(preview.status).toBe("insufficient_data");
     expect(preview.excluded.low_volume).toBe(4);
   });
 
   test("windows starting on or before a goal change are excluded", () => {
     const data = rows(10);
-    const preview = computeAutoBenchmark(data, { ...CONFIG, lastGoalChangeAt: `${data[9].date}T10:00:00Z` });
+    const preview = computeAutoBenchmark(data, { ...CONFIG, last_goal_change_at: `${data[9].metric_date}T10:00:00Z` });
     expect(preview.excluded.before_goal_change).toBe(4);
   });
 
   test("windows with more than two learning days are excluded", () => {
     const data = rows(7);
-    const learningDates = new Set([data[0].date, data[1].date, data[2].date]);
+    const learningDates = new Set([data[0].metric_date, data[1].metric_date, data[2].metric_date]);
     expect(computeAutoBenchmark(data, { ...CONFIG, learningDates }).excluded.learning).toBe(1);
   });
 
@@ -107,6 +107,6 @@ describe("computeAutoBenchmark", () => {
 
 describe("date helpers", () => {
   test("countDaysOfData counts distinct days", () => {
-    expect(countDaysOfData([{ ...BASE, date: "2026-01-01T05:00:00Z" }, { ...BASE, date: "2026-01-01" }])).toBe(1);
+    expect(countDaysOfData([{ ...BASE, metric_date: "2026-01-01T05:00:00Z" }, { ...BASE, metric_date: "2026-01-01" }])).toBe(1);
   });
 });

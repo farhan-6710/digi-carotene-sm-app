@@ -16,12 +16,15 @@ export const clockInIndia = () =>
 export const timeInIndia = () =>
   new Date().toLocaleTimeString("en-US", { ...INDIA, hour: "numeric", minute: "2-digit" }).replace(/\s/g, " ");
 
-// True when this date and time in India are over. The day is "2026-12-31" and the time "9:30 AM"
-export function isPastInIndia({ date, time }) {
+// The exact moment of a day and time in India: "2026-12-31" and "9:30 AM"
+export function toExactTime({ date, time }) {
   const [, hour, minute, period] = time.match(TIME_PATTERN);
   const hour24 = (Number(hour) % 12) + (period.toUpperCase() === "PM" ? 12 : 0);
-  return new Date(`${date}T${String(hour24).padStart(2, "0")}:${minute}:00+05:30`) < new Date();
+  return new Date(`${date}T${String(hour24).padStart(2, "0")}:${minute}:00+05:30`);
 }
+
+// True when this date and time in India are over
+export const isPastInIndia = (dateAndTime) => toExactTime(dateAndTime) < new Date();
 
 // The day and time in India of an exact time: { date: "2026-12-31", time: "9:30 AM" }
 export function toIndiaDateAndTime(exactTime) {

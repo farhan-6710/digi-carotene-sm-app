@@ -97,20 +97,3 @@ export function buildEngagementByType(posts) {
     };
   });
 }
-
-export function mapPostRows(posts) {
-  return posts.map((post) => ({
-    id: post.id,
-    caption: post.caption,
-    mediaType: post.mediaType,
-    reach: post.reach,
-    views: post.views,
-    likes: post.likes,
-    comments: post.comments,
-    saves: post.saves,
-    shares: post.shares,
-    reposts: post.reposts,
-    engagementRate: post.engagementRate,
-    postThumbnail: post.postThumbnail,
-  }));
-}

@@ -1,45 +1,38 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { useGrowthOrganicAccountsQuery } from "@/hooks/growth/accounts/useGrowthOrganicAccountsQuery";
-import {
-  GrowthSelectedAccountContext,
-} from "@/providers/growthSelectedAccountContext";
-import {
-  resolveOrganicAccount,
-  writeStoredOrganicAccountId,
-} from "@/utils/growth/accounts/organicAccountSelection";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { GrowthSelectedAccountContext } from "@/providers/growthSelectedAccountContext";
+import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchInstagramProfiles } from "@/services/growth/instagramService";
+import { resolveOrganicAccount, writeStoredOrganicAccountId } from "@/utils/growth/accounts/organicAccountSelection";
 
-export function GrowthSelectedAccountProvider({
-  children,
-  clientId = null,
-}) {
-  const { accounts, profiles, isLoading, error } = useGrowthOrganicAccountsQuery(clientId);
+const NO_ACCOUNTS = [];
+
+// Gives the Growth pages the Instagram and Facebook accounts and the chosen one.
+// The choice is in the address, as ?account=, and in the browser session
+export function GrowthSelectedAccountProvider({ children, clientId = null }) {
   const [accountParam, setAccountParam] = useUrlParam(GROWTH_ORGANIC_ACCOUNT_PARAM, "");
 
-  const activeAccount = useMemo(
-    () => resolveOrganicAccount(accounts, accountParam),
-    [accounts, accountParam],
-  );
+  // Fetch the accounts using the Growth API: all of them, or those of one client
+  const accountsQuery = useQuery({
+    queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(clientId),
+    queryFn: () => fetchOrganicAccounts(clientId),
+  });
+  const accounts = accountsQuery.data ?? NO_ACCOUNTS;
 
-  // Keep storage in sync so Dashboard ↔ Content Performance keep the same account
-  // even when sidebar links drop `?account=`.
+  // Fetch the Instagram profiles behind the accounts. They hold the posts and the followers
+  const profilesQuery = useQuery({ queryKey: QUERY_KEYS.INSTAGRAM_PROFILES, queryFn: fetchInstagramProfiles });
+
+  const activeAccount = resolveOrganicAccount(accounts, accountParam);
+  const activeAccountId = activeAccount?.id ?? "";
+
+  // Remember the account, because the sidebar links have no ?account=
   useEffect(() => {
-    if (activeAccount?.id) {
-      writeStoredOrganicAccountId(activeAccount.id);
-    }
-  }, [activeAccount?.id]);
-
-  const activeInstagramProfile = useMemo(
-    () =>
-      activeAccount
-        ? profiles.find(
-            (profile) => profile.organicAccountId === activeAccount.id,
-          )
-        : undefined,
-    [activeAccount, profiles],
-  );
+    if (activeAccountId) writeStoredOrganicAccountId(activeAccountId);
+  }, [activeAccountId]);
 
   const setAccountId = useCallback(
     (id) => {
@@ -49,30 +42,23 @@ export function GrowthSelectedAccountProvider({
     [setAccountParam],
   );
 
-  const value = useMemo(
-    () => ({
-      accounts,
-      accountId: activeAccount?.id ?? "",
-      setAccountId,
-      activeAccount,
-      activeInstagramProfile,
-      isLoading,
-      error,
-      hasAccounts: accounts.length > 0,
-    }),
-    [
-      accounts,
-      activeAccount,
-      activeInstagramProfile,
-      setAccountId,
-      isLoading,
-      error,
-    ],
-  );
+  const failed = [accountsQuery, profilesQuery].filter((query) => query.isError);
+  // True when there is nothing to show. Only an Instagram account needs its profile
+  const isLoadingError =
+    accountsQuery.isLoadingError || (activeAccount?.platform === "instagram" && profilesQuery.isLoadingError);
 
-  return (
-    <GrowthSelectedAccountContext.Provider value={value}>
-      {children}
-    </GrowthSelectedAccountContext.Provider>
-  );
+  const value = {
+    accounts,
+    accountId: activeAccountId,
+    setAccountId,
+    activeAccount,
+    activeInstagramProfile: profilesQuery.data?.find((profile) => profile.organic_account_id === activeAccountId),
+    isLoading: accountsQuery.isPending || profilesQuery.isPending,
+    error: failed[0]?.error.message ?? null,
+    isLoadingError,
+    retry: () => failed.forEach((query) => void query.refetch()),
+    hasAccounts: accounts.length > 0,
+  };
+
+  return <GrowthSelectedAccountContext.Provider value={value}>{children}</GrowthSelectedAccountContext.Provider>;
 }

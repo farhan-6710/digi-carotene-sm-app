@@ -3,8 +3,8 @@ import { describe, expect, test } from "vitest";
 import { filterRowsByRange, formatDay, rangeNote } from "@/utils/growth/learning/learningRange";
 
 const BASE = {
-  campaignId: "c1",
-  campaignName: "One",
+  campaign_id: "c1",
+  campaign_name: "One",
   status: "Active",
   objective: null,
   spend: 100,
@@ -14,33 +14,33 @@ const BASE = {
   cpm: 0,
   frequency: 1.5,
   conversions: 2,
-  conversionValue: 0,
-  searchImpressionShare: null,
-  searchBudgetLostImpressionShare: null,
-  searchRankLostImpressionShare: null,
-  activeViewViewability: null,
-  videoViews: 0,
-  averageCpv: null,
-  videoQuartileP25Rate: null,
-  videoQuartileP50Rate: null,
-  videoQuartileP75Rate: null,
-  videoQuartileP100Rate: null,
-  localShopVisits: 0,
-  localWebsiteVisits: 0,
-  localDirectionViews: 0,
-  localCalls: 0,
-  localOrders: 0,
-  localMenuViews: 0,
-  localOtherActions: 0,
-  date: "",
+  conversion_value: 0,
+  search_impression_share: null,
+  search_budget_lost_impression_share: null,
+  search_rank_lost_impression_share: null,
+  active_view_viewability: null,
+  video_views: 0,
+  average_cpv: null,
+  video_quartile_p25_rate: null,
+  video_quartile_p50_rate: null,
+  video_quartile_p75_rate: null,
+  video_quartile_p100_rate: null,
+  local_shop_visits: 0,
+  local_website_visits: 0,
+  local_direction_views: 0,
+  local_calls: 0,
+  local_orders: 0,
+  local_menu_views: 0,
+  local_other_actions: 0,
+  metric_date: "",
 };
-const asRows = (dates) => dates.map((date) => ({ ...BASE, date }));
+const asRows = (dates) => dates.map((date) => ({ ...BASE, metric_date: date }));
 
 describe("filterRowsByRange", () => {
   test("counts back from the newest stored day, not today", () => {
     const result = filterRowsByRange(asRows(["2026-01-01", "2026-01-05", "2026-01-07", "2026-01-08"]), 3);
     expect(result.end).toBe("2026-01-08");
-    expect(result.rows.map((item) => item.date)).toEqual(["2026-01-07", "2026-01-08"]);
+    expect(result.rows.map((item) => item.metric_date)).toEqual(["2026-01-07", "2026-01-08"]);
   });
 
   test("0 days keeps everything; no rows gives no end", () => {

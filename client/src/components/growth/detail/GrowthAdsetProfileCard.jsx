@@ -8,6 +8,7 @@ import {
   summaryOrDash,
 } from "@/utils/growth/shared/detailStatFormat";
 
+// The card of one ad set (Google: ad group): its audience and totals, then its ads
 export function GrowthAdsetProfileCard({
   view,
   adAccountId,
@@ -15,30 +16,29 @@ export function GrowthAdsetProfileCard({
   periodLabel = "All time",
   breakdowns,
   onBreakdownsChange,
-  demographicView,
-  isDemographicLoading,
+  breakdownNumbers,
 }) {
   const isGoogle = platform === "google_ads";
   const details = isGoogle
     ? [
-        { label: "Ad account", value: view.adAccountName },
-        { label: "Ad group ID", value: view.adsetId },
+        { label: "Ad account", value: view.account_name },
+        { label: "Ad group ID", value: view.adset_id },
       ]
     : [
-        { label: "Ad account", value: view.adAccountName },
-        { label: "Performance goal", value: summaryOrDash(view.performanceGoal) },
-        { label: "Location", value: summaryOrDash(view.locationSummary) },
-        { label: "Age", value: summaryOrDash(view.ageSummary) },
+        { label: "Ad account", value: view.account_name },
+        { label: "Performance goal", value: summaryOrDash(view.performance_goal) },
+        { label: "Location", value: summaryOrDash(view.location_summary) },
+        { label: "Age", value: summaryOrDash(view.age_summary) },
         {
           label: "Custom targeting",
-          value: summaryOrDash(view.customTargetingSummary),
+          value: summaryOrDash(view.custom_targeting_summary),
         },
         {
           label: "Detailed targeting",
-          value: summaryOrDash(view.detailedTargetingSummary),
+          value: summaryOrDash(view.detailed_targeting_summary),
         },
-        { label: "Placements", value: summaryOrDash(view.placementsSummary) },
-        { label: "Ad set ID", value: view.adsetId },
+        { label: "Placements", value: summaryOrDash(view.placements_summary) },
+        { label: "Ad set ID", value: view.adset_id },
       ];
 
   return (
@@ -50,7 +50,7 @@ export function GrowthAdsetProfileCard({
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold tracking-tight">
-              {view.adsetName}
+              {view.adset_name}
             </h2>
             <StatusBadge status={view.status} />
           </div>
@@ -66,7 +66,7 @@ export function GrowthAdsetProfileCard({
             <GrowthDetailStat
               key={item.label}
               label={item.label}
-              value={formatDetailStatValue(item.format, view[item.key], view.currencyCode)}
+              value={formatDetailStatValue(item.format, view[item.key], view.currency_code)}
               valueClassName={item.valueClassName}
               className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
             />
@@ -87,15 +87,14 @@ export function GrowthAdsetProfileCard({
 
       <AdsTable
         rows={view.adRows}
-        campaignId={view.campaignId}
-        adsetId={view.adsetId}
+        campaignId={view.campaign_id}
+        adsetId={view.adset_id}
         adAccountId={adAccountId}
-        currencyCode={view.currencyCode}
+        currencyCode={view.currency_code}
         platform={platform}
         breakdowns={breakdowns}
         onBreakdownsChange={onBreakdownsChange}
-        demographicView={demographicView}
-        isDemographicLoading={isDemographicLoading}
+        breakdownNumbers={breakdownNumbers}
         showDemographicBreakdown={!isGoogle}
       />
     </div>

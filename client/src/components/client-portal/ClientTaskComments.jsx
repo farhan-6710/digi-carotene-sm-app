@@ -15,13 +15,13 @@ const NO_SUBTASKS = [];
 export function ClientTaskComments({ task }) {
   const { clientId } = useAuth();
 
-  // Fetch the comments, still straight from Supabase, and the subtasks, which a comment can mention
+  // Fetch the comments and the subtasks, which a comment can mention
   const commentsQuery = useQuery({
     queryKey: QUERY_KEYS.TASK_COMMENTS(task.id),
     queryFn: () => fetchTaskComments(task.id),
   });
   const subtasksQuery = useQuery({ queryKey: QUERY_KEYS.SUBTASKS(task.id), queryFn: () => fetchSubtasks(task.id) });
-  const { threadProps } = useTaskChat({ task, reload: commentsQuery.refetch });
+  const chatProps = useTaskChat({ task });
 
   if (commentsQuery.isPending) return <RowsSkeleton rows={4} />;
 
@@ -36,7 +36,7 @@ export function ClientTaskComments({ task }) {
           currentTeamMemberId={null}
           currentClientId={clientId}
           subtasks={subtasksQuery.data ?? NO_SUBTASKS}
-          {...threadProps}
+          {...chatProps}
           onRefresh={() => void commentsQuery.refetch()}
           isRefreshing={commentsQuery.isRefetching}
         />

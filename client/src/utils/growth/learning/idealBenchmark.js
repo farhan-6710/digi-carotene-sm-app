@@ -60,7 +60,7 @@ function roundIdeal(key, value) {
 /** Every stored day up to today. The 7/14/30 filter must not be applied before this. */
 function rowsForBenchmark(rows) {
   const today = new Date().toISOString().slice(0, 10);
-  return rows.filter((row) => row.date.slice(0, 10) <= today);
+  return rows.filter((row) => row.metric_date.slice(0, 10) <= today);
 }
 
 function dailyValues(rows, key) {

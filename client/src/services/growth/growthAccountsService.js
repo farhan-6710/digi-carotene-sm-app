@@ -1,58 +1,61 @@
-import { DB } from "@/services/db";
-import { mapAd, mapOrganic } from "@/services/growth/growthAccountMappers";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-export async function fetchOrganicAccounts() {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_ACCOUNTS.TABLE)
-    .select(DB.GROWTH_ORGANIC_ACCOUNTS.SELECT)
-    .order("created_at", { ascending: true });
+import { API_URL } from "@/constants/API";
 
-  if (error) throw new Error(error.message);
-  return (data ?? []).map(mapOrganic);
+// Get the Instagram and Facebook accounts the user may see, or only those of one client
+export async function fetchOrganicAccounts(clientId) {
+  const res = await axios({
+    url: API_URL.GET_ORGANIC_ACCOUNTS.url,
+    method: API_URL.GET_ORGANIC_ACCOUNTS.type,
+    params: { client_id: clientId },
+  });
+  return res.data;
 }
 
-export async function fetchOrganicAccountById(accountId) {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_ACCOUNTS.TABLE)
-    .select(DB.GROWTH_ORGANIC_ACCOUNTS.SELECT)
-    .eq("id", accountId)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return data ? mapOrganic(data) : null;
+// Change an Instagram or Facebook account
+export async function updateOrganicAccount(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_ORGANIC_ACCOUNT.url}/${id}`,
+    method: API_URL.UPDATE_ORGANIC_ACCOUNT.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function fetchAdAccounts() {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_AD_ACCOUNTS.TABLE)
-    .select(DB.GROWTH_AD_ACCOUNTS.SELECT)
-    .order("created_at", { ascending: true });
-
-  if (error) throw new Error(error.message);
-  return (data ?? []).map(mapAd);
+// Remove an Instagram or Facebook account and its stored numbers
+export async function deleteOrganicAccount(id) {
+  const res = await axios({
+    url: `${API_URL.DELETE_ORGANIC_ACCOUNT.url}/${id}`,
+    method: API_URL.DELETE_ORGANIC_ACCOUNT.type,
+  });
+  return res.data;
 }
 
-// Client portal: only the organic accounts linked to this client.
-export async function fetchOrganicAccountsByClientId(clientId) {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_ACCOUNTS.TABLE)
-    .select(DB.GROWTH_ORGANIC_ACCOUNTS.SELECT)
-    .eq("client_id", clientId)
-    .order("created_at", { ascending: true });
-
-  if (error) throw new Error(error.message);
-  return (data ?? []).map(mapOrganic);
+// Get the Meta and Google ad accounts the user may see, or only those of one client
+export async function fetchAdAccounts(clientId) {
+  const res = await axios({
+    url: API_URL.GET_AD_ACCOUNTS.url,
+    method: API_URL.GET_AD_ACCOUNTS.type,
+    params: { client_id: clientId },
+  });
+  return res.data;
 }
 
-// Client portal: only the ad accounts linked to this client.
-export async function fetchAdAccountsByClientId(clientId) {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_AD_ACCOUNTS.TABLE)
-    .select(DB.GROWTH_AD_ACCOUNTS.SELECT)
-    .eq("client_id", clientId)
-    .order("created_at", { ascending: true });
+// Change an ad account
+export async function updateAdAccount(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_AD_ACCOUNT.url}/${id}`,
+    method: API_URL.UPDATE_AD_ACCOUNT.type,
+    data,
+  });
+  return res.data;
+}
 
-  if (error) throw new Error(error.message);
-  return (data ?? []).map(mapAd);
+// Remove an ad account and its stored numbers
+export async function deleteAdAccount(id) {
+  const res = await axios({
+    url: `${API_URL.DELETE_AD_ACCOUNT.url}/${id}`,
+    method: API_URL.DELETE_AD_ACCOUNT.type,
+  });
+  return res.data;
 }

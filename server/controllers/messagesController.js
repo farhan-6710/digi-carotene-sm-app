@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isId, isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { getClientId } from "../lib/getClientId";
 import { getTeamMemberId } from "../lib/getTeamMemberId";
@@ -9,8 +9,6 @@ const COLUMNS = `id, body, created_at, author_team_member_id, author_client_id,
   author_client:clients!author_client_id ( client_name )`;
 const NOT_VALID = { error: "The request is not valid." };
 const NOT_FOUND = { error: "Message not found." };
-
-const isIdList = (value) => Array.isArray(value) && value.every((id) => typeof id === "string" && isId(id));
 
 // Why this message can't be saved, or null when it can. Mentions that were not sent are skipped
 function findProblem({ body, mentioned_team_member_ids = [], mentioned_client_ids = [] }) {

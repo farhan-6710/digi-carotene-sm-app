@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { notifyNewTask } from "../lib/notifyNewTask";
 import { insertTask, saveTaskPeople } from "../lib/saveTask";
+import { io } from "../lib/socket";
 import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";
@@ -28,6 +29,7 @@ export async function createTask(req, res) {
   const columns = { ...toTaskColumns(task), ...toTaskProjectColumns(task), created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, task);
   await notifyNewTask(supabase, saved.id);
+  io.emit("tasks-changed");
   res.status(201).json(saved);
 }
 
@@ -46,7 +48,9 @@ export async function createSubtask(req, res) {
   if (!parent) return res.status(404).json({ error: "This task was not found." });
 
   const columns = { ...toTaskColumns(subtask), parent_id: parent.id, created_by_team_member_id: teamMemberId };
-  res.status(201).json(await insertTask(supabase, columns, subtask));
+  const saved = await insertTask(supabase, columns, subtask);
+  io.emit("tasks-changed");
+  res.status(201).json(saved);
 }
 
 // Update a task or subtask. Only what was sent changes. With a `version`, a task that someone else changed is left alone
@@ -69,6 +73,7 @@ export async function updateTask(req, res) {
   }
 
   const isEveryoneSaved = await saveTaskPeople(supabase, id, req.body);
+  io.emit("tasks-changed"); // also when someone could not be taken off: the rest is saved
   if (!isEveryoneSaved) {
     return res.status(409).json({ error: "Not everyone could be taken off this task. Reload the page and try again." });
   }
@@ -79,6 +84,7 @@ export async function updateTask(req, res) {
 export async function deleteTask(req, res) {
   const { data } = await res.locals.supabase.from("tasks").delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json({ error: DELETE_DENIED });
+  io.emit("tasks-changed");
   res.json({ success: true });
 }
 
@@ -95,6 +101,7 @@ export async function deleteTasks(req, res) {
     const { data } = await res.locals.supabase.from("tasks").delete().in("id", group).select("id").throwOnError();
     deleted += data.length;
   }
+  if (deleted) io.emit("tasks-changed");
   if (deleted < ids.length) return res.status(404).json({ error: DELETE_DENIED });
   res.json({ success: true });
 }

@@ -22,7 +22,8 @@ export async function createLeadCall(leadId, data) {
   return res.data;
 }
 
-// Add a meeting: { title, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id, attendee_ids }
+// Add a meeting: { title, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id, attendee_ids }.
+// The server emails the attendees and answers { invites_sent, invites_failed, invite_error }
 export async function createLeadMeeting(leadId, data) {
   const res = await axios({
     url: `${API_URL.CREATE_LEAD_MEETING.url}/${leadId}/meetings`,

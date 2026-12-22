@@ -1,23 +1,20 @@
-import { ATTACHMENTS_CHANGED_EVENT } from "@/constants/tasks/attachments";
-import { uploadTaskAttachment } from "@/services/tasks/taskAttachmentsService";
-import { errorMessage } from "@/utils/shared/errorMessage";
+import { createTaskAttachment, createUploadLink, sendFileToStorage } from "@/services/tasks/taskAttachmentsService";
 import { showToast } from "@/utils/shared/showToast";
 
-/**
- * Uploads files one by one. A failed file gets its own error toast and does not stop the rest.
- * Tells open lists to reload. Returns how many files were added.
- */
-export async function uploadTaskFiles(input) {
-  const { files, ...rest } = input;
+// Add files to a task, or to a comment with commentId, one after another. A file that fails gets its own message and
+// does not stop the rest. Returns how many were added
+export async function uploadTaskFiles({ taskId, commentId = null, files }) {
   let added = 0;
   for (const file of files) {
+    const details = { file_name: file.name, size_bytes: file.size };
     try {
-      await uploadTaskAttachment({ ...rest, file });
+      const { url, storage_path } = await createUploadLink(taskId, details);
+      await sendFileToStorage(url, file);
+      await createTaskAttachment(taskId, { ...details, storage_path, mime_type: file.type, comment_id: commentId });
       added += 1;
-    } catch (caught) {
-      showToast("error", errorMessage(caught, `Could not upload "${file.name}".`));
+    } catch (error) {
+      showToast("error", error.message);
     }
   }
-  if (added > 0) window.dispatchEvent(new Event(ATTACHMENTS_CHANGED_EVENT));
   return added;
 }

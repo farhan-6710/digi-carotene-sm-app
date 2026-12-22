@@ -11,11 +11,12 @@ export function calcPostEngagementRate(post) {
   return Number(((interactions / post.reach) * 100).toFixed(1));
 }
 
-export function mapPastPostToPostRow(post) {
+// A stored post as a row of the posts table. Facebook posts have rows of the same shape
+export function toPostRow(post) {
   return {
     id: post.id,
     caption: post.caption,
-    mediaType: mapDbMediaTypeToUi(post.mediaType),
+    mediaType: mapDbMediaTypeToUi(post.media_type),
     reach: post.reach,
     views: post.impressions,
     likes: post.likes,
@@ -24,8 +25,7 @@ export function mapPastPostToPostRow(post) {
     shares: post.shares,
     reposts: post.reposts,
     engagementRate: calcPostEngagementRate(post),
-    postedAt: post.createdAt,
-    postThumbnail: post.postThumbnail,
+    postThumbnail: post.post_thumbnail,
   };
 }
 
@@ -43,42 +43,7 @@ export function sumPostInteractionTotals(posts) {
   );
 }
 
-export function aggregatePostsToDailyRows(posts, profile) {
-  const byDate = new Map();
+// Refetch updates the followers of the profile, so that number is newer than the one of the account
+export const countFollowers = (account, profile) => profile?.followers_count || account.followers;
 
-  for (const post of posts) {
-    const date = post.createdAt.slice(0, 10);
-    const row =
-      byDate.get(date) ??
-      ({
-        accountId: profile.id,
-        accountName: profile.username,
-        platform: "instagram",
-        date,
-        followers: profile.followersCount,
-        newFollowers: 0,
-        reach: 0,
-        impressions: 0,
-        engagement: 0,
-        likes: 0,
-        comments: 0,
-        shares: 0,
-        reposts: 0,
-        saves: 0,
-        clicks: 0,
-      });
-
-    row.reach += post.reach;
-    row.impressions += post.impressions;
-    row.likes += post.likes;
-    row.comments += post.comments;
-    row.saves += post.saves;
-    row.shares += post.shares;
-    row.reposts += post.reposts;
-    row.engagement +=
-      post.likes + post.comments + post.saves + post.shares + post.reposts;
-    byDate.set(date, row);
-  }
-
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
-}
+export const sumFollowersGained = (days) => days.reduce((sum, day) => sum + day.followers_gained, 0);

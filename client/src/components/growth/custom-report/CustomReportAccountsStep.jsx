@@ -2,19 +2,23 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CustomReportSection } from "@/components/growth/custom-report/CustomReportSection";
 import { CUSTOM_REPORT_MAX_ACCOUNTS } from "@/constants/growth/reports/customReport";
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { adAccountKindLabel, organicPlatformLabel } from "@/utils/growth/shared/platformConfig";
 
-/** Step 3: up to the allowed number of accounts. */
+// Step 3: up to the allowed number of accounts. Empty after a failed load: the page shows the error
 export function CustomReportAccountsStep({
   values,
-  platformAccounts,
-  isAccountsLoading,
-  accountsEmpty,
+  accounts,
+  isLoading,
+  hasError,
   onAccountsChange,
 }) {
-  const accountOptions = platformAccounts.map((account) => ({
+  const accountOptions = accounts.map((account) => ({
     value: account.id,
-    label: account.label,
-    group: account.caption,
+    label: account.account_name,
+    group:
+      values.kind === "organic"
+        ? organicPlatformLabel(account.platform)
+        : `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
   }));
 
   return (
@@ -26,9 +30,9 @@ export function CustomReportAccountsStep({
         </>
       }
     >
-      {isAccountsLoading ? (
+      {isLoading ? (
         <RowsSkeleton />
-      ) : accountsEmpty || platformAccounts.length === 0 ? (
+      ) : hasError ? null : accounts.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
           No connected accounts for this platform. Add them in Manage Accounts.
         </p>

@@ -1,65 +1,37 @@
-import { useCallback, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { useGrowthAccountsUpdated } from "@/hooks/growth/shared/useGrowthAccountsUpdated";
-import {
-  GrowthSelectedAdAccountContext,
-} from "@/providers/growthSelectedAdAccountContext";
-import {
-  fetchAdAccounts,
-  fetchAdAccountsByClientId,
-} from "@/services/growth/growthAccountsService";
-import { useFetch } from "@/hooks/shared/useFetch";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { GrowthSelectedAdAccountContext } from "@/providers/growthSelectedAdAccountContext";
+import { fetchAdAccounts } from "@/services/growth/growthAccountsService";
 
 const NO_ACCOUNTS = [];
 
-export function GrowthSelectedAdAccountProvider({
-  children,
-  clientId = null,
-}) {
+// Gives the Growth pages the ad accounts and the chosen one. The choice is in the address, as ?adAccount=
+export function GrowthSelectedAdAccountProvider({ children, clientId = null }) {
   const [accountParam, setAccountId] = useUrlParam(GROWTH_AD_ACCOUNT_PARAM, "");
 
-  const loadAccounts = useCallback(() => {
-    if (clientId) {
-      return fetchAdAccountsByClientId(clientId);
-    }
-    return fetchAdAccounts();
-  }, [clientId]);
+  // Fetch the ad accounts using the Growth API: all of them, or those of one client
+  const query = useQuery({
+    queryKey: QUERY_KEYS.AD_ACCOUNTS(clientId),
+    queryFn: () => fetchAdAccounts(clientId),
+  });
+  const accounts = query.data ?? NO_ACCOUNTS;
 
-  const {
-    data: accounts,
-    isLoading,
-    error,
-    reload,
-  } = useFetch(loadAccounts, NO_ACCOUNTS);
+  // An unknown account in the address falls back to the first one
+  const activeAccount = accounts.find((account) => account.id === accountParam) ?? accounts[0];
 
-  const activeAccount = useMemo(() => {
-    if (accountParam) {
-      const selected = accounts.find((account) => account.id === accountParam);
-      if (selected) return selected;
-    }
-    return accounts[0];
-  }, [accounts, accountParam]);
+  const value = {
+    accounts,
+    accountId: activeAccount?.id ?? "",
+    setAccountId,
+    activeAccount,
+    isLoading: query.isPending,
+    error: query.error?.message ?? null,
+    retry: () => void query.refetch(),
+    hasAccounts: accounts.length > 0,
+  };
 
-  useGrowthAccountsUpdated(reload);
-
-  const value = useMemo(
-    () => ({
-      accounts,
-      accountId: activeAccount?.id ?? "",
-      setAccountId,
-      activeAccount,
-      isLoading,
-      error: error ?? null,
-      hasAccounts: accounts.length > 0,
-    }),
-    [accounts, activeAccount, setAccountId, isLoading, error],
-  );
-
-  return (
-    <GrowthSelectedAdAccountContext.Provider value={value}>
-      {children}
-    </GrowthSelectedAdAccountContext.Provider>
-  );
+  return <GrowthSelectedAdAccountContext.Provider value={value}>{children}</GrowthSelectedAdAccountContext.Provider>;
 }

@@ -2,9 +2,12 @@ import cors from "cors";
 import express from "express";
 
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
+import { fillEmptyBody } from "./lib/fillEmptyBody";
 import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
+import { io } from "./lib/socket";
 import assignmentRules from "./routes/assignmentRules";
+import assistant from "./routes/assistant";
 import auditLog from "./routes/auditLog";
 import auth from "./routes/auth";
 import chats from "./routes/chats";
@@ -15,6 +18,7 @@ import crmSavedViews from "./routes/crmSavedViews";
 import crmSettings from "./routes/crmSettings";
 import crmToday from "./routes/crmToday";
 import devProjects from "./routes/devProjects";
+import growth from "./routes/growth";
 import leadActivities from "./routes/leadActivities";
 import leadFollowUps from "./routes/leadFollowUps";
 import leadMeetings from "./routes/leadMeetings";
@@ -32,7 +36,9 @@ import projects from "./routes/projects";
 import salesOverview from "./routes/salesOverview";
 import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
+import taskAttachments from "./routes/taskAttachments";
 import taskChecklistItems from "./routes/taskChecklistItems";
+import taskComments from "./routes/taskComments";
 import taskDependencies from "./routes/taskDependencies";
 import taskSavedViews from "./routes/taskSavedViews";
 import tasks from "./routes/tasks";
@@ -53,12 +59,7 @@ app.get("/health", (_req, res) => {
 // Browsers may call this API only from the client addresses. Bodies are JSON
 app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: "1mb" }));
-
-// A request without a body gets an empty one, so every controller can read req.body
-app.use((req, _res, next) => {
-  req.body ??= {};
-  next();
-});
+app.use(fillEmptyBody);
 
 app.use("/auth", auth);
 app.use("/share", share);
@@ -83,19 +84,23 @@ app.use("/chats", chats);
 app.use("/notifications", notifications);
 app.use("/todos", todos);
 app.use("/assignment-rules", assignmentRules);
+app.use("/assistant", assistant);
 app.use("/audit-log", auditLog);
 app.use("/crm-picklists", crmPicklists);
 app.use("/crm-preferences", crmPreferences);
 app.use("/crm-saved-views", crmSavedViews);
 app.use("/crm-settings", crmSettings);
 app.use("/crm-today", crmToday);
+app.use("/growth", growth);
 app.use("/leads", leads);
 app.use("/lead-activities", leadActivities);
 app.use("/lead-follow-ups", leadFollowUps);
 app.use("/lead-meetings", leadMeetings);
 app.use("/lead-notes", leadNotes);
 app.use("/sales-overview", salesOverview);
+app.use("/task-attachments", taskAttachments);
 app.use("/task-checklist-items", taskChecklistItems);
+app.use("/task-comments", taskComments);
 app.use("/task-dependencies", taskDependencies);
 app.use("/task-saved-views", taskSavedViews);
 app.use("/tasks", tasks);
@@ -106,7 +111,10 @@ app.use((_req, res) => {
 
 app.use(handleErrors);
 
-app.listen(PORT, (error) => {
+const server = app.listen(PORT, (error) => {
   if (error) throw error; // such as a port that is already in use
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// Live updates use the same address and port
+io.attach(server);

@@ -15,7 +15,7 @@ import {
 } from "@/utils/growth/learning/kpiFromMetrics";
 
 function sparklineForKpi(dailyRows, key, days) {
-  const sorted = [...dailyRows].sort((a, b) => a.date.localeCompare(b.date));
+  const sorted = [...dailyRows].sort((a, b) => a.metric_date.localeCompare(b.metric_date));
   const recent = sorted.slice(-days);
   return recent.map((row) => {
     const values = kpisFromMetricRows([row]);

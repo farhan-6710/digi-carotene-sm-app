@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 /** "Prev / Next {entity}" buttons on detail pages; disabled when there is no neighbour. */
 export function GrowthDetailPager({ entity, previousHref, nextHref }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {previousHref ? (
         <BackLinkButton to={previousHref} label={`Prev ${entity}`} />
       ) : (

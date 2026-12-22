@@ -1,74 +1,41 @@
-import { useBackfillModal } from "@/hooks/growth/shared/useBackfillModal";
-import { isAbortError } from "@/utils/growth/shared/backfillProgress";
-import { rerunAdBackfillForAccount } from "@/services/growth/adBackfillService";
-import { triggerGoogleAdAccountBackfill } from "@/services/growth/googleAdBackfillService";
-import { rerunInstagramBackfillForOrganicAccount } from "@/services/growth/instagramBackfillService";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
+import { syncAdAccount, syncOrganicAccount } from "@/services/growth/growthSyncService";
+import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { isAbortError } from "@/utils/growth/shared/syncSteps";
 import { showToast } from "@/utils/shared/showToast";
 
+// The Refetch button of every Growth page: loads the last 90 days of the account again, behind a progress window
 export function useAccountRefetch() {
-  const { open, setOpen, percent, label, begin: beginModal, cancel, progressOptions } =
-    useBackfillModal();
+  const queryClient = useQueryClient();
+  const progress = useSyncProgress();
 
-  async function finishSuccess() {
-    setOpen(false);
-    showToast("success", "Account data refreshed.");
-    window.location.reload();
-  }
+  const refetchMutation = useMutation({
+    mutationFn: ({ sync, account }) => sync(account.id, progress.start()),
+    onSuccess: async () => {
+      // The window stays open until the new numbers are on the screen
+      await refreshGrowth(queryClient);
+      showToast("success", "Account data refreshed.");
+    },
+    onError: (error) => {
+      if (isAbortError(error)) return showToast("info", "Refetch cancelled. Older numbers are still on screen.");
+      showToast("error", error.message);
+    },
+    onSettled: progress.close,
+  });
 
-  async function finishError(error) {
-    setOpen(false);
-    if (isAbortError(error)) {
-      showToast("info", "Refetch cancelled. Older numbers are still on screen.");
-      return;
-    }
-    const message =
-      error instanceof Error ? error.message : "Could not refresh this account.";
-    showToast("error", message);
-  }
-
-  async function refetchOrganic(account) {
+  function refetchOrganic(account) {
     if (account.platform !== "instagram") {
-      showToast(
-        "info",
-        "Refetch for Facebook Pages is not available yet. Use Manage Accounts to reconnect.",
-      );
+      showToast("info", "Refetch for Facebook Pages is not available yet. Use Manage Accounts to reconnect.");
       return;
     }
-
-    beginModal();
-    try {
-      await rerunInstagramBackfillForOrganicAccount(account.id, progressOptions());
-      await finishSuccess();
-    } catch (error) {
-      await finishError(error);
-    }
-  }
-
-  async function refetchAd(account) {
-    beginModal();
-    try {
-      if (account.platform === "google_ads") {
-        await triggerGoogleAdAccountBackfill(account.id, undefined, progressOptions());
-        await finishSuccess();
-        return;
-      }
-
-      await rerunAdBackfillForAccount(account.id, account.adAccountId, progressOptions());
-      await finishSuccess();
-    } catch (error) {
-      await finishError(error);
-    }
+    refetchMutation.mutate({ sync: syncOrganicAccount, account });
   }
 
   return {
     refetchOrganic,
-    refetchAd,
-    cancel,
-    modalProps: {
-      open,
-      percent,
-      label,
-      onCancel: cancel,
-    },
+    refetchAd: (account) => refetchMutation.mutate({ sync: syncAdAccount, account }),
+    modalProps: progress.modalProps,
   };
 }

@@ -13,6 +13,7 @@ import { getLead, getLeadHistory } from "../controllers/leadPageController";
 import { createLead, updateLead } from "../controllers/leadSaveController";
 import { getLeads, updateLeadOwner, updateLeadStage } from "../controllers/leadsController";
 import { checkId } from "../lib/checkId";
+import { emailLimit } from "../lib/rateLimits";
 
 // Addresses for leads, under /leads. Fixed words come before an :id
 const router = Router();
@@ -35,7 +36,7 @@ router.put("/:id/owner", updateLeadOwner);
 router.put("/:id/follow-up", updateNextFollowUp);
 router.post("/:id/notes", createLeadNote);
 router.post("/:id/calls", createLeadCall);
-router.post("/:id/meetings", createLeadMeeting);
+router.post("/:id/meetings", emailLimit, createLeadMeeting);
 router.post("/:id/tasks", createLeadTask);
 router.get("/:id/history", getLeadHistory);
 router.get("/:id/matching-clients", getMatchingClients);

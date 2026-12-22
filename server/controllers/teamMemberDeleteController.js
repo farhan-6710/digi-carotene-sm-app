@@ -1,3 +1,5 @@
+import { io } from "../lib/socket";
+
 // Seats on projects and plans. A seat is active while ended_at is null
 const SEAT_TABLES = [
   "sm_project_team_members",
@@ -64,6 +66,7 @@ export async function deleteTeamMember(req, res) {
       return res.status(409).json({ error: "Add another team member first so ownership can be reassigned." });
     }
     await endWork(supabase, id, newOwnerId);
+    io.emit("tasks-changed"); // their tasks were handed over
   } else {
     // Approval requests would block the delete
     const [table, column] = APPROVAL_REQUESTS;
@@ -79,5 +82,6 @@ export async function deleteTeamMember(req, res) {
   }
   if (error) throw error;
   if (!data.length) return res.status(404).json({ error: "Team member not found." });
+  io.emit("tasks-changed"); // the database takes them off every task
   res.json({ success: true });
 }

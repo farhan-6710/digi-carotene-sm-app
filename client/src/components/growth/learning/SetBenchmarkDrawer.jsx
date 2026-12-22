@@ -8,13 +8,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-export function SetBenchmarkDrawer({
-  open,
-  onOpenChange,
-  view,
-  dailyRows,
-  onSave,
-}) {
+// The side panel to set a benchmark. The form starts fresh every time it opens
+export function SetBenchmarkDrawer({ open, onOpenChange, view, days, adAccountId, level, itemId }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -24,15 +19,16 @@ export function SetBenchmarkDrawer({
         <SheetHeader className="border-b border-border pr-12">
           <SheetTitle>Set benchmark</SheetTitle>
           <SheetDescription>
-            {view.campaignName} · Primary {kpiLabel(view.kpiConfig.primaryKpi)}
+            {view.name} · Primary {kpiLabel(view.kpiConfig.primary_kpi)}
           </SheetDescription>
         </SheetHeader>
         {open ? (
           <SetBenchmarkForm
-            key={view.benchmark?.id ?? "new"}
             view={view}
-            dailyRows={dailyRows}
-            onSave={onSave}
+            days={days}
+            adAccountId={adAccountId}
+            level={level}
+            itemId={itemId}
             onClose={() => onOpenChange(false)}
           />
         ) : null}

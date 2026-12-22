@@ -52,7 +52,7 @@ export function GoogleCampaignDailyMetricsTable({
     >
       {rows.map((row) => (
         <div
-          key={row.date}
+          key={row.metric_date}
           className={cn(
             "items-center gap-4 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40",
             layout.gridClass,
@@ -61,7 +61,7 @@ export function GoogleCampaignDailyMetricsTable({
         >
           <div className="text-sm font-medium text-foreground">
             <MobileLabel>DATE</MobileLabel>
-            {dayLabel(row.date)}
+            {dayLabel(row.metric_date)}
           </div>
           {selectedMetrics.length === 0 ? (
             <div className="text-right text-sm text-muted-foreground">—</div>

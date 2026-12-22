@@ -1,76 +1,69 @@
-import { mapTaskMessageRow } from "@/utils/tasks/taskMessageDb";
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-const toComment = (row) => mapTaskMessageRow(row);
+import { API_URL } from "@/constants/API";
 
+// Get the comments of a task, oldest first. A deleted one comes without its text
 export async function fetchTaskComments(taskId) {
-  const { data, error } = await supabase
-    .from(DB.TASK_COMMENTS.TABLE)
-    .select(DB.TASK_COMMENTS.SELECT)
-    .eq("task_id", taskId)
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  return (data ?? []).map(toComment);
+  const res = await axios({
+    url: `${API_URL.GET_TASK_COMMENTS.url}/${taskId}/comments`,
+    method: API_URL.GET_TASK_COMMENTS.type,
+  });
+  return res.data;
 }
 
-export async function createTaskComment(input) {
-  const body = input.body.trim();
-  if (!body) throw new Error("Comment cannot be empty.");
-
-  const authorTeamMemberId = input.authorTeamMemberId?.trim() || null;
-  const authorClientId = input.authorClientId?.trim() || null;
-  if (Boolean(authorTeamMemberId) === Boolean(authorClientId)) {
-    throw new Error("Comment needs exactly one author (teammate or client).");
-  }
-
-  const { data, error } = await supabase
-    .from(DB.TASK_COMMENTS.TABLE)
-    .insert({
-      task_id: input.taskId,
-      author_team_member_id: authorTeamMemberId,
-      author_client_id: authorClientId,
-      body,
-      parent_comment_id: input.parentCommentId ?? null,
-      mentioned_team_member_ids: input.mentionedTeamMemberIds ?? [],
-      mentioned_client_ids: input.mentionedClientIds ?? [],
-    })
-    .select(DB.TASK_COMMENTS.SELECT)
-    .single();
-
-  if (error) throw error;
-  return toComment(data);
+// Write a comment, or a reply with parent_comment_id. The server takes the author from the login
+export async function createTaskComment(taskId, data) {
+  const res = await axios({
+    url: `${API_URL.CREATE_TASK_COMMENT.url}/${taskId}/comments`,
+    method: API_URL.CREATE_TASK_COMMENT.type,
+    data,
+  });
+  return res.data;
 }
 
-/** Edit a comment's text; sets `edited_at` so it shows "edited". */
-export async function updateTaskComment(commentId, body, mentions) {
-  const nextBody = body.trim();
-  if (!nextBody) throw new Error("Comment cannot be empty.");
-
-  const patch = { body: nextBody, edited_at: new Date().toISOString() };
-  if (mentions) {
-    patch.mentioned_team_member_ids = mentions.mentionedTeamMemberIds;
-    patch.mentioned_client_ids = mentions.mentionedClientIds;
-  }
-
-  const { data, error } = await supabase
-    .from(DB.TASK_COMMENTS.TABLE)
-    .update(patch)
-    .eq("id", commentId)
-    .select(DB.TASK_COMMENTS.SELECT)
-    .single();
-
-  if (error) throw error;
-  return toComment(data);
+// Change the text and the mentions of a comment
+export async function updateTaskComment(commentId, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_TASK_COMMENT.url}/${commentId}`,
+    method: API_URL.UPDATE_TASK_COMMENT.type,
+    data,
+  });
+  return res.data;
 }
 
-/** Soft delete: the row and its text stay in the database but are never shown. */
+// Delete a comment. Its replies stay
 export async function deleteTaskComment(commentId) {
-  const { error } = await supabase
-    .from(DB.TASK_COMMENTS.TABLE)
-    .update({ deleted_at: new Date().toISOString() })
-    .eq("id", commentId);
+  const res = await axios({
+    url: `${API_URL.DELETE_TASK_COMMENT.url}/${commentId}`,
+    method: API_URL.DELETE_TASK_COMMENT.type,
+  });
+  return res.data;
+}
 
-  if (error) throw error;
+// Get how many comments the member has not read: { task id: number }, without tasks that have none
+export async function fetchUnreadCounts(taskIds) {
+  const res = await axios({
+    url: API_URL.GET_UNREAD_COUNTS.url,
+    method: API_URL.GET_UNREAD_COUNTS.type,
+    data: { ids: taskIds },
+  });
+  return res.data;
+}
+
+// Get when the member last read the comments of a task: { last_read_at }, null when never
+export async function fetchLastRead(taskId) {
+  const res = await axios({
+    url: `${API_URL.GET_LAST_READ.url}/${taskId}/last-read`,
+    method: API_URL.GET_LAST_READ.type,
+  });
+  return res.data;
+}
+
+// Mark the comments of a task as read
+export async function markCommentsRead(taskId) {
+  const res = await axios({
+    url: `${API_URL.MARK_COMMENTS_READ.url}/${taskId}/last-read`,
+    method: API_URL.MARK_COMMENTS_READ.type,
+  });
+  return res.data;
 }

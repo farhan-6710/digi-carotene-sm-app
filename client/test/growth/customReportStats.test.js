@@ -8,11 +8,11 @@ import {
 
 const POST = {
   id: "1",
-  accountId: "a",
-  postId: "p",
+  account_id: "a",
+  post_id: "p",
   caption: "Hello",
-  mediaType: "IMAGE",
-  createdAt: "2026-01-01",
+  media_type: "IMAGE",
+  created_at: "2026-01-01",
   reach: 10,
   impressions: 20,
   likes: 5,
@@ -20,7 +20,7 @@ const POST = {
   saves: 0,
   shares: 0,
   reposts: 0,
-  postThumbnail: null,
+  post_thumbnail: null,
 };
 
 describe("stat helpers", () => {

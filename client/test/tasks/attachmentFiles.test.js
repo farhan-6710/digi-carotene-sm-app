@@ -1,9 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { MAX_ATTACHMENT_BYTES } from "@/constants/tasks/attachments";
-import {
-  buildStoragePath, canDeleteAttachment, fileKind, fileSizeError, formatFileSize, groupByComment,
-} from "@/utils/tasks/attachmentFiles";
+import { canDeleteAttachment, fileKind, formatFileSize, groupByComment } from "@/utils/tasks/attachmentFiles";
 
 const file = (id, comment_id) => ({
   id, task_id: "t", comment_id, storage_path: "p", file_name: "a", mime_type: null, size_bytes: 1,
@@ -23,17 +20,6 @@ describe("attachmentFiles", () => {
     expect(fileKind("application/pdf", "a.pdf")).toBe("pdf");
     expect(fileKind("", "Brief.PDF")).toBe("pdf");
     expect(fileKind("application/zip", "a.zip")).toBe("file");
-  });
-
-  test("refuses files over 50 MB and empty files", () => {
-    expect(fileSizeError({ name: "big.mov", size: MAX_ATTACHMENT_BYTES + 1 })).toContain("up to 50 MB");
-    expect(fileSizeError({ name: "e.txt", size: 0 })).toContain("empty");
-    expect(fileSizeError({ name: "ok.png", size: MAX_ATTACHMENT_BYTES })).toBeNull();
-  });
-
-  test("storage path starts with the task id and has a safe name", () => {
-    expect(buildStoragePath("t1", "My file (1).png", "u1")).toBe("t1/u1-My_file_1_.png");
-    expect(buildStoragePath("t1", "", "u1")).toBe("t1/u1-file");
   });
 
   test("uploader or manager may delete", () => {

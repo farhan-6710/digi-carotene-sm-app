@@ -27,6 +27,24 @@ export const TASKS_API = {
   ADD_TASK_DEPENDENCY: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
   DELETE_TASK_DEPENDENCY: { url: `${BASE}/task-dependencies`, type: REQUEST_TYPE.DELETE },
 
+  // The comments of a task are at /tasks/:id/comments, and one comment at /task-comments/:id.
+  // When the member last read them is at /tasks/:id/last-read
+  GET_TASK_COMMENTS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  CREATE_TASK_COMMENT: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  UPDATE_TASK_COMMENT: { url: `${BASE}/task-comments`, type: REQUEST_TYPE.PUT },
+  DELETE_TASK_COMMENT: { url: `${BASE}/task-comments`, type: REQUEST_TYPE.DELETE },
+  GET_UNREAD_COUNTS: { url: `${BASE}/tasks/unread`, type: REQUEST_TYPE.POST },
+  GET_LAST_READ: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  MARK_COMMENTS_READ: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
+
+  // The files of a task are at /tasks/:id/attachments, a link to upload one at /tasks/:id/upload-link,
+  // one file at /task-attachments/:id and a link to open it at /link
+  GET_TASK_ATTACHMENTS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  CREATE_UPLOAD_LINK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  CREATE_TASK_ATTACHMENT: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  GET_ATTACHMENT_LINK: { url: `${BASE}/task-attachments`, type: REQUEST_TYPE.GET },
+  DELETE_TASK_ATTACHMENT: { url: `${BASE}/task-attachments`, type: REQUEST_TYPE.DELETE },
+
   // One task is at /tasks/:id, with its subtasks at /subtasks, its status at /status, its due time at /due
   // and a copy of it at /copy
   CREATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
