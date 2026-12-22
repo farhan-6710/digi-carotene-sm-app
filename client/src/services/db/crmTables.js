@@ -44,40 +44,15 @@ export const CRM_TABLES = {
     SELECT:
       "id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at, actor:team_members!actor_id ( id, member_name )",
   },
-  CRM_PICKLISTS: {
-    TABLE: "crm_picklists",
-    SELECT: "id, type, key, label, sort_order, active, category",
-  },
-  CRM_SETTINGS: {
-    TABLE: "crm_settings",
-    SELECT: "stage_config, fallback_owner_id, follow_up_offset_days, no_answer_nudge_attempts, cold_after_days",
-  },
-  ASSIGNMENT_RULES: {
-    TABLE: "assignment_rules",
-    SELECT: "id, name, conditions, strategy, member_ids, active, priority",
-  },
   CRM_SAVED_VIEWS: {
     TABLE: "crm_saved_views",
     SELECT: "id, name, query",
-  },
-  CRM_USER_PREFERENCES: {
-    TABLE: "crm_user_preferences",
-    SELECT:
-      "lead_columns, leads_view, follow_up_reminders, overdue_digest, new_lead_assigned, email_reminders",
   },
   CRM_RPC: {
     FIND_DUPLICATES: "crm_find_duplicates",
     BULK_UPDATE: "crm_bulk_update_leads",
     MERGE: "crm_merge_leads",
     CONVERT: "convert_lead_to_client",
-  },
-  /** CRM → Overview: slim columns only (tables come from LEADS / LEAD_* entries). */
-  SALES_DASHBOARD: {
-    LEAD_SELECT:
-      "id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at, expected_value_monthly, deal_type, lost_reason",
-    HISTORY_SELECT: "lead_id, to_stage, changed_at",
-    ACTIVITY_SELECT: "lead_id, owner_id, completed_at",
-    NOTE_SELECT: "lead_id, author_id, created_at",
   },
   /** Today rows: follow-ups / meetings with the lead they belong to. */
   CRM_MY_DAY: {

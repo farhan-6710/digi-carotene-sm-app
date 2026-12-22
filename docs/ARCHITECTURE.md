@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks, leads and Growth. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Of the [CRM](#crm), the settings, Overview, the audit log and the lead counts have moved; the leads themselves have not. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics and Reports go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports and part of the [CRM](#crm) go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, CRM settings, Overview and audit log; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -225,7 +225,31 @@ They have no addresses of their own either: they count and sort what the other a
 - A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
 - Analytics loads its lists once. Changing the tab or the period loads nothing, and only a list that the open tab needs can show an error.
 - A report is in its address, so it can be shared: `/team-portal/reports?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
-- Still on the bridge: the tasks in Needs Attention, until tasks move, and the two lead cards, until the CRM moves. Only a member who may read leads sees and loads those cards.
+- Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)).
+- Still on the bridge: the tasks in Needs Attention, until tasks move.
+
+## CRM
+
+| Address | Does |
+|---------|------|
+| `GET`, `PUT /crm-settings` | the settings with the values of all picklists. A save sends only what changed |
+| `POST /crm-picklists`, `PUT /crm-picklists/:id` | add a value, or change its label, type or on/off |
+| `PUT /crm-picklists/order` | the order of one picklist, with the id of every value |
+| `GET`, `POST /assignment-rules`, `PUT`, `DELETE /assignment-rules/:id` | the rules that give new leads an owner |
+| `PUT /assignment-rules/:id/status` | switch a rule on or off |
+| `GET`, `PUT /crm-preferences` | the signed-in member's own list columns and alerts |
+| `GET /sales-overview` | the leads, stage changes and activities behind Overview. `?from=` and `?to=` are exact times |
+| `GET /leads/counts` | new today and overdue, for the dashboard. A sales executive gets only their own |
+| `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on Today |
+| `GET /audit-log` | one page of 25 changes, for admins. Filters: `?actor=`, `?entity=`, `?action=`, `?from=`, `?to=`; the first page is `?page=0` |
+
+- `useCrmConfig()` gives every screen the stages, picklists and their labels. It needs no provider: all screens share one query. It shows the default stages while the settings load, but the settings page shows no form without the real ones, because saving would overwrite them.
+- `useCrmMembers()` gives the owner, assignee and attendee pickers and the names, from the same list as the Team page.
+- On the settings page, what was typed stays until it is saved, also when the settings load again.
+- Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
+- Overview counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
+- Every number counted from leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the dashboard cards, the badge and Overview.
+- Still on the bridge: the lead list and board with import, export, bulk actions, saved views and merge; the lead page with its activities and history; Today and Meetings.
 
 ## Edge functions
 
@@ -298,7 +322,8 @@ On the server, in `server/lib/`:
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
 | The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
-| Check a date | `isDate` |
+| Check a date, or an exact time | `isDate`, `isExactTime` |
+| Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
 

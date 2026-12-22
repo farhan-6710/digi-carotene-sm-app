@@ -1,13 +1,4 @@
-/** "Chose Competitor!" → "chose_competitor". Keys are stored on leads and never change. */
-export function toPicklistKey(label) {
-  return label
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
-
-/** Returns a copy with the item at `index` moved one step up (-1) or down (+1). */
+// A copy of the list with one item moved one step up (-1) or down (+1)
 export function moveItem(items, index, direction) {
   const target = index + direction;
   if (target < 0 || target >= items.length) return items;
@@ -16,6 +7,7 @@ export function moveItem(items, index, direction) {
   return next;
 }
 
+// The fields of the form for a new rule
 export function emptyRuleFormValues(priority) {
   return {
     name: "",
@@ -30,6 +22,7 @@ export function emptyRuleFormValues(priority) {
   };
 }
 
+// The fields of the form for a rule that exists
 export function ruleToFormValues(rule) {
   return {
     name: rule.name,
@@ -44,6 +37,10 @@ export function ruleToFormValues(rule) {
   };
 }
 
+// An empty number field is null, never 0, so the server asks for a number
+const toNumber = (text) => (text.trim() === "" ? null : Number(text));
+
+// The rule as the server saves it
 export function formValuesToRule(values) {
   return {
     name: values.name.trim(),
@@ -54,23 +51,13 @@ export function formValuesToRule(values) {
       services: values.services,
     },
     strategy: values.strategy,
-    member_ids: values.strategy === "fixed" ? values.memberIds.slice(0, 1) : values.memberIds,
-    priority: Number(values.priority),
+    member_ids: values.memberIds,
+    priority: toNumber(values.priority),
     active: values.active,
   };
 }
 
-export function validateRuleForm(values) {
-  if (!values.name.trim()) return "Rule name is required.";
-  if (values.memberIds.length === 0) return "Pick at least one member.";
-  if (values.strategy === "fixed" && values.memberIds.length > 1) {
-    return "A fixed rule assigns to exactly one member.";
-  }
-  if (!Number.isInteger(Number(values.priority))) return "Priority must be a whole number.";
-  return null;
-}
-
-/** "Source: Meta Ads, Google Ads · City: Hyderabad" — or "Any lead" when unconditioned. */
+// "Source: Meta Ads, Google Ads · City: Hyderabad" — or "Any lead" when there are no conditions
 export function describeRuleConditions(rule, picklistLabel) {
   const { sources = [], campaign = "", cities = [], services = [] } = rule.conditions;
   const parts = [
@@ -84,19 +71,7 @@ export function describeRuleConditions(rule, picklistLabel) {
   return parts.length ? parts.join(" · ") : "Any lead";
 }
 
-/** Limits match the CHECK constraints on `crm_settings` (migrations 104, 111). */
-export function validateFollowUpDefaults(values) {
-  const offset = Number(values.offsetDays);
-  const attempts = Number(values.nudgeAttempts);
-  if (!Number.isInteger(offset) || offset < 0 || offset > 30) {
-    return "Default next-step offset must be 0–30 days.";
-  }
-  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 10) {
-    return "No-answer attempts must be 1–10.";
-  }
-  const cold = Number(values.coldDays);
-  if (!Number.isInteger(cold) || cold < 1 || cold > 90) {
-    return "Days before a lead goes cold must be 1–90.";
-  }
-  return null;
+// The follow-up numbers that were changed, as the server saves them
+export function toFollowUpDefaults(draft) {
+  return Object.fromEntries(Object.entries(draft).map(([name, text]) => [name, toNumber(text)]));
 }

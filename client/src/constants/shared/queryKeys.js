@@ -69,8 +69,18 @@ export const QUERY_KEYS = {
 
   TODOS: ["todos"],
 
-  // The two CRM cards and the open tasks on the dashboard. No owner means the leads of everyone
-  NEW_LEADS_COUNT: (ownerId) => ["leads", "new-count", ownerId],
-  OVERDUE_LEADS_COUNT: (ownerId) => ["leads", "overdue-count", ownerId],
+  // CRM_SETTINGS also holds the values of all picklists
+  CRM_SETTINGS: ["crm-settings"],
+  ASSIGNMENT_RULES: ["assignment-rules"],
+  CRM_PREFERENCES: ["crm-preferences"],
+  AUDIT_LOG: (filters, page) => ["audit-log", filters, page],
+
+  // Every number that is counted from leads: the two dashboard cards, the badge on Today, and Overview
+  LEADS: ["leads"],
+  LEADS_COUNTS: ["leads", "counts"],
+  OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
+  SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
+
+  // The open tasks on the dashboard
   NEEDS_ATTENTION: (teamMemberId) => ["tasks", "needs-attention", teamMemberId],
 };

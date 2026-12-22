@@ -1,4 +1,5 @@
 import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/crm/istDateUtils";
+import { scopeLeads } from "@/utils/crm/salesPeriodUtils";
 
 /** First day ("yyyy-MM-dd", IST) of the day / Monday week / month that is `back` periods ago. */
 export function bucketStart(grain, back, now) {
@@ -34,4 +35,18 @@ export function activityTrend(data, grain, count, now = new Date()) {
       lost: moved("lost"),
     };
   });
+}
+
+// The trend of only the leads that match the owner and source filters
+export function scopedActivityTrend(data, filters, grain, count, now = new Date()) {
+  const leads = scopeLeads(data.leads, filters);
+  const leadIds = new Set(leads.map((lead) => lead.id));
+  const isInScope = (row) => leadIds.has(row.lead_id);
+
+  return activityTrend(
+    { leads, history: data.history.filter(isInScope), activities: data.activities.filter(isInScope) },
+    grain,
+    count,
+    now,
+  );
 }

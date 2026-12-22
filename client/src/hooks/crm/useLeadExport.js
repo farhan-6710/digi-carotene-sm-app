@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { LEAD_COLUMN_IDS } from "@/constants/crm/leadColumns";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { downloadCsv } from "@/utils/crm/csvUtils";
 import { buildLeadExportRows, stageDatesByLead } from "@/utils/crm/leadExportUtils";
 import { logLeadAudit } from "@/services/crm/leadActionsService";

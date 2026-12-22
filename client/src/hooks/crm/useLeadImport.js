@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { runLeadImport } from "@/utils/crm/leadImportRunner";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { downloadCsv } from "@/utils/crm/csvUtils";
 import { readLeadImportFile } from "@/utils/crm/leadImportFileUtils";
 import {

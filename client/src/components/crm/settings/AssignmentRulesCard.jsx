@@ -1,24 +1,46 @@
-import { Plus } from "lucide-react";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { AssignmentRuleDialog } from "@/components/crm/settings/AssignmentRuleDialog";
 import { AssignmentRuleRow } from "@/components/crm/settings/AssignmentRuleRow";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
-import { useAssignmentRuleDialog } from "@/hooks/crm/useAssignmentRuleDialog";
-import { useAssignmentRules } from "@/hooks/crm/useAssignmentRules";
-import { useLeadOwnerOptions } from "@/hooks/crm/useLeadOwnerOptions";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { DeleteAssignmentRuleDialog } from "@/components/crm/settings/DeleteAssignmentRuleDialog";
+import { FallbackOwnerField } from "@/components/crm/settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
-import { ComboBox } from "@/components/shared/ComboBox";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { fetchAssignmentRules } from "@/services/crm/assignmentRulesService";
 
+// Who gets a new lead: the rules in the order they are checked, and the owner when none matches
 export function AssignmentRulesCard({ readOnly }) {
-  const rules = useAssignmentRules();
-  const owners = useLeadOwnerOptions();
-  const ruleDialog = useAssignmentRuleDialog({ rules: rules.rules, reload: rules.reload });
-  const [toDelete, setToDelete] = useState(null);
-  const error = rules.error ?? owners.error;
+  const [editingRule, setEditingRule] = useState(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [deletingRule, setDeletingRule] = useState(null);
+  const members = useCrmMembers();
+
+  // Fetch the rules using the assignment rules API
+  const rulesQuery = useQuery({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES, queryFn: fetchAssignmentRules });
+  const rules = rulesQuery.data ?? [];
+  const isLoading = rulesQuery.isPending || members.isLoading;
+  const error = rulesQuery.error?.message ?? members.error;
+
+  const ownerOptions = members.owners.map((member) => ({
+    value: member.id,
+    label: member.on_leave ? `${member.member_name} (on leave)` : member.member_name,
+  }));
+
+  // rule: null adds a new one
+  const openForm = (rule) => {
+    setEditingRule(rule);
+    setIsFormOpen(true);
+  };
+  const reload = () => {
+    void rulesQuery.refetch();
+    void members.reload();
+  };
 
   return (
     <CrmSettingsCard
@@ -26,78 +48,49 @@ export function AssignmentRulesCard({ readOnly }) {
       description="Auto-assign imported and API leads. Rules run in priority order; the first match wins. If nothing matches, the fallback owner gets the lead."
       actions={
         readOnly ? null : (
-          <Button type="button" onClick={ruleDialog.openAdd} disabled={rules.isLoading}>
+          <Button type="button" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
             <Plus className="mr-1 size-4" />
             Add rule
           </Button>
         )
       }
     >
-      <div className="mb-4 max-w-sm space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Fallback owner *</span>
-        <ComboBox
-          value={rules.fallbackOwnerId ?? ""}
-          onChange={(next) => next && void rules.setFallbackOwner(next)}
-          options={owners.options}
-          isLoading={owners.isLoading}
-          disabled={readOnly || rules.isSaving}
-          mode="value"
-          placeholder="Select fallback owner"
-          listTitle="Select fallback owner"
-        />
-        {!rules.fallbackOwnerId ? (
-          <p className="text-xs text-amber-700 dark:text-amber-300">
-            Not set — unmatched leads go to the first admin until you pick one.
-          </p>
-        ) : null}
-      </div>
+      <FallbackOwnerField options={ownerOptions} isLoading={members.isLoading} readOnly={readOnly} />
 
-      {rules.isLoading ? <RowsSkeleton /> : null}
-      {!rules.isLoading && error ? (
-        <ErrorBanner
-          message={error}
-          onRetry={() => void Promise.all([rules.reload(), owners.reload()])}
-        />
-      ) : null}
-      {!rules.isLoading && !error && rules.rules.length === 0 ? (
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+
+      {rulesQuery.isLoadingError || members.isLoadingError ? null : isLoading ? (
+        <RowsSkeleton />
+      ) : rules.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">
           No rules yet — every unassigned lead goes to the fallback owner.
           {readOnly ? "" : " Click “Add rule” to route leads by source, campaign, city or service."}
         </p>
-      ) : null}
-      {!rules.isLoading && !error && rules.rules.length > 0 ? (
+      ) : (
         <ul className="divide-y divide-border">
-          {rules.rules.map((rule) => (
+          {rules.map((rule) => (
             <AssignmentRuleRow
               key={rule.id}
               rule={rule}
               readOnly={readOnly}
-              disabled={rules.isSaving}
-              memberName={owners.memberName}
-              onEdit={() => ruleDialog.openEdit(rule)}
-              onDelete={() => setToDelete(rule)}
-              onSetActive={(active) => void rules.setActive(rule, active)}
+              members={members.members}
+              onEdit={() => openForm(rule)}
+              onDelete={() => setDeletingRule(rule)}
             />
           ))}
         </ul>
-      ) : null}
+      )}
 
       {readOnly ? null : (
-        <AssignmentRuleDialog {...ruleDialog.dialog} memberOptions={owners.options} />
+        <AssignmentRuleDialog
+          rule={editingRule}
+          newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
+          memberOptions={ownerOptions}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+        />
       )}
-      <ConfirmationModal
-        open={toDelete !== null}
-        onOpenChange={(open) => !open && setToDelete(null)}
-        title="Delete assignment rule?"
-        description={`"${toDelete?.name ?? ""}" will stop routing leads. Existing owners are not changed.`}
-        confirmLabel="Delete rule"
-        confirmVariant="destructive"
-        loading={rules.isSaving}
-        onConfirm={async () => {
-          if (toDelete) await rules.remove(toDelete);
-          setToDelete(null);
-        }}
-      />
+      <DeleteAssignmentRuleDialog rule={deletingRule} onClose={() => setDeletingRule(null)} />
     </CrmSettingsCard>
   );
 }

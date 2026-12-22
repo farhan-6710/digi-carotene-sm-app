@@ -1,6 +1,6 @@
 import { Pencil } from "lucide-react";
 
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { buildDetailSections, missingLeadFields } from "@/utils/crm/leadDetailRowsUtils";
 import { Button } from "@/components/ui/button";
 

@@ -1,6 +1,6 @@
 import { LeadDealValueField } from "@/components/crm/LeadDealValueField";
 import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { lostReasonOptions } from "@/utils/crm/lostReasonUtils";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { formFieldClassName } from "@/constants/shared/formStyles";

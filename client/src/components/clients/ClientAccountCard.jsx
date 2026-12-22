@@ -6,7 +6,7 @@ import {
 } from "@/constants/clients/clientAccount";
 import { formatClientDate } from "@/utils/clients/clientAccountUtils";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatRupees } from "@/utils/settings/auditLogUtils";
 import { cn } from "@/lib/utils";
 

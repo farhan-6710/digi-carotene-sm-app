@@ -10,7 +10,6 @@ import { RENEWAL_FILTER_PARAM, RENEWAL_FILTER_VALUE } from "@/constants/clients/
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { CrmConfigProvider } from "@/providers/CrmConfigProvider";
 import { fetchClients } from "@/services/clients/clientsService";
 import { isRenewalDueSoon } from "@/utils/clients/clientAccountUtils";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
@@ -54,43 +53,41 @@ export function ClientsManagementPage() {
   );
 
   return (
-    <CrmConfigProvider>
-      <PageLayout
-        heading="Clients Management"
-        description="Manage client companies and contact details. Create projects under each client for social accounts and posts."
-        error={clients.error?.message}
-        onRetry={() => void clients.refetch()}
-        actions={
-          canCreate ? (
-            <Button onClick={() => openForm(null)}>
-              <Plus className="mr-2 size-4" />
-              Add Client
-            </Button>
-          ) : null
-        }
-        dialog={
-          canCreate || canEdit ? (
-            <ClientFormDialog client={editingClient} open={isFormOpen} onOpenChange={setIsFormOpen} />
-          ) : null
-        }
-      >
-        {clients.isLoadingError ? null : (
-          <ClientsTable
-            clients={shownClients}
-            isLoading={clients.isPending}
-            canEdit={canEdit}
-            canDelete={can("clients.delete")}
-            onEditClient={openForm}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
-            searchQuery={searchQuery}
-            onSearchQueryChange={setSearchQuery}
-            renewalOnly={renewalOnly}
-            onRenewalOnlyChange={(isOn) => setRenewal(isOn ? RENEWAL_FILTER_VALUE : "")}
-            emptyAction={canCreate ? { label: "Add client", onClick: () => openForm(null) } : undefined}
-          />
-        )}
-      </PageLayout>
-    </CrmConfigProvider>
+    <PageLayout
+      heading="Clients Management"
+      description="Manage client companies and contact details. Create projects under each client for social accounts and posts."
+      error={clients.error?.message}
+      onRetry={() => void clients.refetch()}
+      actions={
+        canCreate ? (
+          <Button onClick={() => openForm(null)}>
+            <Plus className="mr-2 size-4" />
+            Add Client
+          </Button>
+        ) : null
+      }
+      dialog={
+        canCreate || canEdit ? (
+          <ClientFormDialog client={editingClient} open={isFormOpen} onOpenChange={setIsFormOpen} />
+        ) : null
+      }
+    >
+      {clients.isLoadingError ? null : (
+        <ClientsTable
+          clients={shownClients}
+          isLoading={clients.isPending}
+          canEdit={canEdit}
+          canDelete={can("clients.delete")}
+          onEditClient={openForm}
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          renewalOnly={renewalOnly}
+          onRenewalOnlyChange={(isOn) => setRenewal(isOn ? RENEWAL_FILTER_VALUE : "")}
+          emptyAction={canCreate ? { label: "Add client", onClick: () => openForm(null) } : undefined}
+        />
+      )}
+    </PageLayout>
   );
 }

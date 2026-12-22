@@ -1,61 +1,37 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-export async function fetchPicklists() {
-  const { data, error } = await supabase
-    .from(DB.CRM_PICKLISTS.TABLE)
-    .select(DB.CRM_PICKLISTS.SELECT)
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-  return data ?? [];
-}
+import { API_URL } from "@/constants/API";
 
-export async function createPicklistItem(type, key, label, sortOrder, category) {
-  const { error } = await supabase
-    .from(DB.CRM_PICKLISTS.TABLE)
-    .insert({ type, key, label: label.trim(), sort_order: sortOrder, category });
-  if (error) {
-    throw new Error(error.code === "23505" ? "That value already exists." : error.message);
-  }
-}
-
-export async function updatePicklistItem(id, patch) {
-  const { error } = await supabase.from(DB.CRM_PICKLISTS.TABLE).update(patch).eq("id", id);
-  if (error) throw new Error(error.message ?? "Failed to update value.");
-}
-
+// Get the CRM settings and the values of all picklists: { settings, picklists }
 export async function fetchCrmSettings() {
-  const { data, error } = await supabase
-    .from(DB.CRM_SETTINGS.TABLE)
-    .select(DB.CRM_SETTINGS.SELECT)
-    .maybeSingle();
-  if (error) throw error;
-  return data ?? null;
+  const res = await axios({ url: API_URL.GET_CRM_SETTINGS.url, method: API_URL.GET_CRM_SETTINGS.type });
+  return res.data;
 }
 
-export async function updateCrmSettings(patch) {
-  const { error } = await supabase.from(DB.CRM_SETTINGS.TABLE).update(patch).eq("id", true);
-  if (error) throw new Error(error.message ?? "Failed to save CRM settings.");
+// Change some of the settings. What is not in data stays as it is
+export async function updateCrmSettings(data) {
+  const res = await axios({ url: API_URL.UPDATE_CRM_SETTINGS.url, method: API_URL.UPDATE_CRM_SETTINGS.type, data });
+  return res.data;
 }
 
-export async function fetchAssignmentRules() {
-  const { data, error } = await supabase
-    .from(DB.ASSIGNMENT_RULES.TABLE)
-    .select(DB.ASSIGNMENT_RULES.SELECT)
-    .order("priority", { ascending: true });
-  if (error) throw error;
-  return data ?? [];
+// Add a value to a picklist: { type, label }
+export async function createPicklistItem(data) {
+  const res = await axios({ url: API_URL.CREATE_PICKLIST_ITEM.url, method: API_URL.CREATE_PICKLIST_ITEM.type, data });
+  return res.data;
 }
 
-export async function saveAssignmentRule(rule) {
-  const { id, ...columns } = rule;
-  const { error } = id
-    ? await supabase.from(DB.ASSIGNMENT_RULES.TABLE).update(columns).eq("id", id)
-    : await supabase.from(DB.ASSIGNMENT_RULES.TABLE).insert(columns);
-  if (error) throw new Error(error.message ?? "Failed to save rule.");
+// Change a value of a picklist: { label }, { active } or { category }
+export async function updatePicklistItem(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_PICKLIST_ITEM.url}/${id}`,
+    method: API_URL.UPDATE_PICKLIST_ITEM.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function deleteAssignmentRule(id) {
-  const { error } = await supabase.from(DB.ASSIGNMENT_RULES.TABLE).delete().eq("id", id);
-  if (error) throw new Error(error.message ?? "Failed to delete rule.");
+// Save the order of a picklist: { type, ids }
+export async function updatePicklistOrder(data) {
+  const res = await axios({ url: API_URL.UPDATE_PICKLIST_ORDER.url, method: API_URL.UPDATE_PICKLIST_ORDER.type, data });
+  return res.data;
 }

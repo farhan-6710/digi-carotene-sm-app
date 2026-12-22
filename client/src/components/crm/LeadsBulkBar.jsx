@@ -1,6 +1,6 @@
 import { ChevronDown, Download, RotateCcw, Tag, Trash2 } from "lucide-react";
 
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

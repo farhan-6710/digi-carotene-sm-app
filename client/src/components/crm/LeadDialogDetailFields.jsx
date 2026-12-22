@@ -1,6 +1,6 @@
 import { LeadDealValueField } from "@/components/crm/LeadDealValueField";
 import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { needsExpectedValue } from "@/utils/crm/leadStageUtils";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";

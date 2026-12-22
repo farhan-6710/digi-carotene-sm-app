@@ -1,18 +1,49 @@
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
+
 import { AuditLogFiltersBar } from "@/components/settings/AuditLogFiltersBar";
 import { AuditLogPagination } from "@/components/settings/AuditLogPagination";
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
-import { useAuditLogFilters } from "@/hooks/settings/useAuditLogFilters";
-import { useAuditLogQuery } from "@/hooks/settings/useAuditLogQuery";
-import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
+import { fetchAuditLog } from "@/services/crm/auditLogService";
+import {
+  readAuditFilters,
+  readAuditPage,
+  withAuditFilters,
+  withAuditPage,
+} from "@/utils/settings/auditLogFilters";
 
-/** Settings → Audit log (E7-S3): admins only, newest first, kept for 2 years. */
+// Settings → Audit log: who changed what, newest first. The address holds the filters and the page
 export function AuditLogPanel() {
-  const { filters, page, setFilters, setPage } = useAuditLogFilters();
-  const log = useAuditLogQuery(filters, page);
-  const { lookups, memberOptions } = useAuditValueLookups();
-  const hasFilters = Object.values(filters).some(Boolean);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = readAuditFilters(searchParams);
+  const page = readAuditPage(searchParams);
+  const members = useCrmMembers();
+  const lookups = useAuditValueLookups();
+
+  // Fetch one page of the log using the audit log API
+  const log = useQuery({
+    queryKey: QUERY_KEYS.AUDIT_LOG(filters, page),
+    queryFn: () => fetchAuditLog({ ...filters, page }),
+    // The page buttons stay in place while another page loads
+    placeholderData: keepPreviousData,
+    // A log is always read fresh, so never show an older copy first
+    gcTime: 0,
+  });
+  const isLoading = log.isPending || log.isPlaceholderData;
+  const error = log.error?.message ?? members.error;
+
+  const changeFilters = (changes) =>
+    setSearchParams((current) => withAuditFilters(current, changes), { replace: true });
+  const changePage = (newPage) => setSearchParams((current) => withAuditPage(current, newPage), { replace: true });
+  const reload = () => {
+    void log.refetch();
+    void members.reload();
+  };
 
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
@@ -24,40 +55,35 @@ export function AuditLogPanel() {
         </p>
       </div>
 
-      <AuditLogFiltersBar filters={filters} memberOptions={memberOptions} onChange={setFilters} />
+      <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
 
-      {log.isLoading ? <TableLoadingState /> : null}
-      {!log.isLoading && log.error ? (
-        <ErrorBanner message={log.error} onRetry={() => void log.reload()} />
-      ) : null}
-      {!log.isLoading && !log.error && log.rows.length === 0 ? (
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+
+      {isLoading ? (
+        <TableLoadingState />
+      ) : log.isLoadingError ? null : log.data.rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          {hasFilters
+          {Object.values(filters).some(Boolean)
             ? "No entries match these filters. Clear filters to see everything."
             : "No audit entries yet. Changes to leads and clients will appear here."}
         </p>
-      ) : null}
-      {!log.isLoading && !log.error && log.rows.length > 0 ? (
+      ) : (
         <ul className="divide-y divide-border">
-          {log.rows.map((entry) => (
-            <AuditLogRow
-              key={entry.id}
-              entry={entry}
-              lookups={lookups}
-              showEntity
-              entityName={entry.entity_id ? log.names.get(entry.entity_id) : undefined}
-            />
+          {log.data.rows.map((entry) => (
+            <AuditLogRow key={entry.id} entry={entry} lookups={lookups} showEntity />
           ))}
         </ul>
-      ) : null}
+      )}
 
-      <AuditLogPagination
-        page={page}
-        pageCount={log.pageCount}
-        total={log.total}
-        disabled={log.isLoading}
-        onPageChange={setPage}
-      />
+      {log.data ? (
+        <AuditLogPagination
+          page={log.data.page}
+          pageCount={log.data.page_count}
+          total={log.data.total}
+          disabled={isLoading}
+          onPageChange={changePage}
+        />
+      ) : null}
     </section>
   );
 }

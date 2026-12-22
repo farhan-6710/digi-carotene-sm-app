@@ -6,7 +6,7 @@ import { SCOPE_ALL, SCOPE_ME, TODAY_TAB_PARAM } from "@/constants/crm/today";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useLeadsQuery } from "@/hooks/crm/useLeadsQuery";
 import { useMyDayQuery } from "@/hooks/crm/useMyDayQuery";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { goingCold, noNextStep } from "@/utils/crm/todayUtils";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 

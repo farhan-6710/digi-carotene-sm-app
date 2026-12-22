@@ -5,7 +5,7 @@ import * as P from "@/app/routes/teamPages";
 import { teamGrowthChildRoutes } from "@/app/routes/growthRoutes";
 import { TeamIndexRedirect } from "@/components/auth/TeamIndexRedirect";
 import { TeamRoute } from "@/components/auth/TeamRoute";
-import { CrmAccessGate } from "@/components/crm/CrmAccessGate";
+import { CrmRoute } from "@/components/auth/CrmRoute";
 import { CrmLayout } from "@/components/crm/CrmLayout";
 import { CRM_TRANSITION_HANDLE } from "@/constants/crm/navigation";
 import { TODAY_PATH, WON_LEADS_PATH } from "@/constants/routes/crmRoutes";
@@ -46,7 +46,7 @@ const teamPageRoutes = [
   { path: "tasks/:taskId/subtasks/:subtaskId", element: <P.TaskPage /> },
   { path: "tasks/:taskId", element: <P.TaskPage /> },
   { path: "tasks-management/*", element: <LegacyTasksRedirect /> },
-  { path: "crm", element: <CrmAccessGate />, children: crmRoutes },
+  { path: "crm", element: <CrmRoute />, children: crmRoutes },
   { path: "production-planner", element: <P.ProductionPlannerPage /> },
   { path: "production-planner/:planId", element: <P.ProductionPlanDetailPage /> },
   { path: "shoot-bookings", element: <P.ShootBookingsPage /> },

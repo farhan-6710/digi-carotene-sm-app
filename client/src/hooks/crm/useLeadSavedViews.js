@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { createSavedView, deleteSavedView, fetchSavedViews } from "@/services/crm/crmPreferencesService";
+import { createSavedView, deleteSavedView, fetchSavedViews } from "@/services/crm/leadSavedViewsService";
 import { useFetch } from "@/hooks/shared/useFetch";
 import { showToast } from "@/utils/shared/showToast";
 

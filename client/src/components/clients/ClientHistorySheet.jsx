@@ -22,7 +22,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
     queryFn: () => fetchClientHistory(clientId),
     enabled: open,
   });
-  const { lookups } = useAuditValueLookups();
+  const lookups = useAuditValueLookups();
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

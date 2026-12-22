@@ -5,10 +5,16 @@ import { vi } from "vitest";
 
 import { handleErrors } from "../lib/handleErrors";
 import { requireUser } from "../lib/requireUser";
+import assignmentRules from "../routes/assignmentRules";
+import auditLog from "../routes/auditLog";
 import auth from "../routes/auth";
 import chats from "../routes/chats";
 import clients from "../routes/clients";
+import crmPicklists from "../routes/crmPicklists";
+import crmPreferences from "../routes/crmPreferences";
+import crmSettings from "../routes/crmSettings";
 import devProjects from "../routes/devProjects";
+import leads from "../routes/leads";
 import messages from "../routes/messages";
 import notifications from "../routes/notifications";
 import otherProjects from "../routes/otherProjects";
@@ -17,6 +23,7 @@ import posts from "../routes/posts";
 import productionPlans from "../routes/productionPlans";
 import projectAssignments from "../routes/projectAssignments";
 import projects from "../routes/projects";
+import salesOverview from "../routes/salesOverview";
 import share from "../routes/share";
 import shootBookings from "../routes/shootBookings";
 import teamMembers from "../routes/teamMembers";
@@ -79,6 +86,13 @@ app.use("/messages", requireUser, messages);
 app.use("/chats", requireUser, chats);
 app.use("/notifications", requireUser, notifications);
 app.use("/todos", requireUser, todos);
+app.use("/assignment-rules", requireUser, assignmentRules);
+app.use("/audit-log", requireUser, auditLog);
+app.use("/crm-picklists", requireUser, crmPicklists);
+app.use("/crm-preferences", requireUser, crmPreferences);
+app.use("/crm-settings", requireUser, crmSettings);
+app.use("/leads", requireUser, leads);
+app.use("/sales-overview", requireUser, salesOverview);
 app.use(handleErrors);
 
 export function send(method, url, { body, token, address = "10.0.0.1" } = {}) {

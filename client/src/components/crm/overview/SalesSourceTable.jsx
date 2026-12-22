@@ -10,7 +10,7 @@ import {
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { formatPercent } from "@/utils/crm/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { QUALIFIED_STAGES } from "@/constants/crm/leadStages";
 import { Progress } from "@/components/ui/progress";
 

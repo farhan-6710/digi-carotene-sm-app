@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { fetchEntityAuditLog } from "@/services/crm/auditLogService";
+import { fetchEntityAuditLog } from "@/services/crm/leadHistoryService";
 import { fetchLeadAttachments } from "@/services/crm/leadAttachmentsService";
 import { fetchLeadCalls } from "@/services/crm/leadCallsService";
 import { fetchLeadMeetings } from "@/services/crm/leadMeetingsService";

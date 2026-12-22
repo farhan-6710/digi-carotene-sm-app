@@ -1,4 +1,5 @@
 import { ACCOUNT_API } from "@/constants/api-addresses/accountApi";
+import { CRM_API } from "@/constants/api-addresses/crmApi";
 import { MESSAGES_API } from "@/constants/api-addresses/messagesApi";
 import { PEOPLE_API } from "@/constants/api-addresses/peopleApi";
 import { POSTS_API } from "@/constants/api-addresses/postsApi";
@@ -13,4 +14,5 @@ export const API_URL = {
   ...POSTS_API,
   ...PRODUCTION_API,
   ...MESSAGES_API,
+  ...CRM_API,
 };

@@ -6,13 +6,3 @@ export const LEAD_SYSTEM_VIEWS = [
   { id: "overdue", name: "Overdue follow-ups", query: "followUp=overdue&sort=next_follow_up&dir=asc" },
   { id: "won_month", name: "Won this month", query: "stage=won&moved=this_month" },
 ];
-
-/** Matches the column defaults in migration 104 (used before the user has a row). */
-export const DEFAULT_CRM_USER_PREFERENCES = {
-  lead_columns: [],
-  leads_view: "list",
-  follow_up_reminders: true,
-  overdue_digest: true,
-  new_lead_assigned: true,
-  email_reminders: false,
-};

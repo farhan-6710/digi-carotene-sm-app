@@ -1,72 +1,55 @@
-import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CRM_PICKLIST_DESCRIPTIONS, CRM_PICKLIST_TYPE_LABELS } from "@/constants/crm/crmSettings";
+import { AddPicklistValueForm } from "@/components/crm/settings/AddPicklistValueForm";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PicklistItemRow } from "@/components/crm/settings/PicklistItemRow";
-import { usePicklistEditor } from "@/hooks/crm/usePicklistEditor";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { Button } from "@/components/ui/button";
+import { CRM_PICKLIST_DESCRIPTIONS, CRM_PICKLIST_TYPE_LABELS } from "@/constants/crm/crmSettings";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { updatePicklistOrder } from "@/services/crm/crmSettingsService";
+import { moveItem } from "@/utils/crm/crmSettingsUtils";
+import { showToast } from "@/utils/shared/showToast";
 
+// The values of one picklist, such as the lead sources. A value is switched off, never deleted
 export function PicklistEditorCard({ type, readOnly }) {
-  const editor = usePicklistEditor(type);
-  const [newLabel, setNewLabel] = useState("");
-  const title = CRM_PICKLIST_TYPE_LABELS[type];
+  const queryClient = useQueryClient();
+  const { picklists } = useCrmConfig();
+  const items = picklists.filter((item) => item.type === type);
 
-  const handleAdd = async () => {
-    if (await editor.add(newLabel)) setNewLabel("");
-  };
+  // Save the new order using the picklists API
+  const orderMutation = useMutation({
+    mutationFn: (newItems) => updatePicklistOrder({ type, ids: newItems.map((item) => item.id) }),
+    onSuccess: () => {
+      showToast("success", "Order saved.");
+      // Wait for the new order, so the next move starts from it
+      return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SETTINGS });
+    },
+    onError: (error) => showToast("error", error.message),
+  });
 
   return (
-    <CrmSettingsCard
-      title={title}
-      description={CRM_PICKLIST_DESCRIPTIONS[type]}
-    >
-      {editor.items.length === 0 ? (
+    <CrmSettingsCard title={CRM_PICKLIST_TYPE_LABELS[type]} description={CRM_PICKLIST_DESCRIPTIONS[type]}>
+      {items.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">
           No values yet.{readOnly ? "" : " Add the first one below."}
         </p>
       ) : (
         <ul className="divide-y divide-border">
-          {editor.items.map((item, index) => (
+          {items.map((item, index) => (
             <PicklistItemRow
-              key={`${item.id}:${item.label}`}
+              key={item.id}
               item={item}
               isFirst={index === 0}
-              isLast={index === editor.items.length - 1}
-              disabled={editor.isSaving}
+              isLast={index === items.length - 1}
+              isMoving={orderMutation.isPending}
               readOnly={readOnly}
-              onRename={(label) => void editor.rename(item, label)}
-              onSetActive={(active) => void editor.setActive(item, active)}
-              onSetCategory={(category) => void editor.setCategory(item, category)}
-              onMove={(direction) => void editor.move(index, direction)}
+              onMove={(direction) => orderMutation.mutate(moveItem(items, index, direction))}
             />
           ))}
         </ul>
       )}
 
-      {readOnly ? null : (
-        <form
-          className="mt-3 flex flex-wrap items-end gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void handleAdd();
-          }}
-        >
-          <label className="min-w-48 flex-1 text-xs font-semibold text-muted-foreground">
-            New value
-            <input
-              value={newLabel}
-              onChange={(event) => setNewLabel(event.target.value)}
-              placeholder="Label"
-              disabled={editor.isSaving}
-              className={formFieldClassName}
-            />
-          </label>
-          <Button type="submit" disabled={!newLabel.trim() || editor.isSaving}>
-            Add
-          </Button>
-        </form>
-      )}
+      {readOnly ? null : <AddPicklistValueForm type={type} />}
     </CrmSettingsCard>
   );
 }

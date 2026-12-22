@@ -5,7 +5,7 @@ import { LeadHistorySheet } from "@/components/crm/LeadHistorySheet";
 import { LeadMergeDialog } from "@/components/crm/LeadMergeDialog";
 import { LeadNextStepDialog } from "@/components/crm/LeadNextStepDialog";
 import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
 /** Every dialog and sheet opened from the lead detail page. */

@@ -1,14 +1,5 @@
-export const AUDIT_LOG_PAGE_SIZE = 25;
-
-/** URL params for the global audit log filters. */
-export const AUDIT_LOG_PARAMS = {
-  actor: "actor",
-  entity: "entity",
-  action: "action",
-  from: "from",
-  to: "to",
-  page: "page",
-};
+// The filters of the audit log. The address of the page and the server use the same names
+export const AUDIT_LOG_FILTERS = ["actor", "entity", "action", "from", "to"];
 
 export const AUDIT_ENTITY_OPTIONS = [
   { value: "lead", label: "Lead" },
