@@ -2,6 +2,16 @@
 
 Change anything here only with the owner's approval.
 
+## After the refactor
+
+The [Express server](./ARCHITECTURE.md#the-refactor) adds a check; it does not replace the ones below.
+
+- Every route needs a valid login token, except `/health`, the sign-in routes and the share links.
+- The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
+- Only the addresses in `CLIENT_ORIGIN` may call it from a browser. Sign-in, share links and Pulse have rate limits.
+- Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
+- `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.
+
 ## Login
 
 Supabase Auth: email and password, or Google. The session is kept by Supabase's default storage (`localStorage`).

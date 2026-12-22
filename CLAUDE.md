@@ -1,6 +1,8 @@
 # Digi Carotene
 
-Team and client portal for a digital marketing agency. React 19, Vite, TypeScript, Supabase, shadcn/ui, Bun.
+Team and client portal for a digital marketing agency. React 19, Vite, Supabase, shadcn/ui, Bun.
+
+**Being refactored** to a plain JavaScript `client/` (React, axios, TanStack Query) and `server/` (Express), with no edge functions. Work on the `dev` branch; no database changes. Today the app is still TypeScript in `src/`. Read [the refactor](docs/ARCHITECTURE.md#the-refactor) before writing code. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
 
 @docs/RULES.md
 
@@ -16,7 +18,7 @@ Team and client portal for a digital marketing agency. React 19, Vite, TypeScrip
 - UI work: docs/DESIGN.md
 - Login, roles, RLS: docs/SECURITY.md
 - Keys, setup, commands: README.md
-- Hosting, deploys, migrations, edge functions, Meta and Google setup: docs/DEPLOY.md
+- Hosting, deploys, migrations, Meta and Google setup: docs/DEPLOY.md
 - Status and to-dos: docs/TASKS.md
 - Manager specs (never edit): docs/product/
 

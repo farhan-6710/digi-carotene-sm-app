@@ -1,5 +1,47 @@
 # Architecture
 
+## The refactor
+
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Nothing has moved yet:** the sections below this one describe the live app. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+
+```
+Browser (React, static files on Hostinger)
+  └─► Express server on Render ─┬─► Supabase: logins, Postgres, files (as the signed-in user, so RLS applies)
+                                ├─► Meta and Google Ads
+                                └─► Gemini: Pulse
+```
+
+| Now | After |
+|-----|-------|
+| TypeScript in `src/` | JavaScript in `client/` and `server/`, each with its own `package.json` |
+| `features/<feature>/{components,hooks,…}` | `pages/`, `components/<area>/`, `services/<area>/`, `hooks/`, `utils/`, `constants/` |
+| Services call Supabase | Services call our API with axios |
+| `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
+| Names such as `ShellSidebar`, `Phantom`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `Sidebar`, `LoadingSkeleton`, `syncMetaAds` |
+| Supabase session in the browser | Login through the server's `/auth` routes; tokens stay in `localStorage` |
+| Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
+| Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
+| `config.php` and `public-config.php` | `server/.env`; the client needs only `VITE_API_URL` |
+
+```
+client/src/
+  app/          routes, one file per portal
+  pages/        one file per page
+  components/   one folder per area, plus shared/, layout/ and ui/ (shadcn)
+  services/     the API calls, one function per endpoint
+  constants/    API.js (addresses), query keys, options and texts
+  hooks/ utils/ providers/ lib/
+server/
+  index.js      starts the server, lists the routes, turns errors into messages
+  routes/       addresses, one file per area
+  controllers/  what each address does
+  lib/          what the controllers share: requireUser, supabase, rateLimits, socket
+  growth/       Meta and Google calls, and the sync
+  assistant/    what Pulse is told, and the call to Gemini
+```
+
+Local addresses: client `http://localhost:5173`, server `http://localhost:4000`. `bun run dev` in `server/` prints `Server running on http://localhost:4000`.
+
 ## How it works
 
 A React app that runs entirely in the browser and talks straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
@@ -111,7 +153,8 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 | Decision | Why |
 |----------|-----|
-| Server code only to hide a key | The site deploys as static files with one push, and there is no server to run or patch |
+| Move to an Express server (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow. It replaces "server code only to hide a key" |
+| The new server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
 | Keys in `config.php`, not in the build | A key change needs no rebuild, and the public repo holds no values |
 | One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; it is Supabase's default |
