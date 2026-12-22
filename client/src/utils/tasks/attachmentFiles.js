@@ -1,5 +1,3 @@
-import { MAX_ATTACHMENT_BYTES } from "@/constants/tasks/attachments";
-
 const UNITS = ["B", "KB", "MB", "GB"];
 
 /** 1536 -> "1.5 KB". */
@@ -21,21 +19,6 @@ export function fileKind(mimeType, fileName) {
   if (mime.startsWith("video/")) return "video";
   if (mime === "application/pdf" || fileName.toLowerCase().endsWith(".pdf")) return "pdf";
   return "file";
-}
-
-/** A friendly message when the file is too big or empty; null when it may be uploaded. */
-export function fileSizeError(file) {
-  if (file.size === 0) return `"${file.name}" is empty.`;
-  if (file.size > MAX_ATTACHMENT_BYTES) {
-    return `"${file.name}" is ${formatFileSize(file.size)}. Files can be up to ${formatFileSize(MAX_ATTACHMENT_BYTES)}.`;
-  }
-  return null;
-}
-
-/** Storage path: {task id}/{uuid}-{safe file name}. The first segment is what the bucket policies check. */
-export function buildStoragePath(taskId, fileName, uniqueId) {
-  const safe = fileName.replace(/[^\w.-]+/g, "_").slice(-100) || "file";
-  return `${taskId}/${uniqueId}-${safe}`;
 }
 
 /** The uploader, or manager level, may delete. */

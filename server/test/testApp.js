@@ -1,7 +1,5 @@
 import express from "express";
-import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import inject from "light-my-request";
-import { vi } from "vitest";
 
 import { handleErrors } from "../lib/handleErrors";
 import { requireUser } from "../lib/requireUser";
@@ -32,45 +30,16 @@ import projects from "../routes/projects";
 import salesOverview from "../routes/salesOverview";
 import share from "../routes/share";
 import shootBookings from "../routes/shootBookings";
+import taskAttachments from "../routes/taskAttachments";
 import taskChecklistItems from "../routes/taskChecklistItems";
+import taskComments from "../routes/taskComments";
 import taskDependencies from "../routes/taskDependencies";
 import taskSavedViews from "../routes/taskSavedViews";
 import tasks from "../routes/tasks";
 import teamMembers from "../routes/teamMembers";
 import todos from "../routes/todos";
 
-export const USER_ID = "6f1c1d5e-0000-4000-8000-000000000001";
-
-// Supabase's signing key, made for this test run
-const { publicKey, privateKey } = await generateKeyPair("ES256");
-const publicJwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "ES256" };
-
-// A login token as Supabase signs them. Pass `key` or `expires` to make a bad one
-export function makeToken({ key = privateKey, expires = "1h" } = {}) {
-  return new SignJWT({ role: "authenticated" })
-    .setProtectedHeader({ alg: "ES256", kid: "test" })
-    .setSubject(USER_ID)
-    .setIssuer(`${process.env.SUPABASE_URL}/auth/v1`)
-    .setAudience("authenticated")
-    .setExpirationTime(expires)
-    .sign(key);
-}
-
-// Stands in for Supabase and returns the calls it got. `answers`: "/path" or "METHOD /path" to [status, body, headers]
-export function fakeSupabase(answers = {}) {
-  const calls = [];
-  vi.stubGlobal("fetch", async (input, options = {}) => {
-    const { pathname, search } = new URL(input);
-    if (pathname.endsWith("/jwks.json")) return Response.json({ keys: [publicJwk] });
-
-    const path = pathname + search;
-    calls.push({ method: options.method, path, body: options.body ? JSON.parse(options.body) : null });
-    const isMatch = (start) => path.startsWith(start) || `${options.method} ${path}`.startsWith(start);
-    const [status, body, headers] = answers[Object.keys(answers).find(isMatch)] ?? [200, {}];
-    return Response.json(body, { status, headers });
-  });
-  return calls;
-}
+export { fakeSupabase, makeToken, USER_ID } from "./fakeSupabase";
 
 // Sends a request to the routes without opening a port
 const app = express();
@@ -108,7 +77,9 @@ app.use("/lead-follow-ups", requireUser, leadFollowUps);
 app.use("/lead-meetings", requireUser, leadMeetings);
 app.use("/lead-notes", requireUser, leadNotes);
 app.use("/sales-overview", requireUser, salesOverview);
+app.use("/task-attachments", requireUser, taskAttachments);
 app.use("/task-checklist-items", requireUser, taskChecklistItems);
+app.use("/task-comments", requireUser, taskComments);
 app.use("/task-dependencies", requireUser, taskDependencies);
 app.use("/task-saved-views", requireUser, taskSavedViews);
 app.use("/tasks", requireUser, tasks);

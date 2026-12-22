@@ -1,41 +1,88 @@
 import { useState } from "react";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { AttachmentItem } from "@/components/tasks/AttachmentItem";
-import { useTaskAttachments } from "@/hooks/tasks/useTaskAttachments";
-import { formatFileSize } from "@/utils/tasks/attachmentFiles";
-import { MAX_ATTACHMENT_BYTES } from "@/constants/tasks/attachments";
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { FileDropZone } from "@/components/tasks/FileDropZone";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { AttachmentItem } from "@/components/tasks/AttachmentItem";
+import { FileDropZone } from "@/components/tasks/FileDropZone";
+import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { MAX_ATTACHMENT_BYTES } from "@/constants/tasks/attachments";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { deleteTaskAttachment, fetchTaskAttachments } from "@/services/tasks/taskAttachmentsService";
+import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { showToast } from "@/utils/shared/showToast";
+import { canDeleteAttachment, formatFileSize } from "@/utils/tasks/attachmentFiles";
+import { uploadTaskFiles } from "@/utils/tasks/uploadTaskFiles";
 
+const NO_FILES = [];
+const HINT = `or drop files here (up to ${formatFileSize(MAX_ATTACHMENT_BYTES)} each)`;
+
+// The files of an open task and of its comments: add, open, download and delete
 export function TaskAttachments({ task }) {
-  const files = useTaskAttachments(task.id, task.version);
+  const queryClient = useQueryClient();
+  const { teamMemberId, teamRole } = useAuth();
   const [toDelete, setToDelete] = useState(null);
-  const { attachments, isLoading, error } = files;
+
+  // Fetch the files using the tasks API
+  const filesQuery = useQuery({
+    queryKey: QUERY_KEYS.TASK_ATTACHMENTS(task.id),
+    queryFn: () => fetchTaskAttachments(task.id),
+  });
+  const files = filesQuery.data ?? NO_FILES;
+  const reload = () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASK_ATTACHMENTS(task.id) });
+
+  // Add files. Each one that fails has shown its own message
+  const uploadMutation = useMutation({
+    mutationFn: (newFiles) => uploadTaskFiles({ taskId: task.id, files: newFiles }),
+    onSuccess: async (added) => {
+      if (added === 0) return;
+      showToast("success", added === 1 ? "File uploaded." : `${added} files uploaded.`);
+      await reload();
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteTaskAttachment,
+    onSuccess: async () => {
+      await reload();
+      showToast("success", "File deleted.");
+    },
+    onError: (error) => showToast("error", error.message),
+    onSettled: () => setToDelete(null),
+  });
+
+  const viewer = { teamMemberId, isManager: isAdminOrManagerRole(teamRole) };
 
   return (
-    <TaskPanel title="Attachments" count={attachments.length > 0 ? attachments.length : undefined}>
-      {error ? <ErrorBanner message={error} /> : null}
-      {files.canUpload ? (
-        <FileDropZone onFiles={(list) => void files.upload(list)} isBusy={files.isUploading} hint={`or drop files here (up to ${formatFileSize(MAX_ATTACHMENT_BYTES)} each)`} />
+    <TaskPanel title="Attachments" count={files.length > 0 ? files.length : undefined}>
+      {filesQuery.isError ? (
+        <ErrorBanner message={filesQuery.error.message} onRetry={() => void filesQuery.refetch()} />
       ) : null}
-      {isLoading && attachments.length === 0 ? <RowsSkeleton rows={2} /> : null}
-      {!isLoading && !error && attachments.length === 0 ? <p className="text-sm text-muted-foreground">No files yet.</p> : null}
+      {teamMemberId ? <FileDropZone onFiles={uploadMutation.mutate} isBusy={uploadMutation.isPending} hint={HINT} /> : null}
+      {filesQuery.isPending ? <RowsSkeleton rows={2} /> : null}
+      {filesQuery.isSuccess && files.length === 0 ? <p className="text-sm text-muted-foreground">No files yet.</p> : null}
       <ul className="space-y-1.5">
-        {attachments.map((item) => (
-          <AttachmentItem key={item.id} attachment={item} canDelete={files.canDelete(item)} onDelete={setToDelete} isDeleting={files.isDeleting(item)} />
+        {files.map((file) => (
+          <AttachmentItem
+            key={file.id}
+            attachment={file}
+            canDelete={canDeleteAttachment(file, viewer)}
+            onDelete={setToDelete}
+            isDeleting={deleteMutation.isPending && deleteMutation.variables === file.id}
+          />
         ))}
       </ul>
       <ConfirmationModal
-        open={Boolean(toDelete)} onOpenChange={(open) => (open ? undefined : setToDelete(null))}
-        title="Delete this file?" description={`"${toDelete?.file_name ?? ""}" will be removed from the task.`}
-        confirmLabel="Delete" confirmVariant="destructive" loading={toDelete ? files.isDeleting(toDelete) : false}
-        onConfirm={async () => {
-          if (toDelete) await files.remove(toDelete);
-          setToDelete(null);
-        }}
+        open={Boolean(toDelete)}
+        onOpenChange={(open) => (open ? undefined : setToDelete(null))}
+        title="Delete this file?"
+        description={`"${toDelete?.file_name ?? ""}" will be removed from the task.`}
+        confirmLabel="Delete"
+        confirmVariant="destructive"
+        loading={deleteMutation.isPending}
+        onConfirm={() => deleteMutation.mutate(toDelete.id)}
       />
     </TaskPanel>
   );

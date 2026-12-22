@@ -20,7 +20,7 @@ export function TaskListCell({ task, column }) {
           <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             <span className="min-w-0 truncate">{task.title}</span>
             <TaskBlockedLock blockers={task.blocked_by} />
-            <TaskUnreadBadge taskId={task.id} />
+            <TaskUnreadBadge unread={task.unread} />
           </p>
           {task.description ? <p className="mt-0.5 truncate text-xs text-muted-foreground">{task.description}</p> : null}
         </div>

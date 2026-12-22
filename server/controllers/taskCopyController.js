@@ -1,6 +1,7 @@
 import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { notifyNewTask } from "../lib/notifyNewTask";
 import { insertTask } from "../lib/saveTask";
+import { io } from "../lib/socket";
 import { toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 
 const COLUMNS = `id, title, description, priority, type, client_visible, due_at, due_has_time,
@@ -65,5 +66,6 @@ export async function copyTask(req, res) {
       failed_subtasks += 1;
     }
   }
+  io.emit("tasks-changed");
   res.status(201).json({ ...copy, failed_subtasks });
 }

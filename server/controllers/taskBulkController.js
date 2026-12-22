@@ -1,4 +1,5 @@
 import { isId } from "../lib/checkId";
+import { io } from "../lib/socket";
 
 // What each action needs. "restore" puts back the values that an earlier change answered as `previous`
 const VALUES = {
@@ -43,6 +44,7 @@ export async function updateTasksInBulk(req, res) {
   const { data } = await res.locals.supabase
     .rpc("task_bulk", { p_task_ids: ids, p_action: action, p_payload: newValues })
     .throwOnError();
+  if (data.some((result) => result.ok)) io.emit("tasks-changed");
 
   // Log a raw database text, and send one that people understand
   const results = data.map((result) => {

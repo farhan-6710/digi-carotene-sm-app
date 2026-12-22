@@ -4,6 +4,7 @@ import express from "express";
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
 import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
+import { io } from "./lib/socket";
 import assignmentRules from "./routes/assignmentRules";
 import auditLog from "./routes/auditLog";
 import auth from "./routes/auth";
@@ -32,7 +33,9 @@ import projects from "./routes/projects";
 import salesOverview from "./routes/salesOverview";
 import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
+import taskAttachments from "./routes/taskAttachments";
 import taskChecklistItems from "./routes/taskChecklistItems";
+import taskComments from "./routes/taskComments";
 import taskDependencies from "./routes/taskDependencies";
 import taskSavedViews from "./routes/taskSavedViews";
 import tasks from "./routes/tasks";
@@ -95,7 +98,9 @@ app.use("/lead-follow-ups", leadFollowUps);
 app.use("/lead-meetings", leadMeetings);
 app.use("/lead-notes", leadNotes);
 app.use("/sales-overview", salesOverview);
+app.use("/task-attachments", taskAttachments);
 app.use("/task-checklist-items", taskChecklistItems);
+app.use("/task-comments", taskComments);
 app.use("/task-dependencies", taskDependencies);
 app.use("/task-saved-views", taskSavedViews);
 app.use("/tasks", tasks);
@@ -106,7 +111,10 @@ app.use((_req, res) => {
 
 app.use(handleErrors);
 
-app.listen(PORT, (error) => {
+const server = app.listen(PORT, (error) => {
   if (error) throw error; // such as a port that is already in use
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// Live updates use the same address and port
+io.attach(server);

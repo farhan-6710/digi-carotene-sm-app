@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { io } from "../lib/socket";
 import { findDueProblem } from "../lib/taskColumns";
 
 const ACTIONS = [
@@ -31,6 +32,7 @@ export async function updateTaskStatus(req, res) {
     return res.status(409).json({ error: error.message, code: error.details });
   }
   if (error) throw error;
+  io.emit("tasks-changed");
   res.json({ success: true });
 }
 
@@ -48,5 +50,6 @@ export async function updateTaskDue(req, res) {
       p_reason: cleanText(reason),
     })
     .throwOnError();
+  io.emit("tasks-changed");
   res.json({ success: true });
 }

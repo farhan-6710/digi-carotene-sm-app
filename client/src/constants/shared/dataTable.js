@@ -1,9 +1,9 @@
 /** Fixed min track width so mobile keeps a real table + horizontal scroll (no stacked cards). */
 export const DATA_TABLE_MIN_WIDTH_CLASS = "min-w-[44rem]";
 
-/** Wide table wrapper — horizontal scroll without rubber-band at edges. */
+/** Wide table wrapper: horizontal scroll without rubber-band at edges. `relative` keeps hidden labels inside it. */
 export const TABLE_HORIZONTAL_SCROLL_CLASS =
-  "max-w-full overflow-x-auto overscroll-x-none";
+  "relative max-w-full overflow-x-auto overscroll-x-none";
 
 /**
  * Header and body use separate grids with the same template. Without this,

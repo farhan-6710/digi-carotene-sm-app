@@ -1,13 +1,3 @@
-// Central map of database tables and the columns each service reads.
-// Use it like: DB.TASKS.TABLE and DB.TASKS.SELECT.
-// Each domain lives in services/db/; this file only joins them.
-
-import { CORE_TABLES } from "@/services/db/coreTables";
-import { GROWTH_TABLES } from "@/services/db/growthTables";
-import { TASK_TABLES } from "@/services/db/taskTables";
-
-export const DB = {
-  ...CORE_TABLES,
-  ...GROWTH_TABLES,
-  ...TASK_TABLES,
-};
+// Central map of the Growth tables and the columns each service reads, for the services that still ask Supabase directly.
+// Use it like: DB.X.TABLE and DB.X.SELECT.
+export { GROWTH_TABLES as DB } from "@/services/db/growthTables";

@@ -1,9 +1,7 @@
-import { useTaskUnread } from "@/hooks/tasks/useTaskUnread";
 import { unreadLabel } from "@/utils/tasks/taskUnread";
 
-/** A small count of comments you have not read on a task; nothing when there are none. */
-export function TaskUnreadBadge({ taskId }) {
-  const unread = useTaskUnread(taskId);
+// A small count of the comments you have not read on a task; nothing when there are none
+export function TaskUnreadBadge({ unread }) {
   if (unread === 0) return null;
   const text = `${unread} unread ${unread === 1 ? "comment" : "comments"}`;
   return (

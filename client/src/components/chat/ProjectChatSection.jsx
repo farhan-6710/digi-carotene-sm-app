@@ -15,11 +15,6 @@ import {
 } from "@/services/chat/projectMessagesService";
 import { canUseProjectChat, getProjectChatPeople } from "@/utils/chat/projectChatAccess";
 
-const toMentionColumns = ({ mentionedTeamMemberIds, mentionedClientIds }) => ({
-  mentioned_team_member_ids: mentionedTeamMemberIds,
-  mentioned_client_ids: mentionedClientIds,
-});
-
 // The chat on the page of a social media project. Only its own people see it
 export function ProjectChatSection({ project, teamMembers }) {
   const queryClient = useQueryClient();
@@ -45,13 +40,10 @@ export function ProjectChatSection({ project, teamMembers }) {
     return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECT_MESSAGES(project.id) });
   };
 
-  const { threadProps } = useChatThread({
-    api: {
-      create: (body, mentions) =>
-        createProjectMessage({ project_id: project.id, body, ...toMentionColumns(mentions) }),
-      update: (messageId, body, mentions) => updateProjectMessage(messageId, { body, ...toMentionColumns(mentions) }),
-      remove: deleteProjectMessage,
-    },
+  const chatProps = useChatThread({
+    createMessage: (data) => createProjectMessage({ project_id: project.id, ...data }),
+    updateMessage: updateProjectMessage,
+    deleteMessage: deleteProjectMessage,
     chatParticipants: people,
     reload: refreshChat,
     setError: setSaveError,
@@ -80,7 +72,7 @@ export function ProjectChatSection({ project, teamMembers }) {
         currentTeamMemberId={teamMemberId}
         currentClientId={clientId}
         chatParticipants={people}
-        {...threadProps}
+        {...chatProps}
         onRefresh={() => void messages.refetch()}
         isRefreshing={messages.isFetching}
       />

@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { getTeamMember } from "../lib/getTeamMember";
 import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/smProjectColumns";
+import { io } from "../lib/socket";
 
 const TEAM_TABLE = "sm_project_team_members";
 const COLUMNS = `id, project_name, client_id, socials, manager_id, start_date, eta_date, is_active,
@@ -104,5 +105,6 @@ export async function deleteProject(req, res) {
   }
   if (error) throw error;
   if (!data.length) return res.status(404).json(NOT_FOUND);
+  io.emit("tasks-changed"); // the tasks of the project go with it
   res.json({ success: true });
 }

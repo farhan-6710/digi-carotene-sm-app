@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but Growth. Comments, unread numbers, files and live updates of tasks, and Growth still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but Growth. Only Growth and Pulse still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -14,9 +14,8 @@ Browser (React, static files on Vercel)
 | Now | After |
 |-----|-------|
 | Services call Supabase (all but the areas that have moved) | Services call our API with axios |
-| `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
+| `useFetch` | `useQuery`, `useMutation` |
 | Area names such as `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `syncMetaAds` |
-| Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
 | `config.php` and `public-config.php` | No PHP. The Supabase values are only in `server/.env`; the client needs only `VITE_API_URL` |
@@ -46,13 +45,13 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm) and [tasks](#tasks) go through our Express server; task comments, files and live updates, and Growth still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm) and [tasks](#tasks) go through our Express server; only Growth and Pulse still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos and the CRM; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the CRM and tasks with their live updates; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
-  ├─ Supabase                 → data, files, realtime; row level security decides access
+  ├─ Supabase                 → Growth data, and task files through a link from our server; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
   └─ growth-proxy  (edge)     → Meta and Google Ads, with the hidden tokens
 ```
@@ -61,7 +60,7 @@ Browser (React app, static files on Hostinger)
 |-------|--------|
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
 | Language, build | JavaScript, Vite 8, Bun. Only the edge functions are TypeScript |
-| Backend | Supabase: Postgres, Auth, Storage, Realtime |
+| Backend | Supabase: Postgres, Auth, Storage |
 | Server | Express 5 on Bun. Until the refactor is done also one PHP file and two edge functions. No crons |
 
 ## Login and the bridge
@@ -203,7 +202,7 @@ An admin, or the manager of a social media project or production plan, copies a 
 - `projects` and `tasks` have one row for each project or task where the person wrote, with their latest message. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
 - The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
 - Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
-- The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still [on the bridge](#tasks).
+- The chat of a [task](#comments-files-and-live-updates) looks the same and shares `TaskChat` and `useChatThread`.
 - A task key such as `DC-12` in a message is a link with the status of the task. All keys of a chat are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
 
 ## Client portal
@@ -300,7 +299,7 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 | `PUT /tasks/bulk` | change many. Answers for each task if it worked, with its old values for "Undo" |
 | `GET`, `POST /task-saved-views`, `DELETE /task-saved-views/:id` | the member's own saved views and those that teammates share |
 
-- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, and tells the unread numbers, which are still on the bridge, with a window event. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
+- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, with the unread numbers, comments and files. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
 - `OpenTask` loads one task by id or key and shows it, on the page and in the drawer. A missing task and one the person may not open give the same "Task not found."
 - The title and the priority are saved at once with the new value on screen. A failed save puts the old value back.
 - The lists load everything once and filter in the browser. The filters live in the address (`useTaskListFilters`).
@@ -309,7 +308,23 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 - A new task whose people can't be saved is removed again, so trying again never makes a second one.
 - Due times are saved as one moment (`due_at`). 7:00 PM means the end of the day (`due_has_time` is false).
 - The shape of a task is made in one place, `server/lib/taskRow.js`.
-- **Still on the bridge:** comments (`taskCommentsService`), unread numbers (`taskReadsService`), files (`taskAttachmentsService`) and live updates (`taskRealtimeService`).
+
+### Comments, files and live updates
+
+| Address | Does |
+|---------|------|
+| `GET`, `POST /tasks/:id/comments`, `PUT`, `DELETE /task-comments/:id` | read, write, edit and delete. A deleted comment stays in the list without its text, so its replies keep their place |
+| `POST /tasks/unread` | the number of unread comments of each task in a list: `{ task id: number }` |
+| `GET`, `PUT /tasks/:id/last-read` | when the member last read the comments of a task; mark them as read now |
+| `POST /tasks/:id/upload-link` | a link that takes one file: `{ url, storage_path }`. Checks the name and size |
+| `GET`, `POST /tasks/:id/attachments`, `DELETE /task-attachments/:id` | the files of a task and its comments; add an uploaded file; delete one |
+| `GET /task-attachments/:id/link` | a link to open the file, which works for ten minutes. `?download=true` gives one that saves it, for one minute |
+
+- **Unread:** comments of others after the last read time. Comments count as read one second after their tab is shown. The first unread one is decided when the task is opened, and the chat scrolls to it. Clients have no unread numbers.
+- **Files** go straight from the browser to Supabase Storage, so they never pass our server, and without the login token. They go one after another (`utils/tasks/uploadTaskFiles.js`); one that fails has its own message and does not stop the rest. Files of a comment are added after the comment is saved.
+- **Live updates:** after a change of a task or comment the server sends `tasks-changed`, without any content, to every connected team member (`server/lib/socket.js`). The client then loads what is on the screen again, so row level security still decides what each person sees. Many messages within half a second cause one reload.
+- `listenForTaskChanges()` in `client/src/lib/socket.js` opens the connection with the first screen that shows tasks and closes it with the last. After a lost connection everything loads once. Without a connection the app works as usual.
+- A new endpoint that changes what a task list or the open task shows must call `io.emit("tasks-changed")`. Only changes through our server are seen live.
 
 ## Edge functions
 
@@ -336,11 +351,11 @@ Areas that have moved: `page or component → useQuery / useMutation → service
 | `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
 | `services/<area>/` | every external call |
 | `providers/` | React contexts and their providers |
-| `lib/` | `cn` for class names, `axios`, `session` and `queryClient` |
+| `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
-- One service function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
-- Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
+- One service function does one job: query, throw on error, map to a domain type. Only the services of Growth and Pulse import `supabaseClient.js`.
+- Table names and selects of Growth: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
 - `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/constants/shared/brand`.
@@ -360,7 +375,6 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Need | Use |
 |------|-----|
 | Load data, in an area that has not moved | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
-| One async action, in an area that has not moved | `hooks/shared/useAsyncAction` |
 | Confirm in a dialog, in an area that has not moved | `hooks/shared/useDialogConfirm` |
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
@@ -370,6 +384,8 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |
+| Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
+| Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
@@ -379,7 +395,7 @@ On the server, in `server/lib/`:
 
 | Need | Use |
 |------|-----|
-| An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value |
+| An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value, `isIdList` a list |
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
@@ -388,7 +404,8 @@ On the server, in `server/lib/`:
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
-| Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
+| Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
+| Test an endpoint without the database | `fakeSupabase` in `server/test/fakeSupabase.js` |
 
 ## Growth data
 

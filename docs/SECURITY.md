@@ -11,6 +11,8 @@ The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it do
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Pulse gets a limit when it moves.
 - Invites are only for signed-in team members.
+- The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
+- Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
 - After the move, Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
 - `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.

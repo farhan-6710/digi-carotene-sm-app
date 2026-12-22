@@ -32,9 +32,3 @@ export function showToast(type, message, options) {
 
   toast.info(message, toastOptions);
 }
-
-/** Shows an action's result: plain text is a success toast. */
-export function showActionToast(result) {
-  if (typeof result === "string") showToast("success", result);
-  else showToast(result.type, result.message);
-}
