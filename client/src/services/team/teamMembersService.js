@@ -2,8 +2,8 @@ import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { teamMemberSaveError, toTeamMemberColumns } from "@/services/team/teamMemberMappers";
 import { linkProfileByEmail } from "@/services/auth/profilesService";
-import { isProjectManagerRole } from "@/features/team-management/constants/teamMemberRoles";
-import { mapDbRowToTeamMember } from "@/features/team-management/utils/teamMemberDb";
+import { isProjectManagerRole } from "@/constants/team/teamMemberRoles";
+import { mapDbRowToTeamMember } from "@/utils/team/teamMemberDb";
 
 export async function fetchTeamMembers() {
   const { data, error } = await supabase

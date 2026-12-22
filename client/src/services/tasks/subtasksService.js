@@ -1,5 +1,5 @@
-import { mapSubtaskRow } from "@/features/tasks-management/utils/subtaskDb";
-import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
+import { mapSubtaskRow } from "@/utils/tasks/subtaskDb";
+import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import {

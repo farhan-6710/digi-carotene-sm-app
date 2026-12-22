@@ -1,5 +1,5 @@
 import { mapPostRow } from "@/services/posts/postMappers";
-import { mapProductionPlanRow } from "@/services/production/productionPlanMappers";
+import { mapProductionPlanRow } from "@/services/production-plans/productionPlanMappers";
 import { normalizeProjectRow } from "@/services/projects/projectMappers";
 import { supabase } from "@/services/supabaseClient";
 

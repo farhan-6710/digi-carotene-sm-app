@@ -1,18 +1,18 @@
 import { lazyRoutePage } from "@/app/lazyRoute";
 
-const GrowthDashboardPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthDashboardPage"), "GrowthDashboardPage");
-const GrowthContentPerformancePage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthContentPerformancePage"), "GrowthContentPerformancePage");
-const GrowthPostDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthPostDetailPage"), "GrowthPostDetailPage");
-const GrowthCampaignAnalyticsPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignAnalyticsPage"), "GrowthCampaignAnalyticsPage");
-const GrowthCampaignDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignDetailPage"), "GrowthCampaignDetailPage");
-const GrowthCampaignLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignLearningPage"), "GrowthCampaignLearningPage");
-const GrowthCampaignTabPlaceholderPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCampaignTabPlaceholderPage"), "GrowthCampaignTabPlaceholderPage");
-const GrowthAdsetDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdsetDetailPage"), "GrowthAdsetDetailPage");
-const GrowthAdsetLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdsetLearningPage"), "GrowthAdsetLearningPage");
-const GrowthAdDetailPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdDetailPage"), "GrowthAdDetailPage");
-const GrowthAdLearningPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthAdLearningPage"), "GrowthAdLearningPage");
-const GrowthCustomReportBuilderPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthCustomReportBuilderPage"), "GrowthCustomReportBuilderPage");
-const GrowthManageAccountsPage = lazyRoutePage(() => import("@/features/growth-and-analytics/pages/GrowthManageAccountsPage"), "GrowthManageAccountsPage");
+const GrowthDashboardPage = lazyRoutePage(() => import("@/pages/growth/GrowthDashboardPage"), "GrowthDashboardPage");
+const GrowthContentPerformancePage = lazyRoutePage(() => import("@/pages/growth/GrowthContentPerformancePage"), "GrowthContentPerformancePage");
+const GrowthPostDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthPostDetailPage"), "GrowthPostDetailPage");
+const GrowthCampaignAnalyticsPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignAnalyticsPage"), "GrowthCampaignAnalyticsPage");
+const GrowthCampaignDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignDetailPage"), "GrowthCampaignDetailPage");
+const GrowthCampaignLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignLearningPage"), "GrowthCampaignLearningPage");
+const GrowthCampaignTabPlaceholderPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignTabPlaceholderPage"), "GrowthCampaignTabPlaceholderPage");
+const GrowthAdsetDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdsetDetailPage"), "GrowthAdsetDetailPage");
+const GrowthAdsetLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdsetLearningPage"), "GrowthAdsetLearningPage");
+const GrowthAdDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdDetailPage"), "GrowthAdDetailPage");
+const GrowthAdLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdLearningPage"), "GrowthAdLearningPage");
+const GrowthCustomReportBuilderPage = lazyRoutePage(() => import("@/pages/growth/GrowthCustomReportBuilderPage"), "GrowthCustomReportBuilderPage");
+const GrowthManageAccountsPage = lazyRoutePage(() => import("@/pages/growth/GrowthManageAccountsPage"), "GrowthManageAccountsPage");
 
 const campaign = "campaigns/:campaignId";
 const adset = `${campaign}/adsets/:adsetId`;

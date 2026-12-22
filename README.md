@@ -85,7 +85,7 @@ In `client/`:
 client/               the app, with its own package.json
   brand_manifest.js   brand values
   public/             copied into the build as is (icons, .htaccess)
-  src/                app, features, services, shared
+  src/                app, pages, components, services, hooks, utils, constants, providers, lib
   test/               Vitest tests, one folder per area
 server/               only an env example so far; the refactor adds the server
 supabase/             migrations and two edge functions

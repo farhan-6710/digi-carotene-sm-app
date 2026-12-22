@@ -1,7 +1,7 @@
-import { AUTH_FORM_TYPES } from "@/features/auth/constants/auth";
-import { OAUTH_CALLBACK_PATH, OAUTH_QUERY_PARAMS } from "@/features/auth/constants/oauthRoutes";
-import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
-import { openOAuthPopup } from "@/features/auth/utils/oauthPopup";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { OAUTH_CALLBACK_PATH, OAUTH_QUERY_PARAMS } from "@/constants/routes/oauthRoutes";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { openOAuthPopup } from "@/utils/auth/oauthPopup";
 import { supabase } from "@/services/supabaseClient";
 
 // Returns the signed-in user, or null when nobody is logged in.

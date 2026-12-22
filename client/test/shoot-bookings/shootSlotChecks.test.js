@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getShootSlotError, isDateBookable } from "@/features/shoot-bookings/utils/shootSlotChecks";
+import { getShootSlotError, isDateBookable } from "@/utils/shoot-bookings/shootSlotChecks";
 
 // Local time, so today is "2026-03-10".
 const NOW = new Date(2026, 2, 10, 9, 10);

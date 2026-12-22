@@ -1,4 +1,4 @@
-import { toTaskDueColumns } from "@/features/tasks-management/utils/taskDueUtils";
+import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
 export const SUBTASK_ASSIGNEE_REQUIRED_MESSAGE = "Assign the subtask to at least one teammate.";
 

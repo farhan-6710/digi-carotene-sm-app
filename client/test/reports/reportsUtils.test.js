@@ -4,9 +4,9 @@ import {
   buildClientReportSummaries,
   buildReportStatsFromSummaries,
   flattenReportRows,
-} from "@/features/reports/utils/reportsUtils";
-import { buildReportStatCards } from "@/features/reports/utils/reportStatCards";
-import { formatPostedOn, formatReportTableDate } from "@/features/reports/utils/reportsFormat";
+} from "@/utils/reports/reportsUtils";
+import { buildReportStatCards } from "@/utils/reports/reportStatCards";
+import { formatPostedOn, formatReportTableDate } from "@/utils/reports/reportsFormat";
 
 const BASE_POST = {
   id: "post",

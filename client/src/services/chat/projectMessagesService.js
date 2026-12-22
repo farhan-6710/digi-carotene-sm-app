@@ -1,4 +1,4 @@
-import { mapProjectMessageRow } from "@/features/chat/utils/projectMessageDb";
+import { mapProjectMessageRow } from "@/utils/chat/projectMessageDb";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

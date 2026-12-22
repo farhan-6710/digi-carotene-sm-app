@@ -2,24 +2,24 @@ import { Navigate } from "react-router";
 
 import { lazyRoutePage } from "@/app/lazyRoute";
 import { clientGrowthChildRoutes } from "@/app/routes/growthRoutes";
-import { ClientRoute } from "@/features/auth/components/ClientRoute";
-import { CLIENT_PORTAL_BASE_PATH } from "@/shared/constants/routes";
+import { ClientRoute } from "@/components/auth/ClientRoute";
+import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 
-const ClientLayout = lazyRoutePage(() => import("@/shared/layouts/ClientLayout"), "ClientLayout");
-const ClientDashboardPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientDashboardPage"), "ClientDashboardPage");
-const ClientPostsPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientPostsPage"), "ClientPostsPage");
-const ClientGrowthOutlet = lazyRoutePage(() => import("@/features/client-portal/pages/ClientGrowthOutlet"), "ClientGrowthOutlet");
-const ClientAccountPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientAccountPage"), "ClientAccountPage");
-const ClientProjectsPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientProjectsPage"), "ClientProjectsPage");
-const ClientProjectDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientProjectDetailPage"), "ClientProjectDetailPage");
-const ClientDevProjectDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientDevProjectDetailPage"), "ClientDevProjectDetailPage");
-const ClientOtherProjectDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientOtherProjectDetailPage"), "ClientOtherProjectDetailPage");
-const ClientProductionPlannerPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientProductionPlannerPage"), "ClientProductionPlannerPage");
-const ClientProductionPlanDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientProductionPlanDetailPage"), "ClientProductionPlanDetailPage");
-const ClientShootBookingsPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientShootBookingsPage"), "ClientShootBookingsPage");
-const ClientTasksPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientTasksPage"), "ClientTasksPage");
-const ClientTaskDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientTaskDetailPage"), "ClientTaskDetailPage");
-const ClientSubtaskDetailPage = lazyRoutePage(() => import("@/features/client-portal/pages/ClientSubtaskDetailPage"), "ClientSubtaskDetailPage");
+const ClientLayout = lazyRoutePage(() => import("@/components/layout/ClientLayout"), "ClientLayout");
+const ClientDashboardPage = lazyRoutePage(() => import("@/pages/client/ClientDashboardPage"), "ClientDashboardPage");
+const ClientPostsPage = lazyRoutePage(() => import("@/pages/client/ClientPostsPage"), "ClientPostsPage");
+const ClientGrowthOutlet = lazyRoutePage(() => import("@/pages/client/ClientGrowthOutlet"), "ClientGrowthOutlet");
+const ClientAccountPage = lazyRoutePage(() => import("@/pages/client/ClientAccountPage"), "ClientAccountPage");
+const ClientProjectsPage = lazyRoutePage(() => import("@/pages/client/ClientProjectsPage"), "ClientProjectsPage");
+const ClientProjectDetailPage = lazyRoutePage(() => import("@/pages/client/ClientProjectDetailPage"), "ClientProjectDetailPage");
+const ClientDevProjectDetailPage = lazyRoutePage(() => import("@/pages/client/ClientDevProjectDetailPage"), "ClientDevProjectDetailPage");
+const ClientOtherProjectDetailPage = lazyRoutePage(() => import("@/pages/client/ClientOtherProjectDetailPage"), "ClientOtherProjectDetailPage");
+const ClientProductionPlannerPage = lazyRoutePage(() => import("@/pages/client/ClientProductionPlannerPage"), "ClientProductionPlannerPage");
+const ClientProductionPlanDetailPage = lazyRoutePage(() => import("@/pages/client/ClientProductionPlanDetailPage"), "ClientProductionPlanDetailPage");
+const ClientShootBookingsPage = lazyRoutePage(() => import("@/pages/client/ClientShootBookingsPage"), "ClientShootBookingsPage");
+const ClientTasksPage = lazyRoutePage(() => import("@/pages/client/ClientTasksPage"), "ClientTasksPage");
+const ClientTaskDetailPage = lazyRoutePage(() => import("@/pages/client/ClientTaskDetailPage"), "ClientTaskDetailPage");
+const ClientSubtaskDetailPage = lazyRoutePage(() => import("@/pages/client/ClientSubtaskDetailPage"), "ClientSubtaskDetailPage");
 
 /** Client portal (`/client-portal/*`). */
 export const clientRoutes = {

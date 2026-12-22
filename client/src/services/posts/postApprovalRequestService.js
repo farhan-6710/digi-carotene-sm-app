@@ -1,5 +1,5 @@
-import { mapDbRowToPostApprovalRequest } from "@/features/post-approvals/utils/postApprovalDb";
-import { notifyPostApprovalsUpdated } from "@/features/post-approvals/utils/postApprovalsEvents";
+import { mapDbRowToPostApprovalRequest } from "@/utils/posts/postApprovalDb";
+import { notifyPostApprovalsUpdated } from "@/utils/posts/postApprovalsEvents";
 import { DB } from "@/services/db";
 import { createNotifications } from "@/services/notifications/notificationsService";
 import { supabase } from "@/services/supabaseClient";

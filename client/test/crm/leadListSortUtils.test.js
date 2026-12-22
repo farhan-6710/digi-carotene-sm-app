@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { LEAD_STAGES } from "@/features/crm/constants/leadStages";
-import { sortLeads } from "@/features/crm/utils/leadListSortUtils";
-import { makeTestLead } from "@/features/crm/utils/leadTestFixtures";
+import { LEAD_STAGES } from "@/constants/crm/leadStages";
+import { sortLeads } from "@/utils/crm/leadListSortUtils";
+import { makeTestLead } from "./leadTestFixtures";
 
 const ids = (rows) => rows.map((row) => row.id);
 

@@ -1,0 +1,103 @@
+import { Plus } from "lucide-react";
+import { useState } from "react";
+
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { AssignmentRuleDialog } from "@/components/crm/settings/AssignmentRuleDialog";
+import { AssignmentRuleRow } from "@/components/crm/settings/AssignmentRuleRow";
+import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { useAssignmentRuleDialog } from "@/hooks/crm/useAssignmentRuleDialog";
+import { useAssignmentRules } from "@/hooks/crm/useAssignmentRules";
+import { useLeadOwnerOptions } from "@/hooks/crm/useLeadOwnerOptions";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { Button } from "@/components/ui/button";
+import { ComboBox } from "@/components/shared/ComboBox";
+
+export function AssignmentRulesCard({ readOnly }) {
+  const rules = useAssignmentRules();
+  const owners = useLeadOwnerOptions();
+  const ruleDialog = useAssignmentRuleDialog({ rules: rules.rules, reload: rules.reload });
+  const [toDelete, setToDelete] = useState(null);
+  const error = rules.error ?? owners.error;
+
+  return (
+    <CrmSettingsCard
+      title="Assignment rules"
+      description="Auto-assign imported and API leads. Rules run in priority order; the first match wins. If nothing matches, the fallback owner gets the lead."
+      actions={
+        readOnly ? null : (
+          <Button type="button" onClick={ruleDialog.openAdd} disabled={rules.isLoading}>
+            <Plus className="mr-1 size-4" />
+            Add rule
+          </Button>
+        )
+      }
+    >
+      <div className="mb-4 max-w-sm space-y-2">
+        <span className="block text-xs font-semibold text-muted-foreground">Fallback owner *</span>
+        <ComboBox
+          value={rules.fallbackOwnerId ?? ""}
+          onChange={(next) => next && void rules.setFallbackOwner(next)}
+          options={owners.options}
+          isLoading={owners.isLoading}
+          disabled={readOnly || rules.isSaving}
+          mode="value"
+          placeholder="Select fallback owner"
+          listTitle="Select fallback owner"
+        />
+        {!rules.fallbackOwnerId ? (
+          <p className="text-xs text-amber-700 dark:text-amber-300">
+            Not set — unmatched leads go to the first admin until you pick one.
+          </p>
+        ) : null}
+      </div>
+
+      {rules.isLoading ? <RowsSkeleton /> : null}
+      {!rules.isLoading && error ? (
+        <ErrorBanner
+          message={error}
+          onRetry={() => void Promise.all([rules.reload(), owners.reload()])}
+        />
+      ) : null}
+      {!rules.isLoading && !error && rules.rules.length === 0 ? (
+        <p className="py-2 text-sm text-muted-foreground">
+          No rules yet — every unassigned lead goes to the fallback owner.
+          {readOnly ? "" : " Click “Add rule” to route leads by source, campaign, city or service."}
+        </p>
+      ) : null}
+      {!rules.isLoading && !error && rules.rules.length > 0 ? (
+        <ul className="divide-y divide-border">
+          {rules.rules.map((rule) => (
+            <AssignmentRuleRow
+              key={rule.id}
+              rule={rule}
+              readOnly={readOnly}
+              disabled={rules.isSaving}
+              memberName={owners.memberName}
+              onEdit={() => ruleDialog.openEdit(rule)}
+              onDelete={() => setToDelete(rule)}
+              onSetActive={(active) => void rules.setActive(rule, active)}
+            />
+          ))}
+        </ul>
+      ) : null}
+
+      {readOnly ? null : (
+        <AssignmentRuleDialog {...ruleDialog.dialog} memberOptions={owners.options} />
+      )}
+      <ConfirmationModal
+        open={toDelete !== null}
+        onOpenChange={(open) => !open && setToDelete(null)}
+        title="Delete assignment rule?"
+        description={`"${toDelete?.name ?? ""}" will stop routing leads. Existing owners are not changed.`}
+        confirmLabel="Delete rule"
+        confirmVariant="destructive"
+        loading={rules.isSaving}
+        onConfirm={async () => {
+          if (toDelete) await rules.remove(toDelete);
+          setToDelete(null);
+        }}
+      />
+    </CrmSettingsCard>
+  );
+}

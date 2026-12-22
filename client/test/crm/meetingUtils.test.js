@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { meetingDays } from "@/features/crm/utils/meetingUtils";
+import { meetingDays } from "@/utils/crm/meetingUtils";
 
 const meeting = (id, from_date, from_time, extra = {}) =>
   ({ id, from_date, from_time, status: "pending", owner_id: "a", attendee_ids: [], lead: null, ...extra });

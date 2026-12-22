@@ -1,14 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { buildFollowUpHealth, buildRepActivity } from "@/features/crm/utils/salesActivityMetrics";
-import { buildSalesMetrics } from "@/features/crm/utils/salesMetrics";
+import { buildFollowUpHealth, buildRepActivity } from "@/utils/crm/salesActivityMetrics";
+import { buildSalesMetrics } from "@/utils/crm/salesMetrics";
 import {
   buildLostReasons,
   buildSalesFunnel,
   buildSalesKpis,
   buildSourcePerformance,
-} from "@/features/crm/utils/salesPipelineMetrics";
-import { groupHistoryByLead, median, previousPeriod } from "@/features/crm/utils/salesPeriodUtils";
+} from "@/utils/crm/salesPipelineMetrics";
+import { groupHistoryByLead, median, previousPeriod } from "@/utils/crm/salesPeriodUtils";
 
 // 3 Dec 2026, 19:23 IST.
 const NOW = new Date("2026-12-03T13:53:00.000Z");

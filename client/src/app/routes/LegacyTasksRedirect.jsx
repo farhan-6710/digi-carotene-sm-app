@@ -1,6 +1,6 @@
 import { Navigate, useLocation, useParams } from "react-router";
 
-import { TASKS_MANAGEMENT_PATH } from "@/features/tasks-management/constants/routes";
+import { TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
 
 /** Sends old `/tasks-management/...` links to the same place under `/tasks`. */
 export function LegacyTasksRedirect() {

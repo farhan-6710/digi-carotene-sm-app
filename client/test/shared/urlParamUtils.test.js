@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { parseUrlParam, withUrlParam } from "@/shared/utils/urlParamUtils";
+import { parseUrlParam, withUrlParam } from "@/utils/shared/urlParamUtils";
 
 const SORTS = ["eta_asc", "newest"];
 

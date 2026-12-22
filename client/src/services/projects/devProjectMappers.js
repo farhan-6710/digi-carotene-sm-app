@@ -1,4 +1,4 @@
-import { DEV_PROJECT_STATUSES } from "@/features/dev-projects/constants/devProjectStatus";
+import { DEV_PROJECT_STATUSES } from "@/constants/projects/devProjectStatus";
 
 function normalizeDevProjectStatus(value) {
   if (

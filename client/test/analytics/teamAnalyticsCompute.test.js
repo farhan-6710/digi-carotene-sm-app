@@ -4,7 +4,7 @@ import {
   buildManagerWorkload,
   buildManagerWorkloadChart,
   buildRoleDistribution,
-} from "@/features/analytics/utils/teamAnalyticsCompute";
+} from "@/utils/analytics/teamAnalyticsCompute";
 
 const BASE_MEMBER = {
   id: "m1",

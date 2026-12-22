@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import { pickRelation } from "@/shared/utils/pickRelation";
+import { pickRelation } from "@/utils/shared/pickRelation";
 
 const table = () => supabase.from(DB.TASK_DEPENDENCIES.TABLE);
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { filterComboBoxOptions } from "@/shared/utils/comboBoxUtils";
-import { groupOptionRows } from "@/shared/utils/optionRows";
+import { filterComboBoxOptions } from "@/utils/shared/comboBoxUtils";
+import { groupOptionRows } from "@/utils/shared/optionRows";
 
 const options = [
   { value: "a", label: "Alpha", group: "Meta" },

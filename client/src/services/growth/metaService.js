@@ -1,5 +1,5 @@
-import { META_GRAPH_BASE_URL } from "@/features/growth-and-analytics/constants/shared/metaConfig";
-import { formatMetaApiError } from "@/features/growth-and-analytics/utils/meta/metaApiErrors";
+import { META_GRAPH_BASE_URL } from "@/constants/growth/shared/metaConfig";
+import { formatMetaApiError } from "@/utils/growth/meta/metaApiErrors";
 import { callGrowthProxy } from "@/services/growth/growthProxyService";
 
 /** Graph GET through the growth proxy, which adds the token. `asPage` uses the Page's token. */

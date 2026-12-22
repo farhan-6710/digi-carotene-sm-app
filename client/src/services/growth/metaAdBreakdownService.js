@@ -1,4 +1,4 @@
-import { META_API_VERSION } from "@/features/growth-and-analytics/constants/shared/metaConfig";
+import { META_API_VERSION } from "@/constants/growth/shared/metaConfig";
 import { AD_INSIGHT_METRIC_FIELDS } from "@/services/growth/metaAdInsightsService";
 import { graphGetAll } from "@/services/growth/metaService";
 

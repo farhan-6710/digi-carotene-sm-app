@@ -33,7 +33,7 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 
 ## Team roles
 
-The database enforces `team_members.team_role` on every table (migrations 108 CRM, 118 tasks, 131 and 132 the rest). The UI mirrors the same rules in `shared/constants/roleAccess.js` (sales: `salesRoleAccess.js`) only to show or hide actions. Change both together.
+The database enforces `team_members.team_role` on every table (migrations 108 CRM, 118 tasks, 131 and 132 the rest). The UI mirrors the same rules in `constants/shared/roleAccess.js` (sales: `salesRoleAccess.js`) only to show or hide actions. Change both together.
 
 | Role | Can change | Can read |
 |------|------------|----------|

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { formatAuditEntry } from "@/features/crm/utils/auditLogUtils";
+import { formatAuditEntry } from "@/utils/crm/auditLogUtils";
 
 const helpers = { stageLabel: (stage) => stage, memberName: () => "Ravi" };
 

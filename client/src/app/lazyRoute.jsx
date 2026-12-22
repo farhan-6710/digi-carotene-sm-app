@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 
-import { CenteredLoading } from "@/shared/components/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/LoadingSpinner";
 
 export function lazyRoutePage(loader, exportName) {
   const LazyPage = lazy(() =>

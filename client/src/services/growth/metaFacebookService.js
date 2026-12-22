@@ -1,7 +1,7 @@
 import {
   FACEBOOK_DASHBOARD_INSIGHT_METRICS,
   META_API_VERSION,
-} from "@/features/growth-and-analytics/constants/shared/metaConfig";
+} from "@/constants/growth/shared/metaConfig";
 import { graphGet, graphGetAll } from "@/services/growth/metaService";
 
 /** Page calls use the Page token (`asPage`). Dashboard: media views, engagement, and new follows in one Graph request. */

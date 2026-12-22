@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildSalesLeadsLink } from "@/features/crm/utils/salesLeadLinks";
+import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 
 const period = { from: new Date(2026, 9, 1), to: new Date(2026, 11, 31, 23, 59) };
 

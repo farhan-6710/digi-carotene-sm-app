@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { friendlyErrorText } from "@/shared/utils/friendlyErrorText";
+import { friendlyErrorText } from "@/utils/shared/friendlyErrorText";
 
 describe("friendlyErrorText", () => {
   test("rewords database and network errors", () => {

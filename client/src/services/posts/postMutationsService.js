@@ -1,4 +1,4 @@
-import { getPostStatusUpdateFields } from "@/features/posts-management/utils/postStatusUtils";
+import { getPostStatusUpdateFields } from "@/utils/posts/postStatusUtils";
 import { DB } from "@/services/db";
 import { mapPostRow, toNewPostColumns, toPostColumns } from "@/services/posts/postMappers";
 import { supabase } from "@/services/supabaseClient";

@@ -1,8 +1,8 @@
 import {
   buildSharedPlanPath,
   buildSharedProjectPath,
-} from "@/features/share/constants/routes";
-import { copyTextToClipboard } from "@/shared/utils/copyTextToClipboard";
+} from "@/constants/routes/shareRoutes";
+import { copyTextToClipboard } from "@/utils/shared/copyTextToClipboard";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

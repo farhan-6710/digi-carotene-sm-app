@@ -1,7 +1,7 @@
 import {
   META_ACCOUNT_FIELDS,
   META_API_VERSION,
-} from "@/features/growth-and-analytics/constants/shared/metaConfig";
+} from "@/constants/growth/shared/metaConfig";
 import { graphGet } from "@/services/growth/metaService";
 
 export async function fetchMetaOrganicInfo(platform, accountId) {

@@ -1,7 +1,7 @@
 import {
   ATTACHMENT_DOWNLOAD_URL_SECONDS, ATTACHMENT_PREVIEW_URL_SECONDS,
-} from "@/features/tasks-management/constants/attachments";
-import { buildStoragePath, fileSizeError } from "@/features/tasks-management/utils/attachmentFiles";
+} from "@/constants/tasks/attachments";
+import { buildStoragePath, fileSizeError } from "@/utils/tasks/attachmentFiles";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

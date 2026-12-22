@@ -1,0 +1,31 @@
+import { ArrowDownWideNarrow, ArrowUpNarrowWide } from "lucide-react";
+
+import { FilterSelect } from "@/components/shared/FilterSelect";
+import { LEAD_SORT_DEFAULT_DIR, LEAD_SORT_KEYS, LEAD_SORT_TEXT } from "@/constants/crm/leadList";
+import { Button } from "@/components/ui/button";
+
+/** Sort field (resets direction to that field's default) and an asc / desc toggle. */
+export function LeadSortControl({ filters, onChange }) {
+  const ascending = filters.dir === "asc";
+  return (
+    <div className="flex items-center gap-1">
+      <FilterSelect
+        label="Sort by"
+        value={filters.sort}
+        options={LEAD_SORT_KEYS}
+        optionLabel={(key) => `Sort: ${LEAD_SORT_TEXT[key]}`}
+        onChange={(sort) => onChange({ sort, dir: LEAD_SORT_DEFAULT_DIR[sort] })}
+      />
+      <Button
+        type="button"
+        variant="outline"
+        size="icon-sm"
+        className="size-8 rounded-lg"
+        aria-label={ascending ? "Ascending — switch to descending" : "Descending — switch to ascending"}
+        onClick={() => onChange({ dir: ascending ? "desc" : "asc" })}
+      >
+        {ascending ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
+      </Button>
+    </div>
+  );
+}

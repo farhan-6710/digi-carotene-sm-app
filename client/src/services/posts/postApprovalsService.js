@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import { mapDbRowToPostApprovalRequest } from "@/features/post-approvals/utils/postApprovalDb";
-import { canReviewPostApprovalRequest } from "@/features/post-approvals/utils/postApprovalRules";
+import { mapDbRowToPostApprovalRequest } from "@/utils/posts/postApprovalDb";
+import { canReviewPostApprovalRequest } from "@/utils/posts/postApprovalRules";
 
 export async function fetchPendingApprovalsForReviewer(teamMemberId, teamRole) {
   const { data, error } = await supabase

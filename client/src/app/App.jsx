@@ -1,8 +1,8 @@
 import { RouterProvider } from "react-router";
 
-import { AuthProvider } from "@/features/auth/providers/AuthProvider";
-import { ThemeProvider } from "@/shared/providers/ThemeProvider";
-import { Toaster } from "@/shared/ui/sonner";
+import { AuthProvider } from "@/providers/AuthProvider";
+import { ThemeProvider } from "@/providers/ThemeProvider";
+import { Toaster } from "@/components/ui/sonner";
 import { router } from "@/app/router";
 
 function App() {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toLatestThreads, toMentionItems } from "@/features/chat/utils/chatInboxUtils";
+import { toLatestThreads, toMentionItems } from "@/utils/chat/chatInboxUtils";
 
 const row = (threadId, created_at, body = "hi") => ({
   body,

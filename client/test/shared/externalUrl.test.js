@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toExternalUrl } from "@/shared/utils/externalUrl";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 describe("toExternalUrl", () => {
   test("keeps http and https links", () => {

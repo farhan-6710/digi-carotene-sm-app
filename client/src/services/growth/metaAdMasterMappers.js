@@ -1,5 +1,5 @@
-import { mapMetaAdsetSummaries } from "@/features/growth-and-analytics/utils/campaigns/adMetaParsing";
-import { mapCampaignStatus } from "@/features/growth-and-analytics/utils/meta/metaSyncMappers";
+import { mapMetaAdsetSummaries } from "@/utils/growth/campaigns/adMetaParsing";
+import { mapCampaignStatus } from "@/utils/growth/meta/metaSyncMappers";
 
 export function mapMetaAdsetToInsert(adset) {
   const adsetId = adset.id?.trim();

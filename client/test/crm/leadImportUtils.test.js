@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/features/crm/utils/leadImportUtils";
-import { titleCase } from "@/features/crm/utils/leadImportRowUtils";
-import { parseCsv } from "@/features/crm/utils/csvUtils";
+import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/utils/crm/leadImportUtils";
+import { titleCase } from "@/utils/crm/leadImportRowUtils";
+import { parseCsv } from "@/utils/crm/csvUtils";
 
 const picklists = [
   { id: "1", type: "source", key: "referral", label: "Referral", sort_order: 1, active: true },

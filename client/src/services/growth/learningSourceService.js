@@ -1,4 +1,4 @@
-import { toLearningRows } from "@/features/growth-and-analytics/utils/learning/toLearningRows";
+import { toLearningRows } from "@/utils/growth/learning/toLearningRows";
 import { fetchAdCampaignMetricsByCampaignId } from "@/services/growth/adCampaignMetricsService";
 import { fetchAdsetMetricsByAdsetId } from "@/services/growth/adsetMetricsService";
 import { fetchAdsetById } from "@/services/growth/adsetsService";

@@ -1,4 +1,4 @@
-import { parseOpenItems } from "@/features/tasks-management/utils/taskCompletionGuard";
+import { parseOpenItems } from "@/utils/tasks/taskCompletionGuard";
 import { supabase } from "@/services/supabaseClient";
 
 /** A completion the database refused because blockers or subtasks are open. */

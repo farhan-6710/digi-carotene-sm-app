@@ -1,0 +1,23 @@
+import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFields";
+import { formFieldClassName } from "@/constants/shared/formStyles";
+import { cn } from "@/lib/utils";
+
+/** Repository, staging and production URL inputs. */
+export function DevProjectLinkFields({ values, onFieldChange, disabled }) {
+  return (
+    <>
+      {DEV_PROJECT_LINK_FIELDS.map(({ field, label, placeholder }) => (
+        <label key={field} className="block text-xs font-semibold text-muted-foreground">
+          {label}
+          <input
+            value={values[field]}
+            onChange={(e) => onFieldChange(field, e.target.value)}
+            className={cn(formFieldClassName, "mt-2")}
+            placeholder={placeholder}
+            disabled={disabled}
+          />
+        </label>
+      ))}
+    </>
+  );
+}

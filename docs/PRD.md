@@ -58,7 +58,7 @@ Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approv
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
-- Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/taskShortcuts.js`).
+- Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/tasks/taskShortcuts.js`).
 
 ## Sales CRM
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { activityTrend, bucketStart } from "@/features/crm/utils/activityTrendUtils";
+import { activityTrend, bucketStart } from "@/utils/crm/activityTrendUtils";
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 

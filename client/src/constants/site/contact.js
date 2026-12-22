@@ -1,0 +1,61 @@
+import { BRAND } from "@/constants/shared/brand";
+import { companyContact } from "@/constants/shared/companyContact";
+
+export const contactSectionContent = {
+  badge: "Get In Touch",
+  title: "Let's build something great together",
+  description: `Ready to grow with ${BRAND.name}? Tell us about your brand and our team will respond within 24 hours.`,
+};
+
+export const contactDetails = [
+  {
+    id: "email",
+    label: "Email Us",
+    value: companyContact.email,
+    href: companyContact.emailHref,
+    icon: "Mail",
+  },
+  {
+    id: "phone",
+    label: "Call Us",
+    value: companyContact.phone,
+    href: companyContact.phoneHref,
+    icon: "Phone",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    value: companyContact.whatsApp,
+    href: companyContact.whatsAppHref,
+    icon: "MessageCircle",
+  },
+  {
+    id: "office",
+    label: "Our Office",
+    value: companyContact.address,
+    icon: "MapPin",
+  },
+  {
+    id: "hours",
+    label: "Office Hours",
+    value: companyContact.hours,
+    icon: "Clock",
+  },
+];
+
+export const CONTACT_FORM_DEFAULTS = {
+  name: "",
+  email: "",
+  subject: "General Inquiry",
+  message: "",
+};
+
+export const contactSubjectOptions = [
+  "General Inquiry",
+  "Services Inquiry",
+  "Client Portal Access",
+  "Partnership",
+];
+
+export const CONTACT_FORM_SUCCESS_MESSAGE =
+  `Opening your email app to send the message to ${BRAND.name}…`;

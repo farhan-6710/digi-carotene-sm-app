@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { buildMyDaySections } from "@/features/crm/utils/myDayRowsUtils";
+import { buildMyDaySections } from "@/utils/crm/myDayRowsUtils";
 
 const followUp = { id: "f1", lead_id: "l1", due_at: null, note: "Ask about budget", lead: { id: "l1", name: "Asha", phone_e164: null } };
 const newLead = { id: "l2", name: "Ravi", phone_e164: "+91999", created_at: "2026-12-07", owner_id: null };

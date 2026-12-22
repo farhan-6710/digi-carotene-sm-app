@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toChatListItems } from "@/features/chat/utils/chatListUtils";
+import { toChatListItems } from "@/utils/chat/chatListUtils";
 
 const inbox = {
   projectThreads: [

@@ -1,10 +1,10 @@
-import { mapSubtaskRow } from "@/features/tasks-management/utils/subtaskDb";
-import { mapTaskRow } from "@/features/tasks-management/utils/taskDb";
-import { toNeedsAttentionItems } from "@/features/team-dashboard/utils/needsAttentionUtils";
+import { mapSubtaskRow } from "@/utils/tasks/subtaskDb";
+import { mapTaskRow } from "@/utils/tasks/taskDb";
+import { toNeedsAttentionItems } from "@/utils/dashboard/needsAttentionUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { fetchAssignedTaskIdsForMember, fetchFollowedTaskIds } from "@/services/tasks/taskLinksService";
-import { TASK_DIGEST_OPEN_STATUSES } from "@/shared/constants/taskDigestEmail";
+import { TASK_DIGEST_OPEN_STATUSES } from "@/constants/dashboard/taskDigestEmail";
 
 const OPEN_STATUSES = [...TASK_DIGEST_OPEN_STATUSES];
 
