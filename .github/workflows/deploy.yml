@@ -20,6 +20,7 @@ jobs:
         uses: oven-sh/setup-bun@v1
 
       - name: Install dependencies and build
+        working-directory: client
         run: |
           bun install --frozen-lockfile
           bun run build
@@ -27,9 +28,9 @@ jobs:
       # config.php (the keys) lives only on the server and is never uploaded or deleted.
       - name: Add the PHP key loader and the docs
         run: |
-          mkdir dist/php
-          cp scripts/php/.htaccess scripts/php/public-config.php dist/php/
-          cp -r docs dist/docs
+          mkdir client/dist/php
+          cp scripts/php/.htaccess scripts/php/public-config.php client/dist/php/
+          cp -r docs client/dist/docs
 
       # FTPS on port 21. FTP_HOST is the Hostinger FTP host or IP from hPanel,
       # not the Cloudflare-proxied site domain.
@@ -42,5 +43,5 @@ jobs:
           port: 21
           protocol: ftps
           timeout: 180000
-          local-dir: ./dist/
+          local-dir: ./client/dist/
           server-dir: /public_html/

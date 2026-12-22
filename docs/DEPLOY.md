@@ -56,18 +56,18 @@ The app is not signed, so macOS and Windows warn on the first open.
 The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger account**, served at [digicarotene.in](https://digicarotene.in). There is no Node server and no `.env`.
 
 1. You push to `main`.
-2. GitHub Actions (`.github/workflows/deploy.yml`) runs `bun run build`, adds the PHP key loader and `docs/`, and uploads `dist/` to `public_html/` over FTPS. Nothing else is needed.
+2. GitHub Actions (`.github/workflows/deploy.yml`) runs `bun run build` in `client/`, adds the PHP key loader and `docs/`, and uploads `client/dist/` to `public_html/` over FTPS. Nothing else is needed.
 3. In the browser, `index.html` loads `/php/public-config.php`. It reads `config.php` on the server and hands over only the two public Supabase values. Then the app starts and talks to Supabase.
 
 | On the server | Comes from |
 |---------------|------------|
 | `index.html`, `assets/`, icons | the build |
-| `.htaccess` | `public/.htaccess`, copied by the build. **Required:** without it, refreshing any page except the home page gives a 404 |
+| `.htaccess` | `client/public/.htaccess`, copied by the build. **Required:** without it, refreshing any page except the home page gives a 404 |
 | `php/public-config.php`, `php/.htaccess` | `scripts/php/`. The `.htaccess` blocks every other file in that folder |
 | `php/config.php` | **created by hand in the Hostinger file manager.** Deploys never upload, change or delete it |
 | `docs/` | the repo (public anyway) |
 
-`dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, the app stays blank.
+`client/dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, the app stays blank.
 
 ## Deploys
 

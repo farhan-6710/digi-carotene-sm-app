@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Nothing has moved yet:** the sections below this one describe the live app. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Hostinger)
@@ -13,7 +13,7 @@ Browser (React, static files on Hostinger)
 
 | Now | After |
 |-----|-------|
-| TypeScript in `src/` | JavaScript in `client/` and `server/`, each with its own `package.json` |
+| All code in `client/` | `client/` and `server/`, each with its own `package.json` |
 | `features/<feature>/{components,hooks,…}` | `pages/`, `components/<area>/`, `services/<area>/`, `hooks/`, `utils/`, `constants/` |
 | Services call Supabase | Services call our API with axios |
 | `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
@@ -21,7 +21,7 @@ Browser (React, static files on Hostinger)
 | Supabase session in the browser | Login through the server's `/auth` routes; tokens stay in `localStorage` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
-| Tests with `bun:test`, next to the code | Vitest, in `client/test/` and `server/test/` |
+| Tests in `client/test/` | Tests in `client/test/` and `server/test/` |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
 | `config.php` and `public-config.php` | `server/.env`; the client needs only `VITE_API_URL` |
 
@@ -62,7 +62,7 @@ Browser (React app, static files on Hostinger)
 | Layer | Choice |
 |-------|--------|
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
-| Language, build | TypeScript (strict), Vite 8, Bun |
+| Language, build | JavaScript, Vite 8, Bun. Only the edge functions are TypeScript |
 | Backend | Supabase: Postgres, Auth, Storage, Realtime |
 | Server code | one PHP file and two edge functions, only to keep keys hidden. No crons |
 
@@ -72,21 +72,23 @@ Everything that can run in the browser does. A function only checks the caller, 
 
 | Function | Adds | Stays in the app |
 |----------|------|------------------|
-| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/growth/assistantService.ts` |
+| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/growth/assistantService.js` |
 | `growth-proxy` | the Meta token (or a Page token for Page Insights) and Google sign-in; removes tokens from replies | all queries, syncing and mapping: `services/growth/` |
 
 `_shared/http.ts` holds CORS and the signed-in check.
 
 ## Code layers
 
+Paths here are inside `client/`.
+
 `page → hook → service → Supabase / edge function`, with presentational components under the page.
 
 - `src/features/<feature>/` holds pages, components, hooks, utils, types and constants. `src/shared/` is for code used by several features.
-- `src/services/<domain>/` makes every external call. One function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.ts`.
+- `src/services/<domain>/` makes every external call. One function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
 - Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
 - Imports across folders use `@/`.
 - `app/routes/` holds the route tables. `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
-- `brand_manifest.ts` holds every brand value; app code imports `BRAND` from `@/shared/constants/brand`.
+- `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/shared/constants/brand`.
 
 | Path | Portal | Code |
 |------|--------|------|
@@ -172,12 +174,12 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 ## Gotchas
 
-- `bunfig.toml` sets `env = false`: nothing reads a `.env` in the project root.
-- Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`.
+- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env` yet.
+- Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
 - Meta Page Insights reject the system user token (`#190`), so calls pass `asPage` and the proxy swaps in a Page token.
 - Lazy route imports need a literal path.
 - Recharts children must be direct children of the chart.
 - `cn` lets a later class win, so pass overrides last.
-- Post times must come from `posts-management/constants/postSchedule.ts`, in tests too.
-- `bun test`: read the `pass` / `fail` lines.
+- Post times must come from `posts-management/constants/postSchedule.js`, in tests too.
+- `supabase/functions/growth-proxy/proxy.test.ts` imports `bun:test`; `client/vite.config.js` points that name at Vitest, so `bun run test` runs it too.
 - `useFormDialogState().openAdd(values?)` takes optional values: wrap it (`() => openAdd()`) before it reaches an `onClick`, or the click event becomes the form values.

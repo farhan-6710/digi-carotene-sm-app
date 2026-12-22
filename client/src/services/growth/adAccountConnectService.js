@@ -1,0 +1,62 @@
+import { DB } from "@/services/db";
+import { runAdBackfill } from "@/services/growth/adBackfillService";
+import { connectGoogleAdAccount } from "@/services/growth/googleAdAccountConnectService";
+import {
+  findAdByExternalId,
+  resolveClientName,
+} from "@/services/growth/growthAccountLookupService";
+import {
+  isDuplicateAccountError,
+  mapAd,
+  normalizeClientId,
+  normalizeMetaAdAccountId,
+} from "@/services/growth/growthAccountMappers";
+import { fetchMetaAdInfo } from "@/services/growth/metaAccountService";
+import { supabase } from "@/services/supabaseClient";
+
+export async function connectAdAccount(form, options) {
+  if (form.platform === "google_ads") {
+    return connectGoogleAdAccount(form, options);
+  }
+  return connectMetaAdAccount(form, options);
+}
+
+async function connectMetaAdAccount(form, options) {
+  const metaAdAccountId = normalizeMetaAdAccountId(form.adAccountId);
+  const existing = await findAdByExternalId("meta_ads", metaAdAccountId);
+  if (existing) {
+    throw new Error(
+      `"${existing.accountName}" is already connected.`,
+    );
+  }
+
+  const info = await fetchMetaAdInfo(metaAdAccountId);
+  const currencyCode = form.currencyCode.trim() || info.currency || "INR";
+  const clientId = normalizeClientId(form.clientId);
+  const clientName = clientId ? await resolveClientName(clientId) : "";
+
+  const { data, error } = await supabase
+    .from(DB.GROWTH_AD_ACCOUNTS.TABLE)
+    .insert({
+      platform: "meta_ads",
+      client_id: clientId,
+      client_name: clientName,
+      account_name: form.accountName.trim() || info.accountName,
+      ad_account_id: metaAdAccountId,
+      currency_code: currencyCode,
+    })
+    .select(DB.GROWTH_AD_ACCOUNTS.SELECT)
+    .single();
+
+  if (error) {
+    if (isDuplicateAccountError(error.message)) {
+      throw new Error("This ad account is already connected.");
+    }
+    throw new Error(error.message);
+  }
+
+  const account = mapAd(data);
+  await runAdBackfill(account.id, metaAdAccountId, options);
+
+  return account;
+}
