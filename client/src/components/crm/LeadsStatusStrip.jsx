@@ -1,5 +1,5 @@
 import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
 import { STAT_CARD_HOVER_CLASS } from "@/constants/shared/statCard";

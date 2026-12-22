@@ -6,6 +6,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// The filters above the audit log: user, entity, action and days
 export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
   const hasFilters = Object.values(filters).some(Boolean);
 
@@ -14,8 +15,8 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
       <div className="space-y-2">
         <span className="block text-xs font-semibold text-muted-foreground">User</span>
         <ComboBox
-          value={filters.actorId ?? ""}
-          onChange={(value) => onChange({ actorId: value || null })}
+          value={filters.actor ?? ""}
+          onChange={(value) => onChange({ actor: value || null })}
           options={memberOptions}
           mode="value"
           placeholder="All users"
@@ -25,8 +26,8 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
       <div className="space-y-2">
         <span className="block text-xs font-semibold text-muted-foreground">Entity</span>
         <ComboBox
-          value={filters.entityType ?? ""}
-          onChange={(value) => onChange({ entityType: value || null })}
+          value={filters.entity ?? ""}
+          onChange={(value) => onChange({ entity: value || null })}
           options={AUDIT_ENTITY_OPTIONS}
           mode="value"
           placeholder="All entities"
@@ -36,8 +37,8 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
       <div className="space-y-2">
         <span className="block text-xs font-semibold text-muted-foreground">Action</span>
         <ComboBox
-          value={filters.field ?? ""}
-          onChange={(value) => onChange({ field: value || null })}
+          value={filters.action ?? ""}
+          onChange={(value) => onChange({ action: value || null })}
           options={AUDIT_ACTION_OPTIONS}
           mode="value"
           placeholder="All actions"
@@ -68,7 +69,7 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
         type="button"
         variant="outline"
         disabled={!hasFilters}
-        onClick={() => onChange({ actorId: null, entityType: null, field: null, from: null, to: null })}
+        onClick={() => onChange({ actor: null, entity: null, action: null, from: null, to: null })}
       >
         Clear
       </Button>

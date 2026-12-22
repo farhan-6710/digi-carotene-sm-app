@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { CLIENT_LIFECYCLE_OPTIONS } from "@/constants/clients/clientAccount";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { formFieldClassName } from "@/constants/shared/formStyles";

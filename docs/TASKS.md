@@ -19,7 +19,8 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] Signed-in check of chat, on test records: project chat as an admin, a project manager, a team member and a client: write, mention, edit, delete, refresh; the chat window in both portals: three tabs, the number on the icon, opening a row, hiding a row; the chat of a task, with a reply and a file
 - [ ] Signed-in check of the client portal, with a client login: the numbers on the dashboard and the account page, upcoming posts, projects of all three kinds, posts, plans; save an approval, book and cancel a shoot; tasks and Growth still open; a client without any work; sign out and in as another client
 - [ ] Signed-in check of the dashboard, Analytics and Reports, as an admin, a project manager, an SM executive and someone in sales: the numbers against the Posts, Clients and Projects pages; the status of a post of today; Needs Attention; the lead cards; every Analytics tab; a report of a month with several statuses, and its link in another tab
-- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos, projects, posts, production plans, shoot bookings, share links, project chat with the chat window, client portal, dashboard, Analytics, Reports
+- [ ] Signed-in check of the CRM settings, Overview, the audit log and the lead counts, as an admin, a sales manager and a sales executive: save, rename, reorder and switch off on test values and put them back; a test rule; the alert switch; Overview for several periods and owners; the filters and pages of the audit log; the lead cards and the badge on Today
+- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos, projects, posts, production plans, shoot bookings, share links, project chat with the chat window, client portal, dashboard, Analytics, Reports, and of the CRM the settings, Overview, the audit log and the lead counts. Left: the lead list and board, then the lead page, Today and Meetings
 - [ ] 5. Tasks, with live updates and attachments
 - [ ] 6. Growth and Pulse. Then delete the bridge `services/supabaseClient.js`, and all PHP in the repo: `scripts/php/`, the script tag in `index.html` and the PHP plugin in `vite.config.js`
 - [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
@@ -34,11 +35,10 @@ Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what ea
 
 | Now | New | Step |
 |-----|-----|------|
-| `isDirty` in the CRM settings | `hasUnsavedChanges` | 4 |
 | `tasks/tasksDirectory`, `tasks/subtasksDirectory` | `tasksTable`, `subtasksTable` | 5 |
 | `MyDay…`, `useMyDayQuery` | `Today…` (the page is called Today) | 4 |
 | `useLeadCloseFlow`, `LeadCloseFlowDialogs` | `useCloseLead`, `CloseLeadDialogs` | 4 |
-| `LeadsStatusStrip`, `CrmSettingsRail` | `LeadStatusCounts`, `CrmSettingsMenu` | 4 |
+| `LeadsStatusStrip` | `LeadStatusCounts` | 4 |
 | `useTransitionFlow` | `useChangeTaskStatus` | 5 |
 | `runAdBackfill`, `runInstagramBackfill`, `useBackfillModal` | `syncMetaAds`, `syncInstagram`, `useSyncProgress` | 6 |
 | `adMasters`, `adsetMasters`, `AssistantMark` | `ads`, `adSets`, `AssistantLogo` | 6 |

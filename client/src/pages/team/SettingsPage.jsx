@@ -1,6 +1,5 @@
 import { Navigate, useSearchParams } from "react-router";
 
-import { CrmConfigProvider } from "@/providers/CrmConfigProvider";
 import { CRM_SETTINGS_PATH } from "@/constants/routes/crmRoutes";
 import { AuditLogPanel } from "@/components/settings/AuditLogPanel";
 import { SettingsSectionCard } from "@/components/settings/SettingsSectionCard";
@@ -43,11 +42,7 @@ export function SettingsPage() {
         </div>
       ) : null}
 
-      {activeTab === "audit" ? (
-        <CrmConfigProvider>
-          <AuditLogPanel />
-        </CrmConfigProvider>
-      ) : null}
+      {activeTab === "audit" ? <AuditLogPanel /> : null}
     </PageContent>
   );
 }

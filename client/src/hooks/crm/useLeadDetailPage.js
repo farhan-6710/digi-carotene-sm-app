@@ -10,7 +10,7 @@ import { useLeadDetailQuery } from "@/hooks/crm/useLeadDetailQuery";
 import { useLeadDialog } from "@/hooks/crm/useLeadDialog";
 import { useLeadStageChange } from "@/hooks/crm/useLeadStageChange";
 import { useLeadTimelineActions } from "@/hooks/crm/useLeadTimelineActions";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { nextFollowUpDraft } from "@/utils/crm/leadFollowUpPickUtils";
 import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
 import { bulkUpdateLeads } from "@/services/crm/leadActionsService";

@@ -1,22 +1,33 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Trash2 } from "lucide-react";
 
-import { useCrmConfig } from "@/providers/crmConfigContext";
-import { ASSIGNMENT_STRATEGY_LABELS } from "@/constants/crm/assignmentRules";
-import { describeRuleConditions } from "@/utils/crm/crmSettingsUtils";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { ASSIGNMENT_STRATEGY_LABELS } from "@/constants/crm/assignmentRules";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { updateAssignmentRuleStatus } from "@/services/crm/assignmentRulesService";
+import { describeRuleConditions } from "@/utils/crm/crmSettingsUtils";
+import { showToast } from "@/utils/shared/showToast";
 
-export function AssignmentRuleRow({
-  rule,
-  readOnly,
-  disabled,
-  memberName,
-  onEdit,
-  onDelete,
-  onSetActive,
-}) {
+// One assignment rule: its priority, conditions, members and the on/off switch
+export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete }) {
+  const queryClient = useQueryClient();
   const { picklistLabel } = useCrmConfig();
-  const members = rule.member_ids.map((id) => memberName(id) ?? "Removed member").join(", ");
+  const memberNames = rule.member_ids.map(
+    (id) => members.find((member) => member.id === id)?.member_name ?? "Removed member",
+  );
+
+  // Switch the rule on or off using the assignment rules API
+  const statusMutation = useMutation({
+    mutationFn: (active) => updateAssignmentRuleStatus(rule.id, active),
+    onSuccess: (_answer, active) => {
+      showToast("success", `"${rule.name}" ${active ? "activated" : "paused"}.`);
+      return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES });
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const disabled = readOnly || statusMutation.isPending;
 
   return (
     <li className="flex flex-wrap items-start justify-between gap-3 py-3">
@@ -31,14 +42,14 @@ export function AssignmentRuleRow({
           {describeRuleConditions(rule, picklistLabel)}
         </p>
         <p className="text-xs text-muted-foreground">
-          {ASSIGNMENT_STRATEGY_LABELS[rule.strategy]} → {members || "No members"}
+          {ASSIGNMENT_STRATEGY_LABELS[rule.strategy]} → {memberNames.join(", ") || "No members"}
         </p>
       </div>
       <div className="flex items-center gap-1">
         <Switch
           checked={rule.active}
-          onCheckedChange={onSetActive}
-          disabled={readOnly || disabled}
+          onCheckedChange={(active) => statusMutation.mutate(active)}
+          disabled={disabled}
           aria-label={`${rule.name} active`}
         />
         {readOnly ? null : (

@@ -1,11 +1,38 @@
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
-import { useFollowUpDefaults } from "@/hooks/crm/useFollowUpDefaults";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { Button } from "@/components/ui/button";
+import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm/crmSettings";
+import { formFieldClassName } from "@/constants/shared/formStyles";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { updateCrmSettings } from "@/services/crm/crmSettingsService";
+import { toFollowUpDefaults } from "@/utils/crm/crmSettingsUtils";
+import { showToast } from "@/utils/shared/showToast";
+
+// The three numbers behind follow-ups: the next step, the "No answer" nudge and when a lead goes cold
 export function FollowUpDefaultsCard({ readOnly }) {
-  const { values, isDirty, isSaving, onFieldChange, save } = useFollowUpDefaults();
-  const disabled = readOnly || isSaving;
+  const queryClient = useQueryClient();
+  const { settings } = useCrmConfig();
+  // Only the fields that were changed but not saved yet, as they were typed
+  const [draft, setDraft] = useState({});
+  const hasUnsavedChanges = FOLLOW_UP_DEFAULT_FIELDS.some(
+    ({ name }) => draft[name] !== undefined && draft[name] !== String(settings[name]),
+  );
+
+  // Save the numbers using the CRM settings API
+  const saveMutation = useMutation({
+    mutationFn: () => updateCrmSettings(toFollowUpDefaults(draft)),
+    onSuccess: (savedSettings) => {
+      showToast("success", "Follow-up defaults saved.");
+      // Show the saved numbers at once, also when loading them again fails
+      queryClient.setQueryData(QUERY_KEYS.CRM_SETTINGS, (current) => ({ ...current, settings: savedSettings }));
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SETTINGS });
+      setDraft({});
+    },
+    onError: (error) => showToast("error", error.message),
+  });
 
   return (
     <CrmSettingsCard
@@ -13,49 +40,31 @@ export function FollowUpDefaultsCard({ readOnly }) {
       description="Next-step date offered when saving a lead, the 'No answer' nudge, and when an untouched lead counts as going cold."
       actions={
         readOnly ? null : (
-          <Button type="button" disabled={!isDirty || isSaving} onClick={() => void save()}>
-            {isSaving ? "Saving..." : "Save defaults"}
+          <Button
+            type="button"
+            disabled={!hasUnsavedChanges || saveMutation.isPending}
+            onClick={() => saveMutation.mutate()}
+          >
+            {saveMutation.isPending ? "Saving..." : "Save defaults"}
           </Button>
         )
       }
     >
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="block text-xs font-semibold text-muted-foreground">
-          Default next-step offset (days, 0–30)
-          <input
-            type="number"
-            min={0}
-            max={30}
-            value={values.offsetDays}
-            onChange={(event) => onFieldChange("offsetDays", event.target.value)}
-            disabled={disabled}
-            className={formFieldClassName}
-          />
-        </label>
-        <label className="block text-xs font-semibold text-muted-foreground">
-          No-answer attempts before nudge (1–10)
-          <input
-            type="number"
-            min={1}
-            max={10}
-            value={values.nudgeAttempts}
-            onChange={(event) => onFieldChange("nudgeAttempts", event.target.value)}
-            disabled={disabled}
-            className={formFieldClassName}
-          />
-        </label>
-        <label className="block text-xs font-semibold text-muted-foreground">
-          Lead goes cold after (days, 1–90)
-          <input
-            type="number"
-            min={1}
-            max={90}
-            value={values.coldDays}
-            onChange={(event) => onFieldChange("coldDays", event.target.value)}
-            disabled={disabled}
-            className={formFieldClassName}
-          />
-        </label>
+        {FOLLOW_UP_DEFAULT_FIELDS.map(({ name, label, min, max }) => (
+          <label key={name} className="block text-xs font-semibold text-muted-foreground">
+            {label}
+            <input
+              type="number"
+              min={min}
+              max={max}
+              value={draft[name] ?? settings[name]}
+              onChange={(event) => setDraft({ ...draft, [name]: event.target.value })}
+              disabled={readOnly || saveMutation.isPending}
+              className={formFieldClassName}
+            />
+          </label>
+        ))}
       </div>
     </CrmSettingsCard>
   );

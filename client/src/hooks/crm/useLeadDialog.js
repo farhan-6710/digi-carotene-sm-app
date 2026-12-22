@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useLeadDuplicateCheck } from "@/hooks/crm/useLeadDuplicateCheck";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import {
   emptyLeadFormValues,
   leadToFormValues,

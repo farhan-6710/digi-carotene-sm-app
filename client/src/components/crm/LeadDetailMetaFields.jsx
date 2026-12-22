@@ -4,7 +4,7 @@ import { LeadOwnerField } from "@/components/crm/LeadOwnerField";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { LeadWinProgress } from "@/components/crm/LeadWinProgress";
 import { LEAD_FIELD_SELECT_CLASS } from "@/constants/crm/leadList";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealValue } from "@/utils/crm/leadListFormatUtils";
 import { daysInStage } from "@/utils/crm/leadStageUtils";
 import { cn } from "@/lib/utils";

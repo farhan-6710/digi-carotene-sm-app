@@ -1,6 +1,6 @@
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealValue, formatIstDate, formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
 import { formatPhone } from "@/utils/crm/leadPhoneUtils";
 import { isClosedStage } from "@/utils/crm/leadStageUtils";

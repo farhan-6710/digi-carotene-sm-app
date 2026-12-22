@@ -6,7 +6,7 @@ import {
   LEAD_IMPORT_PREVIEW_HEADERS,
   LEAD_IMPORT_PREVIEW_LIMIT as PREVIEW_LIMIT,
 } from "@/constants/crm/leadImport";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 

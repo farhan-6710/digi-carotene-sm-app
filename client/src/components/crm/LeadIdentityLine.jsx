@@ -1,6 +1,6 @@
 import { Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
 
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatPhone } from "@/utils/crm/leadPhoneUtils";
 
 /** Company, city, phone and email under the lead name; blank ones are skipped. */

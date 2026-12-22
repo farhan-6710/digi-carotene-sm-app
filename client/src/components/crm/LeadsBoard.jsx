@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { LeadBoardColumn } from "@/components/crm/LeadBoardColumn";
 import { SKELETON_LEADS } from "@/constants/crm/skeletons";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { boardStages, groupLeadsByStage } from "@/utils/crm/leadBoardUtils";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

@@ -18,7 +18,9 @@ export function PageContent({ className, children }) {
     >
       {Children.toArray(children).map((child, index) => (
         <motion.div
-          key={index}
+          // The key of React stays the same when a section above appears, such as an error banner.
+          // With the index, everything below would start again and lose what was typed
+          key={child.key ?? index}
           className="w-full min-w-0 space-y-6"
           variants={SECTION_STAGGER_ITEM}
         >

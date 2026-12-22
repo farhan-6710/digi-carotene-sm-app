@@ -7,7 +7,7 @@ import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
 import { useLeadListPreferences } from "@/hooks/crm/useLeadListPreferences";
 import { useLeadSelection } from "@/hooks/crm/useLeadSelection";
 import { useLeadsQuery } from "@/hooks/crm/useLeadsQuery";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { filterLeads } from "@/utils/crm/leadListFilterUtils";
 import { countActiveLeadFilters } from "@/utils/crm/leadListParams";
 import { sortLeads } from "@/utils/crm/leadListSortUtils";

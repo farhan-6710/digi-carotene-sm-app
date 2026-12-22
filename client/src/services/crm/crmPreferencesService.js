@@ -1,40 +1,19 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-/** Per-user saved lead views and list preferences. */
-export async function fetchSavedViews() {
-  const { data, error } = await supabase
-    .from(DB.CRM_SAVED_VIEWS.TABLE)
-    .select(DB.CRM_SAVED_VIEWS.SELECT)
-    .order("created_at", { ascending: true });
-  if (error) throw error;
-  return data ?? [];
+import { API_URL } from "@/constants/API";
+
+// Get the signed-in member's own CRM preferences: { lead_columns, new_lead_assigned }
+export async function fetchCrmPreferences() {
+  const res = await axios({ url: API_URL.GET_CRM_PREFERENCES.url, method: API_URL.GET_CRM_PREFERENCES.type });
+  return res.data;
 }
 
-export async function createSavedView(teamMemberId, name, query) {
-  const { error } = await supabase
-    .from(DB.CRM_SAVED_VIEWS.TABLE)
-    .insert({ team_member_id: teamMemberId, name: name.trim(), query });
-  if (error) throw new Error(error.message ?? "Failed to save view.");
-}
-
-export async function deleteSavedView(id) {
-  const { error } = await supabase.from(DB.CRM_SAVED_VIEWS.TABLE).delete().eq("id", id);
-  if (error) throw new Error(error.message ?? "Failed to delete view.");
-}
-
-export async function fetchCrmUserPreferences() {
-  const { data, error } = await supabase
-    .from(DB.CRM_USER_PREFERENCES.TABLE)
-    .select(DB.CRM_USER_PREFERENCES.SELECT)
-    .maybeSingle();
-  if (error) throw error;
-  return data ?? null;
-}
-
-export async function saveCrmUserPreferences(teamMemberId, patch) {
-  const { error } = await supabase
-    .from(DB.CRM_USER_PREFERENCES.TABLE)
-    .upsert({ team_member_id: teamMemberId, ...patch }, { onConflict: "team_member_id" });
-  if (error) throw new Error(error.message ?? "Failed to save preferences.");
+// Change some of the preferences. What is not in data stays as it is
+export async function updateCrmPreferences(data) {
+  const res = await axios({
+    url: API_URL.UPDATE_CRM_PREFERENCES.url,
+    method: API_URL.UPDATE_CRM_PREFERENCES.type,
+    data,
+  });
+  return res.data;
 }

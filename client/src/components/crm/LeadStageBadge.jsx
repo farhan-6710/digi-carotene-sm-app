@@ -1,5 +1,5 @@
 import { STAGE_BADGE_CLASS } from "@/constants/crm/leadStages";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 
 export function LeadStageBadge({ stage, className }) {

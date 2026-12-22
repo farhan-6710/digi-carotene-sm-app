@@ -1,6 +1,6 @@
 import { LeadStageChangeFields } from "@/components/crm/LeadStageChangeFields";
 import { useStageChangeForm } from "@/hooks/crm/useStageChangeForm";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

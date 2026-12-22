@@ -1,13 +1,30 @@
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { ACTIVITY_COLUMNS, ACTIVITY_GRAINS } from "@/constants/crm/overview";
-import { SALES_TABLE_CLASS, SALES_TD_CLASS, SALES_TH_CLASS } from "@/constants/crm/salesDashboard";
-import { useActivityTrend } from "@/hooks/crm/useActivityTrend";
-import { formatIstDate } from "@/utils/crm/istDateUtils";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-export function ActivityTrendCard() {
-  const trend = useActivityTrend();
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ACTIVITY_BUCKET_COUNT, ACTIVITY_COLUMNS, ACTIVITY_GRAINS } from "@/constants/crm/overview";
+import { SALES_TABLE_CLASS, SALES_TD_CLASS, SALES_TH_CLASS } from "@/constants/crm/salesDashboard";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
+import { bucketStart, scopedActivityTrend } from "@/utils/crm/activityTrendUtils";
+import { formatIstDate } from "@/utils/crm/istDateUtils";
+
+const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
+
+// The work of the last six days, weeks or months. It has its own range, whatever the period of the page is
+export function ActivityTrendCard({ filters }) {
+  const [grain, setGrain] = useState("month");
+  const firstDay = bucketStart(grain, ACTIVITY_BUCKET_COUNT - 1, new Date());
+  const from = new Date(`${firstDay}T00:00:00+05:30`).toISOString();
+
+  // Fetch the work since that day using the sales overview API
+  const overview = useQuery({
+    queryKey: QUERY_KEYS.SALES_OVERVIEW(from),
+    queryFn: () => fetchSalesOverview({ from }),
+    gcTime: 0,
+  });
 
   return (
     <section className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-xs">
@@ -16,24 +33,28 @@ export function ActivityTrendCard() {
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
           <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
         </div>
-        <SegmentedControl label="Group by" items={ACTIVITY_GRAINS} value={trend.grain} onChange={trend.setGrain} size="sm" />
+        <SegmentedControl label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} size="sm" />
       </div>
-      {trend.error ? <ErrorBanner message={trend.error} onRetry={() => void trend.reload()} /> : null}
-      {trend.isLoading ? (
+
+      {overview.error ? (
+        <ErrorBanner message={overview.error.message} onRetry={() => void overview.refetch()} />
+      ) : null}
+
+      {overview.isLoadingError ? null : overview.isPending ? (
         <RowsSkeleton rows={4} />
       ) : (
         <div className="overflow-x-auto">
           <table className={SALES_TABLE_CLASS}>
             <thead>
               <tr>
-                <th className={SALES_TH_CLASS}>{trend.grain === "month" ? "Month of" : `${trend.grain === "week" ? "Week" : "Day"} of`}</th>
+                <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
                 {ACTIVITY_COLUMNS.map((column) => (
                   <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {trend.buckets.map((bucket) => (
+              {scopedActivityTrend(overview.data, filters, grain, ACTIVITY_BUCKET_COUNT).map((bucket) => (
                 <tr key={bucket.label}>
                   <td className={SALES_TD_CLASS}>{formatIstDate(`${bucket.label}T12:00:00+05:30`)}</td>
                   {ACTIVITY_COLUMNS.map((column) => (

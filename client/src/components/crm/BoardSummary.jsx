@@ -1,6 +1,6 @@
 import { CrmSummaryCard } from "@/components/crm/CrmSummaryCard";
 import { BOARD_SUMMARY_GROUPS, LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { sumDealValues } from "@/utils/crm/leadBoardUtils";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, weightedPercent, wonThisMonth } from "@/utils/crm/leadSummaryUtils";

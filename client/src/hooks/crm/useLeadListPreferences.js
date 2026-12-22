@@ -5,15 +5,14 @@ import {
   DEFAULT_LEAD_COLUMNS,
   LEAD_COLUMN_IDS,
 } from "@/constants/crm/leadColumns";
-import { DEFAULT_CRM_USER_PREFERENCES } from "@/constants/crm/leadViews";
-import { fetchCrmUserPreferences, saveCrmUserPreferences } from "@/services/crm/crmPreferencesService";
+import { fetchCrmPreferences, updateCrmPreferences } from "@/services/crm/crmPreferencesService";
 import { useFetch } from "@/hooks/shared/useFetch";
 import { showToast } from "@/utils/shared/showToast";
 
 /** Per-user list columns (`crm_user_preferences`). */
 export function useLeadListPreferences() {
   const { teamMemberId } = useAuth();
-  const load = useCallback(() => fetchCrmUserPreferences(), []);
+  const load = useCallback(() => fetchCrmPreferences(), []);
   const { data, setData } = useFetch(load, null);
 
   const columns = useMemo(() => {
@@ -27,9 +26,9 @@ export function useLeadListPreferences() {
   const save = useCallback(
     async (patch) => {
       if (!teamMemberId) return;
-      setData((current) => ({ ...(current ?? DEFAULT_CRM_USER_PREFERENCES), ...patch }));
+      setData((current) => ({ ...current, ...patch }));
       try {
-        await saveCrmUserPreferences(teamMemberId, patch);
+        await updateCrmPreferences(patch);
       } catch (err) {
         showToast("error", err instanceof Error ? err.message : "Failed to save preferences.");
       }

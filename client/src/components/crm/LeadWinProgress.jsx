@@ -1,4 +1,4 @@
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
 

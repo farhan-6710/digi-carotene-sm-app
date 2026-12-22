@@ -5,12 +5,12 @@ import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoute
 import { SHOOT_BOOKINGS_PATH } from "@/constants/shoot-bookings/shootBookings";
 import { teamBasePath } from "@/constants/layout/teamNavigation";
 import { teamSidebarLinks } from "@/constants/layout/teamSidebarLinks";
-import { useMyDayOverdueCount } from "@/hooks/crm/useMyDayOverdueCount";
+import { useOverdueFollowUpsCount } from "@/hooks/crm/useOverdueFollowUpsCount";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/utils/shared/salesRoleAccess";
 
 /** CRM group with the overdue badge on the group and on its Today link (once that link exists). */
-function withMyDayBadge(item, overdue) {
+function withTodayBadge(item, overdue) {
   return {
     ...item,
     badge: overdue,
@@ -24,7 +24,7 @@ function withMyDayBadge(item, overdue) {
 export function useTeamSidebar() {
   const { can, role } = usePermissions();
   const salesRole = isSalesRole(role);
-  const overdue = useMyDayOverdueCount();
+  const overdue = useOverdueFollowUpsCount();
   const canReadCrm = can("crm.read");
   const canReadPosts = can("posts.read");
   const canReadTeam = can("team.read");
@@ -38,7 +38,7 @@ export function useTeamSidebar() {
       .map((item) => {
         if (salesRole && !isPathAllowedForSalesRole(item.to)) return null;
         if (item.to.startsWith(CRM_BASE_PATH)) {
-          return canReadCrm ? withMyDayBadge(item, overdue) : null;
+          return canReadCrm ? withTodayBadge(item, overdue) : null;
         }
         if (item.to === `${teamBasePath}/team-management` && !canReadTeam) {
           return null;

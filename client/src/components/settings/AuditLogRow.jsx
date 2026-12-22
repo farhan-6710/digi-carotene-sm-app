@@ -10,7 +10,8 @@ import {
 } from "@/utils/settings/auditLogUtils";
 import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
 
-export function AuditLogRow({ entry, lookups, entityName, showEntity = false }) {
+// One change: who made it, what changed and when. showEntity: also name the lead or client
+export function AuditLogRow({ entry, lookups, showEntity = false }) {
   const actorName = entry.actor?.member_name ?? "System";
   const path = auditEntityPath(entry.entity_type, entry.entity_id);
   const entityLabel =
@@ -30,7 +31,7 @@ export function AuditLogRow({ entry, lookups, entityName, showEntity = false }) 
           {showEntity ? (
             path ? (
               <Link to={path} className="text-primary hover:underline">
-                {entityLabel}: {entityName ?? "Deleted record"}
+                {entityLabel}: {entry.entity_name ?? "Deleted record"}
               </Link>
             ) : (
               <span className="text-muted-foreground">{entityLabel}</span>

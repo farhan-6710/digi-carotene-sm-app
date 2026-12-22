@@ -1,6 +1,6 @@
 import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
 import { lostReasonOptions } from "@/utils/crm/lostReasonUtils";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import { needsLostReason } from "@/utils/crm/leadStageUtils";
 import { formFieldClassName } from "@/constants/shared/formStyles";

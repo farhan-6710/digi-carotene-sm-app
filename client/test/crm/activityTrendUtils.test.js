@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { activityTrend, bucketStart } from "@/utils/crm/activityTrendUtils";
+import { activityTrend, bucketStart, scopedActivityTrend } from "@/utils/crm/activityTrendUtils";
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 
@@ -22,5 +22,24 @@ describe("activity trend", () => {
 
     expect([december.calls, december.won]).toEqual([1, 0]);
     expect([november.calls, november.won]).toEqual([0, 1]);
+  });
+});
+
+describe("scopedActivityTrend", () => {
+  test("counts only the work on leads that match the filters", () => {
+    const at = "2026-07-10T06:00:00.000Z";
+    const data = {
+      leads: [
+        { id: "a", owner_id: "me", source: "meta", created_at: at },
+        { id: "b", owner_id: "other", source: "meta", created_at: at },
+      ],
+      history: [
+        { lead_id: "a", to_stage: "won", changed_at: at },
+        { lead_id: "b", to_stage: "won", changed_at: at },
+      ],
+      activities: [{ kind: "call", lead_id: "b", owner_id: "me", at }],
+    };
+    const [july] = scopedActivityTrend(data, { ownerIds: ["me"], sources: [] }, "month", 1, new Date(at));
+    expect(july).toMatchObject({ newLeads: 1, won: 1, calls: 0 });
   });
 });

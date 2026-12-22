@@ -9,7 +9,7 @@ import {
   LEAD_FOLLOW_UP_FILTER_OPTIONS,
   LEAD_FOLLOW_UP_FILTER_TEXT,
 } from "@/constants/crm/leadList";
-import { useCrmConfig } from "@/providers/crmConfigContext";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";

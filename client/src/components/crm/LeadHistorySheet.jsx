@@ -14,7 +14,7 @@ export function LeadHistorySheet({
   onOpenChange,
   entries,
 }) {
-  const { lookups } = useAuditValueLookups();
+  const lookups = useAuditValueLookups();
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

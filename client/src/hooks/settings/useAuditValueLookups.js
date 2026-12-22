@@ -1,26 +1,19 @@
 import { useMemo } from "react";
 
-import { useCrmConfig } from "@/providers/crmConfigContext";
-import { useLeadOwnerOptions } from "@/hooks/crm/useLeadOwnerOptions";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 
-/** Readable names for stored audit values + every team member as a filter option. */
+// Readable names for the values in the audit log
 export function useAuditValueLookups() {
   const { stageLabel, picklistLabel } = useCrmConfig();
-  const { members, memberName } = useLeadOwnerOptions();
+  const { members } = useCrmMembers();
 
-  const lookups = useMemo(
+  return useMemo(
     () => ({
-      memberName,
-      stageLabel: (key) => stageLabel(key),
+      memberName: (id) => members.find((member) => member.id === id)?.member_name,
+      stageLabel,
       sourceLabel: (key) => picklistLabel("source", key),
     }),
-    [memberName, picklistLabel, stageLabel],
+    [members, picklistLabel, stageLabel],
   );
-
-  const memberOptions = useMemo(
-    () => members.map((member) => ({ value: member.id, label: member.member_name })),
-    [members],
-  );
-
-  return { lookups, memberOptions };
 }

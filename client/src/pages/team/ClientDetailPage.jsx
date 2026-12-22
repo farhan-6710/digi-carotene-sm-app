@@ -18,7 +18,6 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { CrmConfigProvider } from "@/providers/CrmConfigProvider";
 import { fetchClientById } from "@/services/clients/clientsService";
 import { fetchClientWork } from "@/services/clients/clientWorkService";
 
@@ -26,14 +25,6 @@ const backButton = <BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to c
 
 // One client: profile, account, sales history, projects and production plans
 export function ClientDetailPage() {
-  return (
-    <CrmConfigProvider>
-      <ClientDetailContent />
-    </CrmConfigProvider>
-  );
-}
-
-function ClientDetailContent() {
   const { clientId } = useParams();
   const { can } = usePermissions();
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
