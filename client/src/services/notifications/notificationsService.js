@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import { mapDbRowToNotification } from "@/features/notifications/utils/notificationDb";
-import { notifyNotificationsUpdated } from "@/features/notifications/utils/notificationsEvents";
+import { mapDbRowToNotification } from "@/utils/notifications/notificationDb";
+import { notifyNotificationsUpdated } from "@/utils/notifications/notificationsEvents";
 
 export async function createNotifications(inputs) {
   if (inputs.length === 0) {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { leadToConvertValues, toConvertLeadInput } from "@/features/crm/utils/leadConvertUtils";
+import { leadToConvertValues, toConvertLeadInput } from "@/utils/crm/leadConvertUtils";
 
 const lead = { id: "l1", name: "Asha", company: "Acme", email: null, owner_id: null, expected_value_monthly: 5000, deal_type: "retainer", phone: "9", service_interest: ["seo"] };
 

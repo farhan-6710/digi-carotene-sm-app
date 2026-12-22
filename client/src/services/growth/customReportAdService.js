@@ -1,17 +1,17 @@
-import { buildCampaignStatCards } from "@/features/growth-and-analytics/utils/campaigns/campaignStatCards";
+import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
 import {
   pushIfPositive,
   pushStat,
   sumCampaignRows,
-} from "@/features/growth-and-analytics/utils/reports/customReportStats";
+} from "@/utils/growth/reports/customReportStats";
 import {
   formatCompact,
   formatCpm,
   formatCurrency,
   formatFrequency,
   formatPercent,
-} from "@/features/growth-and-analytics/utils/shared/formatters";
-import { adAccountKindLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
+} from "@/utils/growth/shared/formatters";
+import { adAccountKindLabel } from "@/utils/growth/shared/platformConfig";
 import { fetchAdCampaignMetricsForAccount } from "@/services/growth/adCampaignMetricsService";
 
 export async function buildAdSection(account, from, to) {

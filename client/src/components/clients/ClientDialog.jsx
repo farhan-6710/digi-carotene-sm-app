@@ -1,0 +1,106 @@
+import { ClientDialogAccountFields } from "@/components/clients/ClientDialogAccountFields";
+import { ClientDialogBasicFields } from "@/components/clients/ClientDialogBasicFields";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ActiveStatusSwitchField } from "@/components/shared/ActiveStatusSwitchField";
+import { useDialogConfirm } from "@/hooks/shared/useDialogConfirm";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+export function ClientDialog({
+  open,
+  onOpenChange,
+  isEditing,
+  isSaving = false,
+  values,
+  onFieldChange,
+  onActiveChange,
+  onSave,
+  onDelete,
+}) {
+  const { isConfirmOpen, setIsConfirmOpen } = useDialogConfirm(open);
+
+  const canSave = values.clientName.trim().length > 0;
+
+  return (
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="flex max-h-[85vh] max-w-lg! flex-col overflow-hidden">
+          <DialogHeader className="shrink-0">
+            <DialogTitle>{isEditing ? "Edit Client" : "Add Client"}</DialogTitle>
+            <DialogDescription>
+              Register a client company. Portal user email links portal access when it
+              matches an existing signup. Social accounts and posts are managed per project.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
+            <ClientDialogBasicFields
+              values={values}
+              onFieldChange={onFieldChange}
+              disabled={isSaving}
+            />
+            <ClientDialogAccountFields
+              values={values}
+              onFieldChange={onFieldChange}
+              disabled={isSaving}
+            />
+            {isEditing ? (
+              <ActiveStatusSwitchField
+                entityLabel="client"
+                checked={values.isActive}
+                onCheckedChange={onActiveChange}
+                disabled={isSaving}
+              />
+            ) : null}
+          </div>
+
+          <DialogFooter className="shrink-0 border-t border-border/60 pt-4">
+            {isEditing && onDelete ? (
+              <Button
+                variant="destructive-outline"
+                onClick={() => setIsConfirmOpen(true)}
+                className="mr-auto"
+                disabled={isSaving}
+              >
+                Remove Client
+              </Button>
+            ) : null}
+            <DialogClose asChild>
+              <Button variant="outline" disabled={isSaving}>
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button
+              onClick={onSave}
+              disabled={!canSave || isSaving}
+            >
+              {isSaving ? "Saving..." : isEditing ? "Save Changes" : "Add Client"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmationModal
+        open={isConfirmOpen}
+        onOpenChange={setIsConfirmOpen}
+        title="Remove client?"
+        description="This permanently deletes the client. Remove linked projects first."
+        confirmLabel="Remove client"
+        confirmVariant="destructive"
+        loading={isSaving}
+        onConfirm={async () => {
+          await onDelete?.();
+          setIsConfirmOpen(false);
+        }}
+      />
+    </>
+  );
+}

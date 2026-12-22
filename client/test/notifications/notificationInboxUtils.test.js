@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { mapNotificationsByRelatedId, sortNewestFirst } from "@/features/notifications/utils/notificationInboxUtils";
+import { mapNotificationsByRelatedId, sortNewestFirst } from "@/utils/notifications/notificationInboxUtils";
 
 function makeNotification(id, created_at, related_id) {
   return { id, created_at, related_id };

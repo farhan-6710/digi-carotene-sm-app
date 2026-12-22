@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { formatDealTotals, formatDealValue } from "@/features/crm/utils/leadListFormatUtils";
+import { formatDealTotals, formatDealValue } from "@/utils/crm/leadListFormatUtils";
 
 describe("deal value formatting", () => {
   test("labels a retainer per month and a project as one-time", () => {

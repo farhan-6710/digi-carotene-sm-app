@@ -1,0 +1,30 @@
+import { Navigate, Outlet, useLocation } from "react-router";
+
+import {
+  CLIENT_HOME,
+  USER_HOME,
+} from "@/constants/routes/authRoutes";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
+import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+
+export function TeamRoute() {
+  const { loading, user, isTeam, isClient, isPending, profile } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return <CenteredLoading />;
+  }
+
+  if (!user || !profile) {
+    return (
+      <Navigate to={buildLoginRedirect(location.pathname, location.search)} replace />
+    );
+  }
+
+  if (isPending || !isTeam) {
+    return <Navigate to={isClient ? CLIENT_HOME : USER_HOME} replace />;
+  }
+
+  return <Outlet />;
+}

@@ -1,4 +1,4 @@
-import { mapGoogleCampaignStatus } from "@/features/growth-and-analytics/utils/campaigns/googleAdsMetricMap";
+import { mapGoogleCampaignStatus } from "@/utils/growth/campaigns/googleAdsMetricMap";
 
 /** Reads a nested object by its camelCase or snake_case key (REST returns either). */
 export function nested(row, camel, snake) {

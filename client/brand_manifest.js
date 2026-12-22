@@ -1,7 +1,7 @@
 /**
  * Single source of truth for brand values. Plain data, no secrets; unknown values are "TBD".
  * `colors` and `fonts` are mirrored as CSS tokens in src/index.css: change both together.
- * `portals.*.routeBase` is documentation only; routing uses src/shared/constants/routes.js.
+ * `portals.*.routeBase` is documentation only; routing uses src/constants/routes/portalRoutes.js.
  */
 export const BRAND = {
   name: "Digi Carotene",

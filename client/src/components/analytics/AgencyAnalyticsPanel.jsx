@@ -1,0 +1,58 @@
+import { useMemo } from "react";
+
+import { DonutChart } from "@/components/shared/DonutChart";
+import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
+import { MonthlyTrendChart } from "@/components/analytics/MonthlyTrendChart";
+import { PageContent } from "@/components/layout/PageContent";
+import {
+  buildMonthlyTrend,
+  buildMonthlyTrendForRange,
+  buildPlatformDistribution,
+  buildStatusBreakdown,
+} from "@/utils/analytics/postsAnalyticsCompute";
+import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
+
+export function AgencyAnalyticsPanel({
+  filteredPosts,
+  filter,
+  periodLabel,
+}) {
+  const view = useMemo(() => {
+    const resolvedRange = resolveDateFiltersRange(filter);
+    const trend = resolvedRange
+      ? buildMonthlyTrendForRange(filteredPosts, resolvedRange)
+      : buildMonthlyTrend(filteredPosts, 12);
+
+    return {
+      statusBreakdown: buildStatusBreakdown(filteredPosts),
+      platforms: buildPlatformDistribution(filteredPosts),
+      trend,
+    };
+  }, [filteredPosts, filter]);
+
+  return (
+    <PageContent className="space-y-6">
+      <MonthlyTrendChart
+        title="Agency Publishing Trend"
+        description={`Posts by status — ${periodLabel.toLowerCase()}.`}
+        data={view.trend}
+      />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <DonutChart
+          title="Posts by Status"
+          description={`Status split for ${periodLabel.toLowerCase()}.`}
+          data={view.statusBreakdown}
+          centerLabel="Posts"
+        />
+        <HorizontalBarChart
+          title="Platform Mix"
+          description={`Content distribution per platform — ${periodLabel.toLowerCase()}.`}
+          data={view.platforms}
+          color="var(--chart-3)"
+          emptyMessage="No platform data in this period."
+        />
+      </div>
+    </PageContent>
+  );
+}

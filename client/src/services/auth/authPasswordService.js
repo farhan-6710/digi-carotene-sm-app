@@ -1,5 +1,5 @@
-import { AUTH_FORM_TYPES } from "@/features/auth/constants/auth";
-import { buildAuthUrl } from "@/features/auth/utils/authUrlParams";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { supabase } from "@/services/supabaseClient";
 
 /** Absolute URL of an `/auth` form, for Supabase email links. */

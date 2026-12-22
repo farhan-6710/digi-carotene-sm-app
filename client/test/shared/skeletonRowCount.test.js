@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { skeletonRowCount } from "@/shared/utils/skeletonRowCount";
+import { skeletonRowCount } from "@/utils/shared/skeletonRowCount";
 
 describe("skeletonRowCount", () => {
   test("fills a tall viewport", () => {

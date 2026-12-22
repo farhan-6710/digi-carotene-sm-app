@@ -1,0 +1,39 @@
+import { useCallback } from "react";
+
+import { useAuth } from "@/hooks/auth/useAuth";
+import { canAccessTask } from "@/utils/tasks/taskAccessUtils";
+import { getSubtaskById } from "@/services/tasks/subtasksService";
+import { fetchTaskById } from "@/services/tasks/tasksService";
+import { useFetch } from "@/hooks/shared/useFetch";
+
+const EMPTY = { parentTask: null, subtask: null };
+
+export function useSubtaskDetailQuery(taskId, subtaskId) {
+  const { teamRole, teamMemberId } = useAuth();
+
+  const load = useCallback(async () => {
+    if (!taskId || !subtaskId) return EMPTY;
+
+    const parentTask = await fetchTaskById(taskId);
+    if (!parentTask) return EMPTY;
+    if (!canAccessTask({ task: parentTask, teamRole, teamMemberId })) {
+      return EMPTY;
+    }
+
+    const subtask = await getSubtaskById(subtaskId);
+    if (subtask.parent_task_id !== parentTask.id) return EMPTY;
+
+    return { parentTask, subtask };
+  }, [subtaskId, taskId, teamMemberId, teamRole]);
+
+  const { data, isLoading, error, setError, reload } = useFetch(load, EMPTY);
+
+  return {
+    parentTask: data.parentTask,
+    subtask: data.subtask,
+    isLoading,
+    error,
+    setError,
+    reload,
+  };
+}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { nextFollowUpDraft } from "@/features/crm/utils/leadFollowUpPickUtils";
+import { nextFollowUpDraft } from "@/utils/crm/leadFollowUpPickUtils";
 
 const followUp = (overrides) => ({
   id: "f1",

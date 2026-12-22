@@ -1,5 +1,5 @@
-import { getMetaFollowerCountSyncRange } from "@/features/growth-and-analytics/utils/meta/metaSyncRanges";
-import { assertBackfillNotAborted } from "@/features/growth-and-analytics/utils/shared/backfillProgress";
+import { getMetaFollowerCountSyncRange } from "@/utils/growth/meta/metaSyncRanges";
+import { assertBackfillNotAborted } from "@/utils/growth/shared/backfillProgress";
 import { replaceDailyFollowersForProfile } from "@/services/growth/instagramDailyFollowersService";
 import { fetchInstagramBackfillFollowerGainByDay } from "@/services/growth/metaInstagramBackfillInsightsService";
 

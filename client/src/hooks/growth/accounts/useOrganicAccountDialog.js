@@ -1,0 +1,106 @@
+import { useCallback, useState } from "react";
+
+import { emptyOrganicForm } from "@/constants/growth/accounts/accountsData";
+import { notifyGrowthAccountsUpdated } from "@/constants/growth/shared/growthAccountsEvents";
+import {
+  organicSaveWillBackfill,
+  toOrganicAccountForm,
+} from "@/utils/growth/accounts/accountFormUtils";
+import { showAccountSaveError } from "@/utils/growth/accounts/accountSaveFeedback";
+import { saveOrganicAccount } from "@/services/growth/growthAccountSaveService";
+import { deleteOrganicAccount } from "@/services/growth/organicAccountUpdateService";
+import { errorMessage } from "@/utils/shared/errorMessage";
+import { showToast } from "@/utils/shared/showToast";
+
+/** Organic account add / edit / remove dialog; Instagram saves run the backfill modal. */
+export function useOrganicAccountDialog(backfill, reloadOrganic) {
+  const { begin, setOpen: setBackfillOpen, progressOptions } = backfill;
+  const [isOrganicOpen, setIsOrganicOpen] = useState(false);
+  const [organicEditId, setOrganicEditId] = useState(null);
+  const [organicForm, setOrganicForm] = useState(emptyOrganicForm);
+  const [isOrganicSaving, setIsOrganicSaving] = useState(false);
+
+  const openOrganicCreate = useCallback(() => {
+    setOrganicForm(emptyOrganicForm);
+    setOrganicEditId(null);
+    setIsOrganicOpen(true);
+  }, []);
+
+  const openOrganicEdit = useCallback((account) => {
+    setOrganicForm(toOrganicAccountForm(account));
+    setOrganicEditId(account.id);
+    setIsOrganicOpen(true);
+  }, []);
+
+  const changeOrganicField = useCallback(
+    (field, value) => {
+      setOrganicForm((prev) => ({ ...prev, [field]: value }));
+    },
+    [],
+  );
+
+  const saveOrganic = useCallback(async () => {
+    const willBackfill = organicSaveWillBackfill(organicForm, organicEditId);
+
+    setIsOrganicSaving(true);
+    try {
+      if (willBackfill) {
+        setIsOrganicOpen(false);
+        begin(
+          "Follower history covers about the last 30 days (Meta limit).",
+        );
+      }
+
+      const message = await saveOrganicAccount(
+        organicForm,
+        organicEditId,
+        willBackfill ? progressOptions() : undefined,
+      );
+      showToast("success", message);
+
+      setBackfillOpen(false);
+      setIsOrganicOpen(false);
+      await reloadOrganic();
+      notifyGrowthAccountsUpdated();
+    } catch (error) {
+      setBackfillOpen(false);
+      if (showAccountSaveError(error, "Failed to save organic account.")) {
+        await reloadOrganic();
+        notifyGrowthAccountsUpdated();
+      }
+    } finally {
+      setIsOrganicSaving(false);
+    }
+  }, [organicEditId, organicForm, reloadOrganic, progressOptions, begin, setBackfillOpen]);
+
+  const deleteOrganic = useCallback(async () => {
+    if (!organicEditId) return;
+    setIsOrganicSaving(true);
+    try {
+      await deleteOrganicAccount(organicEditId);
+      showToast("success", "Organic account removed.");
+      setIsOrganicOpen(false);
+      await reloadOrganic();
+      notifyGrowthAccountsUpdated();
+    } catch (error) {
+      showToast("error", errorMessage(error, "Failed to remove organic account."));
+    } finally {
+      setIsOrganicSaving(false);
+    }
+  }, [organicEditId, reloadOrganic]);
+
+  return {
+    openOrganicCreate,
+    openOrganicEdit,
+    dialog: {
+      open: isOrganicOpen,
+      onOpenChange: setIsOrganicOpen,
+      isEditing: organicEditId !== null,
+      isSaving: isOrganicSaving || backfill.open,
+      values: organicForm,
+      onFieldChange: changeOrganicField,
+      onSave: saveOrganic,
+      onDelete: organicEditId ? deleteOrganic : undefined,
+    },
+  };
+}

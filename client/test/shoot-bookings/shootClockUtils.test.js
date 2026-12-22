@@ -7,7 +7,7 @@ import {
   hasShootStarted,
   toClock,
   toMinutes,
-} from "@/features/shoot-bookings/utils/shootClockUtils";
+} from "@/utils/shoot-bookings/shootClockUtils";
 
 // Local time, so serializeUrlDate(now) is "2026-03-10".
 const NOW = new Date(2026, 2, 10, 9, 10);

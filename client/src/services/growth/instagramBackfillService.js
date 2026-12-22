@@ -1,8 +1,8 @@
-import { isWithinOrganicAccBackfillWindow } from "@/features/growth-and-analytics/utils/content/organicAccBackfillWindow";
+import { isWithinOrganicAccBackfillWindow } from "@/utils/growth/content/organicAccBackfillWindow";
 import {
   assertBackfillNotAborted,
   reportBackfillProgress,
-} from "@/features/growth-and-analytics/utils/shared/backfillProgress";
+} from "@/utils/growth/shared/backfillProgress";
 import { mapMediaToInsert, mapMetaMediaTypeToDb } from "@/services/growth/instagramBackfillMappers";
 import { backfillInstagramFollowerHistory } from "@/services/growth/instagramFollowerBackfillService";
 import {

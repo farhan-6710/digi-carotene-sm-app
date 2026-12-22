@@ -1,0 +1,87 @@
+import { Link } from "react-router";
+
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import {
+  buildDevProjectDetailPath,
+  DEV_PROJECTS_MANAGEMENT_PATH,
+} from "@/constants/routes/devProjectsRoutes";
+import {
+  buildOtherProjectDetailPath,
+  OTHER_PROJECTS_MANAGEMENT_PATH,
+} from "@/constants/routes/otherProjectsRoutes";
+import {
+  buildProjectDetailPath,
+  PROJECTS_MANAGEMENT_PATH,
+} from "@/constants/routes/projectsRoutes";
+import { ClientProjectsGroup } from "@/components/projects/ClientProjectsGroup";
+
+export function ClientProjectsSection({
+  projects,
+  devProjects,
+  otherProjects,
+  isLoading,
+}) {
+  const hasAny =
+    projects.length > 0 || devProjects.length > 0 || otherProjects.length > 0;
+
+  return (
+    <div className="rounded-2xl border border-border bg-card shadow-sm">
+      <div className="border-b border-border px-6 py-5">
+        <div className="text-sm font-semibold">Projects</div>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Social media, development, and other projects linked to this client.
+        </p>
+      </div>
+
+      {isLoading ? (
+        <RowsSkeleton className="px-6" />
+      ) : !hasAny ? (
+        <div className="px-6 py-8 text-sm text-muted-foreground">
+          No projects yet.{" "}
+          <Link
+            to={PROJECTS_MANAGEMENT_PATH}
+            className="text-primary hover:underline"
+          >
+            Create a social media project
+          </Link>
+          ,{" "}
+          <Link
+            to={DEV_PROJECTS_MANAGEMENT_PATH}
+            className="text-primary hover:underline"
+          >
+            a development project
+          </Link>
+          , or{" "}
+          <Link
+            to={OTHER_PROJECTS_MANAGEMENT_PATH}
+            className="text-primary hover:underline"
+          >
+            another project
+          </Link>
+          .
+        </div>
+      ) : (
+        <div className="divide-y divide-border">
+          <ClientProjectsGroup
+            title="Social media projects"
+            kind="sm"
+            projects={projects}
+            buildDetailPath={buildProjectDetailPath}
+          />
+          <ClientProjectsGroup
+            title="Development projects"
+            kind="dev"
+            projects={devProjects}
+            buildDetailPath={buildDevProjectDetailPath}
+          />
+          <ClientProjectsGroup
+            title="Other projects"
+            kind="other"
+            projects={otherProjects}
+            buildDetailPath={buildOtherProjectDetailPath}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

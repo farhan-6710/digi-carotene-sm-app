@@ -1,10 +1,10 @@
-import { sumPostInteractionTotals } from "@/features/growth-and-analytics/utils/content/instagramPostMetrics";
+import { sumPostInteractionTotals } from "@/utils/growth/content/instagramPostMetrics";
 import {
   pushStat,
   topPostsFromMetrics,
-} from "@/features/growth-and-analytics/utils/reports/customReportStats";
-import { formatCompact } from "@/features/growth-and-analytics/utils/shared/formatters";
-import { organicPlatformLabel } from "@/features/growth-and-analytics/utils/shared/platformConfig";
+} from "@/utils/growth/reports/customReportStats";
+import { formatCompact } from "@/utils/growth/shared/formatters";
+import { organicPlatformLabel } from "@/utils/growth/shared/platformConfig";
 import { fetchDailyFollowersForProfile } from "@/services/growth/instagramDailyFollowersService";
 import { fetchInstagramProfileByOrganicAccountId } from "@/services/growth/instagramProfilesService";
 import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";

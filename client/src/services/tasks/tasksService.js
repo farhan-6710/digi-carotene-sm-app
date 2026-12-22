@@ -1,4 +1,4 @@
-import { mapTaskRow } from "@/features/tasks-management/utils/taskDb";
+import { mapTaskRow } from "@/utils/tasks/taskDb";
 import { DB } from "@/services/db";
 import { fetchAssignedDevProjectIds } from "@/services/projects/devProjectsService";
 import { fetchAssignedOtherProjectIds } from "@/services/projects/otherProjectsService";
@@ -9,7 +9,7 @@ import {
   fetchFollowedTaskIds,
 } from "@/services/tasks/taskLinksService";
 import { fetchProjectIdsWhere } from "@/services/tasks/taskProjectIdsService";
-import { isAdminOrManagerRole } from "@/shared/utils/rbac";
+import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 /** Top-level tasks only; child tasks are read by `subtasksService`. */
 const selectTasks = () => supabase.from(DB.TASKS.TABLE).select(DB.TASKS.SELECT).is("parent_id", null);

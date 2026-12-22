@@ -1,4 +1,4 @@
-import { META_API_VERSION } from "@/features/growth-and-analytics/constants/shared/metaConfig";
+import { META_API_VERSION } from "@/constants/growth/shared/metaConfig";
 import { graphGet, graphGetAll } from "@/services/growth/metaService";
 
 export async function fetchInstagramBackfillProfile(instagramId) {

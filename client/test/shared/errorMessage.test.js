@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { errorMessage } from "@/shared/utils/errorMessage";
+import { errorMessage } from "@/utils/shared/errorMessage";
 
 describe("errorMessage", () => {
   test("uses the Error message, else the fallback", () => {

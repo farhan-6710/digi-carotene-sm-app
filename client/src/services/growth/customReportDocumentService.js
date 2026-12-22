@@ -1,12 +1,12 @@
-import { formatCustomReportPeriodLabel } from "@/features/growth-and-analytics/utils/reports/customReportPeriod";
+import { formatCustomReportPeriodLabel } from "@/utils/growth/reports/customReportPeriod";
 import {
   adAccountKindLabel,
   organicPlatformLabel,
-} from "@/features/growth-and-analytics/utils/shared/platformConfig";
+} from "@/utils/growth/shared/platformConfig";
 import { buildAdSection } from "@/services/growth/customReportAdService";
 import { buildOrganicSection } from "@/services/growth/customReportOrganicService";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
-import { BRAND } from "@/shared/constants/brand";
+import { BRAND } from "@/constants/shared/brand";
 
 export async function listCustomReportAccounts(kind) {
   if (kind === "organic") {

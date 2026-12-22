@@ -1,4 +1,4 @@
-import { TASK_SEARCH_PERSON_LIMIT, TASK_SEARCH_PROJECT_LIMIT, TASK_SEARCH_TASK_LIMIT } from "@/features/tasks-management/constants/taskSearch";
+import { TASK_SEARCH_PERSON_LIMIT, TASK_SEARCH_PROJECT_LIMIT, TASK_SEARCH_TASK_LIMIT } from "@/constants/tasks/taskSearch";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

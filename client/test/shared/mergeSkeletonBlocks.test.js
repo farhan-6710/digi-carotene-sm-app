@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { mergeSkeletonBlocks } from "@/shared/utils/mergeSkeletonBlocks";
+import { mergeSkeletonBlocks } from "@/utils/shared/mergeSkeletonBlocks";
 
 const block = (x, y, width, height) => ({ x, y, width, height, borderRadius: "6px" });
 

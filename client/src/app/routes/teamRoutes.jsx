@@ -3,14 +3,14 @@ import { Navigate } from "react-router";
 
 import * as P from "@/app/routes/teamPages";
 import { teamGrowthChildRoutes } from "@/app/routes/growthRoutes";
-import { TeamIndexRedirect } from "@/features/auth/components/TeamIndexRedirect";
-import { TeamRoute } from "@/features/auth/components/TeamRoute";
-import { CrmAccessGate } from "@/features/crm/components/CrmAccessGate";
-import { CrmLayout } from "@/features/crm/components/CrmLayout";
-import { CRM_TRANSITION_HANDLE } from "@/features/crm/constants/navigation";
-import { TODAY_PATH, WON_LEADS_PATH } from "@/features/crm/constants/routes";
-import { TEAM_PORTAL_BASE_PATH } from "@/shared/constants/routes";
-import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+import { TeamIndexRedirect } from "@/components/auth/TeamIndexRedirect";
+import { TeamRoute } from "@/components/auth/TeamRoute";
+import { CrmAccessGate } from "@/components/crm/CrmAccessGate";
+import { CrmLayout } from "@/components/crm/CrmLayout";
+import { CRM_TRANSITION_HANDLE } from "@/constants/crm/navigation";
+import { TODAY_PATH, WON_LEADS_PATH } from "@/constants/routes/crmRoutes";
+import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
+import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
 /** CRM tabs share one header (CrmLayout); the lead page sits outside it with its own back link. */
 const crmTabRoutes = [

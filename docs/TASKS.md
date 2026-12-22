@@ -9,7 +9,6 @@ Last updated: 2026-12-22 IST.
 Client and Express server in plain JavaScript, no edge functions ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
 
 - [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server-after-the-refactor)). Needed at step 8
-- [ ] 2. New folders and simple names for the shared parts
 - [ ] 3. Server base and login
 - [ ] 4. Move each area to the API and give it simple names, simplest area first
 - [ ] 5. Tasks, with live updates and attachments
@@ -25,17 +24,6 @@ Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what ea
 
 | Now | New | Step |
 |-----|-----|------|
-| `ShellSidebar`, `ShellSidebarContent`, `AppShellLayout` | `Sidebar`, `SidebarContent`, `SidebarLayout` | 2 |
-| `ShellNavLink`, `ShellNavGroup`, `ShellNavBadge` | `SidebarLink`, `SidebarGroup`, `SidebarBadge` | 2 |
-| `ShellBrandLink`, `ShellQuickActionCard` | `SidebarLogo`, `SidebarQuickAction` | 2 |
-| `ShellNavSearch`, `PortalUserHeaderMenu` | `HeaderSearch`, `HeaderAccountMenu` | 2 |
-| `useTeamShellConfig`, `useClientShellConfig`, `shellConfig` | `useTeamSidebar`, `useClientSidebar`, `sidebarLinks` | 2 |
-| `Phantom`, `EmptyDash`, `SelectionMark` | `LoadingSkeleton`, `EmptyCell`, `CheckboxIcon` | 2 |
-| `DirectoryTable…`, `DirectoryPagination` | `DataTable…`, `TablePagination` | 2 |
-| `DirectoryBulkCheckbox`, `DirectoryBulkDeleteBar` | `RowCheckbox`, `BulkDeleteBar` | 2 |
-| `ListingFiltersChrome`, `ListingFiltersSheet` | `TableFilters`, `MobileFilters` | 2 |
-| `ListingMoreFilters`, `ListingSearchInput` | `MoreFilters`, `TableSearchInput` | 2 |
-| `DateFiltersTwo`, `PageShell`, `PageTransitionMain`, `StatCardShell` | `DateFilters`, `PageLayout`, `PageTransition`, `StatCard` | 2 |
 | `isDirty` | `hasUnsavedChanges` | 4 |
 | `clientsDirectory`, `postsDirectory` and the other `…Directory` constants | `clientsTable`, `postsTable`, … | 4–5 |
 | `projectStoreService`, `projectSeatsService` | `projectsService`, `projectTeamService` | 4 |

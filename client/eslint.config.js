@@ -28,7 +28,7 @@ export default defineConfig([
   {
     // docs/RULES.md: hard limit of 120 lines per source file.
     files: ['src/**/*.{js,jsx}'],
-    ignores: ['src/shared/ui/[a-z]*.jsx'],
+    ignores: ['src/components/ui/[a-z]*.jsx'],
     rules: { 'max-lines': ['error', { max: 120 }] },
   },
 ])

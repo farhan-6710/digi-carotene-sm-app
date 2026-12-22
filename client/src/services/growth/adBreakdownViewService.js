@@ -1,5 +1,5 @@
-import { buildCampaignDemographicTableView } from "@/features/growth-and-analytics/utils/campaigns/campaignDemographicBreakdown";
-import { extractResultActionTypes } from "@/features/growth-and-analytics/utils/meta/metaConversions";
+import { buildCampaignDemographicTableView } from "@/utils/growth/campaigns/campaignDemographicBreakdown";
+import { extractResultActionTypes } from "@/utils/growth/meta/metaConversions";
 import { fetchAdBreakdownInsights } from "@/services/growth/metaAdBreakdownService";
 
 /** Meta age / gender / placement insights for one campaign, ad set or ad, as table rows. */

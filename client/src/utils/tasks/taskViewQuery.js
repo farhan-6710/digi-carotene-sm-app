@@ -1,0 +1,8 @@
+import { VIEW_EXCLUDED_PARAMS } from "@/constants/tasks/taskViews";
+
+/** The part of the page URL worth saving. */
+export function toViewQuery(params) {
+  const kept = new URLSearchParams(params);
+  VIEW_EXCLUDED_PARAMS.forEach((name) => kept.delete(name));
+  return kept.toString();
+}

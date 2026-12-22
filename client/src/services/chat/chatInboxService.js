@@ -1,5 +1,5 @@
-import { CHAT_CONFIG } from "@/features/chat/constants/chatConfig";
-import { toLatestThreads, toMentionItems } from "@/features/chat/utils/chatInboxUtils";
+import { CHAT_CONFIG } from "@/constants/chat/chatConfig";
+import { toLatestThreads, toMentionItems } from "@/utils/chat/chatInboxUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildMergeFields } from "@/features/crm/utils/leadMergeUtils";
+import { buildMergeFields } from "@/utils/crm/leadMergeUtils";
 
 const lead = { name: "Asha", phone: "111", phone_e164: "+91111" };
 const other = { name: "Asha K", phone: "222", phone_e164: "+91222" };

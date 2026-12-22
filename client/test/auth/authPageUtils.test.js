@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { isAuthFormType, resolveAuthRedirectPath } from "@/features/auth/utils/authPageUtils";
+import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
 
 const base = { homePath: "/home", isTeam: false, isClient: false };
 

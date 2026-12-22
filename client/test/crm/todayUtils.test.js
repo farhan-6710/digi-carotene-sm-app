@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { makeTestLead } from "@/features/crm/utils/leadTestFixtures";
-import { goingCold, noNextStep, recentlyActive } from "@/features/crm/utils/todayUtils";
+import { makeTestLead } from "./leadTestFixtures";
+import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/todayUtils";
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { DEFAULT_STAGE_CONFIG } from "@/features/crm/constants/leadStages";
-import { LEAD_STATUS_STAGES } from "@/features/crm/constants/leadStatusChips";
-import { pipelineTotals, statusChipFor, wonThisMonth } from "@/features/crm/utils/leadSummaryUtils";
-import { makeTestLead } from "@/features/crm/utils/leadTestFixtures";
+import { DEFAULT_STAGE_CONFIG } from "@/constants/crm/leadStages";
+import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
+import { pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
+import { makeTestLead } from "./leadTestFixtures";
 
 describe("leadSummaryUtils", () => {
   test("matches a status chip regardless of stage order", () => {

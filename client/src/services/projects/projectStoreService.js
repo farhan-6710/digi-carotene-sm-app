@@ -6,7 +6,7 @@ import {
 } from "@/services/projects/projectSeatsService";
 import { supabase } from "@/services/supabaseClient";
 import { withAdminTeamMemberIds } from "@/services/team/teamMembersService";
-import { seesAllProjects } from "@/shared/utils/rbac";
+import { seesAllProjects } from "@/utils/shared/rbac";
 
 const BY_NAME = { column: "project_name", ascending: true };
 

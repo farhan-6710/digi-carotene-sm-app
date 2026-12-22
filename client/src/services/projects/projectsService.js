@@ -3,7 +3,7 @@ import { SM_PROJECT_TABLES } from "@/services/db/projectTables";
 import { normalizeProjectRow, toProjectColumns } from "@/services/projects/projectMappers";
 import { createProjectStore } from "@/services/projects/projectStoreService";
 import { supabase } from "@/services/supabaseClient";
-import { seesAllProjects } from "@/shared/utils/rbac";
+import { seesAllProjects } from "@/utils/shared/rbac";
 
 const store = createProjectStore({
   tables: SM_PROJECT_TABLES,

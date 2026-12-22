@@ -1,4 +1,4 @@
-import { mapTaskActivityRow } from "@/features/tasks-management/utils/taskActivityUtils";
+import { mapTaskActivityRow } from "@/utils/tasks/taskActivityUtils";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

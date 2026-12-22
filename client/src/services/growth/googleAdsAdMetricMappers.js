@@ -4,7 +4,7 @@ import {
   googleAdsMicrosToCurrency,
   googleAdsParseInt,
   googleAdsRowHasDelivery,
-} from "@/features/growth-and-analytics/utils/campaigns/googleAdsMetricMap";
+} from "@/utils/growth/campaigns/googleAdsMetricMap";
 import { nested } from "@/services/growth/googleAdsMasterMappers";
 
 export function mapGoogleAdGroupMetricRows(rows, toDate) {

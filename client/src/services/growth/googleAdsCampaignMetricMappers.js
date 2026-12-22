@@ -5,7 +5,7 @@ import {
   googleAdsParseInt,
   googleAdsRowHasDelivery,
   mapGoogleCampaignStatus,
-} from "@/features/growth-and-analytics/utils/campaigns/googleAdsMetricMap";
+} from "@/utils/growth/campaigns/googleAdsMetricMap";
 import { nested } from "@/services/growth/googleAdsMasterMappers";
 
 export function mapGoogleCampaignMetricRows(rows, toDate) {

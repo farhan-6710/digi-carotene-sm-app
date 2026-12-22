@@ -1,6 +1,6 @@
 import { searchGoogleAds } from "@/services/growth/googleAdsSearchService";
 import { normalizeGoogleCustomerId } from "@/services/growth/googleAdsService";
-import { BRAND } from "@/shared/constants/brand";
+import { BRAND } from "@/constants/shared/brand";
 
 /**
  * Validates the agency can reach the client Google ad account via MCC

@@ -5,7 +5,7 @@ import {
   getBookableRange,
   getEndOptions,
   getStartOptions,
-} from "@/features/shoot-bookings/utils/shootSlotUtils";
+} from "@/utils/shoot-bookings/shootSlotUtils";
 
 // Local time, so serializeUrlDate(now) is "2026-03-10".
 const NOW = new Date(2026, 2, 10, 9, 10);

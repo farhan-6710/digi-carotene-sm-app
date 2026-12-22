@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Hostinger)
@@ -14,10 +14,9 @@ Browser (React, static files on Hostinger)
 | Now | After |
 |-----|-------|
 | All code in `client/` | `client/` and `server/`, each with its own `package.json` |
-| `features/<feature>/{components,hooks,…}` | `pages/`, `components/<area>/`, `services/<area>/`, `hooks/`, `utils/`, `constants/` |
 | Services call Supabase | Services call our API with axios |
 | `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
-| Names such as `ShellSidebar`, `Phantom`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `Sidebar`, `LoadingSkeleton`, `syncMetaAds` |
+| Area names such as `isDirty`, `MyDay`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `hasUnsavedChanges`, `Today`, `syncMetaAds` |
 | Supabase session in the browser | Login through the server's `/auth` routes; tokens stay in `localStorage` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
@@ -72,7 +71,7 @@ Everything that can run in the browser does. A function only checks the caller, 
 
 | Function | Adds | Stays in the app |
 |----------|------|------------------|
-| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/growth/assistantService.js` |
+| `gemini-proxy` | the Gemini key, a fixed free model, a size limit | prompt, tools, streaming: `services/assistant/assistantService.js` |
 | `growth-proxy` | the Meta token (or a Page token for Page Insights) and Google sign-in; removes tokens from replies | all queries, syncing and mapping: `services/growth/` |
 
 `_shared/http.ts` holds CORS and the signed-in check.
@@ -83,19 +82,29 @@ Paths here are inside `client/`.
 
 `page → hook → service → Supabase / edge function`, with presentational components under the page.
 
-- `src/features/<feature>/` holds pages, components, hooks, utils, types and constants. `src/shared/` is for code used by several features.
-- `src/services/<domain>/` makes every external call. One function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
+| Folder in `src/` | Holds |
+|------------------|-------|
+| `app/` | the router and `app/routes/`, one route table per portal |
+| `pages/` | one file per page: `team`, `client`, `user`, `site`, `auth`, `share`, and `crm` and `growth` for the two big areas |
+| `components/<area>/` | what the pages show. `shared/` is used by several areas, `layout/` is the frame around every page (sidebar, header, transitions), `ui/` holds shadcn files only |
+| `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
+| `services/<area>/` | every external call |
+| `providers/` | React contexts and their providers |
+| `lib/` | `cn` for class names |
+
+- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`. Only `crm`, `growth` and `site` have subfolders.
+- One service function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
 - Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
 - Imports across folders use `@/`.
-- `app/routes/` holds the route tables. `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
-- `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/shared/constants/brand`.
+- `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
+- `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/constants/shared/brand`.
 
-| Path | Portal | Code |
+| Path | Portal | Pages |
 |------|--------|------|
-| `/`, `/about`, `/auth` | public | `public`, `auth` |
-| `/team-portal/*` | team | most features; shell in `team-portal-shell` |
-| `/client-portal/*` | client | `client-portal`; shell in `client-portal-shell` |
-| `/user-portal` | signed up, not linked yet | `user-portal` |
+| `/`, `/about`, `/auth` | public | `site`, `auth` |
+| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation` |
+| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation` |
+| `/user-portal` | signed up, not linked yet | `user` |
 | `/share/project/:token`, `/share/plan/:token` | guest | `share` |
 
 ## Use these before writing your own
@@ -104,19 +113,19 @@ UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
 |------|-----|
-| Load data | `shared/hooks/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
-| One async action with busy, error and toast | `shared/hooks/useAsyncAction` |
-| Add / edit / delete dialog | `shared/hooks/useFormDialogState`; confirm with `useDialogConfirm` |
-| Filter, tab or sort in the URL | `shared/hooks/useUrlParam` |
-| Bulk select and delete in a table | `useDirectoryBulkSelection`, `useDirectoryBulkDelete`, `useBulkSelectColumns` |
-| Toast, error text | `shared/utils/showToast`, `errorMessage` |
-| Supabase relation, URL without scheme | `shared/utils/pickRelation`, `externalUrl` |
-| SM, dev and other projects | `services/projects/projectStoreService`; `useProjectDirectory`, `ProjectDirectoryPage`, `useSimpleProjectDialog` in `sm-projects` |
-| Chat thread | `features/chat/hooks/useChatThread` |
-| Task status change | `tasks-management/hooks/useTransitionFlow` |
+| Load data | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
+| One async action with busy, error and toast | `hooks/shared/useAsyncAction` |
+| Add / edit / delete dialog | `hooks/shared/useFormDialogState`; confirm with `useDialogConfirm` |
+| Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
+| Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkDelete`, `useBulkSelectColumns` |
+| Toast, error text | `utils/shared/showToast`, `errorMessage` |
+| Supabase relation, URL without scheme | `utils/shared/pickRelation`, `externalUrl` |
+| SM, dev and other projects | `services/projects/projectStoreService`; `useProjectDirectory`, `ProjectDirectoryPage`, `useSimpleProjectDialog` in the `projects` folders |
+| Chat thread | `hooks/chat/useChatThread` |
+| Task status change | `hooks/tasks/useTransitionFlow` |
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
-| Growth sync progress | `growth-and-analytics/hooks/shared/useBackfillModal` |
+| Growth sync progress | `hooks/growth/shared/useBackfillModal` |
 
 ## Growth data
 
@@ -180,6 +189,6 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 - Lazy route imports need a literal path.
 - Recharts children must be direct children of the chart.
 - `cn` lets a later class win, so pass overrides last.
-- Post times must come from `posts-management/constants/postSchedule.js`, in tests too.
+- Post times must come from `constants/posts/postSchedule.js`, in tests too.
 - `supabase/functions/growth-proxy/proxy.test.ts` imports `bun:test`; `client/vite.config.js` points that name at Vitest, so `bun run test` runs it too.
 - `useFormDialogState().openAdd(values?)` takes optional values: wrap it (`() => openAdd()`) before it reaches an `onClick`, or the click event becomes the form values.

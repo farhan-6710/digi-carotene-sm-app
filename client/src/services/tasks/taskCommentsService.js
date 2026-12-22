@@ -1,4 +1,4 @@
-import { mapTaskMessageRow } from "@/features/tasks-management/utils/taskMessageDb";
+import { mapTaskMessageRow } from "@/utils/tasks/taskMessageDb";
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 

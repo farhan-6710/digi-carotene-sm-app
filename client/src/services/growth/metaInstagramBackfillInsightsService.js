@@ -1,4 +1,4 @@
-import { META_API_VERSION } from "@/features/growth-and-analytics/constants/shared/metaConfig";
+import { META_API_VERSION } from "@/constants/growth/shared/metaConfig";
 import { graphGet, parseMetaMetricValue } from "@/services/growth/metaService";
 
 function parseInsightMetricValue(metrics, name) {

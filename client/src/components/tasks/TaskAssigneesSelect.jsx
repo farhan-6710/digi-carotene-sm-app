@@ -1,0 +1,44 @@
+import { useTaskPeopleOptions } from "@/hooks/tasks/useTaskPeopleOptions";
+import { MultiSelect } from "@/components/shared/MultiSelect";
+
+export function TaskAssigneesSelect({
+  value,
+  onChange,
+  allowedMemberIds,
+  allowedClientId = null,
+  allowedClientIds = [],
+  excludeKeys = [],
+  disabled = false,
+  preload = false,
+}) {
+  const { options, isLoading, hasScope, handleOpenChange } = useTaskPeopleOptions({
+    allowedMemberIds,
+    allowedClientId,
+    allowedClientIds,
+    value,
+    preload,
+  });
+
+  return (
+    <MultiSelect
+      value={value}
+      onChange={onChange}
+      options={options}
+      isLoading={isLoading}
+      disabled={disabled || !hasScope}
+      label="Assign to"
+      placeholder={
+        hasScope
+          ? "Add project teammates"
+          : "Select a project first"
+      }
+      emptyMessage={
+        hasScope
+          ? "No project teammates available."
+          : "Select a project first."
+      }
+      excludeValues={excludeKeys}
+      onOpenChange={handleOpenChange}
+    />
+  );
+}

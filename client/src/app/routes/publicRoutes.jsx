@@ -1,16 +1,16 @@
 import { lazyRoutePage } from "@/app/lazyRoute";
-import { UserRoute } from "@/features/auth/components/UserRoute";
-import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+import { UserRoute } from "@/components/auth/UserRoute";
+import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
-const PublicLayout = lazyRoutePage(() => import("@/shared/layouts/PublicLayout"), "PublicLayout");
-const ShareLayout = lazyRoutePage(() => import("@/shared/layouts/ShareLayout"), "ShareLayout");
-const HomePage = lazyRoutePage(() => import("@/features/public/pages/HomePage"), "HomePage");
-const AboutPage = lazyRoutePage(() => import("@/features/public/pages/AboutPage"), "AboutPage");
-const AuthPage = lazyRoutePage(() => import("@/features/auth/pages/AuthPage"), "AuthPage");
-const OAuthCallbackPage = lazyRoutePage(() => import("@/features/auth/pages/OAuthCallbackPage"), "OAuthCallbackPage");
-const UserPortalPage = lazyRoutePage(() => import("@/features/user-portal/pages/UserPortalPage"), "UserPortalPage");
-const SharedProjectPage = lazyRoutePage(() => import("@/features/share/pages/SharedProjectPage"), "SharedProjectPage");
-const SharedProductionPlanPage = lazyRoutePage(() => import("@/features/share/pages/SharedProductionPlanPage"), "SharedProductionPlanPage");
+const PublicLayout = lazyRoutePage(() => import("@/components/site/PublicLayout"), "PublicLayout");
+const ShareLayout = lazyRoutePage(() => import("@/components/share/ShareLayout"), "ShareLayout");
+const HomePage = lazyRoutePage(() => import("@/pages/site/HomePage"), "HomePage");
+const AboutPage = lazyRoutePage(() => import("@/pages/site/AboutPage"), "AboutPage");
+const AuthPage = lazyRoutePage(() => import("@/pages/auth/AuthPage"), "AuthPage");
+const OAuthCallbackPage = lazyRoutePage(() => import("@/pages/auth/OAuthCallbackPage"), "OAuthCallbackPage");
+const UserPortalPage = lazyRoutePage(() => import("@/pages/user/UserPortalPage"), "UserPortalPage");
+const SharedProjectPage = lazyRoutePage(() => import("@/pages/share/SharedProjectPage"), "SharedProjectPage");
+const SharedProductionPlanPage = lazyRoutePage(() => import("@/pages/share/SharedProductionPlanPage"), "SharedProductionPlanPage");
 
 /** Public site, auth, share links and the pending-user page. */
 export const publicRoutes = [

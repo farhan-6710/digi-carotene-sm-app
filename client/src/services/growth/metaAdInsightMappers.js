@@ -1,11 +1,11 @@
-import { parseInsightConversions } from "@/features/growth-and-analytics/utils/meta/metaConversions";
+import { parseInsightConversions } from "@/utils/growth/meta/metaConversions";
 import {
   hasAdDeliveryMetrics,
   mapCampaignStatus,
   parseMetricDecimal,
   parseMetricInt,
   parseSpend,
-} from "@/features/growth-and-analytics/utils/meta/metaSyncMappers";
+} from "@/utils/growth/meta/metaSyncMappers";
 
 export function mapCampaignInsightToInsert(insight, statusByCampaignId, objectiveByCampaignId) {
   const campaignId = insight.campaign_id?.trim();

@@ -1,10 +1,10 @@
-import { AD_BACKFILL_DAYS } from "@/features/growth-and-analytics/constants/shared/metaConfig";
-import { getAdAccBackfillMetaRange } from "@/features/growth-and-analytics/utils/campaigns/adAccBackfillWindow";
-import { googleAdsDateFilter } from "@/features/growth-and-analytics/utils/campaigns/googleAdsMetricMap";
+import { AD_BACKFILL_DAYS } from "@/constants/growth/shared/metaConfig";
+import { getAdAccBackfillMetaRange } from "@/utils/growth/campaigns/adAccBackfillWindow";
+import { googleAdsDateFilter } from "@/utils/growth/campaigns/googleAdsMetricMap";
 import {
   assertBackfillNotAborted,
   reportBackfillProgress,
-} from "@/features/growth-and-analytics/utils/shared/backfillProgress";
+} from "@/utils/growth/shared/backfillProgress";
 import { saveAdBackfillRows } from "@/services/growth/adBackfillSaveService";
 import { openGoogleAdsSessionForAccount } from "@/services/growth/googleAdAccountCredsService";
 import {

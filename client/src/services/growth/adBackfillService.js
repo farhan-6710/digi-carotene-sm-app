@@ -1,9 +1,9 @@
-import { getAdAccBackfillMetaRange } from "@/features/growth-and-analytics/utils/campaigns/adAccBackfillWindow";
-import { getMetaInsightChunksForSpan } from "@/features/growth-and-analytics/utils/meta/metaInsightChunks";
+import { getAdAccBackfillMetaRange } from "@/utils/growth/campaigns/adAccBackfillWindow";
+import { getMetaInsightChunksForSpan } from "@/utils/growth/meta/metaInsightChunks";
 import {
   assertBackfillNotAborted,
   reportBackfillProgress,
-} from "@/features/growth-and-analytics/utils/shared/backfillProgress";
+} from "@/utils/growth/shared/backfillProgress";
 import { saveAdBackfillRows } from "@/services/growth/adBackfillSaveService";
 import { buildCampaignLookups, mapAdChunkInsights } from "@/services/growth/metaAdChunkMappers";
 import {

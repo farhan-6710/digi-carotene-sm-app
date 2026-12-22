@@ -5,7 +5,7 @@ import {
   buildReportStatusSearchParams,
   parseReportDateRangeFromSearchParams,
   parseReportStatusFilterFromSearchParams,
-} from "@/features/reports/utils/reportsUrlParams";
+} from "@/utils/reports/reportsUrlParams";
 
 const params = (query) => new URLSearchParams(query);
 

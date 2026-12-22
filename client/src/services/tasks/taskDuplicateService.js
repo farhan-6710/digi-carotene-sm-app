@@ -1,4 +1,4 @@
-import { toDuplicateSubtaskInput, toDuplicateTaskInput } from "@/features/tasks-management/utils/taskDuplicateUtils";
+import { toDuplicateSubtaskInput, toDuplicateTaskInput } from "@/utils/tasks/taskDuplicateUtils";
 import { createSubtask, fetchSubtasksForTask } from "@/services/tasks/subtasksService";
 import { createTask } from "@/services/tasks/taskMutationsService";
 

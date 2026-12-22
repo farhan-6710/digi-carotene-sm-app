@@ -1,0 +1,96 @@
+import { useCallback, useMemo, useState } from "react";
+
+import { computeAutoBenchmark } from "@/utils/growth/learning/autoBenchmark";
+import {
+  canSaveBenchmarkForm,
+  isFrequencyRangeOk,
+  isPrimaryTargetOk,
+} from "@/utils/growth/learning/benchmarkFormChecks";
+import {
+  buildBenchmarkSaveFields,
+  currentWindowKpis,
+  initialBenchmarkForm,
+} from "@/utils/growth/learning/benchmarkFormValues";
+
+/** Set-benchmark form: fields start from the current benchmark; auto mode previews live. */
+export function useSetBenchmarkForm({ view, dailyRows, onSave }) {
+  const [values, setValues] = useState(() => initialBenchmarkForm(view.benchmark));
+  const [manualValues, setManualValues] = useState(
+    view.benchmark?.values ?? {},
+  );
+  const [saving, setSaving] = useState(false);
+  const { mode, method, windowDays, lookbackDays, minResults, reason } = values;
+
+  const onFieldChange = useCallback(
+    (field, value) => {
+      setValues((prev) => ({ ...prev, [field]: value }));
+    },
+    [],
+  );
+
+  const preview = useMemo(
+    () =>
+      computeAutoBenchmark(dailyRows, {
+        windowDays,
+        lookbackDays,
+        minResults,
+        method,
+        primaryKpi: view.kpiConfig.primaryKpi,
+        primaryDirection: view.kpiConfig.primaryDirection,
+        lastGoalChangeAt: view.kpiConfig.lastGoalChangeAt,
+      }),
+    [
+      dailyRows,
+      windowDays,
+      lookbackDays,
+      minResults,
+      method,
+      view.kpiConfig,
+    ],
+  );
+
+  const current7d = useMemo(() => currentWindowKpis(dailyRows), [dailyRows]);
+
+  const previewValues = mode === "auto" ? preview.values : manualValues;
+  const kpiKeys = [
+    view.kpiConfig.primaryKpi,
+    ...view.kpiConfig.secondaryKpis.filter(
+      (k) => k !== view.kpiConfig.primaryKpi,
+    ),
+  ];
+
+  const frequencyOk = isFrequencyRangeOk(view.kpiConfig, mode, manualValues);
+  const primaryOk = isPrimaryTargetOk(view.kpiConfig, mode, manualValues, frequencyOk);
+  const canSave = canSaveBenchmarkForm({
+    saving,
+    mode,
+    reason,
+    previewStatus: preview.status,
+    primaryOk,
+    frequencyOk,
+  });
+
+  const handleSave = async () => {
+    if (!canSave) return;
+    setSaving(true);
+    try {
+      await onSave(buildBenchmarkSaveFields(values, preview, previewValues));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return {
+    values,
+    onFieldChange,
+    manualValues,
+    setManualValues,
+    saving,
+    preview,
+    current7d,
+    previewValues,
+    kpiKeys,
+    canSave,
+    handleSave,
+  };
+}

@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import { normalizeTeamMemberRole } from "@/features/team-management/constants/teamMemberRoles";
+import { normalizeTeamMemberRole } from "@/constants/team/teamMemberRoles";
 
 // Reads the profile row that links an auth user to a portal.
 export async function fetchProfile(userId) {
