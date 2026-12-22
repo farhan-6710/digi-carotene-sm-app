@@ -44,14 +44,7 @@ export const CRM_TABLES = {
     SELECT:
       "id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at, actor:team_members!actor_id ( id, member_name )",
   },
-  CRM_SAVED_VIEWS: {
-    TABLE: "crm_saved_views",
-    SELECT: "id, name, query",
-  },
   CRM_RPC: {
-    FIND_DUPLICATES: "crm_find_duplicates",
-    BULK_UPDATE: "crm_bulk_update_leads",
-    MERGE: "crm_merge_leads",
     CONVERT: "convert_lead_to_client",
   },
   /** Today rows: follow-ups / meetings with the lead they belong to. */

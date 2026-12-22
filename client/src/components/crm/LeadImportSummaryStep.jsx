@@ -1,8 +1,10 @@
 import { Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { downloadCsv } from "@/utils/crm/csvUtils";
 
-export function LeadImportSummaryStep({ summary, onDownloadFailed }) {
+// The last step of the import: what was saved, and the rows that were not as a file
+export function LeadImportSummaryStep({ summary, headers }) {
   const stats = [
     { label: "Created", value: summary.created },
     { label: "Updated", value: summary.updated },
@@ -10,8 +12,19 @@ export function LeadImportSummaryStep({ summary, onDownloadFailed }) {
     { label: "Failed", value: summary.failed.length },
   ];
 
+  const downloadFailed = () =>
+    downloadCsv("import-failed-rows.csv", [
+      [...headers, "Error"],
+      ...summary.failed.map((row) => [...row.raw, row.error]),
+    ]);
+
   return (
     <div className="space-y-4">
+      {summary.problem ? (
+        <p className="text-sm text-destructive">
+          The import stopped early: {summary.problem} Download the failed rows to see which ones were not imported.
+        </p>
+      ) : null}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-xl border border-border bg-muted/40 px-3 py-3 text-center">
@@ -21,7 +34,7 @@ export function LeadImportSummaryStep({ summary, onDownloadFailed }) {
         ))}
       </div>
       {summary.failed.length > 0 ? (
-        <Button type="button" variant="outline" onClick={onDownloadFailed}>
+        <Button type="button" variant="outline" onClick={downloadFailed}>
           <Download className="size-4" /> Download failed rows (CSV)
         </Button>
       ) : null}

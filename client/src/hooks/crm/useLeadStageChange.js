@@ -1,29 +1,24 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { canLeaveStage, missingStageFields } from "@/utils/crm/leadStageUtils";
-import { patchLead } from "@/services/crm/leadsService";
+import { updateLeadStage } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
 /** Inline stage dropdown: confirm (asking for missing fields when needed), then save. No follow-up prompts. */
 export function useLeadStageChange({ lead, reload }) {
+  const queryClient = useQueryClient();
   const [pendingStage, setPendingStage] = useState(null);
   const [confirmStage, setConfirmStage] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const save = async (stage, extras) => {
     if (!lead) return;
-    const patch = { stage };
-    if (extras?.lostReason) {
-      patch.lost_reason = extras.lostReason;
-      patch.lost_note = extras.lostNote;
-    }
-    if (extras?.expectedValueMonthly !== null && extras?.expectedValueMonthly !== undefined) {
-      patch.expected_value_monthly = extras.expectedValueMonthly;
-      patch.deal_type = extras.dealType;
-    }
     setIsSaving(true);
     try {
-      await patchLead(lead.id, patch);
+      await updateLeadStage(lead.id, { stage, ...extras });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       showToast("success", "Stage updated.");
       setPendingStage(null);
       setConfirmStage(null);

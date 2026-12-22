@@ -1,14 +1,10 @@
 import { DEFAULT_LEAD_STAGE } from "@/constants/crm/leadStages";
 import { isoToIstDateTime } from "@/utils/crm/istDateUtils";
 import { defaultFollowUp } from "@/utils/crm/leadFollowUpPickUtils";
-import { DEFAULT_PHONE_COUNTRY, isValidEmail, isValidPhone } from "@/utils/crm/leadPhoneUtils";
-import {
-  isOpenStage,
-  needsExpectedValue,
-  needsLostReason,
-} from "@/utils/crm/leadStageUtils";
-import { joinPhone, splitPhone } from "@/utils/crm/phoneCountryUtils";
+import { DEFAULT_PHONE_COUNTRY } from "@/utils/crm/leadPhoneUtils";
+import { splitPhone } from "@/utils/crm/phoneCountryUtils";
 
+// The form for a new lead
 export function emptyLeadFormValues(ownerId, followUpOffsetDays) {
   return {
     name: "",
@@ -35,6 +31,7 @@ export function emptyLeadFormValues(ownerId, followUpOffsetDays) {
   };
 }
 
+// The form starts from the saved lead
 export function leadToFormValues(lead) {
   const phone = splitPhone(lead.phone);
   return {
@@ -62,55 +59,32 @@ export function leadToFormValues(lead) {
   };
 }
 
-function parseAmount(text) {
-  const trimmed = text.trim();
-  return trimmed === "" ? null : Number(trimmed);
-}
-
-/** First problem found, or null when the form can be saved. */
-export function validateLeadForm(values) {
-  if (!values.name.trim()) return "Lead name is required.";
-  const phone = values.phone.trim();
-  const email = values.email.trim();
-  if (!phone && !email) return "Add a phone number or an email.";
-  if (phone && !isValidPhone(phone, values.phoneCountry)) return "Enter a valid phone number.";
-  if (email && !isValidEmail(email)) return "Enter a valid email address.";
-  if (!values.source) return "Source is required.";
-  if (!values.ownerId) return "Owner is required.";
-  if (isOpenStage(values.stage) && !values.followUp?.date) {
-    return "Pick the next follow-up date.";
-  }
-  if (needsLostReason(values.stage) && !values.lostReason) return "Lost reason is required.";
-
-  const amount = parseAmount(values.expectedValue);
-  if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
-    return "Deal value must be a positive number.";
-  }
-  if (needsExpectedValue(values.stage) && amount === null) {
-    return "Deal value is required from Proposal Sent onward.";
-  }
-  return null;
-}
-
-export function toLeadInput(values) {
-  const lost = needsLostReason(values.stage);
+// What the server saves. It trims the text and checks every value. lead: null adds a new one
+export function toLeadData(form, lead) {
+  const amount = form.expectedValue.trim();
+  // A sales executive may not send an owner, so an owner that did not change stays out
+  const isSameOwner = form.ownerId !== "" && form.ownerId === lead?.owner_id;
   return {
-    name: values.name,
-    company: values.company,
-    phone: joinPhone(values.phoneCountry, values.phone),
-    email: values.email,
-    source: values.source || null,
-    campaign: values.campaign,
-    stage: values.stage,
-    ownerId: values.ownerId || null,
-    serviceInterest: values.serviceInterest,
-    expectedValueMonthly: parseAmount(values.expectedValue),
-    dealType: values.dealType,
-    website: values.website,
-    industry: values.industry || null,
-    city: values.city,
-    tags: values.tags,
-    lostReason: lost ? values.lostReason : null,
-    lostNote: lost ? values.lostNote : null,
+    name: form.name,
+    company: form.company,
+    phone: form.phone,
+    phone_country: form.phoneCountry,
+    email: form.email,
+    website: form.website,
+    source: form.source,
+    campaign: form.campaign,
+    stage: form.stage,
+    owner_id: isSameOwner ? undefined : form.ownerId || null,
+    service_interest: form.serviceInterest,
+    expected_value_monthly: amount ? Number(amount) : null,
+    deal_type: form.dealType,
+    industry: form.industry,
+    city: form.city,
+    tags: form.tags,
+    lost_reason: form.lostReason,
+    lost_note: form.lostNote,
+    // The form asks for these two notes only when adding
+    follow_up: form.followUp && { ...form.followUp, note: lead ? undefined : form.followUpNote },
+    first_note: lead ? undefined : form.firstNote,
   };
 }

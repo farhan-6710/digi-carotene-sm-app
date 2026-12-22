@@ -19,7 +19,6 @@ export function LeadsTableRow({
   lead,
   columns,
   gridStyle,
-  selectable,
   selected,
   onToggle,
   canEdit,
@@ -72,9 +71,7 @@ export function LeadsTableRow({
   return (
     <DataTableRow to={buildLeadDetailPath(lead.id)} className="px-4 py-3 sm:px-5">
       <div className="grid items-center gap-4 text-sm text-foreground/80" style={gridStyle}>
-        {selectable ? (
-          <RowCheckbox checked={selected} onCheckedChange={() => onToggle(lead.id)} ariaLabel={`Select ${lead.name}`} />
-        ) : null}
+        <RowCheckbox checked={selected} onCheckedChange={() => onToggle(lead.id)} ariaLabel={`Select ${lead.name}`} />
         {columns.map((column) => (
           <div key={column} className="min-w-0 truncate">
             {cell(column, lead)}

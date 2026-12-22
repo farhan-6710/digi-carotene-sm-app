@@ -6,7 +6,7 @@ import { fetchLeadCalls } from "@/services/crm/leadCallsService";
 import { fetchLeadMeetings } from "@/services/crm/leadMeetingsService";
 import { fetchLeadTasks } from "@/services/crm/leadTasksService";
 import { fetchLeadFollowUps } from "@/services/crm/leadFollowUpsService";
-import { fetchLeadById, fetchLeadStageHistory } from "@/services/crm/leadsService";
+import { fetchLeadById, fetchLeadStageHistory } from "@/services/crm/leadDetailService";
 import { fetchLeadNotes } from "@/services/crm/leadNotesService";
 import { useFetch } from "@/hooks/shared/useFetch";
 

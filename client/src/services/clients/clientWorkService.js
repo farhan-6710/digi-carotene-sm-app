@@ -1,5 +1,5 @@
 import { fetchLeadNotes } from "@/services/crm/leadNotesService";
-import { fetchLeadStageHistory } from "@/services/crm/leadsService";
+import { fetchLeadStageHistory } from "@/services/crm/leadDetailService";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";

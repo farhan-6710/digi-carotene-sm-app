@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Of the [CRM](#crm), the settings, Overview, the audit log and the lead counts have moved; the leads themselves have not. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Of the [CRM](#crm), the settings, Overview, the audit log, the lead counts, and the lead list and board have moved; the lead page, Today and Meetings have not. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -50,7 +50,7 @@ A React app. Login, account, profile, clients, team members, projects, posts, pr
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, CRM settings, Overview and audit log; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, CRM settings, Overview, audit log, and the lead list and board; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -239,6 +239,14 @@ They have no addresses of their own either: they count and sort what the other a
 | `PUT /assignment-rules/:id/status` | switch a rule on or off |
 | `GET`, `PUT /crm-preferences` | the signed-in member's own list columns and alerts |
 | `GET /sales-overview` | the leads, stage changes and activities behind Overview. `?from=` and `?to=` are exact times |
+| `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
+| `PUT /leads/:id/stage`, `PUT /leads/:id/owner` | move one lead, with the lost reason or deal value the stage needs; give it another owner |
+| `PUT /leads/bulk` | stage, owner, tag, delete or restore for many leads. Answers how many changed |
+| `POST /leads/duplicates` | leads and clients with the same phone or email. A `POST`, so the contact details stay out of the address |
+| `POST /leads/merge` | move everything of another lead into this one |
+| `POST /leads/import`, `POST /leads/import/log` | save up to 200 rows of a file; write the finished import in the audit log |
+| `POST /leads/exports` | the stage dates for the file, and one line in the audit log |
+| `GET`, `POST /crm-saved-views`, `DELETE /crm-saved-views/:id` | the member's own saved views of the list |
 | `GET /leads/counts` | new today and overdue, for the dashboard. A sales executive gets only their own |
 | `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on Today |
 | `GET /audit-log` | one page of 25 changes, for admins. Filters: `?actor=`, `?entity=`, `?action=`, `?from=`, `?to=`; the first page is `?page=0` |
@@ -248,8 +256,14 @@ They have no addresses of their own either: they count and sort what the other a
 - On the settings page, what was typed stays until it is saved, also when the settings load again.
 - Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
 - Overview counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
-- Every number counted from leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the dashboard cards, the badge and Overview.
-- Still on the bridge: the lead list and board with import, export, bulk actions, saved views and merge; the lead page with its activities and history; Today and Meetings.
+- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the dashboard cards, the badge and Overview.
+- The list and the board load all leads once and filter in the browser (`useMatchingLeads`). The filters live in the address (`useLeadListFilters`).
+- Saving a lead answers `not_saved`: the lead is saved, but its follow-up or first note is not. The form then says which one is missing.
+- The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
+- A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
+- An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
+- `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page. That page still loads with `useFetch`, so it passes `onSaved` or `onMerged` to load itself again.
+- Still on the bridge: the lead page with its activities, history and "Convert to client"; Today and Meetings.
 
 ## Edge functions
 

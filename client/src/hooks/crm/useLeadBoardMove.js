@@ -1,81 +1,77 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { updateLeadStage } from "@/services/crm/leadsService";
+import { withMovedCards } from "@/utils/crm/leadBoardUtils";
 import { canLeaveStage, missingStageFields } from "@/utils/crm/leadStageUtils";
-import { patchLead } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
-/** Optimistic board drag: move the card, ask for missing fields, save, revert on cancel/error. */
-export function useLeadBoardMove({ leads, setLeads }) {
+// Moves cards on the board. A card moves at once, and goes back when the user cancels or saving fails.
+// The moves are kept apart from the loaded leads, so a reload can't put a card back too early
+export function useLeadBoardMove(leads) {
   const navigate = useNavigate();
-  const [pending, setPending] = useState(null);
-  const [isSaving, setIsSaving] = useState(false);
+  const queryClient = useQueryClient();
+  const [moves, setMoves] = useState([]); // { leadId, name, stage, movedAt }
+  const [askingMove, setAskingMove] = useState(null); // the move that needs a reason or a value first
+  const movedLeads = useMemo(() => withMovedCards(leads, moves), [leads, moves]);
 
-  const replace = (row) =>
-    setLeads((current) => current.map((lead) => (lead.id === row.id ? row : lead)));
-
-  const save = async (original, stage, extras) => {
-    const patch = { stage };
-    if (extras?.lostReason) {
-      patch.lost_reason = extras.lostReason;
-      patch.lost_note = extras.lostNote;
-    }
-    if (extras?.expectedValueMonthly != null) {
-      patch.expected_value_monthly = extras.expectedValueMonthly;
-      patch.deal_type = extras.dealType;
-    }
-    setIsSaving(true);
-    try {
-      replace(await patchLead(original.id, patch));
-      if (stage === "won") {
-        showToast("success", `${original.name} moved to Won.`, {
-          action: { label: "Convert to client", onClick: () => navigate(buildLeadDetailPath(original.id)) },
-        });
-      } else {
-        showToast("success", `${original.name} moved.`);
-      }
-    } catch (err) {
-      replace(original);
-      showToast("error", err instanceof Error ? err.message : "Failed to move lead.");
-    } finally {
-      setIsSaving(false);
-      setPending(null);
-    }
+  const forgetMove = (move) => {
+    setMoves((current) => current.filter((item) => item !== move));
+    setAskingMove((current) => (current?.move === move ? null : current));
   };
 
-  const onMove = (leadId, stage) => {
-    const original = leads.find((lead) => lead.id === leadId);
-    if (!original || original.stage === stage) return;
-    if (!canLeaveStage(original)) {
+  // Save the stage using the leads API.
+  // scope: moves are saved one after the other, so the last move of a card wins
+  const moveMutation = useMutation({
+    scope: { id: "lead-moves" },
+    mutationFn: ({ move, extras }) => updateLeadStage(move.leadId, { stage: move.stage, ...extras }),
+    onSuccess: (savedLead, { move }) => {
+      queryClient.setQueryData(QUERY_KEYS.LEADS_LIST, (current) =>
+        current?.map((lead) => (lead.id === savedLead.id ? savedLead : lead)),
+      );
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
+      if (move.stage === "won") {
+        showToast("success", `${move.name} moved to Won.`, {
+          action: { label: "Convert to client", onClick: () => navigate(buildLeadDetailPath(move.leadId)) },
+        });
+      } else {
+        showToast("success", `${move.name} moved.`);
+      }
+    },
+    onError: (error) => showToast("error", error.message),
+    onSettled: (_savedLead, _error, { move }) => forgetMove(move),
+  });
+
+  function moveLead(leadId, stage) {
+    const lead = movedLeads.find((item) => item.id === leadId);
+    if (!lead || lead.stage === stage) return;
+    if (!canLeaveStage(lead)) {
       showToast("info", "A converted lead stays Won.");
       return;
     }
-    replace({ ...original, stage, stage_changed_at: new Date().toISOString() });
-    const missing = missingStageFields(original, stage);
-    if (missing.lostReason || missing.expectedValue) {
-      setPending({ original, stage, askLostReason: missing.lostReason, askExpectedValue: missing.expectedValue });
-    } else {
-      void save(original, stage, null);
-    }
-  };
+
+    const move = { leadId, name: lead.name, stage, movedAt: new Date().toISOString() };
+    setMoves((current) => [...current, move]);
+    const missing = missingStageFields(lead, stage);
+    if (missing.lostReason || missing.expectedValue) setAskingMove({ move, missing });
+    else moveMutation.mutate({ move });
+  }
 
   return {
-    onMove,
+    movedLeads,
+    moveLead,
     stageDialog: {
-      open: pending !== null,
-      stage: pending?.stage ?? null,
+      open: askingMove !== null,
+      stage: askingMove?.move.stage ?? null,
       count: 1,
-      askLostReason: pending?.askLostReason ?? false,
-      askExpectedValue: pending?.askExpectedValue ?? false,
-      isSaving,
-      onCancel: () => {
-        if (pending) replace(pending.original);
-        setPending(null);
-      },
-      onConfirm: (extras) => {
-        if (pending) return save(pending.original, pending.stage, extras);
-      },
+      askLostReason: askingMove?.missing.lostReason ?? false,
+      askExpectedValue: askingMove?.missing.expectedValue ?? false,
+      isSaving: moveMutation.isPending,
+      onCancel: () => forgetMove(askingMove.move),
+      onConfirm: (extras) => moveMutation.mutate({ move: askingMove.move, extras }),
     },
   };
 }

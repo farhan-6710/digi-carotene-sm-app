@@ -7,7 +7,7 @@ import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { leadToConvertValues, toConvertLeadInput } from "@/utils/crm/leadConvertUtils";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { sendInvite } from "@/services/auth/authService";
-import { convertLeadToClient } from "@/services/crm/leadActionsService";
+import { convertLeadToClient } from "@/services/crm/leadConvertService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 import { showToast } from "@/utils/shared/showToast";

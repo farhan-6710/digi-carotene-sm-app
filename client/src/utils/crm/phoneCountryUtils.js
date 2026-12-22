@@ -24,11 +24,3 @@ export function splitPhone(raw) {
     national: parsed.formatNational(),
   };
 }
-
-/** Form country + national number → "+91 98765 43210" (raw text if it cannot be parsed). */
-export function joinPhone(country, national) {
-  const text = national.trim();
-  if (!text) return null;
-  const parsed = parsePhoneNumberFromString(text, country);
-  return parsed ? parsed.formatInternational() : text;
-}

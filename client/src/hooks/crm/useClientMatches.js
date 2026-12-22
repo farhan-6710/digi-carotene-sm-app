@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { findClientsByName, findLeadDuplicates } from "@/services/crm/leadActionsService";
+import { findClientsByName } from "@/services/crm/leadConvertService";
+import { findLeadDuplicates } from "@/services/crm/leadsService";
 
 /** Existing clients that look like this lead (same contact first, then similar name). */
 export function useClientMatches(open, lead) {
@@ -10,7 +11,7 @@ export function useClientMatches(open, lead) {
     if (!open) return;
     void (async () => {
       const [byContact, byName] = await Promise.all([
-        findLeadDuplicates(lead.phone_e164, lead.email, lead.id),
+        findLeadDuplicates({ phone: lead.phone_e164, email: lead.email, exclude_lead_id: lead.id }),
         findClientsByName(lead.company || lead.name),
       ]);
       const fromDupes = byContact

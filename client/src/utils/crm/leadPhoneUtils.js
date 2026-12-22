@@ -1,17 +1,13 @@
-import { isValidPhoneNumber, parsePhoneNumberFromString } from "libphonenumber-js";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 export const DEFAULT_PHONE_COUNTRY = "IN";
 
 /** "98765 43210" → "+919876543210". Invalid or empty → null. */
-export function toE164(phone, country = DEFAULT_PHONE_COUNTRY) {
+export function toE164(phone) {
   const raw = phone?.trim() ?? "";
   if (!raw) return null;
-  const parsed = parsePhoneNumberFromString(raw, country);
+  const parsed = parsePhoneNumberFromString(raw, DEFAULT_PHONE_COUNTRY);
   return parsed && parsed.isValid() ? parsed.number : null;
-}
-
-export function isValidPhone(phone, country = DEFAULT_PHONE_COUNTRY) {
-  return isValidPhoneNumber(phone.trim(), country);
 }
 
 /** Display: "+91 98765 43210". Falls back to the raw text. */

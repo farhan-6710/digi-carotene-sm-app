@@ -1,36 +1,36 @@
 import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useLeadCloseFlow } from "@/hooks/crm/useLeadCloseFlow";
 import { useLeadComposer } from "@/hooks/crm/useLeadComposer";
 import { useLeadDetailQuery } from "@/hooks/crm/useLeadDetailQuery";
-import { useLeadDialog } from "@/hooks/crm/useLeadDialog";
 import { useLeadStageChange } from "@/hooks/crm/useLeadStageChange";
 import { useLeadTimelineActions } from "@/hooks/crm/useLeadTimelineActions";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { nextFollowUpDraft } from "@/utils/crm/leadFollowUpPickUtils";
 import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
-import { bulkUpdateLeads } from "@/services/crm/leadActionsService";
 import { setNextFollowUp } from "@/services/crm/leadFollowUpsService";
-import { patchLead } from "@/services/crm/leadsService";
+import { updateLeadOwner, updateLeadsInBulk } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
 /** Lead, timeline, composer, stage flow, dialogs and quick actions for the lead detail page. */
 export function useLeadDetailPage(leadId) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
   const { stageLabel } = useCrmConfig();
   const members = useCrmMembers();
   const detail = useLeadDetailQuery(leadId);
-  const form = useLeadDialog({ reload: detail.reload, setError: detail.setError });
   const composer = useLeadComposer(leadId, detail.reload);
   const stage = useLeadStageChange({ lead: detail.lead, reload: detail.reload });
   const timelineActions = useLeadTimelineActions(detail.reload);
   const closeFlow = useLeadCloseFlow(detail.reload);
-  const [open, setOpen] = useState({ history: false, merge: false, convert: false, delete: false, followUp: false });
+  const [open, setOpen] = useState({ edit: false, history: false, merge: false, convert: false, delete: false, followUp: false });
   const setDialog = (name, value) => setOpen((current) => ({ ...current, [name]: value }));
 
   const lead = detail.lead;
@@ -54,7 +54,8 @@ export function useLeadDetailPage(leadId) {
   const changeOwner = async (ownerId) => {
     if (!lead) return;
     try {
-      await patchLead(lead.id, { owner_id: ownerId });
+      await updateLeadOwner(lead.id, ownerId);
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       showToast("success", "Owner updated.");
       await detail.reload();
     } catch (err) {
@@ -76,10 +77,16 @@ export function useLeadDetailPage(leadId) {
 
   const deleteLead = async () => {
     if (!lead) return;
-    await bulkUpdateLeads([lead.id], "delete");
-    showToast("success", "Lead removed.");
-    setDialog("delete", false);
-    navigate(`${LEADS_MANAGEMENT_PATH}?deleted=1`);
+    try {
+      const { changed } = await updateLeadsInBulk({ ids: [lead.id], action: "delete" });
+      if (!changed) throw new Error("This lead could not be removed. Reload the page.");
+      showToast("success", "Lead removed.");
+      setDialog("delete", false);
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
+      navigate(`${LEADS_MANAGEMENT_PATH}?deleted=1`);
+    } catch (err) {
+      showToast("error", err.message);
+    }
   };
 
   return {
@@ -89,7 +96,6 @@ export function useLeadDetailPage(leadId) {
     lead,
     converted: Boolean(lead?.converted_client_id),
     entries,
-    form,
     composer,
     stage,
     timelineActions,

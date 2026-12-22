@@ -1,86 +1,65 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
-import { toLeadColumns } from "@/services/crm/leadColumns";
+import axios from "axios";
 
-const PAGE_SIZE = 1000;
+import { API_URL } from "@/constants/API";
 
-/** Every visible lead (RLS limits Sales Executives to their own). Pages past Supabase's 1,000-row cap. */
-export async function fetchLeads(options = {}) {
-  const rows = [];
-  for (let from = 0; ; from += PAGE_SIZE) {
-    let query = supabase
-      .from(DB.LEADS.TABLE)
-      .select(DB.LEADS.SELECT)
-      .order("created_at", { ascending: false })
-      .range(from, from + PAGE_SIZE - 1);
-    query = options.deleted
-      ? query.not("deleted_at", "is", null)
-      : query.is("deleted_at", null);
-
-    const { data, error } = await query;
-    if (error) throw error;
-    rows.push(...(data ?? []));
-    if (!data || data.length < PAGE_SIZE) return rows;
-  }
+// Get every lead the user may see, newest first
+export async function fetchLeads() {
+  const res = await axios({ url: API_URL.GET_LEADS.url, method: API_URL.GET_LEADS.type });
+  return res.data;
 }
 
-export async function fetchLeadById(leadId) {
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .select(DB.LEADS.SELECT)
-    .eq("id", leadId)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data ?? null;
+// Get the deleted leads. Only admins see any
+export async function fetchDeletedLeads() {
+  const res = await axios({ url: `${API_URL.GET_LEADS.url}?deleted=1`, method: API_URL.GET_LEADS.type });
+  return res.data;
 }
 
-export async function createLead(input) {
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .insert({ ...toLeadColumns(input), owner_id: input.ownerId })
-    .select(DB.LEADS.SELECT)
-    .single();
-
-  if (error) throw new Error(error.message ?? "Failed to create lead.");
-  return data;
+// Add a lead with its next follow-up and first note. Answers { id, name, not_saved }
+export async function createLead(data) {
+  const res = await axios({ url: API_URL.CREATE_LEAD.url, method: API_URL.CREATE_LEAD.type, data });
+  return res.data;
 }
 
-/** Owner is only sent when it changed, so Sales Executives can save their own leads. */
-export async function updateLead(leadId, input, ownerChanged) {
-  const columns = ownerChanged && input.ownerId
-    ? { ...toLeadColumns(input), owner_id: input.ownerId }
-    : toLeadColumns(input);
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .update(columns)
-    .eq("id", leadId)
-    .select(DB.LEADS.SELECT)
-    .single();
-
-  if (error) throw new Error(error.message ?? "Failed to update lead.");
-  return data;
+// Change a lead and its next follow-up. Answers { id, name, not_saved }
+export async function updateLead(id, data) {
+  const res = await axios({ url: `${API_URL.UPDATE_LEAD.url}/${id}`, method: API_URL.UPDATE_LEAD.type, data });
+  return res.data;
 }
 
-export async function patchLead(leadId, patch) {
-  const { data, error } = await supabase
-    .from(DB.LEADS.TABLE)
-    .update(patch)
-    .eq("id", leadId)
-    .select(DB.LEADS.SELECT)
-    .single();
-
-  if (error) throw new Error(error.message ?? "Failed to update lead.");
-  return data;
+// Move a lead to another stage: { stage } with a lost reason or deal value when the stage needs it. Answers the lead
+export async function updateLeadStage(id, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_LEAD_STAGE.url}/${id}/stage`,
+    method: API_URL.UPDATE_LEAD_STAGE.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function fetchLeadStageHistory(leadId) {
-  const { data, error } = await supabase
-    .from(DB.LEAD_STAGE_HISTORY.TABLE)
-    .select(DB.LEAD_STAGE_HISTORY.SELECT)
-    .eq("lead_id", leadId)
-    .order("changed_at", { ascending: false });
+// Give a lead another owner
+export async function updateLeadOwner(id, ownerId) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_LEAD_OWNER.url}/${id}/owner`,
+    method: API_URL.UPDATE_LEAD_OWNER.type,
+    data: { owner_id: ownerId },
+  });
+  return res.data;
+}
 
-  if (error) throw error;
-  return data ?? [];
+// Do one thing with many leads: { ids, action, value }. Answers how many changed: { changed }
+export async function updateLeadsInBulk(data) {
+  const res = await axios({ url: API_URL.UPDATE_LEADS_IN_BULK.url, method: API_URL.UPDATE_LEADS_IN_BULK.type, data });
+  return res.data;
+}
+
+// Find the leads and clients with this { phone, phone_country, email }
+export async function findLeadDuplicates(data) {
+  const res = await axios({ url: API_URL.FIND_LEAD_DUPLICATES.url, method: API_URL.FIND_LEAD_DUPLICATES.type, data });
+  return res.data;
+}
+
+// Merge another lead into this one: { survivor_id, other_id, fields }
+export async function mergeLeads(data) {
+  const res = await axios({ url: API_URL.MERGE_LEADS.url, method: API_URL.MERGE_LEADS.type, data });
+  return res.data;
 }

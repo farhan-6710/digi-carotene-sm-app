@@ -3,27 +3,20 @@ import { Trash2 } from "lucide-react";
 import { LeadColumnsChooser } from "@/components/crm/LeadColumnsChooser";
 import { LeadSavedViewsMenu } from "@/components/crm/LeadSavedViewsMenu";
 import { LeadSortControl } from "@/components/crm/LeadSortControl";
-import { usePermissions } from "@/hooks/shared/usePermissions";
 import { Button } from "@/components/ui/button";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 
-/** How the list looks (sort, saved views, columns) — kept in the list header, apart from what it filters. */
-export function LeadsTableTools({ page, views, onShowDeleted }) {
+// How the list looks: its order, the saved views and the columns. list: what useLeadListFilters gives
+export function LeadsTableTools({ list, columns, isLoadingColumns }) {
   const { canCrm } = usePermissions();
-  if (page.showDeleted) return null;
 
   return (
     <>
-      <LeadSortControl filters={page.filters} onChange={page.setFilters} />
-      <LeadSavedViewsMenu
-        views={views.views}
-        isSaving={views.isSaving}
-        onApply={page.applyView}
-        onSave={(name) => views.saveView(name, page.currentViewQuery)}
-        onDelete={views.deleteView}
-      />
-      <LeadColumnsChooser columns={page.columns} onChange={(columns) => void page.saveColumns(columns)} />
+      <LeadSortControl filters={list.filters} onChange={list.setFilters} />
+      <LeadSavedViewsMenu currentQuery={list.currentViewQuery} onApply={list.applyView} />
+      <LeadColumnsChooser columns={columns} disabled={isLoadingColumns} />
       {canCrm("deleteLeads") ? (
-        <Button type="button" size="sm" variant="ghost" className="h-8 text-xs text-muted-foreground" onClick={onShowDeleted}>
+        <Button type="button" size="sm" variant="ghost" className="h-8 text-xs text-muted-foreground" onClick={() => list.setShowDeleted(true)}>
           <Trash2 aria-hidden="true" />
           Deleted
         </Button>

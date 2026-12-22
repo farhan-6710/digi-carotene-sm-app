@@ -40,7 +40,7 @@ export function TodayPage() {
 
   return (
     <CrmSection
-      error={today.day.error ?? today.leadsQuery.error}
+      error={today.day.error ?? today.leadsQuery.error?.message}
       onRetry={() => void today.reload()}
       dialog={
         <>

@@ -62,20 +62,3 @@ export function buildImportRows(dataRows, mapping, lookup, existing) {
     };
   });
 }
-
-/** Update mode only fills in values present in the file (never touches stage or owner). */
-export function importUpdatePatch(columns) {
-  const patch = { name: columns.name };
-  if (columns.company) patch.company = columns.company;
-  if (columns.email) patch.email = columns.email;
-  if (columns.phone) {
-    patch.phone = columns.phone;
-    patch.phone_e164 = columns.phone_e164;
-  }
-  if (columns.city) patch.city = columns.city;
-  if (columns.source) patch.source = columns.source;
-  if (columns.campaign) patch.campaign = columns.campaign;
-  if (columns.industry) patch.industry = columns.industry;
-  if (columns.service_interest.length > 0) patch.service_interest = columns.service_interest;
-  return patch;
-}

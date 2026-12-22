@@ -11,52 +11,48 @@ import { DataTable } from "@/components/shared/DataTable";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { skeletonRowCount } from "@/utils/shared/skeletonRowCount";
 
-/** Leads in the shared table (cards below md), one page at a time from the list hook. */
+// One page of leads: a table, or cards on a phone
 export function LeadsListView({
   leads: loadedLeads,
   totalCount: loadedCount,
   columns,
   isLoading,
   emptyMessage,
-  selectable,
-  selectedIds,
-  allRenderedSelected,
-  onToggle,
-  onToggleRendered,
-  page,
-  pageCount,
-  onPageChange,
-  showPagination,
+  selection,
+  pagination,
   canEditLead,
   onEditLead,
   showDeleted,
   toolbar,
 }) {
-  // While loading, the real table and cards are filled with placeholders for phantom-ui to measure.
+  // While loading, the real table and cards are filled with placeholder leads.
   const leads = useMemo(() => (isLoading ? buildSkeletonLeads(skeletonRowCount()) : loadedLeads), [isLoading, loadedLeads]);
   const totalCount = isLoading ? leads.length : loadedCount;
-  const gridStyle = useMemo(() => leadGridStyle(columns, selectable), [columns, selectable]);
+  const gridStyle = useMemo(() => leadGridStyle(columns), [columns]);
 
-  const headers = useMemo(() => [
-    ...(selectable
-      ? [{
-          id: "select",
-          label: "Select",
-          header: (
-            <RowCheckbox
-              checked={allRenderedSelected}
-              onCheckedChange={onToggleRendered}
-              ariaLabel="Select all leads on this page"
-              disabled={leads.length === 0}
-            />
-          ),
-        }]
-      : []),
+  const headers = [
+    {
+      id: "select",
+      label: "Select",
+      header: (
+        <RowCheckbox
+          checked={selection.isPageSelected}
+          onCheckedChange={selection.togglePage}
+          ariaLabel="Select all leads on this page"
+          disabled={leads.length === 0}
+        />
+      ),
+    },
     ...columns.map((column) => ({ id: column, label: LEAD_COLUMN_LABELS[column] })),
     { id: "actions", label: "", align: "right" },
-  ], [selectable, allRenderedSelected, onToggleRendered, leads.length, columns]);
+  ];
 
-  const rowProps = (lead) => ({ lead, selectable, selected: selectedIds.has(lead.id), onToggle, showDeleted });
+  const rowProps = (lead) => ({
+    lead,
+    selected: selection.selectedIds.has(lead.id),
+    onToggle: selection.toggleLead,
+    showDeleted,
+  });
 
   const view = (
     <DataTable
@@ -72,13 +68,17 @@ export function LeadsListView({
       emptyMessage={emptyMessage}
       paginated={false}
       contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
-      footer={showPagination && !isLoading ? <TablePagination page={page} pageCount={pageCount} onPageChange={onPageChange} /> : undefined}
+      footer={
+        pagination.showPagination && !isLoading ? (
+          <TablePagination page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.setPage} />
+        ) : undefined
+      }
       mobileContent={
         <div className="space-y-2 p-3">
           {totalCount === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">{emptyMessage}</p>
           ) : (
-            leads.map((lead) => <LeadCard key={lead.id} {...rowProps(lead)} showStage />)
+            leads.map((lead) => <LeadCard key={lead.id} {...rowProps(lead)} selectable showStage />)
           )}
         </div>
       }
