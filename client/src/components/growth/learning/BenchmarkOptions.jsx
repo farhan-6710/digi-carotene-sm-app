@@ -3,15 +3,15 @@ import { Switch } from "@/components/ui/switch";
 
 /** Suggest-update checkbox and, for auto benchmarks, the auto-advance switch. */
 export function BenchmarkOptions({ values, onFieldChange }) {
-  const { mode, suggestUpdates, autoAdvance } = values;
+  const { mode, suggest_updates, auto_advance } = values;
 
   return (
     <section className="space-y-3 rounded-xl border border-border bg-card p-4">
       <label className="flex items-start gap-3 text-sm">
         <Checkbox
-          checked={suggestUpdates}
+          checked={suggest_updates}
           onCheckedChange={(checked) =>
-            onFieldChange("suggestUpdates", checked === true)
+            onFieldChange("suggest_updates", checked === true)
           }
           className="mt-0.5"
         />
@@ -34,7 +34,7 @@ export function BenchmarkOptions({ values, onFieldChange }) {
               Apply new best without asking.
             </p>
           </div>
-          <Switch checked={autoAdvance} onCheckedChange={(checked) => onFieldChange("autoAdvance", checked)} />
+          <Switch checked={auto_advance} onCheckedChange={(checked) => onFieldChange("auto_advance", checked)} />
         </div>
       ) : null}
     </section>

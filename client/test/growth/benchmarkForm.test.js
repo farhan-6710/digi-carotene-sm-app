@@ -17,15 +17,11 @@ import {
 } from "@/utils/growth/learning/benchmarkManualValues";
 
 const CONFIG = {
-  id: "k",
-  adAccountId: "a",
-  campaignId: "c",
-  primaryKpi: "cost_per_result",
-  primaryDirection: "lower",
-  secondaryKpis: ["frequency"],
-  minResults: 10,
-  qualifiedCallSeconds: 60,
-  lastGoalChangeAt: null,
+  primary_kpi: "cost_per_result",
+  primary_direction: "lower",
+  secondary_kpis: ["frequency"],
+  min_results: 10,
+  last_goal_change_at: null,
 };
 
 const PREVIEW = {
@@ -43,13 +39,13 @@ describe("benchmark form checks", () => {
     expect(isFrequencyRangeOk(CONFIG, "manual", {})).toBe(false);
     expect(isFrequencyRangeOk(CONFIG, "manual", { frequency_min: 1, frequency_max: 2 })).toBe(true);
     expect(isFrequencyRangeOk(CONFIG, "manual", { frequency_min: 2, frequency_max: 1 })).toBe(false);
-    expect(isFrequencyRangeOk({ ...CONFIG, secondaryKpis: [] }, "manual", {})).toBe(true);
+    expect(isFrequencyRangeOk({ ...CONFIG, secondary_kpis: [] }, "manual", {})).toBe(true);
   });
 
   test("manual targets need a positive primary value", () => {
     expect(isPrimaryTargetOk(CONFIG, "manual", { cost_per_result: 0 }, true)).toBe(false);
     expect(isPrimaryTargetOk(CONFIG, "manual", { cost_per_result: 5 }, true)).toBe(true);
-    expect(isPrimaryTargetOk({ ...CONFIG, primaryKpi: "frequency" }, "manual", {}, false)).toBe(false);
+    expect(isPrimaryTargetOk({ ...CONFIG, primary_kpi: "frequency" }, "manual", {}, false)).toBe(false);
   });
 
   test("save needs a reason for manual and enough data for auto", () => {
@@ -63,18 +59,18 @@ describe("benchmark form checks", () => {
 
 describe("benchmark form values", () => {
   test("initial form uses defaults without a benchmark", () => {
-    expect(initialBenchmarkForm(null)).toMatchObject({ mode: "auto", method: "top3", windowDays: 7, suggestUpdates: true });
+    expect(initialBenchmarkForm(null)).toMatchObject({ mode: "auto", method: "top3", window_days: 7, suggest_updates: true });
   });
 
   test("save fields clear auto-only values for manual", () => {
     const form = { ...initialBenchmarkForm(null), mode: "manual", reason: "  why " };
     const fields = buildBenchmarkSaveFields(form, PREVIEW, { cost_per_result: 9 });
-    expect(fields).toMatchObject({ method: null, windowDays: null, bestWindows: [], eligibleWindows: 0, reason: "why", agreedWith: null });
+    expect(fields).toMatchObject({ method: null, window_days: null, best_windows: [], eligible_windows: 0, reason: "why", agreed_with: null });
   });
 
   test("save fields keep the preview for auto", () => {
     const fields = buildBenchmarkSaveFields(initialBenchmarkForm(null), PREVIEW, PREVIEW.values);
-    expect(fields).toMatchObject({ method: "top3", eligibleWindows: 4, excluded: { low_volume: 1 }, reason: null });
+    expect(fields).toMatchObject({ method: "top3", eligible_windows: 4, excluded: { low_volume: 1 }, reason: null });
   });
 
   test("preview row gap follows the KPI direction", () => {

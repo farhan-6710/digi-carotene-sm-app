@@ -48,24 +48,24 @@ export function benchmarkPreviewRow(key, current7d, previewValues, direction) {
   return { current, freqRange, target, gap };
 }
 
-/** Save payload: auto-only fields are cleared for manual / client targets. */
+/** What is sent to the server: auto-only fields are cleared for manual / client targets. */
 export function buildBenchmarkSaveFields(form, preview, previewValues) {
   const { mode } = form;
   return {
     mode,
     method: mode === "auto" ? form.method : null,
-    windowDays: mode === "auto" ? form.windowDays : null,
-    lookbackDays: mode === "auto" ? form.lookbackDays : null,
-    minResults: mode === "auto" ? form.minResults : null,
+    window_days: mode === "auto" ? form.window_days : null,
+    lookback_days: mode === "auto" ? form.lookback_days : null,
+    min_results: mode === "auto" ? form.min_results : null,
     values: previewValues,
-    bestWindows: mode === "auto" ? preview.windows : [],
-    eligibleWindows: mode === "auto" ? preview.eligible : 0,
+    best_windows: mode === "auto" ? preview.windows : [],
+    eligible_windows: mode === "auto" ? preview.eligible : 0,
     excluded: mode === "auto" ? preview.excluded : {},
     reason: form.reason.trim() || null,
-    agreedWith: mode === "client_target" ? form.agreedWith.trim() || null : null,
-    agreedOn: mode === "client_target" ? form.agreedOn || null : null,
-    autoAdvance: mode === "auto" ? form.autoAdvance : false,
-    suggestUpdates: form.suggestUpdates,
+    agreed_with: mode === "client_target" ? form.agreed_with.trim() || null : null,
+    agreed_on: mode === "client_target" ? form.agreed_on || null : null,
+    auto_advance: mode === "auto" ? form.auto_advance : false,
+    suggest_updates: form.suggest_updates,
   };
 }
 
@@ -74,13 +74,13 @@ export function initialBenchmarkForm(benchmark) {
   return {
     mode: benchmark?.mode ?? "auto",
     method: benchmark?.method ?? BENCHMARK_DEFAULT_METHOD,
-    windowDays: benchmark?.windowDays ?? BENCHMARK_DEFAULT_WINDOW_DAYS,
-    lookbackDays: benchmark?.lookbackDays ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS,
-    minResults: benchmark?.minResults ?? BENCHMARK_DEFAULT_MIN_RESULTS,
+    window_days: benchmark?.window_days ?? BENCHMARK_DEFAULT_WINDOW_DAYS,
+    lookback_days: benchmark?.lookback_days ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS,
+    min_results: benchmark?.min_results ?? BENCHMARK_DEFAULT_MIN_RESULTS,
     reason: benchmark?.reason ?? "",
-    agreedWith: benchmark?.agreedWith ?? "",
-    agreedOn: benchmark?.agreedOn ?? "",
-    autoAdvance: benchmark?.autoAdvance ?? false,
-    suggestUpdates: benchmark?.suggestUpdates ?? true,
+    agreed_with: benchmark?.agreed_with ?? "",
+    agreed_on: benchmark?.agreed_on ?? "",
+    auto_advance: benchmark?.auto_advance ?? false,
+    suggest_updates: benchmark?.suggest_updates ?? true,
   };
 }

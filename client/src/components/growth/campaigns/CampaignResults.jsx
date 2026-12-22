@@ -32,7 +32,12 @@ export function CampaignResults({ days, benchmarks, adAccountId, platform, curre
             data={spendTrend.points}
             granularity={spendTrend.granularity}
           />
-          <CampaignTable rows={campaignRows} adAccountId={adAccountId} platform={platform} />
+          <CampaignTable
+            rows={campaignRows}
+            adAccountId={adAccountId}
+            platform={platform}
+            currencyCode={currencyCode}
+          />
         </>
       )}
     </>

@@ -4,31 +4,29 @@ import { useState } from "react";
 import { GrowthDetailRow } from "@/components/growth/detail/GrowthDetailRow";
 import { GrowthDetailStat } from "@/components/growth/detail/GrowthDetailStat";
 import { growthPostDetailStatItems } from "@/constants/growth/content/postDetailStats";
-import {
-  formatCompact,
-  formatPercent,
-} from "@/utils/growth/shared/formatters";
 import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal";
+import { mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
 
-export function GrowthPostProfileCard({ view }) {
-  const { post, accountUsername, mediaTypeLabel } = view;
+// One Instagram post: its picture, numbers, details and caption
+export function GrowthPostProfileCard({ post, username }) {
+  const mediaTypeLabel = mapDbMediaTypeToUi(post.media_type);
   const [previewOpen, setPreviewOpen] = useState(false);
   const postedOnInstagram = format(
-    new Date(post.createdAt),
+    new Date(post.created_at),
     "MMM d, yyyy 'at' h:mm a",
   );
 
   const details = [
-    { label: "Account", value: `@${accountUsername}` },
+    { label: "Account", value: `@${username}` },
     { label: "Content type", value: mediaTypeLabel },
     { label: "Posted on Instagram", value: postedOnInstagram },
-    { label: "Instagram post ID", value: post.postId },
+    { label: "Instagram post ID", value: post.post_id },
   ];
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <div className="flex flex-col gap-4 border-b border-border px-4 py-4 sm:px-5 sm:flex-row sm:items-start">
-        {post.postThumbnail ? (
+        {post.post_thumbnail ? (
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
@@ -36,7 +34,7 @@ export function GrowthPostProfileCard({ view }) {
             aria-label="View larger image"
           >
             <img
-              src={post.postThumbnail}
+              src={post.post_thumbnail}
               alt=""
               className="size-full object-cover"
             />
@@ -67,11 +65,7 @@ export function GrowthPostProfileCard({ view }) {
           <GrowthDetailStat
             key={item.label}
             label={item.label}
-            value={
-              item.label === "Eng. rate"
-                ? formatPercent(item.getValue(view))
-                : formatCompact(item.getValue(view))
-            }
+            value={item.getValue(post)}
             valueClassName={item.valueClassName}
             className="bg-card px-4 py-3 max-sm:last:odd:col-span-2 sm:px-5"
           />
@@ -97,11 +91,11 @@ export function GrowthPostProfileCard({ view }) {
         </div>
       </div>
 
-      {post.postThumbnail ? (
+      {post.post_thumbnail ? (
         <ImagePreviewModal
           open={previewOpen}
           onOpenChange={setPreviewOpen}
-          src={post.postThumbnail}
+          src={post.post_thumbnail}
           alt={`${mediaTypeLabel} post preview`}
         />
       ) : null}

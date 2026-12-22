@@ -2,13 +2,15 @@ import { CustomReportAccountsStep } from "@/components/growth/custom-report/Cust
 import { CustomReportDateStep } from "@/components/growth/custom-report/CustomReportDateStep";
 import { CustomReportKindStep } from "@/components/growth/custom-report/CustomReportKindStep";
 import { CustomReportPlatformStep } from "@/components/growth/custom-report/CustomReportPlatformStep";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 
+// The four steps of a custom report, and the buttons to make and download the PDF
 export function CustomReportBuilderForm({
   values,
   accounts,
   isAccountsLoading,
-  accountsEmpty,
+  hasAccountsError,
   isGenerating,
   hasPdf,
   onKindChange,
@@ -20,10 +22,6 @@ export function CustomReportBuilderForm({
   onDownload,
   onOpenEmail,
 }) {
-  const platformAccounts = accounts.filter(
-    (account) => account.platform === values.platform,
-  );
-
   return (
     <div className="rounded-xl border border-border bg-card p-6 shadow-xs">
       <div className="space-y-6">
@@ -39,9 +37,9 @@ export function CustomReportBuilderForm({
 
         <CustomReportAccountsStep
           values={values}
-          platformAccounts={platformAccounts}
-          isAccountsLoading={isAccountsLoading}
-          accountsEmpty={accountsEmpty}
+          accounts={accounts}
+          isLoading={isAccountsLoading}
+          hasError={hasAccountsError}
           onAccountsChange={onAccountsChange}
         />
 
@@ -75,14 +73,10 @@ export function CustomReportBuilderForm({
           <Button
             type="button"
             className="rounded-full"
-            disabled={
-              isGenerating ||
-              accountsEmpty ||
-              platformAccounts.length === 0 ||
-              values.selectedAccountIds.length === 0
-            }
+            disabled={isGenerating || accounts.length === 0 || values.selectedAccountIds.length === 0}
             onClick={onGenerate}
           >
+            {isGenerating ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isGenerating ? "Generating…" : "Generate report"}
           </Button>
         </div>

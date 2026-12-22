@@ -18,9 +18,9 @@ import { kpisFromMetricRows } from "@/utils/growth/learning/kpiFromMetrics";
  * Uses complete days only, ending no later than 3 days ago.
  */
 export function computeAutoBenchmark(dailyRows, cfg) {
-  const windowDays = cfg.windowDays ?? BENCHMARK_DEFAULT_WINDOW_DAYS;
-  const lookbackDays = cfg.lookbackDays ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS;
-  const minResults = cfg.minResults ?? BENCHMARK_DEFAULT_MIN_RESULTS;
+  const windowDays = cfg.window_days ?? BENCHMARK_DEFAULT_WINDOW_DAYS;
+  const lookbackDays = cfg.lookback_days ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS;
+  const minResults = cfg.min_results ?? BENCHMARK_DEFAULT_MIN_RESULTS;
   const method = cfg.method ?? BENCHMARK_DEFAULT_METHOD;
   const learningDates = cfg.learningDates ?? new Set();
   const byDate = new Map();
@@ -30,15 +30,15 @@ export function computeAutoBenchmark(dailyRows, cfg) {
 
   const dates = buildLookbackDates(lookbackDays);
   const { medianSpend, medianClicks } = windowMedians(dates, byDate, windowDays);
-  const goalChange = cfg.lastGoalChangeAt
-    ? toDateOnly(cfg.lastGoalChangeAt)
+  const goalChange = cfg.last_goal_change_at
+    ? toDateOnly(cfg.last_goal_change_at)
     : null;
   const { candidates, excluded } = collectWindowCandidates({
     dates,
     byDate,
     windowDays,
     minResults,
-    primaryKpi: cfg.primaryKpi,
+    primaryKpi: cfg.primary_kpi,
     goalChange,
     learningDates,
     medianSpend,
@@ -56,7 +56,7 @@ export function computeAutoBenchmark(dailyRows, cfg) {
     };
   }
 
-  const picked = pickBenchmarkWindows(candidates, method, cfg.primaryDirection);
+  const picked = pickBenchmarkWindows(candidates, method, cfg.primary_direction);
 
   if (picked.length === 0) {
     return {

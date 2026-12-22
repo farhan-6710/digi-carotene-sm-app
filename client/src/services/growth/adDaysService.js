@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Parts of the ad numbers, for the learning tabs and Pulse. The pages use adNumbersService
+// Parts of the ad numbers, for Pulse. The pages use adNumbersService and learningService
 
 // Get the ad sets of one campaign, by name
 export async function fetchAdsets(adAccountId, campaignId) {

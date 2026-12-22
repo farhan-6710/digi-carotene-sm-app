@@ -51,7 +51,7 @@ export function BenchmarkPreviewTable({
                     <span className="font-medium text-foreground">
                       {kpiLabel(key)}
                     </span>
-                    {key === view.kpiConfig.primaryKpi ? (
+                    {key === view.kpiConfig.primary_kpi ? (
                       <span className="ml-1 text-xs text-muted-foreground">
                         Primary
                       </span>

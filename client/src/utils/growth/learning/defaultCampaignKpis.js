@@ -35,16 +35,16 @@ export function defaultKpisForCampaign(platform, objective) {
   if (platform === "google_ads") {
     if (goal.includes("performance_max") || goal.includes("shopping")) {
       return {
-        primaryKpi: "roas",
-        primaryDirection: "higher",
-        secondaryKpis: ["results_per_day", "ctr", "cost_per_result"],
+        primary_kpi: "roas",
+        primary_direction: "higher",
+        secondary_kpis: ["results_per_day", "ctr", "cost_per_result"],
       };
     }
     if (goal.includes("search") || goal.includes("lead")) {
       return {
-        primaryKpi: "cost_per_result",
-        primaryDirection: "lower",
-        secondaryKpis: [
+        primary_kpi: "cost_per_result",
+        primary_direction: "lower",
+        secondary_kpis: [
           "results_per_day",
           "ctr",
           "conversion_rate",
@@ -53,44 +53,44 @@ export function defaultKpisForCampaign(platform, objective) {
       };
     }
     return {
-      primaryKpi: "cost_per_result",
-      primaryDirection: "lower",
-      secondaryKpis: ["results_per_day", "ctr", "cpm"],
+      primary_kpi: "cost_per_result",
+      primary_direction: "lower",
+      secondary_kpis: ["results_per_day", "ctr", "cpm"],
     };
   }
 
   if (goal.includes("whatsapp") || goal.includes("message") || goal.includes("conversation")) {
     return {
-      primaryKpi: "cost_per_result",
-      primaryDirection: "lower",
-      secondaryKpis: ["results_per_day", "ctr", "frequency", "cpm"],
+      primary_kpi: "cost_per_result",
+      primary_direction: "lower",
+      secondary_kpis: ["results_per_day", "ctr", "frequency", "cpm"],
     };
   }
   if (goal.includes("sales") || goal.includes("purchase") || goal.includes("conversion")) {
     return {
-      primaryKpi: "roas",
-      primaryDirection: "higher",
-      secondaryKpis: ["results_per_day", "ctr", "frequency"],
+      primary_kpi: "roas",
+      primary_direction: "higher",
+      secondary_kpis: ["results_per_day", "ctr", "frequency"],
     };
   }
   if (goal.includes("traffic") || goal.includes("link")) {
     return {
-      primaryKpi: "cost_per_result",
-      primaryDirection: "lower",
-      secondaryKpis: ["ctr", "cpm", "frequency"],
+      primary_kpi: "cost_per_result",
+      primary_direction: "lower",
+      secondary_kpis: ["ctr", "cpm", "frequency"],
     };
   }
   if (goal.includes("awareness") || goal.includes("reach") || goal.includes("engagement")) {
     return {
-      primaryKpi: "cpm",
-      primaryDirection: "lower",
-      secondaryKpis: ["frequency", "ctr", "results_per_day"],
+      primary_kpi: "cpm",
+      primary_direction: "lower",
+      secondary_kpis: ["frequency", "ctr", "results_per_day"],
     };
   }
 
   return {
-    primaryKpi: "cost_per_result",
-    primaryDirection: "lower",
-    secondaryKpis: ["results_per_day", "ctr", "frequency", "cpm"],
+    primary_kpi: "cost_per_result",
+    primary_direction: "lower",
+    secondary_kpis: ["results_per_day", "ctr", "frequency", "cpm"],
   };
 }

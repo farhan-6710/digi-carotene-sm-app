@@ -20,15 +20,15 @@ export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platfo
   }
 
   const benchByCampaign = new Map(
-    benchmarks.map((b) => [b.campaignId, b]),
+    benchmarks.map((b) => [b.campaign_id, b]),
   );
 
   return rows.map((row) => {
     const campaignMetrics = byCampaign.get(row.id) ?? [];
     const benchmark = benchByCampaign.get(row.id) ?? null;
     const defaults = defaultKpisForCampaign(platform, row.objective);
-    const primaryKpi = defaults.primaryKpi;
-    const direction = defaults.primaryDirection;
+    const primaryKpi = defaults.primary_kpi;
+    const direction = defaults.primary_direction;
     const currentValues = kpisFromMetricRows(campaignMetrics);
     const current = readKpiValue(currentValues, primaryKpi);
     const defaultValues = benchmark

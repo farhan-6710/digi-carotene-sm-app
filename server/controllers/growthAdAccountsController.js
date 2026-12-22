@@ -51,15 +51,24 @@ export async function updateAdAccount(req, res) {
 
   const { supabase } = res.locals;
   const { platform, account_name, ad_account_id, currency_code, manager_id, client_id } = req.body;
+  const { data: account } = await supabase
+    .from("growth_ad_accounts")
+    .select("client_id")
+    .eq("id", req.params.id)
+    .maybeSingle()
+    .throwOnError();
+  if (!account) return res.status(404).json({ error: "Ad account not found." });
+
   const columns = {
     platform,
     client_id: client_id || null,
-    client_name: await getClientName(supabase, client_id),
     account_name: cleanText(account_name),
     ad_account_id: platform === "google_ads" ? cleanGoogleId(ad_account_id) : cleanMetaId(ad_account_id),
     currency_code: cleanText(currency_code) ?? DEFAULT_CURRENCY,
   };
   if (platform === "google_ads") columns.manager_id = cleanGoogleId(manager_id);
+  // The same client keeps its stored name, because the person who edits may not be allowed to see that client
+  if (columns.client_id !== account.client_id) columns.client_name = await getClientName(supabase, client_id);
 
   const { data, error } = await supabase
     .from("growth_ad_accounts")

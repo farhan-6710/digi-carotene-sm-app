@@ -56,7 +56,7 @@ export function useFacebookOrganicAnalytics(account, range) {
     });
   }, [account, enabled, pageId, range]);
 
-  const { data, isLoading, error } = useFetch(
+  const { data, isLoading, error, reload } = useFetch(
     load,
     EMPTY,
   );
@@ -65,5 +65,6 @@ export function useFacebookOrganicAnalytics(account, range) {
     analytics: enabled ? data : EMPTY,
     isLoading: enabled ? isLoading : false,
     error: enabled ? error : null,
+    reload,
   };
 }

@@ -2,8 +2,7 @@ import {
   text,
   withAccountParam,
 } from "@/utils/assistant/assistantToolArgs";
-import { fetchBenchmark } from "@/services/growth/benchmarkService";
-import { fetchKpiConfig } from "@/services/growth/kpiConfigService";
+import { fetchCampaignLearning } from "@/services/growth/learningService";
 
 export const getCampaignBenchmark = async (_userId, args, ctx) => {
   const adAccountId = text(args, "ad_account_id");
@@ -11,10 +10,9 @@ export const getCampaignBenchmark = async (_userId, args, ctx) => {
   if (!adAccountId || !campaignId) {
     return { error: "ad_account_id and campaign_id are required." };
   }
-  const [benchmark, kpiConfig] = await Promise.all([
-    fetchBenchmark("campaign", adAccountId, campaignId, "active"),
-    fetchKpiConfig("campaign", adAccountId, campaignId),
-  ]);
+  const learning = await fetchCampaignLearning(adAccountId, campaignId);
+  const benchmark = learning?.active_benchmark;
+  const kpiConfig = learning?.kpi_config;
   return {
     campaignId,
     benchmark: benchmark
@@ -22,15 +20,15 @@ export const getCampaignBenchmark = async (_userId, args, ctx) => {
           mode: benchmark.mode,
           status: benchmark.status,
           values: benchmark.values,
-          bestWindows: benchmark.bestWindows,
+          bestWindows: benchmark.best_windows,
           reason: benchmark.reason,
-          createdAt: benchmark.createdAt,
+          createdAt: benchmark.created_at,
         }
       : null,
     kpiConfig: kpiConfig
       ? {
-          primaryKpi: kpiConfig.primaryKpi,
-          secondaryKpis: kpiConfig.secondaryKpis,
+          primaryKpi: kpiConfig.primary_kpi,
+          secondaryKpis: kpiConfig.secondary_kpis,
         }
       : null,
     learningLink: withAccountParam(

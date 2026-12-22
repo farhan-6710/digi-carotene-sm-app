@@ -1,45 +1,40 @@
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { GrowthPostProfileCard } from "@/components/growth/detail/GrowthPostProfileCard";
-import { useGrowthPostDetailQuery } from "@/hooks/growth/content/useGrowthPostDetailQuery";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { PageContent } from "@/components/layout/PageContent";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { fetchInstagramPost } from "@/services/growth/instagramService";
 
-function GrowthPostDetailBackButton() {
-  const { contentPerformancePath } = useGrowthPaths();
-
-  return (
-    <BackLinkButton to={contentPerformancePath} label="Back to content performance" />
-  );
-}
-
+// One Instagram post, with links to the post before and after it
 export function GrowthPostDetailPage() {
-  const { buildPostDetailPath } = useGrowthPaths();
+  const { buildPostDetailPath, contentPerformancePath } = useGrowthPaths();
   const { postId = "" } = useParams();
-  const { view, isLoading, error } = useGrowthPostDetailQuery(postId);
 
-  if (isLoading) {
-    return <DetailPageLoading backButton={<GrowthPostDetailBackButton />} />;
-  }
+  // Fetch the post, its account and its neighbours
+  const query = useQuery({ queryKey: QUERY_KEYS.INSTAGRAM_POST(postId), queryFn: () => fetchInstagramPost(postId) });
+  const page = query.data;
+  const retry = () => void query.refetch();
 
-  if (!view) {
+  const backButton = <BackLinkButton to={contentPerformancePath} label="Back to content performance" />;
+
+  if (query.isPending) return <DetailPageLoading backButton={backButton} />;
+
+  if (!page) {
     return (
-      <section className="space-y-4">
-        <PageHeader
-          actions={
-            <div className="flex w-full items-center justify-between gap-4">
-              <GrowthPostDetailBackButton />
-              <GrowthDetailPager entity="post" previousHref={null} nextHref={null} />
-            </div>
-          }
-        />
-        <ErrorBanner message={error ?? "Post not found."} />
-      </section>
+      <GrowthDetailError
+        backButton={backButton}
+        entity="post"
+        message={query.error?.message ?? "Post not found."}
+        onRetry={query.isError ? retry : undefined}
+      />
     );
   }
 
@@ -48,19 +43,19 @@ export function GrowthPostDetailPage() {
       <PageHeader
         actions={
           <div className="flex w-full items-center justify-between gap-4">
-            <GrowthPostDetailBackButton />
+            {backButton}
             <GrowthDetailPager
               entity="post"
-              previousHref={view.previousPostId ? buildPostDetailPath(view.previousPostId) : null}
-              nextHref={view.nextPostId ? buildPostDetailPath(view.nextPostId) : null}
+              previousHref={page.previous_id ? buildPostDetailPath(page.previous_id) : null}
+              nextHref={page.next_id ? buildPostDetailPath(page.next_id) : null}
             />
           </div>
         }
       />
 
-      {error ? <ErrorBanner message={error} /> : null}
+      {query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
 
-      <GrowthPostProfileCard view={view} />
+      <GrowthPostProfileCard post={page.post} username={page.profile?.username ?? "Unknown account"} />
     </PageContent>
   );
 }

@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 
 /** Client agreement fields (client target only) and the reason note. */
 export function BenchmarkNoteFields({ values, onFieldChange }) {
-  const { mode, agreedWith, agreedOn, reason } = values;
+  const { mode, agreed_with, agreed_on, reason } = values;
 
   return (
     <>
@@ -12,8 +12,8 @@ export function BenchmarkNoteFields({ values, onFieldChange }) {
           <LearningFormField label="Agreed with" htmlFor="agreed-with">
             <Input
               id="agreed-with"
-              value={agreedWith}
-              onChange={(e) => onFieldChange("agreedWith", e.target.value)}
+              value={agreed_with}
+              onChange={(e) => onFieldChange("agreed_with", e.target.value)}
               placeholder="Client contact name"
             />
           </LearningFormField>
@@ -21,8 +21,8 @@ export function BenchmarkNoteFields({ values, onFieldChange }) {
             <Input
               id="agreed-on"
               type="date"
-              value={agreedOn}
-              onChange={(e) => onFieldChange("agreedOn", e.target.value)}
+              value={agreed_on}
+              onChange={(e) => onFieldChange("agreed_on", e.target.value)}
             />
           </LearningFormField>
         </section>

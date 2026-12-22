@@ -51,7 +51,7 @@ function rows(count, patch = () => ({})) {
   }));
 }
 
-const CONFIG = { primaryKpi: "cost_per_result", primaryDirection: "lower" };
+const CONFIG = { primary_kpi: "cost_per_result", primary_direction: "lower" };
 
 describe("computeAutoBenchmark", () => {
   test("no data is insufficient", () => {
@@ -82,14 +82,14 @@ describe("computeAutoBenchmark", () => {
   });
 
   test("counts windows excluded for low volume", () => {
-    const preview = computeAutoBenchmark(rows(10), { ...CONFIG, minResults: 100 });
+    const preview = computeAutoBenchmark(rows(10), { ...CONFIG, min_results: 100 });
     expect(preview.status).toBe("insufficient_data");
     expect(preview.excluded.low_volume).toBe(4);
   });
 
   test("windows starting on or before a goal change are excluded", () => {
     const data = rows(10);
-    const preview = computeAutoBenchmark(data, { ...CONFIG, lastGoalChangeAt: `${data[9].metric_date}T10:00:00Z` });
+    const preview = computeAutoBenchmark(data, { ...CONFIG, last_goal_change_at: `${data[9].metric_date}T10:00:00Z` });
     expect(preview.excluded.before_goal_change).toBe(4);
   });
 

@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 /** Method, window, look-back and minimum results for an auto benchmark. */
 export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) {
-  const { method, windowDays, lookbackDays, minResults } = values;
+  const { method, window_days, lookback_days, min_results } = values;
 
   return (
     <section className="space-y-4 rounded-xl border border-border bg-card p-4">
@@ -34,7 +34,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
           </Select>
         </LearningFormField>
         <LearningFormField label="Window length">
-          <Select value={String(windowDays)} onValueChange={(value) => onFieldChange("windowDays", Number(value))}>
+          <Select value={String(window_days)} onValueChange={(value) => onFieldChange("window_days", Number(value))}>
             <SelectTrigger className="h-9 w-full" aria-label="Window length">
               <SelectValue />
             </SelectTrigger>
@@ -48,7 +48,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
           </Select>
         </LearningFormField>
         <LearningFormField label="Look back">
-          <Select value={String(lookbackDays)} onValueChange={(value) => onFieldChange("lookbackDays", Number(value))}>
+          <Select value={String(lookback_days)} onValueChange={(value) => onFieldChange("lookback_days", Number(value))}>
             <SelectTrigger className="h-9 w-full" aria-label="Look back">
               <SelectValue />
             </SelectTrigger>
@@ -66,8 +66,8 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
             id="bench-min"
             type="number"
             min={1}
-            value={minResults}
-            onChange={(e) => onFieldChange("minResults", Number(e.target.value) || 1)}
+            value={min_results}
+            onChange={(e) => onFieldChange("min_results", Number(e.target.value) || 1)}
           />
         </LearningFormField>
       </div>

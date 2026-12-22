@@ -1,42 +1,31 @@
-import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { GrowthOrganicAccountSelect } from "@/components/growth/accounts/GrowthOrganicAccountSelect";
 import { GrowthPlatformComingSoon } from "@/components/growth/accounts/GrowthPlatformComingSoon";
-import { GrowthContentPerformanceCharts } from "@/components/growth/charts/GrowthContentPerformanceCharts";
+import { FacebookContent } from "@/components/growth/content/FacebookContent";
+import { InstagramContent } from "@/components/growth/content/InstagramContent";
 import { GrowthPageFilterActions } from "@/components/growth/shared/GrowthPageFilterActions";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
-import { useGrowthContentPerformance } from "@/hooks/growth/content/useGrowthContentPerformance";
-import { useOrganicPageState } from "@/hooks/growth/shared/useOrganicPageState";
+import { OrganicNumbersSkeleton } from "@/components/growth/shared/OrganicNumbersSkeleton";
+import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
+import { useGrowthSelectedAccount } from "@/hooks/growth/shared/useGrowthSelectedAccount";
 import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
+import { getOrganicDashboardMode } from "@/utils/growth/shared/platformConfig";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { StatsCards } from "@/components/shared/StatsCards";
 
+// How each post of one Instagram or Facebook account did in the chosen period
 export function GrowthContentPerformancePage() {
-  const {
-    statCards,
-    typeSplit,
-    engagementByType,
-    postRows,
-    isFacebook,
-    isLoading,
-    error,
-    dateFilterProps,
-    hasAccounts,
-  } = useGrowthContentPerformance();
-  const {
-    activeAccount,
-    refetchOrganic,
-    modalProps,
-    showNoAccounts,
-    showComingSoon,
-    showLive: showLiveContent,
-    canRefetch,
-    retryAccounts,
-  } = useOrganicPageState(hasAccounts, isLoading);
+  const { range, dateFilterProps } = useGrowthDateRange();
+  const { refetchOrganic, modalProps } = useAccountRefetch();
+  const accounts = useGrowthSelectedAccount();
+  const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
+  const isLive = hasAccounts && getOrganicDashboardMode(activeAccount.platform) === "live";
+  const isFacebook = activeAccount?.platform === "facebook";
+  const canRefetch = isLive && activeAccount.platform === "instagram";
 
   return (
     <PageContent>
@@ -51,10 +40,10 @@ export function GrowthContentPerformancePage() {
           hasAccounts ? (
             <GrowthPageFilterActions
               accountSelect={<GrowthOrganicAccountSelect />}
-              showFilters={showLiveContent}
+              showFilters={isLive}
               filtersTitle="Content filters"
               leading={
-                canRefetch && activeAccount ? (
+                canRefetch ? (
                   <GrowthRefetchButton
                     disabled={modalProps.open}
                     onClick={() => void refetchOrganic(activeAccount)}
@@ -67,7 +56,7 @@ export function GrowthContentPerformancePage() {
         }
       />
 
-      {canRefetch && activeAccount ? (
+      {canRefetch ? (
         <GrowthStaleDataBanner
           lastSyncedAt={activeAccount.last_synced_at}
           isStale={isSyncStale(activeAccount.last_synced_at)}
@@ -81,30 +70,22 @@ export function GrowthContentPerformancePage() {
         footnote="Follower history covers about the last 30 days (Meta limit)."
       />
 
-      {error ? <ErrorBanner message={error} onRetry={retryAccounts} /> : null}
+      {accounts.error ? <ErrorBanner message={accounts.error} onRetry={accounts.retry} /> : null}
 
-      {!hasAccounts && retryAccounts ? null : showNoAccounts ? (
+      {accounts.isLoading ? (
+        <OrganicNumbersSkeleton />
+      ) : accounts.isLoadingError ? null : !hasAccounts ? (
         <GrowthNoAccountsEmpty accountKind="organic" />
-      ) : showComingSoon && activeAccount ? (
-        <GrowthPlatformComingSoon
-          platform={activeAccount.platform}
-          surface="content"
+      ) : !isLive ? (
+        <GrowthPlatformComingSoon platform={activeAccount.platform} surface="content" />
+      ) : isFacebook ? (
+        <FacebookContent
+          key={`${activeAccount.id} ${range.from} ${range.to}`}
+          account={activeAccount}
+          range={range}
         />
       ) : (
-        <>
-          <StatsCards cards={statCards} isLoading={isLoading} />
-
-          {isLoading ? (
-            <ChartSkeleton count={2} />
-          ) : showLiveContent ? (
-            <GrowthContentPerformanceCharts
-              isFacebook={isFacebook}
-              typeSplit={typeSplit}
-              engagementByType={engagementByType}
-              postRows={postRows}
-            />
-          ) : null}
-        </>
+        <InstagramContent profile={activeInstagramProfile} range={range} />
       )}
     </PageContent>
   );

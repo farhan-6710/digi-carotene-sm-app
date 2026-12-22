@@ -9,10 +9,7 @@ import {
   withOrganicParam,
 } from "@/utils/assistant/assistantToolArgs";
 import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
-import { fetchInstagramProfileById } from "@/services/growth/instagramProfilesService";
-import {
-  fetchPastPostById,
-} from "@/services/growth/pastPostsMetricsService";
+import { fetchInstagramPost } from "@/services/growth/instagramService";
 
 export function sumPosts(posts) {
   return posts.reduce(
@@ -67,23 +64,23 @@ const getOrganicPostPerformance = async (_userId, args, ctx) => {
   const postId = text(args, "post_id");
   if (!postId) return { error: "post_id is required." };
 
-  const post = await fetchPastPostById(postId);
-  if (!post) return { error: "Post not found in synced metrics." };
+  const page = await fetchInstagramPost(postId);
+  if (!page) return { error: "Post not found in synced metrics." };
 
-  const profile = await fetchInstagramProfileById(post.accountId);
-  const organicAccountId = profile?.organicAccountId ?? "";
+  const { post, profile } = page;
+  const organicAccountId = profile?.organic_account_id ?? "";
   const account = organicAccountId
     ? (await fetchOrganicAccounts()).find((one) => one.id === organicAccountId)
     : null;
 
   return {
-    postId: post.id,
-    metaPostId: post.postId,
+    postId: String(post.id),
+    metaPostId: post.post_id,
     organicAccountId: organicAccountId || null,
     accountName: account?.account_name ?? profile?.username ?? null,
     caption: post.caption.slice(0, 240),
-    mediaType: post.mediaType,
-    createdAt: post.createdAt,
+    mediaType: post.media_type,
+    createdAt: post.created_at,
     reach: post.reach,
     views: post.impressions,
     likes: post.likes,

@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way. Of Growth, the [accounts and the ad numbers](#growth-accounts-and-ad-numbers) have moved. The rest of Growth, and Pulse, still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the [CRM](#crm) and [tasks](#tasks) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way. [Growth](#growth-data) has moved too, except connecting accounts and Refetch. Those, and Pulse, still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -45,13 +45,13 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm), [tasks](#tasks) and the [Growth accounts and ad numbers](#growth-accounts-and-ad-numbers) go through our Express server; only the rest of Growth, and Pulse, still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports, the [CRM](#crm), [tasks](#tasks) and [Growth](#growth-data) go through our Express server; only connecting Growth accounts, Refetch, and Pulse still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the CRM and tasks with their live updates; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the CRM, Growth, and tasks with their live updates; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
-  ├─ Supabase                 → Growth data, and task files through a link from our server; row level security decides access
+  ├─ Supabase                 → what connecting a Growth account and Refetch save, and task files through a link from our server; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
   └─ growth-proxy  (edge)     → Meta and Google Ads, with the hidden tokens
 ```
@@ -389,8 +389,10 @@ UI components: [DESIGN.md](./DESIGN.md).
 | The chosen Growth account | `useGrowthSelectedAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
 | The Growth accounts of one client | `hooks/growth/shared/useGrowthAccountsByClientId` |
 | After any change of a Growth account | `utils/growth/refreshGrowth` |
-| Campaign, ad set and ad numbers | `services/growth/`: `adNumbersService` for the pages, `adDaysService` for learning and Pulse; `filterDaysByRange` |
-| Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
+| Campaign, ad set and ad numbers | `services/growth/`: `adNumbersService` for the pages, `adDaysService` for Pulse; `filterDaysByRange` |
+| Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
+| Growth learning tabs | `LearningPageLayout` with a `level` and an `itemId`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
+| The Growth PDF report | `utils/growth/reports/buildCustomReport` |
 | Growth sync progress | `hooks/growth/shared/useBackfillModal` |
 
 On the server, in `server/lib/`:
@@ -402,11 +404,13 @@ On the server, in `server/lib/`:
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
 | The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
-| Check a date, or an exact time | `isDate`, `isExactTime` |
+| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February), `isExactTime` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
 | Read the stored days of campaigns, ad sets or ads, as numbers | `getDays` from `growthDays` |
+| The tables, columns and answers of a campaign's or ad set's settings and benchmarks | `learningLevels`; `benchmarkRow` checks and fills a new one, `bestWindows` reads and writes its periods |
+| Make a benchmark the active one | `makeBenchmarkActive` |
 | The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/fakeSupabase.js` |
@@ -428,7 +432,7 @@ Every address with numbers needs `?ad_account_id=`. What the user may not see is
 | `GET /growth/campaigns?from=&to=` | the days of all campaigns in a period, both ends included. No period: every day |
 | `GET /growth/campaigns/:id`, `/growth/adsets/:id`, `/growth/ads/:id` | everything on one page: the item, all its days, what is inside it, and the previous and next one |
 | `GET /growth/adsets?campaign_id=`, `GET /growth/ads?adset_id=` | names and status, for Pulse |
-| `GET /growth/campaigns/:id/days`, and the same for ad sets and ads | only the days, for the learning tabs and Pulse. They also work for an ad set or ad without its own row |
+| `GET /growth/campaigns/:id/days`, and the same for ad sets and ads | only the days, for Pulse. They also work for an ad set or ad without its own row |
 
 - A field has the name of its database column on the server and in the client. `growthDays` is the only place that turns text into numbers. An unknown Google share stays null, which is not 0: it is left out of an average and shows "—".
 - The campaign list asks again for another period. The three detail pages load every day once and filter in the browser, so another period shows at once.
@@ -436,6 +440,27 @@ Every address with numbers needs `?ad_account_id=`. What the user may not see is
 - An edit only changes our own record: it calls neither Meta nor Google. Connecting an account and Refetch still run in the browser, through the bridge.
 - The chosen account is in the address: `?account=` or `?adAccount=`. An unknown one falls back to the first.
 - All query keys start with `growth`, so `refreshGrowth` updates every list, choice and link after an account changes.
+
+### Instagram, learning and reports
+
+| Address | Does |
+|---------|------|
+| `GET /growth/instagram-profiles` | the profiles of the Instagram accounts the user may see |
+| `GET /growth/instagram-posts?profile_id=&from=&to=`, and `/growth/instagram-followers` | the posts, or the followers gained per day, both ends included. No period: everything |
+| `GET /growth/instagram-posts/:postId` | one post, its profile, and the id of the previous (newer) and next (older) post |
+| `GET /growth/campaigns/:id/learning`, and the same for ad sets and ads | everything on a learning tab: name, status, goal, all days, settings, and the active and the waiting benchmark |
+| `POST /growth/kpi-settings` | save the settings of a first visit. Settings that exist stay, and the answer is what is saved |
+| `GET /growth/active-benchmarks`, `GET /growth/benchmarks?level=&item_id=` | the active ones, for the campaign list, and the history of one campaign or ad set |
+| `POST /growth/benchmarks` | save a new benchmark. The answer says whether it is active or waits for approval |
+| `PUT /growth/benchmarks/:id/status` | approve or reject a waiting one |
+| `PUT /growth/benchmarks/:id/new-best-dismissal` | hide "New best" for 14 days |
+
+- A `GET` never writes. When a campaign or ad set has no settings yet, the page works out the defaults from its goal and saves them once.
+- A new benchmark is always saved as waiting. For an admin or manager the server then retires the old one and activates the new one, the same way as "Approve". If a step fails, the message says which benchmark is active now.
+- The server takes the platform, currency and campaign of a benchmark from the database, and the role from the login.
+- An ad has no benchmark of its own: it uses the goal of its ad set and a default from its own history.
+- The overview, content and report pages of Facebook ask Meta directly through `growth-proxy`; none of it is stored.
+- A report is built in the browser from the same numbers as the pages. If one part fails to load there is no PDF.
 
 ## Database
 

@@ -1,37 +1,29 @@
 import { Eye, MessageCircle, TrendingUp, Users } from "lucide-react";
 
+import { sumPostInteractionTotals } from "@/utils/growth/content/instagramPostMetrics";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
-export function buildDashboardStatCards(rows, account, interactionTotals, followersGained) {
-  const totalFollowers = account?.followers ?? 0;
-  const totalReach = rows.reduce((sum, row) => sum + row.reach, 0);
-  const totalLikes = interactionTotals?.likes ?? 0;
-  const totalComments = interactionTotals?.comments ?? 0;
-  const totalSaves = interactionTotals?.saves ?? 0;
-  const totalShares = interactionTotals?.shares ?? 0;
-  const totalReposts = interactionTotals?.reposts ?? 0;
-  const totalViews = interactionTotals?.views ?? 0;
-  const totalEngagement =
-    totalLikes + totalComments + totalSaves + totalShares + totalReposts;
-  const netNew =
-    followersGained ??
-    rows.reduce((sum, row) => sum + row.newFollowers, 0);
+// The four number cards of the Instagram overview
+export function buildDashboardStatCards(posts, followers, followersGained) {
+  const { likes, comments, saves, shares, reposts, views } = sumPostInteractionTotals(posts);
+  const totalReach = posts.reduce((sum, post) => sum + post.reach, 0);
+  const totalEngagement = likes + comments + saves + shares + reposts;
   const interactionDescription = [
-    `${formatCompact(totalLikes)} likes`,
-    `${formatCompact(totalComments)} comments`,
-    `${formatCompact(totalSaves)} saves`,
-    `${formatCompact(totalShares)} shares`,
-    `${formatCompact(totalReposts)} reposts`,
-    `${formatCompact(totalViews)} views`,
+    `${formatCompact(likes)} likes`,
+    `${formatCompact(comments)} comments`,
+    `${formatCompact(saves)} saves`,
+    `${formatCompact(shares)} shares`,
+    `${formatCompact(reposts)} reposts`,
+    `${formatCompact(views)} views`,
   ].join(" · ");
 
   const interactionTooltip = [
-    `Likes: ${formatCompact(totalLikes)}`,
-    `Comments: ${formatCompact(totalComments)}`,
-    `Saves: ${formatCompact(totalSaves)}`,
-    `Shares: ${formatCompact(totalShares)}`,
-    `Reposts: ${formatCompact(totalReposts)}`,
-    `Views: ${formatCompact(totalViews)}`,
+    `Likes: ${formatCompact(likes)}`,
+    `Comments: ${formatCompact(comments)}`,
+    `Saves: ${formatCompact(saves)}`,
+    `Shares: ${formatCompact(shares)}`,
+    `Reposts: ${formatCompact(reposts)}`,
+    `Views: ${formatCompact(views)}`,
     `Total interactions: ${formatCompact(totalEngagement)}`,
   ].join("\n");
 
@@ -39,7 +31,7 @@ export function buildDashboardStatCards(rows, account, interactionTotals, follow
     {
       id: "followers",
       label: "Current Followers",
-      value: formatCompact(totalFollowers),
+      value: formatCompact(followers),
       description: "As of today",
       icon: Users,
     },
@@ -61,9 +53,9 @@ export function buildDashboardStatCards(rows, account, interactionTotals, follow
     {
       id: "growth",
       label: "Followers Gained",
-      value: formatCompact(netNew),
+      value: formatCompact(followersGained),
       description:
-        netNew > 0 ? "In selected range" : "No follower gain in selected range",
+        followersGained > 0 ? "In selected range" : "No follower gain in selected range",
       icon: TrendingUp,
     },
   ];

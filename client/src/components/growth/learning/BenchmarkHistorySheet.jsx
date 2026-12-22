@@ -1,22 +1,19 @@
-import { useCallback } from "react";
-import { fetchBenchmarkHistory } from "@/services/growth/benchmarkService";
+import { useQuery } from "@tanstack/react-query";
+
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { useFetch } from "@/hooks/shared/useFetch";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchBenchmarks } from "@/services/growth/benchmarksService";
 
-export function BenchmarkHistorySheet({
-  open,
-  onOpenChange,
-  adAccountId,
-  entityId,
-  level,
-}) {
-  const load = useCallback(async () => {
-    if (!open || !adAccountId || !entityId) return [];
-    return fetchBenchmarkHistory(level, adAccountId, entityId);
-  }, [open, adAccountId, entityId, level]);
-
-  const { data: rows, isLoading } = useFetch(load, []);
+// The side panel with every benchmark of one campaign or ad set, newest first
+export function BenchmarkHistorySheet({ open, onOpenChange, adAccountId, level, itemId }) {
+  // Fetch the benchmarks when the panel opens
+  const query = useQuery({
+    queryKey: QUERY_KEYS.BENCHMARKS(adAccountId, level, itemId),
+    queryFn: () => fetchBenchmarks(adAccountId, level, itemId),
+    enabled: open,
+  });
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -25,12 +22,15 @@ export function BenchmarkHistorySheet({
           <SheetTitle>Benchmark history</SheetTitle>
         </SheetHeader>
         <div className="mt-4 space-y-3 px-4 pb-6">
-          {isLoading ? (
+          {query.isError ? (
+            <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} />
+          ) : null}
+          {query.isPending ? (
             <RowsSkeleton rows={4} />
-          ) : rows.length === 0 ? (
+          ) : query.isLoadingError ? null : query.data.length === 0 ? (
             <p className="text-sm text-muted-foreground">No benchmarks yet.</p>
           ) : (
-            rows.map((row) => (
+            query.data.map((row) => (
               <div
                 key={row.id}
                 className="rounded-lg border border-border p-3 text-sm"
@@ -45,7 +45,7 @@ export function BenchmarkHistorySheet({
                   </span>
                 </div>
                 <p className="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
-                  {new Date(row.createdAt).toLocaleString()}
+                  {new Date(row.created_at).toLocaleString()}
                 </p>
                 {row.reason ? (
                   <p className="mt-2 text-muted-foreground">{row.reason}</p>

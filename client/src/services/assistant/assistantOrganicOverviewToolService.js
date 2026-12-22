@@ -6,11 +6,11 @@ import {
 } from "@/utils/assistant/assistantToolArgs";
 import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
 import {
-  fetchDailyFollowersForProfile,
-  sumFollowersGained,
-} from "@/services/growth/instagramDailyFollowersService";
-import { fetchInstagramProfileByOrganicAccountId } from "@/services/growth/instagramProfilesService";
-import { fetchPastPostsForProfile } from "@/services/growth/pastPostsMetricsService";
+  fetchInstagramFollowers,
+  fetchInstagramPosts,
+  fetchInstagramProfiles,
+} from "@/services/growth/instagramService";
+import { countFollowers, sumFollowersGained } from "@/utils/growth/content/instagramPostMetrics";
 
 export const getOrganicAccountOverview = async (_userId, args, ctx) => {
   const organicAccountId = text(args, "organic_account_id");
@@ -21,7 +21,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
   const account = (await fetchOrganicAccounts()).find((one) => one.id === organicAccountId);
   if (!account) return { error: "Organic account not found." };
 
-  const profile = await fetchInstagramProfileByOrganicAccountId(organicAccountId);
+  const profile = (await fetchInstagramProfiles()).find((one) => one.organic_account_id === organicAccountId);
   if (!profile) {
     return {
       organicAccountId,
@@ -41,8 +41,8 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
 
   const range = { from, to };
   const [posts, followerRows] = await Promise.all([
-    fetchPastPostsForProfile(profile.id, range),
-    fetchDailyFollowersForProfile(profile.id, range),
+    fetchInstagramPosts(profile.id, range),
+    fetchInstagramFollowers(profile.id, range),
   ]);
   const totals = sumPosts(posts);
 
@@ -51,7 +51,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
     platform: account.platform,
     name: account.account_name,
     username: profile.username,
-    followers: profile.followersCount || account.followers,
+    followers: countFollowers(account, profile),
     followersGained: sumFollowersGained(followerRows),
     from: from ?? null,
     to: to ?? null,
@@ -66,8 +66,8 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
       reposts: totals.reposts,
     },
     recentPosts: posts.slice(0, MAX_POSTS).map((post) => ({
-      postId: post.id,
-      metaPostId: post.postId,
+      postId: String(post.id),
+      metaPostId: post.post_id,
       caption: post.caption.slice(0, 120),
       reach: post.reach,
       views: post.impressions,
@@ -75,7 +75,7 @@ export const getOrganicAccountOverview = async (_userId, args, ctx) => {
       comments: post.comments,
       shares: post.shares,
       saves: post.saves,
-      createdAt: post.createdAt,
+      createdAt: post.created_at,
       link: withOrganicParam(
         `${ctx.basePath}/content-performance/posts/${post.id}`,
         organicAccountId,

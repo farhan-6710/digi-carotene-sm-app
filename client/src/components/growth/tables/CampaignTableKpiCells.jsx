@@ -3,17 +3,17 @@ import { formatGapPercent, gapStatusLabel } from "@/utils/growth/learning/gapSta
 import { formatCpm } from "@/utils/growth/shared/formatters";
 
 /** Primary KPI (vs benchmark) and gap-to-benchmark cells of a campaign row. */
-export function CampaignTableKpiCells({ row }) {
+export function CampaignTableKpiCells({ row, currencyCode }) {
   return (
     <>
     <div className="text-right font-mono text-sm text-foreground">
       <MobileLabel>PRIMARY KPI</MobileLabel>
       {row.primaryKpiCurrent == null
         ? "—"
-        : formatCpm(row.primaryKpiCurrent)}
+        : formatCpm(row.primaryKpiCurrent, currencyCode)}
       {row.benchmarkValue != null ? (
         <span className="block text-[11px] text-muted-foreground">
-          vs {formatCpm(row.benchmarkValue)}
+          vs {formatCpm(row.benchmarkValue, currencyCode)}
         </span>
       ) : null}
     </div>

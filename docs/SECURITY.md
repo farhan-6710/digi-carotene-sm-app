@@ -84,7 +84,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - `team_members`: only admins write. `profiles`: nobody writes from the browser; `link_profile_by_email` and the delete triggers do.
 - Shoot bookings: only admin and manager update or delete (delete: migration 134). A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
 - Plan content moves to posts only through a team member, into one of their own projects of the same client. The server checks this.
-- Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch runs in the browser. Only admins and managers activate benchmarks.
+- Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch runs in the browser. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
 - `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
 - `gemini-proxy`: team users except sales, and linked clients.

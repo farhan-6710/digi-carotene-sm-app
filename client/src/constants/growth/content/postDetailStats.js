@@ -1,14 +1,18 @@
+import { calcPostEngagementRate } from "@/utils/growth/content/instagramPostMetrics";
+import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
+
+// The number tiles on the page of one post
 export const growthPostDetailStatItems = [
-  { label: "Reach", getValue: (view) => view.post.reach },
-  { label: "Views", getValue: (view) => view.post.impressions },
-  { label: "Likes", getValue: (view) => view.post.likes },
-  { label: "Comments", getValue: (view) => view.post.comments },
-  { label: "Saves", getValue: (view) => view.post.saves },
-  { label: "Shares", getValue: (view) => view.post.shares },
-  { label: "Reposts", getValue: (view) => view.post.reposts },
+  { label: "Reach", getValue: (post) => formatCompact(post.reach) },
+  { label: "Views", getValue: (post) => formatCompact(post.impressions) },
+  { label: "Likes", getValue: (post) => formatCompact(post.likes) },
+  { label: "Comments", getValue: (post) => formatCompact(post.comments) },
+  { label: "Saves", getValue: (post) => formatCompact(post.saves) },
+  { label: "Shares", getValue: (post) => formatCompact(post.shares) },
+  { label: "Reposts", getValue: (post) => formatCompact(post.reposts) },
   {
     label: "Eng. rate",
-    getValue: (view) => view.engagementRate,
+    getValue: (post) => formatPercent(calcPostEngagementRate(post)),
     valueClassName: "text-primary",
   },
 ];

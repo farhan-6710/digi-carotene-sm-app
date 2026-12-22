@@ -70,9 +70,9 @@ export function resolveLearningMode(input) {
 
 function detectNewBest(input) {
   if (input.inPlatformLearning) return false;
-  if (input.benchmark.newBestDismissedUntil) {
+  if (input.benchmark.new_best_dismissed_until) {
     const today = new Date().toISOString().slice(0, 10);
-    if (today <= input.benchmark.newBestDismissedUntil) return false;
+    if (today <= input.benchmark.new_best_dismissed_until) return false;
   }
 
   const recent = lastNCompleteDays(input.dailyRows, LEARNING_NEW_BEST_DAYS);

@@ -1,6 +1,8 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 
+// The Instagram profile as connecting and Refetch use it, still straight from Supabase. The pages use instagramService
+
 function mapProfile(row) {
   return {
     id: row.id,
@@ -9,16 +11,6 @@ function mapProfile(row) {
     followersCount: row.followers_count,
     organicAccountId: row.organic_account_id,
   };
-}
-
-export async function fetchInstagramProfiles() {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
-    .select(DB.GROWTH_ORGANIC_PROFILES.SELECT)
-    .order("username", { ascending: true });
-
-  if (error) throw new Error(error.message);
-  return (data ?? []).map(mapProfile);
 }
 
 export async function createInstagramProfile(input) {
@@ -47,17 +39,6 @@ export async function updateInstagramProfileStats(profileId, followersCount, use
     .eq("id", profileId);
 
   if (error) throw new Error(error.message);
-}
-
-export async function fetchInstagramProfileById(profileId) {
-  const { data, error } = await supabase
-    .from(DB.GROWTH_ORGANIC_PROFILES.TABLE)
-    .select(DB.GROWTH_ORGANIC_PROFILES.SELECT)
-    .eq("id", profileId)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return data ? mapProfile(data) : null;
 }
 
 export async function fetchInstagramProfileByOrganicAccountId(organicAccountId) {

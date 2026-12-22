@@ -6,7 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { GrowthSelectedAccountContext } from "@/providers/growthSelectedAccountContext";
 import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
-import { fetchInstagramProfiles } from "@/services/growth/instagramProfilesService";
+import { fetchInstagramProfiles } from "@/services/growth/instagramService";
 import { resolveOrganicAccount, writeStoredOrganicAccountId } from "@/utils/growth/accounts/organicAccountSelection";
 
 const NO_ACCOUNTS = [];
@@ -23,7 +23,7 @@ export function GrowthSelectedAccountProvider({ children, clientId = null }) {
   });
   const accounts = accountsQuery.data ?? NO_ACCOUNTS;
 
-  // Fetch the Instagram profiles behind the accounts, still straight from Supabase
+  // Fetch the Instagram profiles behind the accounts. They hold the posts and the followers
   const profilesQuery = useQuery({ queryKey: QUERY_KEYS.INSTAGRAM_PROFILES, queryFn: fetchInstagramProfiles });
 
   const activeAccount = resolveOrganicAccount(accounts, accountParam);
@@ -43,15 +43,19 @@ export function GrowthSelectedAccountProvider({ children, clientId = null }) {
   );
 
   const failed = [accountsQuery, profilesQuery].filter((query) => query.isError);
+  // True when there is nothing to show. Only an Instagram account needs its profile
+  const isLoadingError =
+    accountsQuery.isLoadingError || (activeAccount?.platform === "instagram" && profilesQuery.isLoadingError);
 
   const value = {
     accounts,
     accountId: activeAccountId,
     setAccountId,
     activeAccount,
-    activeInstagramProfile: profilesQuery.data?.find((profile) => profile.organicAccountId === activeAccountId),
+    activeInstagramProfile: profilesQuery.data?.find((profile) => profile.organic_account_id === activeAccountId),
     isLoading: accountsQuery.isPending || profilesQuery.isPending,
     error: failed[0]?.error.message ?? null,
+    isLoadingError,
     retry: () => failed.forEach((query) => void query.refetch()),
     hasAccounts: accounts.length > 0,
   };

@@ -48,7 +48,7 @@ export function buildLearningChartModel({
       ? frequencyRangeMid(freqRange)
       : (values?.[chartKpi] ?? null);
   const windows =
-    benchmark?.mode === "auto" ? (benchmark.bestWindows ?? []) : [];
+    benchmark?.mode === "auto" ? (benchmark.best_windows) : [];
   const showDots = plottedCount > 0 && plottedCount <= 14;
   const yNumbers = data
     .map((row) => row.value)

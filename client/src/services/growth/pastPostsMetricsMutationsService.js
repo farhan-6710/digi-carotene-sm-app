@@ -1,6 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 
+// Refetch replaces all posts of a profile, still straight in Supabase
 export async function replacePastPostsForProfile(profileId, posts) {
   const { error: deleteError } = await supabase
     .from(DB.GROWTH_ORGANIC_POSTS_METRICS.TABLE)

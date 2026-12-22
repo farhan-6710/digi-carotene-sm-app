@@ -8,7 +8,7 @@ import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDeta
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { CampaignDetailTabs } from "@/components/growth/learning/CampaignDetailTabs";
-import { LearningStaleDataBanner } from "@/components/growth/learning/LearningStaleDataBanner";
+import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { useGrowthCampaignDemographicBreakdown } from "@/hooks/growth/campaigns/useGrowthCampaignDemographicBreakdown";
@@ -90,7 +90,7 @@ export function GrowthCampaignDetailPage() {
 
       <CampaignDetailTabs campaignId={campaignId} adAccountId={accountId} active="overview" />
 
-      <LearningStaleDataBanner
+      <GrowthStaleDataBanner
         lastSyncedAt={activeAccount.last_synced_at}
         isStale={isSyncStale(activeAccount.last_synced_at)}
         onRefetch={() => void refetchAd(activeAccount)}

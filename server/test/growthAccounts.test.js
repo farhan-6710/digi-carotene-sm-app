@@ -119,6 +119,17 @@ describe("changing an ad account", () => {
     expect(sentBody(callsWithout)).toMatchObject({ client_id: null, client_name: "" });
   });
 
+  test("the same client keeps its stored name, also when the editor may not see that client", async () => {
+    const calls = fakeSupabase({
+      "GET /rest/v1/growth_ad_accounts": [200, { client_id: CLIENT_ID }],
+      "PATCH /rest/v1/growth_": [200, { id: ID }],
+      "/rest/v1/clients": [200, []],
+    });
+    expect((await putAd(META)).statusCode).toBe(200);
+    expect(sentBody(calls)).toMatchObject({ client_id: CLIENT_ID });
+    expect(sentBody(calls)).not.toHaveProperty("client_name");
+  });
+
   test("an id that is in use gets the message of its platform", async () => {
     fakeSupabase({ ...saved, "PATCH /rest/v1/growth_": [409, { code: "23505", message: "duplicate key" }] });
     expect((await putAd(META)).json().error).toBe("This ad account is already connected.");

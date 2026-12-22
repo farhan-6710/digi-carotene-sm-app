@@ -16,7 +16,7 @@ import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { fetchCampaigns } from "@/services/growth/adNumbersService";
-import { fetchActiveBenchmarksForAccount } from "@/services/growth/benchmarkService";
+import { fetchActiveBenchmarks } from "@/services/growth/benchmarksService";
 import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
 import { isAdAnalyticsReady } from "@/utils/growth/shared/platformConfig";
 
@@ -39,10 +39,10 @@ export function GrowthCampaignAnalyticsPage() {
     enabled: canLoad,
   });
 
-  // Fetch the targets for the learning columns, still straight from Supabase. Without them the table still works
+  // Fetch the targets for the learning columns. Without them the table still works
   const benchmarks = useQuery({
     queryKey: QUERY_KEYS.ACTIVE_BENCHMARKS(accountId),
-    queryFn: () => fetchActiveBenchmarksForAccount(accountId),
+    queryFn: () => fetchActiveBenchmarks(accountId),
     enabled: canLoad,
   });
 

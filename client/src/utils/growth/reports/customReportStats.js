@@ -1,5 +1,5 @@
 import { CUSTOM_REPORT_TOP_POSTS } from "@/constants/growth/reports/customReport";
-import { mapPastPostToPostRow } from "@/utils/growth/content/instagramPostMetrics";
+import { toPostRow } from "@/utils/growth/content/instagramPostMetrics";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 export function pushStat(stats, label, value) {
@@ -15,7 +15,7 @@ export function topPostsFromMetrics(posts) {
     .sort((a, b) => b.reach + b.likes - (a.reach + a.likes))
     .slice(0, CUSTOM_REPORT_TOP_POSTS)
     .map((post) => {
-      const row = mapPastPostToPostRow(post);
+      const row = toPostRow(post);
       return {
         caption: (row.caption ?? "").slice(0, 90) || "(No caption)",
         detail: [
