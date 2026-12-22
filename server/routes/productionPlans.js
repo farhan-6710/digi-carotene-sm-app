@@ -1,15 +1,15 @@
 import { Router } from "express";
 
-import { moveContentToPost } from "../controllers/movePlanContentController";
+import { movePlanContentToPost } from "../controllers/movePlanContentController";
 import { createPlanAssignment, endPlanAssignment } from "../controllers/planAssignmentsController";
-import { createContent, deleteContent, updateContent } from "../controllers/planContentsController";
+import { createPlanContent, deletePlanContent, updatePlanContent } from "../controllers/planContentsController";
 import {
-  createPlan,
-  deletePlan,
-  deletePlans,
-  getPlan,
-  getPlans,
-  updatePlan,
+  createProductionPlan,
+  deleteProductionPlan,
+  deleteProductionPlans,
+  getProductionPlan,
+  getProductionPlans,
+  updateProductionPlan,
 } from "../controllers/productionPlansController";
 import { createPlanShareLink } from "../controllers/shareLinksController";
 import { checkId } from "../lib/checkId";
@@ -19,19 +19,19 @@ const router = Router();
 
 router.param("id", checkId);
 
-router.get("/", getPlans);
-router.get("/:id", getPlan);
-router.post("/", createPlan);
-router.put("/:id", updatePlan);
+router.get("/", getProductionPlans);
+router.get("/:id", getProductionPlan);
+router.post("/", createProductionPlan);
+router.put("/:id", updateProductionPlan);
 router.post("/:id/share-link", createPlanShareLink);
-router.delete("/:id", deletePlan);
-router.delete("/", deletePlans);
+router.delete("/:id", deleteProductionPlan);
+router.delete("/", deleteProductionPlans);
 
 // The contents of a plan
-router.post("/:id/contents", createContent);
-router.put("/contents/:id", updateContent);
-router.delete("/contents/:id", deleteContent);
-router.post("/contents/:id/post", moveContentToPost);
+router.post("/:id/contents", createPlanContent);
+router.put("/contents/:id", updatePlanContent);
+router.delete("/contents/:id", deletePlanContent);
+router.post("/contents/:id/post", movePlanContentToPost);
 
 // Who works on a plan
 router.post("/assignments", createPlanAssignment);

@@ -226,7 +226,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
 | `GET /leads/:id` | one lead with everything on its timeline |
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
-| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting also [invites its attendees by email](#emails) |
+| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting must end after it starts, and also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
 | `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
 | `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
@@ -377,8 +377,8 @@ On the server, in `server/lib/`:
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
-| The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
-| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February), `isExactTime` |
+| Who is signed in | from `signedInUser`: `getTeamMemberId(res.locals)`, null when they are not in the team, `getTeamMember` with the role too, `getClientId` for a client, and `isDeliveryTeam` for the team except sales |
+| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February) and `isExactTime` from `dates` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
@@ -387,12 +387,12 @@ On the server, in `server/lib/`:
 | Make a benchmark the active one | `makeBenchmarkActive` |
 | Read Instagram posts, followers and profiles | `instagramPosts` |
 | The settings and benchmarks of a campaign, ad set or ad | `getSavedLearning` from `savedLearning` |
-| Is the caller in the team, except sales? | `isDeliveryTeam` |
 | The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Answer a long job in parts, and stop it when the browser goes away | `sendSteps` |
 | Call Meta or Google Ads | `getFromMeta` and `getAllFromMeta` (follows all pages) from `callMeta`, `searchGoogle` from `callGoogle`, in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
-| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml` |
-| A day as people read it, or the exact moment of a day and time in India | `formatDay`, `toExactTime` from `indiaTime` |
+| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml`, from the same file |
+| An error of Meta, Google, Gemini or the email service, and their keys | `providerError` with a text for people, and `getKey` |
+| A day as people read it, or the exact moment of a day and time in India | `formatDay` from `dates`, `toExactTime` from `indiaTime` |
 | Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
 | Test an endpoint without the database, Meta, Google, Gemini or Resend | `fakeSupabase`, `fakeProviders` and `fakeEmail` in `server/test/` |
 

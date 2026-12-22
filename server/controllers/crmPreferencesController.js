@@ -1,5 +1,5 @@
-import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { isFilled } from "../lib/isFilled";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 const TABLE = "crm_user_preferences";
 const COLUMNS = "lead_columns, new_lead_assigned";

@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getTeamMember } from "../lib/getTeamMember";
 import { findProjectProblem, toProjectColumns } from "../lib/projectColumns";
 import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const TEAM_TABLE = "other_project_team_members";
@@ -15,6 +15,7 @@ const NOT_FOUND = { error: "Project not found." };
 // Projects with their active team
 const selectProjects = (supabase) => supabase.from("other_projects").select(COLUMNS).is("team.ended_at", null);
 
+// Why this project can't be saved, or null when it can
 function findProblem(body) {
   const { is_active } = body;
   if (is_active !== undefined && typeof is_active !== "boolean") return "Pick active or inactive.";

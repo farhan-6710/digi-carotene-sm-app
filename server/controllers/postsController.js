@@ -1,10 +1,9 @@
 import { isId } from "../lib/checkId";
+import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { isDate } from "../lib/isDate";
 import { findContentOfPost } from "../lib/planContentColumns";
-import { isPostStatus } from "../lib/postColumns";
+import { isPostStatus, POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postColumns";
 import { getWantedProjectIds } from "../lib/postProjects";
-import { POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postRow";
 
 // True when the filters in the address can be used
 function areValidFilters({ from, to, project_id, client_id, status }) {

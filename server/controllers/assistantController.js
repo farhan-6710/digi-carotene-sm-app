@@ -3,9 +3,8 @@ import { decodeJwt } from "jose";
 import { answerQuestion } from "../assistant/answerQuestion";
 import { buildInstructions } from "../assistant/buildInstructions";
 import { findQuestionProblem, toContents } from "../assistant/readQuestion";
-import { getClientId } from "../lib/getClientId";
-import { isDeliveryTeam } from "../lib/isDeliveryTeam";
 import { sendSteps } from "../lib/sendSteps";
+import { getClientId, isDeliveryTeam } from "../lib/signedInUser";
 
 // Where Growth is in each portal, for the links in answers
 const TEAM_GROWTH_PATH = "/team-portal/growth-and-analytics";

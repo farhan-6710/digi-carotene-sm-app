@@ -76,6 +76,9 @@ describe("scheduling a meeting", () => {
     [{ title: "" }, "Meeting title is required."],
     [{ from_time: "" }, "Pick when the meeting starts and ends."],
     [{ to_date: null }, "Pick when the meeting starts and ends."],
+    [{ to_time: "11:00 AM" }, "The meeting must end after it starts."],
+    [{ to_time: "9:30 AM" }, "The meeting must end after it starts."],
+    [{ to_date: "2026-12-30", to_time: "11:30 PM" }, "The meeting must end after it starts."],
     [{ venue: "moon" }, "Pick a venue from the list."],
     [{ meeting_link: "meet.google.com/abc" }, "Enter a full link starting with https://"],
     [{ meeting_link: "javascript:alert(1)" }, "Enter a full link starting with https://"],
@@ -90,6 +93,14 @@ describe("scheduling a meeting", () => {
     expect(answer.json()).toEqual({ error });
     expect(calls).toHaveLength(0);
   });
+});
+
+test("a meeting may go on past midnight, into the next day", async () => {
+  fakeSupabase({ "/rest/v1/lead_meetings": [201, { attendee_ids: [] }] });
+  const times = { from_date: "2026-12-31", from_time: "11:30 PM", to_date: "2027-01-01", to_time: "12:15 AM" };
+  const body = { title: "Launch night", ...times, venue: "online", owner_id: null, attendee_ids: [] };
+  const answer = await send("POST", `/leads/${LEAD_ID}/meetings`, { token: await makeToken(), body });
+  expect(answer.statusCode).toBe(201);
 });
 
 describe("adding a task", () => {

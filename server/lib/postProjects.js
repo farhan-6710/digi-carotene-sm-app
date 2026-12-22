@@ -1,5 +1,5 @@
-import { getTeamMember } from "./getTeamMember";
 import { isOwnProject, withTeamMemberIds } from "./projectTeam";
+import { getTeamMember } from "./signedInUser";
 
 const COLUMNS = `id, project_name, client_id, manager_id, clients ( client_name ), team:sm_project_team_members ( member_id )`;
 

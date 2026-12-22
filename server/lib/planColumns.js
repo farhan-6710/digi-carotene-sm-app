@@ -1,6 +1,6 @@
 import { isId } from "./checkId";
 import { cleanText } from "./cleanText";
-import { isDate } from "./isDate";
+import { isDate } from "./dates";
 import { isFilled } from "./isFilled";
 
 export const PLAN_COLUMNS = `id, client_id, plan_name, plan_description, shoot_date, reels_count, images_count,

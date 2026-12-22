@@ -1,5 +1,5 @@
+import { getKey, providerError } from "../lib/providerError";
 import { formatMetaApiError } from "./metaErrors";
-import { getKey, providerError } from "./providerError";
 
 const META = "https://graph.facebook.com";
 const TIMEOUT_MS = 60_000;

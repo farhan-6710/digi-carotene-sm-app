@@ -1,5 +1,5 @@
 import { BRAND_NAME } from "../lib/brand";
-import { providerError } from "./providerError";
+import { providerError } from "../lib/providerError";
 
 const GOOGLE_ID_PATTERN = /^\d{6,12}$/;
 

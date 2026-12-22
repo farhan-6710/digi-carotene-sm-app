@@ -1,8 +1,7 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getClientId } from "../lib/getClientId";
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
 import { findSlotProblem, getBusySlots, hasShootStarted, isSlotTaken, SLOT_TAKEN, toClock } from "../lib/shootSlots";
+import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
 const TABLE = "shoot_bookings";
 

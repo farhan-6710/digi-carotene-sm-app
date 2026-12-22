@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isId, isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
@@ -11,7 +11,7 @@ const GROUP_SIZE = 200;
 // Why this can't be done, or null when it can
 function findProblem(body) {
   const { ids, action, value, lost_reason } = body;
-  if (!Array.isArray(ids) || !ids.length || !ids.every(isId)) return "Select at least one lead.";
+  if (!isIdList(ids) || !ids.length) return "Select at least one lead.";
   if (!ACTIONS.includes(action)) return "Pick an action from the list.";
   if (action === "stage" && !LEAD_STAGES.includes(value)) return "Pick a stage from the list.";
   if (action === "stage" && isLostStage(value) && !isFilled(lost_reason)) return "Lost reason is required.";

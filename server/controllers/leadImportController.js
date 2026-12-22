@@ -1,7 +1,7 @@
 import { cleanText } from "../lib/cleanText";
-import { toDatabaseAnswer } from "../lib/databaseErrors";
-import { canImportLeads, getTeamMember } from "../lib/getTeamMember";
+import { toDatabaseAnswer } from "../lib/handleErrors";
 import { findRowProblem, toLeadChanges, toNewLead } from "../lib/leadImportRow";
+import { canImportLeads, getTeamMember } from "../lib/signedInUser";
 
 const MAX_ROWS = 200;
 const UPDATES_AT_ONCE = 10;

@@ -1,7 +1,7 @@
-import { isId } from "../lib/checkId";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { isIdList } from "../lib/checkId";
 import { notifyNewTask } from "../lib/notifyNewTask";
 import { insertTask, saveTaskPeople } from "../lib/saveTask";
+import { getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 
@@ -90,7 +90,7 @@ export async function deleteTask(req, res) {
 
 // Delete several tasks: { ids }. The database skips those the user may not delete, and then the answer says so
 export async function deleteTasks(req, res) {
-  if (!Array.isArray(req.body.ids) || !req.body.ids.length || !req.body.ids.every(isId)) {
+  if (!isIdList(req.body.ids) || !req.body.ids.length) {
     return res.status(400).json({ error: "Select at least one task." });
   }
 

@@ -1,6 +1,6 @@
 import { isId } from "../lib/checkId";
-import { getTeamMember } from "../lib/getTeamMember";
 import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/smProjectColumns";
 import { io } from "../lib/socket";
 

@@ -1,5 +1,4 @@
-import { getClientId } from "../lib/getClientId";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { getClientId, getTeamMemberId } from "../lib/signedInUser";
 
 // How many of the latest messages each list is made from
 const LATEST = 40;

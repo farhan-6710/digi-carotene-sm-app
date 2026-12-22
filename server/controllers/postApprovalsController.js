@@ -1,8 +1,8 @@
 import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember } from "../lib/getTeamMember";
 import { clearNotifications } from "../lib/postApprovalRequest";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
+import { getTeamMember } from "../lib/signedInUser";
 
 const TABLE = "post_approval_requests";
 

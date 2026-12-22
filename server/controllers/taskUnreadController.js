@@ -1,6 +1,6 @@
 import { isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 // Get how many comments the member has not read: { ids } of tasks. Answers { task id: number }, without tasks that
 // have none. A POST, because the ids of a long list do not fit in an address

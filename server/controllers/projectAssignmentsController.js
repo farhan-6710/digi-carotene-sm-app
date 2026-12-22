@@ -55,7 +55,7 @@ export async function getTeamMemberProjects(req, res) {
 }
 
 // Put a team member on a project. Someone who was on it before gets a new row, so the history stays
-export async function createAssignment(req, res) {
+export async function createProjectAssignment(req, res) {
   const { project_id, member_id } = req.body;
   if (!isId(project_id) || !isId(member_id)) return res.status(400).json({ error: "Pick a project from the list." });
 
@@ -82,7 +82,7 @@ export async function createAssignment(req, res) {
 }
 
 // End an assignment that is still active. The row stays, as history
-export async function endAssignment(req, res) {
+export async function endProjectAssignment(req, res) {
   const { data } = await res.locals.supabase
     .from(KINDS[req.params.kind].team)
     .update({ ended_at: new Date().toISOString() })

@@ -1,6 +1,6 @@
 import { isId } from "../lib/checkId";
-import { getTeamMember } from "../lib/getTeamMember";
-import { isDate } from "../lib/isDate";
+import { isDate } from "../lib/dates";
+import { getTeamMember } from "../lib/signedInUser";
 
 const COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,
   actor:team_members!actor_id ( id, member_name )`;

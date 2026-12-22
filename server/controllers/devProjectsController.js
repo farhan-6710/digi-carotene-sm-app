@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getTeamMember } from "../lib/getTeamMember";
 import { findProjectProblem, isCodeLink, toProjectColumns } from "../lib/projectColumns";
 import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const TEAM_TABLE = "dev_project_team_members";
@@ -19,6 +19,7 @@ const selectProjects = (supabase) => supabase.from("dev_projects").select(COLUMN
 // Development projects have a status. is_active says the same as for the other kinds
 const toProject = (row) => ({ ...withTeamMemberIds(row), is_active: row.status === "active" });
 
+// Why this project can't be saved, or null when it can
 function findProblem(body) {
   const { status, repo_url, staging_url, production_url } = body;
   if (!STATUSES.includes(status)) return "Pick a status from the list.";

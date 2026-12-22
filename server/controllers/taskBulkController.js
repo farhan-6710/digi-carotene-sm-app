@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isIdList } from "../lib/checkId";
 import { io } from "../lib/socket";
 
 // What each action needs. "restore" puts back the values that an earlier change answered as `previous`
@@ -28,7 +28,7 @@ const pick = (values, names) =>
 // Answers one { task_id, ok, error, previous } per task
 export async function updateTasksInBulk(req, res) {
   const { ids, action, values } = req.body;
-  if (!Array.isArray(ids) || !ids.length || !ids.every(isId)) {
+  if (!isIdList(ids) || !ids.length) {
     return res.status(400).json({ error: "Select at least one task." });
   }
   if (action !== "restore" && !Object.hasOwn(VALUES, action)) {

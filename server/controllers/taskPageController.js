@@ -1,7 +1,6 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getClientId } from "../lib/getClientId";
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
+import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/taskRow";
 
 // The same answer for a task that is missing and one that is hidden

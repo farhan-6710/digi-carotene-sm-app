@@ -1,8 +1,7 @@
 import { buildCalendarFile } from "./calendarFile";
 import { cleanEmail } from "./cleanText";
-import { escapeHtml } from "./escapeHtml";
-import { formatDay } from "./formatDay";
-import { sendEmail } from "./sendEmail";
+import { formatDay } from "./dates";
+import { escapeHtml, sendEmail } from "./sendEmail";
 
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
 

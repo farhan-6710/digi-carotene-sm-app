@@ -1,5 +1,5 @@
+import { isExactTime } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { isExactTime } from "../lib/isExactTime";
 
 const LEAD_COLUMNS = `id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at,
   expected_value_monthly, deal_type, lost_reason`;

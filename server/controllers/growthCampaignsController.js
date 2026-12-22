@@ -1,6 +1,6 @@
+import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
 import { ADSET_DAYS, CAMPAIGN_DAYS, getDays } from "../lib/growthDays";
-import { isDate } from "../lib/isDate";
 import { getSpendNeighbors } from "../lib/spendNeighbors";
 
 // Get the days of all campaigns of an ad account, oldest first. ?from= and ?to= are days, and both are included

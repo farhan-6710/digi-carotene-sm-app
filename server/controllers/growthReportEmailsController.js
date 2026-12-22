@@ -1,11 +1,10 @@
 import { BRAND_NAME } from "../lib/brand";
 import { cleanEmail } from "../lib/cleanText";
-import { formatDay } from "../lib/formatDay";
-import { isCalendarDate } from "../lib/isDate";
-import { isDeliveryTeam } from "../lib/isDeliveryTeam";
+import { formatDay, isCalendarDate } from "../lib/dates";
 import { isEmail } from "../lib/leadContact";
 import { buildReportEmailHtml } from "../lib/reportEmailHtml";
 import { sendEmail } from "../lib/sendEmail";
+import { isDeliveryTeam } from "../lib/signedInUser";
 
 const MAX_RECIPIENTS = 10;
 const MAX_PDF_BYTES = 5 * 1024 * 1024;

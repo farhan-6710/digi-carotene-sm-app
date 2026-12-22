@@ -66,6 +66,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - A controller reads top to bottom: check the values, run the query, answer.
 - **Read and write through `res.locals.supabase`,** the Supabase client that carries the caller's login, so row level security still decides who may see and change what ([why](./ARCHITECTURE.md#decisions)). Never add the service role key.
 - The server checks every value and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
+- One or two checks stand in the controller. More go into `findProblem(values)` above it: the text of the first problem, or `null`. It moves to `lib/` only when several controllers use it or the controller gets too long.
 - A row that is missing or not allowed is a 404. An update or delete that changed no row is not a success.
 - Send only the columns the screen needs. Raw database, Meta or Google errors are logged, never sent.
 - New endpoint: controller, route, `constants/api-addresses/`, service.

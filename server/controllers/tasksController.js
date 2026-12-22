@@ -1,6 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember } from "../lib/getTeamMember";
 import { isOwnProject, withTeamMemberIds } from "../lib/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
 
 // Each kind of project: its table, the table of its team, and its column on a task

@@ -1,7 +1,7 @@
 import { cleanText } from "../lib/cleanText";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
-import { isDate } from "../lib/isDate";
+import { isDate } from "../lib/dates";
 import { isFilled } from "../lib/isFilled";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 const COLUMNS = "id, title, description, eta_date, eta_time, status";
 const STATUSES = ["pending", "in_progress", "completed"];

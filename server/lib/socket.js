@@ -1,7 +1,7 @@
 import { Server } from "socket.io";
 
 import { CLIENT_ORIGINS } from "./clientOrigins";
-import { getTeamMemberId } from "./getTeamMemberId";
+import { getTeamMemberId } from "./signedInUser";
 import { createUserClient } from "./supabase";
 import { verifyLogin } from "./verifyLogin";
 

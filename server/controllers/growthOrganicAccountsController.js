@@ -3,11 +3,12 @@ import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 
-// Say what is wrong with the values, or nothing when they are fine
+// Why this account can't be saved, or null when it can
 function findProblem({ platform, account_name, account_id, client_id }) {
   if (!ORGANIC_PLATFORMS.includes(platform)) return "Pick Instagram or Facebook.";
   if (!isFilled(account_name) || !isFilled(account_id)) return "Account name and account ID are required.";
   if (client_id && !isId(client_id)) return "Pick a client from the list.";
+  return null;
 }
 
 // Get the Instagram and Facebook accounts the user may see, oldest first. ?client_id= gets those of one client

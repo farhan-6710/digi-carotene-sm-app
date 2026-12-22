@@ -1,7 +1,7 @@
 import { BRAND_NAME } from "../lib/brand";
 import { ADS_VERSION, getFromMeta, getPageKey, INSTAGRAM_VERSION, PAGES_VERSION } from "./callMeta";
 import { searchGoogle, signInToGoogle } from "./callGoogle";
-import { providerError } from "./providerError";
+import { providerError } from "../lib/providerError";
 
 // Reads an account at Meta or Google before we connect it. This also shows that our key may use it
 
