@@ -6,10 +6,10 @@ Change anything here only with the owner's approval.
 
 The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it does not replace the ones below. Until the refactor is done, areas that have not moved still call Supabase from the browser.
 
-- `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and, once they move, the share links.
+- `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
-- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals, counted apart because a whole office shares one address. Share links and Pulse get limits when they move.
+- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Pulse gets a limit when it moves.
 - Invites are only for signed-in team members.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
 - After the move, Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
@@ -86,7 +86,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
 - `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
 - `gemini-proxy`: team users except sales, and linked clients.
-- Share links: guests call `fetch_shared_project` / `fetch_shared_production_plan` with a token; no table access.
+- Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 
 ## Secrets
 

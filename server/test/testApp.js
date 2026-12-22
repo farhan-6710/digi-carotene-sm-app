@@ -15,6 +15,7 @@ import posts from "../routes/posts";
 import productionPlans from "../routes/productionPlans";
 import projectAssignments from "../routes/projectAssignments";
 import projects from "../routes/projects";
+import share from "../routes/share";
 import shootBookings from "../routes/shootBookings";
 import teamMembers from "../routes/teamMembers";
 import todos from "../routes/todos";
@@ -61,6 +62,7 @@ app.use((req, _res, next) => {
   next();
 });
 app.use("/auth", auth);
+app.use("/share", share);
 app.use("/clients", requireUser, clients);
 app.use("/team-members", requireUser, teamMembers);
 app.use("/projects/sm", requireUser, projects);

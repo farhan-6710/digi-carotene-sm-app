@@ -15,6 +15,7 @@ import productionPlans from "./routes/productionPlans";
 import profile from "./routes/profile";
 import projectAssignments from "./routes/projectAssignments";
 import projects from "./routes/projects";
+import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
 import teamMembers from "./routes/teamMembers";
 import todos from "./routes/todos";
@@ -41,6 +42,7 @@ app.use((req, _res, next) => {
 });
 
 app.use("/auth", auth);
+app.use("/share", share);
 
 // Every route below needs a signed-in user
 app.use(requireUser);

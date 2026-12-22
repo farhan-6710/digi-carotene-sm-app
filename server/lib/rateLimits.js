@@ -21,3 +21,12 @@ export const refreshLimit = rateLimit({
   legacyHeaders: false,
   message,
 });
+
+// Opening a share link needs no login. A client's whole team can share one address, so normal use never gets here
+export const shareLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message,
+});

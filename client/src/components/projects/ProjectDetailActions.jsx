@@ -3,10 +3,11 @@ import { Pencil } from "lucide-react";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { Button } from "@/components/ui/button";
+import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { copyProjectShareLink } from "@/services/share/shareLinkService";
+import { createProjectShareLink } from "@/services/share/shareService";
 import { buildProjectCampaignAnalyticsPath, buildProjectContentPerformancePath } from "@/utils/projects/projectGrowthPaths";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
@@ -24,7 +25,8 @@ export function ProjectDetailActions({ project, onEdit }) {
       />
       <ShareLinkButton
         canShare={canGenerateShareLink(teamRole, teamMemberId, project.manager_id)}
-        onCopy={() => copyProjectShareLink(project.id)}
+        createShareLink={() => createProjectShareLink(project.id)}
+        buildPath={buildSharedProjectPath}
       />
       {canEditProjectSocials ? (
         <Button type="button" size="sm" variant="outline" onClick={onEdit}>

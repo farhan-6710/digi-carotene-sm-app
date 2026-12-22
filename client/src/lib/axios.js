@@ -43,9 +43,12 @@ export async function freshToken() {
   return getSession()?.access_token ?? null;
 }
 
-// Every request carries the login token
+// Renewing the login and opening a share link go without a login, so an old one can't stop them
+const WITHOUT_LOGIN = [API_URL.REFRESH_SESSION, API_URL.GET_SHARED_PROJECT, API_URL.GET_SHARED_PLAN];
+
+// Every other request carries the login token
 axios.interceptors.request.use(async (config) => {
-  if (config.url === API_URL.REFRESH_SESSION.url) return config;
+  if (WITHOUT_LOGIN.some(({ url }) => config.url.startsWith(url))) return config;
 
   const token = await freshToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;

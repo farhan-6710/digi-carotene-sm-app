@@ -5,7 +5,7 @@ import { getHomePathForProfile } from "@/constants/routes/authRoutes";
 import { TODAY_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { normalizeTeamMemberRole } from "@/constants/team/teamMemberRoles";
-import { queryClient } from "@/lib/queryClient";
+import { forgetAccountData } from "@/lib/queryClient";
 import { clearSession, getSession, onSessionChange } from "@/lib/session";
 import { AuthContext } from "@/providers/authContext";
 import { fetchProfile } from "@/services/account/accountService";
@@ -46,8 +46,7 @@ export function AuthProvider({ children }) {
     const nextUser = getSession()?.user ?? null;
     const nextUserId = nextUser?.id ?? null;
     if (nextUserId !== signedInUserId.current) {
-      // Never keep one account's data for the next person who signs in
-      queryClient.clear();
+      forgetAccountData();
       signedInUserId.current = nextUserId;
     }
     if (!nextUser) setIsPasswordRecovery(false);

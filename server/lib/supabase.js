@@ -13,3 +13,6 @@ export const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 export function createUserClient(token) {
   return createClient(SUPABASE_URL, SUPABASE_KEY, { accessToken: async () => token });
 }
+
+// Supabase without a login, for a guest with a share link. It may only call what the database opens to everyone
+export const guestSupabase = createUserClient(null);

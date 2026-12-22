@@ -1,5 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+
 // Holds everything loaded from the server. Every failure is logged here, so pages only show a message.
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -14,3 +16,10 @@ export const queryClient = new QueryClient({
     mutations: { networkMode: "always" },
   },
 });
+
+// Never keep one account's data for the next person who signs in. A shared page needs no login, so it stays:
+// removing its data while it loads would leave the page loading forever
+export function forgetAccountData() {
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== QUERY_KEYS.SHARED[0] });
+  queryClient.getMutationCache().clear();
+}

@@ -1,40 +1,50 @@
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { useSharedPlanQuery } from "@/hooks/share/useSharedPlanQuery";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchSharedPlan } from "@/services/share/shareService";
 
+// A production plan for a guest with a share link: its details and contents, view only
 export function SharedProductionPlanPage() {
-  const { token = "" } = useParams();
-  const { view, isLoading, error } = useSharedPlanQuery(token);
+  const { token } = useParams();
 
-  if (isLoading) {
-    return <DetailPageLoading />;
-  }
+  // Fetch the plan with its contents
+  const shared = useQuery({
+    queryKey: QUERY_KEYS.SHARED_PLAN(token),
+    queryFn: () => fetchSharedPlan(token),
+  });
+  const error = shared.error?.message;
+  const reload = () => void shared.refetch();
 
-  if (!view) {
+  if (shared.isPending) return <DetailPageLoading />;
+
+  if (!shared.data) {
     return (
       <section className="space-y-4">
         <PageHeader heading="Shared production plan" />
-        <ErrorBanner message={error ?? "This share link is invalid."} />
+        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ErrorBanner message="This share link is invalid." />}
       </section>
     );
   }
 
+  const { plan, contents } = shared.data;
+
   return (
     <PageContent>
       <PageHeader
-        heading={view.plan.plan_name}
+        heading={plan.plan_name}
         description="View-only production plan. Refresh the page to see the latest data."
       />
-      {error ? <ErrorBanner message={error} /> : null}
-      <ProductionPlanSummaryCard plan={view.plan} />
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+      <ProductionPlanSummaryCard plan={plan} />
       <ProductionPlanContentsList
-        contents={view.contents}
+        contents={contents}
         canEdit={false}
         canEditManagerApproval={false}
         canEditShootInchargeApproval={false}
@@ -42,9 +52,6 @@ export function SharedProductionPlanPage() {
         lockDetails
         showMutations={false}
         emptyMessage="No content in this plan yet."
-        onSave={async () => undefined}
-        onDuplicate={async () => undefined}
-        onDelete={async () => undefined}
       />
     </PageContent>
   );
