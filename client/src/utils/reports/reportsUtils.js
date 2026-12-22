@@ -1,92 +1,50 @@
 import { comparePostTimes } from "@/utils/posts/postTimeUtils";
 
-function countByStatus(posts, status) {
-  return posts.filter((post) => post.status === status).length;
+const countByStatus = (posts, status) => posts.filter((post) => post.status === status).length;
+
+const compareByPlannedTime = (a, b) =>
+  a.to_be_posted_date.localeCompare(b.to_be_posted_date) || comparePostTimes(a.to_be_posted_time, b.to_be_posted_time);
+
+function buildClientSummary(clientName, posts) {
+  const postedCount = countByStatus(posts, "posted");
+  const scheduledCount = countByStatus(posts, "scheduled");
+
+  return {
+    clientName,
+    totalPosts: posts.length,
+    postedCount,
+    scheduledCount,
+    // Everything still in the workflow (editing, approval, changes...)
+    inProgressCount: posts.length - postedCount - scheduledCount,
+    posts: [...posts].sort(compareByPlannedTime),
+  };
 }
 
+// The posts per client. Clients with the most posted come first, then those with the most posts, then by name
 export function buildClientReportSummaries(posts) {
   const postsByClient = new Map();
-
   for (const post of posts) {
     const clientName = post.client_name ?? "Unknown client";
-    const clientPosts = postsByClient.get(clientName) ?? [];
-    clientPosts.push(post);
-    postsByClient.set(clientName, clientPosts);
+    if (!postsByClient.has(clientName)) postsByClient.set(clientName, []);
+    postsByClient.get(clientName).push(post);
   }
 
-  const summaries = Array.from(postsByClient.entries()).map(
-    ([clientName, clientPosts]) => {
-      const postedCount = countByStatus(clientPosts, "posted");
-      const scheduledCount = countByStatus(clientPosts, "scheduled");
-      const clientTotalPosts = clientPosts.length;
-      // Everything still in the workflow (editing, approval, changes...).
-      const inProgressCount = clientTotalPosts - postedCount - scheduledCount;
-
-      const rows = clientPosts
-        .slice()
-        .sort((a, b) => {
-          const dateCompare = a.to_be_posted_date.localeCompare(b.to_be_posted_date);
-          if (dateCompare !== 0) {
-            return dateCompare;
-          }
-
-          return comparePostTimes(a.to_be_posted_time, b.to_be_posted_time);
-        })
-        .map((post) => ({
-          id: post.id,
-          clientName: post.client_name ?? clientName,
-          toBePostedDate: post.to_be_posted_date,
-          toBePostedTime: post.to_be_posted_time,
-          status: post.status,
-          postedDate: post.posted_date,
-          postedTime: post.posted_time,
-          clientTotalPosts,
-          clientPostedCount: postedCount,
-        }));
-
-      return {
-        clientName,
-        totalPosts: clientTotalPosts,
-        postedCount,
-        scheduledCount,
-        inProgressCount,
-        posts: rows,
-      };
-    },
-  );
-
-  return summaries.sort((a, b) => {
-    if (b.postedCount !== a.postedCount) {
-      return b.postedCount - a.postedCount;
-    }
-
-    if (b.totalPosts !== a.totalPosts) {
-      return b.totalPosts - a.totalPosts;
-    }
-
-    return a.clientName.localeCompare(b.clientName);
-  });
-}
-
-export function flattenReportRows(summaries) {
-  return summaries.flatMap((summary) => summary.posts);
+  return [...postsByClient]
+    .map(([clientName, clientPosts]) => buildClientSummary(clientName, clientPosts))
+    .sort(
+      (a, b) =>
+        b.postedCount - a.postedCount || b.totalPosts - a.totalPosts || a.clientName.localeCompare(b.clientName),
+    );
 }
 
 export function buildReportStatsFromSummaries(summaries) {
-  return summaries.reduce(
-    (acc, summary) => ({
-      clients: acc.clients + 1,
-      totalPosts: acc.totalPosts + summary.totalPosts,
-      posted: acc.posted + summary.postedCount,
-      scheduled: acc.scheduled + summary.scheduledCount,
-      inProgress: acc.inProgress + summary.inProgressCount,
-    }),
-    {
-      clients: 0,
-      totalPosts: 0,
-      posted: 0,
-      scheduled: 0,
-      inProgress: 0,
-    },
-  );
+  const sum = (field) => summaries.reduce((total, summary) => total + summary[field], 0);
+
+  return {
+    clients: summaries.length,
+    totalPosts: sum("totalPosts"),
+    posted: sum("postedCount"),
+    scheduled: sum("scheduledCount"),
+    inProgress: sum("inProgressCount"),
+  };
 }

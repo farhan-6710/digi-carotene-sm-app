@@ -1,65 +1,50 @@
+import { statusColors, statusLabels, statusOptions } from "@/constants/posts/postsManagement";
 import {
-  statusColors,
-  statusLabels,
-} from "@/constants/posts/postsManagement";
-import {
-  postStatusFilterAllActiveStyle,
-  postStatusFilterAllInactiveStyle,
   postStatusFilterActiveStyles,
-  postStatusFilterInactiveStyles,
+  postStatusFilterAllActiveStyle,
+  postStatusFilterInactiveStyle,
 } from "@/constants/reports/postStatusFilterStyles";
 import { cn } from "@/lib/utils";
-import {
-  POST_STATUS_FILTER_ALL,
-} from "@/utils/reports/postStatusFilterUtils";
+import { toggleReportStatus } from "@/utils/reports/reportFilters";
 
-export function PostStatusFilter({
-  options,
-  showAll,
-  activeStatuses,
-  onToggle,
-  label = "Filter by status",
-  className,
-}) {
+const LABEL = "Filter by status";
+const INACTIVE_CLASS = cn(postStatusFilterInactiveStyle, "hover:bg-muted/50 hover:text-muted-foreground");
+
+// "All" and one button per status. Several statuses can be on at once; none means all
+export function PostStatusFilter({ statuses, onChange }) {
+  const showAll = statuses.length === 0;
+
   return (
-    <div className={cn("flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2", className)}>
-      <span className="shrink-0 text-[11px] font-medium text-muted-foreground">
-        {label}
-      </span>
+    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+      <span className="shrink-0 text-[11px] font-medium text-muted-foreground">{LABEL}</span>
       <div
         className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/40 p-1"
         role="group"
-        aria-label={label}
+        aria-label={LABEL}
       >
         <button
           type="button"
-          onClick={() => onToggle(POST_STATUS_FILTER_ALL)}
+          onClick={() => onChange([])}
           className={cn(
             "inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
-            showAll
-              ? postStatusFilterAllActiveStyle
-              : postStatusFilterAllInactiveStyle,
-            !showAll && "hover:bg-muted/50 hover:text-muted-foreground",
+            showAll ? postStatusFilterAllActiveStyle : INACTIVE_CLASS,
           )}
           aria-pressed={showAll}
         >
-          {POST_STATUS_FILTER_ALL}
+          All
         </button>
 
-        {options.map((status) => {
-          const isActive = !showAll && activeStatuses.includes(status);
+        {statusOptions.map((status) => {
+          const isActive = statuses.includes(status);
 
           return (
             <button
               key={status}
               type="button"
-              onClick={() => onToggle(status)}
+              onClick={() => onChange(toggleReportStatus(statuses, status))}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
-                isActive
-                  ? postStatusFilterActiveStyles[status]
-                  : postStatusFilterInactiveStyles[status],
-                !isActive && "hover:bg-muted/50 hover:text-muted-foreground",
+                isActive ? postStatusFilterActiveStyles[status] : INACTIVE_CLASS,
               )}
               aria-pressed={isActive}
             >

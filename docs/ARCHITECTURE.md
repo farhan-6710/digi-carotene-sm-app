@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) loads its pages the same way, all but tasks and Growth. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks, leads and Growth. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,7 +46,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics and Reports go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
@@ -133,7 +133,6 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 - The Add Posts page saves one by one. When one fails, the ones before it leave the page, so a second try does not add them twice.
 - After any change, call `refreshPosts(queryClient)`: it refreshes the posts, the project pages, the bell and the approvals.
 - `GET /posts/:id` also gives `plan_content`: the production plan content that the post was made from, or null.
-- Still on the bridge until reports move: the posts in them.
 
 ## Production plans
 
@@ -217,6 +216,16 @@ It has no addresses of its own: each page loads what it shows with the same serv
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - Tasks and Growth are still on the bridge.
+
+## Dashboard, Analytics and Reports
+
+They have no addresses of their own either: they count and sort what the other areas load, mostly `GET /posts?all=true`.
+
+- Each part of the dashboard loads and fails on its own. A number that did not load shows "—", never 0.
+- A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
+- Analytics loads its lists once. Changing the tab or the period loads nothing, and only a list that the open tab needs can show an error.
+- A report is in its address, so it can be shared: `/team-portal/reports?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
+- Still on the bridge: the tasks in Needs Attention, until tasks move, and the two lead cards, until the CRM moves. Only a member who may read leads sees and loads those cards.
 
 ## Edge functions
 

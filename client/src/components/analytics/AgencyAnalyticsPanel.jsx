@@ -6,29 +6,20 @@ import { MonthlyTrendChart } from "@/components/analytics/MonthlyTrendChart";
 import { PageContent } from "@/components/layout/PageContent";
 import {
   buildMonthlyTrend,
-  buildMonthlyTrendForRange,
   buildPlatformDistribution,
   buildStatusBreakdown,
 } from "@/utils/analytics/postsAnalyticsCompute";
 import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 
-export function AgencyAnalyticsPanel({
-  filteredPosts,
-  filter,
-  periodLabel,
-}) {
+// The Agency tab: posts by month, status and platform
+export function AgencyAnalyticsPanel({ posts, filter, periodLabel }) {
   const view = useMemo(() => {
-    const resolvedRange = resolveDateFiltersRange(filter);
-    const trend = resolvedRange
-      ? buildMonthlyTrendForRange(filteredPosts, resolvedRange)
-      : buildMonthlyTrend(filteredPosts, 12);
-
     return {
-      statusBreakdown: buildStatusBreakdown(filteredPosts),
-      platforms: buildPlatformDistribution(filteredPosts),
-      trend,
+      statusBreakdown: buildStatusBreakdown(posts),
+      platforms: buildPlatformDistribution(posts),
+      trend: buildMonthlyTrend(posts, resolveDateFiltersRange(filter)),
     };
-  }, [filteredPosts, filter]);
+  }, [posts, filter]);
 
   return (
     <PageContent className="space-y-6">

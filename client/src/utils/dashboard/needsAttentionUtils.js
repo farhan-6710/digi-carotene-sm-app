@@ -1,7 +1,13 @@
+import { TASK_PRIORITY_ORDER } from "@/constants/dashboard/teamDashboard";
 import { buildSubtaskDetailPath, buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { compareWorkItemsByPriority } from "@/utils/dashboard/workItemSortUtils";
+
+/** Highest priority first, then earliest ETA date and time. */
+const compareByPriority = (a, b) =>
+  TASK_PRIORITY_ORDER[a.priority] - TASK_PRIORITY_ORDER[b.priority] ||
+  a.eta_date.localeCompare(b.eta_date) ||
+  a.eta_time.localeCompare(b.eta_time);
 
 function toItem(work, kind, label, href) {
   return {
@@ -35,5 +41,5 @@ export function toNeedsAttentionItems(tasks, subtasks) {
       ),
     })),
   ];
-  return entries.sort((a, b) => compareWorkItemsByPriority(a.work, b.work)).map((entry) => entry.item);
+  return entries.sort((a, b) => compareByPriority(a.work, b.work)).map((entry) => entry.item);
 }

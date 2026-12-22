@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
 
+// One open task or subtask, with its priority
 export function TeamNeedsAttentionRow({ row }) {
   return (
     <Link

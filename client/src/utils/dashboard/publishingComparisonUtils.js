@@ -1,4 +1,13 @@
-import { format, getDaysInMonth } from "date-fns";
+import { format, getDaysInMonth, subMonths } from "date-fns";
+
+/** A month as `{ year, month }`, with January as 1. */
+export const toMonth = (date) => ({ year: date.getFullYear(), month: date.getMonth() + 1 });
+
+/** The months to compare at first: this month and the one before it. */
+export const getFirstMonths = (today = new Date()) => ({
+  primary: toMonth(today),
+  compare: toMonth(subMonths(today, 1)),
+});
 
 /** Day-of-month for chart buckets — schedule day, same as the posts calendar. */
 function publishingDayOfMonth(post) {
@@ -30,16 +39,14 @@ function countPostedByDayOfMonth(posts) {
   return counts;
 }
 
-export function buildPublishingComparisonChart(input) {
-  const currentDate = new Date(input.currentYear, input.currentMonth - 1, 1);
-  const previousDate = new Date(input.previousYear, input.previousMonth - 1, 1);
-  const dayCount = Math.max(
-    getDaysInMonth(currentDate),
-    getDaysInMonth(previousDate),
-  );
+/** Both months day by day, as many days as the longer one has. */
+export function buildPublishingComparisonChart({ primary, compare, primaryPosts, comparePosts }) {
+  const primaryDate = new Date(primary.year, primary.month - 1, 1);
+  const compareDate = new Date(compare.year, compare.month - 1, 1);
+  const dayCount = Math.max(getDaysInMonth(primaryDate), getDaysInMonth(compareDate));
 
-  const currentByDay = countPostedByDayOfMonth(input.currentMonthPosts);
-  const previousByDay = countPostedByDayOfMonth(input.previousMonthPosts);
+  const currentByDay = countPostedByDayOfMonth(primaryPosts);
+  const previousByDay = countPostedByDayOfMonth(comparePosts);
 
   const points = [];
   let currentTotal = 0;
@@ -66,10 +73,8 @@ export function buildPublishingComparisonChart(input) {
 
   return {
     points,
-    currentMonthLabel: format(currentDate, "MMM yyyy"),
-    previousMonthLabel: format(previousDate, "MMM yyyy"),
-    currentTotal,
-    previousTotal,
+    primaryLabel: format(primaryDate, "MMM yyyy"),
+    compareLabel: format(compareDate, "MMM yyyy"),
     growthPercent,
   };
 }

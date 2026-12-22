@@ -89,6 +89,7 @@ describe("the list of posts", () => {
     const answers = { [PROJECTS]: [200, [{ id: PROJECT }, { id: OTHER_PROJECT }]], [POSTS]: [200, []] };
     for (const [address, wanted] of [
       ["/posts?all=true&status=posted", null],
+      ["/posts?all=true&from=2026-12-01&to=2026-12-31", null],
       [`/posts?project_id=${PROJECT}`, `in.(${PROJECT})`],
       [`/posts?client_id=${CLIENT}`, `in.(${PROJECT},${OTHER_PROJECT})`],
     ]) {

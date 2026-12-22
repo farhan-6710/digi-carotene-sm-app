@@ -34,9 +34,6 @@ export function fetchTodayPosts() {
   return fetchPosts({ all: true, from: today, to: today });
 }
 
-// Get the posts that are still in editing
-export const fetchNotPostedPosts = () => fetchPosts({ all: true, status: "editing" });
-
 // Get one post. Null when it does not exist or the user may not see it
 export async function fetchPostById(id) {
   try {

@@ -22,6 +22,7 @@ function Trend({ delta, label, trend }) {
   );
 }
 
+// The four numbers above the report
 export function ReportStatCards({ stats }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

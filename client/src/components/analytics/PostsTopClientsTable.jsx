@@ -1,44 +1,24 @@
 import { Link } from "react-router";
 
-import {
-  POSTS_TOP_CLIENTS_GRID_CLASS,
-  postsTopClientsColumns,
-} from "@/constants/analytics/postsTopClientsDirectory";
-import { DateFilters } from "@/components/shared/DateFilters";
 import { DataTable } from "@/components/shared/DataTable";
-import { TableFilters } from "@/components/shared/TableFilters";
+import { POSTS_TOP_CLIENTS_TABLE } from "@/constants/analytics/postsTopClientsTable";
+import { POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 
-export function PostsTopClientsTable({
-  clients,
-  isLoading = false,
-  dateFilterProps,
-}) {
+// The clients with the most posts, with how many are posted and how many are not
+export function PostsTopClientsTable({ clients }) {
   return (
     <DataTable
-      title="Clients With Most Posts"
-      description="Top clients by post volume for the selected period."
-      gridClass={POSTS_TOP_CLIENTS_GRID_CLASS}
-      columns={postsTopClientsColumns}
-      emptyMessage="No posts in this period yet."
-      isLoading={isLoading}
+      title={POSTS_TOP_CLIENTS_TABLE.title}
+      description={POSTS_TOP_CLIENTS_TABLE.description}
+      gridClass={POSTS_TOP_CLIENTS_TABLE.gridClass}
+      columns={POSTS_TOP_CLIENTS_TABLE.columns}
+      emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}
       isEmpty={clients.length === 0}
       headerAside={
-        <TableFilters
-          title="Date filters"
-          activeCount={dateFilterProps ? 1 : 0}
-          className="w-full sm:w-auto"
-          leading={
-            <Link
-              to="/team-portal/posts-management"
-              className="text-sm font-medium text-primary hover:underline"
-            >
-              View all <span aria-hidden="true">↗</span>
-            </Link>
-          }
-        >
-          {dateFilterProps ? <DateFilters {...dateFilterProps} /> : null}
-        </TableFilters>
+        <Link to={POSTS_MANAGEMENT_PATH} className="w-full text-sm font-medium text-primary hover:underline sm:w-auto">
+          View all <span aria-hidden="true">↗</span>
+        </Link>
       }
     >
       {clients.map((client, index) => (
@@ -46,7 +26,7 @@ export function PostsTopClientsTable({
           key={client.name}
           className={cn(
             "grid items-center gap-4 px-4 py-3 sm:px-5",
-            POSTS_TOP_CLIENTS_GRID_CLASS,
+            POSTS_TOP_CLIENTS_TABLE.gridClass,
             index === 0 && "bg-primary/5",
           )}
         >

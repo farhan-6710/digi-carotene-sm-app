@@ -1,48 +1,31 @@
 import { PostStatusFilter } from "@/components/reports/PostStatusFilter";
 import { ReportsTableRow } from "@/components/reports/ReportsTableRow";
-import { reportsDirectoryConfig } from "@/constants/reports/reportsDirectory";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
+import { REPORTS_TABLE } from "@/constants/reports/reportsTable";
 
-export function ReportsTable({
-  summaries,
-  isLoading,
-  hasGenerated,
-  periodLabel,
-  statusFilterOptions,
-  showAll,
-  activeStatuses,
-  onToggleStatusFilter,
-}) {
+// The posts of the report, grouped by client. Without a range it asks for one
+export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, statuses, onStatusesChange }) {
   return (
     <DataTable
-      title={reportsDirectoryConfig.title}
+      title={REPORTS_TABLE.title}
       description={
-        hasGenerated
+        hasRange
           ? `Posts with to-be-posted dates between ${periodLabel}, sorted by most posted clients first.`
           : "Select a date range above to view client posts."
       }
-      gridClass={reportsDirectoryConfig.gridClass}
-      columns={[...reportsDirectoryConfig.columns]}
+      gridClass={REPORTS_TABLE.gridClass}
+      columns={REPORTS_TABLE.columns}
       emptyMessage={
-        !hasGenerated
-          ? "Select a date range above to populate this table."
-          : "No client posts found for the selected range and filters."
+        hasRange
+          ? "No client posts found for the selected range and filters."
+          : "Select a date range above to populate this table."
       }
       isLoading={isLoading}
-      isEmpty={!hasGenerated || summaries.length === 0}
+      isEmpty={summaries.length === 0}
       headerAside={
-        <TableFilters
-          title="Report filters"
-          activeCount={showAll ? 0 : activeStatuses.length}
-          className="w-full"
-        >
-          <PostStatusFilter
-            options={statusFilterOptions}
-            showAll={showAll}
-            activeStatuses={activeStatuses}
-            onToggle={onToggleStatusFilter}
-          />
+        <TableFilters title="Report filters" activeCount={statuses.length} className="w-full">
+          <PostStatusFilter statuses={statuses} onChange={onStatusesChange} />
         </TableFilters>
       }
     >
@@ -58,8 +41,8 @@ export function ReportsTable({
             </div>
           </div>
 
-          {summary.posts.map((row) => (
-            <ReportsTableRow key={row.id} row={row} clientName={summary.clientName} />
+          {summary.posts.map((post) => (
+            <ReportsTableRow key={post.id} post={post} clientName={summary.clientName} />
           ))}
         </div>
       ))}

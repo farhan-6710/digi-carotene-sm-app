@@ -5,12 +5,12 @@ import {
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
+// Posts per client or manager, split by status
 export function AnalyticsBreakdownTable({
   title,
   rows,
-  isLoading = false,
-  emptyMessage = "No data available yet.",
-  nameHeader = "Name",
+  emptyMessage,
+  nameHeader,
 }) {
   return (
     <DataTable
@@ -19,7 +19,6 @@ export function AnalyticsBreakdownTable({
       gridClass={ANALYTICS_BREAKDOWN_GRID_CLASS}
       columns={buildAnalyticsBreakdownColumns(nameHeader)}
       emptyMessage={emptyMessage}
-      isLoading={isLoading}
       isEmpty={rows.length === 0}
     >
       {rows.map((row, index) => (

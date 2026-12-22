@@ -1,8 +1,7 @@
-import { POST_SELECT } from "@/services/db/contentSelects";
 import { SUBTASK_SELECT } from "@/services/db/messageSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
-/** Team, clients, projects, posts, plans, tasks. */
+/** Team, clients, projects, tasks. */
 export const CORE_TABLES = {
   TEAM_MEMBERS: {
     TABLE: "team_members",
@@ -18,10 +17,6 @@ export const CORE_TABLES = {
   },
   OTHER_PROJECTS: {
     TABLE: "other_projects",
-  },
-  POSTS: {
-    TABLE: "posts",
-    SELECT: POST_SELECT,
   },
   TASKS: {
     TABLE: "tasks",
