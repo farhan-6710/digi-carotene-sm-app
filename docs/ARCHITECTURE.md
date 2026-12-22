@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients and team members go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients and team members go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, notifications, to-dos; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -97,6 +97,21 @@ Browser (React app, static files on Hostinger)
 - `DELETE /team-members/:id` answers 409 with the code `TEAM_MEMBER_STILL_LINKED` while other records point to the member. The app then asks a second time and sends `?force=true`, which hands the work to another member first. The steps are separate queries, not one transaction.
 - Still on the bridge until their areas move: a client's projects, plans and lead sales history (`clientWorkService`), and a member's projects, seats and plans (`teamMemberWorkService`).
 
+## Notifications and to-dos
+
+| Address | Does |
+|---------|------|
+| `GET /notifications` | the member's own unread notifications, newest first |
+| `GET /notifications/count` | how many of them the bell counts: all but approvals |
+| `POST /notifications` | send up to 500 notifications to team members |
+| `PUT /notifications/:id` | mark one as read |
+| `PUT /notifications/related/:relatedId` | mark all about one post approval as read, for every reviewer |
+| `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
+
+- The bell shows the pending approvals plus `GET /notifications/count`. When either fails on the first load, it shows no number.
+- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. `createNotifications` and `markNotificationsReadByRelatedId` do that themselves, for posts and tasks. The bell also listens to `POST_APPROVALS_UPDATED_EVENT`.
+- Still on the bridge until posts move: loading, counting and reviewing the pending approvals (`services/posts/`).
+
 ## Edge functions
 
 Everything that can run in the browser does. A function only checks the caller, adds a key and passes the reply on.
@@ -124,7 +139,7 @@ Areas that have moved: `page or component → useQuery / useMutation → service
 | `providers/` | React contexts and their providers |
 | `lib/` | `cn` for class names, `axios`, `session` and `queryClient` |
 
-- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`. Only `crm`, `growth` and `site` have subfolders.
+- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
 - One service function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
 - Table names and selects: `services/db/`, used as `DB.X.TABLE` and `DB.X.SELECT`.
 - Imports across folders use `@/`.
@@ -167,6 +182,7 @@ On the server, in `server/lib/`:
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
+| The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team |
 | Test an endpoint without the database | `fakeSupabase` in `server/test/testApp.js` |
 
 ## Growth data

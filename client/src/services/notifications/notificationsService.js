@@ -1,102 +1,57 @@
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
-import { mapDbRowToNotification } from "@/utils/notifications/notificationDb";
-import { notifyNotificationsUpdated } from "@/utils/notifications/notificationsEvents";
+import axios from "axios";
 
-export async function createNotifications(inputs) {
-  if (inputs.length === 0) {
-    return;
-  }
+import { API_URL } from "@/constants/API";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { queryClient } from "@/lib/queryClient";
 
-  const rows = inputs.map((input) => ({
-    recipient_team_member_id: input.recipientTeamMemberId,
-    notification_type: input.notificationType,
-    title: input.title,
-    message: input.message,
-    related_id: input.relatedId ?? null,
-    status: "unread",
-  }));
+// Refresh the bell and the Notifications page. The two functions below that posts and tasks call do it
+// themselves, because those areas do not use mutations yet
+const refreshNotifications = () => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
 
-  const { error } = await supabase.from(DB.NOTIFICATIONS.TABLE).insert(rows);
-
-  if (error) {
-    throw new Error(error.message ?? "Failed to create notifications.");
-  }
-
-  notifyNotificationsUpdated();
+// Get the signed-in member's unread notifications, newest first
+export async function fetchNotifications() {
+  const res = await axios({ url: API_URL.GET_NOTIFICATIONS.url, method: API_URL.GET_NOTIFICATIONS.type });
+  return res.data;
 }
 
-export async function fetchUnreadNotifications(recipientTeamMemberId, notificationType) {
-  let query = supabase
-    .from(DB.NOTIFICATIONS.TABLE)
-    .select(DB.NOTIFICATIONS.SELECT)
-    .eq("recipient_team_member_id", recipientTeamMemberId)
-    .eq("status", "unread")
-    .order("created_at", { ascending: false });
-
-  if (notificationType) {
-    query = query.eq("notification_type", notificationType);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? []).map((row) => mapDbRowToNotification(row));
+// Count the unread notifications for the bell. Approvals are not in this number
+export async function fetchNotificationsCount() {
+  const res = await axios({ url: API_URL.GET_NOTIFICATIONS_COUNT.url, method: API_URL.GET_NOTIFICATIONS_COUNT.type });
+  return res.data.count;
 }
 
-export async function countUnreadNotifications(recipientTeamMemberId, notificationType) {
-  let query = supabase
-    .from(DB.NOTIFICATIONS.TABLE)
-    .select("id", { count: "exact", head: true })
-    .eq("recipient_team_member_id", recipientTeamMemberId)
-    .eq("status", "unread");
-
-  if (notificationType) {
-    query = query.eq("notification_type", notificationType);
-  }
-
-  const { count, error } = await query;
-
-  if (error) {
-    throw error;
-  }
-
-  return count ?? 0;
+// Mark one notification as read
+export async function markNotificationRead(id) {
+  const res = await axios({
+    url: `${API_URL.MARK_NOTIFICATION_READ.url}/${id}`,
+    method: API_URL.MARK_NOTIFICATION_READ.type,
+  });
+  return res.data;
 }
 
-export async function markNotificationRead(notificationId) {
-  const { error } = await supabase
-    .from(DB.NOTIFICATIONS.TABLE)
-    .update({
-      status: "read",
-      read_at: new Date().toISOString(),
-    })
-    .eq("id", notificationId)
-    .eq("status", "unread");
-
-  if (error) {
-    throw new Error(error.message ?? "Failed to mark notification as read.");
-  }
-
-  notifyNotificationsUpdated();
-}
-
+// Mark every notification about one post approval as read, for all its reviewers
 export async function markNotificationsReadByRelatedId(relatedId) {
-  const { error } = await supabase
-    .from(DB.NOTIFICATIONS.TABLE)
-    .update({
-      status: "read",
-      read_at: new Date().toISOString(),
-    })
-    .eq("related_id", relatedId)
-    .eq("status", "unread");
+  await axios({
+    url: `${API_URL.MARK_RELATED_NOTIFICATIONS_READ.url}/${relatedId}`,
+    method: API_URL.MARK_RELATED_NOTIFICATIONS_READ.type,
+  });
+  refreshNotifications();
+}
 
-  if (error) {
-    throw new Error(error.message ?? "Failed to mark notifications as read.");
-  }
+// Send notifications to team members
+export async function createNotifications(notifications) {
+  if (notifications.length === 0) return;
 
-  notifyNotificationsUpdated();
+  await axios({
+    url: API_URL.CREATE_NOTIFICATIONS.url,
+    method: API_URL.CREATE_NOTIFICATIONS.type,
+    data: notifications.map((notification) => ({
+      recipient_team_member_id: notification.recipientTeamMemberId,
+      notification_type: notification.notificationType,
+      title: notification.title,
+      message: notification.message,
+      related_id: notification.relatedId,
+    })),
+  });
+  refreshNotifications();
 }
