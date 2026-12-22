@@ -70,7 +70,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - The server checks every value and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
 - A row that is missing or not allowed is a 404. An update or delete that changed no row is not a success.
 - Send only the columns the screen needs. Raw database, Meta or Google errors are logged, never sent.
-- New endpoint: controller, route, `constants/API.js`, service.
+- New endpoint: controller, route, `constants/api-addresses/`, service.
 - Addresses are plain nouns, the method says the action: `GET /clients`, `POST /clients`, `PUT /clients/:id`, `DELETE /clients/:id`. At most one level below that: `/tasks/:id/comments`.
 
 ## Tests

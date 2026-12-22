@@ -6,7 +6,6 @@ import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
 import { GrowthSelectedAccountProvider } from "@/providers/GrowthSelectedAccountProvider";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
 import { teamGrowthBasePath } from "@/constants/growth/shared/navigation";
-import { ChatPanelProvider } from "@/providers/ChatPanelProvider";
 import { QuickAdd } from "@/components/tasks/QuickAdd";
 import { TaskShortcutsSheet } from "@/components/tasks/TaskShortcutsSheet";
 import { TaskSearch } from "@/components/tasks/TaskSearch";
@@ -50,9 +49,7 @@ export function TeamLayout() {
     >
       <GrowthSelectedAccountProvider>
         <GrowthSelectedAdAccountProvider>
-          <ChatPanelProvider>
-            <TeamSidebarLayout />
-          </ChatPanelProvider>
+          <TeamSidebarLayout />
         </GrowthSelectedAdAccountProvider>
       </GrowthSelectedAccountProvider>
     </GrowthPortalProvider>

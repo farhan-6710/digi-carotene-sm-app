@@ -90,7 +90,7 @@ export function ProjectDetailPage() {
         <ProjectPostsSection project={project} posts={shownPosts} />
       ) : null}
       {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
-      <ProjectChatSection project={project} teamMembers={detail.data.teamMembers} />
+      <ProjectChatSection key={project.id} project={project} teamMembers={detail.data.teamMembers} />
 
       {canEditProjectSocials ? (
         <EditDialog

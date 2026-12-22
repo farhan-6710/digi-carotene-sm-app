@@ -1,77 +1,88 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useProjectChat } from "@/hooks/chat/useProjectChat";
-import { buildProjectChatParticipants, canUseProjectChat } from "@/utils/chat/projectChatAccess";
-import { TaskChat } from "@/components/tasks/TaskChat";
-import { fetchProjectMessages } from "@/services/chat/projectMessagesService";
-import { toTaskMessage, toTaskParticipants } from "@/utils/chat/projectChatMessageUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { useFetch } from "@/hooks/shared/useFetch";
+import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { TaskChat } from "@/components/tasks/TaskChat";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useChatThread } from "@/hooks/chat/useChatThread";
+import {
+  createProjectMessage,
+  deleteProjectMessage,
+  fetchProjectMessages,
+  updateProjectMessage,
+} from "@/services/chat/projectMessagesService";
+import { canUseProjectChat, getProjectChatPeople } from "@/utils/chat/projectChatAccess";
 
-export function ProjectChatSection({
-  project,
-  teamMembers,
-}) {
+const toMentionColumns = ({ mentionedTeamMemberIds, mentionedClientIds }) => ({
+  mentioned_team_member_ids: mentionedTeamMemberIds,
+  mentioned_client_ids: mentionedClientIds,
+});
+
+// The chat on the page of a social media project. Only its own people see it
+export function ProjectChatSection({ project, teamMembers }) {
+  const queryClient = useQueryClient();
   const { teamMemberId, clientId, teamRole } = useAuth();
-  const [chatError, setChatError] = useState(null);
+  const [saveError, setSaveError] = useState(null);
+  const canUseChat = canUseProjectChat({ project, teamMemberId, clientId, teamRole });
 
-  const allowed = canUseProjectChat({
-    project,
-    teamMemberId,
-    clientId,
-    teamRole,
+  // Fetch the messages
+  const messages = useQuery({
+    queryKey: QUERY_KEYS.PROJECT_MESSAGES(project.id),
+    queryFn: () => fetchProjectMessages(project.id),
+    enabled: canUseChat,
   });
 
-  const load = useCallback(() => {
-    if (!allowed) return Promise.resolve([]);
-    return fetchProjectMessages(project.id);
-  }, [allowed, project.id]);
-
-  const { data: messages, isLoading, isRefreshing, reload } = useFetch(load, []);
-
-  const chatParticipants = useMemo(
-    () =>
-      buildProjectChatParticipants({
-        project,
-        teamMembers,
-        excludeId: teamMemberId ?? clientId,
-      }),
-    [clientId, project, teamMemberId, teamMembers],
+  const people = useMemo(
+    () => getProjectChatPeople({ project, teamMembers, readerId: teamMemberId ?? clientId }),
+    [project, teamMembers, teamMemberId, clientId],
   );
 
-  const taskParticipants = useMemo(
-    () => toTaskParticipants(chatParticipants),
-    [chatParticipants],
-  );
+  // After a change, load the messages again, and the chat window in the background
+  const refreshChat = () => {
+    void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CHATS });
+    return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECT_MESSAGES(project.id) });
+  };
 
-  const chat = useProjectChat({
-    smProjectId: project.id,
-    chatParticipants,
-    reload,
-    setError: setChatError,
+  const { threadProps } = useChatThread({
+    api: {
+      create: (body, mentions) =>
+        createProjectMessage({ project_id: project.id, body, ...toMentionColumns(mentions) }),
+      update: (messageId, body, mentions) => updateProjectMessage(messageId, { body, ...toMentionColumns(mentions) }),
+      remove: deleteProjectMessage,
+    },
+    chatParticipants: people,
+    reload: refreshChat,
+    setError: setSaveError,
   });
 
-  if (!allowed) return null;
-  if (isLoading && messages.length === 0) return <TableLoadingState />;
+  if (!canUseChat) return null;
+  if (messages.isPending) return <TableLoadingState />;
+
+  const loadError = messages.isError ? (
+    <ErrorBanner message={messages.error.message} onRetry={() => void messages.refetch()} />
+  ) : null;
+  if (messages.isLoadingError) return loadError;
 
   return (
     <section className="space-y-3">
-      {chatError ? <ErrorBanner message={chatError} /> : null}
+      {loadError}
+      {saveError ? <ErrorBanner message={saveError} /> : null}
       <TaskChat
         title="Project chat"
         description="Message the client, manager, and project team. Use @ to mention someone. Refresh for new replies."
         placeholder="Write a message… @ people"
         emptyPeopleMessage="No matching people on this project."
         enableSubtaskMentions={false}
-        messages={messages.map(toTaskMessage)}
+        canDeleteOthers={teamRole === "admin"}
+        messages={messages.data}
         currentTeamMemberId={teamMemberId}
         currentClientId={clientId}
-        chatParticipants={taskParticipants}
-        {...chat.threadProps}
-        onRefresh={() => void reload()}
-        isRefreshing={isRefreshing}
+        chatParticipants={people}
+        {...threadProps}
+        onRefresh={() => void messages.refetch()}
+        isRefreshing={messages.isFetching}
       />
     </section>
   );

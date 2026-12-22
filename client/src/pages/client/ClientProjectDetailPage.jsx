@@ -101,7 +101,7 @@ export function ClientProjectDetailPage() {
       />
       <ProjectPostsTable posts={dateFilteredPosts} />
       <ClientProjectTasksSection projectId={project.id} />
-      <ProjectChatSection project={project} teamMembers={teamMembers} />
+      <ProjectChatSection key={project.id} project={project} teamMembers={teamMembers} />
     </PageContent>
   );
 }

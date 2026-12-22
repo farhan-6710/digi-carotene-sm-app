@@ -1,8 +1,8 @@
 import { POST_SELECT } from "@/services/db/contentSelects";
-import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT } from "@/services/db/messageSelects";
+import { SUBTASK_SELECT } from "@/services/db/messageSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
-/** Team, clients, projects, posts, plans, tasks, chat. */
+/** Team, clients, projects, posts, plans, tasks. */
 export const CORE_TABLES = {
   TEAM_MEMBERS: {
     TABLE: "team_members",
@@ -48,10 +48,6 @@ export const CORE_TABLES = {
   TASK_ASSIGNEES: {
     TABLE: "task_assignees",
     SELECT: "id, task_id, team_member_id, client_id, created_at",
-  },
-  PROJECT_MESSAGES: {
-    TABLE: "project_messages",
-    SELECT: PROJECT_MESSAGE_SELECT,
   },
   SUBTASKS: {
     TABLE: "tasks",

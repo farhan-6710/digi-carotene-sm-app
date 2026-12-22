@@ -1,53 +1,28 @@
-import { CHAT_CONFIG } from "@/constants/chat/chatConfig";
-
-/** Admin, linked client, manager, or assigned project team member. */
-export function canUseProjectChat({
-  project,
-  teamMemberId,
-  clientId,
-  teamRole,
-}) {
-  if (!CHAT_CONFIG.rules.projectChatKinds.includes("sm")) return false;
-
-  if (clientId && project.client_id === clientId) {
-    return CHAT_CONFIG.rules.projectChatRoles.includes("client");
-  }
-
+// True for those who may use the chat of a project: its client, admins, its manager and the people who work on it now.
+// The same rule as in the database
+export function canUseProjectChat({ project, teamMemberId, clientId, teamRole }) {
+  if (clientId && project.client_id === clientId) return true;
   if (!teamMemberId) return false;
-
-  if (teamRole === "admin") {
-    return CHAT_CONFIG.rules.projectChatRoles.includes("admin");
-  }
-
-  if (project.manager_id === teamMemberId) {
-    return CHAT_CONFIG.rules.projectChatRoles.includes("manager");
-  }
-
-  if (project.team_member_ids.includes(teamMemberId)) {
-    return CHAT_CONFIG.rules.projectChatRoles.includes("team_member");
-  }
-
-  return false;
+  return (
+    teamRole === "admin" || project.manager_id === teamMemberId || project.team_member_ids.includes(teamMemberId)
+  );
 }
 
-export function buildProjectChatParticipants(input) {
-  const { project, teamMembers, excludeId } = input;
-  const byId = new Map();
+// The people to mention in the chat of a project: its manager, team and client without the reader, sorted by name.
+// `roles` are the labels that the picker shows on a task. A project has none
+export function getProjectChatPeople({ project, teamMembers, readerId }) {
+  const team = [project.team_members, ...teamMembers].map((member) => ({
+    id: member?.id,
+    member_name: member?.member_name,
+    kind: "team",
+    roles: [],
+  }));
+  const client = { id: project.clients?.id, member_name: project.clients?.client_name, kind: "client", roles: [] };
 
-  const add = (id, name, kind) => {
-    if (!id || !name) return;
-    if (excludeId && id === excludeId) return;
-    if (byId.has(id)) return;
-    byId.set(id, { id, member_name: name, kind });
-  };
-
-  add(project.team_members?.id, project.team_members?.member_name, "team");
-  for (const member of teamMembers) {
-    add(member.id, member.member_name, "team");
-  }
-  add(project.clients?.id, project.clients?.client_name, "client");
-
-  return [...byId.values()].sort((a, b) =>
-    a.member_name.localeCompare(b.member_name),
-  );
+  // The manager can also be in the list of team members
+  const isFirst = (person, index, people) => people.findIndex(({ id }) => id === person.id) === index;
+  return [...team, client]
+    .filter((person) => person.id && person.member_name && person.id !== readerId)
+    .filter(isFirst)
+    .sort((a, b) => a.member_name.localeCompare(b.member_name));
 }

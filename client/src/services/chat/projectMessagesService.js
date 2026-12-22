@@ -1,73 +1,42 @@
-import { mapProjectMessageRow } from "@/utils/chat/projectMessageDb";
-import { DB } from "@/services/db";
-import { supabase } from "@/services/supabaseClient";
+import axios from "axios";
 
-export async function fetchProjectMessages(smProjectId) {
-  const { data, error } = await supabase
-    .from(DB.PROJECT_MESSAGES.TABLE)
-    .select(DB.PROJECT_MESSAGES.SELECT)
-    .eq("sm_project_id", smProjectId)
-    .order("created_at", { ascending: true });
+import { API_URL } from "@/constants/API";
 
-  if (error) throw error;
-  return (data ?? []).map((row) =>
-    mapProjectMessageRow(row),
-  );
+// Get the messages of a social media project, oldest first
+export async function fetchProjectMessages(projectId) {
+  const res = await axios({
+    url: API_URL.GET_PROJECT_MESSAGES.url,
+    method: API_URL.GET_PROJECT_MESSAGES.type,
+    params: { project_id: projectId },
+  });
+  return res.data;
 }
 
-export async function createProjectMessage(input) {
-  const body = input.body.trim();
-  if (!body) throw new Error("Message cannot be empty.");
-
-  const authorTeamMemberId = input.authorTeamMemberId?.trim() || null;
-  const authorClientId = input.authorClientId?.trim() || null;
-  if (Boolean(authorTeamMemberId) === Boolean(authorClientId)) {
-    throw new Error("Message needs exactly one author (teammate or client).");
-  }
-
-  const { data, error } = await supabase
-    .from(DB.PROJECT_MESSAGES.TABLE)
-    .insert({
-      sm_project_id: input.smProjectId,
-      author_team_member_id: authorTeamMemberId,
-      author_client_id: authorClientId,
-      body,
-      mentioned_team_member_ids: input.mentionedTeamMemberIds ?? [],
-      mentioned_client_ids: input.mentionedClientIds ?? [],
-    })
-    .select(DB.PROJECT_MESSAGES.SELECT)
-    .single();
-
-  if (error) throw error;
-  return mapProjectMessageRow(data);
+// Write a message. The server takes the author from the login
+export async function createProjectMessage(data) {
+  const res = await axios({
+    url: API_URL.CREATE_PROJECT_MESSAGE.url,
+    method: API_URL.CREATE_PROJECT_MESSAGE.type,
+    data,
+  });
+  return res.data;
 }
 
-export async function updateProjectMessage(messageId, body, mentions) {
-  const nextBody = body.trim();
-  if (!nextBody) throw new Error("Message cannot be empty.");
-
-  const patch = { body: nextBody };
-  if (mentions) {
-    patch.mentioned_team_member_ids = mentions.mentionedTeamMemberIds;
-    patch.mentioned_client_ids = mentions.mentionedClientIds;
-  }
-
-  const { data, error } = await supabase
-    .from(DB.PROJECT_MESSAGES.TABLE)
-    .update(patch)
-    .eq("id", messageId)
-    .select(DB.PROJECT_MESSAGES.SELECT)
-    .single();
-
-  if (error) throw error;
-  return mapProjectMessageRow(data);
+// Change the text and the mentions of a message
+export async function updateProjectMessage(messageId, data) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_PROJECT_MESSAGE.url}/${messageId}`,
+    method: API_URL.UPDATE_PROJECT_MESSAGE.type,
+    data,
+  });
+  return res.data;
 }
 
+// Delete a message
 export async function deleteProjectMessage(messageId) {
-  const { error } = await supabase
-    .from(DB.PROJECT_MESSAGES.TABLE)
-    .delete()
-    .eq("id", messageId);
-
-  if (error) throw error;
+  const res = await axios({
+    url: `${API_URL.DELETE_PROJECT_MESSAGE.url}/${messageId}`,
+    method: API_URL.DELETE_PROJECT_MESSAGE.type,
+  });
+  return res.data;
 }

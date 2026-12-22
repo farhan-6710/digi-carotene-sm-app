@@ -7,12 +7,13 @@ import { createTaskComment, deleteTaskComment, updateTaskComment } from "@/servi
 
 /** Chat thread on one task. Files chosen with the paperclip are added to the comment when it is sent. */
 export function useTaskChat({ taskId, chatParticipants, reload, setError }) {
-  const { teamMemberId } = useAuth();
+  const { teamMemberId, clientId } = useAuth();
   const [pendingFiles, setPendingFiles] = useState([]);
 
   const api = useMemo(
     () => ({
-      create: async (body, mentions, author, parentCommentId) => {
+      create: async (body, mentions, parentCommentId) => {
+        const author = { authorTeamMemberId: teamMemberId, authorClientId: teamMemberId ? null : clientId };
         const comment = await createTaskComment({ taskId, body, parentCommentId, ...author, ...mentions });
         if (teamMemberId && pendingFiles.length > 0) {
           await uploadTaskFiles({ taskId, files: pendingFiles, teamMemberId, commentId: comment.id });
@@ -24,14 +25,14 @@ export function useTaskChat({ taskId, chatParticipants, reload, setError }) {
       remove: deleteTaskComment,
       supportsReplies: true,
     }),
-    [taskId, teamMemberId, pendingFiles],
+    [taskId, teamMemberId, clientId, pendingFiles],
   );
-  const thread = useChatThread({ api, chatParticipants, reload, setError });
+  const { threadProps } = useChatThread({ api, chatParticipants, reload, setError });
 
   const filePicker = {
     pendingFiles,
     onPickFiles: teamMemberId ? (files) => setPendingFiles((current) => [...current, ...files]) : undefined,
     onRemoveFile: (index) => setPendingFiles((current) => current.filter((_, i) => i !== index)),
   };
-  return { ...thread, threadProps: { ...thread.threadProps, ...filePicker } };
+  return { threadProps: { ...threadProps, ...filePicker } };
 }

@@ -1,13 +1,10 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { CHAT_CONFIG } from "@/constants/chat/chatConfig";
-import { extractMentionedIds } from "@/utils/chat/mentionIds";
 import { useAsyncAction } from "@/hooks/shared/useAsyncAction";
+import { extractMentionedIds } from "@/utils/chat/mentionIds";
 
-const NO_MENTIONS = { mentionedTeamMemberIds: [], mentionedClientIds: [] };
-
-/** Draft, send, edit and delete for one chat thread (task chat or project chat). */
+// Draft, send, edit and delete for the chat of a task or a project. `api` holds create, update and remove
 export function useChatThread({ api, chatParticipants, reload, setError }) {
   const { teamMemberId, clientId } = useAuth();
   const [draft, setDraft] = useState("");
@@ -17,67 +14,54 @@ export function useChatThread({ api, chatParticipants, reload, setError }) {
   const { run: runSend, isRunning: isSending } = useAsyncAction(setError);
   const { run: runDelete, isRunning: isDeleting } = useAsyncAction(setError);
 
-  const cancelEdit = useCallback(() => {
+  const cancelEdit = () => {
     setEditingMessageId(null);
     setDraft("");
-  }, []);
+  };
 
-  const startReply = useCallback((message) => {
+  const startReply = (message) => {
     setEditingMessageId(null);
     setDraft("");
     setReplyingTo(message);
-  }, []);
+  };
 
-  const startEdit = useCallback((message) => {
+  const startEdit = (message) => {
     setPendingDeleteId(null);
     setReplyingTo(null);
     setEditingMessageId(message.id);
     setDraft(message.body);
-  }, []);
+  };
 
-  const sendMessage = useCallback(async () => {
+  // Send the draft as a new message, or save it when a message is being edited. A failed one keeps the draft
+  const sendMessage = async () => {
     const body = draft.trim();
     if (!body || (!teamMemberId && !clientId)) return;
-    const mentions = CHAT_CONFIG.rules.storeMentionsOnSend
-      ? extractMentionedIds(
-          body,
-          chatParticipants.map((person) => ({ id: person.id, name: person.member_name, kind: person.kind })),
-        )
-      : NO_MENTIONS;
+    const people = chatParticipants.map(({ id, member_name, kind }) => ({ id, name: member_name, kind }));
+    const mentions = extractMentionedIds(body, people);
 
     await runSend(
       async () => {
-        let successMessage;
         if (editingMessageId) {
           await api.update(editingMessageId, body, mentions);
-          successMessage = "Message updated.";
           setEditingMessageId(null);
         } else {
-          await api.create(
-            body,
-            mentions,
-            { authorTeamMemberId: teamMemberId, authorClientId: teamMemberId ? null : clientId },
-            replyingTo?.id ?? null,
-          );
+          await api.create(body, mentions, replyingTo?.id ?? null);
           setReplyingTo(null);
         }
         setDraft("");
         await reload();
-        return successMessage;
+        return editingMessageId ? "Message updated." : undefined;
       },
       { errorMessage: editingMessageId ? "Failed to update message." : "Failed to send message." },
     );
-  }, [api, chatParticipants, clientId, draft, editingMessageId, reload, replyingTo, runSend, teamMemberId]);
+  };
 
-  const requestDelete = useCallback(
-    (messageId) => {
-      if (editingMessageId === messageId) cancelEdit();
-      setPendingDeleteId(messageId);
-    },
-    [cancelEdit, editingMessageId],
-  );
+  const requestDelete = (messageId) => {
+    if (editingMessageId === messageId) cancelEdit();
+    setPendingDeleteId(messageId);
+  };
 
-  const confirmDelete = useCallback(async () => {
+  const confirmDelete = async () => {
     if (!pendingDeleteId) return;
     await runDelete(
       async () => {
@@ -88,10 +72,6 @@ export function useChatThread({ api, chatParticipants, reload, setError }) {
       },
       { errorMessage: "Failed to delete message." },
     );
-  }, [api, pendingDeleteId, reload, runDelete]);
-
-  const onDeleteConfirmOpenChange = (open) => {
-    if (!open && !isDeleting) setPendingDeleteId(null);
   };
 
   const threadProps = {
@@ -107,10 +87,12 @@ export function useChatThread({ api, chatParticipants, reload, setError }) {
     onCancelEdit: cancelEdit,
     onDeleteMessage: requestDelete,
     deleteConfirmOpen: Boolean(pendingDeleteId),
-    onDeleteConfirmOpenChange,
+    onDeleteConfirmOpenChange: (open) => {
+      if (!open && !isDeleting) setPendingDeleteId(null);
+    },
     onConfirmDelete: () => void confirmDelete(),
     isDeleting,
   };
 
-  return { threadProps, startEdit };
+  return { threadProps };
 }
