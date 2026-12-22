@@ -4,17 +4,18 @@ Change anything here only with the owner's approval.
 
 ## The server
 
-The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it does not replace the ones below. Until the refactor is done, Pulse still calls Supabase from the browser.
+The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace the ones below. The browser has no Supabase address or key.
 
 - `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
-- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Pulse gets a limit when it moves.
+- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Pulse: 100 questions per user.
 - Invites are only for signed-in team members.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
 - Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
-- After the move, Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
+- Meta, Google and Gemini keys, and their raw errors, never leave the server. The Gemini key goes in a header, never in an address, and is taken out of what is logged.
+- What the browser sends to Pulse is checked: the length, and only the parts of a chat that we know. The model, the instructions and the tools come from the server. The history itself comes from the browser, so it can be made up; that shows its sender nothing they may not see.
 - `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.
 
 ## Login
@@ -88,8 +89,8 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
 - The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
 - The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
-- `growth-proxy`, used only by the live site until go-live: team users except sales may call any account, a client only an id of their own Growth account. It removes tokens from replies.
-- `gemini-proxy`: team users except sales, and linked clients.
+- Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
+- Until go-live the live site still uses the edge functions `growth-proxy` and `gemini-proxy`, with the same access ([DEPLOY](./DEPLOY.md#edge-functions-of-the-live-site)).
 - Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 

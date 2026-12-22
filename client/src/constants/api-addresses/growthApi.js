@@ -41,11 +41,6 @@ export const GROWTH_API = {
   // Ad numbers
   GET_CAMPAIGNS: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },
   GET_CAMPAIGN: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },
-  GET_CAMPAIGN_DAYS: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },
-  GET_ADSETS: { url: `${BASE}/growth/adsets`, type: REQUEST_TYPE.GET },
   GET_ADSET: { url: `${BASE}/growth/adsets`, type: REQUEST_TYPE.GET },
-  GET_ADSET_DAYS: { url: `${BASE}/growth/adsets`, type: REQUEST_TYPE.GET },
-  GET_ADS: { url: `${BASE}/growth/ads`, type: REQUEST_TYPE.GET },
   GET_AD: { url: `${BASE}/growth/ads`, type: REQUEST_TYPE.GET },
-  GET_AD_DAYS: { url: `${BASE}/growth/ads`, type: REQUEST_TYPE.GET },
 };

@@ -43,9 +43,3 @@ export async function getCampaign(req, res) {
   if (!campaign_days.length && !adset_days.length) return res.status(404).json({ error: "Campaign not found." });
   res.json({ campaign_days, adsets, adset_days, ...neighbors });
 }
-
-// Get only the days of one campaign, newest first. Empty when there are none
-export async function getCampaignDays(req, res) {
-  const filters = { ad_account_id: req.query.ad_account_id, campaign_id: req.params.campaignId };
-  res.json(await getDays(res.locals.supabase, CAMPAIGN_DAYS, filters, { newestFirst: true }));
-}

@@ -30,3 +30,13 @@ export const shareLimit = rateLimit({
   legacyHeaders: false,
   message,
 });
+
+// Questions to Pulse, because Gemini's free quota is shared by everyone. Counted per signed-in user, not per address
+export const assistantLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  message: { error: "You asked a lot of questions in a short time. Wait a few minutes and try again." },
+});

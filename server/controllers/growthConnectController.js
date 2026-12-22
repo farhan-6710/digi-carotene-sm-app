@@ -2,15 +2,11 @@ import { AD_PLATFORMS, ORGANIC_PLATFORMS } from "../growth/accountColumns";
 import { cleanGoogleId, cleanMetaId, getGoogleIds, isMetaAdAccountId, isOrganicId } from "../growth/accountIds";
 import { connectAd, connectOrganic, findConnected } from "../growth/connectAccount";
 import { isId } from "../lib/checkId";
+import { isDeliveryTeam } from "../lib/isDeliveryTeam";
 import { isFilled } from "../lib/isFilled";
 import { sendSteps } from "../lib/sendSteps";
 
-// Connecting can read any account our keys may read, so only the team may do it. The database knows who that is
-async function isDeliveryTeam(supabase) {
-  const { data } = await supabase.rpc("is_delivery_team").throwOnError();
-  return data === true;
-}
-
+// Connecting can read any account our keys may read, so only the team may do it
 const NOT_ALLOWED = "You don't have permission to do that.";
 
 // Say what is wrong with the values, or nothing when they are fine

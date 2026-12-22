@@ -6,11 +6,11 @@ import {
   updateAdAccount,
 } from "../controllers/growthAdAccountsController";
 import { connectAdAccount, connectOrganicAccount } from "../controllers/growthConnectController";
-import { getAd, getAdDays, getAds } from "../controllers/growthAdsController";
-import { getAdset, getAdsetDays, getAdsets } from "../controllers/growthAdsetsController";
+import { getAd } from "../controllers/growthAdsController";
+import { getAdset } from "../controllers/growthAdsetsController";
 import { dismissNewBest, updateBenchmarkStatus } from "../controllers/growthBenchmarkReviewsController";
 import { createBenchmark, getActiveBenchmarks, getBenchmarks } from "../controllers/growthBenchmarksController";
-import { getCampaign, getCampaignDays, getCampaigns } from "../controllers/growthCampaignsController";
+import { getCampaign, getCampaigns } from "../controllers/growthCampaignsController";
 import {
   getInstagramFollowers,
   getInstagramPost,
@@ -67,17 +67,12 @@ router.put("/benchmarks/:id/new-best-dismissal", dismissNewBest);
 router.use(["/campaigns", "/adsets", "/ads"], checkAdAccountId);
 router.get("/campaigns", getCampaigns);
 router.get("/campaigns/:campaignId", getCampaign);
-router.get("/campaigns/:campaignId/days", getCampaignDays);
 router.get("/campaigns/:campaignId/learning", getCampaignLearning);
 router.get("/campaigns/:itemId/breakdown", getBreakdown("campaign"));
-router.get("/adsets", getAdsets);
 router.get("/adsets/:adsetId", getAdset);
-router.get("/adsets/:adsetId/days", getAdsetDays);
 router.get("/adsets/:adsetId/learning", getAdsetLearning);
 router.get("/adsets/:itemId/breakdown", getBreakdown("adset"));
-router.get("/ads", getAds);
 router.get("/ads/:adId", getAd);
-router.get("/ads/:adId/days", getAdDays);
 router.get("/ads/:adId/learning", getAdLearning);
 router.get("/ads/:itemId/breakdown", getBreakdown("ad"));
 

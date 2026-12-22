@@ -3,10 +3,12 @@ import { vi } from "vitest";
 import { fakeSupabase } from "./fakeSupabase";
 
 export const META_KEY = "META-SECRET";
+export const GEMINI_KEY = "GEMINI-SECRET";
 export const PAGE_KEY = "PAGE-SECRET";
 export const GOOGLE_SECRETS = ["GOOGLE-CLIENT-SECRET", "GOOGLE-REFRESH-SECRET", "GOOGLE-DEV-SECRET", "GOOGLE-ACCESS"];
 
 const KEYS = {
+  GEMINI_API_KEY: GEMINI_KEY,
   META_SYSTEM_USER_TOKEN: META_KEY,
   GOOGLE_OAUTH_CLIENT_ID: "google-client",
   GOOGLE_OAUTH_CLIENT_SECRET: "GOOGLE-CLIENT-SECRET",
@@ -14,11 +16,20 @@ const KEYS = {
   GOOGLE_ADS_DEVELOPER_TOKEN: "GOOGLE-DEV-SECRET",
 };
 
-// Stands in for Supabase, Meta and Google. `meta(url)` and `google(query, options)` give the answer for a call, or
-// throw. Returns the calls each of them got. Everything is made up: no test reaches the real ones
-export function fakeProviders({ supabase = {}, meta = () => ({ data: [] }), google = () => ({ results: [] }) } = {}) {
+// A reply of Gemini that is sent in these parts
+export const geminiReply = (...parts) =>
+  new Response(parts.map((part) => `data: ${JSON.stringify({ candidates: [{ content: { parts: [part] } }] })}\n\n`).join(""));
+
+// Stands in for Supabase, Meta, Google and Gemini. `meta(url)`, `google(query, options)` and `gemini(body, options)`
+// give the answer for a call, or throw. Returns the calls each of them got. Everything is made up: no test reaches the real ones
+export function fakeProviders({
+  supabase = {},
+  meta = () => ({ data: [] }),
+  google = () => ({ results: [] }),
+  gemini = () => geminiReply({ text: "Hello" }),
+} = {}) {
   for (const [name, value] of Object.entries(KEYS)) vi.stubEnv(name, value);
-  const calls = { supabase: fakeSupabase(supabase), meta: [], google: [] };
+  const calls = { supabase: fakeSupabase(supabase), meta: [], google: [], gemini: [] };
   const callSupabase = fetch;
 
   vi.stubGlobal("fetch", async (input, options = {}) => {
@@ -27,6 +38,11 @@ export function fakeProviders({ supabase = {}, meta = () => ({ data: [] }), goog
     if (url.hostname === "graph.facebook.com") {
       calls.meta.push(url);
       return Response.json(await meta(url));
+    }
+    if (url.hostname === "generativelanguage.googleapis.com") {
+      const body = JSON.parse(options.body);
+      calls.gemini.push({ url: String(url), body, headers: options.headers });
+      return gemini(body, options);
     }
     if (url.hostname === "oauth2.googleapis.com") return Response.json({ access_token: "GOOGLE-ACCESS" });
     if (url.hostname === "googleads.googleapis.com") {

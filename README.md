@@ -16,17 +16,13 @@ React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. Stati
 
 ## Setup
 
-Needs Bun and the `php` CLI. The server reads `server/.env`; the client reads no `.env`, and until the [refactor](docs/ARCHITECTURE.md#the-refactor) is done it gets two public keys from `config.php`.
+Needs only Bun. The server reads `server/.env`; the client reads no `.env`.
 
 ```bash
 cp server/.env.example server/.env
 ```
 
-```bash
-cp scripts/php/config.example.php scripts/php/config.php
-```
-
-Fill in the Supabase URL and publishable key in both (see [Keys](#keys)). Then start the server:
+Fill in the Supabase URL and publishable key (see [Keys](#keys)). The app starts without the other keys; Growth and Pulse need theirs. Then start the server:
 
 ```bash
 bun install --cwd server
@@ -52,19 +48,16 @@ Open http://localhost:5173. Google sign-in works only on that port.
 
 | Name | Where | Purpose | Get it from |
 |------|-------|---------|-------------|
-| `supabase_url`, `supabase_publishable_key` | `config.php` | the browser's Supabase connection (public) | Supabase → Project Settings → API |
-| `supabase_service_key` | `config.php` | secret; nothing reads it today | same page |
-| `resend_api_key`, `resend_from` | `config.php` | secret; nothing reads them today | Resend dashboard |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the same two public values, for the server | same page |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
 | `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
 | `VITE_API_URL` | the client build | address of the server; `http://localhost:4000` without it | — |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
-| `GEMINI_API_KEY` | edge function secret, `server/.env` | assistant | [Google AI Studio](https://aistudio.google.com/apikey) |
+| `GEMINI_API_KEY` | `server/.env`; for the live site also an edge function secret | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
 | `META_SYSTEM_USER_TOKEN` | `server/.env`; for the live site also an edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
 | `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 | `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` | GitHub Actions secrets | deploy | Hostinger hPanel |
 
-Edge function secrets: copy `supabase/functions/.env.example`, then see [DEPLOY](docs/DEPLOY.md#edge-functions).
+The live site still has its own keys until go-live: [DEPLOY](docs/DEPLOY.md#keys).
 
 ## Database
 
@@ -100,9 +93,9 @@ client/               the app, with its own package.json
   test/               Vitest tests, one folder per area
 server/               the Express server, with its own package.json
   index.js            starts it, lists the routes, turns errors into messages
-  routes/ controllers/ lib/ test/
-supabase/             migrations and two edge functions
-scripts/              PHP key loader, old migrations
+  routes/ controllers/ lib/ growth/ assistant/ test/
+supabase/             migrations
+scripts/              old migrations
 docs/                 documentation
 ```
 
@@ -117,7 +110,7 @@ Brand values: [client/brand_manifest.js](client/brand_manifest.js).
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | how it works, code layout, data, decisions |
 | [DESIGN](docs/DESIGN.md) | UI components and patterns |
 | [SECURITY](docs/SECURITY.md) | login, roles, access rules |
-| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, edge functions, connecting Meta and Google |
+| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, connecting Meta and Google |
 | [TASKS](docs/TASKS.md) | status and to-dos |
 
 This repository is public: never commit secrets.

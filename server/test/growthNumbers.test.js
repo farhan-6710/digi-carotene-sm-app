@@ -17,7 +17,7 @@ const callsTo = (calls, start) => calls.filter((call) => call.path.startsWith(st
 
 test("every address needs a login and an ad account", async () => {
   const calls = fakeSupabase();
-  for (const path of ["campaigns", "campaigns/1", "campaigns/1/days", "adsets", "adsets/1", "adsets/1/days", "ads", "ads/1", "ads/1/days"]) {
+  for (const path of ["campaigns", "campaigns/1", "adsets/1", "ads/1"]) {
     expect((await send("GET", `/growth/${path}?ad_account_id=${ACCOUNT}`)).statusCode).toBe(401);
     expect((await get(path)).statusCode).toBe(400);
     expect((await get(`${path}?ad_account_id=mine`)).statusCode).toBe(400);
@@ -152,15 +152,4 @@ describe("one ad set and one ad", () => {
     expect((await get(`adsets/s1?ad_account_id=${ACCOUNT}`)).statusCode).toBe(404);
     expect((await get(`ads/a1?ad_account_id=${ACCOUNT}`)).statusCode).toBe(404);
   });
-});
-
-test("the lists of ad sets and ads need their parent, and the days alone may be empty", async () => {
-  const calls = fakeSupabase({ "/rest/v1/": [200, []] });
-  expect((await get(`adsets?ad_account_id=${ACCOUNT}`)).statusCode).toBe(400);
-  expect((await get(`ads?ad_account_id=${ACCOUNT}`)).statusCode).toBe(400);
-  expect(calls).toHaveLength(0);
-
-  for (const path of ["adsets?campaign_id=c1&", "ads?adset_id=s1&", "campaigns/c1/days?", "adsets/s1/days?", "ads/a1/days?"]) {
-    expect((await get(`${path}ad_account_id=${ACCOUNT}`)).json()).toEqual([]);
-  }
 });

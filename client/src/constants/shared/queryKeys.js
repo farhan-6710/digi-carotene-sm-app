@@ -98,6 +98,9 @@ export const QUERY_KEYS = {
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
   SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
 
+  // One chat with Pulse for each campaign, ad set, ad, post or account
+  ASSISTANT_CHAT: (chatScope) => ["assistant-chat", chatScope],
+
   ...TASK_QUERY_KEYS,
   ...GROWTH_QUERY_KEYS,
 };

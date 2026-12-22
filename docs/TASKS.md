@@ -6,7 +6,7 @@ Last updated: 2026-12-23 IST.
 
 ## Next: the refactor
 
-Client and Express server in plain JavaScript, no edge functions ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
+Client and Express server in plain JavaScript ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
 
 - [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server)). Needed at step 8
 - [ ] Signed-in check of step 3 with a real login: Google, password, reset and invite emails on another device, two tabs, sign out, the Account page, and Tasks, chat, attachments, Pulse and Growth after an hour
@@ -26,22 +26,15 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] Signed-in check of the task page and the drawer, on test records, as an admin, a project manager, an SM executive and a client: open by key, by link and with J and K; title and priority with "Undo"; edit and delete; subtasks from the quick line and the dialog; checklist, also turning an item into a subtask; blockers; activity; a task key in a comment and in project chat; the client's list, task and subtask pages
 - [ ] Signed-in check of task comments, files and live updates, on test records, as an admin, a project manager, an SM executive and a client: write, mention, reply, edit and delete a comment; the unread number in the list, and that it goes away; add several files to a task and to a comment, one over 50 MB, then open, download and delete them; two people with the same task open, who see each other's changes without a reload, also after the laptop was asleep
 - [ ] Signed-in check of the Growth accounts and ad numbers, on a test account, as an admin, an SM executive and a client: edit and remove an account, and the account choices and links after it; the campaign list for several periods against Meta and Google (totals can be higher than before: the old list stopped at 1,000 rows); a campaign, ad set and ad page, with previous and next; the same in the client portal
-- [ ] Signed-in check of the Growth overview, content, learning and reports, on a test account (opening a learning tab saves its settings), as an admin, an SM executive and a client: posts, followers and one post with previous and next, for several periods, on Instagram and Facebook; the learning tab of a campaign, ad set and ad; propose a benchmark as an executive, approve and reject it as an admin, save one directly, "Dismiss", the history; a PDF for organic and for ads; ask Pulse about a post, an account and a benchmark
+- [ ] Signed-in check of the Growth overview, content, learning and reports, on a test account (opening a learning tab saves its settings), as an admin, an SM executive and a client: posts, followers and one post with previous and next, for several periods, on Instagram and Facebook; the learning tab of a campaign, ad set and ad; propose a benchmark as an executive, approve and reject it as an admin, save one directly, "Dismiss", the history; a PDF for organic and for ads
 - [ ] Signed-in check of what Growth asks Meta and Google, on a test account, with the keys in `server/.env`, as an admin, an SM executive and a client: connect an Instagram, a Facebook and a Meta Ads account, and one that exists already; Refetch, and compare the numbers with Meta; cancel halfway and close the tab halfway, then look at the old numbers; two people who Refetch the same account; age, gender and placement of a campaign, ad set and ad; a Facebook Page for this month and for 90 days; someone in sales, who may do none of it. Google Ads when its keys are there
-- [ ] 6. Pulse (Growth is done). Then delete the bridge `services/supabaseClient.js`, and all PHP in the repo: `scripts/php/`, the script tag in `index.html` and the PHP plugin in `vite.config.js`
+- [ ] Owner: a value for `GEMINI_API_KEY` in `server/.env`. Without it Pulse only says that it is not set up
+- [ ] Signed-in check of Pulse, with the key in `server/.env`, as an admin, an SM executive and a client: the suggestions, a question about an account, a campaign, an ad set, an ad and a post, and the numbers against the page; a link in an answer; a second question; close the panel or go to another page while it answers; "Start a new chat" while it answers; someone in sales, who may not ask
 - [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Compare every area, client and server, with DayFlow's pattern and [RULES.md](./RULES.md), and remove what is more than it needs. Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
-- [ ] 8. Go live on Vercel and Render, then delete the edge functions, their secrets and the old site on Hostinger with its `config.php`
+- [ ] 8. Go live on Vercel and Render, then remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-the-refactor))
 - [ ] Owner, before step 8: decide on Vercel Pro (the free Hobby plan is for non-commercial use only), and have access to the domain's DNS at Hostinger. The domain is registered at GoDaddy: do not change its nameservers
 - [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
-
-### New names
-
-Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what each one shows before renaming it, and rename anything else like it on the way.
-
-| Now | New | Step |
-|-----|-----|------|
-| `adMasters`, `adsetMasters`, `AssistantMark` | `ads`, `adSets`, `AssistantLogo` | 6 |
 
 ## On hold until the refactor is live
 

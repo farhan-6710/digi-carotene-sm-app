@@ -10,6 +10,5 @@ export const ASSISTANT_SUGGESTIONS = [
   { label: "Which ad set or ad is wasting budget?", icon: LineChart },
 ];
 
-/** Also sent to the assistant edge function in the request context. */
 export const ASSISTANT_NAME = BRAND.assistant.name;
 export const ASSISTANT_SHORTCUT_KEY = "j";

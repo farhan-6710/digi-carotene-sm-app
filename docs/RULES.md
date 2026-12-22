@@ -2,8 +2,6 @@
 
 For every change, in the client and the server. When two options work, take the simpler one. If a rule blocks you, stop and ask the owner.
 
-The app is moving to these rules one area at a time ([where it stands](./ARCHITECTURE.md#the-refactor)). An area that has not moved yet keeps its old pattern: do not mix the two inside one area.
-
 ## Simple first
 
 - **KISS:** the easiest solution that works, that a beginner can read from top to bottom.

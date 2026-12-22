@@ -8,10 +8,10 @@ const { publicKey, privateKey } = await generateKeyPair("ES256");
 const publicJwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "ES256" };
 
 // A login token as Supabase signs them. Pass `key` or `expires` to make a bad one
-export function makeToken({ key = privateKey, expires = "1h" } = {}) {
-  return new SignJWT({ role: "authenticated" })
+export function makeToken({ key = privateKey, expires = "1h", email, userId = USER_ID } = {}) {
+  return new SignJWT({ role: "authenticated", email })
     .setProtectedHeader({ alg: "ES256", kid: "test" })
-    .setSubject(USER_ID)
+    .setSubject(userId)
     .setIssuer(`${process.env.SUPABASE_URL}/auth/v1`)
     .setAudience("authenticated")
     .setExpirationTime(expires)
