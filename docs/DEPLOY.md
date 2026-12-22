@@ -32,6 +32,25 @@ A free Render workspace gets 750 hours a month for all its free services togethe
 
 **GitHub Actions:** add `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so push again after changing it.
 
+## Desktop app, after the refactor
+
+The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Building it needs Rust, on the system you build for (macOS or Windows).
+
+- Local: `bun run tauri:dev` in `client/`, with the server running.
+- Release: set the new version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` in `client/src-tauri/`, then run this in `client/`. The address must be given, because `client/.env` points to your own computer:
+
+```bash
+VITE_API_URL=https://<render address> bun run tauri:build
+```
+
+| Must match | Where |
+|------------|-------|
+| `tauri://localhost,http://tauri.localhost` | added to `CLIENT_ORIGIN` on Render and in `server/.env` |
+| The Render address (`https` and `wss`) and the Supabase address, for file uploads | `csp` in `tauri.conf.json` |
+| `https://digicarotene.in/auth/desktop-oauth-bridge` | Supabase → Authentication → URL Configuration. Google sign-in on the desktop returns through this page |
+
+The app is not signed, so macOS and Windows warn on the first open.
+
 ## How hosting works
 
 The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger account**, served at [digicarotene.in](https://digicarotene.in). There is no Node server and no `.env`.

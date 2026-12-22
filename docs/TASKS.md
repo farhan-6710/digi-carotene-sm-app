@@ -9,7 +9,7 @@ Last updated: 2026-12-22 IST.
 Client and Express server in plain JavaScript, no edge functions ([what changes](./ARCHITECTURE.md#the-refactor)). On the `dev` branch, with no database changes.
 
 - [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server-after-the-refactor)). Needed at step 8
-- [ ] 1. Move the app to `client/` and convert it to JavaScript, the 17 shadcn files too (`.tsx` to `.jsx`, and `"tsx": false` in `components.json`, which is `true` now)
+- [ ] 1. Move the app to `client/` and convert it to JavaScript, the 17 shadcn files too (`.tsx` to `.jsx`, and `"tsx": false` in `components.json`, which is `true` now). Tests move to Vitest in `client/test/`
 - [ ] 2. New folders and simple names for the shared parts
 - [ ] 3. Server base and login
 - [ ] 4. Move each area to the API and give it simple names, simplest area first
@@ -17,6 +17,8 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] 6. Growth and Pulse
 - [ ] 7. Clean up, then check every role
 - [ ] 8. Go live, then delete the edge functions, their secrets and the PHP key loader
+- [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-the-refactor))
+- [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 
 ### New names
 
