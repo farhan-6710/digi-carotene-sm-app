@@ -11,13 +11,14 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server)). Needed at step 8
 - [ ] Signed-in check of step 3 with a real login: Google, password, reset and invite emails on another device, two tabs, sign out, the Account page, and Tasks, chat, attachments, Pulse and Growth after an hour
 - [ ] Signed-in check of clients and team members, on test records: list, add, edit, delete and bulk delete; a login linked by email; the second question for a member who still has work; assigning and ending projects and plans; client history and sales history; the client and member pickers in other areas; the client portal; a role other than admin
-- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members
+- [ ] Signed-in check of notifications and to-dos, on test records: the number on the bell, dismiss, approve and reject as an admin and as a project manager, a new task and a new approval request reaching another member; to-dos on the dashboard and in the Work panel: add, edit, complete, search, delete
+- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos
 - [ ] 5. Tasks, with live updates and attachments
 - [ ] 6. Growth and Pulse. Then delete the bridge `services/supabaseClient.js`, and all PHP in the repo: `scripts/php/`, the script tag in `index.html` and the PHP plugin in `vite.config.js`
-- [ ] 7. Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
+- [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
 - [ ] 8. Go live on Vercel and Render, then delete the edge functions, their secrets and the old site on Hostinger with its `config.php`
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-the-refactor))
-- [ ] Owner, before step 8: a Vercel account (the free Hobby plan is for non-commercial use only) and access to the domain's DNS in Cloudflare
+- [ ] Owner, before step 8: decide on Vercel Pro (the free Hobby plan is for non-commercial use only), and have access to the domain's DNS at Hostinger. The domain is registered at GoDaddy: do not change its nameservers
 - [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 
 ### New names
@@ -27,7 +28,7 @@ Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what ea
 | Now | New | Step |
 |-----|-----|------|
 | `isDirty` in the CRM settings | `hasUnsavedChanges` | 4 |
-| `postsDirectory`, `projectsDirectory` and the other `…Directory` constants | `postsTable`, `projectsTable`, … | 4–5 |
+| `postsDirectory`, `projectsDirectory`, `postApprovalsDirectoryConfig` and the other `…Directory` constants | `postsTable`, `projectsTable`, `postApprovalsTable`, … | 4–5 |
 | `projectStoreService`, `projectSeatsService` | `projectsService`, `projectTeamService` | 4 |
 | `MyDay…`, `useMyDayQuery` | `Today…` (the page is called Today) | 4 |
 | `useLeadCloseFlow`, `LeadCloseFlowDialogs` | `useCloseLead`, `CloseLeadDialogs` | 4 |

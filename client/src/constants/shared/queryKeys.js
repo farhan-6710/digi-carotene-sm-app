@@ -14,4 +14,12 @@ export const QUERY_KEYS = {
   TEAM_MEMBERS: ["team-members"],
   TEAM_MEMBER: (memberId) => ["team-members", "one", memberId],
   TEAM_MEMBER_WORK: (memberId) => ["team-members", "work", memberId],
+
+  // The bell and the Notifications page also show the pending approvals, which depend on who reviews them
+  NOTIFICATIONS: ["notifications"],
+  NOTIFICATIONS_LIST: ["notifications", "list"],
+  NOTIFICATIONS_COUNT: (teamMemberId, teamRole) => ["notifications", "count", teamMemberId, teamRole],
+  NOTIFICATIONS_APPROVALS: (teamMemberId, teamRole) => ["notifications", "approvals", teamMemberId, teamRole],
+
+  TODOS: ["todos"],
 };

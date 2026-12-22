@@ -3,7 +3,6 @@ import { PROJECT_COMMITMENTS_PATH } from "@/constants/projects/projectCommitment
 import { DateFilters } from "@/components/shared/DateFilters";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { useDateFilters } from "@/hooks/shared/useDateFilters";
-import { TeamMyTodosCard } from "@/components/dashboard/TeamMyTodosCard";
 import { TeamNeedsAttention } from "@/components/dashboard/TeamNeedsAttention";
 import { TeamTodaysPosts } from "@/components/dashboard/TeamTodaysPosts";
 import { TeamPostingChart } from "@/components/dashboard/TeamPostingChart";
@@ -14,6 +13,8 @@ import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { TeamCrmStatCards } from "@/components/dashboard/TeamCrmStatCards";
 import { StatsCards } from "@/components/shared/StatsCards";
+import { TodoList } from "@/components/todos/TodoList";
+import { TEAM_DASHBOARD_POST_LIST_MAX_HEIGHT } from "@/constants/dashboard/teamDashboardPosts";
 
 export function TeamDashboardPage() {
   const { filter, dateFilterProps } = useDateFilters();
@@ -88,7 +89,9 @@ export function TeamDashboardPage() {
             isLoading={isLoading}
             error={error}
           />
-          <TeamMyTodosCard />
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+            <TodoList listClassName={TEAM_DASHBOARD_POST_LIST_MAX_HEIGHT} />
+          </div>
         </PageContent>
       </div>
     </PageContent>

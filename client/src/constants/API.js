@@ -43,4 +43,17 @@ export const API_URL = {
   CREATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.POST },
   UPDATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.PUT },
   DELETE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.DELETE },
+
+  // Notifications
+  GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
+  GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },
+  CREATE_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.POST },
+  MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PUT },
+  MARK_RELATED_NOTIFICATIONS_READ: { url: `${BASE}/notifications/related`, type: REQUEST_TYPE.PUT },
+
+  // To-dos
+  GET_TODOS: { url: `${BASE}/todos`, type: REQUEST_TYPE.GET },
+  CREATE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.POST },
+  UPDATE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.PUT },
+  DELETE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.DELETE },
 };

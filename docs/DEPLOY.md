@@ -80,7 +80,7 @@ The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger ac
 
 ## Keys
 
-Names, purpose and where to get each: [README](../README.md#keys). Site keys live in `config.php`: on the server in `public_html/php/`, locally in `scripts/php/` (gitignored). `FTP_HOST` is the FTP host or IP from hPanel, not the Cloudflare-proxied domain.
+Names, purpose and where to get each: [README](../README.md#keys). Site keys live in `config.php`: on the server in `public_html/php/`, locally in `scripts/php/` (gitignored). `FTP_HOST` is the FTP host or IP from hPanel, not the site's own domain.
 
 ## Database migrations
 

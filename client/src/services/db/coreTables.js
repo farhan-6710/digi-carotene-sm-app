@@ -3,7 +3,7 @@ import { PROJECT_MESSAGE_SELECT, SUBTASK_SELECT } from "@/services/db/messageSel
 import { ASSIGNMENT_SELECT, DEV_ASSIGNMENT_SELECT, DEV_PROJECT_SELECT, OTHER_ASSIGNMENT_SELECT, OTHER_PROJECT_SELECT, PROJECT_SELECT } from "@/services/db/projectSelects";
 import { TASK_SELECT } from "@/services/db/taskSelects";
 
-/** Team, clients, projects, posts, plans, tasks, chat, todos. */
+/** Team, clients, projects, posts, plans, tasks, chat. */
 export const CORE_TABLES = {
   TEAM_MEMBERS: {
     TABLE: "team_members",
@@ -42,11 +42,6 @@ export const CORE_TABLES = {
   POST_APPROVAL_REQUESTS: {
     TABLE: "post_approval_requests",
     SELECT: APPROVAL_SELECT,
-  },
-  NOTIFICATIONS: {
-    TABLE: "notifications",
-    SELECT:
-      "id, recipient_team_member_id, notification_type, title, message, status, related_id, created_at, read_at",
   },
   PRODUCTION_PLANS: {
     TABLE: "production_plans",
@@ -98,10 +93,5 @@ export const CORE_TABLES = {
   SUBTASKS: {
     TABLE: "tasks",
     SELECT: SUBTASK_SELECT,
-  },
-  TEAM_TODOS: {
-    TABLE: "team_todos",
-    SELECT:
-      "id, team_member_id, title, description, eta_date, eta_time, status, created_at, updated_at",
   },
 };

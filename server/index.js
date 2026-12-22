@@ -6,8 +6,10 @@ import { handleErrors } from "./lib/handleErrors";
 import { requireUser } from "./lib/requireUser";
 import auth from "./routes/auth";
 import clients from "./routes/clients";
+import notifications from "./routes/notifications";
 import profile from "./routes/profile";
 import teamMembers from "./routes/teamMembers";
+import todos from "./routes/todos";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -39,6 +41,8 @@ app.use(requireUser);
 app.use("/profile", profile);
 app.use("/clients", clients);
 app.use("/team-members", teamMembers);
+app.use("/notifications", notifications);
+app.use("/todos", todos);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "This address does not exist." });
