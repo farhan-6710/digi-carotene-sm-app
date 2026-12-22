@@ -6,7 +6,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
-import { TagInput } from "@/components/crm/TagInput";
+import { TagInput } from "@/components/shared/TagInput";
 
 /** Service interest · Deal (type + value) · Industry · City · Tags · First note. */
 export function LeadDialogDetailFields({

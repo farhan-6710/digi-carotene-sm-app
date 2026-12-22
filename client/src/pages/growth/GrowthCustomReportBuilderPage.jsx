@@ -3,11 +3,11 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
 import { CustomReportBuilderForm } from "@/components/growth/custom-report/CustomReportBuilderForm";
+import { EmailReportDialog } from "@/components/growth/custom-report/EmailReportDialog";
 import { PageContent } from "@/components/layout/PageContent";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { REPORT_FILE_PREFIX } from "@/constants/growth/reports/customReport";
-import { EMAILS_OFF_MESSAGE } from "@/constants/shared/emailsOff";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
 import { buildCustomReport } from "@/utils/growth/reports/buildCustomReport";
@@ -31,6 +31,7 @@ export function GrowthCustomReportBuilderPage() {
       endDate: today,
     };
   });
+  const [isEmailOpen, setIsEmailOpen] = useState(false);
   const isOrganic = values.kind === "organic";
 
   // Fetch the organic or the ad accounts
@@ -40,9 +41,14 @@ export function GrowthCustomReportBuilderPage() {
   });
   const accounts = (accountsQuery.data ?? NO_ACCOUNTS).filter((account) => account.platform === values.platform);
 
-  // Load the numbers and make the PDF in the browser. The finished PDF is report.data
+  // Load the numbers and make the PDF in the browser. The finished report is report.data: { pdf, from, to, accountCount }
   const report = useMutation({
-    mutationFn: async (input) => buildCustomReportPdfBlob(await buildCustomReport(input)),
+    mutationFn: async (input) => ({
+      pdf: await buildCustomReportPdfBlob(await buildCustomReport(input)),
+      from: input.from,
+      to: input.to,
+      accountCount: input.accountIds.length,
+    }),
   });
 
   // Any change to the form throws the finished PDF away, as it no longer fits
@@ -62,7 +68,7 @@ export function GrowthCustomReportBuilderPage() {
     report.mutate(
       { kind: values.kind, accountIds: values.selectedAccountIds, from, to },
       {
-        onSuccess: () => showToast("success", "Report PDF ready to download."),
+        onSuccess: () => showToast("success", "Report PDF ready — download or email it."),
         onError: (error) => showToast("error", error.message),
       },
     );
@@ -92,9 +98,11 @@ export function GrowthCustomReportBuilderPage() {
         onPeriodChange={(periodId) => changeForm(withPeriodId(values, periodId))}
         onDateChange={(field, date) => changeForm({ ...values, [field]: date })}
         onGenerate={generate}
-        onDownload={() => downloadBlob(report.data, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`)}
-        onOpenEmail={() => showToast("info", EMAILS_OFF_MESSAGE)}
+        onDownload={() => downloadBlob(report.data.pdf, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`)}
+        onOpenEmail={() => setIsEmailOpen(true)}
       />
+
+      <EmailReportDialog report={report.data} open={isEmailOpen} onOpenChange={setIsEmailOpen} />
     </PageContent>
   );
 }

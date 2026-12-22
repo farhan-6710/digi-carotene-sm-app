@@ -3,14 +3,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { Button } from "@/components/ui/button";
 import { VENUE_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
-import { EMAILS_OFF_MESSAGE } from "@/constants/shared/emailsOff";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { createLeadMeeting } from "@/services/crm/leadActivitiesService";
+import { showMeetingSaved } from "@/utils/crm/showMeetingSaved";
 import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -31,7 +32,7 @@ export function LeadComposerMeetingForm({ leadId, defaultOwnerId }) {
   const [attendeeIds, setAttendeeIds] = useState([]);
   const [ownerId, setOwnerId] = useState(defaultOwnerId);
 
-  // Save the meeting using the leads API
+  // Save the meeting using the leads API. The server then emails the attendees
   const meetingMutation = useMutation({
     mutationFn: () => {
       const from = fromPickerValue(times.from);
@@ -48,9 +49,8 @@ export function LeadComposerMeetingForm({ leadId, defaultOwnerId }) {
         attendee_ids: attendeeIds,
       });
     },
-    onSuccess: () => {
-      if (attendeeIds.length) showToast("info", `${EMAILS_OFF_MESSAGE} No invite sent.`);
-      showToast("success", "Meeting scheduled.");
+    onSuccess: (invites) => {
+      showMeetingSaved(attendeeIds.length > 0, invites);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       setAttendeeIds([]);
     },
@@ -96,6 +96,7 @@ export function LeadComposerMeetingForm({ leadId, defaultOwnerId }) {
           disabled={isSaving || !title.trim() || !times.from || !times.to}
           onClick={() => meetingMutation.mutate()}
         >
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Schedule meeting
         </Button>
       </div>

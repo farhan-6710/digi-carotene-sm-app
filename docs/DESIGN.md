@@ -20,7 +20,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 - Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `client/src/components/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `components/ui/` holds shadcn files only.
 - App building blocks in `client/src/components/shared/`: `PageHeader`, `StatsCards`, `DataTable` + `TablePagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `TableFilters` + `TableSearchInput`, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `UserAvatar`.
 - The frame around every page in `client/src/components/layout/`: `SidebarLayout`, `Sidebar`, `HeaderSearch`, `HeaderAccountMenu`, `PageLayout`, `PageContent`, `PageTransition`, `SignOutConfirmationModal`.
-- Form controls in `client/src/components/shared/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`. A control used by one area lives in that area's folder (for example `components/crm/TagInput`).
+- Form controls in `client/src/components/shared/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`, `TagInput` (tags or email addresses). A control used by one area lives in that area's folder (for example `components/crm/LeadSelectField`).
 - Icons: `lucide-react` only.
 - Charts: Recharts through shadcn `chart.jsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `components/shared/`.
 - Toasts: `sonner` through `showToast`.

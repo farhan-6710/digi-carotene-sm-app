@@ -1,5 +1,5 @@
 // Every chat with Pulse in this tab, by what was open: { sessions: { [chatScope]: { messages, history } } }.
-// They survive a reload and go when the tab closes
+// They survive a reload and go when the tab closes, or when someone signs out
 const STORAGE_KEY = "digi-carotene-pulse-chats";
 
 const toList = (value) => (Array.isArray(value) ? value : []);
@@ -24,5 +24,14 @@ export function saveChat(chatScope, { messages, history }) {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ sessions }));
   } catch {
     // The browser blocks storage or it is full: the chat still works until the page is left
+  }
+}
+
+// Removes every chat, so the next person who signs in in this tab can't read them
+export function removeChats() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // The browser blocks storage, so there is nothing to remove
   }
 }

@@ -87,7 +87,9 @@ app.use("/task-saved-views", requireUser, taskSavedViews);
 app.use("/tasks", requireUser, tasks);
 app.use(handleErrors);
 
-export function send(method, url, { body, token, address = "10.0.0.1" } = {}) {
+// `type` is the content type of a body that is not JSON
+export function send(method, url, { body, token, type, address = "10.0.0.1" } = {}) {
   const headers = token ? { authorization: `Bearer ${token}` } : {};
+  if (type) headers["content-type"] = type;
   return inject(app, { method, url, payload: body, headers, remoteAddress: address });
 }

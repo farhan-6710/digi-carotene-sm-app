@@ -38,6 +38,9 @@ export const GROWTH_API = {
   UPDATE_BENCHMARK_STATUS: { url: `${BASE}/growth/benchmarks`, type: REQUEST_TYPE.PUT },
   DISMISS_NEW_BEST: { url: `${BASE}/growth/benchmarks`, type: REQUEST_TYPE.PUT },
 
+  // The PDF of the Custom Report Builder, by email
+  EMAIL_REPORT: { url: `${BASE}/growth/report-emails`, type: REQUEST_TYPE.POST },
+
   // Ad numbers
   GET_CAMPAIGNS: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },
   GET_CAMPAIGN: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },

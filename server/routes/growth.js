@@ -1,4 +1,4 @@
-import { Router } from "express";
+import express, { Router } from "express";
 
 import {
   deleteAdAccount,
@@ -25,9 +25,11 @@ import {
   getOrganicAccounts,
   updateOrganicAccount,
 } from "../controllers/growthOrganicAccountsController";
+import { emailReport, sayReportTooLarge } from "../controllers/growthReportEmailsController";
 import { syncAdAccount, syncOrganicAccount } from "../controllers/growthSyncController";
 import { checkAdAccountId } from "../lib/checkAdAccountId";
 import { checkId } from "../lib/checkId";
+import { emailLimit } from "../lib/rateLimits";
 
 // Addresses for Growth, under /growth
 const router = Router();
@@ -53,6 +55,11 @@ router.get("/instagram-profiles", getInstagramProfiles);
 router.get("/instagram-posts", getInstagramPosts);
 router.get("/instagram-posts/:postId", getInstagramPost);
 router.get("/instagram-followers", getInstagramFollowers);
+
+// The PDF comes as a form with a file, not as JSON, so it has its own limit and is read here, after the login check
+const readReportForm = express.raw({ type: "multipart/form-data", limit: "6mb" });
+router.post("/report-emails", emailLimit, readReportForm, emailReport);
+router.use("/report-emails", sayReportTooLarge);
 
 // What a campaign or ad set is judged by. `level` says which of the two: campaign or adset
 router.post("/kpi-settings", createKpiSettings);

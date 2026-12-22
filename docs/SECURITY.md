@@ -9,8 +9,9 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
-- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Pulse: 100 questions per user.
+- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees and reports together).
 - Invites are only for signed-in team members.
+- Emails: a meeting invite goes only to addresses in `team_members`, read as the person who saves the meeting. A Growth report goes to any address, so only the team except sales may send one (`is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
 - Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.

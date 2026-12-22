@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import {
   isDuplicateTag,
   normalizeTagInput,
-} from "@/utils/crm/tagInputUtils";
+} from "@/utils/shared/tagInputUtils";
 
 const containerClassName = cn(
   "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-ring/60 bg-background px-2 py-1.5 text-sm shadow-xs transition-colors",
@@ -21,6 +21,7 @@ export function TagInput({
   disabled = false,
   label,
   placeholder = "Type a tag and press Enter",
+  inputMode,
 }) {
   const [draft, setDraft] = useState("");
 
@@ -76,6 +77,7 @@ export function TagInput({
         <input
           id={id}
           type="text"
+          inputMode={inputMode}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}

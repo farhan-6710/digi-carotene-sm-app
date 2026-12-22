@@ -226,7 +226,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
 | `GET /leads/:id` | one lead with everything on its timeline |
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
-| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline |
+| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
 | `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
 | `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
@@ -365,6 +365,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
 | Growth learning tabs | `LearningPageLayout` with a `level` and an `itemId`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
 | The Growth PDF report | `utils/growth/reports/buildCustomReport` |
+| Type several addresses or tags | `components/shared/TagInput` |
 | Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
 | Age, gender and placement numbers | `hooks/growth/campaigns/useAdBreakdown` |
 
@@ -390,8 +391,10 @@ On the server, in `server/lib/`:
 | The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Answer a long job in parts, and stop it when the browser goes away | `sendSteps` |
 | Call Meta or Google Ads | `getFromMeta` and `getAllFromMeta` (follows all pages) from `callMeta`, `searchGoogle` from `callGoogle`, in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
+| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml` |
+| A day as people read it, or the exact moment of a day and time in India | `formatDay`, `toExactTime` from `indiaTime` |
 | Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
-| Test an endpoint without the database, Meta, Google or Gemini | `fakeSupabase` and `fakeProviders` in `server/test/` |
+| Test an endpoint without the database, Meta, Google, Gemini or Resend | `fakeSupabase`, `fakeProviders` and `fakeEmail` in `server/test/` |
 
 ## Growth data
 
@@ -457,6 +460,21 @@ Everything that calls Meta or Google is in `server/growth/`: plain functions, on
 - "Today" is the day in India, also on a server in another time zone. A Facebook Page shows the part of the chosen period that lies in the last 90 days, without today.
 - When Meta refuses one Instagram number, it counts as 0. An expired key, a limit or a cancel stops the load.
 
+## Emails
+
+The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`). Login emails come from Supabase.
+
+| Email | Sent by | To |
+|-------|---------|-----|
+| Meeting invite with a calendar file | `POST /leads/:id/meetings`, after saving | the attendees, at their address in `team_members`, one email each |
+| Growth report | `POST /growth/report-emails`, a form with `to` (once for each address), `from_date`, `to_date`, `account_count` and the file `pdf` | 1 to 10 addresses that the user types. They see each other |
+
+- **A failed invite never undoes the meeting.** The answer has `invites_sent`, `invites_failed` and `invite_error`, and the form says what happened. An attendee without an address is skipped.
+- **The calendar file** (`lib/calendarFile.js`) has the meeting's own times, written in UTC. It is a `PUBLISH` file: "here is an event, add it". A `REQUEST` needs an organizer, and the answers would go to our sender address, which nobody reads.
+- **The report** is made in the browser. It is sent as a form with a file, not as JSON, so the 1 MB limit of every other address stays, and the file is read only after the login check. The PDF can be up to 5 MB; a real one is far below 1 MB. The server gives it its name.
+- Port 2465, because Render blocks 465 and 587 on free servers. A connection that does not answer is given up after 10 to 20 seconds.
+- Resend's free plan stops at 100 emails a day and 3,000 a month, together with the login emails when both use one account. Each address counts.
+
 ## Pulse
 
 The assistant behind the round button on the Growth pages, in both portals. Everything it does is in `server/assistant/`; the browser only shows the chat.
@@ -469,7 +487,7 @@ The assistant behind the round button on the Growth pages, in both portals. Ever
 - **The answer** comes in parts, like [Refetch](#meta-and-google): `{ text }` for each piece of text, `{ contents }` for each finished step with data, and a last line with `result` or `error`. Because the steps arrive on the way, an answer that fails halfway still leaves a chat that can go on.
 - **Tools** only read, with the same queries as the pages and as the signed-in user. A tool that fails is an answer to Gemini, not an error on the screen. A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`.
 - The server decides which portal the links in an answer open.
-- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. The database holds none.
+- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. The database holds none.
 - "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel or going to another page does not: a toast says when the answer is there.
 - The history has 30 entries at most. The client leaves out the oldest questions; the server refuses a longer one.
 - The model is free and fixed in `askGemini`. When its daily quota is used up, Pulse says so.
@@ -520,7 +538,7 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
 | Subtasks one level deep; clients are never assignees | Not recorded |
 | A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
-| No emails, reminders or digests since 2026-12-08 | Removed. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
+| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
 
 ## Gotchas
 
