@@ -35,7 +35,7 @@ export function SidebarLayout({
         <div className="grid min-h-0 min-w-0 w-full flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden">
           <motion.header
             {...HEADER_MOTION}
-            className="flex h-16 w-full shrink-0 items-center gap-4 border-b border-border/60 bg-card px-4 sm:px-6"
+            className="flex h-16 w-full shrink-0 items-center gap-4 border-b border-border bg-card px-4 sm:px-6"
           >
             <Button
               type="button"

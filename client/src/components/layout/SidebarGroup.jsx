@@ -60,7 +60,7 @@ export function SidebarGroup({
       </button>
 
       {open ? (
-        <div className="relative ml-4 space-y-0.5 border-l border-sidebar-border/70 py-0.5 pl-3">
+        <div className="relative ml-4 space-y-0.5 border-l border-border py-0.5 pl-3">
           {children.map((child) => {
             const childActive = routePath(child.to) === activeChildPath;
 
