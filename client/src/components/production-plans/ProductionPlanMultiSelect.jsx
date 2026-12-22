@@ -6,6 +6,7 @@ import { fetchProductionPlans } from "@/services/production-plans/productionPlan
 import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
+// Picks one or more production plans. excludePlanIds: plans to leave out of the list
 export function ProductionPlanMultiSelect({
   value,
   onChange,

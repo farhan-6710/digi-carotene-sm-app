@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
 
+// The details of a production plan at the top of its page
 export function ProductionPlanSummaryCard({
   plan,
 }) {

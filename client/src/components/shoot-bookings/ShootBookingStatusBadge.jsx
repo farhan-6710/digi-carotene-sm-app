@@ -4,6 +4,7 @@ import {
 } from "@/constants/shoot-bookings/shootBookings";
 import { cn } from "@/lib/utils";
 
+// The status of a shoot as a coloured label
 export function ShootBookingStatusBadge({ status }) {
   return (
     <span

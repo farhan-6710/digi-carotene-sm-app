@@ -1,3 +1,4 @@
+// The booking rules, to show only free times. The server checks them again with the same numbers (lib/shootSlots.js)
 /** Studio hours a client can book within (24h "HH:mm"). */
 export const SHOOT_DAY_START = "08:00";
 export const SHOOT_DAY_END = "22:00";
@@ -36,10 +37,8 @@ export const shootBookingStatusFilterOptions = [
 export const SHOOT_ACTION_BUTTON_CLASS =
   "size-8 rounded-lg text-muted-foreground hover:text-foreground";
 
-export const SHOOT_SLOT_TAKEN_MESSAGE =
-  "That time was just booked by someone else. Please pick another slot.";
-
-export const shootBookingsDirectoryConfig = {
+// Column widths and columns of the shoots table in the client portal
+export const SHOOT_BOOKINGS_TABLE = {
   gridClass:
     "grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_5rem]",
   columns: [
@@ -52,7 +51,8 @@ export const shootBookingsDirectoryConfig = {
   ],
 };
 
-export const teamShootBookingsDirectoryConfig = {
+// Column widths and columns of the shoots table for the team, with the client
+export const TEAM_SHOOT_BOOKINGS_TABLE = {
   gridClass:
     "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_9rem]",
   columns: [

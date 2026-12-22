@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 
-/** "Shoot completed" switch for those who may set it; a read-only "Yes" for others once done. */
+// "Shoot completed" switch for those who may set it; a read-only "Yes" for others once done.
 export function ContentShootCompleted({
   canEdit,
   canToggle,

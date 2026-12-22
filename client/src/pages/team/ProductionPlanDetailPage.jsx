@@ -1,36 +1,54 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { MoveContentsToProjectDialog } from "@/components/production-plans/MoveContentsToProjectDialog";
-import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
+import { PageContent } from "@/components/layout/PageContent";
+import { ProductionPlanContentsSection } from "@/components/production-plans/ProductionPlanContentsSection";
 import { ProductionPlanDetailActions } from "@/components/production-plans/ProductionPlanDetailActions";
-import { ProductionPlanDialog } from "@/components/production-plans/ProductionPlanDialog";
+import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoutes";
-import { useProductionPlanDetailPage } from "@/hooks/production-plans/useProductionPlanDetailPage";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useDraftPlanContent } from "@/hooks/production-plans/useDraftPlanContent";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchProductionPlanById } from "@/services/production-plans/productionPlansService";
+import { canGenerateShareLink } from "@/utils/share/shareAccess";
 import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
 
 const backButton = <BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />;
 
+// A production plan: its details and its contents
 export function ProductionPlanDetailPage() {
-  const { planId = "" } = useParams();
+  const { planId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const page = useProductionPlanDetailPage(planId);
-  const { plan, move, draft, contentActions } = page;
-  const { openEditDialog, dialog } = page.planDialog;
+  const { can } = usePermissions();
+  const { teamRole, teamMemberId } = useAuth();
+  const canEditPlan = can("productionPlans.update");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const draft = useDraftPlanContent(planId);
 
-  if (page.isLoading) return <DetailPageLoading backButton={backButton} />;
+  // Fetch the plan with its contents
+  const planQuery = useQuery({
+    queryKey: QUERY_KEYS.PRODUCTION_PLAN(planId),
+    queryFn: () => fetchProductionPlanById(planId),
+  });
+  const plan = planQuery.data;
+  const error = planQuery.error?.message;
+  const reload = () => void planQuery.refetch();
+
+  if (planQuery.isPending) return <DetailPageLoading backButton={backButton} />;
 
   if (!plan) {
     return (
       <section className="space-y-4">
         <PageHeader backButton={backButton} />
-        <ErrorBanner message={page.error ?? "Production plan not found."} />
+        <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
       </section>
     );
   }
@@ -44,61 +62,25 @@ export function ProductionPlanDetailPage() {
         actions={
           <ProductionPlanDetailActions
             plan={plan}
-            canEditPlan={page.canEditPlan}
-            canAddContent={page.canEditContent}
-            canShare={page.canShare}
-            onEditPlan={() => openEditDialog(plan)}
+            canEditPlan={canEditPlan}
+            canShare={canGenerateShareLink(teamRole, teamMemberId, plan.manager_id)}
+            onEditPlan={() => setIsFormOpen(true)}
             onAddContent={draft.startDraft}
           />
         }
       />
 
-      {page.error ? <ErrorBanner message={page.error} /> : null}
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
       <ProductionPlanSummaryCard plan={plan} />
+      <ProductionPlanContentsSection plan={plan} draft={draft} />
 
-      <ProductionPlanContentsList
-        contents={page.contents}
-        isLoading={false}
-        canEdit={page.canEditContent}
-        canEditManagerApproval={page.canEditManagerApproval}
-        canEditShootInchargeApproval={page.canEditShootInchargeApproval}
-        canEditClientApproval={page.canEditManagerApproval}
-        canEditShootCompleted={page.canEditShootCompleted}
-        canMoveToPosts={page.canMoveToPosts}
-        selectedContentIds={move.selectedIds}
-        onToggleContentSelected={move.toggleContentSelected}
-        onToggleSelectAllEligible={move.toggleSelectAllEligible}
-        onOpenMoveTo={() => void move.openMoveTo()}
-        draftContent={draft.draftContent}
-        draftFocusKey={draft.draftFocusKey}
-        onSave={contentActions.saveContent}
-        onDuplicate={contentActions.duplicateContent}
-        onDelete={contentActions.deleteContent}
-        onDiscardDraft={draft.discardDraft}
-      />
-
-      <MoveContentsToProjectDialog
-        open={move.moveOpen}
-        onOpenChange={move.setMoveOpen}
-        selectedCount={move.selectedIds.length}
-        projects={move.projects}
-        isLoadingProjects={move.isLoadingProjects}
-        isMoving={move.isMoving}
-        onConfirm={(projectId) => void move.moveToProject(projectId)}
-      />
-
-      {page.canEditPlan ? (
-        <ProductionPlanDialog
-          {...dialog}
-          onDelete={
-            dialog.onDelete
-              ? async () => {
-                  await dialog.onDelete?.();
-                  navigateBackOrFallback(navigate, location, PRODUCTION_PLANNER_PATH);
-                }
-              : undefined
-          }
+      {canEditPlan ? (
+        <ProductionPlanFormDialog
+          plan={plan}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+          onDeleted={() => navigateBackOrFallback(navigate, location, PRODUCTION_PLANNER_PATH)}
         />
       ) : null}
     </PageContent>

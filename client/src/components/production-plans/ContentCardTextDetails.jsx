@@ -6,10 +6,10 @@ import { buildContentTextInputs } from "@/components/production-plans/buildConte
 import {
   CONTENT_CONTEXT_PREVIEW_LINES,
   CONTENT_SCRIPT_PREVIEW_LINES,
-} from "@/constants/production-plans/productionPlannerDirectory";
+} from "@/constants/production-plans/planContents";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
-/** Title, pillar, shoot date, context, script and reference link. */
+// Title, pillar, shoot date, context, script and reference link.
 export function ContentCardTextDetails(props) {
   const { content, editingDetails, expandDetails } = props;
   const shootDate = parseUrlDateParam(content.shoot_date);

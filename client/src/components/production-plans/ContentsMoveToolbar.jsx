@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 
-/** "Select all shoot-completed" and "Move to" above the content cards. */
+// "Select all shoot-completed" and "Move to" above the content cards.
 export function ContentsMoveToolbar({ eligibleCount, allSelected, selectedCount, onToggleAll, onMove }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-6 py-3">

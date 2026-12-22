@@ -11,9 +11,11 @@ import notifications from "./routes/notifications";
 import otherProjects from "./routes/otherProjects";
 import postApprovals from "./routes/postApprovals";
 import posts from "./routes/posts";
+import productionPlans from "./routes/productionPlans";
 import profile from "./routes/profile";
 import projectAssignments from "./routes/projectAssignments";
 import projects from "./routes/projects";
+import shootBookings from "./routes/shootBookings";
 import teamMembers from "./routes/teamMembers";
 import todos from "./routes/todos";
 
@@ -53,6 +55,8 @@ app.use("/projects/other", otherProjects);
 app.use("/projects", projectAssignments);
 app.use("/posts", posts);
 app.use("/post-approvals", postApprovals);
+app.use("/production-plans", productionPlans);
+app.use("/shoot-bookings", shootBookings);
 app.use("/notifications", notifications);
 app.use("/todos", todos);
 

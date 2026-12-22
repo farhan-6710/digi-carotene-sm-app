@@ -5,6 +5,8 @@ import {
   getBookableRange,
   getEndOptions,
   getStartOptions,
+  isDateBookable,
+  withShootField,
 } from "@/utils/shoot-bookings/shootSlotUtils";
 
 // Local time, so serializeUrlDate(now) is "2026-03-10".
@@ -70,5 +72,31 @@ describe("busyWithout", () => {
     const own = { date: TOMORROW, start: "10:00", end: "11:00" };
     const other = { date: TOMORROW, start: "14:00", end: "15:00" };
     expect(busyWithout([own, other], own)).toEqual([other]);
+  });
+});
+
+describe("isDateBookable", () => {
+  test("is false outside the bookable range", () => {
+    expect(isDateBookable("2026-03-09", [], NOW)).toBe(false);
+    expect(isDateBookable("2026-05-09", [], NOW)).toBe(false);
+  });
+
+  test("is true when at least one start time is free", () => {
+    expect(isDateBookable(TOMORROW, [], NOW)).toBe(true);
+  });
+
+  test("is false when the whole day is taken", () => {
+    const busy = [{ date: TOMORROW, start: "08:00", end: "22:00" }];
+    expect(isDateBookable(TOMORROW, busy, NOW)).toBe(false);
+  });
+});
+
+describe("withShootField", () => {
+  const form = { date: TODAY, start: "10:00", end: "11:00", notes: "Lights" };
+
+  test("another date clears both times, and another start clears the end", () => {
+    expect(withShootField(form, "date", TOMORROW)).toEqual({ date: TOMORROW, start: "", end: "", notes: "Lights" });
+    expect(withShootField(form, "start", "10:30")).toEqual({ ...form, start: "10:30", end: "" });
+    expect(withShootField(form, "notes", "")).toEqual({ ...form, notes: "" });
   });
 });

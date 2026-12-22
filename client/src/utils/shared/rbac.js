@@ -51,11 +51,6 @@ export function seesAllProjects(role) {
   return accessFor(role)?.seeAllProjects ?? false;
 }
 
-/** true = all production plans; false = only assigned plans. */
-export function seesAllProductionPlans(role) {
-  return accessFor(role)?.seeAllProductionPlans ?? false;
-}
-
 export function canCrm(role, permission) {
   const resolved = normalizeTeamMemberRole(role);
   return resolved ? CRM_MATRIX[permission].includes(resolved) : false;

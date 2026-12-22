@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Scrolls the new-content card into view after it renders (two frames, so layout has settled). */
+// Scrolls the new-content card into view after it renders (two frames, so layout has settled).
 export function useScrollToDraft(draft, focusKey) {
   const draftRef = useRef(null);
 

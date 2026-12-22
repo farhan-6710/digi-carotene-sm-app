@@ -4,13 +4,13 @@ import {
   areAllContentApprovalsApproved,
   getOverallApprovalStatus,
 } from "@/utils/production-plans/contentApprovalUtils";
-import { buildContentPayload, contentToFormValues } from "@/utils/production-plans/contentFormUtils";
+import { toContentData, toContentForm } from "@/utils/production-plans/contentFormUtils";
 
-/** Edit state and save / approve / shoot / duplicate / delete actions for one content card. */
+// Edit state and save / approve / shoot / duplicate / delete actions for one content card.
 export function useContentCard(props) {
   const { content, isDraft = false, lockDetails = false, canEditShootCompleted = false, onSave } = props;
   const [isEditing, setIsEditing] = useState(isDraft);
-  const [values, setValues] = useState(() => contentToFormValues(content));
+  const [values, setValues] = useState(() => toContentForm(content));
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [pendingShootCompleted, setPendingShootCompleted] = useState(null);
@@ -18,18 +18,18 @@ export function useContentCard(props) {
   // Follow saved changes (e.g. from the lightbox or a reload) while the card is not being edited.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resync form with the saved content
-    if (!isEditing) setValues(contentToFormValues(content));
+    if (!isEditing) setValues(toContentForm(content));
   }, [content, isEditing]);
 
   const editingDetails = isEditing && !lockDetails;
-  const resetForm = () => setValues(contentToFormValues(content));
+  const resetForm = () => setValues(toContentForm(content));
   const setField = (field, value) =>
     setValues((current) => ({ ...current, [field]: value }));
   const save = (next) =>
-    onSave(content.id, buildContentPayload(content, next, { editingDetails, canEditShootCompleted }));
+    onSave(content, toContentData(next, { editingDetails, canEditShootCompleted }));
 
-  /** Runs one save-like action; `onError` restores the form. */
-  const guarded = async (task, onError) => {
+  /** Runs one save-like action, unless one is running. `onError` restores the form. */
+  const runAction = async (task, onError) => {
     if (isSaving) return;
     setIsSaving(true);
     try {
@@ -64,7 +64,7 @@ export function useContentCard(props) {
     },
     saveEdits: () => {
       if (!lockDetails && !values.itemName.trim()) return;
-      void guarded(
+      void runAction(
         async () => {
           await save(values);
           setIsEditing(false);
@@ -77,7 +77,7 @@ export function useContentCard(props) {
       const next = { ...values, [field]: status };
       setValues(next);
       if (isEditing || isDraft) return;
-      void guarded(() => save(next), resetForm);
+      void runAction(() => save(next), resetForm);
     },
     pendingShootCompleted,
     requestShootCompleted: (checked) => setPendingShootCompleted(checked),
@@ -85,7 +85,7 @@ export function useContentCard(props) {
     confirmShootCompleted: () => {
       if (pendingShootCompleted === null) return;
       const next = { ...values, shootCompleted: pendingShootCompleted };
-      void guarded(
+      void runAction(
         async () => {
           if (!isEditing) await save(next);
           setValues(next);
@@ -94,11 +94,11 @@ export function useContentCard(props) {
         () => setField("shootCompleted", content.shoot_completed),
       );
     },
-    duplicate: () => void guarded(() => props.onDuplicate(content)),
+    duplicate: () => void runAction(() => props.onDuplicate(content)),
     isDeleteOpen,
     setIsDeleteOpen,
     confirmDelete: () =>
-      guarded(async () => {
+      runAction(async () => {
         await props.onDelete(content.id);
         setIsDeleteOpen(false);
       }),

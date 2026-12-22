@@ -4,10 +4,11 @@ import { ContentCardDetails } from "@/components/production-plans/ContentCardDet
 import { ContentCardFooter } from "@/components/production-plans/ContentCardFooter";
 import { ContentCardHeader } from "@/components/production-plans/ContentCardHeader";
 import { ContentShootCompleted } from "@/components/production-plans/ContentShootCompleted";
-import { CONTENT_CARD_INTERACTIVE_SELECTOR } from "@/constants/production-plans/productionPlannerDirectory";
+import { CONTENT_CARD_INTERACTIVE_SELECTOR } from "@/constants/production-plans/planContents";
 import { useContentCard } from "@/hooks/production-plans/useContentCard";
 import { cn } from "@/lib/utils";
 
+// One piece of content: its details, approvals and buttons
 export function ProductionPlanContentCard(props) {
   const { content, isDraft = false, onOpenLightbox } = props;
   const card = useContentCard(props);

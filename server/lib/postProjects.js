@@ -1,7 +1,7 @@
 import { getTeamMember } from "./getTeamMember";
 import { isOwnProject, withTeamMemberIds } from "./projectTeam";
 
-const COLUMNS = `id, project_name, manager_id, clients ( client_name ), team:sm_project_team_members ( member_id )`;
+const COLUMNS = `id, project_name, client_id, manager_id, clients ( client_name ), team:sm_project_team_members ( member_id )`;
 
 // Projects with their active team
 const selectProjects = (supabase) => supabase.from("sm_projects").select(COLUMNS).is("team.ended_at", null);

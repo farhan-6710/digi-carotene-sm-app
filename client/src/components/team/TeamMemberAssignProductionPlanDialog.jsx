@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { assignMemberToProductionPlan } from "@/services/production-plans/productionPlanTeamMembersService";
+import { assignMemberToProductionPlan } from "@/services/production-plans/planAssignmentsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Puts a team member on one or more plans. activePlanIds: the ones they already have, left out of the list

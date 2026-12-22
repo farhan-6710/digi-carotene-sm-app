@@ -4,7 +4,7 @@ import { SHOOT_ACTION_BUTTON_CLASS } from "@/constants/shoot-bookings/shootBooki
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/** Edit / complete / cancel / delete buttons for one booking row. */
+// Edit / complete / cancel / delete buttons for one booking row.
 export function ShootBookingActions({
   booking,
   hasStarted,

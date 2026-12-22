@@ -1,63 +1,39 @@
-export const emptyProductionPlanFormValues = () => ({
-  clientId: "",
-  planName: "",
-  planDescription: "",
-  shootDate: "",
-  reelsCount: "0",
-  imagesCount: "0",
-  carouselsCount: "0",
-  managerId: "",
-  shootInchargeId: "",
-});
-
-export function planToFormValues(plan) {
+// The form of a production plan starts from the saved plan, or empty for a new one (plan: null)
+export function toPlanForm(plan) {
   return {
-    clientId: plan.client_id,
-    planName: plan.plan_name,
-    planDescription: plan.plan_description || "",
-    shootDate: plan.shoot_date,
-    reelsCount: String(plan.reels_count),
-    imagesCount: String(plan.images_count),
-    carouselsCount: String(plan.carousels_count),
-    managerId: plan.manager_id ?? "",
-    shootInchargeId: plan.shoot_incharge_id ?? "",
+    clientId: plan?.client_id ?? "",
+    planName: plan?.plan_name ?? "",
+    planDescription: plan?.plan_description ?? "",
+    shootDate: plan?.shoot_date ?? "",
+    reelsCount: String(plan?.reels_count ?? 0),
+    imagesCount: String(plan?.images_count ?? 0),
+    carouselsCount: String(plan?.carousels_count ?? 0),
+    managerId: plan?.manager_id ?? "",
+    shootInchargeId: plan?.shoot_incharge_id ?? "",
   };
 }
 
-export function validateProductionPlanForm(values) {
-  if (!values.clientId) {
-    return "Please select a client.";
-  }
-  if (!values.planName.trim()) {
-    return "Plan name is required.";
-  }
-  if (!values.shootDate) {
-    return "Please select a shoot date.";
-  }
-  if (!values.managerId) {
-    return "Please select a manager.";
-  }
-  if (!values.shootInchargeId) {
-    return "Please select a shoot incharge.";
-  }
-
-  const reels = parseInt(values.reelsCount, 10);
-  const images = parseInt(values.imagesCount, 10);
-  const carousels = parseInt(values.carouselsCount, 10);
-
-  if (isNaN(reels) || reels < 0) {
-    return "Reels count must be a non-negative number.";
-  }
-  if (isNaN(images) || images < 0) {
-    return "Images count must be a non-negative number.";
-  }
-  if (isNaN(carousels) || carousels < 0) {
-    return "Carousels count must be a non-negative number.";
-  }
-
-  return null;
+// Save is possible once client, name, shoot date, manager and shoot incharge are set
+export function hasRequiredPlanFields(form) {
+  return Boolean(form.clientId && form.planName.trim() && form.shootDate && form.managerId && form.shootInchargeId);
 }
 
+// What the server saves. It trims the text and checks every value. An empty count is not valid
+export function toPlanData(form) {
+  return {
+    client_id: form.clientId,
+    plan_name: form.planName,
+    plan_description: form.planDescription,
+    shoot_date: form.shootDate,
+    reels_count: parseInt(form.reelsCount, 10),
+    images_count: parseInt(form.imagesCount, 10),
+    carousels_count: parseInt(form.carouselsCount, 10),
+    manager_id: form.managerId,
+    shoot_incharge_id: form.shootInchargeId,
+  };
+}
+
+// Such as "4 reels, 1 image". Empty when nothing is planned
 export function formatPlanDeliverables(plan) {
   return [
     plan.reels_count > 0
@@ -77,19 +53,4 @@ export function formatPlanDeliverables(plan) {
 export function getProductionPlanDisplayLabel(plan) {
   const clientName = plan.clients?.client_name;
   return clientName ? `${plan.plan_name} (${clientName})` : plan.plan_name;
-}
-
-/** Create / update payload from the form (blank counts → 0). */
-export function toPlanInput(values) {
-  return {
-    clientId: values.clientId,
-    planName: values.planName.trim(),
-    planDescription: values.planDescription.trim() || null,
-    shootDate: values.shootDate,
-    reelsCount: parseInt(values.reelsCount, 10) || 0,
-    imagesCount: parseInt(values.imagesCount, 10) || 0,
-    carouselsCount: parseInt(values.carouselsCount, 10) || 0,
-    managerId: values.managerId,
-    shootInchargeId: values.shootInchargeId,
-  };
 }

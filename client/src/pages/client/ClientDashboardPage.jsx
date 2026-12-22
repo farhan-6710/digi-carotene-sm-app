@@ -1,8 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { Link } from "react-router";
 
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
 import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
 import {
@@ -13,7 +13,8 @@ import {
   statusBadgeStyles,
   statusLabels,
 } from "@/constants/posts/postsManagement";
-import { useShootBookingsQuery } from "@/hooks/shoot-bookings/useShootBookingsQuery";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { countUpcomingShoots } from "@/utils/shoot-bookings/shootBookingListUtils";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -30,15 +31,14 @@ export function ClientDashboardPage() {
     loading,
     error,
   } = useClientPortal();
-  const { clientId } = useAuth();
-  const { bookings } = useShootBookingsQuery(clientId);
+  const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
   const statCards = buildClientStatCards(
     posts,
     projects,
     productionPlans,
     devProjects,
     otherProjects,
-    countUpcomingShoots(bookings),
+    countUpcomingShoots(bookings.data ?? []),
   );
   const upcoming = getUpcomingPosts(posts);
 

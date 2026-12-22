@@ -6,6 +6,7 @@ import {
 } from "@/constants/production-plans/contentApprovalFilters";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Shows the contents of a plan with one approval status, or all
 export function ProductionPlanContentApprovalFilter({
   value,
   onChange,

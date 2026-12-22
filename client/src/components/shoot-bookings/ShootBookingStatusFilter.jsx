@@ -1,6 +1,7 @@
 import { shootBookingStatusFilterOptions } from "@/constants/shoot-bookings/shootBookings";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Shows the shoots with one status, or all
 export function ShootBookingStatusFilter({
   value,
   onChange,

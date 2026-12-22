@@ -1,66 +1,52 @@
-import { useCallback } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { toDuplicateContentInput } from "@/utils/production-plans/contentFormUtils";
-import {
-  createProductionPlanItem,
-  deleteProductionPlanItem,
-  updateProductionPlanItem,
-} from "@/services/production-plans/productionPlanItemsService";
+import { createPlanContent, deletePlanContent, updatePlanContent } from "@/services/production-plans/planContentsService";
+import { toContentCopy } from "@/utils/production-plans/contentFormUtils";
+import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 
-/** Save, duplicate and delete plan content. Errors are shown and rethrown so the card can restore itself. */
-export function usePlanContentActions(options) {
-  const { planId, isDraftId, discardDraft, reload, setError } = options;
+// Saves, duplicates and deletes the contents of a plan, for the cards and for the large preview.
+// They wait until the plan is loaded again. When one fails, the card gets the error too and restores its form
+export function usePlanContentActions({ planId, isDraftId, discardDraft }) {
+  const queryClient = useQueryClient();
+  const onError = (error) => showToast("error", error.message);
 
-  const attempt = useCallback(
-    async (task, fallback) => {
-      try {
-        showToast("success", await task());
-        await reload();
-      } catch (err) {
-        const message = err instanceof Error ? err.message : fallback;
-        setError(message);
-        showToast("error", message);
-        throw err;
-      }
+  // Change content, or add the new one
+  const saveMutation = useMutation({
+    mutationFn: ({ content, data }) =>
+      isDraftId(content.id) ? createPlanContent(planId, data) : updatePlanContent(content.id, data),
+    onSuccess: (saved, { content }) => {
+      const isNew = isDraftId(content.id);
+      showToast("success", `"${saved.item_name}" ${isNew ? "added" : "updated"} successfully.`);
+      if (isNew) discardDraft();
+      return refreshProductionPlans(queryClient);
     },
-    [reload, setError],
-  );
+    onError,
+  });
 
-  const saveContent = useCallback(
-    (id, payload) =>
-      attempt(async () => {
-        if (!isDraftId(id)) {
-          await updateProductionPlanItem(id, payload);
-          return `"${payload.itemName}" updated successfully.`;
-        }
-        await createProductionPlanItem({ productionPlanId: planId, ...payload });
-        discardDraft();
-        return `"${payload.itemName}" added successfully.`;
-      }, "Failed to save content."),
-    [attempt, discardDraft, isDraftId, planId],
-  );
-
-  const duplicateContent = useCallback(
-    (content) =>
-      attempt(async () => {
-        const input = toDuplicateContentInput(content, planId);
-        await createProductionPlanItem(input);
-        return `"${input.itemName}" created.`;
-      }, "Failed to duplicate content."),
-    [attempt, planId],
-  );
-
-  const deleteContent = useCallback(
-    async (id) => {
-      if (isDraftId(id)) return discardDraft();
-      await attempt(async () => {
-        await deleteProductionPlanItem(id);
-        return "Content deleted successfully.";
-      }, "Failed to delete content.");
+  // Add a copy of content
+  const duplicateMutation = useMutation({
+    mutationFn: (content) => createPlanContent(planId, toContentCopy(content)),
+    onSuccess: (saved) => {
+      showToast("success", `"${saved.item_name}" created.`);
+      return refreshProductionPlans(queryClient);
     },
-    [attempt, discardDraft, isDraftId],
-  );
+    onError,
+  });
 
-  return { saveContent, duplicateContent, deleteContent };
+  // Delete content
+  const deleteMutation = useMutation({
+    mutationFn: (contentId) => deletePlanContent(contentId),
+    onSuccess: () => {
+      showToast("success", "Content deleted successfully.");
+      return refreshProductionPlans(queryClient);
+    },
+    onError,
+  });
+
+  return {
+    saveContent: (content, data) => saveMutation.mutateAsync({ content, data }),
+    duplicateContent: duplicateMutation.mutateAsync,
+    deleteContent: deleteMutation.mutateAsync,
+  };
 }

@@ -2,7 +2,7 @@ import { Copy, Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-/** Edit / Duplicate / Delete, or Cancel / Save while editing. */
+// Edit / Duplicate / Delete, or Cancel / Save while editing.
 export function ContentCardFooter({
   isEditing,
   isSaving,

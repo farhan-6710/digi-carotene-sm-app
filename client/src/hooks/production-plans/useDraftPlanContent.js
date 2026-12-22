@@ -25,6 +25,7 @@ function buildDraftPlanContent(productionPlanId) {
   };
 }
 
+// New content that is not saved yet, shown as a card at the end of the plan
 export function useDraftPlanContent(productionPlanId) {
   const [draftContent, setDraftContent] = useState(null);
   const [draftFocusKey, setDraftFocusKey] = useState(0);

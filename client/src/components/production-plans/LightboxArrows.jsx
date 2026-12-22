@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
+// The previous and next buttons of the full-screen content view
 export function LightboxArrows({ onPrevious, onNext }) {
   return (
     <>

@@ -1,96 +1,71 @@
-import { ShootBookingStatusFilter } from "@/components/shoot-bookings/ShootBookingStatusFilter";
-import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
-import { ShootDeleteConfirmModal } from "@/components/shoot-bookings/ShootDeleteConfirmModal";
-import { ShootEditDialog } from "@/components/shoot-bookings/ShootEditDialog";
-import { ShootStatusConfirmModal } from "@/components/shoot-bookings/ShootStatusConfirmModal";
-import { useShootBookingFilters } from "@/hooks/shoot-bookings/useShootBookingFilters";
-import { useShootBookingsQuery } from "@/hooks/shoot-bookings/useShootBookingsQuery";
-import { useShootDelete } from "@/hooks/shoot-bookings/useShootDelete";
-import { useShootEdit } from "@/hooks/shoot-bookings/useShootEdit";
-import { useShootStatusChange } from "@/hooks/shoot-bookings/useShootStatusChange";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
 import { PageLayout } from "@/components/layout/PageLayout";
+import { ChangeShootStatusDialog } from "@/components/shoot-bookings/ChangeShootStatusDialog";
+import { DeleteShootDialog } from "@/components/shoot-bookings/DeleteShootDialog";
+import { EditShootDialog } from "@/components/shoot-bookings/EditShootDialog";
+import { ShootBookingsFilters } from "@/components/shoot-bookings/ShootBookingsFilters";
+import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { useShootBookingFilters } from "@/hooks/shoot-bookings/useShootBookingFilters";
+import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
+// The shoots of every client, for the team
 export function ShootBookingsPage() {
   const { role } = usePermissions();
   const canManage = isAdminOrManagerRole(role);
-  const { bookings, isLoading, error, reload } = useShootBookingsQuery();
-  const filters = useShootBookingFilters(bookings);
-  const statusChange = useShootStatusChange(reload);
-  const edit = useShootEdit(reload);
-  const deletion = useShootDelete(reload);
+
+  // The dialogs
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [editingBooking, setEditingBooking] = useState(null);
+  const [deletingBooking, setDeletingBooking] = useState(null);
+  const [statusChange, setStatusChange] = useState(null);
+
+  // Fetch the shoots
+  const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
+  const filters = useShootBookingFilters(bookings.data ?? []);
+
+  const openEdit = (booking) => {
+    setEditingBooking(booking);
+    setIsEditOpen(true);
+  };
 
   return (
     <PageLayout
       heading="Shoot Bookings"
       description="Shoot slots booked by clients from their portal. Admins and managers can edit, complete, cancel or delete them."
-      error={error && !isLoading ? error : null}
+      error={bookings.error?.message}
+      onRetry={() => void bookings.refetch()}
       dialog={
         <>
-          <ShootEditDialog
-            booking={edit.booking}
-            canEditTime={edit.canEditTime}
-            onOpenChange={edit.onOpenChange}
-            values={edit.values}
-            onFieldChange={edit.onFieldChange}
-            startOptions={edit.startOptions}
-            endOptions={edit.endOptions}
-            busy={edit.busy}
-            isLoadingSlots={edit.isLoadingSlots}
-            slotsError={edit.slotsError}
-            isSaving={edit.isSaving}
-            onConfirm={() => void edit.confirm()}
-          />
-          <ShootDeleteConfirmModal
-            booking={deletion.booking}
-            onOpenChange={(open) => !open && deletion.setBooking(null)}
-            isDeleting={deletion.isDeleting}
-            onConfirm={deletion.confirm}
-          />
-          <ShootStatusConfirmModal
-            pending={statusChange.pending}
-            onOpenChange={(open) => !open && statusChange.setPending(null)}
-            isSaving={statusChange.isSaving}
-            onConfirm={statusChange.confirm}
-          />
+          <EditShootDialog booking={editingBooking} open={isEditOpen} onOpenChange={setIsEditOpen} />
+          <DeleteShootDialog booking={deletingBooking} onClose={() => setDeletingBooking(null)} />
+          <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>
       }
     >
-      {error && bookings.length === 0 ? null : (
+      {bookings.isLoadingError ? null : (
         <ShootBookingsTable
           title="All shoots"
           description="Upcoming shoots first, soonest at the top."
           bookings={filters.filtered}
-          isLoading={isLoading}
-          emptyMessage={bookings.length ? "No shoots match these filters." : "No shoots booked yet."}
+          isLoading={bookings.isPending}
+          emptyMessage={bookings.data?.length ? "No shoots match these filters." : "No shoots booked yet."}
           showClient
           canComplete={canManage}
           canCancel={canManage}
-          onEdit={canManage ? edit.openEdit : undefined}
-          onDelete={canManage ? deletion.setBooking : undefined}
-          onStatusChange={statusChange.setPending}
+          onEdit={canManage ? openEdit : undefined}
+          onDelete={canManage ? setDeletingBooking : undefined}
+          onStatusChange={setStatusChange}
           filters={
-            <TableFilters
-              title="Shoot filters"
-              activeCount={filters.status === "all" ? 0 : 1}
-              search={
-                <TableSearchInput
-                  value={filters.searchQuery}
-                  onChange={filters.setSearchQuery}
-                  placeholder="Search client, plan or notes"
-                  disabled={isLoading}
-                />
-              }
-            >
-              <ShootBookingStatusFilter
-                value={filters.status}
-                onChange={filters.setStatus}
-                disabled={isLoading}
-              />
-            </TableFilters>
+            <ShootBookingsFilters
+              filters={filters}
+              searchPlaceholder="Search client, plan or notes"
+              isLoading={bookings.isPending}
+            />
           }
         />
       )}

@@ -27,6 +27,11 @@ export function areAllContentApprovalsApproved(manager, shootIncharge, client) {
   );
 }
 
+// Content whose shoot is completed, and that has not been moved to the postings calendar yet
+export function canMoveContentToPosts(content) {
+  return content.shoot_completed && !content.moved_to_post_id;
+}
+
 export function formatContentIndex(index) {
   return String(index + 1).padStart(2, "0");
 }

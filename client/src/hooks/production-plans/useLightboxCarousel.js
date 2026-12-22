@@ -1,15 +1,15 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
 
-import { CONTENT_CARD_INTERACTIVE_SELECTOR } from "@/constants/production-plans/productionPlannerDirectory";
+import { CONTENT_CARD_INTERACTIVE_SELECTOR } from "@/constants/production-plans/planContents";
 
-/** Typing, clicking or dragging inside form controls must not move the carousel. */
+// Typing, clicking or dragging inside form controls must not move the carousel.
 function isFormFieldTarget(target) {
   if (!(target instanceof HTMLElement)) return false;
   return Boolean(target.closest(`${CONTENT_CARD_INTERACTIVE_SELECTOR}, select, [contenteditable='true']`));
 }
 
-/** Embla carousel that follows the opened item and supports arrow keys. */
+// Embla carousel that follows the opened item and supports arrow keys.
 export function useLightboxCarousel(isOpen, activeIndex) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [emblaRef, emblaApi] = useEmblaCarousel({

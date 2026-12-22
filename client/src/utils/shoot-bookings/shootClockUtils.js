@@ -18,9 +18,19 @@ export function hasShootStarted(date, start, now = new Date()) {
   return toMinutes(start) <= now.getHours() * 60 + now.getMinutes();
 }
 
+/** A booked shoot that has not started yet. */
+export function isUpcomingShoot(booking) {
+  return booking.status === "booked" && !hasShootStarted(booking.shoot_date, booking.start_time);
+}
+
 export function formatClock(clock) {
   const minutes = toMinutes(clock);
   return format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), "h:mm a");
+}
+
+/** The time of a shoot, such as "10:00 AM – 11:30 AM". */
+export function formatShootTime(booking) {
+  return `${formatClock(booking.start_time)} – ${formatClock(booking.end_time)}`;
 }
 
 export function formatShootDate(date) {

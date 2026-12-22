@@ -1,72 +1,75 @@
-import { ShootTimeGrid } from "@/components/shoot-bookings/ShootTimeGrid";
-import { formatShootDate } from "@/utils/shoot-bookings/shootClockUtils";
-import { isDateBookable } from "@/utils/shoot-bookings/shootSlotChecks";
-import { getBookableRange } from "@/utils/shoot-bookings/shootSlotUtils";
-import { Calendar } from "@/components/ui/calendar";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { useQuery } from "@tanstack/react-query";
 
-/** Date (highlighted = has open time) then start and end time. Shared by client and team dialogs. */
-export function ShootSlotPicker({
-  values,
-  onFieldChange,
-  startOptions,
-  endOptions,
-  busy,
-  isLoadingSlots,
-  slotsError,
-  disabled,
-}) {
+import { ShootTimeGrid } from "@/components/shoot-bookings/ShootTimeGrid";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { Calendar } from "@/components/ui/calendar";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchShootBusySlots } from "@/services/shoot-bookings/shootBookingsService";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { formatShootDate } from "@/utils/shoot-bookings/shootClockUtils";
+import {
+  busyWithout,
+  getBookableRange,
+  getEndOptions,
+  getStartOptions,
+  isDateBookable,
+} from "@/utils/shoot-bookings/shootSlotUtils";
+
+// Picks the date of a shoot, then its start and end time. Days and times that are taken can't be picked.
+// ownSlot: the time of the shoot that is being changed, which is free for that shoot
+export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
   const { first, last } = getBookableRange();
+
+  // Fetch the times that are taken
+  const busySlots = useQuery({ queryKey: QUERY_KEYS.SHOOT_BUSY_SLOTS, queryFn: fetchShootBusySlots });
+  if (busySlots.isLoadingError) {
+    return <ErrorBanner message={busySlots.error.message} onRetry={() => void busySlots.refetch()} />;
+  }
+  const isLoading = busySlots.isPending;
+  const busy = ownSlot ? busyWithout(busySlots.data ?? [], ownSlot) : (busySlots.data ?? []);
 
   return (
     <>
       <div className="flex justify-center rounded-xl border border-border/60">
         <Calendar
           mode="single"
-          selected={parseUrlDateParam(values.date)}
+          selected={parseUrlDateParam(form.date)}
           onSelect={(date) => date && onFieldChange("date", serializeUrlDate(date))}
           startMonth={parseUrlDateParam(first)}
           endMonth={parseUrlDateParam(last)}
-          disabled={(date) => disabled || !isDateBookable(serializeUrlDate(date), busy)}
+          disabled={(date) => disabled || isLoading || !isDateBookable(serializeUrlDate(date), busy)}
         />
       </div>
 
-      {slotsError ? (
-        <p className="text-xs text-destructive">Slots could not load: {slotsError}</p>
+      {isLoading ? <p className="text-center text-xs text-muted-foreground">Loading open times…</p> : null}
+
+      {!isLoading && !form.date ? (
+        <p className="text-center text-xs text-muted-foreground">Select a highlighted date to see open times.</p>
       ) : null}
 
-      {values.date ? (
+      {!isLoading && form.date ? (
         <div className="space-y-4">
-          <p className="text-sm font-semibold text-foreground">
-            {formatShootDate(values.date)}
-            {isLoadingSlots ? (
-              <span className="ml-2 text-xs font-normal text-muted-foreground">Loading…</span>
-            ) : null}
-          </p>
+          <p className="text-sm font-semibold text-foreground">{formatShootDate(form.date)}</p>
           <ShootTimeGrid
             label="Start time *"
-            times={startOptions}
-            selected={values.start}
+            times={getStartOptions(form.date, busy)}
+            selected={form.start}
             onSelect={(time) => onFieldChange("start", time)}
             emptyMessage="No open start times on this date. Pick another date."
             disabled={disabled}
           />
-          {values.start ? (
+          {form.start ? (
             <ShootTimeGrid
               label="End time *"
-              times={endOptions}
-              selected={values.end}
+              times={getEndOptions(form.date, form.start, busy)}
+              selected={form.end}
               onSelect={(time) => onFieldChange("end", time)}
               emptyMessage="No end time fits before the next booking."
               disabled={disabled}
             />
           ) : null}
         </div>
-      ) : (
-        <p className="text-center text-xs text-muted-foreground">
-          Select a highlighted date to see open times.
-        </p>
-      )}
+      ) : null}
     </>
   );
 }

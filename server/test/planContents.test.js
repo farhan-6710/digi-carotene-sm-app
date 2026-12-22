@@ -1,0 +1,199 @@
+import { beforeEach, describe, expect, test, vi } from "vitest";
+
+import { fakeSupabase, makeToken, send } from "./testApp";
+
+const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
+const [PLAN, ITEM, POST, PROJECT, CLIENT, OTHER_CLIENT, MANAGER] = [
+  "e1", "d1", "b1", "f1", "c1", "c2", "a1",
+].map(id);
+
+const PLANS = "/rest/v1/production_plans";
+const ITEMS = "/rest/v1/production_plan_items";
+const POSTS = "/rest/v1/posts";
+const PROJECTS = "/rest/v1/sm_projects";
+const PROFILES = "/rest/v1/profiles";
+const CONTENT = `/production-plans/contents/${ITEM}`;
+
+const APPROVED = { manager_approval: "approved", shoot_incharge_approval: "approved", client_approval: "approved" };
+const SAVED = { ...APPROVED, shoot_completed: false, moved_to_post_id: null };
+
+const token = await makeToken();
+const params = (call) => new URL(call.path, "http://supabase").searchParams;
+const callsTo = (calls, path) => calls.filter((call) => call.path.split("?")[0] === path);
+const writes = (calls) => calls.filter((call) => call.method !== "GET");
+
+beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
+
+describe("creating content", () => {
+  test("saves the cleaned values, and never as completed or moved", async () => {
+    const calls = fakeSupabase({ [ITEMS]: [201, { id: ITEM }], [PLANS]: [200, [{ id: PLAN }]] });
+    const body = { item_name: " Hook ", script: "", socials: [], shoot_completed: true, moved_to_post_id: POST };
+    expect((await send("POST", `/production-plans/${PLAN}/contents`, { token, body })).statusCode).toBe(201);
+    expect(writes(calls)[0].body).toEqual({
+      production_plan_id: PLAN,
+      item_name: "Hook",
+      script: null,
+      socials: null,
+    });
+  });
+
+  test("needs a title, and a plan they may see", async () => {
+    fakeSupabase({ [PLANS]: [200, []] });
+    const address = `/production-plans/${PLAN}/contents`;
+    const noTitle = await send("POST", address, { token });
+    expect([noTitle.statusCode, noTitle.json().error]).toEqual([400, "Content title is required."]);
+    expect((await send("POST", address, { token, body: { item_name: "Hook" } })).statusCode).toBe(404);
+  });
+});
+
+describe("changing content", () => {
+  test("changes only what was sent", async () => {
+    const calls = fakeSupabase({ [ITEMS]: [200, [SAVED]] });
+    await send("PUT", CONTENT, { token, body: { client_approval: "rejected" } });
+    expect(writes(calls)[0].body).toEqual({ client_approval: "rejected" });
+  });
+
+  test("refuses values that are not valid", async () => {
+    for (const body of [
+      { item_name: " " },
+      { shoot_date: "tomorrow" },
+      { script: 5 },
+      { reference_link: "javascript:alert(1)" },
+      { post_type: "poem" },
+      { socials: ["MySpace"] },
+      { client_approval: "maybe" },
+      { shoot_completed: "yes" },
+    ]) {
+      const calls = fakeSupabase();
+      expect((await send("PUT", CONTENT, { token, body })).statusCode).toBe(400);
+      expect(calls).toEqual([]);
+    }
+  });
+
+  test("the shoot can be completed only after all three approvals, which may come along", async () => {
+    const pending = { ...SAVED, client_approval: "pending" };
+    for (const [saved, body, status] of [
+      [SAVED, { shoot_completed: true }, 200],
+      [pending, { shoot_completed: true }, 400],
+      [pending, { shoot_completed: true, client_approval: "approved" }, 200],
+      [{ ...pending, shoot_completed: true }, { shoot_completed: true }, 200],
+      [{ ...SAVED, shoot_completed: true, moved_to_post_id: POST }, { shoot_completed: false }, 400],
+    ]) {
+      fakeSupabase({ [ITEMS]: [200, [saved]] });
+      expect((await send("PUT", CONTENT, { token, body })).statusCode).toBe(status);
+    }
+  });
+
+  test("shows the database's own reason when they may not change it", async () => {
+    fakeSupabase({
+      [`GET ${ITEMS}`]: [200, [SAVED]],
+      [ITEMS]: [400, { code: "P0001", message: "Only the client can change the client approval." }],
+    });
+    const res = await send("PUT", CONTENT, { token, body: { client_approval: "pending" } });
+    expect([res.statusCode, res.json().error]).toEqual([400, "Only the client can change the client approval."]);
+  });
+
+  test("content that is gone is a 404, also when deleting", async () => {
+    fakeSupabase({ [ITEMS]: [200, []] });
+    expect((await send("PUT", CONTENT, { token, body: {} })).statusCode).toBe(404);
+    expect((await send("DELETE", CONTENT, { token })).statusCode).toBe(404);
+  });
+});
+
+describe("moving content to the postings calendar", () => {
+  const content = {
+    id: ITEM,
+    item_name: "Hook",
+    post_type: "reel",
+    socials: ["Instagram"],
+    script: "Hello",
+    shoot_date: null,
+    shoot_completed: true,
+    moved_to_post_id: null,
+    plan: { client_id: CLIENT, shoot_date: "2026-07-10" },
+  };
+  const project = { id: PROJECT, client_id: CLIENT, manager_id: MANAGER, team: [] };
+  const answers = (row = {}, changes = {}) => ({
+    [PROFILES]: [200, [{ team_members: { id: MANAGER, team_role: "manager" } }]],
+    [`GET ${ITEMS}`]: [200, [{ ...content, ...row }]],
+    [PROJECTS]: [200, [project]],
+    [`POST ${POSTS}`]: [201, { id: POST }],
+    [`PATCH ${ITEMS}`]: [200, [{ id: ITEM }]],
+    ...changes,
+  });
+  const move = (project_id = PROJECT) => send("POST", `${CONTENT}/post`, { token, body: { project_id } });
+
+  test("creates the post on the plan's shoot date and marks the content", async () => {
+    const calls = fakeSupabase(answers());
+    const res = await move();
+    expect([res.statusCode, res.json()]).toEqual([201, { post_id: POST }]);
+
+    const [post, mark] = writes(calls);
+    expect(post.body).toMatchObject({
+      project_id: PROJECT,
+      post_title: "Hook",
+      post_type: "reel",
+      to_be_posted_date: "2026-07-10",
+      to_be_posted_time: "10:00 AM",
+      status: "editing",
+      source_production_plan_item_id: ITEM,
+    });
+    expect(mark.body).toEqual({ moved_to_post_id: POST });
+    expect(params(mark).get("moved_to_post_id")).toBe("is.null");
+  });
+
+  test("not before the shoot is completed, not twice, and not without a date", async () => {
+    for (const [row, status] of [
+      [{ shoot_completed: false }, 400],
+      [{ moved_to_post_id: POST }, 409],
+      [{ plan: { client_id: CLIENT, shoot_date: null } }, 400],
+    ]) {
+      const calls = fakeSupabase(answers(row));
+      expect((await move()).statusCode).toBe(status);
+      expect(writes(calls)).toEqual([]);
+    }
+  });
+
+  test("only to a project of the same client that they work on", async () => {
+    for (const rows of [[], [{ ...project, client_id: OTHER_CLIENT }], [{ ...project, manager_id: CLIENT }]]) {
+      const calls = fakeSupabase(answers({}, { [PROJECTS]: [200, rows] }));
+      const res = await move();
+      expect([res.statusCode, res.json().error]).toEqual([
+        400,
+        "Please select a valid project or create one first.",
+      ]);
+      expect(writes(calls)).toEqual([]);
+    }
+  });
+
+  test("only for the team", async () => {
+    fakeSupabase(answers({}, { [PROFILES]: [200, [{ team_members: null }]] }));
+    expect((await move()).statusCode).toBe(403);
+  });
+
+  test("removes the post again when the content can't be marked", async () => {
+    for (const [answer, status] of [
+      [[200, []], 409],
+      [[500, { message: "down" }], 500],
+    ]) {
+      const calls = fakeSupabase(answers({}, { [`PATCH ${ITEMS}`]: answer }));
+      expect((await move()).statusCode).toBe(status);
+      const last = callsTo(calls, POSTS).at(-1);
+      expect([last.method, params(last).get("id")]).toEqual(["DELETE", `eq.${POST}`]);
+    }
+  });
+});
+
+describe("the content a post was made from", () => {
+  test("comes with the post, by either link, or as null", async () => {
+    const post = { id: POST, projects: null, source_production_plan_item_id: null };
+    for (const [row, answer, wanted] of [
+      [{ ...post, source_production_plan_item_id: ITEM }, [{ id: ITEM }], { id: ITEM }],
+      [post, [{ id: ITEM }], { id: ITEM }],
+      [post, [], null],
+    ]) {
+      fakeSupabase({ [POSTS]: [200, [row]], [ITEMS]: [200, answer] });
+      expect((await send("GET", `/posts/${POST}`, { token })).json().plan_content).toEqual(wanted);
+    }
+  });
+});

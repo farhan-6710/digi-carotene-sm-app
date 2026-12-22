@@ -4,10 +4,10 @@ import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { copyProductionPlanShareLink } from "@/services/share/shareLinkService";
 import { Button } from "@/components/ui/button";
 
+// Edit, share and "Add Content" at the top of a production plan
 export function ProductionPlanDetailActions({
   plan,
   canEditPlan,
-  canAddContent,
   canShare,
   onEditPlan,
   onAddContent,
@@ -21,12 +21,10 @@ export function ProductionPlanDetailActions({
         </Button>
       ) : null}
       <ShareLinkButton canShare={canShare} onCopy={() => copyProductionPlanShareLink(plan.id)} />
-      {canAddContent ? (
-        <Button onClick={onAddContent}>
-          <Plus className="mr-2 size-4" />
-          Add Content
-        </Button>
-      ) : null}
+      <Button onClick={onAddContent}>
+        <Plus className="mr-2 size-4" />
+        Add Content
+      </Button>
     </div>
   );
 }

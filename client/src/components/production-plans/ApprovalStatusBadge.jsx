@@ -15,6 +15,7 @@ const statusLabels = {
   rejected: "Rejected",
 };
 
+// An approval status as a coloured label
 export function ApprovalStatusBadge({ status }) {
   return (
     <span

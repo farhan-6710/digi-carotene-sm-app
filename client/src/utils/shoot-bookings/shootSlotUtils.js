@@ -87,3 +87,17 @@ export function busyWithout(busy, own) {
     (slot) => !(slot.date === own.date && slot.start === own.start && slot.end === own.end),
   );
 }
+
+/** True when a day is in the bookable range and has a free start time. */
+export function isDateBookable(date, busy, now = new Date()) {
+  const { first, last } = getBookableRange(now);
+  if (date < first || date > last) return false;
+  return getStartOptions(date, busy, now).length > 0;
+}
+
+/** A form with one field changed. Another date clears the times, and another start time clears the end time. */
+export function withShootField(form, field, value) {
+  if (field === "date") return { ...form, date: value, start: "", end: "" };
+  if (field === "start") return { ...form, start: value, end: "" };
+  return { ...form, [field]: value };
+}

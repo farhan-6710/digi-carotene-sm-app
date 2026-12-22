@@ -1,7 +1,7 @@
 import { ComboBox } from "@/components/shared/ComboBox";
 import { cn } from "@/lib/utils";
 
-/** Labelled searchable select used by the plan dialog. */
+// A list to pick from, with its label, in the production plan form
 export function PlanSelectField({ label, className, ...comboProps }) {
   return (
     <div className={cn("space-y-2", className)}>
