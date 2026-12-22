@@ -13,6 +13,11 @@ export const GROWTH_QUERY_KEYS = {
   INSTAGRAM_POST: (postId) => ["growth", "instagram-post", postId],
   INSTAGRAM_FOLLOWERS: (profileId, from, to) => ["growth", "instagram-followers", profileId, from, to],
 
+  // Asked from Meta each time. `breakdowns` is such as "age,gender"
+  FACEBOOK_NUMBERS: (accountId, from, to) => ["growth", "facebook-numbers", accountId, from, to],
+  AD_BREAKDOWN: (adAccountId, level, itemId, breakdowns, from, to) =>
+    ["growth", "ad-breakdown", adAccountId, level, itemId, breakdowns, from, to],
+
   // CAMPAIGNS holds the days of all campaigns in a period. The other three hold every stored day of one page
   CAMPAIGNS: (adAccountId, from, to) => ["growth", "campaigns", adAccountId, from, to],
   CAMPAIGN: (adAccountId, campaignId) => ["growth", "campaign", adAccountId, campaignId],

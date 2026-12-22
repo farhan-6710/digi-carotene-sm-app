@@ -48,6 +48,6 @@ describe("what a learning tab shows", () => {
 test("the campaign list compares each campaign with its own active benchmark", () => {
   const rows = [{ id: "c1", objective: "LEADS" }, { id: "c2", objective: "LEADS" }];
   const [first, second] = enrichCampaignRowsWithLearning(rows, DAYS, [{ campaign_id: "c1", values: { cost_per_result: 50 } }], "meta_ads");
-  expect(first).toMatchObject({ primaryKpiCurrent: 25, benchmarkValue: 50, gapStatus: "on_track", learningMode: "tracking" });
+  expect(first).toMatchObject({ primaryKpiKey: "cost_per_result", primaryKpiCurrent: 25, benchmarkValue: 50, gapStatus: "on_track", learningMode: "tracking" });
   expect(second).toMatchObject({ primaryKpiCurrent: null, benchmarkValue: null, gapStatus: null });
 });

@@ -7,7 +7,7 @@ import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDeta
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { AdsetDetailTabs } from "@/components/growth/learning/AdsetDetailTabs";
-import { useGrowthAdEntityBreakdown } from "@/hooks/growth/campaigns/useGrowthCampaignDemographicBreakdown";
+import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
@@ -44,11 +44,7 @@ export function GrowthAdsetDetailPage() {
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
 
-  const breakdownScope = useMemo(
-    () => ({ level: "adset", id: adsetId }),
-    [adsetId],
-  );
-  const demographics = useGrowthAdEntityBreakdown(breakdownScope, range, breakdowns);
+  const breakdownNumbers = useAdBreakdown("adset", adsetId, range, breakdowns);
 
   const backButton = (
     <BackLinkButton to={buildCampaignDetailPath(campaignId, accountId)} label="Back to campaign" />
@@ -95,7 +91,9 @@ export function GrowthAdsetDetailPage() {
       />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-      {demographics.error ? <ErrorBanner message={demographics.error} /> : null}
+      {breakdownNumbers.error ? (
+        <ErrorBanner message={breakdownNumbers.error} onRetry={breakdownNumbers.retry} />
+      ) : null}
 
       <GrowthAdsetProfileCard
         view={view}
@@ -104,8 +102,7 @@ export function GrowthAdsetDetailPage() {
         periodLabel={periodLabel}
         breakdowns={breakdowns}
         onBreakdownsChange={setBreakdowns}
-        demographicView={demographics.view}
-        isDemographicLoading={demographics.isLoading}
+        breakdownNumbers={breakdownNumbers}
       />
     </PageContent>
   );

@@ -15,8 +15,7 @@ export function GrowthAdProfileCard({
   periodLabel = "All time",
   breakdowns,
   onBreakdownsChange,
-  demographicView,
-  isDemographicLoading,
+  breakdownNumbers,
 }) {
   const isGoogle = platform === "google_ads";
   const details = isGoogle
@@ -90,8 +89,7 @@ export function GrowthAdProfileCard({
         currencyCode={view.currency_code}
         breakdowns={breakdowns}
         onBreakdownsChange={onBreakdownsChange}
-        demographicView={demographicView}
-        isDemographicLoading={isDemographicLoading}
+        breakdownNumbers={breakdownNumbers}
         showDemographicBreakdown={!isGoogle}
       />
     </div>

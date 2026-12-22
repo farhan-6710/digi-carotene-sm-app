@@ -1,5 +1,4 @@
 import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learningRange";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 /** Range note and 7 / 14 / 30 day buttons above the KPI cards. */
@@ -15,12 +14,9 @@ export function LearningRangeBar({ rangeNote, rangeDays, onRangeDaysChange }) {
             key={opt.days}
             type="button"
             size="sm"
-            variant="outline"
-            className={cn(
-              "rounded-full",
-              rangeDays === opt.days &&
-                "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
-            )}
+            variant={rangeDays === opt.days ? "default" : "outline"}
+            aria-pressed={rangeDays === opt.days}
+            className="rounded-full"
             onClick={() => onRangeDaysChange(opt.days)}
           >
             {opt.label}

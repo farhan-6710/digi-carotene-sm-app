@@ -46,7 +46,7 @@ export function GrowthContentPerformancePage() {
                 canRefetch ? (
                   <GrowthRefetchButton
                     disabled={modalProps.open}
-                    onClick={() => void refetchOrganic(activeAccount)}
+                    onClick={() => refetchOrganic(activeAccount)}
                   />
                 ) : null
               }
@@ -60,7 +60,7 @@ export function GrowthContentPerformancePage() {
         <GrowthStaleDataBanner
           lastSyncedAt={activeAccount.last_synced_at}
           isStale={isSyncStale(activeAccount.last_synced_at)}
-          onRefetch={() => void refetchOrganic(activeAccount)}
+          onRefetch={() => refetchOrganic(activeAccount)}
           refetchDisabled={modalProps.open}
         />
       ) : null}
@@ -79,11 +79,7 @@ export function GrowthContentPerformancePage() {
       ) : !isLive ? (
         <GrowthPlatformComingSoon platform={activeAccount.platform} surface="content" />
       ) : isFacebook ? (
-        <FacebookContent
-          key={`${activeAccount.id} ${range.from} ${range.to}`}
-          account={activeAccount}
-          range={range}
-        />
+        <FacebookContent account={activeAccount} range={range} />
       ) : (
         <InstagramContent profile={activeInstagramProfile} range={range} />
       )}

@@ -21,9 +21,9 @@ export function toAdAccountForm(account) {
   };
 }
 
-// Connecting an Instagram account loads its last 90 days. An edit only saves (Refetch loads the numbers)
-export function organicSaveWillBackfill(form, editId) {
-  return form.platform === "instagram" && !editId;
+// Connecting an Instagram account loads its last 90 days. The numbers of a Facebook Page are never stored
+export function loadsNumbersOnConnect(form) {
+  return form.platform === "instagram";
 }
 
 const areFilled = (values) => values.every((value) => value.trim() !== "");

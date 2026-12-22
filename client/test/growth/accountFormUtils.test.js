@@ -4,7 +4,7 @@ import { emptyAdForm, emptyOrganicForm } from "@/constants/growth/accounts/accou
 import {
   canSaveAdAccount,
   canSaveOrganicAccount,
-  organicSaveWillBackfill,
+  loadsNumbersOnConnect,
   toAdAccountForm,
   toOrganicAccountForm,
 } from "@/utils/growth/accounts/accountFormUtils";
@@ -43,11 +43,10 @@ describe("edit forms", () => {
   });
 });
 
-describe("backfill checks", () => {
-  test("instagram backfills on connect only", () => {
-    expect(organicSaveWillBackfill(emptyOrganicForm, null)).toBe(true);
-    expect(organicSaveWillBackfill(emptyOrganicForm, "id")).toBe(false);
-    expect(organicSaveWillBackfill({ ...emptyOrganicForm, platform: "facebook" }, null)).toBe(false);
+describe("loading numbers on connect", () => {
+  test("instagram loads its numbers on connect, facebook never", () => {
+    expect(loadsNumbersOnConnect(emptyOrganicForm)).toBe(true);
+    expect(loadsNumbersOnConnect({ ...emptyOrganicForm, platform: "facebook" })).toBe(false);
   });
 });
 

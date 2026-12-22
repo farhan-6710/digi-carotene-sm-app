@@ -60,8 +60,8 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `VITE_API_URL` | the client build | address of the server; `http://localhost:4000` without it | — |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | edge function secret, `server/.env` | assistant | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `META_SYSTEM_USER_TOKEN` | edge function secret, `server/.env` | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
-| `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | edge function secret and `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
+| `META_SYSTEM_USER_TOKEN` | `server/.env`; for the live site also an edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
+| `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 | `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` | GitHub Actions secrets | deploy | Hostinger hPanel |
 
 Edge function secrets: copy `supabase/functions/.env.example`, then see [DEPLOY](docs/DEPLOY.md#edge-functions).

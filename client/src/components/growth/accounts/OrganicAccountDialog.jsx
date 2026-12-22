@@ -5,29 +5,29 @@ import { ConnectProgressModal } from "@/components/growth/accounts/ConnectProgre
 import { DeleteOrganicAccountDialog } from "@/components/growth/accounts/DeleteOrganicAccountDialog";
 import { OrganicAccountForm } from "@/components/growth/accounts/OrganicAccountForm";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { useBackfillModal } from "@/hooks/growth/shared/useBackfillModal";
-import { connectOrganicAccount } from "@/services/growth/organicAccountConnectService";
-import { organicSaveWillBackfill } from "@/utils/growth/accounts/accountFormUtils";
+import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
+import { connectOrganicAccount } from "@/services/growth/growthSyncService";
+import { loadsNumbersOnConnect } from "@/utils/growth/accounts/accountFormUtils";
 import { showConnectError } from "@/utils/growth/accounts/showConnectError";
 import { refreshGrowth } from "@/utils/growth/refreshGrowth";
 import { showToast } from "@/utils/shared/showToast";
 
+// A Facebook Page is connected at once, so it needs no progress window and no cancelling
+const NO_PROGRESS = { signal: new AbortController().signal, onStep: () => {} };
+
 // Connects, changes or removes an Instagram or Facebook account. account: null connects a new one
 export function OrganicAccountDialog({ account, open, onOpenChange }) {
   const queryClient = useQueryClient();
-  const progress = useBackfillModal();
+  const progress = useSyncProgress();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const close = () => onOpenChange(false);
 
-  // Connect the account. This still runs in the browser. Instagram also loads its last 90 days, behind a progress window.
+  // Connect the account. Instagram also loads its last 90 days, behind a progress window.
   // A cancelled or failed load can leave a saved account, so the lists load again in every case
   const connectMutation = useMutation({
-    mutationFn: (form) =>
-      connectOrganicAccount(form, organicSaveWillBackfill(form, null) ? progress.progressOptions() : undefined),
+    mutationFn: (form) => connectOrganicAccount(form, loadsNumbersOnConnect(form) ? progress.start() : NO_PROGRESS),
     onMutate: (form) => {
-      if (!organicSaveWillBackfill(form, null)) return;
-      close();
-      progress.begin("Follower history covers about the last 30 days (Meta limit).");
+      if (loadsNumbersOnConnect(form)) close();
     },
     onSuccess: () => {
       showToast("success", "Account connected and data synced.");
@@ -35,7 +35,7 @@ export function OrganicAccountDialog({ account, open, onOpenChange }) {
     },
     onError: showConnectError,
     onSettled: () => {
-      progress.setOpen(false);
+      progress.close();
       refreshGrowth(queryClient);
     },
   });
@@ -64,7 +64,10 @@ export function OrganicAccountDialog({ account, open, onOpenChange }) {
           onDeleted={close}
         />
       ) : null}
-      <ConnectProgressModal progress={progress} />
+      <ConnectProgressModal
+        modalProps={progress.modalProps}
+        footnote="Follower history covers about the last 30 days (Meta limit)."
+      />
     </>
   );
 }

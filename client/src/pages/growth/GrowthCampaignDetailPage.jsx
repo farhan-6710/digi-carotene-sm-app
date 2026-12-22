@@ -11,7 +11,7 @@ import { CampaignDetailTabs } from "@/components/growth/learning/CampaignDetailT
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { useGrowthCampaignDemographicBreakdown } from "@/hooks/growth/campaigns/useGrowthCampaignDemographicBreakdown";
+import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
@@ -50,7 +50,7 @@ export function GrowthCampaignDetailPage() {
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
 
-  const demographics = useGrowthCampaignDemographicBreakdown(campaignId, range, breakdowns);
+  const breakdownNumbers = useAdBreakdown("campaign", campaignId, range, breakdowns);
 
   const backButton = <GrowthCampaignDetailBackButton adAccountId={accountId} />;
 
@@ -82,7 +82,7 @@ export function GrowthCampaignDetailPage() {
                 nextHref={page.next_id ? buildCampaignDetailPath(page.next_id, accountId) : null}
               />
             }
-            leading={<GrowthRefetchButton disabled={modalProps.open} onClick={() => void refetchAd(activeAccount)} />}
+            leading={<GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />}
             dateFilterProps={dateFilterProps}
           />
         }
@@ -93,14 +93,16 @@ export function GrowthCampaignDetailPage() {
       <GrowthStaleDataBanner
         lastSyncedAt={activeAccount.last_synced_at}
         isStale={isSyncStale(activeAccount.last_synced_at)}
-        onRefetch={() => void refetchAd(activeAccount)}
+        onRefetch={() => refetchAd(activeAccount)}
         refetchDisabled={modalProps.open}
       />
 
       <GrowthRefetchModal {...modalProps} />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-      {demographics.error ? <ErrorBanner message={demographics.error} /> : null}
+      {breakdownNumbers.error ? (
+        <ErrorBanner message={breakdownNumbers.error} onRetry={breakdownNumbers.retry} />
+      ) : null}
 
       <GrowthCampaignProfileCard
         view={view}
@@ -109,8 +111,7 @@ export function GrowthCampaignDetailPage() {
         periodLabel={periodLabel}
         breakdowns={breakdowns}
         onBreakdownsChange={setBreakdowns}
-        demographicView={demographics.view}
-        isDemographicLoading={demographics.isLoading}
+        breakdownNumbers={breakdownNumbers}
       />
     </PageContent>
   );

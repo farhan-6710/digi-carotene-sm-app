@@ -1,5 +1,5 @@
 import { ACCOUNT_SYNC_CANCELLED_MESSAGE } from "@/constants/growth/accounts/accountsData";
-import { isAbortError } from "@/utils/growth/shared/backfillProgress";
+import { isAbortError } from "@/utils/growth/shared/syncSteps";
 import { showToast } from "@/utils/shared/showToast";
 
 // Says why connecting an account stopped: the user cancelled it, or it failed

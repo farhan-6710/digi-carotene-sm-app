@@ -1,13 +1,11 @@
+import { ALREADY_CONNECTED, ORGANIC_ACCOUNT_COLUMNS as COLUMNS, ORGANIC_PLATFORMS } from "../growth/accountColumns";
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 
-const COLUMNS = "id, platform, account_name, account_id, followers, is_active, client_id, last_synced_at";
-const PLATFORMS = ["instagram", "facebook"];
-
 // Say what is wrong with the values, or nothing when they are fine
 function findProblem({ platform, account_name, account_id, client_id }) {
-  if (!PLATFORMS.includes(platform)) return "Pick Instagram or Facebook.";
+  if (!ORGANIC_PLATFORMS.includes(platform)) return "Pick Instagram or Facebook.";
   if (!isFilled(account_name) || !isFilled(account_id)) return "Account name and account ID are required.";
   if (client_id && !isId(client_id)) return "Pick a client from the list.";
 }
@@ -40,7 +38,7 @@ export async function updateOrganicAccount(req, res) {
     .eq("id", req.params.id)
     .select(COLUMNS)
     .maybeSingle();
-  if (error?.code === "23505") return res.status(409).json({ error: "This account is already connected." });
+  if (error?.code === "23505") return res.status(409).json({ error: ALREADY_CONNECTED[platform] });
   if (error) throw error;
   if (!data) return res.status(404).json({ error: "Account not found." });
   res.json(data);

@@ -69,7 +69,7 @@ export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, n
       <GrowthStaleDataBanner
         lastSyncedAt={view.lastSyncedAt}
         isStale={view.isStale}
-        onRefetch={() => void refetchAd(activeAccount)}
+        onRefetch={() => refetchAd(activeAccount)}
         refetchDisabled={modalProps.open}
       />
       <GrowthRefetchModal {...modalProps} />

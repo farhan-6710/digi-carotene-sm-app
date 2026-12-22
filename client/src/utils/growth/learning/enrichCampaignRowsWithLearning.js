@@ -65,6 +65,7 @@ export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platfo
     return {
       ...row,
       primaryKpiCurrent: current,
+      primaryKpiKey: primaryKpi,
       primaryKpiLabel: kpiLabel(primaryKpi),
       benchmarkValue,
       gap,

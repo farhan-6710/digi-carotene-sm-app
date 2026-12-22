@@ -14,8 +14,7 @@ export function CampaignDailyMetricsTable({
   currencyCode,
   breakdowns,
   onBreakdownsChange,
-  demographicView,
-  isDemographicLoading,
+  breakdownNumbers,
   showDemographicBreakdown = true,
 }) {
   const { metricOptions, selectedColumnIds, setColumnIds, moveColumn, metricColumns } =
@@ -53,17 +52,19 @@ export function CampaignDailyMetricsTable({
           showDemographicBreakdown={showDemographicBreakdown}
         />
       }
-      isLoading={isBreakdown ? isDemographicLoading : false}
-      count={isBreakdown ? demographicView.rows.length : rows.length}
-      isEmpty={(isBreakdown ? demographicView.rows.length : rows.length) === 0}
+      isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
+      count={isBreakdown ? breakdownNumbers.rows.length : rows.length}
+      isEmpty={(isBreakdown ? breakdownNumbers.rows.length : rows.length) === 0}
       emptyMessage={
         isBreakdown
-          ? `This campaign has no ${breakdownTitle.toLowerCase()} results in the selected period.`
+          ? breakdownNumbers.isLoadingError
+            ? "These numbers could not be loaded."
+            : `This campaign has no ${breakdownTitle.toLowerCase()} results in the selected period.`
           : "This campaign has no daily results in the selected period."
       }
     >
       {isBreakdown
-        ? demographicView.rows.map((row) => (
+        ? breakdownNumbers.rows.map((row) => (
             <div
               key={row.id}
               className={cn(

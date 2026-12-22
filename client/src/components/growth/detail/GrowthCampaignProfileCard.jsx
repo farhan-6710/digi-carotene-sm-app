@@ -16,8 +16,7 @@ export function GrowthCampaignProfileCard({
   periodLabel = "All time",
   breakdowns,
   onBreakdownsChange,
-  demographicView,
-  isDemographicLoading,
+  breakdownNumbers,
 }) {
   if (platform === "google_ads") {
     return <GoogleCampaignProfileCard view={view} adAccountId={adAccountId} periodLabel={periodLabel} />;
@@ -84,8 +83,7 @@ export function GrowthCampaignProfileCard({
         currencyCode={view.currency_code}
         breakdowns={breakdowns}
         onBreakdownsChange={onBreakdownsChange}
-        demographicView={demographicView}
-        isDemographicLoading={isDemographicLoading}
+        breakdownNumbers={breakdownNumbers}
         showDemographicBreakdown
       />
     </div>

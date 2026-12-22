@@ -4,7 +4,7 @@ Change anything here only with the owner's approval.
 
 ## The server
 
-The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it does not replace the ones below. Until the refactor is done, areas that have not moved still call Supabase from the browser.
+The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it does not replace the ones below. Until the refactor is done, Pulse still calls Supabase from the browser.
 
 - `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
@@ -84,9 +84,11 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - `team_members`: only admins write. `profiles`: nobody writes from the browser; `link_profile_by_email` and the delete triggers do.
 - Shoot bookings: only admin and manager update or delete (delete: migration 134). A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
 - Plan content moves to posts only through a team member, into one of their own projects of the same client. The server checks this.
-- Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch runs in the browser. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.
+- Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch saves as the signed-in user. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
-- `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
+- The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
+- The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
+- `growth-proxy`, used only by the live site until go-live: team users except sales may call any account, a client only an id of their own Growth account. It removes tokens from replies.
 - `gemini-proxy`: team users except sales, and linked clients.
 - Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.

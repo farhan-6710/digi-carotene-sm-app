@@ -1,36 +1,18 @@
+import { AD_PLATFORMS, ALREADY_CONNECTED, AD_ACCOUNT_COLUMNS as COLUMNS } from "../growth/accountColumns";
+import { cleanGoogleId, cleanMetaId } from "../growth/accountIds";
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { getClientName } from "../lib/getClientName";
 import { isFilled } from "../lib/isFilled";
 
-const COLUMNS = `id, client_id, client_name, account_name, ad_account_id, currency_code, platform, manager_id,
-  last_synced_at`;
-const PLATFORMS = ["meta_ads", "google_ads"];
 const DEFAULT_CURRENCY = "INR";
-
-const ALREADY_CONNECTED = {
-  meta_ads: "This ad account is already connected.",
-  google_ads: "This Google ad account is already connected.",
-};
-
-// Google shows its ids as 123-456-7890, but works with the digits only
-const cleanGoogleId = (id) => id.replace(/[-\s]/g, "");
-
-// Meta ids start with act_
-const cleanMetaId = (id) => (id.trim().startsWith("act_") ? id.trim() : `act_${id.trim()}`);
 
 // Say what is wrong with the values, or nothing when they are fine
 function findProblem({ platform, account_name, ad_account_id, manager_id, client_id }) {
-  if (!PLATFORMS.includes(platform)) return "Pick Meta or Google.";
+  if (!AD_PLATFORMS.includes(platform)) return "Pick Meta or Google.";
   if (!isFilled(account_name) || !isFilled(ad_account_id)) return "Account name and ad account ID are required.";
   if (platform === "google_ads" && !isFilled(manager_id)) return "A Google ad account needs a manager ID.";
   if (client_id && !isId(client_id)) return "Pick a client from the list.";
-}
-
-// The account also keeps the name of its client
-async function getClientName(supabase, clientId) {
-  if (!clientId) return "";
-  const { data } = await supabase.from("clients").select("client_name").eq("id", clientId).maybeSingle().throwOnError();
-  return data?.client_name ?? "";
 }
 
 // Get the Meta and Google ad accounts the user may see, oldest first. ?client_id= gets those of one client

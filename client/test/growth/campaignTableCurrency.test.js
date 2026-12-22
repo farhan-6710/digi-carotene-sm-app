@@ -11,3 +11,13 @@ test("the campaign table shows money in the currency of the account", () => {
   expect(html).toContain("vs $10.00");
   expect(html).not.toContain("₹");
 });
+
+test("a primary KPI that is not money keeps its own format", () => {
+  const show = (row) => renderToStaticMarkup(createElement(CampaignTableKpiCells, { row, currencyCode: "USD" }));
+  const roas = show({ primaryKpiKey: "roas", primaryKpiCurrent: 3.1, benchmarkValue: 2 });
+  expect(roas).toContain("3.10x");
+  expect(roas).toContain("vs 2.00x");
+  expect(roas).not.toContain("$");
+  expect(show({ primaryKpiKey: "ctr", primaryKpiCurrent: 0.0125, benchmarkValue: null })).toMatch(/1\.2\d?%|1\.3%/);
+  expect(show({ primaryKpiKey: "cost_per_result", primaryKpiCurrent: 12.5 })).toContain("$12.50");
+});

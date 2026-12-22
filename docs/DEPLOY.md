@@ -25,7 +25,7 @@ Work happens on `dev`. Only a push to `main` goes live, for the client and the s
 | Start Command | `bun run start` |
 | Health Check Path | `/health` |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
-| Instances | 1. Live connections are kept in memory |
+| Instances | 1. Live connections, and which Growth account is being loaded, are kept in memory |
 | Environment | every value in `server/.env.example`, with `CLIENT_ORIGIN=https://digicarotene.in`, plus `BUN_VERSION` (the local `bun --version`). Do not set `PORT`: Render does that |
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. DayFlow already uses them, so this server needs its own Render workspace or a paid instance.
@@ -90,7 +90,7 @@ Setup and commands: [README](../README.md#database).
 
 ## Edge functions
 
-Two small Supabase functions, each there only because a key must stay off the browser ([ARCHITECTURE.md](./ARCHITECTURE.md#edge-functions)). Redeploy one after changing its folder or `_shared/`:
+Two small Supabase functions, each there only because a key must stay off the browser ([ARCHITECTURE.md](./ARCHITECTURE.md#edge-functions)). Only the live site still uses `growth-proxy`; on `dev` the server does its work, with the keys in `server/.env`. Redeploy one after changing its folder or `_shared/`:
 
 ```bash
 bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep
@@ -119,7 +119,7 @@ Sign up → add that email as a team member (the login links itself) → Clients
 
 ## Connect Meta
 
-**Agency, once.** One Business Portfolio, one Meta app (Marketing API, Page management, Instagram), one **system user** with full control, one long-lived token stored as `META_SYSTEM_USER_TOKEN`. Never create an app or token per client.
+**Agency, once.** One Business Portfolio, one Meta app (Marketing API, Page management, Instagram), one **system user** with full control, one long-lived token stored as `META_SYSTEM_USER_TOKEN` ([where](../README.md#keys)). Never create an app or token per client.
 
 **Each client.**
 
@@ -132,6 +132,6 @@ Error `(#10) Application does not have permission` means step 2 or 3 was missed.
 
 ## Connect Google Ads
 
-**Agency, once.** A Manager account (MCC), a developer token ([API Center](https://ads.google.com/aw/apicenter)), and a Google Cloud OAuth client with a refresh token for the scope `https://www.googleapis.com/auth/adwords`. Store the four `GOOGLE_*` secrets.
+**Agency, once.** A Manager account (MCC), a developer token ([API Center](https://ads.google.com/aw/apicenter)), and a Google Cloud OAuth client with a refresh token for the scope `https://www.googleapis.com/auth/adwords`. Store the four `GOOGLE_*` values ([where](../README.md#keys)).
 
 **Each client.** Link their account under the MCC, then Manage Accounts → Connect Ad Account → Google with the Customer ID and the Manager ID.

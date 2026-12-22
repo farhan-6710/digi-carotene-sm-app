@@ -8,7 +8,7 @@ import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDeta
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { AdDetailTabs } from "@/components/growth/learning/AdDetailTabs";
-import { useGrowthAdEntityBreakdown } from "@/hooks/growth/campaigns/useGrowthCampaignDemographicBreakdown";
+import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
@@ -44,11 +44,7 @@ export function GrowthAdDetailPage() {
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
 
-  const breakdownScope = useMemo(
-    () => ({ level: "ad", id: adId }),
-    [adId],
-  );
-  const demographics = useGrowthAdEntityBreakdown(breakdownScope, range, breakdowns);
+  const breakdownNumbers = useAdBreakdown("ad", adId, range, breakdowns);
 
   const backButton = (
     <GrowthAdDetailBackButton
@@ -101,7 +97,9 @@ export function GrowthAdDetailPage() {
       />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-      {demographics.error ? <ErrorBanner message={demographics.error} /> : null}
+      {breakdownNumbers.error ? (
+        <ErrorBanner message={breakdownNumbers.error} onRetry={breakdownNumbers.retry} />
+      ) : null}
 
       <GrowthAdProfileCard
         view={view}
@@ -109,8 +107,7 @@ export function GrowthAdDetailPage() {
         periodLabel={periodLabel}
         breakdowns={breakdowns}
         onBreakdownsChange={setBreakdowns}
-        demographicView={demographics.view}
-        isDemographicLoading={demographics.isLoading}
+        breakdownNumbers={breakdownNumbers}
       />
     </PageContent>
   );

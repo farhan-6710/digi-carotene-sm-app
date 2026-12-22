@@ -63,7 +63,7 @@ export function GrowthCampaignAnalyticsPage() {
                 activeAccount ? (
                   <GrowthRefetchButton
                     disabled={modalProps.open}
-                    onClick={() => void refetchAd(activeAccount)}
+                    onClick={() => refetchAd(activeAccount)}
                   />
                 ) : null
               }
@@ -77,7 +77,7 @@ export function GrowthCampaignAnalyticsPage() {
         <GrowthStaleDataBanner
           lastSyncedAt={activeAccount.last_synced_at}
           isStale={isSyncStale(activeAccount.last_synced_at)}
-          onRefetch={() => void refetchAd(activeAccount)}
+          onRefetch={() => refetchAd(activeAccount)}
           refetchDisabled={modalProps.open}
         />
       ) : null}
