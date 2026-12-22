@@ -47,7 +47,7 @@ function phpPublicConfigPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), brandIndexHtmlPlugin(), phpPublicConfigPlugin()],
-  // Nothing needs client/.env yet, and the sandbox denies reading it.
+  // Nothing needs client/.env, and the sandbox denies reading it. VITE_API_URL comes from the shell.
   envDir: false,
   resolve: {
     alias: {

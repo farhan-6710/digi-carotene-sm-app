@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import {
@@ -8,28 +10,36 @@ import {
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
 import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { useLoginForm } from "@/hooks/auth/useLoginForm";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
+import { saveSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { login } from "@/services/auth/authService";
 
+// The sign-in form with email and password
 export function LoginForm() {
-  const {
-    email,
-    setEmail,
-    password,
-    setPassword,
-    error,
-    setError,
-    isSubmitting,
-    handleSubmit,
-    clearError,
-  } = useLoginForm();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+
+  // Sign in and save the session. AuthPage then opens the right portal
+  const signInMutation = useMutation({
+    mutationFn: () => login({ email: email.trim(), password }),
+    onSuccess: saveSession,
+    onError: (signInError) => setError(signInError.message),
+  });
+  const isSubmitting = signInMutation.isPending;
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    setError(null);
+    signInMutation.mutate();
+  };
 
   return (
     <div className="space-y-6">
-      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
+      <form onSubmit={onSubmit} className="space-y-4">
         <AuthEmailField
           id="login-email"
           value={email}
@@ -78,7 +88,7 @@ export function LoginForm() {
       <AuthOAuthSignIn
         disabled={isSubmitting}
         onError={setError}
-        onBeforeSignIn={clearError}
+        onBeforeSignIn={() => setError(null)}
       />
     </div>
   );

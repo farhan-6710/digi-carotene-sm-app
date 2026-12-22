@@ -1,6 +1,7 @@
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { BRAND } from "@/constants/shared/brand";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -17,6 +18,8 @@ export function AuthPage() {
     isTeam,
     isClient,
     isPasswordRecovery,
+    isOpeningLink,
+    hasProfileError,
   } = useAuth();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -35,7 +38,16 @@ export function AuthPage() {
     return <Navigate to={target} replace />;
   }
 
-  // Keep the form on screen while the session is still resolving (BUG-6).
+  // A link from an email is being opened: wait for what it was for
+  if (isOpeningLink) {
+    return <CenteredLoading />;
+  }
+
+  if (hasProfileError && !isPasswordRecovery) {
+    return <ProfileLoadError />;
+  }
+
+  // Keep the form on screen while nobody is signed in (BUG-6).
   // Only hold for a user we already know about, until their profile arrives.
   if (user && (loading || !profile) && !isPasswordRecovery) {
     return <CenteredLoading />;

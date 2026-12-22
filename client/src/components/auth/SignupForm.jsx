@@ -1,53 +1,66 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+
 import {
   AuthEmailField,
   AuthFormAlert,
+  AuthNameField,
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
 import { authFormStyles } from "@/constants/auth/authFormStyles";
-import { useSignupForm } from "@/hooks/auth/useSignupForm";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
+import { SIGNUP_CONFIRM_MESSAGE } from "@/constants/auth/authPageCopy";
 import { BRAND } from "@/constants/shared/brand";
+import { saveSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { signup } from "@/services/auth/authService";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
+// The form to create an account with email and password
 export function SignupForm() {
-  const {
-    name,
-    setName,
-    email,
-    setEmail,
-    password,
-    setPassword,
-    error,
-    setError,
-    notice,
-    isSubmitting,
-    handleSubmit,
-    clearError,
-  } = useSignupForm();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
+
+  const clearMessages = () => {
+    setError(null);
+    setNotice(null);
+  };
+
+  // Check the form, then create the account. Without a session, the email must be confirmed first
+  const signUpMutation = useMutation({
+    mutationFn: () => {
+      if (!name.trim()) throw new Error("Name is required.");
+      if (password.length < MIN_AUTH_PASSWORD_LENGTH) {
+        throw new Error(`Password must be at least ${MIN_AUTH_PASSWORD_LENGTH} characters.`);
+      }
+      return signup({
+        full_name: name.trim(),
+        email: email.trim(),
+        password,
+        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
+      });
+    },
+    onSuccess: ({ session }) => (session ? saveSession(session) : setNotice(SIGNUP_CONFIRM_MESSAGE)),
+    onError: (signUpError) => setError(signUpError.message),
+  });
+  const isSubmitting = signUpMutation.isPending;
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    clearMessages();
+    signUpMutation.mutate();
+  };
 
   return (
     <div className="space-y-6">
-      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="signup-name" className={authFormStyles.label}>
-            Name
-          </Label>
-          <Input
-            id="signup-name"
-            type="text"
-            autoComplete="name"
-            placeholder="Your full name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={authFormStyles.input}
-            required
-            disabled={isSubmitting}
-          />
-        </div>
+      <form onSubmit={onSubmit} className="space-y-4">
+        <AuthNameField id="signup-name" value={name} onChange={setName} disabled={isSubmitting} />
 
         <AuthEmailField
           id="signup-email"
@@ -89,7 +102,7 @@ export function SignupForm() {
         disabled={isSubmitting}
         isSignup
         onError={setError}
-        onBeforeSignIn={clearError}
+        onBeforeSignIn={clearMessages}
       />
 
       <p className="text-center text-xs text-muted-foreground">

@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { clientSaveError, toClientColumns } from "@/services/clients/clientMappers";
 import { supabase } from "@/services/supabaseClient";
-import { linkProfileByEmail } from "@/services/auth/profilesService";
+import { linkProfileByEmail } from "@/services/team/profileLinkService";
 
 export async function fetchClients() {
   const { data, error } = await supabase

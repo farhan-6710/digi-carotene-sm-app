@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account and profile go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Hostinger)
@@ -13,14 +13,11 @@ Browser (React, static files on Hostinger)
 
 | Now | After |
 |-----|-------|
-| All code in `client/` | `client/` and `server/`, each with its own `package.json` |
-| Services call Supabase | Services call our API with axios |
+| Services call Supabase (all but login, account and profile) | Services call our API with axios |
 | `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
 | Area names such as `isDirty`, `MyDay`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `hasUnsavedChanges`, `Today`, `syncMetaAds` |
-| Supabase session in the browser | Login through the server's `/auth` routes; tokens stay in `localStorage` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
-| Tests in `client/test/` | Tests in `client/test/` and `server/test/` |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
 | `config.php` and `public-config.php` | `server/.env`; the client needs only `VITE_API_URL` |
 
@@ -48,12 +45,13 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app that runs entirely in the browser and talks straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account and profile go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
+  ├─ Express server           → login, account, profile; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
-  ├─ Supabase                 → data, login, files, realtime; row level security decides access
+  ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
   └─ growth-proxy  (edge)     → Meta and Google Ads, with the hidden tokens
 ```
@@ -63,7 +61,25 @@ Browser (React app, static files on Hostinger)
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
 | Language, build | JavaScript, Vite 8, Bun. Only the edge functions are TypeScript |
 | Backend | Supabase: Postgres, Auth, Storage, Realtime |
-| Server code | one PHP file and two edge functions, only to keep keys hidden. No crons |
+| Server | Express 5 on Bun. Until the refactor is done also one PHP file and two edge functions. No crons |
+
+## Login and the bridge
+
+| Address | Does |
+|---------|------|
+| `GET /health` | says that the server is awake |
+| `POST /auth/login`, `/signup`, `/logout` | sign in, create an account, sign out on every device |
+| `POST /auth/google`, `/exchange` | give Google's address, then trade its code for a session |
+| `POST /auth/refresh` | renew the login |
+| `GET /auth/user` | the user as Supabase knows them now, with their 2FA status |
+| `POST /auth/password-reset`, `PUT` and `DELETE /auth/password` | email a reset link, set or remove the password |
+| `POST /auth/invite` | email a client a sign-in link. Team only |
+| `GET /profile` | the profile with the team role |
+
+- `lib/session.js` keeps the user and tokens in `localStorage` and tells every tab about a change. `AuthProvider` follows it, loads the profile with `useQuery`, and empties the query cache when another person signs in.
+- `freshToken()` in `lib/axios.js` is the only place that renews a login. Requests at the same moment share one renewal, and a browser lock lets one tab at a time do it. Only a refused renewal signs out; no connection, a 429 or a server fault keeps the login.
+- **Email links** (sign-up, invite, reset) return tokens after the `#`, so they work on another device. **Google** returns a code that works only in the browser that started the sign-in. `utils/auth/finishAuthLink.js` handles both.
+- **The bridge:** `services/supabaseClient.js` gives the areas that have not moved a Supabase client that uses `freshToken()`. `supabase.auth` throws there. It goes when the last area has moved. The PHP key loader itself goes after go-live.
 
 ## Edge functions
 
@@ -80,7 +96,7 @@ Everything that can run in the browser does. A function only checks the caller, 
 
 Paths here are inside `client/`.
 
-`page → hook → service → Supabase / edge function`, with presentational components under the page.
+Areas that have moved: `page or component → useQuery / useMutation → service → our server` ([RULES](./RULES.md#client)). The others: `page → hook → service → Supabase / edge function`, with presentational components under the page.
 
 | Folder in `src/` | Holds |
 |------------------|-------|
@@ -90,7 +106,7 @@ Paths here are inside `client/`.
 | `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
 | `services/<area>/` | every external call |
 | `providers/` | React contexts and their providers |
-| `lib/` | `cn` for class names |
+| `lib/` | `cn` for class names, `axios`, `session` and `queryClient` |
 
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`. Only `crm`, `growth` and `site` have subfolders.
 - One service function does one job: query, throw on error, map to a domain type. Only `services/` imports `supabaseClient.js`.
@@ -113,8 +129,8 @@ UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
 |------|-----|
-| Load data | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
-| One async action with busy, error and toast | `hooks/shared/useAsyncAction` |
+| Load data, in an area that has not moved | `hooks/shared/useFetch`: `isLoading` for a first or new load (skeleton), `isRefreshing` for a reload (keep content) |
+| One async action, in an area that has not moved | `hooks/shared/useAsyncAction` |
 | Add / edit / delete dialog | `hooks/shared/useFormDialogState`; confirm with `useDialogConfirm` |
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkDelete`, `useBulkSelectColumns` |
@@ -173,7 +189,7 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 | The new server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
 | Keys in `config.php`, not in the build | A key change needs no rebuild, and the public repo holds no values |
 | One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
-| Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; it is Supabase's default |
+| Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
 | The database enforces roles; the UI only hides | Anyone can call the API directly |
 | Plain SQL and flat tables, except tasks and the CRM | Easier to read; those two need RPCs and triggers for their workflow |
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
@@ -183,7 +199,10 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 ## Gotchas
 
-- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env` yet.
+- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or GitHub Actions.
+- `server/bunfig.toml` also sets `env = false`, so lint and tests need no `.env`. `bun run dev` names the file itself (`--env-file=.env`); `bun run start` reads only the values that the host sets.
+- With the `accessToken` option, supabase-js keeps its first token for live updates for good. `supabaseClient.js` therefore calls `realtime.setAuth()` on every heartbeat and login change.
+- `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
 - Meta Page Insights reject the system user token (`#190`), so calls pass `asPage` and the proxy swaps in a Page token.
 - Lazy route imports need a literal path.

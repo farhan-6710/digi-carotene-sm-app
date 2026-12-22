@@ -1,26 +1,52 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
+
 import {
   AuthFormAlert,
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
 import { authFormStyles } from "@/constants/auth/authFormStyles";
-import { useResetPasswordForm } from "@/hooks/auth/useResetPasswordForm";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
+import { saveUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { updatePassword } from "@/services/account/accountService";
+import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
+import { showToast } from "@/utils/shared/showToast";
 
+const REDIRECT_DELAY_MS = 1200;
+
+// The form to choose a new password, opened from the link in the email
 export function ResetPasswordForm() {
-  const {
-    password,
-    setPassword,
-    confirm,
-    setConfirm,
-    error,
-    success,
-    isSubmitting,
-    handleSubmit,
-  } = useResetPasswordForm();
+  const { homePath, clearPasswordRecovery } = useAuth();
+  const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
 
-  if (success) {
+  // Check and save the new password, then open the portal
+  const saveMutation = useMutation({
+    mutationFn: () => {
+      const invalid = validateNewPassword(password, confirm);
+      if (invalid) throw new Error(invalid);
+      return updatePassword({ password });
+    },
+    onSuccess: (user) => {
+      saveUser(user);
+      clearPasswordRecovery();
+      showToast("success", "Password changed successfully.");
+      window.setTimeout(() => navigate(homePath, { replace: true }), REDIRECT_DELAY_MS);
+    },
+  });
+  const isSubmitting = saveMutation.isPending;
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    saveMutation.mutate();
+  };
+
+  if (saveMutation.isSuccess) {
     return (
       <div className="space-y-4">
         <AuthFormAlert
@@ -32,7 +58,7 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
+    <form onSubmit={onSubmit} className="space-y-4">
       <AuthPasswordField
         id="reset-password"
         label="New password"
@@ -53,7 +79,7 @@ export function ResetPasswordForm() {
         placeholder="Confirm new password"
       />
 
-      {error ? <AuthFormAlert message={error} variant="error" /> : null}
+      {saveMutation.isError ? <AuthFormAlert message={saveMutation.error.message} variant="error" /> : null}
 
       <Button
         type="submit"

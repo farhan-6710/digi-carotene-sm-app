@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
+import { UserAvatar } from "@/components/shared/UserAvatar";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -44,17 +45,13 @@ export function HeaderAccountMenu({
               avatarUrl && "bg-transparent",
             )}
           >
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={displayName}
-                className="size-full object-cover"
-              />
-            ) : (
-              <span className="flex size-full items-center justify-center bg-primary/10 text-sm font-semibold text-primary">
-                {initials}
-              </span>
-            )}
+            <UserAvatar
+              src={avatarUrl}
+              initials={initials}
+              alt={displayName}
+              className="size-full"
+              initialsClassName="bg-primary/10 text-sm"
+            />
           </Button>
         </DropdownMenuTrigger>
 

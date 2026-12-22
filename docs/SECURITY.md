@@ -2,19 +2,22 @@
 
 Change anything here only with the owner's approval.
 
-## After the refactor
+## The server
 
-The [Express server](./ARCHITECTURE.md#the-refactor) adds a check; it does not replace the ones below.
+The [Express server](./ARCHITECTURE.md#login-and-the-bridge) adds a check; it does not replace the ones below. Until the refactor is done, areas that have not moved still call Supabase from the browser.
 
-- Every route needs a valid login token, except `/health`, the sign-in routes and the share links.
+- `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and, once they move, the share links.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
-- Only the addresses in `CLIENT_ORIGIN` may call it from a browser. Sign-in, share links and Pulse have rate limits.
-- Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
+- Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
+- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals, counted apart because a whole office shares one address. Share links and Pulse get limits when they move.
+- Invites are only for signed-in team members.
+- Supabase's own login messages (such as "Invalid login credentials") are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
+- After the move, Meta, Google and Gemini keys, and their raw replies and errors, never leave the server.
 - `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.
 
 ## Login
 
-Supabase Auth: email and password, or Google. The session is kept by Supabase's default storage (`localStorage`).
+Supabase Auth, through the server's `/auth` routes: email and password, or Google. The browser keeps the session in `localStorage`.
 
 1. Sign up or sign in at `/auth`. A trigger creates `profiles` with `role = user`.
 2. `link_profile_by_email` (trigger, plus an RPC fallback) matches the email to `team_members` or `clients`.
@@ -26,6 +29,8 @@ Supabase Auth: email and password, or Google. The session is kept by Supabase's 
 | `team` | `team_member_id` | `/team-portal` |
 | `client` | `client_id` | `/client-portal` |
 
+- Signing out ends the login on every device. An access token that is already out works until it ends (at most an hour).
+- A profile that does not load shows an error with "Try again", never "no access yet".
 - Email confirmation is on (2026-12-17). Keep it on: a new login gets its role by matching its email to the roster.
 - Facebook login is a placeholder; do not wire it to the Business Meta app. Google login uses a separate consumer OAuth app.
 - The Account page sets, changes or removes a password (remove only if another identity remains). Reset uses the Supabase email.

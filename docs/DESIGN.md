@@ -18,7 +18,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 ## Components
 
 - Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `client/src/components/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `components/ui/` holds shadcn files only.
-- App building blocks in `client/src/components/shared/`: `PageHeader`, `StatsCards`, `DataTable` + `TablePagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `TableFilters` + `TableSearchInput`, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`.
+- App building blocks in `client/src/components/shared/`: `PageHeader`, `StatsCards`, `DataTable` + `TablePagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `TableFilters` + `TableSearchInput`, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `UserAvatar`.
 - The frame around every page in `client/src/components/layout/`: `SidebarLayout`, `Sidebar`, `HeaderSearch`, `HeaderAccountMenu`, `PageLayout`, `PageContent`, `PageTransition`, `SignOutConfirmationModal`.
 - Form controls in `client/src/components/shared/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`. A control used by one area lives in that area's folder (for example `components/crm/TagInput`).
 - Icons: `lucide-react` only.
@@ -32,6 +32,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Placeholder rows that fill the screen | `utils/shared/skeletonRowCount` |
 | Card header with actions | `ProfileCardHeader` |
 | Pencil in a clickable row, empty cell, mobile column label | `RowEditButton`, `EmptyCell`, `MobileColumnLabel` |
+| Picture of the signed-in user | `UserAvatar`: shows the initials when the picture cannot load |
 | Task assignee text and badges | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` |
 | Page title + actions | `PageHeader` |
 | Section with tabs that share one header (e.g. CRM) | Layout route renders the header + `UnderlineTabs` once and an `<Outlet />`; give it `handle: { transitionKey }` so tab switches do not re-animate the header. Child pages wrap their body in a section component that portals actions into the header (`CrmLayout`, `CrmPageHeader`, `CrmSection`) |

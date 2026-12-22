@@ -1,7 +1,7 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import { teamMemberSaveError, toTeamMemberColumns } from "@/services/team/teamMemberMappers";
-import { linkProfileByEmail } from "@/services/auth/profilesService";
+import { linkProfileByEmail } from "@/services/team/profileLinkService";
 import { isProjectManagerRole } from "@/constants/team/teamMemberRoles";
 import { mapDbRowToTeamMember } from "@/utils/team/teamMemberDb";
 

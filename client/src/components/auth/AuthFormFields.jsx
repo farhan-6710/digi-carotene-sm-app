@@ -3,6 +3,27 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 
+export function AuthNameField({ id, value, onChange, disabled = false }) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id} className={authFormStyles.label}>
+        Name
+      </Label>
+      <Input
+        id={id}
+        type="text"
+        autoComplete="name"
+        placeholder="Your full name"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={authFormStyles.input}
+        required
+        disabled={disabled}
+      />
+    </div>
+  );
+}
+
 export function AuthEmailField({
   id,
   value,

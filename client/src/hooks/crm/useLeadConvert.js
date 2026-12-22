@@ -5,8 +5,10 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { leadToConvertValues, toConvertLeadInput } from "@/utils/crm/leadConvertUtils";
-import { sendPortalInvite } from "@/services/auth/authPasswordService";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { sendInvite } from "@/services/auth/authService";
 import { convertLeadToClient } from "@/services/crm/leadActionsService";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -30,7 +32,12 @@ export function useLeadConvert({ lead, onOpenChange, onConverted }) {
     setIsSaving(true);
     try {
       const clientId = await convertLeadToClient(toConvertLeadInput(lead, values, existingId));
-      if (values.invite && email) await sendPortalInvite(values.email);
+      if (values.invite && email) {
+        await sendInvite({
+          email,
+          redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
+        });
+      }
       showToast("success", existingId ? "Linked to the existing client." : "Lead converted to a client.");
       onOpenChange(false);
       await onConverted?.();
