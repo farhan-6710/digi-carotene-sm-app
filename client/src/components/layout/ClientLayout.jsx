@@ -1,6 +1,5 @@
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
-import { ChatPanelProvider } from "@/providers/ChatPanelProvider";
 import { useClientSidebar } from "@/hooks/layout/useClientSidebar";
 import { ClientPortalProvider } from "@/providers/ClientPortalProvider";
 import { clientGrowthBasePath } from "@/constants/growth/shared/navigation";
@@ -33,9 +32,7 @@ export function ClientLayout() {
       >
         <GrowthSelectedAccountProvider clientId={clientId}>
           <GrowthSelectedAdAccountProvider clientId={clientId}>
-            <ChatPanelProvider>
-              <ClientSidebarLayout />
-            </ChatPanelProvider>
+            <ClientSidebarLayout />
           </GrowthSelectedAdAccountProvider>
         </GrowthSelectedAccountProvider>
       </GrowthPortalProvider>

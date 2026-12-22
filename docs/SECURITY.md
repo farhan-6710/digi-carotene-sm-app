@@ -86,6 +86,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
 - `growth-proxy`: team users except sales may call any account, a client only an id of their own Growth account (checked through RLS). It removes tokens at every depth of a Meta reply and refuses queries that ask for `access_token` or set `method`.
 - `gemini-proxy`: team users except sales, and linked clients.
+- Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 
 ## Secrets

@@ -46,6 +46,10 @@ export const QUERY_KEYS = {
   SHARED_PROJECT: (token) => ["shared", "project", token],
   SHARED_PLAN: (token) => ["shared", "plan", token],
 
+  // CHATS is the chat window behind the header icon
+  CHATS: ["chats"],
+  PROJECT_MESSAGES: (projectId) => ["project-messages", projectId],
+
   // The number on the bell also counts the pending approvals
   NOTIFICATIONS: ["notifications"],
   NOTIFICATIONS_LIST: ["notifications", "list"],

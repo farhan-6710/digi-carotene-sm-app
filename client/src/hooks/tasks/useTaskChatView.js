@@ -22,6 +22,7 @@ export function useTaskChatView({
   editingMessageId = null,
   onCancelEdit,
   scrollToCommentId = null,
+  canDeleteOthers,
 }) {
   const { teamRole } = useAuth();
   const textareaRef = useRef(null);
@@ -90,7 +91,8 @@ export function useTaskChatView({
     isClientPortal,
     threads,
     keyInfo: isClientPortal ? undefined : keyInfo,
-    canModerate: !isClientPortal && isAdminOrManagerRole(teamRole),
+    // Project chat says who may delete other people's messages. On a task these are admins and managers
+    canModerate: canDeleteOthers ?? (!isClientPortal && isAdminOrManagerRole(teamRole)),
     mentions,
     participantNames,
     subtaskTitles,

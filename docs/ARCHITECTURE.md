@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -28,7 +28,7 @@ client/src/
   pages/        one file per page
   components/   one folder per area, plus shared/, layout/ and ui/ (shadcn)
   services/     the API calls, one function per endpoint
-  constants/    API.js (addresses), query keys, options and texts
+  constants/    API.js (addresses, one file per area in api-addresses/), query keys, options and texts
   hooks/ utils/ providers/ lib/
 client/test/      Vitest tests of the logic with edge cases
 client/src-tauri/ the desktop app
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, notifications, to-dos; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -194,6 +194,20 @@ An admin, or the manager of a social media project or production plan, copies a 
 - Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. `createNotifications` does that itself, for tasks.
 - Reviewing a post approval also marks its notifications as read, for every reviewer.
 
+## Chat
+
+| Address | Does |
+|---------|------|
+| `GET /messages?project_id=` | the messages of a social media project, oldest first |
+| `POST /messages`, `PUT`, `DELETE /messages/:id` | write, edit and delete a message |
+| `GET /chats` | the chat window behind the header icon: `{ projects, tasks, mentions }` |
+
+- The author of a message comes from the login: the team member, else the client. An edit changes only the text and the mentions.
+- `projects` and `tasks` have one row for each project or task where the person wrote, with their latest message. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
+- The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
+- Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
+- The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still on the bridge until tasks move. So are the task names behind task keys in a project message.
+
 ## Edge functions
 
 Everything that can run in the browser does. A function only checks the caller, adds a key and passes the reply on.
@@ -250,7 +264,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Toast, error text | `utils/shared/showToast`, `errorMessage` |
 | Supabase relation, URL without scheme | `utils/shared/pickRelation`, `externalUrl` |
 | SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
-| Chat thread | `hooks/chat/useChatThread` |
+| Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useTransitionFlow` |
 | Growth campaign, ad set and ad rows | `services/growth/adRowsService` |
 | Growth learning tabs | `useLearning`, `LearningPageLayout`, `services/growth/learningTables` |
