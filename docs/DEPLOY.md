@@ -1,6 +1,6 @@
 # Deploy and setup
 
-The [refactor](./ARCHITECTURE.md#the-refactor) adds an Express server on Render, moves the client from Hostinger to Vercel, and removes the edge functions and all PHP. Both are gone from `dev`. The live site still runs the version from before it, with its code on `main`: do not merge `dev` into `main` until the server below runs, because login already needs it.
+The client runs on Vercel and the Express server on Render. Both deploy from `main`. Until the domain points to Vercel, `digicarotene.in` still shows the [old site on Hostinger](#the-old-site-on-hostinger).
 
 ## The server
 
@@ -8,7 +8,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 
 | Part | Runs on |
 |------|---------|
-| Client (`client/`) | Vercel, deployed from `main`. Its only value is `VITE_API_URL`. Until go-live: Hostinger |
+| Client (`client/`) | Vercel, deployed from `main`. Its only value is `VITE_API_URL` |
 | Server (`server/`) | Render |
 | Database, logins, files | Supabase, unchanged |
 | Pinger | UptimeRobot calls the server's `/health` every 5 minutes, so a free server does not go to sleep |
@@ -26,13 +26,37 @@ Work happens on `dev`. Only a push to `main` goes live, for the client and the s
 | Health Check Path | `/health` |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
 | Instances | 1. Live connections, and which Growth account is being loaded, are kept in memory |
-| Environment | every value in `server/.env.example`, with `CLIENT_ORIGIN=https://digicarotene.in`, plus `BUN_VERSION` (the local `bun --version`). Do not set `PORT`: Render does that |
+| Environment | the values below. Do not set `PORT`: Render does that |
+
+| Value on Render | Without it |
+|-----------------|------------|
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | the server does not start |
+| `CLIENT_ORIGIN=https://digicarotene.in` | the browser blocks every request, and nobody can sign in |
+| `BUN_VERSION` (the local `bun --version`) | Render picks its own version |
+| `META_SYSTEM_USER_TOKEN` | no new Instagram, Facebook and Meta Ads numbers |
+| `GEMINI_API_KEY` | Pulse does not answer |
+| `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites and no reports by email |
+| the four `GOOGLE_*` values | no Google Ads |
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. DayFlow already uses them, so this server needs its own Render workspace or a paid instance.
 
 **UptimeRobot:** one HTTP monitor on `https://<render address>/health`, every 5 minutes.
 
-**Vercel:** add `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so deploy again after changing it. Delete `deploy.yml` before `dev` is merged into `main`: it copies PHP files that are gone, so it would fail and upload nothing.
+**Vercel**, one project from this repository:
+
+- Root Directory: the project root, not `client`. `vercel.json` there holds the build settings and sends every address to `index.html`, so a refresh works on any page.
+- Environment: `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so deploy again after changing it.
+- Only for `main`: turn off builds of other branches. The server refuses their addresses.
+
+**Go live, in this order:**
+
+1. Render, then open `https://<render address>/health`: it answers `{"status":"ok"}`.
+2. Vercel, with that address in `VITE_API_URL`.
+3. Add the `vercel.app` address to `CLIENT_ORIGIN` on Render, after a comma, and sign in there with email and password. Google sign-in works only on the real domain.
+4. Add `digicarotene.in` to the project in Vercel. It shows the DNS records to set. Change them in **Hostinger's DNS settings**: only the website records, never the email ones (MX, SPF, DKIM). The domain is registered at GoDaddy; do not change its nameservers.
+5. Check Google sign-in on `digicarotene.in`, then take the `vercel.app` address out of `CLIENT_ORIGIN`.
+
+**Going back:** the database is the same for both versions, so point the website records at Hostinger again. The old site and the edge functions must still exist.
 
 ## Desktop app, after the refactor
 
@@ -53,34 +77,17 @@ VITE_API_URL=https://<render address> bun run tauri:build
 
 The app is not signed, so macOS and Windows warn on the first open.
 
-## How the live site works until go-live
+## The old site on Hostinger
 
-This section describes `main`. The app is a **static site** (HTML, CSS, JS) on the **Digi Carotene Hostinger account**, served at [digicarotene.in](https://digicarotene.in). There is no Node server and no `.env`.
-
-1. You push to `main`.
-2. GitHub Actions (`.github/workflows/deploy.yml`) runs `bun run build` in `client/`, adds the PHP key loader and `docs/`, and uploads `client/dist/` to `public_html/` over FTPS. Nothing else is needed.
-3. In the browser, `index.html` loads `/php/public-config.php`. It reads `config.php` on the server and hands over only the two public Supabase values. Then the app starts and talks to Supabase.
-
-| On the server | Comes from |
-|---------------|------------|
-| `index.html`, `assets/`, icons | the build |
-| `.htaccess` | `client/public/.htaccess`, copied by the build. **Required:** without it, refreshing any page except the home page gives a 404 |
-| `php/public-config.php`, `php/.htaccess` | `scripts/php/` on `main`. The `.htaccess` blocks every other file in that folder |
-| `php/config.php` | **created by hand in the Hostinger file manager.** Deploys never upload, change or delete it |
-| `docs/` | the repo (public anyway) |
-
-`client/dist/` holds no keys, so changing a key needs no rebuild. If `config.php` lacks a Supabase value, pages with data do not open.
+The static version from before the refactor (last commit `86cd68ff`), on the **Digi Carotene Hostinger account** in `public_html/`. Its keys are in `php/config.php` there. Nothing updates it any more: a push to `main` no longer uploads to Hostinger. It stays until [the clean-up](#what-to-remove-after-go-live), as the way back.
 
 ## Deploys
 
-- Check: `gh run list --limit 3`. The first upload after many changes can take about 8 minutes.
-- `connect ETIMEDOUT …:21`: Hostinger refused the FTP connection and nothing was uploaded. Run `gh run rerun <id> --failed`.
-- Pause: add `if: false` under `build-and-deploy:` and push. Resume: remove it and push.
-- **Not part of a push:** database migrations. Run migrations by hand, **before** pushing app code that needs them.
+Migrations are **not part of a push**. Run them by hand, **before** pushing app code that needs them.
 
 ## Keys
 
-Names, purpose and where to get each: [README](../README.md#keys). The live site has its own in `config.php`, on Hostinger in `public_html/php/`. A local `scripts/php/config.php` is not used any more. `FTP_HOST` is the FTP host or IP from hPanel, not the site's own domain.
+Names, purpose and where to get each: [README](../README.md#keys). A local `scripts/php/config.php` is not used any more.
 
 ## Database migrations
 
@@ -88,9 +95,9 @@ Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an
 
 Setup and commands: [README](../README.md#database).
 
-## Edge functions of the live site
+## Edge functions of the old site
 
-Two Supabase functions, `gemini-proxy` and `growth-proxy`, hide the Gemini and Meta keys from the browser. Only the live site calls them; on `dev` the server does their work with the keys in `server/.env`. Their code is on `main`, and in the history of `dev` (`git log --diff-filter=D -- supabase/functions`). Do not delete a function or a secret before go-live. To deploy one again, check out `main` first:
+Two Supabase functions, `gemini-proxy` and `growth-proxy`, hide the Gemini and Meta keys from the browser. Only the old site calls them; the server does their work now. Do not delete a function or a secret while the old site may be needed. To deploy one again, check out `86cd68ff` first:
 
 ```bash
 bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep

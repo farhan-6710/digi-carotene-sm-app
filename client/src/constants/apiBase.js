@@ -6,5 +6,5 @@ export const REQUEST_TYPE = {
   DELETE: "delete",
 };
 
-// Address of the server. The live build gets VITE_API_URL from GitHub Actions
+// Address of the server. The live build gets VITE_API_URL from Vercel
 export const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
