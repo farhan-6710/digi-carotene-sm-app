@@ -1,6 +1,6 @@
 import { format, parseISO } from "date-fns";
 
-import { CLIENT_POSTS_ROW_GRID_CLASS } from "@/constants/client-portal/postsDirectory";
+import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
 import {
   statusBadgeStyles,
   statusLabels,
@@ -15,12 +15,13 @@ function formatToBePostedOn(post) {
   return `${dateLabel} · ${post.to_be_posted_time}`;
 }
 
+// One post of the client
 export function ClientPostsTableRow({ post }) {
   return (
     <div
       className={cn(
         "grid gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
-        CLIENT_POSTS_ROW_GRID_CLASS,
+        CLIENT_POSTS_TABLE.gridClass,
       )}
     >
       <div>

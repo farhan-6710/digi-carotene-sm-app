@@ -10,19 +10,23 @@ import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTab
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
 import { useShootBookingFilters } from "@/hooks/shoot-bookings/useShootBookingFilters";
+import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 
 // The shoots of the signed-in client, who can book and cancel them
 export function ClientShootBookingsPage() {
   const { clientId } = useAuth();
-  const { productionPlans } = useClientPortal();
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [statusChange, setStatusChange] = useState(null);
 
-  // Fetch the shoots
+  // Fetch the shoots, and the plans to link a new shoot to. Without the plans, booking still works
   const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
+  const plans = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_PRODUCTION_PLANS(clientId),
+    queryFn: () => fetchProductionPlansByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
   const filters = useShootBookingFilters(bookings.data ?? []);
 
   return (
@@ -39,7 +43,7 @@ export function ClientShootBookingsPage() {
       }
       dialog={
         <>
-          <BookShootDialog plans={productionPlans} open={isBookOpen} onOpenChange={setIsBookOpen} />
+          <BookShootDialog plans={plans.data ?? []} open={isBookOpen} onOpenChange={setIsBookOpen} />
           <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>
       }

@@ -1,7 +1,4 @@
-import {
-  CLIENT_PROJECTS_ROW_GRID_CLASS,
-  clientProjectsDirectoryConfig,
-} from "@/constants/client-portal/projectsDirectory";
+import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
 import { DataTable } from "@/components/shared/DataTable";
@@ -12,6 +9,7 @@ import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
 
+// The projects of the client, all three kinds. A row opens the project
 export function ClientProjectsTable({
   projects,
   isLoading,
@@ -20,14 +18,14 @@ export function ClientProjectsTable({
 }) {
   return (
     <DataTable
-      title={clientProjectsDirectoryConfig.title}
-      description={clientProjectsDirectoryConfig.description}
-      gridClass={clientProjectsDirectoryConfig.gridClass}
-      columns={clientProjectsDirectoryConfig.columns}
+      title={CLIENT_PROJECTS_TABLE.title}
+      description={CLIENT_PROJECTS_TABLE.description}
+      gridClass={CLIENT_PROJECTS_TABLE.gridClass}
+      columns={CLIENT_PROJECTS_TABLE.columns}
       emptyMessage={
         searchQuery.trim()
           ? "No projects match that search."
-          : clientProjectsDirectoryConfig.emptyMessage
+          : CLIENT_PROJECTS_TABLE.emptyMessage
       }
       isLoading={isLoading}
       isEmpty={projects.length === 0}
@@ -51,7 +49,7 @@ export function ClientProjectsTable({
           to={project.detailPath}
           className={cn(
             "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-            CLIENT_PROJECTS_ROW_GRID_CLASS,
+            CLIENT_PROJECTS_TABLE.gridClass,
           )}
         >
           <p className="text-sm font-medium text-foreground">

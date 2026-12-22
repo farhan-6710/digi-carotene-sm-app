@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) loads its pages the same way, all but tasks and Growth. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -207,6 +207,16 @@ An admin, or the manager of a social media project or production plan, copies a 
 - The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
 - Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
 - The chat of a task looks the same and shares `TaskChat` and `useChatThread`, but its comments are still on the bridge until tasks move. So are the task names behind task keys in a project message.
+
+## Client portal
+
+It has no addresses of its own: each page loads what it shows with the same services as the team portal, and the server gives a client only their own work.
+
+- `useOwnClient` gives the client's own record. Without one, a page shows only why.
+- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Retry" loads that list again.
+- The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
+- A detail page also checks that the record belongs to the client, and says "not found" otherwise.
+- Tasks and Growth are still on the bridge.
 
 ## Edge functions
 

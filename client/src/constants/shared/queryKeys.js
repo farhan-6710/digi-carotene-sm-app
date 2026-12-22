@@ -25,17 +25,21 @@ export const QUERY_KEYS = {
   CLIENT_SM_PROJECTS: (clientId) => ["projects", "sm", "client", clientId],
   DEV_PROJECTS: ["projects", "dev"],
   DEV_PROJECT: (projectId) => ["projects", "dev", "one", projectId],
+  CLIENT_DEV_PROJECTS: (clientId) => ["projects", "dev", "client", clientId],
   OTHER_PROJECTS: ["projects", "other"],
   OTHER_PROJECT: (projectId) => ["projects", "other", "one", projectId],
+  CLIENT_OTHER_PROJECTS: (clientId) => ["projects", "other", "client", clientId],
 
   // A list holds the posts of these days, such as a month of the calendar
   POSTS: ["posts"],
   POSTS_LIST: (from, to) => ["posts", "list", from, to],
   POST: (postId) => ["posts", "one", postId],
+  CLIENT_POSTS: (clientId) => ["posts", "client", clientId],
 
   // PRODUCTION_PLAN also holds the contents of the plan
   PRODUCTION_PLANS: ["production-plans"],
   PRODUCTION_PLAN: (planId) => ["production-plans", "one", planId],
+  CLIENT_PRODUCTION_PLANS: (clientId) => ["production-plans", "client", clientId],
 
   // The busy slots are the times that are taken, for the booking calendar
   SHOOT_BOOKINGS: ["shoot-bookings"],

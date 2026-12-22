@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { ClientTasksTableRow } from "@/components/client-portal/ClientTasksTableRow";
-import { clientTasksDirectoryConfig } from "@/constants/client-portal/tasksDirectory";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 import { useClientTasksQuery } from "@/hooks/client-portal/useClientTasksQuery";
 import { DataTable } from "@/components/shared/DataTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -23,8 +23,8 @@ export function ClientProjectTasksSection({ projectId }) {
     <DataTable
       title="Project tasks"
       description="Tasks on this project that include your brand. Open one to review and chat."
-      gridClass={clientTasksDirectoryConfig.gridClass}
-      columns={clientTasksDirectoryConfig.columns}
+      gridClass={CLIENT_TASKS_TABLE.gridClass}
+      columns={CLIENT_TASKS_TABLE.columns}
       emptyMessage="No tasks on this project yet."
       isLoading={isLoading}
       isEmpty={projectTasks.length === 0}

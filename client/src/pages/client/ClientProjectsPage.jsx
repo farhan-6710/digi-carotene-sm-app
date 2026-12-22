@@ -1,57 +1,68 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { ClientProjectsTable } from "@/components/client-portal/ClientProjectsTable";
-import { buildClientPortalProjectRows } from "@/constants/client-portal/projectsDirectory";
-import {
-  buildClientDevProjectDetailPath,
-  buildClientOtherProjectDetailPath,
-  buildClientProjectDetailPath,
-} from "@/constants/routes/clientPortalRoutes";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { matchesTableSearch } from "@/utils/shared/tableSearch";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
+import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
+import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { buildClientProjectRows } from "@/utils/client-portal/clientProjectRows";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+// The projects of the client, all three kinds in one table
 export function ClientProjectsPage() {
-  const { projects, devProjects, otherProjects, loading, error } =
-    useClientPortal();
+  const { clientId, clientQuery, problem } = useOwnClient();
   const [searchQuery, setSearchQuery] = useState("");
 
-  const rows = useMemo(
-    () =>
-      buildClientPortalProjectRows(
-        projects,
-        buildClientProjectDetailPath,
-        devProjects,
-        buildClientDevProjectDetailPath,
-        otherProjects,
-        buildClientOtherProjectDetailPath,
-      ),
-    [devProjects, otherProjects, projects],
+  // Fetch the social media, development and other projects
+  const smProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_SM_PROJECTS(clientId),
+    queryFn: () => fetchProjectsByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const devProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_DEV_PROJECTS(clientId),
+    queryFn: () => fetchDevProjectsByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const otherProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_OTHER_PROJECTS(clientId),
+    queryFn: () => fetchOtherProjectsByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const queries = [smProjects, devProjects, otherProjects];
+  const failed = queries.filter((query) => query.isError);
+
+  const rows = buildClientProjectRows({
+    smProjects: smProjects.data ?? [],
+    devProjects: devProjects.data ?? [],
+    otherProjects: otherProjects.data ?? [],
+  });
+  const shownRows = rows.filter((project) =>
+    matchesTableSearch(searchQuery, [
+      project.project_name,
+      project.manager_name,
+      projectKindLabel(project.project_kind),
+    ]),
   );
 
-  const filteredProjects = useMemo(
-    () =>
-      rows.filter((project) =>
-        matchesTableSearch(searchQuery, [
-          project.project_name,
-          project.manager_name,
-          projectKindLabel(project.project_kind),
-        ]),
-      ),
-    [rows, searchQuery],
-  );
+  // When one kind did not load, the others still show. Without any row the table would wrongly say "No projects"
+  const isTableHidden = problem || (rows.length === 0 && queries.some((query) => query.isLoadingError));
 
   return (
     <PageLayout
       heading="Projects"
       description="View-only list of your brand’s social media, development, and other projects."
-      error={error && !loading ? error : null}
+      error={problem ?? failed[0]?.error.message}
+      onRetry={problem ? undefined : () => failed.forEach((query) => void query.refetch())}
     >
-      {error && projects.length + devProjects.length + otherProjects.length === 0 ? null : (
+      {isTableHidden ? null : (
         <ClientProjectsTable
-          projects={filteredProjects}
-          isLoading={loading}
+          projects={shownRows}
+          isLoading={clientQuery.isPending || queries.some((query) => query.isPending)}
           searchQuery={searchQuery}
           onSearchQueryChange={setSearchQuery}
         />

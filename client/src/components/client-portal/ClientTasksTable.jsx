@@ -1,5 +1,5 @@
 import { ClientTasksTableRow } from "@/components/client-portal/ClientTasksTableRow";
-import { clientTasksDirectoryConfig } from "@/constants/client-portal/tasksDirectory";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 import { TaskListFilters } from "@/components/tasks/TaskListFilters";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { DataTable } from "@/components/shared/DataTable";
@@ -19,14 +19,14 @@ export function ClientTasksTable({
 
   return (
     <DataTable
-      title={clientTasksDirectoryConfig.title}
-      description={clientTasksDirectoryConfig.description}
-      gridClass={clientTasksDirectoryConfig.gridClass}
-      columns={clientTasksDirectoryConfig.columns}
+      title={CLIENT_TASKS_TABLE.title}
+      description={CLIENT_TASKS_TABLE.description}
+      gridClass={CLIENT_TASKS_TABLE.gridClass}
+      columns={CLIENT_TASKS_TABLE.columns}
       emptyMessage={
         hasFilters
           ? "No tasks match those filters."
-          : clientTasksDirectoryConfig.emptyMessage
+          : CLIENT_TASKS_TABLE.emptyMessage
       }
       isLoading={isLoading}
       isEmpty={tasks.length === 0}

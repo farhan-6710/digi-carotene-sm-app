@@ -1,100 +1,87 @@
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
-import { buildClientStatCards } from "@/utils/client-portal/clientStats";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { AccountHeader } from "@/components/account/AccountHeader";
+import { useQuery } from "@tanstack/react-query";
+
 import { AccountDetailsCard } from "@/components/account/AccountDetailsCard";
+import { AccountHeader } from "@/components/account/AccountHeader";
 import { AccountPanelCard } from "@/components/account/AccountPanelCard";
 import { AccountPasswordCard } from "@/components/account/AccountPasswordCard";
-import { AccountStatsGrid } from "@/components/account/AccountStatsGrid";
+import { ClientAccountStats } from "@/components/client-portal/ClientAccountStats";
+import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { BRAND } from "@/constants/shared/brand";
-import {
-  getUserAuthProvider,
-  getUserEmail,
-  getUserJoinedDate,
-} from "@/utils/auth/authUserDisplay";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { getUserAuthProvider, getUserEmail, getUserJoinedDate } from "@/utils/auth/authUserDisplay";
 
+// The rows of "Brand & login details". Without a client only the login
+function getDetails(client, user) {
+  const email = { label: "Email", value: getUserEmail(user) };
+  const signInMethod = { label: "Sign-in method", value: getUserAuthProvider(user) };
+  if (!client) return [email, signInMethod];
+
+  return [
+    { label: "Brand", value: client.client_name },
+    email,
+    ...(client.mobile_number ? [{ label: "Mobile", value: client.mobile_number }] : []),
+    ...(client.website_name ? [{ label: "Website", value: client.website_name }] : []),
+    { label: "Joined", value: getUserJoinedDate(user) },
+    signInMethod,
+  ];
+}
+
+// The account of a client: login, numbers, brand details, social profiles and password.
+// Signing out and the password also work when nothing else loads
 export function ClientAccountPage() {
   const { user } = useAuth();
-  const {
-    client,
-    projects,
-    devProjects,
-    otherProjects,
-    posts,
-    productionPlans,
-    loading,
-    error,
-  } = useClientPortal();
+  const { clientId, clientQuery, problem } = useOwnClient();
+  const client = clientQuery.data;
 
-  const stats = buildClientStatCards(
-    posts,
-    projects,
-    productionPlans,
-    devProjects,
-    otherProjects,
-  ).map((stat) => ({
-    label: stat.label,
-    value: loading ? "—" : stat.value,
-  }));
-
-  const brandDetails = client
-    ? [
-        { label: "Brand", value: client.client_name },
-        { label: "Email", value: getUserEmail(user) },
-        ...(client.mobile_number
-          ? [{ label: "Mobile", value: client.mobile_number }]
-          : []),
-        ...(client.website_name
-          ? [{ label: "Website", value: client.website_name }]
-          : []),
-        { label: "Joined", value: getUserJoinedDate(user) },
-        { label: "Sign-in method", value: getUserAuthProvider(user) },
-      ]
-    : [
-        { label: "Email", value: getUserEmail(user) },
-        { label: "Sign-in method", value: getUserAuthProvider(user) },
-      ];
-
-  const bio = client
-    ? `Client portal account for ${client.client_name}. View posts, projects, production plans, and sign out here.`
-    : `Your ${BRAND.name} client portal account.`;
+  // Fetch the social media projects with their social links
+  const smProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_SM_PROJECTS(clientId),
+    queryFn: () => fetchProjectsByClientId(clientId),
+    enabled: Boolean(clientId),
+  });
+  const isLoading = !problem && (clientQuery.isPending || smProjects.isPending);
 
   return (
     <PageLayout
       heading="Account"
       description={`Your sign-in, brand on file with ${BRAND.name}, and content performance snapshot.`}
-      error={error && !loading ? error : null}
+      error={problem ?? clientQuery.error?.message}
+      onRetry={problem ? undefined : () => void clientQuery.refetch()}
     >
-      <AccountHeader user={user} roleLabel="Client account" bio={bio} />
+      <AccountHeader
+        user={user}
+        roleLabel="Client account"
+        bio={
+          client
+            ? `Client portal account for ${client.client_name}. View posts, projects, production plans, and sign out here.`
+            : `Your ${BRAND.name} client portal account.`
+        }
+      />
 
-      {loading ? (
-        <LoadingSkeleton>
-          <AccountStatsGrid stats={stats} />
-        </LoadingSkeleton>
-      ) : (
-        <AccountStatsGrid stats={stats} />
-      )}
+      {problem ? null : <ClientAccountStats clientId={clientId} />}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {loading ? (
+        {isLoading ? (
           <div className="rounded-2xl border border-border bg-card px-6 py-2 shadow-sm lg:col-span-2">
             <RowsSkeleton rows={4} />
           </div>
         ) : (
           <>
-            <AccountDetailsCard title="Brand & login details" details={brandDetails} />
+            <AccountDetailsCard title="Brand & login details" details={getDetails(client, user)} />
             <AccountPanelCard title="Social profiles">
-              {projects.length > 0 ? (
-                <ClientSocialLinks projects={projects} />
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Brand details unavailable.
-                </p>
-              )}
+              {smProjects.error ? (
+                <ErrorBanner message={smProjects.error.message} onRetry={() => void smProjects.refetch()} />
+              ) : null}
+              {smProjects.data?.length ? <ClientSocialLinks projects={smProjects.data} /> : null}
+              {!smProjects.isLoadingError && !smProjects.data?.length ? (
+                <p className="text-sm text-muted-foreground">Brand details unavailable.</p>
+              ) : null}
             </AccountPanelCard>
             <AccountPasswordCard user={user} />
           </>

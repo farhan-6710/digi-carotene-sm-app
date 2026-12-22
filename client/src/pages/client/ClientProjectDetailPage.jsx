@@ -29,7 +29,9 @@ import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
 const NO_POSTS = [];
+const backButton = <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />;
 
+// One social media project of the client: profile with post counts, posts, tasks and chat
 export function ClientProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
@@ -53,9 +55,6 @@ export function ClientProjectDetailPage() {
     ? buildProjectCampaignAnalyticsPath("client", ads[0].id)
     : undefined;
   const { filter, dateFilterProps } = useDateFilters();
-  const belongsToClient = Boolean(
-    project && clientId && project.client_id === clientId,
-  );
   const dateFilteredPosts = useMemo(() => {
     const range = resolveDateFiltersRange(filter);
     return range ? filterPostsByDateRange(posts, range) : posts;
@@ -65,14 +64,12 @@ export function ClientProjectDetailPage() {
     [dateFilteredPosts],
   );
 
-  if (detail.isPending) {
-    return <DetailPageLoading backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />;
-  }
+  if (detail.isPending) return <DetailPageLoading backButton={backButton} />;
 
-  if (!project || !belongsToClient) {
+  if (!project || !clientId || project.client_id !== clientId) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={<BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />} />
+        <PageHeader backButton={backButton} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
       </section>
     );
@@ -81,7 +78,7 @@ export function ClientProjectDetailPage() {
   return (
     <PageContent>
       <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />
+        {backButton}
         <TableFilters title="Date filters" activeCount={1} className="w-full sm:w-auto">
           <DateFilters {...dateFilterProps} />
         </TableFilters>

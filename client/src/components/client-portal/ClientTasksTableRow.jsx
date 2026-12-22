@@ -1,5 +1,5 @@
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
-import { CLIENT_TASKS_ROW_GRID_CLASS } from "@/constants/client-portal/tasksDirectory";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ export function ClientTasksTableRow({ task }) {
       to={buildClientTaskDetailPath(task.id)}
       className={cn(
         "grid items-center gap-4 px-4 py-3 sm:px-5",
-        CLIENT_TASKS_ROW_GRID_CLASS,
+        CLIENT_TASKS_TABLE.gridClass,
       )}
     >
       <div className="min-w-0">

@@ -17,7 +17,8 @@ Client and Express server in plain JavaScript, no edge functions ([what changes]
 - [ ] Signed-in check of production plans and shoot bookings, on test records: list, add, edit, delete and bulk delete a plan; content: add, edit, duplicate, delete, each approval as the person who may give it, "Shoot completed", moving to posts; assigning and ending from the team member page; the post page of moved content; a client who approves content, books and cancels a shoot; an admin and a manager who edit, complete, cancel and delete one; two people who book the same time
 - [ ] Signed-in check of share links, on test records: copy the link of a project and of a plan as an admin and as its manager, twice (the same link), and open both in a private window; a link that was sent out before; no button for anyone else
 - [ ] Signed-in check of chat, on test records: project chat as an admin, a project manager, a team member and a client: write, mention, edit, delete, refresh; the chat window in both portals: three tabs, the number on the icon, opening a row, hiding a row; the chat of a task, with a reply and a file
-- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos, projects, posts, production plans, shoot bookings, share links, project chat with the chat window
+- [ ] Signed-in check of the client portal, with a client login: the numbers on the dashboard and the account page, upcoming posts, projects of all three kinds, posts, plans; save an approval, book and cancel a shoot; tasks and Growth still open; a client without any work; sign out and in as another client
+- [ ] 4. Move each area to the API and give it simple names, simplest area first. Moved: clients, team members, notifications, to-dos, projects, posts, production plans, shoot bookings, share links, project chat with the chat window, client portal
 - [ ] 5. Tasks, with live updates and attachments
 - [ ] 6. Growth and Pulse. Then delete the bridge `services/supabaseClient.js`, and all PHP in the repo: `scripts/php/`, the script tag in `index.html` and the PHP plugin in `vite.config.js`
 - [ ] 7. Send the CRM meeting invite and the Growth report by email from the server (Nodemailer with Resend; scheduled emails wait until after go-live). Clean up and prepare Vercel (`vercel.json`, no `.htaccess`, no `deploy.yml`), then check every role
@@ -33,7 +34,7 @@ Rule: [Names](./RULES.md#names). Take a row out when it is done. Look at what ea
 | Now | New | Step |
 |-----|-----|------|
 | `isDirty` in the CRM settings | `hasUnsavedChanges` | 4 |
-| `client-portal/projectsDirectory` and the other `…Directory` constants | `projectsTable`, … | 4–5 |
+| `reports/reportsDirectory`, `tasks/tasksDirectory`, `tasks/subtasksDirectory` | `reportsTable`, `tasksTable`, `subtasksTable` | 4–5 |
 | `MyDay…`, `useMyDayQuery` | `Today…` (the page is called Today) | 4 |
 | `useLeadCloseFlow`, `LeadCloseFlowDialogs` | `useCloseLead`, `CloseLeadDialogs` | 4 |
 | `LeadsStatusStrip`, `CrmSettingsRail` | `LeadStatusCounts`, `CrmSettingsMenu` | 4 |
