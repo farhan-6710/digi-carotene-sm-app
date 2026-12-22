@@ -20,16 +20,12 @@ export const RECENT_ACTIVITY_LIMIT = 30;
 export const COLD_PREVIEW_LIMIT = 6;
 
 /** Icon and accent per Today queue section; overdue is the only alarming one. */
-export const MY_DAY_SECTION_STYLE = {
+export const TODAY_SECTION_STYLE = {
   overdue: { icon: AlarmClock, className: "bg-destructive/10 text-destructive" },
   meetings: { icon: Users, className: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
   dueToday: { icon: CalendarClock, className: "bg-primary/15 text-primary" },
   newLeads: { icon: Sparkles, className: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
 };
 
-/** Asked after "Log first contact" on a new lead. */
-export const FIRST_CONTACT_PROMPT = {
-  title: "Log first contact?",
-  description: "Save the call or WhatsApp so this lead leaves New.",
-  callTitle: "Call",
-};
+/** How long the call takes that is saved with "Log first contact". */
+export const FIRST_CONTACT_MINUTES = 5;

@@ -10,7 +10,6 @@ export const QUERY_KEYS = {
   ALL_CLIENT_WORK: ["clients", "work"],
   CLIENT_WORK: (clientId) => ["clients", "work", clientId],
   CLIENT_HISTORY: (clientId) => ["clients", "history", clientId],
-  CLIENT_SALES_HISTORY: (leadId) => ["clients", "sales-history", leadId],
 
   TEAM_MEMBERS: ["team-members"],
   TEAM_MEMBER: (memberId) => ["team-members", "one", memberId],
@@ -79,10 +78,16 @@ export const QUERY_KEYS = {
   CRM_SAVED_VIEWS: ["crm-saved-views"],
   LEAD_DUPLICATES: (contact, leadId) => ["lead-duplicates", contact, leadId],
 
-  // LEADS is the lead list, and every number that is counted from leads: the two dashboard cards,
-  // the badge on Today, and Overview
+  // LEADS is every list, page and number that is made from leads and their activities. LEAD also holds the timeline,
+  // and TODAY the work of one day. CLIENT_SALES_HISTORY is on the page of the client that a lead became
   LEADS: ["leads"],
   LEADS_LIST: ["leads", "list"],
+  LEAD: (leadId) => ["leads", "one", leadId],
+  LEAD_MATCHING_CLIENTS: (leadId) => ["leads", "matching-clients", leadId],
+  LEAD_ACTIVITIES: ["leads", "activities"],
+  LEAD_MEETINGS: ["leads", "meetings"],
+  TODAY: (ownerId, date) => ["leads", "today", ownerId, date],
+  CLIENT_SALES_HISTORY: (leadId) => ["leads", "sales-history", leadId],
   DELETED_LEADS: ["leads", "deleted"],
   LEADS_COUNTS: ["leads", "counts"],
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],

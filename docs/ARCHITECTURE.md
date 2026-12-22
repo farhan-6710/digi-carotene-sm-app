@@ -2,7 +2,7 @@
 
 ## The refactor
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications and to-dos go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Of the [CRM](#crm), the settings, Overview, the audit log, the lead counts, and the lead list and board have moved; the lead page, Today and Meetings have not. All other areas still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** the app is JavaScript in `client/`, tested with Vitest, in the new folders, and the shared parts have their simple names. The server runs, and login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos and the [CRM](#crm) go through it. The [client portal](#client-portal) and the [dashboard, Analytics and Reports](#dashboard-analytics-and-reports) load their pages the same way, all but tasks and Growth. Tasks and Growth still talk to Supabase, through [the bridge](#login-and-the-bridge). The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
 
 ```
 Browser (React, static files on Vercel)
@@ -15,7 +15,7 @@ Browser (React, static files on Vercel)
 |-----|-------|
 | Services call Supabase (all but the areas that have moved) | Services call our API with axios |
 | `useFetch`, `useAsyncAction` | `useQuery`, `useMutation` |
-| Area names such as `MyDay`, `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `Today`, `syncMetaAds` |
+| Area names such as `runAdBackfill` | [Names](./RULES.md#names) from the user's view: `syncMetaAds` |
 | Supabase Realtime for tasks | Socket.IO sends "tasks changed"; the page loads them again |
 | Edge functions `gemini-proxy`, `growth-proxy` | `server/controllers/`, and the folder `supabase/functions/` is deleted |
 | Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
@@ -46,11 +46,11 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 ## How it works
 
-A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports and part of the [CRM](#crm) go through our Express server; the other areas still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app. Login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, the dashboard, Analytics, Reports and the [CRM](#crm) go through our Express server; tasks and Growth still talk straight to Supabase. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React app, static files on Hostinger)
-  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos, CRM settings, Overview, audit log, and the lead list and board; asks Supabase as the signed-in user
+  ├─ Express server           → login, account, profile, clients, team members, projects, posts, production plans, shoot bookings, share links, project chat, notifications, to-dos and the CRM; asks Supabase as the signed-in user
   ├─ /php/public-config.php   → Supabase URL and public key
   ├─ Supabase                 → data, files, realtime; row level security decides access
   ├─ gemini-proxy  (edge)     → Gemini, with the hidden key
@@ -74,7 +74,6 @@ Browser (React app, static files on Hostinger)
 | `POST /auth/refresh` | renew the login |
 | `GET /auth/user` | the user as Supabase knows them now, with their 2FA status |
 | `POST /auth/password-reset`, `PUT` and `DELETE /auth/password` | email a reset link, set or remove the password |
-| `POST /auth/invite` | email a client a sign-in link. Team only |
 | `GET /profile` | the profile with the team role |
 
 - `lib/session.js` keeps the user and tokens in `localStorage` and tells every tab about a change. `AuthProvider` follows it, loads the profile with `useQuery`, and empties the query cache when another person signs in.
@@ -95,7 +94,7 @@ Browser (React app, static files on Hostinger)
 
 - Saving a client or a team member also links a login with the same email. If linking fails, the save stands and the server logs it.
 - `DELETE /team-members/:id` answers 409 with the code `TEAM_MEMBER_STILL_LINKED` while other records point to the member. The app then asks a second time and sends `?force=true`, which hands the work to another member first. The steps are separate queries, not one transaction.
-- Still on the bridge until the CRM moves: the lead sales history of a client (`clientWorkService`).
+- The sales history on the client page is that of its lead: `GET /leads/:id/history` ([CRM](#crm)).
 
 ## Projects
 
@@ -240,6 +239,16 @@ They have no addresses of their own either: they count and sort what the other a
 | `GET`, `PUT /crm-preferences` | the signed-in member's own list columns and alerts |
 | `GET /sales-overview` | the leads, stage changes and activities behind Overview. `?from=` and `?to=` are exact times |
 | `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
+| `GET /leads/:id` | one lead with everything on its timeline |
+| `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
+| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline |
+| `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
+| `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
+| `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
+| `GET /lead-meetings` | every meeting, for Meetings |
+| `GET /crm-today` | the work of one day: `?owner_id=` for one member, `?date=` for another day |
+| `GET /leads/:id/matching-clients`, `POST /leads/:id/client` | clients that look like this lead; "Convert to client", with an invite when asked |
+| `GET /leads/:id/history` | stage changes and notes, for the client page |
 | `PUT /leads/:id/stage`, `PUT /leads/:id/owner` | move one lead, with the lost reason or deal value the stage needs; give it another owner |
 | `PUT /leads/bulk` | stage, owner, tag, delete or restore for many leads. Answers how many changed |
 | `POST /leads/duplicates` | leads and clients with the same phone or email. A `POST`, so the contact details stay out of the address |
@@ -256,14 +265,15 @@ They have no addresses of their own either: they count and sort what the other a
 - On the settings page, what was typed stays until it is saved, also when the settings load again.
 - Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
 - Overview counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
-- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the dashboard cards, the badge and Overview.
+- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Today, Meetings, the Work panel, the dashboard cards, the badge and Overview.
 - The list and the board load all leads once and filter in the browser (`useMatchingLeads`). The filters live in the address (`useLeadListFilters`).
 - Saving a lead answers `not_saved`: the lead is saved, but its follow-up or first note is not. The form then says which one is missing.
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
 - An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
-- `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page. That page still loads with `useFetch`, so it passes `onSaved` or `onMerged` to load itself again.
-- Still on the bridge: the lead page with its activities, history and "Convert to client"; Today and Meetings.
+- `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
+- The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
+- "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
 
 ## Edge functions
 

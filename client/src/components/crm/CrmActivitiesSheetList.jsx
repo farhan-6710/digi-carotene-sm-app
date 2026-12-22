@@ -1,35 +1,40 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 
 import { CrmActivitySheetGroup } from "@/components/crm/CrmActivitySheetGroup";
+import { TransitionLink } from "@/components/layout/TransitionLink";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { Input } from "@/components/ui/input";
 import { crmActivitySheetConfig } from "@/constants/crm/crmActivitySheet";
 import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
-import { useCrmActivitiesSheet } from "@/hooks/crm/useCrmActivitiesSheet";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TransitionLink } from "@/components/layout/TransitionLink";
-import { Input } from "@/components/ui/input";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchLeadActivities } from "@/services/crm/leadActivitiesService";
+import { buildCrmSheetActivities } from "@/utils/crm/crmActivitySheetUtils";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-export function CrmActivitiesSheetList({
-  onNavigate,
-}) {
-  const {
-    openActivities,
-    closedActivities,
-    isEmpty,
-    isLoading,
-    error,
-    reload,
-    searchQuery,
-    setSearchQuery,
-  } = useCrmActivitiesSheet();
+// The tasks, meetings and calls of all leads in the Work panel, with a search. It loads when the tab opens
+export function CrmActivitiesSheetList({ onNavigate }) {
+  const [searchQuery, setSearchQuery] = useState("");
   const [openExpanded, setOpenExpanded] = useState(true);
   const [closedExpanded, setClosedExpanded] = useState(false);
+
+  // Fetch the activities using the lead activities API
+  const activitiesQuery = useQuery({
+    queryKey: QUERY_KEYS.LEAD_ACTIVITIES,
+    queryFn: fetchLeadActivities,
+    select: buildCrmSheetActivities,
+  });
+  const found = (activitiesQuery.data ?? []).filter((row) =>
+    matchesTableSearch(searchQuery, [row.title, row.leadName, row.kind, row.meta]),
+  );
+  const openActivities = found.filter((row) => row.isOpen);
+  const closedActivities = found.filter((row) => !row.isOpen);
+
+  // A search that only finds closed activities opens that group
   const showClosed =
-    closedExpanded ||
-    (openActivities.length === 0 &&
-      closedActivities.length > 0 &&
-      Boolean(searchQuery.trim()));
+    closedExpanded || (openActivities.length === 0 && closedActivities.length > 0 && Boolean(searchQuery.trim()));
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -43,23 +48,23 @@ export function CrmActivitiesSheetList({
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Search activities"
-          disabled={isLoading}
+          disabled={activitiesQuery.isPending}
           className="h-9 pl-8"
           aria-label="Search CRM activities"
         />
       </div>
 
-      {error ? (
+      {activitiesQuery.isError ? (
         <div className="mt-3">
-          <ErrorBanner message={error} onRetry={() => void reload()} />
+          <ErrorBanner message={activitiesQuery.error.message} onRetry={() => void activitiesQuery.refetch()} />
         </div>
       ) : null}
 
-      {isLoading ? (
+      {activitiesQuery.isPending ? (
         <div className="mt-3">
           <RowsSkeleton rows={5} />
         </div>
-      ) : error ? null : isEmpty ? (
+      ) : activitiesQuery.isLoadingError ? null : found.length === 0 ? (
         <p className="mt-4 py-6 text-center text-sm text-muted-foreground">
           {searchQuery.trim()
             ? crmActivitySheetConfig.searchEmptyMessage

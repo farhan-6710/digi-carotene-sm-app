@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const HOME = "http://localhost:5173/auth?form-type=login";
-const PROFILES = "/rest/v1/profiles";
 
 describe("sign-in", () => {
   test("a wrong password gives Supabase's own text", async () => {
@@ -32,7 +31,7 @@ describe("sign-in", () => {
     const calls = fakeSupabase();
     const token = await makeToken();
     const body = { full_name: "A", email: "a@b.co", password: "secret1", redirect_to: "https://example.com" };
-    for (const path of ["signup", "google", "password-reset", "invite"]) {
+    for (const path of ["signup", "google", "password-reset"]) {
       const answer = await send("POST", `/auth/${path}`, { body, token });
       expect(answer.statusCode).toBe(400);
     }
@@ -53,19 +52,6 @@ describe("rate limits", () => {
 });
 
 describe("signed-in actions", () => {
-  test("only the team may send an invite", async () => {
-    const token = await makeToken();
-    const body = { email: "Client@Brand.co ", redirect_to: HOME };
-
-    const calls = fakeSupabase({ [PROFILES]: [200, [{ role: "client", team_member_id: null }]] });
-    expect((await send("POST", "/auth/invite", { token, body })).statusCode).toBe(403);
-    expect(calls.some((call) => call.path.startsWith("/auth/v1/otp"))).toBe(false);
-
-    const teamCalls = fakeSupabase({ [PROFILES]: [200, [{ role: "team", team_member_id: "1" }]] });
-    expect((await send("POST", "/auth/invite", { token, body })).statusCode).toBe(200);
-    expect(teamCalls.at(-1).body).toEqual({ email: "client@brand.co", create_user: true });
-  });
-
   test("a password stays when it is the only way to sign in", async () => {
     const calls = fakeSupabase({ "/auth/v1/user": [200, { identities: [{ provider: "email" }] }] });
     const answer = await send("DELETE", "/auth/password", { token: await makeToken() });

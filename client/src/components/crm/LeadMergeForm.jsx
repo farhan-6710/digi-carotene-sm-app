@@ -14,7 +14,7 @@ import { buildMergeFields, findMergeableLeads } from "@/utils/crm/leadMergeUtils
 import { showToast } from "@/utils/shared/showToast";
 
 // The search, the choices and the buttons inside LeadMergeDialog
-export function LeadMergeForm({ lead, onClose, onMerged }) {
+export function LeadMergeForm({ lead, onClose }) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [other, setOther] = useState(null);
@@ -33,7 +33,6 @@ export function LeadMergeForm({ lead, onClose, onMerged }) {
       showToast("success", `Merged ${other.name} into ${lead.name}.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       onClose();
-      onMerged();
     },
     onError: (error) => showToast("error", error.message),
   });

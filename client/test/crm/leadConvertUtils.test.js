@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { leadToConvertValues, toConvertLeadInput } from "@/utils/crm/leadConvertUtils";
+import { leadToConvertValues, toConvertData } from "@/utils/crm/leadConvertUtils";
 
 const lead = { id: "l1", name: "Asha", company: "Acme", email: null, owner_id: null, expected_value_monthly: 5000, deal_type: "retainer", phone: "9", service_interest: ["seo"] };
 
@@ -14,15 +14,16 @@ describe("leadToConvertValues", () => {
   });
 });
 
-describe("toConvertLeadInput", () => {
+describe("toConvertData", () => {
   test("sends null for blank email, retainer and owner", () => {
-    const input = toConvertLeadInput(lead, { ...leadToConvertValues(lead), retainer: " " }, null);
+    const input = toConvertData(lead, { ...leadToConvertValues(lead), retainer: "" }, null);
     expect(input.client).toMatchObject({ email: null, retainer_monthly: null, account_owner_id: null });
   });
 
-  test("creates a project only with a manager", () => {
-    const values = { ...leadToConvertValues(lead), makeProject: true };
-    expect(toConvertLeadInput(lead, values, null).project).toBeNull();
-    expect(toConvertLeadInput(lead, { ...values, managerId: "m1" }, null).project).toMatchObject({ project_name: "Acme", manager_id: "m1" });
+  test("asks for a project only when the switch is on, also without a manager, so the server can say one is missing", () => {
+    const values = leadToConvertValues(lead);
+    expect(toConvertData(lead, { ...values, managerId: "m1" }, null).project).toBeNull();
+    expect(toConvertData(lead, { ...values, makeProject: true }, null).project).toEqual({ type: "social", manager_id: null });
+    expect(toConvertData(lead, { ...values, makeProject: true, managerId: "m1" }, null).project).toMatchObject({ manager_id: "m1" });
   });
 });

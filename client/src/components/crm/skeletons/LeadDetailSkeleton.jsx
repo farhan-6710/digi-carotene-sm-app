@@ -12,21 +12,7 @@ export function LeadDetailSkeleton() {
   return (
     <div className="space-y-4">
       <LoadingSkeleton>
-        <LeadDetailHeader
-          lead={lead}
-          canReassign={false}
-          canConvert={false}
-          canMerge={false}
-          canDelete={false}
-          ownerOptions={[]}
-          onStage={noop}
-          onOwner={noop}
-          onEdit={noop}
-          onMerge={noop}
-          onHistory={noop}
-          onDelete={noop}
-          onConvert={noop}
-        />
+        <LeadDetailHeader lead={lead} onOpenDialog={noop} />
       </LoadingSkeleton>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 lg:order-last">

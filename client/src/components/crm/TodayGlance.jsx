@@ -5,15 +5,14 @@ import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
 import { SCOPE_ALL } from "@/constants/crm/today";
 import { cn } from "@/lib/utils";
 
-/** Side-rail summary: today's load, then pipeline hygiene that needs a next step. */
-export function TodayGlance({ today }) {
-  const { data } = today.day;
-  const ownerQuery = today.scope === SCOPE_ALL ? "" : `&owner=${today.scope}`;
+// The numbers of the day, and how many open leads have no next step
+export function TodayGlance({ today, noNextStepCount, scope }) {
+  const ownerQuery = scope === SCOPE_ALL ? "" : `&owner=${scope}`;
   const load = [
-    { label: "Overdue", value: data.overdue.length, alert: data.overdue.length > 0 },
-    { label: "Meetings", value: data.meetings.length },
-    { label: "Due today", value: data.dueToday.length },
-    { label: "New to contact", value: data.newLeads.length },
+    { label: "Overdue", value: today.overdue.length, alert: today.overdue.length > 0 },
+    { label: "Meetings", value: today.meetings.length },
+    { label: "Due today", value: today.due_today.length },
+    { label: "New to contact", value: today.new_leads.length },
   ];
 
   return (
@@ -36,7 +35,7 @@ export function TodayGlance({ today }) {
         >
           <span className="text-muted-foreground">Open leads with no next step</span>
           <span className="flex items-center gap-1 font-semibold tabular-nums">
-            {today.noStep.length}
+            {noNextStepCount}
             <ChevronRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
           </span>
         </Link>

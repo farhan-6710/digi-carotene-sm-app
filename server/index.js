@@ -13,7 +13,12 @@ import crmPicklists from "./routes/crmPicklists";
 import crmPreferences from "./routes/crmPreferences";
 import crmSavedViews from "./routes/crmSavedViews";
 import crmSettings from "./routes/crmSettings";
+import crmToday from "./routes/crmToday";
 import devProjects from "./routes/devProjects";
+import leadActivities from "./routes/leadActivities";
+import leadFollowUps from "./routes/leadFollowUps";
+import leadMeetings from "./routes/leadMeetings";
+import leadNotes from "./routes/leadNotes";
 import leads from "./routes/leads";
 import messages from "./routes/messages";
 import notifications from "./routes/notifications";
@@ -79,7 +84,12 @@ app.use("/crm-picklists", crmPicklists);
 app.use("/crm-preferences", crmPreferences);
 app.use("/crm-saved-views", crmSavedViews);
 app.use("/crm-settings", crmSettings);
+app.use("/crm-today", crmToday);
 app.use("/leads", leads);
+app.use("/lead-activities", leadActivities);
+app.use("/lead-follow-ups", leadFollowUps);
+app.use("/lead-meetings", leadMeetings);
+app.use("/lead-notes", leadNotes);
 app.use("/sales-overview", salesOverview);
 
 app.use((_req, res) => {

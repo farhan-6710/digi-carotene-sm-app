@@ -1,36 +1,40 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
-import { PRIORITY_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
-import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
-import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
+import { PRIORITY_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
+import { formFieldClassName } from "@/constants/shared/formStyles";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { createLeadTask } from "@/services/crm/leadActivitiesService";
+import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
+import { showToast } from "@/utils/shared/showToast";
 
-export function LeadComposerTaskForm({
-  defaultOwnerId,
-  ownerOptions,
-  isSaving = false,
-  onSubmit,
-}) {
+// Adds a task to a lead
+export function LeadComposerTaskForm({ leadId, defaultOwnerId }) {
+  const queryClient = useQueryClient();
+  const { ownerOptions } = useCrmMembers();
   const [title, setTitle] = useState("");
   const [due, setDue] = useState(() => toPickerValue(quickPickValue("tomorrow")));
   const [priority, setPriority] = useState("medium");
   const [ownerId, setOwnerId] = useState(defaultOwnerId);
 
-  const submit = async () => {
-    const eta = fromPickerValue(due);
-    if (!eta) return;
-    const saved = await onSubmit({
-      title,
-      priority,
-      status: "pending",
-      etaDate: eta.date,
-      etaTime: eta.time,
-      ownerId: ownerId || null,
-    });
-    if (saved) setTitle("");
-  };
+  // Save the task using the leads API
+  const taskMutation = useMutation({
+    mutationFn: () => {
+      const { date, time } = fromPickerValue(due);
+      return createLeadTask(leadId, { title, eta_date: date, eta_time: time, priority, owner_id: ownerId || null });
+    },
+    onSuccess: () => {
+      showToast("success", "Task added.");
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
+      setTitle("");
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = taskMutation.isPending;
 
   return (
     <div className="space-y-3">
@@ -56,7 +60,7 @@ export function LeadComposerTaskForm({
         <LeadSelectField label="Assignee" value={ownerId} onChange={setOwnerId} options={ownerOptions} disabled={isSaving} />
       </div>
       <div className="flex justify-end">
-        <Button type="button" disabled={isSaving || !title.trim() || !due} onClick={() => void submit()}>
+        <Button type="button" disabled={isSaving || !title.trim() || !due} onClick={() => taskMutation.mutate()}>
           Add task
         </Button>
       </div>

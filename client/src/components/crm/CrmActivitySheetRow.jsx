@@ -1,5 +1,5 @@
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { crmActivityKindLabel } from "@/utils/crm/crmActivitySheetUtils";
+import { CRM_SHEET_ACTIVITY_KIND_LABELS } from "@/constants/crm/crmActivitySheet";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 
 export function CrmActivitySheetRow({
@@ -17,7 +17,7 @@ export function CrmActivitySheetRow({
           {activity.title}
         </p>
         <span className="shrink-0 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
-          {crmActivityKindLabel(activity.kind)}
+          {CRM_SHEET_ACTIVITY_KIND_LABELS[activity.kind]}
         </span>
       </div>
       <p className="mt-1 truncate text-xs text-muted-foreground">

@@ -19,7 +19,7 @@ export function findDealProblem({ expected_value_monthly, deal_type }) {
 }
 
 // Why this next follow-up can't be saved, or null when it can
-function findFollowUpProblem(followUp) {
+export function findFollowUpProblem(followUp) {
   if (!isFilled(followUp?.date)) return "Pick the next follow-up date.";
   if (!isDate(followUp.date)) return "Enter a valid follow-up date.";
   if (isFilled(followUp.time) && !isPostTime(followUp.time)) return "Enter a valid follow-up time.";

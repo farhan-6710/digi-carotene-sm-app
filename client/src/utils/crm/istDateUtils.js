@@ -68,11 +68,6 @@ export function isoToIstDateTime(iso) {
   };
 }
 
-/** Current IST time as stored on activities ("h:mm AM"). */
-export function istNow() {
-  return isoToIstDateTime(new Date().toISOString());
-}
-
 export function formatIstDateTime(iso) {
   return iso ? dateTimeLabel.format(new Date(iso)) : "—";
 }

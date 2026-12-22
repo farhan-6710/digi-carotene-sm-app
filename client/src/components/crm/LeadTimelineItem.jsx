@@ -16,10 +16,8 @@ export function LeadTimelineItem({
   canClose,
   canEditNote,
   canDelete,
-  isSaving = false,
   onClose,
   onDelete,
-  onSaveNote,
 }) {
   const [editing, setEditing] = useState(false);
   const Icon = TIMELINE_ICONS[entry.kind];
@@ -46,7 +44,7 @@ export function LeadTimelineItem({
         </div>
 
         {editing ? (
-          <LeadTimelineNoteEditor initial={entry.detail ?? ""} isSaving={isSaving} onSave={onSaveNote} onDone={() => setEditing(false)} />
+          <LeadTimelineNoteEditor noteId={entry.refId} initial={entry.detail} onDone={() => setEditing(false)} />
         ) : entry.detail ? (
           <p
             className={cn(

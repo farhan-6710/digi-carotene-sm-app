@@ -11,23 +11,9 @@ import { Button } from "@/components/ui/button";
 import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 
-/** Lead identity, quick contact actions, and a strip of the key facts sales people change most. */
-export function LeadDetailHeader({
-  lead,
-  canReassign,
-  canConvert,
-  canMerge,
-  canDelete,
-  ownerOptions,
-  onStage,
-  onOwner,
-  onEdit,
-  onMerge,
-  onHistory,
-  onDelete,
-  onConvert,
-  onEditFollowUp,
-}) {
+// The top of the lead page: who it is, quick contact buttons, and the facts that change most.
+// onOpenDialog gets the name of the dialog to open
+export function LeadDetailHeader({ lead, onOpenDialog }) {
   const { teamRole } = useAuth();
   const converted = Boolean(lead.converted_client_id);
   const clientName = lead.converted_client?.client_name;
@@ -61,29 +47,16 @@ export function LeadDetailHeader({
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <LeadContactActions lead={lead} />
-          {canConvert ? (
-            <Button type="button" size="sm" onClick={onConvert}>Convert to client</Button>
+          {lead.stage === "won" && !converted ? (
+            <Button type="button" size="sm" onClick={() => onOpenDialog("convert")}>Convert to client</Button>
           ) : null}
-          <LeadMoreActions
-            converted={converted}
-            canMerge={canMerge}
-            canDelete={canDelete}
-            onEdit={onEdit}
-            onMerge={onMerge}
-            onHistory={onHistory}
-            onDelete={onDelete}
-          />
+          <LeadMoreActions lead={lead} onOpenDialog={onOpenDialog} />
         </div>
       </div>
 
       <LeadDetailMetaFields
         lead={lead}
-        canReassign={canReassign}
-        converted={converted}
-        ownerOptions={ownerOptions}
-        onStage={onStage}
-        onOwner={onOwner}
-        onEditFollowUp={converted ? undefined : onEditFollowUp}
+        onEditFollowUp={converted ? undefined : () => onOpenDialog("followUp")}
       />
     </section>
   );
