@@ -69,8 +69,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
           <FadeIn className="empty:hidden">
             {leads && !day ? <LeadsToCheck leads={leads} scope={scope} /> : null}
           </FadeIn>
-          {/* At least as high as the screen: a short list must not scroll the page back and move the numbers */}
-          <div className="min-h-dvh">
+          <div>
             <DataTable
               title={show && !day ? FOLLOW_UPS_TITLES[show] : `To do ${dayText}`}
               count={dayQuery.isPending ? undefined : shownRows.length}

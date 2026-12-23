@@ -78,8 +78,7 @@ export function MeetingsPage() {
       {meetingsQuery.isLoadingError ? null : (
         <>
           <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
-          {/* At least as high as the screen: a short list must not scroll the page back and move the switch */}
-          <TabFadeIn tab={when} className="min-h-dvh">
+          <TabFadeIn tab={when}>
             <DataTable
               title={MEETINGS_TEXTS[when].title}
               count={meetingsQuery.isPending ? undefined : meetings.length}

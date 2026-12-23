@@ -101,8 +101,7 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         </div>
         {personPicker ? <div className="ml-auto">{personPicker}</div> : null}
       </div>
-      {/* At least as high as the screen: a short list must not scroll the page back and move the buttons above */}
-      <div className="min-h-dvh space-y-6">
+      <div className="space-y-6">
         <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
         {tasksQuery.isLoadingError ? null : list.view === "board" ? (
           <TasksBoardView {...viewProps} />

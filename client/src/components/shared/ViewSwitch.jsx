@@ -21,7 +21,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
       ref={rowRef}
       role="group"
       aria-label={label}
-      className="inline-flex h-10 max-w-full gap-1 overflow-x-auto rounded-[12px] border border-border bg-card p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="sideways-row inline-flex h-10 max-w-full rounded-[12px] border border-border bg-card p-1 sm:gap-1"
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;
@@ -33,7 +33,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
             disabled={disabled}
             onClick={() => onChange(id)}
             className={cn(
-              "relative isolate inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+              "relative isolate inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
               isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

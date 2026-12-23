@@ -21,7 +21,7 @@ export function PageTabs({ label, items, activeId }) {
       layoutScroll
       ref={navRef}
       aria-label={label}
-      className="flex overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="sideways-row flex overflow-y-hidden border-b border-border"
     >
       {items.map(({ id, label: text, to, icon: Icon }) => {
         const active = id === activeId;
@@ -31,7 +31,7 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-1.75 font-medium sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-2 font-medium sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

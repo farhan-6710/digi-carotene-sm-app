@@ -54,7 +54,7 @@ export function ClientProductionPlansPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <TabFadeIn tab={show} className="min-h-dvh">
+          <TabFadeIn tab={show}>
             <ClientProductionPlansTable
               plans={groups[show]}
               isLoading={plans.isPending}

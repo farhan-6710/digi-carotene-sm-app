@@ -44,8 +44,7 @@ export function PostsPage() {
         ) : null
       }
     >
-      {/* At least as high as the screen: a short list must not scroll the page back and move the tabs */}
-      <div className="min-h-dvh">
+      <div>
         {projects.isLoadingError ? null : show ? (
           <WaitingPostsTable key={show} show={show} {...listProps} />
         ) : (

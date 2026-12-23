@@ -38,7 +38,7 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
       <PlanWaitingCards contents={contents} access={access} show={show} />
 
       {/* Tall enough that a short list does not move the cards on a scrolled page */}
-      <div className="min-h-dvh">
+      <div>
         <FadeIn as="section" className="overflow-hidden raised-card">
           <DataTableTitleBar
             title="Contents"

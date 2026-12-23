@@ -250,7 +250,7 @@ Everything else on the Dashboard, and all of Reports, counts and sorts what the 
 | `POST /leads/import`, `POST /leads/import/log` | save up to 200 rows of a file; write the finished import in the audit log |
 | `POST /leads/exports` | the stage dates for the file, and one line in the audit log |
 | `GET`, `POST /crm-saved-views`, `DELETE /crm-saved-views/:id` | the member's own saved views of the list |
-| `GET /leads/counts` | new today and overdue, for the Dashboard and the number in the sidebar. A sales executive gets only their own |
+| `GET /leads/counts` | for the Dashboard: new this month and by the same day of last month (in India), overdue, and overdue since the last 7 days. A sales executive gets only their own |
 | `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on the Dashboard |
 | `GET /audit-log` | one page of 25 changes, for admins. Filters: `?actor=`, `?entity=`, `?action=`, `?from=`, `?to=`; the first page is `?page=0` |
 

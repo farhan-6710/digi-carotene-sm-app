@@ -81,7 +81,7 @@ export function ConnectedAccountsPage() {
     >
       <StatsCards cards={cards} isLoading={isLoading} />
       {!isLoading && isMissing(show) ? null : (
-        <div className="min-h-dvh">
+        <div>
           <AccountsTable
             title={CARDS.find((card) => card.id === show).label}
             rows={filterAccountRows(rows, show)}
