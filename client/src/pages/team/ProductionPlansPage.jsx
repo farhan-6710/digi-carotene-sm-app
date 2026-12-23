@@ -84,7 +84,6 @@ export function ProductionPlansPage() {
       {plans.isLoadingError ? null : (
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          {/* Tall enough that a short list does not move the switch on a scrolled page */}
           <TabFadeIn tab={show}>
             <ProductionPlansTable
               plans={groups[show]}

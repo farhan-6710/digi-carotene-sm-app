@@ -10,7 +10,7 @@ export function PlanWaitsFor({ contents, access }) {
   // A name and its number stay on one line: \u00a0 is a space that does not break
   const others = [
     ...APPROVALS.filter(({ id, name }) => counts[id] > 0 && !access.ownApprovals.includes(name)).map(
-      ({ id, label }) => `${label}:\u00a0${counts[id]}`,
+      ({ id, label }) => `${label.replace(" ", "\u00a0")}:\u00a0${counts[id]}`,
     ),
     counts.rejected > 0 && `Rejected:\u00a0${counts.rejected}`,
   ].filter(Boolean);

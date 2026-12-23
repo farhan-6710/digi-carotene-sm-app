@@ -36,5 +36,5 @@ describe("the production plan form", () => {
 });
 
 test("formatPlanDeliverables names only what is planned", () => {
-  expect(formatPlanDeliverables(plan)).toBe("4 reels, 1 carousel");
+  expect(formatPlanDeliverables(plan)).toBe("4\u00a0reels, 1\u00a0carousel");
 });
