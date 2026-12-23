@@ -1,28 +1,14 @@
-import { useLayoutEffect, useRef } from "react";
-import { m } from "framer-motion";
 import { Link } from "react-router";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { scrollToChosen } from "@/utils/shared/scrollToChosen";
 
 // The parts of a page as links, with a line that slides under the open one. Each part has its own address.
+// On a small phone the tabs are smaller and closer together, so all of them are visible.
 // label: only once on a page, because the line belongs to it
 export function PageTabs({ label, items, activeId }) {
-  const navRef = useRef(null);
-
-  // On a small phone the open tab can be outside the row
-  useLayoutEffect(() => {
-    scrollToChosen(navRef.current, navRef.current.querySelector("[aria-current=page]"));
-  }, [activeId]);
-
   return (
-    <m.nav
-      layoutScroll
-      ref={navRef}
-      aria-label={label}
-      className="sideways-row flex overflow-y-hidden border-b border-border"
-    >
+    <nav aria-label={label} className="flex flex-wrap border-b border-border">
       {items.map(({ id, label: text, to, icon: Icon }) => {
         const active = id === activeId;
         return (
@@ -31,7 +17,7 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-2 font-medium sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-1 font-medium max-[374px]:px-0.75 max-[374px]:text-[13px] min-[400px]:px-2 sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -41,6 +27,6 @@ export function PageTabs({ label, items, activeId }) {
           </Link>
         );
       })}
-    </m.nav>
+    </nav>
   );
 }

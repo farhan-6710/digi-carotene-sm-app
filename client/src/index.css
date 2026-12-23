@@ -234,55 +234,6 @@
   }
 }
 
-/* A row of tabs or choices that scrolls sideways when it is wider than the screen. It fades at the side where more
-   follows, so nobody takes a cut-off word for a mistake. A browser without scroll timelines shows no fade */
-@utility sideways-row {
-  overflow-x: auto;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  @supports (animation-timeline: scroll()) {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black var(--fade-left),
-      black calc(100% - var(--fade-right)),
-      transparent
-    );
-    animation: sideways-row-fade linear both;
-    animation-timeline: scroll(self inline);
-  }
-}
-
-@property --fade-left {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-right {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes sideways-row-fade {
-  0% {
-    --fade-left: 0px;
-    --fade-right: 28px;
-  }
-  15%,
-  85% {
-    --fade-left: 28px;
-    --fade-right: 28px;
-  }
-  100% {
-    --fade-left: 28px;
-    --fade-right: 0px;
-  }
-}
-
 /* Lets a finger hit a small control: the area around it grows to 44 px. The element needs a position, such as `relative` */
 @utility touch-area {
   @media (width < 48rem) {
