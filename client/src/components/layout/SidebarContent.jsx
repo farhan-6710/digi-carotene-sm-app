@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 import { SidebarAccountLink } from "@/components/layout/SidebarAccountLink";
 import { SidebarLink } from "@/components/layout/SidebarLink";
 import { SidebarLogo } from "@/components/layout/SidebarLogo";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { cn } from "@/lib/utils";
 import { isLinkOpen } from "@/utils/layout/openLink";
 
@@ -31,14 +32,15 @@ export function SidebarContent({ homePath, portalName, accountPath, sidebar, isC
               </p>
             ) : null}
             {links.map((link) => (
-              <SidebarLink
-                key={link.to}
-                link={link}
-                indicatorId={indicatorId}
-                isOpen={isLinkOpen(link, pathname)}
-                isCollapsed={isCollapsed}
-                onNavigate={onNavigate}
-              />
+              <FadeIn key={link.to} kind="sidebar">
+                <SidebarLink
+                  link={link}
+                  indicatorId={indicatorId}
+                  isOpen={isLinkOpen(link, pathname)}
+                  isCollapsed={isCollapsed}
+                  onNavigate={onNavigate}
+                />
+              </FadeIn>
             ))}
           </div>
         ))}

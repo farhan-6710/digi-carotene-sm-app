@@ -15,12 +15,15 @@ import {
   failReply,
   finishReply,
   hasReply,
+  removeLastQuestion,
+  stopReply,
   trimHistory,
 } from "@/utils/assistant/assistantChat";
 import { resolveAssistantChatScope } from "@/utils/assistant/assistantChatScope";
+import { getAssistantTopic } from "@/utils/assistant/assistantTopic";
 import { showToast } from "@/utils/shared/showToast";
 
-// The chat about the open page, asking a question and starting again. `isOpen` says whether the chat is on the screen
+// The chat about the open page, and what can be done with it: ask, ask the last question again, stop, start again. `isOpen` says whether the chat is on the screen
 export function useAssistant(isOpen) {
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
@@ -80,11 +83,25 @@ export function useAssistant(isOpen) {
     askMutation.mutate({ scope: chatScope, data, signal: stop.signal });
   }
 
+  // Ask the last question again, after an error or a stop
+  function askAgain() {
+    const question = getChat(chatScope).messages.findLast((message) => message.role === "user").text;
+    changeChat(chatScope, removeLastQuestion);
+    ask(question);
+  }
+
+  // Stop the answer that is on its way, on the server too
+  function stop() {
+    chat.stop?.abort();
+    changeChat(chatScope, stopReply);
+  }
+
   // Start a new chat. An answer that is on its way stops, on the server too
   function reset() {
     chat.stop?.abort();
     changeChat(chatScope, () => EMPTY_CHAT);
   }
 
-  return { chat, ask, reset };
+  const topic = getAssistantTopic({ pathname, postId, campaignId, adsetId, adId });
+  return { chat, topic, ask, askAgain, stop, reset };
 }

@@ -14,6 +14,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **An invite can't be sent.** Problem: the client is inactive or has no email. Solution: the page hides "Invite to portal", and the server refuses it with the reason.
 - **The invite fails while a lead is converted.** Problem: the client is already saved. Solution: the client stays, and the app says that only the invite failed. Send it again from the client page.
 - **An invited client has no password.** Problem: the link in the email works once. Solution: they set a password on the Account page, or use Google with the same email.
+- **We do not know if an email login has a password.** Problem: after an invite there may be none. Solution: the Account page never says that one is set, and offers to set one.
+- **Someone uses only Google.** Problem: they think they need a password. Solution: the Account page says that they do not, and that their Google password stays the same.
 - **An email link has expired or was already used.** Problem: the link signs nobody in. Solution: the sign-in page says so, and to sign in or ask for a new one.
 - **An email link is opened on another device.** Problem: that browser did not start the sign-up. Solution: sign-up, invite and reset links sign in on any device. Google must finish in the browser where it started.
 - **Someone uses Google and a password with the same email.** Problem: the two could open different things. Solution: the email decides the access, not the way of signing in.
@@ -73,6 +75,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A posted post gets another status.** Problem: the posted date would be wrong. Solution: "posted" saves the date and time of that moment, and every other status clears them.
 - **Several posts get the status "Posted".** Problem: posts that were posted already would lose their real date. Solution: only posts with another status change, and the message says how many.
 - **One of several new posts fails.** Problem: trying again would add the others twice. Solution: posts are saved one by one, and the saved ones leave the page.
+- **A planned day passes without a post.** Problem: the client looks for it. Solution: in their portal it stands under All, without "late".
 
 ## Production plans and shoots
 
@@ -85,6 +88,9 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Two shoots follow each other.** Problem: the team has to travel. Solution: 30 minutes between shoots stay free.
 - **A client looks at the calendar.** Problem: it could show who else booked. Solution: taken times come without names.
 - **A booking names another client.** Problem: someone could book for others. Solution: the server takes the client from the login.
+- **A client asks for a change.** Problem: the plan has no place for the reason. Solution: the page links to the project, where they write it in the chat. Without a social media project, that hint is missing.
+- **A content waits only for the team.** Problem: it looks forgotten to the client. Solution: it says "We are checking it" and counts under "With our team".
+- **The client and the team read different words.** Problem: "You asked for a change" and "Rejected by client" are one status. Solution: accepted. The saved value is `rejected` for both.
 
 ## Tasks
 
@@ -113,6 +119,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A task in review is past its due date.** Problem: the person who made it can do nothing. Solution: it stands with the reviewer.
 - **A post has no time.** Problem: it is not clear when it is late. Solution: it is late from the next day.
 - **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.
+- **A chat row leads to a deleted message.** Problem: there is nothing to scroll to. Solution: the chat opens without an error.
+- **A mention is read on another device.** Problem: what was read is kept in the browser. Solution: accepted, it stays unread there.
 
 ## CRM
 
@@ -158,6 +166,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **The free quota of the day is used up.** Problem: a general error helps nobody. Solution: it has its own message.
 - **Someone closes the page during an answer.** Problem: the server would go on asking. Solution: it stops.
 - **Another person signs in on the same browser.** Problem: they could read the old chat. Solution: a chat belongs to one login and is never shown to another.
+- **An answer is stopped.** Problem: half an answer looks finished. Solution: it is marked as stopped, with "Ask again".
 
 ## Emails
 

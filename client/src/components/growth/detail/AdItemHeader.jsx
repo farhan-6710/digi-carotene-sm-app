@@ -1,3 +1,4 @@
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
@@ -18,7 +19,13 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
         heading={name}
         oneSmallAction
         back={itemPaths.back}
-        actions={<GrowthRefetchButton disabled={modalProps.open} onClick={refetch} />}
+        actions={
+          // One item, so the two icons stay side by side next to a long name
+          <div className="flex gap-2">
+            <AskPulseButton />
+            <GrowthRefetchButton disabled={modalProps.open} onClick={refetch} />
+          </div>
+        }
         tabs={
           <PageTabs
             label={`Parts of this ${itemPaths.label}`}

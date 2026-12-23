@@ -1,68 +1,60 @@
 import { useEffect, useRef } from "react";
 
-import { AssistantReply } from "@/components/assistant/AssistantReply";
-import { AssistantTypingBubble } from "@/components/assistant/AssistantTypingBubble";
-import { BUBBLE, FOLLOW_DISTANCE_PX } from "@/constants/assistant/assistantChat";
+import { AssistantAnswer } from "@/components/assistant/AssistantAnswer";
+import { AssistantLogo } from "@/components/assistant/AssistantLogo";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { Button } from "@/components/ui/button";
+import { STATUS_TEXT } from "@/constants/assistant/assistantChat";
+import { getPlainAnswer } from "@/utils/assistant/answerBlocks";
+import { hasReply } from "@/utils/assistant/assistantChat";
 
-// The chat so far. It follows a new answer, unless the user scrolled up
-export function AssistantMessages({
-  messages,
-  status,
-  error,
-  onNavigate,
-}) {
-  const listRef = useRef(null);
-  const endRef = useRef(null);
-
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages.length, status, error]);
+// The chat so far. The last question stands at the top, so its answer is read from its first line
+export function AssistantMessages({ chat, onAskAgain, onNavigate }) {
+  const lastQuestionRef = useRef(null);
+  const { messages, status, error, isStopped } = chat;
+  const isBusy = status !== "idle";
+  const lastQuestion = messages.findLastIndex((message) => message.role === "user");
+  const isWithoutAnswer = !isBusy && !error && (isStopped || !hasReply(chat));
 
   useEffect(() => {
-    const list = listRef.current;
-    const scroller = list?.parentElement;
-    if (!list || !scroller) return;
-    const observer = new ResizeObserver(() => {
-      const distanceFromEnd =
-        scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
-      if (distanceFromEnd < FOLLOW_DISTANCE_PX) {
-        endRef.current?.scrollIntoView({ block: "end" });
-      }
-    });
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, []);
+    lastQuestionRef.current?.scrollIntoView({ block: "start" });
+  }, [lastQuestion]);
+
+  const showMessage = (message, index) =>
+    message.role === "user" ? (
+      <p key={message.id} className="ml-auto w-fit max-w-[85%] rounded-xl bg-primary px-3.5 py-2 whitespace-pre-wrap wrap-anywhere text-primary-foreground">
+        <span className="sr-only">You asked: </span>
+        {message.text}
+      </p>
+    ) : (
+      <AssistantAnswer key={message.id} message={message} isNew={isBusy && index === messages.length - 1} onNavigate={onNavigate} />
+    );
 
   return (
-    <div ref={listRef} className="flex-1 space-y-4 px-4 py-5">
-      {messages.map((message, index) =>
-        message.role === "user" ? (
-          <div key={message.id} className="flex animate-message-in justify-end">
-            <p
-              className={`${BUBBLE} rounded-br-md bg-primary whitespace-pre-wrap text-primary-foreground`}
-            >
-              {message.text}
-            </p>
+    <div className="space-y-5 px-5">
+      {messages.slice(0, lastQuestion).map(showMessage)}
+      <div ref={lastQuestionRef} className="min-h-[100cqh] space-y-5 py-5">
+        {messages.slice(lastQuestion).map((message, index) => showMessage(message, lastQuestion + index))}
+        {isBusy ? (
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <AssistantLogo className="text-primary" active />
+            {STATUS_TEXT[status]}
+          </p>
+        ) : null}
+        {error ? <ErrorBanner message={error} onRetry={onAskAgain} /> : null}
+        {isWithoutAnswer ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 text-muted-foreground">
+            {isStopped ? "You stopped this answer." : "This question has no answer yet."}
+            <Button type="button" variant="outline" size="sm" onClick={onAskAgain}>
+              Ask again
+            </Button>
           </div>
-        ) : (
-          <AssistantReply
-            key={message.id}
-            message={message}
-            live={status !== "idle" && index === messages.length - 1}
-            onNavigate={onNavigate}
-          />
-        ),
-      )}
-      {status === "thinking" ? <AssistantTypingBubble /> : null}
-      {error ? (
-        <p
-          role="alert"
-          className="animate-message-in rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-sm text-destructive"
-        >
-          {error}
-        </p>
-      ) : null}
-      <div ref={endRef} />
+        ) : null}
+      </div>
+      {/* Screen readers hear the whole answer once, not every piece of it */}
+      <p role="status" className="sr-only">
+        {isBusy ? STATUS_TEXT.thinking : hasReply(chat) && !error && !isStopped ? getPlainAnswer(messages.at(-1).text) : null}
+      </p>
     </div>
   );
 }

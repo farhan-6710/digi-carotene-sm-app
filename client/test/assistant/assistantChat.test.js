@@ -9,6 +9,8 @@ import {
   failReply,
   finishReply,
   hasReply,
+  removeLastQuestion,
+  stopReply,
   trimHistory,
 } from "@/utils/assistant/assistantChat";
 
@@ -55,6 +57,20 @@ describe("one question and its answer", () => {
   test("the question is shown at once and the old error goes", () => {
     expect(asked).toMatchObject({ messages: [{ role: "user", text: "How is it?" }], history: [user("How is it?")], status: "thinking", error: null, stop });
     expect(hasReply(asked)).toBe(false);
+  });
+
+  test("asking again takes out only the last question, with its steps and half an answer", () => {
+    const answered = change(asked, { messages: [...asked.messages, { role: "assistant", text: "Fine" }], history: [...asked.history, model("Fine")] });
+    const failed = change(answered, addQuestion(answered, "And now?", stop));
+    const halfway = change(change(failed, addStep(failed, TOOL_STEP)), addText(failed, "It is"));
+    expect(removeLastQuestion(halfway)).toEqual({ messages: answered.messages, history: answered.history });
+  });
+
+  test("a stopped answer keeps its text, and the next question starts fresh", () => {
+    const half = change(asked, addText(asked, "Spend is"));
+    const stopped = change(half, stopReply());
+    expect(stopped).toMatchObject({ messages: half.messages, status: "idle", isStopped: true, stop: null });
+    expect(addQuestion(stopped, "And now?", stop).isStopped).toBe(false);
   });
 
   test("the text grows in one message, and text after a step is a new paragraph", () => {

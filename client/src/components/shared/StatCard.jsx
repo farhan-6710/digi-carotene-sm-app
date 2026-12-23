@@ -1,15 +1,17 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 const CARD_CLASS =
-  "relative isolate block min-w-0 raised-card p-3 sm:p-4 last:odd:col-span-2 lg:last:odd:col-span-1";
+  "relative isolate block h-full raised-card p-3 sm:p-4";
+const CELL_CLASS = "min-w-0 last:odd:col-span-2 lg:last:odd:col-span-1";
 const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
 
 // One headline number: the label and an icon, then the number with its explanation next to it.
-// indicatorId: the same for all cards of a row, so the mark of the chosen card slides
+// indicatorId: the same for all cards of a row, so the mark of the chosen card slides.
 export function StatCard({ card, indicatorId }) {
   const Icon = card.icon;
   const content = (
@@ -37,10 +39,15 @@ export function StatCard({ card, indicatorId }) {
     </>
   );
 
-  if (!card.href) return <div className={CARD_CLASS}>{content}</div>;
   return (
-    <Link to={card.href} aria-current={card.isActive ? "true" : undefined} className={cn(CARD_CLASS, LINK_CLASS)}>
-      {content}
-    </Link>
+    <FadeIn className={CELL_CLASS}>
+      {card.href ? (
+        <Link to={card.href} aria-current={card.isActive ? "true" : undefined} className={cn(CARD_CLASS, LINK_CLASS)}>
+          {content}
+        </Link>
+      ) : (
+        <div className={CARD_CLASS}>{content}</div>
+      )}
+    </FadeIn>
   );
 }

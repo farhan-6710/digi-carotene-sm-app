@@ -1,3 +1,4 @@
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -6,7 +7,7 @@ import { PageHeader } from "@/components/shared/PageHeader";
 export function GrowthDetailError({ back, entity, message, onRetry }) {
   return (
     <section className="space-y-4">
-      <PageHeader heading={entity} back={back} />
+      <PageHeader heading={entity} back={back} actions={<AskPulseButton />} />
       <ErrorBanner message={message} onRetry={onRetry} />
     </section>
   );

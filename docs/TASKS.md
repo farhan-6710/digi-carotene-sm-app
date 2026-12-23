@@ -34,7 +34,7 @@ One round with real logins, on test records and a test Growth account: the datab
 5. [ ] **Production plans and shoots** (A, M, C): content: add, edit, duplicate, delete, each approval by the person who may give it, "Shoot completed", move to posts, the post page of moved content; assign and end from the team member page; C approves content, books and cancels a shoot; A and M edit, complete, cancel and delete one; two people book the same time.
 6. [ ] **Share links** (A, M): copy the link of a project and of a plan twice (the same link) and open both in a private window; a link that was sent out before; no button for anyone else.
 7. [ ] **Notifications and to-dos** (A, M): the number on the bell, dismiss, approve and reject; a new task, a new lead and a new approval request reach another member; to-dos on the Dashboard and in Tasks, My to-dos: add, edit, tick with Undo, search, delete.
-8. [ ] **Chat** (A, M, a team member, C): project chat: write, mention, edit, delete, refresh; the chat window in both portals: three tabs, the number on the icon, open a row, hide a row; the chat of a task, with a reply and a file.
+8. [ ] **Chat** (A, M, a team member, C): project chat: write, mention, edit, delete, refresh; the chat window in both portals: three tabs, the number on the icon, mark all as read, a row scrolls to its message, hide a row; the chat of a task, with a reply and a file.
 9. [ ] **Dashboard, Reports** (A, M, E, someone in sales): the numbers against the Posts, Clients and Projects pages; the status of a post of today; What needs you, Today and Next shoots show only the person's own work; the switch in What needs you; Posts on time against the calendar; a row for many opens a list with the same number; This month; every report; the clients report of a month with several statuses, and its link in another tab.
 10. [ ] **Task lists** (A, M, E): All tasks, My tasks and a teammate's; every filter, saved views, search; quick add, duplicate; status from the buttons, the board and the list, with a reviewer, a reason, open subtasks and blockers; drag rows and cards; an overdue task to another day; every bulk action and "Undo"; tasks on the project page and in Needs Attention; two people edit the same task.
 11. [ ] **One task,** page and drawer (A, M, E, C): open by key, by link and with J and K; title and priority with "Undo"; subtasks from the quick line and the form; checklist, also an item turned into a subtask; blockers; activity; a task key in a comment and in project chat; the client's list, task and subtask pages; a half-written comment is still there after Edit.
@@ -46,23 +46,25 @@ One round with real logins, on test records and a test Growth account: the datab
 17. [ ] **Growth numbers** (A, E, C, in both portals): the campaign list for several periods against Meta and Google (totals can be higher than on the old site, which stopped at 1,000 rows); a campaign, ad set and ad, with previous and next, and their age, gender and placement; the overview, posts, followers and one post with previous and next, for several periods, on Instagram and Facebook; a Facebook Page for this month and for 90 days; a PDF for organic and for ads.
 18. [ ] **Learning** (A, E, C; opening a tab saves its settings): the tab of a campaign, ad set and ad; propose a benchmark as E and as C, approve and reject it as A, save one directly, also with a click rate target below 1%, "Hide", the history. On the Ads page, Need attention and Columns.
 19. [ ] **Client report** (A): send one by email to yourself, and open the PDF.
-20. [ ] **Pulse** (A, E, C; someone in sales may not ask): the suggestions; a question about an account, a campaign, an ad set, an ad and a post, and the numbers against the page; a link in an answer; a second question; close the panel or go to another page while it answers; "Start a new chat" while it answers.
+20. [ ] **Pulse** (A, E, C; someone in sales may not ask): the suggestions; a question about an account, a campaign, an ad set, an ad and a post, and the numbers against the page; a link in an answer; a second question; close the panel or go to another page while it answers; "Start a new chat" while it answers; Stop, then Ask again.
 21. [ ] **Emails:** a meeting with two attendees, and one that ends on the next day, with the calendar file opened in Gmail and Outlook (A, SE); a report to two addresses (A, E). SE may send no report, and E no meeting.
-22. [ ] **Client portal** (C): the numbers on Home and the account page, upcoming posts, projects of all three kinds, posts, plans; tasks and Growth open; the client without any work; sign out and in as the second client.
+22. [ ] **Client portal** (C): the numbers on Home against the lists; approve a content; ask for a change in a plan, then check that the team sees "Rejected by client"; answer a waiting task; projects of all three kinds, posts, plans; tasks and Growth open; the client without any work; sign out and in as the second client.
 
 ## Owner, not needed for go-live
 
 - [ ] Google Ads: get the four Google keys before connecting the first account ([how](./DEPLOY.md#connect-google-ads)).
 - [ ] Review the existing users.
 - [ ] Tell Sai what changed in Tasks: people "dependencies" became followers, clients are never assignees, clients see only tasks marked visible to them, and emoji reactions were left out.
-- [ ] The team's Account page shows the same made-up department, bio, numbers and certificates to everyone (`client/src/constants/account/teamAccount.js`): decide what it should show.
 
 ## After go-live
 
 - [ ] Clients approve posts, or ask for changes, in the client portal. Today they only read them. Needs a new access rule. After the UI/UX revamp.
 - [ ] Sales report: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
 - [ ] Scheduled emails of the old site: daily post digest, daily task digest, sales reminders, overdue follow-ups. They run without a signed-in user, so they need the Supabase service role key, which [RULES](./RULES.md#server) forbids: the owner decides first.
-- [ ] Brand audience, voice, theme colour and share image, `TBD` in the brand manifest.
+- [ ] Brand audience and voice, `TBD` in the brand manifest.
+- [ ] Privacy and terms pages: the owner supplies the texts.
+- [ ] Owner: check the facts on the public pages: the listed services, opening hours, phone, WhatsApp and the email at `digicarotene.com`.
+- [ ] A client who asks for a change in a plan can't write the reason there. Needs a new column.
 - [ ] Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
 
 **Later task phases.** Nothing here starts unasked. Spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.

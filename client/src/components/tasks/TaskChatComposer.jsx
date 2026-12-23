@@ -14,7 +14,9 @@ export function TaskChatComposer({
 }) {
   const canAttach = onPickFiles && onRemoveFile && !isEditing;
   const note = isEditing ? "Editing your comment" : replyingToName ? `Replying to ${replyingToName}` : null;
-  const showCursor = (event) => onCursorChange(draft, event.currentTarget.selectionStart ?? 0);
+  const showCursor = (event) => {
+    if (!disabled) onCursorChange(draft, event.currentTarget.selectionStart ?? 0);
+  };
 
   return (
     <div className="space-y-2">
@@ -38,6 +40,7 @@ export function TaskChatComposer({
           ))}
         </ul>
       ) : null}
+      {/* While it sends, the box is readOnly and not disabled: it keeps the keyboard focus for the next message */}
       <div className="flex items-end gap-1.5">
         {canAttach ? <TaskChatFilePicker disabled={disabled} onPick={onPickFiles} /> : null}
         <textarea
@@ -51,10 +54,12 @@ export function TaskChatComposer({
           }}
           onClick={showCursor}
           onKeyUp={showCursor}
-          onKeyDown={onKeyDown}
+          onKeyDown={disabled ? undefined : onKeyDown}
           placeholder={placeholder}
-          disabled={disabled}
-          className={cn(formFieldClassName, "field-sizing-content max-h-40 min-h-10 min-w-0 flex-1 resize-none")}
+          readOnly={disabled}
+          aria-disabled={disabled}
+          aria-busy={isSending}
+          className={cn(formFieldClassName, "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 field-sizing-content max-h-40 min-h-10 min-w-0 flex-1 resize-none")}
         />
         <Button type="button" size={isEditing ? "default" : "icon"} disabled={disabled || !draft.trim()} aria-busy={isSending} title="Send (Enter)" aria-label={isEditing ? "Save" : "Send"} onClick={onSend}>
           {isSending ? <LoadingSpinner size="sm" className="text-current" /> : null}

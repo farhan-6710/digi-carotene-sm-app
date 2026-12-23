@@ -33,7 +33,7 @@ In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), 
 
 ## Tokens
 
-They are in `client/src/index.css`, for light and dark. The brand colours and the font are also in `client/brand_manifest.js`: change both together. Components never use a fixed colour, such as `amber-500` or a hex value. The only exceptions are the colours of the social platforms and the drawn browser window on the home page.
+They are in `client/src/index.css`, for light and dark. The brand colours and the font are also in `client/brand_manifest.js`: change both together. Components never use a fixed colour, such as `amber-500` or a hex value. The only exception is the colours of the social platforms.
 
 | Token | Use |
 |-------|-----|
@@ -183,7 +183,6 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Saved | a toast, then the new data, then the sheet closes |
 | Failed | a toast with the message of the server. The sheet stays open |
 
-- **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
@@ -192,11 +191,15 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
 - **Dashboard:** numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
+- **Account** (both portals): `AccountPersonCard`, then cards with label and value (`AccountCard`). Only facts from the data.
+- **Pages outside the portals:** `LogoPage` (the logo and a card in the middle). A message for a whole page is a `MessageCard`. `LogoRings` is decoration. `usePageInfo` sets the title and description of the tab.
+- **Words for a client:** statuses come from `clientStatusWords.js`, with the same bar as for the team, and orange stands only on what waits for the client. A plan says "Ask for a change" instead of "Reject", and "We are checking it" while only the team has to answer (`isClient` in `planAccess.js`).
 
 ## Open task and results
 
 - **Open task:** the facts, the next step, then the parts, in the same order on the page and in the sheet. A form takes the place of the sheet, and closing it brings the task back.
 - **Results:** Social media and Ads start with one row for the account on the left and the period on the right, then how new the numbers are.
+- **Ask Pulse** (`AskPulseButton`) is the first action in the title row of the results pages, Client report and Connected accounts, only an icon on a phone. In an answer, a table with more than three columns becomes a list on a phone.
 - **Levels of ads:** a campaign, an ad set and an ad share `AdResultsPageLayout` and `LearningPageLayout`. Wide tables of numbers use `MetricsTable`: five columns first, the rest behind Columns, and on a phone the name with its numbers below.
 - **A change or a gap** is said in words or with the number before: "32% worse", "14% from 102K".
 - **An account with a problem** has the button that solves it next to the problem.
@@ -204,8 +207,15 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ## Motion
 
-- Pages change at once. A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse. Nothing else moves.
-- With reduced motion nothing moves: `index.css` switches off every CSS animation. An animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
+The same as in DayFlow. A page opens at once, and its parts come in softly one after another: the title, its actions, the text, then the cards.
+
+- **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `KeyFacts`, `DetailsCard`, `DashboardCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
+- **`TabFadeIn`** goes around what a tab or a `ViewSwitch` shows, with `tab` as the choice.
+- **`FadeInOnce`** goes around parts that a skeleton replaces while they load. The first time they come in softly, and with another account or period they stand still. `StatsCards` has it already.
+- **A part of a page that also stands in a sheet** keeps its `FadeIn`. The sheet puts `StandStillContext` around it, so there it stands still.
+- **What stands still:** tabs and switches, single rows of a list, cards on a board, forms in the portals, what is inside a sheet or popup, skeletons, errors, and a title that stays the same on the next tab. New data, a filter, a search or another page of a table moves nothing.
+- A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse.
+- With reduced motion nothing moves: `FadeIn` and `TabFadeIn` ask for it, and `index.css` switches off every CSS animation. Another animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
 
 ## Layout, navigation and header
 
@@ -223,5 +233,5 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.
 - **Tabs of one area** have the same heading and one component: `TasksTabs`, `ProjectsTabs`, `LeadsTabs`, `ReportsTabs`, `SettingsTabs`, `GrowthTabs`. A tab that the person may not open is not shown.
 - **What you click to change the view never moves.** After a click, tabs and switches stand at the same place, so the next click needs no search. With `tabs`, `PageLayout` keeps the title and the actions in one row, then the tabs, then the description of the open tab. A `ViewSwitch` stands first in its row, on the left; what only one view has comes after it. What stands below a switch or tabs has `min-h-dvh`, so a short list does not scroll the page back and move them. Arrows stand before the text they change.
-- **Nothing hides behind the phone bar:** it takes its own space below the page. What floats at the bottom right stands above it: `bottom-[calc(4.5rem+env(safe-area-inset-bottom))]` on a phone. The button of Pulse has free space below the page.
+- **Nothing hides behind the phone bar:** it takes its own space below the page. What floats at the bottom right stands above it: `bottom-[calc(4.5rem+env(safe-area-inset-bottom))]` on a phone.
 - **iPhone:** the bar and every sheet keep `env(safe-area-inset-bottom)` free.

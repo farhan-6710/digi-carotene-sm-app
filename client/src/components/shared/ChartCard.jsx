@@ -1,3 +1,5 @@
+import { FadeIn } from "@/components/shared/FadeIn";
+
 // A card with a title around a chart. Without data it shows emptyMessage
 export function ChartCard({
   title,
@@ -8,7 +10,7 @@ export function ChartCard({
   children,
 }) {
   return (
-    <div className="flex min-w-0 flex-col raised-card p-4 sm:p-5">
+    <FadeIn className="flex min-w-0 flex-col raised-card p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="section-title">{title}</h2>
@@ -26,6 +28,6 @@ export function ChartCard({
       ) : (
         <div className="flex-1">{children}</div>
       )}
-    </div>
+    </FadeIn>
   );
 }

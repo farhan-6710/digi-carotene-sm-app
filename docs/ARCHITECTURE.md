@@ -179,8 +179,10 @@ An admin, or the manager of a social media project or production plan, copies a 
 | `GET /chats` | the chat window behind the header icon: `{ projects, tasks, mentions }` |
 
 - The author of a message comes from the login: the team member, else the client. An edit changes only the text and the mentions.
-- `projects` and `tasks` have one row for each project or task where the person wrote, with their latest message. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
-- The number on the icon counts the mentions. A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
+- `projects` and `tasks` have one row for each project or task where the person wrote, with the latest message of anybody, who wrote it, and its `message_id`. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
+- The number on the icon counts the unread mentions. The ids of read ones are kept in the browser, 500 at most (`utils/chat/readMessages.js`): opening a row or "Mark all as read" adds them.
+- A row links to `#chat-<message id>`. `useLinkedMessage` reads it, and the chat scrolls there.
+- A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
 - Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
 - The chat of a [task](#comments-files-and-live-updates) looks the same and shares `TaskChat` and `useChatThread`.
 - A task key such as `DC-12` in a message is a link with the status of the task. All keys of a chat are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
@@ -190,7 +192,6 @@ An admin, or the manager of a social media project or production plan, copies a 
 It has no addresses of its own: each page loads what it shows with the same services as the team portal, and the server gives a client only their own work.
 
 - `useOwnClient` gives the client's own record. Without one, a page shows only why.
-- `useClientStatCards` loads the six lists behind the number cards of Home and the account page. When a list fails, its cards show "—" instead of 0, and "Try again" loads that list again.
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
@@ -352,6 +353,8 @@ Every area: `page or component → useQuery / useMutation → service → our se
 
 ## Use these before writing your own
 
+`index.html` holds the title, description and link preview, filled from `BRAND.seo` by the plugin in `vite.config.js`. Every address gets this file, so it never names a client and has no `og:url`. `main.jsx` sets the short title of the tab, and `usePageInfo` the title of a page.
+
 UI components: [DESIGN.md](./DESIGN.md).
 
 | Need | Use |
@@ -362,7 +365,6 @@ UI components: [DESIGN.md](./DESIGN.md).
 | A link typed without `https://` | `toExternalUrl` in `utils/shared/externalUrl` |
 | A list to pick from in a form or filter | `hooks/shared/usePickerOptions`: a failed load gives one message, and opening the picker tries again |
 | Period filter: All, quick periods or own dates | `hooks/shared/usePeriod` with `PeriodPicker` |
-| A dialog that stays open while its form saves | `SAVE_FORM` in `constants/shared/mutationKeys` ([DESIGN](./DESIGN.md)) |
 | Back to the last page, or to a list | `utils/shared/goBack` |
 | SM, dev and other projects | `ProjectsList`, `ProjectFacts`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
@@ -497,7 +499,7 @@ The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`)
 
 ## Pulse
 
-The assistant behind the round button on Social media, Ads and Results. Everything it does is in `server/assistant/`; the browser only shows the chat.
+The assistant behind Ask Pulse in the title row of Social media, Ads, Results, Client report and Connected accounts: `PagesWithPulse` and `ClientResultsOutlet` give `AskPulseButton` its `PulseContext`. Ctrl or Cmd + J opens it too. Everything it does is in `server/assistant/`; the browser only shows the chat.
 
 | Address | Does |
 |---------|------|

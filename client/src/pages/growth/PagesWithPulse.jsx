@@ -1,16 +1,32 @@
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 
-import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { AssistantSheet } from "@/components/assistant/AssistantSheet";
+import { ASSISTANT_SHORTCUT_KEY } from "@/constants/assistant/assistantChat";
+import { useAssistant } from "@/hooks/assistant/useAssistant";
+import { PulseContext } from "@/providers/pulseContext";
 
-// The social media and ads pages, the client report and the connected accounts, with the button that opens Pulse
+// The pages with numbers in both portals: AskPulseButton in their title row opens Pulse, and so does Ctrl or ⌘ + J
 export function PagesWithPulse() {
+  const [isOpen, setIsOpen] = useState(false);
+  const assistant = useAssistant(isOpen);
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key.toLowerCase() !== ASSISTANT_SHORTCUT_KEY || !(event.metaKey || event.ctrlKey)) return;
+      event.preventDefault();
+      setIsOpen((current) => !current);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
     <>
-      {/* Space for the button of Pulse, so it never hides the end of a page */}
-      <div className="pb-20 md:pb-16">
+      <PulseContext value={{ isBusy: assistant.chat.status !== "idle", open: () => setIsOpen(true) }}>
         <Outlet />
-      </div>
-      <AssistantLauncher />
+      </PulseContext>
+      <AssistantSheet isOpen={isOpen} onOpenChange={setIsOpen} assistant={assistant} />
     </>
   );
 }

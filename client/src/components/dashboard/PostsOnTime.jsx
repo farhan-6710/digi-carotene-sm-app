@@ -5,6 +5,7 @@ import { ChartSpline } from "lucide-react";
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { LoadErrors } from "@/components/dashboard/LoadErrors";
 import { PostsOnTimeChart } from "@/components/dashboard/PostsOnTimeChart";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -50,7 +51,7 @@ export function PostsOnTime() {
     : null;
 
   return (
-    <section aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col raised-card">
+    <FadeIn as="section" aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col raised-card">
       <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
         <div className="flex flex-wrap items-center gap-2">
           <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
@@ -86,6 +87,6 @@ export function PostsOnTime() {
           </dl>
         </div>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }
