@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
 
-// The open page of a table whose rows are all loaded already
-export function useTablePagination({ total, resetKey, enabled = true }) {
+// The open page of a table or list whose rows are all loaded already
+export function useTablePagination({ total, resetKey, enabled = true, pageSize = TABLE_PAGE_SIZE }) {
   const [page, setPageState] = useState(1);
 
   useEffect(() => {
@@ -12,8 +12,8 @@ export function useTablePagination({ total, resetKey, enabled = true }) {
   }, [resetKey]);
 
   const pageCount = useMemo(
-    () => Math.max(1, Math.ceil(Math.max(total, 0) / TABLE_PAGE_SIZE)),
-    [total],
+    () => Math.max(1, Math.ceil(Math.max(total, 0) / pageSize)),
+    [total, pageSize],
   );
 
   const pageSafe = enabled ? Math.min(Math.max(page, 1), pageCount) : 1;
@@ -25,8 +25,8 @@ export function useTablePagination({ total, resetKey, enabled = true }) {
     [pageCount],
   );
 
-  const start = enabled ? (pageSafe - 1) * TABLE_PAGE_SIZE : 0;
-  const end = enabled ? start + TABLE_PAGE_SIZE : total;
+  const start = enabled ? (pageSafe - 1) * pageSize : 0;
+  const end = enabled ? start + pageSize : total;
 
   return {
     page: pageSafe,
@@ -34,6 +34,6 @@ export function useTablePagination({ total, resetKey, enabled = true }) {
     setPage,
     start,
     end,
-    showPagination: enabled && total > TABLE_PAGE_SIZE,
+    showPagination: enabled && total > pageSize,
   };
 }

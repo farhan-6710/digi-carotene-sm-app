@@ -1,12 +1,13 @@
 import { useMemo } from "react";
 
+import { TablePagination } from "@/components/shared/TablePagination";
 import {
   LEAD_IMPORT_DUPLICATE_LABELS,
   LEAD_IMPORT_DUPLICATE_MODES,
   LEAD_IMPORT_PREVIEW_HEADERS,
-  LEAD_IMPORT_PREVIEW_LIMIT as PREVIEW_LIMIT,
 } from "@/constants/crm/leadImport";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -16,10 +17,8 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
   const invalid = rows.filter((row) => row.errors.length > 0).length;
   const duplicates = rows.filter((row) => row.errors.length === 0 && row.duplicateOf).length;
   // Problem rows first so they are easy to spot.
-  const shown = useMemo(
-    () => [...rows].sort((a, b) => b.errors.length - a.errors.length).slice(0, PREVIEW_LIMIT),
-    [rows],
-  );
+  const sorted = useMemo(() => [...rows].sort((a, b) => b.errors.length - a.errors.length), [rows]);
+  const { page, pageCount, setPage, start, end } = useTablePagination({ total: sorted.length });
 
   return (
     <div className="space-y-3">
@@ -46,7 +45,8 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
         </Select>
       </label>
 
-      <div className="max-h-80 overflow-auto rounded-xl border border-border" onWheel={(event) => event.stopPropagation()}>
+      {/* The key starts every page at its first row */}
+      <div key={page} className="max-h-80 overflow-auto rounded-xl border border-border" onWheel={(event) => event.stopPropagation()}>
         <table className="w-full min-w-[36rem] text-left text-xs">
           <thead className="sticky top-0 bg-muted text-muted-foreground">
             <tr>
@@ -56,7 +56,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {shown.map((row) => (
+            {sorted.slice(start, end).map((row) => (
               <tr key={row.rowNumber}>
                 <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
                 <td className="px-3 py-2">{row.columns.name || "—"}</td>
@@ -71,9 +71,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
           </tbody>
         </table>
       </div>
-      {rows.length > PREVIEW_LIMIT ? (
-        <p className="text-xs text-muted-foreground">Showing {PREVIEW_LIMIT} of {rows.length} rows (problems first).</p>
-      ) : null}
+      <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
     </div>
   );
 }

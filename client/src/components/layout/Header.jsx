@@ -10,7 +10,7 @@ import { HeaderSearch } from "@/components/search/HeaderSearch";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
 
-// The top of every page: search, New, light or dark, chat, notifications and your picture. On a phone New is in the bar at the bottom.
+// The top of every page: search, New, light or dark, chat, notifications and your account. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team
 export function Header({
   homePath,

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -26,8 +27,9 @@ export function ClientProductionPlansSection({ plans }) {
           .
         </p>
       ) : (
-        <ul className="divide-y">
-          {sortPlansByShoot(plans).map((plan) => (
+        <PagedList
+          rows={sortPlansByShoot(plans)}
+          renderRow={(plan) => (
             <li key={plan.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <Link
@@ -42,8 +44,8 @@ export function ClientProductionPlansSection({ plans }) {
               </div>
               <StatusLabel {...getPlanProgress(plan.contents, getTeamPlanAccess(person, plan))} />
             </li>
-          ))}
-        </ul>
+          )}
+        />
       )}
     </section>
   );

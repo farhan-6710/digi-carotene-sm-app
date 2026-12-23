@@ -39,7 +39,7 @@ export function ContentRow({ content, plan, number, access, onOpen, isSelected, 
           className="relative z-10 mt-0.5"
         />
       ) : (
-        <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{number}</span>
+        <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{number}</span>
       )}
       <div className="grid min-w-0 flex-1 items-center gap-x-6 gap-y-2.5 lg:grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_15rem_13.5rem]">
         <div className="min-w-0">

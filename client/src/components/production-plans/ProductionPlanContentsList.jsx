@@ -8,6 +8,7 @@ import { MoveToPostsDialog } from "@/components/production-plans/MoveToPostsDial
 import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
+import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
 import { useContentSelection } from "@/hooks/production-plans/useContentSelection";
@@ -64,8 +65,11 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
               action={contents.length ? undefined : emptyAction}
             />
           ) : (
-            <ol className="divide-y">
-              {shown.map((content) => (
+            <PagedList
+              as="ol"
+              rows={shown}
+              resetKey={show}
+              renderRow={(content) => (
                 <ContentRow
                   key={content.id}
                   content={content}
@@ -78,8 +82,8 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
                     hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
                   }
                 />
-              ))}
-            </ol>
+              )}
+            />
           )}
         </section>
       </div>

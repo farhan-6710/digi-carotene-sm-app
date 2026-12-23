@@ -70,7 +70,7 @@ export function ChecklistItemRow({
       )}
       {canEdit && draft !== null ? (
         <Input
-          autoFocus aria-label="Rename item" className="h-8.5 min-w-0 flex-1" value={draft}
+          autoFocus aria-label="Rename item" size="sm" className="min-w-0 flex-1" value={draft}
           onChange={(event) => setDraft(event.target.value)} onBlur={rename}
           onKeyDown={(event) => {
             if (event.key === "Enter") rename();

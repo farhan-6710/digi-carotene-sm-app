@@ -3,6 +3,7 @@ import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_WINDOW_DAYS,
 } from "@/constants/growth/learning/learning";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -74,13 +75,9 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
       {previewStatus === "insufficient_data" ? (
         <div className="rounded-xl border border-attention-line bg-attention-soft px-3 py-2.5 text-sm text-attention-text">
           Not enough history for auto yet.{" "}
-          <button
-            type="button"
-            className="font-medium underline underline-offset-2"
-            onClick={() => onFieldChange("mode", "manual")}
-          >
+          <Button type="button" variant="link" size="inline" onClick={() => onFieldChange("mode", "manual")}>
             Switch to Manual
-          </button>
+          </Button>
         </div>
       ) : null}
     </section>

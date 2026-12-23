@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { NeedsYou } from "@/components/dashboard/NeedsYou";
-import { NextShoots } from "@/components/dashboard/NextShoots";
 import { TodayCard } from "@/components/dashboard/TodayCard";
+import { DASHBOARD_ROW_CLASS } from "@/constants/dashboard/dashboard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -18,7 +18,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
-// The work of the person looking: what needs you, the next shoots, and today with the to-dos
+// The work of the person looking: what needs you, and today by time
 export function TodaysWork() {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
@@ -61,20 +61,17 @@ export function TodaysWork() {
   );
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <div className="min-w-0 space-y-5">
-        <NeedsYou
-          rows={needsYou}
-          parts={[
-            { name: "approvals", query: approvals },
-            { name: "tasks", query: tasks },
-            { name: "posts", query: posts },
-            { name: "production plans", query: plans },
-            { name: "follow-ups", query: sales },
-          ]}
-        />
-        <NextShoots plans={plans.data ?? []} />
-      </div>
+    <div className={DASHBOARD_ROW_CLASS}>
+      <NeedsYou
+        rows={needsYou}
+        parts={[
+          { name: "approvals", query: approvals },
+          { name: "tasks", query: tasks },
+          { name: "posts", query: posts },
+          { name: "production plans", query: plans },
+          { name: "follow-ups", query: sales },
+        ]}
+      />
       <TodayCard
         rows={todaysRows}
         canUpdatePosts={canUpdatePosts}

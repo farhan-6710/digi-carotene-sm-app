@@ -3,12 +3,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { NotificationRow } from "@/components/notifications/NotificationRow";
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchNotifications } from "@/services/notifications/notificationsService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 
-const CARD_CLASS = "divide-y overflow-hidden rounded-xl border bg-card";
+const CARD_CLASS = "overflow-hidden rounded-xl border bg-card";
 
 // The posts that wait for this member's approval, then all notifications, the newest first
 export function NotificationsPage() {
@@ -38,11 +39,12 @@ export function NotificationsPage() {
           <h2 id="waiting-approvals" className="section-title">
             Waiting for your approval
           </h2>
-          <ul className={CARD_CLASS}>
-            {approvals.data.map((request) => (
-              <PostApprovalRow key={request.id} request={request} />
-            ))}
-          </ul>
+          <div className={CARD_CLASS}>
+            <PagedList
+              rows={approvals.data}
+              renderRow={(request) => <PostApprovalRow key={request.id} request={request} />}
+            />
+          </div>
         </section>
       ) : null}
 
@@ -58,11 +60,12 @@ export function NotificationsPage() {
               No notifications yet. You hear here about new tasks, reviews and leads.
             </p>
           ) : (
-            <ul className={CARD_CLASS}>
-              {notifications.data.map((notification) => (
-                <NotificationRow key={notification.id} notification={notification} />
-              ))}
-            </ul>
+            <div className={CARD_CLASS}>
+              <PagedList
+                rows={notifications.data}
+                renderRow={(notification) => <NotificationRow key={notification.id} notification={notification} />}
+              />
+            </div>
           )}
         </section>
       )}

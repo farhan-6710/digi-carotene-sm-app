@@ -1,49 +1,32 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { buildDashboardNumbers } from "@/utils/dashboard/dashboardNumbers";
 
-const ALL = { mode: "all" };
-const THIS_MONTH = { mode: "period", period: "this_month" };
-const post = (to_be_posted_date, status) => ({ to_be_posted_date, to_be_posted_time: "9:00 AM", status });
+const NOW = new Date(2026, 11, 23, 14, 0);
+const ME = [{ team_member_id: "me" }];
 const LISTS = {
   teamMembers: [{}, {}, {}],
   clients: [{ is_active: true }, { is_active: false }],
   leadCounts: { new_today: 0, overdue: 7 },
-  posts: [
-    post("2026-11-30", "editing"),
-    post("2026-12-01", "editing"),
-    post("2026-12-02", "posted"),
-    post("2026-12-31", "scheduled"),
+  tasks: [
+    { status: "todo", eta_date: "2026-12-23", assignees: ME },
+    { status: "todo", eta_date: "2026-12-30", assignees: ME },
+    { status: "in_review", eta_date: "2026-12-23", reviewer_id: "me", assignees: [] },
   ],
+  plans: [{ shoot_date: "2026-12-22" }, { shoot_date: "2026-12-23" }, { shoot_date: "2026-12-30" }, { shoot_date: "2026-12-31" }],
 };
-const cardsOf = (lists, period) => {
-  const { people, posts, leads } = buildDashboardNumbers({ ...lists, period });
-  return [...people, ...posts, ...leads];
+const valuesOf = (lists) => {
+  const { people, leads, openTasks, dueToday, toReview, shoots } = buildDashboardNumbers(lists, "me", NOW);
+  return [...people, ...leads, openTasks, dueToday, toReview, shoots].map((card) => card.value);
 };
-const valuesOf = (lists, period = ALL) => cardsOf(lists, period).map((card) => card.value);
 
-beforeEach(() => vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 22, 12) }));
-afterEach(() => vi.useRealTimers());
-
-describe("the number cards of This month", () => {
-  test("count all members, active clients, the posts of the period and those that are late, and the leads", () => {
-    expect(valuesOf(LISTS)).toEqual(["3", "1", "4", "2", "0", "7"]);
-    expect(valuesOf(LISTS, THIS_MONTH)).toEqual(["3", "1", "3", "1", "0", "7"]);
+describe("the number cards of the Dashboard", () => {
+  test("count people, leads, the own tasks and the shoots of the next 7 days", () => {
+    expect(valuesOf(LISTS)).toEqual(["3", "1", "0", "7", "2", "1", "1", "2"]);
   });
 
   test("show 0 for an empty list, but never for a list that did not load", () => {
-    expect(valuesOf({ teamMembers: [], clients: [], posts: [] })).toEqual(["0", "0", "0", "0", "—", "—"]);
-    expect(valuesOf({ ...LISTS, posts: undefined }, THIS_MONTH)).toEqual(["3", "1", "—", "—", "0", "7"]);
-    expect(valuesOf({ posts: LISTS.posts })).toEqual(["—", "—", "4", "2", "—", "—"]);
-  });
-
-  test("name the period", () => {
-    const [, , all, allDue] = cardsOf(LISTS, ALL);
-    expect(all).toMatchObject({ label: "All posts", description: "Planned at any time" });
-    expect(allDue.description).toBe("Still not posted");
-
-    const [, , month, monthDue] = cardsOf(LISTS, THIS_MONTH);
-    expect(month).toMatchObject({ label: "Posts", description: "Planned for this month" });
-    expect(monthDue.description).toBe("Of this month, not posted");
+    expect(valuesOf({ teamMembers: [], clients: [], tasks: [], plans: [] })).toEqual(["0", "0", "—", "—", "0", "0", "0", "0"]);
+    expect(valuesOf({}).every((value) => value === "—")).toBe(true);
   });
 });

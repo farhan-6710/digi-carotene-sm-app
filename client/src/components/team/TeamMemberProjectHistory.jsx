@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { getPeriodRange } from "@/utils/shared/periodUtils";
 import { toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
@@ -31,16 +32,18 @@ export function TeamMemberProjectHistory({ assignments }) {
       {rows.length === 0 ? (
         <p className="px-4 py-6 text-muted-foreground sm:px-5">They were on no project team in this month.</p>
       ) : (
-        <ul className="divide-y">
-          {rows.map((row) => (
+        <PagedList
+          rows={rows}
+          resetKey={`${month.year}-${month.month}`}
+          renderRow={(row) => (
             <li key={row.key} className="px-4 py-3 sm:px-5">
               <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
                 {row.name}
               </Link>
               <p className="text-xs text-muted-foreground">{row.detail}</p>
             </li>
-          ))}
-        </ul>
+          )}
+        />
       )}
     </section>
   );

@@ -51,6 +51,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
         ) : null}
         {chats.data ? (
           <ChatList
+            key={activeTab}
             chats={getShownChats(chats.data, hidden, activeTab)}
             emptyMessage={CHAT_TABS.find((tab) => tab.id === activeTab).emptyMessage}
             onOpen={onClose}

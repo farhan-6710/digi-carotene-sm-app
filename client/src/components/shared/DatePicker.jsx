@@ -50,6 +50,7 @@ export function DatePicker({
       >
         <Calendar
           mode="single"
+          autoFocus
           selected={selectedDate}
           defaultMonth={selectedDate}
           onSelect={(date) => {
@@ -79,9 +80,9 @@ export function DatePicker({
         {clearable && value && onClear ? (
           <Button
             type="button"
-            variant="ghost"
-            size="sm"
-            className="h-auto px-2 py-1 text-muted-foreground"
+            variant="link"
+            size="inline"
+            className="text-muted-foreground"
             onClick={onClear}
             disabled={disabled}
           >

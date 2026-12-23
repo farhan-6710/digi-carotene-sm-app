@@ -2,12 +2,20 @@ import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { ReportsTableRow } from "@/components/reports/ReportsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
+import { TablePagination } from "@/components/shared/TablePagination";
 import { REPORTS_TABLE } from "@/constants/reports/reportsTable";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
+import { cutSummaries } from "@/utils/reports/cutSummaries";
 
 const STATUS_OPTIONS = statusOptions.map((status) => ({ value: status, label: statusLabels[status] }));
 
-// The posts of the report, grouped by client. Without a range it asks for one
+// The posts of the report, grouped by client, with 30 posts on a page. Without a range it asks for one
 export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, statuses, onStatusesChange }) {
+  const { page, pageCount, setPage, start, end } = useTablePagination({
+    total: summaries.reduce((sum, summary) => sum + summary.posts.length, 0),
+    resetKey: `${periodLabel} ${statuses.join()}`,
+  });
+
   return (
     <DataTable
       title={REPORTS_TABLE.title}
@@ -28,8 +36,10 @@ export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, stat
       actions={
         <FilterMenu label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />
       }
+      paginated={false}
+      footer={pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} /> : undefined}
     >
-      {summaries.map((summary) => (
+      {cutSummaries(summaries, start, end).map((summary) => (
         <div key={summary.clientName}>
           <div className="flex flex-wrap items-center justify-between gap-3 bg-muted/30 px-6 py-3">
             <span className="text-sm font-semibold text-foreground">{summary.clientName}</span>

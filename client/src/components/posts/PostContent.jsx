@@ -1,4 +1,5 @@
 import { toDayAndTimeText } from "@/utils/posts/plannedText";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // One part of the content: its name and the text, with the line breaks as they were typed
 function ContentPart({ label, children }) {
@@ -36,7 +37,7 @@ export function PostContent({ content }) {
           {texts.map(([label, text]) => (
             <ContentPart key={label} label={label}>
               {label === "Reference" ? (
-                <a href={text.trim()} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                <a href={toExternalUrl(text)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   {text.trim()}
                 </a>
               ) : (

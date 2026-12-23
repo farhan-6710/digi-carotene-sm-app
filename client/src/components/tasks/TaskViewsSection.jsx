@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 
 // One part of the saved views: a title and its views. onDelete: when these views may be deleted
@@ -8,8 +9,10 @@ export function TaskViewsSection({ title, views, onOpen, onDelete, children }) {
     <section className="space-y-2">
       <h3 className="text-xs font-semibold text-muted-foreground">{title}</h3>
       {children}
-      <ul className="-mx-3">
-        {views.map((view) => (
+      <PagedList
+        className="-mx-3"
+        rows={views}
+        renderRow={(view) => (
           <li key={view.id} className="flex items-center">
             <button
               type="button"
@@ -25,8 +28,8 @@ export function TaskViewsSection({ title, views, onOpen, onDelete, children }) {
               </Button>
             ) : null}
           </li>
-        ))}
-      </ul>
+        )}
+      />
     </section>
   );
 }

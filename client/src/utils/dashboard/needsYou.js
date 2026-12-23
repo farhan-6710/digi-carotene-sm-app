@@ -1,3 +1,4 @@
+import { NEEDS_YOU_AREAS } from "@/constants/dashboard/dashboard";
 import { ALL_FOLLOW_UPS_PATH, buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
@@ -7,6 +8,9 @@ import { groupRows } from "@/utils/dashboard/groupRows";
 import { isPostLate } from "@/utils/dashboard/isPostLate";
 import { getWaitingPlanRows } from "@/utils/dashboard/waitingPlans";
 import { getWaitingTaskRows } from "@/utils/dashboard/waitingTasks";
+
+// The rows with the area they belong to, for the switch
+const inArea = (area, rows) => rows.map((row) => ({ ...row, area }));
 
 const titleOf = (post) => post.post_title?.trim() || "Post without a title";
 
@@ -83,15 +87,23 @@ export function buildNeedsYou({ approvals = [], tasks = [], posts = [], plans = 
   const followUpsGroup = { id: "follow-ups", kind: "followUp", title: "late follow-ups", to: ALL_FOLLOW_UPS_PATH, action: "Open follow-ups", isLate: true };
 
   return [
-    ...groupRows(approvals.map(toApprovalRow), approvalsGroup, now),
-    ...planRows.soon,
-    ...taskRows.reviews,
-    ...taskRows.late,
-    ...groupRows(followUps.map((followUp) => toFollowUpRow(followUp, now)), followUpsGroup, now),
-    ...postRows.changes,
-    ...planRows.rejected,
-    ...planRows.later,
-    ...postRows.late,
-    ...taskRows.followed,
+    ...inArea("posts", groupRows(approvals.map(toApprovalRow), approvalsGroup, now)),
+    ...inArea("plans", planRows.soon),
+    ...inArea("tasks", taskRows.reviews),
+    ...inArea("tasks", taskRows.late),
+    ...inArea("leads", groupRows(followUps.map((followUp) => toFollowUpRow(followUp, now)), followUpsGroup, now)),
+    ...inArea("posts", postRows.changes),
+    ...inArea("plans", planRows.rejected),
+    ...inArea("plans", planRows.later),
+    ...inArea("posts", postRows.late),
+    ...inArea("tasks", taskRows.followed),
   ];
+}
+
+// The areas with something waiting, and how many things. A row for many counts as many
+export function countByArea(rows) {
+  return NEEDS_YOU_AREAS.map((area) => ({
+    ...area,
+    count: rows.filter((row) => row.area === area.id).reduce((total, row) => total + (row.count ?? 1), 0),
+  })).filter((area) => area.count > 0);
 }

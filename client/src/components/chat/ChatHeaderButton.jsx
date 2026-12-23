@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
 
 import { ChatWindow } from "@/components/chat/ChatWindow";
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -25,22 +26,23 @@ export function ChatHeaderButton() {
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline"
-        className="touch-area relative w-10 px-0 lg:w-auto lg:px-4"
-        aria-label={mentionCount > 0 ? `Open chats, ${mentionCount} mentions` : label}
-        aria-pressed={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <MessageCircle className="size-4" aria-hidden="true" />
-        <span className="hidden lg:inline">Chat</span>
-        {mentionCount > 0 ? (
-          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold leading-none text-primary-foreground">
-            {mentionCount > 9 ? "9+" : mentionCount}
-          </span>
-        ) : null}
-      </Button>
+      <ButtonTooltip label="Chat">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label={mentionCount > 0 ? `Open chats, ${mentionCount} mentions` : label}
+          aria-pressed={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <MessageCircle className="size-4" aria-hidden="true" />
+          {mentionCount > 0 ? (
+            <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold leading-none text-primary-foreground">
+              {mentionCount > 9 ? "9+" : mentionCount}
+            </span>
+          ) : null}
+        </Button>
+      </ButtonTooltip>
       {isOpen ? (
         <ChatWindow
           activeTab={activeTab}

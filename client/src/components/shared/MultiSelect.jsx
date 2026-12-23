@@ -72,7 +72,7 @@ export function MultiSelect({
           variant="outline"
           disabled={disabled}
           title={value.length > 0 ? select.selectedSummary : undefined}
-          className="h-auto min-h-10 w-full min-w-0 justify-between py-2 font-normal whitespace-normal"
+          className="h-auto min-h-10 w-full min-w-0 justify-between py-1.5 font-normal whitespace-normal"
         >
           <span className={cn("line-clamp-2 min-w-0 flex-1 text-left", value.length === 0 && "text-muted-foreground")}>
             {value.length === 0 ? placeholder : select.selectedPreview}
@@ -95,7 +95,7 @@ export function MultiSelect({
   if (!label) return field;
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-xs font-medium text-muted-foreground">
+      <label htmlFor={id} className="block text-xs font-semibold text-muted-foreground">
         {label}
       </label>
       {field}

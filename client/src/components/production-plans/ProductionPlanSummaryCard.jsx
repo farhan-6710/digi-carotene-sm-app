@@ -5,8 +5,8 @@ import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanF
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // The facts at the top of a production plan, for the team, the client and a guest: when the shoot is, how much is
-// planned and who is on it. isTeamView: the client opens their page. shareButton: for those who may share the plan
-export function ProductionPlanSummaryCard({ plan, isTeamView = false, shareButton }) {
+// planned and who is on it. isTeamView: the client opens their page.
+export function ProductionPlanSummaryCard({ plan, isTeamView = false }) {
   const clientName = plan.clients?.client_name ?? "—";
   const facts = [
     { label: "Shoot", value: plan.shoot_date ? formatShootDay(plan.shoot_date) : "—" },
@@ -24,8 +24,7 @@ export function ProductionPlanSummaryCard({ plan, isTeamView = false, shareButto
           clientName
         ),
     },
-    shareButton && { label: "Link for a guest", value: shareButton },
-  ].filter(Boolean);
+  ];
 
   return (
     <section className="rounded-xl border bg-card">

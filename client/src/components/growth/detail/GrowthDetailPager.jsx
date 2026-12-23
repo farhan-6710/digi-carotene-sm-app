@@ -8,7 +8,7 @@ export function GrowthDetailPager({ entity, previousHref, nextHref }) {
   return (
     <>
       {previousHref ? (
-        <Button asChild variant="outline" size="sm">
+        <Button asChild variant="outline">
           <Link to={previousHref}>
             <ArrowLeft aria-hidden="true" />
             Previous {entity}
@@ -16,7 +16,7 @@ export function GrowthDetailPager({ entity, previousHref, nextHref }) {
         </Button>
       ) : null}
       {nextHref ? (
-        <Button asChild variant="outline" size="sm">
+        <Button asChild variant="outline">
           <Link to={nextHref}>
             Next {entity}
             <ArrowRight aria-hidden="true" />

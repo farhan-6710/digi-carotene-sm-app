@@ -22,7 +22,7 @@ export function TaskActions({ task }) {
   return (
     <>
       {primary ? (
-        <Button type="button" size="sm" disabled={isSaving} aria-busy={isSaving} onClick={() => status.changeStatus(task, primary)}>
+        <Button type="button" disabled={isSaving} aria-busy={isSaving} onClick={() => status.changeStatus(task, primary)}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current motion-reduce:animate-none" /> : null}
           {primary.label}
         </Button>
@@ -30,7 +30,7 @@ export function TaskActions({ task }) {
       {rest.length > 0 ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="outline" size="sm" disabled={isSaving}>
+            <Button type="button" variant="outline" disabled={isSaving}>
               {primary ? "More" : "Actions"} <ChevronDown className="size-3.5 opacity-60" />
             </Button>
           </DropdownMenuTrigger>

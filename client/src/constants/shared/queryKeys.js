@@ -43,7 +43,6 @@ export const QUERY_KEYS = {
   POSTS_LIST: (from, to) => ["posts", "list", from, to],
   ALL_POSTS: ["posts", "all"],
   TODAYS_POSTS: (day) => ["posts", "today", day],
-  POSTED_POSTS: (year, month) => ["posts", "posted", year, month],
   REPORT_POSTS: (from, to) => ["posts", "report", from, to],
   POST: (postId) => ["posts", "one", postId],
   CLIENT_POSTS: (clientId) => ["posts", "client", clientId],

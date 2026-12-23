@@ -4,6 +4,7 @@ import { Trash2 } from "lucide-react";
 
 import { DeleteLeadViewDialog } from "@/components/leads/DeleteLeadViewDialog";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -59,8 +60,10 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
               {viewsQuery.data?.length === 0 ? (
                 <p className="text-muted-foreground">No views yet. Set some filters, then choose More, Save this view.</p>
               ) : null}
-              <ul className="-mx-3">
-                {viewsQuery.data?.map((view) => (
+              <PagedList
+                className="-mx-3"
+                rows={viewsQuery.data ?? []}
+                renderRow={(view) => (
                   <li key={view.id} className="flex items-center">
                     {viewButton(view)}
                     <Button
@@ -73,8 +76,8 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
                       <Trash2 aria-hidden="true" />
                     </Button>
                   </li>
-                ))}
-              </ul>
+                )}
+              />
             </section>
           </div>
         </SheetContent>

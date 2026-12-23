@@ -1,10 +1,10 @@
-import { LogOut, Settings, User } from "lucide-react";
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { Link } from "react-router";
 
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { SignOutDialog } from "@/components/layout/SignOutDialog";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
+import { useSignedInPerson } from "@/hooks/layout/useSignedInPerson";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,34 +14,39 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  getUserAvatarUrl,
-  getUserDisplayName,
-} from "@/utils/auth/authUserDisplay";
 
-// The picture in the header with the menu behind it: account, settings and sign out
+// The signed-in person in the header with the menu behind it: account, settings and sign out. On a small screen only the picture
 export function HeaderAccountMenu({
   accountPath,
   settingsPath,
 }) {
-  const { user } = useAuth();
+  const { name, role, picture } = useSignedInPerson();
   const signOut = useSignOutConfirm();
-
-  const displayName = getUserDisplayName(user);
 
   return (
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon" aria-label={`Account menu for ${displayName}`} className="rounded-full">
-            <PersonAvatar name={displayName} src={getUserAvatarUrl(user)} />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label={`Account menu for ${name}`}
+            className="rounded-full lg:w-auto lg:justify-start lg:gap-2 lg:pr-2.5 lg:pl-1"
+          >
+            <PersonAvatar name={name} src={picture} />
+            <span className="hidden max-w-32 min-w-0 text-left leading-tight lg:block">
+              <span className="block truncate">{name}</span>
+              <span className="block truncate text-xs leading-tight font-normal text-muted-foreground">{role}</span>
+            </span>
+            <ChevronDown className="hidden text-muted-foreground lg:block" aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel className="truncate font-normal">
             <span className="block truncate font-medium text-foreground">
-              {displayName}
+              {name}
             </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />

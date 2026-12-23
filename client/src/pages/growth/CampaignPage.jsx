@@ -81,7 +81,7 @@ export function CampaignPage() {
               nextHref={page.next_id ? buildCampaignDetailPath(page.next_id, accountId) : null}
             />
             <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
-            <PeriodPicker {...periodProps} />
+            <PeriodPicker {...periodProps} size="default" />
           </>
         }
       />

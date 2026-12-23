@@ -3,12 +3,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ReorderButtons } from "@/components/crm/settings/ReorderButtons";
 import { StatusLabel } from "@/components/shared/StatusLabel";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { CRM_PICKLIST_CATEGORIES } from "@/constants/crm/crmSettings";
-import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { cn } from "@/lib/utils";
 import { updatePicklistItem } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -55,14 +54,15 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
       {onMove ? (
         <ReorderButtons label={item.label} isFirst={isFirst} isLast={isLast} disabled={disabled} onMove={onMove} />
       ) : null}
-      <input
+      <Input
         aria-label={`Name of ${item.label}`}
         value={draft ?? item.label}
         onChange={(event) => setDraft(event.target.value)}
         onBlur={saveLabel}
         onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
         disabled={disabled}
-        className={cn(formFieldClassName, "mt-0 min-w-36 flex-1")}
+        size="sm"
+        className="w-auto min-w-36 flex-1"
       />
       {categories ? (
         <Select
@@ -72,7 +72,7 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
           }
           disabled={disabled}
         >
-          <SelectTrigger className="w-32" aria-label={`Type of ${item.label}`}>
+          <SelectTrigger size="sm" className="w-32" aria-label={`Type of ${item.label}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

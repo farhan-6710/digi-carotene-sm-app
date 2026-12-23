@@ -28,11 +28,11 @@ export function SubtasksTable({
         canAdd ? (
           <Button
             type="button"
+            size="sm"
             onClick={onAddSubtask}
-            className="w-full sm:w-auto"
             disabled={isLoading}
           >
-            <Plus />
+            <Plus aria-hidden="true" />
             Add Subtask
           </Button>
         ) : null

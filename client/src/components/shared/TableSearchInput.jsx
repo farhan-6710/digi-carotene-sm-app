@@ -21,7 +21,8 @@ export function TableSearchInput({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         disabled={disabled}
-        className="h-8.5 pl-9"
+        size="sm"
+        className="pl-9"
         aria-label={placeholder}
       />
     </div>

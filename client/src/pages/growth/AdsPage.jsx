@@ -60,7 +60,7 @@ export function AdsPage() {
               {activeAccount ? (
                 <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
               ) : null}
-              <PeriodPicker {...periodProps} />
+              <PeriodPicker {...periodProps} size="default" />
             </>
           ) : null
         }

@@ -74,7 +74,7 @@ export function AdsetPage() {
               previousHref={page.previous_id ? buildAdsetDetailPath(campaignId, page.previous_id, accountId) : null}
               nextHref={page.next_id ? buildAdsetDetailPath(campaignId, page.next_id, accountId) : null}
             />
-            <PeriodPicker {...periodProps} />
+            <PeriodPicker {...periodProps} size="default" />
           </>
         }
       />

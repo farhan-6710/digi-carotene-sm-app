@@ -1,47 +1,39 @@
-import { buildReportStatsFromSummaries } from "@/utils/reports/reportsUtils";
+import { CalendarClock, CircleCheck, FileText, Users } from "lucide-react";
 
-// The cards before a report is on the screen
-const EMPTY_REPORT_STAT_CARDS = [
-  { label: "Clients in range", value: "—", delta: "Select a date range", deltaLabel: "to view totals", trend: "positive" },
-  { label: "Total posts", value: "—", delta: "—", deltaLabel: "in selected range", trend: "positive" },
-  { label: "Posted", value: "—", delta: "—", deltaLabel: "completed posts", trend: "positive" },
-  { label: "Scheduled", value: "—", delta: "—", deltaLabel: "upcoming posts", trend: "positive" },
-];
+import { buildReportStatsFromSummaries } from "@/utils/reports/reportsUtils";
 
 // The number cards of a report. Without summaries there is no report: the cards show "—", never 0
 export function buildReportStatCards(summaries, periodLabel) {
-  if (!summaries) return EMPTY_REPORT_STAT_CARDS;
-
-  const totals = buildReportStatsFromSummaries(summaries);
+  const totals = summaries ? buildReportStatsFromSummaries(summaries) : null;
 
   return [
     {
+      id: "clients",
+      icon: Users,
       label: "Clients in range",
-      value: String(totals.clients),
-      delta: periodLabel,
-      deltaLabel: "selected period",
-      trend: "positive",
+      value: totals?.clients ?? "—",
+      description: totals ? periodLabel : "Select a date range",
     },
     {
+      id: "total",
+      icon: FileText,
       label: "Total posts",
-      value: String(totals.totalPosts),
-      delta: `${totals.posted} posted`,
-      deltaLabel: "in this report",
-      trend: "positive",
+      value: totals?.totalPosts ?? "—",
+      description: "In this report",
     },
     {
+      id: "posted",
+      icon: CircleCheck,
       label: "Posted",
-      value: String(totals.posted),
-      delta: `${totals.inProgress} in progress`,
-      deltaLabel: "remaining",
-      trend: totals.posted >= totals.inProgress ? "positive" : "negative",
+      value: totals?.posted ?? "—",
+      description: totals ? `${totals.inProgress} still in progress` : "Completed posts",
     },
     {
+      id: "scheduled",
+      icon: CalendarClock,
       label: "Scheduled",
-      value: String(totals.scheduled),
-      delta: `${totals.totalPosts} total`,
-      deltaLabel: "posts tracked",
-      trend: "positive",
+      value: totals?.scheduled ?? "—",
+      description: "Upcoming posts",
     },
   ];
 }

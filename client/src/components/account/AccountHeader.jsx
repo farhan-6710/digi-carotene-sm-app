@@ -76,7 +76,6 @@ export function AccountHeader({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() => signOut.setIsOpen(true)}
             disabled={signOut.isSigningOut}
             className="w-full shrink-0 sm:ml-auto sm:w-auto sm:self-start"

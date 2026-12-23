@@ -46,6 +46,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 - Text has a contrast of at least 4.5 on its background. Never show something by colour alone.
 - Theme: `ThemeProvider` switches `.dark` and remembers the choice.
+- In dark mode the surfaces are neutral grey, with the same values as DayFlow (`shared/brand/theme.css` there). Teal is only for actions, progress and what is chosen.
 
 ## Sizes
 
@@ -105,7 +106,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Component | When |
 |-----------|------|
 | `DataTable` | every list of records. Details below |
-| `StatsCards` | the headline numbers of a page: `cards: { id, label, value, description, href, delta, deltaLabel, trend }`. A card with `href` can filter a list: `isActive` marks the chosen one |
+| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
 | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |
@@ -174,6 +175,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **A long list has its own page,** with filters and pages. A summary such as the Dashboard shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
+- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row is red when it is late, else orange, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion
@@ -187,9 +189,9 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | Part | Rules |
 |------|-------|
-| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip |
+| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links and does not scroll with them |
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
-| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. Light or dark has its own button. The picture opens account, settings and sign out |
+| Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |

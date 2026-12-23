@@ -8,7 +8,7 @@ export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyt
   return (
     <>
       {contentPerformanceHref ? (
-        <Button asChild size="sm" variant="ghost">
+        <Button asChild variant="ghost">
           <Link to={contentPerformanceHref}>
             <BarChart3 aria-hidden="true" />
             Social media posts
@@ -16,7 +16,7 @@ export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyt
         </Button>
       ) : null}
       {campaignAnalyticsHref ? (
-        <Button asChild size="sm" variant="ghost">
+        <Button asChild variant="ghost">
           <Link to={campaignAnalyticsHref}>
             <Megaphone aria-hidden="true" />
             Ads

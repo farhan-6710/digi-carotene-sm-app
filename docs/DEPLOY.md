@@ -127,7 +127,7 @@ Setup and commands: [README](../README.md#database).
 
 ## Edge functions of the old site
 
-Two Supabase functions, `gemini-proxy` and `growth-proxy`, hide the Gemini and Meta keys from the browser. Only the old site calls them; the server does their work now. Do not delete a function or a secret while the old site may be needed. To deploy one again, check out `86cd68ff` first:
+Two Supabase functions, `gemini-proxy` and `growth-proxy`, hide the Gemini and Meta keys from the browser. A third one, `assistant`, is an older version of Pulse. Only the old site calls them; the server does their work now. Do not delete a function or a secret while the old site may be needed. To deploy one again, check out `86cd68ff` first:
 
 ```bash
 bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep
@@ -147,7 +147,7 @@ bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqj
 
 Only when the new site has worked for everyone for some days:
 
-1. The two functions, and their secrets in Supabase → Edge Functions → Secrets:
+1. The three functions, and their secrets in Supabase → Edge Functions → Secrets:
 
 ```bash
 bunx supabase functions delete gemini-proxy --project-ref zobqjcjljathvastszep
@@ -155,6 +155,10 @@ bunx supabase functions delete gemini-proxy --project-ref zobqjcjljathvastszep
 
 ```bash
 bunx supabase functions delete growth-proxy --project-ref zobqjcjljathvastszep
+```
+
+```bash
+bunx supabase functions delete assistant --project-ref zobqjcjljathvastszep
 ```
 
 2. On Hostinger: everything in `public_html/`, with `php/config.php`, and the crons.

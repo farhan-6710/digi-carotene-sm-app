@@ -29,6 +29,7 @@ export function ClientLayout() {
         <GrowthSelectedAdAccountProvider clientId={clientId}>
           <SidebarLayout
             homePath={CLIENT_HOME}
+            portalName="Client portal"
             sidebar={CLIENT_SIDEBAR}
             phoneBar={CLIENT_PHONE_BAR}
             header={{ search: { pages: SEARCH_PAGES }, accountPath: CLIENT_ACCOUNT_PATH }}

@@ -78,7 +78,7 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
         <TaskActions task={task} />
         {canEdit ? (
           <>
-            <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+            <Button type="button" variant="outline" onClick={onEdit}>
               <Pencil /> Edit
             </Button>
             <div className="flex items-center gap-2 sm:ml-auto">
@@ -89,6 +89,7 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
               ) : null}
               <FilterSelect
                 label="Priority"
+                size="default"
                 value={saving.priority ?? task.priority}
                 disabled={isSaving}
                 options={TASK_PRIORITIES.map((id) => ({ value: id, label: TASK_PRIORITY_LABELS[id] }))}

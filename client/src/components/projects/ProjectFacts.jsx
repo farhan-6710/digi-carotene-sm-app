@@ -21,7 +21,7 @@ function Fact({ label, className, children }) {
 
 // The card at the top of a project of any kind: client, status, manager, due date, team and links.
 // What is not passed or not known is left out. isTeamView: names open the pages of the team portal.
-export function ProjectFacts({ project, teamMembers, isTeamView = false, shareButton }) {
+export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
   const clientName = project.clients?.client_name ?? "—";
   const hasLinks = "socials" in project || "repo_url" in project;
 
@@ -60,11 +60,6 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false, shareBu
           {project.start_date ? format(parseISO(project.start_date), "MMM d, yyyy") : "—"}
         </Fact>
         <Fact label="Added">{format(new Date(project.created_at), "MMM d, yyyy")}</Fact>
-        {shareButton ? (
-          <Fact label="Link for a guest" className="max-sm:col-span-2">
-            {shareButton}
-          </Fact>
-        ) : null}
       </dl>
       {project.description?.trim() ? (
         <div className="border-t px-4 py-4 sm:px-5">

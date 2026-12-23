@@ -1,9 +1,9 @@
+import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { TodoList } from "@/components/todos/TodoList";
 import { statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { DASHBOARD_ICONS, TODAY_LIMIT } from "@/constants/dashboard/dashboard";
@@ -21,7 +21,7 @@ function DayRow({ row, canUpdatePosts }) {
   const Icon = DASHBOARD_ICONS[row.kind];
 
   return (
-    <li className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:px-5">
+    <li className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 py-3">
       <p className={cn("font-semibold", row.isLate && "text-destructive")}>
         {row.time?.trim() || "Any time"}
         {row.isLate ? <span className="block text-xs">Late</span> : null}
@@ -42,18 +42,18 @@ function DayRow({ row, canUpdatePosts }) {
   );
 }
 
-// What happens today by time: posts, shoots, meetings and tasks. The to-dos stand below
+// What happens today by time: posts, shoots, meetings and tasks
 export function TodayCard({ rows, parts, canUpdatePosts }) {
   return (
     <DashboardCard
+      icon={CalendarDays}
       title="Today"
+      count={rows.length}
       parts={parts}
       rows={rows}
       limit={TODAY_LIMIT}
       renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePosts={canUpdatePosts} />}
-      empty={<p className="px-4 py-6 text-muted-foreground sm:px-5">Nothing more is planned for today.</p>}
-    >
-      <TodoList isOnDashboard />
-    </DashboardCard>
+      empty="Nothing more is planned for today."
+    />
   );
 }

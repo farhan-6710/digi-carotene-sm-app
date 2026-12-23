@@ -40,9 +40,9 @@ export function PostDateTimePicker({
           {!required && value ? (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
-              className="h-auto px-2 py-1 text-muted-foreground"
+              variant="link"
+              size="inline"
+              className="text-muted-foreground"
               onClick={() => onChange(null)}
               disabled={disabled}
             >
@@ -76,7 +76,7 @@ export function PostDateTimePicker({
         <PostTimeSelect
           selectedTime={value?.time ?? ""}
           summaryLabel={displayLabel}
-          listLabel={`${label || "Schedule"} times`}
+          listLabel={`${(label || "Schedule").replace(" *", "")} times`}
           disabled={disabled || !value}
           onTimeChange={(time) => {
             if (!value) {
