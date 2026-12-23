@@ -58,12 +58,12 @@ A free Render workspace gets 750 hours a month for all its free services togethe
 
 **Going back:** the database is the same for both versions, so point the website records at Hostinger again. The old site and the edge functions must still exist.
 
-## Desktop app, after the refactor
+## Desktop app, after go-live
 
 The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Building it needs Rust, on the system you build for (macOS or Windows).
 
 - Local: `bun run tauri:dev` in `client/`, with the server running.
-- Release: set the new version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` in `client/src-tauri/`, then run this in `client/`. The address must be given, because `client/.env` points to your own computer:
+- Release: set the new version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` in `client/src-tauri/`, then run this in `client/`. The address must be given, because without it the client calls `http://localhost:4000`:
 
 ```bash
 VITE_API_URL=https://<render address> bun run tauri:build
@@ -87,7 +87,7 @@ Migrations are **not part of a push**. Run them by hand, **before** pushing app 
 
 ## Keys
 
-Names, purpose and where to get each: [README](../README.md#keys). A local `scripts/php/config.php` is not used any more.
+Names, purpose and where to get each: [README](../README.md#keys).
 
 ## Database migrations
 

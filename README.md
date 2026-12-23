@@ -12,7 +12,7 @@ Team and client portal for Digi Carotene, a digital marketing agency.
 
 ## Stack
 
-React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. The client runs on Vercel, the server on Render; every push to `main` goes live on both.
+React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. The client runs on Vercel and the server on Render ([hosting](docs/DEPLOY.md)).
 
 ## Setup
 
@@ -89,11 +89,11 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 ```
 client/               the app, with its own package.json
   brand_manifest.js   brand values
-  public/             copied into the build as is (icons)
+  public/             copied into the build as is
   src/                app, pages, components, services, hooks, utils, constants, providers, lib
   test/               Vitest tests, one folder per area
 server/               the Express server, with its own package.json
-  index.js            starts it, lists the routes, turns errors into messages
+  index.js, app.js    opens the port; the server itself, with its routes
   routes/ controllers/ lib/ growth/ assistant/ test/
 supabase/             migrations
 scripts/              old migrations

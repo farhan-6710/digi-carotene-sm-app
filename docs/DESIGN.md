@@ -41,7 +41,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Headline numbers | `StatsCards`: one card split into cells by hairlines. Same pattern by hand: `grid gap-px overflow-hidden rounded-xl border border-border bg-border` with `bg-card` cells |
 | Any pill switch (view mode, period, tabs, small filters) | `SegmentedControl`: one rounded pill, active option filled with primary; sizes `sm` (inside cards and dialogs), `md` (default, page toolbars), `lg` (page-header filter bars such as `DateFilters`); `children` adds a control after a divider (how `DateFilters` adds Date range). Do not hand-roll pill buttons |
 | Detail page | Top row: `BackLinkButton` left, period filter right. Profile card starts with `ProfileCardHeader` (eyebrow, title, actions on the right), then a hairline stat strip, then label / value rows |
-| Work list + summary | Main column plus a side rail that is `lg:sticky lg:top-6` (CRM → Today) |
+| Work list + summary | Main column plus a side column that is `lg:sticky lg:top-6` (CRM → Today) |
 | Filters | `TableFilters` / `MobileFilters` (sheet on mobile) + `TableSearchInput` |
 | Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
 | Dialog or side panel with a form | `XFormDialog` (panel: `XFormSheet`) around `XForm`. It can't be closed while it saves: the form's `useMutation` has `mutationKey: SAVE_FORM`, and the dialog asks `useIsMutating`. A dialog that owns its `useMutation` uses `isPending` |

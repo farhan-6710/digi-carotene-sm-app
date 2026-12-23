@@ -1,8 +1,8 @@
 # Architecture
 
-## The refactor
+## Overview
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** all code is JavaScript in `client/` and `server/`, and every area goes through the server. The client knows only the address of the server, and the edge functions and all PHP are gone from the repo. The live site still runs the version from before, until go-live. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Rules for new code: [RULES.md](./RULES.md). Hosting, keys, deploys and the old site that is live until go-live: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React, static files on Vercel)
@@ -10,11 +10,6 @@ Browser (React, static files on Vercel)
                                 ├─► Meta and Google Ads
                                 └─► Gemini: Pulse
 ```
-
-| Now | After |
-|-----|-------|
-| Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
-| Client on Hostinger | Client on Vercel, server on Render |
 
 ```
 client/src/
@@ -25,9 +20,9 @@ client/src/
   constants/    API.js (addresses, one file per area in api-addresses/), query keys, options and texts
   hooks/ utils/ providers/ lib/
 client/test/      Vitest tests of the logic with edge cases
-client/src-tauri/ the desktop app
 server/
-  index.js      starts the server, lists the routes, turns errors into messages
+  index.js      opens the port and the live connection
+  app.js        the server itself: the checks for every request, and which route file has which address
   routes/       addresses, one file per area
   controllers/  what each address does
   lib/          what the controllers share: requireUser, supabase, rateLimits, socket
@@ -37,10 +32,6 @@ server/
 ```
 
 Local addresses: client `http://localhost:5173`, server `http://localhost:4000`. `bun run dev` in `server/` prints `Server running on http://localhost:4000`.
-
-## How it works
-
-A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 | Layer | Choice |
 |-------|--------|
@@ -535,8 +526,8 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 | Decision | Why |
 |----------|-----|
-| Move to an Express server (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow. It replaces "server code only to hide a key" |
-| The new server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
+| An Express server between the browser and Supabase (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow |
+| The server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
 | Keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
 | One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
