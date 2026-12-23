@@ -1,0 +1,41 @@
+import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
+import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
+import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { PageTabs } from "@/components/shared/PageTabs";
+import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
+
+// The top of a campaign, ad set or ad. It is the same on both tabs, so nothing moves when the other one opens.
+// itemPaths: from useAdItemPaths
+export function AdItemHeader({ name, itemPaths, activeTab, account }) {
+  const { refetchAd, modalProps } = useAccountRefetch();
+  const refetch = () => refetchAd(account);
+
+  return (
+    <>
+      <PageHeader
+        heading={name}
+        back={itemPaths.back}
+        actions={<GrowthRefetchButton disabled={modalProps.open} onClick={refetch} />}
+        tabs={
+          <PageTabs
+            label={`Parts of this ${itemPaths.label}`}
+            items={[
+              { id: "overview", label: "Overview", to: itemPaths.overviewPath },
+              { id: "learning", label: "Learning", to: itemPaths.learningPath },
+            ]}
+            activeId={activeTab}
+          />
+        }
+      />
+      <GrowthStaleDataBanner
+        lastSyncedAt={account.last_synced_at}
+        isStale={isSyncStale(account.last_synced_at)}
+        onRefetch={refetch}
+        refetchDisabled={modalProps.open}
+      />
+      <GrowthRefetchModal {...modalProps} />
+    </>
+  );
+}

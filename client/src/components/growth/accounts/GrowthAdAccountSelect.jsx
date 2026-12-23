@@ -47,7 +47,7 @@ export function GrowthAdAccountSelect() {
   }, [accountId, searchParams, setAccountId]);
 
   return (
-    <div className="w-full sm:w-80">
+    <div className="min-w-0 flex-1 sm:w-80 sm:flex-none">
       <ComboBox
         value={accountId}
         onChange={(next) => {

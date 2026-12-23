@@ -25,7 +25,7 @@ export function BenchmarkReviewButtons({ benchmark, adAccountId, level, itemId }
     <div className="flex flex-wrap gap-2">
       <Button type="button" size="sm" disabled={isSaving} onClick={() => review("active")}>
         {isSaving && status === "active" ? <LoadingSpinner size="sm" className="text-current" /> : null}
-        Approve pending
+        Approve
       </Button>
       <Button
         type="button"

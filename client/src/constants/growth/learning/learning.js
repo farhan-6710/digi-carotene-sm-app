@@ -35,6 +35,26 @@ export const BENCHMARK_MODE_OPTIONS = [
   { id: "client_target", label: "Client target" },
 ];
 
+// One line below the choice of the mode
+export const BENCHMARK_MODE_TEXT = {
+  auto: "Worked out from the best periods of its own history.",
+  manual: "You type in what the numbers should be.",
+  client_target: "What you agreed with the client.",
+};
+
+export const BENCHMARK_METHOD_OPTIONS = [
+  { value: "top3", label: "Average of the 3 best periods" },
+  { value: "best", label: "The single best period" },
+  { value: "p80", label: "A level it beat in 1 of 5 periods" },
+];
+
+export const BENCHMARK_STATUS_LABELS = {
+  active: "In use",
+  pending: "Waiting for approval",
+  rejected: "Rejected",
+  superseded: "Replaced",
+};
+
 // Range buttons on the learning pages (days counted back from the newest stored day)
 export const LEARNING_RANGE_OPTIONS = [
   { id: 7, label: "7 days" },

@@ -3,6 +3,7 @@ import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { renderLearningChartReferences } from "@/components/growth/learning/learningChartReferences";
+import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { learningChartConfig } from "@/constants/growth/learning/learning";
 import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
 import { buildLearningChartModel, formatChartValue } from "@/utils/growth/learning/learningChartModel";
@@ -32,16 +33,16 @@ export function LearningPerformanceChart({
 
   return (
     <ChartCard
-      title={`${kpiLabel(chartKpi)} vs benchmark`}
-      description={description}
+      title={`${kpiLabel(chartKpi)} per day`}
+      description={[KPI_EXPLANATIONS[chartKpi], description].filter(Boolean).join(" ")}
       isEmpty={plottedCount === 0}
       emptyMessage={
         data.length === 0
-          ? "No daily metrics in this range yet."
-          : "No values for this KPI on these days (often means zero spend or results)."
+          ? "No numbers in these days."
+          : "This number is not known for these days. Often nothing was spent, or there were no results."
       }
     >
-      <ChartContainer config={learningChartConfig} className="aspect-auto h-[280px] w-full">
+      <ChartContainer config={learningChartConfig} className="aspect-auto h-60 w-full">
         <LineChart data={data} margin={{ left: -8, right: 12, top: 8, bottom: 0 }}>
           <CartesianGrid
             vertical={false}
@@ -70,7 +71,7 @@ export function LearningPerformanceChart({
               <ChartTooltipContent
                 labelFormatter={(_, payload) => {
                   const row = payload?.[0]?.payload;
-                  return row?.date ?? "";
+                  return row?.label ?? "";
                 }}
                 formatter={(value) =>
                   formatChartValue(chartKpi, Number(value))

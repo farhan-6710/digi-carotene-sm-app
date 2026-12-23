@@ -24,6 +24,11 @@ export function formatNumber(value) {
   return new Intl.NumberFormat("en-US").format(value);
 }
 
+// Conversions can be parts of one, because Google shares one between several ads
+export function formatConversions(value) {
+  return formatNumber(Number(value.toFixed(1)));
+}
+
 export function formatPercent(value) {
   return `${value.toFixed(1)}%`;
 }
@@ -33,6 +38,16 @@ export function formatCurrency(value, currency = "INR") {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
+  }).format(value);
+}
+
+// Short money for the side of a chart, such as ₹2.3K
+export function formatCompactCurrency(value, currency) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    notation: "compact",
+    maximumFractionDigits: 1,
   }).format(value);
 }
 
@@ -64,10 +79,9 @@ export function dayLabel(dateStr) {
   });
 }
 
+// What Meta calls OUTCOME_LEADS or LEAD_GENERATION, as people read it: "Leads", "Lead generation"
 export function formatCampaignObjective(objective) {
   if (!objective) return "—";
-  return objective
-    .split("_")
-    .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
-    .join(" ");
+  const words = objective.replace(/^OUTCOME_/, "").replaceAll("_", " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

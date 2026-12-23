@@ -1,67 +1,40 @@
-import { cn } from "@/lib/utils";
-import { formatGapPercent, gapStatusLabel } from "@/utils/growth/learning/gapStatus";
+import { useId } from "react";
+
+import { GapLabel } from "@/components/growth/learning/GapLabel";
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
+import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
+import { targetText } from "@/utils/growth/learning/learningWords";
 
-function statusTone(status) {
-  switch (status) {
-    case "on_track":
-      return "text-status-done";
-    case "below":
-      return "text-status-changes-suggested";
-    case "off_track":
-      return "text-destructive";
-    default:
-      return "text-muted-foreground";
-  }
-}
+// A card for each number: its value, what it should be and how far it is from that. The chosen one fills the chart
+export function LearningKpiCards({ view, selectedKey, onSelect }) {
+  const indicatorId = useId();
+  const targetName = view.benchmarkIsDefault ? "Usual" : "Benchmark";
 
-// A card for each KPI: its value, its target and the gap. The chosen card fills the chart
-export function LearningKpiCards({
-  kpis,
-  currencyCode,
-  selectedKey,
-  onSelect,
-}) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-      {kpis.map((kpi) => {
-        const selected = selectedKey === kpi.key;
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none">
+      {view.kpis.map((kpi) => {
+        const isSelected = selectedKey === kpi.key;
+        const target = targetText(kpi.key, view.displayBenchmarkValues, view.currencyCode);
         return (
           <button
             key={kpi.key}
             type="button"
+            aria-pressed={isSelected}
             onClick={() => onSelect(kpi.key)}
-            aria-pressed={selected}
-            className={cn(
-              "raised-card p-5 text-left transition",
-              selected
-                ? "border-primary/50 ring-1 ring-primary/20"
-                : "hover:-translate-y-0.5",
-            )}
+            className="relative isolate flex min-w-0 cursor-pointer flex-col gap-1 raised-card p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <p className="truncate text-xs font-semibold text-muted-foreground">
+            {isSelected ? (
+              <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-brand bg-secondary" />
+            ) : null}
+            <span className="text-sm text-muted-foreground">
               {kpi.label}
-              {kpi.primary ? " · Primary" : ""}
-            </p>
-            <p className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
-              {formatKpiValue(kpi.key, kpi.current, currencyCode)}
-            </p>
-            <p className="mt-2 truncate text-xs text-muted-foreground">
-              {kpi.key === "frequency" &&
-              kpi.benchmarkMin !== null &&
-              kpi.benchmarkMax !== null
-                ? kpi.benchmarkMin === kpi.benchmarkMax
-                  ? `${kpi.benchmarkIsDefault ? "Default" : "Target"} ${formatKpiValue(kpi.key, kpi.benchmarkMin, currencyCode)}`
-                  : `${kpi.benchmarkIsDefault ? "Default" : "Ideal"} ${formatKpiValue(kpi.key, kpi.benchmarkMin, currencyCode)}–${formatKpiValue(kpi.key, kpi.benchmarkMax, currencyCode)}`
-                : kpi.benchmark !== null
-                  ? `${kpi.benchmarkIsDefault ? "Default" : "Target"} ${formatKpiValue(kpi.key, kpi.benchmark, currencyCode)}`
-                  : "No target set"}
-            </p>
-            <p className={cn("mt-2 text-xs font-medium", statusTone(kpi.status))}>
-              {kpi.status === "not_enough_data" || kpi.gap === null
-                ? gapStatusLabel(kpi.status)
-                : `${formatGapPercent(kpi.gap)} · ${gapStatusLabel(kpi.status)}`}
-            </p>
+              {kpi.primary ? " · main number" : ""}
+            </span>
+            <span className="big-number tabular-nums">{formatKpiValue(kpi.key, kpi.current, view.currencyCode)}</span>
+            <GapLabel status={kpi.status} gap={kpi.gap} />
+            <span className="text-xs text-muted-foreground">{target ? `${targetName}: ${target}` : "Nothing to compare with"}</span>
+            <span className="mt-auto pt-1 text-xs text-pretty text-muted-foreground max-sm:hidden">{KPI_EXPLANATIONS[kpi.key]}</span>
           </button>
         );
       })}

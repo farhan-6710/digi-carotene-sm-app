@@ -1,12 +1,14 @@
+import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
+
 const KPI_LABELS = {
-  cost_per_result: "Cost / result",
-  results_per_day: "Results / day",
+  cost_per_result: "Cost per conversion",
+  results_per_day: "Conversions per day",
   ctr: "CTR",
   cpm: "CPM",
   frequency: "Frequency",
   roas: "ROAS",
-  conversion_rate: "Conv. rate",
-  search_impression_share: "Search IS",
+  conversion_rate: "Conversion rate",
+  search_impression_share: "Search impression share",
 };
 
 const KPI_DIRECTION = {
@@ -22,6 +24,13 @@ const KPI_DIRECTION = {
 
 export function kpiLabel(key) {
   return KPI_LABELS[key];
+}
+
+// What stands behind the target of a KPI: a currency, "%" or "x"
+export function kpiUnit(key, currencyCode) {
+  if (key === "cost_per_result" || key === "cpm") return currencyCode;
+  if (LEARNING_RATIO_KPI_KEYS.has(key)) return "%";
+  return key === "roas" ? "x" : "";
 }
 
 export function kpiDirection(key) {

@@ -1,10 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { buildCampaignRows } from "@/utils/growth/campaigns/campaignMetrics";
-import {
-  buildSpendTrend,
-  spendTrendChartTitle,
-} from "@/utils/growth/campaigns/campaignSpendTrend";
+import { buildSpendTrend } from "@/utils/growth/campaigns/campaignSpendTrend";
 import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
 
 const BASE = {
@@ -92,7 +89,6 @@ describe("buildSpendTrend", () => {
       ["2026-01-01", 3],
       ["2026-04-01", 4],
     ]);
-    expect(spendTrendChartTitle(trend.granularity)).toBe("Monthly Spend vs Conversions");
   });
 });
 

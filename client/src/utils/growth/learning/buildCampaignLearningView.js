@@ -71,6 +71,7 @@ export function buildCampaignLearningView({ learning, account, rangeDays, chartK
     displayBenchmarkValues: targets,
     benchmarkIsDefault: isDefault,
     kpis,
+    kpiKeys: keys,
     chartPoints,
     rangeNote: rangeNote(metricWindow.end),
   };

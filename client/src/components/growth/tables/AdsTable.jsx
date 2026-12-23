@@ -1,105 +1,27 @@
-import { Link } from "react-router";
-
-import { AdMetricCells } from "@/components/growth/tables/AdMetricCells";
-import { DailyMetricsBreakdownSelect } from "@/components/growth/tables/DailyMetricsBreakdownSelect";
-import { DemographicLeadingCells } from "@/components/growth/tables/DemographicLeadingCells";
-import { StatusBadge } from "@/components/growth/shared/StatusBadge";
-import {
-  AD_METRICS_DOUBLE_GRID_CLASS,
-  adMetricColumns,
-  ADS_BREAKDOWN_GRID_CLASS,
-  ADS_TABLE_GRID_CLASS,
-} from "@/constants/growth/campaigns/campaignTables";
+import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
+import { MetricsTable } from "@/components/growth/tables/MetricsTable";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
-import { DataTable } from "@/components/shared/DataTable";
-import { cn } from "@/lib/utils";
+import { formatAdMetric } from "@/utils/growth/campaigns/dailyMetricsUtils";
 
-// The ads of one ad set, or its numbers split by age, gender or placement
-export function AdsTable({
-  rows,
-  campaignId,
-  adsetId,
-  adAccountId,
-  currencyCode,
-  platform = "meta_ads",
-  breakdowns,
-  onBreakdownsChange,
-  breakdownNumbers,
-  showDemographicBreakdown = true,
-}) {
+// The ads of one ad set. A click opens one
+export function AdsTable({ view, adAccountId, columnChoice }) {
   const { buildAdDetailPath } = useGrowthPaths();
-  const isGoogle = platform === "google_ads";
-  const parentLabel = isGoogle ? "ad group" : "ad set";
-  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "Ad" }, { label: "Status" }]);
-  const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
-  const total = isBreakdown ? breakdownNumbers.rows.length : rows.length;
-  const breakdownGrid = isBreakdown ? ADS_BREAKDOWN_GRID_CLASS : ADS_TABLE_GRID_CLASS;
-  const gridClass = isTwoDimensional ? AD_METRICS_DOUBLE_GRID_CLASS : breakdownGrid;
 
   return (
-    <DataTable
-      title={isBreakdown ? breakdownTitle : "Ads"}
-      description={
-        isBreakdown
-          ? `Spend and results split by ${breakdownTitle.toLowerCase()} across this ${parentLabel}.`
-          : `Spend and performance by ad in this ${parentLabel}.`
-      }
-      gridClass={gridClass}
-      columns={[...leadingColumns, ...adMetricColumns]}
-      actions={
-        showDemographicBreakdown ? (
-          <DailyMetricsBreakdownSelect value={breakdowns} onChange={onBreakdownsChange} emptyLabel="Ads" />
-        ) : undefined
-      }
-      isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
-      count={total}
-      isEmpty={total === 0}
-      emptyPicture={breakdownNumbers.isLoadingError ? undefined : "no-results"}
-      emptyMessage={
-        isBreakdown
-          ? breakdownNumbers.isLoadingError
-            ? "These numbers could not be loaded."
-            : `This ${parentLabel} has no ${breakdownTitle.toLowerCase()} results in the selected period.`
-          : `This ${parentLabel} has no ads in the selected period.`
-      }
-    >
-      {isBreakdown
-        ? breakdownNumbers.rows.map((row) => (
-            <div
-              key={row.id}
-              className={cn(
-                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
-                gridClass,
-                row.isAgeSummary && "bg-muted/5",
-              )}
-            >
-              <DemographicLeadingCells row={row} mode={mode} />
-              <AdMetricCells metrics={row.metrics} currencyCode={currencyCode} />
-            </div>
-          ))
-        : rows.map((row) => (
-            <div
-              key={row.id}
-              className={cn(
-                "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
-                gridClass,
-              )}
-            >
-              <div className="min-w-0 text-sm font-medium text-foreground">
-                <Link
-                  to={buildAdDetailPath(campaignId, adsetId, row.id, adAccountId)}
-                  className="line-clamp-2 text-primary hover:underline"
-                >
-                  {row.name}
-                </Link>
-              </div>
-              <div>
-                <StatusBadge status={row.status} />
-              </div>
-              <AdMetricCells metrics={row} currencyCode={currencyCode} />
-            </div>
-          ))}
-    </DataTable>
+    <MetricsTable
+      title="Ads"
+      description="The pictures and videos people saw. The most spend comes first."
+      leadingColumns={[{ label: "Ad" }, { label: "Status" }]}
+      isNamed
+      rows={view.adRows.map((row) => ({
+        id: row.id,
+        to: buildAdDetailPath(view.campaign_id, view.adset_id, row.id, adAccountId),
+        leading: [row.name, <AdStatusLabel status={row.status} />],
+        metrics: row,
+      }))}
+      columnChoice={columnChoice}
+      formatMetric={(metrics, column) => formatAdMetric(metrics, column.id, view.currency_code)}
+      emptyMessage="No ads ran in this period. Choose another period."
+    />
   );
 }
