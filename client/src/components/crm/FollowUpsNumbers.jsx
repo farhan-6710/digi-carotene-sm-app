@@ -1,3 +1,4 @@
+import { CalendarClock, Handshake, Phone, UserPlus } from "lucide-react";
 import { useSearchParams } from "react-router";
 
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -8,8 +9,9 @@ import { withUrlParam } from "@/utils/shared/urlParamUtils";
 // day: null for today, else a picked day, which has only follow-ups and meetings
 export function FollowUpsNumbers({ rows, show, day, isLoading }) {
   const [params] = useSearchParams();
-  const card = (kind, label, description) => ({
+  const card = (kind, icon, label, description) => ({
     id: kind,
+    icon,
     label,
     value: rows.filter((row) => row.kind === kind).length,
     description,
@@ -18,12 +20,12 @@ export function FollowUpsNumbers({ rows, show, day, isLoading }) {
   });
 
   const cards = day
-    ? [card("today", "Follow-ups", "Due on this day"), card("meeting", "Meetings", "On this day")]
+    ? [card("today", Phone, "Follow-ups", "Due on this day"), card("meeting", Handshake, "Meetings", "On this day")]
     : [
-        card("late", "Late", "Follow-ups past due"),
-        card("meeting", "Meetings today", "Not done yet"),
-        card("today", "Due today", "Still to come"),
-        card("new", "New leads", "Not contacted yet"),
+        card("late", CalendarClock, "Late", "Follow-ups past due"),
+        card("meeting", Handshake, "Meetings today", "Not done yet"),
+        card("today", Phone, "Due today", "Still to come"),
+        card("new", UserPlus, "New leads", "Not contacted yet"),
       ];
 
   return <StatsCards cards={cards} isLoading={isLoading} />;

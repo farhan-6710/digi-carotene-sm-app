@@ -5,8 +5,8 @@ import {
 // "What needs you" shows up to this many things of one kind one by one. More of them become one row
 export const MAX_SINGLE_ROWS = 3;
 
-// How many rows "Today" and "Next shoots" show on a page
-export const DASHBOARD_PAGE_SIZE = 5;
+// How many rows "Today" shows before "Show all"
+export const TODAY_LIMIT = 5;
 
 // How many projects "Projects behind" shows
 export const PROJECTS_BEHIND_LIMIT = 5;

@@ -1,3 +1,5 @@
+import { CalendarClock, Trophy, Users, Wallet } from "lucide-react";
+
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEAD_STATUS_STAGES, LIKELY_TEXT } from "@/constants/crm/leadStages";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -27,24 +29,28 @@ export function LeadNumbers({ leads, list, isLoading }) {
   const cards = [
     {
       ...card("active", { stages: LEAD_STATUS_STAGES.active }),
+      icon: Users,
       label: "Open leads",
       value: open.length,
       description: `${leadsInStages(open, ["new"]).length} not contacted yet`,
     },
     {
       ...card("late", { followUp: "overdue" }),
+      icon: CalendarClock,
       label: "Late follow-ups",
       value: open.filter(isLeadLate).length,
       description: "The next step is past due",
     },
     {
       ...card("won", { stages: LEAD_STATUS_STAGES.won }),
+      icon: Trophy,
       label: "Won",
       value: leadsInStages(matching, LEAD_STATUS_STAGES.won).length,
       description: `${wonThisMonth(matching).length} this month`,
     },
     {
       id: "value",
+      icon: Wallet,
       label: "Value of open leads",
       ...valueCard,
       description: `${valueCard.description}. Likely ${formatDealTotals(openTotals.weighted)}`,

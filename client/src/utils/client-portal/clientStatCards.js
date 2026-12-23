@@ -1,3 +1,5 @@
+import { CalendarClock, Camera, CircleCheck, Clapperboard, FileText, FolderKanban, Hourglass, Pencil } from "lucide-react";
+
 import {
   CLIENT_POSTS_PATH,
   CLIENT_PLANS_PATH,
@@ -17,6 +19,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
   return [
     {
       id: "client-total-posts",
+      icon: FileText,
       label: "Total posts",
       value: posts ? String(posts.length) : NOT_LOADED,
       description: "All content for your brand",
@@ -24,6 +27,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-scheduled",
+      icon: CalendarClock,
       label: "Scheduled",
       value: countPosts("scheduled"),
       description: "Waiting to go live",
@@ -31,6 +35,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-posted",
+      icon: CircleCheck,
       label: "Posted",
       value: countPosts("posted"),
       description: "Published successfully",
@@ -38,6 +43,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-editing",
+      icon: Pencil,
       label: "Editing",
       value: countPosts("editing"),
       description: "Being prepared by the team",
@@ -45,6 +51,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-awaiting-approval",
+      icon: Hourglass,
       label: "Awaiting approval",
       value: countPosts("sent_for_approval"),
       description: "Sent to you for review",
@@ -52,6 +59,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-projects",
+      icon: FolderKanban,
       label: "Projects",
       value: hasProjects ? String(smProjects.length + devProjects.length + otherProjects.length) : NOT_LOADED,
       description: "Social, development, and other work",
@@ -59,6 +67,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-plans",
+      icon: Clapperboard,
       label: "Production plans",
       value: plans ? String(plans.length) : NOT_LOADED,
       description: "Review content and client approval",
@@ -66,6 +75,7 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
     },
     {
       id: "client-upcoming-shoots",
+      icon: Camera,
       label: "Upcoming shoots",
       value: bookings ? String(countUpcomingShoots(bookings)) : NOT_LOADED,
       description: "Booked shoot slots",

@@ -6,12 +6,11 @@ import { PERIOD_PRESETS } from "@/constants/shared/periods";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { AgencyAnalyticsSection } from "@/components/analytics/AgencyAnalyticsSection";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ReportStatCards } from "@/components/reports/ReportStatCards";
 import { ReportsTable } from "@/components/reports/ReportsTable";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchPosts } from "@/services/posts/postsService";
@@ -58,7 +57,6 @@ export function ClientsReportPage() {
 
   const shownPosts = posts.data?.filter((post) => statuses.length === 0 || statuses.includes(post.status));
   const summaries = shownPosts && buildClientReportSummaries(shownPosts);
-  const statCards = <ReportStatCards stats={buildReportStatCards(summaries, formatReportRange(range))} />;
 
   return (
     <PageLayout
@@ -67,7 +65,7 @@ export function ClientsReportPage() {
       tabs={<ReportsTabs activeId="clients" />}
       actions={<PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />}
     >
-      {posts.isLoading ? <LoadingSkeleton>{statCards}</LoadingSkeleton> : statCards}
+      <StatsCards cards={buildReportStatCards(summaries, formatReportRange(range))} isLoading={posts.isLoading} />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
 

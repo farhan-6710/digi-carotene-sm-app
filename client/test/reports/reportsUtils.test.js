@@ -91,23 +91,23 @@ describe("buildReportStatCards", () => {
   test("shows a dash, never 0, while there is no report", () => {
     const cards = buildReportStatCards(undefined, "Select date range");
     expect(cards.map((card) => card.value)).toEqual(["—", "—", "—", "—"]);
-    expect(cards[0].delta).toBe("Select a date range");
+    expect(cards[0].description).toBe("Select a date range");
   });
 
   test("shows 0 for a report without posts", () => {
-    expect(buildReportStatCards([], "Mar 2026").map((card) => card.value)).toEqual(["0", "0", "0", "0"]);
+    expect(buildReportStatCards([], "Mar 2026").map((card) => card.value)).toEqual([0, 0, 0, 0]);
   });
 
-  test("shows totals and marks Posted negative when in-progress posts outnumber it", () => {
+  test("shows the totals and how many posts are still in progress", () => {
     const summaries = buildClientReportSummaries([
       post({ id: "a", status: "editing" }),
       post({ id: "b", status: "editing" }),
       post({ id: "c", status: "posted" }),
     ]);
     const cards = buildReportStatCards(summaries, "Mar 2026");
-    expect(cards.map((card) => card.value)).toEqual(["1", "3", "1", "0"]);
-    expect(cards[0].delta).toBe("Mar 2026");
-    expect(cards[2]).toMatchObject({ delta: "2 in progress", trend: "negative" });
+    expect(cards.map((card) => card.value)).toEqual([1, 3, 1, 0]);
+    expect(cards[0].description).toBe("Mar 2026");
+    expect(cards[2].description).toBe("2 still in progress");
   });
 });
 
