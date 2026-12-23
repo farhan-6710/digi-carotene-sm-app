@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { Link } from "react-router";
 
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { cn } from "@/lib/utils";
 
 const SKELETON_CARDS = ["one", "two", "three", "four"].map((id) => ({
   id,
@@ -41,7 +42,8 @@ function StatContent({ card }) {
   );
 }
 
-// The headline numbers of a page, side by side in one card. A card with `href` opens that page.
+// The headline numbers of a page, side by side in one card. A card with `href` opens that page,
+// and isActive marks the one whose filter is set.
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
@@ -50,7 +52,12 @@ export function StatsCards({ cards, isLoading = false }) {
       {shown.map((card) =>
         // While loading there is no link, because it would shimmer as one solid block
         card.href && !isLoading ? (
-          <Link key={card.id} to={card.href} className={`${CELL_CLASS} transition-colors hover:bg-muted`}>
+          <Link
+            key={card.id}
+            to={card.href}
+            aria-current={card.isActive ? "true" : undefined}
+            className={cn(CELL_CLASS, "transition-colors", card.isActive ? "bg-secondary" : "hover:bg-muted")}
+          >
             <StatContent card={card} />
           </Link>
         ) : (
