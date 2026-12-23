@@ -188,7 +188,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | Part | Rules |
 |------|-------|
-| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip |
+| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links and does not scroll with them |
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
 | Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
