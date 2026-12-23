@@ -3,6 +3,7 @@
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import { skipFocusAfterClick } from "@/utils/shared/skipFocusAfterClick";
 
 function DropdownMenu({
   ...props
@@ -28,6 +29,7 @@ function DropdownMenuContent({
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
+        onCloseAutoFocus={skipFocusAfterClick}
         sideOffset={sideOffset}
         align={align}
         className={cn(

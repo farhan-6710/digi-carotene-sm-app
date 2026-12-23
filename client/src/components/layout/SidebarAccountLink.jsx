@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 // The signed-in person at the bottom of the sidebar, opens the account page. Collapsed, only the picture shows, in the same place
 export function SidebarAccountLink({ accountPath, isCollapsed, onNavigate }) {
-  const { name, email, role, picture } = useSignedInPerson();
+  const { name, email, picture } = useSignedInPerson();
 
   return (
     <div className="shrink-0 border-t p-3">
@@ -22,7 +22,6 @@ export function SidebarAccountLink({ accountPath, isCollapsed, onNavigate }) {
           <span className={cn("min-w-0 flex-1 transition-opacity duration-300", isCollapsed && "opacity-0")}>
             <span className="block truncate leading-tight font-semibold">{name}</span>
             <span className="block truncate text-xs text-muted-foreground">{email}</span>
-            <span className="block truncate text-xs text-muted-foreground">{role}</span>
           </span>
         </Link>
       </ButtonTooltip>

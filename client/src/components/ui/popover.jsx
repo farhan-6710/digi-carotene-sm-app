@@ -3,6 +3,7 @@
 import { Popover as PopoverPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { skipFocusAfterClick } from "@/utils/shared/skipFocusAfterClick"
 
 function Popover({
   ...props
@@ -26,6 +27,7 @@ function PopoverContent({
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         data-slot="popover-content"
+        onCloseAutoFocus={skipFocusAfterClick}
         align={align}
         sideOffset={sideOffset}
         className={cn(
