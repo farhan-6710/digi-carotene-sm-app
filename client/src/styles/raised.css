@@ -3,7 +3,7 @@
  * --face is the colour of the part. Classes such as border-primary or rounded-lg still win over these.
  */
 @layer components {
-  /* A card: a thin edge that catches the light at the top left and the bottom right, and a soft shadow */
+  /* A card: a soft shadow and a thin edge, which catches the light at the top left and the bottom right in dark mode */
   .raised-card {
     --face: var(--card);
     border: 1px solid transparent;
