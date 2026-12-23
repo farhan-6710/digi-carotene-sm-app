@@ -6,7 +6,7 @@ import { refreshGrowth } from "@/utils/growth/refreshGrowth";
 import { isAbortError } from "@/utils/growth/shared/syncSteps";
 import { showToast } from "@/utils/shared/showToast";
 
-// The Refetch button of every Growth page: loads the last 90 days of the account again, behind a progress window
+// The "Update numbers" button of every Growth page: loads the last 90 days of the account again, behind a progress window
 export function useAccountRefetch() {
   const queryClient = useQueryClient();
   const progress = useSyncProgress();
@@ -16,10 +16,10 @@ export function useAccountRefetch() {
     onSuccess: async () => {
       // The window stays open until the new numbers are on the screen
       await refreshGrowth(queryClient);
-      showToast("success", "Account data refreshed.");
+      showToast("success", "Numbers updated.");
     },
     onError: (error) => {
-      if (isAbortError(error)) return showToast("info", "Refetch cancelled. Older numbers are still on screen.");
+      if (isAbortError(error)) return showToast("info", "Cancelled. The older numbers are still here.");
       showToast("error", error.message);
     },
     onSettled: progress.close,
@@ -27,7 +27,7 @@ export function useAccountRefetch() {
 
   function refetchOrganic(account) {
     if (account.platform !== "instagram") {
-      showToast("info", "Refetch for Facebook Pages is not available yet. Use Connected accounts to reconnect.");
+      showToast("info", "The numbers of a Facebook Page are always up to date.");
       return;
     }
     refetchMutation.mutate({ sync: syncOrganicAccount, account });

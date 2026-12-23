@@ -19,11 +19,11 @@ const FACEBOOK_NOTE = {
 };
 const NOT_LOADED_NOTE = {
   text: "The posts of this account are not included.",
-  hint: "Its numbers were never loaded. Refetch this account on the Social media page.",
+  hint: 'Its numbers were never loaded. Choose "Update numbers" on the Social media page.',
 };
 const NO_FOLLOWER_DAYS_NOTE = {
   text: "Followers gained are not available for this period.",
-  hint: "Instagram gives them only for the 30 days before a refetch.",
+  hint: "Instagram gives them only for the 30 days before an update.",
 };
 
 // A follower number that was never loaded is left out, it is not 0
@@ -75,7 +75,7 @@ function buildInstagramNotes(account, posts, followerDays, { from, to }) {
   const firstDay = firstLoadedDay(account);
   const notes = getOldDataNotes(account, to, "Social media");
   if (firstDay && from < firstDay) {
-    notes.push({ text: `Posts before ${formatReportDay(firstDay)} are not included.`, hint: "A refetch keeps the posts of 90 days." });
+    notes.push({ text: `Posts before ${formatReportDay(firstDay)} are not included.`, hint: "An update keeps the posts of 90 days." });
   }
   if (posts.length === 0 && notes.length === 0) notes.push({ text: "No posts were published in this period." });
   if (followerDays.length === 0) notes.push(NO_FOLLOWER_DAYS_NOTE);

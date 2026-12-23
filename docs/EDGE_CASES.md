@@ -100,6 +100,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A file is opened with an old link.** Problem: a link can be passed on. Solution: it works for ten minutes, and a new one needs access to the task.
 - **The live connection is lost.** Problem: changes would be missed. Solution: the tasks load once when it is back. Without it, the app works as usual.
 - **A live update reaches someone who may not see the task.** Problem: it could show its content. Solution: the message has no content. Each browser loads only what it may see.
+- **A form is opened while a comment is half written.** Problem: the text would be lost. Solution: it is kept for that person and task until the page is loaded again.
 
 ## Chat, notifications and to-dos
 
@@ -135,17 +136,20 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 ## Social media and Ads
 
 - **Someone asks for the account of another client.** Problem: our Meta and Google keys can read every account. Solution: the server first checks the account with the person's own login, and takes its id from our own data.
-- **A refetch fails halfway.** Problem: old and new numbers would mix. Solution: everything is loaded before anything is saved. New rows are saved before old ones are removed.
-- **Two people refetch one account at once.** Problem: they would write over each other. Solution: the second is refused until the first is done.
-- **Meta refuses numbers.** Problem: they would be saved as 0. Solution: an error that affects the whole account stops the refetch. Only a number that Meta does not have for one post counts as 0.
+- **An update of the numbers fails halfway.** Problem: old and new numbers would mix. Solution: everything is loaded before anything is saved. New rows are saved before old ones are removed.
+- **Two people update one account at once.** Problem: they would write over each other. Solution: the second is refused until the first is done.
+- **Meta refuses numbers.** Problem: they would be saved as 0. Solution: an error that affects the whole account stops the update. Only a number that Meta does not have for one post counts as 0.
 - **Meta or Google sends an error with our key in it.** Problem: the key could reach the screen. Solution: tokens are removed, and the message says only what to do.
-- **The numbers fail to load for a new account.** Problem: connecting again would say that it exists. Solution: the account stays, and the message says to refetch.
+- **The numbers fail to load for a new account.** Problem: connecting again would say that it exists. Solution: the account stays, and Connected accounts offers "Load numbers" for it.
 - **An account is already connected.** Problem: its numbers would count twice. Solution: it is refused, with the name it has.
 - **A new benchmark can't be saved.** Problem: the campaign would have none. Solution: it is first saved as waiting, so the active one stays until the new one is ready.
 - **Two people approve a benchmark at once.** Problem: two would be active. Solution: only one becomes active, and the other person hears why.
 - **There are too few days for a benchmark.** Problem: the target would be chance. Solution: the app says that there is not enough data.
 - **There are no views or no spend.** Problem: a rate can't be divided by 0. Solution: it shows 0 or a dash.
-- **One account of a report fails.** Problem: the report would miss it without a word. Solution: the whole report fails and says so.
+- **One account of a report fails.** Problem: the report would miss it without a word. Solution: that account shows the error. Download and email stay off until it loads or is left out.
+- **A period has just begun.** Problem: ten days would be compared with a whole month. Solution: it is compared with as many days as it has numbers for, and never with days that were not loaded.
+- **Instagram has no follower numbers for older days.** Problem: they would show as 0. Solution: a dash, because Instagram gives only the last 30 days.
+- **A click rate target is below 1%.** Problem: 0.9 was read as 90%. Solution: it is typed in percent and saved as a part of 1. Older saved percentages of 1 and more still read right.
 
 ## Pulse
 

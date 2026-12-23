@@ -16,6 +16,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
     <>
       <PageHeader
         heading={name}
+        oneSmallAction
         back={itemPaths.back}
         actions={<GrowthRefetchButton disabled={modalProps.open} onClick={refetch} />}
         tabs={

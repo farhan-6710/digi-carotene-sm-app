@@ -36,7 +36,7 @@ async function loadNumbers(supabase, table, account, steps) {
   } catch (error) {
     if (error.name === "AbortError") throw error;
     const [, text] = toErrorAnswer(error);
-    throw providerError(`${text} The account is saved. Use Refetch to load its numbers.`);
+    throw providerError(`${text} The account is saved. Use "Update numbers" on its page to load them.`);
   }
 }
 

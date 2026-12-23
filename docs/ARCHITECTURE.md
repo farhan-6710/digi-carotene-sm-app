@@ -378,11 +378,13 @@ UI components: [DESIGN.md](./DESIGN.md).
 | After any change of a Growth account | `utils/growth/refreshGrowth` |
 | Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
 | Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
-| Growth learning tabs | `LearningPageLayout` with a `level` and an `itemId`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
-| The client report as PDF | `utils/growth/reports/buildCustomReport` |
+| Growth learning tabs | `LearningPageLayout` with a `level`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
+| The client report as PDF | `utils/growth/reports/loadReportSection` |
 | Type several addresses or tags | `components/shared/TagInput` |
-| Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
+| "Update numbers", with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
 | Addresses of Growth pages, in both portals | `hooks/growth/shared/useGrowthPaths` |
+| The period, comparison, chart and posts of social media | `utils/growth/social-media/` |
+| What is wrong with a connected account | `getAccountProblem` in `utils/growth/accounts/accountRows` |
 | Age, gender and placement numbers | `hooks/growth/campaigns/useAdBreakdown` |
 
 On the server, in `server/lib/`:
@@ -457,7 +459,7 @@ Every address with numbers needs `?ad_account_id=`. What the user may not see is
 - The server takes the platform, currency and campaign of a benchmark from the database, and the role from the login.
 - An ad has no benchmark of its own: it uses the goal of its ad set and a default from its own history.
 - The overview, content and report pages of Facebook show live numbers from Meta ([below](#meta-and-google)); none of it is stored.
-- A report is built in the browser from the same numbers as the pages. If one part fails to load there is no PDF.
+- A report is built in the browser from the numbers in its preview. While an account fails to load there is no PDF.
 
 ### Meta and Google
 
@@ -466,7 +468,7 @@ Everything that calls Meta or Google is in `server/growth/`: plain functions, on
 | Address | Does |
 |---------|------|
 | `POST /growth/organic-accounts`, `POST /growth/ad-accounts` | connect an account, then load its numbers. A Facebook Page has nothing to load |
-| `POST /growth/organic-accounts/:id/sync`, `POST /growth/ad-accounts/:id/sync` | Refetch |
+| `POST /growth/organic-accounts/:id/sync`, `POST /growth/ad-accounts/:id/sync` | "Update numbers" |
 | `GET /growth/campaigns/:id/breakdown?ad_account_id=&breakdowns=&from=&to=`, and the same for ad sets and ads | the numbers by `age`, `gender`, `age,gender` or `placement`. Meta only, not stored |
 | `GET /growth/organic-accounts/:id/facebook-numbers?from=&to=` | posts, days and totals of a Facebook Page. Not stored |
 

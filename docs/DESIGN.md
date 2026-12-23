@@ -96,7 +96,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | Component | When |
 |-----------|------|
-| `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another |
+| `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another. `oneSmallAction` keeps an action that is only an icon on a phone beside a long title |
 | `SectionHeading` | the title of a part of the page that is not a card |
 | `PageTabs` | parts of a page that have their own address. `items: { id, label, to, icon }` |
 | `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }` |
@@ -192,6 +192,15 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
 - **Dashboard:** numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
+
+## Open task and results
+
+- **Open task:** the facts, the next step, then the parts, in the same order on the page and in the sheet. A form takes the place of the sheet, and closing it brings the task back.
+- **Results:** Social media and Ads start with one row for the account on the left and the period on the right, then how new the numbers are.
+- **Levels of ads:** a campaign, an ad set and an ad share `AdResultsPageLayout` and `LearningPageLayout`. Wide tables of numbers use `MetricsTable`: five columns first, the rest behind Columns, and on a phone the name with its numbers below.
+- **A change or a gap** is said in words or with the number before: "32% worse", "14% from 102K".
+- **An account with a problem** has the button that solves it next to the problem.
+- **An email to people outside the team** asks first and lists every address.
 
 ## Motion
 

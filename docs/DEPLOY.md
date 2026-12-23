@@ -193,4 +193,4 @@ Error `(#10) Application does not have permission` means step 2 or 3 was missed.
 
 **Agency, once.** A Manager account (MCC), a developer token ([API Center](https://ads.google.com/aw/apicenter)), and a Google Cloud OAuth client with a refresh token for the scope `https://www.googleapis.com/auth/adwords`. Store the four `GOOGLE_*` values ([where](../README.md#keys)).
 
-**Each client.** Link their account under the MCC, then Settings → Connected accounts → Connect Ad Account → Google with the Customer ID and the Manager ID.
+**Each client.** Link their account under the MCC, then Settings → Connected accounts → Connect account → Google Ads with the Customer ID and the Manager ID.

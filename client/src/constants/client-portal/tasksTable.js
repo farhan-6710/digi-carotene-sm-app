@@ -11,7 +11,7 @@ export const CLIENT_TASKS_TABLE = {
     { label: "Raised by" },
     { label: "Assigned to" },
     { label: "Priority" },
-    { label: "ETA" },
+    { label: "Due" },
     { label: "Status" },
   ],
 };

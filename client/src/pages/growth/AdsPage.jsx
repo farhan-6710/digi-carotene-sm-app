@@ -60,20 +60,19 @@ export function AdsPage() {
         tabs={<GrowthTabs activeId="ads" />}
       />
 
-      {hasAccounts ? (
-        <div className="flex items-center gap-2">
-          <GrowthAdAccountSelect />
-          <PeriodPicker {...periodProps} size="default" />
-        </div>
-      ) : null}
-
       {activeAccount ? (
-        <GrowthStaleDataBanner
-          lastSyncedAt={activeAccount.last_synced_at}
-          isStale={isSyncStale(activeAccount.last_synced_at)}
-          onRefetch={() => refetchAd(activeAccount)}
-          refetchDisabled={modalProps.open}
-        />
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <GrowthAdAccountSelect />
+            <PeriodPicker {...periodProps} size="default" />
+          </div>
+          <GrowthStaleDataBanner
+            lastSyncedAt={activeAccount.last_synced_at}
+            isStale={isSyncStale(activeAccount.last_synced_at)}
+            onRefetch={() => refetchAd(activeAccount)}
+            refetchDisabled={modalProps.open}
+          />
+        </div>
       ) : null}
 
       <GrowthRefetchModal {...modalProps} />
