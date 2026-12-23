@@ -4,8 +4,8 @@ import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // The picture of a post. Links from Instagram stop working after some time, so a missing or broken one shows an icon.
-// className: the size
-export function PostPicture({ src, className }) {
+// className: the size. onBroken: runs when the picture does not load
+export function PostPicture({ src, className, onBroken }) {
   const [brokenSrc, setBrokenSrc] = useState(null);
 
   if (!src || src === brokenSrc) {
@@ -24,7 +24,10 @@ export function PostPicture({ src, className }) {
       src={src}
       alt=""
       loading="lazy"
-      onError={() => setBrokenSrc(src)}
+      onError={() => {
+        setBrokenSrc(src);
+        onBroken?.();
+      }}
       className={cn("shrink-0 rounded-md bg-muted object-cover", className)}
     />
   );

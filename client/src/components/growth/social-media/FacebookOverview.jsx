@@ -54,7 +54,7 @@ export function FacebookOverview({ account, range }) {
       {query.data ? (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <SocialMediaChart rows={chartRows} numbers={FACEBOOK_CHART_NUMBERS} range={range} lastDay={lastDay} />
-          <BestPostsCard posts={query.data.posts} sortBy={BEST_BY} hasPostPages={false} />
+          <BestPostsCard posts={query.data.posts} sortBy={BEST_BY} isFacebook />
         </div>
       ) : null}
     </>

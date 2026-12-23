@@ -28,7 +28,7 @@ export function FacebookPosts({ account, range }) {
           posts={posts}
           numbers={FACEBOOK_POST_NUMBERS}
           gridClass={FACEBOOK_POSTS_GRID}
-          hasPostPages={false}
+          isFacebook
         />
       ) : null}
     </>

@@ -7,11 +7,14 @@ import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal"
 import { PostPicture } from "@/components/growth/social-media/PostPicture";
 import { calcPostEngagementRate, mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
 import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
+import { cn } from "@/lib/utils";
 
-const PICTURE_CLASS = "aspect-square w-full rounded-xl max-lg:max-h-80 [&_svg]:size-8";
+const PICTURE_CLASS = "w-full rounded-xl [&_svg]:size-8";
 
 // One Instagram post: its picture, its numbers, the caption and the details
 export function PostResults({ post, username }) {
+  const [isBroken, setIsBroken] = useState(false);
+  const hasPicture = Boolean(post.post_thumbnail) && !isBroken;
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   const facts = [
@@ -27,18 +30,22 @@ export function PostResults({ post, username }) {
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-      {post.post_thumbnail ? (
+      {hasPicture ? (
         <button
           type="button"
           onClick={() => setIsPreviewOpen(true)}
           className="cursor-zoom-in rounded-xl raised-card p-2 outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Show the picture larger"
         >
-          <PostPicture src={post.post_thumbnail} className={PICTURE_CLASS} />
+          <PostPicture
+            src={post.post_thumbnail}
+            onBroken={() => setIsBroken(true)}
+            className={cn(PICTURE_CLASS, "aspect-square max-lg:max-h-80")}
+          />
         </button>
       ) : (
         <div className="raised-card p-2">
-          <PostPicture className={PICTURE_CLASS} />
+          <PostPicture className={cn(PICTURE_CLASS, "h-28 lg:h-72")} />
         </div>
       )}
 
@@ -60,7 +67,7 @@ export function PostResults({ post, username }) {
         />
       </div>
 
-      {post.post_thumbnail ? (
+      {hasPicture ? (
         <ImagePreviewModal
           open={isPreviewOpen}
           onOpenChange={setIsPreviewOpen}

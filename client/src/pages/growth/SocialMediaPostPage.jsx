@@ -58,7 +58,7 @@ export function SocialMediaPostPage() {
 
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
 
-      <PostResults post={page.post} username={page.profile?.username ?? "Unknown account"} />
+      <PostResults key={page.post.id} post={page.post} username={page.profile?.username ?? "Unknown account"} />
     </PageContent>
   );
 }

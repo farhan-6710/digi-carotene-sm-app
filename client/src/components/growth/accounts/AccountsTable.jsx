@@ -1,0 +1,41 @@
+import { useState } from "react";
+
+import { AccountRow } from "@/components/growth/accounts/AccountRow";
+import { DataTable } from "@/components/shared/DataTable";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { ACCOUNTS_COLUMNS, ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accounts";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
+
+// The connected accounts, by client. title: what the chosen card shows. isFiltered: a card above it is chosen
+export function AccountsTable({ title, rows, isLoading, isFiltered, onEdit, onUpdateNumbers }) {
+  const [search, setSearch] = useState("");
+  const shown = rows.filter((row) => matchesTableSearch(search, [row.name, row.clientName, row.externalId]));
+  const isEmptyFilter = isFiltered || search.trim() !== "";
+
+  return (
+    <DataTable
+      title={title}
+      count={isLoading ? undefined : shown.length}
+      gridClass={ACCOUNTS_GRID_CLASS}
+      columns={ACCOUNTS_COLUMNS}
+      isLoading={isLoading}
+      isEmpty={shown.length === 0}
+      emptyPicture={isEmptyFilter ? "nothing-found" : "no-accounts"}
+      emptyMessage={
+        isEmptyFilter
+          ? "No account matches. Change the search or choose All accounts."
+          : "No account connected yet. Connect the first one to see its results."
+      }
+      actions={<TableSearchInput value={search} onChange={setSearch} placeholder="Search accounts" />}
+    >
+      {shown.map((row) => (
+        <AccountRow
+          key={row.id}
+          row={row}
+          onEdit={() => onEdit(row)}
+          onUpdateNumbers={() => onUpdateNumbers(row)}
+        />
+      ))}
+    </DataTable>
+  );
+}

@@ -21,7 +21,7 @@ export function SocialMediaControls({ periodProps }) {
 
   return (
     <div className="flex items-center gap-2">
-      <div className="shrink-0">
+      <div className="shrink-0 max-sm:[&_button]:px-2.5">
         <ViewSwitch
           label="Platform"
           items={platforms}
@@ -30,7 +30,8 @@ export function SocialMediaControls({ periodProps }) {
         />
       </div>
       <GrowthOrganicAccountSelect />
-      <div className="flex max-w-[38%] shrink-0 sm:ml-auto sm:max-w-none [&>button]:min-w-0 [&>button]:shrink max-sm:[&>button]:px-2.5">
+      {/* On a phone without its calendar icon, so the name of the account has space */}
+      <div className="flex max-w-[34%] shrink-0 sm:ml-auto sm:max-w-none [&>button]:min-w-0 [&>button]:shrink max-sm:[&>button]:gap-1 max-sm:[&>button]:px-2.5 max-sm:[&>button>svg:first-child]:hidden">
         <PeriodPicker {...periodProps} size="default" />
       </div>
     </div>

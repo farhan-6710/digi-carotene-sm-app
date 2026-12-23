@@ -40,7 +40,6 @@ export function InstagramPosts({ profile, range }) {
                 posts={posts}
                 numbers={INSTAGRAM_POST_NUMBERS}
                 gridClass={INSTAGRAM_POSTS_GRID}
-                hasPostPages
               />
             </>
           )}

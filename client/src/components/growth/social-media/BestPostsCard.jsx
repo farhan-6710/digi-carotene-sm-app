@@ -12,8 +12,8 @@ import { sortPosts } from "@/utils/growth/social-media/postsList";
 const SHOWN_POSTS = 5;
 
 // The best posts of the period. sortBy: the number that decides, such as { value: "reach", unit: "reached" }.
-// Only an Instagram post has a page of its own
-export function BestPostsCard({ posts, sortBy, hasPostPages }) {
+// Facebook gives us no pictures and no page of a post
+export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
   const { postsPath, buildPostDetailPath } = useGrowthPaths();
   const { search } = useLocation();
   const params = new URLSearchParams(search);
@@ -30,9 +30,11 @@ export function BestPostsCard({ posts, sortBy, hasPostPages }) {
         <ol className="flex flex-1 flex-col divide-y px-4 pb-2 sm:px-5">
           {best.map((post) => (
             <li key={post.id} className="relative flex flex-1 items-center gap-3 py-2.5">
-              <PostPicture src={post.postThumbnail} className="size-11" />
+              {isFacebook ? null : <PostPicture src={post.postThumbnail} className="size-11" />}
               <div className="min-w-0 flex-1">
-                {hasPostPages ? (
+                {isFacebook ? (
+                  <p className="line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
+                ) : (
                   // The whole row is the link
                   <Link
                     to={`${buildPostDetailPath(post.id)}${search}`}
@@ -40,11 +42,10 @@ export function BestPostsCard({ posts, sortBy, hasPostPages }) {
                   >
                     {post.caption}
                   </Link>
-                ) : (
-                  <p className="line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
                 )}
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {post.mediaType} · {dayLabel(post.postedAt.slice(0, 10))}
+                  {isFacebook ? null : `${post.mediaType} · `}
+                  {dayLabel(post.postedAt.slice(0, 10))}
                 </p>
               </div>
               <p className="shrink-0 text-right">

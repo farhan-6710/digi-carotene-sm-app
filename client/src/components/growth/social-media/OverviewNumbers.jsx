@@ -18,7 +18,7 @@ export function OverviewNumbers({ followers, now, before, periodBefore, reachLab
   });
 
   const cards = [
-    { id: "followers", icon: Users, label: "Followers", value: formatCompact(followers), description: "Today" },
+    { id: "followers", icon: Users, label: "Followers", value: formatCompact(followers) },
     toCard("newFollowers", UserPlus, "New followers"),
     toCard("reach", Eye, reachLabel),
     toCard("interactions", Heart, "Interactions"),

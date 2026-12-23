@@ -53,7 +53,7 @@ export function InstagramOverview({ account, profile, range }) {
           ) : (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
               <SocialMediaChart rows={chartRows} numbers={INSTAGRAM_CHART_NUMBERS} range={range} lastDay={lastDay} />
-              <BestPostsCard posts={now.posts.map(toPostRow)} sortBy={BEST_BY} hasPostPages />
+              <BestPostsCard posts={now.posts.map(toPostRow)} sortBy={BEST_BY} />
             </div>
           )}
         </>

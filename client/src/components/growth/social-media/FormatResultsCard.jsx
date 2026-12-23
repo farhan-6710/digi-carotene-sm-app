@@ -31,7 +31,7 @@ export function FormatResultsCard({ posts }) {
             </div>
             <p className="text-right tabular-nums">
               <span className="font-semibold">{formatPercent(engagement)}</span>{" "}
-              <span className="text-xs text-muted-foreground">{formatCompact(reach)} reached a post</span>
+              <span className="text-xs text-muted-foreground">{formatCompact(reach)} people a post</span>
             </p>
           </li>
         ))}
