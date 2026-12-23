@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
@@ -27,7 +28,7 @@ export function ProductionPlanSummaryCard({ plan, isTeamView = false }) {
   ];
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-4 py-4 sm:grid-cols-3 sm:px-5 xl:flex xl:flex-wrap xl:justify-between">
         {facts.map(({ label, value }) => (
           <div key={label} className="min-w-0">
@@ -42,6 +43,6 @@ export function ProductionPlanSummaryCard({ plan, isTeamView = false }) {
       {plan.plan_description?.trim() ? (
         <p className="border-t px-4 py-3.5 whitespace-pre-wrap text-muted-foreground sm:px-5">{plan.plan_description}</p>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

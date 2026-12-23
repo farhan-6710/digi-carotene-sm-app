@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -66,7 +67,7 @@ export function ShootsPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <div className="min-h-dvh">
+          <TabFadeIn tab={show} className="min-h-dvh">
             <ShootBookingsTable
               title="Shoots"
               bookings={groups[show]}
@@ -100,7 +101,7 @@ export function ShootsPage() {
                 />
               }
             />
-          </div>
+          </TabFadeIn>
         </>
       )}
     </PageLayout>

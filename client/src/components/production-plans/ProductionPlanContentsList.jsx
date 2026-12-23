@@ -8,6 +8,7 @@ import { MoveToPostsDialog } from "@/components/production-plans/MoveToPostsDial
 import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
@@ -38,7 +39,7 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
 
       {/* Tall enough that a short list does not move the cards on a scrolled page */}
       <div className="min-h-dvh">
-        <section className="overflow-hidden raised-card">
+        <FadeIn as="section" className="overflow-hidden raised-card">
           <DataTableTitleBar
             title="Contents"
             count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}
@@ -86,7 +87,7 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
               )}
             />
           )}
-        </section>
+        </FadeIn>
       </div>
 
       {openedContent && !isEditing ? (

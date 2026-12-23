@@ -6,6 +6,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { ProductionPlansFilters } from "@/components/production-plans/ProductionPlansFilters";
 import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,7 +85,7 @@ export function ProductionPlansPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <div className="min-h-dvh">
+          <TabFadeIn tab={show} className="min-h-dvh">
             <ProductionPlansTable
               plans={groups[show]}
               person={{ role, memberId: teamMemberId }}
@@ -104,7 +105,7 @@ export function ProductionPlansPage() {
                 />
               }
             />
-          </div>
+          </TabFadeIn>
         </>
       )}
     </PageLayout>
