@@ -1,6 +1,6 @@
 import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { TableFilters } from "@/components/shared/TableFilters";
@@ -49,7 +49,7 @@ export function ClientProjectsTable({ projects, isLoading, searchQuery, onSearch
           ) : (
             <p className="text-sm text-muted-foreground">—</p>
           )}
-          <ActiveStatusLabel label={project.status_label} />
+          <StatusLabel label={project.status_label} isOn={project.status_label === "Active"} />
         </DataTableRow>
       ))}
     </DataTable>

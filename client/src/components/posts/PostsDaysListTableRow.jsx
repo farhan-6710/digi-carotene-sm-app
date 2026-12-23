@@ -19,7 +19,7 @@ export function PostsDaysListTableRow({
     <DataTableRow
       to={href}
       className={cn(
-        "grid grid-cols-1 items-center gap-2 px-4 py-3 sm:items-center sm:gap-4 sm:px-6 sm:py-4",
+        "grid items-center gap-4 px-4 py-3 sm:px-5",
         POSTS_DAYS_LIST_TABLE.gridClass,
       )}
     >

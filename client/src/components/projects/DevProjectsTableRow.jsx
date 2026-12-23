@@ -2,7 +2,7 @@ import { DEV_PROJECTS_TABLE } from "@/constants/projects/devProjectsTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
@@ -74,9 +74,7 @@ export function DevProjectsTableRow({
       </div>
 
       <div>
-        <ActiveStatusLabel
-          label={DEV_PROJECT_STATUS_LABELS[project.status]}
-        />
+        <StatusLabel label={DEV_PROJECT_STATUS_LABELS[project.status]} isOn={project.status === "active"} />
       </div>
 
       <div className="flex justify-end">

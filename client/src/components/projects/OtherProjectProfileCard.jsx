@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import { Link } from "react-router";
 
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 
 // The details of a project of the kind "other": client, team, dates and status
 export function OtherProjectProfileCard({
@@ -32,7 +32,7 @@ export function OtherProjectProfileCard({
     },
     {
       label: "Status",
-      value: <ActiveStatusLabel isActive={project.is_active} />,
+      value: <StatusLabel label={project.is_active ? "Active" : "Inactive"} isOn={project.is_active} />,
     },
     {
       label: "Start date",

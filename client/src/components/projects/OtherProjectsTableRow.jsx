@@ -1,7 +1,7 @@
 import { OTHER_PROJECTS_TABLE } from "@/constants/projects/otherProjectsTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
@@ -55,7 +55,7 @@ export function OtherProjectsTableRow({
       </div>
 
       <div>
-        <ActiveStatusLabel isActive={project.is_active} />
+        <StatusLabel label={project.is_active ? "Active" : "Inactive"} isOn={project.is_active} />
       </div>
 
       <div className="flex justify-end">

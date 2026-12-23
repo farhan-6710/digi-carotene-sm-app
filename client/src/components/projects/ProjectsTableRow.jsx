@@ -1,6 +1,6 @@
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
@@ -57,7 +57,7 @@ export function ProjectsTableRow({
       </div>
 
       <div>
-        <ActiveStatusLabel isActive={project.is_active} />
+        <StatusLabel label={project.is_active ? "Active" : "Inactive"} isOn={project.is_active} />
       </div>
 
       <div className="flex justify-end">

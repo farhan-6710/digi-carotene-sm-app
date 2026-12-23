@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { AssignmentRuleFormDialog } from "@/components/crm/settings/AssignmentRuleFormDialog";
+import { AssignmentRuleFormSheet } from "@/components/crm/settings/AssignmentRuleFormSheet";
 import { AssignmentRuleRow } from "@/components/crm/settings/AssignmentRuleRow";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm/settings/DeleteAssignmentRuleDialog";
@@ -49,7 +49,7 @@ export function AssignmentRulesCard({ readOnly }) {
       actions={
         readOnly ? null : (
           <Button type="button" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
-            <Plus className="mr-1 size-4" />
+            <Plus />
             Add rule
           </Button>
         )
@@ -81,15 +81,14 @@ export function AssignmentRulesCard({ readOnly }) {
         </ul>
       )}
 
-      {readOnly ? null : (
-        <AssignmentRuleFormDialog
+      {isFormOpen ? (
+        <AssignmentRuleFormSheet
           rule={editingRule}
           newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
           memberOptions={ownerOptions}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
+          onClose={() => setIsFormOpen(false)}
         />
-      )}
+      ) : null}
       <DeleteAssignmentRuleDialog rule={deletingRule} onClose={() => setDeletingRule(null)} />
     </CrmSettingsCard>
   );

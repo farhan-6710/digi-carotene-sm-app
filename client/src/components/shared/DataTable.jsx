@@ -1,22 +1,19 @@
+import { useId } from "react";
+
 import { cn } from "@/lib/utils";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { TableRowsSkeleton } from "@/components/shared/TableRowsSkeleton";
-import {
-  DATA_TABLE_MIN_CONTENT_WIDTH_PX,
-  DATA_TABLE_MIN_WIDTH_CLASS,
-  DATA_TABLE_SCROLL_TRACK_CLASS,
-  DATA_TABLE_TRACK_ALIGN_CLASS,
-  TABLE_HORIZONTAL_SCROLL_CLASS,
-} from "@/constants/shared/dataTable";
+import { TABLE_HORIZONTAL_SCROLL_CLASS, TABLE_MIN_WIDTH_PX } from "@/constants/shared/dataTable";
 import { useDataTableRows } from "@/hooks/shared/useDataTableRows";
+import { getPhoneTableStyles } from "@/utils/shared/phoneTableStyles";
 
-// The table of every list page, with 30 rows on a page. Without rows it shows emptyMessage and emptyAction.
-// contentMinWidthPx: for a wide table that scrolls sideways. onColumnMove: columns marked `reorderable` get a menu to
-// move them. mobileContent: cards in place of the table on a phone. footer: another pager than its own.
-// Rows use `px-4 py-3 sm:px-5`, so that they line up with the header
+// The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns;
+// mobileContent replaces those cards. Without rows it shows emptyMessage and emptyAction.
+// contentMinWidthPx: for a wide table that scrolls sideways on a computer. onColumnMove: columns marked `reorderable` get
+// a menu to move them. footer: another pager than its own. A row is one `grid` with a cell for every column
 export function DataTable({
   title,
   description,
@@ -40,7 +37,7 @@ export function DataTable({
   const { visibleChildren, page, pageCount, setPage, showPagination } =
     useDataTableRows(children, paginationEnabled);
 
-  const truncateHeaders = Boolean(contentMinWidthPx);
+  const tableId = useId();
 
   return (
     <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card">
@@ -51,28 +48,18 @@ export function DataTable({
         count={count}
       />
 
-      <div
-        className={cn(
-          TABLE_HORIZONTAL_SCROLL_CLASS,
-          mobileContent && "hidden md:block",
-          contentMinWidthPx
-            ? DATA_TABLE_SCROLL_TRACK_CLASS
-            : DATA_TABLE_TRACK_ALIGN_CLASS,
-        )}
-      >
+      <style>{getPhoneTableStyles(tableId, columns)}</style>
+      <div data-table={tableId} className={cn(TABLE_HORIZONTAL_SCROLL_CLASS, mobileContent && "hidden md:block")}>
+        {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
         <div
-          className={DATA_TABLE_MIN_WIDTH_CLASS}
-          style={
-            contentMinWidthPx
-              ? { minWidth: Math.max(contentMinWidthPx, DATA_TABLE_MIN_CONTENT_WIDTH_PX) }
-              : undefined
-          }
+          className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
+          style={{ "--table-min-width": `${Math.max(contentMinWidthPx ?? 0, TABLE_MIN_WIDTH_PX)}px` }}
         >
           <DataTableHeader
             columns={columns}
             gridClass={gridClass}
             gridStyle={gridStyle}
-            isWide={truncateHeaders}
+            isWide={Boolean(contentMinWidthPx)}
             onColumnMove={onColumnMove}
           />
 

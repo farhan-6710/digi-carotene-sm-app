@@ -39,8 +39,6 @@ export function DayPostsTable({ posts, projects, canDelete, filters }) {
               filters.selectedProjectIds.length +
               (statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0)
             }
-            filterCount={3}
-            className="w-full"
           >
             <ClientProjectFilters
               projects={projects}

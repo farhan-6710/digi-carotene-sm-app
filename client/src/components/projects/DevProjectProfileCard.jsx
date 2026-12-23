@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { DevProjectExternalLink } from "@/components/projects/DevProjectExternalLink";
 import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 
 // The details of a development project: client, team, dates, status and links
 export function DevProjectProfileCard({
@@ -35,7 +35,7 @@ export function DevProjectProfileCard({
     {
       label: "Status",
       value: (
-        <ActiveStatusLabel label={DEV_PROJECT_STATUS_LABELS[project.status]} />
+        <StatusLabel label={DEV_PROJECT_STATUS_LABELS[project.status]} isOn={project.status === "active"} />
       ),
     },
     {
