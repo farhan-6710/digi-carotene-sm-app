@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { NEXT_SHOOTS_DAYS } from "@/constants/home/home";
-import { daysFromToday, dayText } from "@/utils/home/dayText";
-import { isReadyToShoot } from "@/utils/home/waitingPlans";
+import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
+import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
+import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 
 // "3 of 5 contents ready to shoot"
 function getReadyText({ contents }) {
@@ -27,7 +27,7 @@ export function NextShoots({ plans }) {
       </h2>
       <ul className="divide-y">
         {next.map((plan) => (
-          <li key={plan.id} className="grid grid-cols-[4.75rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:px-5">
+          <li key={plan.id} className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:px-5">
             <p className="font-semibold first-letter:uppercase">{dayText(plan.shoot_date)}</p>
             <div className="min-w-0">
               <Link to={buildProductionPlanDetailPath(plan.id)} className="font-semibold hover:underline">

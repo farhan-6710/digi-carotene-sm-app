@@ -1,4 +1,4 @@
-import { PostStatusMenu } from "@/components/home/PostStatusMenu";
+import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { StatusLabel } from "@/components/shared/StatusLabel";

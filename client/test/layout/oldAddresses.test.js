@@ -30,9 +30,9 @@ describe("an old address", () => {
     expect(open("/client-portal/growth-and-analytics/campaigns/1")).toBe("/client-portal/results/ads/1");
   });
 
-  test("of the first page leads straight to Home", () => {
-    expect(open("/team-portal/today")).toBe("/team-portal/home");
-    expect(open("/team-portal/dashboard")).toBe("/team-portal/home");
+  test("of the first page leads straight to the Dashboard", () => {
+    expect(open("/team-portal/today")).toBe("/team-portal/dashboard");
+    expect(open("/team-portal/home")).toBe("/team-portal/dashboard");
     expect(open("/team-portal/crm/today")).toBe("/team-portal/follow-ups");
   });
 
@@ -49,7 +49,7 @@ describe("an old address", () => {
   });
 
   test("is only one that existed", () => {
-    expect(open("/team-portal/home")).toBeNull();
+    expect(open("/team-portal/dashboard")).toBeNull();
     expect(open("/team-portal/tasks-managementx")).toBeNull();
   });
 });
@@ -59,7 +59,7 @@ test("sales roles reach the same pages through old addresses as before, and no o
   for (const address of ["/crm/today", "/crm/leads/1", "/crm/board", "/crm/overview", "/crm/settings", "/tasks-management", "/profile", "/post-approvals", "/settings"]) {
     expect(isAllowed(`/team-portal${address}`), address).toBe(true);
   }
-  for (const address of ["/dashboard", "/posts-management", "/analytics", "/reports", "/clients-management", "/growth-and-analytics", "/projects-management"]) {
+  for (const address of ["/home", "/today", "/posts-management", "/analytics", "/reports", "/clients-management", "/growth-and-analytics", "/projects-management"]) {
     expect(isAllowed(`/team-portal${address}`), address).toBe(false);
   }
 });

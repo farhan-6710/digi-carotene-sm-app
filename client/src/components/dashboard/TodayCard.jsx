@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { PostStatusMenu } from "@/components/home/PostStatusMenu";
-import { HomeCard } from "@/components/home/HomeCard";
+import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
+import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { TodoList } from "@/components/todos/TodoList";
 import { statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
-import { HOME_ICONS, YOUR_DAY_LIMIT } from "@/constants/home/home";
+import { DASHBOARD_ICONS, TODAY_LIMIT } from "@/constants/dashboard/dashboard";
 import { cn } from "@/lib/utils";
 
 // The status at the end of a row. For a post it is a menu, when this role may change it
@@ -17,11 +18,11 @@ function DayRowStatus({ row, canUpdatePosts }) {
 
 // One thing of today: the time, what it is, and its status
 function DayRow({ row, canUpdatePosts }) {
-  const Icon = HOME_ICONS[row.kind];
+  const Icon = DASHBOARD_ICONS[row.kind];
 
   return (
-    <li className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto] sm:px-5">
-      <p className={cn("self-start font-semibold", row.isLate && "text-destructive")}>
+    <li className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:px-5">
+      <p className={cn("font-semibold", row.isLate && "text-destructive")}>
         {row.time?.trim() || "Any time"}
         {row.isLate ? <span className="block text-xs">Late</span> : null}
       </p>
@@ -33,24 +34,26 @@ function DayRow({ row, canUpdatePosts }) {
           <Icon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           <span className="line-clamp-2 min-w-0">{row.detail}</span>
         </p>
-      </div>
-      <div className="col-start-2 sm:col-start-3">
-        <DayRowStatus row={row} canUpdatePosts={canUpdatePosts} />
+        <div className="mt-1.5 text-xs empty:hidden">
+          <DayRowStatus row={row} canUpdatePosts={canUpdatePosts} />
+        </div>
       </div>
     </li>
   );
 }
 
-// What happens today by time: posts, shoots, meetings and tasks
-export function YourDay({ rows, parts, canUpdatePosts }) {
+// What happens today by time: posts, shoots, meetings and tasks. The to-dos stand below
+export function TodayCard({ rows, parts, canUpdatePosts }) {
   return (
-    <HomeCard
-      title="Your day"
+    <DashboardCard
+      title="Today"
       parts={parts}
       rows={rows}
-      limit={YOUR_DAY_LIMIT}
+      limit={TODAY_LIMIT}
       renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePosts={canUpdatePosts} />}
       empty={<p className="px-4 py-6 text-muted-foreground sm:px-5">Nothing more is planned for today.</p>}
-    />
+    >
+      <TodoList isOnDashboard />
+    </DashboardCard>
   );
 }

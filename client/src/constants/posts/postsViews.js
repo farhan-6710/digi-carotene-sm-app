@@ -6,7 +6,7 @@ export const POSTS_VIEWS = [
   { id: "list", label: "List", icon: List },
 ];
 
-// The posts of all dates that wait for someone: ?show=late or ?show=changes. Home links to them
+// The posts of all dates that wait for someone: ?show=late or ?show=changes. The Dashboard links to them
 export const WAITING_POSTS = ["late", "changes"];
 
 export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

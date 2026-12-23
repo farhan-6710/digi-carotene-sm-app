@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 
-import { TEAM_HOME, USER_HOME } from "@/constants/routes/authRoutes";
+import { DASHBOARD_PATH, USER_HOME } from "@/constants/routes/authRoutes";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
@@ -26,7 +26,7 @@ export function ClientRoute() {
   }
 
   if (isTeam) {
-    return <Navigate to={TEAM_HOME} replace />;
+    return <Navigate to={DASHBOARD_PATH} replace />;
   }
 
   if (isPending || !isClient) {

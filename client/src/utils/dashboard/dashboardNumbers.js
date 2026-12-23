@@ -3,14 +3,14 @@ import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
-import { isPostLate } from "@/utils/home/isPostLate";
+import { isPostLate } from "@/utils/dashboard/isPostLate";
 import { formatPeriod, getPeriodRange } from "@/utils/shared/periodUtils";
 
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");
 
-// The number cards of the tab This month: { people, posts, leads }. The posts are those planned in the chosen period
-export function buildMonthNumbers({ clients, teamMembers, posts, leadCounts, period }) {
+// The number cards of the Dashboard: { people, posts, leads }. The posts are those planned in the chosen period
+export function buildDashboardNumbers({ clients, teamMembers, posts, leadCounts, period }) {
   const range = getPeriodRange(period);
   const postsInPeriod = posts && range ? filterPostsByDateRange(posts, range) : posts;
   const isAll = period.mode === "all";

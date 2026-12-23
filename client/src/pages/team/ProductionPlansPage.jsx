@@ -17,9 +17,9 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchTodaysPlans } from "@/services/home/homeService";
+import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
 import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
-import { getWaitingPlans } from "@/utils/home/waitingPlans";
+import { getWaitingPlans } from "@/utils/dashboard/waitingPlans";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 const SHOW_VALUES = PLANS_SHOW_OPTIONS.map((option) => option.value);
@@ -43,7 +43,7 @@ export function ProductionPlansPage() {
   const plans = useQuery({ queryKey: QUERY_KEYS.PRODUCTION_PLANS, queryFn: fetchProductionPlans });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
 
-  // The plans that wait for this person, the same as on Home
+  // The plans that wait for this person, the same as on the Dashboard
   const openPlans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans, enabled: show !== "all" });
   const person = { memberId: teamMemberId, isApprover: isAdminOrManagerRole(role) };
   const waitingIds = show === "all" ? [] : getWaitingPlans(openPlans.data ?? [], person)[show].map((plan) => plan.id);
