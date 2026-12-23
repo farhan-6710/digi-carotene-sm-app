@@ -11,7 +11,8 @@ Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs
 - [ ] Turn on automatic deploys of the client ([how](./DEPLOY.md#deploys)), after the owner's OK
 - [ ] Owner: move Vercel from Hobby to Pro. Hobby is for non-commercial use only
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
-- [ ] The signed-in check below
+- [ ] Put the fix for deleting a social media project from its own page on the live site: it is on `dev`. Until then the project is deleted, but the page stays on "Project not found"
+- [ ] The rest of the signed-in check below
 - [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
 - [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-go-live))
@@ -21,6 +22,10 @@ Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs
 One round with real logins, on test records and a test Growth account: the database is live. Growth needs the Meta key, Pulse and emails need the keys above, and emails also the owner's OK to send.
 
 **Logins:** admin (A), project manager (M), SM executive (E), sales manager (SM), sales executive (SE), client (C), a second client, a client without any work, and a new email address. The manager and sales roles were tested only in a local copy.
+
+**Done on 2026-12-23 as admin, on the live site:** every page of the team portal opens, also at phone width, without an error (Growth and Analytics not looked at). Test records were added, changed and deleted for clients, team members with their assignments, all three kinds of projects, plans and their content, posts, project chat, to-dos, tasks (subtask, checklist, comment, review, saved view), leads (note, call, meeting, task, stage) and assignment rules. The points below stay open for the other roles, the client portal, emails, files, Growth and what is not in this list.
+
+**Leaves something behind:** a CRM picklist value can't be deleted, only switched off. A removed lead stays in the "Deleted" list. A deleted task file stays in storage. A new task notifies the other admins.
 
 **On every list:** open it, add, edit, delete, and bulk delete where the page has it. A delete from a record's own page goes back to the list.
 
