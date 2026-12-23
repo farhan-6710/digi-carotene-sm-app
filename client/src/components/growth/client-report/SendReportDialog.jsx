@@ -5,10 +5,13 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { TagInput } from "@/components/shared/TagInput";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useReturnFocus } from "@/hooks/shared/useReturnFocus";
 import { emailReport } from "@/services/growth/reportEmailService";
 import { makeReportPdf } from "@/utils/growth/reports/reportPdfFile";
 import { formatReportPeriod } from "@/utils/growth/reports/reportPeriod";
 import { showToast } from "@/utils/shared/showToast";
+
+const ADDRESSES_ID = "report-emails";
 
 const countPeople = (emails) => (emails.length === 1 ? "1 person" : `${emails.length} people`);
 
@@ -16,6 +19,7 @@ const countPeople = (emails) => (emails.length === 1 ? "1 person" : `${emails.le
 // of the client. Show it only while it is open, so that addresses never stay for the next client
 export function SendReportDialog({ report, clientEmail, onClose }) {
   const [emails, setEmails] = useState(clientEmail ? [clientEmail] : []);
+  const returnFocus = useReturnFocus();
   const [isAsking, setIsAsking] = useState(false);
 
   // Make the PDF and send it. The server checks the addresses
@@ -34,9 +38,16 @@ export function SendReportDialog({ report, clientEmail, onClose }) {
     else setIsAsking(true);
   };
 
+  // Start in the text field: the first button of the dialog would remove the email of the client
+  const startInTextField = (event) => {
+    returnFocus.onOpenAutoFocus();
+    event.preventDefault();
+    document.getElementById(ADDRESSES_ID).focus();
+  };
+
   return (
     <Dialog open onOpenChange={() => !send.isPending && onClose()}>
-      <DialogContent>
+      <DialogContent onOpenAutoFocus={startInTextField} onCloseAutoFocus={returnFocus.onCloseAutoFocus}>
         <DialogHeader>
           <DialogTitle>{isAsking ? `Send to ${countPeople(emails)}?` : "Send by email"}</DialogTitle>
           <DialogDescription>
@@ -54,8 +65,9 @@ export function SendReportDialog({ report, clientEmail, onClose }) {
             ))}
           </ul>
         ) : (
-          <div>
-            <TagInput id="report-emails" label="To" value={emails} onChange={setEmails} placeholder="name@company.com" inputMode="email" />
+          // A fixed height: leaving the field adds the typed address, and "Continue" must not move away under the click
+          <div className="-m-1 h-44 overflow-y-auto p-1">
+            <TagInput id={ADDRESSES_ID} label="To" value={emails} onChange={setEmails} placeholder="name@company.com" inputMode="email" />
             <p className="mt-2 text-xs text-muted-foreground">Press Enter after each address, up to 10. Everyone sees the other addresses.</p>
           </div>
         )}
