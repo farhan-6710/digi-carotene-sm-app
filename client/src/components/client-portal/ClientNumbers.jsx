@@ -1,0 +1,32 @@
+import { CalendarDays, Camera, CircleCheck, Send } from "lucide-react";
+
+import { StatsCards } from "@/components/shared/StatsCards";
+import { CLIENT_BOOKED_SHOOTS_PATH, CLIENT_POSTED_PATH } from "@/constants/client-portal/listChoices";
+import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
+import { countPostedThisMonth, groupClientPosts } from "@/utils/client-portal/clientPosts";
+import { countUpcomingShoots } from "@/utils/shoot-bookings/shootBookingListUtils";
+
+// The four numbers on Home. A card opens the list that it counts. A list that did not load shows "—", never 0
+export function ClientNumbers({ posts, bookings }) {
+  const groups = posts.data ? groupClientPosts(posts.data) : null;
+  const cards = [
+    {
+      id: "month",
+      icon: Send,
+      label: "Posted this month",
+      value: posts.data ? countPostedThisMonth(posts.data) : "—",
+      href: CLIENT_POSTED_PATH,
+    },
+    { id: "posted", icon: CircleCheck, label: "Posted so far", value: groups?.posted.length ?? "—", href: CLIENT_POSTED_PATH },
+    { id: "coming", icon: CalendarDays, label: "Posts coming up", value: groups?.coming.length ?? "—", href: CLIENT_POSTS_PATH },
+    {
+      id: "shoots",
+      icon: Camera,
+      label: "Shoots booked",
+      value: bookings.data ? countUpcomingShoots(bookings.data) : "—",
+      href: CLIENT_BOOKED_SHOOTS_PATH,
+    },
+  ];
+
+  return <StatsCards cards={cards} isLoading={posts.isPending || bookings.isPending} />;
+}

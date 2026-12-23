@@ -2,14 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { ClientTaskComments } from "@/components/client-portal/ClientTaskComments";
+import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
+import { ClientTaskWaiting } from "@/components/client-portal/ClientTaskWaiting";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
-import { TaskDetailSummary } from "@/components/tasks/TaskDetailSummary";
 import { buildClientSubtaskDetailPath, CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
-import { BRAND } from "@/constants/shared/brand";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
 
@@ -31,7 +31,7 @@ export function ClientTaskDetailPage() {
   if (!task || task.parent) {
     return (
       <section className="space-y-4">
-        <PageHeader heading="Task" description="Task details and chat." back={back} />
+        <PageHeader heading="Task" back={back} />
         <ErrorBanner message={error ?? "Task not found."} onRetry={error ? reload : undefined} />
       </section>
     );
@@ -39,14 +39,11 @@ export function ClientTaskDetailPage() {
 
   return (
     <PageContent>
-      <PageHeader
-        heading={task.title}
-        description={`Review this task and chat with the ${BRAND.name} team.`}
-        back={back}
-      />
+      <PageHeader heading={task.title} back={back} />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+      <ClientTaskWaiting task={task}>Write your answer in the comments, or add your files there.</ClientTaskWaiting>
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:items-stretch">
-        <TaskDetailSummary task={task} />
+        <ClientTaskFacts task={task} />
         {/* key: a draft belongs to one task */}
         <ClientTaskComments key={task.id} task={task} />
       </div>

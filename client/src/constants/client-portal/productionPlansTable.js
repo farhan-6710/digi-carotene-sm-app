@@ -1,8 +1,5 @@
-// Texts, column widths and columns of the production plans in the client portal
+// Column widths and columns of the production plans in the client portal
 export const CLIENT_PRODUCTION_PLANS_TABLE = {
-  title: "Production Plans",
-  description: "Open a plan to review content and set your client approval.",
-  emptyMessage: "No production plans for your brand yet.",
-  gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]",
-  columns: [{ label: "Plan" }, { label: "Shoot date" }, { label: "Deliverables" }],
+  gridClass: "grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)]",
+  columns: [{ label: "Plan" }, { label: "Shoot" }, { label: "Progress" }, { label: "From you" }, { label: "Planned" }],
 };

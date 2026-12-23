@@ -1,48 +1,20 @@
 import { ClientTasksTableRow } from "@/components/client-portal/ClientTasksTableRow";
-import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
-import { TaskListFilters } from "@/components/tasks/TaskListFilters";
-import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { DataTable } from "@/components/shared/DataTable";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 
-// The tasks of a client, with search, sorting and a status filter
-export function ClientTasksTable({
-  tasks,
-  isLoading,
-  searchQuery,
-  onSearchQueryChange,
-  sort,
-  onSortChange,
-  statusFilter,
-  onStatusFilterChange,
-}) {
-  const hasFilters =
-    Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
-
+// Tasks of a client, on the page Tasks and on the page of a project
+export function ClientTasksTable({ title, tasks, isLoading, emptyPicture = "no-tasks", emptyMessage, filters }) {
   return (
     <DataTable
-      title={CLIENT_TASKS_TABLE.title}
-      description={CLIENT_TASKS_TABLE.description}
+      title={title}
+      count={isLoading ? undefined : tasks.length}
       gridClass={CLIENT_TASKS_TABLE.gridClass}
       columns={CLIENT_TASKS_TABLE.columns}
-      emptyPicture={hasFilters ? "nothing-found" : "no-tasks"}
-      emptyMessage={
-        hasFilters
-          ? "No tasks match those filters."
-          : CLIENT_TASKS_TABLE.emptyMessage
-      }
+      emptyPicture={emptyPicture}
+      emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
-      actions={
-        <TaskListFilters
-          isLoading={isLoading}
-          searchQuery={searchQuery}
-          onSearchQueryChange={onSearchQueryChange}
-          statusFilter={statusFilter}
-          onStatusFilterChange={onStatusFilterChange}
-          sort={sort}
-          onSortChange={onSortChange}
-        />
-      }
+      actions={filters}
     >
       {tasks.map((task) => (
         <ClientTasksTableRow key={task.id} task={task} />

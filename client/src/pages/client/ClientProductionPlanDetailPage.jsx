@@ -44,7 +44,7 @@ export function ClientProductionPlanDetailPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="Read each content, then approve or reject it before the shoot."
+        description="Open each content and read it. Approve it, or ask for a change and tell us in the chat what to change."
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}

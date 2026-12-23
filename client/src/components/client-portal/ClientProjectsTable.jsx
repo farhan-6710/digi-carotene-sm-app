@@ -1,56 +1,48 @@
-import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
-import { projectKindLabel } from "@/utils/projects/projectKindUtils";
-import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { EmptyCell } from "@/components/shared/EmptyCell";
 import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
-import { stopRowClick } from "@/utils/shared/stopRowClick";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
 import { cn } from "@/lib/utils";
+import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { stopRowClick } from "@/utils/shared/stopRowClick";
 
-// The projects of the client, all three kinds. A row opens the project
-export function ClientProjectsTable({ projects, isLoading, searchQuery, onSearchQueryChange }) {
+// The projects of the client, all three kinds. A click opens the project
+export function ClientProjectsTable({ projects, isLoading, emptyPicture, emptyMessage, filters }) {
   return (
     <DataTable
-      title={CLIENT_PROJECTS_TABLE.title}
-      description={CLIENT_PROJECTS_TABLE.description}
+      title="Projects"
+      count={isLoading ? undefined : projects.length}
       gridClass={CLIENT_PROJECTS_TABLE.gridClass}
       columns={CLIENT_PROJECTS_TABLE.columns}
-      emptyPicture={searchQuery.trim() ? "nothing-found" : "no-projects"}
-      emptyMessage={searchQuery.trim() ? "No projects match that search." : CLIENT_PROJECTS_TABLE.emptyMessage}
+      emptyPicture={emptyPicture}
+      emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={projects.length === 0}
-      actions={
-        <TableFilters
-          search={
-            <TableSearchInput
-              value={searchQuery}
-              onChange={onSearchQueryChange}
-              placeholder="Search projects"
-              disabled={isLoading}
-            />
-          }
-        />
-      }
+      actions={filters}
     >
       {projects.map((project) => (
         <DataTableRow
           key={`${project.project_kind}-${project.id}`}
           to={project.detailPath}
-          className={cn("grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4", CLIENT_PROJECTS_TABLE.gridClass)}
+          className={cn("grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5", CLIENT_PROJECTS_TABLE.gridClass)}
         >
-          <p className="text-sm font-medium text-foreground">{project.project_name}</p>
-          <p className="text-sm text-muted-foreground">{projectKindLabel(project.project_kind)}</p>
-          <p className="text-sm text-muted-foreground">{project.manager_name ?? "—"}</p>
+          <p className="font-semibold wrap-anywhere">{project.project_name}</p>
+          <p>{projectKindLabel(project.project_kind)}</p>
+          <p>{project.manager_name ?? <EmptyCell />}</p>
           {project.project_kind === "sm" ? (
             <div onClick={stopRowClick} onKeyDown={(event) => event.stopPropagation()}>
               <SocialProfileLinks socials={project.socials} />
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">—</p>
+            <div>
+              <EmptyCell />
+            </div>
           )}
-          <StatusLabel label={project.status_label} isOn={project.status_label === "Active"} />
+          <div>
+            <StatusLabel label={project.status_label} isOn={project.status_label === "Active"} />
+          </div>
         </DataTableRow>
       ))}
     </DataTable>
