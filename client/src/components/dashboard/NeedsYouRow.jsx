@@ -15,7 +15,7 @@ export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, ch
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-brand">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 wrap-anywhere">
         <p className="font-semibold text-pretty">
           {to ? (
             <Link to={to} className={action ? "after:absolute after:inset-0" : "hover:underline"}>
@@ -27,7 +27,7 @@ export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, ch
         </p>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {detail}
-          {detail && since ? " · " : null}
+          {detail && since ? "\u00a0· " : null}
           <span className={cn(isLate && "font-semibold text-destructive")}>{since}</span>
         </p>
       </div>

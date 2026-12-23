@@ -15,7 +15,7 @@ describe("a day in words", () => {
 
   test("late since a day, and for today since the time", () => {
     expect(lateText("2026-12-22", "7:00 PM", NOW)).toBe("Late since yesterday");
-    expect(lateText("2026-12-23", "11:00 AM", NOW)).toBe("Late since 11:00 AM");
+    expect(lateText("2026-12-23", "11:00 AM", NOW)).toBe("Late since 11:00\u00a0AM");
   });
 });
 

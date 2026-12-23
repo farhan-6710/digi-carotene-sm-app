@@ -55,7 +55,13 @@ export function ProjectsBehind() {
     <DashboardCard
       icon={TrendingDown}
       title="Projects behind"
-      link={<DashboardCardLink to={PROMISED_POSTS_PATH}>All promised posts</DashboardCardLink>}
+      link={
+        <DashboardCardLink to={PROMISED_POSTS_PATH}>
+          <span>
+            All<span className="max-sm:sr-only"> promised posts</span>
+          </span>
+        </DashboardCardLink>
+      }
       parts={[
         { name: "projects", query: projects },
         { name: "posts", query: posts },
@@ -65,7 +71,7 @@ export function ProjectsBehind() {
       emptyPicture="no-results"
       empty="Every project is on track this month."
     >
-      <p className="px-4 pb-1 text-xs text-muted-foreground sm:px-5">
+      <p className="px-4 pb-1 text-xs text-muted-foreground max-sm:last:pb-4 sm:px-5">
         Posts promised to the client for this month. The line shows where the project should be today.
       </p>
     </DashboardCard>

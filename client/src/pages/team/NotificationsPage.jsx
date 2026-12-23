@@ -43,6 +43,7 @@ export function NotificationsPage() {
           </h2>
           <div className={CARD_CLASS}>
             <PagedList
+              className="divide-y px-4 sm:px-5"
               rows={approvals.data}
               renderRow={(request) => <PostApprovalRow key={request.id} request={request} />}
             />

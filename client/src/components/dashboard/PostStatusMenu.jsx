@@ -42,7 +42,12 @@ export function PostStatusMenu({ post }) {
           disabled={changeStatus.isPending}
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >
-          <StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} />
+          {/* On a phone only the words, because the bar would push them to a second line */}
+          <StatusLabel
+            label={statusLabels[post.status]}
+            {...POST_STEPS[post.status]}
+            className="max-sm:[&>[aria-hidden]]:hidden"
+          />
           {changeStatus.isPending ? (
             <LoadingSpinner size="sm" className="text-current" />
           ) : (
