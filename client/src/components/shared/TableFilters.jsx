@@ -18,7 +18,6 @@ export function TableFilters({
   description,
   className,
   leading,
-  footer,
   more,
   moreActiveCount = 0,
 }) {
@@ -64,7 +63,6 @@ export function TableFilters({
               onOpenChange={setOpen}
               title={title}
               description={description}
-              footer={footer}
             >
               {children}
               {more}

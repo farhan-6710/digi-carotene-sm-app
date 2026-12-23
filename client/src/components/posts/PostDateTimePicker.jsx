@@ -5,7 +5,6 @@ import {
   formatOptionalPostScheduleLabel,
   formatPostScheduleLabel,
 } from "@/utils/posts/postScheduleUtils";
-import { cn } from "@/lib/utils";
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
 import { X } from "lucide-react";
 
@@ -16,7 +15,6 @@ export function PostDateTimePicker({
   onChange,
   required = false,
   disabled = false,
-  onRemove,
 }) {
   const displayLabel = value
     ? formatPostScheduleLabel(value.year, value.month, value.day, value.time)
@@ -26,7 +24,7 @@ export function PostDateTimePicker({
     ? serializeUrlDate(new Date(value.year, value.month - 1, value.day))
     : "";
 
-  const showClearHeader = Boolean(label) || (!required && value && !onRemove);
+  const showClearHeader = Boolean(label) || (!required && value);
 
   return (
     <div className="@container space-y-2">
@@ -39,7 +37,7 @@ export function PostDateTimePicker({
           ) : (
             <span />
           )}
-          {!required && value && !onRemove ? (
+          {!required && value ? (
             <Button
               type="button"
               variant="ghost"
@@ -56,14 +54,7 @@ export function PostDateTimePicker({
       ) : null}
 
       {/* Next to each other when the form is wide enough for both, whatever the size of the window */}
-      <div
-        className={cn(
-          "grid items-center gap-2",
-          onRemove
-            ? "grid-cols-1 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
-            : "grid-cols-1 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
-        )}
-      >
+      <div className="grid grid-cols-1 items-center gap-2 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <DatePicker
           value={dateValue}
           onChange={(nextDate) => {
@@ -95,20 +86,6 @@ export function PostDateTimePicker({
             onChange({ ...value, time });
           }}
         />
-
-        {onRemove ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="size-9 shrink-0 rounded-lg"
-            onClick={onRemove}
-            disabled={disabled}
-            aria-label="Remove this day"
-          >
-            <X className="size-4" aria-hidden="true" />
-          </Button>
-        ) : null}
       </div>
     </div>
   );

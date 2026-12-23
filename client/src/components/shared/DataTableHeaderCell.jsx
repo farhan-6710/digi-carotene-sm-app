@@ -17,8 +17,6 @@ import {
 // right-click
 export function DataTableHeaderCell({
   column,
-  index,
-  divided,
   truncate,
   canReorder,
   canMoveLeft,
@@ -28,13 +26,7 @@ export function DataTableHeaderCell({
   const [menuOpen, setMenuOpen] = useState(false);
   const fullName = column.title ?? column.label;
 
-  const cellClass = cn(
-    "min-w-0",
-    column.align === "right" ? "text-right" : undefined,
-    divided
-      ? cn("py-2 pr-4 relative", index === 0 ? "pl-0" : "pl-4")
-      : undefined,
-  );
+  const cellClass = cn("min-w-0", column.align === "right" && "text-right");
 
   const labelClass = cn(truncate && "block truncate");
 

@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 // A password field with a button to show what was typed
 export function PasswordInput({
   className,
-  containerClassName,
   disabled,
   ...props
 }) {
@@ -19,7 +18,7 @@ export function PasswordInput({
   }
 
   return (
-    <div className={cn("relative", containerClassName)}>
+    <div className={"relative"}>
       <Input
         type={showPassword ? "text" : "password"}
         disabled={disabled}

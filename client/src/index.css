@@ -53,8 +53,7 @@
   --status-approved: oklch(0.62 0.1 195);
   --status-scheduled: oklch(0.65 0.12 245);
   --status-posted: oklch(0.65 0.12 145);
-  /* Legacy aliases used outside posts (todos, etc.) */
-  --status-not-posted: var(--status-editing);
+  /* Next to the post statuses: missed posts, finished to-dos and empty parts */
   --status-missed: oklch(0.65 0.15 27);
   --status-done: oklch(0.65 0.12 145);
   --status-muted: oklch(0.88 0.01 199.63);
@@ -68,12 +67,6 @@
   /* Sidebar (Elegant Light-Teal Slate) */
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.25 0.02 199.63);
-  --sidebar-primary: oklch(0.568 0.08 199.63);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.92 0.015 199.63);
-  --sidebar-accent-foreground: oklch(0.568 0.08 199.63);
-  --sidebar-border: oklch(0.9 0.01 199.63);
-  --sidebar-ring: oklch(0.568 0.08 199.63);
 
   /* Typography */
   --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;
@@ -148,12 +141,6 @@
   /* Dark Sidebar (Clean neutral slate depth) */
   --sidebar: var(--card);     /* Visually distinct depth from main background */
   --sidebar-foreground: oklch(0.92 0 0);
-  --sidebar-primary: oklch(0.568 0.08 199.63);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.16 0 0);
-  --sidebar-accent-foreground: oklch(0.568 0.08 199.63);
-  --sidebar-border: oklch(0.24 0 0);
-  --sidebar-ring: oklch(0.568 0.08 199.63);
 
   /* Muted Status Background for Dark Mode */
   --status-muted: oklch(0.20 0 0);
@@ -194,11 +181,9 @@
   --color-status-sent-for-approval: var(--status-sent-for-approval);
   --color-status-changes-suggested: var(--status-changes-suggested);
   --color-status-approved: var(--status-approved);
-  --color-status-not-posted: var(--status-not-posted);
   --color-status-scheduled: var(--status-scheduled);
   --color-status-posted: var(--status-posted);
   --color-status-missed: var(--status-missed);
-  --color-status-upcoming: var(--status-upcoming);
   --color-status-done: var(--status-done);
   --color-status-muted: var(--status-muted);
   --color-contrib-1: var(--contrib-1);
@@ -207,12 +192,6 @@
   --color-contrib-4: var(--contrib-4);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);

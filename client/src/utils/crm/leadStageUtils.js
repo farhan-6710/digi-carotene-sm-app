@@ -44,8 +44,8 @@ export function resolveStageConfig(saved) {
 }
 
 // Whole days since the lead entered its current stage
-export function daysInStage(stageChangedAt, now = new Date()) {
-  const diff = now.getTime() - new Date(stageChangedAt).getTime();
+export function daysInStage(stageChangedAt) {
+  const diff = Date.now() - new Date(stageChangedAt).getTime();
   return Math.max(0, Math.floor(diff / 86_400_000));
 }
 

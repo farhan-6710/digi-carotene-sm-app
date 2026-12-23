@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { EMPTY_TASK_FILTERS, filterTasksByFilters, filterTasksByPeriod, splitList } from "@/utils/tasks/taskFilters";
-import { makeTask } from "./taskFixtures";
+import { filterTasksByFilters, filterTasksByPeriod, splitList } from "@/utils/tasks/taskFilters";
+import { EMPTY_TASK_FILTERS, makeTask } from "./taskFixtures";
 
 // Monday 14 December 2026, 11:00 in India.
 const now = new Date("2026-12-14T11:00:00+05:30");

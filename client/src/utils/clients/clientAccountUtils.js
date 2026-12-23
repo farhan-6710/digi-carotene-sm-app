@@ -8,8 +8,9 @@ export function formatClientDate(date) {
 }
 
 // Renewal between today and today + 30 days (inclusive).
-export function isRenewalDueSoon(client, today = new Date()) {
+export function isRenewalDueSoon(client) {
   if (!client.renewal_date) return false;
+  const today = new Date();
   const start = format(today, "yyyy-MM-dd");
   const end = format(addDays(today, RENEWAL_WINDOW_DAYS), "yyyy-MM-dd");
   return client.renewal_date >= start && client.renewal_date <= end;

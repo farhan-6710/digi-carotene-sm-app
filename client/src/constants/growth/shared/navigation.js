@@ -1,5 +1,6 @@
+import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
+
 export const teamGrowthBasePath = "/team-portal/growth-and-analytics";
-export const clientGrowthBasePath = "/client-portal/growth-and-analytics";
 
 function buildGrowthNav(basePath, options = {}) {
   const {
@@ -57,7 +58,7 @@ export function buildClientGrowthNav(options) {
   // Before accounts load (or none linked), keep the full read-only set.
   const filterByType = hasOrganic || hasAds;
 
-  return buildGrowthNav(clientGrowthBasePath, {
+  return buildGrowthNav(CLIENT_GROWTH_BASE_PATH, {
     includeManageAccounts: false,
     includeCustomReportBuilder: false,
     includeContentPerformance: !filterByType || hasOrganic,

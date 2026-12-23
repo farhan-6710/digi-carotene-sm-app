@@ -20,7 +20,8 @@ const rupees = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-export function formatIstDateTime(iso) {
+// "3 Dec 2026, 7:30 pm IST"
+export function formatAuditTime(iso) {
   return `${istDateTime.format(new Date(iso))} IST`;
 }
 

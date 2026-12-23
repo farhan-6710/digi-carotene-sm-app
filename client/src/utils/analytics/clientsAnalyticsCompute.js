@@ -28,8 +28,10 @@ export function buildClientBreakdowns(posts, clients) {
   );
 }
 
-export function buildTopClientsByPosts(breakdowns, limit = 8) {
+const TOP_CLIENTS = 8;
+
+export function buildTopClientsByPosts(breakdowns) {
   return breakdowns
-    .slice(0, limit)
+    .slice(0, TOP_CLIENTS)
     .map((row) => ({ label: row.name, value: row.total }));
 }

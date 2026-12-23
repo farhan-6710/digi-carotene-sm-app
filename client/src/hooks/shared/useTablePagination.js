@@ -3,22 +3,17 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
 
 // The open page of a table whose rows are all loaded already
-export function useTablePagination({
-  total,
-  resetKey,
-  pageSize = TABLE_PAGE_SIZE,
-  enabled = true,
-}) {
+export function useTablePagination({ total, resetKey, enabled = true }) {
   const [page, setPageState] = useState(1);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sync page to new list identity
     setPageState(1);
-  }, [resetKey, pageSize]);
+  }, [resetKey]);
 
   const pageCount = useMemo(
-    () => Math.max(1, Math.ceil(Math.max(total, 0) / pageSize)),
-    [pageSize, total],
+    () => Math.max(1, Math.ceil(Math.max(total, 0) / TABLE_PAGE_SIZE)),
+    [total],
   );
 
   const pageSafe = enabled ? Math.min(Math.max(page, 1), pageCount) : 1;
@@ -30,16 +25,15 @@ export function useTablePagination({
     [pageCount],
   );
 
-  const start = enabled ? (pageSafe - 1) * pageSize : 0;
-  const end = enabled ? start + pageSize : total;
+  const start = enabled ? (pageSafe - 1) * TABLE_PAGE_SIZE : 0;
+  const end = enabled ? start + TABLE_PAGE_SIZE : total;
 
   return {
     page: pageSafe,
     pageCount,
-    pageSize,
     setPage,
     start,
     end,
-    showPagination: enabled && total > pageSize,
+    showPagination: enabled && total > TABLE_PAGE_SIZE,
   };
 }

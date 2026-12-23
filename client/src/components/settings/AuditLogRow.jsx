@@ -4,8 +4,8 @@ import { AUDIT_ENTITY_OPTIONS } from "@/constants/settings/auditLog";
 import {
   auditActionLabel,
   auditEntityPath,
+  formatAuditTime,
   formatAuditValue,
-  formatIstDateTime,
   isChangeRow,
 } from "@/utils/settings/auditLogUtils";
 import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
@@ -51,7 +51,7 @@ export function AuditLogRow({ entry, lookups, showEntity = false }) {
             format(entry.new_value ?? entry.old_value)
           )}
         </p>
-        <p className="text-xs text-muted-foreground">{formatIstDateTime(entry.created_at)}</p>
+        <p className="text-xs text-muted-foreground">{formatAuditTime(entry.created_at)}</p>
       </div>
     </li>
   );

@@ -18,10 +18,9 @@ export function MultiSelect({
   placeholder = "Select options",
   emptyMessage = "No options available.",
   excludeValues = [],
-  fallbackSelectedLabel = "Selected",
   onOpenChange,
 }) {
-  const select = useMultiSelect({ value, onChange, options, onOpenChange, excludeValues, fallbackSelectedLabel });
+  const select = useMultiSelect({ value, onChange, options, onOpenChange, excludeValues });
 
   const trigger = (
     <Popover open={select.open} onOpenChange={select.handleOpenChange} modal>

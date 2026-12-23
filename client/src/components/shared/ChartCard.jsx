@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-
 // A card with a title around a chart. Without data it shows emptyMessage
 export function ChartCard({
   title,
@@ -7,16 +5,10 @@ export function ChartCard({
   action,
   isEmpty = false,
   emptyMessage = "No data available yet.",
-  className,
   children,
 }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5",
-        className,
-      )}
-    >
+    <div className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-foreground">{title}</h3>

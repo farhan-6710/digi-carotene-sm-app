@@ -3,14 +3,13 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 
 // The stage of a lead as a coloured label
-export function LeadStageBadge({ stage, className }) {
+export function LeadStageBadge({ stage }) {
   const { stageLabel } = useCrmConfig();
   return (
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         STAGE_BADGE_CLASS[stage],
-        className,
       )}
     >
       {stageLabel(stage)}

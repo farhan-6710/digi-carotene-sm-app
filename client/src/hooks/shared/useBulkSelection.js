@@ -15,8 +15,6 @@ export function useBulkSelection(allVisibleIds) {
     [selectedIds, visibleSet],
   );
 
-  const selectedCount = visibleSelectedIds.length;
-
   const isSelected = useCallback(
     (id) => visibleSelectedIds.includes(id),
     [visibleSelectedIds],
@@ -50,7 +48,6 @@ export function useBulkSelection(allVisibleIds) {
 
   return {
     selectedIds: visibleSelectedIds,
-    selectedCount,
     isSelected,
     toggle,
     toggleAllVisible,

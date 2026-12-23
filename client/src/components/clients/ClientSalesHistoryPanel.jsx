@@ -6,7 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeadHistory } from "@/services/crm/leadsService";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { formatIstDateTime } from "@/utils/settings/auditLogUtils";
+import { formatAuditTime } from "@/utils/settings/auditLogUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 
@@ -50,7 +50,7 @@ export function ClientSalesHistoryPanel({ lead }) {
                       <LeadStageBadge stage={entry.to_stage} />
                       <span className="text-muted-foreground">
                         {entry.changer?.member_name ?? "System"} ·{" "}
-                        {formatIstDateTime(entry.changed_at)}
+                        {formatAuditTime(entry.changed_at)}
                       </span>
                     </li>
                   ))}
@@ -67,7 +67,7 @@ export function ClientSalesHistoryPanel({ lead }) {
                     <li key={note.id} className="rounded-lg bg-muted/40 px-3 py-2 text-sm">
                       <p className="whitespace-pre-wrap break-words">{note.body}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {note.author?.member_name ?? "Unknown"} · {formatIstDateTime(note.created_at)}
+                        {note.author?.member_name ?? "Unknown"} · {formatAuditTime(note.created_at)}
                       </p>
                     </li>
                   ))}

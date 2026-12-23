@@ -39,6 +39,27 @@ describe("sign-in", () => {
   });
 });
 
+describe("coming back from Google", () => {
+  test("trades the code and its secret for a session", async () => {
+    const user = { id: "1", email: "a@b.co" };
+    const calls = fakeSupabase({
+      "/auth/v1/token?grant_type=pkce": [200, { access_token: "a", refresh_token: "b", expires_in: 3600, user }],
+    });
+    const answer = await send("POST", "/auth/exchange", { body: { code: "c", code_verifier: "v" } });
+    expect(answer.statusCode).toBe(200);
+    expect(answer.json()).toMatchObject({ access_token: "a", refresh_token: "b" });
+    expect(calls[0].body).toEqual({ auth_code: "c", code_verifier: "v" });
+  });
+
+  test("a link without the code or its secret is refused", async () => {
+    const calls = fakeSupabase();
+    for (const body of [{ code: "c" }, { code_verifier: "v" }]) {
+      expect((await send("POST", "/auth/exchange", { body })).statusCode).toBe(400);
+    }
+    expect(calls).toHaveLength(0);
+  });
+});
+
 describe("rate limits", () => {
   test("too many sign-in tries never block renewing a login", async () => {
     fakeSupabase({ "/auth/v1/token": [200, { access_token: "a", refresh_token: "b", expires_in: 3600, user: {} }] });
@@ -52,6 +73,16 @@ describe("rate limits", () => {
 });
 
 describe("signed-in actions", () => {
+  test("the user is read from Supabase, and only with a login", async () => {
+    const calls = fakeSupabase({ "/auth/v1/user": [200, { id: "1", email: "a@b.co" }] });
+    expect((await send("GET", "/auth/user")).statusCode).toBe(401);
+    expect(calls).toHaveLength(0);
+
+    const answer = await send("GET", "/auth/user", { token: await makeToken() });
+    expect(answer.statusCode).toBe(200);
+    expect(answer.json()).toMatchObject({ id: "1", email: "a@b.co" });
+  });
+
   test("a password stays when it is the only way to sign in", async () => {
     const calls = fakeSupabase({ "/auth/v1/user": [200, { identities: [{ provider: "email" }] }] });
     const answer = await send("DELETE", "/auth/password", { token: await makeToken() });

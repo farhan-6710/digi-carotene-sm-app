@@ -4,8 +4,8 @@ import { endPlanAssignment } from "@/services/production-plans/planAssignmentsSe
 import {
   formatAssignmentDate,
   getAssignmentPlanName,
-  getPlanRoleAssignmentLabel,
 } from "@/utils/team/teamMemberAssignmentUtils";
+import { getProductionPlanDisplayLabel } from "@/utils/production-plans/productionPlanFormUtils";
 
 // The production plans a team member works on, manages or shoots
 export function TeamMemberActiveProductionPlansSection({
@@ -18,7 +18,7 @@ export function TeamMemberActiveProductionPlansSection({
   const items = [
     ...roleAssignments.map((plan) => ({
       key: `${plan.role}-${plan.id}`,
-      label: getPlanRoleAssignmentLabel(plan),
+      label: getProductionPlanDisplayLabel(plan),
       meta: PRODUCTION_PLAN_ROLE_LABELS[plan.role],
     })),
     ...assignments.map((assignment) => {

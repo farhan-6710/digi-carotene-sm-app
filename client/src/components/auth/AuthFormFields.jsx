@@ -29,7 +29,6 @@ export function AuthEmailField({
   value,
   onChange,
   disabled = false,
-  autoComplete = "email",
 }) {
   return (
     <div className="space-y-2">
@@ -39,7 +38,7 @@ export function AuthEmailField({
       <Input
         id={id}
         type="email"
-        autoComplete={autoComplete}
+        autoComplete="email"
         placeholder="you@company.com"
         value={value}
         onChange={(event) => onChange(event.target.value)}

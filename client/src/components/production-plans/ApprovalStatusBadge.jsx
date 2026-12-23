@@ -1,3 +1,4 @@
+import { PRODUCTION_PLAN_APPROVAL_STATUS_LABELS } from "@/constants/production-plans/approvalStatus";
 import { cn } from "@/lib/utils";
 
 const statusStyles = {
@@ -7,12 +8,6 @@ const statusStyles = {
     "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
   rejected:
     "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20",
-};
-
-const statusLabels = {
-  pending: "Pending",
-  approved: "Approved",
-  rejected: "Rejected",
 };
 
 // An approval status as a coloured label
@@ -25,7 +20,7 @@ export function ApprovalStatusBadge({ status }) {
       )}
     >
       <span className="size-1.5 rounded-full bg-current" />
-      {statusLabels[status]}
+      {PRODUCTION_PLAN_APPROVAL_STATUS_LABELS[status]}
     </span>
   );
 }

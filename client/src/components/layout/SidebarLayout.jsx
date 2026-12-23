@@ -20,7 +20,6 @@ export function SidebarLayout({
   sidebarConfig,
   accountPath,
   settingsPath,
-  headerCenter,
   headerActions,
   mobileNavDescription,
 }) {
@@ -67,7 +66,6 @@ export function SidebarLayout({
                   sidebarConfig.searchPlaceholder ?? "Search navigation..."
                 }
               />
-              {headerCenter}
             </div>
 
             <div className="ml-auto flex items-center gap-3">

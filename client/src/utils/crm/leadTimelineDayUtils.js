@@ -9,8 +9,8 @@ export function timelineClockLabel(iso) {
   return clockFormat.format(new Date(iso));
 }
 
-function dayLabel(key, iso, now) {
-  const today = istDateString(now);
+function dayLabel(key, iso) {
+  const today = istDateString(new Date());
   if (key === today) return "Today";
   if (key === addDaysToDate(today, -1)) return "Yesterday";
   if (key === addDaysToDate(today, 1)) return "Tomorrow";
@@ -31,14 +31,14 @@ function toBlocks(entries) {
 }
 
 // Newest-first entries grouped by IST calendar day ("Today", "Yesterday", "7 Dec 2026")
-export function groupTimelineByDay(entries, now = new Date()) {
+export function groupTimelineByDay(entries) {
   const groups = entries.reduce((acc, entry) => {
     const key = istDateString(new Date(entry.at));
     const last = acc[acc.length - 1];
     if (last?.key === key) return [...acc.slice(0, -1), { ...last, entries: [...last.entries, entry] }];
     return [...acc, { key, at: entry.at, entries: [entry] }];
   }, []);
-  return groups.map((group) => ({ key: group.key, label: dayLabel(group.key, group.at, now), blocks: toBlocks(group.entries) }));
+  return groups.map((group) => ({ key: group.key, label: dayLabel(group.key, group.at), blocks: toBlocks(group.entries) }));
 }
 
 // Open calls, meetings, tasks and follow-ups, soonest first

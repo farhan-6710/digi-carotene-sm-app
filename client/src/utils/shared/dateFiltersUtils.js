@@ -8,8 +8,8 @@ import {
 } from "date-fns";
 
 // The first and last day of the chosen period, or null for "All"
-export function resolveDateFiltersRange(filter, referenceDate = new Date()) {
-  const today = endOfDay(referenceDate);
+export function resolveDateFiltersRange(filter) {
+  const today = endOfDay(new Date());
 
   if (filter.mode === "all") {
     return null;

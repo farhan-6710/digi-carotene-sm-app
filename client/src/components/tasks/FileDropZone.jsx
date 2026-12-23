@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 // Drop files here or use the button. Works by touch too (the button opens the file picker)
-export function FileDropZone({ onFiles, isBusy = false, hint, label = "Add files" }) {
+export function FileDropZone({ onFiles, isBusy = false, hint }) {
   const inputRef = useRef(null);
   const [isOver, setIsOver] = useState(false);
 
@@ -33,7 +33,7 @@ export function FileDropZone({ onFiles, isBusy = false, hint, label = "Add files
       )}
     >
       <input
-        ref={inputRef} type="file" multiple hidden aria-label={label}
+        ref={inputRef} type="file" multiple hidden aria-label="Add files"
         onChange={(event) => {
           pass(event.target.files);
           event.target.value = "";
@@ -41,7 +41,7 @@ export function FileDropZone({ onFiles, isBusy = false, hint, label = "Add files
       />
       <Button type="button" variant="outline" size="sm" disabled={isBusy} onClick={() => inputRef.current?.click()}>
         {isBusy ? <LoadingSpinner size="sm" className="mr-2 text-current" /> : <Upload className="mr-2 size-4" />}
-        {isBusy ? "Uploading..." : label}
+        {isBusy ? "Uploading..." : "Add files"}
       </Button>
       <span>{hint ?? "or drop files here"}</span>
     </div>

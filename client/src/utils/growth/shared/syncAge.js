@@ -1,12 +1,12 @@
 import { LEARNING_STALE_SYNC_HOURS } from "@/constants/growth/learning/learning";
 
-// True when last sync is missing or older than 24 hours (PDF §4 header)
-export function isSyncStale(lastSyncedAt, nowMs = Date.now()) {
+// True when last sync is missing or older than 24 hours
+export function isSyncStale(lastSyncedAt) {
   if (!lastSyncedAt) return true;
   const syncedMs = Date.parse(lastSyncedAt);
   if (Number.isNaN(syncedMs)) return true;
   const maxAgeMs = LEARNING_STALE_SYNC_HOURS * 60 * 60 * 1000;
-  return nowMs - syncedMs > maxAgeMs;
+  return Date.now() - syncedMs > maxAgeMs;
 }
 
 // How long ago the numbers were loaded: "just now", "5h ago" or "2 days ago"

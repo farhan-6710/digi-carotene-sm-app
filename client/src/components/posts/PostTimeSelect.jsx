@@ -14,11 +14,9 @@ import { cn } from "@/lib/utils";
 export function PostTimeSelect({
   selectedTime,
   summaryLabel,
-  listLabel = "Select time",
+  listLabel,
   onTimeChange,
   disabled = false,
-  side = "top",
-  triggerPlaceholder = "Select time",
 }) {
   const [open, setOpen] = useState(false);
 
@@ -37,7 +35,7 @@ export function PostTimeSelect({
         >
           <span className="flex items-center gap-2">
             <Clock3 className="size-3.5 opacity-70" aria-hidden="true" />
-            {selectedTime.trim() ? selectedTime : triggerPlaceholder}
+            {selectedTime.trim() ? selectedTime : "Select time"}
           </span>
           <ChevronDown
             className={cn(
@@ -49,7 +47,7 @@ export function PostTimeSelect({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        side={side}
+        side="top"
         align="start"
         className="z-[100] flex max-h-80 w-[var(--radix-popover-trigger-width)] flex-col gap-0 overflow-hidden p-0 shadow-2xl"
         onWheel={(event) => event.stopPropagation()}

@@ -12,7 +12,9 @@ import {
 } from "@/constants/growth/reports/customReport";
 
 // Same calendar windows as Content Performance / Campaign Analytics date filters
-export function resolveCustomReportPeriod(periodId, startDate, endDate, today = new Date()) {
+export function resolveCustomReportPeriod(periodId, startDate, endDate) {
+  const today = new Date();
+
   if (periodId === "this_month") {
     return {
       from: format(startOfMonth(today), "yyyy-MM-dd"),

@@ -22,7 +22,6 @@ export function ProjectCommitmentsTable({
   description = PROJECT_COMMITMENTS_TABLE.description,
   paginated = true,
   showRank = true,
-  headerAsideExtra,
   filters,
   emptyMessage = PROJECT_COMMITMENTS_TABLE.emptyMessage,
 }) {
@@ -48,7 +47,6 @@ export function ProjectCommitmentsTable({
               <DateFilters {...dateFilterProps} />
             </TableFilters>
           ) : null}
-          {headerAsideExtra}
           {viewAllPath ? (
             <Link
               to={viewAllPath}

@@ -4,8 +4,6 @@ import { fromTaskDueAt, toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
 const DAY_MS = 86_400_000;
 
-export const EMPTY_TASK_FILTERS = { assignees: [], reviewers: [], raisedBy: [], priorities: [], due: "" };
-
 export const splitList = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
 
 export const istDate = (ms) => fromTaskDueAt(new Date(ms).toISOString()).eta_date;

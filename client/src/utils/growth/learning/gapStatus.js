@@ -12,7 +12,7 @@ export function computeGap(current, benchmark, direction) {
 
 // Frequency ideal band: inside [min, max] → gap 0 (on track). Outside → negative distance from nearest edge / mid
 // (same §7.5 thresholds)
-export function computeFrequencyRangeGap(current, min, max) {
+function computeFrequencyRangeGap(current, min, max) {
   if (!(min > 0) || max < min) return null;
   if (current >= min && current <= max) return 0;
   const mid = (min + max) / 2 || 1;

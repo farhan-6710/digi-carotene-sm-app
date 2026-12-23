@@ -8,14 +8,13 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-// The Filters button on a phone and the panel it opens. The list changes at once; Close only closes the panel
+// The panel with the filters on a phone. The list changes at once; Done only closes the panel
 export function MobileFilters({
   open,
   onOpenChange,
   title = "Filters",
   description = "Narrow this list. Changes apply immediately.",
   children,
-  footer,
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -33,15 +32,13 @@ export function MobileFilters({
         </div>
 
         <SheetFooter className="border-t border-border sm:flex-row sm:justify-end">
-          {footer ?? (
-            <Button
-              type="button"
-              className="rounded-full"
-              onClick={() => onOpenChange(false)}
-            >
-              Done
-            </Button>
-          )}
+          <Button
+            type="button"
+            className="rounded-full"
+            onClick={() => onOpenChange(false)}
+          >
+            Done
+          </Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

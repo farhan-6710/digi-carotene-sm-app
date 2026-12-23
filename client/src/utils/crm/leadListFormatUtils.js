@@ -51,8 +51,8 @@ export function formatDealTotals(totals) {
   return parts.length > 0 ? parts.join(" + ") : formatInr(0);
 }
 
-export function isPastDue(iso, now = new Date()) {
-  return iso !== null && new Date(iso).getTime() < now.getTime();
+export function isPastDue(iso) {
+  return iso !== null && new Date(iso).getTime() < Date.now();
 }
 
 // "1 lead" or "12 leads"

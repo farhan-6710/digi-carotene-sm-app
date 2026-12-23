@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 
-import { VIRTUALIZED_LIST_OVERSCAN } from "@/constants/shared/virtualizedList";
 import { useMeasuredWindow } from "@/hooks/shared/useMeasuredWindow";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +11,6 @@ export function VirtualizedList({
   getItemKey,
   children,
   className,
-  overscan = VIRTUALIZED_LIST_OVERSCAN,
   empty,
   onWheel,
 }) {
@@ -21,11 +19,7 @@ export function VirtualizedList({
     [items, getItemKey],
   );
   const { scrollRef, measureRow, onScroll, offsets, start, end, totalHeight } =
-    useMeasuredWindow({
-      keys,
-      estimateSize,
-      overscan,
-    });
+    useMeasuredWindow({ keys, estimateSize });
 
   return (
     <div

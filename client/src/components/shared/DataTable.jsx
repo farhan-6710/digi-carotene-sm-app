@@ -29,7 +29,6 @@ export function DataTable({
   headerAside,
   filters,
   children,
-  divided = false,
   gridStyle,
   paginated = true,
   contentMinWidthPx,
@@ -75,7 +74,6 @@ export function DataTable({
             columns={columns}
             gridClass={gridClass}
             gridStyle={gridStyle}
-            divided={divided}
             isWide={truncateHeaders}
             onColumnMove={onColumnMove}
           />

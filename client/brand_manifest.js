@@ -1,13 +1,9 @@
-/**
- * Single source of truth for brand values. Plain data, no secrets; unknown values are "TBD".
- * `colors` and `fonts` are mirrored as CSS tokens in src/index.css: change both together.
- * `portals.*.routeBase` is documentation only; routing uses src/constants/routes/portalRoutes.js.
- */
+// Every brand value in one place. Plain data, no secrets; unknown values are "TBD".
+// `colors` and `fonts` are also CSS tokens in src/index.css: change both together
 export const BRAND = {
   name: "Digi Carotene",
   tagline: "Digital Marketing Agency",
   description: "Full-service digital marketing with a unified workspace to manage clients, projects, content calendars, and publishing.",
-  shortDescription: "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",
   positioning: "Strategy, content calendars, and social campaigns — managed in one service workspace for our team and your brand.",
   audience: "TBD",
   voice: "TBD",
@@ -45,31 +41,23 @@ export const BRAND = {
   },
   portals: {
     team: {
-      id: "team",
-      key: "team",
-      name: "Team Portal",
       label: "Team Portal",
       subtitle: "For Digi Carotene team",
       description: "Manage clients and projects, schedule posts, assign team members, and run analytics and reports across the agency.",
-      routeBase: "/team-portal",
       features: [
-        { name: "Clients, projects, and post calendar", description: "" },
-        { name: "Team roles and project assignments", description: "" },
-        { name: "Analytics, reports, and publishing tools", description: "" },
+        { name: "Clients, projects, and post calendar" },
+        { name: "Team roles and project assignments" },
+        { name: "Analytics, reports, and publishing tools" },
       ],
     },
     client: {
-      id: "client",
-      key: "client",
-      name: "Client Portal",
       label: "Client Portal",
       subtitle: "For registered brands",
       description: "View your content calendar, track post status, and review account details for your brand.",
-      routeBase: "/client-portal",
       features: [
-        { name: "Scheduled posts and publishing status", description: "" },
-        { name: "Read-only campaign overview", description: "" },
-        { name: "Account and performance snapshot", description: "" },
+        { name: "Scheduled posts and publishing status" },
+        { name: "Read-only campaign overview" },
+        { name: "Account and performance snapshot" },
       ],
     },
   },

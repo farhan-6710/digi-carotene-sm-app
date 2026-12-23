@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
 import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
-import { clientGrowthBasePath } from "@/constants/growth/shared/navigation";
+import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
 import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
 import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
@@ -30,7 +30,7 @@ export function ClientLayout() {
   const { clientId } = useAuth();
 
   return (
-    <GrowthPortalProvider basePath={clientGrowthBasePath} canManageAccounts={false}>
+    <GrowthPortalProvider basePath={CLIENT_GROWTH_BASE_PATH} canManageAccounts={false}>
       <GrowthSelectedOrganicAccountProvider clientId={clientId}>
         <GrowthSelectedAdAccountProvider clientId={clientId}>
           <ClientSidebarLayout />

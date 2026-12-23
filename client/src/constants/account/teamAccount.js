@@ -1,13 +1,9 @@
 import { companyContact } from "@/constants/shared/companyContact";
 
 export const teamAccount = {
-  name: "Sai Rahman",
-  role: "Lead Digital Strategist",
   department: "Content & Social Media",
-  email: "sai@digicarotene.com",
   phone: companyContact.phone,
   licenseNumber: "MKT-48291-NY",
-  joinedDate: "March 2022",
   location: companyContact.address,
   bio: "Specializes in social media strategy, content calendars, and multi-channel campaigns for growth-focused brands.",
   specializations: [

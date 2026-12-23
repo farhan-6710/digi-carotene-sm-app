@@ -8,7 +8,6 @@ import { ComboBox } from "@/components/shared/ComboBox";
 
 // Picks the type of a post, such as reel or carousel
 export function PostTypeSelect({
-  id,
   value,
   onChange,
   disabled = false,
@@ -20,7 +19,6 @@ export function PostTypeSelect({
 
   return (
     <ComboBox
-      id={id}
       value={value}
       onChange={(next) => onChange(next)}
       options={options}

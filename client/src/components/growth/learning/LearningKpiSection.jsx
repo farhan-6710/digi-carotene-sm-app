@@ -30,7 +30,6 @@ export function LearningKpiSection({
         chartKpi={chartKpi}
         benchmark={view.benchmark}
         fallbackValues={view.benchmarkIsDefault ? view.displayBenchmarkValues : null}
-        currencyCode={view.currencyCode}
       />
     </>
   );

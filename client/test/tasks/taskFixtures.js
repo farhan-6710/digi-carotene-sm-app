@@ -38,3 +38,6 @@ export function makeTask(overrides = {}) {
 export function makeSubtask(overrides = {}) {
   return makeTask({ id: "s1", key: "DC-2", parent_id: "t1", title: "Shoot photos", ...overrides });
 }
+
+// No filter is set
+export const EMPTY_TASK_FILTERS = { assignees: [], reviewers: [], raisedBy: [], priorities: [], due: "" };

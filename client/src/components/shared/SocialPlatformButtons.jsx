@@ -7,12 +7,9 @@ import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // A round button for each social network that has a link
-export function SocialPlatformButtons({
-  socials,
-  className,
-}) {
+export function SocialPlatformButtons({ socials }) {
   return (
-    <div className={cn("flex flex-nowrap items-center gap-1.5", className)}>
+    <div className={"flex flex-nowrap items-center gap-1.5"}>
       {SOCIAL_PLATFORMS.map(({ key, label, Icon, activeClassName }) => {
         const url = socials?.[key]?.trim();
         const isLinked = Boolean(url);
