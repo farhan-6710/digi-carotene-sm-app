@@ -51,8 +51,9 @@ export function PostsDayPage() {
   return (
     <PageContent>
       <PageHeader
-        heading={format(day, "EEE, MMM d, yyyy")}
+        heading={format(day, "EEE, MMM\u00a0d,\u00a0yyyy")}
         back={back}
+        oneSmallAction
         actions={
           canCreate ? (
             <Button variant="accent" asChild>

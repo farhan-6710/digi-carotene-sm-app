@@ -35,7 +35,7 @@ export function PostsHoursView({ days, selectedDate, onSelectDate, postsByDate, 
 
   return (
     <div ref={scrollerRef} className="relative mt-4 h-[60dvh] min-h-0 overflow-auto sm:h-auto sm:flex-1">
-      <div className={cn(isWeek && "min-w-160")}>
+      <div className={cn(isWeek && "min-w-184 sm:min-w-160")}>
         {isWeek ? <PostsWeekDays days={days} selectedDate={selectedDate} onSelectDate={onSelectDate} className={columns} /> : null}
         {hasPostsWithoutTime ? <PostsHour hour={null} label="No time" {...hourProps} /> : null}
         {HOURS.map((hour) => (

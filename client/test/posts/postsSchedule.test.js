@@ -67,7 +67,7 @@ test("a month opens on today, or on its first day", () => {
 });
 
 test("says how late a post is, and which one went out too late", () => {
-  expect(getLateNote(post(), NOW)).toBe("Late since 10:00 AM");
+  expect(getLateNote(post(), NOW)).toBe("Late since 10:00\u00a0AM");
   expect(getLateNote(post({ to_be_posted_date: "2026-12-22" }), NOW)).toBe("1 day late");
   expect(getLateNote(post({ to_be_posted_date: "2026-12-01" }), NOW)).toBe("22 days late");
   expect(getLateNote(post({ status: "posted" }), NOW)).toBeNull();
