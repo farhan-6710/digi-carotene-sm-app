@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Bookmark, BookmarkPlus, Columns3, Ellipsis } from "lucide-react";
 import { useSearchParams } from "react-router";
 
@@ -41,11 +42,15 @@ export function TasksListMenu({ page, layout, isBoard }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {openPart === "views" ? <TaskSavedViewsSheet page={page} onClose={close} /> : null}
+      <AnimatePresence>
+        {openPart === "views" ? <TaskSavedViewsSheet page={page} onClose={close} /> : null}
+      </AnimatePresence>
       <SaveTaskViewDialog query={toViewQuery(searchParams, page)} open={openPart === "saveView"} onOpenChange={close} />
-      {openPart === "columns" ? (
-        <TaskColumnsSheet columnIds={layout.columnIds} onChange={layout.setColumnIds} onClose={close} />
-      ) : null}
+      <AnimatePresence>
+        {openPart === "columns" ? (
+          <TaskColumnsSheet columnIds={layout.columnIds} onChange={layout.setColumnIds} onClose={close} />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

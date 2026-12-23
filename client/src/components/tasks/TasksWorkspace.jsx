@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Columns3, List, Plus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -87,7 +88,9 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
       }
       dialog={
         <>
-          {form ? <TaskFormSheet task={form.task} onClose={() => setForm(null)} /> : null}
+          <AnimatePresence>
+            {form ? <TaskFormSheet task={form.task} onClose={() => setForm(null)} /> : null}
+          </AnimatePresence>
           <TaskChangeDialogs changes={changes} />
           <TaskDrawer keys={shownTasks.map((task) => task.key)} />
         </>

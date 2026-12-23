@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Pencil } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
@@ -104,7 +105,9 @@ export function PostDetailPage() {
         <DetailsCard details={details} />
       </div>
 
-      {isFormOpen ? <PostFormSheet post={post} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <PostFormSheet post={post} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
     </PageContent>
   );
 }

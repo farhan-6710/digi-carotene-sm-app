@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { ContentRow } from "@/components/production-plans/ContentRow";
 import { ContentSheet } from "@/components/production-plans/ContentSheet";
@@ -38,17 +39,19 @@ export function SharedContents({ plan, contents }) {
           }}
         />
       )}
-      {openContent ? (
-        <ContentSheet
-          content={openContent}
-          plan={plan}
-          access={GUEST_PLAN_ACCESS}
-          place={`${openIndex + 1} of ${contents.length}`}
-          onPrevious={openAt(openIndex - 1)}
-          onNext={openAt(openIndex + 1)}
-          onClose={() => setOpenIndex(null)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {openContent ? (
+          <ContentSheet
+            content={openContent}
+            plan={plan}
+            access={GUEST_PLAN_ACCESS}
+            place={`${openIndex + 1} of ${contents.length}`}
+            onPrevious={openAt(openIndex - 1)}
+            onNext={openAt(openIndex + 1)}
+            onClose={() => setOpenIndex(null)}
+          />
+        ) : null}
+      </AnimatePresence>
     </FadeIn>
   );
 }

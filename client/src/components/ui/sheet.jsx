@@ -1,12 +1,13 @@
 import { Dialog as SheetPrimitive } from "radix-ui"
 
+import { useCloseAnimation } from "@/hooks/shared/useCloseAnimation"
 import { useReturnFocus } from "@/hooks/shared/useReturnFocus"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
-function Sheet({ ...props }) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+function Sheet({ open, ...props }) {
+  return <SheetPrimitive.Root data-slot="sheet" open={useCloseAnimation(open)} {...props} />
 }
 
 function SheetPortal({
