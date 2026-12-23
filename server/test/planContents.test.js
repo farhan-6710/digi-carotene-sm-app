@@ -100,7 +100,7 @@ describe("changing content", () => {
   });
 });
 
-describe("moving content to the postings calendar", () => {
+describe("moving content to Posts", () => {
   const content = {
     id: ITEM,
     item_name: "Hook",

@@ -1,33 +1,24 @@
 import { DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
 
-// The form on a content card starts from the saved content
+// The form starts from the saved content, or empty for a new one (content: null)
 export function toContentForm(content) {
   return {
-    itemName: content.item_name,
-    shootDate: content.shoot_date || "",
-    contextDescription: content.context_description || "",
-    contentPillar: content.content_pillar || "",
-    script: content.script || "",
-    referenceLink: content.reference_link || "",
-    postType: content.post_type || DEFAULT_POST_TYPE,
-    socials: content.socials ?? [],
-    managerApproval: content.manager_approval,
-    shootInchargeApproval: content.shoot_incharge_approval,
-    clientApproval: content.client_approval,
-    shootCompleted: content.shoot_completed,
-    shootNotes: content.shoot_notes || "",
+    itemName: content?.item_name ?? "",
+    shootDate: content?.shoot_date ?? "",
+    contextDescription: content?.context_description ?? "",
+    contentPillar: content?.content_pillar ?? "",
+    script: content?.script ?? "",
+    referenceLink: content?.reference_link ?? "",
+    postType: content?.post_type || DEFAULT_POST_TYPE,
+    socials: content?.socials ?? [],
+    shootNotes: content?.shoot_notes ?? "",
   };
 }
 
-// What the server saves. It trims the text and checks every value. The approvals always go along, the details only
-// while they are being edited, and "shoot completed" only when the user may change it
-export function toContentData(form, { editingDetails, canEditShootCompleted }) {
-  const approvals = {
-    manager_approval: form.managerApproval,
-    shoot_incharge_approval: form.shootInchargeApproval,
-    client_approval: form.clientApproval,
-  };
-  const details = {
+// What the server saves. It trims the text and checks every value. The approvals are not part of the form, so saving
+// it never takes back an answer that somebody gave in the meantime
+export function toContentData(form) {
+  return {
     item_name: form.itemName,
     shoot_date: form.shootDate,
     context_description: form.contextDescription,
@@ -37,11 +28,6 @@ export function toContentData(form, { editingDetails, canEditShootCompleted }) {
     post_type: form.postType,
     socials: form.socials,
     shoot_notes: form.shootNotes,
-  };
-  return {
-    ...(editingDetails ? details : {}),
-    ...approvals,
-    ...(canEditShootCompleted ? { shoot_completed: form.shootCompleted } : {}),
   };
 }
 

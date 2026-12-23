@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
-import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
+import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -46,7 +46,7 @@ export function NewMenu({ align, children }) {
       {openForm === "todo" ? <TodoFormSheet todo={null} onClose={() => setOpenForm(null)} /> : null}
       {openForm === "lead" ? <LeadFormSheet lead={null} onClose={() => setOpenForm(null)} /> : null}
       {openForm === "client" ? <ClientFormSheet client={null} onClose={() => setOpenForm(null)} /> : null}
-      <ProductionPlanFormDialog plan={null} {...formProps("plan")} />
+      {openForm === "plan" ? <ProductionPlanFormSheet plan={null} onClose={() => setOpenForm(null)} /> : null}
     </>
   );
 }

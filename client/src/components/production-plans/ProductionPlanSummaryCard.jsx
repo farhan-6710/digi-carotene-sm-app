@@ -1,63 +1,48 @@
-import { format } from "date-fns";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { Link } from "react-router";
 
-// The details of a production plan at the top of its page
-export function ProductionPlanSummaryCard({
-  plan,
-}) {
+import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
+
+// The facts at the top of a production plan, for the team, the client and a guest: when the shoot is, how much is
+// planned and who is on it. isTeamView: the client opens their page. shareButton: for those who may share the plan
+export function ProductionPlanSummaryCard({ plan, isTeamView = false, shareButton }) {
   const clientName = plan.clients?.client_name ?? "—";
-  const managerName = plan.manager?.member_name ?? "—";
-  const shootInchargeName = plan.shoot_incharge?.member_name ?? "—";
-  const shootDate = plan.shoot_date
-    ? format(new Date(plan.shoot_date), "MMMM d, yyyy")
-    : "—";
-  const deliverables = formatPlanDeliverables(plan);
+  const facts = [
+    { label: "Shoot", value: plan.shoot_date ? formatShootDay(plan.shoot_date) : "—" },
+    { label: "Planned", value: formatPlanDeliverables(plan) || "—" },
+    { label: "Manager", value: plan.manager?.member_name ?? "—" },
+    { label: "Shoot incharge", value: plan.shoot_incharge?.member_name ?? "—" },
+    {
+      label: "Client",
+      value:
+        isTeamView && plan.client_id ? (
+          <Link to={buildClientDetailPath(plan.client_id)} className="text-primary hover:underline">
+            {clientName}
+          </Link>
+        ) : (
+          clientName
+        ),
+    },
+    shareButton && { label: "Link for a guest", value: shareButton },
+  ].filter(Boolean);
 
   return (
-    <div className="rounded-2xl border border-border bg-card px-6 py-5">
-      <h2 className="section-title text-foreground">{plan.plan_name}</h2>
-      {plan.plan_description ? (
-        <p className="mt-1 text-sm text-muted-foreground">
-          {plan.plan_description}
-        </p>
+    <section className="rounded-xl border bg-card">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-4 py-4 sm:grid-cols-3 sm:px-5 xl:flex xl:flex-wrap xl:justify-between">
+        {facts.map(({ label, value }) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-xs text-muted-foreground">{label}</dt>
+            <dd className="mt-1 wrap-anywhere">{value}</dd>
+            {label === "Shoot" && plan.shoot_date ? (
+              <dd className="text-xs text-muted-foreground">{daysAwayText(plan.shoot_date)}</dd>
+            ) : null}
+          </div>
+        ))}
+      </dl>
+      {plan.plan_description?.trim() ? (
+        <p className="border-t px-4 py-3.5 whitespace-pre-wrap text-muted-foreground sm:px-5">{plan.plan_description}</p>
       ) : null}
-
-      <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Client
-          </p>
-          <p className="mt-1 font-medium text-foreground">{clientName}</p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Manager
-          </p>
-          <p className="mt-1 font-medium text-foreground">{managerName}</p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Shoot incharge
-          </p>
-          <p className="mt-1 font-medium text-foreground">
-            {shootInchargeName}
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Shoot date
-          </p>
-          <p className="mt-1 font-medium text-foreground">{shootDate}</p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Deliverables
-          </p>
-          <p className="mt-1 font-medium text-foreground">
-            {deliverables || "—"}
-          </p>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -6,7 +6,11 @@ import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/planContentColumns";
 
 const TABLE = "production_plans";
 
-// Get the user's own plans, latest shoot first. ?client_id= gets those of one client.
+// How far each content is, for the progress in the list
+const PROGRESS_COLUMNS =
+  "id, manager_approval, shoot_incharge_approval, client_approval, shoot_completed, moved_to_post_id";
+
+// Get the user's own plans with how far their contents are, latest shoot first. ?client_id= gets those of one client.
 // Row level security picks them: all for an admin, for others those they manage, shoot or work on,
 // and for a client their own
 export async function getProductionPlans(req, res) {
@@ -15,7 +19,7 @@ export async function getProductionPlans(req, res) {
 
   const query = res.locals.supabase
     .from(TABLE)
-    .select(PLAN_COLUMNS)
+    .select(`${PLAN_COLUMNS}, contents:${CONTENT_TABLE} ( ${PROGRESS_COLUMNS} )`)
     .order("shoot_date", { ascending: false })
     .order("id");
   if (client_id) query.eq("client_id", client_id);

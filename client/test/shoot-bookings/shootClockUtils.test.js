@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import {
   formatClock,
   formatDuration,
-  formatShootDate,
   hasShootStarted,
   toClock,
   toMinutes,
@@ -32,9 +31,8 @@ describe("hasShootStarted", () => {
 });
 
 describe("formatters", () => {
-  test("format clock, date and duration for display", () => {
+  test("format clock and duration for display", () => {
     expect(formatClock("13:05")).toBe("1:05 PM");
-    expect(formatShootDate("2026-03-10")).toBe("Mar 10, 2026");
     expect(formatDuration("10:00", "10:30")).toBe("30m");
     expect(formatDuration("10:00", "12:00")).toBe("2h");
     expect(formatDuration("10:00", "11:30")).toBe("1h 30m");

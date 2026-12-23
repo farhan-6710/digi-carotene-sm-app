@@ -1,63 +1,50 @@
-import { format } from "date-fns";
 import { Link } from "react-router";
 
-import {
-  buildProductionPlanDetailPath,
-  PLANS_PATH,
-} from "@/constants/routes/productionPlansRoutes";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { sortPlansByShoot } from "@/utils/production-plans/planList";
+import { getPlanProgress } from "@/utils/production-plans/planProgress";
+import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // The production plans of a client, on the client page of the team portal
 export function ClientProductionPlansSection({ plans }) {
+  const { teamRole, teamMemberId } = useAuth();
+  const person = { role: teamRole, memberId: teamMemberId };
+
   return (
-    <div className="rounded-2xl border border-border bg-card">
-      <div className="border-b border-border px-6 py-5">
-        <div className="text-sm font-semibold">Production plans</div>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Shoot schedules and content for this client.
-        </p>
-      </div>
+    <section className="rounded-xl border bg-card">
+      <h2 className="border-b px-4 py-3 section-title sm:px-5">Production plans</h2>
 
       {plans.length === 0 ? (
-        <div className="px-6 py-8 text-sm text-muted-foreground">
-          No production plans yet.{" "}
+        <p className="px-4 py-8 text-muted-foreground sm:px-5">
+          No plans yet.{" "}
           <Link to={PLANS_PATH} className="text-primary hover:underline">
-            Create a plan
-          </Link>{" "}
-          for this client.
-        </div>
+            See all production plans
+          </Link>
+          .
+        </p>
       ) : (
-        <div className="divide-y divide-border">
-          {plans.map((plan) => {
-            const shootDate = plan.shoot_date
-              ? format(new Date(plan.shoot_date), "MMM d, yyyy")
-              : "—";
-
-            return (
-              <div
-                key={plan.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
-              >
-                <div>
-                  <div className="text-sm font-medium text-foreground">
-                    <Link
-                      to={buildProductionPlanDetailPath(plan.id)}
-                      className="hover:text-primary hover:underline"
-                    >
-                      {plan.plan_name}
-                    </Link>
-                  </div>
-                  <div className="mt-1 text-xs text-muted-foreground">
-                    Shoot date: {shootDate}
-                    {plan.manager
-                      ? ` · Manager: ${plan.manager.member_name}`
-                      : ""}
-                  </div>
-                </div>
+        <ul className="divide-y">
+          {sortPlansByShoot(plans).map((plan) => (
+            <li key={plan.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <Link
+                  to={buildProductionPlanDetailPath(plan.id)}
+                  className="font-semibold wrap-anywhere hover:text-primary hover:underline"
+                >
+                  {plan.plan_name}
+                </Link>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {plan.shoot_date ? `Shoot ${formatShootDay(plan.shoot_date)}, ${daysAwayText(plan.shoot_date).toLowerCase()}` : "No shoot date"}
+                </p>
               </div>
-            );
-          })}
-        </div>
+              <StatusLabel {...getPlanProgress(plan.contents, getTeamPlanAccess(person, plan))} />
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
+    </section>
   );
 }

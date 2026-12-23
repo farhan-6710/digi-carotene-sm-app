@@ -10,7 +10,7 @@ export function ShootNotesField({ label, value, onChange, disabled }) {
         onChange={(event) => onChange(event.target.value)}
         placeholder="Location, products to shoot, people involved..."
         className={formFieldClassName}
-        rows={2}
+        rows={3}
         disabled={disabled}
       />
     </label>

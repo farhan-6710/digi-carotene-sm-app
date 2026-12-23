@@ -2,8 +2,8 @@ import { ShootBookingStatusFilter } from "@/components/shoot-bookings/ShootBooki
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 
-// Search and status filter above the list of shoots. filters: from useShootBookingFilters
-export function ShootBookingsFilters({ filters, searchPlaceholder, isLoading }) {
+// Search and status filter above the shoots in the client portal. filters: from useShootBookingFilters
+export function ShootBookingsFilters({ filters, isLoading }) {
   return (
     <TableFilters
       activeCount={filters.status === "all" ? 0 : 1}
@@ -11,7 +11,7 @@ export function ShootBookingsFilters({ filters, searchPlaceholder, isLoading }) 
         <TableSearchInput
           value={filters.searchQuery}
           onChange={filters.setSearchQuery}
-          placeholder={searchPlaceholder}
+          placeholder="Search shoots"
           disabled={isLoading}
         />
       }

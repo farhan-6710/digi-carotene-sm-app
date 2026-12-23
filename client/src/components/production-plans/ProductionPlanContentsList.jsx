@@ -1,82 +1,111 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-import { ContentsMoveToolbar } from "@/components/production-plans/ContentsMoveToolbar";
-import { ProductionPlanContentCards } from "@/components/production-plans/ProductionPlanContentCards";
-import { ProductionPlanContentApprovalFilter } from "@/components/production-plans/ProductionPlanContentApprovalFilter";
-import { DEFAULT_CONTENT_APPROVAL_FILTER } from "@/constants/production-plans/contentApprovalFilters";
-import { ProductionPlanLightboxProvider } from "@/providers/ProductionPlanLightboxProvider";
-import { filterContentsByApproval } from "@/utils/production-plans/contentApprovalFilterUtils";
-import { canMoveContentToPosts } from "@/utils/production-plans/contentApprovalUtils";
+import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
+import { ContentRow } from "@/components/production-plans/ContentRow";
+import { ContentSheet } from "@/components/production-plans/ContentSheet";
+import { MoveToPostsBar } from "@/components/production-plans/MoveToPostsBar";
+import { MoveToPostsDialog } from "@/components/production-plans/MoveToPostsDialog";
+import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
+import { Button } from "@/components/ui/button";
+import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
+import { useContentSelection } from "@/hooks/production-plans/useContentSelection";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { canMoveToPosts, filterContents } from "@/utils/production-plans/contentStatus";
 
-const EMPTY_MESSAGE = "No content in this plan yet. Add the first content to get started.";
+// The contents of a plan, for the team, the client and a guest: whose turn it is, then the list.
+// access: from utils/production-plans/planAccess. hasMove: may move finished contents to Posts
+export function ProductionPlanContentsList({ plan, contents, access, hasMove = false, emptyAction }) {
+  const [show, setShow] = useUrlParam(CONTENTS_SHOW_PARAM, "all", CONTENTS_SHOW_VALUES);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isMoveOpen, setIsMoveOpen] = useState(false);
+  const selection = useContentSelection(contents);
 
-// The cards, or a text when there are none
-function renderBody(props, filteredContents) {
-  if (filteredContents.length === 0 && !props.draftContent) {
-    return (
-      <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
-        {props.contents.length === 0
-          ? (props.emptyMessage ?? EMPTY_MESSAGE)
-          : "No content matches this approval filter."}
-      </div>
-    );
-  }
-  return <ProductionPlanContentCards list={props} filteredContents={filteredContents} />;
-}
+  // The open content, and the ids that were in the list then: a content that is approved stays open
+  const [opened, setOpened] = useState(null);
+  const openedContent = opened ? contents.find((content) => content.id === opened.id) : null;
+  const place = opened ? opened.ids.indexOf(opened.id) : -1;
+  const openAt = (index) => (opened?.ids[index] ? () => setOpened({ ...opened, id: opened.ids[index] }) : undefined);
 
-// The contents of a production plan as cards, with a filter on their approvals. A click on a card opens it large
-export function ProductionPlanContentsList(props) {
-  const [approvalFilter, setApprovalFilter] = useState(DEFAULT_CONTENT_APPROVAL_FILTER);
-
-  const filteredContents = useMemo(
-    () => filterContentsByApproval(props.contents, approvalFilter),
-    [props.contents, approvalFilter],
-  );
-  const eligibleInView = filteredContents.filter(canMoveContentToPosts);
-  const selectedIds = props.selectedContentIds ?? [];
+  const shown = filterContents(contents, show);
+  const movableCount = hasMove ? contents.filter(canMoveToPosts).length : 0;
 
   return (
-    <section className="w-full min-w-0 rounded-2xl border border-border bg-card">
-      <div className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <div className="text-sm font-semibold">Plan Content</div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Each piece of content is its own card. Scan titles and notes together, then edit when needed.
-          </p>
-        </div>
-        <ProductionPlanContentApprovalFilter
-          value={approvalFilter}
-          onChange={setApprovalFilter}
-          disabled={props.contents.length === 0}
-        />
+    <>
+      <PlanWaitingCards contents={contents} access={access} show={show} />
+
+      {/* Tall enough that a short list does not move the cards on a scrolled page */}
+      <div className="min-h-dvh">
+        <section className="overflow-hidden rounded-xl border bg-card">
+          <DataTableTitleBar
+            title="Contents"
+            count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}
+            actions={
+              show === "all" ? null : (
+                <Button type="button" variant="outline" size="sm" onClick={() => setShow("all")}>
+                  Show all
+                </Button>
+              )
+            }
+          />
+          {movableCount > 0 ? (
+            <MoveToPostsBar
+              count={movableCount}
+              selectedCount={selection.selectedIds.length}
+              isAllSelected={selection.selectedIds.length === movableCount}
+              onToggleAll={selection.toggleSelectAllEligible}
+              onMove={() => setIsMoveOpen(true)}
+            />
+          ) : null}
+          {shown.length === 0 ? (
+            <DataTableEmpty
+              message={contents.length ? "No contents here now." : "No contents in this plan yet."}
+              action={contents.length ? undefined : emptyAction}
+            />
+          ) : (
+            <ol className="divide-y">
+              {shown.map((content) => (
+                <ContentRow
+                  key={content.id}
+                  content={content}
+                  plan={plan}
+                  number={contents.indexOf(content) + 1}
+                  access={access}
+                  onOpen={() => setOpened({ id: content.id, ids: shown.map(({ id }) => id) })}
+                  isSelected={selection.selectedIds.includes(content.id)}
+                  onToggleSelect={
+                    hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
+                  }
+                />
+              ))}
+            </ol>
+          )}
+        </section>
       </div>
 
-      <ProductionPlanLightboxProvider
-        items={filteredContents}
-        actions={{
-          canEdit: props.canEdit,
-          canEditManagerApproval: props.canEditManagerApproval,
-          canEditShootInchargeApproval: props.canEditShootInchargeApproval,
-          canEditClientApproval: props.canEditClientApproval,
-          canEditShootCompleted: props.canEditShootCompleted ?? false,
-          lockDetails: props.lockDetails ?? false,
-          showMutations: props.showMutations ?? true,
-          onSave: props.onSave,
-          onDuplicate: props.onDuplicate,
-          onDelete: props.onDelete,
-        }}
-      >
-        {props.canMoveToPosts && eligibleInView.length > 0 ? (
-          <ContentsMoveToolbar
-            eligibleCount={eligibleInView.length}
-            allSelected={eligibleInView.every((item) => selectedIds.includes(item.id))}
-            selectedCount={selectedIds.length}
-            onToggleAll={props.onToggleSelectAllEligible}
-            onMove={props.onOpenMoveTo}
-          />
-        ) : null}
-        <div className="p-4 sm:p-5">{renderBody(props, filteredContents)}</div>
-      </ProductionPlanLightboxProvider>
-    </section>
+      {openedContent && !isEditing ? (
+        <ContentSheet
+          content={openedContent}
+          plan={plan}
+          access={access}
+          place={`${place + 1} of ${opened.ids.length}`}
+          onPrevious={openAt(place - 1)}
+          onNext={openAt(place + 1)}
+          onEdit={() => setIsEditing(true)}
+          onClose={() => setOpened(null)}
+        />
+      ) : null}
+      {openedContent && isEditing ? (
+        <ContentFormSheet plan={plan} content={openedContent} onClose={() => setIsEditing(false)} />
+      ) : null}
+      {isMoveOpen ? (
+        <MoveToPostsDialog
+          clientId={plan.client_id}
+          contentIds={selection.selectedIds}
+          onClose={() => setIsMoveOpen(false)}
+        />
+      ) : null}
+    </>
   );
 }
