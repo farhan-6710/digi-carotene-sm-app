@@ -3,21 +3,23 @@ import { Plus } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 
 import { PostsDayPost } from "@/components/posts-calendar/PostsDayPost";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
 
 // The chosen day beside the calendar, with all its posts
-export function PostsDayPanel({ day, posts, canCreate }) {
+export function PostsDayPanel({ day, posts, canCreate, isLoading }) {
   const [searchParams] = useSearchParams();
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-col raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="flex min-h-0 min-w-0 flex-col raised-card p-4 sm:p-5">
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-lg leading-tight">{format(day, "EEEE, d MMM yyyy")}</h2>
           <p className="mt-1 text-muted-foreground">
-            {posts.length === 0 ? "Nothing planned" : posts.length === 1 ? "1 post" : `${posts.length} posts`}
+            {isLoading ? "Loading…" : posts.length === 0 ? "Nothing planned" : posts.length === 1 ? "1 post" : `${posts.length} posts`}
             {posts.length > 0 ? (
               <>
                 {" · "}
@@ -38,7 +40,9 @@ export function PostsDayPanel({ day, posts, canCreate }) {
         ) : null}
       </div>
 
-      {posts.length === 0 ? (
+      {isLoading ? (
+        <RowsSkeleton rows={4} className="mt-2" />
+      ) : posts.length === 0 ? (
         <div className="mt-4 grid gap-3 px-4 py-6 text-center text-muted-foreground">
           <Illustration name="free-day" />
           {canCreate ? "Add a post for this day, or pick another day." : "Pick another day to see its posts."}
@@ -50,6 +54,6 @@ export function PostsDayPanel({ day, posts, canCreate }) {
           ))}
         </ul>
       )}
-    </section>
+    </FadeIn>
   );
 }

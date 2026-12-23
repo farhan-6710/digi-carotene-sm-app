@@ -31,24 +31,22 @@ export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, on
         onEdit={openEditForm}
         onDeleted={onDeleted}
       />
-      <FadeIn isStill={isDrawer}>
-        <TaskFacts task={subtask} canEdit={canEdit} quickEdit={quickEdit} />
-      </FadeIn>
-      <FadeIn isStill={isDrawer}>
+      <TaskFacts task={subtask} canEdit={canEdit} quickEdit={quickEdit} />
+      {/* A part that shows nothing leaves no gap */}
+      <FadeIn className="empty:hidden">
         <TaskNextStep task={subtask} reviewerName={reviewerName} />
       </FadeIn>
-      {/* Without a description it is empty, and leaves no gap */}
-      <FadeIn isStill={isDrawer} className="empty:hidden">
+      <FadeIn className="empty:hidden">
         <TaskDescription description={subtask.description} canEdit={canEdit} onEdit={openEditForm} />
       </FadeIn>
-      <FadeIn isStill={isDrawer}>
+      <FadeIn className="empty:hidden">
         <TaskMoreDetails task={subtask} reviewerName={reviewerName} />
       </FadeIn>
-      <FadeIn as="section" isStill={isDrawer} className="space-y-2">
+      <FadeIn as="section" className="space-y-2">
         <h2 className="section-title">Activity</h2>
         <TaskActivityList taskId={subtask.id} version={subtask.version} />
       </FadeIn>
-      <FadeIn as="p" isStill={isDrawer} className="text-muted-foreground">
+      <FadeIn as="p" className="text-muted-foreground">
         Comments are on the task:{" "}
         <Link to={buildPath(subtask.parent)} className="text-primary hover:underline">
           {subtask.parent.title}

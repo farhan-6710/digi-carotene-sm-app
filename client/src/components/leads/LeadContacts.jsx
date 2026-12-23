@@ -1,5 +1,6 @@
 import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { formatPhone, whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 
@@ -13,9 +14,15 @@ export function LeadContacts({ lead }) {
     website && { id: "website", Icon: Globe, text: lead.website, href: website, isExternal: true },
   ].filter(Boolean);
 
-  if (contacts.length === 0) return <p className="text-muted-foreground">No phone number or email yet.</p>;
+  if (contacts.length === 0) {
+    return (
+      <FadeIn as="p" kind="heading" className="text-muted-foreground">
+        No phone number or email yet.
+      </FadeIn>
+    );
+  }
   return (
-    <ul className="flex flex-wrap gap-2">
+    <FadeIn as="ul" kind="heading" className="flex flex-wrap gap-2">
       {contacts.map(({ id, Icon, text, href, isExternal }) => (
         <li key={id} className="max-w-full">
           <Button asChild variant="outline" className="max-w-full">
@@ -26,6 +33,6 @@ export function LeadContacts({ lead }) {
           </Button>
         </li>
       ))}
-    </ul>
+    </FadeIn>
   );
 }

@@ -4,6 +4,8 @@ import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntr
 import { LeadNoteForm } from "@/components/leads/LeadNoteForm";
 import { LeadTimelineItem } from "@/components/leads/LeadTimelineItem";
 import { LeadTimelineSystemRun } from "@/components/leads/LeadTimelineSystemRun";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
@@ -33,7 +35,7 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
     entry.kind === "note" ? canEditNote(entry) : canEdit && entry.group === "activities";
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
         <h2 className="section-title">Timeline</h2>
         <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} />
@@ -43,42 +45,44 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
         <LeadNoteForm leadId={leadId} />
       </div>
 
-      {days.length === 0 ? (
-        <p className="px-4 py-10 text-center text-sm text-muted-foreground">{TIMELINE_EMPTY_MESSAGES[filter]}</p>
-      ) : (
-        <div className="space-y-6 p-4 sm:p-5">
-          {days.map((day) => (
-            <div key={day.key} className="space-y-3">
-              <h3 className="text-xs font-semibold text-muted-foreground">{day.label}</h3>
-              <ol className="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:bg-border">
-                {day.blocks.map((block) =>
-                  block.type === "system" ? (
-                    <LeadTimelineSystemRun key={block.id} entries={block.entries} memberName={memberName} />
-                  ) : (
-                    <LeadTimelineItem
-                      key={block.entry.id}
-                      entry={block.entry}
-                      authorName={block.entry.authorId ? memberName(block.entry.authorId) : null}
-                      canClose={canEdit && block.entry.isOpen}
-                      canEditNote={canEditNote(block.entry)}
-                      canDelete={canDelete(block.entry)}
-                      onClose={() => onCloseEntry(block.entry)}
-                      onDelete={() => setDeletingEntry(block.entry)}
-                    />
-                  ),
-                )}
-              </ol>
-            </div>
-          ))}
-        </div>
-      )}
-      {pageCount > 1 ? (
-        <div className="border-t px-4 py-2.5 sm:px-5">
-          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
-        </div>
-      ) : null}
+      <TabFadeIn tab={filter}>
+        {days.length === 0 ? (
+          <p className="px-4 py-10 text-center text-sm text-muted-foreground">{TIMELINE_EMPTY_MESSAGES[filter]}</p>
+        ) : (
+          <div className="space-y-6 p-4 sm:p-5">
+            {days.map((day) => (
+              <div key={day.key} className="space-y-3">
+                <h3 className="text-xs font-semibold text-muted-foreground">{day.label}</h3>
+                <ol className="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:bg-border">
+                  {day.blocks.map((block) =>
+                    block.type === "system" ? (
+                      <LeadTimelineSystemRun key={block.id} entries={block.entries} memberName={memberName} />
+                    ) : (
+                      <LeadTimelineItem
+                        key={block.entry.id}
+                        entry={block.entry}
+                        authorName={block.entry.authorId ? memberName(block.entry.authorId) : null}
+                        canClose={canEdit && block.entry.isOpen}
+                        canEditNote={canEditNote(block.entry)}
+                        canDelete={canDelete(block.entry)}
+                        onClose={() => onCloseEntry(block.entry)}
+                        onDelete={() => setDeletingEntry(block.entry)}
+                      />
+                    ),
+                  )}
+                </ol>
+              </div>
+            ))}
+          </div>
+        )}
+        {pageCount > 1 ? (
+          <div className="border-t px-4 py-2.5 sm:px-5">
+            <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+          </div>
+        ) : null}
+      </TabFadeIn>
 
       <DeleteTimelineEntryDialog entry={deletingEntry} onClose={() => setDeletingEntry(null)} />
-    </section>
+    </FadeIn>
   );
 }

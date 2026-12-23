@@ -13,7 +13,7 @@ export function DeleteProductionPlanDialog({ plan, open, onOpenChange, onDeleted
   const deleteMutation = useMutation({
     mutationFn: () => deleteProductionPlan(plan.id),
     onSuccess: () => {
-      showToast("success", `Production plan "${plan.plan_name}" deleted successfully.`);
+      showToast("success", `"${plan.plan_name}" deleted.`);
       void refreshProductionPlans(queryClient);
       onDeleted();
     },

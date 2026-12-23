@@ -13,7 +13,7 @@ export function TaskHeader({ task, isDrawer, canEdit, quickEdit, buildPath, onEd
 
   return (
     <header className="space-y-1.5">
-      <FadeIn as="p" kind="heading" isStill={isDrawer} className="text-muted-foreground wrap-anywhere">
+      <FadeIn as="p" kind="heading" className="text-muted-foreground wrap-anywhere">
         {task.key} ·{" "}
         {task.parent ? (
           <>
@@ -26,7 +26,7 @@ export function TaskHeader({ task, isDrawer, canEdit, quickEdit, buildPath, onEd
           (task.projects?.project_name ?? "No project")
         )}
       </FadeIn>
-      <FadeIn kind="heading" isStill={isDrawer} className="flex items-start justify-between gap-3">
+      <FadeIn kind="heading" className="flex items-start justify-between gap-3">
         <TaskTitle
           isDrawer={isDrawer}
           title={saving.title ?? task.title}

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export const comboBoxInputClassName = cn(
-  "h-10 w-full cursor-text rounded-md border border-input bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
+  "h-10 w-full cursor-text rounded-md border border-border bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
   "placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30",
 );
 

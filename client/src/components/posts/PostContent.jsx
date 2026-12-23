@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { toDayAndTimeText } from "@/utils/posts/plannedText";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
@@ -26,7 +27,7 @@ export function PostContent({ content }) {
     : [];
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <h2 className="border-b px-4 py-4 section-title sm:px-5">What to make</h2>
       {texts.length === 0 ? (
         <p className="px-4 py-6 text-muted-foreground sm:px-5">
@@ -47,6 +48,6 @@ export function PostContent({ content }) {
           ))}
         </div>
       )}
-    </section>
+    </FadeIn>
   );
 }

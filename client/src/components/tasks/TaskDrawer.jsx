@@ -6,6 +6,7 @@ import { TaskDrawerBar } from "@/components/tasks/TaskDrawerBar";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { TASK_DRAWER_PARAM, TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { StandStillContext } from "@/lib/standStillContext";
 
 // The panel on the right with the task of ?task= in the address. A form takes its place, and closing the form brings the
 // task back. keys: the tasks of the list behind it, for J and K
@@ -49,12 +50,14 @@ export function TaskDrawer({ keys }) {
             <TaskDrawerBar openKey={openKey} keys={keys} onOpen={setOpenKey} />
             {/* key: another task starts at its top */}
             <div key={openKey} className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
-              <OpenTask
-                idOrKey={openKey}
-                isDrawer
-                onOpenForm={setForm}
-                onDeleted={(task) => setOpenKey(task.parent?.key ?? "")}
-              />
+              <StandStillContext.Provider value={true}>
+                <OpenTask
+                  idOrKey={openKey}
+                  isDrawer
+                  onOpenForm={setForm}
+                  onDeleted={(task) => setOpenKey(task.parent?.key ?? "")}
+                />
+              </StandStillContext.Provider>
             </div>
           </>
         ) : null}

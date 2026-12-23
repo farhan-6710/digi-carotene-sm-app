@@ -1,5 +1,6 @@
 import { format, parseISO } from "date-fns";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
@@ -38,13 +39,13 @@ export function SharedProjectFacts({ project }) {
 
   if (!facts.length) return null;
   return (
-    <dl className="flex flex-wrap gap-x-12 gap-y-4 raised-card px-4 py-4 sm:px-5">
+    <FadeIn as="dl" className="flex flex-wrap gap-x-12 gap-y-4 raised-card px-4 py-4 sm:px-5">
       {facts.map(({ label, value }) => (
         <div key={label} className="min-w-0">
           <dt className="text-xs text-muted-foreground">{label}</dt>
           <dd className="mt-1 wrap-anywhere">{value}</dd>
         </div>
       ))}
-    </dl>
+    </FadeIn>
   );
 }

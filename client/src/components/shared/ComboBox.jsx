@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { comboBoxInputClassName } from "@/utils/shared/comboBoxUtils";
 
-// A field to pick one option from a list with search
+// A field to pick one option from a list with search. id: for its <label>; without one, listTitle is its name
 export function ComboBox({
   id,
   value,
@@ -30,9 +30,11 @@ export function ComboBox({
         <div className="relative w-full">
           <input
             id={id}
+            role="combobox"
+            aria-expanded={combo.open}
+            aria-label={id ? undefined : listTitle}
             value={combo.inputValue}
             onChange={(event) => combo.handleInputChange(event.target.value)}
-            onFocus={() => combo.handleOpenChange(true)}
             onKeyDown={combo.handleKeyDown}
             onClick={combo.handleClick}
             placeholder={placeholder}
@@ -42,6 +44,7 @@ export function ComboBox({
           <button
             type="button"
             tabIndex={-1}
+            aria-label="Show the list"
             disabled={disabled}
             onClick={() => combo.handleOpenChange(!combo.open)}
             className="absolute right-0 top-0 flex h-full w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:cursor-not-allowed"

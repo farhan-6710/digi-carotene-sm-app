@@ -8,6 +8,7 @@ import { FollowUpsTableRow } from "@/components/crm/FollowUpsTableRow";
 import { LeadsToCheck } from "@/components/crm/LeadsToCheck";
 import { DataTable } from "@/components/shared/DataTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import {
   FOLLOW_UP_KINDS,
   FOLLOW_UPS_DAY_PARAM,
@@ -64,7 +65,10 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
       {dayQuery.isLoadingError ? null : (
         <>
           <FollowUpsNumbers rows={rows} show={show} day={day} isLoading={dayQuery.isPending} />
-          {leads && !day ? <LeadsToCheck leads={leads} scope={scope} /> : null}
+          {/* Stays while its content comes and goes with another person or day, so it comes in only once */}
+          <FadeIn className="empty:hidden">
+            {leads && !day ? <LeadsToCheck leads={leads} scope={scope} /> : null}
+          </FadeIn>
           {/* At least as high as the screen: a short list must not scroll the page back and move the numbers */}
           <div className="min-h-dvh">
             <DataTable

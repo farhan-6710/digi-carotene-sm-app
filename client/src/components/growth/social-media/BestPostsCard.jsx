@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router";
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { PostPicture } from "@/components/growth/social-media/PostPicture";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
@@ -21,7 +22,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
   const best = sortPosts(posts, sortBy.value).slice(0, SHOWN_POSTS);
 
   return (
-    <section aria-labelledby="best-posts" className="flex min-w-0 flex-col raised-card">
+    <FadeIn as="section" aria-labelledby="best-posts" className="flex min-w-0 flex-col raised-card">
       <DashboardCardHeading id="best-posts" icon={Trophy} title="Best posts">
         {best.length > 0 ? <DashboardCardLink to={`${postsPath}?${params}`}>All posts</DashboardCardLink> : null}
       </DashboardCardHeading>
@@ -61,6 +62,6 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
           No posts in this period. Choose another period.
         </div>
       )}
-    </section>
+    </FadeIn>
   );
 }

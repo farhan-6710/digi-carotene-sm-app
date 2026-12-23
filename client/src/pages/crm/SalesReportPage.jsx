@@ -3,10 +3,13 @@ import { Link } from "react-router";
 
 import { SalesFilterBar } from "@/components/crm/overview/SalesFilterBar";
 import { SalesNumbers } from "@/components/crm/overview/SalesNumbers";
-import { SalesDashboardSkeleton } from "@/components/crm/skeletons/SalesDashboardSkeleton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
+import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -52,7 +55,7 @@ export function SalesReportPage() {
       error={error}
       onRetry={reload}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <FadeIn className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <PeriodPicker {...periodProps} size="default" />
           <SalesFilterBar
@@ -68,21 +71,26 @@ export function SalesReportPage() {
         <p className="text-xs text-muted-foreground">
           {canViewTeam ? "Team numbers" : "Your numbers"} · {periodLabel}
         </p>
-      </div>
+      </FadeIn>
 
-      {overview.isLoadingError ? null : isLoading ? (
-        <SalesDashboardSkeleton />
-      ) : overview.data.leads.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          No leads yet.{" "}
-          <Link to={LEADS_PATH} className="font-medium text-primary hover:underline">
-            Add your first lead
-          </Link>{" "}
-          to see sales numbers here.
-        </div>
-      ) : (
-        <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
-      )}
+      <FadeInOnce isShown={!isLoading}>
+        {overview.isLoadingError ? null : isLoading ? (
+          <>
+            <StatsCards cards={[]} isLoading />
+            <ChartSkeleton count={2} />
+          </>
+        ) : overview.data.leads.length === 0 ? (
+          <FadeIn className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+            No leads yet.{" "}
+            <Link to={LEADS_PATH} className="font-medium text-primary hover:underline">
+              Add your first lead
+            </Link>{" "}
+            to see sales numbers here.
+          </FadeIn>
+        ) : (
+          <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
+        )}
+      </FadeInOnce>
     </PageLayout>
   );
 }

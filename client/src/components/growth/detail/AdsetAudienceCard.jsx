@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
 import { formatCampaignObjective } from "@/utils/growth/shared/formatters";
 
@@ -13,7 +14,7 @@ export function AdsetAudienceCard({ adset }) {
   ];
 
   return (
-    <section className="raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="raised-card p-4 sm:p-5">
       <h2 className="section-title">Who sees it</h2>
       <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
         {facts.map(({ label, value }) => (
@@ -23,6 +24,6 @@ export function AdsetAudienceCard({ adset }) {
           </div>
         ))}
       </dl>
-    </section>
+    </FadeIn>
   );
 }

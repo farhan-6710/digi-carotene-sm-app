@@ -3,7 +3,7 @@ import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
-import { SharedPageSkeleton } from "@/components/share/SharedPageSkeleton";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { SharedProjectFacts } from "@/components/share/SharedProjectFacts";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -27,7 +27,7 @@ export function SharedProjectPage() {
   const reload = () => void shared.refetch();
   usePageInfo(shared.data?.project.project_name ?? "Shared project");
 
-  if (shared.isPending) return <SharedPageSkeleton />;
+  if (shared.isPending) return <DetailPageSkeleton hasNumbers />;
 
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {

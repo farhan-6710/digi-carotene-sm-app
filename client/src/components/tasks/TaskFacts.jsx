@@ -1,4 +1,4 @@
-import { KeyFacts } from "@/components/clients/KeyFacts";
+import { KeyFacts } from "@/components/shared/KeyFacts";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { TaskPriorityMenu } from "@/components/tasks/TaskPriorityMenu";
 import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";

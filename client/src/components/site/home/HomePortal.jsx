@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { IconText } from "@/components/site/IconText";
 import { PortalButton } from "@/components/site/PortalButton";
 import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
@@ -12,10 +13,10 @@ export function HomePortal() {
           title="You always know where your content stands"
           text="As a client you get your own portal. Look in whenever you like, on your phone or computer."
         />
-        <div className="space-y-3">
+        <FadeIn className="space-y-3">
           <PortalButton />
           <p className="text-muted-foreground">For clients and for our team.</p>
-        </div>
+        </FadeIn>
       </div>
       <div className="space-y-7">
         {PORTAL_FEATURES.map((feature) => (

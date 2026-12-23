@@ -1,4 +1,5 @@
 import { SalesKpiTile } from "@/components/crm/overview/SalesKpiTile";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { SALES_KPI_GRID_CLASS, SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/crm/salesOverview";
 import {
   formatDays,
@@ -17,7 +18,7 @@ export function SalesKpiGrid({ metrics, scope }) {
   const speed = kpis.speedToLeadHours;
 
   return (
-    <div className={SALES_KPI_GRID_CLASS}>
+    <FadeIn className={SALES_KPI_GRID_CLASS}>
       <SalesKpiTile
         label="New leads"
         value={String(kpis.newLeads)}
@@ -51,6 +52,6 @@ export function SalesKpiGrid({ metrics, scope }) {
         hint="Median, created → won"
         href={wonLink}
       />
-    </div>
+    </FadeIn>
   );
 }

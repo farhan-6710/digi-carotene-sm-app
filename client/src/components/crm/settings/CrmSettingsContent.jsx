@@ -7,6 +7,8 @@ import { PicklistEditorCard } from "@/components/crm/settings/PicklistEditorCard
 import { PipelineSettingsCard } from "@/components/crm/settings/PipelineSettingsCard";
 import { SalesNotificationsCard } from "@/components/crm/settings/SalesNotificationsCard";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { hasChangedDefaults } from "@/utils/crm/crmSettingsUtils";
@@ -56,9 +58,9 @@ export function CrmSettingsContent({ sectionId }) {
   }
 
   return (
-    <div className="min-w-0">
-      {renderSection()}
+    <FadeIn className="min-w-0">
+      <TabFadeIn tab={sectionId}>{renderSection()}</TabFadeIn>
       <AskBeforeLeaving hasUnsavedChanges={hasChangedStages || hasUnsavedDefaults} />
-    </div>
+    </FadeIn>
   );
 }

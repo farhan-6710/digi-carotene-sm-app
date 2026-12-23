@@ -32,7 +32,7 @@ export function LeadDetailPage() {
   // Fetch the lead, and everything on its timeline, using the leads API
   const leadQuery = useQuery({ queryKey: QUERY_KEYS.LEAD(leadId), queryFn: () => fetchLead(leadId) });
 
-  if (leadQuery.isPending || members.isLoading) return <DetailPageSkeleton back={back} />;
+  if (leadQuery.isPending || members.isLoading) return <DetailPageSkeleton back={back} hasFacts={false} />;
 
   const error = leadQuery.isError ? (
     <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />

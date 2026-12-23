@@ -4,6 +4,7 @@ import { CrmSettingsContent } from "@/components/crm/settings/CrmSettingsContent
 import { CrmSettingsMenu } from "@/components/crm/settings/CrmSettingsMenu";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -31,9 +32,9 @@ export function CrmSettingsPage() {
       onRetry={() => void reload()}
     >
       {isReadOnly ? (
-        <p className="text-muted-foreground">
+        <FadeIn as="p" kind="heading" className="text-muted-foreground">
           Only an admin can change these settings. You can choose your own alerts and import leads.
-        </p>
+        </FadeIn>
       ) : null}
 
       {/* Without the real settings, show no form: saving the defaults would overwrite the real ones.

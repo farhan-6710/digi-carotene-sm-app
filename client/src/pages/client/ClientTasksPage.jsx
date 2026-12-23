@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ClientTasksTable } from "@/components/client-portal/ClientTasksTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TableFilters } from "@/components/shared/TableFilters";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
@@ -51,7 +52,7 @@ export function ClientTasksPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <div className="min-h-dvh">
+          <TabFadeIn tab={show} className="min-h-dvh">
             <ClientTasksTable
               title="Tasks"
               tasks={groups[show]}
@@ -74,7 +75,7 @@ export function ClientTasksPage() {
                 </TableFilters>
               }
             />
-          </div>
+          </TabFadeIn>
         </>
       )}
     </PageLayout>

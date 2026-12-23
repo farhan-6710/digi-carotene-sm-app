@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ProjectChatReaders } from "@/components/chat/ProjectChatReaders";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { TaskChat } from "@/components/tasks/TaskChat";
@@ -80,23 +81,25 @@ export function ProjectChatSection({ project, teamMembers }) {
       {loadError}
       {saveError ? <ErrorBanner message={saveError} /> : null}
       {/* key: another message from the chat window is scrolled to again */}
-      <TaskChat
-        key={messageId}
-        title="Project chat"
-        description={<ProjectChatReaders people={people} isClient={Boolean(clientId) && !teamMemberId} />}
-        placeholder="Write a message, @ for a person…"
-        emptyPeopleMessage="No matching people on this project."
-        enableSubtaskMentions={false}
-        canDeleteOthers={teamRole === "admin"}
-        messages={messages.data}
-        currentTeamMemberId={teamMemberId}
-        currentClientId={clientId}
-        chatParticipants={people}
-        {...chatProps}
-        scrollToCommentId={messageId}
-        onRefresh={() => void messages.refetch()}
-        isRefreshing={messages.isFetching}
-      />
+      <FadeIn>
+        <TaskChat
+          key={messageId}
+          title="Project chat"
+          description={<ProjectChatReaders people={people} isClient={Boolean(clientId) && !teamMemberId} />}
+          placeholder="Write a message, @ for a person…"
+          emptyPeopleMessage="No matching people on this project."
+          enableSubtaskMentions={false}
+          canDeleteOthers={teamRole === "admin"}
+          messages={messages.data}
+          currentTeamMemberId={teamMemberId}
+          currentClientId={clientId}
+          chatParticipants={people}
+          {...chatProps}
+          scrollToCommentId={messageId}
+          onRefresh={() => void messages.refetch()}
+          isRefreshing={messages.isFetching}
+        />
+      </FadeIn>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { WORK_STEPS } from "@/constants/site/home";
 import { cn } from "@/lib/utils";
 
@@ -6,10 +7,12 @@ export function HomeWorkSteps() {
   return (
     <section className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-        <h2 className="text-2xl leading-tight font-semibold sm:text-3xl">From the first idea to the result</h2>
+        <FadeIn as="h2" className="text-2xl leading-tight font-semibold sm:text-3xl">
+          From the first idea to the result
+        </FadeIn>
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {WORK_STEPS.map(({ title, text }, index) => (
-            <li key={title}>
+            <FadeIn as="li" key={title}>
               <span aria-hidden="true" className="flex gap-1">
                 {WORK_STEPS.map((step, block) => (
                   <span
@@ -23,7 +26,7 @@ export function HomeWorkSteps() {
               </span>
               <h3 className="mt-4 section-title">{`${index + 1}. ${title}`}</h3>
               <p className="mt-1.5 max-w-xs leading-relaxed">{text}</p>
-            </li>
+            </FadeIn>
           ))}
         </ol>
       </div>

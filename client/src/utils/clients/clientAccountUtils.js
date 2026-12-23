@@ -35,6 +35,6 @@ export function getClientStatus(client) {
 // Whether the client can use the portal, and why. Nobody can see here if they were invited or have signed in
 export function getPortalAccess(client) {
   if (!client.is_active) return { label: "Closed", hint: "The client is inactive" };
-  if (!client.email) return { label: "No email", hint: "Add a portal email to let them in" };
+  if (!client.email) return { label: "No email", hint: "They can't sign in yet" };
   return { label: "Can sign in", hint: client.email };
 }

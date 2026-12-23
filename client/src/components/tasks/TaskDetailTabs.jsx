@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -21,7 +22,7 @@ import { fetchSubtasks } from "@/services/tasks/taskPageService";
 const NONE = [];
 
 // Comments and Activity (and, in the drawer, Details first) under one segmented switch.
-// Only on the page it comes in softly: the drawer slides in itself.
+// Nothing moves in the drawer, which slides in itself.
 // The chat is prepared here and not in its tab, so a draft stays when the tab changes
 export function TaskDetailTabs({ task, isDrawer = false, details }) {
   const { teamMemberId } = useAuth();
@@ -67,9 +68,10 @@ export function TaskDetailTabs({ task, isDrawer = false, details }) {
         value={tab}
         onChange={setTab}
       />
-      <FadeIn isStill={isDrawer}>
+      {/* The details are cards that come in on their own */}
+      <FadeIn isStill={Boolean(details)}>
         <TabFadeIn tab={isDrawer ? "" : tab} className="space-y-3">
-          {tab === "details" ? details : null}
+          <FadeInOnce isShown={tab === "details"}>{tab === "details" ? details : null}</FadeInOnce>
           {tab === "comments" && commentsQuery.isError ? (
             <ErrorBanner message={commentsQuery.error.message} onRetry={() => void commentsQuery.refetch()} />
           ) : null}

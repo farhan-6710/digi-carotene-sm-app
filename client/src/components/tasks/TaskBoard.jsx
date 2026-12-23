@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { TaskBoardColumn } from "@/components/tasks/TaskBoardColumn";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuses";
 import { groupTasksByStatus } from "@/utils/tasks/taskBoard";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { BoardSkeleton } from "@/components/shared/BoardSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // The tasks by status: all columns next to each other, on a phone one at a time
@@ -12,13 +12,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, changes, onEditTask })
   const [phoneStatus, setPhoneStatus] = useState("todo");
   const grouped = useMemo(() => groupTasksByStatus(tasks), [tasks]);
 
-  if (isLoading) {
-    return (
-      <div className="raised-card px-4">
-        <RowsSkeleton rows={6} />
-      </div>
-    );
-  }
+  if (isLoading) return <BoardSkeleton />;
 
   const columnProps = {
     draggingId,

@@ -1,6 +1,7 @@
 import { CalendarClock, CheckSquare, Users } from "lucide-react";
 
 import { LeadOpenItem } from "@/components/leads/LeadOpenItem";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -26,7 +27,8 @@ export function LeadNextStepCard({ lead, entries, onOpen, onCloseItem }) {
       : `This lead is closed${lead.lost_reason ? `: ${picklistLabel("lost_reason", lead.lost_reason)}` : ""}.`;
 
   return (
-    <section
+    <FadeIn
+      as="section"
       className={cn(
         "space-y-4 raised-card p-4 sm:p-5",
         isLeadWaitingForMe(lead, teamMemberId) && "border-attention-line [--face:var(--attention-soft)]",
@@ -69,6 +71,6 @@ export function LeadNextStepCard({ lead, entries, onOpen, onCloseItem }) {
           </ul>
         </div>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

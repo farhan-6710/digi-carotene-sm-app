@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { weekdayLabels, SESSION_CELL_SIZE_CLASS } from "@/constants/analytics/sessionActivity";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { buildYearActivity } from "@/utils/analytics/contributionGrid";
 import {
   formatPostActivityDate,
@@ -35,7 +36,7 @@ export function SessionActivityGraph({ posts }) {
   const weekCount = weeks.length;
 
   return (
-    <div className="raised-card p-6">
+    <FadeIn className="raised-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="section-title">
@@ -105,6 +106,6 @@ export function SessionActivityGraph({ posts }) {
       <div className="mt-4 border-t border-border pt-4">
         <SessionActivityLegend />
       </div>
-    </div>
+    </FadeIn>
   );
 }

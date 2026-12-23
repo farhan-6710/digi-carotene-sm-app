@@ -1,10 +1,13 @@
 import { AccountCard } from "@/components/account/AccountCard";
-import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
+import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
+
+const NETWORK_LABELS = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn", youtube: "YouTube" };
 
 // What the agency has on file for this client. projects: their social media projects, which hold the social profiles
 export function BrandDetailsCard({ client, projects }) {
   const website = client.website_name?.trim();
+  const profiles = Object.entries(mergeProjectSocials(projects ?? [])).filter(([, url]) => url);
 
   const rows = [
     { label: "Brand", value: client.client_name },
@@ -25,7 +28,26 @@ export function BrandDetailsCard({ client, projects }) {
         "—"
       ),
     },
-    { label: "Social profiles", value: projects ? <ClientSocialLinks projects={projects} /> : "—" },
+    {
+      label: "Social profiles",
+      value: profiles.length > 0 ? (
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          {profiles.map(([network, url]) => (
+            <a
+              key={network}
+              href={toExternalUrl(url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              {NETWORK_LABELS[network]}
+            </a>
+          ))}
+        </span>
+      ) : (
+        "—"
+      ),
+    },
   ];
 
   return (

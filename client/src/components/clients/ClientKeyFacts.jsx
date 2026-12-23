@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail, Plus } from "lucide-react";
 
 import { InviteClientDialog } from "@/components/clients/InviteClientDialog";
-import { KeyFacts } from "@/components/clients/KeyFacts";
+import { KeyFacts } from "@/components/shared/KeyFacts";
 import { RenewalHint } from "@/components/clients/RenewalHint";
 import { Button } from "@/components/ui/button";
 import { formatClientDate, getPortalAccess } from "@/utils/clients/clientAccountUtils";

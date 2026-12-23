@@ -62,8 +62,10 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
     changeOpen(false);
   };
 
-  // Enter picks the first option that was found, and never sends the form around the field. Tab goes on
+  // Arrow down opens the list. Enter picks the first option that was found, and never sends the form around the field.
+  // Tab goes on
   const handleKeyDown = (event) => {
+    if (event.key === "ArrowDown") handleOpenChange(true);
     if (!open) return;
     if (event.key === "Tab") handleOpenChange(false);
     if (event.key !== "Enter") return;
@@ -72,8 +74,9 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
     else handleOpenChange(false);
   };
 
-  // A click selects the name in the field, so that typing starts a new search
+  // A click opens the list and selects the name in the field, so that typing starts a new search
   const handleClick = (event) => {
+    handleOpenChange(true);
     if (mode === "value" && !hasTyped) event.currentTarget.select();
   };
 

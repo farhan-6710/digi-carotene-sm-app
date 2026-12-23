@@ -5,6 +5,7 @@ import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { ProjectTeamAvatars } from "@/components/projects/ProjectTeamAvatars";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { cn } from "@/lib/utils";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
@@ -26,7 +27,7 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
   const hasLinks = "socials" in project || "repo_url" in project;
 
   return (
-    <div className="raised-card">
+    <FadeIn className="raised-card">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-4 py-4 sm:px-5 xl:grid-cols-4">
         <Fact label="Client">
           {isTeamView && project.client_id ? (
@@ -66,6 +67,6 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
           <p className="max-w-prose whitespace-pre-wrap text-muted-foreground">{project.description}</p>
         </div>
       ) : null}
-    </div>
+    </FadeIn>
   );
 }

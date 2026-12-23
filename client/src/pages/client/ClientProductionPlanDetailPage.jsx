@@ -30,7 +30,7 @@ export function ClientProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
 
   if (!plan || !clientId || plan.client_id !== clientId) {
     return (

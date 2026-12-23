@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
@@ -15,7 +16,7 @@ export function ClientProductionPlansSection({ plans }) {
   const person = { role: teamRole, memberId: teamMemberId };
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Production plans</h2>
 
       {plans.length === 0 ? (
@@ -47,6 +48,6 @@ export function ClientProductionPlansSection({ plans }) {
           )}
         />
       )}
-    </section>
+    </FadeIn>
   );
 }

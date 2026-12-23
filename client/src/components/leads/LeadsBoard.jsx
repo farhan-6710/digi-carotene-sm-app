@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 
 import { BoardColumn } from "@/components/leads/BoardColumn";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { BoardSkeleton } from "@/components/shared/BoardSkeleton";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SKELETON_LEADS } from "@/constants/crm/skeletons";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { boardStages, groupLeadsByStage } from "@/utils/crm/leadBoardUtils";
 
@@ -14,7 +14,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
   const { stages } = useCrmConfig();
   const [draggingId, setDraggingId] = useState(null);
   const columns = boardStages(stages, list.showClosed);
-  const leadsByStage = useMemo(() => groupLeadsByStage(isLoading ? SKELETON_LEADS : leads), [isLoading, leads]);
+  const leadsByStage = useMemo(() => groupLeadsByStage(leads), [leads]);
   const leadsIn = (stage) => leadsByStage.get(stage.key) ?? NO_LEADS;
   // The one column of a phone is in the address, so Back returns to it
   const phoneColumn = columns.find((stage) => stage.key === list.boardStage) ?? columns[0];
@@ -26,15 +26,17 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
     cardProps: { onMove, onDragStart: setDraggingId, onDragEnd: () => setDraggingId(null) },
   };
 
-  const board = (
+  if (isLoading) return <BoardSkeleton />;
+
+  return (
     <>
-      <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
+      <FadeIn className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {columns.map((stage) => (
           <BoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...columnProps} />
         ))}
-      </div>
+      </FadeIn>
       {phoneColumn ? (
-        <div className="space-y-3 md:hidden">
+        <FadeIn className="space-y-3 md:hidden">
           <Select value={phoneColumn.key} onValueChange={list.setBoardStage}>
             <SelectTrigger className="w-full" aria-label="Stage">
               <SelectValue />
@@ -48,10 +50,8 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
             </SelectContent>
           </Select>
           <BoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...columnProps} />
-        </div>
+        </FadeIn>
       ) : null}
     </>
   );
-
-  return isLoading ? <LoadingSkeleton>{board}</LoadingSkeleton> : board;
 }

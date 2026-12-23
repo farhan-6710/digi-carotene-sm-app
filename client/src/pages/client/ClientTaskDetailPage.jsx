@@ -7,6 +7,7 @@ import { ClientTaskWaiting } from "@/components/client-portal/ClientTaskWaiting"
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
 import { buildClientSubtaskDetailPath, CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
@@ -25,7 +26,7 @@ export function ClientTaskDetailPage() {
   const error = taskQuery.error?.message;
   const reload = () => void taskQuery.refetch();
 
-  if (taskQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (taskQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} />;
 
   // A subtask has its own page
   if (!task || task.parent) {
@@ -47,11 +48,13 @@ export function ClientTaskDetailPage() {
         {/* key: a draft belongs to one task */}
         <ClientTaskComments key={task.id} task={task} />
       </div>
-      <SubtasksSection
-        readOnly
-        parentTask={task}
-        buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
-      />
+      <FadeIn className="empty:hidden">
+        <SubtasksSection
+          readOnly
+          parentTask={task}
+          buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
+        />
+      </FadeIn>
     </PageContent>
   );
 }
