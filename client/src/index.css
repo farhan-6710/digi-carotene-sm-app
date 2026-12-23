@@ -57,8 +57,8 @@
   --chart-5: #3558b8;
 
   /* The light on the edge of a card, and the shadows of cards and of what floats */
-  --shine: rgb(16 40 44 / 0.26);
-  --card-shadow: 0 1px 2px 0 rgb(16 40 44 / 0.1), 0 8px 20px -6px rgb(16 40 44 / 0.18);
+  --shine: rgb(16 40 44 / 0.07);
+  --card-shadow: 0 1px 2px 0 rgb(16 40 44 / 0.06), 0 6px 16px -6px rgb(16 40 44 / 0.12);
   --floating-shadow: 0 16px 40px -12px rgb(16 40 44 / 0.28);
 }
 
@@ -105,7 +105,7 @@
   --chart-5: #5b84dc;
 
   --shine: rgb(232 240 240 / 0.09);
-  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 6px 16px -4px rgb(0 0 0 / 0.8);
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
   --floating-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
 }
 
