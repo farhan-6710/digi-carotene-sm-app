@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ClientProjectsTable } from "@/components/client-portal/ClientProjectsTable";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { TableFilters } from "@/components/shared/TableFilters";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
@@ -49,22 +51,37 @@ export function ClientProjectsPage() {
     ]),
   );
 
+  const isLoading = clientQuery.isPending || queries.some((query) => query.isPending);
+  const isSearching = searchQuery.trim() !== "";
+
   // When one kind did not load, the others still show. Without any row the table would wrongly say "No projects"
   const isTableHidden = problem || (rows.length === 0 && queries.some((query) => query.isLoadingError));
 
   return (
     <PageLayout
       heading="Projects"
-      description="View-only list of your brand’s social media, development, and other projects."
+      description="Everything we do for you. Open a project for its posts, its tasks and the people who work on it."
       error={problem ?? failed[0]?.error.message}
       onRetry={problem ? undefined : () => failed.forEach((query) => void query.refetch())}
     >
       {isTableHidden ? null : (
         <ClientProjectsTable
           projects={shownRows}
-          isLoading={clientQuery.isPending || queries.some((query) => query.isPending)}
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
+          isLoading={isLoading}
+          emptyPicture={isSearching ? "nothing-found" : "no-projects"}
+          emptyMessage={isSearching ? "No projects match this search." : "No projects yet."}
+          filters={
+            <TableFilters
+              search={
+                <TableSearchInput
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Search projects"
+                  disabled={isLoading}
+                />
+              }
+            />
+          }
         />
       )}
     </PageLayout>

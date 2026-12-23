@@ -25,6 +25,6 @@ export function getPlanProgress(contents, access) {
   };
 }
 
-// How many contents each choice of ?show= has: { manager, incharge, client, rejected, ready }
+// How many contents each choice of ?show= has: { manager, incharge, client, rejected, ready, changes, team }
 export const countWaiting = (contents) =>
   Object.fromEntries(CONTENTS_SHOW_VALUES.map((show) => [show, filterContents(contents, show).length]));

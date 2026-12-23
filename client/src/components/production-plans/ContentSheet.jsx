@@ -18,7 +18,7 @@ import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } f
 // onPrevious and onNext go through the contents that are in the list. They are missing at its ends
 export function ContentSheet({ content, plan, access, place, onPrevious, onNext, onEdit, onClose }) {
   const people = [plan.manager?.member_name, plan.shoot_incharge?.member_name, plan.clients?.client_name];
-  const isRejectedNow = isOpenContent(content) && isRejected(content);
+  const isRejectedNow = !access.isClient && isOpenContent(content) && isRejected(content);
   const isAnswered = !access.isTeam && !getOwnWaitingApprovals(content, access).length;
 
   return (
@@ -52,6 +52,7 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
                   approval={approval}
                   personName={people[index]}
                   canChange={access.changeableApprovals.includes(approval.name)}
+                  isClient={access.isClient}
                 />
               ))}
             </ul>

@@ -33,11 +33,11 @@ export function ClientShootsPage() {
   return (
     <PageLayout
       heading="Shoots"
-      description="Book a date and time for your next shoot. You choose when it starts and ends."
+      description="When we come to film or take photos. Book a free time here, or cancel a shoot before it starts."
       error={bookings.error?.message}
       onRetry={() => void bookings.refetch()}
       actions={
-        <Button onClick={() => setIsBookOpen(true)} disabled={!clientId}>
+        <Button variant="accent" onClick={() => setIsBookOpen(true)} disabled={!clientId}>
           <CalendarPlus className="size-4" aria-hidden="true" />
           Book a shoot
         </Button>

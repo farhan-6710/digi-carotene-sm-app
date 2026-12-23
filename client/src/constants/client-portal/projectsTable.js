@@ -1,14 +1,11 @@
-// Texts, column widths and columns of the projects in the client portal
+// Column widths and columns of the projects in the client portal
 export const CLIENT_PROJECTS_TABLE = {
-  title: "Projects",
-  description: "Social media, development, and other projects for your brand.",
-  emptyMessage: "No projects for your brand yet.",
-  gridClass: "grid-cols-[minmax(0,1.1fr)_minmax(0,0.7fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.5fr)]",
+  gridClass: "grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.8fr)]",
   columns: [
     { label: "Project" },
-    { label: "Type" },
-    { label: "Manager" },
-    { label: "Socials" },
+    { label: "Kind" },
+    { label: "Your contact" },
+    { label: "Social profiles" },
     { label: "Status" },
   ],
 };
