@@ -144,6 +144,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet` with `title`, `hasUnsavedChanges`, `isSaving`, `canSave`, `saveLabel`, `onSave`, `onClose` and the fields.
 - It is on the page only while it is open, so it starts fresh every time.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
+- It is a real form: Enter in a field saves. Give every other button inside it `type="button"`.
 - Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.
 
 ## Patterns
