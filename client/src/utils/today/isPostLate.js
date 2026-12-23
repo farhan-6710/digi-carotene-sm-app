@@ -6,6 +6,6 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 export function isPostLate(post, now = new Date()) {
   if (post.status === "posted") return false;
   if (post.to_be_posted_date < serializeUrlDate(now)) return true;
-  const plannedTime = parseDateTime(post.to_be_posted_date, post.to_be_posted_time);
+  const plannedTime = parseDateTime(post.to_be_posted_date, post.to_be_posted_time ?? "");
   return plannedTime !== null && plannedTime <= now;
 }

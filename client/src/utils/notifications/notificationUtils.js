@@ -1,4 +1,4 @@
-import { differenceInDays, format, formatDistanceToNowStrict } from "date-fns";
+import { differenceInDays, format, formatDistanceStrict } from "date-fns";
 
 import { buildLeadDetailPath, LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { buildTaskDetailPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
@@ -12,5 +12,5 @@ export function getNotificationPath({ notification_type, related_id }) {
 // "5 minutes ago", and after a week the day, such as "Dec 10"
 export function getSentText(createdAt, now = new Date()) {
   const sent = new Date(createdAt);
-  return differenceInDays(now, sent) < 7 ? formatDistanceToNowStrict(sent, { addSuffix: true }) : format(sent, "MMM d");
+  return differenceInDays(now, sent) < 7 ? formatDistanceStrict(sent, now, { addSuffix: true }) : format(sent, "MMM d");
 }
