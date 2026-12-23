@@ -6,11 +6,9 @@ import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { CLIENT_NAME_SUFFIX } from "@/constants/tasks/taskDrawer";
 
-// The details of a task. showTeamDetails: also what a client does not see
-export function TaskDetailSummary({ task, showTeamDetails = false }) {
-  const followers = [
-    ...task.followers.map((member) => member.member_name),
-  ];
+// The details of a task in the client portal
+export function TaskDetailSummary({ task }) {
+  const followers = task.followers.map((member) => member.member_name);
 
   return (
     <TaskDetailCard
@@ -33,8 +31,6 @@ export function TaskDetailSummary({ task, showTeamDetails = false }) {
         { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },
         { label: "Due", value: formatTaskEta(task.eta_date, task.eta_time) },
-        ...(showTeamDetails ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
-        ...(showTeamDetails && task.blocked_reason ? [{ label: "Blocked because", value: task.blocked_reason }] : []),
         ...(task.waiting_note ? [{ label: "Waiting for", value: task.waiting_note }] : []),
       ]}
     />

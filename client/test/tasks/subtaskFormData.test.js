@@ -13,14 +13,14 @@ const filled = {
 };
 
 describe("toSubtaskData", () => {
-  test("requires title, assignees and ETA", () => {
+  test("requires title, assignees and a due date", () => {
     expect(toSubtaskData(emptySubtaskFormValues()).ok).toBe(false);
     expect(toSubtaskData({ ...filled, title: "  " }).ok).toBe(false);
     expect(toSubtaskData({ ...filled, assigneeKeys: [] }).ok).toBe(false);
     expect(toSubtaskData(filled).ok).toBe(true);
   });
 
-  test("rejects a full form missing only ETA time", () => {
+  test("rejects a full form missing only the due time", () => {
     expect(toSubtaskData({ ...filled, eta: { ...filled.eta, time: "" } }).ok).toBe(false);
   });
 });

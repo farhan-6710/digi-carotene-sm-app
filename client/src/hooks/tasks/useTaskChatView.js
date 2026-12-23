@@ -20,6 +20,7 @@ export function useTaskChatView({
   onDraftChange,
   onSend,
   editingMessageId = null,
+  replyingTo = null,
   onCancelEdit,
   scrollToCommentId = null,
   canDeleteOthers,
@@ -55,12 +56,12 @@ export function useTaskChatView({
   }, [messages, scrollToCommentId]);
 
   useEffect(() => {
-    if (!isEditing) return;
+    if (!isEditing && !replyingTo) return;
     const el = textareaRef.current;
     if (!el) return;
     el.focus();
     el.setSelectionRange(el.value.length, el.value.length);
-  }, [isEditing, editingMessageId]);
+  }, [isEditing, editingMessageId, replyingTo]);
 
   const participantNames = useMemo(
     () => chatParticipants.map((member) => member.member_name),

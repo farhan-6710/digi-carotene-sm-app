@@ -1,76 +1,66 @@
 import { format } from "date-fns";
-import { Pencil, Reply, Trash2 } from "lucide-react";
+import { Ellipsis, Pencil, Reply, Trash2 } from "lucide-react";
 
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { AttachmentItem } from "@/components/tasks/AttachmentItem";
 import { TaskChatMessageBody } from "@/components/tasks/TaskChatMessageBody";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
-// One message with its files, and the buttons to reply, edit and delete
+// One message: who and when, the text and its files, with Reply, and Edit and Delete in a menu
 export function TaskChatMessage({
-  message,
-  isMine,
-  isEditing,
-  isDeletedMarker = false,
-  canDelete,
-  participantNames,
-  subtaskTitles,
-  keyInfo,
-  attachments,
-  disabled = false,
-  onReply,
-  onEdit,
-  onDelete,
+  message, isMine, isEditing, isDeletedMarker = false, canDelete, participantNames, subtaskTitles, keyInfo, attachments,
+  disabled = false, onReply, onEdit, onDelete,
 }) {
-  if (isDeletedMarker) {
-    return <p className="rounded-2xl bg-muted/50 px-3.5 py-2 text-sm italic text-muted-foreground">Comment deleted</p>;
-  }
+  if (isDeletedMarker) return <p className="text-muted-foreground italic">Comment deleted</p>;
 
-  const authorLabel = isMine ? "You" : (message.author?.member_name ?? message.author_client?.client_name ?? "Someone");
-  const iconBtn = cn("size-6", isMine && "text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground");
+  const authorName = message.author?.member_name ?? message.author_client?.client_name ?? "Someone";
 
   return (
-    <div
-      data-comment-id={message.id}
-      className={cn(
-        "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm sm:max-w-[85%]",
-        isMine ? "ml-auto bg-primary text-primary-foreground" : "bg-muted text-foreground",
-        isEditing && "ring-2 ring-primary-foreground/40",
-      )}
-    >
-      <div className={cn("mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
-        <span className="font-semibold">
-          {authorLabel}
-          {isEditing ? " · Editing" : null}
-        </span>
-        <div className="flex items-center gap-1">
-          <span>
+    <div data-comment-id={message.id} className={cn("flex gap-2.5 rounded-md", isEditing && "ring-2 ring-brand ring-offset-4 ring-offset-card")}>
+      <PersonAvatar name={authorName} className="size-7" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-h-7 items-center gap-1">
+          <p className="min-w-0 flex-1 text-xs text-muted-foreground">
+            <span className="mr-1.5 text-sm font-semibold text-foreground">{isMine ? "You" : authorName}</span>
             {format(new Date(message.created_at), "MMM d, h:mm a")}
             {message.edited_at ? " · edited" : null}
-          </span>
+          </p>
           {onReply ? (
-            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onReply} aria-label="Reply">
-              <Reply className="size-3" />
+            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} onClick={onReply} title="Reply" aria-label={`Reply to ${authorName}`}>
+              <Reply aria-hidden="true" />
             </Button>
           ) : null}
-          {isMine ? (
-            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onEdit} aria-label="Edit message">
-              <Pencil className="size-3" />
-            </Button>
-          ) : null}
-          {canDelete ? (
-            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onDelete} aria-label="Delete message">
-              <Trash2 className="size-3" />
-            </Button>
+          {isMine || canDelete ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} aria-label={`More for the comment of ${authorName}`}>
+                  <Ellipsis aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {isMine ? (
+                  <DropdownMenuItem onSelect={onEdit}>
+                    <Pencil aria-hidden="true" /> Edit
+                  </DropdownMenuItem>
+                ) : null}
+                {canDelete ? (
+                  <DropdownMenuItem className="text-destructive" onSelect={onDelete}>
+                    <Trash2 aria-hidden="true" /> Delete
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : null}
         </div>
+        <TaskChatMessageBody body={message.body} participantNames={participantNames} subtaskTitles={subtaskTitles} keyInfo={keyInfo} />
+        {attachments?.length > 0 ? (
+          <ul className="mt-2 space-y-1.5">
+            {attachments.map((item) => <AttachmentItem key={item.id} attachment={item} compact />)}
+          </ul>
+        ) : null}
       </div>
-      <TaskChatMessageBody body={message.body} participantNames={participantNames} subtaskTitles={subtaskTitles} isMine={isMine} keyInfo={keyInfo} />
-      {attachments && attachments.length > 0 ? (
-        <ul className="mt-2 space-y-1.5">
-          {attachments.map((item) => <AttachmentItem key={item.id} attachment={item} compact />)}
-        </ul>
-      ) : null}
     </div>
   );
 }

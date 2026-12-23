@@ -1,49 +1,31 @@
-import { Upload } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
-// Drop files here or use the button. Works by touch too (the button opens the file picker)
-export function FileDropZone({ onFiles, isBusy = false, hint }) {
-  const inputRef = useRef(null);
+// Files dropped anywhere on what is inside are passed on. It gets a ring while files are held over it
+export function FileDropZone({ onFiles, disabled, children }) {
   const [isOver, setIsOver] = useState(false);
 
-  const pass = (list) => {
-    if (!isBusy && list && list.length > 0) onFiles(Array.from(list));
-  };
-  const onDrop = (event) => {
-    event.preventDefault();
-    setIsOver(false);
-    pass(event.dataTransfer.files);
-  };
+  // Something else that is dragged, such as a checklist item, is left alone
+  const hasFiles = (event) => event.dataTransfer.types.includes("Files");
 
   return (
     <div
       onDragOver={(event) => {
+        if (!hasFiles(event)) return;
         event.preventDefault();
-        setIsOver(true);
+        setIsOver(!disabled);
       }}
       onDragLeave={() => setIsOver(false)}
-      onDrop={onDrop}
-      className={cn(
-        "flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-3 py-4 text-center text-sm text-muted-foreground",
-        isOver && "border-primary bg-primary/5",
-      )}
+      onDrop={(event) => {
+        if (!hasFiles(event)) return;
+        event.preventDefault();
+        setIsOver(false);
+        if (!disabled && event.dataTransfer.files.length > 0) onFiles(Array.from(event.dataTransfer.files));
+      }}
+      className={cn("rounded-xl", isOver && "ring-2 ring-brand")}
     >
-      <input
-        ref={inputRef} type="file" multiple hidden aria-label="Add files"
-        onChange={(event) => {
-          pass(event.target.files);
-          event.target.value = "";
-        }}
-      />
-      <Button type="button" variant="outline" size="sm" disabled={isBusy} onClick={() => inputRef.current?.click()}>
-        {isBusy ? <LoadingSpinner size="sm" className="mr-2 text-current" /> : <Upload />}
-        {isBusy ? "Uploading..." : "Add files"}
-      </Button>
-      <span>{hint ?? "or drop files here"}</span>
+      {children}
     </div>
   );
 }

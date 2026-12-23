@@ -57,7 +57,7 @@ export function TaskChat(props) {
 
       <div
         ref={messagesContainerRef}
-        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-5"
+        className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-4 sm:px-5"
       >
         <TaskChatMessageList
           threads={threads}
@@ -76,7 +76,7 @@ export function TaskChat(props) {
         />
       </div>
 
-      <div className="relative shrink-0 border-t border-border px-4 py-4 sm:px-5">
+      <div className="relative shrink-0 border-t px-3 py-3 sm:px-4">
         <TaskChatMentionPicker
           activeMention={mentions.activeMention}
           personOptions={mentions.personOptions}

@@ -1,5 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
 
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -21,16 +23,16 @@ export function TaskActivityList({ taskId, version }) {
   if (activityQuery.isError) {
     return <ErrorBanner message={activityQuery.error.message} onRetry={() => void activityQuery.refetch()} />;
   }
-  if (entries.length === 0) return <p className="text-muted-foreground">No activity yet.</p>;
+  if (entries.length === 0) return <DataTableEmpty picture="no-history" message="Nothing has changed yet." />;
 
   return (
     <div className="raised-card">
       <PagedList
         rows={entries}
         renderRow={(entry) => (
-          <li key={entry.id} className="px-4 py-3">
-            <p className="text-foreground">{describeTaskActivity(entry)}</p>
-            <p className="text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleString()}</p>
+          <li key={entry.id} className="px-4 py-2.5 sm:px-5">
+            <p className="wrap-anywhere">{describeTaskActivity(entry)}</p>
+            <p className="text-xs text-muted-foreground">{format(new Date(entry.created_at), "MMM d, yyyy · h:mm a")}</p>
           </li>
         )}
       />

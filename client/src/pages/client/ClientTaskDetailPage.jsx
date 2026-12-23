@@ -53,7 +53,7 @@ export function ClientTaskDetailPage() {
       <SubtasksSection
         readOnly
         parentTask={task}
-        buildDetailPath={(subtaskId) => buildClientSubtaskDetailPath(task.id, subtaskId)}
+        buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
       />
     </PageContent>
   );

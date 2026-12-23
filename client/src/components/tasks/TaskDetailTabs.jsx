@@ -62,6 +62,7 @@ export function TaskDetailTabs({ task, details }) {
       {tab === "comments" && commentsQuery.isPending ? <RowsSkeleton rows={4} /> : null}
       {tab === "comments" && commentsQuery.data ? (
         <TaskChat
+          description={task.client_visible ? "The client can read these too." : "Only the team can read these."}
           messages={messages}
           currentTeamMemberId={teamMemberId}
           subtasks={subtasksQuery.data ?? NONE}

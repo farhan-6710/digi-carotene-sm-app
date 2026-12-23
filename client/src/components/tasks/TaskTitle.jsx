@@ -34,9 +34,9 @@ export function TaskTitle({ title, isDrawer, canEdit, isSaving = false, onSave }
   const Heading = isDrawer ? "h2" : "h1";
 
   return (
-    <Heading className="flex items-center gap-2 section-title text-foreground" aria-busy={isSaving}>
+    <Heading className="flex min-h-10 min-w-0 items-center gap-2 page-title" aria-busy={isSaving}>
       {canEdit ? (
-        <button type="button" className="cursor-text text-left hover:underline" onClick={() => setDraft(title)}>
+        <button type="button" title="Click to rename" className="cursor-text rounded-md text-left wrap-anywhere outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand" onClick={() => setDraft(title)}>
           {title}
         </button>
       ) : (

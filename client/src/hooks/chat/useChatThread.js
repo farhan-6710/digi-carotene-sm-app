@@ -6,11 +6,11 @@ import { showToast } from "@/utils/shared/showToast";
 
 // Draft, send, edit and delete for the chat of a task or a project. Returns the props of TaskChat for it.
 // createMessage(data, parentId), updateMessage(id, data) and deleteMessage(id) call the API. reload loads the messages.
-// setError: for a screen that also shows a failure above the chat
+// firstDraft: a comment that was typed before but not sent. setError: for a screen that also shows a failure above the chat
 export function useChatThread({
-  createMessage, updateMessage, deleteMessage, canReply = false, chatParticipants, reload, setError,
+  createMessage, updateMessage, deleteMessage, canReply = false, chatParticipants, reload, setError, firstDraft = "",
 }) {
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(firstDraft);
   const [editingMessageId, setEditingMessageId] = useState(null);
   const [replyingTo, setReplyingTo] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);

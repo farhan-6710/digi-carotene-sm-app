@@ -27,7 +27,7 @@ export function toSubtaskData(values) {
 
   const eta = toDateAndTime(values.eta);
   if (!eta) {
-    return { ok: false, error: "ETA requires both date and time." };
+    return { ok: false, error: "Pick a due date and time." };
   }
 
   const { teamMemberIds, clientIds } = parseAssigneeKeys(values.assigneeKeys);

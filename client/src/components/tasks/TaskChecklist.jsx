@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Lock } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -51,13 +50,9 @@ export function TaskChecklist({ task, canEdit }) {
 
   return (
     <TaskPanel
-      title="Checklist"
-      count={progress.total > 0 ? `${progress.done}/${progress.total}` : undefined}
-      aside={
-        <span className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Lock className="size-3.5" aria-hidden="true" /> Only you see these
-        </span>
-      }
+      title="Private checklist"
+      count={progress.total > 0 ? `${progress.done} of ${progress.total} done` : undefined}
+      description="Small steps for yourself. Nobody else sees them."
     >
       {checklistQuery.isError ? (
         <ErrorBanner message={checklistQuery.error.message} onRetry={() => void checklistQuery.refetch()} />
@@ -66,26 +61,25 @@ export function TaskChecklist({ task, canEdit }) {
         <NewChecklistItemInput taskId={task.id} sortOrder={nextSortOrder(items)} />
       ) : null}
       {checklistQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-      {checklistQuery.data?.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No items yet. Items you add are private to you.</p>
+      {items.length > 0 ? (
+        <ul className="divide-y">
+          {items.map((item) => (
+            <ChecklistItemRow
+              key={item.id}
+              item={item}
+              taskId={task.id}
+              canEdit={canEdit}
+              isDragging={dragId === item.id}
+              isSaving={savingIds.includes(item.id)}
+              onChange={(data) => updateMutation.mutate({ id: item.id, data })}
+              onDelete={() => setToDelete(item)}
+              onDragStart={() => setDragId(item.id)}
+              onDragEnd={() => setDragId(null)}
+              onDropOn={() => dropOn(item.id)}
+            />
+          ))}
+        </ul>
       ) : null}
-      <ul className="space-y-1.5">
-        {items.map((item) => (
-          <ChecklistItemRow
-            key={item.id}
-            item={item}
-            taskId={task.id}
-            canEdit={canEdit}
-            isDragging={dragId === item.id}
-            isSaving={savingIds.includes(item.id)}
-            onChange={(data) => updateMutation.mutate({ id: item.id, data })}
-            onDelete={() => setToDelete(item)}
-            onDragStart={() => setDragId(item.id)}
-            onDragEnd={() => setDragId(null)}
-            onDropOn={() => dropOn(item.id)}
-          />
-        ))}
-      </ul>
       <DeleteChecklistItemDialog item={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
     </TaskPanel>
   );

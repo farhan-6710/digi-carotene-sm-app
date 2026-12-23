@@ -1,3 +1,4 @@
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { TaskChatMessage } from "@/components/tasks/TaskChatMessage";
 
 // All messages, each with its replies below it
@@ -17,7 +18,7 @@ export function TaskChatMessageList({
   onDeleteMessage,
 }) {
   if (threads.length === 0) {
-    return <p className="text-sm text-muted-foreground">No comments yet. Start the conversation.</p>;
+    return <DataTableEmpty picture="no-messages" message="No comments yet. Write the first one." />;
   }
 
   const renderMessage = (message, canReply, isDeletedMarker = false) => {
@@ -48,10 +49,10 @@ export function TaskChatMessageList({
   return (
     <>
       {threads.map(({ root, replies, isDeleted }) => (
-        <div key={root.id} className="flex flex-col gap-2">
+        <div key={root.id} className="flex flex-col gap-3">
           {renderMessage(root, !isDeleted, isDeleted)}
           {replies.length > 0 ? (
-            <div className="ml-4 flex flex-col gap-2 border-l-2 border-border pl-3 sm:ml-6">
+            <div className="ml-3.5 flex flex-col gap-3 border-l pl-4">
               {replies.map((reply) => renderMessage(reply, false))}
             </div>
           ) : null}

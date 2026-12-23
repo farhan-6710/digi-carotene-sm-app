@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { DeleteAttachmentDialog } from "@/components/tasks/DeleteAttachmentDialog";
+import { AddFilesButton } from "@/components/tasks/AddFilesButton";
 import { AttachmentItem } from "@/components/tasks/AttachmentItem";
+import { DeleteAttachmentDialog } from "@/components/tasks/DeleteAttachmentDialog";
 import { FileDropZone } from "@/components/tasks/FileDropZone";
 import { TaskPanel } from "@/components/tasks/TaskPanel";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -19,7 +19,7 @@ import { canDeleteAttachment, formatFileSize } from "@/utils/tasks/attachmentFil
 import { uploadTaskFiles } from "@/utils/tasks/uploadTaskFiles";
 
 const NO_FILES = [];
-const HINT = `or drop files here (up to ${formatFileSize(MAX_ATTACHMENT_BYTES)} each)`;
+const EMPTY_TEXT = `No files yet. Add them with the button or drop them here, up to ${formatFileSize(MAX_ATTACHMENT_BYTES)} each.`;
 
 // The files of an open task and of its comments: add, open, download and delete
 export function TaskAttachments({ task }) {
@@ -47,27 +47,36 @@ export function TaskAttachments({ task }) {
 
   const viewer = { teamMemberId, isManager: isAdminOrManagerRole(teamRole) };
 
+  const canAdd = Boolean(teamMemberId);
+
   return (
-    <TaskPanel title="Attachments" count={files.length > 0 ? files.length : undefined}>
-      {filesQuery.isError ? (
-        <ErrorBanner message={filesQuery.error.message} onRetry={() => void filesQuery.refetch()} />
-      ) : null}
-      {teamMemberId ? <FileDropZone onFiles={uploadMutation.mutate} isBusy={uploadMutation.isPending} hint={HINT} /> : null}
-      {filesQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-      {filesQuery.isSuccess && files.length === 0 ? <DataTableEmpty picture="no-files" message="No files yet." /> : null}
-      <PagedList
-        className="space-y-1.5"
-        rows={files}
-        renderRow={(file) => (
-          <AttachmentItem
-            key={file.id}
-            attachment={file}
-            canDelete={canDeleteAttachment(file, viewer)}
-            onDelete={setToDelete}
+    <FileDropZone onFiles={uploadMutation.mutate} disabled={!canAdd || uploadMutation.isPending}>
+      <TaskPanel
+        title="Files"
+        count={files.length > 0 ? files.length : undefined}
+        aside={canAdd ? <AddFilesButton onFiles={uploadMutation.mutate} isUploading={uploadMutation.isPending} /> : null}
+      >
+        {filesQuery.isError ? (
+          <ErrorBanner message={filesQuery.error.message} onRetry={() => void filesQuery.refetch()} />
+        ) : null}
+        {filesQuery.isPending ? <RowsSkeleton rows={2} /> : null}
+        {filesQuery.isSuccess && files.length === 0 ? <p className="text-muted-foreground">{canAdd ? EMPTY_TEXT : "No files yet."}</p> : null}
+        {files.length > 0 ? (
+          <PagedList
+            className="space-y-1.5"
+            rows={files}
+            renderRow={(file) => (
+              <AttachmentItem
+                key={file.id}
+                attachment={file}
+                canDelete={canDeleteAttachment(file, viewer)}
+                onDelete={setToDelete}
+              />
+            )}
           />
-        )}
-      />
-      <DeleteAttachmentDialog file={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
-    </TaskPanel>
+        ) : null}
+        <DeleteAttachmentDialog file={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
+      </TaskPanel>
+    </FileDropZone>
   );
 }
