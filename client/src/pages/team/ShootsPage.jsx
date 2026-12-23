@@ -66,7 +66,7 @@ export function ShootsPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <div className="min-h-[calc(100dvh-8rem)]">
+          <div className="min-h-dvh">
             <ShootBookingsTable
               title="Shoots"
               bookings={groups[show]}
