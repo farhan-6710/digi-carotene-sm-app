@@ -7,8 +7,8 @@ import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
 import { DevProjectFormSheet } from "@/components/projects/DevProjectFormSheet";
 import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectPageSkeleton } from "@/components/projects/ProjectPageSkeleton";
 import { ProjectTaskNumbers } from "@/components/projects/ProjectTaskNumbers";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
@@ -48,7 +48,7 @@ export function DevProjectDetailPage() {
     void team.refetch();
   };
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (projectQuery.isPending) return <ProjectPageSkeleton back={back} />;
 
   if (!project) {
     return (

@@ -17,10 +17,10 @@ import {
   buildProjectCampaignAnalyticsPath,
   buildProjectContentPerformancePath,
 } from "@/utils/projects/projectGrowthPaths";
+import { ProjectPageSkeleton } from "@/components/projects/ProjectPageSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { buildPostCards } from "@/utils/projects/projectNumbers";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -55,7 +55,7 @@ export function ClientProjectDetailPage() {
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} />;
+  if (detail.isPending) return <ProjectPageSkeleton back={back} />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (

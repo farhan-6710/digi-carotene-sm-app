@@ -60,12 +60,16 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false, shareBu
           {project.start_date ? format(parseISO(project.start_date), "MMM d, yyyy") : "—"}
         </Fact>
         <Fact label="Added">{format(new Date(project.created_at), "MMM d, yyyy")}</Fact>
-        {shareButton ? <Fact label="Link for a guest">{shareButton}</Fact> : null}
+        {shareButton ? (
+          <Fact label="Link for a guest" className="max-sm:col-span-2">
+            {shareButton}
+          </Fact>
+        ) : null}
       </dl>
       {project.description?.trim() ? (
-        <p className="max-w-prose border-t px-4 py-4 whitespace-pre-wrap text-muted-foreground sm:px-5">
-          {project.description}
-        </p>
+        <div className="border-t px-4 py-4 sm:px-5">
+          <p className="max-w-prose whitespace-pre-wrap text-muted-foreground">{project.description}</p>
+        </div>
       ) : null}
     </div>
   );

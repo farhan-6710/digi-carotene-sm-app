@@ -6,12 +6,12 @@ import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { PageContent } from "@/components/layout/PageContent";
 import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectPageSkeleton } from "@/components/projects/ProjectPageSkeleton";
 import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
 import { ProjectSocialsFormSheet } from "@/components/projects/ProjectSocialsFormSheet";
 import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
 import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaProjectFormSheet";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -49,7 +49,7 @@ export function ProjectDetailPage() {
   const error = detail.error?.message;
 
   if (detail.isPending) {
-    return <DetailPageSkeleton back={back} />;
+    return <ProjectPageSkeleton back={back} />;
   }
 
   // A task can make a project readable for someone who does not work on it. This page is only for its own people

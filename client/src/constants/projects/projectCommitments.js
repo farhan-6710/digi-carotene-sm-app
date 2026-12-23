@@ -9,7 +9,7 @@ export const COMMITMENT_TYPES = [
 ];
 
 export const COMMITMENTS_GRID_CLASS =
-  "grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_minmax(0,1.1fr)_repeat(5,minmax(0,0.65fr))]";
+  "grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_minmax(9.5rem,1.1fr)_repeat(5,minmax(0,0.65fr))]";
 
 export const COMMITMENTS_COLUMNS = [
   { label: "Project" },

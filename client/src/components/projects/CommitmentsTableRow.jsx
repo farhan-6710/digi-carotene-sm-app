@@ -43,7 +43,7 @@ export function CommitmentsTableRow({ project, progress }) {
       </div>
       {types.map((item) => (
         <div key={item.type} className="text-right text-muted-foreground tabular-nums">
-          {item.promised > 0 || item.posted > 0 ? `${item.posted} of ${item.promised}` : <EmptyCell />}
+          {item.promised > 0 ? `${item.posted} of ${item.promised}` : item.posted || <EmptyCell />}
         </div>
       ))}
     </DataTableRow>
