@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { CampaignResults } from "@/components/growth/campaigns/CampaignResults";
-import { GrowthPageFilterActions } from "@/components/growth/shared/GrowthPageFilterActions";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
@@ -22,7 +22,7 @@ const NO_ROWS = [];
 
 // The numbers of all campaigns of one ad account
 export function GrowthCampaignAnalyticsPage() {
-  const { range, dateFilterProps } = useGrowthDateRange();
+  const { range, periodProps } = useGrowthDateRange();
   const { refetchAd, modalProps } = useAccountRefetch();
   const accounts = useGrowthSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
@@ -51,19 +51,13 @@ export function GrowthCampaignAnalyticsPage() {
         description="Track paid performance across Meta and Google Ads."
         actions={
           hasAccounts ? (
-            <GrowthPageFilterActions
-              accountSelect={<GrowthAdAccountSelect />}
-              filtersTitle="Campaign filters"
-              leading={
-                activeAccount ? (
-                  <GrowthRefetchButton
-                    disabled={modalProps.open}
-                    onClick={() => refetchAd(activeAccount)}
-                  />
-                ) : null
-              }
-              dateFilterProps={dateFilterProps}
-            />
+            <>
+              <GrowthAdAccountSelect />
+              {activeAccount ? (
+                <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+              ) : null}
+              <PeriodPicker {...periodProps} />
+            </>
           ) : null
         }
       />
@@ -85,7 +79,9 @@ export function GrowthCampaignAnalyticsPage() {
       ) : null}
 
       {showNoAccounts ? (
-        accounts.error ? null : <GrowthNoAccountsEmpty accountKind="ads" />
+        accounts.error ? null : (
+          <GrowthNoAccountsEmpty accountKind="ads" />
+        )
       ) : campaigns.isLoadingError ? null : (
         <CampaignResults
           days={campaigns.data ?? NO_ROWS}

@@ -1,5 +1,3 @@
-import { Eye, Heart, MessageCircle, Share2, TrendingUp, Users } from "lucide-react";
-
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 export function buildFacebookDashboardStatCards(account, analytics) {
@@ -9,21 +7,18 @@ export function buildFacebookDashboardStatCards(account, analytics) {
       label: "Page Followers",
       value: formatCompact(account.followers),
       description: "As of today",
-      icon: Users,
     },
     {
       id: "impressions",
       label: "Page Media Views",
       value: formatCompact(analytics.pageImpressions),
       description: "In selected range",
-      icon: Eye,
     },
     {
       id: "engagements",
       label: "Post Engagements",
       value: formatCompact(analytics.pageEngagements),
       description: "In selected range",
-      icon: MessageCircle,
     },
     {
       id: "fan-adds",
@@ -33,7 +28,6 @@ export function buildFacebookDashboardStatCards(account, analytics) {
         analytics.fanAdds > 0
           ? "In selected range"
           : "No new follows in selected range",
-      icon: TrendingUp,
     },
   ];
 }
@@ -51,28 +45,24 @@ export function buildFacebookContentStatCards(posts) {
       label: "Posts",
       value: formatCompact(count),
       description: "In selected range",
-      icon: Eye,
     },
     {
       id: "reactions",
       label: "Reactions",
       value: formatCompact(likes),
       description,
-      icon: Heart,
     },
     {
       id: "comments",
       label: "Comments",
       value: formatCompact(comments),
       description,
-      icon: MessageCircle,
     },
     {
       id: "shares",
       label: "Shares",
       value: formatCompact(shares),
       description,
-      icon: Share2,
     },
   ];
 }

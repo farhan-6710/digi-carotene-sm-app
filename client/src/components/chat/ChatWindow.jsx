@@ -4,7 +4,7 @@ import { MessageCircle, X } from "lucide-react";
 
 import { ChatList } from "@/components/chat/ChatList";
 import { ChatTabs } from "@/components/chat/ChatTabs";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
 
       <ChatTabs activeTab={activeTab} onTabChange={onTabChange} mentionCount={mentionCount} />
 
-      <ConfirmationModal
+      <ConfirmDialog
         open={Boolean(chatToHide)}
         onOpenChange={(open) => {
           if (!open) setChatToHide(null);

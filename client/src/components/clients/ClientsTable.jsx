@@ -51,7 +51,7 @@ export function ClientsTable({
       isLoading={isLoading}
       emptyAction={isFiltered ? undefined : emptyAction}
       isEmpty={clients.length === 0}
-      headerAside={
+      actions={
         <ClientsTableFilters
           isLoading={isLoading}
           statusFilter={statusFilter}

@@ -4,8 +4,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { Pencil } from "lucide-react";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
@@ -20,7 +19,7 @@ import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsS
 import { fetchTeamMember } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
 
-const backButton = <BackLinkButton to={TEAM_MANAGEMENT_PATH} label="Back to team" />;
+const back = { to: TEAM_MANAGEMENT_PATH, label: "Back to team" };
 
 // One team member: profile, and the projects and plans they work on
 export function TeamMemberDetailPage() {
@@ -53,12 +52,13 @@ export function TeamMemberDetailPage() {
     void plansQuery.refetch();
   };
 
-  if (memberQuery.isPending || projectsQuery.isPending || plansQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (memberQuery.isPending || projectsQuery.isPending || plansQuery.isPending)
+    return <DetailPageSkeleton back={back} />;
 
   if (!member || projectsQuery.isLoadingError || plansQuery.isLoadingError) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Team member" back={back} />
         <ErrorBanner message={error?.message ?? "Not found."} onRetry={reload} />
       </section>
     );
@@ -67,16 +67,15 @@ export function TeamMemberDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        heading={member.member_name}
+        back={back}
         actions={
-          <div className="flex w-full items-center justify-between gap-4">
-            {backButton}
-            {canManage ? (
-              <Button onClick={() => setIsFormOpen(true)}>
-                <Pencil className="mr-2 size-4" />
-                Edit Profile
-              </Button>
-            ) : null}
-          </div>
+          canManage ? (
+            <Button onClick={() => setIsFormOpen(true)}>
+              <Pencil />
+              Edit Profile
+            </Button>
+          ) : null
         }
       />
 

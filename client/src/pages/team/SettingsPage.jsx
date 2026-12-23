@@ -5,7 +5,7 @@ import { PageContent } from "@/components/layout/PageContent";
 import { AuditLogPanel } from "@/components/settings/AuditLogPanel";
 import { SettingsSectionCard } from "@/components/settings/SettingsSectionCard";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CRM_SETTINGS_PATH } from "@/constants/routes/crmRoutes";
 import { settingsSections } from "@/constants/settings/settings";
 import { DEFAULT_SETTINGS_TAB, SETTINGS_TAB_PARAM, SETTINGS_TABS } from "@/constants/settings/settingsTabs";
@@ -41,7 +41,7 @@ export function SettingsPage() {
       />
 
       {tabs.length > 1 ? (
-        <SegmentedControl
+        <ViewSwitch
           label="Settings sections"
           items={tabs}
           value={activeTab}

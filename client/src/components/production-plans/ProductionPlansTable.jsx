@@ -39,21 +39,20 @@ export function ProductionPlansTable({
       isLoading={isLoading}
       emptyAction={emptyAction}
       isEmpty={plans.length === 0}
-      headerAside={
-        <TableFilters
-          title="Plan filters"
-          activeCount={clientFilter !== PRODUCTION_PLANNER_ALL_CLIENTS ? 1 : 0}
-          leading={
-            canDelete ? <DeleteProductionPlansBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null
-          }
-        >
-          <ProductionPlanClientFilter
-            value={clientFilter}
-            onChange={onClientFilterChange}
-            clients={clients}
-            disabled={isLoading}
-          />
-        </TableFilters>
+      actions={
+        <>
+          {canDelete ? (
+            <DeleteProductionPlansBar selectedIds={selection.selectedIds} onClear={selection.clear} />
+          ) : null}
+          <TableFilters activeCount={clientFilter !== PRODUCTION_PLANNER_ALL_CLIENTS ? 1 : 0}>
+            <ProductionPlanClientFilter
+              value={clientFilter}
+              onChange={onClientFilterChange}
+              clients={clients}
+              disabled={isLoading}
+            />
+          </TableFilters>
+        </>
       }
     >
       {plans.map((plan) => (

@@ -2,9 +2,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
-import { GrowthAdDetailBackButton } from "@/components/growth/detail/GrowthAdDetailBackButton";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthAdProfileCard } from "@/components/growth/detail/GrowthAdProfileCard";
-import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDetailHeaderActions";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { AdDetailTabs } from "@/components/growth/learning/AdDetailTabs";
@@ -12,7 +11,7 @@ import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -22,13 +21,13 @@ import { buildGrowthAdDetailView } from "@/utils/growth/campaigns/growthAdsetDet
 
 // One ad, with its numbers in the chosen period
 export function GrowthAdDetailPage() {
-  const { buildAdDetailPath } = useGrowthPaths();
+  const { buildAdDetailPath, buildAdsetDetailPath } = useGrowthPaths();
   const { campaignId = "", adsetId = "", adId = "" } = useParams();
   const accounts = useGrowthSelectedAdAccount();
   const { accountId, activeAccount } = accounts;
   const platform = activeAccount?.platform ?? "meta_ads";
   const [breakdowns, setBreakdowns] = useState([]);
-  const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
+  const { range, periodProps, periodLabel } = useGrowthDateRange();
 
   // Fetch every stored day once. Another period only filters them here
   const query = useQuery({
@@ -46,24 +45,20 @@ export function GrowthAdDetailPage() {
 
   const breakdownNumbers = useAdBreakdown("ad", adId, range, breakdowns);
 
-  const backButton = (
-    <GrowthAdDetailBackButton
-      campaignId={campaignId}
-      adsetId={adsetId}
-      adAccountId={accountId}
-      platform={platform}
-    />
-  );
+  const back = {
+    to: buildAdsetDetailPath(campaignId, adsetId, accountId),
+    label: platform === "google_ads" ? "Back to ad group" : "Back to ad set",
+  };
 
   if (accounts.isLoading || (accountId && query.isPending)) {
-    return <DetailPageLoading backButton={backButton} />;
+    return <DetailPageSkeleton back={back} />;
   }
 
   if (!view) {
     return (
       <GrowthDetailError
-        backButton={backButton}
-        entity="ad"
+        back={back}
+        entity="Ad"
         message={error ?? "Ad not found."}
         onRetry={error ? retry : undefined}
       />
@@ -73,28 +68,23 @@ export function GrowthAdDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        heading={view.ad_name}
+        back={back}
         actions={
-          <GrowthDetailHeaderActions
-            backButton={backButton}
-            pager={
-              <GrowthDetailPager
-                entity="ad"
-                previousHref={page.previous_id ? buildAdDetailPath(campaignId, adsetId, page.previous_id, accountId) : null}
-                nextHref={page.next_id ? buildAdDetailPath(campaignId, adsetId, page.next_id, accountId) : null}
-              />
-            }
-            dateFilterProps={dateFilterProps}
-          />
+          <>
+            <GrowthDetailPager
+              entity="ad"
+              previousHref={
+                page.previous_id ? buildAdDetailPath(campaignId, adsetId, page.previous_id, accountId) : null
+              }
+              nextHref={page.next_id ? buildAdDetailPath(campaignId, adsetId, page.next_id, accountId) : null}
+            />
+            <PeriodPicker {...periodProps} />
+          </>
         }
       />
 
-      <AdDetailTabs
-        campaignId={campaignId}
-        adsetId={adsetId}
-        adId={adId}
-        adAccountId={accountId}
-        active="overview"
-      />
+      <AdDetailTabs campaignId={campaignId} adsetId={adsetId} adId={adId} adAccountId={accountId} active="overview" />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       {breakdownNumbers.error ? (

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteUtils";
 import { Button } from "@/components/ui/button";
 
@@ -45,7 +45,7 @@ export function BulkDeleteBar({
         </Button>
       </div>
 
-      <ConfirmationModal
+      <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title="Delete selected?"
@@ -62,7 +62,7 @@ export function BulkDeleteBar({
         <p className="text-sm font-medium text-destructive">
           {formatBulkDeleteMessage(selectedCount, singularLabel, pluralLabel)}
         </p>
-      </ConfirmationModal>
+      </ConfirmDialog>
     </>
   );
 }

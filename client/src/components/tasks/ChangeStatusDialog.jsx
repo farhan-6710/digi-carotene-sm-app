@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
 import { Input } from "@/components/ui/input";
 
@@ -18,7 +18,7 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
   const asksReviewer = action.input === "reviewer";
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open
       onOpenChange={onClose}
       title={`${action.label}?`}
@@ -38,6 +38,6 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
       {action.input === "note" ? (
         <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Reason" />
       ) : null}
-    </ConfirmationModal>
+    </ConfirmDialog>
   );
 }

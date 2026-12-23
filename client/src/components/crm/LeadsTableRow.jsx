@@ -6,7 +6,7 @@ import { formatPhone } from "@/utils/crm/leadPhoneUtils";
 import { isClosedStage } from "@/utils/crm/leadStageUtils";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowEditButton } from "@/components/shared/RowEditButton";
@@ -33,7 +33,7 @@ export function LeadsTableRow({
       case "name":
         return (
           <div className="flex min-w-0 items-center gap-3">
-            <MemberInitialsAvatar name={row.name} className="bg-muted text-muted-foreground" />
+            <PersonAvatar name={row.name} className="bg-muted text-muted-foreground" />
             <div className="min-w-0">
               <p className="truncate font-medium text-foreground">{row.name}</p>
               {row.company && row.company !== row.name && !columns.includes("company") ? (
@@ -52,7 +52,7 @@ export function LeadsTableRow({
       case "owner":
         return row.owner ? (
           <span className="flex min-w-0 items-center gap-2">
-            <MemberInitialsAvatar name={row.owner.member_name} className="size-6 text-xs" />
+            <PersonAvatar name={row.owner.member_name} className="size-6 text-xs" />
             <span className="truncate">{row.owner.member_name}</span>
           </span>
         ) : muted(null);

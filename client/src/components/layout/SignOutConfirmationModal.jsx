@@ -1,9 +1,9 @@
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 // Asks before signing out
 export function SignOutConfirmationModal({ signOut }) {
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={signOut.isOpen}
       onOpenChange={signOut.setIsOpen}
       title="Sign out?"

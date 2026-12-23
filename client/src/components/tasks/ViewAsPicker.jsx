@@ -11,10 +11,9 @@ export function ViewAsPicker({ value, selfId, onChange }) {
 
   return (
     <FilterSelect
-      label="View tasks of"
+      label="Viewing"
       value={value}
-      options={ids}
-      optionLabel={(id) => `Viewing: ${id === selfId ? "Me" : (names.get(id) ?? "…")}`}
+      options={ids.map((id) => ({ value: id, label: id === selfId ? "Me" : (names.get(id) ?? "…") }))}
       onChange={(id) => onChange(id === selfId ? "" : id)}
       isActive={value !== selfId}
       onOpenChange={members.onOpenChange}

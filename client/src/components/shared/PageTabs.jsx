@@ -2,8 +2,8 @@ import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
 
-// Slim section tabs with an underline on the active one (CRM workspace, Growth detail pages).
-export function UnderlineTabs({ label, items, activeId }) {
+// The parts of a page as links, with a line under the open one. Each part has its own address
+export function PageTabs({ label, items, activeId }) {
   return (
     <nav
       aria-label={label}
@@ -17,9 +17,9 @@ export function UnderlineTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-10 shrink-0 items-center gap-1.5 border-b-2 px-3 pt-0.5 text-sm font-medium transition-colors",
+              "inline-flex h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 pt-0.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
               active
-                ? "border-primary text-foreground"
+                ? "border-brand text-foreground"
                 : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
             )}
           >

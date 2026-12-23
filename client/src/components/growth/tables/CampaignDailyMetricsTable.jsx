@@ -42,7 +42,7 @@ export function CampaignDailyMetricsTable({
       contentMinWidthPx={layout.contentMinWidthPx}
       columns={[...leadingColumns, ...metricColumns]}
       onColumnMove={moveColumn}
-      headerAside={
+      actions={
         <MetaDailyTableOptions
           selectedColumnIds={selectedColumnIds}
           onColumnIdsChange={setColumnIds}

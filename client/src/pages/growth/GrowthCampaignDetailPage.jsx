@@ -2,9 +2,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
-import { GrowthCampaignDetailBackButton } from "@/components/growth/detail/GrowthCampaignDetailBackButton";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthCampaignProfileCard } from "@/components/growth/detail/GrowthCampaignProfileCard";
-import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDetailHeaderActions";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { CampaignDetailTabs } from "@/components/growth/learning/CampaignDetailTabs";
@@ -17,7 +16,7 @@ import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { isSyncStale } from "@/utils/growth/shared/syncAge";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -27,14 +26,14 @@ import { buildGrowthCampaignDetailView } from "@/utils/growth/campaigns/growthCa
 
 // One campaign, with its numbers in the chosen period
 export function GrowthCampaignDetailPage() {
-  const { buildCampaignDetailPath } = useGrowthPaths();
+  const { buildCampaignAnalyticsPath, buildCampaignDetailPath } = useGrowthPaths();
   const { campaignId = "" } = useParams();
   const accounts = useGrowthSelectedAdAccount();
   const { accountId, activeAccount } = accounts;
   const { refetchAd, modalProps } = useAccountRefetch();
   const platform = activeAccount?.platform ?? "meta_ads";
   const [breakdowns, setBreakdowns] = useState([]);
-  const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
+  const { range, periodProps, periodLabel } = useGrowthDateRange();
 
   // Fetch every stored day once. Another period only filters them here
   const query = useQuery({
@@ -52,17 +51,17 @@ export function GrowthCampaignDetailPage() {
 
   const breakdownNumbers = useAdBreakdown("campaign", campaignId, range, breakdowns);
 
-  const backButton = <GrowthCampaignDetailBackButton adAccountId={accountId} />;
+  const back = { to: buildCampaignAnalyticsPath(accountId), label: "Back to campaign analytics" };
 
   if (accounts.isLoading || (accountId && query.isPending)) {
-    return <DetailPageLoading backButton={backButton} />;
+    return <DetailPageSkeleton back={back} />;
   }
 
   if (!view) {
     return (
       <GrowthDetailError
-        backButton={backButton}
-        entity="campaign"
+        back={back}
+        entity="Campaign"
         message={error ?? "Campaign not found."}
         onRetry={error ? retry : undefined}
       />
@@ -72,19 +71,18 @@ export function GrowthCampaignDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        heading={view.campaign_name}
+        back={back}
         actions={
-          <GrowthDetailHeaderActions
-            backButton={backButton}
-            pager={
-              <GrowthDetailPager
-                entity="campaign"
-                previousHref={page.previous_id ? buildCampaignDetailPath(page.previous_id, accountId) : null}
-                nextHref={page.next_id ? buildCampaignDetailPath(page.next_id, accountId) : null}
-              />
-            }
-            leading={<GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />}
-            dateFilterProps={dateFilterProps}
-          />
+          <>
+            <GrowthDetailPager
+              entity="campaign"
+              previousHref={page.previous_id ? buildCampaignDetailPath(page.previous_id, accountId) : null}
+              nextHref={page.next_id ? buildCampaignDetailPath(page.next_id, accountId) : null}
+            />
+            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+            <PeriodPicker {...periodProps} />
+          </>
         }
       />
 

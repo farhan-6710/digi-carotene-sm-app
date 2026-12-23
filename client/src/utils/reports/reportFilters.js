@@ -32,14 +32,3 @@ export function withReportStatuses(searchParams, statuses) {
   return next;
 }
 
-// Switch one status on or off. Without the last one, all statuses are shown again
-export function toggleReportStatus(statuses, status) {
-  return statuses.includes(status) ? statuses.filter((entry) => entry !== status) : [...statuses, status];
-}
-
-// What is wrong with the days picked in the calendar, or null
-export function findReportRangeError(range) {
-  if (!range?.from) return "Select a start date for the report.";
-  if (range.to && range.to < range.from) return "End date must be on or after the start date.";
-  return null;
-}

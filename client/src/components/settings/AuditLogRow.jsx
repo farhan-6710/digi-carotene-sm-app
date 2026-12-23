@@ -8,7 +8,7 @@ import {
   formatAuditValue,
   isChangeRow,
 } from "@/utils/settings/auditLogUtils";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 
 // One change: who made it, what changed and when. showEntity: also name the lead or client
 export function AuditLogRow({ entry, lookups, showEntity = false }) {
@@ -21,7 +21,7 @@ export function AuditLogRow({ entry, lookups, showEntity = false }) {
 
   return (
     <li className="flex gap-3 py-3">
-      <MemberInitialsAvatar name={actorName} />
+      <PersonAvatar name={actorName} />
       <div className="min-w-0 flex-1 space-y-1 text-sm">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-medium text-foreground">{actorName}</span>

@@ -1,9 +1,9 @@
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import {
   teamMemberRoleBadgeClass,
   teamMemberRoleLabel,
 } from "@/constants/team/teamMemberRoles";
 import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
-import { UserAvatar } from "@/components/shared/UserAvatar";
 import { Button } from "@/components/ui/button";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,6 @@ import {
   getUserAvatarUrl,
   getUserDisplayName,
   getUserEmail,
-  getUserInitials,
 } from "@/utils/auth/authUserDisplay";
 import { LogOut } from "lucide-react";
 
@@ -25,22 +24,14 @@ export function AccountHeader({
   const signOut = useSignOutConfirm();
 
   const displayName = getUserDisplayName(user);
-  const initials = getUserInitials(user);
   const email = getUserEmail(user);
-  const avatarUrl = getUserAvatarUrl(user);
 
   return (
     <>
       <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
           <div className="flex min-w-0 items-start gap-4">
-            <UserAvatar
-              src={avatarUrl}
-              initials={initials}
-              alt={displayName}
-              className="size-14 shrink-0 rounded-2xl border border-border sm:size-16"
-              initialsClassName="border-0 bg-primary/15 text-xl sm:text-2xl"
-            />
+            <PersonAvatar name={displayName} src={getUserAvatarUrl(user)} className="size-14 text-xl sm:size-16" />
 
             <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
               <div className="flex flex-wrap items-center gap-2">

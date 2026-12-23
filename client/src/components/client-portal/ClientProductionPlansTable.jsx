@@ -29,9 +29,8 @@ export function ClientProductionPlansTable({
       }
       isLoading={isLoading}
       isEmpty={plans.length === 0}
-      headerAside={
+      actions={
         <TableFilters
-          title="Plan filters"
           search={
             <TableSearchInput
               value={searchQuery}

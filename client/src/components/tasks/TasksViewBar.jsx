@@ -1,7 +1,7 @@
 import { TaskSavedViewsMenu } from "@/components/tasks/TaskSavedViewsMenu";
 import { TasksListControls } from "@/components/tasks/TasksListControls";
 import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TASK_VIEW_LABELS, TASK_VIEWS } from "@/constants/tasks/taskBoard";
 
 const VIEW_ITEMS = TASK_VIEWS.map((id) => ({ id, label: TASK_VIEW_LABELS[id] }));
@@ -10,7 +10,7 @@ const VIEW_ITEMS = TASK_VIEWS.map((id) => ({ id, label: TASK_VIEW_LABELS[id] }))
 export function TasksViewBar({ list, layout }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <SegmentedControl label="View" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
+      <ViewSwitch label="View" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
       <TaskSortSelect value={list.sort} onChange={list.setSort} />
       <TaskSavedViewsMenu />
       {list.view === "list" ? (

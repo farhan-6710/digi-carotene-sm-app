@@ -1,5 +1,5 @@
 import { DeleteProjectsBar } from "@/components/projects/DeleteProjectsBar";
-import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
@@ -44,37 +44,37 @@ export function ProjectsTable({
       isLoading={isLoading}
       emptyAction={isSearching ? undefined : emptyAction}
       isEmpty={projects.length === 0}
-      headerAside={
-        <TableFilters
-          title="Project filters"
-          activeCount={statusFilter !== "active" ? 1 : 0}
-          leading={
-            canDelete ? (
-              <DeleteProjectsBar
-                selectedIds={selection.selectedIds}
-                onClear={selection.clear}
-                deleteByIds={deleteByIds}
-                deletedMessage={deletedMessage}
+      actions={
+        <>
+          {canDelete ? (
+            <DeleteProjectsBar
+              selectedIds={selection.selectedIds}
+              onClear={selection.clear}
+              deleteByIds={deleteByIds}
+              deletedMessage={deletedMessage}
+            />
+          ) : null}
+          <TableFilters
+            activeCount={statusFilter !== "active" ? 1 : 0}
+            search={
+              <TableSearchInput
+                value={searchQuery}
+                onChange={onSearchQueryChange}
+                placeholder="Search projects"
+                disabled={isLoading}
               />
-            ) : null
-          }
-          search={
-            <TableSearchInput
-              value={searchQuery}
-              onChange={onSearchQueryChange}
-              placeholder="Search projects"
+            }
+          >
+            <FilterSelect
+              label="Status"
+              value={statusFilter}
+              onChange={onStatusFilterChange}
+              options={table.statusOptions}
+              isActive={statusFilter !== "active"}
               disabled={isLoading}
             />
-          }
-        >
-          <ActiveStatusFilter
-            value={statusFilter}
-            onChange={onStatusFilterChange}
-            options={table.statusOptions}
-            disabled={isLoading}
-            placeholder="Filter projects"
-          />
-        </TableFilters>
+          </TableFilters>
+        </>
       }
     >
       {projects.map((project) => (

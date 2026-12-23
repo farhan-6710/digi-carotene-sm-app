@@ -34,28 +34,21 @@ export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPo
       emptyMessage={PROJECT_POSTS_TABLE.emptyMessage}
       isEmpty={filteredPosts.length === 0}
       count={filteredPosts.length}
-      headerAside={
-        <TableFilters
-          title="Post filters"
-          activeCount={statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0}
-          leading={
-            <>
-              {canDelete ? (
-                <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} />
-              ) : null}
-              {addPostHref ? (
-                <Button asChild size="sm" className="w-full sm:w-auto">
-                  <Link to={addPostHref}>
-                    <Plus aria-hidden="true" />
-                    Add Post
-                  </Link>
-                </Button>
-              ) : null}
-            </>
-          }
-        >
-          <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
-        </TableFilters>
+      actions={
+        <>
+          {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
+          {addPostHref ? (
+            <Button asChild size="sm">
+              <Link to={addPostHref}>
+                <Plus aria-hidden="true" />
+                Add Post
+              </Link>
+            </Button>
+          ) : null}
+          <TableFilters activeCount={statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0}>
+            <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
+          </TableFilters>
+        </>
       }
     >
       {filteredPosts.map((post) => (

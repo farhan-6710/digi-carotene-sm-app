@@ -12,21 +12,21 @@ import {
   buildPostsTopClients,
   buildStatusBreakdown,
 } from "@/utils/analytics/postsAnalyticsCompute";
-import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
+import { getPeriodRange } from "@/utils/shared/periodUtils";
 
 // The Posts tab: posts by status, platform, month and client, and the activity of this year
-export function PostsAnalyticsPanel({ posts, allPosts, filter, periodLabel }) {
+export function PostsAnalyticsPanel({ posts, allPosts, period, periodLabel }) {
   const view = useMemo(() => {
     return {
       topClients: buildPostsTopClients(posts),
       statusBreakdown: buildStatusBreakdown(posts),
       platforms: buildPlatformDistribution(posts),
-      trend: buildMonthlyTrend(posts, resolveDateFiltersRange(filter)),
+      trend: buildMonthlyTrend(posts, getPeriodRange(period)),
     };
-  }, [posts, filter]);
+  }, [posts, period]);
 
   const scopeLabel =
-    filter.mode === "all" ? "All scheduled posts." : `Posts in ${periodLabel.toLowerCase()}.`;
+    period.mode === "all" ? "All scheduled posts." : `Posts in ${periodLabel.toLowerCase()}.`;
 
   return (
     <PageContent className="space-y-6">

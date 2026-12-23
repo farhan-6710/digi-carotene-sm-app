@@ -8,7 +8,12 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 export function TasksListControls({ groupBy, onGroupByChange, columnIds, onColumnIdsChange }) {
   return (
     <>
-      <FilterSelect label="Group by" value={groupBy} options={TASK_GROUPS} optionLabel={(id) => TASK_GROUP_LABELS[id]} onChange={onGroupByChange} />
+      <FilterSelect
+        label="Group"
+        value={groupBy}
+        options={TASK_GROUPS.map((id) => ({ value: id, label: TASK_GROUP_LABELS[id] }))}
+        onChange={onGroupByChange}
+      />
       <div className="hidden md:block">
         <FilterMenu
           label="Columns"

@@ -61,7 +61,7 @@ export function ClientsManagementPage() {
       actions={
         canCreate ? (
           <Button onClick={() => openForm(null)}>
-            <Plus className="mr-2 size-4" />
+            <Plus />
             Add Client
           </Button>
         ) : null

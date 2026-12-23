@@ -8,7 +8,6 @@ import { CampaignTabComingSoon } from "@/components/growth/learning/CampaignTabC
 import { campaignPlaceholderCopy, resolveCampaignPlaceholderTab } from "@/constants/growth/learning/campaignDetailTabs";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
 // A tab of a campaign that is not built yet: changes, alerts, structure or settings
 export function GrowthCampaignTabPlaceholderPage() {
@@ -18,16 +17,12 @@ export function GrowthCampaignTabPlaceholderPage() {
   const { buildCampaignAnalyticsPath } = useGrowthPaths();
   const tab = resolveCampaignPlaceholderTab(pathname);
 
-  const backPath = buildCampaignAnalyticsPath(accountId);
+  const back = { to: buildCampaignAnalyticsPath(accountId), label: "Back to campaigns" };
 
   if (!tab) {
     return (
       <PageContent>
-        <PageHeader
-          actions={
-            <BackLinkButton to={backPath} label="Back to campaigns" />
-          }
-        />
+        <PageHeader heading="Campaign" back={back} />
         <ErrorBanner message="Unknown campaign tab." />
       </PageContent>
     );
@@ -40,16 +35,10 @@ export function GrowthCampaignTabPlaceholderPage() {
       <PageHeader
         heading={copy.title.replace(" coming soon", "")}
         description="Placeholder until this campaign tab is built."
-        actions={
-          <BackLinkButton to={backPath} label="Back" />
-        }
+        back={back}
       />
 
-      <CampaignDetailTabs
-        campaignId={campaignId}
-        adAccountId={accountId}
-        active={tab}
-      />
+      <CampaignDetailTabs campaignId={campaignId} adAccountId={accountId} active={tab} />
 
       <CampaignTabComingSoon tab={tab} />
     </PageContent>

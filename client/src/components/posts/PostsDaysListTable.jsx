@@ -52,7 +52,7 @@ export function PostsDaysListTable({ year, month, isLoading, listRange, postsByD
       isLoading={isLoading}
       isEmpty={days.length === 0}
       count={days.length}
-      headerAside={<PostStatusLegend />}
+      actions={<PostStatusLegend />}
     >
       {days.map((day) => (
         <PostsDaysListTableRow

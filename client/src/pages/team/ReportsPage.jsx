@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
+import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { PERIOD_PRESETS } from "@/constants/shared/periods";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ReportDateRangePicker } from "@/components/reports/ReportDateRangePicker";
 import { ReportStatCards } from "@/components/reports/ReportStatCards";
 import { ReportsTable } from "@/components/reports/ReportsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -20,6 +22,9 @@ import { buildReportStatCards } from "@/utils/reports/reportStatCards";
 import { buildClientReportSummaries } from "@/utils/reports/reportsUtils";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
+// A report needs a first and a last day, so there is no "All"
+const REPORT_PRESETS = PERIOD_PRESETS.filter((preset) => preset.value.mode !== "all");
+
 // The posts per client for a date range. The address holds the range and the statuses, so a report can be shared
 export function ReportsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -35,7 +40,8 @@ export function ReportsPage() {
     enabled: Boolean(range),
   });
 
-  const applyRange = (newRange) => {
+  const applyPeriod = (period) => {
+    const newRange = getPeriodRange(period);
     setSearchParams((current) => withReportRange(current, newRange), { replace: true });
     // The same days again: load them once more
     if (serializeUrlDate(newRange.from) === from && serializeUrlDate(newRange.to) === to) void posts.refetch();
@@ -51,7 +57,7 @@ export function ReportsPage() {
     <PageLayout
       heading="Reports"
       description="View client post activity for any date range. Results are sorted by clients with the most posted content first."
-      actions={<ReportDateRangePicker range={range} onApply={applyRange} isLoading={posts.isLoading} />}
+      actions={<PeriodPicker value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />}
     >
       {posts.isLoading ? <LoadingSkeleton>{statCards}</LoadingSkeleton> : statCards}
 

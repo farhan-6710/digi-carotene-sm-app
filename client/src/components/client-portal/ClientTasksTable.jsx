@@ -31,7 +31,7 @@ export function ClientTasksTable({
       }
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
-      filters={
+      actions={
         <TaskListFilters
           isLoading={isLoading}
           searchQuery={searchQuery}

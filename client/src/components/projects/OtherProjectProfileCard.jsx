@@ -1,5 +1,4 @@
 import { format } from "date-fns";
-import { ProfileCardHeader } from "@/components/shared/ProfileCardHeader";
 import { Link } from "react-router";
 
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
@@ -55,11 +54,9 @@ export function OtherProjectProfileCard({
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
-      <ProfileCardHeader eyebrow="Project profile" title={project.project_name}>
-        {project.description?.trim() ? (
-          <p className="whitespace-pre-wrap text-sm text-muted-foreground">{project.description}</p>
-        ) : null}
-      </ProfileCardHeader>
+      {project.description?.trim() ? (
+        <p className="border-b px-4 py-4 whitespace-pre-wrap text-muted-foreground sm:px-5">{project.description}</p>
+      ) : null}
 
       <div className="grid gap-px bg-border sm:grid-cols-2">
         {details.map((item) => (

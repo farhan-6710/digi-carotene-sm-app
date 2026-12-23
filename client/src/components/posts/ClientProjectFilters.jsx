@@ -26,9 +26,7 @@ export function ClientProjectFilters({
 
   const projectOptions = useMemo(() => {
     const shownProjects =
-      selectedClientIds.length > 0
-        ? projects.filter((p) => selectedClientIds.includes(p.client_id))
-        : projects;
+      selectedClientIds.length > 0 ? projects.filter((p) => selectedClientIds.includes(p.client_id)) : projects;
 
     return [...shownProjects]
       .sort((a, b) => a.project_name.localeCompare(b.project_name))
@@ -39,7 +37,7 @@ export function ClientProjectFilters({
   }, [projects, selectedClientIds]);
 
   return (
-    <div className="grid w-full min-w-0 gap-2 sm:w-auto sm:grid-cols-[repeat(2,minmax(11rem,14rem))]">
+    <>
       <MultiSelect
         value={selectedClientIds}
         onChange={onClientChange}
@@ -54,6 +52,6 @@ export function ClientProjectFilters({
         placeholder="All projects"
         emptyMessage="No projects available."
       />
-    </div>
+    </>
   );
 }

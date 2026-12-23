@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { ClockAlert, UserPlus } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -38,7 +37,6 @@ export function TeamCrmStatCards() {
             label: "New leads today",
             value: countText(counts.data?.new_today),
             description: "Created since this morning (IST)",
-            icon: UserPlus,
             href: TODAY_PATH,
           },
           {
@@ -46,7 +44,6 @@ export function TeamCrmStatCards() {
             label: "Overdue follow-ups",
             value: countText(counts.data?.overdue),
             description: "Open leads whose next step is past due",
-            icon: ClockAlert,
             href: TODAY_PATH,
           },
         ]}

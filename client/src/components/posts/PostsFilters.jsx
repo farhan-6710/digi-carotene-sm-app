@@ -1,10 +1,12 @@
 import { ClientProjectFilters } from "@/components/posts/ClientProjectFilters";
 import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
-import { PostsDateRangeFilter } from "@/components/posts/PostsDateRangeFilter";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 
-// The filters of the Postings Calendar. filters: from usePostsFilterParams. The date range is only for the list
+const ALL_DATES = { mode: "all" };
+
+// The filters of the Postings Calendar. filters: from usePostsFilterParams. The dates are only for the list
 export function PostsFilters({ projects, filters, listView, listRange, onListRangeChange }) {
   const activeCount =
     filters.selectedClientIds.length +
@@ -13,13 +15,7 @@ export function PostsFilters({ projects, filters, listView, listRange, onListRan
     (listView && listRange ? 1 : 0);
 
   return (
-    <TableFilters
-      title="Posting filters"
-      description="Filter the calendar or list by client, project, and status."
-      activeCount={activeCount}
-      filterCount={listView ? 4 : 3}
-      className="w-full"
-    >
+    <TableFilters activeCount={activeCount}>
       <ClientProjectFilters
         projects={projects}
         selectedClientIds={filters.selectedClientIds}
@@ -28,7 +24,15 @@ export function PostsFilters({ projects, filters, listView, listRange, onListRan
         onProjectChange={filters.setSelectedProjectIds}
       />
       <PostStatusFilter value={filters.statusFilter} onChange={filters.setStatusFilter} />
-      {listView ? <PostsDateRangeFilter range={listRange} onChange={onListRangeChange} /> : null}
+      {listView ? (
+        <PeriodPicker
+          label="Dates"
+          value={listRange ? { mode: "range", ...listRange } : ALL_DATES}
+          onChange={(period) => onListRangeChange(period.mode === "all" ? null : period)}
+          presets={[{ value: ALL_DATES, label: "All dates" }]}
+          hasMonths={false}
+        />
+      ) : null}
     </TableFilters>
   );
 }

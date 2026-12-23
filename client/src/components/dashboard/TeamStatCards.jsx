@@ -10,7 +10,7 @@ import { buildTeamStatCards } from "@/utils/dashboard/teamStatCards";
 
 // How many team members, active clients, posts and due posts there are.
 // When a list fails, only its cards have no number
-export function TeamStatCards({ filter }) {
+export function TeamStatCards({ period }) {
   // Fetch everything that is counted
   const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
@@ -24,7 +24,7 @@ export function TeamStatCards({ filter }) {
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
       <StatsCards
-        cards={buildTeamStatCards({ teamMembers: teamMembers.data, clients: clients.data, posts: posts.data, filter })}
+        cards={buildTeamStatCards({ teamMembers: teamMembers.data, clients: clients.data, posts: posts.data, period })}
         isLoading={lists.some((list) => list.isPending)}
       />
     </>

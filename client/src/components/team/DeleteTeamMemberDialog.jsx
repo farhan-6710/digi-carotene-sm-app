@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTeamMember } from "@/services/team/teamMembersService";
 import { showToast } from "@/utils/shared/showToast";
@@ -39,7 +39,7 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
 
   return (
     <>
-      <ConfirmationModal
+      <ConfirmDialog
         open={open && !isStillLinked}
         onOpenChange={changeOpen}
         title="Remove Team Member?"
@@ -50,7 +50,7 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
         onConfirm={() => deleteMutation.mutate()}
       />
 
-      <ConfirmationModal
+      <ConfirmDialog
         open={open && isStillLinked}
         onOpenChange={changeOpen}
         title="End work and remove?"
@@ -64,7 +64,7 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
           Active projects they manage will be deactivated. Their tasks will be
           marked completed. Plans and seats will be ended or reassigned.
         </p>
-      </ConfirmationModal>
+      </ConfirmDialog>
     </>
   );
 }

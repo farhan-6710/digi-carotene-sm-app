@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Input } from "@/components/ui/input";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -14,7 +14,7 @@ export function RescheduleDialog({ task, isSaving, onClose, onConfirm }) {
   }
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open
       onOpenChange={onClose}
       title="Move overdue task?"
@@ -24,6 +24,6 @@ export function RescheduleDialog({ task, isSaving, onClose, onConfirm }) {
       onConfirm={confirm}
     >
       <Input value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Reason" />
-    </ConfirmationModal>
+    </ConfirmDialog>
   );
 }

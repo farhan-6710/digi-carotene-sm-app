@@ -4,7 +4,7 @@ import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
-import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons";
+import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { cn } from "@/lib/utils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
@@ -49,7 +49,7 @@ export function ProjectsTableRow({
         onClick={stopRowClick}
         onKeyDown={(event) => event.stopPropagation()}
       >
-        <SocialPlatformButtons socials={project.socials} />
+        <SocialProfileLinks socials={project.socials} />
       </div>
 
       <div className="text-sm text-muted-foreground">

@@ -1,7 +1,7 @@
 import { useLocation } from "react-router";
 
 import { CRM_TABS } from "@/constants/crm/navigation";
-import { UnderlineTabs } from "@/components/shared/UnderlineTabs";
+import { PageTabs } from "@/components/shared/PageTabs";
 
 // CRM title, the active section's one-line purpose, section actions, and the underline tab bar
 export function CrmPageHeader({ actionsRef }) {
@@ -12,12 +12,12 @@ export function CrmPageHeader({ actionsRef }) {
     <header className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold">CRM</h1>
-          {active ? <p className="mt-1 text-sm text-muted-foreground">{active.description}</p> : null}
+          <h1 className="page-title">CRM</h1>
+          {active ? <p className="mt-2 text-muted-foreground">{active.description}</p> : null}
         </div>
         <div ref={actionsRef} className="flex flex-wrap items-center gap-2 empty:hidden" />
       </div>
-      <UnderlineTabs
+      <PageTabs
         label="CRM sections"
         items={CRM_TABS.map(({ label, to, Icon }) => ({ id: to, label, to, icon: Icon }))}
         activeId={active?.to}

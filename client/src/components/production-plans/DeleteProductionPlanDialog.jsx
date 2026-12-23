@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deleteProductionPlan } from "@/services/production-plans/productionPlansService";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeleteProductionPlanDialog({ plan, open, onOpenChange, onDeleted
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Delete production plan?"

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteLeadActivity, deleteLeadNote } from "@/services/crm/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -23,7 +23,7 @@ export function DeleteTimelineEntryDialog({ entry, onClose }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={entry !== null}
       onOpenChange={onClose}
       title="Delete this entry?"

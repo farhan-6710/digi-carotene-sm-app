@@ -1,18 +1,23 @@
-import { FILTER_TRIGGER_CLASS } from "@/constants/shared/filterControls";
-import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
-// One-choice filter or sort (shadcn Select, compact). The first option is usually the "all" placeholder.
-export function FilterSelect({ label, value, options, optionLabel, onChange, onOpenChange, disabled = false, isActive = false }) {
+// A filter or an order with one choice. The button reads "Status: Active". isActive: it differs from the default
+export function FilterSelect({ label, value, options, onChange, onOpenChange, disabled = false, isActive = false }) {
   return (
     <Select value={value} onValueChange={onChange} onOpenChange={onOpenChange} disabled={disabled}>
-      <SelectTrigger className={cn(FILTER_TRIGGER_CLASS, "md:max-w-60", isActive && "border-primary bg-primary/10 text-primary")} aria-label={label}>
-        <SelectValue />
+      <SelectTrigger
+        size="sm"
+        aria-label={label}
+        className={cn("max-w-60 min-w-32", isActive && "border-primary bg-secondary text-secondary-foreground")}
+      >
+        <span className="min-w-0 truncate">
+          {label}: <SelectValue />
+        </span>
       </SelectTrigger>
       <SelectContent className="max-h-72">
         {options.map((option) => (
-          <SelectItem key={option} value={option}>
-            {optionLabel(option)}
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
           </SelectItem>
         ))}
       </SelectContent>

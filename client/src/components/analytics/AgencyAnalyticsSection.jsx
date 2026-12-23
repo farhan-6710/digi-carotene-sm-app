@@ -13,10 +13,10 @@ import { fetchAllPosts } from "@/services/posts/postsService";
 import { fetchAllProjects } from "@/services/projects/projectsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
-import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
+import { getPeriodRange } from "@/utils/shared/periodUtils";
 
 // The open tab of Analytics. Everything loads once, here, so changing the tab or the period loads nothing
-export function AgencyAnalyticsSection({ activeTab, filter, periodLabel }) {
+export function AgencyAnalyticsSection({ activeTab, period, periodLabel }) {
   // Fetch every post, client, project and team member
   const posts = useQuery({ queryKey: QUERY_KEYS.ALL_POSTS, queryFn: fetchAllPosts });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
@@ -25,9 +25,9 @@ export function AgencyAnalyticsSection({ activeTab, filter, periodLabel }) {
 
   // The posts planned in the chosen period, the same ones that the dashboard counts
   const postsInPeriod = useMemo(() => {
-    const range = resolveDateFiltersRange(filter);
+    const range = getPeriodRange(period);
     return range && posts.data ? filterPostsByDateRange(posts.data, range) : posts.data;
-  }, [posts.data, filter]);
+  }, [posts.data, period]);
 
   // Only the lists that the open tab shows can hide it
   const listsOfTab = {
@@ -55,8 +55,8 @@ export function AgencyAnalyticsSection({ activeTab, filter, periodLabel }) {
     if (activeTab === "employees") {
       return <EmployeesAnalyticsPanel {...shared} projects={projects.data} teamMembers={teamMembers.data} />;
     }
-    if (activeTab === "agency") return <AgencyAnalyticsPanel {...shared} filter={filter} />;
-    return <PostsAnalyticsPanel {...shared} filter={filter} allPosts={posts.data} />;
+    if (activeTab === "agency") return <AgencyAnalyticsPanel {...shared} period={period} />;
+    return <PostsAnalyticsPanel {...shared} period={period} allPosts={posts.data} />;
   };
 
   return (

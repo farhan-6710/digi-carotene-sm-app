@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deleteTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
@@ -23,7 +23,7 @@ export function DeleteTaskDialog({ taskId, isSubtask = false, open, onOpenChange
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title={`Delete ${name}?`}

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 
 // Asks before something that cannot be undone. It stays open while `loading`
-export function ConfirmationModal({
+export function ConfirmDialog({
   open,
   onOpenChange,
   title,

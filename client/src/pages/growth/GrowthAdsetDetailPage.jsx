@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthAdsetProfileCard } from "@/components/growth/detail/GrowthAdsetProfileCard";
-import { GrowthDetailHeaderActions } from "@/components/growth/detail/GrowthDetailHeaderActions";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { AdsetDetailTabs } from "@/components/growth/learning/AdsetDetailTabs";
@@ -11,8 +11,7 @@ import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -28,7 +27,7 @@ export function GrowthAdsetDetailPage() {
   const { accountId, activeAccount } = accounts;
   const platform = activeAccount?.platform ?? "meta_ads";
   const [breakdowns, setBreakdowns] = useState([]);
-  const { range, dateFilterProps, periodLabel } = useGrowthDateRange();
+  const { range, periodProps, periodLabel } = useGrowthDateRange();
 
   // Fetch every stored day once. Another period only filters them here
   const query = useQuery({
@@ -46,19 +45,17 @@ export function GrowthAdsetDetailPage() {
 
   const breakdownNumbers = useAdBreakdown("adset", adsetId, range, breakdowns);
 
-  const backButton = (
-    <BackLinkButton to={buildCampaignDetailPath(campaignId, accountId)} label="Back to campaign" />
-  );
+  const back = { to: buildCampaignDetailPath(campaignId, accountId), label: "Back to campaign" };
 
   if (accounts.isLoading || (accountId && query.isPending)) {
-    return <DetailPageLoading backButton={backButton} />;
+    return <DetailPageSkeleton back={back} />;
   }
 
   if (!view) {
     return (
       <GrowthDetailError
-        backButton={backButton}
-        entity={platform === "google_ads" ? "ad group" : "ad set"}
+        back={back}
+        entity={platform === "google_ads" ? "Ad group" : "Ad set"}
         message={error ?? (platform === "google_ads" ? "Ad group not found." : "Ad set not found.")}
         onRetry={error ? retry : undefined}
       />
@@ -68,27 +65,21 @@ export function GrowthAdsetDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        heading={view.adset_name}
+        back={back}
         actions={
-          <GrowthDetailHeaderActions
-            backButton={backButton}
-            pager={
-              <GrowthDetailPager
-                entity={platform === "google_ads" ? "ad group" : "ad set"}
-                previousHref={page.previous_id ? buildAdsetDetailPath(campaignId, page.previous_id, accountId) : null}
-                nextHref={page.next_id ? buildAdsetDetailPath(campaignId, page.next_id, accountId) : null}
-              />
-            }
-            dateFilterProps={dateFilterProps}
-          />
+          <>
+            <GrowthDetailPager
+              entity={platform === "google_ads" ? "ad group" : "ad set"}
+              previousHref={page.previous_id ? buildAdsetDetailPath(campaignId, page.previous_id, accountId) : null}
+              nextHref={page.next_id ? buildAdsetDetailPath(campaignId, page.next_id, accountId) : null}
+            />
+            <PeriodPicker {...periodProps} />
+          </>
         }
       />
 
-      <AdsetDetailTabs
-        campaignId={campaignId}
-        adsetId={adsetId}
-        adAccountId={accountId}
-        active="overview"
-      />
+      <AdsetDetailTabs campaignId={campaignId} adsetId={adsetId} adAccountId={accountId} active="overview" />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       {breakdownNumbers.error ? (

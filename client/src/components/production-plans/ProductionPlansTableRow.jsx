@@ -2,7 +2,7 @@ import { format } from "date-fns";
 
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
-import { MobileColumnLabel } from "@/components/shared/MobileColumnLabel";
+import { MobileColumnLabel } from "@/components/production-plans/MobileColumnLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";

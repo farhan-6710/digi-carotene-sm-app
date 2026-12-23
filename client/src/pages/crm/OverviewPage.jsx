@@ -5,25 +5,24 @@ import { CrmSection } from "@/components/crm/CrmSection";
 import { SalesFilterBar } from "@/components/crm/overview/SalesFilterBar";
 import { SalesNumbers } from "@/components/crm/overview/SalesNumbers";
 import { SalesDashboardSkeleton } from "@/components/crm/skeletons/SalesDashboardSkeleton";
-import { DateFilters } from "@/components/shared/DateFilters";
-import { TableFilters } from "@/components/shared/TableFilters";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useOverviewFilters } from "@/hooks/crm/useOverviewFilters";
-import { useDateFilters } from "@/hooks/shared/useDateFilters";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
 
 // CRM → Overview: what needs action now, the results of a period, and the reasons behind them
 export function OverviewPage() {
-  // The period is null for "All time"
-  const { filter, resolvedRange: period, periodLabel, dateFilterProps } = useDateFilters();
+  // The range is null for "All"
+  const { period, range, periodLabel, periodProps } = usePeriod();
   const { filters, canViewTeam, setOwnerIds, setSources } = useOverviewFilters();
   const config = useCrmConfig();
   const members = useCrmMembers();
-  const from = period?.from.toISOString();
-  const to = period?.to.toISOString();
+  const from = range?.from.toISOString();
+  const to = range?.to.toISOString();
 
   // Fetch the leads, stage changes and activities of the period using the sales overview API
   const overview = useQuery({
@@ -41,16 +40,14 @@ export function OverviewPage() {
     void members.reload();
   };
 
-  const isThisMonth = filter.mode === "period" && filter.period === "this_month";
+  const isThisMonth = period.period === "this_month";
   const sourceOptions = config.picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
   return (
     <CrmSection error={error} onRetry={reload}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-end gap-3">
-          <TableFilters title="Date filters" activeCount={1} className="w-full sm:w-auto">
-            <DateFilters {...dateFilterProps} />
-          </TableFilters>
+          <PeriodPicker {...periodProps} />
           <SalesFilterBar
             ownerIds={filters.ownerIds}
             sources={filters.sources}
@@ -77,7 +74,7 @@ export function OverviewPage() {
           to see sales numbers here.
         </div>
       ) : (
-        <SalesNumbers overview={overview.data} scope={{ filters, period, isThisMonth }} members={members} />
+        <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
       )}
     </CrmSection>
   );

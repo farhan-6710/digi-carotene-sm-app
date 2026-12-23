@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { inviteClient } from "@/services/clients/clientsService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
@@ -18,7 +18,7 @@ export function InviteClientDialog({ client, open, onOpenChange }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Invite to portal?"

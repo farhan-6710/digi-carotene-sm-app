@@ -1,77 +1,68 @@
 import { Children, useState } from "react";
 import { ListFilter } from "lucide-react";
 
-import { MobileFilters } from "@/components/shared/MobileFilters";
-import { MoreFilters } from "@/components/shared/MoreFilters";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { SHEET_FILTER_THRESHOLD } from "@/constants/shared/filterControls";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
-// The search field and the filters above a table. On a phone, more than two filters move behind a Filters button;
-// the search stays outside, so the results change while typing
-export function TableFilters({
-  children,
-  search,
-  activeCount = 0,
-  filterCount: filterCountProp,
-  title = "Filters",
-  description,
-  className,
-  leading,
-  more,
-  moreActiveCount = 0,
-}) {
-  const [open, setOpen] = useState(false);
-  const filterCount =
-    filterCountProp ?? Children.toArray(children).filter(Boolean).length;
-  const useSheet = filterCount > SHEET_FILTER_THRESHOLD;
+// The search and one Filter button above a list. The filters inside (children) open in a popover, on a phone in a
+// sheet, and work at once. activeCount: how many of them differ from their default
+export function TableFilters({ search, activeCount = 0, children }) {
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const hasFilters = Children.toArray(children).length > 0;
+  const buttonClass = activeCount > 0 && "border-primary bg-secondary text-secondary-foreground";
+  const buttonText = (
+    <>
+      <ListFilter aria-hidden="true" />
+      {activeCount > 0 ? `Filter · ${activeCount}` : "Filter"}
+    </>
+  );
 
   return (
-    <div
-      className={cn(
-        "flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center",
-        className,
-      )}
-    >
-      {leading}
+    <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
       {search}
 
-      {filterCount === 0 ? null : useSheet ? (
+      {hasFilters ? (
         <>
-          <div className="hidden min-w-0 flex-wrap items-center gap-2 md:flex">
-            {children}
-            {more ? <MoreFilters activeCount={moreActiveCount}>{more}</MoreFilters> : null}
-          </div>
-
-          <div className="md:hidden">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full sm:w-auto"
-              onClick={() => setOpen(true)}
-            >
-              <ListFilter className="size-4" />
-              Filters
-              {activeCount > 0 ? (
-                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
-                  {activeCount}
-                </span>
-              ) : null}
-            </Button>
-            <MobileFilters
-              open={open}
-              onOpenChange={setOpen}
-              title={title}
-              description={description}
-            >
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button type="button" variant="outline" size="sm" className={cn("hidden md:inline-flex", buttonClass)}>
+                {buttonText}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="*:w-full *:max-w-none">
               {children}
-              {more}
-            </MobileFilters>
-          </div>
+            </PopoverContent>
+          </Popover>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className={cn("md:hidden", buttonClass)}
+            onClick={() => setIsSheetOpen(true)}
+          >
+            {buttonText}
+          </Button>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetContent side="bottom">
+              <SheetHeader>
+                <SheetTitle>Filter</SheetTitle>
+                <SheetDescription className="sr-only">The list changes at once.</SheetDescription>
+              </SheetHeader>
+              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5 *:w-full *:max-w-none">
+                {children}
+              </div>
+              <SheetFooter>
+                <Button type="button" onClick={() => setIsSheetOpen(false)}>
+                  Done
+                </Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
         </>
-      ) : (
-        <div className="flex min-w-0 flex-wrap items-center gap-2">{children}</div>
-      )}
+      ) : null}
     </div>
   );
 }

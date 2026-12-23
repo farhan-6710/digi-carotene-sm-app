@@ -1,7 +1,7 @@
 import { format, getDaysInMonth, subMonths } from "date-fns";
 
-// A month as `{ year, month }`, with January as 1.
-export const toMonth = (date) => ({ year: date.getFullYear(), month: date.getMonth() + 1 });
+// A month as PeriodPicker gives it, with January as 1.
+const toMonth = (date) => ({ mode: "month", year: date.getFullYear(), month: date.getMonth() + 1 });
 
 // The months to compare at first: this month and the one before it.
 export const getFirstMonths = (today = new Date()) => ({

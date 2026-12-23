@@ -11,8 +11,7 @@ import { ClientSalesHistoryPanel } from "@/components/clients/ClientSalesHistory
 import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
@@ -25,7 +24,7 @@ import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsS
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { goBack } from "@/utils/shared/goBack";
 
-const backButton = <BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />;
+const back = { to: CLIENTS_MANAGEMENT_PATH, label: "Back to clients" };
 
 // One client: profile, account, sales history, projects and production plans
 export function ClientDetailPage() {
@@ -61,12 +60,12 @@ export function ClientDetailPage() {
   const error = queries.find((query) => query.isError)?.error;
   const reload = () => queries.forEach((query) => void query.refetch());
 
-  if (queries.some((query) => query.isPending)) return <DetailPageLoading backButton={backButton} />;
+  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} />;
 
   if (!client || queries.some((query) => query.isLoadingError)) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Client" back={back} />
         <ErrorBanner message={error?.message ?? "Client not found."} onRetry={reload} />
       </section>
     );
@@ -75,7 +74,8 @@ export function ClientDetailPage() {
   return (
     <PageContent>
       <PageHeader
-        backButton={backButton}
+        heading={client.client_name}
+        back={back}
         actions={
           <ClientDetailActions
             client={client}

@@ -5,7 +5,7 @@ import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks"
 import { ClientUpcomingPosts } from "@/components/client-portal/ClientUpcomingPosts";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
@@ -49,7 +49,7 @@ export function ClientDashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <PageHeader
+          <SectionHeading
             heading="Upcoming posts"
             actions={
               <Link to={CLIENT_POSTS_PATH} className="text-xs font-semibold text-primary hover:underline">
@@ -66,7 +66,7 @@ export function ClientDashboardPage() {
         </div>
 
         <div className="space-y-4">
-          <PageHeader heading="Social profiles" />
+          <SectionHeading heading="Social profiles" />
           {smProjects.error ? (
             <ErrorBanner message={smProjects.error.message} onRetry={() => void smProjects.refetch()} />
           ) : null}

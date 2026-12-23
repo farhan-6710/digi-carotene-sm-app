@@ -2,30 +2,31 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectDetailActions } from "@/components/projects/ProjectDetailActions";
-import { ProjectDetailHeaderActions } from "@/components/projects/ProjectDetailHeaderActions";
 import { ProjectFormDialog } from "@/components/projects/ProjectFormDialog";
 import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
 import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
 import { ProjectSocialsDialog } from "@/components/projects/ProjectSocialsDialog";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useDateFilters } from "@/hooks/shared/useDateFilters";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
 import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
-import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
 import { goBack } from "@/utils/shared/goBack";
 
 const NO_POSTS = [];
+
+const back = { to: PROJECTS_MANAGEMENT_PATH, label: "Back to SM projects" };
 
 // One social media project: profile with post counts, posts, tasks and chat
 export function ProjectDetailPage() {
@@ -34,7 +35,7 @@ export function ProjectDetailPage() {
   const location = useLocation();
   const { teamMemberId } = useAuth();
   const { can, canFullyEditProject, canEditProjectSocials, seesAllProjects } = usePermissions();
-  const { filter, dateFilterProps } = useDateFilters();
+  const { range, periodProps } = usePeriod();
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the project with its posts and team members
@@ -47,13 +48,10 @@ export function ProjectDetailPage() {
   const error = detail.error?.message;
 
   // The posts in the chosen period
-  const shownPosts = useMemo(() => {
-    const range = resolveDateFiltersRange(filter);
-    return range ? filterPostsByDateRange(posts, range) : posts;
-  }, [filter, posts]);
+  const shownPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
   if (detail.isPending) {
-    return <DetailPageLoading backButton={<BackLinkButton to={PROJECTS_MANAGEMENT_PATH} label="Back to SM projects" />} />;
+    return <DetailPageSkeleton back={back} />;
   }
 
   // A task can make a project readable for someone who does not work on it. This page is only for its own people
@@ -65,7 +63,7 @@ export function ProjectDetailPage() {
   if (!canViewProject) {
     return (
       <section className="space-y-4">
-        <ProjectDetailHeaderActions dateFilterProps={dateFilterProps} />
+        <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
       </section>
     );
@@ -75,7 +73,16 @@ export function ProjectDetailPage() {
 
   return (
     <PageContent>
-      <ProjectDetailHeaderActions dateFilterProps={dateFilterProps} />
+      <PageHeader
+        heading={project.project_name}
+        back={back}
+        actions={
+          <>
+            <ProjectDetailActions project={project} onEdit={() => setIsFormOpen(true)} />
+            <PeriodPicker {...periodProps} />
+          </>
+        }
+      />
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
@@ -83,7 +90,6 @@ export function ProjectDetailPage() {
         project={project}
         postStats={buildProjectPostStats(shownPosts)}
         teamMembers={detail.data.teamMembers}
-        actions={<ProjectDetailActions project={project} onEdit={() => setIsFormOpen(true)} />}
       />
 
       {can("posts.read") ? (

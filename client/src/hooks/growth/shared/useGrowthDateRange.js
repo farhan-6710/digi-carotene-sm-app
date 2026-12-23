@@ -1,19 +1,15 @@
 import { useMemo } from "react";
 
-import { useDateFilters } from "@/hooks/shared/useDateFilters";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-// Bridges DateFilters into a `{ from, to }` range growth queries can use.
+// The chosen period with `range` as two days in text, { from, to }, or {} for "All"
 export function useGrowthDateRange() {
-  const { resolvedRange, dateFilterProps, periodLabel } = useDateFilters();
-
-  const fromKey = resolvedRange ? serializeUrlDate(resolvedRange.from) : "";
-  const toKey = resolvedRange ? serializeUrlDate(resolvedRange.to) : "";
-
+  const { range: days, periodProps, periodLabel } = usePeriod();
   const range = useMemo(
-    () => (fromKey && toKey ? { from: fromKey, to: toKey } : {}),
-    [fromKey, toKey],
+    () => (days ? { from: serializeUrlDate(days.from), to: serializeUrlDate(days.to) } : {}),
+    [days],
   );
 
-  return { range, dateFilterProps, periodLabel };
+  return { range, periodProps, periodLabel };
 }

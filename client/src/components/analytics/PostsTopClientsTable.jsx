@@ -15,7 +15,7 @@ export function PostsTopClientsTable({ clients }) {
       columns={POSTS_TOP_CLIENTS_TABLE.columns}
       emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}
       isEmpty={clients.length === 0}
-      headerAside={
+      actions={
         <Link to={POSTS_MANAGEMENT_PATH} className="w-full text-sm font-medium text-primary hover:underline sm:w-auto">
           View all <span aria-hidden="true">↗</span>
         </Link>

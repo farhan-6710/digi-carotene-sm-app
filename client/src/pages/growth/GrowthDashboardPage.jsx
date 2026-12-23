@@ -1,8 +1,8 @@
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { GrowthOrganicAccountSelect } from "@/components/growth/accounts/GrowthOrganicAccountSelect";
 import { FacebookOverview } from "@/components/growth/overview/FacebookOverview";
 import { InstagramOverview } from "@/components/growth/overview/InstagramOverview";
-import { GrowthPageFilterActions } from "@/components/growth/shared/GrowthPageFilterActions";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
@@ -17,7 +17,7 @@ import { PageHeader } from "@/components/shared/PageHeader";
 
 // The followers and the posts of one Instagram or Facebook account in the chosen period
 export function GrowthDashboardPage() {
-  const { range, dateFilterProps } = useGrowthDateRange();
+  const { range, periodProps } = useGrowthDateRange();
   const { refetchOrganic, modalProps } = useAccountRefetch();
   const accounts = useGrowthSelectedOrganicAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
@@ -35,19 +35,13 @@ export function GrowthDashboardPage() {
         }
         actions={
           hasAccounts ? (
-            <GrowthPageFilterActions
-              accountSelect={<GrowthOrganicAccountSelect />}
-              filtersTitle="Date filters"
-              leading={
-                canRefetch ? (
-                  <GrowthRefetchButton
-                    disabled={modalProps.open}
-                    onClick={() => refetchOrganic(activeAccount)}
-                  />
-                ) : null
-              }
-              dateFilterProps={dateFilterProps}
-            />
+            <>
+              <GrowthOrganicAccountSelect />
+              {canRefetch ? (
+                <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
+              ) : null}
+              <PeriodPicker {...periodProps} />
+            </>
           ) : null
         }
       />
@@ -61,10 +55,7 @@ export function GrowthDashboardPage() {
         />
       ) : null}
 
-      <GrowthRefetchModal
-        {...modalProps}
-        footnote="Follower history covers about the last 30 days (Meta limit)."
-      />
+      <GrowthRefetchModal {...modalProps} footnote="Follower history covers about the last 30 days (Meta limit)." />
 
       {accounts.error ? <ErrorBanner message={accounts.error} onRetry={accounts.retry} /> : null}
 

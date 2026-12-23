@@ -33,9 +33,10 @@ export const TASK_PRIORITY_FILTER_OPTIONS = Object.entries(TASK_PRIORITY_LABELS)
 
 // The Due select's "no filter" choice (a Select item cannot have an empty value)
 export const ANY_DUE_FILTER = "any";
-export const TASK_DUE_SELECT_OPTIONS = [ANY_DUE_FILTER, ...TASK_DUE_FILTERS];
-
-export const VISIBLE_FILTER_COUNT = 4;
+export const TASK_DUE_SELECT_OPTIONS = [
+  { value: ANY_DUE_FILTER, label: "Any" },
+  ...TASK_DUE_FILTERS.map((due) => ({ value: due, label: TASK_DUE_FILTER_LABELS[due] })),
+];
 
 export const TASK_CLIENT_FILTER_PARAM = "client";
 export const TASKS_ALL_CLIENTS = "all";

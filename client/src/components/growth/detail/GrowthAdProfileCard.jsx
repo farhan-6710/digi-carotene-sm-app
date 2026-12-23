@@ -31,13 +31,8 @@ export function GrowthAdProfileCard({
     <div className="space-y-6">
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="border-b border-border px-4 py-4 sm:px-5">
-          <p className="text-xs font-medium text-muted-foreground">
-            Ad details
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h2 className="section-title">
-              {view.ad_name}
-            </h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="section-title">Ad details</h2>
             <StatusBadge status={view.status} />
           </div>
           <p className="mt-2 text-sm text-muted-foreground">

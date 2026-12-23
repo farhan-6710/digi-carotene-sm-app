@@ -1,12 +1,13 @@
-import { format, isSameDay, parseISO } from "date-fns";
+import { format, parseISO } from "date-fns";
+
+import { formatDays } from "@/utils/shared/periodUtils";
 
 const formatDay = (date) => format(date, "MMM d, yyyy");
 
 // "Mar 1, 2026 – Mar 5, 2026", or one day
 export function formatReportRange(range) {
   if (!range) return "Select date range";
-  if (isSameDay(range.from, range.to)) return formatDay(range.from);
-  return `${formatDay(range.from)} – ${formatDay(range.to)}`;
+  return formatDays(range);
 }
 
 export const formatReportTableDate = (dateValue) => formatDay(parseISO(dateValue));

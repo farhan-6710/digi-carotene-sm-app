@@ -1,25 +1,11 @@
-import { describe, expect, test } from "vitest";
+import { expect, test } from "vitest";
 
-import { checkPickedRange, formatListRangeLabel } from "@/utils/posts/postsListDateRangeUtils";
+import { isPostsListDayInRange } from "@/utils/posts/postsListDateRangeUtils";
 
-const dec1 = new Date(2026, 11, 1);
-const dec7 = new Date(2026, 11, 7);
-
-describe("checkPickedRange", () => {
-  test("defaults the end to the start", () => {
-    expect(checkPickedRange({ from: dec1 })).toEqual({ ok: true, value: { from: dec1, to: dec1 } });
-  });
-
-  test("rejects a missing start or an end before the start", () => {
-    expect(checkPickedRange(undefined)).toEqual({ ok: false, error: "Select a start date." });
-    expect(checkPickedRange({ from: dec7, to: dec1 }).ok).toBe(false);
-  });
-});
-
-describe("formatListRangeLabel", () => {
-  test("shows one date for a single day and both dates for a range", () => {
-    expect(formatListRangeLabel({ from: dec1, to: dec1 })).toBe("Dec 1, 2026");
-    expect(formatListRangeLabel({ from: dec1, to: dec7 })).toBe("Dec 1, 2026 – Dec 7, 2026");
-    expect(formatListRangeLabel(undefined)).toBe("Date range");
-  });
+test("the list shows the first and the last day of the dates, and every day without them", () => {
+  const range = { from: new Date(2026, 11, 1), to: new Date(2026, 11, 7) };
+  expect(isPostsListDayInRange(2026, 12, 1, range)).toBe(true);
+  expect(isPostsListDayInRange(2026, 12, 7, range)).toBe(true);
+  expect(isPostsListDayInRange(2026, 12, 8, range)).toBe(false);
+  expect(isPostsListDayInRange(2026, 12, 8, undefined)).toBe(true);
 });

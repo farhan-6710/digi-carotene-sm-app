@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { GrowthPostProfileCard } from "@/components/growth/detail/GrowthPostProfileCard";
 import { PageContent } from "@/components/layout/PageContent";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -23,15 +23,15 @@ export function GrowthPostDetailPage() {
   const page = query.data;
   const retry = () => void query.refetch();
 
-  const backButton = <BackLinkButton to={contentPerformancePath} label="Back to content performance" />;
+  const back = { to: contentPerformancePath, label: "Back to content performance" };
 
-  if (query.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (query.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!page) {
     return (
       <GrowthDetailError
-        backButton={backButton}
-        entity="post"
+        back={back}
+        entity="Post"
         message={query.error?.message ?? "Post not found."}
         onRetry={query.isError ? retry : undefined}
       />
@@ -41,15 +41,14 @@ export function GrowthPostDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        heading={`${mapDbMediaTypeToUi(page.post.media_type)} post`}
+        back={back}
         actions={
-          <div className="flex w-full items-center justify-between gap-4">
-            {backButton}
-            <GrowthDetailPager
-              entity="post"
-              previousHref={page.previous_id ? buildPostDetailPath(page.previous_id) : null}
-              nextHref={page.next_id ? buildPostDetailPath(page.next_id) : null}
-            />
-          </div>
+          <GrowthDetailPager
+            entity="post"
+            previousHref={page.previous_id ? buildPostDetailPath(page.previous_id) : null}
+            nextHref={page.next_id ? buildPostDetailPath(page.next_id) : null}
+          />
         }
       />
 

@@ -43,21 +43,20 @@ export function TeamMembersTable({
       isLoading={isLoading}
       emptyAction={isFiltered ? undefined : emptyAction}
       isEmpty={members.length === 0}
-      headerAside={
-        <TableFilters
-          title="Team filters"
-          leading={
-            canDelete ? <DeleteTeamMembersBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null
-          }
-          search={
-            <TableSearchInput
-              value={searchQuery}
-              onChange={onSearchQueryChange}
-              placeholder="Search team"
-              disabled={isLoading}
-            />
-          }
-        />
+      actions={
+        <>
+          {canDelete ? <DeleteTeamMembersBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
+          <TableFilters
+            search={
+              <TableSearchInput
+                value={searchQuery}
+                onChange={onSearchQueryChange}
+                placeholder="Search team"
+                disabled={isLoading}
+              />
+            }
+          />
+        </>
       }
     >
       {members.map((member) => (

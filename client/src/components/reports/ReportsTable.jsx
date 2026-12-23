@@ -1,8 +1,10 @@
-import { ReportStatusFilter } from "@/components/reports/ReportStatusFilter";
+import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { FilterMenu } from "@/components/shared/FilterMenu";
 import { ReportsTableRow } from "@/components/reports/ReportsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
-import { TableFilters } from "@/components/shared/TableFilters";
 import { REPORTS_TABLE } from "@/constants/reports/reportsTable";
+
+const STATUS_OPTIONS = statusOptions.map((status) => ({ value: status, label: statusLabels[status] }));
 
 // The posts of the report, grouped by client. Without a range it asks for one
 export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, statuses, onStatusesChange }) {
@@ -23,10 +25,8 @@ export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, stat
       }
       isLoading={isLoading}
       isEmpty={summaries.length === 0}
-      headerAside={
-        <TableFilters title="Report filters" activeCount={statuses.length} className="w-full">
-          <ReportStatusFilter statuses={statuses} onChange={onStatusesChange} />
-        </TableFilters>
+      actions={
+        <FilterMenu label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />
       }
     >
       {summaries.map((summary) => (

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeleteTodoDialog({ todo, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Delete to-do?"

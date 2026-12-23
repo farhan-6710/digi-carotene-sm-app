@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TASK_TAB_LABELS, TASK_TABS, DEFAULT_TASK_TAB } from "@/constants/tasks/taskTabs";
 import { WorkTaskRow } from "@/components/tasks/WorkTaskRow";
 import { Input } from "@/components/ui/input";
@@ -31,7 +31,7 @@ export function WorkTasksList({ onNavigate }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <SegmentedControl
+      <ViewSwitch
         label="Tasks"
         items={TASK_TABS.map((id) => ({ id, label: TASK_TAB_LABELS[id], disabled: tasksQuery.isPending }))}
         value={tab}

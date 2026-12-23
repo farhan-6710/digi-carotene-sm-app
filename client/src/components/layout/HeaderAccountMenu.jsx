@@ -1,11 +1,10 @@
 import { LogOut, Settings, User } from "lucide-react";
 import { Link } from "react-router";
 
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
-import { UserAvatar } from "@/components/shared/UserAvatar";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,7 +17,6 @@ import {
 import {
   getUserAvatarUrl,
   getUserDisplayName,
-  getUserInitials,
 } from "@/utils/auth/authUserDisplay";
 
 // The picture in the header with the menu behind it: account, settings and sign out
@@ -30,29 +28,13 @@ export function HeaderAccountMenu({
   const signOut = useSignOutConfirm();
 
   const displayName = getUserDisplayName(user);
-  const initials = getUserInitials(user);
-  const avatarUrl = getUserAvatarUrl(user);
 
   return (
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="outline"
-            aria-label={`Account menu for ${displayName}`}
-            className={cn(
-              "size-9 overflow-hidden rounded-full border border-border p-0",
-              avatarUrl && "bg-transparent",
-            )}
-          >
-            <UserAvatar
-              src={avatarUrl}
-              initials={initials}
-              alt={displayName}
-              className="size-full"
-              initialsClassName="bg-primary/10 text-sm"
-            />
+          <Button type="button" variant="ghost" size="icon" aria-label={`Account menu for ${displayName}`} className="rounded-full">
+            <PersonAvatar name={displayName} src={getUserAvatarUrl(user)} />
           </Button>
         </DropdownMenuTrigger>
 

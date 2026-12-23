@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
-import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
@@ -46,23 +46,23 @@ export function ProjectCommitmentsPage() {
           }
           filters={
             <TableFilters
-              title="Commitment filters"
-              activeCount={
-                (searchQuery.trim() ? 1 : 0) + (statusFilter !== "active" ? 1 : 0)
+              activeCount={statusFilter !== "active" ? 1 : 0}
+              search={
+                <TableSearchInput
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Search projects"
+                  disabled={isLoading}
+                />
               }
             >
-              <TableSearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search projects"
-                disabled={isLoading}
-              />
-              <ActiveStatusFilter
+              <FilterSelect
+                label="Status"
                 value={statusFilter}
                 onChange={setStatusFilter}
                 options={PROJECT_STATUS_FILTER_OPTIONS}
+                isActive={statusFilter !== "active"}
                 disabled={isLoading}
-                placeholder="Filter projects"
               />
             </TableFilters>
           }

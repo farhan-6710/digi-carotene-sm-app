@@ -4,7 +4,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 export function TodayRow({ row }) {
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-5">
-      <MemberInitialsAvatar name={row.name} className="bg-muted text-muted-foreground" />
+      <PersonAvatar name={row.name} className="bg-muted text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Link to={buildLeadDetailPath(row.leadId)} className="truncate text-sm font-medium hover:underline">

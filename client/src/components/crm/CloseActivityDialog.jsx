@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadActivityStatus } from "@/services/crm/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function CloseActivityDialog({ activity, onClose }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={activity !== null}
       onOpenChange={onClose}
       title={`Close ${activity?.label.toLowerCase() ?? "activity"}?`}

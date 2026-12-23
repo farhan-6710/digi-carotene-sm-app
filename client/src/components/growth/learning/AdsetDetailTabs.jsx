@@ -1,5 +1,5 @@
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { UnderlineTabs } from "@/components/shared/UnderlineTabs";
+import { PageTabs } from "@/components/shared/PageTabs";
 
 // The tabs of one ad set
 export function AdsetDetailTabs({ campaignId, adsetId, adAccountId, active }) {
@@ -9,5 +9,5 @@ export function AdsetDetailTabs({ campaignId, adsetId, adAccountId, active }) {
     { id: "learning", label: "Learning", to: buildAdsetLearningPath(campaignId, adsetId, adAccountId) },
   ];
 
-  return <UnderlineTabs label="Ad set sections" items={tabs} activeId={active} />;
+  return <PageTabs label="Ad set sections" items={tabs} activeId={active} />;
 }

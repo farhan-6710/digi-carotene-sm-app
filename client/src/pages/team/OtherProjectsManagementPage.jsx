@@ -54,7 +54,7 @@ export function OtherProjectsManagementPage() {
       actions={
         canCreate ? (
           <Button onClick={() => openForm(null)}>
-            <Plus className="mr-2 size-4" />
+            <Plus />
             Add Project
           </Button>
         ) : null

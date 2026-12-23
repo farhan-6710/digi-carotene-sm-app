@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { SCOPE_ALL, SCOPE_ME, TODAY_SCOPE_TABS, TODAY_TABS } from "@/constants/crm/today";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { DatePicker } from "@/components/shared/DatePicker";
@@ -11,11 +11,11 @@ export function TodayToolbar({ tab, onTabChange, canViewAll, scope, onScopeChang
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <SegmentedControl label="View" items={TODAY_TABS} value={tab} onChange={onTabChange} />
+      <ViewSwitch label="View" items={TODAY_TABS} value={tab} onChange={onTabChange} />
       <div className="flex flex-wrap items-center gap-2">
         {canViewAll ? (
           <>
-            <SegmentedControl
+            <ViewSwitch
               label="Whose leads"
               items={TODAY_SCOPE_TABS}
               value={isMember ? "" : scope}

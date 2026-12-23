@@ -25,7 +25,7 @@ export function PostsCalendar({ year, month, selectedDate, postsByDate, onOpenDa
         <DataTableTitleBar
           title="Weeks this month"
           description="Open a day or a post."
-          headerAside={<PostStatusLegend />}
+          actions={<PostStatusLegend />}
         />
         <div className={TABLE_HORIZONTAL_SCROLL_CLASS}>
         <div style={{ minWidth: minTableWidth }}>

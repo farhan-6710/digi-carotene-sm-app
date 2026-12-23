@@ -1,9 +1,8 @@
 import { NO_REVIEWER_VALUE, TASK_PRIORITY_FILTER_OPTIONS, TASKS_ALL_CLIENTS } from "@/constants/tasks/taskFilters";
-import { selectLabel, selectValues } from "@/utils/tasks/taskFilterLabels";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 
-// The less used filters: inside the "Filters" popover on desktop and the sheet on a phone
+// The less used filters of the tasks: client, reviewer, who raised it and priority
 export function TaskMoreFilters({ list, clientOptions, people, onPeopleOpenChange, isLoading }) {
   const { advancedFilters: filters, setAdvancedFilters: onChange } = list;
 
@@ -12,8 +11,7 @@ export function TaskMoreFilters({ list, clientOptions, people, onPeopleOpenChang
       <FilterSelect
         label="Client"
         value={list.clientFilter}
-        options={selectValues(TASKS_ALL_CLIENTS, clientOptions)}
-        optionLabel={selectLabel(TASKS_ALL_CLIENTS, "All clients", clientOptions)}
+        options={[{ value: TASKS_ALL_CLIENTS, label: "All" }, ...clientOptions]}
         onChange={list.setClientFilter}
         isActive={list.clientFilter !== TASKS_ALL_CLIENTS}
         disabled={isLoading}

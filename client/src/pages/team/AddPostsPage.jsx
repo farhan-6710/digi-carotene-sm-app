@@ -6,7 +6,6 @@ import { PageContent } from "@/components/layout/PageContent";
 import { AddPostsList } from "@/components/posts/AddPostsList";
 import { PostFormFields } from "@/components/posts/PostFormFields";
 import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -84,7 +83,7 @@ export function AddPostsPage() {
       <PageHeader
         heading={projectName ? `Add Posts for ${projectName}` : "Add posts"}
         description={projectName ? `Create and schedule posts for ${projectName}.` : "Create and schedule multiple posts in one go."}
-        backButton={<BackLinkButton to={backPath} label={backLabel} />}
+        back={{ to: backPath, label: backLabel }}
         actions={
           <Button onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}

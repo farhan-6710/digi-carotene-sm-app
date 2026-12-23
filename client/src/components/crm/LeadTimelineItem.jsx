@@ -5,7 +5,7 @@ import { LeadTimelineNoteEditor } from "@/components/crm/LeadTimelineNoteEditor"
 import { TIMELINE_ICONS, TIMELINE_ICON_CLASS } from "@/constants/crm/leadTimeline";
 import { timelineClockLabel } from "@/utils/crm/leadTimelineDayUtils";
 import { timelineTimeLabel } from "@/utils/crm/leadTimelineUtils";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -63,7 +63,7 @@ export function LeadTimelineItem({
 
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            {authorName ? <MemberInitialsAvatar name={authorName} className="size-5 text-xs" /> : null}
+            {authorName ? <PersonAvatar name={authorName} className="size-5 text-xs" /> : null}
             {authorName}
           </p>
           {editing ? null : (

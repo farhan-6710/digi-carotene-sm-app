@@ -1,5 +1,3 @@
-import { Eye, MessageCircle, TrendingUp, Users } from "lucide-react";
-
 import { sumPostInteractionTotals } from "@/utils/growth/content/instagramPostMetrics";
 import { formatCompact, monthLabel } from "@/utils/growth/shared/formatters";
 
@@ -33,7 +31,6 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
       label: "Current Followers",
       value: formatCompact(followers),
       description: "As of today",
-      icon: Users,
     },
     {
       id: "engagement",
@@ -41,14 +38,12 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
       value: formatCompact(totalEngagement),
       description: interactionDescription,
       descriptionTooltip: interactionTooltip,
-      icon: MessageCircle,
     },
     {
       id: "reach",
       label: "Posts Reach",
       value: formatCompact(totalReach),
       description: "In selected range",
-      icon: Eye,
     },
     {
       id: "growth",
@@ -56,7 +51,6 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
       value: formatCompact(followersGained),
       description:
         followersGained > 0 ? "In selected range" : "No follower gain in selected range",
-      icon: TrendingUp,
     },
   ];
 }

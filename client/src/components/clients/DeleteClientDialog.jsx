@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteClient } from "@/services/clients/clientsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeleteClientDialog({ client, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Remove client?"

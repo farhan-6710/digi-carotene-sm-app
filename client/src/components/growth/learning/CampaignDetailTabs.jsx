@@ -1,7 +1,7 @@
 import { campaignStructureTabLabel } from "@/constants/growth/learning/campaignDetailTabs";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
-import { UnderlineTabs } from "@/components/shared/UnderlineTabs";
+import { PageTabs } from "@/components/shared/PageTabs";
 
 // The tabs of one campaign
 export function CampaignDetailTabs({ campaignId, adAccountId, active }) {
@@ -18,5 +18,5 @@ export function CampaignDetailTabs({ campaignId, adAccountId, active }) {
     { id: "settings", label: "Settings", to: paths.buildCampaignTabPath(campaignId, "settings", adAccountId) },
   ];
 
-  return <UnderlineTabs label="Campaign sections" items={tabs} activeId={active} />;
+  return <PageTabs label="Campaign sections" items={tabs} activeId={active} />;
 }

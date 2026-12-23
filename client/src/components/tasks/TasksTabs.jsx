@@ -1,4 +1,4 @@
-import { UnderlineTabs } from "@/components/shared/UnderlineTabs";
+import { PageTabs } from "@/components/shared/PageTabs";
 import { ALL_TASKS_PATH, TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
 
 const TABS = [
@@ -8,5 +8,5 @@ const TABS = [
 
 // The tabs above the task pages
 export function TasksTabs({ activeId }) {
-  return <UnderlineTabs label="Task views" items={TABS} activeId={activeId} />;
+  return <PageTabs label="Task views" items={TABS} activeId={activeId} />;
 }

@@ -39,7 +39,7 @@ export function ShootBookingsTable({
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={bookings.length === 0}
-      headerAside={filters}
+      actions={filters}
     >
       {bookings.map((booking) => {
         const started = hasShootStarted(booking.shoot_date, booking.start_time);

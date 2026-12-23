@@ -17,7 +17,7 @@ export function ProductionPlanDetailActions({
     <div className="flex flex-wrap items-center gap-2">
       {canEditPlan ? (
         <Button type="button" variant="outline" onClick={onEditPlan}>
-          <Pencil className="mr-2 size-4" />
+          <Pencil />
           Edit Plan
         </Button>
       ) : null}
@@ -27,7 +27,7 @@ export function ProductionPlanDetailActions({
         buildPath={buildSharedPlanPath}
       />
       <Button onClick={onAddContent}>
-        <Plus className="mr-2 size-4" />
+        <Plus />
         Add Content
       </Button>
     </div>

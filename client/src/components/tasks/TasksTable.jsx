@@ -52,7 +52,7 @@ export function TasksTable(props) {
       emptyAction={emptyAction}
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
-      headerAside={bulkBar}
+      actions={bulkBar}
       mobileContent={
         isLoading ? (
           <RowsSkeleton rows={6} className="px-4" />

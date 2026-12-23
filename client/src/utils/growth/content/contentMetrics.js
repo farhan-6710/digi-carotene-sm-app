@@ -1,5 +1,3 @@
-import { Bookmark, Eye, Heart, MessageCircle } from "lucide-react";
-
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 const TYPE_ORDER = [
@@ -40,28 +38,24 @@ export function buildContentStatCards(posts) {
       label: "Reach",
       value: formatCompact(reach),
       description: "In selected range",
-      icon: Eye,
     },
     {
       id: "likes",
       label: "Total Likes",
       value: formatCompact(likes),
       description,
-      icon: Heart,
     },
     {
       id: "comments",
       label: "Comments",
       value: formatCompact(comments),
       description,
-      icon: MessageCircle,
     },
     {
       id: "saves",
       label: "Saves",
       value: formatCompact(saves),
       description,
-      icon: Bookmark,
     },
   ];
 }

@@ -3,8 +3,7 @@ import { useParams } from "react-router";
 
 import { ClientTaskComments } from "@/components/client-portal/ClientTaskComments";
 import { PageContent } from "@/components/layout/PageContent";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
@@ -14,7 +13,7 @@ import { BRAND } from "@/constants/shared/brand";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
 
-const backButton = <BackLinkButton to={CLIENT_TASKS_PATH} label="Back to tasks" />;
+const back = { to: CLIENT_TASKS_PATH, label: "Back to tasks" };
 
 // One task in the client portal, view only, with its chat and subtasks
 export function ClientTaskDetailPage() {
@@ -26,13 +25,13 @@ export function ClientTaskDetailPage() {
   const error = taskQuery.error?.message;
   const reload = () => void taskQuery.refetch();
 
-  if (taskQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (taskQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   // A subtask has its own page
   if (!task || task.parent) {
     return (
       <section className="space-y-4">
-        <PageHeader heading="Task" description="Task details and chat." backButton={backButton} />
+        <PageHeader heading="Task" description="Task details and chat." back={back} />
         <ErrorBanner message={error ?? "Task not found."} onRetry={error ? reload : undefined} />
       </section>
     );
@@ -43,7 +42,7 @@ export function ClientTaskDetailPage() {
       <PageHeader
         heading={task.title}
         description={`Review this task and chat with the ${BRAND.name} team.`}
-        backButton={backButton}
+        back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:items-stretch">

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deleteAdAccount } from "@/services/growth/growthAccountsService";
 import { refreshGrowth } from "@/utils/growth/refreshGrowth";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeleteAdAccountDialog({ account, open, onOpenChange, onDeleted }
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Remove ad account?"

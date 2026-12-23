@@ -45,7 +45,7 @@ export const LEAD_FOLLOW_UP_FILTER_OPTIONS = [
 ];
 
 export const LEAD_FOLLOW_UP_FILTER_TEXT = {
-  all: "Any follow-up",
+  all: "Any",
   overdue: "Overdue",
   today: "Due today",
   upcoming: "Upcoming",

@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
@@ -13,7 +13,7 @@ export function ClientGrowthOutlet() {
   const { hasOrganic, hasAds, isLoading, error, retry } = useClientGrowthAccounts();
 
   if (isLoading) {
-    return <DetailPageLoading />;
+    return <DetailPageSkeleton />;
   }
 
   // Without the account list the checks below would guess, so stop here.

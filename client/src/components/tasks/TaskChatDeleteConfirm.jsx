@@ -1,9 +1,9 @@
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 // Asks before deleting a message
 export function TaskChatDeleteConfirm({ open, onOpenChange, loading, onConfirm }) {
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Delete comment?"

@@ -26,8 +26,7 @@ export function DataTable({
   isEmpty,
   emptyMessage,
   emptyAction,
-  headerAside,
-  filters,
+  actions,
   children,
   gridStyle,
   paginated = true,
@@ -48,8 +47,7 @@ export function DataTable({
       <DataTableTitleBar
         title={title}
         description={description}
-        headerAside={headerAside}
-        filters={filters}
+        actions={actions}
         count={count}
       />
 

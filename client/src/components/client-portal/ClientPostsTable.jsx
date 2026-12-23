@@ -30,9 +30,8 @@ export function ClientPostsTable({
       }
       isLoading={isLoading}
       isEmpty={posts.length === 0}
-      headerAside={
+      actions={
         <TableFilters
-          title="Post filters"
           activeCount={hasStatusFilter ? 1 : 0}
           search={
             <TableSearchInput

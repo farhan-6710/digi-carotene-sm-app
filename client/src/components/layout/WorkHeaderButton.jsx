@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ListTodo } from "lucide-react";
 
 import { CrmActivitiesSheetList } from "@/components/crm/CrmActivitiesSheetList";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { WorkTasksList } from "@/components/tasks/WorkTasksList";
 import { TodoList } from "@/components/todos/TodoList";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,7 @@ export function WorkHeaderButton() {
             <SheetDescription>{activeTab.description}</SheetDescription>
           </SheetHeader>
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 pt-3 pb-4">
-            <SegmentedControl label="Work" items={tabs} value={activeTab.id} onChange={setTabId} size="sm" />
+            <ViewSwitch label="Work" items={tabs} value={activeTab.id} onChange={setTabId} size="sm" />
             <div className="mt-3 flex min-h-0 flex-1 flex-col overflow-hidden">
               {activeTab.id === "todos" ? (
                 <TodoList hideHeading listClassName="max-h-[min(62vh,calc(100vh-16rem))]" />

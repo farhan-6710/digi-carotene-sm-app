@@ -3,12 +3,12 @@ export const TASK_GROUP_PARAM = "group";
 export const DEFAULT_TASK_GROUP = "status";
 
 export const TASK_GROUP_LABELS = {
-  status: "Group: Status",
-  assignee: "Group: Assignee",
-  project: "Group: Project",
-  priority: "Group: Priority",
-  due: "Group: Due",
-  none: "No grouping",
+  status: "Status",
+  assignee: "Assignee",
+  project: "Project",
+  priority: "Priority",
+  due: "Due",
+  none: "None",
 };
 
 export const TASK_DUE_BUCKET_LABELS = {
