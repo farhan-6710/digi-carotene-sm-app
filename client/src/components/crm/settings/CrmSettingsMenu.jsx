@@ -1,7 +1,12 @@
+import { useId } from "react";
+
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 // The list of sections: on the left on desktop, a scrolling row on small screens
 export function CrmSettingsMenu({ sections, activeId, onSelect }) {
+  const indicatorId = useId();
+
   return (
     <nav
       aria-label="CRM settings sections"
@@ -14,10 +19,11 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
           aria-current={id === activeId ? "page" : undefined}
           onClick={() => onSelect(id)}
           className={cn(
-            "flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium transition-colors",
-            id === activeId ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground",
+            "relative isolate flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium transition-colors",
+            id === activeId ? "text-secondary-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
+          {id === activeId ? <SlidingTabIndicator id={indicatorId} className="bg-secondary" /> : null}
           <Icon className="size-4" aria-hidden="true" />
           {label}
         </button>

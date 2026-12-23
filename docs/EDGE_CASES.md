@@ -11,7 +11,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **An email is already in the other list.** Problem: one login can't open both portals. Solution: it is not saved, and the message names the list that has it. This also holds for a new client from a lead.
 - **A client becomes inactive.** Problem: they still have a login. Solution: they see "Access pending" and the database gives them no client data. The team still sees everything. Making the client active gives the access back.
 - **A team member or client is deleted.** Problem: their login still exists. Solution: the login stays, but goes back to "Access pending".
-- **An invite can't be sent.** Problem: the client is inactive or has no email. Solution: the menu hides "Invite to portal", and the server refuses it with the reason.
+- **An invite can't be sent.** Problem: the client is inactive or has no email. Solution: the page hides "Invite to portal", and the server refuses it with the reason.
 - **The invite fails while a lead is converted.** Problem: the client is already saved. Solution: the client stays, and the app says that only the invite failed. Send it again from the client page.
 - **An invited client has no password.** Problem: the link in the email works once. Solution: they set a password on the Account page, or use Google with the same email.
 - **An email link has expired or was already used.** Problem: the link signs nobody in. Solution: the sign-in page says so, and to sign in or ask for a new one.
@@ -40,6 +40,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 
 ## Every area
 
+- **Someone types in a picker but picks nothing.** Problem: the saved value would be lost without a word. Solution: typing only searches. The value stays until another one is picked or the field is emptied.
 - **A list has more than 1,000 rows.** Problem: the database returns at most 1,000 at a time and doesn't say so. Solution: long lists are read page by page until all rows are there (`getAllRows`).
 - **Data does not load.** Problem: "0" or "nothing here" would look like a fact. Solution: an error with "Try again", and a number shows "—".
 - **A record is gone, or belongs to someone else.** Problem: a different answer for each would tell that it exists. Solution: both are "not found".
@@ -52,6 +53,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A client that other records still need is deleted.** Problem: those records would lose their client. Solution: the database refuses it, and the message says to remove them first.
 - **The login can't be linked while a person is saved.** Problem: the save itself worked. Solution: the save stands, and the server logs the failed link.
 - **An empty number or date.** Problem: it would be saved as 0 or a wrong date. Solution: it is saved as empty.
+- **Several team members are deleted and some still have work.** Problem: their work would lose its owner. Solution: the others are deleted, and a second question names those who still have work.
+- **A renewal date has passed.** Problem: nobody notices. Solution: it shows in red how many days late, except for inactive or churned clients.
 
 ## Projects
 
@@ -60,6 +63,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A manager hands the project to someone else.** Problem: after that they may not change or read it any more. Solution: the team is saved before the project, and the answer does not need to read it again.
 - **A project with posts is deleted.** Problem: the posts would lose their project. Solution: the delete is refused with the reason.
 - **A link holds code instead of a web address.** Problem: a click would run it. Solution: the server refuses it.
+- **A project is behind early in the month.** Problem: every project would look late on day one. Solution: it is behind only when fewer posts are done than the days that are over ask for, counted from its start. Extra posts of one type do not make up for another.
 
 ## Posts and approvals
 
@@ -104,6 +108,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 ## CRM
 
 - **A lead is saved, but its follow-up or first note is not.** Problem: "failed" would make people add the lead again. Solution: the lead stays, and the form says what is missing.
+- **A call is saved, but its next follow-up is not.** Problem: "failed" would make people log the call twice. Solution: the call stays, and the app asks to set the follow-up again.
+- **Enter in the search of a merge.** Problem: it would merge, and a merge deletes a lead. Solution: there, Enter does nothing.
 - **The same phone number is written in different ways.** Problem: duplicates would not be found. Solution: numbers are compared in their international form.
 - **Two leads are the same person.** Problem: notes and calls are split. Solution: a merge moves everything into one lead.
 - **The connection is lost during an import.** Problem: sending the rows again could add them twice. Solution: the import stops and never sends a group again. The summary and the file of failed rows name the rows to check.

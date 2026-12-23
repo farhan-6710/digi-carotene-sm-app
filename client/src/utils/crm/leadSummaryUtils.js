@@ -1,13 +1,14 @@
 import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { sumDealValues } from "@/utils/crm/leadBoardUtils";
 import { datePresetStart } from "@/utils/crm/leadListFilterUtils";
+import { formatDealTotals, formatInr } from "@/utils/crm/leadListFormatUtils";
 
 export function leadsInStages(leads, stages) {
   return leads.filter((lead) => stages.includes(lead.stage));
 }
 
-// Which status chip matches the current stage filter; null for a custom selection
-export function statusChipFor(stages) {
+// Which group of stages the stage filter holds: "active", "won", "lost" or "all". null for another choice
+export function stageGroupOf(stages) {
   const wanted = [...stages].sort().join();
   const match = Object.entries(LEAD_STATUS_STAGES).find(([, list]) => [...list].sort().join() === wanted);
   return match?.[0] ?? null;
@@ -35,8 +36,10 @@ export function pipelineTotals(leads, stages) {
   return { count: leads.length, value: sumDealValues(leads), weighted: weightedValue(leads, stages) };
 }
 
-// Weighted value as a share of the full value (both kinds of deal added), 0–100
-export function weightedPercent(value, weighted) {
-  const total = value.monthly + value.oneTime;
-  return total ? ((weighted.monthly + weighted.oneTime) / total) * 100 : 0;
+// The value and the text of a number card for leads: { value, description }. The big number is the monthly value.
+// One-time deals stand next to it, because the two can't be added up
+export function dealTotalsCard(value) {
+  if (value.monthly === 0 && value.oneTime > 0) return { value: formatInr(value.oneTime), description: "one-time" };
+  const oneTime = value.oneTime > 0 ? ` + ${formatDealTotals({ monthly: 0, oneTime: value.oneTime })}` : "";
+  return { value: formatInr(value.monthly), description: `a month${oneTime}` };
 }

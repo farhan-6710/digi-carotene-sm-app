@@ -6,21 +6,37 @@ import {
   toMeetingColumns,
   toTaskColumns,
 } from "../lib/leadActivityColumns";
+import { findFollowUpProblem } from "../lib/leadColumns";
+import { saveNextFollowUp } from "../lib/saveNextFollowUp";
 import { sendMeetingInvites } from "../lib/sendMeetingInvites";
 
 const MEETING_COLUMNS = "id, title, from_date, from_time, to_date, to_time, venue, meeting_link, attendee_ids";
 
-// Log a call that just happened: { outcome, duration_minutes, note, owner_id }.
-// The database also counts it as the first contact with the lead
+// Save the next follow-up of a call that is already saved. False when it failed
+async function trySaveFollowUp(supabase, leadId, followUp) {
+  try {
+    return await saveNextFollowUp(supabase, leadId, followUp);
+  } catch (error) {
+    console.error(`Follow-up of a logged call failed: ${error.message}`);
+    return false;
+  }
+}
+
+// Log a call that just happened: { outcome, duration_minutes, note, owner_id }, and the next follow_up when one is sent.
+// The database also counts it as the first contact with the lead.
+// The call stays when its follow-up fails, so nobody logs it twice. Answers { success, not_saved }
 export async function createLeadCall(req, res) {
-  const problem = findCallProblem(req.body);
+  const { follow_up } = req.body;
+  const problem = findCallProblem(req.body) ?? (follow_up ? findFollowUpProblem(follow_up) : null);
   if (problem) return res.status(400).json({ error: problem });
 
-  await res.locals.supabase
+  const { supabase } = res.locals;
+  await supabase
     .from("lead_calls")
     .insert({ ...toCallColumns(req.body), lead_id: req.params.id })
     .throwOnError();
-  res.status(201).json({ success: true });
+  const isFollowUpSaved = !follow_up || (await trySaveFollowUp(supabase, req.params.id, follow_up));
+  res.status(201).json({ success: true, not_saved: isFollowUpSaved ? [] : ["next follow-up"] });
 }
 
 // Schedule a meeting with a lead, then email its attendees. The meeting stays when an email fails.

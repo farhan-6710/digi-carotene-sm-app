@@ -25,14 +25,14 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Posts | `posts` | month calendar; filters in the URL |
 | Production plans | `plans` | plans per client |
 | Shoots | `shoots` | every client booking |
-| Clients | `clients` | brands (active or not), their projects and plans |
-| Projects | `projects`, `projects/development`, `projects/other` | SM, Dev, Other; optional start and ETA |
-| Commitments | `projects/commitments` | committed post counts |
+| Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
+| Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
+| Commitments | `projects/commitments` | promised posts per month, what is done, who is behind |
 | Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
 | Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
 | Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
-| Team | `team` | roster; member's projects and plans |
+| Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | inbox and backdated-post approvals |
 | Account | `account` | profile, password |
@@ -71,12 +71,12 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Screen | What |
 |--------|------|
 | Today | work queue, with a summary next to it; My leads, Everyone or one person |
-| Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
+| Leads | number cards that filter, search, filters, saved views, columns, bulk actions, import, export, deleted leads, add |
 | Board | drag by stage; open and weighted value |
 | Meetings | upcoming and past. Attendees get an email with a calendar file |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
-| Lead page | key facts, contact actions, timeline, next steps |
+| Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
 - Win chance comes from the stage; `lead_score` is unused.

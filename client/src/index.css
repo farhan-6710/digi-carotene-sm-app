@@ -1,4 +1,5 @@
 @import "@fontsource/ovo";
+@import "@fontsource/merriweather/latin-700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -128,6 +129,8 @@
   --color-status-done: var(--status-done);
 
   --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;
+  /* Only for the name in the logo of the sidebar */
+  --font-logo: "Merriweather", ui-serif, serif;
 
   /* text-sm is the normal text of the app, text-xs the small text. Nothing is smaller */
   --text-xs: 0.75rem;

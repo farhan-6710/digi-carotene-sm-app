@@ -9,7 +9,6 @@ import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
 import { TEAM_HOME } from "@/constants/routes/authRoutes";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
-import { BRAND } from "@/constants/shared/brand";
 import { useOverdueFollowUpsCount } from "@/hooks/crm/useOverdueFollowUpsCount";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
@@ -34,7 +33,6 @@ export function TeamLayout() {
         <GrowthSelectedAdAccountProvider>
           <SidebarLayout
             homePath={isSales ? FOLLOW_UPS_PATH : TEAM_HOME}
-            portalLabel={BRAND.portals.team.label}
             sidebar={getTeamSidebar(permissions, overdue)}
             phoneBar={isSales ? SALES_PHONE_BAR : TEAM_PHONE_BAR}
             newMenu

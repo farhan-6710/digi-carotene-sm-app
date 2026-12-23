@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useLocation } from "react-router";
 
 import { SidebarLink } from "@/components/layout/SidebarLink";
@@ -6,12 +7,13 @@ import { cn } from "@/lib/utils";
 import { isLinkOpen } from "@/utils/layout/openLink";
 
 // Everything in the sidebar: the logo and the links under their headings. Collapsed, a line takes the place of each heading
-export function SidebarContent({ homePath, portalLabel, sidebar, isCollapsed, onNavigate }) {
+export function SidebarContent({ homePath, sidebar, isCollapsed, onNavigate }) {
   const { pathname } = useLocation();
+  const indicatorId = useId();
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <SidebarLogo homePath={homePath} portalLabel={portalLabel} isCollapsed={isCollapsed} onNavigate={onNavigate} />
+      <SidebarLogo homePath={homePath} isCollapsed={isCollapsed} onNavigate={onNavigate} />
       <nav aria-label="Pages" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 [scrollbar-width:none]">
         {sidebar.map(({ heading, links }) => (
           <div key={heading} className="space-y-0.5">
@@ -31,6 +33,7 @@ export function SidebarContent({ homePath, portalLabel, sidebar, isCollapsed, on
               <SidebarLink
                 key={link.to}
                 link={link}
+                indicatorId={indicatorId}
                 isOpen={isLinkOpen(link, pathname)}
                 isCollapsed={isCollapsed}
                 onNavigate={onNavigate}

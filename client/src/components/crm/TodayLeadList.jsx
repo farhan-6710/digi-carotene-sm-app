@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDateTime } from "@/utils/crm/leadListFormatUtils";
 
@@ -31,7 +31,7 @@ export function TodayLeadList({ title, empty, leads, limit }) {
                     .join(" · ")}
                 </p>
               </div>
-              <LeadStageBadge stage={lead.stage} />
+              <LeadStageLabel stage={lead.stage} />
             </li>
           ))}
         </ul>

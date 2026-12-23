@@ -1,0 +1,31 @@
+import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { formatPhone, whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
+
+// How to reach a lead: the number, WhatsApp, the email and the website, each one click away
+export function LeadContacts({ lead }) {
+  const website = lead.website && (/^https?:\/\//i.test(lead.website) ? lead.website : `https://${lead.website}`);
+  const contacts = [
+    lead.phone && { id: "phone", Icon: Phone, text: formatPhone(lead.phone), href: `tel:${lead.phone_e164 ?? lead.phone}` },
+    lead.phone_e164 && { id: "whatsapp", Icon: MessageCircle, text: "WhatsApp", href: whatsAppUrl(lead.phone_e164), isExternal: true },
+    lead.email && { id: "email", Icon: Mail, text: lead.email, href: `mailto:${lead.email}` },
+    website && { id: "website", Icon: Globe, text: lead.website, href: website, isExternal: true },
+  ].filter(Boolean);
+
+  if (contacts.length === 0) return <p className="text-muted-foreground">No phone number or email yet.</p>;
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {contacts.map(({ id, Icon, text, href, isExternal }) => (
+        <li key={id} className="max-w-full">
+          <Button asChild variant="outline" className="max-w-full">
+            <a href={href} {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}>
+              <Icon aria-hidden="true" />
+              <span className="truncate">{text}</span>
+            </a>
+          </Button>
+        </li>
+      ))}
+    </ul>
+  );
+}

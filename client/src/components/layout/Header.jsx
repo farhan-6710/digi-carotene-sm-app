@@ -5,11 +5,12 @@ import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
 import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
 import { NewMenu } from "@/components/layout/NewMenu";
 import { NotificationsHeaderButton } from "@/components/notifications/NotificationsHeaderButton";
+import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { HeaderSearch } from "@/components/search/HeaderSearch";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
 
-// The top of every page: search, New, chat, notifications and your picture. On a phone New is in the bar at the bottom.
+// The top of every page: search, New, light or dark, chat, notifications and your picture. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team
 export function Header({
   homePath,
@@ -48,6 +49,7 @@ export function Header({
             </Button>
           </NewMenu>
         ) : null}
+        <ThemeModeToggle className="border-input bg-card" />
         <ChatHeaderButton />
         {hasNotifications ? <NotificationsHeaderButton /> : null}
         <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
