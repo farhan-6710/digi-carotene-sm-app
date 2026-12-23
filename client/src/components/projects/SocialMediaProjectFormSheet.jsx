@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CommitmentFields } from "@/components/projects/CommitmentFields";
+import { PromisedPostsFields } from "@/components/projects/PromisedPostsFields";
 import { ProjectFormGroup } from "@/components/projects/ProjectFormGroup";
 import { ProjectMainFields } from "@/components/projects/ProjectMainFields";
 import { ProjectSocialFields } from "@/components/projects/ProjectSocialFields";
@@ -47,8 +47,8 @@ export function SocialMediaProjectFormSheet({ project, onClose }) {
         namePlaceholder="e.g. Summer campaign"
         disabled={isSaving}
       />
-      <ProjectFormGroup title="Promised posts per month" description="Commitments shows how far each month is.">
-        <CommitmentFields form={form} onChange={setForm} disabled={isSaving} />
+      <ProjectFormGroup title="Promised posts per month" description="The tab Promised posts shows how far each month is.">
+        <PromisedPostsFields form={form} onChange={setForm} disabled={isSaving} />
       </ProjectFormGroup>
       <ProjectFormGroup title="Social links">
         <ProjectSocialFields form={form} onChange={setForm} disabled={isSaving} />

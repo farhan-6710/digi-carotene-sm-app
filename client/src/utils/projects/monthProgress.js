@@ -1,6 +1,6 @@
 import { differenceInCalendarDays, format, getDaysInMonth, parseISO } from "date-fns";
 
-import { COMMITMENT_TYPES } from "@/constants/projects/projectCommitments";
+import { PROMISED_POST_TYPES } from "@/constants/projects/promisedPosts";
 import { getMonthDays } from "@/utils/posts/monthDays";
 
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
@@ -26,7 +26,7 @@ export function getMonthProgress(project, posts, today) {
     (post) => post.project_id === project.id && post.to_be_posted_date >= from && post.to_be_posted_date <= to,
   );
 
-  const types = COMMITMENT_TYPES.map(({ type, column, label, one }) => {
+  const types = PROMISED_POST_TYPES.map(({ type, column, label, one }) => {
     const ofType = monthPosts.filter((post) => post.post_type === type);
     const posted = ofType.filter((post) => post.status === "posted").length;
     return { type, label, one, promised: project[column] ?? 0, posted, planned: ofType.length };

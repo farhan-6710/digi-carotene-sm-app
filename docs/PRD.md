@@ -27,7 +27,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
-| Commitments | `projects/commitments` | promised posts per month, what is done, who is behind |
+| Promised posts | `projects/commitments` | promised posts per month, what is done, who is behind |
 | Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
 | Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |

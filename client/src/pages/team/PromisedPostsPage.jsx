@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { CommitmentsTable } from "@/components/projects/CommitmentsTable";
+import { PromisedPostsTable } from "@/components/projects/PromisedPostsTable";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -10,12 +10,12 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchPosts } from "@/services/posts/postsService";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { getDaysOfMonth, getMonthProgress, sortByBehind } from "@/utils/projects/monthProgress";
-import { buildCommitmentCards } from "@/utils/projects/projectNumbers";
+import { buildPromisedPostsCards } from "@/utils/projects/projectNumbers";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // What the social media projects promised for this month, and which of them are behind
-export function ProjectCommitmentsPage() {
+export function PromisedPostsPage() {
   const [status, setStatus] = useState("active");
   const [searchQuery, setSearchQuery] = useState("");
   const today = new Date();
@@ -47,14 +47,14 @@ export function ProjectCommitmentsPage() {
     <PageLayout
       heading="Projects"
       description="What we promised clients for this month, and what is done. The projects that are behind are on top."
-      tabs={<ProjectsTabs activeId="commitments" />}
+      tabs={<ProjectsTabs activeId="promised-posts" />}
       error={projects.error?.message ?? posts.error?.message}
       onRetry={reload}
     >
       {projects.isLoadingError || posts.isLoadingError ? null : (
         <>
-          <StatsCards cards={buildCommitmentCards(rows, today)} isLoading={isLoading} />
-          <CommitmentsTable
+          <StatsCards cards={buildPromisedPostsCards(rows, today)} isLoading={isLoading} />
+          <PromisedPostsTable
             rows={shownRows}
             isLoading={isLoading}
             emptyMessage={rows.length > 0 ? "No projects match the search and filter." : "No social media projects yet."}

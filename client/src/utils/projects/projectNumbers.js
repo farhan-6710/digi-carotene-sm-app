@@ -53,8 +53,8 @@ export function buildMonthCards(project, posts, today) {
   ];
 }
 
-// The headline numbers of all commitments. rows: { project, progress }. Only active projects count
-export function buildCommitmentCards(rows, today) {
+// The headline numbers of all promised posts. rows: { project, progress }. Only active projects count
+export function buildPromisedPostsCards(rows, today) {
   const active = rows.filter(({ project }) => project.is_active);
   const total = (field) => active.reduce((sum, { progress }) => sum + progress[field], 0);
   return [

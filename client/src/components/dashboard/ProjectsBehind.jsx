@@ -4,9 +4,9 @@ import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
-import { CommitmentBar } from "@/components/projects/CommitmentBar";
+import { PromisedPostsBar } from "@/components/projects/PromisedPostsBar";
 import { PROJECTS_BEHIND_LIMIT } from "@/constants/dashboard/dashboard";
-import { buildProjectDetailPath, PROJECT_COMMITMENTS_PATH } from "@/constants/routes/projectsRoutes";
+import { buildProjectDetailPath, PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchPosts } from "@/services/posts/postsService";
 import { fetchAllProjects } from "@/services/projects/projectsService";
@@ -23,7 +23,7 @@ function renderProject({ project, progress }) {
         {project.project_name}
       </Link>
       <span className="text-right text-xs font-semibold text-destructive sm:order-last">{getProgressLabel(progress)}</span>
-      <CommitmentBar {...progress} />
+      <PromisedPostsBar {...progress} />
       <span className="text-right text-xs text-muted-foreground tabular-nums">
         {progress.done} of {progress.promised} posted
       </span>
@@ -55,7 +55,7 @@ export function ProjectsBehind() {
     <DashboardCard
       icon={TrendingDown}
       title="Projects behind"
-      link={<DashboardCardLink to={PROJECT_COMMITMENTS_PATH}>All commitments</DashboardCardLink>}
+      link={<DashboardCardLink to={PROMISED_POSTS_PATH}>All promised posts</DashboardCardLink>}
       parts={[
         { name: "projects", query: projects },
         { name: "posts", query: posts },
