@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { TaskBlockedLock } from "@/components/tasks/TaskBlockedLock";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
@@ -44,11 +43,7 @@ export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, chang
           <span className="line-clamp-3 font-semibold [overflow-wrap:anywhere]">{task.title}</span>
           <span className="mt-0.5 block truncate text-xs text-muted-foreground">{task.projects?.project_name ?? "No project"}</span>
         </Link>
-        {isMoving ? (
-          <span role="status" aria-label="Saving"><LoadingSpinner size="sm" /></span>
-        ) : (
-          <TaskQuickMenu task={task} changes={changes} onEdit={onEditTask} />
-        )}
+        <TaskQuickMenu task={task} changes={changes} onEdit={onEditTask} />
       </div>
       <div className="flex min-h-6 flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <TaskDueText task={task} />

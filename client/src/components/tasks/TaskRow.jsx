@@ -1,5 +1,4 @@
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { TaskCell } from "@/components/tasks/TaskCell";
 import { TaskPhoneCard } from "@/components/tasks/TaskPhoneCard";
@@ -18,11 +17,7 @@ export function TaskRow({ task, columns, gridStyle, showProject, isSelected, onT
   const checkbox = onToggle ? (
     <RowCheckbox checked={isSelected} onCheckedChange={() => onToggle(task.id)} ariaLabel={`Select ${task.title}`} />
   ) : null;
-  const menu = isMoving ? (
-    <span role="status" aria-label="Saving"><LoadingSpinner size="sm" /></span>
-  ) : (
-    <TaskQuickMenu task={task} changes={changes} onEdit={onEdit} />
-  );
+  const menu = <TaskQuickMenu task={task} changes={changes} onEdit={onEdit} />;
 
   return (
     <div

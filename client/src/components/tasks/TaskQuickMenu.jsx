@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { CalendarClock, Ellipsis, Pencil } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -17,9 +19,12 @@ import { getQuickDays } from "@/utils/tasks/taskListDrop";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // The "…" of a task in the list and on the board: its next steps, another day and "Edit". It works by keyboard and with a
-// finger, where dragging does not. Nothing when this person may not change the task
+// finger, where dragging does not. While the task saves the button turns, and stays so the keyboard keeps its place.
+// Nothing when this person may not change the task
 export function TaskQuickMenu({ task, changes, onEdit }) {
   const { teamRole, teamMemberId } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
+  const isSaving = changes.savingId === task.id;
   const isManager = isAdminOrManagerRole(teamRole) || task.projects?.manager_id === teamMemberId;
   const actions = availableTaskActions(task, { teamMemberId, isManager });
   const isClosed = task.status === "done" || task.status === "cancelled";
@@ -31,10 +36,10 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
   return (
     // A click or key in the menu must not open the task
     <div onClick={stopRowClick} onKeyDown={stopRowClick}>
-      <DropdownMenu>
+      <DropdownMenu open={isOpen} onOpenChange={(open) => setIsOpen(open && !isSaving)}>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={`Change ${task.title}`}>
-            <Ellipsis aria-hidden="true" />
+          <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={isSaving ? "Saving" : `Change ${task.title}`}>
+            {isSaving ? <LoadingSpinner size="sm" /> : <Ellipsis aria-hidden="true" />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent

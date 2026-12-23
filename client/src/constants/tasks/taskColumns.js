@@ -27,7 +27,7 @@ export const TASK_COLUMN_TRACKS = {
   assignees: "minmax(0,0.9fr)",
   priority: "minmax(4.5rem,0.5fr)",
   due: "minmax(0,1fr)",
-  status: "minmax(9.5rem,1fr)",
+  status: "minmax(10rem,1fr)",
   updated: "minmax(0,0.7fr)",
 };
 

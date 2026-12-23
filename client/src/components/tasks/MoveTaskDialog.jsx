@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { format, parseISO } from "date-fns";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { DatePicker } from "@/components/shared/DatePicker";
@@ -18,7 +19,7 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
     if (!day && !date) return showToast("error", "Pick a date.");
     if (!day && daysUntil(date, new Date()) < 0) return showToast("error", "Pick today or a later day.");
     if (isLate && !reason.trim()) return showToast("error", "Enter a reason.");
-    onConfirm({ day: day ?? { label: date, days: daysUntil(date, new Date()) }, reason });
+    onConfirm({ day: day ?? { label: format(parseISO(date), "MMM d"), days: daysUntil(date, new Date()) }, reason });
   }
 
   return (
