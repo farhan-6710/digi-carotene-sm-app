@@ -33,6 +33,8 @@ export function ComboBox({
             value={combo.inputValue}
             onChange={(event) => combo.handleInputChange(event.target.value)}
             onFocus={() => combo.handleOpenChange(true)}
+            onKeyDown={combo.handleKeyDown}
+            onClick={combo.handleClick}
             placeholder={placeholder}
             disabled={disabled}
             className={comboBoxInputClassName}
