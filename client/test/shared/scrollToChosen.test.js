@@ -12,14 +12,14 @@ describe("scrollToChosen", () => {
     expect(visible.scrollLeft).toBe(40);
   });
 
-  it("moves only as far as needed, to both sides", () => {
+  it("moves until the item stands clear of the faded side, to both sides", () => {
     const toTheRight = row(0);
     scrollToChosen(toTheRight, box(250, 320));
-    expect(toTheRight.scrollLeft).toBe(20);
+    expect(toTheRight.scrollLeft).toBe(48);
 
-    const toTheLeft = row(50);
+    const toTheLeft = row(100);
     scrollToChosen(toTheLeft, box(-30, 60));
-    expect(toTheLeft.scrollLeft).toBe(20);
+    expect(toTheLeft.scrollLeft).toBe(42);
   });
 
   it("does nothing without a chosen item", () => {

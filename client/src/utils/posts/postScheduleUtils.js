@@ -1,11 +1,12 @@
 import { format } from "date-fns";
 
 import { isValidPostTime, normalizePostTime } from "@/utils/posts/postTimeUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 export function formatPostScheduleLabel(year, month, date, time) {
   const dateLabel = format(new Date(year, month - 1, date), "MMMM do yyyy");
   const trimmedTime = time.trim();
-  return trimmedTime ? `${dateLabel} · ${trimmedTime}` : dateLabel;
+  return trimmedTime ? `${dateLabel} · ${keepTimeTogether(trimmedTime)}` : dateLabel;
 }
 
 function parsePostDate(dateValue) {

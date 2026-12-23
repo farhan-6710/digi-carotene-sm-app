@@ -30,14 +30,15 @@ export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected
           {[getPostPlace(post), (post.socials ?? []).join(", ")].filter(Boolean).join(" · ")}
         </p>
       </div>
-      <div className="text-muted-foreground">
+      {/* On a phone the day and the status have a row each, so neither breaks in the middle */}
+      <div className="text-muted-foreground max-sm:flex max-sm:basis-full! max-sm:items-baseline max-sm:gap-x-3">
         <p>{isOneDay ? post.to_be_posted_time : toDayAndTimeText(post.to_be_posted_date, post.to_be_posted_time)}</p>
         {lateNote ? <p className="mt-0.5 text-xs text-destructive">{lateNote}</p> : null}
         {wasPostedLate(post) ? <p className="mt-0.5 text-xs">Posted late</p> : null}
       </div>
-      <div>
+      <div className="max-sm:basis-full!">
         {canUpdate ? (
-          // On a phone a long status takes two lines, so the button stays inside the card
+          // In a narrow column a long status takes two lines, so the button stays inside it
           <span className="[&_button]:max-w-full [&_button]:whitespace-normal" onClick={stopRowClick} onKeyDown={stopRowClick}>
             <PostStatusMenu post={post} />
           </span>

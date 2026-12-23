@@ -24,7 +24,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
           </p>
         ) : null}
       </div>
-      <div className="flex flex-wrap justify-end gap-2 border-t p-4 sm:px-5">
+      <div className="grid grid-cols-2 gap-2 border-t p-4 sm:flex sm:justify-end sm:px-5">
         <Button type="button" variant="outline" onClick={onAdd} disabled={isSaving}>
           <Plus aria-hidden="true" />
           Add another
