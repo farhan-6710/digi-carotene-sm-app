@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import { PageTabs } from "@/components/shared/PageTabs";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchTodaysPosts } from "@/services/home/homeService";
+import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 import { POSTS_SHOW_PARAM, setPostsStatusParam } from "@/utils/posts/postsManagementUrlParams";
@@ -16,7 +16,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 export function PostsTabs({ activeId, projects, filters }) {
   const [searchParams] = useSearchParams();
 
-  // Fetch the same posts as Home, so the numbers are the same
+  // Fetch the same posts as the Dashboard, so the numbers are the same
   const day = serializeUrlDate(new Date());
   const posts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(day), queryFn: fetchTodaysPosts });
   const scope = { clientIds: filters.clientIds, projectIds: filters.projectIds };

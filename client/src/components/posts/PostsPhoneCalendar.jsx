@@ -3,7 +3,7 @@ import { format, isToday } from "date-fns";
 import { PostsPhoneDay } from "@/components/posts/PostsPhoneDay";
 import { WEEKDAYS } from "@/constants/posts/postsViews";
 import { cn } from "@/lib/utils";
-import { isPostLate } from "@/utils/home/isPostLate";
+import { isPostLate } from "@/utils/dashboard/isPostLate";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 const MAX_DOTS = 3;

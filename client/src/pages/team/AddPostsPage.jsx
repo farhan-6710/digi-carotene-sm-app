@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearchParams } from "react-router";
+import { Navigate, useNavigate, useSearchParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { AddPostsForm } from "@/components/posts/AddPostsForm";
@@ -9,6 +9,7 @@ import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 import { cn } from "@/lib/utils";
 import { createPost } from "@/services/posts/postsService";
 import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
@@ -21,6 +22,7 @@ export function AddPostsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
+  const canCreate = usePermissions().can("posts.create");
   const { date, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
 
   // The posts to add, and the one that is open in the form
@@ -76,6 +78,9 @@ export function AddPostsPage() {
     setDrafts((current) => current.map(changeOpen));
   };
 
+  // Somebody who may only read posts has nothing to do here
+  if (!canCreate) return <Navigate to={backPath} replace />;
+
   return (
     <PageContent>
       <PageHeader
@@ -86,13 +91,7 @@ export function AddPostsPage() {
 
       <div className={cn("grid gap-4", isSeveral ? "lg:grid-cols-[18rem_minmax(0,1fr)]" : "max-w-3xl")}>
         {isSeveral ? (
-          <PostDraftsList
-            drafts={drafts}
-            activeId={activeDraft.id}
-            disabled={isSaving}
-            onSelect={setActiveId}
-            onRemove={setRemovingDraft}
-          />
+          <PostDraftsList drafts={drafts} activeId={activeDraft.id} disabled={isSaving} onSelect={setActiveId} onRemove={setRemovingDraft} />
         ) : null}
 
         <AddPostsForm

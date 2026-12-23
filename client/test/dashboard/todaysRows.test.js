@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildYourDay, toTimeText } from "@/utils/home/yourDay";
+import { buildTodaysRows, toTimeText } from "@/utils/dashboard/todaysRows";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const EXECUTIVE = { memberId: "me", isApprover: false, canUpdatePosts: true };
@@ -11,9 +11,9 @@ const post = (id, values) => ({
 const task = (id, values) => ({
   id, title: id, status: "todo", eta_date: "2026-12-23", eta_time: "7:00 PM", assignees: ME, ...values,
 });
-const ids = (lists) => buildYourDay(lists, EXECUTIVE, NOW).map((row) => row.id);
+const ids = (lists) => buildTodaysRows(lists, EXECUTIVE, NOW).map((row) => row.id);
 
-describe("Your day", () => {
+describe("Today", () => {
   test("puts shoots, meetings, posts and tasks in the order of their times, without a time last", () => {
     const lists = {
       posts: [post("no-time", { to_be_posted_time: null }), post("post")],

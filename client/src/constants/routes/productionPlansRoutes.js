@@ -10,7 +10,7 @@ export const PLANS_SHOW_PARAM = "show";
 export const PLANS_SHOW_OPTIONS = [
   { value: "all", label: "All plans" },
   { value: "approve", label: "To approve" },
-  { value: "rejected", label: "With rejected contents" },
+  { value: "rejected", label: "Rejected" },
 ];
 export const PLANS_TO_APPROVE_PATH = `${PLANS_PATH}?${PLANS_SHOW_PARAM}=approve`;
 export const REJECTED_PLANS_PATH = `${PLANS_PATH}?${PLANS_SHOW_PARAM}=rejected`;

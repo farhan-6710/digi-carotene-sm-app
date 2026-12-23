@@ -1,5 +1,5 @@
 import { KeyFacts } from "@/components/clients/KeyFacts";
-import { PostStatusMenu } from "@/components/home/PostStatusMenu";
+import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { postTypeLabels, statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
