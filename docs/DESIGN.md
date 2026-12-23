@@ -2,6 +2,21 @@
 
 Visual and UX system for both portals. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). UI rules: [RULES.md](./RULES.md#ui).
 
+## Logo
+
+The source of truth is `client/brand/logo-source.png`. Every other file is made from it: when the logo changes, replace the source, then make all of these again. Paths are inside `client/`.
+
+| File | Use |
+|------|-----|
+| `brand/logo-source.png` | the full logo, symbol above name. Not part of the website |
+| `public/brand/logo-horizontal.png` | website header and footer, open sidebar |
+| `public/brand/logo-mark.png` | the symbol alone: collapsed sidebar |
+| `public/favicon.ico` | browser tab |
+| `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
+| `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
+
+The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
+
 ## Tokens
 
 Brand values (name, colours, fonts): `client/brand_manifest.js`. Tokens live in `client/src/index.css` (`:root` and `.dark`) and mirror the manifest's colours and fonts: change both together. Never hard-code hex values in components.

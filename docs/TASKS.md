@@ -12,7 +12,7 @@ Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
 - [ ] The rest of the signed-in check below
 - [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
-- [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
+- [ ] Owner, before step 9: the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-go-live))
 
 ## The signed-in check
@@ -61,7 +61,7 @@ One round with real logins, on test records and a test Growth account: the datab
 - [ ] CRM Overview: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
 - [ ] Tasks redesign, step 4: dialogs.
 - [ ] Reduced motion for the Framer Motion transitions.
-- [ ] Brand audience, voice, touch icon, theme colour and share image, `TBD` in the brand manifest.
+- [ ] Brand audience, voice, theme colour and share image, `TBD` in the brand manifest.
 - [ ] Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
 
 **Later task phases.** Nothing here starts unasked. Spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.

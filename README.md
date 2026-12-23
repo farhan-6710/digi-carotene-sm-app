@@ -90,7 +90,9 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 ```
 client/               the app, with its own package.json
   brand_manifest.js   brand values
-  public/             copied into the build as is
+  brand/              the logo all other logo files are made from
+  public/             logos and icons, copied into the build as is
+  src-tauri/icons/    icons for the later desktop app
   src/                app, pages, components, services, hooks, utils, constants, providers, lib
   test/               Vitest tests, one folder per area
 server/               the Express server, with its own package.json

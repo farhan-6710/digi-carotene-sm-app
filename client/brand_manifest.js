@@ -22,9 +22,12 @@ export const BRAND = {
     instagram: "https://www.instagram.com/digicarotene/",
     linkedin: "https://www.linkedin.com/company/digicarotene/",
   },
+  // Files in public/, all made from brand/logo-source.png. index.html names the two icons itself
   logo: {
-    favicon: { light: "/favicon.ico", dark: "/favicon.ico" },
-    appleTouch: "TBD",
+    mark: "/brand/logo-mark.png",
+    horizontal: "/brand/logo-horizontal.png",
+    favicon: "/favicon.ico",
+    appleTouchIcon: "/icons/apple-touch-icon.png",
   },
   colors: {
     light: { primary: "#028595", accent: "#e25505" },

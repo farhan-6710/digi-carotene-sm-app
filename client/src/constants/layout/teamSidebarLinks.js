@@ -1,10 +1,9 @@
-import { appMeta, primaryNav } from "@/constants/layout/teamNavigation";
+import { primaryNav } from "@/constants/layout/teamNavigation";
+import { BRAND } from "@/constants/shared/brand";
 
 export const teamSidebarLinks = {
   homeLink: "/",
-  initials: appMeta.userInitials,
-  brandName: appMeta.name,
-  brandSubtitle: appMeta.portalLabel,
+  portalLabel: BRAND.portals.team.label,
   nav: primaryNav,
   searchPlaceholder: "Search team portal pages...",
   quickAction: {

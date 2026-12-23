@@ -8,14 +8,8 @@ import { socialLinks } from "@/constants/site/footer";
 export function PublicFooterBrand() {
   return (
     <div className="space-y-4 sm:col-span-2">
-      <Link
-        to="/"
-        className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground"
-      >
-        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-sm text-primary-foreground">
-          D
-        </span>
-        {BRAND.name}
+      <Link to="/" className="inline-block">
+        <img src={BRAND.logo.horizontal} alt={BRAND.name} className="h-8 w-auto" />
       </Link>
       <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
         {BRAND.description}
