@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { Circle } from "lucide-react";
 
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
@@ -21,6 +21,10 @@ const MAX_IN_ONE_ROW = 5;
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {
   const indicatorId = useId();
+  // Loading again builds the cards again. They came in before, so then they stand still
+  const [wasShown, setWasShown] = useState(false);
+  useEffect(() => (isLoading ? undefined : () => setWasShown(true)), [isLoading]);
+
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <div
@@ -35,6 +39,7 @@ export function StatsCards({ cards, isLoading = false }) {
           key={card.id}
           card={isLoading ? { ...card, value: "000", href: null, isActive: false } : card}
           indicatorId={indicatorId}
+          isStill={wasShown}
         />
       ))}
     </div>

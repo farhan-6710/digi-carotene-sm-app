@@ -211,6 +211,7 @@ The same as in DayFlow. A page opens at once, and its parts come in softly one a
 
 - **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
 - **`TabFadeIn`** goes around what a tab or a `ViewSwitch` shows, with `tab` as the choice.
+- **A part of a page that also stands in a sheet** keeps its `FadeIn`. The sheet puts `StandStillContext` around it, so there it stands still.
 - **What stands still:** tabs and switches, single rows of a list, cards on a board, forms, what is inside a sheet or popup, skeletons, errors, and a title that stays the same on the next tab. New data, a filter, a search or another page of a table moves nothing.
 - A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse.
 - With reduced motion nothing moves: `FadeIn` and `TabFadeIn` ask for it, and `index.css` switches off every CSS animation. Another animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).

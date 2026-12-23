@@ -11,8 +11,8 @@ const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
 
 // One headline number: the label and an icon, then the number with its explanation next to it.
-// indicatorId: the same for all cards of a row, so the mark of the chosen card slides
-export function StatCard({ card, indicatorId }) {
+// indicatorId: the same for all cards of a row, so the mark of the chosen card slides. isStill: shows it at once
+export function StatCard({ card, indicatorId, isStill }) {
   const Icon = card.icon;
   const content = (
     <>
@@ -40,7 +40,7 @@ export function StatCard({ card, indicatorId }) {
   );
 
   return (
-    <FadeIn className={CELL_CLASS}>
+    <FadeIn isStill={isStill} className={CELL_CLASS}>
       {card.href ? (
         <Link to={card.href} aria-current={card.isActive ? "true" : undefined} className={cn(CARD_CLASS, LINK_CLASS)}>
           {content}

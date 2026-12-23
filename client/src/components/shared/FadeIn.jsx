@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef } from "react";
 import { m, useAnimationControls, useInView, useReducedMotion } from "framer-motion";
 
 import { getEntranceDelay } from "@/lib/entranceTimes";
-import { SkeletonContext } from "@/lib/skeletonContext";
+import { StandStillContext } from "@/lib/standStillContext";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -18,12 +18,12 @@ const KINDS = {
 // Around whole cards and sections, never around a row of a list or around tabs and switches: those stand still.
 // as: the element it becomes, such as "section" or "li". isStill: shows it at once
 export function FadeIn({ kind = "card", as = "div", isStill = false, ...props }) {
-  const isSkeleton = useContext(SkeletonContext);
+  const mustStandStill = useContext(StandStillContext);
   const reducedMotion = useReducedMotion();
   const ref = useRef(null);
   const controls = useAnimationControls();
   const isInView = useInView(ref, { once: true });
-  const standsStill = isStill || isSkeleton || Boolean(reducedMotion);
+  const standsStill = isStill || mustStandStill || Boolean(reducedMotion);
   const isReady = kind !== "card" || isInView;
 
   useEffect(() => {
