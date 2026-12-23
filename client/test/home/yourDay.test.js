@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildYourDay, toTimeText } from "@/utils/today/yourDay";
+import { buildYourDay, toTimeText } from "@/utils/home/yourDay";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const EXECUTIVE = { memberId: "me", isApprover: false, canUpdatePosts: true };

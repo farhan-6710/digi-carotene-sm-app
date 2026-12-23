@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 
-import { TODAY_ICONS } from "@/constants/today/today";
+import { HOME_ICONS } from "@/constants/home/home";
 import { cn } from "@/lib/utils";
 
 // One thing that waits for the person looking: what, for whom, since when, and the buttons that solve it (children)
 export function NeedsYouRow({ kind, title, detail, since, isLate, to, children }) {
-  const Icon = TODAY_ICONS[kind];
+  const Icon = HOME_ICONS[kind];
 
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3.5 sm:flex-nowrap sm:px-5">

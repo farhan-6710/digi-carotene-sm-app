@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchOverdueFollowUpsCount } from "@/services/crm/leadCountsService";
 
-// The number on the CRM and Today links: the member's own follow-ups that are past due.
+// The number on the CRM and Home links: the member's own follow-ups that are past due.
 // The badge is only a hint, so a failed count shows no error and keeps the last number
 export function useOverdueFollowUpsCount() {
   const { teamMemberId } = useAuth();

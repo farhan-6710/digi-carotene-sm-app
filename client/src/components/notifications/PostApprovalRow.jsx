@@ -3,16 +3,16 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { PostApprovalRejectDialog } from "@/components/posts/PostApprovalRejectDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { NeedsYouRow } from "@/components/today/NeedsYouRow";
+import { NeedsYouRow } from "@/components/home/NeedsYouRow";
 import { Button } from "@/components/ui/button";
 import { reviewPostApproval } from "@/services/posts/postApprovalsService";
 import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalDisplayUtils";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { dayText } from "@/utils/today/dayText";
+import { dayText } from "@/utils/home/dayText";
 
-// A post for a past day that waits for this person's approval, with Approve and Reject. On Today and Notifications
+// A post for a past day that waits for this person's approval, with Approve and Reject. On Home and Notifications
 export function PostApprovalRow({ request }) {
   const queryClient = useQueryClient();
   const [isRejecting, setIsRejecting] = useState(false);

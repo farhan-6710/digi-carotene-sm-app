@@ -15,10 +15,10 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-const TODAY_LIMIT = 6;
+const HOME_LIMIT = 6;
 
-// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On Today only the first ones, without the search
-export function TodoList({ isOnToday = false }) {
+// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On Home only the first ones, without the search
+export function TodoList({ isOnHome = false }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
   const [deletingTodo, setDeletingTodo] = useState(null);
@@ -30,7 +30,7 @@ export function TodoList({ isOnToday = false }) {
   const foundTodos = (todos.data ?? []).filter((todo) => matchesTableSearch(searchQuery, [todo.title, todo.description]));
   const openTodos = foundTodos.filter((todo) => todo.status !== "completed");
   const doneTodos = foundTodos.filter((todo) => todo.status === "completed");
-  const shownTodos = isOnToday ? openTodos.slice(0, TODAY_LIMIT) : openTodos;
+  const shownTodos = isOnHome ? openTodos.slice(0, HOME_LIMIT) : openTodos;
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
@@ -39,7 +39,7 @@ export function TodoList({ isOnToday = false }) {
         <h2 id="my-todos" className="section-title">
           My to-dos
         </h2>
-        {isOnToday ? null : (
+        {isOnHome ? null : (
           <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />
         )}
       </div>

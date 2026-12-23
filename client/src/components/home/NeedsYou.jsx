@@ -2,15 +2,15 @@ import { CircleCheck } from "lucide-react";
 import { Link } from "react-router";
 
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
-import { NeedsYouRow } from "@/components/today/NeedsYouRow";
-import { PostStatusMenu } from "@/components/today/PostStatusMenu";
-import { TodayCard } from "@/components/today/TodayCard";
+import { NeedsYouRow } from "@/components/home/NeedsYouRow";
+import { PostStatusMenu } from "@/components/home/PostStatusMenu";
+import { HomeCard } from "@/components/home/HomeCard";
 import { Button } from "@/components/ui/button";
-import { NEEDS_YOU_LIMIT } from "@/constants/today/today";
 
-// One row with the button that solves it: approve, change the status, or open the page where it is done
+// One row with the button that solves it: approve, change the status, or open the page where it is done.
+// A row for many things of one kind opens the list of exactly those
 function renderRow(row) {
-  if (row.kind === "approval") return <PostApprovalRow key={row.id} request={row.request} />;
+  if (row.request) return <PostApprovalRow key={row.id} request={row.request} />;
   return (
     <NeedsYouRow key={`${row.kind}-${row.id}`} {...row}>
       {row.post ? (
@@ -26,19 +26,13 @@ function renderRow(row) {
   );
 }
 
-// The first card of Today: everything that waits for the person looking, the most urgent first
+// The first card of Home: everything that waits for the person looking, the most urgent first
 export function NeedsYou({ rows, parts }) {
   return (
-    <TodayCard
+    <HomeCard
       title="What needs you"
-      badge={
-        rows.length > 0 ? (
-          <span className="rounded-md bg-attention-soft px-2 py-0.5 font-semibold text-attention-text">{rows.length}</span>
-        ) : null
-      }
       parts={parts}
       rows={rows}
-      limit={NEEDS_YOU_LIMIT}
       renderRow={renderRow}
       empty={
         <div className="flex items-center gap-3 px-4 py-6 sm:px-5">

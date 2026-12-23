@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { dayText, daysFromToday, lateText } from "@/utils/today/dayText";
-import { isPostLate } from "@/utils/today/isPostLate";
+import { dayText, daysFromToday, lateText } from "@/utils/home/dayText";
+import { isPostLate } from "@/utils/home/isPostLate";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 

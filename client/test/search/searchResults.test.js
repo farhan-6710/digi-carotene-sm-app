@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { cleanSearchTerm, findPages, toSearchResults } from "@/utils/search/searchResults";
 
 const PAGES = [
-  { label: "Today", to: "/today", words: "dashboard home" },
+  { label: "Home", to: "/home", words: "today dashboard" },
   { label: "Client report (PDF)", to: "/report" },
 ];
 const FOUND = {
@@ -20,7 +20,8 @@ const addresses = (allowed) =>
   toSearchResults(FOUND, "dc-1", (permission) => allowed.includes(permission)).map((result) => result.to);
 
 test("a page is found by any words of its name or its old name", () => {
-  expect(findPages(PAGES, "dash").map((page) => page.label)).toEqual(["Today"]);
+  expect(findPages(PAGES, "dash").map((page) => page.label)).toEqual(["Home"]);
+  expect(findPages(PAGES, "today").map((page) => page.label)).toEqual(["Home"]);
   expect(findPages(PAGES, "PDF client").map((page) => page.label)).toEqual(["Client report (PDF)"]);
   expect(findPages(PAGES, "port")).toHaveLength(0);
   expect(findPages(PAGES, "")).toHaveLength(2);

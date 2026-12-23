@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildPublishingComparisonChart, formatGrowthLabel, getFirstMonths } from "@/utils/today/publishingComparison";
+import { buildPublishingComparisonChart, formatGrowthLabel, getFirstMonths } from "@/utils/home/publishingComparison";
 
 describe("formatGrowthLabel", () => {
   test("adds a plus sign and rounds to one decimal", () => {

@@ -2,13 +2,14 @@ import { DeleteProductionPlansBar } from "@/components/production-plans/DeletePr
 import { ProductionPlanClientFilter } from "@/components/production-plans/ProductionPlanClientFilter";
 import { ProductionPlansTableRow } from "@/components/production-plans/ProductionPlansTableRow";
 import { DataTable } from "@/components/shared/DataTable";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
-import { PLANS_ALL_CLIENTS } from "@/constants/routes/productionPlansRoutes";
+import { PLANS_ALL_CLIENTS, PLANS_SHOW_OPTIONS } from "@/constants/routes/productionPlansRoutes";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
-// The list of production plans, with its client filter and a checkbox per row for those who may delete
+// The list of production plans, with its filters and a checkbox per row for those who may delete
 export function ProductionPlansTable({
   plans,
   clients,
@@ -18,6 +19,8 @@ export function ProductionPlansTable({
   onEditPlan,
   clientFilter,
   onClientFilterChange,
+  show,
+  onShowChange,
   emptyAction,
 }) {
   const selection = useBulkSelection(plans.map((plan) => plan.id));
@@ -35,7 +38,8 @@ export function ProductionPlansTable({
       description={PRODUCTION_PLANS_TABLE.description}
       gridClass={canDelete ? PRODUCTION_PLANS_TABLE.bulkGridClass : PRODUCTION_PLANS_TABLE.gridClass}
       columns={columns}
-      emptyMessage={PRODUCTION_PLANS_TABLE.emptyMessage}
+      emptyMessage={show === "all" ? PRODUCTION_PLANS_TABLE.emptyMessage : "No plan waits for you."}
+      count={isLoading ? undefined : plans.length}
       isLoading={isLoading}
       emptyAction={emptyAction}
       isEmpty={plans.length === 0}
@@ -44,7 +48,14 @@ export function ProductionPlansTable({
           {canDelete ? (
             <DeleteProductionPlansBar selectedIds={selection.selectedIds} onClear={selection.clear} />
           ) : null}
-          <TableFilters activeCount={clientFilter !== PLANS_ALL_CLIENTS ? 1 : 0}>
+          <TableFilters activeCount={(clientFilter !== PLANS_ALL_CLIENTS ? 1 : 0) + (show !== "all" ? 1 : 0)}>
+            <FilterSelect
+              label="Show"
+              value={show}
+              options={PLANS_SHOW_OPTIONS}
+              onChange={onShowChange}
+              isActive={show !== "all"}
+            />
             <ProductionPlanClientFilter
               value={clientFilter}
               onChange={onClientFilterChange}

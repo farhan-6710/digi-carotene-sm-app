@@ -8,7 +8,7 @@ export async function fetchProjects() {
   return res.data;
 }
 
-// Get every social media project the user may open, such as for Today
+// Get every social media project the user may open, such as for Home
 export async function fetchAllProjects() {
   const res = await axios({
     url: API_URL.GET_PROJECTS.url,

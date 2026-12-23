@@ -10,7 +10,7 @@ export async function fetchPosts(params) {
   return res.data;
 }
 
-// Get every post, such as for the numbers of "This month" on Today
+// Get every post, such as for the numbers of "This month" on Home
 export const fetchAllPosts = () => fetchPosts({ all: true });
 
 // Get the posted posts that were planned in a month

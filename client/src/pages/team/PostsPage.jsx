@@ -4,34 +4,35 @@ import { Plus } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { PostsCalendar } from "@/components/posts/PostsCalendar";
+import { AllDatesPostsTable } from "@/components/posts/AllDatesPostsTable";
+import { MonthPosts } from "@/components/posts/MonthPosts";
 import { PostsCalendarToolbar } from "@/components/posts/PostsCalendarToolbar";
-import { PostsDaysListTable } from "@/components/posts/PostsDaysListTable";
 import { PostsFilters } from "@/components/posts/PostsFilters";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
-import { buildAddPostsPath, buildPostDetailPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
+import { POSTS_ALL_DATES_VIEWS } from "@/constants/posts/calendar";
+import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchPosts } from "@/services/posts/postsService";
 import { getMonthDays } from "@/utils/posts/monthDays";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 import {
   buildPostsDateSearchParams,
   parsePostsDateFromSearchParams,
   parsePostsListDateRange,
+  POSTS_SHOW_PARAM,
   setPostsListDateRange,
 } from "@/utils/posts/postsManagementUrlParams";
 
-// The posts of a month, as a calendar or as a list of days
+// The posts of a month, as a calendar or as a list of days. Or the late posts and those with changes, of all dates
 export function PostsPage() {
   const navigate = useNavigate();
   const { can } = usePermissions();
   const [searchParams, setSearchParams] = useSearchParams();
   const [listView, setListView] = useState(false);
+  const [show, setShow] = useUrlParam(POSTS_SHOW_PARAM, "", POSTS_ALL_DATES_VIEWS);
   const filters = usePostsFilterParams();
   const listRange = parsePostsListDateRange(searchParams);
 
@@ -53,7 +54,11 @@ export function PostsPage() {
   // Fetch the posts of this month, and the projects for the filters
   const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
   const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
-  const isLoading = posts.isPending || projects.isPending;
+
+  const changeView = (view) => {
+    setListView(view === "list");
+    setShow(POSTS_ALL_DATES_VIEWS.includes(view) ? view : "");
+  };
 
   const changeListRange = (range) => {
     const next = new URLSearchParams(searchParams);
@@ -61,32 +66,10 @@ export function PostsPage() {
     setSearchParams(next, { replace: true });
   };
 
-  // Keep the day in the address, so "Back" returns to it
   const openDay = (date) => {
-    selectDate(date);
+    selectDate(date); // so "Back" returns to it
     navigate(buildPostsDayPath(date, searchParams));
   };
-
-  const postsByDate = groupPostsByDate(
-    filterPostsByScope(posts.data ?? [], projects.data ?? [], {
-      clientIds: filters.selectedClientIds,
-      projectIds: filters.selectedProjectIds,
-      status: filters.statusFilter,
-    }),
-  );
-  const calendar = (
-    <PostsCalendar
-      year={year}
-      month={month}
-      selectedDate={selectedDate}
-      postsByDate={postsByDate}
-      onOpenDay={openDay}
-      onOpenPost={(postId) => navigate(buildPostDetailPath(postId))}
-    />
-  );
-  const list = (
-    <PostsDaysListTable year={year} month={month} isLoading={isLoading} listRange={listRange} postsByDate={postsByDate} />
-  );
 
   return (
     <PageLayout
@@ -106,11 +89,32 @@ export function PostsPage() {
       }
     >
       <div className="flex flex-col gap-3">
-        <PostsCalendarToolbar listView={listView} onListViewChange={setListView} year={year} month={month} onMonthSelect={selectDate} />
-        <PostsFilters projects={projects.data ?? []} filters={filters} listView={listView} listRange={listRange} onListRangeChange={changeListRange} />
+        <PostsCalendarToolbar
+          view={show || (listView ? "list" : "calendar")}
+          onViewChange={changeView}
+          hasMonth={!show}
+          year={year}
+          month={month}
+          onMonthSelect={selectDate}
+        />
+        <PostsFilters projects={projects.data ?? []} filters={filters} listView={listView && !show} listRange={listRange} onListRangeChange={changeListRange} />
       </div>
 
-      {posts.isLoadingError || projects.isLoadingError ? null : listView ? list : isLoading ? <LoadingSkeleton>{calendar}</LoadingSkeleton> : calendar}
+      {show ? <AllDatesPostsTable show={show} projects={projects.data ?? []} filters={filters} /> : null}
+      {show || posts.isLoadingError || projects.isLoadingError ? null : (
+        <MonthPosts
+          year={year}
+          month={month}
+          selectedDate={selectedDate}
+          posts={posts.data ?? []}
+          projects={projects.data ?? []}
+          filters={filters}
+          listView={listView}
+          listRange={listRange}
+          isLoading={posts.isPending || projects.isPending}
+          onOpenDay={openDay}
+        />
+      )}
     </PageLayout>
   );
 }

@@ -24,11 +24,12 @@ import { buildTaskProjectFilterOptions } from "@/utils/tasks/taskProjectFilterUt
 
 const NO_TASKS = [];
 
-// The page of All tasks and My tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks
-export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicker = null }) {
+// The page of All tasks and My tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks.
+// startPeriod: the dates it starts with
+export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicker = null, startPeriod }) {
   const { can } = usePermissions();
   const { teamMemberId } = useAuth();
-  const { range, periodProps } = usePeriod();
+  const { range, periodProps } = usePeriod(startPeriod);
   const list = useTaskListFilters();
   const layout = useTaskListLayout();
   const [dialog, setDialog] = useState({ isOpen: false, task: null });

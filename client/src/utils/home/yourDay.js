@@ -5,8 +5,8 @@ import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { parseDateTime } from "@/utils/posts/postDelayUtils";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { isPostLate } from "@/utils/today/isPostLate";
-import { getTaskPath, isAssigned, isReviewer } from "@/utils/today/waitingTasks";
+import { isPostLate } from "@/utils/home/isPostLate";
+import { getTaskPath, isAssigned, isReviewer } from "@/utils/home/waitingTasks";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
 // "14:30" as "2:30 PM"

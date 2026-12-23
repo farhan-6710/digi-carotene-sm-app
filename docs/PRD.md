@@ -20,10 +20,10 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Today | `today` | what needs you, your day by time, next shoots, own to-dos; the numbers of the month, closed at first |
+| Home | `home` | tab Today: what needs you, your day by time, next shoots, own to-dos. Tab This month: the numbers, two months compared, commitments |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
-| Posts | `posts` | month calendar; filters in the URL |
-| Production plans | `plans` | plans per client |
+| Posts | `posts` | the month as a calendar or a list; the late posts and those with changes, of all dates; filters in the URL |
+| Production plans | `plans` | plans per client; only those to approve or with rejected contents |
 | Shoots | `shoots` | every client booking |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |

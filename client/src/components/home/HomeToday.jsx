@@ -1,32 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
 
-import { PageLayout } from "@/components/layout/PageLayout";
-import { NeedsYou } from "@/components/today/NeedsYou";
-import { NextShoots } from "@/components/today/NextShoots";
-import { ThisMonth } from "@/components/today/ThisMonth";
-import { YourDay } from "@/components/today/YourDay";
+import { NeedsYou } from "@/components/home/NeedsYou";
+import { NextShoots } from "@/components/home/NextShoots";
+import { YourDay } from "@/components/home/YourDay";
 import { TodoList } from "@/components/todos/TodoList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchToday } from "@/services/crm/todayService";
+import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/home/homeService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
-import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/today/todayService";
+import { buildNeedsYou } from "@/utils/home/needsYou";
+import { buildYourDay } from "@/utils/home/yourDay";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { buildNeedsYou } from "@/utils/today/needsYou";
-import { buildYourDay } from "@/utils/today/yourDay";
 
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
-// The first page of the team portal: what needs you, your day, your to-dos. Each part loads and fails on its own
-export function TodayPage() {
+// The tab Today of Home: what needs you, your day, the next shoots and your to-dos. Each part loads and fails on its own
+export function HomeToday() {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
-  const isApprover = isAdminOrManagerRole(role);
   const canUpdatePosts = can("posts.update");
   const day = serializeUrlDate(new Date());
 
@@ -49,7 +45,7 @@ export function TodayPage() {
     ...AGAIN_ON_RETURN,
   });
 
-  const person = { memberId: teamMemberId, isApprover, canUpdatePosts };
+  const person = { memberId: teamMemberId, isApprover: isAdminOrManagerRole(role), canUpdatePosts };
   const needsYou = buildNeedsYou(
     {
       approvals: approvals.data,
@@ -66,34 +62,31 @@ export function TodayPage() {
   );
 
   return (
-    <PageLayout heading="Today" description={format(new Date(), "EEEE, MMMM d")}>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-5">
-          <NeedsYou
-            rows={needsYou}
-            parts={[
-              { name: "approvals", query: approvals },
-              { name: "tasks", query: tasks },
-              { name: "posts", query: posts },
-              { name: "production plans", query: plans },
-              { name: "follow-ups", query: sales },
-            ]}
-          />
-          <YourDay
-            rows={yourDay}
-            canUpdatePosts={canUpdatePosts}
-            parts={[
-              { name: "posts", query: posts },
-              { name: "shoots", query: shoots },
-              { name: "meetings", query: sales },
-              { name: "tasks", query: tasks },
-            ]}
-          />
-          <NextShoots plans={plans.data ?? []} />
-        </div>
-        <TodoList isOnToday />
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="min-w-0 space-y-5">
+        <NeedsYou
+          rows={needsYou}
+          parts={[
+            { name: "approvals", query: approvals },
+            { name: "tasks", query: tasks },
+            { name: "posts", query: posts },
+            { name: "production plans", query: plans },
+            { name: "follow-ups", query: sales },
+          ]}
+        />
+        <YourDay
+          rows={yourDay}
+          canUpdatePosts={canUpdatePosts}
+          parts={[
+            { name: "posts", query: posts },
+            { name: "shoots", query: shoots },
+            { name: "meetings", query: sales },
+            { name: "tasks", query: tasks },
+          ]}
+        />
+        <NextShoots plans={plans.data ?? []} />
       </div>
-      <ThisMonth isApprover={isApprover} />
-    </PageLayout>
+      <TodoList isOnHome />
+    </div>
   );
 }

@@ -40,7 +40,7 @@ export async function getMyTasks(req, res) {
   res.json(tasks.filter((task) => isPersonsTask(task, personId)));
 }
 
-// Get the open tasks for the Today page: the tasks and subtasks the member is assigned to or has to review,
+// Get the open tasks for Home: the tasks and subtasks the member is assigned to or has to review,
 // and the tasks they follow
 export async function getNeedsAttention(_req, res) {
   const { supabase } = res.locals;

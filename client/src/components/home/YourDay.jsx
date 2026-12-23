@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { PostStatusMenu } from "@/components/today/PostStatusMenu";
-import { TodayCard } from "@/components/today/TodayCard";
+import { PostStatusMenu } from "@/components/home/PostStatusMenu";
+import { HomeCard } from "@/components/home/HomeCard";
 import { statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
-import { TODAY_ICONS, YOUR_DAY_LIMIT } from "@/constants/today/today";
+import { HOME_ICONS, YOUR_DAY_LIMIT } from "@/constants/home/home";
 import { cn } from "@/lib/utils";
 
 // The status at the end of a row. For a post it is a menu, when this role may change it
@@ -17,7 +17,7 @@ function DayRowStatus({ row, canUpdatePosts }) {
 
 // One thing of today: the time, what it is, and its status
 function DayRow({ row, canUpdatePosts }) {
-  const Icon = TODAY_ICONS[row.kind];
+  const Icon = HOME_ICONS[row.kind];
 
   return (
     <li className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto] sm:px-5">
@@ -44,7 +44,7 @@ function DayRow({ row, canUpdatePosts }) {
 // What happens today by time: posts, shoots, meetings and tasks
 export function YourDay({ rows, parts, canUpdatePosts }) {
   return (
-    <TodayCard
+    <HomeCard
       title="Your day"
       parts={parts}
       rows={rows}

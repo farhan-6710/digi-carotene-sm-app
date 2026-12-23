@@ -169,6 +169,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (Follow-ups).
+- **A long list has its own page,** with filters and pages. A summary such as Home shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion

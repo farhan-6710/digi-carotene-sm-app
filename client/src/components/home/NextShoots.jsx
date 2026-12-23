@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { NEXT_SHOOTS_DAYS } from "@/constants/today/today";
-import { daysFromToday, dayText } from "@/utils/today/dayText";
-import { isReadyToShoot } from "@/utils/today/waitingPlans";
+import { NEXT_SHOOTS_DAYS } from "@/constants/home/home";
+import { daysFromToday, dayText } from "@/utils/home/dayText";
+import { isReadyToShoot } from "@/utils/home/waitingPlans";
 
 // "3 of 5 contents ready to shoot"
 function getReadyText({ contents }) {

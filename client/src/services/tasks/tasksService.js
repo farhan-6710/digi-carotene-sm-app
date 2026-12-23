@@ -14,7 +14,7 @@ export async function fetchMyTasks(params) {
   return res.data;
 }
 
-// Get the open tasks and subtasks for Today: assigned to the member, to review, or followed
+// Get the open tasks and subtasks for Home: assigned to the member, to review, or followed
 export async function fetchNeedsAttention() {
   const res = await axios({ url: API_URL.GET_NEEDS_ATTENTION.url, method: API_URL.GET_NEEDS_ATTENTION.type });
   return res.data;
