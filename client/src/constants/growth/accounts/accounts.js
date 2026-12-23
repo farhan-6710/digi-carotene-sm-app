@@ -51,7 +51,7 @@ export const ACCOUNT_KIND_LABEL = {
 export const OLD_NUMBERS_DAYS = 7;
 
 export const ACCOUNTS_GRID_CLASS =
-  "grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.3fr)_12.5rem]";
+  "grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.8fr)_4rem]";
 
 export const ACCOUNTS_COLUMNS = [
   { label: "Account" },
@@ -60,9 +60,9 @@ export const ACCOUNTS_COLUMNS = [
   { label: "Actions", align: "right" },
 ];
 
-// What is wrong with an account and what to do about it
+// What is wrong with an account and what to do about it. Old numbers say how old they are in place of a hint
 export const ACCOUNT_PROBLEMS = {
   "no-numbers": { label: "No numbers yet", hint: "Load them, then the results show this account.", button: "Load numbers" },
   "no-client": { label: "No client", hint: "The client can't see these numbers.", button: "Choose client" },
-  "old-numbers": { label: "Old numbers", hint: "Update them to see the newest results.", button: "Update numbers" },
+  "old-numbers": { label: "Old numbers", button: "Update numbers" },
 };

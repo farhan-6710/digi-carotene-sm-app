@@ -30,19 +30,19 @@ export function AccountMoreMenu({ row, onEdit, onUpdateNumbers }) {
         <DropdownMenuContent align="end" className="w-52">
           <DropdownMenuItem asChild>
             <Link to={resultsPath}>
-              <ChartColumn aria-hidden="true" /> Show results
+              <ChartColumn className="size-4" aria-hidden="true" /> Show results
             </Link>
           </DropdownMenuItem>
           {platform === "facebook" ? null : (
             <DropdownMenuItem onSelect={onUpdateNumbers}>
-              <RefreshCw aria-hidden="true" /> Update numbers
+              <RefreshCw className="size-4" aria-hidden="true" /> Update numbers
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={onEdit}>
-            <Pencil aria-hidden="true" /> Edit
+            <Pencil className="size-4" aria-hidden="true" /> Edit
           </DropdownMenuItem>
           <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
-            <Trash2 aria-hidden="true" /> Remove
+            <Trash2 className="size-4" aria-hidden="true" /> Remove
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

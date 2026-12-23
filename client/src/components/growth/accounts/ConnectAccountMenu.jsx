@@ -15,10 +15,10 @@ export function ConnectAccountMenu({ onChoose }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuItem onSelect={() => onChoose("social")}>
-          <Share2 aria-hidden="true" /> Instagram or Facebook
+          <Share2 className="size-4" aria-hidden="true" /> Instagram or Facebook
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onChoose("ads")}>
-          <Megaphone aria-hidden="true" /> Meta or Google ads
+          <Megaphone className="size-4" aria-hidden="true" /> Meta or Google ads
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

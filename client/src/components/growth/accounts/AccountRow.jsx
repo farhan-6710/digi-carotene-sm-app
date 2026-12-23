@@ -36,31 +36,32 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
       </div>
       <div className={cn("wrap-anywhere", !clientName && "text-muted-foreground")}>{clientName ?? "No client"}</div>
       <div>
-        <div>
-          <StatusLabel
-            label={problem?.label ?? (isOff ? "Not active" : getNumbersText(account))}
-            isOn={!isOff}
-            needsYou={Boolean(problem)}
-          />
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div>
+            <StatusLabel
+              label={problem?.label ?? (isOff ? "Not active" : getNumbersText(account))}
+              isOn={!isOff}
+              needsYou={Boolean(problem)}
+            />
+            {problem ? (
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {problem.hint ?? getNumbersText(account)}
+              </p>
+            ) : null}
+          </div>
           {problem ? (
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {problemId === "old-numbers" ? `${getNumbersText(account)}. ` : ""}
-              {problem.hint}
-            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={problemId === "no-client" ? onEdit : onUpdateNumbers}
+            >
+              {problem.button}
+            </Button>
           ) : null}
         </div>
       </div>
-      <div className="flex items-center justify-end gap-1">
-        {problem ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={problemId === "no-client" ? onEdit : onUpdateNumbers}
-          >
-            {problem.button}
-          </Button>
-        ) : null}
+      <div className="flex justify-end">
         <AccountMoreMenu row={row} onEdit={onEdit} onUpdateNumbers={onUpdateNumbers} />
       </div>
     </div>
