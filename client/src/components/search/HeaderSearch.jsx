@@ -58,7 +58,7 @@ export function HeaderSearch({ pages, findsRecords = false }) {
         aria-label={label}
         aria-keyshortcuts="Meta+K Control+K"
         onClick={() => changeOpen(true)}
-        className="ml-auto w-10 px-0 font-normal text-muted-foreground md:ml-0 md:w-full md:min-w-0 md:max-w-sm md:shrink md:justify-start md:px-3"
+        className="touch-area relative ml-auto w-10 px-0 font-normal text-muted-foreground md:ml-0 md:w-full md:min-w-0 md:max-w-sm md:shrink md:justify-start md:px-3"
       >
         <Search aria-hidden="true" />
         <span className="hidden min-w-0 flex-1 truncate text-left md:block">{label}</span>

@@ -21,8 +21,9 @@ export function getTeamSidebar(permissions, overdue) {
   })).filter((group) => group.links.length > 0);
 }
 
-// Every page that the search may find for this role
+// Every page that the search may find for this role. "Reports" of the sales roles is the sales report, so it comes once
 export function getTeamSearchPages(permissions) {
-  const links = TEAM_SIDEBAR.flatMap((group) => group.links);
-  return [...links, ...TEAM_SEARCH_PAGES].filter((page) => mayOpen(page, permissions));
+  const links = TEAM_SIDEBAR.flatMap((group) => group.links).filter((link) => mayOpen(link, permissions));
+  const isNew = (page) => !links.some((link) => link.to === page.to);
+  return [...links, ...TEAM_SEARCH_PAGES.filter((page) => mayOpen(page, permissions) && isNew(page))];
 }

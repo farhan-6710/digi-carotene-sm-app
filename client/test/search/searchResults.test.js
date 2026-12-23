@@ -22,6 +22,7 @@ const addresses = (allowed) =>
 test("a page is found by any words of its name or its old name", () => {
   expect(findPages(PAGES, "dash").map((page) => page.label)).toEqual(["Today"]);
   expect(findPages(PAGES, "PDF client").map((page) => page.label)).toEqual(["Client report (PDF)"]);
+  expect(findPages(PAGES, "port")).toHaveLength(0);
   expect(findPages(PAGES, "")).toHaveLength(2);
 });
 

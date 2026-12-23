@@ -14,11 +14,14 @@ const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPa
 // Drops characters that have a meaning in a database filter
 export const cleanSearchTerm = (raw) => raw.replace(/[%,()*\\]/g, " ").replace(/\s+/g, " ").trim();
 
-// The pages with every typed word in their name or their other words. Without text all of them
+// " Client report PDF" in small letters, with a space before every word
+const toWords = (text) => ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()}`;
+
+// The pages where every typed word starts a word of their name or their other words. Without text all of them
 export function findPages(pages, text) {
-  const words = text.trim().toLowerCase().split(/\s+/);
+  const typed = toWords(text).trim().split(" ");
   return pages
-    .filter((page) => words.every((word) => `${page.label} ${page.words ?? ""}`.toLowerCase().includes(word)))
+    .filter((page) => typed.every((word) => toWords(`${page.label} ${page.words ?? ""}`).includes(` ${word}`)))
     .map(({ label, to }) => ({ id: to, kind: "page", label, hint: "", to }));
 }
 

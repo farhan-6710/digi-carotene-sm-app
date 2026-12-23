@@ -64,4 +64,5 @@ test("the search finds only pages that the role may open", () => {
   expect(pagesOf("editor")).not.toContain("/team-portal/leads/board");
   expect(pagesOf("sales_executive")).not.toContain("/team-portal/projects/commitments");
   expect(pagesOf("sales_executive")).toContain("/team-portal/tasks/to-dos");
+  expect(new Set(pagesOf("sales_executive")).size).toBe(pagesOf("sales_executive").length);
 });

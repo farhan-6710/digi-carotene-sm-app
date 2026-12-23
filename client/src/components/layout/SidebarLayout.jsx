@@ -21,7 +21,7 @@ export function SidebarLayout({ homePath, portalLabel, sidebar, phoneBar, newMen
   }, [pathname]);
 
   return (
-    <div className="fixed inset-0 flex overflow-hidden bg-background pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-foreground">
+    <div className="flex h-dvh overflow-hidden bg-background text-foreground">
       <Sidebar {...sidebarProps} isCollapsed={isSidebarCollapsed} />
 
       <div className="flex min-w-0 flex-1 flex-col">
