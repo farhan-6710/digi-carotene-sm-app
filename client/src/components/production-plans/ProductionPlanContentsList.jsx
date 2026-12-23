@@ -5,12 +5,11 @@ import { ContentRow } from "@/components/production-plans/ContentRow";
 import { ContentSheet } from "@/components/production-plans/ContentSheet";
 import { MoveToPostsBar } from "@/components/production-plans/MoveToPostsBar";
 import { MoveToPostsDialog } from "@/components/production-plans/MoveToPostsDialog";
+import { PlanContentsTitleBar } from "@/components/production-plans/PlanContentsTitleBar";
 import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
-import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
-import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
 import { useContentSelection } from "@/hooks/production-plans/useContentSelection";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
@@ -39,25 +38,11 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
       <PlanWaitingCards contents={contents} access={access} show={show} />
 
       <FadeIn as="section" className="overflow-hidden raised-card">
-        <DataTableTitleBar
-          title="Contents"
+        <PlanContentsTitleBar
           count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}
-          actions={
-            <>
-              {show === "all" ? null : (
-                <Button type="button" variant="outline" size="sm" onClick={() => setShow("all")}>
-                  Show all
-                </Button>
-              )}
-              {/* On a computer it stands at the top of the page. An empty plan has its own button below.
-                  Without an icon, so that it fits beside the title of the card */}
-              {onAddContent && show === "all" && contents.length > 0 ? (
-                <Button type="button" variant="accent" size="sm" onClick={onAddContent} className="sm:hidden">
-                  Add content
-                </Button>
-              ) : null}
-            </>
-          }
+          isFiltered={show !== "all"}
+          onShowAll={() => setShow("all")}
+          onAddContent={contents.length > 0 ? onAddContent : undefined}
         />
         {movableCount > 0 ? (
           <MoveToPostsBar
