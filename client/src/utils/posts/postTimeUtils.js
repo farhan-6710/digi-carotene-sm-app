@@ -1,5 +1,7 @@
 import { DEFAULT_POST_TIME, POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 
+const TIME_PATTERN = /^(0?[1-9]|1[0-2]):[0-5]\d (AM|PM)$/i;
+
 const findTimeIndex = (time) =>
   POST_AVAILABLE_TIMES.findIndex((option) => option.toLowerCase() === time.toLowerCase());
 
@@ -17,9 +19,8 @@ export function normalizePostTime(time) {
   return match ?? trimmed;
 }
 
-export function isValidPostTime(time) {
-  return findTimeIndex(time.trim()) !== -1;
-}
+// True for every real time, not only the listed ones: a post that went out at 6:07 PM has that time
+export const isValidPostTime = (time) => TIME_PATTERN.test(time.trim());
 
 // Order by the time list; unknown times fall back to a natural text sort.
 export function comparePostTimes(a, b) {

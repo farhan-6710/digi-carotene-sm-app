@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearchParams } from "react-router";
+import { Navigate, useNavigate, useSearchParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { AddPostsList } from "@/components/posts/AddPostsList";
-import { PostFormFields } from "@/components/posts/PostFormFields";
+import { AddPostsForm } from "@/components/posts/AddPostsForm";
+import { PostDraftsList } from "@/components/posts/PostDraftsList";
 import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { Button } from "@/components/ui/button";
 import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { cn } from "@/lib/utils";
 import { createPost } from "@/services/posts/postsService";
 import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
 import { showPostsSavedToast } from "@/utils/posts/postsSavedToast";
@@ -22,6 +22,7 @@ export function AddPostsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
+  const canCreate = usePermissions().can("posts.create");
   const { date, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
 
   // The posts to add, and the one that is open in the form
@@ -30,7 +31,7 @@ export function AddPostsPage() {
   const [activeId, setActiveId] = useState(drafts[0].id);
   const [removingDraft, setRemovingDraft] = useState(null);
   const activeDraft = drafts.find((draft) => draft.id === activeId) ?? drafts[0];
-  const projectName = activeDraft.form.projectName.trim();
+  const isSeveral = drafts.length > 1;
 
   // Save the posts one by one, in order. When one fails, those before it are saved, so they leave the page:
   // pressing the button again must not add them twice
@@ -60,7 +61,7 @@ export function AddPostsPage() {
   // Check every post first, so nothing is saved while one of them is not complete
   const save = () => {
     const problem = drafts.map((draft) => findPostDateProblem(draft.form)).find(Boolean);
-    if (problem) return showToast("error", `Day form: ${problem}`);
+    if (problem) return showToast("error", problem);
     saveMutation.mutate();
   };
 
@@ -77,35 +78,32 @@ export function AddPostsPage() {
     setDrafts((current) => current.map(changeOpen));
   };
 
+  // Somebody who may only read posts has nothing to do here
+  if (!canCreate) return <Navigate to={backPath} replace />;
+
   return (
     <PageContent>
       <PageHeader
-        heading={projectName ? `Add Posts for ${projectName}` : "Add posts"}
-        description={projectName ? `Create and schedule posts for ${projectName}.` : "Create and schedule multiple posts in one go."}
+        heading="Add posts"
+        description="Add one post, or several at once. Each new one starts as a copy, a day later."
         back={{ to: backPath, label: backLabel }}
-        actions={
-          <Button onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
-            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
-            {isSaving ? "Creating..." : drafts.length > 1 ? `Save ${drafts.length} posts` : "Save post"}
-          </Button>
-        }
       />
 
-      <div className="grid min-h-[28rem] gap-6 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
-        <aside className="rounded-2xl border border-border bg-card p-4">
-          <AddPostsList
-            drafts={drafts}
-            activeId={activeDraft.id}
-            disabled={isSaving}
-            onSelect={setActiveId}
-            onAdd={addDraft}
-            onRemove={setRemovingDraft}
-          />
-        </aside>
+      <div className={cn("grid gap-4", isSeveral ? "lg:grid-cols-[18rem_minmax(0,1fr)]" : "max-w-3xl")}>
+        {isSeveral ? (
+          <PostDraftsList drafts={drafts} activeId={activeDraft.id} disabled={isSaving} onSelect={setActiveId} onRemove={setRemovingDraft} />
+        ) : null}
 
-        <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
-          <PostFormFields form={activeDraft.form} setForm={setActiveForm} disabled={isSaving} lockProject={isProjectLocked} />
-        </section>
+        <AddPostsForm
+          form={activeDraft.form}
+          setForm={setActiveForm}
+          isProjectLocked={isProjectLocked}
+          count={drafts.length}
+          canSave={drafts.every((draft) => hasRequiredPostFields(draft.form))}
+          isSaving={isSaving}
+          onAdd={addDraft}
+          onSave={save}
+        />
       </div>
 
       <AskBeforeLeaving hasUnsavedChanges={drafts !== firstDrafts && !isSaving} />

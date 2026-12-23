@@ -8,6 +8,7 @@ export const POSTS_API = {
   CREATE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.POST },
   UPDATE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.PUT },
   UPDATE_POST_STATUS: { url: `${BASE}/posts`, type: REQUEST_TYPE.PUT },
+  UPDATE_POST_STATUSES: { url: `${BASE}/posts/status`, type: REQUEST_TYPE.PUT },
   DELETE_POST: { url: `${BASE}/posts`, type: REQUEST_TYPE.DELETE },
 
   // Posts that wait for approval

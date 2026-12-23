@@ -1,102 +1,25 @@
-import { ChevronDown, Check } from "lucide-react";
-import { useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  statusColors,
-  statusLabels,
-  statusOptions,
-  statusText,
-} from "@/constants/posts/postsManagement";
-import { cn } from "@/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
 
 // Picks the status of a post in its form
-export function PostStatusField({
-  value,
-  onChange,
-  disabled = false,
-}) {
-  const [open, setOpen] = useState(false);
-
+export function PostStatusField({ value, onChange, disabled = false }) {
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">
+      <label htmlFor="post-status" className="block text-xs font-semibold text-muted-foreground">
         Status
-      </span>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={disabled}
-            className="h-auto w-full justify-between gap-2 border-brand/60 bg-card px-3 py-2 text-sm text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
-          >
-            <span className="flex items-center gap-2">
-              <span
-                className={cn(
-                  "size-2 rounded-full",
-                  statusColors[value],
-                )}
-              />
-              <span className={statusText[value]}>{statusLabels[value]}</span>
-            </span>
-            <ChevronDown
-              className={cn(
-                "size-3.5 opacity-50 transition-transform",
-                open && "rotate-180",
-              )}
-              aria-hidden="true"
-            />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          className="w-[var(--radix-popover-trigger-width)] border-muted-foreground/10 p-1 shadow-floating"
-          align="start"
-        >
-          <div className="flex flex-col gap-0.5">
-            {statusOptions.map((option) => {
-              const isSelected = option === value;
-
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    onChange(option);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-muted/60",
-                    isSelected
-                      ? "bg-secondary text-secondary-foreground"
-                      : "text-foreground",
-                  )}
-                >
-                  <span className="flex items-center gap-2">
-                    <span
-                      className={cn(
-                        "size-2 rounded-full",
-                        statusColors[option],
-                      )}
-                    />
-                    <span className={statusText[option]}>
-                      {statusLabels[option]}
-                    </span>
-                  </span>
-                  {isSelected ? (
-                    <Check className="size-4 text-primary" />
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-        </PopoverContent>
-      </Popover>
+      </label>
+      <Select value={value} onValueChange={onChange} disabled={disabled}>
+        <SelectTrigger id="post-status" className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {statusOptions.map((status) => (
+            <SelectItem key={status} value={status}>
+              {statusLabels[status]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }

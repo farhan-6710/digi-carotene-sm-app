@@ -10,7 +10,7 @@ import {
 import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 
-// Picks the time of a post from a list, or takes a typed one
+// Picks the time of a post from a list
 export function PostTimeSelect({
   selectedTime,
   summaryLabel,
@@ -29,9 +29,7 @@ export function PostTimeSelect({
           disabled={disabled}
           aria-expanded={open}
           aria-haspopup="listbox"
-          className={cn(
-            "h-auto w-full justify-between gap-2 rounded-lg border border-brand/60 bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40",
-          )}
+          className="w-full justify-between font-normal"
         >
           <span className="flex items-center gap-2">
             <Clock3 className="size-3.5 opacity-70" aria-hidden="true" />

@@ -9,7 +9,7 @@ import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { ComboBox } from "@/components/shared/ComboBox";
 
 // Picks one of the user's own social media projects, for a post
-export function ProjectSelect({ value, onChange, disabled = false, selectedLabel }) {
+export function ProjectSelect({ id, value, onChange, disabled = false, selectedLabel }) {
   const { items: projects, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.SM_PROJECTS, fetchProjects);
 
   const options = useMemo(() => {
@@ -34,6 +34,7 @@ export function ProjectSelect({ value, onChange, disabled = false, selectedLabel
 
   return (
     <ComboBox
+      id={id}
       value={value}
       onChange={(projectId) => {
         const label =
@@ -43,10 +44,10 @@ export function ProjectSelect({ value, onChange, disabled = false, selectedLabel
       options={options}
       isLoading={isLoading}
       disabled={disabled}
-      listTitle="Select social media project"
-      emptyMessage="No social media projects found. Create a project first."
-      noMatchMessage="No matching social media projects found."
-      placeholder="Select a social media project"
+      listTitle="Social media projects"
+      emptyMessage="You have no social media projects yet."
+      noMatchMessage="No projects match."
+      placeholder="Select a project"
       mode="value"
       onOpenChange={onOpenChange}
     />
