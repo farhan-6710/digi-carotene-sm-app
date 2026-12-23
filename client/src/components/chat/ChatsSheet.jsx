@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { ChatRow } from "@/components/chat/ChatRow";
@@ -23,6 +23,7 @@ import { getUnreadChats } from "@/utils/chat/readMessages";
 export function ChatsSheet({ activeTab, onTabChange, hidden, onHide, readIds, onRead, onClose }) {
   const { isClient } = useAuth();
   const [chatToHide, setChatToHide] = useState(null);
+  const listRef = useRef(null);
 
   // Fetch the chats. The icon in the header uses the same query
   const chats = useQuery({ queryKey: QUERY_KEYS.CHATS, queryFn: fetchChats });
@@ -34,6 +35,13 @@ export function ChatsSheet({ activeTab, onTabChange, hidden, onHide, readIds, on
     const count = getUnreadChats(getShownChats(chats.data, hidden, id), readIds).length;
     return { id, label, count: count > 0 ? count : undefined };
   });
+
+  function hideRow() {
+    onHide(chatToHide.id);
+    setChatToHide(null);
+    // The row that had the keyboard focus is gone, so the list gets it, once the question is closed
+    requestAnimationFrame(() => listRef.current?.focus());
+  }
 
   return (
     <SheetContent>
@@ -58,7 +66,7 @@ export function ChatsSheet({ activeTab, onTabChange, hidden, onHide, readIds, on
         </div>
       </SheetHeader>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div ref={listRef} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
         {chats.isPending ? <RowsSkeleton rows={6} className="px-5" /> : null}
         {chats.isError ? (
           <div className="p-5">
@@ -93,10 +101,7 @@ export function ChatsSheet({ activeTab, onTabChange, hidden, onHide, readIds, on
         title="Hide from this list?"
         description={tab.hideText}
         confirmLabel="Hide"
-        onConfirm={() => {
-          onHide(chatToHide.id);
-          setChatToHide(null);
-        }}
+        onConfirm={hideRow}
       />
     </SheetContent>
   );

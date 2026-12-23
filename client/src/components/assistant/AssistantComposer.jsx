@@ -33,7 +33,7 @@ export function AssistantComposer({ inputRef, about, isBusy, onSend, onStop }) {
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={onKeyDown}
           aria-label={`Ask ${ASSISTANT_NAME} about ${about}`}
-          placeholder={`Ask about ${about}…`}
+          placeholder="Write your question…"
           className={cn(formFieldClassName, "mt-0 field-sizing-content max-h-40 min-h-10 min-w-0 flex-1 resize-none")}
         />
         <Button

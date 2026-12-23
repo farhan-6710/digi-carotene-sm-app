@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ProjectChatReaders } from "@/components/chat/ProjectChatReaders";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -65,7 +66,14 @@ export function ProjectChatSection({ project, teamMembers }) {
   const loadError = messages.isError ? (
     <ErrorBanner message={messages.error.message} onRetry={() => void messages.refetch()} />
   ) : null;
-  if (messages.isLoadingError) return loadError;
+  if (messages.isLoadingError) {
+    return (
+      <section className="space-y-3">
+        <SectionHeading heading="Project chat" />
+        {loadError}
+      </section>
+    );
+  }
 
   return (
     <section ref={chatRef} className="space-y-3">
