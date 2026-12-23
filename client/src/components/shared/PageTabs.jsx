@@ -1,9 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
+import { m } from "framer-motion";
 import { Link } from "react-router";
 
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
-// The parts of a page as links, with a line under the open one. Each part has its own address
+// The parts of a page as links, with a line that slides under the open one. Each part has its own address.
+// label: only once on a page, because the line belongs to it
 export function PageTabs({ label, items, activeId }) {
   const navRef = useRef(null);
 
@@ -15,7 +18,8 @@ export function PageTabs({ label, items, activeId }) {
   }, [activeId]);
 
   return (
-    <nav
+    <m.nav
+      layoutScroll
       ref={navRef}
       aria-label={label}
       className="flex overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -28,17 +32,16 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-12.5 shrink-0 md:h-11 items-center gap-1.5 border-b-2 px-3 pt-0.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
-              active
-                ? "border-brand text-foreground"
-                : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
+              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-3 font-medium md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
+            {active ? <SlidingTabIndicator id={label} radius={2} className="top-auto h-0.5 bg-brand" /> : null}
             {Icon ? <Icon className="size-4" aria-hidden="true" /> : null}
             {text}
           </Link>
         );
       })}
-    </nav>
+    </m.nav>
   );
 }

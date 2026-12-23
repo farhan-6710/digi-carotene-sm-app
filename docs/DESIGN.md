@@ -10,7 +10,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
 - **Orange means "this waits for you", and nothing else.** Teal is for actions and progress. Red is for late, errors and delete.
 - **Lines, not shadows.** Only what floats has a shadow. Only people are round.
-- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade.
+- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
 
@@ -19,13 +19,13 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | File | Use |
 |------|-----|
 | `brand/logo-source.png` | the full logo, symbol above name. Not part of the website |
-| `public/brand/logo-horizontal.png` | website header and footer, open sidebar |
-| `public/brand/logo-mark.png` | the symbol alone: collapsed sidebar, header on a phone |
+| `public/brand/logo-horizontal.png` | website header and footer |
+| `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
-The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
+In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other use of orange, and the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
 
 ## Tokens
 

@@ -1,11 +1,10 @@
-import { LogOut, Moon, Settings, Sun, User } from "lucide-react";
+import { LogOut, Settings, User } from "lucide-react";
 import { Link } from "react-router";
 
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { SignOutDialog } from "@/components/layout/SignOutDialog";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
-import { useTheme } from "@/providers/themeContext";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,15 +19,13 @@ import {
   getUserDisplayName,
 } from "@/utils/auth/authUserDisplay";
 
-// The picture in the header with the menu behind it: account, settings, light or dark, and sign out
+// The picture in the header with the menu behind it: account, settings and sign out
 export function HeaderAccountMenu({
   accountPath,
   settingsPath,
 }) {
   const { user } = useAuth();
   const signOut = useSignOutConfirm();
-  const { isDarkMode, setDarkMode } = useTheme();
-  const ThemeIcon = isDarkMode ? Sun : Moon;
 
   const displayName = getUserDisplayName(user);
 
@@ -64,11 +61,6 @@ export function HeaderAccountMenu({
               </Link>
             </DropdownMenuItem>
           ) : null}
-
-          <DropdownMenuItem onSelect={() => setDarkMode(!isDarkMode)} className="flex items-center gap-2">
-            <ThemeIcon className="size-4" />
-            {isDarkMode ? "Light theme" : "Dark theme"}
-          </DropdownMenuItem>
 
           <DropdownMenuSeparator />
           <DropdownMenuItem

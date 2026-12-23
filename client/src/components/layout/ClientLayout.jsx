@@ -5,7 +5,6 @@ import { CLIENT_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
 import { CLIENT_ACCOUNT_PAGE, CLIENT_PHONE_BAR, CLIENT_SIDEBAR } from "@/constants/layout/clientSidebar";
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { CLIENT_ACCOUNT_PATH } from "@/constants/routes/clientPortalRoutes";
-import { BRAND } from "@/constants/shared/brand";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
@@ -30,7 +29,6 @@ export function ClientLayout() {
         <GrowthSelectedAdAccountProvider clientId={clientId}>
           <SidebarLayout
             homePath={CLIENT_HOME}
-            portalLabel={BRAND.portals.client.label}
             sidebar={CLIENT_SIDEBAR}
             phoneBar={CLIENT_PHONE_BAR}
             header={{ search: { pages: SEARCH_PAGES }, accountPath: CLIENT_ACCOUNT_PATH }}
