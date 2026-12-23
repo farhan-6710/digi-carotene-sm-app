@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { isShootToComplete } from "@/utils/shoot-bookings/shootBookingListUtils";
 
-// The buttons of one shoot for admins and managers: "Mark completed" once it has started, the rest in a "More" menu
+// The buttons of one shoot for admins and managers: "Complete" once it has started, the rest in a "More" menu
 export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange }) {
   const complete = () => onStatusChange({ booking, status: "completed" });
   const isToComplete = isShootToComplete(booking);
@@ -18,8 +18,7 @@ export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange 
     <div className="flex items-center justify-end gap-2">
       {isToComplete ? (
         <Button type="button" variant="outline" size="sm" onClick={complete}>
-          <CheckCircle2 aria-hidden="true" />
-          Mark completed
+          Complete
         </Button>
       ) : null}
       <DropdownMenu>

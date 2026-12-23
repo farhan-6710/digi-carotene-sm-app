@@ -11,7 +11,11 @@ export function PlanWaitingCards({ contents, access, show }) {
   const open = contents.filter(isOpenContent);
   if (!open.length) return null;
 
-  const approvalCards = APPROVALS.map(({ id, name, label }) => {
+  // The approvals of the person looking come first
+  const isOwnApproval = ({ name }) => access.ownApprovals.includes(name);
+  const approvals = [...APPROVALS.filter(isOwnApproval), ...APPROVALS.filter((item) => !isOwnApproval(item))];
+
+  const approvalCards = approvals.map(({ id, name, label }) => {
     const isOwn = access.ownApprovals.includes(name);
     const person = isOwn ? `you${hasSeveralRoles ? ` as ${label.toLowerCase()}` : ""}` : label.toLowerCase();
     const approved = open.filter((content) => content[name] === "approved").length;

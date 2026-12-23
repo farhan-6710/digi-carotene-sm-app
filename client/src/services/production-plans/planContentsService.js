@@ -31,7 +31,7 @@ export async function deletePlanContent(id) {
   return res.data;
 }
 
-// Create a post in the postings calendar from content whose shoot is completed
+// Create a post in Posts from a content whose shoot is completed
 export async function movePlanContentToPost(id, projectId) {
   const res = await axios({
     url: `${API_URL.MOVE_PLAN_CONTENT_TO_POST.url}/${id}/post`,

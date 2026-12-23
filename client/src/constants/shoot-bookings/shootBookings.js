@@ -42,9 +42,8 @@ export const SHOOT_BOOKINGS_TABLE = {
 
 // Column widths, without and with buttons, and columns of the shoots table for the team, with the client
 export const TEAM_SHOOT_BOOKINGS_TABLE = {
-  gridClass: "grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.7fr)]",
-  gridClassWithActions:
-    "grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.7fr)_13rem]",
+  gridClass: "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.4fr)_7rem]",
+  gridClassWithActions: "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.4fr)_7rem_8.5rem]",
   columns: [
     { label: "Client" },
     { label: "Date" },
