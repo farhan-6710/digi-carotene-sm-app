@@ -29,7 +29,7 @@ export function PostsPage() {
   return (
     <PageLayout
       heading="Posts"
-      description="What goes out when, and what still has to be done for it."
+      description="What goes out when, and what is left to do."
       tabs={<PostsTabs activeId={show || "schedule"} projects={projects.data} filters={filters} />}
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
@@ -44,11 +44,14 @@ export function PostsPage() {
         ) : null
       }
     >
-      {projects.isLoadingError ? null : show ? (
-        <WaitingPostsTable key={show} show={show} {...listProps} />
-      ) : (
-        <PostsSchedule {...listProps} />
-      )}
+      {/* At least as high as the screen: a short list must not scroll the page back and move the tabs */}
+      <div className="min-h-dvh">
+        {projects.isLoadingError ? null : show ? (
+          <WaitingPostsTable key={show} show={show} {...listProps} />
+        ) : (
+          <PostsSchedule {...listProps} />
+        )}
+      </div>
     </PageLayout>
   );
 }
