@@ -10,14 +10,15 @@ import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
-import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import {
   buildProjectCampaignAnalyticsPath,
   buildProjectContentPerformancePath,
 } from "@/utils/projects/projectGrowthPaths";
-import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
+import { StatsCards } from "@/components/shared/StatsCards";
+import { buildPostCards } from "@/utils/projects/projectNumbers";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -53,10 +54,6 @@ export function ClientProjectDetailPage() {
     : undefined;
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
-  const postStats = useMemo(
-    () => buildProjectPostStats(dateFilteredPosts),
-    [dateFilteredPosts],
-  );
 
   if (detail.isPending) return <DetailPageSkeleton back={back} />;
 
@@ -85,12 +82,8 @@ export function ClientProjectDetailPage() {
         }
       />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
-      <ProjectProfileCard
-        project={project}
-        postStats={postStats}
-        teamMembers={teamMembers}
-        hideClientLink
-      />
+      <ProjectFacts project={project} teamMembers={teamMembers} />
+      <StatsCards cards={buildPostCards(dateFilteredPosts)} />
       <ProjectPostsTable posts={dateFilteredPosts} />
       <ClientProjectTasksSection projectId={project.id} />
       <ProjectChatSection key={project.id} project={project} teamMembers={teamMembers} />

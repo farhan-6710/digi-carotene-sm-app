@@ -1,91 +1,71 @@
+import { useQuery } from "@tanstack/react-query";
+
 import { DeleteProjectsBar } from "@/components/projects/DeleteProjectsBar";
-import { FilterSelect } from "@/components/shared/FilterSelect";
+import { ProjectsTableRow } from "@/components/projects/ProjectsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { OTHER_PROJECTS_TABLE, PROJECTS_TABLE } from "@/constants/projects/projectsTable";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 
-// The list of social media, development or other projects, with its filters and a checkbox per row for those who may delete.
-// table: texts and columns, such as PROJECTS_TABLE. Row: the component for one project. deleteByIds: the service function
+// The projects of one kind. A row opens the project. deleteByIds: the service function of this kind, only for those who
+// may delete. buildPath: gives the address of a project
 export function ProjectsTable({
-  table,
-  Row,
+  title,
   projects,
   isLoading,
-  canEdit,
-  canDelete,
-  onEditProject,
+  hasLinks,
+  buildPath,
   deleteByIds,
-  deletedMessage,
-  statusFilter,
-  onStatusFilterChange,
-  searchQuery,
-  onSearchQueryChange,
+  filters,
+  emptyMessage,
   emptyAction,
 }) {
+  const table = hasLinks ? PROJECTS_TABLE : OTHER_PROJECTS_TABLE;
+  const gridClass = deleteByIds ? table.bulkGridClass : table.gridClass;
+
+  // Only for the names of the team. Without them a row shows how many people there are
+  const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+
   const selection = useBulkSelection(projects.map((project) => project.id));
   const columns = useBulkSelectColumns(table.columns, {
-    enabled: canDelete,
+    enabled: Boolean(deleteByIds),
     allVisibleSelected: selection.allVisibleSelected,
     onToggleAllVisible: selection.toggleAllVisible,
-    ariaLabel: table.selectAllLabel,
+    ariaLabel: "Select all projects",
     disabled: isLoading || projects.length === 0,
   });
-  const isSearching = searchQuery.trim() !== "";
 
   return (
     <DataTable
-      title={table.title}
-      description={table.description}
-      gridClass={canDelete ? table.bulkGridClass : table.gridClass}
+      title={title}
+      count={isLoading ? undefined : projects.length}
+      gridClass={gridClass}
       columns={columns}
-      emptyMessage={isSearching ? "No projects match that search." : table.emptyMessage}
       isLoading={isLoading}
-      emptyAction={isSearching ? undefined : emptyAction}
       isEmpty={projects.length === 0}
+      emptyMessage={emptyMessage}
+      emptyAction={emptyAction}
       actions={
         <>
-          {canDelete ? (
-            <DeleteProjectsBar
-              selectedIds={selection.selectedIds}
-              onClear={selection.clear}
-              deleteByIds={deleteByIds}
-              deletedMessage={deletedMessage}
-            />
+          {deleteByIds ? (
+            <DeleteProjectsBar selectedIds={selection.selectedIds} onClear={selection.clear} deleteByIds={deleteByIds} />
           ) : null}
-          <TableFilters
-            activeCount={statusFilter !== "active" ? 1 : 0}
-            search={
-              <TableSearchInput
-                value={searchQuery}
-                onChange={onSearchQueryChange}
-                placeholder="Search projects"
-                disabled={isLoading}
-              />
-            }
-          >
-            <FilterSelect
-              label="Status"
-              value={statusFilter}
-              onChange={onStatusFilterChange}
-              options={table.statusOptions}
-              isActive={statusFilter !== "active"}
-              disabled={isLoading}
-            />
-          </TableFilters>
+          {filters}
         </>
       }
     >
       {projects.map((project) => (
-        <Row
+        <ProjectsTableRow
           key={project.id}
           project={project}
-          canEdit={canEdit}
-          canDelete={canDelete}
-          selected={selection.isSelected(project.id)}
-          onToggleSelect={selection.toggle}
-          onEditProject={onEditProject}
+          to={buildPath(project.id)}
+          gridClass={gridClass}
+          members={members.data}
+          hasLinks={hasLinks}
+          isSelected={selection.isSelected(project.id)}
+          onToggleSelect={deleteByIds ? selection.toggle : undefined}
         />
       ))}
     </DataTable>

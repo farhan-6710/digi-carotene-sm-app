@@ -1,48 +1,59 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
-import { Pencil } from "lucide-react";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { DevProjectFormDialog } from "@/components/projects/DevProjectFormDialog";
-import { DevProjectProfileCard } from "@/components/projects/DevProjectProfileCard";
+import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
+import { DevProjectFormSheet } from "@/components/projects/DevProjectFormSheet";
+import { ProjectActions } from "@/components/projects/ProjectActions";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectTaskNumbers } from "@/components/projects/ProjectTaskNumbers";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
-import { Button } from "@/components/ui/button";
 import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchDevProject } from "@/services/projects/devProjectsService";
+import { deleteDevProject, fetchDevProject } from "@/services/projects/devProjectsService";
+import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: DEVELOPMENT_PROJECTS_PATH, label: "Back to development projects" };
 
-// A development project: profile and tasks
+// One development project: its facts, numbers and tasks
 export function DevProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
-  const canEdit = can("projects.update");
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
-  // Fetch the project
+  // Fetch the project, then the people on its team
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.DEV_PROJECT(projectId),
     queryFn: () => fetchDevProject(projectId),
   });
   const project = projectQuery.data;
-  const error = projectQuery.error?.message;
-  const reload = () => void projectQuery.refetch();
+  const teamIds = project?.team_member_ids ?? [];
+  const team = useQuery({
+    queryKey: QUERY_KEYS.TEAM_MEMBER_NAMES(teamIds),
+    queryFn: () => fetchTeamMembersByIds(teamIds),
+  });
+
+  const error = projectQuery.error?.message ?? team.error?.message;
+  const reload = () => {
+    void projectQuery.refetch();
+    void team.refetch();
+  };
 
   if (projectQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!project) {
     return (
       <section className="space-y-4">
-        <PageHeader heading="Development project" description="Project details." back={back} />
+        <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
       </section>
     );
@@ -52,31 +63,29 @@ export function DevProjectDetailPage() {
     <PageContent>
       <PageHeader
         heading={project.project_name}
-        description="Review development project details and environment links."
         back={back}
         actions={
-          canEdit ? (
-            <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
-              <Pencil />
-              Edit
-            </Button>
-          ) : null
+          <ProjectActions
+            onEdit={can("projects.update") ? () => setIsFormOpen(true) : undefined}
+            onDelete={can("projects.delete") ? () => setIsDeleteOpen(true) : undefined}
+          />
         }
       />
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <DevProjectProfileCard project={project} />
+      <ProjectFacts project={project} teamMembers={team.data} isTeamView />
+      <ProjectTaskNumbers projectId={project.id} projectKind="dev" />
       <ProjectTasksSection projectId={project.id} projectKind="dev" />
 
-      {canEdit ? (
-        <DevProjectFormDialog
-          project={project}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, DEVELOPMENT_PROJECTS_PATH)}
-        />
-      ) : null}
+      {isFormOpen ? <DevProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      <DeleteProjectDialog
+        project={project}
+        deleteProject={deleteDevProject}
+        open={isDeleteOpen}
+        onOpenChange={setIsDeleteOpen}
+        onDeleted={() => goBack(navigate, location, DEVELOPMENT_PROJECTS_PATH)}
+      />
     </PageContent>
   );
 }

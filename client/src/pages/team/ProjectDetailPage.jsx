@@ -1,42 +1,44 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { PageContent } from "@/components/layout/PageContent";
-import { ProjectDetailActions } from "@/components/projects/ProjectDetailActions";
-import { ProjectFormDialog } from "@/components/projects/ProjectFormDialog";
+import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
-import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
-import { ProjectSocialsDialog } from "@/components/projects/ProjectSocialsDialog";
+import { ProjectSocialsFormSheet } from "@/components/projects/ProjectSocialsFormSheet";
+import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
+import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaProjectFormSheet";
+import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
-import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
-import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
+import { deleteProject } from "@/services/projects/projectsService";
+import { createProjectShareLink } from "@/services/share/shareService";
+import { buildMonthCards } from "@/utils/projects/projectNumbers";
+import { canGenerateShareLink } from "@/utils/share/shareAccess";
 import { goBack } from "@/utils/shared/goBack";
 
-const NO_POSTS = [];
+const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
 
-const back = { to: PROJECTS_PATH, label: "Back to SM projects" };
-
-// One social media project: profile with post counts, posts, tasks and chat
+// One social media project: its facts, how the month goes, posts, tasks and chat
 export function ProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { teamMemberId } = useAuth();
-  const { can, canFullyEditProject, canEditProjectSocials, seesAllProjects } = usePermissions();
-  const { range, periodProps } = usePeriod();
+  const { teamRole, teamMemberId } = useAuth();
+  const { can, canFullyEditProject, seesAllProjects } = usePermissions();
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   // Fetch the project with its posts and team members
   const detail = useQuery({
@@ -44,11 +46,7 @@ export function ProjectDetailPage() {
     queryFn: () => fetchProjectDetail(projectId),
   });
   const project = detail.data?.project;
-  const posts = detail.data?.posts ?? NO_POSTS;
   const error = detail.error?.message;
-
-  // The posts in the chosen period
-  const shownPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
   if (detail.isPending) {
     return <DetailPageSkeleton back={back} />;
@@ -69,7 +67,9 @@ export function ProjectDetailPage() {
     );
   }
 
-  const EditDialog = canFullyEditProject ? ProjectFormDialog : ProjectSocialsDialog;
+  const { posts } = detail.data;
+  const EditSheet = canFullyEditProject ? SocialMediaProjectFormSheet : ProjectSocialsFormSheet;
+  const canSeePosts = can("posts.read");
 
   return (
     <PageContent>
@@ -77,35 +77,43 @@ export function ProjectDetailPage() {
         heading={project.project_name}
         back={back}
         actions={
-          <>
-            <ProjectDetailActions project={project} onEdit={() => setIsFormOpen(true)} />
-            <PeriodPicker {...periodProps} />
-          </>
+          <SocialMediaProjectActions
+            project={project}
+            onEdit={() => setIsFormOpen(true)}
+            onDelete={() => setIsDeleteOpen(true)}
+          />
         }
       />
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
-      <ProjectProfileCard
+      <ProjectFacts
         project={project}
-        postStats={buildProjectPostStats(shownPosts)}
         teamMembers={detail.data.teamMembers}
+        isTeamView
+        shareButton={
+          canGenerateShareLink(teamRole, teamMemberId, project.manager_id) ? (
+            <ShareLinkButton
+              canShare
+              createShareLink={() => createProjectShareLink(project.id)}
+              buildPath={buildSharedProjectPath}
+            />
+          ) : null
+        }
       />
-
-      {can("posts.read") ? (
-        <ProjectPostsSection project={project} posts={shownPosts} />
-      ) : null}
-      {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
+      {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
+      {canSeePosts ? <ProjectPostsSection posts={posts} /> : null}
+      <ProjectTasksSection projectId={project.id} projectKind="sm" />
       <ProjectChatSection key={project.id} project={project} teamMembers={detail.data.teamMembers} />
 
-      {canEditProjectSocials ? (
-        <EditDialog
-          project={project}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, PROJECTS_PATH)}
-        />
-      ) : null}
+      {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      <DeleteProjectDialog
+        project={project}
+        deleteProject={deleteProject}
+        open={isDeleteOpen}
+        onOpenChange={setIsDeleteOpen}
+        onDeleted={() => goBack(navigate, location, PROJECTS_PATH)}
+      />
     </PageContent>
   );
 }

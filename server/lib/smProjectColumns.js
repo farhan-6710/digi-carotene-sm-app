@@ -5,11 +5,11 @@ const PLATFORMS = ["facebook", "instagram", "linkedin", "youtube", "google"];
 
 // How many posts of each type were promised: [column, name in the message]
 const COUNTS = [
-  ["committed_single_posts", "Committed single posts"],
-  ["committed_carousels", "Committed carousels"],
-  ["committed_reels", "Committed reels"],
-  ["committed_stories", "Committed stories"],
-  ["committed_videos", "Committed videos"],
+  ["committed_single_posts", "Single posts"],
+  ["committed_carousels", "Carousels"],
+  ["committed_reels", "Reels"],
+  ["committed_stories", "Stories"],
+  ["committed_videos", "Videos"],
 ];
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;

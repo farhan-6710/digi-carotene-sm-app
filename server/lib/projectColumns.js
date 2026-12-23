@@ -17,7 +17,7 @@ export function findProjectProblem({ project_name, client_id, manager_id, team_m
     return "Pick team members from the list.";
   }
   if (start_date && !isDate(start_date)) return "Enter a valid start date.";
-  if (eta_date && !isDate(eta_date)) return "Enter a valid ETA date.";
+  if (eta_date && !isDate(eta_date)) return "Enter a valid due date.";
   return null;
 }
 

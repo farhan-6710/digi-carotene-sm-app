@@ -1,9 +1,19 @@
-export const PROJECT_COMMITMENTS_DASHBOARD_LIMIT = 10;
+// The promised posts of a social media project: the type of the post, the column of the project with the number for one
+// month, the field in the form, and the name on the screen
+export const COMMITMENT_TYPES = [
+  { type: "single_post", column: "committed_single_posts", field: "committedSinglePosts", label: "Single posts", one: "single post" },
+  { type: "carousel", column: "committed_carousels", field: "committedCarousels", label: "Carousels", one: "carousel" },
+  { type: "reel", column: "committed_reels", field: "committedReels", label: "Reels", one: "reel" },
+  { type: "story", column: "committed_stories", field: "committedStories", label: "Stories", one: "story" },
+  { type: "video", column: "committed_videos", field: "committedVideos", label: "Videos", one: "video" },
+];
 
-export const PROJECT_COMMIT_FIELDS = [
-  { field: "committedSinglePosts", label: "Committed single posts" },
-  { field: "committedCarousels", label: "Committed carousels" },
-  { field: "committedReels", label: "Committed reels" },
-  { field: "committedStories", label: "Committed stories" },
-  { field: "committedVideos", label: "Committed videos" },
+export const COMMITMENTS_GRID_CLASS =
+  "grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_minmax(0,1.1fr)_repeat(5,minmax(0,0.65fr))]";
+
+export const COMMITMENTS_COLUMNS = [
+  { label: "Project" },
+  { label: "This month" },
+  { label: "On track?" },
+  ...COMMITMENT_TYPES.map(({ label }) => ({ label, align: "right" })),
 ];
