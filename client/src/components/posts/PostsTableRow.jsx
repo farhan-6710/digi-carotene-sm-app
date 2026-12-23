@@ -37,7 +37,8 @@ export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected
       </div>
       <div>
         {canUpdate ? (
-          <span onClick={stopRowClick} onKeyDown={stopRowClick}>
+          // On a phone a long status takes two lines, so the button stays inside the card
+          <span className="[&_button]:max-w-full [&_button]:whitespace-normal" onClick={stopRowClick} onKeyDown={stopRowClick}>
             <PostStatusMenu post={post} />
           </span>
         ) : (
