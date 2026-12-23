@@ -27,7 +27,7 @@ export function PostDateTimePicker({
   const showClearHeader = Boolean(label) || (!required && value);
 
   return (
-    <div className="@container space-y-2">
+    <div role="group" aria-label={label} className="@container space-y-2">
       {showClearHeader ? (
         <div className="flex items-center justify-between gap-2">
           {label ? (
