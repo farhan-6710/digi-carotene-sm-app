@@ -3,14 +3,12 @@ import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { renderLearningChartReferences } from "@/components/growth/learning/learningChartReferences";
-import { learningChartConfig } from "@/constants/growth/learning/learningChart";
+import { learningChartConfig } from "@/constants/growth/learning/learning";
 import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
-import {
-  buildLearningChartModel,
-  formatChartValue,
-} from "@/utils/growth/learning/learningChartModel";
+import { buildLearningChartModel, formatChartValue } from "@/utils/growth/learning/learningChartModel";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
+// The chosen KPI per day, with the benchmark as a line or a band
 export function LearningPerformanceChart({
   points,
   chartKpi,

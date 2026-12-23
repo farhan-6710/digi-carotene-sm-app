@@ -1,8 +1,7 @@
 import { isId, isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getClientId } from "../lib/getClientId";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { isFilled } from "../lib/isFilled";
+import { getClientId, getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const COLUMNS = `id, body, created_at, edited_at, deleted_at, parent_comment_id, author_team_member_id, author_client_id,

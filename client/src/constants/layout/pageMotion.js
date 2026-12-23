@@ -1,7 +1,7 @@
-/** Shared easing — smooth deceleration for all portal motion. */
+// Shared easing — smooth deceleration for all portal motion.
 const MOTION_EASE = [0.22, 1, 0.36, 1];
 
-/** Route transition on <main> — exit slides down, enter slides up. */
+// Route transition on <main> — exit slides down, enter slides up.
 export const PAGE_MAIN_MOTION = {
   initial: { opacity: 0, y: 20, filter: "blur(6px)" },
   animate: {
@@ -18,7 +18,7 @@ export const PAGE_MAIN_MOTION = {
   },
 };
 
-/** Sidebar and header — once per portal load. */
+// Sidebar and header — once per portal load.
 export const SIDEBAR_MOTION = {
   initial: { opacity: 0, x: -20 },
   animate: { opacity: 1, x: 0 },
@@ -31,7 +31,7 @@ export const HEADER_MOTION = {
   transition: { duration: 0.38, ease: MOTION_EASE, delay: 0.06 },
 };
 
-/** In-page section stagger — parent + child variants for PageContent. */
+// In-page section stagger — parent + child variants for PageContent.
 export const SECTION_STAGGER_CONTAINER = {
   hidden: {},
   show: {

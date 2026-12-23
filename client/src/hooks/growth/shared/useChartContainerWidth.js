@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Width of a chart wrapper, kept current with a ResizeObserver. */
+// Width of a chart wrapper, kept current with a ResizeObserver
 export function useChartContainerWidth() {
   const ref = useRef(null);
   const [width, setWidth] = useState(0);

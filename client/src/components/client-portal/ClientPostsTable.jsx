@@ -1,6 +1,6 @@
 import { ClientPostsTableRow } from "@/components/client-portal/ClientPostsTableRow";
 import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
-import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
+import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
@@ -43,7 +43,7 @@ export function ClientPostsTable({
             />
           }
         >
-          <PostStatusSelect
+          <PostStatusFilter
             value={statusFilter}
             onChange={onStatusFilterChange}
             disabled={isLoading}

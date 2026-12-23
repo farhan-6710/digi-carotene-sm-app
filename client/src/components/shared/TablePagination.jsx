@@ -11,6 +11,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
+// The page numbers below a table
 export function TablePagination({
   page,
   pageCount,

@@ -1,7 +1,7 @@
-import { BENCHMARK_MODE_OPTIONS } from "@/constants/growth/learning/benchmarkDrawer";
+import { BENCHMARK_MODE_OPTIONS } from "@/constants/growth/learning/learning";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
 
-/** Auto / Manual / Client target switch. */
+// Auto / Manual / Client target switch
 export function BenchmarkModeButtons({ values, onFieldChange }) {
   return (
     <SegmentedControl

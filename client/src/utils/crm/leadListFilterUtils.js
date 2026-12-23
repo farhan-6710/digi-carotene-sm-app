@@ -3,17 +3,17 @@ import { isClosedStage } from "@/utils/crm/leadStageUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const DAY_MS = 86_400_000;
-/** IST is UTC+05:30 all year (no daylight saving). */
+// IST is UTC+05:30 all year (no daylight saving)
 const IST_OFFSET_MS = 330 * 60_000;
 
-/** Start of an IST calendar day, `addDays` from today. */
+// Start of an IST calendar day, `addDays` from today
 export function istDayStart(now, addDays = 0) {
   const ist = new Date(now.getTime() + IST_OFFSET_MS);
   const utcMidnight = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + addDays);
   return new Date(utcMidnight - IST_OFFSET_MS);
 }
 
-/** Earliest instant included by a date preset (IST calendar); null = no limit. */
+// Earliest instant included by a date preset (IST calendar); null = no limit
 export function datePresetStart(preset, now) {
   if (preset === "all") return null;
   if (preset === "last_30_days") return new Date(now.getTime() - 30 * DAY_MS);
@@ -47,7 +47,7 @@ function anyOf(selected, value) {
   return selected.length === 0 || (value !== null && selected.includes(value));
 }
 
-/** Pure filter for the leads list and board. `meId` resolves the "me" owner token. */
+// Pure filter for the leads list and board. `meId` resolves the "me" owner token
 export function filterLeads(leads, filters, meId, now = new Date()) {
   const owners = filters.owners.map((id) => (id === OWNER_ME ? meId ?? "" : id));
   return leads.filter(

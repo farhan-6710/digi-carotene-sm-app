@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { BRAND } from "@/constants/shared/brand";
-import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/CenteredLoading";
 import { Button } from "@/components/ui/button";
 import { showToast } from "@/utils/shared/showToast";
 

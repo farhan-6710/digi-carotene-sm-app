@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 
-/** One kind of project (SM, dev or other) in the client's project list. */
+// One kind of project (SM, dev or other) in the client's project list.
 export function ClientProjectsGroup({ title, kind, projects, buildDetailPath }) {
   if (projects.length === 0) return null;
 

@@ -27,17 +27,14 @@ const TEAM_MEMBER_ROLE_BADGE_CLASS = {
 
 export const DEFAULT_TEAM_MEMBER_ROLE = "sm_executive";
 
-/** Roles eligible to be assigned as a project manager. */
+// Roles eligible to be assigned as a project manager.
 export function isProjectManagerRole(role) {
   return role === "manager" || role === "admin";
 }
 
 const TEAM_MEMBER_ROLE_SET = new Set(TEAM_MEMBER_ROLES);
 
-/**
- * Map DB / legacy values to the current role union.
- * Production DBs that have not run migration 071 still store `executive`.
- */
+// Rows from before migration 071 still say `executive`
 export function normalizeTeamMemberRole(role) {
   if (!role) return null;
   if (role === "executive") return "sm_executive";

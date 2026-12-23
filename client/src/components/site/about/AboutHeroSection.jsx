@@ -3,6 +3,7 @@ import { Award } from "lucide-react";
 import { PublicSectionBadge } from "@/components/site/PublicSectionBadge";
 import { aboutContent, aboutHeroBadge } from "@/constants/site/about";
 
+// The headline at the top of the About page
 export function AboutHeroSection() {
   return (
     <section className="relative border-b border-border/40 py-20 lg:py-28">

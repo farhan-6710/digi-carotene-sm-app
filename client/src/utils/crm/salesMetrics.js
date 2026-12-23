@@ -15,6 +15,7 @@ import {
   scopeLeads,
 } from "@/utils/crm/salesPeriodUtils";
 
+// All numbers of the CRM overview, for the chosen owners, sources and period
 export function buildSalesMetrics(data, filters, period, ownerIds, now = new Date()) {
   const leads = scopeLeads(data.leads, filters);
   const cohort = leads.filter((lead) => isInPeriod(lead.created_at, period));

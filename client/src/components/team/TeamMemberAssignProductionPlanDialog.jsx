@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProductionPlanMultiSelect } from "@/components/production-plans/ProductionPlanMultiSelect";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { assignMemberToProductionPlan } from "@/services/production-plans/planAssignmentsService";
+import { createPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Puts a team member on one or more plans. activePlanIds: the ones they already have, left out of the list
@@ -31,7 +32,7 @@ export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenCha
   // Assign the plans one by one. When one fails, the ones before it are already assigned, so always refresh
   const assignMutation = useMutation({
     mutationFn: async () => {
-      for (const planId of selectedPlanIds) await assignMemberToProductionPlan(memberId, planId);
+      for (const planId of selectedPlanIds) await createPlanAssignment(memberId, planId);
     },
     onSuccess: () => {
       const count = selectedPlanIds.length;
@@ -46,7 +47,7 @@ export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenCha
   const isSaving = assignMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && handleOpenChange(isOpen)}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Assign plans</DialogTitle>
@@ -65,7 +66,6 @@ export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenCha
             excludePlanIds={activePlanIds}
             disabled={isSaving}
             placeholder="e.g. August shoot (Bloom Skincare)"
-            preload={open}
           />
         </div>
 
@@ -80,6 +80,7 @@ export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenCha
             disabled={selectedPlanIds.length === 0 || isSaving}
             onClick={() => assignMutation.mutate()}
           >
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isSaving
               ? "Assigning..."
               : selectedPlanIds.length > 1

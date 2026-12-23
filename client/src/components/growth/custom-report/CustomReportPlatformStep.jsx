@@ -1,15 +1,8 @@
 import { CustomReportSection } from "@/components/growth/custom-report/CustomReportSection";
-import {
-  AD_PLATFORM_ORDER,
-  ORGANIC_PLATFORM_ORDER,
-} from "@/constants/growth/reports/customReport";
-import {
-  adAccountKindLabel,
-  organicPlatformLabel,
-} from "@/utils/growth/shared/platformConfig";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ORGANIC_PLATFORM_ORDER, AD_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
-/** Step 2: platform filter for the account list. */
+// Step 2: platform filter for the account list
 export function CustomReportPlatformStep({
   values,
   onPlatformChange,
@@ -17,7 +10,7 @@ export function CustomReportPlatformStep({
   const isOrganic = values.kind === "organic";
   const items = (isOrganic ? ORGANIC_PLATFORM_ORDER : AD_PLATFORM_ORDER).map((platform) => ({
     id: platform,
-    label: isOrganic ? organicPlatformLabel(platform) : adAccountKindLabel(platform),
+    label: PLATFORM_LABEL[platform],
   }));
 
   return (

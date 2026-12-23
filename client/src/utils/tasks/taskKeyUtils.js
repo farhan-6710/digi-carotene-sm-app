@@ -1,11 +1,11 @@
 const TASK_KEY_PATTERN = /\bDC-\d+\b/g;
 
-/** Unique task keys (DC-142) written in the given texts. */
+// Unique task keys (DC-142) written in the given texts
 export function extractTaskKeys(texts) {
   return [...new Set(texts.flatMap((text) => text.match(TASK_KEY_PATTERN) ?? []))];
 }
 
-/** Keys in the comments that are visible (not deleted) in the given threads. */
+// Keys in the comments that are visible (not deleted) in the given threads
 export function keysInThreads(threads) {
   return extractTaskKeys(
     threads.flatMap((thread) =>
@@ -14,7 +14,7 @@ export function keysInThreads(threads) {
   );
 }
 
-/** Split text so task keys can render as chips. */
+// Split text so task keys can render as chips
 export function splitTextWithTaskKeys(text) {
   const parts = [];
   let last = 0;

@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
-import { getTeamMember } from "../lib/getTeamMember";
 import { CONTENT_COLUMNS, CONTENT_NOT_FOUND, CONTENT_TABLE } from "../lib/planContentColumns";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { findPostProject } from "../lib/postProjects";
+import { getTeamMember } from "../lib/signedInUser";
 
 const POST_TIME = "10:00 AM";
 const DEFAULT_POST_TYPE = "single_post";
@@ -31,7 +31,7 @@ function toPostFromContent(content, projectId) {
 
 // Move content to the postings calendar: { project_id }. It creates the post and marks the content as moved.
 // Such a post needs no approval, also when its date is over
-export async function moveContentToPost(req, res) {
+export async function movePlanContentToPost(req, res) {
   const { project_id } = req.body;
   if (!isId(project_id)) return res.status(400).json(WRONG_PROJECT);
 

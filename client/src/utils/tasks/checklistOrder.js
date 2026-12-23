@@ -1,18 +1,17 @@
 import { CHECKLIST_ORDER_STEP } from "@/constants/tasks/checklist";
 
+// The items in the order the person gave them
 export function sortChecklist(items) {
   return [...items].sort((a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at));
 }
 
-/** Sort order for a new item at the end. */
+// Sort order for a new item at the end
 export function nextSortOrder(items) {
   return items.length === 0 ? CHECKLIST_ORDER_STEP : Math.max(...items.map((item) => item.sort_order)) + CHECKLIST_ORDER_STEP;
 }
 
-/**
- * Sort order that puts `movedId` where `targetId` is now: just before it when moving up,
- * just after it when moving down. Null when nothing changes.
- */
+// Sort order that puts `movedId` where `targetId` is now: just before it when moving up, just after it when moving
+// down. Null when nothing changes
 export function orderForDrop(items, movedId, targetId) {
   const sorted = sortChecklist(items);
   const from = sorted.findIndex((item) => item.id === movedId);

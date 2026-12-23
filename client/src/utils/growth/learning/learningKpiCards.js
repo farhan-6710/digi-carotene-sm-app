@@ -1,76 +1,25 @@
-import {
-  kpiDirection,
-  kpiLabel,
-} from "@/utils/growth/learning/defaultCampaignKpis";
-import {
-  computeFrequencyRangeGap,
-  computeGap,
-  frequencyRangeMid,
-  gapToStatus,
-  readFrequencyRange,
-} from "@/utils/growth/learning/gapStatus";
-import {
-  kpisFromMetricRows,
-  readKpiValue,
-} from "@/utils/growth/learning/kpiFromMetrics";
+import { kpiDirection, kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
+import { compareWithTarget, gapToStatus } from "@/utils/growth/learning/gapStatus";
+import { kpisFromMetricRows, readKpiValue, totalResults } from "@/utils/growth/learning/kpiFromMetrics";
 
-function sparklineForKpi(dailyRows, key, days) {
-  const sorted = [...dailyRows].sort((a, b) => a.metric_date.localeCompare(b.metric_date));
-  const recent = sorted.slice(-days);
-  return recent.map((row) => {
-    const values = kpisFromMetricRows([row]);
-    return readKpiValue(values, key) ?? 0;
-  });
-}
-
-export function buildKpiCard(input) {
-  const direction = kpiDirection(input.key);
-  const currentValues = kpisFromMetricRows(input.currentRows);
-  const current = readKpiValue(currentValues, input.key);
-  const volumeOk =
-    input.currentRows.reduce((s, r) => s + r.conversions, 0) >=
-    input.minResults;
-
-  let benchmarkValue;
-  let benchmarkMin = null;
-  let benchmarkMax = null;
-  let gap = null;
-
-  if (input.key === "frequency" && input.targets) {
-    const range = readFrequencyRange(input.targets);
-    benchmarkMin = range?.min ?? null;
-    benchmarkMax = range?.max ?? null;
-    benchmarkValue = frequencyRangeMid(range);
-    if (current !== null && range) {
-      gap = computeFrequencyRangeGap(current, range.min, range.max);
-    }
-  } else {
-    benchmarkValue = input.targets
-      ? readKpiValue(input.targets, input.key)
-      : null;
-    if (current !== null && benchmarkValue !== null) {
-      gap = computeGap(current, benchmarkValue, direction);
-    }
-  }
-
-  const hasTarget = benchmarkValue !== null;
-  const status = hasTarget
-    ? gapToStatus(gap, volumeOk || input.isDefault)
-    : "not_enough_data";
+// One KPI card: the current value, its target and how far it is from it. A default target needs no minimum of results
+export function buildKpiCard({ key, primary, currentRows, targets, isDefault, minResults }) {
+  const direction = kpiDirection(key);
+  const current = readKpiValue(kpisFromMetricRows(currentRows), key);
+  const { range, target, gap } = compareWithTarget(key, current, targets, direction);
+  const hasEnoughResults = isDefault || totalResults(currentRows) >= minResults;
 
   return {
-    key: input.key,
-    label: kpiLabel(input.key),
-    primary: input.primary,
+    key,
+    label: kpiLabel(key),
+    primary,
     direction,
     current,
-    benchmark: benchmarkValue,
-    benchmarkIsDefault: input.isDefault && hasTarget,
-    benchmarkMin,
-    benchmarkMax,
+    benchmark: target,
+    benchmarkIsDefault: isDefault && target !== null,
+    benchmarkMin: range?.min ?? null,
+    benchmarkMax: range?.max ?? null,
     gap,
-    status,
-    volumeOk,
-    sparkline: sparklineForKpi(input.allDailyRows, input.key, 14),
+    status: target === null ? "not_enough_data" : gapToStatus(gap, hasEnoughResults),
   };
 }

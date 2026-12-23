@@ -1,14 +1,9 @@
-import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 
+// Back from a campaign to the list of campaigns, with the same ad account
 export function GrowthCampaignDetailBackButton({ adAccountId }) {
-  const { campaignAnalyticsPath } = useGrowthPaths();
-  const backPath = adAccountId
-    ? `${campaignAnalyticsPath}?${GROWTH_AD_ACCOUNT_PARAM}=${adAccountId}`
-    : campaignAnalyticsPath;
+  const { buildCampaignAnalyticsPath } = useGrowthPaths();
 
-  return (
-    <BackLinkButton to={backPath} label="Back to campaign analytics" />
-  );
+  return <BackLinkButton to={buildCampaignAnalyticsPath(adAccountId)} label="Back to campaign analytics" />;
 }

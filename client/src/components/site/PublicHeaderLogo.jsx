@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { BRAND } from "@/constants/shared/brand";
 
+// The logo in the public header
 export function PublicHeaderLogo() {
   return (
     <Link

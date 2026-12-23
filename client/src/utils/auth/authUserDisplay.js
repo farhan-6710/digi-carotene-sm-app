@@ -63,7 +63,7 @@ export function getUserAuthProvider(user) {
   return provider.charAt(0).toUpperCase() + provider.slice(1);
 }
 
-/** True when the user can sign in with email + password (signup or Account set). */
+// True when the user can sign in with email + password (signup or Account set).
 export function userHasPasswordLogin(user) {
   if (!user) {
     return false;
@@ -76,7 +76,7 @@ export function userHasPasswordLogin(user) {
   return (user.identities ?? []).some((identity) => identity.provider === "email");
 }
 
-/** True when password can be removed without locking the user out of the app. */
+// True when password can be removed without locking the user out of the app.
 export function userCanRemovePassword(user) {
   if (!user || !userHasPasswordLogin(user)) {
     return false;

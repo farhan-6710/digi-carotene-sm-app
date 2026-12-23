@@ -1,6 +1,6 @@
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
 import { isLevel, LEVELS } from "../lib/learningLevels";
 import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
+import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
 const DISMISS_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;

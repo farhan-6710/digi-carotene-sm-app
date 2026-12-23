@@ -6,10 +6,8 @@ function sortRoles(roles) {
   return TASK_CHAT_MENTION_ROLES.filter((role) => roles.includes(role));
 }
 
-/**
- * People who can be @mentioned in task chat:
- * raiser, assignees, dependencies, project manager, task client, and admins.
- */
+// People who can be @mentioned in task chat: raiser, assignees, dependencies, project manager, task client, and
+// admins
 export function buildTaskChatParticipants(task, options = {}) {
   const { admins = [], excludeMemberId } = options;
   const byId = new Map();

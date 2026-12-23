@@ -1,7 +1,7 @@
-import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learningRange";
+import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learning";
 import { Button } from "@/components/ui/button";
 
-/** Range note and 7 / 14 / 30 day buttons above the KPI cards. */
+// Range note and 7 / 14 / 30 day buttons above the KPI cards
 export function LearningRangeBar({ rangeNote, rangeDays, onRangeDaysChange }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">

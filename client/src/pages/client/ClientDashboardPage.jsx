@@ -12,7 +12,7 @@ import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useClientStatCards } from "@/hooks/client-portal/useClientStatCards";
 import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
-import { fetchPostsForClientId } from "@/services/posts/postsService";
+import { fetchPostsByClientId } from "@/services/posts/postsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
 const DESCRIPTION = "Overview of your content schedule, projects, production plans, and social profiles.";
@@ -26,7 +26,7 @@ export function ClientDashboardPage() {
   // Fetch the posts, and the social media projects with their social links
   const posts = useQuery({
     queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
-    queryFn: () => fetchPostsForClientId(clientId),
+    queryFn: () => fetchPostsByClientId(clientId),
     enabled: Boolean(clientId),
   });
   const smProjects = useQuery({

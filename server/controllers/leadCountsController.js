@@ -1,6 +1,5 @@
-import { getTeamMember } from "../lib/getTeamMember";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { dateInIndia } from "../lib/indiaTime";
+import { getTeamMember, getTeamMemberId } from "../lib/signedInUser";
 
 const CLOSED_STAGES = "(won,lost,junk)";
 

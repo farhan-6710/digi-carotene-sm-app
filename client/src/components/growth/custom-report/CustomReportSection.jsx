@@ -1,4 +1,4 @@
-/** Numbered step of the custom report form: title, helper text, then the control. */
+// Numbered step of the custom report form: title, helper text, then the control
 export function CustomReportSection({ title, description, children }) {
   return (
     <section>

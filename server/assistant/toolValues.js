@@ -1,5 +1,5 @@
 import { isId } from "../lib/checkId";
-import { isCalendarDate } from "../lib/isDate";
+import { isCalendarDate } from "../lib/dates";
 
 // The most rows a tool gives Gemini
 export const MAX_RESULTS = 12;
@@ -26,12 +26,13 @@ export function matches(haystack, query) {
     .every((word) => lower.includes(word));
 }
 
-// Say what is wrong with the period, or nothing when it is fine
+// Why this period can't be used, or null when it can
 export function findPeriodProblem({ from, to }) {
   if ((from && !isCalendarDate(from)) || (to && !isCalendarDate(to))) return "Pick a valid period.";
+  return null;
 }
 
-// Say what is wrong with the ad account or the period, or nothing when they are fine
+// Why this ad account or period can't be used, or null when they can
 export function findAdProblem({ adAccountId, from, to }) {
   if (!isId(adAccountId)) return "Pick an ad account.";
   return findPeriodProblem({ from, to });

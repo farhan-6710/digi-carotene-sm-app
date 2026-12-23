@@ -2,11 +2,12 @@ import { TASK_TYPE_LABELS } from "@/constants/tasks/taskTypes";
 import { TaskDetailCard } from "@/components/tasks/TaskDetailCard";
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { CLIENT_NAME_SUFFIX } from "@/constants/tasks/taskDrawer";
 
-export function TaskDetailSummary({ task, showBlockedReason = false }) {
+// The details of a task. showTeamDetails: also what a client does not see
+export function TaskDetailSummary({ task, showTeamDetails = false }) {
   const followers = [
     ...task.followers.map((member) => member.member_name),
   ];
@@ -32,8 +33,8 @@ export function TaskDetailSummary({ task, showBlockedReason = false }) {
         { label: "Priority", value: <TaskPriorityBadge priority={task.priority} /> },
         { label: "Status", value: <TaskStatusBadge status={task.status} /> },
         { label: "Due", value: formatTaskEta(task.eta_date, task.eta_time) },
-        ...(showBlockedReason ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
-        ...(showBlockedReason && task.blocked_reason ? [{ label: "Blocked because", value: task.blocked_reason }] : []),
+        ...(showTeamDetails ? [{ label: "Visible to client", value: task.client_visible ? "Yes" : "No" }] : []),
+        ...(showTeamDetails && task.blocked_reason ? [{ label: "Blocked because", value: task.blocked_reason }] : []),
         ...(task.waiting_note ? [{ label: "Waiting for", value: task.waiting_note }] : []),
       ]}
     />

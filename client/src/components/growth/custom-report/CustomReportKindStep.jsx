@@ -2,7 +2,7 @@ import { CustomReportSection } from "@/components/growth/custom-report/CustomRep
 import { CUSTOM_REPORT_KIND_OPTIONS } from "@/constants/growth/reports/customReport";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
 
-/** Step 1: organic or ads. */
+// Step 1: organic or ads
 export function CustomReportKindStep({
   values,
   onKindChange,

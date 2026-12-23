@@ -2,7 +2,7 @@ import { scopeLeads } from "@/utils/crm/salesPeriodUtils";
 import { istDateString } from "@/utils/crm/istDateUtils";
 import { isClosedStage } from "@/utils/crm/leadStageUtils";
 
-/** Work logged per owner in the period, plus their current open book. */
+// Work logged per owner in the period, plus their current open book
 export function buildRepActivity(ownerIds, leads, activities, now) {
   return ownerIds.map((ownerId) => {
     const mine = activities.filter((row) => row.owner_id === ownerId);
@@ -20,7 +20,7 @@ export function buildRepActivity(ownerIds, leads, activities, now) {
   });
 }
 
-/** Open leads right now: overdue, due later today (IST), and with no next step. */
+// Open leads right now: overdue, due later today (IST), and with no next step
 export function buildFollowUpHealth(leads, now) {
   const open = leads.filter((lead) => !isClosedStage(lead.stage));
   const today = istDateString(now);
@@ -35,7 +35,7 @@ export function buildFollowUpHealth(leads, now) {
   };
 }
 
-/** Activities on leads matching the Source filter, done by owners matching the Owner filter. */
+// Activities on leads matching the Source filter, done by owners matching the Owner filter
 export function scopeActivities(data, filters) {
   const sourceOk = new Set(scopeLeads(data.leads, { ownerIds: [], sources: filters.sources }).map((l) => l.id));
   return data.activities.filter(

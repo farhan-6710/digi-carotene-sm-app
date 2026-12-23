@@ -2,7 +2,7 @@ import { ASSIGNMENT_STRATEGY_OPTIONS } from "@/constants/crm/assignmentRules";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
-/** Strategy picker plus one member (fixed) or many (rotation). */
+// Strategy picker plus one member (fixed) or many (rotation)
 export function AssignmentRuleMemberFields({
   values,
   onFieldChange,

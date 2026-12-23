@@ -1,6 +1,5 @@
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { GrowthOrganicAccountSelect } from "@/components/growth/accounts/GrowthOrganicAccountSelect";
-import { GrowthPlatformComingSoon } from "@/components/growth/accounts/GrowthPlatformComingSoon";
 import { FacebookContent } from "@/components/growth/content/FacebookContent";
 import { InstagramContent } from "@/components/growth/content/InstagramContent";
 import { GrowthPageFilterActions } from "@/components/growth/shared/GrowthPageFilterActions";
@@ -10,9 +9,8 @@ import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDat
 import { OrganicNumbersSkeleton } from "@/components/growth/shared/OrganicNumbersSkeleton";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
-import { useGrowthSelectedAccount } from "@/hooks/growth/shared/useGrowthSelectedAccount";
-import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
-import { getOrganicDashboardMode } from "@/utils/growth/shared/platformConfig";
+import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -21,11 +19,10 @@ import { PageHeader } from "@/components/shared/PageHeader";
 export function GrowthContentPerformancePage() {
   const { range, dateFilterProps } = useGrowthDateRange();
   const { refetchOrganic, modalProps } = useAccountRefetch();
-  const accounts = useGrowthSelectedAccount();
+  const accounts = useGrowthSelectedOrganicAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
-  const isLive = hasAccounts && getOrganicDashboardMode(activeAccount.platform) === "live";
   const isFacebook = activeAccount?.platform === "facebook";
-  const canRefetch = isLive && activeAccount.platform === "instagram";
+  const canRefetch = activeAccount?.platform === "instagram";
 
   return (
     <PageContent>
@@ -40,7 +37,6 @@ export function GrowthContentPerformancePage() {
           hasAccounts ? (
             <GrowthPageFilterActions
               accountSelect={<GrowthOrganicAccountSelect />}
-              showFilters={isLive}
               filtersTitle="Content filters"
               leading={
                 canRefetch ? (
@@ -76,8 +72,6 @@ export function GrowthContentPerformancePage() {
         <OrganicNumbersSkeleton />
       ) : accounts.isLoadingError ? null : !hasAccounts ? (
         <GrowthNoAccountsEmpty accountKind="organic" />
-      ) : !isLive ? (
-        <GrowthPlatformComingSoon platform={activeAccount.platform} surface="content" />
       ) : isFacebook ? (
         <FacebookContent account={activeAccount} range={range} />
       ) : (

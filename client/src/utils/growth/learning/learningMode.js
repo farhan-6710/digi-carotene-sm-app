@@ -1,90 +1,31 @@
-import {
-  LEARNING_MIN_HISTORY_DAYS,
-  LEARNING_NEW_BEST_DAYS,
-  LEARNING_NEW_BEST_GAP,
-} from "@/constants/growth/learning/campaignLearning";
-import { countDaysOfData } from "@/utils/growth/learning/autoBenchmarkDates";
+import { LEARNING_NEW_BEST_DAYS, LEARNING_NEW_BEST_GAP } from "@/constants/growth/learning/learning";
+import { addDays, countDaysOfData } from "@/utils/growth/learning/autoBenchmarkDates";
 import { computeGap } from "@/utils/growth/learning/gapStatus";
 import { kpisFromMetricRows, totalResults } from "@/utils/growth/learning/kpiFromMetrics";
 
-function addDays(dateStr, days) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
-function lastNCompleteDays(dailyRows, n) {
-  const today = new Date().toISOString().slice(0, 10);
-  const latestAllowed = addDays(today, -1);
-  const byDate = new Map(dailyRows.map((r) => [r.metric_date.slice(0, 10), r]));
-  const rows = [];
-  let cursor = latestAllowed;
-  while (rows.length < n) {
-    const row = byDate.get(cursor);
-    if (row) rows.push(row);
-    cursor = addDays(cursor, -1);
-    if (cursor < "2000-01-01") break;
-  }
-  return rows;
-}
-
+// "collecting" until there is a benchmark, then "tracking". newBest: the last 7 days beat the benchmark
 export function resolveLearningMode(input) {
   const daysOfData = countDaysOfData(input.dailyRows);
-  const resultsInLookback = totalResults(input.dailyRows);
-  const hasBenchmark = Boolean(input.activeBenchmark);
-
-  if (!hasBenchmark && daysOfData < LEARNING_MIN_HISTORY_DAYS) {
-    return {
-      state: "collecting",
-      newBest: false,
-      daysOfData,
-      resultsInLookback,
-    };
-  }
-
-  if (!hasBenchmark) {
-    return {
-      state: "collecting",
-      newBest: false,
-      daysOfData,
-      resultsInLookback,
-    };
-  }
-
-  const newBest = detectNewBest({
-    dailyRows: input.dailyRows,
-    benchmark: input.activeBenchmark,
-    primaryKpi: input.primaryKpi,
-    primaryDirection: input.primaryDirection,
-    minResults: input.minResults,
-    inPlatformLearning: input.inPlatformLearning ?? false,
-  });
-
-  return {
-    state: "tracking",
-    newBest,
-    daysOfData,
-    resultsInLookback,
-  };
+  if (!input.activeBenchmark) return { state: "collecting", newBest: false, daysOfData };
+  return { state: "tracking", newBest: hasNewBest(input), daysOfData };
 }
 
-function detectNewBest(input) {
-  if (input.inPlatformLearning) return false;
-  if (input.benchmark.new_best_dismissed_until) {
-    const today = new Date().toISOString().slice(0, 10);
-    if (today <= input.benchmark.new_best_dismissed_until) return false;
-  }
+function hasNewBest({ dailyRows, activeBenchmark, primaryKpi, primaryDirection, minResults }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const dismissedUntil = activeBenchmark.new_best_dismissed_until;
+  if (dismissedUntil && today <= dismissedUntil) return false;
 
-  const recent = lastNCompleteDays(input.dailyRows, LEARNING_NEW_BEST_DAYS);
+  // The newest complete days that have numbers. Today is not complete yet
+  const recent = dailyRows
+    .filter((row) => row.metric_date.slice(0, 10) <= addDays(today, -1))
+    .sort((a, b) => b.metric_date.localeCompare(a.metric_date))
+    .slice(0, LEARNING_NEW_BEST_DAYS);
   if (recent.length < LEARNING_NEW_BEST_DAYS) return false;
-  if (totalResults(recent) < input.minResults) return false;
+  if (totalResults(recent) < minResults) return false;
 
-  const benchmarkValue = input.benchmark.values[input.primaryKpi];
-  if (benchmarkValue === undefined) return false;
-
-  const current = kpisFromMetricRows(recent)[input.primaryKpi];
-  if (current === undefined) return false;
-
-  const gap = computeGap(current, benchmarkValue, input.primaryDirection);
+  const benchmarkValue = activeBenchmark.values[primaryKpi];
+  const current = kpisFromMetricRows(recent)[primaryKpi];
+  if (benchmarkValue === undefined || current === undefined) return false;
+  const gap = computeGap(current, benchmarkValue, primaryDirection);
   return gap !== null && gap >= LEARNING_NEW_BEST_GAP;
 }

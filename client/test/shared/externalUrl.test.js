@@ -10,5 +10,11 @@ describe("toExternalUrl", () => {
 
   test("adds https:// to a bare domain", () => {
     expect(toExternalUrl("a.com/path")).toBe("https://a.com/path");
+    expect(toExternalUrl(" httpbin.org ")).toBe("https://httpbin.org");
+  });
+
+  test("no link stays empty", () => {
+    expect(toExternalUrl(null)).toBe("");
+    expect(toExternalUrl("  ")).toBe("");
   });
 });

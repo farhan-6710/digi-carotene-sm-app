@@ -6,6 +6,7 @@ import { ShootSlotPicker } from "@/components/shoot-bookings/ShootSlotPicker";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -26,6 +27,7 @@ export function EditShootForm({ booking, onClose }) {
 
   // Save the shoot. The server checks that a new time is still free
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () =>
       updateShootBooking(booking.id, {
         shoot_date: form.date,

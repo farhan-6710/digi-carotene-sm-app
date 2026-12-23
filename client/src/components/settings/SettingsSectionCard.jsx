@@ -1,13 +1,8 @@
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { Switch } from "@/components/ui/switch";
 
-function SettingToggleRow({
-  id,
-  label,
-  description,
-  checked,
-  onCheckedChange,
-}) {
+// One setting with its switch. The color mode has the same button as the header
+function SettingToggleRow({ id, label, description, checked, onCheckedChange }) {
   const isThemeToggle = id === "dark-theme";
 
   return (
@@ -37,11 +32,8 @@ function SettingToggleRow({
   );
 }
 
-export function SettingsSectionCard({
-  section,
-  isToggleEnabled,
-  onToggleChange,
-}) {
+// One card of settings with its switches
+export function SettingsSectionCard({ section, settings, onSettingChange }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="border-b border-border pb-4">
@@ -58,8 +50,8 @@ export function SettingsSectionCard({
             id={toggle.id}
             label={toggle.label}
             description={toggle.description}
-            checked={isToggleEnabled(toggle.id)}
-            onCheckedChange={(checked) => onToggleChange(toggle.id, checked)}
+            checked={settings[toggle.id]}
+            onCheckedChange={(checked) => onSettingChange(toggle.id, checked)}
           />
         ))}
       </div>

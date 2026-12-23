@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchPostsForClientId } from "@/services/posts/postsService";
+import { fetchPostsByClientId } from "@/services/posts/postsService";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
@@ -17,7 +17,7 @@ export function useClientStatCards(clientId) {
   // Fetch everything that is counted
   const posts = useQuery({
     queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
-    queryFn: () => fetchPostsForClientId(clientId),
+    queryFn: () => fetchPostsByClientId(clientId),
     enabled,
   });
   const smProjects = useQuery({

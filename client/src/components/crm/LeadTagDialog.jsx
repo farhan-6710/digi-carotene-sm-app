@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,13 +26,14 @@ export function LeadTagDialog({ count, isSaving, onCancel, onConfirm }) {
         </DialogHeader>
         <label className="block text-xs font-semibold text-muted-foreground">
           Tag
-          <Input className="mt-2" value={tag} onChange={(event) => setTag(event.target.value)} placeholder="diwali-offer" autoFocus />
+          <Input className="mt-2" value={tag} onChange={(event) => setTag(event.target.value)} placeholder="diwali-offer" disabled={isSaving} autoFocus />
         </label>
         <DialogFooter className="gap-2">
           <Button type="button" variant="outline" disabled={isSaving} onClick={onCancel}>
             Cancel
           </Button>
           <Button type="button" disabled={isSaving || !tag.trim()} onClick={() => onConfirm(tag.trim())}>
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Add tag
           </Button>
         </DialogFooter>

@@ -1,9 +1,7 @@
 import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
 
-/**
- * Track mins match the Ovo header widths (Comments ~75px, Eng. rate ~66px).
- * Below that, the card scrolls instead of crushing the caption.
- */
+// Track mins match the Ovo header widths (Comments ~75px, Eng. rate ~66px). Below that, the card scrolls instead of
+// crushing the caption
 export const CONTENT_POSTS_INSTAGRAM_GRID =
   "min-w-[53rem] grid-cols-[minmax(10rem,1.8fr)_minmax(4.5rem,0.5fr)_minmax(4.25rem,0.55fr)_minmax(4.25rem,0.55fr)_minmax(5.25rem,0.72fr)_minmax(4.25rem,0.55fr)_minmax(4.5rem,0.6fr)_minmax(5.25rem,0.75fr)]";
 

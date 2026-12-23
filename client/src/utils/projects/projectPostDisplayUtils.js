@@ -1,6 +1,7 @@
 import { format, parseISO } from "date-fns";
 
-function formatPostDateTime(date, time) {
+// The day and time of a post, such as "Dec 7, 2026 · 10:00 AM". Without a day: "—"
+export function formatPostDateTime(date, time) {
   if (!date) {
     return "—";
   }
@@ -11,12 +12,4 @@ function formatPostDateTime(date, time) {
   }
 
   return `${dateLabel} · ${time}`;
-}
-
-export function formatToBePostedOnLabel(toBePostedDate, toBePostedTime) {
-  return formatPostDateTime(toBePostedDate, toBePostedTime);
-}
-
-export function formatPostedOnLabel(postedDate, postedTime) {
-  return formatPostDateTime(postedDate, postedTime);
 }

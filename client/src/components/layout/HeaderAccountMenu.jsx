@@ -21,6 +21,7 @@ import {
   getUserInitials,
 } from "@/utils/auth/authUserDisplay";
 
+// The picture in the header with the menu behind it: account, settings and sign out
 export function HeaderAccountMenu({
   accountPath,
   settingsPath,

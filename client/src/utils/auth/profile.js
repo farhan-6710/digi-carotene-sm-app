@@ -22,7 +22,7 @@ export function hasClientPortalAccess(profile) {
   );
 }
 
-/** True when the user should stay on /user-portal until access is granted. */
+// True when the user should stay on /user-portal until access is granted.
 export function isPendingAccess(profile) {
   if (!profile) {
     return true;

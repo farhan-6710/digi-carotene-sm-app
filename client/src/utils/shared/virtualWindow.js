@@ -1,4 +1,4 @@
-/** Top offset of every row plus the total height at the end (length = count + 1). */
+// Top offset of every row plus the total height at the end (length = count + 1).
 export function buildRowOffsets(keys, heights, estimateSize) {
   const offsets = [0];
   keys.forEach((key, index) => {
@@ -7,7 +7,7 @@ export function buildRowOffsets(keys, heights, estimateSize) {
   return offsets;
 }
 
-/** Largest row index whose top is at or above `y` (binary search over row tops). */
+// Largest row index whose top is at or above `y` (binary search over row tops).
 function findRowAt(offsets, y) {
   let low = 0;
   let high = offsets.length - 2;
@@ -19,7 +19,7 @@ function findRowAt(offsets, y) {
   return Math.max(0, low);
 }
 
-/** Rows to mount: those touching [scrollTop, scrollTop + viewHeight] plus `overscan` above and below. */
+// Rows to mount: those touching [scrollTop, scrollTop + viewHeight] plus `overscan` above and below.
 export function getVisibleRange(offsets, scrollTop, viewHeight, overscan) {
   const count = offsets.length - 1;
   if (count <= 0) return { start: 0, end: 0 };

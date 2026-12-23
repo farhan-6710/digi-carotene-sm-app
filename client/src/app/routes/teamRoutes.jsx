@@ -12,7 +12,7 @@ import { TODAY_PATH, WON_LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
-/** CRM tabs share one header (CrmLayout); the lead page sits outside it with its own back link. */
+// CRM tabs share one header (CrmLayout); the lead page sits outside it with its own back link.
 const crmTabRoutes = [
   { path: "today", element: <P.TodayPage /> },
   { path: "leads", element: <P.LeadsManagementPage /> },
@@ -68,7 +68,7 @@ const teamPageRoutes = [
   { path: "settings", element: <P.SettingsPage /> },
 ];
 
-/** Team portal (`/team-portal/*`). */
+// Team portal (`/team-portal/*`).
 export const teamRoutes = {
   path: TEAM_PORTAL_BASE_PATH,
   element: <TeamRoute />,

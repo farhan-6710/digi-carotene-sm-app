@@ -10,10 +10,8 @@ function sortValue(lead, key, stageOrder) {
   return time(lead.created_at);
 }
 
-/**
- * Returns a sorted copy. Empty values (no follow-up, no activity, no value) always go last.
- * Ties fall back to newest created first so the order is stable.
- */
+// Returns a sorted copy. Empty values (no follow-up, no activity, no value) always go last. Ties fall back to newest
+// created first so the order is stable
 export function sortLeads(leads, key, dir, stageOrder) {
   const sign = dir === "asc" ? 1 : -1;
   return [...leads].sort((a, b) => {

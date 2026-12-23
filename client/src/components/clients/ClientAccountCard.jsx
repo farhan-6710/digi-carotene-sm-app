@@ -10,7 +10,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatRupees } from "@/utils/settings/auditLogUtils";
 import { cn } from "@/lib/utils";
 
-/** Account fields + source lead link (E3-S2, E3-S3). */
+// The account of a client: owner, services, retainer and contract, with a link to the lead they came from
 export function ClientAccountCard({ client }) {
   const { picklistLabel } = useCrmConfig();
   const services = client.services.map((key) => picklistLabel("service", key)).join(", ");

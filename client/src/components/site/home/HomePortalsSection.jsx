@@ -3,6 +3,7 @@ import { PublicSection } from "@/components/site/PublicSection";
 import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
 import { portalCards, portalsSectionContent } from "@/constants/site/portals";
 
+// The two portals on the home page, for the team and for clients
 export function HomePortalsSection() {
   return (
     <PublicSection id="portals" className="border-b border-border py-20 lg:py-32">

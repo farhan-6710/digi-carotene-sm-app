@@ -8,9 +8,8 @@ import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 
-/** Next follow-up: quick date picks, then any date and time (IST), and an optional note. */
+// Next follow-up: quick date picks, then any date and time (IST), and an optional note
 export function LeadFollowUpPicker({
-  label = "Next follow-up *",
   value,
   onChange,
   note = "",
@@ -19,7 +18,7 @@ export function LeadFollowUpPicker({
 }) {
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">{label}</span>
+      <span className="block text-xs font-semibold text-muted-foreground">Next follow-up *</span>
       <div className="flex flex-wrap gap-2">
         {FOLLOW_UP_QUICK_PICKS.map((pick) => (
           <Button

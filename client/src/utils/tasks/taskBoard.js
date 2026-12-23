@@ -7,7 +7,7 @@ export function groupTasksByStatus(tasks) {
   return groups;
 }
 
-/** A drag runs the lifecycle action that ends in the dropped column; the database still checks it. */
+// A drag runs the lifecycle action that ends in the dropped column; the database still checks it
 export function dropOnColumn(task, target, viewer) {
   if (task.status === target) return { kind: "same" };
   const action = availableTaskActions(task, viewer).find((candidate) => candidate.to === target);

@@ -2,7 +2,7 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 
-/** Detail page skeleton: title card, then a main list beside a details card. */
+// Detail page skeleton: title card, then a main list beside a details card.
 export function DetailPageLoading({ backButton }) {
   return (
     <section className="space-y-6">

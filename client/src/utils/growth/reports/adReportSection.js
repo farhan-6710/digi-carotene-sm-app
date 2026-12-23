@@ -1,9 +1,5 @@
 import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
-import {
-  pushIfPositive,
-  pushStat,
-  sumCampaignRows,
-} from "@/utils/growth/reports/customReportStats";
+import { pushIfPositive, pushStat, sumCampaignRows } from "@/utils/growth/reports/customReportStats";
 import {
   formatCompact,
   formatCpm,
@@ -11,7 +7,7 @@ import {
   formatFrequency,
   formatPercent,
 } from "@/utils/growth/shared/formatters";
-import { adAccountKindLabel } from "@/utils/growth/shared/platformConfig";
+import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
 // The part of the report about one ad account. `rows` are the days of its campaigns, as on Campaign Analytics
 export function buildAdSection(account, rows) {
@@ -22,7 +18,7 @@ export function buildAdSection(account, rows) {
     return {
       accountId: account.id,
       accountName: account.account_name,
-      platformLabel: `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
+      platformLabel: `${PLATFORM_LABEL[account.platform]} · ${account.client_name}`,
       kind: "ad",
       stats,
       topPosts: [],
@@ -77,7 +73,7 @@ export function buildAdSection(account, rows) {
   return {
     accountId: account.id,
     accountName: account.account_name,
-    platformLabel: `${adAccountKindLabel(account.platform)} · ${account.client_name}`,
+    platformLabel: `${PLATFORM_LABEL[account.platform]} · ${account.client_name}`,
     kind: "ad",
     stats,
     topPosts: [],

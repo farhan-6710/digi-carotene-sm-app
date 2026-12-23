@@ -36,7 +36,7 @@ export function buildPlatformDistribution(posts) {
     .sort((a, b) => b.value - a.value);
 }
 
-/** Posts per month and status: the months of the range, or the last 12 without one. */
+// Posts per month and status: the months of the range, or the last 12 without one.
 export function buildMonthlyTrend(posts, range) {
   const months = range ? getMonthsInRange(range) : getRecentMonths(12);
   const buckets = new Map(
@@ -64,7 +64,7 @@ export function buildMonthlyTrend(posts, range) {
   return months.map((month) => buckets.get(month.key));
 }
 
-/** The clients with the most posts; everything that is not posted is a backlog. */
+// The clients with the most posts; everything that is not posted is a backlog.
 export function buildPostsTopClients(posts, limit = 10) {
   const counts = new Map();
 

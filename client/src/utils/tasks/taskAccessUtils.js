@@ -1,5 +1,6 @@
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
+// The tasks of a tab: all, raised by me, or raised for me
 export function filterTasksByTab(tasks, tab, teamMemberId) {
   if (!teamMemberId || tab === "all") return tasks;
 
@@ -19,17 +20,14 @@ export function filterTasksByTab(tasks, tab, teamMemberId) {
   );
 }
 
-/**
- * Full oversight edit: admin, team-role manager, or this project's manager_id.
- * Used for tasks and subtasks.
- */
+// Full oversight edit: admin, team-role manager, or this project's manager_id. Used for tasks and subtasks
 function hasTaskOversightEdit(input) {
   const { task, teamRole, teamMemberId } = input;
   if (isAdminOrManagerRole(teamRole)) return true;
   return Boolean(teamMemberId && task.projects?.manager_id === teamMemberId);
 }
 
-/** Full edit: admin, team-role manager, project manager, or raiser. */
+// Full edit: admin, team-role manager, project manager, or raiser
 export function canEditTaskAccess(input) {
   const { task, teamRole, teamMemberId } = input;
   if (hasTaskOversightEdit({ task, teamRole, teamMemberId })) return true;
@@ -45,7 +43,7 @@ function isTaskTeamAssignee(task, teamMemberId) {
   );
 }
 
-/** Checklist writes match the database: full edit, or an assignee. */
+// Checklist writes match the database: full edit, or an assignee
 export function canEditTaskChecklist(input) {
   if (canEditTaskAccess(input)) return true;
   return Boolean(input.teamMemberId && isTaskTeamAssignee(input.task, input.teamMemberId));

@@ -1,4 +1,4 @@
-/** Label on the left, value on the right — one row of a detail card. */
+// Label on the left, value on the right — one row of a detail card.
 export function DetailRow({ label, value }) {
   return (
     <div className="flex items-start justify-between gap-4 px-5 py-3 sm:px-6">

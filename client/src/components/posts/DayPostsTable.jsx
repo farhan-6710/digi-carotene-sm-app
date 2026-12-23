@@ -1,7 +1,7 @@
 import { ClientProjectFilters } from "@/components/posts/ClientProjectFilters";
 import { DayPostsTableRow } from "@/components/posts/DayPostsTableRow";
 import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
-import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
+import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { DAY_POSTS_TABLE } from "@/constants/posts/dayPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
@@ -53,7 +53,7 @@ export function DayPostsTable({ posts, projects, canDelete, filters }) {
             onClientChange={filters.setSelectedClientIds}
             onProjectChange={filters.setSelectedProjectIds}
           />
-          <PostStatusSelect value={statusFilter} onChange={setStatusFilter} />
+          <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
         </TableFilters>
       }
     >

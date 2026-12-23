@@ -2,6 +2,7 @@ import { PublicFooterBrand } from "@/components/site/PublicFooterBrand";
 import { PublicFooterLinks } from "@/components/site/PublicFooterLinks";
 import { BRAND } from "@/constants/shared/brand";
 
+// The footer of the public website
 export function PublicFooter() {
   const currentYear = new Date().getFullYear();
 

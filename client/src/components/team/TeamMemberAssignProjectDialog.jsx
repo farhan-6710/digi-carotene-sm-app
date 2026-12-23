@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProjectMultiSelect } from "@/components/projects/ProjectMultiSelect";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { assignMemberToProject } from "@/services/projects/projectAssignmentsService";
+import { createProjectAssignment } from "@/services/projects/projectAssignmentsService";
 import { parseProjectKey } from "@/utils/projects/projectKindUtils";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
@@ -34,7 +35,7 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
     mutationFn: async () => {
       for (const key of selectedProjectIds) {
         const { kind, id } = parseProjectKey(key);
-        await assignMemberToProject(kind, memberId, id);
+        await createProjectAssignment(kind, memberId, id);
       }
     },
     onSuccess: () => {
@@ -50,7 +51,7 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
   const isSaving = assignMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && handleOpenChange(isOpen)}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Assign projects</DialogTitle>
@@ -70,7 +71,6 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
             excludeProjectIds={activeProjectIds}
             disabled={isSaving}
             placeholder="e.g. Summer Campaign (Bloom Skincare)"
-            preload={open}
           />
         </div>
 
@@ -85,6 +85,7 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
             disabled={selectedProjectIds.length === 0 || isSaving}
             onClick={() => assignMutation.mutate()}
           >
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isSaving
               ? "Assigning..."
               : selectedProjectIds.length > 1

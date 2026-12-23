@@ -1,6 +1,6 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
+import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
 
 const OPEN_STATUSES = ["todo", "in_progress", "in_review", "waiting_on_client", "blocked"];

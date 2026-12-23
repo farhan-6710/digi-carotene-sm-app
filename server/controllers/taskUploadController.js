@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 const BUCKET = "task-attachments";
 const TEAM_ONLY = { error: "Only a teammate can add files." };

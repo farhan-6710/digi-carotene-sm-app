@@ -1,4 +1,4 @@
-import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/campaignLearning";
+import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
 import { formatCpm, formatPercent } from "@/utils/growth/shared/formatters";
 
 // A KPI as people read it: "1.25%", "3.10x", "4.5" or money

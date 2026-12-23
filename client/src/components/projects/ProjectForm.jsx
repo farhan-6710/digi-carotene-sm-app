@@ -5,6 +5,7 @@ import { ProjectFormFields } from "@/components/projects/ProjectFormFields";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { createProject, updateProject } from "@/services/projects/projectsService";
 import { hasRequiredProjectFields, toProjectData, toProjectForm } from "@/utils/projects/projectFormUtils";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
@@ -17,6 +18,7 @@ export function ProjectForm({ project, onClose, onDelete }) {
 
   // Update the project, or add a new one. The server checks the values, and its message shows in the toast
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const data = toProjectData(form);
       return project ? updateProject(project.id, data) : createProject(data);

@@ -2,21 +2,16 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import {
-  AD_PLATFORM_BADGE_CLASS,
-  AD_PLATFORM_LIST_ORDER,
-} from "@/constants/growth/shared/growthPlatformConfig";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
-import { writeAdAccountIdForPlatform } from "@/utils/growth/campaigns/adAccountSelection";
-import { adAccountKindLabel } from "@/utils/growth/shared/platformConfig";
+import { AD_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/growthPlatforms";
 
+// Chooses the ad account of the page. The choice is in the address, so a link shows the same account
 export function GrowthAdAccountSelect() {
   const {
     accounts,
     accountId,
     setAccountId,
-    activeAccount,
     isLoading,
   } = useGrowthSelectedAdAccount();
   const [searchParams] = useSearchParams();
@@ -24,20 +19,20 @@ export function GrowthAdAccountSelect() {
   const options = useMemo(() => {
     const sorted = [...accounts].sort((a, b) => {
       const platformDiff =
-        AD_PLATFORM_LIST_ORDER.indexOf(a.platform) -
-        AD_PLATFORM_LIST_ORDER.indexOf(b.platform);
+        AD_PLATFORM_ORDER.indexOf(a.platform) -
+        AD_PLATFORM_ORDER.indexOf(b.platform);
       if (platformDiff !== 0) return platformDiff;
       return a.account_name.localeCompare(b.account_name);
     });
 
     return sorted.map((account) => {
-      const platformName = adAccountKindLabel(account.platform);
+      const platformName = PLATFORM_LABEL[account.platform];
       return {
         value: account.id,
         label: `${account.account_name} · ${account.client_name}`,
         group: platformName,
         badge: (
-          <span className={AD_PLATFORM_BADGE_CLASS[account.platform]}>
+          <span className={PLATFORM_TEXT_CLASS[account.platform]}>
             {platformName}
           </span>
         ),
@@ -50,11 +45,6 @@ export function GrowthAdAccountSelect() {
     if (searchParams.get(GROWTH_AD_ACCOUNT_PARAM) === accountId) return;
     setAccountId(accountId);
   }, [accountId, searchParams, setAccountId]);
-
-  useEffect(() => {
-    if (!activeAccount) return;
-    writeAdAccountIdForPlatform(activeAccount.platform, activeAccount.id);
-  }, [activeAccount]);
 
   return (
     <div className="w-full sm:w-80">

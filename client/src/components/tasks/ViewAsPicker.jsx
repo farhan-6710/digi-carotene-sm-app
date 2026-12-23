@@ -1,14 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
-
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 
-/** Admins and managers: whose tasks My Tasks shows. */
+// Admins and managers: whose tasks My Tasks shows
 export function ViewAsPicker({ value, selfId, onChange }) {
-  // Fetch the teammates using the team members API
-  const membersQuery = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
-  const names = new Map((membersQuery.data ?? []).map((member) => [member.id, member.member_name]));
+  const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
+  const names = new Map(members.items.map((member) => [member.id, member.member_name]));
   const ids = names.has(value) ? [...names.keys()] : [value, ...names.keys()];
 
   return (
@@ -19,7 +17,8 @@ export function ViewAsPicker({ value, selfId, onChange }) {
       optionLabel={(id) => `Viewing: ${id === selfId ? "Me" : (names.get(id) ?? "…")}`}
       onChange={(id) => onChange(id === selfId ? "" : id)}
       isActive={value !== selfId}
-      disabled={membersQuery.isPending}
+      onOpenChange={members.onOpenChange}
+      disabled={members.isLoading}
     />
   );
 }

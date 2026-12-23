@@ -1,6 +1,7 @@
 import { FolderKanban } from "lucide-react";
 import { campaignPlaceholderCopy } from "@/constants/growth/learning/campaignDetailTabs";
 
+// Says that this tab of a campaign is not built yet
 export function CampaignTabComingSoon({ tab }) {
   const copy = campaignPlaceholderCopy(tab);
 

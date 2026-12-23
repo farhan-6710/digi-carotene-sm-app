@@ -13,7 +13,7 @@ export async function fetchTeamMemberPlans(memberId) {
 }
 
 // Put a team member on a plan
-export async function assignMemberToProductionPlan(memberId, planId) {
+export async function createPlanAssignment(memberId, planId) {
   const res = await axios({
     url: API_URL.CREATE_PLAN_ASSIGNMENT.url,
     method: API_URL.CREATE_PLAN_ASSIGNMENT.type,
@@ -23,7 +23,7 @@ export async function assignMemberToProductionPlan(memberId, planId) {
 }
 
 // End the work of a team member on a plan
-export async function endProductionPlanAssignment(assignmentId) {
+export async function endPlanAssignment(assignmentId) {
   const res = await axios({
     url: `${API_URL.END_PLAN_ASSIGNMENT.url}/${assignmentId}`,
     method: API_URL.END_PLAN_ASSIGNMENT.type,

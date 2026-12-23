@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 
+// The switch in a form that makes a client or a project active or inactive
 export function ActiveStatusSwitchField({
   entityLabel,
   checked,
@@ -45,26 +46,5 @@ export function ActiveStatusSwitchField({
         </div>
       </div>
     </div>
-  );
-}
-
-export function ActiveStatusLabel({
-  isActive,
-  label,
-}) {
-  const text = label ?? (isActive ? "Active" : "Inactive");
-  const emphasize = label
-    ? label === "Active"
-    : Boolean(isActive);
-
-  return (
-    <span
-      className={cn(
-        "text-sm font-medium",
-        emphasize ? "text-primary" : "text-muted-foreground",
-      )}
-    >
-      {text}
-    </span>
   );
 }

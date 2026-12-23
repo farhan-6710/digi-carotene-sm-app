@@ -3,6 +3,7 @@ import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
 import { aboutContent, aboutValuesSectionContent } from "@/constants/site/about";
 import { getValueIcon } from "@/utils/site/publicIcons";
 
+// What the agency stands for, on the About page
 export function AboutValuesSection() {
   return (
     <PublicSection className="border-t border-b border-border/40 bg-card/20 py-20 lg:py-32">

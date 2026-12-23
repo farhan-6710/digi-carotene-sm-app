@@ -3,7 +3,7 @@ import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 
-/** Paperclip for the comment composer, with the chosen files listed above the buttons. */
+// Paperclip for the comment composer, with the chosen files listed above the buttons
 export function TaskChatFilePicker({ files, disabled, onPick, onRemove }) {
   const inputRef = useRef(null);
 

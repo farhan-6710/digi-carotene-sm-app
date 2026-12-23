@@ -5,7 +5,7 @@ import { BenchmarkCard } from "@/components/growth/learning/BenchmarkCard";
 import { BenchmarkHistorySheet } from "@/components/growth/learning/BenchmarkHistorySheet";
 import { LearningKpiSection } from "@/components/growth/learning/LearningKpiSection";
 import { LearningNotFound } from "@/components/growth/learning/LearningNotFound";
-import { SetBenchmarkDrawer } from "@/components/growth/learning/SetBenchmarkDrawer";
+import { BenchmarkFormSheet } from "@/components/growth/learning/BenchmarkFormSheet";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
@@ -89,7 +89,7 @@ export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, n
       />
       {hasBenchmarks ? (
         <>
-          <SetBenchmarkDrawer open={isFormOpen} onOpenChange={setIsFormOpen} view={view} days={learning.days} {...item} />
+          <BenchmarkFormSheet open={isFormOpen} onOpenChange={setIsFormOpen} view={view} days={learning.days} {...item} />
           <BenchmarkHistorySheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen} {...item} />
         </>
       ) : null}

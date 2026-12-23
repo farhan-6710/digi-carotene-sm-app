@@ -1,7 +1,7 @@
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
-/** Two-line list rows, for lists inside cards, sheets, dropdowns and dialogs. */
+// Two-line list rows, for lists inside cards, sheets, dropdowns and dialogs.
 export function RowsSkeleton({ rows = 3, className }) {
   return (
     <LoadingSkeleton>

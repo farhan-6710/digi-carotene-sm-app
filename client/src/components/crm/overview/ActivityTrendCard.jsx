@@ -4,12 +4,18 @@ import { useQuery } from "@tanstack/react-query";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
-import { ACTIVITY_BUCKET_COUNT, ACTIVITY_COLUMNS, ACTIVITY_GRAINS } from "@/constants/crm/overview";
-import { SALES_TABLE_CLASS, SALES_TD_CLASS, SALES_TH_CLASS } from "@/constants/crm/salesDashboard";
+import {
+  ACTIVITY_BUCKET_COUNT,
+  ACTIVITY_COLUMNS,
+  ACTIVITY_GRAINS,
+  SALES_TABLE_CLASS,
+  SALES_TD_CLASS,
+  SALES_TH_CLASS,
+} from "@/constants/crm/salesOverview";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
 import { bucketStart, scopedActivityTrend } from "@/utils/crm/activityTrendUtils";
-import { formatIstDate } from "@/utils/crm/istDateUtils";
+import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
 const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
 

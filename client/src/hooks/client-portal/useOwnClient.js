@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { fetchClientById } from "@/services/clients/clientsService";
+import { fetchClient } from "@/services/clients/clientsService";
 
 // The signed-in client's own record. problem: why there is none. The page then shows only that text
 export function useOwnClient() {
@@ -11,7 +11,7 @@ export function useOwnClient() {
   // Fetch the client
   const clientQuery = useQuery({
     queryKey: QUERY_KEYS.CLIENT(clientId),
-    queryFn: () => fetchClientById(clientId),
+    queryFn: () => fetchClient(clientId),
     enabled: Boolean(clientId),
   });
 

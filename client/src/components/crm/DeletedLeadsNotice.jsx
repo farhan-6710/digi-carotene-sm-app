@@ -1,7 +1,7 @@
 import { ArrowLeft, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
+import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 
 const ACTIVE_VIEW = `stage=${LEAD_STATUS_STAGES.active.join(",")}`;
 

@@ -1,13 +1,12 @@
-import {
-  LEAD_IMPORT_FIELDS,
-  LEAD_IMPORT_HEADER_ALIASES,
-} from "@/constants/crm/leadImport";
+import { LEAD_IMPORT_FIELDS, LEAD_IMPORT_HEADER_ALIASES, LEAD_IMPORT_FIELD_LABELS } from "@/constants/crm/leadImport";
 import { importRowErrors, toImportColumns } from "@/utils/crm/leadImportRowUtils";
+import { downloadCsv } from "@/utils/crm/csvUtils";
 
 function normalizeHeader(header) {
   return header.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 }
 
+// Finds the column of the file for each field, from the names of the columns
 export function autoMapHeaders(headers) {
   const normalized = headers.map(normalizeHeader);
   const mapping = {};
@@ -20,6 +19,7 @@ export function autoMapHeaders(headers) {
   return mapping;
 }
 
+// Finds the key of a source, industry or service by its key or label, whatever the capitals
 export function buildPicklistLookup(items) {
   const lookup = { source: new Map(), industry: new Map(), service: new Map() };
   for (const item of items) {
@@ -30,10 +30,8 @@ export function buildPicklistLookup(items) {
   return lookup;
 }
 
-/**
- * File rows → validated import rows. Duplicates match phone (E.164) first, then email,
- * against `existing` leads, then against earlier rows of the same file ("file").
- */
+// File rows → validated import rows. Duplicates match phone (E.164) first, then email, against `existing` leads, then
+// against earlier rows of the same file ("file")
 export function buildImportRows(dataRows, mapping, lookup, existing) {
   const byPhone = new Map();
   const byEmail = new Map();
@@ -61,4 +59,14 @@ export function buildImportRows(dataRows, mapping, lookup, existing) {
       duplicateOf: existingId ?? (inFile ? "file" : null),
     };
   });
+}
+
+// Header-only CSV whose column names auto-map on import
+export function leadImportTemplateHeaders() {
+  return LEAD_IMPORT_FIELDS.map((field) => LEAD_IMPORT_FIELD_LABELS[field].replace(" *", ""));
+}
+
+// Downloads an empty file with the right column names, to fill in and import
+export function downloadLeadImportTemplate() {
+  downloadCsv("lead-import-template.csv", [leadImportTemplateHeaders()]);
 }

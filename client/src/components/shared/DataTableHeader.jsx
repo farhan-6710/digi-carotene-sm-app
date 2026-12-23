@@ -4,12 +4,11 @@ import { DataTableHeaderCell } from "@/components/shared/DataTableHeaderCell";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-/** Column header row; reorderable columns get a move left/right menu. */
+// Column header row; reorderable columns get a move left/right menu.
 export function DataTableHeader({
   columns,
   gridClass,
   gridStyle,
-  divided,
   isWide,
   onColumnMove,
 }) {
@@ -20,17 +19,13 @@ export function DataTableHeader({
         .map((column) => column.id),
     [columns],
   );
-  const truncateHeaders = isWide;
 
   return (
       <TooltipProvider delayDuration={300}>
         <div
           className={cn(
-            "grid border-b border-border bg-muted/30 px-4 text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:px-5",
+            "grid gap-4 border-b border-border bg-muted/30 py-2 px-4 text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:px-5",
             isWide ? "min-w-full" : "w-full",
-            divided
-              ? "items-stretch divide-x divide-border"
-              : "gap-4 py-2",
             gridClass,
           )}
           style={gridStyle}
@@ -48,9 +43,7 @@ export function DataTableHeader({
               <DataTableHeaderCell
                 key={column.id ?? `${column.label}-${index}`}
                 column={column}
-                index={index}
-                divided={divided}
-                truncate={truncateHeaders}
+                truncate={isWide}
                 canReorder={canReorder}
                 canMoveLeft={reorderIndex > 0}
                 canMoveRight={

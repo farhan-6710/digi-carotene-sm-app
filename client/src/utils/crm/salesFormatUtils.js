@@ -17,7 +17,7 @@ export function formatDays(days) {
   return days === null ? "—" : `${days.toFixed(days < 10 ? 1 : 0)} d`;
 }
 
-/** "+25% vs previous period" style delta; null when there is nothing to compare. */
+// "+25% vs previous period" style delta; null when there is nothing to compare
 export function formatDelta(current, previous) {
   if (previous === null) return null;
   if (previous === 0) return current === 0 ? { text: "No change", up: true } : { text: `+${current} new`, up: true };

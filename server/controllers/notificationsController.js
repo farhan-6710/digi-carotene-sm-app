@@ -1,4 +1,4 @@
-import { getTeamMemberId } from "../lib/getTeamMemberId";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 const COLUMNS = "id, notification_type, title, message, related_id, created_at";
 const TYPES = ["approval", "post_digest", "task", "task_digest"];

@@ -1,4 +1,4 @@
-/** Pipeline order (spec "Lead lifecycle"). Keys never change; labels are editable in CRM settings. */
+// Pipeline order (spec "Lead lifecycle"). Keys never change; labels are editable in CRM settings
 export const LEAD_STAGES = [
   "new",
   "attempting",
@@ -29,23 +29,23 @@ const DEFAULT_STAGE_LABELS = {
   junk: "Junk",
 };
 
-/** Won, Lost and Junk are closed: no next follow-up required. */
+// Won, Lost and Junk are closed: no next follow-up required
 export const CLOSED_STAGES = ["won", "lost", "junk"];
 
-/** Lost reason required. */
+// Lost reason required
 export const LOST_STAGES = ["lost", "junk"];
 
-/** Expected monthly value required (Proposal Sent onward). */
+// Expected monthly value required (Proposal Sent onward)
 export const VALUE_REQUIRED_STAGES = [
   "proposal_sent",
   "negotiation",
   "won",
 ];
 
-/** Hidden on the board until "Show closed" is on. */
+// Hidden on the board until "Show closed" is on
 export const BOARD_HIDDEN_STAGES = ["lost", "junk"];
 
-/** Stages counted as "qualified" in source performance (Qualified or later, excluding Lost/Junk). */
+// Stages counted as "qualified" in source performance (Qualified or later, excluding Lost/Junk)
 export const QUALIFIED_STAGES = [
   "qualified",
   "meeting",
@@ -88,3 +88,17 @@ export const DEFAULT_STAGE_CONFIG = LEAD_STAGES.map((key) => ({
   visible: !BOARD_HIDDEN_STAGES.includes(key),
   probability: DEFAULT_STAGE_PROBABILITY[key],
 }));
+
+export const LEAD_STATUS_STAGES = {
+  active: ["new", "attempting", "contacted", "nurture", "qualified", "meeting", "proposal_sent", "negotiation"],
+  won: ["won"],
+  lost: ["lost", "junk"],
+  all: [],
+};
+
+// Board value cards: which open stages add up in each
+export const BOARD_SUMMARY_GROUPS = [
+  { label: "Early stage", stages: ["new", "attempting", "contacted", "nurture", "qualified"] },
+  { label: "Meetings", stages: ["meeting"] },
+  { label: "Proposals", stages: ["proposal_sent", "negotiation"] },
+];

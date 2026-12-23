@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 
+// The search field above a table
 export function TableSearchInput({
   value,
   onChange,

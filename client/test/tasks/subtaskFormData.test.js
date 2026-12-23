@@ -1,8 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { toSubtaskData } from "@/utils/tasks/subtaskFormData";
-import { emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskFormUtils";
+import { toSubtaskData, emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskFormUtils";
 import { makeSubtask } from "./taskFixtures";
 
 const filled = {

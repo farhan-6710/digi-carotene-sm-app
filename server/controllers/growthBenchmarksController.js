@@ -1,10 +1,10 @@
 import { findBenchmarkProblem, toBenchmarkRow } from "../lib/benchmarkRow";
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
 import { isFilled } from "../lib/isFilled";
 import { BENCHMARK_COLUMNS, getCampaignId, isLevel, LEVELS, toBenchmark } from "../lib/learningLevels";
 import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
+import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
 const DEFAULT_CURRENCY = "INR";
 

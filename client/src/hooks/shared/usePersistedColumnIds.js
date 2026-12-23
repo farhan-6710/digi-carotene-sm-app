@@ -7,10 +7,8 @@ import {
   writeColumnPreference,
 } from "@/utils/shared/columnPreferenceStorage";
 
-/**
- * Column visibility + order with localStorage persistence.
- * `allowedIds` filters stale ids when options change (e.g. Google campaign type).
- */
+// The columns the user chose and their order, kept in this browser. allowedIds: saved columns that no longer exist are
+// left out, such as after another Google campaign type is opened
 export function usePersistedColumnIds(storageKey, defaults, allowedIds) {
   const [columnIds, setColumnIdsState] = useState(() =>
     mergeColumnPreference(

@@ -1,12 +1,9 @@
 import { GrowthDetailRow } from "@/components/growth/detail/GrowthDetailRow";
 import { GrowthDetailStat } from "@/components/growth/detail/GrowthDetailStat";
 import { AdsTable } from "@/components/growth/tables/AdsTable";
-import { StatusBadge } from "@/components/growth/tables/tableBits";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
 import { DETAIL_STAT_ITEMS } from "@/constants/growth/campaigns/campaignDetailStats";
-import {
-  formatDetailStatValue,
-  summaryOrDash,
-} from "@/utils/growth/shared/detailStatFormat";
+import { formatDetailStatValue, summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
 
 // The card of one ad set (Google: ad group): its audience and totals, then its ads
 export function GrowthAdsetProfileCard({

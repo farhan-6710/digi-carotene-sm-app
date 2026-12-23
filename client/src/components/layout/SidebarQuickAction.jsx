@@ -1,5 +1,6 @@
 import { TransitionLink } from "@/components/layout/TransitionLink";
 
+// The card at the bottom of the sidebar with one button
 export function SidebarQuickAction({ action, onNavigate }) {
   return (
     <div className="p-4">

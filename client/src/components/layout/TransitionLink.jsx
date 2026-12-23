@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { usePageTransition } from "@/providers/pageTransitionContext";
 import { routePath } from "@/utils/layout/routePath";
 
+// A link that lets the open page leave with an animation first
 export function TransitionLink({
   onClick,
   className,

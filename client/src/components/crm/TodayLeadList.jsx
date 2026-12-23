@@ -4,7 +4,7 @@ import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDateTime } from "@/utils/crm/leadListFormatUtils";
 
-/** Card of compact lead rows (name, owner, last activity, stage). */
+// Card of compact lead rows (name, owner, last activity, stage)
 export function TodayLeadList({ title, empty, leads, limit }) {
   const shown = limit ? leads.slice(0, limit) : leads;
   const more = leads.length - shown.length;

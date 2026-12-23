@@ -1,4 +1,4 @@
-import { providerError } from "../growth/providerError";
+import { providerError } from "../lib/providerError";
 import { askGemini } from "./askGemini";
 import { runTool } from "./tools";
 

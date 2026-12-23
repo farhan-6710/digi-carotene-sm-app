@@ -8,18 +8,13 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-/**
- * Mobile filter panel (Sheet). Pair with `TableFilters`:
- * desktop keeps filters inline (`md+`); below `md` one Filters button opens this sheet.
- * Live-updating controlled filters are fine — Close when done.
- */
+// The panel with the filters on a phone. The list changes at once; Done only closes the panel
 export function MobileFilters({
   open,
   onOpenChange,
   title = "Filters",
   description = "Narrow this list. Changes apply immediately.",
   children,
-  footer,
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -37,15 +32,13 @@ export function MobileFilters({
         </div>
 
         <SheetFooter className="border-t border-border sm:flex-row sm:justify-end">
-          {footer ?? (
-            <Button
-              type="button"
-              className="rounded-full"
-              onClick={() => onOpenChange(false)}
-            >
-              Done
-            </Button>
-          )}
+          <Button
+            type="button"
+            className="rounded-full"
+            onClick={() => onOpenChange(false)}
+          >
+            Done
+          </Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

@@ -1,6 +1,6 @@
 import { CONVERT_NO_OWNER } from "@/constants/crm/leadConvert";
 
-/** Prefill from the won lead. */
+// Prefill from the won lead
 export function leadToConvertValues(lead) {
   return {
     name: lead.company || lead.name,
@@ -15,7 +15,7 @@ export function leadToConvertValues(lead) {
   };
 }
 
-/** The form values as the server wants them. It refuses a first project without a manager. */
+// The form values as the server wants them. It refuses a first project without a manager
 export function toConvertData(lead, values, existingClientId) {
   return {
     existing_client_id: existingClientId,

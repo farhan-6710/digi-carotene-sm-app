@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { SubtaskDetailSummary } from "@/components/tasks/SubtaskDetailSummary";
-import { SubtaskDialog } from "@/components/tasks/SubtaskDialog";
+import { SubtaskFormDialog } from "@/components/tasks/SubtaskFormDialog";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
 import { TaskPanel } from "@/components/tasks/TaskPanel";
@@ -28,7 +28,7 @@ export function SubtaskView({ task: subtask, isDrawer, onDeleted }) {
         <TaskActivityList taskId={subtask.id} version={subtask.version} />
       </TaskPanel>
       {canEdit ? (
-        <SubtaskDialog
+        <SubtaskFormDialog
           subtask={subtask}
           open={isEditOpen}
           onOpenChange={setIsEditOpen}

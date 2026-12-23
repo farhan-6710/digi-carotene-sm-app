@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { formatMetaDailyCell } from "@/utils/growth/campaigns/metaDailyCellFormat";
+import { formatMetaDailyCell } from "@/utils/growth/campaigns/dailyMetricsUtils";
 
 const METRICS = { spend: 0, impressions: 200, reach: 100, clicks: 3, cpm: 0, frequency: 2, conversions: 7 };
 

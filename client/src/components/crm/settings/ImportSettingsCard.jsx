@@ -7,7 +7,7 @@ import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/crm/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeads } from "@/services/crm/leadsService";
-import { downloadLeadImportTemplate } from "@/utils/crm/leadImportTemplateUtils";
+import { downloadLeadImportTemplate } from "@/utils/crm/leadImportUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Button } from "@/components/ui/button";
 

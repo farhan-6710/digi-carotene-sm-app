@@ -3,6 +3,7 @@ import { PublicSection } from "@/components/site/PublicSection";
 import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
 import { servicesData, servicesSectionContent } from "@/constants/site/services";
 
+// "Services" on the home page
 export function HomeServicesSection() {
   return (
     <PublicSection

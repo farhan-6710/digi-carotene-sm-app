@@ -1,6 +1,6 @@
 import { Label } from "@/components/ui/label";
 
-/** Label, control and optional hint for one field in the learning drawers. */
+// Label, control and optional hint for one field in the learning drawers
 export function LearningFormField({
   label,
   htmlFor,

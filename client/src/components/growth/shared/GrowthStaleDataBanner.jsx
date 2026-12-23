@@ -1,9 +1,7 @@
-import {
-  formatLastSyncedLabel,
-  formatStaleAgeLabel,
-} from "@/utils/growth/shared/isSyncStale";
+import { formatSyncAge } from "@/utils/growth/shared/syncAge";
 import { Button } from "@/components/ui/button";
 
+// Says when the numbers were last loaded, and warns when they are older than a day
 export function GrowthStaleDataBanner({
   lastSyncedAt,
   isStale,
@@ -13,7 +11,7 @@ export function GrowthStaleDataBanner({
   if (!isStale) {
     return (
       <p className="text-sm text-muted-foreground">
-        {formatLastSyncedLabel(lastSyncedAt)}
+        Last synced {formatSyncAge(lastSyncedAt)}
       </p>
     );
   }
@@ -24,7 +22,7 @@ export function GrowthStaleDataBanner({
       className="flex flex-col gap-3 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
     >
       <p className="font-medium">
-        Some data is still stale from {formatStaleAgeLabel(lastSyncedAt)}.
+        Some data is still stale from {formatSyncAge(lastSyncedAt)}.
         Numbers below may be out of date — refetch to refresh.
       </p>
       {onRefetch ? (

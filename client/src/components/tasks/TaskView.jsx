@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { DrawerTabs } from "@/components/tasks/DrawerTabs";
+import { TaskDetailTabs } from "@/components/tasks/TaskDetailTabs";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
 import { TaskAttachments } from "@/components/tasks/TaskAttachments";
 import { TaskChecklist } from "@/components/tasks/TaskChecklist";
 import { TaskDependencies } from "@/components/tasks/TaskDependencies";
 import { TaskDetailSummary } from "@/components/tasks/TaskDetailSummary";
-import { TaskDialog } from "@/components/tasks/TaskDialog";
+import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
 import { buildSubtaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -25,7 +25,7 @@ export function TaskView({ task, isDrawer, onDeleted }) {
 
   const details = (
     <div className="min-w-0 space-y-4">
-      <TaskDetailSummary task={task} showBlockedReason />
+      <TaskDetailSummary task={task} showTeamDetails />
       <TaskChecklist task={task} canEdit={canEditParts} />
       <TaskDependencies task={task} canEdit={canEditParts} />
       <TaskAttachments task={task} />
@@ -43,17 +43,17 @@ export function TaskView({ task, isDrawer, onDeleted }) {
         onDeleted={onDeleted}
       />
       {isDrawer ? (
-        <DrawerTabs task={task} details={details} />
+        <TaskDetailTabs task={task} details={details} />
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           {details}
           <div className="lg:sticky lg:top-6">
-            <DrawerTabs task={task} />
+            <TaskDetailTabs task={task} />
           </div>
         </div>
       )}
       {canEdit ? (
-        <TaskDialog task={task} open={isEditOpen} onOpenChange={setIsEditOpen} onDeleted={onDeleted} />
+        <TaskFormDialog task={task} open={isEditOpen} onOpenChange={setIsEditOpen} onDeleted={onDeleted} />
       ) : null}
     </div>
   );

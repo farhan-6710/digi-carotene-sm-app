@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-/** Public API — sidebar links and transition navigation. */
+// Public API — sidebar links and transition navigation.
 export const PageTransitionContext = createContext(null);
 
 export function usePageTransition() {
@@ -13,5 +13,5 @@ export function usePageTransition() {
   return context;
 }
 
-/** Internal — lets `PageTransition` run the exit/enter animation. */
+// Internal — lets `PageTransition` run the exit/enter animation.
 export const PageTransitionAnimationContext = createContext(null);

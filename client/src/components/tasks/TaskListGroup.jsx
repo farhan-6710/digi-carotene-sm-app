@@ -5,7 +5,7 @@ import { TaskListRow } from "@/components/tasks/TaskListRow";
 import { TASK_BOARD_DRAG_TYPE } from "@/constants/tasks/taskBoard";
 import { cn } from "@/lib/utils";
 
-/** One group of rows on desktop. With `drop`, rows drag between groups and a group that takes drops lights up. */
+// One group of rows on desktop. With `drop`, rows drag between groups and a group that takes drops lights up
 export function TaskListGroup({ group, rowProps, columns, gridStyle, drop }) {
   const [isOver, setIsOver] = useState(false);
   const takesDrops = Boolean(drop?.dropTargetFor(group.id));

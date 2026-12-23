@@ -1,4 +1,4 @@
-/** `list` is the default and stays out of the URL. */
+// `list` is the default and stays out of the URL
 export const TASK_VIEWS = ["list", "board"];
 export const TASK_VIEW_PARAM = "view";
 export const DEFAULT_TASK_VIEW = "list";

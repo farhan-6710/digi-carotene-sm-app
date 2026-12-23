@@ -7,6 +7,7 @@ import {
 } from "@/utils/team/teamMemberAssignmentUtils";
 import { MonthSelector } from "@/components/shared/MonthSelector";
 
+// Every project a team member worked on, with the dates
 export function TeamMemberProjectHistorySection({ assignments }) {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
 

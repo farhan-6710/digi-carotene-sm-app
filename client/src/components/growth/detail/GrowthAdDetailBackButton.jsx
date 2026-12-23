@@ -1,6 +1,7 @@
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
+// Back from an ad to its ad set (Google: ad group)
 export function GrowthAdDetailBackButton({
   campaignId,
   adsetId,

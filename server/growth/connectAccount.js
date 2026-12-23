@@ -1,9 +1,9 @@
 import { cleanText } from "../lib/cleanText";
 import { getClientName } from "../lib/getClientName";
 import { toErrorAnswer } from "../lib/handleErrors";
+import { providerError } from "../lib/providerError";
 import { AD_ACCOUNT_COLUMNS, AD_PLATFORMS, ALREADY_CONNECTED, ORGANIC_ACCOUNT_COLUMNS } from "./accountColumns";
 import { getGoogleIds } from "./accountIds";
-import { providerError } from "./providerError";
 import { readGoogleAdAccount, readMetaAdAccount, readOrganicAccount } from "./readAccount";
 import { syncAccount } from "./syncAccount";
 

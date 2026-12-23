@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isId, isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { saveAdminsOnPlan } from "../lib/planAdmins";
 import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/planColumns";
@@ -9,7 +9,7 @@ const TABLE = "production_plans";
 // Get the user's own plans, latest shoot first. ?client_id= gets those of one client.
 // Row level security picks them: all for an admin, for others those they manage, shoot or work on,
 // and for a client their own
-export async function getPlans(req, res) {
+export async function getProductionPlans(req, res) {
   const { client_id } = req.query;
   if (client_id !== undefined && !isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
 
@@ -23,7 +23,7 @@ export async function getPlans(req, res) {
 }
 
 // Get one plan with its contents, oldest first
-export async function getPlan(req, res) {
+export async function getProductionPlan(req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)
     .select(`${PLAN_COLUMNS}, contents:${CONTENT_TABLE} ( ${CONTENT_COLUMNS} )`)
@@ -36,7 +36,7 @@ export async function getPlan(req, res) {
 }
 
 // Create a plan, then put the admins on its team
-export async function createPlan(req, res) {
+export async function createProductionPlan(req, res) {
   const problem = findPlanProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -47,7 +47,7 @@ export async function createPlan(req, res) {
 }
 
 // Update a plan, then put the admins on its team
-export async function updatePlan(req, res) {
+export async function updateProductionPlan(req, res) {
   const problem = findPlanProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -65,14 +65,14 @@ export async function updatePlan(req, res) {
 }
 
 // Delete a plan with its contents and team. Its shoots and the posts made from it stay
-export async function deletePlan(req, res) {
+export async function deleteProductionPlan(req, res) {
   await deleteByIds([req.params.id], res);
 }
 
 // Delete several plans at once: { ids }
-export async function deletePlans(req, res) {
+export async function deleteProductionPlans(req, res) {
   const { ids } = req.body;
-  if (!Array.isArray(ids) || !ids.length || !ids.every(isId)) {
+  if (!isIdList(ids) || !ids.length) {
     return res.status(400).json({ error: "Pick plans from the list." });
   }
   await deleteByIds(ids, res);

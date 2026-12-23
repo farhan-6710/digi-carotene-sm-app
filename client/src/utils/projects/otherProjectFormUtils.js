@@ -1,4 +1,4 @@
-// The form of a other project starts from the saved project, or empty for a new one (project: null)
+// The form of an "other" project starts from the saved project, or empty for a new one (project: null)
 export function toOtherProjectForm(project) {
   return {
     projectName: project?.project_name ?? "",

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
-import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/CenteredLoading";
 import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/constants/routes/oauthRoutes";
 import { getSession } from "@/lib/session";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";

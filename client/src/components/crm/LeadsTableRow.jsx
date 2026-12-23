@@ -15,6 +15,7 @@ function muted(value) {
   return value ? value : <EmptyCell />;
 }
 
+// One lead in the table, with the chosen columns
 export function LeadsTableRow({
   lead,
   columns,

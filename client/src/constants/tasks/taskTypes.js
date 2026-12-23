@@ -1,4 +1,4 @@
-export const TASK_TYPES = ["design", "video_edit", "copy", "ads", "posting", "report", "meeting", "admin", "other"];
+const TASK_TYPES = ["design", "video_edit", "copy", "ads", "posting", "report", "meeting", "admin", "other"];
 
 export const TASK_TYPE_LABELS = {
   design: "Design",

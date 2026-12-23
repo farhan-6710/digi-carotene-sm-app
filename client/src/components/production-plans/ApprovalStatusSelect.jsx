@@ -8,7 +8,6 @@ import { ComboBox } from "@/components/shared/ComboBox";
 
 // Picks an approval status: pending, approved or rejected
 export function ApprovalStatusSelect({
-  id,
   value,
   onChange,
   disabled = false,
@@ -26,7 +25,6 @@ export function ApprovalStatusSelect({
 
   return (
     <ComboBox
-      id={id}
       value={value}
       onChange={(next) => {
         if (next) {

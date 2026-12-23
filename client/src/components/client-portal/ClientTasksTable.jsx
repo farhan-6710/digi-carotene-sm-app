@@ -4,6 +4,7 @@ import { TaskListFilters } from "@/components/tasks/TaskListFilters";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { DataTable } from "@/components/shared/DataTable";
 
+// The tasks of a client, with search, sorting and a status filter
 export function ClientTasksTable({
   tasks,
   isLoading,

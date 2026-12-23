@@ -1,5 +1,6 @@
+import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
+
 export const teamGrowthBasePath = "/team-portal/growth-and-analytics";
-export const clientGrowthBasePath = "/client-portal/growth-and-analytics";
 
 function buildGrowthNav(basePath, options = {}) {
   const {
@@ -48,16 +49,16 @@ function buildGrowthNav(basePath, options = {}) {
   return items;
 }
 
-/** Team portal Growth sub-links (includes Manage Accounts). */
+// Team portal Growth sub-links (includes Manage Accounts)
 export const growthNav = buildGrowthNav(teamGrowthBasePath);
 
-/** Client portal Growth sub-links filtered by linked account types. */
+// Client portal Growth sub-links filtered by linked account types
 export function buildClientGrowthNav(options) {
   const { hasOrganic, hasAds } = options;
   // Before accounts load (or none linked), keep the full read-only set.
   const filterByType = hasOrganic || hasAds;
 
-  return buildGrowthNav(clientGrowthBasePath, {
+  return buildGrowthNav(CLIENT_GROWTH_BASE_PATH, {
     includeManageAccounts: false,
     includeCustomReportBuilder: false,
     includeContentPerformance: !filterByType || hasOrganic,
@@ -65,7 +66,7 @@ export function buildClientGrowthNav(options) {
   });
 }
 
-/** Default client Growth nav (both types) — prefer buildClientGrowthNav at runtime. */
+// Default client Growth nav (both types) — prefer buildClientGrowthNav at runtime
 export const clientGrowthNav = buildClientGrowthNav({
   hasOrganic: true,
   hasAds: true,

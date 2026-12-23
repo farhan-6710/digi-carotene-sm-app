@@ -1,5 +1,5 @@
 import { ContentCardApprovals } from "@/components/production-plans/ContentCardApprovals";
-import { ContentCardConfirms } from "@/components/production-plans/ContentCardConfirms";
+import { ContentCardConfirmations } from "@/components/production-plans/ContentCardConfirmations";
 import { ContentCardDetails } from "@/components/production-plans/ContentCardDetails";
 import { ContentCardFooter } from "@/components/production-plans/ContentCardFooter";
 import { ContentCardHeader } from "@/components/production-plans/ContentCardHeader";
@@ -88,7 +88,7 @@ export function ProductionPlanContentCard(props) {
         ) : null}
       </article>
 
-      <ContentCardConfirms itemName={content.item_name} card={card} />
+      <ContentCardConfirmations itemName={content.item_name} card={card} />
     </>
   );
 }

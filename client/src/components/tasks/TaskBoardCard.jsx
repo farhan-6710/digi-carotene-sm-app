@@ -12,6 +12,7 @@ import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+// One task on the board. onStatusChange: shows a status picker, for phones, where nothing can be dragged
 export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, onDragEnd, onStatusChange }) {
   const drawerPath = useTaskDrawerPath();
   const people = task.assignees.flatMap((assignee) => assignee.team_member ?? []);

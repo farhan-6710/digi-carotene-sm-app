@@ -5,6 +5,7 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { TeamMemberFormFields } from "@/components/team/TeamMemberFormFields";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { DEFAULT_TEAM_MEMBER_ROLE } from "@/constants/team/teamMemberRoles";
 import { createTeamMember, updateTeamMember } from "@/services/team/teamMembersService";
@@ -24,6 +25,7 @@ export function TeamMemberForm({ member, onClose, onDelete }) {
 
   // Update the team member, or add a new one. The server trims and checks the values
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const data = {
         member_name: form.memberName,

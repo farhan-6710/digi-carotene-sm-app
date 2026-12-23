@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 
+// The change under a number: a green arrow up or a red arrow down
 export function StatCardTrend({ delta, deltaLabel, trend }) {
   const isNegative =
     trend === "negative" ||

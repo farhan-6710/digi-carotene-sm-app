@@ -4,8 +4,8 @@ import {
   getAssignmentKindMeta,
   getAssignmentProjectName,
   getManagedProjectKindMeta,
-  getManagedProjectLabel,
 } from "@/utils/team/teamMemberAssignmentUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 import { endProjectAssignment } from "@/services/projects/projectAssignmentsService";
 import { encodeProjectKey, parseProjectKey } from "@/utils/projects/projectKindUtils";
 
@@ -26,7 +26,7 @@ export function TeamMemberActiveProjectsSection({
   const items = [
     ...managedProjects.map((project) => ({
       key: `manager-${project.project_kind}-${project.id}`,
-      label: getManagedProjectLabel(project),
+      label: getProjectDisplayLabel(project),
       meta: getManagedProjectKindMeta(project),
     })),
     ...assignments.map((assignment) => {

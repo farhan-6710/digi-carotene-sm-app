@@ -2,6 +2,7 @@ import { POST_APPROVALS_TABLE } from "@/constants/posts/postApprovalsTable";
 import { PostApprovalsTableRow } from "@/components/posts/PostApprovalsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 
+// The backdated posts that wait for an approval
 export function PostApprovalsTable({
   requests,
   isLoading,

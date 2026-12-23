@@ -10,16 +10,17 @@ export const QUERY_KEYS = {
 
   CLIENTS: ["clients"],
   CLIENT: (clientId) => ["clients", "one", clientId],
-  ALL_CLIENT_WORK: ["clients", "work"],
-  CLIENT_WORK: (clientId) => ["clients", "work", clientId],
   CLIENT_HISTORY: (clientId) => ["clients", "history", clientId],
 
+  // TEAM_MEMBER_WORK is their projects and production plans
   TEAM_MEMBERS: ["team-members"],
   ADMINS: ["team-members", "admins"],
   TEAM_MEMBER: (memberId) => ["team-members", "one", memberId],
   TEAM_MEMBER_NAMES: (memberIds) => ["team-members", "names", memberIds],
   ALL_TEAM_MEMBER_WORK: ["team-members", "work"],
   TEAM_MEMBER_WORK: (memberId) => ["team-members", "work", memberId],
+  TEAM_MEMBER_PROJECTS: (memberId) => ["team-members", "work", memberId, "projects"],
+  TEAM_MEMBER_PLANS: (memberId) => ["team-members", "work", memberId, "plans"],
 
   // PROJECTS is all three kinds. SM_PROJECTS is the user's own list, ALL_SM_PROJECTS every one they may open.
   // SM_PROJECT also holds the posts and team members of its page. TASK_PROJECT is the project of an open task, any kind

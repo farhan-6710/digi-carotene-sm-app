@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { VIRTUALIZED_LIST_OVERSCAN } from "@/constants/shared/virtualizedList";
 import { buildRowOffsets, getVisibleRange } from "@/utils/shared/virtualWindow";
 
-/** Ignore sub-pixel jitter so rows do not re-render on rounding noise. */
+// Ignore sub-pixel jitter so rows do not re-render on rounding noise.
 const MIN_HEIGHT_CHANGE_PX = 0.5;
 
-/**
- * Variable-height windowing: rows are measured once mounted (ResizeObserver), so row tops
- * come from real heights, not the estimate. Rows measured above the viewport shift scrollTop
- * by the height delta so visible content does not jump.
- */
-export function useMeasuredWindow({ keys, estimateSize, overscan }) {
+// Which rows of a long list to draw. Rows are measured once they are on the screen, so their place comes from their real
+// height. When a row above the screen turns out taller or shorter, the scroll position moves along, so nothing jumps
+export function useMeasuredWindow({ keys, estimateSize }) {
   const [heights, setHeights] = useState({});
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -56,7 +54,7 @@ export function useMeasuredWindow({ keys, estimateSize, overscan }) {
     if (scrollShift !== 0 && scrollNodeRef.current) scrollNodeRef.current.scrollTop += scrollShift;
   }, []);
 
-  /** Ref callback for each row: observe while mounted, stop on unmount. */
+  // Ref callback for each row: observe while mounted, stop on unmount.
   const measureRow = useCallback(
     (node) => {
       if (!node) return;
@@ -82,8 +80,8 @@ export function useMeasuredWindow({ keys, estimateSize, overscan }) {
   }, []);
 
   // Before the scroller is measured, assume a few rows so the first paint is not empty.
-  const viewHeight = viewportHeight > 0 ? viewportHeight : estimateSize * (overscan + 4);
-  const { start, end } = getVisibleRange(offsets, scrollTop, viewHeight, overscan);
+  const viewHeight = viewportHeight > 0 ? viewportHeight : estimateSize * (VIRTUALIZED_LIST_OVERSCAN + 4);
+  const { start, end } = getVisibleRange(offsets, scrollTop, viewHeight, VIRTUALIZED_LIST_OVERSCAN);
 
   return {
     scrollRef,

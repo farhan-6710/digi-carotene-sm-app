@@ -10,7 +10,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Per-row validation and the duplicate mode, before anything is written. */
+// Per-row validation and the duplicate mode, before anything is written
 export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChange }) {
   const { picklistLabel } = useCrmConfig();
   const invalid = rows.filter((row) => row.errors.length > 0).length;

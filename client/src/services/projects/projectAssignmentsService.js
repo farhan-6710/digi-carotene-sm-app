@@ -12,7 +12,7 @@ export async function fetchTeamMemberProjects(memberId) {
 }
 
 // Put a team member on a project. kind: "sm", "dev" or "other"
-export async function assignMemberToProject(kind, memberId, projectId) {
+export async function createProjectAssignment(kind, memberId, projectId) {
   const res = await axios({
     url: `${API_URL.CREATE_PROJECT_ASSIGNMENT.url}/${kind}/assignments`,
     method: API_URL.CREATE_PROJECT_ASSIGNMENT.type,

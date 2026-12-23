@@ -9,7 +9,7 @@ export const EMPTY_PICK_STATE = {
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-/** The values of a bulk change for what the person picked, or null while something is missing. */
+// The values of a bulk change for what the person picked, or null while something is missing
 export function toBulkValues(kind, state) {
   if (kind === "reviewer") return state.personId ? { reviewer_id: state.personId } : null;
   if (kind === "assignee") {

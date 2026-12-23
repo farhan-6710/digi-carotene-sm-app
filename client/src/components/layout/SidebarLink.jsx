@@ -8,6 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+// One link of the sidebar with its icon and number
 export function SidebarLink({
   item,
   isActive,

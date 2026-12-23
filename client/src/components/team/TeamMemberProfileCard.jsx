@@ -5,6 +5,7 @@ import {
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 
+// The name, role and contact details of a team member
 export function TeamMemberProfileCard({ member }) {
   const details = [
     { label: "Email", value: member.email },

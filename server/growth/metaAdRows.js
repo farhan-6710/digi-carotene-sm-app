@@ -1,5 +1,5 @@
 import { describeAdset } from "./metaAdsetTexts";
-import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt, parseSpend } from "./metaNumbers";
+import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt } from "./metaNumbers";
 import { parseInsightConversions } from "./metaResults";
 
 // Turns the answers of Meta Ads into rows for the database. A row without its ids is null
@@ -7,7 +7,7 @@ import { parseInsightConversions } from "./metaResults";
 // The numbers of one row from Meta
 export function toNumbers(insight) {
   return {
-    spend: parseSpend(insight.spend),
+    spend: parseMetricDecimal(insight.spend),
     impressions: parseMetricInt(insight.impressions),
     reach: parseMetricInt(insight.reach),
     clicks: parseMetricInt(insight.clicks),

@@ -1,7 +1,5 @@
-/**
- * Which demographic split a metrics table shows. Age + gender is two-dimensional;
- * placement wins over age / gender for the title. Without a split the table uses `defaultColumns`.
- */
+// Which demographic split a metrics table shows. Age + gender is two-dimensional; placement wins over age / gender
+// for the title. Without a split the table uses `defaultColumns`
 export function getBreakdownTableMode(breakdowns, showDemographicBreakdown, defaultColumns) {
   const effectiveBreakdowns = showDemographicBreakdown ? breakdowns : [];
   const hasAge = effectiveBreakdowns.includes("age");

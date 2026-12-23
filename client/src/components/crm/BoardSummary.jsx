@@ -1,10 +1,11 @@
 import { CrmSummaryCard } from "@/components/crm/CrmSummaryCard";
-import { BOARD_SUMMARY_GROUPS, LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
+import { BOARD_SUMMARY_GROUPS, LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { sumDealValues } from "@/utils/crm/leadBoardUtils";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, weightedPercent, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
 
+// The value of the leads on the board: the open pipeline, its three parts, and what was won this month
 export function BoardSummary({ leads }) {
   const { stages } = useCrmConfig();
   const open = pipelineTotals(leadsInStages(leads, LEAD_STATUS_STAGES.active), stages);

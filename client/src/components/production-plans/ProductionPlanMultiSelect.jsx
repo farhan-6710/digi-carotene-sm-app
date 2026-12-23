@@ -3,7 +3,8 @@ import { useMemo } from "react";
 
 import { getProductionPlanDisplayLabel } from "@/utils/production-plans/productionPlanFormUtils";
 import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
 // Picks one or more production plans. excludePlanIds: plans to leave out of the list
@@ -13,12 +14,8 @@ export function ProductionPlanMultiSelect({
   disabled = false,
   excludePlanIds = [],
   placeholder = "Select plans",
-  preload = false,
 }) {
-  const { items: plans, isLoading, handleOpenChange } = useLazyEntityList(
-    fetchProductionPlans,
-    { preload },
-  );
+  const { items: plans, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.PRODUCTION_PLANS, fetchProductionPlans);
 
   const options = useMemo(
     () =>
@@ -40,7 +37,7 @@ export function ProductionPlanMultiSelect({
       placeholder={placeholder}
       emptyMessage="No plans left to assign."
       excludeValues={excludePlanIds}
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
     />
   );
 }

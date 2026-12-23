@@ -3,22 +3,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { AssignmentRuleConditionFields } from "@/components/crm/settings/AssignmentRuleConditionFields";
 import { AssignmentRuleMemberFields } from "@/components/crm/settings/AssignmentRuleMemberFields";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { formFieldClassName } from "@/constants/shared/formStyles";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createAssignmentRule, updateAssignmentRule } from "@/services/crm/assignmentRulesService";
 import { emptyRuleFormValues, formValuesToRule, ruleToFormValues } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The fields and buttons inside AssignmentRuleDialog. rule: null adds a new one
+// The fields and buttons inside AssignmentRuleFormDialog. rule: null adds a new one
 export function AssignmentRuleForm({ rule, newPriority, memberOptions, onClose }) {
   const queryClient = useQueryClient();
   const [values, setValues] = useState(() => (rule ? ruleToFormValues(rule) : emptyRuleFormValues(newPriority)));
 
   // Save the rule using the assignment rules API
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () =>
       rule ? updateAssignmentRule(rule.id, formValuesToRule(values)) : createAssignmentRule(formValuesToRule(values)),
     onSuccess: () => {
@@ -91,6 +94,7 @@ export function AssignmentRuleForm({ rule, newPriority, memberOptions, onClose }
           </Button>
         </DialogClose>
         <Button onClick={() => saveMutation.mutate()} disabled={isSaving || !values.name.trim()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving..." : rule ? "Save rule" : "Add rule"}
         </Button>
       </DialogFooter>

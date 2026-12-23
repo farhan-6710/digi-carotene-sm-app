@@ -4,7 +4,7 @@ import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { cn } from "@/lib/utils";
 import { QUICK_ADD_CHIP_CLASS } from "@/constants/tasks/quickAdd";
 
-/** What the phrase was understood as. */
+// What the phrase was understood as
 export function QuickAddChips({ parsed, assigneeNames, problems, isPast }) {
   const { due, priority, type } = parsed;
 

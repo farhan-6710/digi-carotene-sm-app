@@ -16,8 +16,9 @@ import { Button } from "@/components/ui/button";
 import { buildPostsDayPath, buildPostsManagementPath, POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchPostDetail } from "@/services/posts/postDetailService";
-import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
+import { fetchPost } from "@/services/posts/postsService";
+import { buildPostContentView } from "@/utils/posts/postContentViewUtils";
+import { goBack } from "@/utils/shared/goBack";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
 // One post: its schedule, platforms and links, and the content from its production plan
@@ -28,13 +29,13 @@ export function PostDetailPage() {
   const { can } = usePermissions();
   const [isFormOpen, setIsFormOpen] = useState(false);
 
-  // Fetch the post with its content
-  const detail = useQuery({ queryKey: QUERY_KEYS.POST(postId), queryFn: () => fetchPostDetail(postId) });
-  const post = detail.data?.post;
-  const error = detail.error?.message;
-  const retry = () => void detail.refetch();
+  // Fetch the post
+  const postQuery = useQuery({ queryKey: QUERY_KEYS.POST(postId), queryFn: () => fetchPost(postId) });
+  const post = postQuery.data;
+  const error = postQuery.error?.message;
+  const retry = () => void postQuery.refetch();
 
-  if (detail.isPending) {
+  if (postQuery.isPending) {
     return (
       <DetailPageLoading backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />} />
     );
@@ -55,6 +56,9 @@ export function PostDetailPage() {
 
   const day = parseUrlDateParam(post.to_be_posted_date);
   const dayPath = buildPostsDayPath(day);
+
+  // The content comes from the production plan of the post, or from the post itself
+  const content = buildPostContentView(post, post.plan_content);
 
   return (
     <PageContent>
@@ -81,14 +85,14 @@ export function PostDetailPage() {
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
         <PostDetailSummary post={post} />
-        {detail.data.content ? <PostContentDetails content={detail.data.content} /> : null}
+        {content ? <PostContentDetails content={content} /> : null}
       </div>
 
       <PostFormDialog
         post={post}
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
-        onDeleted={() => navigateBackOrFallback(navigate, location, dayPath)}
+        onDeleted={() => goBack(navigate, location, dayPath)}
       />
     </PageContent>
   );

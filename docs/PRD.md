@@ -14,7 +14,7 @@ Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](
 | Guest with a link | view-only shared project or plan |
 | Visitor | public site and sign in |
 
-Planned: a desktop app for macOS and Windows with the same portals ([steps](./TASKS.md#next-the-refactor)).
+Planned: a desktop app for macOS and Windows with the same portals ([steps](./DEPLOY.md#desktop-app-after-go-live)).
 
 ## Team portal
 
@@ -66,7 +66,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 | Screen | What |
 |--------|------|
-| Today | work queue and side rail; My leads, Everyone or one person |
+| Today | work queue, with a summary next to it; My leads, Everyone or one person |
 | Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
 | Board | drag by stage; open and weighted value |
 | Meetings | upcoming and past. Attendees get an email with a calendar file |

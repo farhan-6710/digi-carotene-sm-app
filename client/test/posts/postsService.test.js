@@ -1,7 +1,8 @@
 import axios from "axios";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { deletePostsByIds, fetchPostById, fetchTodayPosts, getMonthDays } from "@/services/posts/postsService";
+import { deletePostsByIds, fetchPost, fetchTodayPosts } from "@/services/posts/postsService";
+import { getMonthDays } from "@/utils/posts/monthDays";
 
 vi.mock("axios", () => ({ default: vi.fn() }));
 
@@ -10,10 +11,10 @@ afterEach(() => vi.useRealTimers());
 
 test("a post that is missing or not allowed is null, and any other error is thrown", async () => {
   axios.mockRejectedValueOnce({ status: 404 });
-  expect(await fetchPostById("p1")).toBeNull();
+  expect(await fetchPost("p1")).toBeNull();
 
   axios.mockRejectedValueOnce({ status: 500, message: "Broken" });
-  await expect(fetchPostById("p1")).rejects.toMatchObject({ message: "Broken" });
+  await expect(fetchPost("p1")).rejects.toMatchObject({ message: "Broken" });
 });
 
 test("today is the day on the user's own clock, just after midnight too", async () => {

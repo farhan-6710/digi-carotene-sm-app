@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { ChartCard } from "@/components/shared/ChartCard";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
+// A card with one bar per name, such as the clients with the most posts
 export function HorizontalBarChart({
   title,
   description,

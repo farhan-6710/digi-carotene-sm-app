@@ -1,6 +1,6 @@
 import { TaskPanel } from "@/components/tasks/TaskPanel";
 
-/** Task / subtask details: the description, then label / value pairs in two columns. */
+// Task / subtask details: the description, then label / value pairs in two columns
 export function TaskDetailCard({ heading, description, rows }) {
   return (
     <TaskPanel title={heading}>

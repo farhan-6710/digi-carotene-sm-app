@@ -6,11 +6,11 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeadHistory } from "@/services/crm/leadsService";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { formatIstDateTime } from "@/utils/settings/auditLogUtils";
+import { formatAuditTime } from "@/utils/settings/auditLogUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 
-/** Read-only "Sales history" of the source lead (E3-S2). */
+// "Sales history" on the client page: the activities of the lead the client came from
 export function ClientSalesHistoryPanel({ lead }) {
   // Fetch the stages and notes of the lead
   const history = useQuery({
@@ -33,7 +33,7 @@ export function ClientSalesHistoryPanel({ lead }) {
       </div>
 
       <div className="space-y-6 px-6 py-5">
-        {history.isPending ? <TableLoadingState minHeight={120} /> : null}
+        {history.isPending ? <RowsSkeleton rows={2} className="px-6" /> : null}
         {history.isError ? (
           <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />
         ) : null}
@@ -50,7 +50,7 @@ export function ClientSalesHistoryPanel({ lead }) {
                       <LeadStageBadge stage={entry.to_stage} />
                       <span className="text-muted-foreground">
                         {entry.changer?.member_name ?? "System"} ·{" "}
-                        {formatIstDateTime(entry.changed_at)}
+                        {formatAuditTime(entry.changed_at)}
                       </span>
                     </li>
                   ))}
@@ -67,7 +67,7 @@ export function ClientSalesHistoryPanel({ lead }) {
                     <li key={note.id} className="rounded-lg bg-muted/40 px-3 py-2 text-sm">
                       <p className="whitespace-pre-wrap break-words">{note.body}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {note.author?.member_name ?? "Unknown"} · {formatIstDateTime(note.created_at)}
+                        {note.author?.member_name ?? "Unknown"} · {formatAuditTime(note.created_at)}
                       </p>
                     </li>
                   ))}

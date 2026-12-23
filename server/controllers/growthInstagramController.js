@@ -1,12 +1,13 @@
 import { isId } from "../lib/checkId";
+import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
 import { getFollowers, getPost, getPostIds, getPosts, getProfile } from "../lib/instagramPosts";
-import { isDate } from "../lib/isDate";
 
-// Say what is wrong with the profile or the period, or nothing when they are fine
+// Why this profile or period can't be shown, or null when it can
 function findProblem({ profile_id, from, to }) {
   if (!isId(profile_id)) return "Pick an Instagram account.";
   if ((from !== undefined && !isDate(from)) || (to !== undefined && !isDate(to))) return "Pick a valid period.";
+  return null;
 }
 
 // Get the Instagram profiles behind the connected accounts, by name

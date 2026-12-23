@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 
 const TABLE = "crm_picklists";
@@ -76,7 +76,7 @@ export async function updatePicklistItem(req, res) {
 export async function updatePicklistOrder(req, res) {
   const { type, ids } = req.body;
   if (!TYPES.includes(type)) return res.status(400).json(PICK_LIST);
-  if (!Array.isArray(ids) || !ids.every(isId)) return res.status(400).json({ error: "The request is not valid." });
+  if (!isIdList(ids)) return res.status(400).json({ error: "The request is not valid." });
 
   const { supabase } = res.locals;
   const { data: items } = await supabase.from(TABLE).select("id, sort_order").eq("type", type).throwOnError();

@@ -6,6 +6,7 @@ import {
   getUserJoinedDate,
 } from "@/utils/auth/authUserDisplay";
 
+// The "Professional details" of a team member on their account page
 export function TeamAccountDetailsCard({
   user,
   teamAccount,

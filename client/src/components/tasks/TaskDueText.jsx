@@ -2,7 +2,7 @@ import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import { formatTaskEtaShort } from "@/utils/tasks/taskDisplayUtils";
 import { cn } from "@/lib/utils";
 
-/** Short due date ("Dec 10 · 5:00 PM"); red when the task is overdue. */
+// Short due date ("Dec 10 · 5:00 PM"); red when the task is overdue
 export function TaskDueText({ task, className }) {
   const overdue = isTaskOverdue(task, new Date());
   return (

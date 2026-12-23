@@ -3,10 +3,11 @@ import { Pencil, Plus } from "lucide-react";
 import { DataTable } from "@/components/shared/DataTable";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { MobileLabel, PlatformBadge } from "@/components/growth/tables/tableBits";
+import { PlatformBadge } from "@/components/growth/shared/PlatformBadge";
 import { formatCompact } from "@/utils/growth/shared/formatters";
-import { ORGANIC_ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accountsData";
+import { ORGANIC_ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accounts";
 
+// The connected Instagram and Facebook accounts, with a button to connect one more
 export function OrganicAccountsList({
   accounts,
   isLoading = false,
@@ -45,22 +46,18 @@ export function OrganicAccountsList({
           )}
         >
           <div className="text-sm font-medium text-foreground">
-            <MobileLabel>ACCOUNT</MobileLabel>
             {account.account_name}
             <span className="block font-mono text-xs text-muted-foreground">
               {account.account_id}
             </span>
           </div>
           <div>
-            <MobileLabel>PLATFORM</MobileLabel>
             <PlatformBadge platform={account.platform} />
           </div>
           <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>FOLLOWERS</MobileLabel>
             {formatCompact(account.followers)}
           </div>
           <div>
-            <MobileLabel>STATUS</MobileLabel>
             <span
               className={cn(
                 "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",

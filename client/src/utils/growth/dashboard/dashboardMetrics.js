@@ -1,7 +1,7 @@
 import { Eye, MessageCircle, TrendingUp, Users } from "lucide-react";
 
 import { sumPostInteractionTotals } from "@/utils/growth/content/instagramPostMetrics";
-import { formatCompact } from "@/utils/growth/shared/formatters";
+import { formatCompact, monthLabel } from "@/utils/growth/shared/formatters";
 
 // The four number cards of the Instagram overview
 export function buildDashboardStatCards(posts, followers, followersGained) {
@@ -59,4 +59,15 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
       icon: TrendingUp,
     },
   ];
+}
+
+// One number of the posts, added up per month. Views are stored as impressions
+export function buildPostsDataTrend(rows, metric) {
+  const column = metric === "views" ? "impressions" : metric;
+  const months = [...new Set(rows.map((row) => row.date.slice(0, 7)))].sort();
+
+  return months.map((month) => ({
+    label: monthLabel(`${month}-01`),
+    value: rows.filter((row) => row.date.startsWith(month)).reduce((sum, row) => sum + row[column], 0),
+  }));
 }

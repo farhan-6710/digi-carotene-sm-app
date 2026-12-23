@@ -19,7 +19,7 @@ export async function fetchProductionPlansByClientId(clientId) {
 }
 
 // Get one plan with its contents. Null when it does not exist or the user may not see it
-export async function fetchProductionPlanById(id) {
+export async function fetchProductionPlan(id) {
   try {
     const res = await axios({
       url: `${API_URL.GET_PRODUCTION_PLAN.url}/${id}`,

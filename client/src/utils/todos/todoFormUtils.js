@@ -1,4 +1,4 @@
-import { toPostDateTimeValue, toRepositoryDateTime } from "@/utils/posts/postScheduleUtils";
+import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
 
 // What the form starts with. todo: null is a new one
 export function toTodoForm(todo) {
@@ -12,7 +12,7 @@ export function toTodoForm(todo) {
 
 // What the server gets, or null while the title or the ETA is still missing
 export function toTodoData({ title, description, eta, status }) {
-  const etaColumns = toRepositoryDateTime(eta);
+  const etaColumns = toDateAndTime(eta);
   if (!etaColumns || !title.trim()) return null;
   return { title, description, eta_date: etaColumns.date, eta_time: etaColumns.time, status };
 }

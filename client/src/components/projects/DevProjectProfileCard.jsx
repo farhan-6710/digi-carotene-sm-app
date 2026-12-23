@@ -5,8 +5,9 @@ import { Link } from "react-router";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { DevProjectExternalLink } from "@/components/projects/DevProjectExternalLink";
 import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 
+// The details of a development project: client, team, dates, status and links
 export function DevProjectProfileCard({
   project,
   hideClientLink = false,

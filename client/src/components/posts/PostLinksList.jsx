@@ -1,4 +1,4 @@
-/** Published post links, one per platform; "—" when none. */
+// Published post links, one per platform; "—" when none.
 export function PostLinksList({ links }) {
   if (links.length === 0) return "—";
   return (

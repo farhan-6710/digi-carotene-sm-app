@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 
 import { ChartCard } from "@/components/shared/ChartCard";
-import { SALES_FUNNEL_STAGES } from "@/constants/crm/salesDashboard";
+import { SALES_FUNNEL_STAGES } from "@/constants/crm/salesOverview";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 
-/** Leads created in the period that reached each step, with % drop from the step before. */
+// Leads created in the period that reached each step, with % drop from the step before
 export function SalesFunnelCard({ metrics, scope }) {
   const { stageLabel } = useCrmConfig();
   const top = metrics.funnel[0]?.count ?? 0;

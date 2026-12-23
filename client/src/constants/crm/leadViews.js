@@ -1,4 +1,6 @@
-const OPEN_STAGE_PARAM = "new,attempting,contacted,nurture,qualified,meeting,proposal_sent,negotiation";
+import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
+
+const OPEN_STAGE_PARAM = LEAD_STATUS_STAGES.active.join(",");
 
 export const LEAD_SYSTEM_VIEWS = [
   { id: "my_open", name: "My open leads", query: `owner=me&stage=${OPEN_STAGE_PARAM}` },

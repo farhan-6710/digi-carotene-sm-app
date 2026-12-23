@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 
-import { SALES_TONE_VALUE_CLASS as VALUE_CLASS } from "@/constants/crm/salesDashboard";
+import { SALES_TONE_VALUE_CLASS as VALUE_CLASS } from "@/constants/crm/salesOverview";
 import { STAT_CARD_HOVER_CLASS } from "@/constants/shared/statCard";
 import { cn } from "@/lib/utils";
 
-/** One KPI cell of the strip; links to the matching filtered leads list. */
+// One number; links to the matching filtered leads list
 export function SalesKpiTile({ label, value, hint, tone = "default", href }) {
   const body = (
     <>

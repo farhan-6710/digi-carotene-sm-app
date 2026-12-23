@@ -1,17 +1,17 @@
 import { Link } from "react-router";
 
+import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { ChartCard } from "@/components/shared/ChartCard";
 import {
   SALES_NUMBER_LINK_CLASS,
-  SALES_OPEN_STAGES,
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/constants/crm/salesDashboard";
+} from "@/constants/crm/salesOverview";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 import { cn } from "@/lib/utils";
 
-/** Work logged per owner in the period, plus their open leads and overdue follow-ups now. */
+// Work logged per owner in the period, plus their open leads and overdue follow-ups now
 export function SalesRepTable({ metrics, scope, memberName }) {
   return (
     <ChartCard
@@ -39,7 +39,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
                 <td className={SALES_TD_CLASS}>{rep.followUpsDone}</td>
                 <td className={SALES_TD_CLASS}>
                   <Link
-                    to={buildSalesLeadsLink(scope, { ownerId: rep.ownerId, stages: SALES_OPEN_STAGES })}
+                    to={buildSalesLeadsLink(scope, { ownerId: rep.ownerId, stages: LEAD_STATUS_STAGES.active })}
                     className={SALES_NUMBER_LINK_CLASS}
                   >
                     {rep.leadsOwned}

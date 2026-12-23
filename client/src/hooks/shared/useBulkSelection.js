@@ -1,10 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
-/**
- * Multi-select for DataTable lists.
- * `allVisibleIds` = filtered list ids currently shown on the page.
- * Drops selected ids that leave the visible set (e.g. after filter/delete).
- */
+// The rows that are ticked. allVisibleIds: the rows of the filtered list. A row that leaves the list, after a filter or a
+// delete, is no longer ticked
 export function useBulkSelection(allVisibleIds) {
   const [selectedIds, setSelectedIds] = useState([]);
 
@@ -17,8 +14,6 @@ export function useBulkSelection(allVisibleIds) {
     () => selectedIds.filter((id) => visibleSet.has(id)),
     [selectedIds, visibleSet],
   );
-
-  const selectedCount = visibleSelectedIds.length;
 
   const isSelected = useCallback(
     (id) => visibleSelectedIds.includes(id),
@@ -53,7 +48,6 @@ export function useBulkSelection(allVisibleIds) {
 
   return {
     selectedIds: visibleSelectedIds,
-    selectedCount,
     isSelected,
     toggle,
     toggleAllVisible,

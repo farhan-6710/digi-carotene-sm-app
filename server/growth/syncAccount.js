@@ -1,4 +1,4 @@
-import { providerError } from "./providerError";
+import { providerError } from "../lib/providerError";
 import { syncGoogleAds } from "./syncGoogleAds";
 import { syncInstagram } from "./syncInstagram";
 import { syncMetaAds } from "./syncMetaAds";

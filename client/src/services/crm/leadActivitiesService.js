@@ -80,7 +80,7 @@ export async function rescheduleFollowUp(id, data) {
 }
 
 // Mark a call, meeting, task or follow_up as done
-export async function completeLeadActivity(kind, id) {
+export async function updateLeadActivityStatus(kind, id) {
   const res = await axios({
     url: `${API_URL.UPDATE_LEAD_ACTIVITY_STATUS.url}/${kind}/${id}/status`,
     method: API_URL.UPDATE_LEAD_ACTIVITY_STATUS.type,

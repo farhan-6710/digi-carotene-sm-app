@@ -4,12 +4,12 @@ import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
 import { TaskUnreadBadge } from "@/components/tasks/TaskUnreadBadge";
 import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 
-/** One task on a phone: title, project and people, then status, priority and due. */
+// One task on a phone: title, project and people, then status, priority and due
 export function TaskListCard({ task, canEdit, selected, onToggleSelect, onEdit }) {
   const drawerPath = useTaskDrawerPath();
   const people = formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client });

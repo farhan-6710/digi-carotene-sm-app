@@ -12,7 +12,7 @@ const UserPortalPage = lazyRoutePage(() => import("@/pages/user/UserPortalPage")
 const SharedProjectPage = lazyRoutePage(() => import("@/pages/share/SharedProjectPage"), "SharedProjectPage");
 const SharedProductionPlanPage = lazyRoutePage(() => import("@/pages/share/SharedProductionPlanPage"), "SharedProductionPlanPage");
 
-/** Public site, auth, share links and the pending-user page. */
+// Public site, auth, share links and the pending-user page.
 export const publicRoutes = [
   {
     path: "/",

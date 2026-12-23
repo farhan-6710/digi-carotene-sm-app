@@ -10,6 +10,7 @@ import { resolveActiveNavPath } from "@/utils/layout/sidebarActiveLink";
 import { routePath } from "@/utils/layout/routePath";
 import { subLinkClass } from "@/utils/layout/sidebarLinkStyles";
 
+// A sidebar link with a list of links below it that opens and closes
 export function SidebarGroup({
   item,
   collapsed,

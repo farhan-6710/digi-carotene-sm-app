@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
+// A field to pick several options from a list with search
 export function MultiSelect({
   id,
   value,
@@ -17,10 +18,9 @@ export function MultiSelect({
   placeholder = "Select options",
   emptyMessage = "No options available.",
   excludeValues = [],
-  fallbackSelectedLabel = "Selected",
   onOpenChange,
 }) {
-  const select = useMultiSelect({ value, onChange, options, onOpenChange, excludeValues, fallbackSelectedLabel });
+  const select = useMultiSelect({ value, onChange, options, onOpenChange, excludeValues });
 
   const trigger = (
     <Popover open={select.open} onOpenChange={select.handleOpenChange} modal>

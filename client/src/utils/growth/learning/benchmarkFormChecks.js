@@ -1,29 +1,16 @@
-/** Frequency needs a valid min–max band when it is a tracked KPI and the mode is not auto. */
+// Without Auto, a campaign that tracks frequency needs a lowest and a highest value
 export function isFrequencyRangeOk(kpiConfig, mode, manualValues) {
-  return kpiConfig.primary_kpi !== "frequency" &&
-    !kpiConfig.secondary_kpis.includes("frequency")
-    ? true
-    : mode === "auto"
-      ? true
-      : (() => {
-          const min = manualValues.frequency_min;
-          const max = manualValues.frequency_max;
-          return (
-            typeof min === "number" &&
-            typeof max === "number" &&
-            min > 0 &&
-            max >= min
-          );
-        })();
+  const tracksFrequency = kpiConfig.primary_kpi === "frequency" || kpiConfig.secondary_kpis.includes("frequency");
+  if (!tracksFrequency || mode === "auto") return true;
+  const { frequency_min: min, frequency_max: max } = manualValues;
+  return typeof min === "number" && typeof max === "number" && min > 0 && max >= min;
 }
 
-/** Manual and client targets need a positive primary KPI (or a valid band for frequency). */
+// Without Auto, the main KPI needs a target above 0
 export function isPrimaryTargetOk(kpiConfig, mode, manualValues, frequencyOk) {
-  return mode === "auto"
-    ? true
-    : kpiConfig.primary_kpi === "frequency"
-      ? frequencyOk
-      : (manualValues[kpiConfig.primary_kpi] ?? 0) > 0;
+  if (mode === "auto") return true;
+  if (kpiConfig.primary_kpi === "frequency") return frequencyOk;
+  return (manualValues[kpiConfig.primary_kpi] ?? 0) > 0;
 }
 
 export function canSaveBenchmarkForm(input) {

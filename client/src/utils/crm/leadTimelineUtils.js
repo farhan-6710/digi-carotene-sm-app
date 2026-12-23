@@ -1,8 +1,11 @@
-import { LEAD_ACTIVITY_PRIORITY_LABELS } from "@/constants/crm/leadActivityStatuses";
-import { LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadMeetingVenues";
-import { LEAD_OUTCOME_LABELS } from "@/constants/crm/leadOutcomes";
+import {
+  LEAD_ACTIVITY_PRIORITY_LABELS,
+  LEAD_MEETING_VENUE_LABELS,
+  LEAD_OUTCOME_LABELS,
+} from "@/constants/crm/leadActivities";
 import { formatAuditEntry } from "@/utils/crm/auditLogUtils";
-import { formatIstDateTime, istDueAt } from "@/utils/crm/istDateUtils";
+import { istDueAt } from "@/utils/crm/istDateUtils";
+import { formatIstDateTime } from "@/utils/crm/leadListFormatUtils";
 
 const atIso = (date, time) => istDueAt({ date, time }).toISOString();
 
@@ -57,7 +60,7 @@ function activityEntries(detail) {
   return [...calls, ...meetings, ...tasks, ...followUps];
 }
 
-/** Notes, activities, attachments, stage changes and audit rows, newest first (E6-S3). */
+// Notes, activities, attachments, stage changes and audit rows, newest first (E6-S3)
 export function buildLeadTimeline(detail, helpers) {
   const notes = detail.notes.map((note) => ({
     id: `note-${note.id}`, refId: note.id, kind: "note", group: "notes", isOpen: false,

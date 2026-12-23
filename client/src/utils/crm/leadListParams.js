@@ -19,7 +19,7 @@ function oneOf(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }
 
-/** URL query → filters. Unknown values fall back to defaults. */
+// URL query → filters. Unknown values fall back to defaults
 export function parseLeadFilters(params) {
   const d = DEFAULT_LEAD_FILTERS;
   return {
@@ -39,7 +39,7 @@ export function parseLeadFilters(params) {
   };
 }
 
-/** Writes `patch` into a copy of `params`; default values are removed to keep URLs short. */
+// Writes `patch` into a copy of `params`; default values are removed to keep URLs short
 export function withLeadFilters(params, patch) {
   const next = new URLSearchParams(params);
   const merged = { ...parseLeadFilters(params), ...patch };
@@ -63,7 +63,7 @@ export function withLeadFilters(params, patch) {
   return next;
 }
 
-/** How many filters (not search/sort) are active — shown on the mobile Filters button. */
+// How many filters (not search/sort) are active — shown on the mobile Filters button
 export function countActiveLeadFilters(filters) {
   return [
     filters.stages.length > 0,
@@ -77,7 +77,7 @@ export function countActiveLeadFilters(filters) {
   ].filter(Boolean).length;
 }
 
-/** Query string stored in a saved view (filters only). */
+// Query string stored in a saved view (filters only)
 export function savedViewQuery(params) {
   const next = new URLSearchParams(params);
   for (const key of LEAD_NON_FILTER_PARAMS) next.delete(key);

@@ -2,10 +2,8 @@ import { ReferenceArea, ReferenceLine } from "recharts";
 
 import { shortDate } from "@/utils/growth/learning/learningChartModel";
 
-/**
- * Auto-benchmark windows, the frequency band and the benchmark line for the learning chart.
- * Returned as a keyed array so each stays a direct child of the Recharts chart.
- */
+// Auto-benchmark windows, the frequency band and the benchmark line for the learning chart. Returned as a keyed array
+// so each stays a direct child of the Recharts chart
 export function renderLearningChartReferences({
   windows,
   freqRange,

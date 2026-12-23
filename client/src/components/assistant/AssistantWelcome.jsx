@@ -1,10 +1,7 @@
 import { AssistantLogo } from "@/components/assistant/AssistantLogo";
-import {
-  ASSISTANT_NAME,
-  ASSISTANT_SUGGESTIONS,
-} from "@/constants/assistant/assistantSuggestions";
+import { ASSISTANT_NAME, ASSISTANT_SUGGESTIONS } from "@/constants/assistant/assistantChat";
 
-/** Empty state: who Pulse is, and starter analysis questions. */
+// Empty state: who Pulse is, and starter analysis questions
 export function AssistantWelcome({ name, onAsk }) {
   return (
     <div className="relative flex flex-1 flex-col">

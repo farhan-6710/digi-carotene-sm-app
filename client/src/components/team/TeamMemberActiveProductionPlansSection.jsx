@@ -1,11 +1,11 @@
 import { TeamMemberAssignmentsCard } from "@/components/team/TeamMemberAssignmentsCard";
 import { PRODUCTION_PLAN_ROLE_LABELS } from "@/constants/team/productionPlanRoles";
-import { endProductionPlanAssignment } from "@/services/production-plans/planAssignmentsService";
+import { endPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import {
   formatAssignmentDate,
   getAssignmentPlanName,
-  getPlanRoleAssignmentLabel,
 } from "@/utils/team/teamMemberAssignmentUtils";
+import { getProductionPlanDisplayLabel } from "@/utils/production-plans/productionPlanFormUtils";
 
 // The production plans a team member works on, manages or shoots
 export function TeamMemberActiveProductionPlansSection({
@@ -18,7 +18,7 @@ export function TeamMemberActiveProductionPlansSection({
   const items = [
     ...roleAssignments.map((plan) => ({
       key: `${plan.role}-${plan.id}`,
-      label: getPlanRoleAssignmentLabel(plan),
+      label: getProductionPlanDisplayLabel(plan),
       meta: PRODUCTION_PLAN_ROLE_LABELS[plan.role],
     })),
     ...assignments.map((assignment) => {
@@ -48,7 +48,7 @@ export function TeamMemberActiveProductionPlansSection({
       items={items}
       canManage={canManage}
       onAssignClick={onAssignClick}
-      endAssignment={endProductionPlanAssignment}
+      endAssignment={endPlanAssignment}
       endedMessage="Plan assignment ended successfully."
     />
   );

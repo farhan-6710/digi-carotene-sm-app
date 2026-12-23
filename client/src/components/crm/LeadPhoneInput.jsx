@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 
-import { phoneCountryOptions } from "@/utils/crm/phoneCountryUtils";
+import { phoneCountryOptions } from "@/utils/crm/leadPhoneUtils";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ComboBox } from "@/components/shared/ComboBox";
 
-/** Country picker (default India) + national number. */
+// Country picker (default India) + national number
 export function LeadPhoneInput({
   id,
   country,

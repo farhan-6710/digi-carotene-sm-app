@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 
-/** Open state + confirm handler for `SignOutConfirmationModal`. */
+// Asks before signing out, and signs out. For the account menu and the account page
 export function useSignOutConfirm() {
   const { signOut } = useAuth();
   const navigate = useNavigate();

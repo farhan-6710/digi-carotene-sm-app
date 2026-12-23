@@ -1,7 +1,7 @@
+import { providerError } from "../lib/providerError";
 import { getAllFromMeta, getFromMeta, INSTAGRAM_VERSION } from "./callMeta";
 import { getFollowerDays, getSyncDays, isInDays, startOfDay } from "./growthDates";
 import { toFollowerDays, toPost } from "./instagramRows";
-import { providerError } from "./providerError";
 import { replaceRows } from "./saveRows";
 
 const POST_FIELDS =

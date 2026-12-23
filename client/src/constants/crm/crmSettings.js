@@ -1,12 +1,14 @@
-import { DEFAULT_NO_ANSWER_NUDGE } from "@/constants/crm/leadOutcomes";
 import { DEFAULT_STAGE_CONFIG } from "@/constants/crm/leadStages";
+
+// All dates and times of the CRM are in India time
+export const BUSINESS_TIMEZONE = "Asia/Kolkata";
 
 // Used until the settings have loaded
 export const DEFAULT_CRM_SETTINGS = {
   stage_config: DEFAULT_STAGE_CONFIG,
   fallback_owner_id: null,
   follow_up_offset_days: 1,
-  no_answer_nudge_attempts: DEFAULT_NO_ANSWER_NUDGE,
+  no_answer_nudge_attempts: 3,
   cold_after_days: 14,
 };
 
@@ -33,7 +35,7 @@ export const CRM_PICKLIST_DESCRIPTIONS = {
   city: "Where leads are based. Switched-off values stay on existing leads.",
 };
 
-/** Second dropdown of a list row; the first option is the default for new values. */
+// Second dropdown of a list row; the first option is the default for new values
 export const CRM_PICKLIST_CATEGORIES = {
   source: [
     { value: "inbound", label: "Inbound" },

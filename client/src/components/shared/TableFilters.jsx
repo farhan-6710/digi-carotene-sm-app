@@ -7,11 +7,8 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { SHEET_FILTER_THRESHOLD } from "@/constants/shared/filterControls";
 
-/**
- * Search stays outside the sheet so typing shows live results.
- * Other filters stay inline when there are ≤2; above that, mobile uses
- * a Filters button → MobileFilters. Desktop (`md+`) always inline.
- */
+// The search field and the filters above a table. On a phone, more than two filters move behind a Filters button;
+// the search stays outside, so the results change while typing
 export function TableFilters({
   children,
   search,
@@ -21,7 +18,6 @@ export function TableFilters({
   description,
   className,
   leading,
-  footer,
   more,
   moreActiveCount = 0,
 }) {
@@ -67,7 +63,6 @@ export function TableFilters({
               onOpenChange={setOpen}
               title={title}
               description={description}
-              footer={footer}
             >
               {children}
               {more}

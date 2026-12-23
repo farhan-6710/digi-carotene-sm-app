@@ -6,6 +6,7 @@ import {
 } from "@/constants/team/teamMemberRoles";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Picks the role of a team member in the form
 export function TeamMemberRoleSelect({
   value,
   onChange,

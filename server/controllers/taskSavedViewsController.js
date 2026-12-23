@@ -1,5 +1,5 @@
-import { getTeamMemberId } from "../lib/getTeamMemberId";
 import { isFilled } from "../lib/isFilled";
+import { getTeamMemberId } from "../lib/signedInUser";
 
 const TABLE = "task_saved_views";
 const MAX_NAME_LENGTH = 60;

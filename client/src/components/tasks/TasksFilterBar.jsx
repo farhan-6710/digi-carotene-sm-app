@@ -1,15 +1,22 @@
 import { X } from "lucide-react";
 
 import { TaskMoreFilters } from "@/components/tasks/TaskMoreFilters";
-import { ANY_DUE_FILTER, TASK_DUE_SELECT_OPTIONS, VISIBLE_FILTER_COUNT } from "@/constants/tasks/taskFilters";
-import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskProjectFilter";
+import {
+  ANY_DUE_FILTER,
+  TASK_DUE_SELECT_OPTIONS,
+  VISIBLE_FILTER_COUNT,
+  TASKS_ALL_PROJECTS,
+  ME_FILTER_VALUE,
+} from "@/constants/tasks/taskFilters";
 import {
   DEFAULT_TASK_STATUS_FILTER,
   TASK_STATUS_FILTER_LABELS,
   TASK_STATUS_FILTERS,
 } from "@/constants/tasks/taskStatusFilter";
 import { DEFAULT_TASK_TAB, TASK_TAB_LABELS } from "@/constants/tasks/taskTabs";
-import { useTaskFilterPeople } from "@/hooks/tasks/useTaskFilterPeople";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
+import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { countTaskFilters } from "@/utils/tasks/taskFilterCounts";
 import { dueSelectLabel, selectLabel, selectValues } from "@/utils/tasks/taskFilterLabels";
 import { FilterMenu } from "@/components/shared/FilterMenu";
@@ -18,10 +25,15 @@ import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { Button } from "@/components/ui/button";
 
-/** Search, the four everyday filters, the rest behind "Filters", and Clear all. `list`: what useTaskListFilters returns. */
+// Search, the four everyday filters, the rest behind "Filters", and Clear all. `list`: what useTaskListFilters
+// returns
 export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading }) {
   const { advancedFilters: filters, setAdvancedFilters: onChange } = list;
-  const { people, reviewers } = useTaskFilterPeople();
+  const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
+  const people = [
+    { value: ME_FILTER_VALUE, label: "Me" },
+    ...members.items.map((member) => ({ value: member.id, label: member.member_name })),
+  ];
   const counts = countTaskFilters(list);
   const hasScope = list.tab !== DEFAULT_TASK_TAB;
 
@@ -33,7 +45,15 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading 
         activeCount={counts.primary + counts.more + (hasScope ? 1 : 0)}
         filterCount={VISIBLE_FILTER_COUNT}
         moreActiveCount={counts.more}
-        more={<TaskMoreFilters list={list} clientOptions={clientOptions} people={people} reviewers={reviewers} isLoading={isLoading} />}
+        more={
+          <TaskMoreFilters
+            list={list}
+            clientOptions={clientOptions}
+            people={people}
+            onPeopleOpenChange={members.onOpenChange}
+            isLoading={isLoading}
+          />
+        }
         search={
           <TableSearchInput value={list.searchQuery} onChange={list.setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
         }
@@ -49,7 +69,14 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading 
             disabled={isLoading}
           />
         )}
-        <FilterMenu label="Assignee" options={people} value={filters.assignees} onChange={(assignees) => onChange({ ...filters, assignees })} disabled={isLoading} />
+        <FilterMenu
+          label="Assignee"
+          options={people}
+          value={filters.assignees}
+          onChange={(assignees) => onChange({ ...filters, assignees })}
+          onOpenChange={members.onOpenChange}
+          disabled={isLoading}
+        />
         <FilterSelect
           label="Project"
           value={list.projectFilter}

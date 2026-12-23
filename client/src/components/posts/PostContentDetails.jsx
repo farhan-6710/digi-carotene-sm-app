@@ -3,6 +3,7 @@ import { PostPlatformChips } from "@/components/posts/PostPlatformChips";
 import { postTypeLabels } from "@/constants/posts/postsManagement";
 import { formatPostSchedule } from "@/utils/posts/postDetailUtils";
 
+// The content of a post: pillar, script, reference and shoot
 export function PostContentDetails({ content }) {
   const socials = (content.socials ?? []).filter(Boolean);
 

@@ -41,12 +41,14 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Headline numbers | `StatsCards`: one card split into cells by hairlines. Same pattern by hand: `grid gap-px overflow-hidden rounded-xl border border-border bg-border` with `bg-card` cells |
 | Any pill switch (view mode, period, tabs, small filters) | `SegmentedControl`: one rounded pill, active option filled with primary; sizes `sm` (inside cards and dialogs), `md` (default, page toolbars), `lg` (page-header filter bars such as `DateFilters`); `children` adds a control after a divider (how `DateFilters` adds Date range). Do not hand-roll pill buttons |
 | Detail page | Top row: `BackLinkButton` left, period filter right. Profile card starts with `ProfileCardHeader` (eyebrow, title, actions on the right), then a hairline stat strip, then label / value rows |
-| Work list + summary | Main column plus a side rail that is `lg:sticky lg:top-6` (CRM → Today) |
+| Work list + summary | Main column plus a side column that is `lg:sticky lg:top-6` (CRM → Today) |
 | Filters | `TableFilters` / `MobileFilters` (sheet on mobile) + `TableSearchInput` |
 | Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
+| Dialog or side panel with a form | `XFormDialog` (panel: `XFormSheet`) around `XForm`. It can't be closed while it saves: the form's `useMutation` has `mutationKey: SAVE_FORM`, and the dialog asks `useIsMutating`. A dialog that owns its `useMutation` uses `isPending` |
+| Two fields next to each other in a form that can be narrow | `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`) |
 | Destructive action | `ConfirmationModal` (sign out: `SignOutConfirmationModal` + `useSignOutConfirm`) |
 | Loading | `LoadingSkeleton` (phantom-ui) around the content (tables fill the screen via `skeletonRowCount`); `LoadingSpinner` / `DetailPageLoading` for buttons and route checks. A refetch keeps the current content on screen; a write shows a small spinner on the row or button it changes |
-| Error | `ErrorBanner` + `showToast("error", …)`; both reword raw database and network errors (`constants/shared/friendlyErrors`). When a list fails to load, hide it (`error && rows.length === 0`) so it never says "No … yet". Option lists toast a failed load and retry on the next open |
+| Error | `ErrorBanner` + `showToast("error", …)`; both reword raw database and network errors (`constants/shared/friendlyErrors`). When a list fails to load, hide it (`error && rows.length === 0`) so it never says "No … yet". Option lists toast a failed load and retry on the next open (`usePickerOptions`). "Try again" loads the data again |
 | Empty | Short sentence + primary action when the user can create one (`DataTable` `emptyAction`, shown only when nothing is filtered) |
 
 ## Card style

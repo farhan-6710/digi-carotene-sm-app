@@ -3,7 +3,7 @@ import { DonutChart } from "@/components/shared/DonutChart";
 import { GrowthPostsDataChart } from "@/components/growth/charts/GrowthPostsDataChart";
 import { PageContent } from "@/components/layout/PageContent";
 
-/** Posts data chart and content-type donut of the live organic dashboard. */
+// Posts data chart and content-type donut of the live organic dashboard
 export function GrowthDashboardCharts({ isFacebook, postsDataRows, contentTypeSplit }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -23,11 +23,7 @@ export function GrowthDashboardCharts({ isFacebook, postsDataRows, contentTypeSp
         <DonutChart
           formatValue={formatCompact}
           title={isFacebook ? "Published Posts" : "Posts by Content Type"}
-          description={
-            isFacebook
-              ? "Posts published in the selected range."
-              : "Posts published in the selected range."
-          }
+          description="Posts published in the selected range."
           data={contentTypeSplit}
           centerLabel="Posts"
         />

@@ -3,7 +3,7 @@ import { benchmarkPreviewRow } from "@/utils/growth/learning/benchmarkFormValues
 import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
 import { formatGapPercent } from "@/utils/growth/learning/gapStatus";
 
-/** Target vs current 7 days and gap per KPI, plus the auto windows used. */
+// Target vs current 7 days and gap per KPI, plus the auto windows used
 export function BenchmarkPreviewTable({
   view,
   mode,

@@ -5,6 +5,7 @@ import { isPrimaryVariant } from "@/utils/site/cardVariantUtils";
 import { getPortalFeatureIcon } from "@/utils/site/publicIcons";
 import { Button } from "@/components/ui/button";
 
+// One portal with what it offers and a link
 export function HomePortalCard({ portal }) {
   const isPrimary = isPrimaryVariant(portal.variant);
   const HeaderIcon = isPrimary ? Users : Lock;

@@ -1,3 +1,5 @@
+import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
+
 function sumMetrics(rows) {
   return rows.reduce(
     (acc, row) => {
@@ -28,7 +30,7 @@ function sumMetrics(rows) {
   );
 }
 
-/** KPI from window totals — never average of daily ratios (PDF §7.2). */
+// KPI from window totals — never average of daily ratios (PDF §7.2)
 export function kpisFromMetricRows(rows) {
   if (rows.length === 0) return {};
   const t = sumMetrics(rows);
@@ -50,19 +52,11 @@ export function kpisFromMetricRows(rows) {
   return values;
 }
 
-const RATIO_KPI_KEYS = new Set([
-  "ctr",
-  "conversion_rate",
-  "search_impression_share",
-]);
-
-/**
- * KPIs stored as 0–1 ratios. Manual benchmarks sometimes get typed as percent
- * points (e.g. 20 for 20%) — normalize those so gaps/charts stay sane.
- */
+// KPIs stored as 0–1 ratios. Manual benchmarks sometimes get typed as percent points (e.g. 20 for 20%) — normalize
+// those so gaps/charts stay sane
 function normalizeKpiValue(key, value) {
   if (value === null || Number.isNaN(value)) return null;
-  if (RATIO_KPI_KEYS.has(key) && Math.abs(value) > 1) {
+  if (LEARNING_RATIO_KPI_KEYS.has(key) && Math.abs(value) > 1) {
     return value / 100;
   }
   return value;

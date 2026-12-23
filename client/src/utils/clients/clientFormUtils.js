@@ -1,6 +1,6 @@
 import { DEFAULT_CLIENT_LIFECYCLE } from "@/constants/clients/clientAccount";
 
-/** The form starts from the saved client, or empty for a new one (client: null). */
+// The form starts from the saved client, or empty for a new one (client: null).
 export function toClientForm(client) {
   return {
     clientName: client?.client_name ?? "",
@@ -20,7 +20,7 @@ export function toClientForm(client) {
   };
 }
 
-/** What the server saves. It trims the text and checks every value. */
+// What the server saves. It trims the text and checks every value.
 export function toClientData(form) {
   const retainer = form.retainerMonthly.trim();
   return {

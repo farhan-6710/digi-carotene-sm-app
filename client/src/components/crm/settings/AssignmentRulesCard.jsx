@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { AssignmentRuleDialog } from "@/components/crm/settings/AssignmentRuleDialog";
+import { AssignmentRuleFormDialog } from "@/components/crm/settings/AssignmentRuleFormDialog";
 import { AssignmentRuleRow } from "@/components/crm/settings/AssignmentRuleRow";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm/settings/DeleteAssignmentRuleDialog";
@@ -82,7 +82,7 @@ export function AssignmentRulesCard({ readOnly }) {
       )}
 
       {readOnly ? null : (
-        <AssignmentRuleDialog
+        <AssignmentRuleFormDialog
           rule={editingRule}
           newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
           memberOptions={ownerOptions}

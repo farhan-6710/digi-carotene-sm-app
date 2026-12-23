@@ -1,6 +1,6 @@
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 
-/** Posts matching the status, project and client pickers (empty pickers match everything). */
+// Posts matching the status, project and client pickers (empty pickers match everything).
 export function filterPostsByScope(posts, projects, scope) {
   const clientByProject = new Map(projects.map((project) => [project.id, project.client_id]));
   const status = scope.status ?? POST_STATUS_SELECT_ALL;

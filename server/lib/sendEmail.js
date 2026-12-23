@@ -1,10 +1,15 @@
 import nodemailer from "nodemailer";
 
-import { getKey, providerError } from "../growth/providerError";
+import { getKey, providerError } from "./providerError";
 
 // So a dead connection does not hold a request for minutes
 const TIME_LIMITS = { connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 };
 const NO_CONNECTION = ["ECONNECTION", "ETIMEDOUT", "ESOCKET", "EDNS", "ETLS"];
+
+const HTML_REPLACEMENTS = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+// Text that someone typed, made safe for the HTML of an email
+export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (character) => HTML_REPLACEMENTS[character]);
 
 // The text for people of an error of the mail server. isNoConnection: another email would only wait as long again
 function toPublicError({ code, response = "" }) {

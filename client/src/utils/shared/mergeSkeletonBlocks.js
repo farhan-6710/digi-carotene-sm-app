@@ -1,7 +1,7 @@
-/** Blocks closer than this (px) read as touching. The app's smallest real spacing between rows is 8px. */
+// Blocks closer than this (px) read as touching. The app's smallest real spacing between rows is 8px.
 const STACK_GAP = 4;
 const SIDE_GAP = 1;
-/** A merged box must stay square-cornered: an avatar's round radius would stretch into a pill. */
+// A merged box must stay square-cornered: an avatar's round radius would stretch into a pill.
 const MERGED_RADIUS = "6px";
 
 const distance = (aStart, aSize, bStart, bSize) =>
@@ -28,7 +28,7 @@ function union(a, b) {
   };
 }
 
-/** Combines touching skeleton blocks, so elements with no space between them shimmer as one. */
+// Combines touching skeleton blocks, so elements with no space between them shimmer as one.
 export function mergeSkeletonBlocks(blocks) {
   return blocks.reduce((merged, block) => {
     let current = block;

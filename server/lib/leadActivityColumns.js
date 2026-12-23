@@ -1,7 +1,7 @@
-import { isId } from "./checkId";
+import { isId, isIdList } from "./checkId";
 import { cleanText } from "./cleanText";
-import { dateInIndia, isPostTime, timeInIndia } from "./indiaTime";
-import { isDate } from "./isDate";
+import { isDate } from "./dates";
+import { dateInIndia, isPostTime, timeInIndia, toExactTime } from "./indiaTime";
 import { isFilled } from "./isFilled";
 
 const OUTCOMES = ["connected", "no_answer", "busy_call_back", "wrong_number", "not_interested"];
@@ -43,10 +43,13 @@ export function findMeetingProblem(body) {
   const { title, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id, attendee_ids } = body;
   if (!isFilled(title)) return "Meeting title is required.";
   if (!isDayAndTime(from_date, from_time) || !isDayAndTime(to_date, to_time)) return "Pick when the meeting starts and ends.";
+  if (toExactTime({ date: to_date, time: to_time }) <= toExactTime({ date: from_date, time: from_time })) {
+    return "The meeting must end after it starts.";
+  }
   if (!VENUES.includes(venue)) return "Pick a venue from the list.";
   if (isFilled(meeting_link) && !isWebAddress(meeting_link)) return "Enter a full link starting with https://";
   if (owner_id != null && !isId(owner_id)) return PICK_ASSIGNEE;
-  if (!Array.isArray(attendee_ids) || !attendee_ids.every(isId)) return "Pick attendees from the list.";
+  if (!isIdList(attendee_ids)) return "Pick attendees from the list.";
   return null;
 }
 

@@ -18,7 +18,7 @@ export const TASK_STATUS_LABELS = {
   cancelled: "Cancelled",
 };
 
-/** Badge colours by status, from the `--status-*` tokens (DESIGN.md). */
+// Badge colours by status, from the `--status-*` tokens (DESIGN.md)
 export const TASK_STATUS_BADGE_CLASS = {
   todo: "bg-muted text-muted-foreground",
   in_progress: "bg-status-scheduled/15 text-status-scheduled",

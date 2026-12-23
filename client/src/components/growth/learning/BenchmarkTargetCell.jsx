@@ -5,7 +5,7 @@ import {
 } from "@/utils/growth/learning/benchmarkManualValues";
 import { Input } from "@/components/ui/input";
 
-/** Target column: read-only in auto mode, inputs (frequency min–max band) otherwise. */
+// Target column: read-only in auto mode, inputs (frequency min–max band) otherwise
 export function BenchmarkTargetCell({
   kpiKey,
   mode,

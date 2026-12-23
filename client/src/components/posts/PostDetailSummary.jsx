@@ -10,6 +10,7 @@ import { DetailRow } from "@/components/posts/DetailRow";
 import { cn } from "@/lib/utils";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
+// The day, status, project, networks and links of a post
 export function PostDetailSummary({ post }) {
   const socials = (post.socials ?? []).filter(Boolean);
   const scheduleDate = parseUrlDateParam(post.to_be_posted_date);

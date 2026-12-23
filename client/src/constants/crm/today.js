@@ -16,10 +16,10 @@ export const SCOPE_ME = "me";
 export const SCOPE_ALL = "all";
 export const RECENT_ACTIVITY_LIMIT = 30;
 
-/** Going-cold leads listed in the Today side rail before "+N more". */
+// Going-cold leads listed in the Today cards beside the list before "+N more"
 export const COLD_PREVIEW_LIMIT = 6;
 
-/** Icon and accent per Today queue section; overdue is the only alarming one. */
+// Icon and accent per Today queue section; overdue is the only alarming one
 export const TODAY_SECTION_STYLE = {
   overdue: { icon: AlarmClock, className: "bg-destructive/10 text-destructive" },
   meetings: { icon: Users, className: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
@@ -27,5 +27,5 @@ export const TODAY_SECTION_STYLE = {
   newLeads: { icon: Sparkles, className: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
 };
 
-/** How long the call takes that is saved with "Log first contact". */
+// How long the call takes that is saved with "Log first contact"
 export const FIRST_CONTACT_MINUTES = 5;

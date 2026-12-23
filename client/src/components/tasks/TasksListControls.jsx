@@ -4,7 +4,7 @@ import { withTitleColumn } from "@/utils/tasks/taskListLayout";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 
-/** Group-by and column choice for the List (columns on desktop only; phones get cards). */
+// Group-by and column choice for the List (columns on desktop only; phones get cards)
 export function TasksListControls({ groupBy, onGroupByChange, columnIds, onColumnIdsChange }) {
   return (
     <>

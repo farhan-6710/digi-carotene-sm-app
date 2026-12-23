@@ -1,14 +1,13 @@
 import { TASKS_MANAGEMENT_PATH, ALL_TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
-import { TASK_FILTER_PARAMS } from "@/constants/tasks/taskFilters";
-import { TASK_PROJECT_FILTER_PARAM } from "@/constants/tasks/taskProjectFilter";
+import { TASK_FILTER_PARAMS, TASK_PROJECT_FILTER_PARAM } from "@/constants/tasks/taskFilters";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
 
-/** Drops characters that have a meaning in a database filter. */
+// Drops characters that have a meaning in a database filter
 export const cleanSearchTerm = (raw) => raw.replace(/[%,()*\\]/g, " ").replace(/\s+/g, " ").trim();
 
-/** What to show while there is nothing to list. */
+// What to show while there is nothing to list
 export function searchEmptyMessage(isLoading, query) {
   if (isLoading) return "Searching…";
   if (query) return "Nothing found.";
@@ -17,7 +16,7 @@ export function searchEmptyMessage(isLoading, query) {
 
 const taskStatusLabel = (status) => TASK_STATUS_LABELS[status] ?? status;
 
-/** Tasks first (the exact key at the very top), then people, then projects. */
+// Tasks first (the exact key at the very top), then people, then projects
 export function toSearchResults(rows, term) {
   const wanted = term.trim().toUpperCase();
   const isExactKey = (key) => key.toUpperCase() === wanted;

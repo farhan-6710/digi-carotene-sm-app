@@ -23,7 +23,7 @@ import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
 import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
 import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
-import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
+import { goBack } from "@/utils/shared/goBack";
 
 const NO_POSTS = [];
 
@@ -97,7 +97,7 @@ export function ProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => navigateBackOrFallback(navigate, location, PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, PROJECTS_MANAGEMENT_PATH)}
         />
       ) : null}
     </PageContent>

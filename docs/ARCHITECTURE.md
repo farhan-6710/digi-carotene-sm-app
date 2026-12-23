@@ -1,8 +1,8 @@
 # Architecture
 
-## The refactor
+## Overview
 
-The app is moving to the same simple structure as DayFlow, on the `dev` branch. It is a code refactor only: **no database changes**, and every screen, address and access rule stays as it is. **Done so far:** all code is JavaScript in `client/` and `server/`, and every area goes through the server. The client knows only the address of the server, and the edge functions and all PHP are gone from the repo. The live site still runs the version from before, until go-live. The sections below this one describe the app as it is now. Rules for new code: [RULES.md](./RULES.md). Steps: [TASKS.md](./TASKS.md#next-the-refactor).
+A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Rules for new code: [RULES.md](./RULES.md). Hosting, keys, deploys and the old site that is live until go-live: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React, static files on Vercel)
@@ -10,11 +10,6 @@ Browser (React, static files on Vercel)
                                 ├─► Meta and Google Ads
                                 └─► Gemini: Pulse
 ```
-
-| Now | After |
-|-----|-------|
-| Website only | Website, and the same client as a Tauri desktop app (macOS, Windows) |
-| Client on Hostinger | Client on Vercel, server on Render |
 
 ```
 client/src/
@@ -25,9 +20,9 @@ client/src/
   constants/    API.js (addresses, one file per area in api-addresses/), query keys, options and texts
   hooks/ utils/ providers/ lib/
 client/test/      Vitest tests of the logic with edge cases
-client/src-tauri/ the desktop app
 server/
-  index.js      starts the server, lists the routes, turns errors into messages
+  index.js      opens the port and the live connection
+  app.js        the server itself: the checks for every request, and which route file has which address
   routes/       addresses, one file per area
   controllers/  what each address does
   lib/          what the controllers share: requireUser, supabase, rateLimits, socket
@@ -37,10 +32,6 @@ server/
 ```
 
 Local addresses: client `http://localhost:5173`, server `http://localhost:4000`. `bun run dev` in `server/` prints `Server running on http://localhost:4000`.
-
-## How it works
-
-A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Hosting, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 | Layer | Choice |
 |-------|--------|
@@ -195,7 +186,7 @@ An admin, or the manager of a social media project or production plan, copies a 
 It has no addresses of its own: each page loads what it shows with the same services as the team portal, and the server gives a client only their own work.
 
 - `useOwnClient` gives the client's own record. Without one, a page shows only why.
-- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Retry" loads that list again.
+- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Try again" loads that list again.
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
@@ -226,7 +217,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `GET`, `POST /leads`, `PUT /leads/:id` | all leads the member may see; add or change one together with its next follow-up (and first note). `?deleted=1` gives the deleted ones, to admins only |
 | `GET /leads/:id` | one lead with everything on its timeline |
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
-| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting also [invites its attendees by email](#emails) |
+| `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting must end after it starts, and also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
 | `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
 | `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
@@ -256,7 +247,7 @@ They have no addresses of their own either: they count and sort what the other a
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
 - An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
-- `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
+- `LeadFormDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
 - The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
 - "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
 
@@ -336,8 +327,8 @@ Every area: `page or component → useQuery / useMutation → service → our se
 | Path | Portal | Pages |
 |------|--------|------|
 | `/`, `/about`, `/auth` | public | `site`, `auth` |
-| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation` |
-| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation` |
+| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation`, shown by role with `utils/layout/teamSidebar` |
+| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation`, with `utils/layout/clientSidebar` |
 | `/user-portal` | signed up, not linked yet | `user` |
 | `/share/project/:token`, `/share/plan/:token` | guest | `share` |
 
@@ -349,8 +340,12 @@ UI components: [DESIGN.md](./DESIGN.md).
 |------|-----|
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
-| Toast, error text | `utils/shared/showToast`, `errorMessage` |
-| URL without scheme | `utils/shared/externalUrl` |
+| Toast | `utils/shared/showToast` |
+| A link typed without `https://` | `toExternalUrl` in `utils/shared/externalUrl` |
+| A list to pick from in a form or filter | `hooks/shared/usePickerOptions`: a failed load gives one message, and opening the picker tries again |
+| Period filter: All, quick periods or own dates | `hooks/shared/useDateFilters` with `DateFilters` |
+| A dialog that stays open while its form saves | `SAVE_FORM` in `constants/shared/mutationKeys` ([DESIGN](./DESIGN.md)) |
+| Back to the last page, or to a list | `utils/shared/goBack` |
 | SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
@@ -358,7 +353,9 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
 | Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
-| The chosen Growth account | `useGrowthSelectedAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
+| Choose one team member | `components/team/TeamMemberSelect` |
+| A date of the CRM, in India time | `formatIstDate`, `formatIstDateTime` in `utils/crm/leadListFormatUtils` |
+| The chosen Growth account | `useGrowthSelectedOrganicAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
 | The Growth accounts of one client | `hooks/growth/shared/useGrowthAccountsByClientId` |
 | After any change of a Growth account | `utils/growth/refreshGrowth` |
 | Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
@@ -367,6 +364,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | The Growth PDF report | `utils/growth/reports/buildCustomReport` |
 | Type several addresses or tags | `components/shared/TagInput` |
 | Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
+| Addresses of Growth pages, in both portals | `hooks/growth/shared/useGrowthPaths` |
 | Age, gender and placement numbers | `hooks/growth/campaigns/useAdBreakdown` |
 
 On the server, in `server/lib/`:
@@ -377,8 +375,8 @@ On the server, in `server/lib/`:
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
-| The signed-in user's team member id | `getTeamMemberId(res.locals)`, null when they are not in the team. `getTeamMember` also gives the role |
-| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February), `isExactTime` |
+| Who is signed in | from `signedInUser`: `getTeamMemberId(res.locals)`, null when they are not in the team, `getTeamMember` with the role too, `getClientId` for a client, and `isDeliveryTeam` for the team except sales |
+| Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February) and `isExactTime` from `dates` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
@@ -387,12 +385,12 @@ On the server, in `server/lib/`:
 | Make a benchmark the active one | `makeBenchmarkActive` |
 | Read Instagram posts, followers and profiles | `instagramPosts` |
 | The settings and benchmarks of a campaign, ad set or ad | `getSavedLearning` from `savedLearning` |
-| Is the caller in the team, except sales? | `isDeliveryTeam` |
 | The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Answer a long job in parts, and stop it when the browser goes away | `sendSteps` |
 | Call Meta or Google Ads | `getFromMeta` and `getAllFromMeta` (follows all pages) from `callMeta`, `searchGoogle` from `callGoogle`, in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
-| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml` |
-| A day as people read it, or the exact moment of a day and time in India | `formatDay`, `toExactTime` from `indiaTime` |
+| Send an email | `sendEmail`. Put text that someone typed through `escapeHtml`, from the same file |
+| An error of Meta, Google, Gemini or the email service, and their keys | `providerError` with a text for people, and `getKey` |
+| A day as people read it, or the exact moment of a day and time in India | `formatDay` from `dates`, `toExactTime` from `indiaTime` |
 | Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
 | Test an endpoint without the database, Meta, Google, Gemini or Resend | `fakeSupabase`, `fakeProviders` and `fakeEmail` in `server/test/` |
 
@@ -487,7 +485,7 @@ The assistant behind the round button on the Growth pages, in both portals. Ever
 - **The answer** comes in parts, like [Refetch](#meta-and-google): `{ text }` for each piece of text, `{ contents }` for each finished step with data, and a last line with `result` or `error`. Because the steps arrive on the way, an answer that fails halfway still leaves a chat that can go on.
 - **Tools** only read, with the same queries as the pages and as the signed-in user. A tool that fails is an answer to Gemini, not an error on the screen. A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`.
 - The server decides which portal the links in an answer open.
-- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. The database holds none.
+- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. They are saved with the id of their owner, so another person never gets to see them. The database holds none.
 - "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel or going to another page does not: a toast says when the answer is there.
 - The history has 30 entries at most. The client leaves out the oldest questions; the server refuses a longer one.
 - The model is free and fixed in `askGemini`. When its daily quota is used up, Pulse says so.
@@ -528,8 +526,8 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 | Decision | Why |
 |----------|-----|
-| Move to an Express server (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow. It replaces "server code only to hide a key" |
-| The new server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
+| An Express server between the browser and Supabase (owner, 2026-12-22) | One place for keys, rules and errors, no edge functions, and the same patterns as DayFlow |
+| The server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
 | Keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
 | One agency token set for Growth | One Meta system user and one Google manager account reach every client, so there is one token to renew |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
@@ -542,7 +540,7 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 
 ## Gotchas
 
-- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or GitHub Actions.
+- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or Vercel.
 - `server/bunfig.toml` also sets `env = false`, so lint and tests need no `.env`. `bun run dev` names the file itself (`--env-file=.env`); `bun run start` reads only the values that the host sets.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.

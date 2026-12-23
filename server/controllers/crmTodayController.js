@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
+import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember } from "../lib/getTeamMember";
 import { dateInIndia } from "../lib/indiaTime";
-import { isDate } from "../lib/isDate";
+import { getTeamMember } from "../lib/signedInUser";
 
 // The open follow-ups that are due until the end of this day in India. With `isPicked`, only those of the day itself
 function getFollowUps(supabase, { ownerId, day, isPicked }) {

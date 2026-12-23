@@ -8,7 +8,7 @@ import { useUrlParam } from "@/hooks/shared/useUrlParam";
 
 const ALLOWED = new Set(TASK_COLUMN_IDS);
 
-/** Grouping lives in the URL; the chosen columns stay in this browser. */
+// Grouping lives in the URL; the chosen columns stay in this browser
 export function useTaskListLayout() {
   const [groupBy, setGroupBy] = useUrlParam(TASK_GROUP_PARAM, DEFAULT_TASK_GROUP, TASK_GROUPS);
   const { columnIds, setColumnIds } = usePersistedColumnIds(TASK_COLUMNS_STORAGE_KEY, DEFAULT_TASK_COLUMNS, ALLOWED);

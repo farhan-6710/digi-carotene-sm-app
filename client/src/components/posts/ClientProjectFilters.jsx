@@ -9,7 +9,6 @@ export function ClientProjectFilters({
   selectedProjectIds,
   onClientChange,
   onProjectChange,
-  className,
 }) {
   const clientOptions = useMemo(() => {
     const map = new Map();
@@ -40,11 +39,7 @@ export function ClientProjectFilters({
   }, [projects, selectedClientIds]);
 
   return (
-    <div
-      className={
-        className ?? "grid w-full min-w-0 gap-2 sm:w-auto sm:grid-cols-[repeat(2,minmax(11rem,14rem))]"
-      }
-    >
+    <div className="grid w-full min-w-0 gap-2 sm:w-auto sm:grid-cols-[repeat(2,minmax(11rem,14rem))]">
       <MultiSelect
         value={selectedClientIds}
         onChange={onClientChange}

@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 const noop = () => {};
 const today = { overdue: [], due_today: [], meetings: [], new_leads: SKELETON_LEADS.slice(0, 4) };
 
-/** Same shape as Today: queue cards, plus the side rail when looking at today. */
-export function TodaySkeleton({ activity, showCards }) {
+// Same shape as Today: queue cards, plus the cards beside the list when looking at today
+export function TodaySkeleton({ activity, showSideCards }) {
   if (activity) {
     return (
       <LoadingSkeleton>
@@ -18,9 +18,9 @@ export function TodaySkeleton({ activity, showCards }) {
   }
   return (
     <LoadingSkeleton>
-      <div className={cn("grid items-start gap-5", showCards && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
+      <div className={cn("grid items-start gap-5", showSideCards && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
         <TodaySections today={today} onLog={noop} onLogNew={noop} onReschedule={noop} />
-        {showCards ? <TodayLeadList title="Going cold" empty="" leads={SKELETON_LEADS.slice(0, 4)} /> : null}
+        {showSideCards ? <TodayLeadList title="Going cold" empty="" leads={SKELETON_LEADS.slice(0, 4)} /> : null}
       </div>
     </LoadingSkeleton>
   );

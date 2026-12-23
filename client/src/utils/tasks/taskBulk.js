@@ -2,7 +2,7 @@ import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 const MAX_DUE_SHIFT_DAYS = 365;
 
-/** Lifecycle actions valid for every selected task, in lifecycle order. */
+// Lifecycle actions valid for every selected task, in lifecycle order
 export function commonStatusActions(tasks, viewer) {
   if (tasks.length === 0) return [];
   const lists = tasks.map((task) =>
@@ -14,14 +14,14 @@ export function commonStatusActions(tasks, viewer) {
   return lists[0].filter((action) => lists.every((list) => list.some((item) => item.id === action.id)));
 }
 
-/** "+3", "-2" or "5" days → a whole number, or null when it is not a usable shift. */
+// "+3", "-2" or "5" days → a whole number, or null when it is not a usable shift
 export function parseShiftDays(text) {
   if (!/^[+-]?\d{1,3}$/.test(text.trim())) return null;
   const days = Number(text.trim());
   return days === 0 || Math.abs(days) > MAX_DUE_SHIFT_DAYS ? null : days;
 }
 
-/** Old values of the tasks that changed, keyed for the `restore` action. */
+// Old values of the tasks that changed, keyed for the `restore` action
 export function buildUndoSnapshot(results) {
   const snapshot = {};
   for (const result of results) {
@@ -30,6 +30,7 @@ export function buildUndoSnapshot(results) {
   return snapshot;
 }
 
+// How many tasks were changed, and which ones failed and why
 export function summarizeBulkResults(results) {
   return {
     done: results.filter((result) => result.ok).length,
@@ -39,7 +40,7 @@ export function summarizeBulkResults(results) {
 
 const MAX_LISTED_FAILURES = 3;
 
-/** "7 done, 2 failed: DC-4 (not allowed), DC-9 (…)". */
+// "7 done, 2 failed: DC-4 (not allowed), DC-9 (…)"
 export function bulkSummaryMessage(summary, keyById) {
   if (summary.failed.length === 0) return `${summary.done} updated.`;
   const listed = summary.failed

@@ -6,7 +6,7 @@ import { LeadComposer } from "@/components/crm/LeadComposer";
 import { LeadConvertDialog } from "@/components/crm/LeadConvertDialog";
 import { LeadDetailHeader } from "@/components/crm/LeadDetailHeader";
 import { LeadDetailSidebar } from "@/components/crm/LeadDetailSidebar";
-import { LeadDialog } from "@/components/crm/LeadDialog";
+import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
 import { LeadHistorySheet } from "@/components/crm/LeadHistorySheet";
 import { LeadMergeDialog } from "@/components/crm/LeadMergeDialog";
 import { LeadNextStepDialog } from "@/components/crm/LeadNextStepDialog";
@@ -50,7 +50,7 @@ export function LeadPageContent({ data }) {
         </div>
       </div>
 
-      <LeadDialog lead={lead} open={openDialog === "edit"} onOpenChange={closeDialog} />
+      <LeadFormDialog lead={lead} open={openDialog === "edit"} onOpenChange={closeDialog} />
       <LeadMergeDialog lead={lead} open={openDialog === "merge"} onOpenChange={closeDialog} />
       <LeadConvertDialog lead={lead} open={openDialog === "convert"} onClose={closeDialog} />
       <LeadHistorySheet open={openDialog === "history"} onOpenChange={closeDialog} entries={data.audit} />

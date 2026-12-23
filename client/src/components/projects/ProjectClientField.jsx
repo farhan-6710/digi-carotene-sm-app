@@ -1,4 +1,4 @@
-import { ClientCombobox } from "@/components/clients/ClientCombobox";
+import { ClientSelect } from "@/components/clients/ClientSelect";
 
 // The client of a project. savedClient: shows the name before the list has loaded, and when that client is inactive
 export function ProjectClientField({ value, onFieldChange, savedClient, placeholder, disabled }) {
@@ -6,12 +6,11 @@ export function ProjectClientField({ value, onFieldChange, savedClient, placehol
     <label className="block text-xs font-semibold text-muted-foreground">
       Client
       <div className="mt-2">
-        <ClientCombobox
+        <ClientSelect
           value={value}
           onChange={(clientId) => onFieldChange("clientId", clientId)}
           disabled={disabled}
           placeholder={placeholder}
-          preload
           seedClient={savedClient}
         />
       </div>

@@ -1,14 +1,12 @@
-import { isId } from "./checkId";
+import { isId, isIdList } from "./checkId";
 import { cleanText } from "./cleanText";
-import { isExactTime } from "./isExactTime";
+import { isExactTime } from "./dates";
 import { isFilled } from "./isFilled";
 
 // Urgent is not in the form, but tasks may have it
 const PRIORITIES = ["low", "medium", "high", "urgent"];
 const TYPES = ["design", "video_edit", "copy", "ads", "posting", "report", "meeting", "admin", "other"];
 const PROJECTS = ["sm_project_id", "dev_project_id", "other_project_id"];
-
-const isIdList = (value) => Array.isArray(value) && value.every(isId);
 
 // Why the due time can't be saved, or null
 export function findDueProblem({ due_at, due_has_time }) {

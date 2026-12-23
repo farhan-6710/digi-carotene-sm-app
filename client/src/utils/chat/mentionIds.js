@@ -1,7 +1,4 @@
-/**
- * Resolve `@Name` tokens in a message body to participant ids.
- * Longest name wins when names overlap.
- */
+// The ids of the people named with @Name in a message. When names overlap, the longest wins
 export function extractMentionedIds(body, targets) {
   const mentionedTeamMemberIds = new Set();
   const mentionedClientIds = new Set();

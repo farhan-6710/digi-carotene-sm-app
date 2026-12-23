@@ -1,6 +1,6 @@
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 
-/** URL params for the extra filters; people and priority are comma lists. */
+// URL params for the extra filters; people and priority are comma lists
 export const TASK_FILTER_PARAMS = {
   assignee: "assignee",
   reviewer: "reviewer",
@@ -9,10 +9,10 @@ export const TASK_FILTER_PARAMS = {
   due: "due",
 };
 
-/** In a people filter, stands for the signed-in person. */
+// In a people filter, stands for the signed-in person
 export const ME_FILTER_VALUE = "me";
 
-/** In the reviewer filter, tasks that have no reviewer yet. */
+// In the reviewer filter, tasks that have no reviewer yet
 export const NO_REVIEWER_VALUE = "none";
 
 export const TASK_DUE_FILTER_LABELS = {
@@ -31,8 +31,17 @@ export const TASK_PRIORITY_FILTER_OPTIONS = Object.entries(TASK_PRIORITY_LABELS)
   label,
 }));
 
-/** The Due select's "no filter" choice (a Select item cannot have an empty value). */
+// The Due select's "no filter" choice (a Select item cannot have an empty value)
 export const ANY_DUE_FILTER = "any";
 export const TASK_DUE_SELECT_OPTIONS = [ANY_DUE_FILTER, ...TASK_DUE_FILTERS];
 
 export const VISIBLE_FILTER_COUNT = 4;
+
+export const TASK_CLIENT_FILTER_PARAM = "client";
+export const TASKS_ALL_CLIENTS = "all";
+
+export const TASK_PROJECT_FILTER_PARAM = "project";
+export const TASKS_ALL_PROJECTS = "all";
+
+// URL param: whose tasks an admin or manager is viewing on My Tasks
+export const VIEW_AS_PARAM = "as";

@@ -1,4 +1,4 @@
-/** Read a URL param: trimmed, falling back to `defaultValue` when empty or not in `allowed`. */
+// Read a URL param: trimmed, falling back to `defaultValue` when empty or not in `allowed`.
 export function parseUrlParam(raw, defaultValue, allowed) {
   const value = raw?.trim() ?? "";
   if (!value) return defaultValue;
@@ -6,7 +6,7 @@ export function parseUrlParam(raw, defaultValue, allowed) {
   return value;
 }
 
-/** Copy of `params` with `name` set, or removed when `value` is empty or the default. */
+// Copy of `params` with `name` set, or removed when `value` is empty or the default.
 export function withUrlParam(params, name, value, defaultValue) {
   const next = new URLSearchParams(params);
   if (!value || value === defaultValue) {
@@ -17,7 +17,7 @@ export function withUrlParam(params, name, value, defaultValue) {
   return next;
 }
 
-/** Copy of `params` with several values set at once; empty values are removed. One write, so none is lost. */
+// Copy of `params` with several values set at once; empty values are removed. One write, so none is lost.
 export function withUrlParams(params, values) {
   return Object.entries(values).reduce((next, [name, value]) => withUrlParam(next, name, value, ""), params);
 }

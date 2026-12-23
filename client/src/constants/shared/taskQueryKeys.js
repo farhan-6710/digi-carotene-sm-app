@@ -14,7 +14,6 @@ export const TASK_QUERY_KEYS = {
   UNREAD_COMMENTS_OF: (taskIds) => ["tasks", "unread", taskIds],
 
   // An open task (by its id or key) and its parts. TASK_KEYS is what the task keys in a chat stand for
-  OPEN_TASKS: ["tasks", "one"],
   TASK: (idOrKey) => ["tasks", "one", idOrKey],
   SUBTASKS: (taskId) => ["tasks", "subtasks", taskId],
   TASK_COMMENTS: (taskId) => ["tasks", "comments", taskId],

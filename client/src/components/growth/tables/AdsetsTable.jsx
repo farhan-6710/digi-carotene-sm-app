@@ -1,18 +1,13 @@
 import { Link } from "react-router";
 
+import { AdMetricCells } from "@/components/growth/tables/AdMetricCells";
+import { adMetricColumns, ADS_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTables";
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { MobileLabel, StatusBadge } from "@/components/growth/tables/tableBits";
-import {
-  formatCompact,
-  formatCpm,
-  formatCurrency,
-  formatFrequency,
-  formatPercent,
-} from "@/utils/growth/shared/formatters";
-import { ADSETS_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTable";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
 
+// The ad sets of one campaign (Google: ad groups or asset groups)
 export function AdsetsTable({
   rows,
   campaignId,
@@ -35,18 +30,11 @@ export function AdsetsTable({
     <DataTable
       title={plural}
       description={description}
-      gridClass={ADSETS_TABLE_GRID_CLASS}
+      gridClass={ADS_TABLE_GRID_CLASS}
       columns={[
         { label: entityColumn },
         { label: "STATUS" },
-        { label: "SPEND", align: "right" },
-        { label: "IMPRESSIONS", align: "right" },
-        { label: "REACH", align: "right" },
-        { label: "CLICKS", align: "right" },
-        { label: "CTR", align: "right" },
-        { label: "CPM", align: "right" },
-        { label: "FREQ.", align: "right" },
-        { label: "CONVERSIONS", align: "right" },
+        ...adMetricColumns,
       ]}
       isLoading={false}
       count={rows.length}
@@ -58,11 +46,10 @@ export function AdsetsTable({
           key={row.id}
           className={cn(
             "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
-            ADSETS_TABLE_GRID_CLASS,
+            ADS_TABLE_GRID_CLASS,
           )}
         >
           <div className="min-w-0 text-sm font-medium text-foreground">
-            <MobileLabel>{entityColumn}</MobileLabel>
             <Link
               to={buildAdsetDetailPath(campaignId, row.id, adAccountId)}
               className="line-clamp-2 text-primary hover:underline"
@@ -71,41 +58,9 @@ export function AdsetsTable({
             </Link>
           </div>
           <div>
-            <MobileLabel>STATUS</MobileLabel>
             <StatusBadge status={row.status} />
           </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>SPEND</MobileLabel>
-            {formatCurrency(row.spend, currencyCode)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>IMPRESSIONS</MobileLabel>
-            {formatCompact(row.impressions)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>REACH</MobileLabel>
-            {formatCompact(row.reach)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>CLICKS</MobileLabel>
-            {formatCompact(row.clicks)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>CTR</MobileLabel>
-            {formatPercent(row.ctr)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>CPM</MobileLabel>
-            {formatCpm(row.cpm, currencyCode)}
-          </div>
-          <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>FREQ.</MobileLabel>
-            {formatFrequency(row.frequency)}
-          </div>
-          <div className="text-right font-mono text-sm text-primary">
-            <MobileLabel>CONVERSIONS</MobileLabel>
-            {formatCompact(row.conversions)}
-          </div>
+          <AdMetricCells metrics={row} currencyCode={currencyCode} />
         </div>
       ))}
     </DataTable>

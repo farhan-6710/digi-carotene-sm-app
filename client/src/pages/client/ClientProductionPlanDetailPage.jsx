@@ -12,7 +12,7 @@ import { CLIENT_PRODUCTION_PLANNER_PATH } from "@/constants/routes/clientPortalR
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { updatePlanContent } from "@/services/production-plans/planContentsService";
-import { fetchProductionPlanById } from "@/services/production-plans/productionPlansService";
+import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -27,7 +27,7 @@ export function ClientProductionPlanDetailPage() {
   // Fetch the plan with its contents
   const planQuery = useQuery({
     queryKey: QUERY_KEYS.PRODUCTION_PLAN(planId),
-    queryFn: () => fetchProductionPlanById(planId),
+    queryFn: () => fetchProductionPlan(planId),
   });
   const plan = planQuery.data;
   const error = planQuery.error?.message;

@@ -1,15 +1,13 @@
-import { AD_PLATFORM_ICON } from "@/constants/growth/accounts/accountsData";
-import { AD_PLATFORM_ORDER } from "@/constants/growth/reports/customReport";
-import { adAccountKindLabel, isAdAccountKindReady } from "@/utils/growth/shared/platformConfig";
+import { AD_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { AD_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
-/** Meta / Google switch in the connect-ad-account dialog; platforms not built yet are disabled. */
+// The Meta / Google switch when an ad account is connected
 export function GrowthAdsPlatformToggle({ value, onChange }) {
   const items = AD_PLATFORM_ORDER.map((platform) => ({
     id: platform,
-    label: adAccountKindLabel(platform),
+    label: PLATFORM_LABEL[platform],
     icon: AD_PLATFORM_ICON[platform],
-    disabled: !isAdAccountKindReady(platform),
   }));
 
   return <SegmentedControl label="Ads platform" items={items} value={value} onChange={onChange} size="sm" />;

@@ -13,7 +13,7 @@ const SKELETON_CARDS = [1, 2, 3, 4].map((id) => ({
   icon: ChartNoAxesColumn,
 }));
 
-/** Headline numbers: one bordered card split into equal cells by hairlines (same look as the CRM strips). */
+// Headline numbers: one bordered card split into equal cells by hairlines.
 export function StatsCards({ cards, isLoading = false }) {
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (

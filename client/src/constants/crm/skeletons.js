@@ -1,4 +1,4 @@
-/** Placeholder records: phantom-ui measures real components filled with these, never shows the text. */
+// Placeholder records: the loading skeleton takes the shape of real components filled with these, and never shows the text
 const skeletonLead = (stage, index) => ({
   id: `skeleton-${index}`,
   name: "Placeholder name",
@@ -40,7 +40,7 @@ const SKELETON_STAGES = ["new", "new", "attempting", "contacted", "contacted", "
 
 export const SKELETON_LEADS = SKELETON_STAGES.map(skeletonLead);
 
-/** `count` placeholder leads (stages cycle), e.g. to fill the leads table while it loads. */
+// `count` placeholder leads (stages cycle), e.g. to fill the leads table while it loads
 export function buildSkeletonLeads(count) {
   return Array.from({ length: count }, (_, index) => skeletonLead(SKELETON_STAGES[index % SKELETON_STAGES.length], index));
 }
@@ -61,7 +61,7 @@ export const SKELETON_MEETING_DAY = {
   })),
 };
 
-/** Placeholder titles for the Overview loading state. */
+// Placeholder titles for the Overview loading state
 export const SKELETON_SALES_KPIS = ["New leads", "Won", "Win rate", "Won value", "Speed to lead", "Sales cycle"];
 export const SKELETON_SALES_CHARTS = ["Funnel", "Lost reasons"];
 export const SKELETON_SALES_TABLES = ["Source performance", "Rep activity", "Activity"];

@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { TaskListFilters } from "@/components/tasks/TaskListFilters";
 import { TaskDrawer } from "@/components/tasks/TaskDrawer";
-import { TaskDialog } from "@/components/tasks/TaskDialog";
+import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TasksTableRow } from "@/components/tasks/TasksTableRow";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
@@ -86,7 +86,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         ))}
       </DataTable>
       )}
-      <TaskDialog
+      <TaskFormDialog
         task={dialog.task}
         projectKey={encodeProjectKey(projectKind, projectId)}
         open={dialog.isOpen}

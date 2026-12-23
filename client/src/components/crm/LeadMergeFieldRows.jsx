@@ -1,7 +1,7 @@
 import { LEAD_MERGE_FIELD_LABELS, LEAD_MERGE_FIELDS } from "@/constants/crm/leadMergeFields";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** One "keep this / take the other" picker per mergeable field. */
+// One "keep this / take the other" picker per mergeable field
 export function LeadMergeFieldRows({ lead, other, picked, onPick }) {
   return LEAD_MERGE_FIELDS.map((field) => (
     <label key={field} className="flex items-center justify-between gap-3 text-sm">

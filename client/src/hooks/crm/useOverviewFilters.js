@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
-import { SALES_FILTER_PARAM } from "@/constants/crm/salesDashboard";
+import { SALES_FILTER_PARAM } from "@/constants/crm/salesOverview";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 

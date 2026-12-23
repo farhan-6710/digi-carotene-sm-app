@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/popover";
 import { MONTH_INDICES } from "@/constants/shared/monthSelector";
 
+// A button with the chosen month. It opens the months of a year
 export function MonthSelector({
   year,
   month,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiFormat";
+import { formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
 import { formatNumber, formatPercent } from "@/utils/growth/shared/formatters";
 
 describe("formatGoogleKpiValue", () => {

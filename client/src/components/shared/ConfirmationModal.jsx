@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+// Asks before something that cannot be undone. It stays open while `loading`
 export function ConfirmationModal({
   open,
   onOpenChange,

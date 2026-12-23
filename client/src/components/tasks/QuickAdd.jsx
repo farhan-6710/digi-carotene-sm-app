@@ -4,9 +4,8 @@ import { Plus } from "lucide-react";
 
 import { QuickAddDialog } from "@/components/tasks/QuickAddDialog";
 import { Button } from "@/components/ui/button";
-import { QUICK_ADD_HOTKEYS } from "@/constants/tasks/quickAdd";
+import { QUICK_ADD_HOTKEYS, QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
-import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/taskEvents";
 import { createTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";

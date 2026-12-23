@@ -1,3 +1,4 @@
+// The Google logo, for the sign-in button
 export function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">

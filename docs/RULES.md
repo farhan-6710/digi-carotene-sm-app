@@ -48,14 +48,14 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - Write a custom hook only for a browser API, an animation, or logic that several screens use.
 - Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders. No barrel files.
 - Brand from the brand manifest, colours only from the theme, routes from constants.
-- The desktop app is the same client. Ask `isDesktopApp()` only where the desktop really differs, such as Google sign-in.
+- The desktop app ([planned](./DEPLOY.md#desktop-app-after-go-live)) will be the same client, with a difference only where the desktop needs one, such as Google sign-in.
 
 ## Loading, error and empty: the same everywhere
 
 - **Loading:** `isPending` shows a skeleton in the shape of the page. A reload keeps the content on screen.
 - **Error:** `isError` shows `ErrorBanner` with "Try again". After `isLoadingError`, hide the content: never show "0" or "nothing here" for data that did not load.
 - **Empty:** loaded, but no rows: say what to do next.
-- **Saving:** `isPending` disables the button and shows a spinner.
+- **Saving:** `isPending` disables the button and shows a spinner. A dialog stays open until the save is done ([how](./DESIGN.md#patterns)).
 - **Saved:** a toast, then `invalidateQueries`, then close the dialog.
 - **Failed:** `onError: (error) => showToast("error", error.message)`. The message comes from the server.
 - Ask with `ConfirmationModal` before every delete.
@@ -66,6 +66,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - A controller reads top to bottom: check the values, run the query, answer.
 - **Read and write through `res.locals.supabase`,** the Supabase client that carries the caller's login, so row level security still decides who may see and change what ([why](./ARCHITECTURE.md#decisions)). Never add the service role key.
 - The server checks every value and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
+- One or two checks stand in the controller. More go into `findProblem(values)` above it: the text of the first problem, or `null`. It moves to `lib/` only when several controllers use it or the controller gets too long.
 - A row that is missing or not allowed is a 404. An update or delete that changed no row is not a success.
 - Send only the columns the screen needs. Raw database, Meta or Google errors are logged, never sent.
 - New endpoint: controller, route, `constants/api-addresses/`, service.

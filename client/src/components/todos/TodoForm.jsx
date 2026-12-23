@@ -5,6 +5,7 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { TodoFormFields } from "@/components/todos/TodoFormFields";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createTodo, updateTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,17 +22,16 @@ export function TodoForm({ todo, onClose, onDelete }) {
 
   // Update the to-do, or add a new one
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => (todo ? updateTodo(todo.id, data) : createTodo(data)),
     onSuccess: () => {
       showToast("success", todo ? "To-do updated." : "To-do added.");
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
+      onClose();
     },
     onError: (error) => showToast("error", error.message),
   });
   const isSaving = saveMutation.isPending;
-
-  // Closing belongs to this form only: when the user already closed it, another one may be open by now
-  const save = () => saveMutation.mutate(undefined, { onSuccess: onClose });
 
   return (
     <>
@@ -53,7 +53,7 @@ export function TodoForm({ todo, onClose, onDelete }) {
             Cancel
           </Button>
         </DialogClose>
-        <Button onClick={save} disabled={!data || isSaving}>
+        <Button onClick={() => saveMutation.mutate()} disabled={!data || isSaving}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {todo ? "Save" : "Add"}
         </Button>

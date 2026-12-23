@@ -1,6 +1,6 @@
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
 import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
-import { toPostDateTimeValue, toRepositoryDateTime } from "@/utils/posts/postScheduleUtils";
+import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { normalizePostTime } from "@/utils/posts/postTimeUtils";
 
 // The form of a new post on this day, with the project already chosen when it is opened from one
@@ -56,8 +56,8 @@ export function hasRequiredPostFields({ projectId, toBePostedOn }) {
 
 // Why the dates can't be sent, or null. The server checks everything else
 export function findPostDateProblem({ toBePostedOn, status, postedOn }) {
-  if (!toRepositoryDateTime(toBePostedOn)) return "To be posted on requires both date and time.";
-  if (status === "posted" && postedOn && !toRepositoryDateTime(postedOn)) {
+  if (!toDateAndTime(toBePostedOn)) return "To be posted on requires both date and time.";
+  if (status === "posted" && postedOn && !toDateAndTime(postedOn)) {
     return "Posted on requires both date and time, or leave both empty.";
   }
   return null;
@@ -71,8 +71,8 @@ export function toPostData(form) {
     postType: form.postType,
     socials: form.socials.length > 0 ? form.socials : null,
     postLinks: form.postLinks,
-    toBePostedOn: toRepositoryDateTime(form.toBePostedOn),
-    posted: form.status === "posted" ? toRepositoryDateTime(form.postedOn) : null,
+    toBePostedOn: toDateAndTime(form.toBePostedOn),
+    posted: form.status === "posted" ? toDateAndTime(form.postedOn) : null,
     status: form.status,
   };
 }

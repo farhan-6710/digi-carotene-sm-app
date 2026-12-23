@@ -1,4 +1,4 @@
-import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learningChart";
+import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
 import {
   frequencyRangeMid,
   readFrequencyRange,
@@ -11,7 +11,7 @@ export function shortDate(iso) {
   return `${parts[1]}/${parts[2]}`;
 }
 
-/** Axis / tooltip labels. Ratios stay as percent so small CTRs do not round to 0. */
+// Axis / tooltip labels. Ratios stay as percent so small CTRs do not round to 0
 export function formatChartValue(key, value) {
   if (LEARNING_RATIO_KPI_KEYS.has(key)) {
     return `${(value * 100).toFixed(2)}%`;
@@ -25,7 +25,7 @@ export function formatChartValue(key, value) {
   return formatCompact(value);
 }
 
-/** Chart rows, benchmark line / band, auto windows, y-axis domain and the caption for the learning chart. */
+// Chart rows, benchmark line / band, auto windows, y-axis domain and the caption for the learning chart
 export function buildLearningChartModel({
   points,
   chartKpi,

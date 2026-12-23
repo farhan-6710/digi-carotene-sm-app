@@ -2,12 +2,12 @@ function escapeCell(value) {
   return /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
-/** Rows → CSV text (RFC 4180 quoting). */
+// Rows → CSV text (RFC 4180 quoting)
 function toCsv(rows) {
   return rows.map((row) => row.map(escapeCell).join(",")).join("\r\n");
 }
 
-/** CSV text → rows. Handles quoted cells, escaped quotes and newlines inside quotes. */
+// CSV text → rows. Handles quoted cells, escaped quotes and newlines inside quotes
 export function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -48,7 +48,7 @@ export function parseCsv(text) {
   return rows.filter((r) => r.some((value) => value.trim() !== ""));
 }
 
-/** Starts a browser download. BOM keeps Excel happy with ₹ and non-ASCII names. */
+// Starts a browser download. BOM keeps Excel happy with ₹ and non-ASCII names
 export function downloadCsv(fileName, rows) {
   const blob = new Blob([`\uFEFF${toCsv(rows)}`], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);

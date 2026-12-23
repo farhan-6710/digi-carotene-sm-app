@@ -1,6 +1,6 @@
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
-/** Worst status across approvers — rejected > pending > approved. */
+// Worst status across approvers — rejected > pending > approved.
 export function getOverallApprovalStatus(manager, shootIncharge, client) {
   if (
     manager === "rejected" ||
@@ -40,14 +40,14 @@ export function canEditManagerOrClientApproval(role) {
   return isAdminOrManagerRole(role);
 }
 
-/** Admin/manager, or this plan's shoot incharge. */
+// Admin/manager, or this plan's shoot incharge.
 export function canEditShootInchargeApproval(role, teamMemberId, plan) {
   if (isAdminOrManagerRole(role)) return true;
   if (!plan || !teamMemberId) return false;
   return teamMemberId === plan.shoot_incharge_id;
 }
 
-/** Admin/manager, this plan's manager, or this plan's shoot incharge. */
+// Admin/manager, this plan's manager, or this plan's shoot incharge.
 export function canEditShootCompleted(role, teamMemberId, plan) {
   if (isAdminOrManagerRole(role)) return true;
   if (!plan || !teamMemberId) return false;

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
-import { GrowthAdsAnalyticsComingSoon } from "@/components/growth/accounts/GrowthAdsAnalyticsComingSoon";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { CampaignResults } from "@/components/growth/campaigns/CampaignResults";
 import { GrowthPageFilterActions } from "@/components/growth/shared/GrowthPageFilterActions";
@@ -17,8 +16,7 @@ import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { fetchCampaigns } from "@/services/growth/adNumbersService";
 import { fetchActiveBenchmarks } from "@/services/growth/benchmarksService";
-import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
-import { isAdAnalyticsReady } from "@/utils/growth/shared/platformConfig";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 const NO_ROWS = [];
 
@@ -29,21 +27,19 @@ export function GrowthCampaignAnalyticsPage() {
   const accounts = useGrowthSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
   const platform = activeAccount?.platform ?? "meta_ads";
-  const analyticsReady = isAdAnalyticsReady(platform);
-  const canLoad = Boolean(accountId) && analyticsReady;
 
   // Fetch the days of all campaigns in the period
   const campaigns = useQuery({
     queryKey: QUERY_KEYS.CAMPAIGNS(accountId, range.from, range.to),
     queryFn: () => fetchCampaigns(accountId, range),
-    enabled: canLoad,
+    enabled: Boolean(accountId),
   });
 
   // Fetch the targets for the learning columns. Without them the table still works
   const benchmarks = useQuery({
     queryKey: QUERY_KEYS.ACTIVE_BENCHMARKS(accountId),
     queryFn: () => fetchActiveBenchmarks(accountId),
-    enabled: canLoad,
+    enabled: Boolean(accountId),
   });
 
   const showNoAccounts = !hasAccounts && !accounts.isLoading;
@@ -57,7 +53,6 @@ export function GrowthCampaignAnalyticsPage() {
           hasAccounts ? (
             <GrowthPageFilterActions
               accountSelect={<GrowthAdAccountSelect />}
-              showFilters={analyticsReady}
               filtersTitle="Campaign filters"
               leading={
                 activeAccount ? (
@@ -73,7 +68,7 @@ export function GrowthCampaignAnalyticsPage() {
         }
       />
 
-      {analyticsReady && activeAccount ? (
+      {activeAccount ? (
         <GrowthStaleDataBanner
           lastSyncedAt={activeAccount.last_synced_at}
           isStale={isSyncStale(activeAccount.last_synced_at)}
@@ -91,8 +86,6 @@ export function GrowthCampaignAnalyticsPage() {
 
       {showNoAccounts ? (
         accounts.error ? null : <GrowthNoAccountsEmpty accountKind="ads" />
-      ) : !analyticsReady ? (
-        <GrowthAdsAnalyticsComingSoon platform={platform} />
       ) : campaigns.isLoadingError ? null : (
         <CampaignResults
           days={campaigns.data ?? NO_ROWS}

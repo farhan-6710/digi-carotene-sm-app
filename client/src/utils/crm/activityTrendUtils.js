@@ -1,7 +1,7 @@
 import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/crm/istDateUtils";
 import { scopeLeads } from "@/utils/crm/salesPeriodUtils";
 
-/** First day ("yyyy-MM-dd", IST) of the day / Monday week / month that is `back` periods ago. */
+// First day ("yyyy-MM-dd", IST) of the day / Monday week / month that is `back` periods ago
 export function bucketStart(grain, back, now) {
   const today = istDateString(now);
   if (grain === "day") return addDaysToDate(today, -back);
@@ -10,7 +10,7 @@ export function bucketStart(grain, back, now) {
   return new Date(Date.UTC(year, month - 1 - back, 1)).toISOString().slice(0, 10);
 }
 
-/** What happened in each of the last `count` periods, newest first. */
+// What happened in each of the last `count` periods, newest first
 export function activityTrend(data, grain, count, now = new Date()) {
   const starts = Array.from({ length: count }, (_, back) => bucketStart(grain, back, now));
 

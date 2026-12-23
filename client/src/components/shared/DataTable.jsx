@@ -13,20 +13,10 @@ import {
 } from "@/constants/shared/dataTable";
 import { useDataTableRows } from "@/hooks/shared/useDataTableRows";
 
-/**
- * Shared table for every list page.
- * Track align class keeps header + body column widths in sync when cell
- * content length differs (default grid min-width:auto otherwise blows tracks).
- *
- * By default rows are paginated (30 per page): full lists still load in the
- * page/hook, but only the current page renders with shadcn Pagination.
- *
- * Optional: `contentMinWidthPx` for wide/scrollable columns; `onColumnMove`
- * + `column.reorderable` for accessible column reorder menu; `count` badge,
- * custom `footer` (own pager) and `mobileContent` (cards below md).
- *
- * Rows pad with `px-4 py-3 sm:px-5` so they line up with the header row.
- */
+// The table of every list page, with 30 rows on a page. Without rows it shows emptyMessage and emptyAction.
+// contentMinWidthPx: for a wide table that scrolls sideways. onColumnMove: columns marked `reorderable` get a menu to
+// move them. mobileContent: cards in place of the table on a phone. footer: another pager than its own.
+// Rows use `px-4 py-3 sm:px-5`, so that they line up with the header
 export function DataTable({
   title,
   description,
@@ -39,7 +29,6 @@ export function DataTable({
   headerAside,
   filters,
   children,
-  divided = false,
   gridStyle,
   paginated = true,
   contentMinWidthPx,
@@ -85,7 +74,6 @@ export function DataTable({
             columns={columns}
             gridClass={gridClass}
             gridStyle={gridStyle}
-            divided={divided}
             isWide={truncateHeaders}
             onColumnMove={onColumnMove}
           />

@@ -1,14 +1,14 @@
 import { DemographicLeadingCells } from "@/components/growth/tables/DemographicLeadingCells";
 import { MetaDailyMetricCells } from "@/components/growth/tables/MetaDailyMetricCells";
 import { MetaDailyTableOptions } from "@/components/growth/tables/MetaDailyTableOptions";
-import { MobileLabel } from "@/components/growth/tables/tableBits";
 import { useMetaDailyColumns } from "@/hooks/growth/campaigns/useMetaDailyColumns";
 import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
-import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsGridLayout";
+import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
+// The days of one Meta campaign, or its numbers split by age, gender or placement
 export function CampaignDailyMetricsTable({
   rows,
   currencyCode,
@@ -92,7 +92,6 @@ export function CampaignDailyMetricsTable({
               style={layout.gridStyle}
             >
               <div className="text-sm font-medium text-foreground">
-                <MobileLabel>DATE</MobileLabel>
                 {dayLabel(row.metric_date)}
               </div>
               <MetaDailyMetricCells

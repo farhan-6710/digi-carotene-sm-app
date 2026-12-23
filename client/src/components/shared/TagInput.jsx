@@ -2,11 +2,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
-
-import {
-  isDuplicateTag,
-  normalizeTagInput,
-} from "@/utils/shared/tagInputUtils";
+import { isDuplicateTag, normalizeTagInput } from "@/utils/shared/tagInputUtils";
 
 const containerClassName = cn(
   "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-ring/60 bg-background px-2 py-1.5 text-sm shadow-xs transition-colors",
@@ -14,6 +10,8 @@ const containerClassName = cn(
   "dark:border-input dark:bg-muted/40",
 );
 
+// A text field that turns each entry into a tag, with Enter, a comma or on leaving the field.
+// label needs an id, so that a click on it goes to the text field
 export function TagInput({
   id,
   value,
@@ -95,9 +93,10 @@ export function TagInput({
   }
 
   return (
-    <label className="block text-xs font-semibold text-muted-foreground">
-      {label}
+    <div className="text-xs font-semibold text-muted-foreground">
+      {/* Not around the tags: a click on a label presses the first button inside it, which removes a tag */}
+      <label htmlFor={id}>{label}</label>
       <div className="mt-2">{field}</div>
-    </label>
+    </div>
   );
 }

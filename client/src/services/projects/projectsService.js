@@ -3,13 +3,13 @@ import axios from "axios";
 import { API_URL } from "@/constants/API";
 
 // Get the social media projects of the signed-in user: all for an admin, else those they manage or work on
-export async function fetchProjectsScoped() {
+export async function fetchProjects() {
   const res = await axios({ url: API_URL.GET_PROJECTS.url, method: API_URL.GET_PROJECTS.type });
   return res.data;
 }
 
 // Get every social media project the user may open, such as for the dashboard
-export async function fetchProjects() {
+export async function fetchAllProjects() {
   const res = await axios({
     url: API_URL.GET_PROJECTS.url,
     method: API_URL.GET_PROJECTS.type,
@@ -29,7 +29,7 @@ export async function fetchProjectsByClientId(clientId) {
 }
 
 // Get one project. Null when it does not exist or the user may not see it
-export async function fetchProjectById(id) {
+export async function fetchProject(id) {
   try {
     const res = await axios({ url: `${API_URL.GET_PROJECT.url}/${id}`, method: API_URL.GET_PROJECT.type });
     return res.data;

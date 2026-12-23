@@ -1,12 +1,11 @@
 import { ComboBox } from "@/components/shared/ComboBox";
 
-/** Label + searchable dropdown used across the composer forms. */
+// Label + searchable dropdown used across the composer forms
 export function LeadSelectField({
   label,
   value,
   onChange,
   options,
-  placeholder = "Select",
   disabled = false,
 }) {
   return (
@@ -17,7 +16,7 @@ export function LeadSelectField({
           value={value}
           onChange={onChange}
           options={options}
-          placeholder={placeholder}
+          placeholder="Select"
           listTitle={label}
           disabled={disabled}
           openDownward

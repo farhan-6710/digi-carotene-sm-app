@@ -1,4 +1,4 @@
-/** Top of a detail page's profile card: eyebrow, title, extras on the left; actions on the right. */
+// Top of a detail page's profile card: eyebrow, title, extras on the left; actions on the right.
 export function ProfileCardHeader({ eyebrow, title, children, actions }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">

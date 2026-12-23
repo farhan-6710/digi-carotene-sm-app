@@ -1,6 +1,6 @@
 import { toStoredWindow } from "./bestWindows";
 import { cleanText } from "./cleanText";
-import { isCalendarDate } from "./isDate";
+import { isCalendarDate } from "./dates";
 import { isFilled } from "./isFilled";
 import { KPI_NAMES } from "./learningLevels";
 
@@ -24,7 +24,7 @@ const isNumbersOf = (names, isNumber, values) =>
   values !== null &&
   Object.entries(values).every(([name, value]) => names.includes(name) && isNumber(value));
 
-// Say what is wrong with a new benchmark, or nothing when it is fine
+// Why this benchmark can't be saved, or null when it can
 export function findBenchmarkProblem(body) {
   const { mode, method, values, best_windows = [], excluded = {}, reason, agreed_with, agreed_on } = body;
   if (!MODES.includes(mode)) return "Pick Auto, Manual or Client target.";
@@ -45,6 +45,7 @@ export function findBenchmarkProblem(body) {
   }
   if ([reason, agreed_with].some((text) => !isEmpty(text) && typeof text !== "string")) return "The notes must be text.";
   if (!isEmpty(agreed_on) && !isCalendarDate(agreed_on)) return "Pick a valid date for the agreement.";
+  return null;
 }
 
 // The columns of a new benchmark that come from the form. Only checked values may come in here

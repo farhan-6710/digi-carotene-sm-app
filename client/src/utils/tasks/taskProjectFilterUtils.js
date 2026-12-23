@@ -1,5 +1,5 @@
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
-import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskProjectFilter";
+import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
 
 function getTaskProjectKey(task) {
   if (task.sm_project_id) return encodeProjectKey("sm", task.sm_project_id);
@@ -22,6 +22,7 @@ export function filterTasksByProject(tasks, projectKey) {
   return tasks.filter((task) => getTaskProjectKey(task) === projectKey);
 }
 
+// The projects to choose from: those of the tasks in the list
 export function buildTaskProjectFilterOptions(tasks) {
   const byKey = new Map();
   for (const task of tasks) {

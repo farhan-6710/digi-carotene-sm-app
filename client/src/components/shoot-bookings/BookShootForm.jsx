@@ -7,6 +7,7 @@ import { ComboBox } from "@/components/shared/ComboBox";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,6 +23,7 @@ export function BookShootForm({ plans, onClose }) {
 
   // Book the shoot. The server checks that the time is still free
   const bookMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () =>
       createShootBooking({
         shoot_date: form.date,

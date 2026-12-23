@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { toastStyleByType } from "@/constants/shared/toastStyles";
 import { friendlyErrorText } from "@/utils/shared/friendlyErrorText";
 
+// A short message on top of the page. type: "success", "error" or "info"
 export function showToast(type, message, options) {
   const style = toastStyleByType[type];
   const icon = createElement(style.icon, {

@@ -1,7 +1,6 @@
 import axios from "axios";
 
 import { API_URL } from "@/constants/API";
-import { isProjectManagerRole } from "@/constants/team/teamMemberRoles";
 
 // Get all team members
 export async function fetchTeamMembers() {
@@ -22,7 +21,7 @@ export async function fetchTeamMembersByIds(ids) {
 }
 
 // Get one team member. Null when they do not exist or the user may not see them
-export async function fetchTeamMemberById(id) {
+export async function fetchTeamMember(id) {
   try {
     const res = await axios({ url: `${API_URL.GET_TEAM_MEMBER.url}/${id}`, method: API_URL.GET_TEAM_MEMBER.type });
     return res.data;
@@ -36,12 +35,6 @@ export async function fetchTeamMemberById(id) {
 export async function fetchAdminTeamMembers() {
   const res = await axios({ url: API_URL.GET_ADMIN_TEAM_MEMBERS.url, method: API_URL.GET_ADMIN_TEAM_MEMBERS.type });
   return res.data;
-}
-
-// Get the team members who can manage a project
-export async function fetchProjectManagers() {
-  const members = await fetchTeamMembers();
-  return members.filter((member) => isProjectManagerRole(member.team_role));
 }
 
 // Add a team member

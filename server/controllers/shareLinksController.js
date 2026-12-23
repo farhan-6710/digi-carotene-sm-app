@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
-import { getTeamMember } from "../lib/getTeamMember";
 import { PLAN_NOT_FOUND } from "../lib/planColumns";
+import { getTeamMember } from "../lib/signedInUser";
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 

@@ -1,7 +1,7 @@
 import { TaskDetailCard } from "@/components/tasks/TaskDetailCard";
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { CLIENT_NAME_SUFFIX } from "@/constants/tasks/taskDrawer";
 

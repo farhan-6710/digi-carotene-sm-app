@@ -1,8 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { toTaskData } from "@/utils/tasks/taskFormData";
-import { emptyTaskFormValues } from "@/utils/tasks/taskFormUtils";
+import { toTaskData, emptyTaskFormValues } from "@/utils/tasks/taskFormUtils";
 
 const validEta = {
   year: 2026,

@@ -7,8 +7,9 @@ import {
   subMonths,
 } from "date-fns";
 
-export function resolveDateFiltersRange(filter, referenceDate = new Date()) {
-  const today = endOfDay(referenceDate);
+// The first and last day of the chosen period, or null for "All"
+export function resolveDateFiltersRange(filter) {
+  const today = endOfDay(new Date());
 
   if (filter.mode === "all") {
     return null;
@@ -43,6 +44,7 @@ export function resolveDateFiltersRange(filter, referenceDate = new Date()) {
   };
 }
 
+// The chosen period in words, for the text above numbers
 export function formatDateFiltersLabel(filter) {
   if (filter.mode === "all") {
     return "All";
@@ -64,6 +66,7 @@ export function formatDateFiltersLabel(filter) {
   return `${format(filter.from, "MMM d, yyyy")} – ${format(filter.to, "MMM d, yyyy")}`;
 }
 
+// The text on the calendar button: the chosen days, or what the button does
 export function formatDateFiltersRangeButtonLabel(filter) {
   if (filter.mode === "range") {
     return formatDateFiltersLabel(filter);

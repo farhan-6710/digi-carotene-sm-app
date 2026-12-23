@@ -17,10 +17,7 @@ export function DeleteAssignmentRuleDialog({ rule, onClose }) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES });
       onClose();
     },
-    onError: (error) => {
-      showToast("error", error.message);
-      onClose();
-    },
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

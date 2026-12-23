@@ -1,10 +1,24 @@
-import { TASK_SHORTCUTS } from "@/constants/tasks/taskShortcuts";
-import { useTaskShortcuts } from "@/hooks/tasks/useTaskShortcuts";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useEffect, useState } from "react";
 
-/** Mounted once in the team layout; opens with `?`. */
+import { TASK_SHORTCUTS, SHORTCUTS_HELP_KEY } from "@/constants/tasks/taskShortcuts";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
+
+// Mounted once in the team layout; opens with `?`
 export function TaskShortcutsSheet() {
-  const { isOpen, setIsOpen } = useTaskShortcuts();
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key !== SHORTCUTS_HELP_KEY || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.target instanceof Element && event.target.closest(TYPING_SELECTOR)) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      event.preventDefault();
+      setIsOpen(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>

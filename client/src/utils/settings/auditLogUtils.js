@@ -1,5 +1,5 @@
 import { LEAD_DEAL_TYPE_LABELS } from "@/constants/crm/leadFormOptions";
-import { BUSINESS_TIMEZONE } from "@/constants/crm/leadOutcomes";
+import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { CLIENT_LIFECYCLE_LABELS } from "@/constants/clients/clientAccount";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
@@ -20,7 +20,8 @@ const rupees = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-export function formatIstDateTime(iso) {
+// "3 Dec 2026, 7:30 pm IST"
+export function formatAuditTime(iso) {
   return `${istDateTime.format(new Date(iso))} IST`;
 }
 
@@ -34,7 +35,7 @@ export function auditActionLabel(field) {
   return AUDIT_ACTION_LABELS[field] ?? field.replace(/_/g, " ");
 }
 
-/** Turns a stored audit value (ids, keys, numbers) into readable text. */
+// Turns a stored audit value (ids, keys, numbers) into readable text.
 export function formatAuditValue(field, value, lookups) {
   if (value === null || value === "") return "—";
   if (field === "owner") return lookups.memberName(value) ?? "Unknown member";
@@ -50,7 +51,7 @@ export function formatAuditValue(field, value, lookups) {
   return value;
 }
 
-/** Create/delete rows carry the record name, not a before → after change. */
+// Create/delete rows carry the record name, not a before → after change.
 export function isChangeRow(field) {
   return !["created", "deleted", "restored", "purged"].includes(field);
 }

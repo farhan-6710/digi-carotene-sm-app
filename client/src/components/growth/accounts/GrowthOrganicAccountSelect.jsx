@@ -2,42 +2,37 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import {
-  ORGANIC_PLATFORM_BADGE_CLASS,
-  ORGANIC_PLATFORM_LIST_ORDER,
-} from "@/constants/growth/shared/growthPlatformConfig";
-import { useGrowthSelectedAccount } from "@/hooks/growth/shared/useGrowthSelectedAccount";
+import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
-import { writeOrganicAccountIdForPlatform } from "@/utils/growth/content/organicAccountSelection";
-import { organicPlatformLabel } from "@/utils/growth/shared/platformConfig";
+import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/growthPlatforms";
 
+// Chooses the Instagram or Facebook account of the page
 export function GrowthOrganicAccountSelect() {
   const {
     accounts,
     accountId,
     setAccountId,
-    activeAccount,
     isLoading,
-  } = useGrowthSelectedAccount();
+  } = useGrowthSelectedOrganicAccount();
   const [searchParams] = useSearchParams();
 
   const options = useMemo(() => {
     const sorted = [...accounts].sort((a, b) => {
       const platformDiff =
-        ORGANIC_PLATFORM_LIST_ORDER.indexOf(a.platform) -
-        ORGANIC_PLATFORM_LIST_ORDER.indexOf(b.platform);
+        ORGANIC_PLATFORM_ORDER.indexOf(a.platform) -
+        ORGANIC_PLATFORM_ORDER.indexOf(b.platform);
       if (platformDiff !== 0) return platformDiff;
       return a.account_name.localeCompare(b.account_name);
     });
 
     return sorted.map((account) => {
-      const platformName = organicPlatformLabel(account.platform);
+      const platformName = PLATFORM_LABEL[account.platform];
       return {
         value: account.id,
         label: account.account_name,
         group: platformName,
         badge: (
-          <span className={ORGANIC_PLATFORM_BADGE_CLASS[account.platform]}>
+          <span className={PLATFORM_TEXT_CLASS[account.platform]}>
             {platformName}
           </span>
         ),
@@ -52,11 +47,6 @@ export function GrowthOrganicAccountSelect() {
     if (searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM) === accountId) return;
     setAccountId(accountId);
   }, [accountId, searchParams, setAccountId]);
-
-  useEffect(() => {
-    if (!activeAccount) return;
-    writeOrganicAccountIdForPlatform(activeAccount.platform, activeAccount.id);
-  }, [activeAccount]);
 
   return (
     <div className="w-full sm:w-72">

@@ -34,7 +34,7 @@ export const TIMELINE_EMPTY_MESSAGES = {
   system: "No stage or owner changes yet.",
 };
 
-/** Icon chip colour per timeline kind; system rows stay muted so people's work stands out. */
+// Icon chip colour per timeline kind; system rows stay muted so people's work stands out
 export const TIMELINE_ICON_CLASS = {
   note: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
   call: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
@@ -46,5 +46,5 @@ export const TIMELINE_ICON_CLASS = {
   audit: "bg-muted text-muted-foreground",
 };
 
-/** Most open items listed in the lead sidebar's "Up next" card. */
+// Most open items listed in the lead sidebar's "Up next" card
 export const OPEN_ITEMS_LIMIT = 5;

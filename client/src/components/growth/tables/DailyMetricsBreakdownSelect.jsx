@@ -4,8 +4,9 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { campaignDemographicBreakdownOptions } from "@/constants/growth/campaigns/campaignDemographicBreakdown";
+import { campaignDemographicBreakdownOptions } from "@/constants/growth/campaigns/campaignTables";
 
+// Chooses how a table is split: age, gender, both, or placement
 export function DailyMetricsBreakdownSelect({
   value,
   onChange,

@@ -1,31 +1,16 @@
 import { GoogleCampaignDailyMetricsTable } from "@/components/growth/google-campaigns/GoogleCampaignDailyMetricsTable";
 import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
-import { StatusBadge } from "@/components/growth/tables/tableBits";
-import { GOOGLE_CAMPAIGN_SUMMARY_KPI_IDS } from "@/constants/growth/campaigns/googleCampaignDetailLayout";
-import {
-  GOOGLE_CAMPAIGN_KPI_DEFS,
-  GOOGLE_CAMPAIGN_TYPE_LABEL,
-} from "@/constants/growth/campaigns/googleCampaignTypeMatrix";
-import { buildGoogleCampaignKpiValues } from "@/utils/growth/campaigns/googleCampaignKpiValues";
-import { formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiFormat";
-import {
-  googleCampaignChildEntityLabel,
-  googleCampaignRenderableKpis,
-  resolveGoogleCampaignType,
-} from "@/utils/growth/campaigns/resolveGoogleCampaignType";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
+import { googleCampaignChildEntityLabel, resolveGoogleCampaignType } from "@/utils/growth/campaigns/campaignTypeUtils";
+import { GOOGLE_CAMPAIGN_TYPE_LABEL, GOOGLE_CORE_KPI_IDS, GOOGLE_KPIS } from "@/constants/growth/campaigns/googleKpis";
+import { buildGoogleKpiValues, formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
 
 // The card of one Google campaign: the numbers that fit its type, then its ad groups and days
 export function GoogleCampaignProfileCard({ view, adAccountId, periodLabel = "All time" }) {
   const typeId = resolveGoogleCampaignType(view.objective);
   const typeLabel = GOOGLE_CAMPAIGN_TYPE_LABEL[typeId];
   const childEntity = googleCampaignChildEntityLabel(typeId);
-  const values = buildGoogleCampaignKpiValues(view);
-  const renderableIds = new Set(
-    googleCampaignRenderableKpis(typeId).map((def) => def.id),
-  );
-  const summaryKpis = GOOGLE_CAMPAIGN_SUMMARY_KPI_IDS.filter((id) =>
-    renderableIds.has(id),
-  ).map((id) => GOOGLE_CAMPAIGN_KPI_DEFS[id]);
+  const values = buildGoogleKpiValues(view);
 
   const details = [
     { label: "Ad account", value: view.account_name },
@@ -53,7 +38,7 @@ export function GoogleCampaignProfileCard({ view, adAccountId, periodLabel = "Al
         </div>
 
         <div className="grid md:grid-cols-2 md:divide-x md:divide-border">
-          {summaryKpis.map((kpi) => (
+          {GOOGLE_CORE_KPI_IDS.map((id) => GOOGLE_KPIS[id]).map((kpi) => (
             <div
               key={kpi.id}
               className="flex items-center justify-between gap-4 border-b border-border px-4 py-2.5 sm:px-5"

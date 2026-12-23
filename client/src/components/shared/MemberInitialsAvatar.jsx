@@ -6,6 +6,7 @@ const sizeClasses = {
   md: "size-10 text-sm",
 };
 
+// A circle with the initials of a team member
 export function MemberInitialsAvatar({
   name,
   size = "sm",

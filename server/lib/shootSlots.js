@@ -1,5 +1,5 @@
+import { isDate } from "./dates";
 import { clockInIndia, dateInIndia } from "./indiaTime";
-import { isDate } from "./isDate";
 
 // The booking rules. The booking calendar in the client has the same numbers, to show only free times.
 // The database checks the travel time too

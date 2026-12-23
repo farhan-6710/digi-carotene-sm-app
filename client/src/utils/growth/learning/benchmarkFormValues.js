@@ -1,17 +1,13 @@
+import { compareWithTarget } from "@/utils/growth/learning/gapStatus";
 import {
   BENCHMARK_DEFAULT_LOOKBACK_DAYS,
   BENCHMARK_DEFAULT_METHOD,
   BENCHMARK_DEFAULT_MIN_RESULTS,
   BENCHMARK_DEFAULT_WINDOW_DAYS,
-} from "@/constants/growth/learning/campaignLearning";
-import {
-  computeFrequencyRangeGap,
-  frequencyRangeMid,
-  readFrequencyRange,
-} from "@/utils/growth/learning/gapStatus";
+} from "@/constants/growth/learning/learning";
 import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
 
-/** KPIs over the last 7 days (today included). */
+// KPIs over the last 7 days (today included)
 export function currentWindowKpis(dailyRows) {
   const today = new Date().toISOString().slice(0, 10);
   const from = new Date(`${today}T00:00:00Z`);
@@ -21,34 +17,14 @@ export function currentWindowKpis(dailyRows) {
   return kpisFromMetricRows(rows);
 }
 
-/** Current value, target (band mid for frequency) and gap for one row of the preview table. */
+// One row of the preview table: the last 7 days against the target
 export function benchmarkPreviewRow(key, current7d, previewValues, direction) {
   const current = readKpiValue(current7d, key);
-  const freqRange =
-    key === "frequency"
-      ? readFrequencyRange(previewValues)
-      : null;
-  const target =
-    key === "frequency"
-      ? frequencyRangeMid(freqRange)
-      : readKpiValue(previewValues, key);
-  let gap = null;
-  if (key === "frequency" && current !== null && freqRange) {
-    gap = computeFrequencyRangeGap(
-      current,
-      freqRange.min,
-      freqRange.max,
-    );
-  } else if (target !== null && current !== null && target !== 0) {
-    gap =
-      direction === "lower"
-        ? (target - current) / target
-        : (current - target) / target;
-  }
-  return { current, freqRange, target, gap };
+  const { range, target, gap } = compareWithTarget(key, current, previewValues, direction);
+  return { current, freqRange: range, target, gap };
 }
 
-/** What is sent to the server: auto-only fields are cleared for manual / client targets. */
+// What is sent to the server: auto-only fields are cleared for manual / client targets
 export function buildBenchmarkSaveFields(form, preview, previewValues) {
   const { mode } = form;
   return {
@@ -69,7 +45,7 @@ export function buildBenchmarkSaveFields(form, preview, previewValues) {
   };
 }
 
-/** Form fields start from the current benchmark, else the auto defaults. */
+// Form fields start from the current benchmark, else the auto defaults
 export function initialBenchmarkForm(benchmark) {
   return {
     mode: benchmark?.mode ?? "auto",

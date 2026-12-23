@@ -91,7 +91,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
 - The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
 - Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
-- Until go-live the live site still uses the edge functions `growth-proxy` and `gemini-proxy`, with the same access ([DEPLOY](./DEPLOY.md#edge-functions-of-the-live-site)).
+- Until go-live the old site still uses the edge functions `growth-proxy` and `gemini-proxy`, with the same access ([DEPLOY](./DEPLOY.md#edge-functions-of-the-old-site)).
 - Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 

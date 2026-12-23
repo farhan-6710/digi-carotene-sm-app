@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { DeleteAttachmentDialog } from "@/components/tasks/DeleteAttachmentDialog";
 import { AttachmentItem } from "@/components/tasks/AttachmentItem";
 import { FileDropZone } from "@/components/tasks/FileDropZone";
 import { TaskPanel } from "@/components/tasks/TaskPanel";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { MAX_ATTACHMENT_BYTES } from "@/constants/tasks/attachments";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { deleteTaskAttachment, fetchTaskAttachments } from "@/services/tasks/taskAttachmentsService";
+import { fetchTaskAttachments } from "@/services/tasks/taskAttachmentsService";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { showToast } from "@/utils/shared/showToast";
 import { canDeleteAttachment, formatFileSize } from "@/utils/tasks/attachmentFiles";
@@ -43,16 +43,6 @@ export function TaskAttachments({ task }) {
     },
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: deleteTaskAttachment,
-    onSuccess: async () => {
-      await reload();
-      showToast("success", "File deleted.");
-    },
-    onError: (error) => showToast("error", error.message),
-    onSettled: () => setToDelete(null),
-  });
-
   const viewer = { teamMemberId, isManager: isAdminOrManagerRole(teamRole) };
 
   return (
@@ -70,20 +60,10 @@ export function TaskAttachments({ task }) {
             attachment={file}
             canDelete={canDeleteAttachment(file, viewer)}
             onDelete={setToDelete}
-            isDeleting={deleteMutation.isPending && deleteMutation.variables === file.id}
           />
         ))}
       </ul>
-      <ConfirmationModal
-        open={Boolean(toDelete)}
-        onOpenChange={(open) => (open ? undefined : setToDelete(null))}
-        title="Delete this file?"
-        description={`"${toDelete?.file_name ?? ""}" will be removed from the task.`}
-        confirmLabel="Delete"
-        confirmVariant="destructive"
-        loading={deleteMutation.isPending}
-        onConfirm={() => deleteMutation.mutate(toDelete.id)}
-      />
+      <DeleteAttachmentDialog file={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
     </TaskPanel>
   );
 }

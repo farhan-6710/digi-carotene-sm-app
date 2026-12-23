@@ -1,5 +1,5 @@
 import { SalesKpiTile } from "@/components/crm/overview/SalesKpiTile";
-import { SALES_KPI_STRIP_CLASS, SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/crm/salesDashboard";
+import { SALES_KPI_GRID_CLASS, SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/crm/salesOverview";
 import {
   formatDays,
   formatDelta,
@@ -9,7 +9,7 @@ import {
 } from "@/utils/crm/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 
-/** Period results: volume, conversion, value and speed. */
+// Period results: volume, conversion, value and speed
 export function SalesKpiGrid({ metrics, scope }) {
   const { kpis } = metrics;
   const delta = formatDelta(kpis.newLeads, kpis.previousNewLeads);
@@ -17,7 +17,7 @@ export function SalesKpiGrid({ metrics, scope }) {
   const speed = kpis.speedToLeadHours;
 
   return (
-    <div className={SALES_KPI_STRIP_CLASS}>
+    <div className={SALES_KPI_GRID_CLASS}>
       <SalesKpiTile
         label="New leads"
         value={String(kpis.newLeads)}

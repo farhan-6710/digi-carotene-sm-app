@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -42,6 +43,7 @@ export function AddPicklistValueForm({ type }) {
         />
       </label>
       <Button type="submit" disabled={!label.trim() || addMutation.isPending}>
+        {addMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
         Add
       </Button>
     </form>

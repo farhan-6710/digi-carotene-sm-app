@@ -28,7 +28,7 @@ export function useContentCard(props) {
   const save = (next) =>
     onSave(content, toContentData(next, { editingDetails, canEditShootCompleted }));
 
-  /** Runs one save-like action, unless one is running. `onError` restores the form. */
+  // Runs one save-like action, unless one is running. `onError` restores the form.
   const runAction = async (task, onError) => {
     if (isSaving) return;
     setIsSaving(true);
@@ -72,7 +72,7 @@ export function useContentCard(props) {
         () => !isDraft && resetForm(),
       );
     },
-    /** Approval changes save at once unless the card is being edited. */
+    // Approval changes save at once unless the card is being edited.
     changeApproval: (field, status) => {
       const next = { ...values, [field]: status };
       setValues(next);

@@ -14,6 +14,7 @@ import {
 } from "@/constants/routes/projectsRoutes";
 import { ClientProjectsGroup } from "@/components/projects/ClientProjectsGroup";
 
+// The projects of a client, one list per kind, on the client page of the team portal
 export function ClientProjectsSection({
   projects,
   devProjects,

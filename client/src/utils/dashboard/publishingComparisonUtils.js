@@ -1,15 +1,15 @@
 import { format, getDaysInMonth, subMonths } from "date-fns";
 
-/** A month as `{ year, month }`, with January as 1. */
+// A month as `{ year, month }`, with January as 1.
 export const toMonth = (date) => ({ year: date.getFullYear(), month: date.getMonth() + 1 });
 
-/** The months to compare at first: this month and the one before it. */
+// The months to compare at first: this month and the one before it.
 export const getFirstMonths = (today = new Date()) => ({
   primary: toMonth(today),
   compare: toMonth(subMonths(today, 1)),
 });
 
-/** Day-of-month for chart buckets — schedule day, same as the posts calendar. */
+// Day-of-month for chart buckets — schedule day, same as the posts calendar.
 function publishingDayOfMonth(post) {
   const date = post.to_be_posted_date;
   if (!date || date.length < 10) {
@@ -39,7 +39,7 @@ function countPostedByDayOfMonth(posts) {
   return counts;
 }
 
-/** Both months day by day, as many days as the longer one has. */
+// Both months day by day, as many days as the longer one has.
 export function buildPublishingComparisonChart({ primary, compare, primaryPosts, comparePosts }) {
   const primaryDate = new Date(primary.year, primary.month - 1, 1);
   const compareDate = new Date(compare.year, compare.month - 1, 1);
@@ -79,7 +79,7 @@ export function buildPublishingComparisonChart({ primary, compare, primaryPosts,
   };
 }
 
-/** "+12.5% vs Nov 2026", or null when there is nothing to compare. */
+// "+12.5% vs Nov 2026", or null when there is nothing to compare.
 export function formatGrowthLabel(growthPercent, compareLabel) {
   if (growthPercent === null) return null;
   const rounded = Math.round(growthPercent * 10) / 10;

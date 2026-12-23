@@ -3,8 +3,8 @@ import { useMemo, useState } from "react";
 import { MULTI_SELECT_PREVIEW_LIMIT } from "@/constants/shared/formControls";
 import { groupOptionRows } from "@/utils/shared/optionRows";
 
-/** Open state, select-all and the trigger summary for `MultiSelect`. */
-export function useMultiSelect({ value, onChange, options, onOpenChange, excludeValues, fallbackSelectedLabel }) {
+// Open state, select-all and the trigger summary for `MultiSelect`.
+export function useMultiSelect({ value, onChange, options, onOpenChange, excludeValues }) {
   const [open, setOpen] = useState(false);
   const handleOpenChange = (nextOpen) => {
     setOpen(nextOpen);
@@ -28,8 +28,8 @@ export function useMultiSelect({ value, onChange, options, onOpenChange, exclude
 
   const selectedLabels = useMemo(() => {
     const labelByValue = new Map(options.map((option) => [option.value, option.label]));
-    return value.map((selectedValue) => labelByValue.get(selectedValue) ?? fallbackSelectedLabel);
-  }, [fallbackSelectedLabel, options, value]);
+    return value.map((selectedValue) => labelByValue.get(selectedValue) ?? "Selected");
+  }, [options, value]);
   const selectedSummary = selectedLabels.join(", ");
   const selectedPreview =
     selectedLabels.length > MULTI_SELECT_PREVIEW_LIMIT

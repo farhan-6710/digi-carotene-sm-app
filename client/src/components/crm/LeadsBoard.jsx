@@ -8,7 +8,7 @@ import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 
-/** Kanban (spec E1-S2). Desktop: all columns side by side. Mobile: stage picker + one column. */
+// Kanban (spec E1-S2). Desktop: all columns side by side. Mobile: stage picker + one column
 export function LeadsBoard({ leads, isLoading, showClosed, onShowClosedChange, canDrag, onMove }) {
   const { stages } = useCrmConfig();
   const [draggingId, setDraggingId] = useState(null);

@@ -3,7 +3,7 @@ import { GrowthDetailStat } from "@/components/growth/detail/GrowthDetailStat";
 import { GoogleCampaignProfileCard } from "@/components/growth/google-campaigns/GoogleCampaignProfileCard";
 import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
 import { CampaignDailyMetricsTable } from "@/components/growth/tables/CampaignDailyMetricsTable";
-import { StatusBadge } from "@/components/growth/tables/tableBits";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
 import { CAMPAIGN_DETAIL_STAT_ITEMS } from "@/constants/growth/campaigns/campaignDetailStats";
 import { formatDetailStatValue } from "@/utils/growth/shared/detailStatFormat";
 import { formatCampaignObjective } from "@/utils/growth/shared/formatters";

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { StatCardTrend } from "@/components/shared/StatCardTrend";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-/** Label and icon, big value, short description and optional trend. */
+// Label and icon, big value, short description and optional trend.
 export function StatCardContent({ card, isLoading }) {
   const Icon = card.icon;
   const tooltipText = card.descriptionTooltip ?? (card.description ? `${card.label}\n${card.description}` : null);

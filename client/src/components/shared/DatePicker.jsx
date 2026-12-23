@@ -15,8 +15,8 @@ import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParam
 const triggerClassName =
   "h-auto w-full justify-start gap-2 rounded-lg border border-ring/60 bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs hover:bg-muted/50 dark:border-input dark:bg-muted/40";
 
+// A button that shows the chosen day and opens a calendar
 export function DatePicker({
-  id,
   label,
   value,
   onChange,
@@ -24,7 +24,6 @@ export function DatePicker({
   placeholder = "Select date",
   clearable = false,
   onClear,
-  className,
 }) {
   const [open, setOpen] = useState(false);
   const selectedDate = parseUrlDateParam(value || null);
@@ -37,14 +36,13 @@ export function DatePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          id={id}
           type="button"
           variant="outline"
           disabled={disabled}
-          className={cn(triggerClassName, className)}
+          className={triggerClassName}
         >
           <CalendarIcon className="size-3.5 opacity-70" aria-hidden="true" />
-          <span className={cn(!selectedDate && "text-muted-foreground")}>
+          <span className={cn("truncate", !selectedDate && "text-muted-foreground")}>
             {displayValue}
           </span>
         </Button>

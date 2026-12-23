@@ -9,7 +9,7 @@ function displayValue(entry, value, helpers) {
   return value;
 }
 
-/** One readable line, e.g. "Owner: Ravi → Priya" or "Lead created". */
+// One readable line, e.g. "Owner: Ravi → Priya" or "Lead created"
 export function formatAuditEntry(entry, helpers) {
   const label = AUDIT_FIELD_LABELS[entry.field] ?? entry.field;
   if (["created", "deleted", "restored", "purged"].includes(entry.field)) {

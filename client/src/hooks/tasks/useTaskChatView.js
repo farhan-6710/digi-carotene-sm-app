@@ -8,7 +8,7 @@ import { groupCommentThreads } from "@/utils/tasks/taskCommentThreads";
 import { keysInThreads } from "@/utils/tasks/taskKeyUtils";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
-/** Scroll, edit-focus, mentions and composer keyboard wiring for TaskChat. */
+// Scroll, edit-focus, mentions and composer keyboard wiring for TaskChat
 export function useTaskChatView({
   messages,
   currentTeamMemberId,

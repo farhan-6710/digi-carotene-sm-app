@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 
-/** Follow-up health right now (not period-bound), as one actionable line instead of three cards. */
+// Follow-up health right now (not period-bound), as one actionable line instead of three cards
 export function SalesAttentionBanner({ metrics, scope }) {
   const { overdue, dueToday, noNextStep } = metrics.health;
   const items = [

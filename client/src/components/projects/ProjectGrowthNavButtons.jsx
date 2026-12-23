@@ -3,7 +3,7 @@ import { BarChart3, Megaphone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-/** Links to this project's client in Growth (content and campaigns). */
+// Links to this project's client in Growth (content and campaigns).
 export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyticsHref }) {
   return (
     <>

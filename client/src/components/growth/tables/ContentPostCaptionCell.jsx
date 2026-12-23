@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-/** Thumbnail and caption; the caption links to the post detail when `href` is set. */
+// Thumbnail and caption; the caption links to the post detail when `href` is set
 export function ContentPostCaptionCell({ row, href }) {
   return (
     <div className="min-w-0 text-sm font-medium text-foreground">

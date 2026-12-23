@@ -1,20 +1,14 @@
+import { median } from "@/utils/growth/learning/autoBenchmarkDates";
 import {
+  LEARNING_RATIO_KPI_KEYS,
   IDEAL_BENCHMARK_DENSE_SHARE,
   IDEAL_BENCHMARK_MIN_DAYS,
   IDEAL_BENCHMARK_NUDGE,
-} from "@/constants/growth/learning/campaignLearning";
+} from "@/constants/growth/learning/learning";
 import { kpiDirection } from "@/utils/growth/learning/defaultCampaignKpis";
 import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
 
-function median(sorted) {
-  const mid = Math.floor(sorted.length / 2);
-  if (sorted.length % 2 === 0) {
-    return (sorted[mid - 1] + sorted[mid]) / 2;
-  }
-  return sorted[mid];
-}
-
-/** Tightest slice that holds half the days — where the line actually sits. */
+// Tightest slice that holds half the days — where the line actually sits
 function shortestHalf(sorted) {
   const count = Math.max(1, Math.ceil(sorted.length * IDEAL_BENCHMARK_DENSE_SHARE));
   let start = 0;
@@ -35,7 +29,7 @@ function shortestHalf(sorted) {
   };
 }
 
-/** A little better than the cluster, still inside the band the chart occupies. */
+// A little better than the cluster, still inside the band the chart occupies
 function nudgeTowardBetter(band, direction) {
   if (direction === "lower") {
     const nudged = band.center * (1 - IDEAL_BENCHMARK_NUDGE);
@@ -46,18 +40,12 @@ function nudgeTowardBetter(band, direction) {
 }
 
 function roundIdeal(key, value) {
-  if (
-    key === "ctr" ||
-    key === "conversion_rate" ||
-    key === "search_impression_share"
-  ) {
-    return Number(value.toFixed(4));
-  }
+  if (LEARNING_RATIO_KPI_KEYS.has(key)) return Number(value.toFixed(4));
   if (key === "frequency") return Number(value.toFixed(3));
   return Number(value.toFixed(2));
 }
 
-/** Every stored day up to today. The 7/14/30 filter must not be applied before this. */
+// Every stored day up to today. The 7/14/30 filter must not be applied before this
 function rowsForBenchmark(rows) {
   const today = new Date().toISOString().slice(0, 10);
   return rows.filter((row) => row.metric_date.slice(0, 10) <= today);
@@ -73,11 +61,8 @@ function dailyValues(rows, key) {
   return values;
 }
 
-/**
- * Default targets from all stored days for this campaign, ad set, or ad.
- * Densest half of daily values, then a small nudge toward better.
- * Frequency keeps the band itself (too low is not better).
- */
+// Default targets from all stored days for this campaign, ad set, or ad. Densest half of daily values, then a small
+// nudge toward better. Frequency keeps the band itself (too low is not better)
 export function idealBenchmarkValues(dailyRows, keys) {
   const recent = rowsForBenchmark(dailyRows);
   const values = {};

@@ -9,6 +9,7 @@ import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuse
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import { addDays, istDate, weekStart } from "@/utils/tasks/taskFilters";
 
+// The due group a task belongs to
 export function dueBucket(task, now) {
   if (!task.eta_date || !task.eta_time) return "no_date";
   if (isTaskOverdue(task, now)) return "overdue";
@@ -22,7 +23,7 @@ export function dueBucket(task, now) {
   return "later";
 }
 
-/** A task with several assignees is listed once, under the first. */
+// A task with several assignees is listed once, under the first
 const assigneeName = (task) => task.assignees.find((a) => a.team_member)?.team_member?.member_name ?? UNASSIGNED_LABEL;
 const projectName = (task) => task.projects?.project_name ?? NO_PROJECT_LABEL;
 
@@ -32,7 +33,7 @@ function ordered(tasks, ids, labels, keyOf) {
     .filter((group) => group.tasks.length > 0);
 }
 
-/** By name, A to Z, with the empty bucket last. */
+// By name, A to Z, with the empty bucket last
 function byName(tasks, nameOf, emptyLabel) {
   const names = [...new Set(tasks.map(nameOf))].sort((a, b) =>
     a === emptyLabel ? 1 : b === emptyLabel ? -1 : a.localeCompare(b),
@@ -40,7 +41,7 @@ function byName(tasks, nameOf, emptyLabel) {
   return names.map((name) => ({ id: name, label: name, tasks: tasks.filter((task) => nameOf(task) === name) }));
 }
 
-/** Splits already filtered and sorted tasks into groups; the order inside a group is kept. */
+// Splits already filtered and sorted tasks into groups; the order inside a group is kept
 export function groupTasks(tasks, groupBy, now) {
   switch (groupBy) {
     case "status":

@@ -3,10 +3,8 @@ import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
 const hasValue = (row) => Boolean(row.value) || Boolean(row.list?.length);
 
-/**
- * Sidebar sections. Phone, email, company, city, owner and value live in the header,
- * so only the rest is listed here; empty rows are dropped (see missingLeadFields).
- */
+// Sidebar sections. Phone, email, company, city, owner and value live in the header, so only the rest is listed here;
+// empty rows are dropped (see missingLeadFields)
 export function buildDetailSections(lead, label) {
   const services = lead.service_interest.map((key) => label("service", key));
   const sections = [
@@ -35,7 +33,7 @@ export function buildDetailSections(lead, label) {
   return sections.map((section) => ({ ...section, rows: section.rows.filter(hasValue) }));
 }
 
-/** Key fields that are still blank, so the team knows what to ask for next. */
+// Key fields that are still blank, so the team knows what to ask for next
 export function missingLeadFields(lead, label) {
   const checks = [
     { label: "Phone", value: lead.phone },

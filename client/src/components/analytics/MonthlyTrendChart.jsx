@@ -15,6 +15,7 @@ const chartConfig = {
   notPosted: { label: "Editing", color: "var(--status-editing)" },
 };
 
+// A card with stacked bars: the posts of each month by status
 export function MonthlyTrendChart({
   title,
   description,

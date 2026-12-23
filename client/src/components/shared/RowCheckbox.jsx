@@ -1,6 +1,7 @@
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { Checkbox } from "@/components/ui/checkbox";
 
+// The check box of a table row. Ticking it does not open the row
 export function RowCheckbox({
   checked,
   onCheckedChange,

@@ -9,7 +9,7 @@ import {
   filterRowsByRange,
   rangeNote,
 } from "@/utils/growth/learning/learningRange";
-import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 // What a learning tab shows: the cards and the chart for the chosen period, against the active benchmark.
 // Without a benchmark the targets come from the full history
@@ -33,7 +33,6 @@ export function buildCampaignLearningView({ learning, account, rangeDays, chartK
       key,
       primary: key === kpi_config.primary_kpi,
       currentRows,
-      allDailyRows: days,
       targets,
       isDefault,
       minResults: kpi_config.min_results,
@@ -48,7 +47,7 @@ export function buildCampaignLearningView({ learning, account, rangeDays, chartK
     minResults: kpi_config.min_results,
   });
 
-  // Same window as KPI cards — chart used to ignore rangeDays and looked empty/odd.
+  // The chart shows the same days as the cards
   const chartSource = [...currentRows].sort((a, b) =>
     a.metric_date.localeCompare(b.metric_date),
   );

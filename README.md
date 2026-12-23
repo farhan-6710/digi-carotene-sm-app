@@ -12,7 +12,7 @@ Team and client portal for Digi Carotene, a digital marketing agency.
 
 ## Stack
 
-React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. Static hosting on Hostinger; every push to `main` goes live.
+React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. The client runs on Vercel and the server on Render ([hosting](docs/DEPLOY.md)).
 
 ## Setup
 
@@ -50,16 +50,15 @@ Open http://localhost:5173. Google sign-in works only on that port.
 |------|-------|---------|-------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
 | `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
-| `VITE_API_URL` | the client build | address of the server; `http://localhost:4000` without it | — |
+| `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
 | `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env`; for the live site also an edge function secret | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
 | `META_SYSTEM_USER_TOKEN` | `server/.env`; for the live site also an edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
 | `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
-| `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` | GitHub Actions secrets | deploy | Hostinger hPanel |
 
-The live site still has its own keys until go-live: [DEPLOY](docs/DEPLOY.md#keys).
+Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)). The old site on Hostinger has its own until it is removed.
 
 ## Database
 
@@ -90,14 +89,15 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 ```
 client/               the app, with its own package.json
   brand_manifest.js   brand values
-  public/             copied into the build as is (icons, .htaccess)
+  public/             copied into the build as is
   src/                app, pages, components, services, hooks, utils, constants, providers, lib
   test/               Vitest tests, one folder per area
 server/               the Express server, with its own package.json
-  index.js            starts it, lists the routes, turns errors into messages
+  index.js, app.js    opens the port; the server itself, with its routes
   routes/ controllers/ lib/ growth/ assistant/ test/
 supabase/             migrations
 scripts/              old migrations
+vercel.json           how Vercel builds the client
 docs/                 documentation
 ```
 

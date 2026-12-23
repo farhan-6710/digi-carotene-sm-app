@@ -1,6 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember, isAdminOrManager } from "../lib/getTeamMember";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
+import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
 const TABLE = "shoot_bookings";
 const COLUMNS = `id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at,
@@ -38,7 +38,7 @@ export async function getShootBusySlots(_req, res) {
 
 // Mark a booked shoot as completed or cancelled: { status }.
 // A client can only cancel, and only before the shoot starts
-export async function updateShootStatus(req, res) {
+export async function updateShootBookingStatus(req, res) {
   const { status } = req.body;
   if (!["completed", "cancelled"].includes(status)) return res.status(400).json({ error: "Pick a status from the list." });
 

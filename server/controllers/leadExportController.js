@@ -1,6 +1,6 @@
-import { isId } from "../lib/checkId";
+import { isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { canImportLeads, getTeamMember } from "../lib/getTeamMember";
+import { canImportLeads, getTeamMember } from "../lib/signedInUser";
 
 // The ids of a read go into its address, so they go in groups
 const GROUP_SIZE = 200;
@@ -9,7 +9,7 @@ const GROUP_SIZE = 200;
 // The browser makes the file. Answers [{ lead_id, to_stage, changed_at }]
 export async function exportLeads(req, res) {
   const { ids } = req.body;
-  if (!Array.isArray(ids) || !ids.length || !ids.every(isId)) {
+  if (!isIdList(ids) || !ids.length) {
     return res.status(400).json({ error: "There are no leads to export." });
   }
   const member = await getTeamMember(res.locals);

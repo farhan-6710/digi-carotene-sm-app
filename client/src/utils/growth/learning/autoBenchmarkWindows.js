@@ -1,8 +1,8 @@
-import { BENCHMARK_DEFAULT_LOOKBACK_DAYS } from "@/constants/growth/learning/campaignLearning";
+import { BENCHMARK_DEFAULT_LOOKBACK_DAYS } from "@/constants/growth/learning/learning";
 import { addDays, median } from "@/utils/growth/learning/autoBenchmarkDates";
 import { totalSpend } from "@/utils/growth/learning/kpiFromMetrics";
 
-/** Every day of the lookback, ending 3 days ago (newer days may still be incomplete). */
+// Every day of the lookback, ending 3 days ago (newer days may still be incomplete)
 export function buildLookbackDates(lookbackDays = BENCHMARK_DEFAULT_LOOKBACK_DAYS) {
   const today = new Date().toISOString().slice(0, 10);
   const latestAllowed = addDays(today, -3);
@@ -17,7 +17,7 @@ export function buildLookbackDates(lookbackDays = BENCHMARK_DEFAULT_LOOKBACK_DAY
   return dates;
 }
 
-/** Median spend per full window and median daily clicks, used by the low-spend and tracking filters. */
+// Median spend per full window and median daily clicks, used by the low-spend and tracking filters
 export function windowMedians(dates, byDate, windowDays) {
   const completeDays = dates
     .map((d) => byDate.get(d))

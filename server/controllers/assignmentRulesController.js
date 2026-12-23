@@ -1,4 +1,4 @@
-import { isId } from "../lib/checkId";
+import { isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 
 const TABLE = "assignment_rules";
@@ -17,7 +17,7 @@ function findProblem({ name, conditions, strategy, member_ids, priority, active 
     return "Pick the conditions from the lists.";
   }
   if (!STRATEGIES.includes(strategy)) return "Pick a strategy from the list.";
-  if (!Array.isArray(member_ids) || !member_ids.length || !member_ids.every(isId)) return "Pick at least one member.";
+  if (!isIdList(member_ids) || !member_ids.length) return "Pick at least one member.";
   if (strategy === "fixed" && member_ids.length > 1) return "A fixed rule assigns to exactly one member.";
   if (!Number.isInteger(priority)) return "Priority must be a whole number.";
   if (typeof active !== "boolean") return "Pick active or not.";

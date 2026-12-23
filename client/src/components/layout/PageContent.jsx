@@ -7,7 +7,8 @@ import {
 } from "@/constants/layout/pageMotion";
 import { cn } from "@/lib/utils";
 
-/** Staggers each direct child on route enter. Override gap via className (e.g. space-y-6). */
+// The content of a page. Its parts appear one after the other when the page opens. className can change the space
+// between them
 export function PageContent({ className, children }) {
   return (
     <motion.div

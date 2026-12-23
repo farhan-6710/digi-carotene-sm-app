@@ -6,7 +6,7 @@ import { addDays, istDate, weekStart } from "@/utils/tasks/taskFilters";
 const DAY_MS = 86_400_000;
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
-/** Days from today to the first day of a due group. Overdue, this week, earlier and no date take no drops. */
+// Days from today to the first day of a due group. Overdue, this week, earlier and no date take no drops
 function dueDays(bucket, now) {
   const today = istDate(now.getTime());
   const monday = weekStart(today);
@@ -17,7 +17,7 @@ function dueDays(bucket, now) {
   return null;
 }
 
-/** What dropping a list row on a group changes, or null when that group takes no drops. */
+// What dropping a list row on a group changes, or null when that group takes no drops
 export function listDropTarget(groupBy, groupId, now) {
   if (groupBy === "status") {
     const status = TASK_STATUSES.find((item) => item === groupId);

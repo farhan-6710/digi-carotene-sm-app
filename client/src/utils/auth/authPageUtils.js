@@ -8,7 +8,7 @@ export function isAuthFormType(value) {
   );
 }
 
-/** Send the user back to the page they asked for, only inside their own portal. */
+// Send the user back to the page they asked for, only inside their own portal.
 export function resolveAuthRedirectPath({
   requestedPath,
   homePath,

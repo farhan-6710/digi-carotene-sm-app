@@ -1,4 +1,4 @@
-import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/constants/growth/learning/campaignLearning";
+import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/constants/growth/learning/learning";
 import {
   createKpiSettings,
   fetchAdLearning,

@@ -3,6 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { getResponsiveCardClasses } from "@/utils/site/cardVariantUtils";
 import { getServiceIcon } from "@/utils/site/publicIcons";
 
+// One service of the agency
 export function HomeServiceCard({ service, index }) {
   const Icon = getServiceIcon(service.icon);
   const classes = getResponsiveCardClasses(index);

@@ -1,76 +1,29 @@
-import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/campaignLearning";
-import { countDaysOfData } from "@/utils/growth/learning/autoBenchmarkDates";
-import { defaultKpisForCampaign, kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
-import {
-  computeFrequencyRangeGap,
-  computeGap,
-  frequencyRangeMid,
-  gapToStatus,
-  readFrequencyRange,
-} from "@/utils/growth/learning/gapStatus";
+import { BENCHMARK_DEFAULT_MIN_RESULTS } from "@/constants/growth/learning/learning";
+import { defaultKpisForCampaign } from "@/utils/growth/learning/defaultCampaignKpis";
+import { compareWithTarget, gapToStatus } from "@/utils/growth/learning/gapStatus";
 import { idealBenchmarkValues } from "@/utils/growth/learning/idealBenchmark";
-import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
+import { kpisFromMetricRows, readKpiValue, totalResults } from "@/utils/growth/learning/kpiFromMetrics";
 
+// Add to each campaign its main KPI and how far it is from its benchmark, or from the default target without one
 export function enrichCampaignRowsWithLearning(rows, metrics, benchmarks, platform) {
-  const byCampaign = new Map();
-  for (const row of metrics) {
-    const list = byCampaign.get(row.campaign_id) ?? [];
-    list.push(row);
-    byCampaign.set(row.campaign_id, list);
-  }
-
-  const benchByCampaign = new Map(
-    benchmarks.map((b) => [b.campaign_id, b]),
-  );
-
   return rows.map((row) => {
-    const campaignMetrics = byCampaign.get(row.id) ?? [];
-    const benchmark = benchByCampaign.get(row.id) ?? null;
-    const defaults = defaultKpisForCampaign(platform, row.objective);
-    const primaryKpi = defaults.primary_kpi;
-    const direction = defaults.primary_direction;
-    const currentValues = kpisFromMetricRows(campaignMetrics);
-    const current = readKpiValue(currentValues, primaryKpi);
-    const defaultValues = benchmark
-      ? null
-      : idealBenchmarkValues(campaignMetrics, [primaryKpi]);
-    const targets = benchmark?.values ?? defaultValues;
-    let benchmarkValue;
-    let gap = null;
-    if (primaryKpi === "frequency" && targets) {
-      const range = readFrequencyRange(targets);
-      benchmarkValue = frequencyRangeMid(range);
-      if (current !== null && range) {
-        gap = computeFrequencyRangeGap(current, range.min, range.max);
-      }
-    } else {
-      benchmarkValue = targets ? readKpiValue(targets, primaryKpi) : null;
-      if (current !== null && benchmarkValue !== null) {
-        gap = computeGap(current, benchmarkValue, direction);
-      }
-    }
-    const volumeOk =
-      campaignMetrics.reduce((s, r) => s + r.conversions, 0) >= 10;
-    const gapStatus =
-      benchmark || benchmarkValue !== null
-        ? gapToStatus(gap, volumeOk)
-        : null;
-    const days = countDaysOfData(campaignMetrics);
-    const learningMode = benchmark
-      ? "tracking"
-      : days < LEARNING_MIN_HISTORY_DAYS
-        ? "collecting"
-        : "collecting";
+    const days = metrics.filter((day) => day.campaign_id === row.id);
+    const benchmark = benchmarks.find((one) => one.campaign_id === row.id);
+    const { primary_kpi, primary_direction } = defaultKpisForCampaign(platform, row.objective);
+
+    const current = readKpiValue(kpisFromMetricRows(days), primary_kpi);
+    const targets = benchmark?.values ?? idealBenchmarkValues(days, [primary_kpi]);
+    const { target, gap } = compareWithTarget(primary_kpi, current, targets, primary_direction);
+    const hasEnoughResults = totalResults(days) >= BENCHMARK_DEFAULT_MIN_RESULTS;
 
     return {
       ...row,
       primaryKpiCurrent: current,
-      primaryKpiKey: primaryKpi,
-      primaryKpiLabel: kpiLabel(primaryKpi),
-      benchmarkValue,
+      primaryKpiKey: primary_kpi,
+      benchmarkValue: target,
       gap,
-      gapStatus,
-      learningMode,
+      gapStatus: benchmark || target !== null ? gapToStatus(gap, hasEnoughResults) : null,
+      learningMode: benchmark ? "tracking" : "collecting",
     };
   });
 }

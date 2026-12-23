@@ -7,6 +7,7 @@ import {
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 
+// One day in the list view of the calendar. A click opens the posts of that day
 export function PostsDaysListTableRow({
   dateLabel,
   dayLabel,

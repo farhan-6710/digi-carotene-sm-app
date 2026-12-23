@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt, parseSpend } from "../growth/metaNumbers";
+import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt } from "../growth/metaNumbers";
 import {
   extractResultActionTypes,
   parseConversions,
@@ -18,7 +18,7 @@ describe("Meta value parsing", () => {
     expect(mapCampaignStatus(undefined)).toBe("Completed");
     expect(parseMetricInt("2.6")).toBe(3);
     expect(parseMetricDecimal("1.234")).toBe(1.23);
-    expect(parseSpend("12.456")).toBe(12.46);
+    expect(parseMetricDecimal("12.456")).toBe(12.46);
   });
 
   test("delivery needs spend, impressions or clicks", () => {

@@ -10,6 +10,7 @@ import {
 } from "@/utils/auth/authUserDisplay";
 import { Button } from "@/components/ui/button";
 
+// Shows the sign-in email, with a button to set or change the password
 export function AccountPasswordCard({ user }) {
   const [dialogOpen, setDialogOpen] = useState(false);
 

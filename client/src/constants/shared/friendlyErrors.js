@@ -1,7 +1,5 @@
-/**
- * Database and network errors reworded for people. Checked in order; the first match wins.
- * Messages the app writes itself (RPCs raise readable text) match none and are shown as they are.
- */
+// Database and network errors in words for people. The first match wins. Messages that the server writes itself match none
+// and stay as they are
 export const FRIENDLY_ERRORS = [
   { pattern: /row-level security|permission denied|42501/i, text: "You don't have permission to do that." },
   { pattern: /duplicate key value|23505/i, text: "This already exists." },

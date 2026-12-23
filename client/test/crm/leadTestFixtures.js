@@ -1,4 +1,4 @@
-/** Minimal lead for unit tests; override only what a test cares about. */
+// Minimal lead for unit tests; override only what a test cares about
 export function makeTestLead(overrides = {}) {
   return {
     id: "lead-1",

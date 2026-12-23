@@ -6,7 +6,7 @@ import { ClientProjectTasksSection } from "@/components/client-portal/ClientProj
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { DevProjectProfileCard } from "@/components/projects/DevProjectProfileCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchDevProjectById } from "@/services/projects/devProjectsService";
+import { fetchDevProject } from "@/services/projects/devProjectsService";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
@@ -23,7 +23,7 @@ export function ClientDevProjectDetailPage() {
   // Fetch the project
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.DEV_PROJECT(projectId),
-    queryFn: () => fetchDevProjectById(projectId),
+    queryFn: () => fetchDevProject(projectId),
   });
   const project = projectQuery.data;
   const error = projectQuery.error?.message;

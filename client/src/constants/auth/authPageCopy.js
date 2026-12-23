@@ -1,7 +1,7 @@
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { BRAND } from "@/constants/shared/brand";
 
-/** Card heading for each `/auth` view. */
+// Card heading for each `/auth` view.
 export const AUTH_PAGE_COPY = {
   [AUTH_FORM_TYPES.login]: {
     title: "Log in",

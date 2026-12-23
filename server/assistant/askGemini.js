@@ -1,5 +1,5 @@
-import { getKey, providerError } from "../growth/providerError";
 import { ASSISTANT_NAME } from "../lib/brand";
+import { getKey, providerError } from "../lib/providerError";
 import { appendPart, readReply } from "./geminiReply";
 import { ORGANIC_TOOL_TEXTS } from "./organicToolTexts";
 import { PAID_TOOL_TEXTS } from "./paidToolTexts";

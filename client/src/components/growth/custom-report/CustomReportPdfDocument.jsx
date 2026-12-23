@@ -3,6 +3,7 @@ import { Document, Page, Text, View } from "@react-pdf/renderer";
 import { customReportPdfStyles } from "@/constants/growth/reports/customReportPdfStyles";
 import { BRAND } from "@/constants/shared/brand";
 
+// The custom report as a PDF: a part for each account, with its numbers and top posts
 export function CustomReportPdfDocument({
   data,
 }) {

@@ -3,8 +3,6 @@ export const authFormStyles = {
     "text-xs font-semibold tracking-wide text-muted-foreground uppercase",
   input:
     "h-10 rounded-lg border border-ring/60 bg-background px-3 text-sm text-foreground shadow-xs transition placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:bg-card/80 dark:border-border",
-  googleButton:
-    "h-10 w-full rounded-full border border-ring/60 bg-card text-sm font-medium text-foreground shadow-xs hover:bg-muted/50",
   oauthButton:
     "h-10 w-full rounded-full border border-ring/60 bg-card text-sm font-medium text-foreground shadow-xs hover:bg-muted/50",
   submitButton: "h-10 w-full rounded-full font-medium shadow-sm",

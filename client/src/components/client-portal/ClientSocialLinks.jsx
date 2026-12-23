@@ -5,7 +5,7 @@ import {
   YoutubeIcon,
 } from "@/constants/shared/socialIcons";
 import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
-import { formatSocialUrl } from "@/utils/shared/formatSocialUrl";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 const socialEntries = [
   { key: "instagram", label: "Instagram", Icon: InstagramIcon },
@@ -32,7 +32,7 @@ export function ClientSocialLinks({ projects }) {
       {links.map(({ key, label, Icon }) => (
         <a
           key={key}
-          href={formatSocialUrl(socials[key])}
+          href={toExternalUrl(socials[key])}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-foreground transition hover:bg-muted/60"

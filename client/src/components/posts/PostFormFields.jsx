@@ -3,7 +3,7 @@ import { PostTypeSelect } from "@/components/posts/PostTypeSelect";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { PostLinkFields } from "@/components/posts/PostLinkFields";
 import { SocialsSelect } from "@/components/posts/SocialsSelect";
-import { StatusSelect } from "@/components/posts/StatusSelect";
+import { PostStatusField } from "@/components/posts/PostStatusField";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 
 // The fields of a post, for the edit dialog and the Add Posts page. lockProject: the project can't be changed
@@ -64,7 +64,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
         disabled={disabled}
       />
 
-      <StatusSelect
+      <PostStatusField
         value={form.status}
         onChange={(status) => change({ status, postedOn: status === "posted" ? form.postedOn : null })}
         disabled={disabled}

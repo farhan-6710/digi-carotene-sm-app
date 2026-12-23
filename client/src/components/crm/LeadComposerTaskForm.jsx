@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,7 @@ export function LeadComposerTaskForm({ leadId, defaultOwnerId }) {
       </div>
       <div className="flex justify-end">
         <Button type="button" disabled={isSaving || !title.trim() || !due} onClick={() => taskMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Add task
         </Button>
       </div>

@@ -3,7 +3,6 @@ import { Search } from "lucide-react";
 
 import { TransitionLink } from "@/components/layout/TransitionLink";
 import { sidebarIcons } from "@/constants/layout/sidebarIcons";
-import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
@@ -13,10 +12,10 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { filterSidebarLinks, flattenSidebarLinks } from "@/utils/layout/headerSearchUtils";
 
+// The search field in the header that finds pages of the sidebar
 export function HeaderSearch({
   nav,
-  placeholder = "Search navigation...",
-  className,
+  placeholder,
 }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -37,7 +36,7 @@ export function HeaderSearch({
   return (
     <Popover open={showResults} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
-        <div className={cn("relative w-full max-w-md", className)}>
+        <div className="relative w-full max-w-md">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"

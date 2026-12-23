@@ -2,7 +2,7 @@ import { LearningKpiCards } from "@/components/growth/learning/LearningKpiCards"
 import { LearningPerformanceChart } from "@/components/growth/learning/LearningPerformanceChart";
 import { LearningRangeBar } from "@/components/growth/learning/LearningRangeBar";
 
-/** Range bar, KPI cards and the performance chart shared by the learning pages. */
+// Range bar, KPI cards and the performance chart shared by the learning pages
 export function LearningKpiSection({
   view,
   rangeDays,
@@ -30,7 +30,6 @@ export function LearningKpiSection({
         chartKpi={chartKpi}
         benchmark={view.benchmark}
         fallbackValues={view.benchmarkIsDefault ? view.displayBenchmarkValues : null}
-        currencyCode={view.currencyCode}
       />
     </>
   );

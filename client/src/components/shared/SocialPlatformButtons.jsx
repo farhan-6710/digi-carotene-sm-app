@@ -4,14 +4,12 @@ import {
   SOCIAL_PLATFORMS,
 } from "@/constants/shared/socialPlatforms";
 import { cn } from "@/lib/utils";
-import { formatSocialUrl } from "@/utils/shared/formatSocialUrl";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
-export function SocialPlatformButtons({
-  socials,
-  className,
-}) {
+// A round button for each social network that has a link
+export function SocialPlatformButtons({ socials }) {
   return (
-    <div className={cn("flex flex-nowrap items-center gap-1.5", className)}>
+    <div className={"flex flex-nowrap items-center gap-1.5"}>
       {SOCIAL_PLATFORMS.map(({ key, label, Icon, activeClassName }) => {
         const url = socials?.[key]?.trim();
         const isLinked = Boolean(url);
@@ -27,7 +25,7 @@ export function SocialPlatformButtons({
           return (
             <a
               key={key}
-              href={formatSocialUrl(url)}
+              href={toExternalUrl(url)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClassName}

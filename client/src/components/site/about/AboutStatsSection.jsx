@@ -1,6 +1,7 @@
 import { PublicSection } from "@/components/site/PublicSection";
 import { agencyStats } from "@/constants/site/agency";
 
+// The numbers about the agency on the About page
 export function AboutStatsSection() {
   return (
     <PublicSection className="border-b border-border/40 bg-card/20 py-12">

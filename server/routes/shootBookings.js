@@ -5,7 +5,7 @@ import {
   deleteShootBooking,
   getShootBookings,
   getShootBusySlots,
-  updateShootStatus,
+  updateShootBookingStatus,
 } from "../controllers/shootBookingsController";
 import { checkId } from "../lib/checkId";
 
@@ -18,7 +18,7 @@ router.get("/", getShootBookings);
 router.get("/busy-slots", getShootBusySlots);
 router.post("/", createShootBooking);
 router.put("/:id", updateShootBooking);
-router.put("/:id/status", updateShootStatus);
+router.put("/:id/status", updateShootBookingStatus);
 router.delete("/:id", deleteShootBooking);
 
 export default router;

@@ -1,7 +1,4 @@
-/**
- * Sales CRM permission matrix. Mirrors RLS in migration 108 —
- * the UI uses these only to show/hide actions; the database enforces them.
- */
+// Who may do what in the CRM. This only shows or hides buttons; the database decides (migration 108)
 export const CRM_MATRIX = {
   viewAllLeads: ["admin", "sales_manager"],
   reassignLeads: ["admin", "sales_manager"],
@@ -14,7 +11,7 @@ export const CRM_MATRIX = {
   viewTeamSalesNumbers: ["admin", "sales_manager"],
 };
 
-/** Roles that can own leads (owner dropdowns, assignment rules). */
+// Roles that can own leads (owner dropdowns, assignment rules).
 export const LEAD_OWNER_ROLES = [
   "admin",
   "sales_manager",

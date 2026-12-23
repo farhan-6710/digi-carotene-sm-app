@@ -21,7 +21,7 @@ export const toastStyleByType = {
   },
 };
 
-/** One toast for any option list that fails to load (several lists can fail at once). */
+// One toast for any option list that fails to load (several lists can fail at once).
 export const LIST_LOAD_ERROR_TOAST = {
   id: "list-load-error",
   message: "Could not load the options. Close and open the list to try again.",

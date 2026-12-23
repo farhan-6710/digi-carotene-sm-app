@@ -3,7 +3,7 @@ import {
   HOUR_MS,
   SALES_FUNNEL_STAGES,
   UNSPECIFIED_LOST_REASON,
-} from "@/constants/crm/salesDashboard";
+} from "@/constants/crm/salesOverview";
 import { sumDealValues } from "@/utils/crm/leadBoardUtils";
 import {
   isInPeriod,
@@ -12,12 +12,13 @@ import {
   reachedStage,
 } from "@/utils/crm/salesPeriodUtils";
 
-/** Stage-history rows moving a scoped lead into `stage` during the period. */
+// Stage-history rows moving a scoped lead into `stage` during the period
 function changesInPeriod(history, leads, stage, period) {
   const ids = new Set(leads.map((lead) => lead.id));
   return history.filter((c) => c.to_stage === stage && ids.has(c.lead_id) && isInPeriod(c.changed_at, period));
 }
 
+// The six numbers at the top of the CRM overview. Null means there is nothing to count from
 export function buildSalesKpis(leads, history, period) {
   const created = leads.filter((lead) => isInPeriod(lead.created_at, period));
   const wonRows = changesInPeriod(history, leads, "won", period);
@@ -45,7 +46,7 @@ export function buildSalesKpis(leads, history, period) {
   };
 }
 
-/** Leads created in the period that ever reached each funnel step. */
+// Leads created in the period that ever reached each funnel step
 export function buildSalesFunnel(cohort, historyByLead) {
   return SALES_FUNNEL_STAGES.map((stage, index, stages) => {
     const count = cohort.filter((lead) => reachedStage(lead, stage, historyByLead)).length;
@@ -55,7 +56,7 @@ export function buildSalesFunnel(cohort, historyByLead) {
   });
 }
 
-/** Per source, for leads created in the period. Sorted by won retainer value, then one-time value. */
+// Per source, for leads created in the period. Sorted by won retainer value, then one-time value
 export function buildSourcePerformance(cohort, historyByLead) {
   const bySource = new Map();
   for (const lead of cohort) bySource.set(lead.source, [...(bySource.get(lead.source) ?? []), lead]);
@@ -76,7 +77,7 @@ export function buildSourcePerformance(cohort, historyByLead) {
     .sort((a, b) => b.wonValue.monthly - a.wonValue.monthly || b.wonValue.oneTime - a.wonValue.oneTime || b.leads - a.leads);
 }
 
-/** Lost reasons of leads lost in the period (and still Lost). */
+// Lost reasons of leads lost in the period (and still Lost)
 export function buildLostReasons(leads, history, period) {
   const lostIds = new Set(changesInPeriod(history, leads, "lost", period).map((c) => c.lead_id));
   const counts = new Map();

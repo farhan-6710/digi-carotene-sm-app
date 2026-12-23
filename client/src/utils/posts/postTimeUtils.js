@@ -3,7 +3,7 @@ import { DEFAULT_POST_TIME, POST_AVAILABLE_TIMES } from "@/constants/posts/postS
 const findTimeIndex = (time) =>
   POST_AVAILABLE_TIMES.findIndex((option) => option.toLowerCase() === time.toLowerCase());
 
-/** The listed time with its canonical spelling, the default for blank, or the trimmed input. */
+// The listed time with its canonical spelling, the default for blank, or the trimmed input.
 export function normalizePostTime(time) {
   const trimmed = time.trim();
   if (!trimmed) {
@@ -21,7 +21,7 @@ export function isValidPostTime(time) {
   return findTimeIndex(time.trim()) !== -1;
 }
 
-/** Order by the time list; unknown times fall back to a natural text sort. */
+// Order by the time list; unknown times fall back to a natural text sort.
 export function comparePostTimes(a, b) {
   const normalizedA = normalizePostTime(a);
   const normalizedB = normalizePostTime(b);

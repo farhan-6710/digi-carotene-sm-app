@@ -9,7 +9,7 @@ import {
 } from "../lib/planContentColumns";
 
 // Add content to a plan. New content is never completed or moved to a post yet
-export async function createContent(req, res) {
+export async function createPlanContent(req, res) {
   const problem = findContentProblem({ ...req.body, item_name: req.body.item_name ?? "" });
   if (problem) return res.status(400).json({ error: problem });
 
@@ -29,7 +29,7 @@ export async function createContent(req, res) {
 
 // Change content: its details, approvals and "Shoot completed", or only some of them.
 // Taking back an approval later leaves "Shoot completed" as it is
-export async function updateContent(req, res) {
+export async function updatePlanContent(req, res) {
   const problem = findContentProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -57,7 +57,7 @@ export async function updateContent(req, res) {
 }
 
 // Delete content. A post that was made from it stays
-export async function deleteContent(req, res) {
+export async function deletePlanContent(req, res) {
   const { data } = await res.locals.supabase
     .from(CONTENT_TABLE)
     .delete()

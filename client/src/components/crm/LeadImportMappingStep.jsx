@@ -5,7 +5,7 @@ import {
 } from "@/constants/crm/leadImport";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Pick which file column feeds each lead field (auto-matched first). */
+// Pick which file column feeds each lead field (auto-matched first)
 export function LeadImportMappingStep({ headers, mapping, onChange }) {
   return (
     <div className="space-y-3">

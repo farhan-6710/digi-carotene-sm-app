@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// The promised posts of a project per type, and the total
 export function ProjectCommitmentCells({ row, emphasize }) {
   const valueClass = cn(
     "text-right font-mono text-sm",

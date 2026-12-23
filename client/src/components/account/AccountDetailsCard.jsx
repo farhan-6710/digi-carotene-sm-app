@@ -1,3 +1,4 @@
+// A card with one label and value per line
 export function AccountDetailsCard({ title, details }) {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm">

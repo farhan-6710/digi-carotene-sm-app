@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, Loader2, MoreVertical } from "lucide-react";
+import { Check, MoreVertical } from "lucide-react";
 import { Link } from "react-router";
 
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
@@ -10,6 +10,7 @@ import {
   statusText,
 } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -80,7 +81,7 @@ export function TodaysPostRow({ row }) {
             aria-label={`Actions for ${row.label}`}
           >
             {changeStatus.isPending ? (
-              <Loader2 className="size-4 animate-spin" />
+              <LoadingSpinner size="sm" className="text-current" />
             ) : (
               <MoreVertical className="size-4" />
             )}

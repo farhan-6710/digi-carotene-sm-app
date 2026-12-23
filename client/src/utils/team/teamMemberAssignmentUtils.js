@@ -27,13 +27,6 @@ export function getAssignmentProjectName(assignment) {
   return clientName ? `${projectName} (${clientName})` : projectName;
 }
 
-export function getManagedProjectLabel(project) {
-  const clientName = project.clients?.client_name;
-  return clientName
-    ? `${project.project_name} (${clientName})`
-    : project.project_name;
-}
-
 export function getAssignmentKindMeta(assignment) {
   return projectKindLabel(assignment.project_kind);
 }
@@ -46,9 +39,4 @@ export function getAssignmentPlanName(assignment) {
   const planName = assignment.production_plans?.plan_name ?? "Unknown plan";
   const clientName = assignment.production_plans?.clients?.client_name;
   return clientName ? `${planName} (${clientName})` : planName;
-}
-
-export function getPlanRoleAssignmentLabel(plan) {
-  const clientName = plan.clients?.client_name;
-  return clientName ? `${plan.plan_name} (${clientName})` : plan.plan_name;
 }

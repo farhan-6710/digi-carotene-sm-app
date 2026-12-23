@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 
-/** Prepends the "select all" checkbox column to a table when bulk delete is on. */
+// Prepends the "select all" checkbox column to a table when bulk delete is on.
 export function useBulkSelectColumns(
   baseColumns,
   { enabled, allVisibleSelected, onToggleAllVisible, ariaLabel, disabled },

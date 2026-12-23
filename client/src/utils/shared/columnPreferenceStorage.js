@@ -1,7 +1,4 @@
-/**
- * Persist table column visibility + order (UI chrome).
- * Same pattern as theme preference — not campaign metrics data.
- */
+// The chosen columns of a table and their order, saved in this browser
 
 export function readColumnPreference(storageKey) {
   try {
@@ -24,11 +21,7 @@ export function writeColumnPreference(storageKey, columnIds) {
   }
 }
 
-/**
- * Keep preferred order and drop unknown ids.
- * Does not force-add defaults (user may hide columns).
- * Empty / all-invalid prefs fall back to defaults.
- */
+// The saved columns that still exist, in the saved order. Hidden columns stay hidden. Without any left: the defaults
 export function mergeColumnPreference(preferred, defaults, allowedIds) {
   const fallback = defaults.filter((id) => allowedIds.has(id));
   if (!preferred) return fallback;
@@ -44,6 +37,7 @@ export function mergeColumnPreference(preferred, defaults, allowedIds) {
   return ordered.length > 0 ? ordered : fallback;
 }
 
+// The columns with one of them moved a place to the left or right
 export function moveColumnId(columnIds, columnId, direction) {
   const index = columnIds.indexOf(columnId);
   if (index < 0) return columnIds;

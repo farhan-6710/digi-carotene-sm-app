@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { countTaskFilters } from "@/utils/tasks/taskFilterCounts";
-import { EMPTY_TASK_FILTERS } from "@/utils/tasks/taskFilters";
+import { EMPTY_TASK_FILTERS } from "./taskFixtures";
 
 const base = {
   searchQuery: "",

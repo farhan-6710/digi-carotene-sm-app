@@ -18,7 +18,7 @@ const campaign = "campaigns/:campaignId";
 const adset = `${campaign}/adsets/:adsetId`;
 const ad = `${adset}/ads/:adId`;
 
-/** Growth pages shared by the team and client portals. */
+// Growth pages shared by the team and client portals.
 const growthChildRoutes = [
   { index: true, element: <GrowthDashboardPage /> },
   { path: "content-performance", element: <GrowthContentPerformancePage /> },
@@ -36,12 +36,12 @@ const growthChildRoutes = [
   { path: `${ad}/learning`, element: <GrowthAdLearningPage /> },
 ];
 
-/** Team portal adds the report builder and account management. */
+// Team portal adds the report builder and account management.
 export const teamGrowthChildRoutes = [
   ...growthChildRoutes,
   { path: "custom-report", element: <GrowthCustomReportBuilderPage /> },
   { path: "manage-accounts", element: <GrowthManageAccountsPage /> },
 ];
 
-/** Client portal gets the shared Growth pages only. */
+// Client portal gets the shared Growth pages only.
 export const clientGrowthChildRoutes = growthChildRoutes;

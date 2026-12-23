@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import {
   Sheet,
   SheetContent,
@@ -14,7 +14,7 @@ import {
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClientHistory } from "@/services/clients/clientsService";
 
-/** ⋯ → History drawer on the client page (E7-S3). */
+// The History panel of a client: who changed what, and when
 export function ClientHistorySheet({ clientId, open, onOpenChange }) {
   // Fetch who changed what, each time the drawer opens
   const history = useQuery({
@@ -34,7 +34,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
           </SheetDescription>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto px-4 pb-6">
-          {history.isPending ? <TableLoadingState minHeight={160} /> : null}
+          {history.isPending ? <RowsSkeleton rows={3} className="px-6" /> : null}
           {history.isError ? (
             <div className="pt-4">
               <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />

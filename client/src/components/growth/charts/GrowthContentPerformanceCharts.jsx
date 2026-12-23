@@ -3,7 +3,7 @@ import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
 import { DonutChart } from "@/components/shared/DonutChart";
 import { ContentPostsTable } from "@/components/growth/tables/ContentPostsTable";
 
-/** Format charts and the posts table of the live content performance page. */
+// Format charts and the posts table of the live content performance page
 export function GrowthContentPerformanceCharts({
   isFacebook,
   typeSplit,

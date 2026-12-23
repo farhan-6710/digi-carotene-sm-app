@@ -7,12 +7,13 @@ import { isFilled } from "../lib/isFilled";
 
 const DEFAULT_CURRENCY = "INR";
 
-// Say what is wrong with the values, or nothing when they are fine
+// Why this ad account can't be saved, or null when it can
 function findProblem({ platform, account_name, ad_account_id, manager_id, client_id }) {
   if (!AD_PLATFORMS.includes(platform)) return "Pick Meta or Google.";
   if (!isFilled(account_name) || !isFilled(ad_account_id)) return "Account name and ad account ID are required.";
   if (platform === "google_ads" && !isFilled(manager_id)) return "A Google ad account needs a manager ID.";
   if (client_id && !isId(client_id)) return "Pick a client from the list.";
+  return null;
 }
 
 // Get the Meta and Google ad accounts the user may see, oldest first. ?client_id= gets those of one client

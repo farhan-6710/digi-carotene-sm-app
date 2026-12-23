@@ -1,5 +1,6 @@
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
+// Asks before deleting a message
 export function TaskChatDeleteConfirm({ open, onOpenChange, loading, onConfirm }) {
   return (
     <ConfirmationModal

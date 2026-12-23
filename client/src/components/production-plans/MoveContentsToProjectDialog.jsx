@@ -59,7 +59,7 @@ export function MoveContentsToProjectDialog({ clientId, contentIds, open, onOpen
   const isMoving = moveMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isMoving && changeOpen(isOpen)}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Move to project</DialogTitle>

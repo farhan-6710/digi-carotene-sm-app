@@ -1,7 +1,5 @@
-/**
- * Group comments into threads (one level of replies). Deleted replies and deleted
- * comments without replies are dropped; a deleted comment that has replies stays as a marker.
- */
+// Group comments into threads (one level of replies). Deleted replies and deleted comments without replies are
+// dropped; a deleted comment that has replies stays as a marker
 export function groupCommentThreads(messages) {
   const ids = new Set(messages.map((message) => message.id));
   const isReply = (message) => message.parent_comment_id !== null && ids.has(message.parent_comment_id);

@@ -10,7 +10,7 @@ export const CALENDAR_DAY_LABELS = [
   "Sun",
 ];
 
-/** Calendar / List switch on the Postings Calendar page. */
+// Calendar / List switch on the Postings Calendar page.
 export const POSTS_VIEW_OPTIONS = [
   { id: "calendar", label: "Calendar", icon: CalendarDays },
   { id: "list", label: "List", icon: List },

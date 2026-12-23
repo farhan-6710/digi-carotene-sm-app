@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -42,6 +43,7 @@ export function LeadComposerNoteForm({ leadId }) {
       <div className="flex items-center justify-between gap-3">
         <p className="hidden text-xs text-muted-foreground sm:block">Ctrl / ⌘ + Enter to save</p>
         <Button type="button" className="ml-auto" disabled={!canSave} onClick={() => noteMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Add note
         </Button>
       </div>

@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { CrmActivitySheetRow } from "@/components/crm/CrmActivitySheetRow";
 import { cn } from "@/lib/utils";
 
+// A group of activities in the Work panel, such as the open ones, that folds in and out
 export function CrmActivitySheetGroup({
   label,
   count,

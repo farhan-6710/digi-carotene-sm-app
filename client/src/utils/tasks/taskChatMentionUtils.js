@@ -14,7 +14,7 @@ function getActiveTriggerMention(text, cursorIndex, trigger, kind) {
   return { startIndex: triggerIndex, query, kind };
 }
 
-/** Detect an open `@mention` at the caret (no whitespace after `@`). */
+// Detect an open `@mention` at the caret (no whitespace after `@`)
 export function getActiveMention(text, cursorIndex, options = {}) {
   const allowSubtaskMentions = options.allowSubtaskMentions !== false;
   const atMention = getActiveTriggerMention(text, cursorIndex, "@", "person");
@@ -53,6 +53,7 @@ export function filterSubtaskMentionOptions(subtasks, query) {
   );
 }
 
+// Puts the picked name into the text, and says where the cursor goes
 export function insertMention(text, cursorIndex, mention, label) {
   const before = text.slice(0, mention.startIndex);
   const after = text.slice(cursorIndex);

@@ -1,4 +1,4 @@
-/** Display order in the table. "name" is always shown. */
+// Display order in the table. "name" is always shown
 export const LEAD_COLUMN_IDS = [
   "name",
   "company",
@@ -15,7 +15,7 @@ export const LEAD_COLUMN_IDS = [
   "created",
 ];
 
-/** The essentials for working a list; everything else is on the lead page or in the column chooser. */
+// The essentials for working a list; everything else is on the lead page or in the column chooser
 export const DEFAULT_LEAD_COLUMNS = ["name", "phone", "stage", "owner", "next_follow_up"];
 
 export const LEAD_COLUMN_LABELS = {
@@ -34,7 +34,7 @@ export const LEAD_COLUMN_LABELS = {
   created: "Created",
 };
 
-/** CSS grid track per column. */
+// CSS grid track per column
 export const LEAD_COLUMN_TRACKS = {
   name: "minmax(12rem,1.6fr)",
   company: "minmax(0,1fr)",
@@ -51,7 +51,7 @@ export const LEAD_COLUMN_TRACKS = {
   created: "minmax(0,0.75fr)",
 };
 
-/** Column chooser options (Name is always on). */
+// Column chooser options (Name is always on)
 export const LEAD_COLUMN_CHOOSER_OPTIONS = LEAD_COLUMN_IDS.filter((id) => id !== "name").map((id) => ({
   value: id,
   label: LEAD_COLUMN_LABELS[id],
@@ -59,5 +59,5 @@ export const LEAD_COLUMN_CHOOSER_OPTIONS = LEAD_COLUMN_IDS.filter((id) => id !==
 
 export const LEAD_SELECT_TRACK = "2.5rem";
 export const LEAD_ACTIONS_TRACK = "3rem";
-/** Table needs this width per visible column before it scrolls sideways. */
+// Table needs this width per visible column before it scrolls sideways
 export const LEAD_COLUMN_MIN_PX = 120;

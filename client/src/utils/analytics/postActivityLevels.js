@@ -38,7 +38,7 @@ export function formatPostActivityDate(dateKey) {
   });
 }
 
-/** Posted posts per `posted_date` (`YYYY-MM-DD` → count). */
+// Posted posts per `posted_date` (`YYYY-MM-DD` → count).
 export function countPostedByDay(posts) {
   return posts.reduce((counts, post) => {
     if (post.status !== "posted" || !post.posted_date) return counts;

@@ -29,7 +29,6 @@ export function AuthEmailField({
   value,
   onChange,
   disabled = false,
-  autoComplete = "email",
 }) {
   return (
     <div className="space-y-2">
@@ -39,7 +38,7 @@ export function AuthEmailField({
       <Input
         id={id}
         type="email"
-        autoComplete={autoComplete}
+        autoComplete="email"
         placeholder="you@company.com"
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -79,6 +78,7 @@ export function AuthPasswordField({
   );
 }
 
+// The message above a sign-in form, such as a wrong password
 export function AuthFormAlert({ message, variant }) {
   const className =
     variant === "success" ? authFormStyles.successAlert : authFormStyles.errorAlert;

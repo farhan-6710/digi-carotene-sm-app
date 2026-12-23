@@ -10,7 +10,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAllPosts } from "@/services/posts/postsService";
-import { fetchProjects } from "@/services/projects/projectsService";
+import { fetchAllProjects } from "@/services/projects/projectsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
 import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
@@ -20,7 +20,7 @@ export function AgencyAnalyticsSection({ activeTab, filter, periodLabel }) {
   // Fetch every post, client, project and team member
   const posts = useQuery({ queryKey: QUERY_KEYS.ALL_POSTS, queryFn: fetchAllPosts });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
-  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchProjects });
+  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
   const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
 
   // The posts planned in the chosen period, the same ones that the dashboard counts

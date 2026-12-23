@@ -2,11 +2,11 @@ import { LearningFormField } from "@/components/growth/learning/LearningFormFiel
 import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_WINDOW_DAYS,
-} from "@/constants/growth/learning/campaignLearning";
+} from "@/constants/growth/learning/learning";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Method, window, look-back and minimum results for an auto benchmark. */
+// Method, window, look-back and minimum results for an auto benchmark
 export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) {
   const { method, window_days, lookback_days, min_results } = values;
 

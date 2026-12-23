@@ -1,5 +1,5 @@
 import { isId } from "./checkId";
-import { isDate } from "./isDate";
+import { isDate } from "./dates";
 import { isFilled } from "./isFilled";
 
 // A link that would run code instead of opening a page

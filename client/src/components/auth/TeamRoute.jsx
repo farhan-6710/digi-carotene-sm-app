@@ -7,8 +7,9 @@ import {
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
-import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/CenteredLoading";
 
+// Opens the team portal only for the team. Everyone else goes to their own start page
 export function TeamRoute() {
   const { loading, user, isTeam, isClient, isPending, profile, hasProfileError } = useAuth();
   const location = useLocation();

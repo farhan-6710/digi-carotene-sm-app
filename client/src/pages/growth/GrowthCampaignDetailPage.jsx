@@ -16,7 +16,7 @@ import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
-import { isSyncStale } from "@/utils/growth/shared/isSyncStale";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
 import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";

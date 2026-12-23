@@ -5,11 +5,11 @@ import { format } from "date-fns";
 
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 
 const Muted = ({ text }) => <p className="truncate text-sm text-muted-foreground">{text}</p>;
 
-/** One cell of the All tasks list. */
+// One cell of the All tasks list
 export function TaskListCell({ task, column }) {
   switch (column) {
     case "key":

@@ -1,6 +1,6 @@
 import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { TableFilters } from "@/components/shared/TableFilters";

@@ -1,13 +1,11 @@
-import { MobileLabel } from "@/components/growth/tables/tableBits";
 import { formatGapPercent, gapStatusLabel } from "@/utils/growth/learning/gapStatus";
 import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
 
-/** Primary KPI (vs benchmark) and gap-to-benchmark cells of a campaign row. */
+// Primary KPI (vs benchmark) and gap-to-benchmark cells of a campaign row
 export function CampaignTableKpiCells({ row, currencyCode }) {
   return (
     <>
     <div className="text-right font-mono text-sm text-foreground">
-      <MobileLabel>PRIMARY KPI</MobileLabel>
       {row.primaryKpiCurrent == null
         ? "—"
         : formatKpiValue(row.primaryKpiKey, row.primaryKpiCurrent, currencyCode)}
@@ -18,7 +16,6 @@ export function CampaignTableKpiCells({ row, currencyCode }) {
       ) : null}
     </div>
     <div className="text-right text-sm">
-      <MobileLabel>GAP</MobileLabel>
       {row.gapStatus ? (
         <>
           <span className="font-mono tabular-nums">

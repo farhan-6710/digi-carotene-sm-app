@@ -9,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+// The initials of the people on a project. Each opens the page of that person
 export function ProjectTeamMemberAvatars({
   members,
 }) {

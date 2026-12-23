@@ -5,8 +5,9 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 
+// One task in the task table of a client
 export function ClientTasksTableRow({ task }) {
   const projectLabel = task.projects?.project_name ?? "—";
   const assigneeLabel = formatAssigneeLabel(task.assignees, {

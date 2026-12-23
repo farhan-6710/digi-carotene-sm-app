@@ -1,9 +1,10 @@
 import { Link } from "react-router";
 
-import { SocialIcon } from "@/components/site/PublicSocialIcon";
+import { PublicSocialIcon } from "@/components/site/PublicSocialIcon";
 import { BRAND } from "@/constants/shared/brand";
 import { socialLinks } from "@/constants/site/footer";
 
+// The logo, short text and social links in the public footer
 export function PublicFooterBrand() {
   return (
     <div className="space-y-4 sm:col-span-2">
@@ -29,7 +30,7 @@ export function PublicFooterBrand() {
             className="flex size-8 items-center justify-center rounded-full border border-border/40 bg-muted/20 text-muted-foreground transition-all duration-200 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
             aria-label={social.label}
           >
-            <SocialIcon platform={social.platform} className="size-4" />
+            <PublicSocialIcon platform={social.platform} className="size-4" />
           </a>
         ))}
       </div>

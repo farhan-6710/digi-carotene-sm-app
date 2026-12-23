@@ -16,6 +16,7 @@ import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One team member in the team table. A click opens the team member
 export function TeamMembersTableRow({
   member,
   canEdit,

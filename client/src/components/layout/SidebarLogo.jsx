@@ -1,5 +1,6 @@
 import { TransitionLink } from "@/components/layout/TransitionLink";
 
+// The logo and name at the top of the sidebar
 export function SidebarLogo({ config, collapsed, onNavigate }) {
   const nameParts = config.brandName.split(" ");
 

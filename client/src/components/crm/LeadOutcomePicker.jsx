@@ -1,7 +1,7 @@
-import { LEAD_OUTCOME_LABELS, LEAD_OUTCOMES } from "@/constants/crm/leadOutcomes";
+import { LEAD_OUTCOME_LABELS, LEAD_OUTCOMES } from "@/constants/crm/leadActivities";
 import { cn } from "@/lib/utils";
 
-/** Outcome chips: Connected · No answer · Busy/Call back · Wrong number · Not interested. */
+// Outcome chips: Connected · No answer · Busy/Call back · Wrong number · Not interested
 export function LeadOutcomePicker({ value, onChange, disabled = false }) {
   return (
     <div role="radiogroup" aria-label="Outcome" className="flex flex-wrap gap-2">

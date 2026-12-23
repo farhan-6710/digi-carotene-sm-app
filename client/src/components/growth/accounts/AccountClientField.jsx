@@ -1,12 +1,12 @@
-import { ClientCombobox } from "@/components/clients/ClientCombobox";
+import { ClientSelect } from "@/components/clients/ClientSelect";
 
-/** Client picker for growth account dialogs; seeds the saved client so its name shows before search. */
+// Client picker for growth account dialogs; seeds the saved client so its name shows before search
 export function AccountClientField({ clientId, clientName, placeholder, onChange }) {
   return (
     <label className="block text-xs font-semibold text-muted-foreground">
       Client
       <div className="mt-2">
-        <ClientCombobox
+        <ClientSelect
           value={clientId}
           onChange={onChange}
           placeholder={placeholder}

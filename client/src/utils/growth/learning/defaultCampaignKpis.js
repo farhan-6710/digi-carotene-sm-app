@@ -28,7 +28,7 @@ export function kpiDirection(key) {
   return KPI_DIRECTION[key];
 }
 
-/** Defaults from campaign objective / Google campaign type (PDF §7.1, simplified). */
+// Defaults from campaign objective / Google campaign type (PDF §7.1, simplified)
 export function defaultKpisForCampaign(platform, objective) {
   const goal = (objective ?? "").toLowerCase();
 

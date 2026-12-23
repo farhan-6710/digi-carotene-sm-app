@@ -1,10 +1,6 @@
 import express, { Router } from "express";
 
-import {
-  deleteAdAccount,
-  getAdAccounts,
-  updateAdAccount,
-} from "../controllers/growthAdAccountsController";
+import { deleteAdAccount, getAdAccounts, updateAdAccount } from "../controllers/growthAdAccountsController";
 import { connectAdAccount, connectOrganicAccount } from "../controllers/growthConnectController";
 import { getAd } from "../controllers/growthAdsController";
 import { getAdset } from "../controllers/growthAdsetsController";
@@ -27,8 +23,7 @@ import {
 } from "../controllers/growthOrganicAccountsController";
 import { emailReport, sayReportTooLarge } from "../controllers/growthReportEmailsController";
 import { syncAdAccount, syncOrganicAccount } from "../controllers/growthSyncController";
-import { checkAdAccountId } from "../lib/checkAdAccountId";
-import { checkId } from "../lib/checkId";
+import { checkAdAccountId, checkId } from "../lib/checkId";
 import { emailLimit } from "../lib/rateLimits";
 
 // Addresses for Growth, under /growth

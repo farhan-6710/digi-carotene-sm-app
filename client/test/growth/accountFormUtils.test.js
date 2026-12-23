@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { emptyAdForm, emptyOrganicForm } from "@/constants/growth/accounts/accountsData";
+import { emptyAdForm, emptyOrganicForm } from "@/constants/growth/accounts/accounts";
 import {
   canSaveAdAccount,
   canSaveOrganicAccount,

@@ -1,4 +1,4 @@
-import { getKey, providerError } from "./providerError";
+import { getKey, providerError } from "../lib/providerError";
 
 const SEARCH_ADDRESS = "https://googleads.googleapis.com/v25/customers";
 const SIGN_IN_ADDRESS = "https://oauth2.googleapis.com/token";

@@ -6,7 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchUser } from "@/services/auth/authService";
 import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 
-/** Spec E7-S1: admins need a company-domain email and 2FA. */
+// Warns about admins without a company email, and reminds them of two-step sign-in
 export function AdminSecurityNotice({ members }) {
   const flagged = members.filter(isFlaggedAdmin);
   // Fetch the user's own 2FA status. That of other users is only in the Supabase dashboard

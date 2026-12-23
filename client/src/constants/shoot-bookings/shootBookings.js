@@ -1,13 +1,13 @@
 // The booking rules, to show only free times. The server checks them again with the same numbers (lib/shootSlots.js)
-/** Studio hours a client can book within (24h "HH:mm"). */
+// Studio hours a client can book within (24h "HH:mm").
 export const SHOOT_DAY_START = "08:00";
 export const SHOOT_DAY_END = "22:00";
-/** Start/end times move in these steps. */
+// Start/end times move in these steps.
 export const SHOOT_STEP_MINUTES = 30;
 export const SHOOT_MIN_DURATION_MINUTES = 30;
-/** Travel time the team needs after each shoot before the next one can start. Keep in sync with migration 099. */
+// Travel time the team needs after each shoot before the next one can start. Keep in sync with migration 099.
 export const SHOOT_TRAVEL_BUFFER_MINUTES = 30;
-/** How far ahead (days, including today) a client can book. */
+// How far ahead (days, including today) a client can book.
 export const SHOOT_BOOKING_DAYS_AHEAD = 60;
 
 export const SHOOT_BOOKINGS_PATH = "/team-portal/shoot-bookings";

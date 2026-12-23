@@ -3,22 +3,20 @@ import { Link } from "react-router";
 import { AdMetricCells } from "@/components/growth/tables/AdMetricCells";
 import { DailyMetricsBreakdownSelect } from "@/components/growth/tables/DailyMetricsBreakdownSelect";
 import { DemographicLeadingCells } from "@/components/growth/tables/DemographicLeadingCells";
-import {
-  MobileLabel,
-  StatusBadge,
-} from "@/components/growth/tables/tableBits";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
 import {
   AD_METRICS_DOUBLE_GRID_CLASS,
   adMetricColumns,
   ADS_BREAKDOWN_GRID_CLASS,
   ADS_TABLE_GRID_CLASS,
-} from "@/constants/growth/campaigns/adMetricsTable";
+} from "@/constants/growth/campaigns/campaignTables";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { cn } from "@/lib/utils";
 
+// The ads of one ad set, or its numbers split by age, gender or placement
 export function AdsTable({
   rows,
   campaignId,
@@ -99,7 +97,6 @@ export function AdsTable({
               )}
             >
               <div className="min-w-0 text-sm font-medium text-foreground">
-                <MobileLabel>AD</MobileLabel>
                 <Link
                   to={buildAdDetailPath(campaignId, adsetId, row.id, adAccountId)}
                   className="line-clamp-2 text-primary hover:underline"
@@ -108,7 +105,6 @@ export function AdsTable({
                 </Link>
               </div>
               <div>
-                <MobileLabel>STATUS</MobileLabel>
                 <StatusBadge status={row.status} />
               </div>
               <AdMetricCells metrics={row} currencyCode={currencyCode} />

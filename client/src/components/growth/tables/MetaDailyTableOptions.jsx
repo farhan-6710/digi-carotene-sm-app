@@ -2,7 +2,7 @@ import { DailyMetricsBreakdownSelect } from "@/components/growth/tables/DailyMet
 import { TableFilters } from "@/components/shared/TableFilters";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
-/** Column picker and breakdown select above the Meta daily metrics table. */
+// Column picker and breakdown select above the Meta daily metrics table
 export function MetaDailyTableOptions({
   selectedColumnIds,
   onColumnIdsChange,

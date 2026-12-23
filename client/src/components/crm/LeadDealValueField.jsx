@@ -3,7 +3,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
 
-/** Retainer or one-time project, then the matching amount (monthly fee or project total). */
+// Retainer or one-time project, then the matching amount (monthly fee or project total)
 export function LeadDealValueField({ dealType, amount, required, disabled, onDealTypeChange, onAmountChange }) {
   return (
     <div className={cn(LEAD_FIELD_LABEL_CLASS, "space-y-2")}>

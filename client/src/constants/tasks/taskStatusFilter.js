@@ -12,7 +12,7 @@ export const TASK_STATUS_FILTERS = [
 
 export const TASK_STATUS_FILTER_PARAM = "status";
 
-/** Default shows unfinished work (every status except done and cancelled). */
+// Default shows unfinished work (every status except done and cancelled)
 export const DEFAULT_TASK_STATUS_FILTER = "incomplete";
 
 export const TASK_STATUS_FILTER_LABELS = {

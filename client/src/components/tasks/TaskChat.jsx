@@ -9,6 +9,7 @@ import { TASK_CHAT_DEFAULTS } from "@/constants/tasks/taskChatDefaults";
 import { useTaskChatView } from "@/hooks/tasks/useTaskChatView";
 import { groupByComment } from "@/utils/tasks/attachmentFiles";
 
+// The chat of a task or a project: the messages, and the box to write one
 export function TaskChat(props) {
   const {
     currentTeamMemberId,

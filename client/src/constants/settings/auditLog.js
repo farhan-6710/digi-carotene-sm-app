@@ -9,7 +9,7 @@ export const AUDIT_ENTITY_OPTIONS = [
   { value: "lead_bulk", label: "Lead bulk action" },
 ];
 
-/** `audit_log.field` values written by triggers / RPCs (migrations 107, 109). */
+// `audit_log.field` values written by triggers / RPCs (migrations 107, 109).
 export const AUDIT_ACTION_LABELS = {
   created: "Created",
   deleted: "Deleted",

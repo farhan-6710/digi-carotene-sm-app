@@ -1,3 +1,4 @@
+// A day from the address, such as "2026-12-23", as a date
 export function parseUrlDateParam(value) {
   if (!value) {
     return undefined;
@@ -24,6 +25,7 @@ export function parseUrlDateParam(value) {
   return date;
 }
 
+// A date as "2026-12-23", for the address and the API
 export function serializeUrlDate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");

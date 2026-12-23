@@ -16,13 +16,13 @@ const dayOfWeek = (date) => new Date(`${date}T00:00:00Z`).getUTCDay();
 const isRealDate = (date) => new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
 const pad = (value) => String(value).padStart(2, "0");
 
-/** The next such weekday after today; "next" skips to the following week when it would still be this week. */
+// The next such weekday after today; "next" skips to the following week when it would still be this week
 function weekdayDate(target, isNext, today) {
   const plain = addDays(today, ((target - dayOfWeek(today) + 7) % 7) || 7);
   return isNext && plain <= addDays(weekStart(today), 6) ? addDays(plain, 7) : plain;
 }
 
-/** A day and month with no year means the next time it comes round. */
+// A day and month with no year means the next time it comes round
 function monthDayDate(day, month, today) {
   const year = Number(today.slice(0, 4));
   const thisYear = `${year}-${pad(month)}-${pad(day)}`;
@@ -63,7 +63,7 @@ function findTime(text) {
   return { match: twentyFour, time: `${hour % 12 || 12}:${twentyFour[2]} ${hour < 12 ? "AM" : "PM"}` };
 }
 
-/** Takes a date and a time out of the text. A time alone means today; a date alone means the end of that day. */
+// Takes a date and a time out of the text. A time alone means today; a date alone means the end of that day
 export function extractDue(text, now) {
   const today = istDate(now.getTime());
   let rest = text;

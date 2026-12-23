@@ -6,6 +6,7 @@ import {
 } from "@/constants/tasks/taskStatusFilter";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Shows only the tasks of one status, above a list of tasks
 export function TaskStatusFilter({
   value,
   onChange,

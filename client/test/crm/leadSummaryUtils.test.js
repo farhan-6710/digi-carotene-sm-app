@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { DEFAULT_STAGE_CONFIG } from "@/constants/crm/leadStages";
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
+import { DEFAULT_STAGE_CONFIG, LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
 import { makeTestLead } from "./leadTestFixtures";
 

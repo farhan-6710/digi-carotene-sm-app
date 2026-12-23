@@ -40,7 +40,7 @@ const toContent = ({ role, parts }) => ({
   })),
 });
 
-// Say what is wrong with the question, or nothing when it is fine
+// Why this question can't be asked, or null when it can
 export function findQuestionProblem({ question, history, page }) {
   if (!isFilled(question)) return "Write a question first.";
   if (question.trim().length > MAX_QUESTION_LENGTH) return "Your question is too long. Make it shorter.";
@@ -48,6 +48,7 @@ export function findQuestionProblem({ question, history, page }) {
     return "This chat can't be continued. Start a new chat.";
   }
   if (!isObject(page) || !PAGE_FIELDS.every((field) => isShortText(page[field]))) return "The request is not valid.";
+  return null;
 }
 
 // The chat for Gemini, with the new question last

@@ -5,6 +5,7 @@ import { TransitionLink } from "@/components/layout/TransitionLink";
 import { buttonVariants } from "@/utils/shared/shadcn";
 import { cn } from "@/lib/utils";
 
+// Shown when no account is connected yet, with a link to connect one for who may do that
 export function GrowthNoAccountsEmpty({
   accountKind = "organic",
 }) {

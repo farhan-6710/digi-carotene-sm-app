@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 
-import { Caret } from "@/components/assistant/AssistantCaret";
+import { AssistantCaret } from "@/components/assistant/AssistantCaret";
 import { renderInline } from "@/components/assistant/assistantRichTextParts";
 import { LIST_ITEM } from "@/constants/assistant/assistantRichText";
 
-/** Small markdown subset: paragraphs, "- " lists, bold, in-app links. */
+// Small markdown subset: paragraphs, "- " lists, bold, in-app links
 export function AssistantRichText({
   text,
   onNavigate,
@@ -16,7 +16,7 @@ export function AssistantRichText({
       {blocks.map((block, blockIndex) => {
         const lines = block.split("\n").filter((line) => line.trim());
         const caret =
-          streaming && blockIndex === blocks.length - 1 ? <Caret /> : null;
+          streaming && blockIndex === blocks.length - 1 ? <AssistantCaret /> : null;
         if (lines.length && lines.every((line) => LIST_ITEM.test(line))) {
           return (
             <ul

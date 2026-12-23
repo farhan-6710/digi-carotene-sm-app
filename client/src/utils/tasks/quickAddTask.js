@@ -2,7 +2,7 @@ import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKindUtils";
 import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
-/** A phrase, the people it names and the chosen project, ready to save. Nobody named means the signed-in person. */
+// A phrase, the people it names and the chosen project, ready to save. Nobody named means the signed-in person
 export function toQuickAddTask(parsed, mentionIds, projectKey, meId) {
   const projectIds = projectKeyToTaskProjectIds(projectKey);
   if (!projectIds) return { ok: false, error: "Select a project." };
@@ -23,6 +23,6 @@ export function toQuickAddTask(parsed, mentionIds, projectKey, meId) {
   };
 }
 
-/** Past dates only warn; the task is still created. */
+// Past dates only warn; the task is still created
 export const isQuickAddDuePast = (parsed, now) =>
   isTaskOverdue({ eta_date: parsed.due.date, eta_time: parsed.due.time, status: "todo" }, now);

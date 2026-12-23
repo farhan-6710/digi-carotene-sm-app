@@ -1,6 +1,6 @@
 import { isId } from "./checkId";
 import { cleanEmail, cleanText } from "./cleanText";
-import { isDate } from "./isDate";
+import { isDate } from "./dates";
 import { isFilled } from "./isFilled";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -1,24 +1,17 @@
 import { Link } from "react-router";
 
 import { CampaignTableKpiCells } from "@/components/growth/tables/CampaignTableKpiCells";
-import {
-  MobileLabel,
-  StatusBadge,
-} from "@/components/growth/tables/tableBits";
-import { CAMPAIGN_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTable";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
+import { CAMPAIGN_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTables";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeLabel";
-import {
-  formatCompact,
-  formatCurrency,
-  formatPercent,
-} from "@/utils/growth/shared/formatters";
+import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeUtils";
+import { formatCompact, formatCurrency, formatPercent } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
 // A row for each campaign: its spend, its main number against the benchmark, and a link to its learning tab
 export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
-  const { buildCampaignDetailPath, buildCampaignLearningPath } = useGrowthPaths();
+  const { buildCampaignDetailPath, buildCampaignTabPath } = useGrowthPaths();
   const isGoogle = platform === "google_ads";
   const objectiveLabel = isGoogle ? "CAMPAIGN TYPE" : "OBJECTIVE";
 
@@ -50,7 +43,6 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
           )}
         >
           <div className="min-w-0 text-sm font-medium text-foreground">
-            <MobileLabel>CAMPAIGN</MobileLabel>
             <Link
               to={buildCampaignDetailPath(row.id, adAccountId)}
               className="line-clamp-2 text-primary hover:underline"
@@ -59,22 +51,18 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
             </Link>
           </div>
           <div className="text-sm text-muted-foreground">
-            <MobileLabel>{objectiveLabel}</MobileLabel>
             {campaignTypeLabel(isGoogle, row.objective)}
           </div>
           <div>
-            <MobileLabel>STATUS</MobileLabel>
             <StatusBadge status={row.status} />
           </div>
           <div className="text-right font-mono text-sm text-foreground">
-            <MobileLabel>SPEND</MobileLabel>
             {formatCurrency(row.spend, currencyCode)}
           </div>
           <CampaignTableKpiCells row={row} currencyCode={currencyCode} />
           <div className="text-sm">
-            <MobileLabel>LEARNING</MobileLabel>
             <Link
-              to={buildCampaignLearningPath(row.id, adAccountId)}
+              to={buildCampaignTabPath(row.id, "learning", adAccountId)}
               className="capitalize text-primary hover:underline"
             >
               {row.learningMode ?? "open"}

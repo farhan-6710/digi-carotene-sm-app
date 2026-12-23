@@ -2,7 +2,6 @@ import { useParams } from "react-router";
 
 import { CampaignDetailTabs } from "@/components/growth/learning/CampaignDetailTabs";
 import { LearningPageLayout } from "@/components/growth/learning/LearningPageLayout";
-import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 
@@ -10,14 +9,14 @@ import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelec
 export function GrowthCampaignLearningPage() {
   const { campaignId = "" } = useParams();
   const { accountId } = useGrowthSelectedAdAccount();
-  const { campaignAnalyticsPath } = useGrowthPaths();
+  const { buildCampaignAnalyticsPath } = useGrowthPaths();
 
   return (
     <LearningPageLayout
       level="campaign"
       itemId={campaignId}
       tabs={<CampaignDetailTabs campaignId={campaignId} adAccountId={accountId} active="learning" />}
-      backPath={accountId ? `${campaignAnalyticsPath}?${GROWTH_AD_ACCOUNT_PARAM}=${accountId}` : campaignAnalyticsPath}
+      backPath={buildCampaignAnalyticsPath(accountId)}
       backLabel="Back to campaigns"
       notFoundMessage="Campaign not found."
     />

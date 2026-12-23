@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { TasksWorkspace } from "@/components/tasks/TasksWorkspace";
 import { ViewAsPicker } from "@/components/tasks/ViewAsPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { VIEW_AS_PARAM } from "@/constants/tasks/myTasks";
+import { VIEW_AS_PARAM } from "@/constants/tasks/taskFilters";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { listenForTaskChanges } from "@/lib/socket";

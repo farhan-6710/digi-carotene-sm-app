@@ -1,7 +1,23 @@
-import { roundOff } from "@/utils/growth/shared/roundOff";
+function countDigits(value) {
+  const abs = Math.abs(value);
+  if (abs < 1) return 1;
+  return Math.floor(Math.log10(abs)) + 1;
+}
 
+// The full number up to 4 digits, and a short one after that, such as 2.3M
 export function formatCompact(value) {
-  return roundOff(value);
+  if (!Number.isFinite(value)) return "0";
+
+  if (countDigits(value) <= 4) {
+    return new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0,
+    }).format(value);
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
 }
 
 export function formatNumber(value) {
