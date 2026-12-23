@@ -25,7 +25,7 @@ export function PostsCalendarCell({ day, posts, dayPath, canCreate }) {
           aria-current={isToday(day) ? "date" : undefined}
           className={cn(
             "grid h-7 min-w-7 place-items-center rounded-sm px-1.5 font-semibold outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand",
-            isToday(day) && "bg-primary text-primary-foreground hover:bg-primary/90",
+            isToday(day) && "raised-icon [--face:var(--primary)] text-primary-foreground",
             isPast && "font-normal text-muted-foreground",
           )}
         >

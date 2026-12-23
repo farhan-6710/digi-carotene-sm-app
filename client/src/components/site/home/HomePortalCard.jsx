@@ -12,7 +12,7 @@ export function HomePortalCard({ portal }) {
   return (
     <div className="rounded-2xl border bg-card p-8">
       <div className="flex items-center gap-3">
-        <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <div className="flex size-12 items-center justify-center rounded-xl raised-icon [--face:var(--primary)] text-primary-foreground">
           <HeaderIcon className="size-6" />
         </div>
         <div>

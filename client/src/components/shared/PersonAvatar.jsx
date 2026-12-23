@@ -12,7 +12,7 @@ export function PersonAvatar({ name, src, className }) {
     return (
       <span
         aria-hidden="true"
-        className={cn("inline-flex items-center justify-center bg-primary text-xs font-semibold text-primary-foreground", shape)}
+        className={cn("inline-flex items-center justify-center raised-icon [--face:var(--primary)] text-xs font-semibold text-primary-foreground", shape)}
       >
         {getTeamMemberInitials(name)}
       </span>

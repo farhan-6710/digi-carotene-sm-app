@@ -8,7 +8,7 @@ export function SidebarBadge({ count, isCollapsed = false }) {
     <span
       aria-label={`${count} overdue`}
       className={cn(
-        "inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-destructive px-1.5 text-xs leading-5 font-semibold text-destructive-foreground",
+        "inline-flex min-w-5 shrink-0 items-center justify-center rounded-full raised-icon [--face:var(--destructive)] px-1.5 text-xs leading-5 font-semibold text-destructive-foreground",
         isCollapsed && "absolute top-0 right-0 min-w-4 px-1 leading-4",
       )}
     >

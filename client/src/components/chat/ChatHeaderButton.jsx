@@ -37,7 +37,7 @@ export function ChatHeaderButton() {
         >
           <MessageCircle className="size-4" aria-hidden="true" />
           {mentionCount > 0 ? (
-            <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold leading-none text-primary-foreground">
+            <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full raised-icon [--face:var(--primary)] px-1 text-xs font-semibold leading-none text-primary-foreground">
               {mentionCount > 9 ? "9+" : mentionCount}
             </span>
           ) : null}

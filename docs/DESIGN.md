@@ -60,7 +60,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`, and `sunken-row` for the row a raised pill slides in. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-icon` for everything small that is filled with teal, orange or red and is not a button (icon box, number on a link, initials, chosen day), `raised-popup`, and `sunken-row` for the row a raised pill slides in. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
 | Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.

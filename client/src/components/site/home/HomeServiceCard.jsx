@@ -8,7 +8,7 @@ export function HomeServiceCard({ service }) {
 
   return (
     <div className="rounded-2xl border bg-card p-6">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl raised-icon [--face:var(--primary)] text-primary-foreground">
         {/* eslint-disable-next-line react-hooks/static-components -- icon component picked from a fixed map, not created per render */}
         <Icon className="size-6" />
       </div>
