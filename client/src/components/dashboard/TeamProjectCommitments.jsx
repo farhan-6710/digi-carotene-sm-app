@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PROJECT_COMMITMENTS_DASHBOARD_LIMIT, PROJECT_COMMITMENTS_PATH } from "@/constants/projects/projectCommitments";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
+import { PROJECT_COMMITMENTS_DASHBOARD_LIMIT } from "@/constants/projects/projectCommitments";
+import { buildProjectDetailPath, PROJECT_COMMITMENTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchAllProjects } from "@/services/projects/projectsService";
 import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";

@@ -10,7 +10,7 @@ import { ProductionPlanSummaryCard } from "@/components/production-plans/Product
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoutes";
+import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useDraftPlanContent } from "@/hooks/production-plans/useDraftPlanContent";
@@ -19,7 +19,7 @@ import { fetchProductionPlan } from "@/services/production-plans/productionPlans
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: PRODUCTION_PLANNER_PATH, label: "Back to plans" };
+const back = { to: PLANS_PATH, label: "Back to plans" };
 
 // A production plan: its details and its contents
 export function ProductionPlanDetailPage() {
@@ -79,7 +79,7 @@ export function ProductionPlanDetailPage() {
           plan={plan}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, PRODUCTION_PLANNER_PATH)}
+          onDeleted={() => goBack(navigate, location, PLANS_PATH)}
         />
       ) : null}
     </PageContent>

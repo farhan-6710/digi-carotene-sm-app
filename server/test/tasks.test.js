@@ -31,7 +31,7 @@ describe("all tasks", () => {
   test("needs a login", async () => {
     fakeSupabase();
     for (const [method, url] of [
-      ["GET", "/tasks"], ["GET", "/tasks/mine"], ["GET", "/tasks/needs-attention"], ["GET", "/tasks/search?q=ab"],
+      ["GET", "/tasks"], ["GET", "/tasks/mine"], ["GET", "/tasks/needs-attention"], ["GET", "/search?q=ab"],
       ["POST", "/tasks"], ["DELETE", "/tasks"], ["PUT", "/tasks/bulk"], ["PUT", `/tasks/${TASK}`],
       ["DELETE", `/tasks/${TASK}`], ["PUT", `/tasks/${TASK}/status`], ["PUT", `/tasks/${TASK}/due`],
       ["POST", `/tasks/${TASK}/copy`], ["POST", `/tasks/${TASK}/subtasks`], ["GET", "/task-saved-views"],

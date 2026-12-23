@@ -1,24 +1,23 @@
-import { TransitionLink } from "@/components/layout/TransitionLink";
+import { Link } from "react-router";
+
 import { BRAND } from "@/constants/shared/brand";
 
 // The logo at the top of the sidebar, with the name of the portal below it. Collapsed, only the symbol
-export function SidebarLogo({ config, collapsed, onNavigate }) {
+export function SidebarLogo({ homePath, portalLabel, isCollapsed, onNavigate }) {
   return (
-    <TransitionLink
-      to={config.homeLink}
+    <Link
+      to={homePath}
       onClick={onNavigate}
-      className="flex h-16 shrink-0 flex-col items-center justify-center gap-1 border-b border-border px-4"
+      className="flex h-16 shrink-0 flex-col justify-center gap-1 border-b px-5 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
     >
-      {collapsed ? (
-        <img src={BRAND.logo.mark} alt={BRAND.name} className="h-8 w-auto" />
+      {isCollapsed ? (
+        <img src={BRAND.logo.mark} alt={BRAND.name} className="mx-auto h-8 w-auto max-w-none" />
       ) : (
         <>
-          <img src={BRAND.logo.horizontal} alt={BRAND.name} className="h-8 w-auto" />
-          <p className="text-xs font-semibold leading-none text-muted-foreground">
-            {config.portalLabel}
-          </p>
+          <img src={BRAND.logo.horizontal} alt={BRAND.name} className="h-7 w-auto self-start" />
+          <span className="text-xs leading-none text-muted-foreground">{portalLabel}</span>
         </>
       )}
-    </TransitionLink>
+    </Link>
   );
 }

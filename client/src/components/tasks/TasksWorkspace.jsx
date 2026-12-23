@@ -24,7 +24,7 @@ import { buildTaskProjectFilterOptions } from "@/utils/tasks/taskProjectFilterUt
 
 const NO_TASKS = [];
 
-// The page of All tasks and My Tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks
+// The page of All tasks and My tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks
 export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicker = null }) {
   const { can } = usePermissions();
   const { teamMemberId } = useAuth();
@@ -67,6 +67,7 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
     <PageLayout
       heading="Tasks"
       description={description}
+      tabs={<TasksTabs activeId={activeTab} />}
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}
       actions={
@@ -83,7 +84,6 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
         </>
       }
     >
-      <TasksTabs activeId={activeTab} />
       <div className="flex flex-wrap items-start justify-between gap-2">
         <TasksFilterBar
           list={list}

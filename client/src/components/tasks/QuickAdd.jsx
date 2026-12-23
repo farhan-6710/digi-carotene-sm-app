@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
 
 import { QuickAddDialog } from "@/components/tasks/QuickAddDialog";
-import { Button } from "@/components/ui/button";
 import { QUICK_ADD_HOTKEYS, QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 import { createTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-// The header button that adds a task from one line. Q or C opens it too, anywhere that is not a text field
+// Adds a task from one line. Q or C opens it anywhere that is not a text field, and so does the line on the Tasks page
 export function QuickAdd() {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -62,19 +60,14 @@ export function QuickAdd() {
   }, [open]);
 
   return (
-    <>
-      <Button type="button" size="icon" aria-label="Quick add task (Q)" title="Quick add task (Q)" onClick={() => setOpen(true)}>
-        <Plus className="size-4" aria-hidden="true" />
-      </Button>
-      <QuickAddDialog
-        open={open}
-        onOpenChange={setOpen}
-        text={text}
-        onTextChange={setText}
-        projectKey={projectKey}
-        onProjectChange={setProjectKey}
-        onSubmit={submit}
-      />
-    </>
+    <QuickAddDialog
+      open={open}
+      onOpenChange={setOpen}
+      text={text}
+      onTextChange={setText}
+      projectKey={projectKey}
+      onProjectChange={setProjectKey}
+      onSubmit={submit}
+    />
   );
 }

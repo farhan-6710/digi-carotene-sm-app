@@ -1,5 +1,7 @@
-export const CLIENTS_MANAGEMENT_PATH = "/team-portal/clients-management";
+import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
+
+export const CLIENTS_PATH = `${TEAM_PORTAL_BASE_PATH}/clients`;
 
 export function buildClientDetailPath(clientId) {
-  return `${CLIENTS_MANAGEMENT_PATH}/${clientId}`;
+  return `${CLIENTS_PATH}/${clientId}`;
 }

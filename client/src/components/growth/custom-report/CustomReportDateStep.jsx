@@ -17,7 +17,7 @@ export function CustomReportDateStep({
       title="4. Date range"
       description={
         <>
-          Same windows as Content Performance / Campaign Analytics (max{" "}
+          Same periods as on Social media and Ads (max{" "}
           {CUSTOM_REPORT_MAX_DAYS} days). Organic totals are for posts{" "}
           <span className="text-foreground">published</span> in the range;
           ads use daily campaign metrics in the range.

@@ -4,7 +4,7 @@ import { findAdProblem, MAX_RESULTS, text, withAdAccount } from "./toolValues";
 import { getDayTotals, getRecentDays } from "./totals";
 
 // The ad sets of a campaign, by name
-export async function listAdsets({ supabase, basePath }, args) {
+export async function listAdsets({ supabase, paths }, args) {
   const adAccountId = text(args, "ad_account_id");
   const campaignId = text(args, "campaign_id");
   if (!adAccountId || !campaignId) return { error: "ad_account_id and campaign_id are required." };
@@ -19,7 +19,7 @@ export async function listAdsets({ supabase, basePath }, args) {
       adsetId: adset.adset_id,
       name: adset.adset_name,
       status: adset.status ?? "Active",
-      link: withAdAccount(`${basePath}/campaigns/${campaignId}/adsets/${adset.adset_id}`, adAccountId),
+      link: withAdAccount(`${paths.adsPath}/${campaignId}/adsets/${adset.adset_id}`, adAccountId),
     })),
     total: adsets.length,
   };

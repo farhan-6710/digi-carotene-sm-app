@@ -1,40 +1,28 @@
-import { teamBasePath } from "@/constants/layout/teamNavigation";
-import { teamSidebarLinks } from "@/constants/layout/teamSidebarLinks";
-import { CRM_BASE_PATH, TODAY_PATH } from "@/constants/routes/crmRoutes";
-import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoutes";
-import { SHOOT_BOOKINGS_PATH } from "@/constants/shoot-bookings/shootBookings";
+import { TEAM_SEARCH_PAGES } from "@/constants/layout/teamSearchPages";
+import { TEAM_SIDEBAR } from "@/constants/layout/teamSidebar";
+import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/utils/shared/salesRoleAccess";
 
-// What someone needs to see a link. A link that is not here is for everyone
-const LINK_PERMISSIONS = {
-  [`${teamBasePath}/team-management`]: "team.read",
-  [`${teamBasePath}/clients-management`]: "clients.read",
-  [`${teamBasePath}/posts-management`]: "posts.read",
-  [`${teamBasePath}/tasks`]: "tasks.read",
-  [PRODUCTION_PLANNER_PATH]: "productionPlans.read",
-  [SHOOT_BOOKINGS_PATH]: "productionPlans.read",
-};
-
-// The number of overdue follow-ups shows on the CRM link and on Today below it
-function withOverdueBadge(item, overdue) {
-  const children = item.children?.map((child) => (child.to === TODAY_PATH ? { ...child, badge: overdue } : child));
-  return { ...item, badge: overdue, children };
+// permissions: { role, can, canCrm } from usePermissions
+function mayOpen(link, { role, can, canCrm }) {
+  if (isSalesRole(role) && !isPathAllowedForSalesRole(link.to)) return false;
+  if (link.onlySales && !isSalesRole(role)) return false;
+  if (link.needsCrm) return canCrm(link.needsCrm);
+  return !link.needs || can(link.needs);
 }
 
-// The links of the team sidebar that this role may open. can: from usePermissions
-export function getTeamSidebar({ can, role, overdue }) {
-  const nav = teamSidebarLinks.nav.flatMap((item) => {
-    if (isSalesRole(role) && !isPathAllowedForSalesRole(item.to)) return [];
-    if (item.to.startsWith(CRM_BASE_PATH)) return can("crm.read") ? [withOverdueBadge(item, overdue)] : [];
+// The groups of the team sidebar with the links that this role may open. The number of overdue follow-ups is on their link
+export function getTeamSidebar(permissions, overdue) {
+  return TEAM_SIDEBAR.map((group) => ({
+    ...group,
+    links: group.links
+      .filter((link) => mayOpen(link, permissions))
+      .map((link) => (link.to === FOLLOW_UPS_PATH ? { ...link, badge: overdue } : link)),
+  })).filter((group) => group.links.length > 0);
+}
 
-    const permission = LINK_PERMISSIONS[item.to];
-    if (permission && !can(permission)) return [];
-    if (!item.children) return [item];
-
-    // Without a rule of its own, a link in a list needs access to projects
-    const children = item.children.filter((child) => can(LINK_PERMISSIONS[child.to] ?? "projects.read"));
-    return children.length > 0 ? [{ ...item, children }] : [];
-  });
-
-  return { ...teamSidebarLinks, nav, quickAction: can("posts.read") ? teamSidebarLinks.quickAction : undefined };
+// Every page that the search may find for this role
+export function getTeamSearchPages(permissions) {
+  const links = TEAM_SIDEBAR.flatMap((group) => group.links);
+  return [...links, ...TEAM_SEARCH_PAGES].filter((page) => mayOpen(page, permissions));
 }

@@ -1,10 +1,4 @@
 import { createContext } from "react";
 
-import {
-  teamGrowthBasePath,
-} from "@/constants/growth/shared/navigation";
-
-export const GrowthPortalContext = createContext({
-  basePath: teamGrowthBasePath,
-  canManageAccounts: true,
-});
+// Set by TeamLayout and ClientLayout: { paths, tabs, headings, canManageAccounts }
+export const GrowthPortalContext = createContext(null);

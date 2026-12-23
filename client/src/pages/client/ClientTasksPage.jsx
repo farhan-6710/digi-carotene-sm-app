@@ -37,7 +37,7 @@ export function ClientTasksPage() {
 
   return (
     <PageLayout
-      heading="Task Management"
+      heading="Tasks"
       description={`See requests from the ${BRAND.name} team and reply in chat.`}
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}

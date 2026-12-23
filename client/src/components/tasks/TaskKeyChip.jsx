@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
+import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
 
 // A task key in a comment: a link with the task's live status, or a plain link when not found
 export function TaskKeyChip({ taskKey, info }) {
-  const to = `${TASKS_MANAGEMENT_PATH}/${taskKey}`;
+  const to = `${TASKS_PATH}/${taskKey}`;
   if (!info) return <Link to={to} className="font-semibold underline">{taskKey}</Link>;
   return (
     <Link

@@ -14,7 +14,7 @@ import { ClientProjectsSection } from "@/components/projects/ClientProjectsSecti
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
+import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchClient } from "@/services/clients/clientsService";
@@ -24,7 +24,7 @@ import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsS
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: CLIENTS_MANAGEMENT_PATH, label: "Back to clients" };
+const back = { to: CLIENTS_PATH, label: "Back to clients" };
 
 // One client: profile, account, sales history, projects and production plans
 export function ClientDetailPage() {
@@ -108,7 +108,7 @@ export function ClientDetailPage() {
           client={client}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, CLIENTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, CLIENTS_PATH)}
         />
       ) : null}
       <ClientHistorySheet clientId={client.id} open={isHistoryOpen} onOpenChange={setIsHistoryOpen} />

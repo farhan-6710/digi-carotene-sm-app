@@ -49,8 +49,8 @@ describe("who may ask Pulse", () => {
   });
 
   test.each([
-    ["the team", TEAM, "/team-portal/growth-and-analytics?account=a1"],
-    ["a client", CLIENT, "/client-portal/growth-and-analytics?account=a1"],
+    ["the team", TEAM, "/team-portal/social-media?account=a1"],
+    ["a client", CLIENT, "/client-portal/results?account=a1"],
   ])("%s, with links into their own portal", async (_who, access, link) => {
     const gemini = inTurn(() => geminiReply(CALL), () => geminiReply({ text: "Done" }));
     fakeProviders({ supabase: { ...access, ...ACCOUNTS }, gemini });
@@ -236,7 +236,7 @@ test("when the browser leaves, Gemini is not asked again and nothing more is sen
       return geminiReply({ text: "Too late" }, CALL);
     },
   });
-  const question = { caller: { supabase: null, basePath: "" }, instructions: "", contents: [] };
+  const question = { caller: { supabase: null, paths: {} }, instructions: "", contents: [] };
   await sendSteps(res, (reply) => answerQuestion(question, reply));
   expect(geminiSignal.aborted).toBe(true);
   expect(calls.gemini).toHaveLength(1);

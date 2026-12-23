@@ -3,11 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { BoardSummary } from "@/components/crm/BoardSummary";
-import { CrmSection } from "@/components/crm/CrmSection";
 import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
 import { LeadsBoard } from "@/components/crm/LeadsBoard";
 import { LeadsFilterBar } from "@/components/crm/LeadsFilterBar";
+import { LeadsTabs } from "@/components/crm/LeadsTabs";
 import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -37,7 +38,10 @@ export function LeadsBoardPage() {
   const summary = <BoardSummary leads={matchingLeads} />;
 
   return (
-    <CrmSection
+    <PageLayout
+      heading="Leads"
+      description="Drag a lead to move it to the next stage."
+      tabs={<LeadsTabs activeId="board" />}
       error={leadsQuery.error?.message}
       onRetry={() => void leadsQuery.refetch()}
       actions={
@@ -66,6 +70,6 @@ export function LeadsBoardPage() {
           onMove={moveLead}
         />
       )}
-    </CrmSection>
+    </PageLayout>
   );
 }

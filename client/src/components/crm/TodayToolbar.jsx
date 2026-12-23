@@ -4,7 +4,7 @@ import { ComboBox } from "@/components/shared/ComboBox";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 
-// Switches between to-do and recent activity, and picks whose leads and which day to show
+// Switches between to-do, recent activity and all activities, and picks whose leads and which day to show
 export function TodayToolbar({ tab, onTabChange, canViewAll, scope, onScopeChange, date, onDateChange }) {
   const members = useCrmMembers();
   const isMember = scope !== SCOPE_ME && scope !== SCOPE_ALL;
@@ -13,7 +13,7 @@ export function TodayToolbar({ tab, onTabChange, canViewAll, scope, onScopeChang
     <div className="flex flex-wrap items-center justify-between gap-3">
       <ViewSwitch label="View" items={TODAY_TABS} value={tab} onChange={onTabChange} />
       <div className="flex flex-wrap items-center gap-2">
-        {canViewAll ? (
+        {canViewAll && tab !== "all" ? (
           <>
             <ViewSwitch
               label="Whose leads"

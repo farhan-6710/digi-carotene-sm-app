@@ -1,47 +1,33 @@
 import { lazyRoutePage } from "@/app/lazyRoute";
 
-const GrowthDashboardPage = lazyRoutePage(() => import("@/pages/growth/GrowthDashboardPage"), "GrowthDashboardPage");
-const GrowthContentPerformancePage = lazyRoutePage(() => import("@/pages/growth/GrowthContentPerformancePage"), "GrowthContentPerformancePage");
-const GrowthPostDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthPostDetailPage"), "GrowthPostDetailPage");
-const GrowthCampaignAnalyticsPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignAnalyticsPage"), "GrowthCampaignAnalyticsPage");
-const GrowthCampaignDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignDetailPage"), "GrowthCampaignDetailPage");
-const GrowthCampaignLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignLearningPage"), "GrowthCampaignLearningPage");
-const GrowthCampaignTabPlaceholderPage = lazyRoutePage(() => import("@/pages/growth/GrowthCampaignTabPlaceholderPage"), "GrowthCampaignTabPlaceholderPage");
-const GrowthAdsetDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdsetDetailPage"), "GrowthAdsetDetailPage");
-const GrowthAdsetLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdsetLearningPage"), "GrowthAdsetLearningPage");
-const GrowthAdDetailPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdDetailPage"), "GrowthAdDetailPage");
-const GrowthAdLearningPage = lazyRoutePage(() => import("@/pages/growth/GrowthAdLearningPage"), "GrowthAdLearningPage");
-const GrowthCustomReportBuilderPage = lazyRoutePage(() => import("@/pages/growth/GrowthCustomReportBuilderPage"), "GrowthCustomReportBuilderPage");
-const GrowthManageAccountsPage = lazyRoutePage(() => import("@/pages/growth/GrowthManageAccountsPage"), "GrowthManageAccountsPage");
+const SocialMediaPage = lazyRoutePage(() => import("@/pages/growth/SocialMediaPage"), "SocialMediaPage");
+const SocialMediaPostsPage = lazyRoutePage(() => import("@/pages/growth/SocialMediaPostsPage"), "SocialMediaPostsPage");
+const SocialMediaPostPage = lazyRoutePage(() => import("@/pages/growth/SocialMediaPostPage"), "SocialMediaPostPage");
+const AdsPage = lazyRoutePage(() => import("@/pages/growth/AdsPage"), "AdsPage");
+const CampaignPage = lazyRoutePage(() => import("@/pages/growth/CampaignPage"), "CampaignPage");
+const CampaignLearningPage = lazyRoutePage(() => import("@/pages/growth/CampaignLearningPage"), "CampaignLearningPage");
+const AdsetPage = lazyRoutePage(() => import("@/pages/growth/AdsetPage"), "AdsetPage");
+const AdsetLearningPage = lazyRoutePage(() => import("@/pages/growth/AdsetLearningPage"), "AdsetLearningPage");
+const AdPage = lazyRoutePage(() => import("@/pages/growth/AdPage"), "AdPage");
+const AdLearningPage = lazyRoutePage(() => import("@/pages/growth/AdLearningPage"), "AdLearningPage");
 
-const campaign = "campaigns/:campaignId";
-const adset = `${campaign}/adsets/:adsetId`;
+const adset = ":campaignId/adsets/:adsetId";
 const ad = `${adset}/ads/:adId`;
 
-// Growth pages shared by the team and client portals.
-const growthChildRoutes = [
-  { index: true, element: <GrowthDashboardPage /> },
-  { path: "content-performance", element: <GrowthContentPerformancePage /> },
-  { path: "content-performance/posts/:postId", element: <GrowthPostDetailPage /> },
-  { path: "campaigns", element: <GrowthCampaignAnalyticsPage /> },
-  { path: campaign, element: <GrowthCampaignDetailPage /> },
-  { path: `${campaign}/learning`, element: <GrowthCampaignLearningPage /> },
-  { path: `${campaign}/changes`, element: <GrowthCampaignTabPlaceholderPage /> },
-  { path: `${campaign}/alerts`, element: <GrowthCampaignTabPlaceholderPage /> },
-  { path: `${campaign}/structure`, element: <GrowthCampaignTabPlaceholderPage /> },
-  { path: `${campaign}/settings`, element: <GrowthCampaignTabPlaceholderPage /> },
-  { path: adset, element: <GrowthAdsetDetailPage /> },
-  { path: `${adset}/learning`, element: <GrowthAdsetLearningPage /> },
-  { path: ad, element: <GrowthAdDetailPage /> },
-  { path: `${ad}/learning`, element: <GrowthAdLearningPage /> },
+// The social media pages, in both portals
+export const socialMediaRoutes = [
+  { index: true, element: <SocialMediaPage /> },
+  { path: "posts", element: <SocialMediaPostsPage /> },
+  { path: "posts/:postId", element: <SocialMediaPostPage /> },
 ];
 
-// Team portal adds the report builder and account management.
-export const teamGrowthChildRoutes = [
-  ...growthChildRoutes,
-  { path: "custom-report", element: <GrowthCustomReportBuilderPage /> },
-  { path: "manage-accounts", element: <GrowthManageAccountsPage /> },
+// The ads pages, in both portals: campaigns, ad sets, ads and what was learned from each
+export const adsRoutes = [
+  { index: true, element: <AdsPage /> },
+  { path: ":campaignId", element: <CampaignPage /> },
+  { path: ":campaignId/learning", element: <CampaignLearningPage /> },
+  { path: adset, element: <AdsetPage /> },
+  { path: `${adset}/learning`, element: <AdsetLearningPage /> },
+  { path: ad, element: <AdPage /> },
+  { path: `${ad}/learning`, element: <AdLearningPage /> },
 ];
-
-// Client portal gets the shared Growth pages only.
-export const clientGrowthChildRoutes = growthChildRoutes;

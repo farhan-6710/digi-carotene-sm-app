@@ -3,7 +3,7 @@ import { BarChart3, Megaphone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-// Links to this project's client in Growth (content and campaigns).
+// Links to this project's client in Social media and Ads.
 export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyticsHref }) {
   return (
     <>
@@ -11,7 +11,7 @@ export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyt
         <Button asChild size="sm" variant="ghost">
           <Link to={contentPerformanceHref}>
             <BarChart3 aria-hidden="true" />
-            Content performance
+            Social media posts
           </Link>
         </Button>
       ) : null}
@@ -19,7 +19,7 @@ export function ProjectGrowthNavButtons({ contentPerformanceHref, campaignAnalyt
         <Button asChild size="sm" variant="ghost">
           <Link to={campaignAnalyticsHref}>
             <Megaphone aria-hidden="true" />
-            Campaign analytics
+            Ads
           </Link>
         </Button>
       ) : null}

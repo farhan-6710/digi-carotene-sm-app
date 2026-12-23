@@ -1,6 +1,6 @@
 import { BRAND } from "@/constants/shared/brand";
 
-// Matches Content Performance “Last 3 Months” (~93 days)
+// The same as “Last 3 Months” on Social media and Ads (~93 days)
 export const CUSTOM_REPORT_MAX_DAYS = 93;
 
 // Cap accounts per PDF
@@ -12,7 +12,7 @@ export const REPORT_FILE_PREFIX = `${BRAND.name.toLowerCase().replace(/[^a-z0-9]
 // Top posts listed per organic account section
 export const CUSTOM_REPORT_TOP_POSTS = 5;
 
-// Same presets as Growth Content Performance / Campaign Analytics
+// The same periods as on Social media and Ads
 export const CUSTOM_REPORT_PERIOD_OPTIONS = [
   { id: "this_month", label: "This month" },
   { id: "last_month", label: "Last month" },

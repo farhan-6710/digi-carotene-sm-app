@@ -74,6 +74,9 @@ export const QUERY_KEYS = {
 
   TODOS: ["todos"],
 
+  // What the search in the header found for a text
+  SEARCH: (term) => ["search", term],
+
   // CRM_SETTINGS also holds the values of all picklists
   CRM_SETTINGS: ["crm-settings"],
   ASSIGNMENT_RULES: ["assignment-rules"],

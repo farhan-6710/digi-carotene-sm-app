@@ -6,18 +6,16 @@ import { PageContent } from "@/components/layout/PageContent";
 import { AddPostsList } from "@/components/posts/AddPostsList";
 import { PostFormFields } from "@/components/posts/PostFormFields";
 import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
+import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
 import { createPost } from "@/services/posts/postsService";
-import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
+import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
 import { showPostsSavedToast } from "@/utils/posts/postsSavedToast";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
-
-// One post that is not saved yet. The id only tells the posts on this page apart
-const newDraft = (form) => ({ id: crypto.randomUUID(), form });
 
 // Adds one or several posts at once
 export function AddPostsPage() {
@@ -28,6 +26,7 @@ export function AddPostsPage() {
 
   // The posts to add, and the one that is open in the form
   const [drafts, setDrafts] = useState(() => [newDraft(newPostForm(date ?? new Date(), project))]);
+  const [firstDrafts] = useState(drafts);
   const [activeId, setActiveId] = useState(drafts[0].id);
   const [removingDraft, setRemovingDraft] = useState(null);
   const activeDraft = drafts.find((draft) => draft.id === activeId) ?? drafts[0];
@@ -73,10 +72,10 @@ export function AddPostsPage() {
   };
 
   // Change the open post. change: gets its form and returns the new one
-  const setActiveForm = (change) =>
-    setDrafts((current) =>
-      current.map((draft) => (draft.id === activeDraft.id ? { ...draft, form: change(draft.form) } : draft)),
-    );
+  const setActiveForm = (change) => {
+    const changeOpen = (draft) => (draft.id === activeDraft.id ? { ...draft, form: change(draft.form) } : draft);
+    setDrafts((current) => current.map(changeOpen));
+  };
 
   return (
     <PageContent>
@@ -109,6 +108,7 @@ export function AddPostsPage() {
         </section>
       </div>
 
+      <AskBeforeLeaving hasUnsavedChanges={drafts !== firstDrafts && !isSaving} />
       <RemoveDraftDialog
         draft={removingDraft}
         onClose={() => setRemovingDraft(null)}

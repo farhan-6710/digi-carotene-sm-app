@@ -1,4 +1,6 @@
-export const CLIENT_TASKS_PATH = "/client-portal/tasks-management";
+import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
+
+export const CLIENT_TASKS_PATH = `${CLIENT_PORTAL_BASE_PATH}/tasks`;
 
 export function buildClientTaskDetailPath(taskId) {
   return `${CLIENT_TASKS_PATH}/${taskId}`;

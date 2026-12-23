@@ -22,7 +22,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
 
   return (
     <div
-      className="fixed right-4 bottom-4 z-50 flex h-[80vh] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-floating"
+      className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex h-[80dvh] max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-floating md:bottom-4"
       role="dialog"
       aria-label="Chats"
     >

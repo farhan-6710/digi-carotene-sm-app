@@ -6,9 +6,17 @@ import { findQuestionProblem, toContents } from "../assistant/readQuestion";
 import { sendSteps } from "../lib/sendSteps";
 import { getClientId, isDeliveryTeam } from "../lib/signedInUser";
 
-// Where Growth is in each portal, for the links in answers
-const TEAM_GROWTH_PATH = "/team-portal/growth-and-analytics";
-const CLIENT_GROWTH_PATH = "/client-portal/growth-and-analytics";
+// The pages of each portal that Pulse may link to. The same addresses are in the client, in constants/routes/
+const TEAM_PATHS = {
+  overviewPath: "/team-portal/social-media",
+  postsPath: "/team-portal/social-media/posts",
+  adsPath: "/team-portal/ads",
+};
+const CLIENT_PATHS = {
+  overviewPath: "/client-portal/results",
+  postsPath: "/client-portal/results/posts",
+  adsPath: "/client-portal/results/ads",
+};
 
 // Ask Pulse a question, with the chat so far and the page that is open. The answer comes while Gemini writes it.
 // Only the team except sales and the clients use Growth, so only they may ask
@@ -20,8 +28,9 @@ export async function askAssistant(req, res) {
   const problem = findQuestionProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
-  const caller = { supabase, basePath: isTeam ? TEAM_GROWTH_PATH : CLIENT_GROWTH_PATH };
+  const paths = isTeam ? TEAM_PATHS : CLIENT_PATHS;
+  const caller = { supabase, paths };
   const userName = decodeJwt(token).email?.split("@")[0];
-  const instructions = buildInstructions(req.body.page, userName);
+  const instructions = buildInstructions(req.body.page, userName, paths);
   await sendSteps(res, (reply) => answerQuestion({ caller, instructions, contents: toContents(req.body) }, reply));
 }

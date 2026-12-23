@@ -8,7 +8,6 @@ const RPC = "/rest/v1/rpc";
 const VIEWS = "/rest/v1/task_saved_views";
 
 const token = await makeToken();
-const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
@@ -82,33 +81,6 @@ describe("changing many tasks", () => {
     ]) {
       expect((await put(body)).statusCode).toBe(400);
     }
-  });
-});
-
-describe("searching", () => {
-  const search = (q) => send("GET", `/tasks/search?q=${encodeURIComponent(q)}`, { token });
-
-  test("finds tasks that are not deleted, people and projects with their kind", async () => {
-    const calls = fakeSupabase({ "/rest/v1/dev_projects": [200, [{ id: "p", project_name: "Site" }]], "/rest/v1/": [200, []] });
-    expect((await search("site")).json()).toEqual({
-      tasks: [], people: [], projects: [{ id: "p", project_name: "Site", kind: "dev" }],
-    });
-    const tasks = params(calls.find((call) => call.path.startsWith("/rest/v1/tasks")));
-    expect([tasks.get("deleted_at"), tasks.get("limit")]).toEqual(["is.null", "8"]);
-  });
-
-  test("the typed text never changes the filter", async () => {
-    const calls = fakeSupabase({ "/rest/v1/": [200, []] });
-    await search('a%b_c\\,(d)*"e');
-    const tasks = params(calls.find((call) => call.path.startsWith("/rest/v1/tasks")));
-    const pattern = "%a b\\_c d e%";
-    expect(tasks.get("or")).toBe(`(key.ilike.${pattern},title.ilike.${pattern},description.ilike.${pattern})`);
-  });
-
-  test("too little text finds nothing and asks nothing", async () => {
-    const calls = fakeSupabase();
-    expect((await search("a%")).json()).toEqual({ tasks: [], people: [], projects: [] });
-    expect(calls).toHaveLength(0);
   });
 });
 

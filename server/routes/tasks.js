@@ -11,7 +11,6 @@ import {
   findTasksByKey, getClientTasks, getSubtasks, getTask, getTaskActivity,
 } from "../controllers/taskPageController";
 import { createSubtask, createTask, deleteTask, deleteTasks, updateTask } from "../controllers/taskSaveController";
-import { searchTasks } from "../controllers/taskSearchController";
 import { updateTaskDue, updateTaskStatus } from "../controllers/taskStatusController";
 import { getLastRead, getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadController";
 import { createTaskAttachment, createUploadLink } from "../controllers/taskUploadController";
@@ -28,7 +27,6 @@ router.delete("/", deleteTasks);
 router.get("/mine", getMyTasks);
 router.get("/needs-attention", getNeedsAttention);
 router.get("/client", getClientTasks);
-router.get("/search", searchTasks);
 router.post("/by-key", findTasksByKey);
 router.post("/unread", getUnreadCounts);
 router.put("/bulk", updateTasksInBulk);

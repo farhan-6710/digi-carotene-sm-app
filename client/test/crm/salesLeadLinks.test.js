@@ -10,7 +10,7 @@ describe("sales dashboard → leads list links", () => {
       { filters: { ownerIds: ["o1", "o2"], sources: [] }, period, isThisMonth: true },
       { stages: ["won"], dateField: "moved" },
     );
-    expect(link).toBe("/team-portal/crm/leads?stage=won&owner=o1%2Co2&moved=this_month");
+    expect(link).toBe("/team-portal/leads?stage=won&owner=o1%2Co2&moved=this_month");
   });
 
   test("other periods send an explicit created range; row overrides win", () => {
@@ -18,7 +18,7 @@ describe("sales dashboard → leads list links", () => {
       { filters: { ownerIds: [], sources: ["meta_ads"] }, period, isThisMonth: false },
       { source: "referral", dateField: "created" },
     );
-    expect(link).toBe("/team-portal/crm/leads?source=referral&created_from=2026-10-01&created_to=2026-12-31");
+    expect(link).toBe("/team-portal/leads?source=referral&created_from=2026-10-01&created_to=2026-12-31");
   });
 
   test("right-now numbers ignore the period", () => {
@@ -26,6 +26,6 @@ describe("sales dashboard → leads list links", () => {
       { filters: { ownerIds: [], sources: [] }, period: null, isThisMonth: false },
       { followUp: "overdue" },
     );
-    expect(link).toBe("/team-portal/crm/leads?followUp=overdue");
+    expect(link).toBe("/team-portal/leads?followUp=overdue");
   });
 });

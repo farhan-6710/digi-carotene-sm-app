@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays } from "lucide-react";
 import { useSearchParams } from "react-router";
 
-import { CrmSection } from "@/components/crm/CrmSection";
 import { MeetingDayList } from "@/components/crm/MeetingDayList";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Switch } from "@/components/ui/switch";
@@ -39,7 +39,12 @@ export function MeetingsPage() {
     );
 
   return (
-    <CrmSection error={meetingsQuery.error?.message} onRetry={() => void meetingsQuery.refetch()}>
+    <PageLayout
+      heading="Meetings"
+      description="Calls and meetings booked on your leads."
+      error={meetingsQuery.error?.message}
+      onRetry={() => void meetingsQuery.refetch()}
+    >
       <div className="flex flex-wrap items-center gap-4">
         <ViewSwitch
           label="When"
@@ -67,6 +72,6 @@ export function MeetingsPage() {
       {days.map((day) => (
         <MeetingDayList key={day.date} day={day} memberName={memberName} />
       ))}
-    </CrmSection>
+    </PageLayout>
   );
 }

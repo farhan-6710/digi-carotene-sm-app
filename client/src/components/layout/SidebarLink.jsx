@@ -1,49 +1,36 @@
+import { Link } from "react-router";
+
 import { SidebarBadge } from "@/components/layout/SidebarBadge";
-import { TransitionLink } from "@/components/layout/TransitionLink";
-import { sidebarIcons } from "@/constants/layout/sidebarIcons";
-import { navLinkClass } from "@/utils/layout/sidebarLinkStyles";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
-// One link of the sidebar with its icon and number
-export function SidebarLink({
-  item,
-  isActive,
-  collapsed,
-  onNavigate,
-}) {
-  const Icon = sidebarIcons[item.icon];
-  const navLinkEl = (
-    <TransitionLink
-      to={item.to}
+// One link of the sidebar with its icon and number. Collapsed, the name shows next to it on hover
+export function SidebarLink({ link, isOpen, isCollapsed, onNavigate }) {
+  const { label, to, Icon, badge } = link;
+  const content = (
+    <Link
+      to={to}
       onClick={onNavigate}
-      className={navLinkClass(isActive, collapsed)}
-    >
-      <Icon className="size-4 shrink-0" aria-hidden="true" />
-      {collapsed ? (
-        <span className="sr-only">{item.label}</span>
-      ) : (
-        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+      aria-current={isOpen ? "page" : undefined}
+      className={cn(
+        "group relative flex h-11 items-center gap-3 rounded-md px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset md:h-9.5",
+        isCollapsed && "justify-center px-0",
+        isOpen ? "bg-secondary font-semibold text-secondary-foreground" : "hover:bg-muted",
       )}
-      <SidebarBadge count={item.badge} collapsed={collapsed} />
-    </TransitionLink>
+    >
+      <Icon className={cn("size-4.5 shrink-0", !isOpen && "text-muted-foreground")} aria-hidden="true" />
+      <span className={isCollapsed ? "sr-only" : "min-w-0 flex-1 truncate"}>{label}</span>
+      <SidebarBadge count={badge} isCollapsed={isCollapsed} />
+    </Link>
   );
+  if (!isCollapsed) return content;
 
-  if (collapsed) {
-    return (
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <div className="w-full">{navLinkEl}</div>
-        </TooltipTrigger>
-        <TooltipContent side="right" sideOffset={10}>
-          <p className="font-medium">{item.label}</p>
-        </TooltipContent>
-      </Tooltip>
-    );
-  }
-
-  return navLinkEl;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{content}</TooltipTrigger>
+      <TooltipContent side="right" sideOffset={10}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  );
 }

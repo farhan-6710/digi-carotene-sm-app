@@ -36,7 +36,7 @@ export function ClientPostsPage() {
 
   return (
     <PageLayout
-      heading="My Posts"
+      heading="Posts"
       description="Read-only view of every post scheduled for your brand."
       error={problem ?? posts.error?.message}
       onRetry={problem ? undefined : () => void posts.refetch()}

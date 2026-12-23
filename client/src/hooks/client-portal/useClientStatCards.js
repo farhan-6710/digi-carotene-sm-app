@@ -9,7 +9,7 @@ import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { buildClientStatCards } from "@/utils/client-portal/clientStatCards";
 
-// The number cards on the dashboard and the account page of a client.
+// The number cards on Home and the account page of a client.
 // When a list fails, only its cards have no number, and reload tries that list again
 export function useClientStatCards(clientId) {
   const enabled = Boolean(clientId);

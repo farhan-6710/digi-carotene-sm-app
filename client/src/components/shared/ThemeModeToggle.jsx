@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/providers/themeContext";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { REDUCED_MOTION_QUERY } from "@/constants/layout/pageMotion";
+import { REDUCED_MOTION_QUERY } from "@/constants/shared/reducedMotion";
 
 function isInside(rect, x, y) {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;

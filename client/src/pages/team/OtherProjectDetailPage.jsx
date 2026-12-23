@@ -11,13 +11,13 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { Button } from "@/components/ui/button";
-import { OTHER_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/otherProjectsRoutes";
+import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchOtherProject } from "@/services/projects/otherProjectsService";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: OTHER_PROJECTS_MANAGEMENT_PATH, label: "Back to other projects" };
+const back = { to: OTHER_PROJECTS_PATH, label: "Back to other projects" };
 
 // An other project: profile and tasks
 export function OtherProjectDetailPage() {
@@ -74,7 +74,7 @@ export function OtherProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, OTHER_PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, OTHER_PROJECTS_PATH)}
         />
       ) : null}
     </PageContent>

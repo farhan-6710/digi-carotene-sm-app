@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
+import { LeaveDialog } from "@/components/shared/LeaveDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -46,16 +47,8 @@ export function FormSheet({
           </SheetFooter>
         </SheetContent>
       </Sheet>
-      <ConfirmDialog
-        open={isAsking}
-        onOpenChange={setIsAsking}
-        title="Leave without saving?"
-        description="What you changed here will be lost."
-        cancelLabel="Keep editing"
-        confirmLabel="Leave"
-        confirmVariant="destructive"
-        onConfirm={onClose}
-      />
+      <LeaveDialog open={isAsking} onStay={() => setIsAsking(false)} onLeave={onClose} />
+      <AskBeforeLeaving hasUnsavedChanges={hasUnsavedChanges && !isSaving} />
     </>
   );
 }

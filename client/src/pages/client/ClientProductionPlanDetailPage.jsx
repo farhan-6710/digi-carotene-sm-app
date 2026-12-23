@@ -7,7 +7,7 @@ import { ProductionPlanSummaryCard } from "@/components/production-plans/Product
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { CLIENT_PRODUCTION_PLANNER_PATH } from "@/constants/routes/clientPortalRoutes";
+import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { updatePlanContent } from "@/services/production-plans/planContentsService";
@@ -15,7 +15,7 @@ import { fetchProductionPlan } from "@/services/production-plans/productionPlans
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 
-const back = { to: CLIENT_PRODUCTION_PLANNER_PATH, label: "Back to plans" };
+const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 
 // One production plan of the client, who can change only the client approval of its contents
 export function ClientProductionPlanDetailPage() {

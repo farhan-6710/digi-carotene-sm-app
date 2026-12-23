@@ -1,3 +1,4 @@
+import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import {
   parseUrlDateParam,
@@ -12,12 +13,12 @@ import {
   POSTS_PROJECT_PARAM,
 } from "@/utils/posts/postsManagementUrlParams";
 
-export const POSTS_MANAGEMENT_PATH = "/team-portal/posts-management";
-const POSTS_ADD_PATH = `${POSTS_MANAGEMENT_PATH}/add-post`;
-const POSTS_DAY_PATH = `${POSTS_MANAGEMENT_PATH}/day`;
+export const POSTS_PATH = `${TEAM_PORTAL_BASE_PATH}/posts`;
+export const ADD_POSTS_PATH = `${POSTS_PATH}/add`;
+const POSTS_DAY_PATH = `${POSTS_PATH}/day`;
 
 export function buildPostDetailPath(postId) {
-  return `${POSTS_MANAGEMENT_PATH}/${postId}`;
+  return `${POSTS_PATH}/${postId}`;
 }
 
 export function buildPostsDayPath(date, searchParams) {
@@ -26,7 +27,7 @@ export function buildPostsDayPath(date, searchParams) {
   return query ? `${base}?${query}` : base;
 }
 
-export function buildPostsManagementPath(date, searchParams) {
+export function buildPostsPath(date, searchParams) {
   const params = new URLSearchParams(searchParams);
 
   if (date) {
@@ -35,8 +36,8 @@ export function buildPostsManagementPath(date, searchParams) {
 
   const query = params.toString();
   return query
-    ? `${POSTS_MANAGEMENT_PATH}?${query}`
-    : POSTS_MANAGEMENT_PATH;
+    ? `${POSTS_PATH}?${query}`
+    : POSTS_PATH;
 }
 
 export function buildAddPostsPath(options) {
@@ -61,7 +62,7 @@ export function buildAddPostsPath(options) {
   }
 
   const query = params.toString();
-  return query ? `${POSTS_ADD_PATH}?${query}` : POSTS_ADD_PATH;
+  return query ? `${ADD_POSTS_PATH}?${query}` : ADD_POSTS_PATH;
 }
 
 export function parsePostsDayDateParam(dateParam) {
@@ -78,11 +79,11 @@ export function readAddPostsAddress(searchParams) {
     : null;
 
   if (openedFrom === POSTS_FROM_PROJECT) {
-    const backPath = project ? buildProjectDetailPath(projectId) : POSTS_MANAGEMENT_PATH;
+    const backPath = project ? buildProjectDetailPath(projectId) : POSTS_PATH;
     return { date, project, isProjectLocked: project !== null, backPath, backLabel: "Back to project" };
   }
   if (openedFrom === POSTS_FROM_DAY && date) {
     return { date, project, isProjectLocked: false, backPath: buildPostsDayPath(date), backLabel: "Back to day" };
   }
-  return { date, project, isProjectLocked: false, backPath: POSTS_MANAGEMENT_PATH, backLabel: "Back to posts" };
+  return { date, project, isProjectLocked: false, backPath: POSTS_PATH, backLabel: "Back to posts" };
 }

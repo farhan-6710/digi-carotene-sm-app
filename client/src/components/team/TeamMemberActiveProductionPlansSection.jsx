@@ -38,7 +38,7 @@ export function TeamMemberActiveProductionPlansSection({
       title="Active production plans"
       description={
         canManage
-          ? "Tap a plan assignment to end it. Manager and shoot incharge roles are edited from Production Planner."
+          ? "Tap a plan assignment to end it. Manager and shoot incharge roles are edited in Production plans."
           : "Production plans this team member is currently assigned to."
       }
       assignLabel="Assign plans"

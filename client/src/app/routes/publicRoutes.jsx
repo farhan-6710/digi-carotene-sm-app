@@ -1,5 +1,7 @@
 import { lazyRoutePage } from "@/app/lazyRoute";
 import { UserRoute } from "@/components/auth/UserRoute";
+import { AUTH_PATH, USER_HOME } from "@/constants/routes/authRoutes";
+import { OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
 const PublicLayout = lazyRoutePage(() => import("@/components/site/PublicLayout"), "PublicLayout");
@@ -23,8 +25,8 @@ export const publicRoutes = [
       { path: "about", element: <AboutPage /> },
     ],
   },
-  { path: "/auth", element: <AuthPage /> },
-  { path: "/auth/oauth-callback", element: <OAuthCallbackPage /> },
+  { path: AUTH_PATH, element: <AuthPage /> },
+  { path: OAUTH_CALLBACK_PATH, element: <OAuthCallbackPage /> },
   {
     path: "/share",
     element: <ShareLayout />,
@@ -35,7 +37,7 @@ export const publicRoutes = [
     ],
   },
   {
-    path: "/user-portal",
+    path: USER_HOME,
     element: <UserRoute />,
     children: [{ index: true, element: <UserPortalPage /> }],
   },

@@ -12,7 +12,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { buildPostsDayPath, buildPostsManagementPath, POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
+import { buildPostsDayPath, buildPostsPath, POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchPost } from "@/services/posts/postsService";
@@ -45,7 +45,7 @@ export function PostDetailPage() {
   });
 
   if (postQuery.isPending) {
-    return <DetailPageSkeleton back={backTo(POSTS_MANAGEMENT_PATH, "Back to calendar")} />;
+    return <DetailPageSkeleton back={backTo(POSTS_PATH, "Back to calendar")} />;
   }
 
   if (!post) {
@@ -54,7 +54,7 @@ export function PostDetailPage() {
         <PageHeader
           heading="Post"
           description="Post details and schedule."
-          back={backTo(POSTS_MANAGEMENT_PATH, "Back to calendar")}
+          back={backTo(POSTS_PATH, "Back to calendar")}
         />
         <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
       </section>
@@ -76,7 +76,7 @@ export function PostDetailPage() {
         actions={
           <>
             <Button asChild variant="outline">
-              <Link to={buildPostsManagementPath(day)}>Calendar</Link>
+              <Link to={buildPostsPath(day)}>Calendar</Link>
             </Button>
             {can("posts.update") ? (
               <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>

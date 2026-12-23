@@ -76,3 +76,6 @@ export function toPostData(form) {
     status: form.status,
   };
 }
+
+// One post on the page "Add posts" that is not saved yet. The id only tells the posts there apart
+export const newDraft = (form) => ({ id: crypto.randomUUID(), form });

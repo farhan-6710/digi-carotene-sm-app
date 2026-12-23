@@ -4,7 +4,7 @@ import { ProductionPlansTableRow } from "@/components/production-plans/Productio
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
-import { PRODUCTION_PLANNER_ALL_CLIENTS } from "@/constants/routes/productionPlansRoutes";
+import { PLANS_ALL_CLIENTS } from "@/constants/routes/productionPlansRoutes";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
@@ -44,7 +44,7 @@ export function ProductionPlansTable({
           {canDelete ? (
             <DeleteProductionPlansBar selectedIds={selection.selectedIds} onClear={selection.clear} />
           ) : null}
-          <TableFilters activeCount={clientFilter !== PRODUCTION_PLANNER_ALL_CLIENTS ? 1 : 0}>
+          <TableFilters activeCount={clientFilter !== PLANS_ALL_CLIENTS ? 1 : 0}>
             <ProductionPlanClientFilter
               value={clientFilter}
               onChange={onClientFilterChange}

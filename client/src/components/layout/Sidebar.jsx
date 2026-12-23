@@ -1,66 +1,31 @@
-import { motion } from "framer-motion";
-
 import { SidebarContent } from "@/components/layout/SidebarContent";
-import { SIDEBAR_MOTION } from "@/constants/layout/pageMotion";
-import { cn } from "@/lib/utils";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
-const MotionAside = motion.aside;
-
-// The sidebar on a computer
-export function Sidebar({ config, collapsed }) {
+// The sidebar on a computer. Collapsed, it shows only the icons
+export function Sidebar({ isCollapsed, ...content }) {
   return (
     <TooltipProvider>
-      <MotionAside
-        {...SIDEBAR_MOTION}
+      <aside
         className={cn(
-          // Width 0 below md (not display:none) so flex content can fill the viewport.
-          "min-h-0 w-0 shrink-0 overflow-hidden border-0 bg-card text-foreground",
-          "transition-[width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-          "md:border-r md:border-border",
-          collapsed ? "md:w-20" : "md:w-64",
+          "hidden shrink-0 overflow-hidden border-r bg-card transition-[width] duration-200 md:block",
+          isCollapsed ? "w-16" : "w-60",
         )}
       >
-        <div className="hidden h-full md:block">
-          <SidebarContent config={config} collapsed={collapsed} />
-        </div>
-      </MotionAside>
+        <SidebarContent {...content} isCollapsed={isCollapsed} />
+      </aside>
     </TooltipProvider>
   );
 }
 
-// The same sidebar as a panel, on a phone
-export function MobileSidebar({
-  config,
-  open,
-  onOpenChange,
-  sheetDescription,
-}) {
-  const close = () => onOpenChange(false);
-
+// The same links on a phone, opened with "Menu" in the bar at the bottom
+export function MobileSidebar({ open, onOpenChange, ...content }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="left"
-        className="w-64 max-w-[85vw] gap-0 border-border bg-card p-0 text-foreground sm:max-w-xs"
-      >
-        <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-        <SheetDescription className="sr-only">
-          {sheetDescription}
-        </SheetDescription>
-        <TooltipProvider>
-          <SidebarContent
-            config={config}
-            collapsed={false}
-            onNavigate={close}
-          />
-        </TooltipProvider>
+      <SheetContent side="left" aria-describedby={undefined} className="w-72 max-w-[85vw] bg-card">
+        <SheetTitle className="sr-only">Menu</SheetTitle>
+        <SidebarContent {...content} isCollapsed={false} onNavigate={() => onOpenChange(false)} />
       </SheetContent>
     </Sheet>
   );

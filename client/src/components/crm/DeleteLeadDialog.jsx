@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadsInBulk } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -23,7 +23,7 @@ export function DeleteLeadDialog({ lead, open, onClose }) {
       showToast("success", "Lead removed.");
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       onClose();
-      navigate(`${LEADS_MANAGEMENT_PATH}?deleted=1`);
+      navigate(`${LEADS_PATH}?deleted=1`);
     },
     onError: (error) => showToast("error", error.message),
   });

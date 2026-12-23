@@ -1,8 +1,8 @@
 import {
   CLIENT_POSTS_PATH,
-  CLIENT_PRODUCTION_PLANNER_PATH,
+  CLIENT_PLANS_PATH,
   CLIENT_PROJECTS_PATH,
-  CLIENT_SHOOT_BOOKINGS_PATH,
+  CLIENT_SHOOTS_PATH,
 } from "@/constants/routes/clientPortalRoutes";
 import { countUpcomingShoots } from "@/utils/shoot-bookings/shootBookingListUtils";
 
@@ -62,14 +62,14 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Production plans",
       value: plans ? String(plans.length) : NOT_LOADED,
       description: "Review content and client approval",
-      href: CLIENT_PRODUCTION_PLANNER_PATH,
+      href: CLIENT_PLANS_PATH,
     },
     {
       id: "client-upcoming-shoots",
       label: "Upcoming shoots",
       value: bookings ? String(countUpcomingShoots(bookings)) : NOT_LOADED,
       description: "Booked shoot slots",
-      href: CLIENT_SHOOT_BOOKINGS_PATH,
+      href: CLIENT_SHOOTS_PATH,
     },
   ];
 }

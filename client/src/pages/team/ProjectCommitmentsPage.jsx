@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
+import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
@@ -29,8 +30,9 @@ export function ProjectCommitmentsPage() {
 
   return (
     <PageLayout
-      heading="Project commitments"
+      heading="Projects"
       description="Committed content counts across social media projects."
+      tabs={<ProjectsTabs activeId="commitments" />}
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
     >

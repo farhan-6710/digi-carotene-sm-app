@@ -1,5 +1,3 @@
-import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
-import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { filterTasksByTab } from "@/utils/tasks/taskAccessUtils";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { filterTasksByClient } from "@/utils/tasks/taskClientFilterUtils";
@@ -53,21 +51,6 @@ export function filterProjectTasks(tasks, filters) {
     ...baseSearchFields(task),
     task.created_by?.member_name,
     task.assigned_to?.member_name,
-  ]);
-}
-
-// The Work panel: open tasks of one tab, in the default order
-export function filterWorkPanelTasks(tasks, { tab, teamMemberId, searchQuery }) {
-  const view = { statusFilter: DEFAULT_TASK_STATUS_FILTER, sort: DEFAULT_TASK_SORT, searchQuery };
-  return applyTaskListView(filterTasksByTab(tasks, tab, teamMemberId), view, (task) => [
-    task.title,
-    task.description,
-    task.projects?.project_name,
-    task.client?.client_name,
-    task.projects?.clients?.client_name,
-    task.assigned_to?.member_name,
-    task.status,
-    task.priority,
   ]);
 }
 

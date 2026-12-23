@@ -150,6 +150,8 @@
   body {
     @apply bg-background font-sans text-sm text-foreground antialiased;
     font-variant-numeric: tabular-nums;
+    /* The page fills the whole screen of a phone. This keeps it beside the camera when the phone lies on its side */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 }
 

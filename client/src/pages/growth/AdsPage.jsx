@@ -1,0 +1,103 @@
+import { useContext } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
+import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
+import { CampaignResults } from "@/components/growth/campaigns/CampaignResults";
+import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
+import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
+import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
+import { GrowthTabs } from "@/components/growth/shared/GrowthTabs";
+import { PageContent } from "@/components/layout/PageContent";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
+import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { fetchCampaigns } from "@/services/growth/adNumbersService";
+import { fetchActiveBenchmarks } from "@/services/growth/benchmarksService";
+import { GrowthPortalContext } from "@/providers/growthPortalContext";
+import { isSyncStale } from "@/utils/growth/shared/syncAge";
+
+const NO_ROWS = [];
+
+// The numbers of all campaigns of one ad account
+export function AdsPage() {
+  const { headings } = useContext(GrowthPortalContext);
+  const { range, periodProps } = useGrowthDateRange();
+  const { refetchAd, modalProps } = useAccountRefetch();
+  const accounts = useGrowthSelectedAdAccount();
+  const { accountId, activeAccount, hasAccounts } = accounts;
+  const platform = activeAccount?.platform ?? "meta_ads";
+
+  // Fetch the days of all campaigns in the period
+  const campaigns = useQuery({
+    queryKey: QUERY_KEYS.CAMPAIGNS(accountId, range.from, range.to),
+    queryFn: () => fetchCampaigns(accountId, range),
+    enabled: Boolean(accountId),
+  });
+
+  // Fetch the targets for the learning columns. Without them the table still works
+  const benchmarks = useQuery({
+    queryKey: QUERY_KEYS.ACTIVE_BENCHMARKS(accountId),
+    queryFn: () => fetchActiveBenchmarks(accountId),
+    enabled: Boolean(accountId),
+  });
+
+  const showNoAccounts = !hasAccounts && !accounts.isLoading;
+
+  return (
+    <PageContent>
+      <PageHeader
+        heading={headings.ads}
+        description="Track paid performance across Meta and Google Ads."
+        actions={
+          hasAccounts ? (
+            <>
+              <GrowthAdAccountSelect />
+              {activeAccount ? (
+                <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+              ) : null}
+              <PeriodPicker {...periodProps} />
+            </>
+          ) : null
+        }
+      />
+
+      <GrowthTabs activeId="ads" />
+
+      {activeAccount ? (
+        <GrowthStaleDataBanner
+          lastSyncedAt={activeAccount.last_synced_at}
+          isStale={isSyncStale(activeAccount.last_synced_at)}
+          onRefetch={() => refetchAd(activeAccount)}
+          refetchDisabled={modalProps.open}
+        />
+      ) : null}
+
+      <GrowthRefetchModal {...modalProps} />
+
+      {accounts.error ? <ErrorBanner message={accounts.error} onRetry={accounts.retry} /> : null}
+      {campaigns.isError ? (
+        <ErrorBanner message={campaigns.error.message} onRetry={() => void campaigns.refetch()} />
+      ) : null}
+
+      {showNoAccounts ? (
+        accounts.error ? null : (
+          <GrowthNoAccountsEmpty accountKind="ads" />
+        )
+      ) : campaigns.isLoadingError ? null : (
+        <CampaignResults
+          days={campaigns.data ?? NO_ROWS}
+          benchmarks={benchmarks.data ?? NO_ROWS}
+          adAccountId={accountId}
+          platform={platform}
+          currencyCode={activeAccount?.currency_code ?? "INR"}
+          isLoading={campaigns.isPending}
+        />
+      )}
+    </PageContent>
+  );
+}

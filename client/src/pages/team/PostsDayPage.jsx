@@ -9,7 +9,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { buildAddPostsPath, buildPostsManagementPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
+import { buildAddPostsPath, buildPostsPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -34,7 +34,7 @@ export function PostsDayPage() {
   const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
   const error = posts.error ?? projects.error;
 
-  const back = { to: buildPostsManagementPath(day ?? undefined, searchParams), label: "Back to posts" };
+  const back = { to: buildPostsPath(day ?? undefined, searchParams), label: "Back to posts" };
 
   if (!day) {
     return (

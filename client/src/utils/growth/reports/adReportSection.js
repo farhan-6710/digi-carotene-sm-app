@@ -9,7 +9,7 @@ import {
 } from "@/utils/growth/shared/formatters";
 import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
-// The part of the report about one ad account. `rows` are the days of its campaigns, as on Campaign Analytics
+// The part of the report about one ad account. `rows` are the days of its campaigns, as on the Ads page
 export function buildAdSection(account, rows) {
   const currency = account.currency_code || "INR";
   const stats = [];
@@ -22,11 +22,11 @@ export function buildAdSection(account, rows) {
       kind: "ad",
       stats,
       topPosts: [],
-      note: "No campaign daily metrics in this date range (same filter as Campaign Analytics).",
+      note: "No campaign daily metrics in this date range (same filter as on the Ads page).",
     };
   }
 
-  // Core KPIs match Campaign Analytics stat cards.
+  // The main numbers match those of the Ads page.
   for (const card of buildCampaignStatCards(
     rows,
     currency,

@@ -33,7 +33,7 @@ export async function syncOrganicAccount(req, res) {
     .throwOnError();
   if (!account) return res.status(404).json({ error: "Account not found." });
   if (account.platform !== "instagram") {
-    const error = "Refetch for Facebook Pages is not available yet. Use Manage Accounts to reconnect.";
+    const error = "Refetch for Facebook Pages is not available yet. Use Connected accounts to reconnect.";
     return res.status(400).json({ error });
   }
 

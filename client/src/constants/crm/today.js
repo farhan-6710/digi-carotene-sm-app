@@ -5,6 +5,7 @@ export const TODAY_TAB_PARAM = "tab";
 export const TODAY_TABS = [
   { id: "todo", label: "To-do" },
   { id: "activity", label: "Recent activity" },
+  { id: "all", label: "All activities" },
 ];
 
 export const TODAY_SCOPE_TABS = [

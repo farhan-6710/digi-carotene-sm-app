@@ -11,13 +11,13 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { Button } from "@/components/ui/button";
-import { DEV_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/devProjectsRoutes";
+import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchDevProject } from "@/services/projects/devProjectsService";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: DEV_PROJECTS_MANAGEMENT_PATH, label: "Back to development projects" };
+const back = { to: DEVELOPMENT_PROJECTS_PATH, label: "Back to development projects" };
 
 // A development project: profile and tasks
 export function DevProjectDetailPage() {
@@ -74,7 +74,7 @@ export function DevProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, DEV_PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, DEVELOPMENT_PROJECTS_PATH)}
         />
       ) : null}
     </PageContent>

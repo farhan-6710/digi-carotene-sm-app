@@ -2,10 +2,12 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
 
+// A page with its header, the error of its data and its content. tabs: the parts of the page, such as TasksTabs
 export function PageLayout({
   heading,
   description,
   actions,
+  tabs,
   error = null,
   onRetry,
   children,
@@ -18,6 +20,8 @@ export function PageLayout({
         description={description}
         actions={actions}
       />
+
+      {tabs}
 
       {error ? <ErrorBanner message={error} onRetry={onRetry} /> : null}
 

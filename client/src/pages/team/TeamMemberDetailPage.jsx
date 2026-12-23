@@ -11,7 +11,7 @@ import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
 import { TeamMemberProfileCard } from "@/components/team/TeamMemberProfileCard";
 import { TeamMemberWork } from "@/components/team/TeamMemberWork";
 import { Button } from "@/components/ui/button";
-import { TEAM_MANAGEMENT_PATH } from "@/constants/routes/teamMembersRoutes";
+import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
@@ -19,7 +19,7 @@ import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsS
 import { fetchTeamMember } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: TEAM_MANAGEMENT_PATH, label: "Back to team" };
+const back = { to: TEAM_PATH, label: "Back to team" };
 
 // One team member: profile, and the projects and plans they work on
 export function TeamMemberDetailPage() {
@@ -94,7 +94,7 @@ export function TeamMemberDetailPage() {
           member={member}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, TEAM_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, TEAM_PATH)}
         />
       ) : null}
     </PageContent>

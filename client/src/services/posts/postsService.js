@@ -11,7 +11,7 @@ export async function fetchPosts(params) {
   return res.data;
 }
 
-// Get every post, such as for the numbers on the dashboard
+// Get every post, such as for the numbers on Today
 export const fetchAllPosts = () => fetchPosts({ all: true });
 
 // Get the posted posts that were planned in a month

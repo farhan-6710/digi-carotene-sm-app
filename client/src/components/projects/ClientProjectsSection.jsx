@@ -2,15 +2,15 @@ import { Link } from "react-router";
 
 import {
   buildDevProjectDetailPath,
-  DEV_PROJECTS_MANAGEMENT_PATH,
+  DEVELOPMENT_PROJECTS_PATH,
 } from "@/constants/routes/devProjectsRoutes";
 import {
   buildOtherProjectDetailPath,
-  OTHER_PROJECTS_MANAGEMENT_PATH,
+  OTHER_PROJECTS_PATH,
 } from "@/constants/routes/otherProjectsRoutes";
 import {
   buildProjectDetailPath,
-  PROJECTS_MANAGEMENT_PATH,
+  PROJECTS_PATH,
 } from "@/constants/routes/projectsRoutes";
 import { ClientProjectsGroup } from "@/components/projects/ClientProjectsGroup";
 
@@ -36,21 +36,21 @@ export function ClientProjectsSection({
         <div className="px-6 py-8 text-sm text-muted-foreground">
           No projects yet.{" "}
           <Link
-            to={PROJECTS_MANAGEMENT_PATH}
+            to={PROJECTS_PATH}
             className="text-primary hover:underline"
           >
             Create a social media project
           </Link>
           ,{" "}
           <Link
-            to={DEV_PROJECTS_MANAGEMENT_PATH}
+            to={DEVELOPMENT_PROJECTS_PATH}
             className="text-primary hover:underline"
           >
             a development project
           </Link>
           , or{" "}
           <Link
-            to={OTHER_PROJECTS_MANAGEMENT_PATH}
+            to={OTHER_PROJECTS_PATH}
             className="text-primary hover:underline"
           >
             another project

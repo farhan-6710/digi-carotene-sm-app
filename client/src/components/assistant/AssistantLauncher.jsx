@@ -35,7 +35,7 @@ export function AssistantLauncher() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Portal to body so `fixed` is viewport-relative (page motion uses transform).
+  // On a phone the button stands above the bar at the bottom
   return createPortal(
     <Sheet open={open} onOpenChange={setOpen}>
       <Button
@@ -43,7 +43,7 @@ export function AssistantLauncher() {
         aria-label={`Open ${ASSISTANT_NAME} (⌘J)`}
         title={`${ASSISTANT_NAME} (⌘J)`}
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 z-40 size-14 shadow-floating transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
+        className="fixed right-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 size-14 shadow-floating transition-transform hover:scale-105 md:right-7 md:bottom-7"
       >
         <AssistantLogo className="size-7" active={isBusy} />
       </Button>

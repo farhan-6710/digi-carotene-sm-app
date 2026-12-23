@@ -6,7 +6,7 @@ import { LeadPageContent } from "@/components/crm/LeadPageContent";
 import { LeadDetailSkeleton } from "@/components/crm/skeletons/LeadDetailSkeleton";
 import { PageContent } from "@/components/layout/PageContent";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { fetchLead } from "@/services/crm/leadsService";
@@ -22,7 +22,7 @@ export function LeadDetailPage() {
   if (leadQuery.isPending || members.isLoading) {
     return (
       <PageContent>
-        <BackLink to={LEADS_MANAGEMENT_PATH} label="Back to leads" />
+        <BackLink to={LEADS_PATH} label="Back to leads" />
         <LeadDetailSkeleton />
       </PageContent>
     );
@@ -30,7 +30,7 @@ export function LeadDetailPage() {
 
   return (
     <PageContent>
-      <BackLink to={LEADS_MANAGEMENT_PATH} label="Back to leads" />
+      <BackLink to={LEADS_PATH} label="Back to leads" />
       {leadQuery.isError ? (
         <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />
       ) : null}

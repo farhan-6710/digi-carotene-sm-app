@@ -3,16 +3,18 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Input } from "@/components/ui/input";
-import { useTaskSearch } from "@/hooks/tasks/useTaskSearch";
+import { useSearch } from "@/hooks/search/useSearch";
 import { addTaskDependency } from "@/services/tasks/taskDependenciesService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-// Search by key or title; clicking a result makes the task wait for it. Uses the search of Ctrl+K
+const NO_PAGES = [];
+
+// Search by key or title; clicking a result makes the task wait for it. Uses the search in the header
 export function DependencyPicker({ taskId, excludeIds }) {
   const queryClient = useQueryClient();
   const [query, setQuery] = useState("");
-  const { results, isLoading, error, isSearchable } = useTaskSearch(query);
+  const { results, isLoading, error, isSearchable } = useSearch(query, NO_PAGES, true);
   const tasks = results.filter((result) => result.kind === "task" && !excludeIds.includes(result.id));
 
   // Add the blocker using the tasks API. The locks in the lists change with it.

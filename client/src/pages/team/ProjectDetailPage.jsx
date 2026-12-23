@@ -14,7 +14,7 @@ import { ProjectSocialsDialog } from "@/components/projects/ProjectSocialsDialog
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
-import { PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/projectsRoutes";
+import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePeriod } from "@/hooks/shared/usePeriod";
@@ -26,7 +26,7 @@ import { goBack } from "@/utils/shared/goBack";
 
 const NO_POSTS = [];
 
-const back = { to: PROJECTS_MANAGEMENT_PATH, label: "Back to SM projects" };
+const back = { to: PROJECTS_PATH, label: "Back to SM projects" };
 
 // One social media project: profile with post counts, posts, tasks and chat
 export function ProjectDetailPage() {
@@ -103,7 +103,7 @@ export function ProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, PROJECTS_PATH)}
         />
       ) : null}
     </PageContent>

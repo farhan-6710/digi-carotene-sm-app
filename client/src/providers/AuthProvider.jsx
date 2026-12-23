@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { getHomePathForProfile } from "@/constants/routes/authRoutes";
-import { TODAY_PATH } from "@/constants/routes/crmRoutes";
+import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { normalizeTeamMemberRole } from "@/constants/team/teamMemberRoles";
 import { forgetAccountData } from "@/lib/queryClient";
@@ -83,7 +83,7 @@ export function AuthProvider({ children }) {
       isTeam: hasTeamPortalAccess(profile),
       isClient: hasClientPortalAccess(profile),
       isPending: isPendingAccess(profile),
-      homePath: isSalesRole(teamRole) ? TODAY_PATH : getHomePathForProfile(profile),
+      homePath: isSalesRole(teamRole) ? FOLLOW_UPS_PATH : getHomePathForProfile(profile),
       loading,
       isOpeningLink,
       hasProfileError,

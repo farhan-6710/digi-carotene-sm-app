@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { StatsCards } from "@/components/shared/StatsCards";
-import { TODAY_PATH } from "@/constants/routes/crmRoutes";
+import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -11,7 +11,7 @@ import { fetchLeadCounts } from "@/services/crm/leadCountsService";
 // A count that did not load shows "—", never 0
 const countText = (count) => String(count ?? "—");
 
-// "New leads today" and "Overdue follow-ups", both linking to CRM Today. Only for roles that may read the CRM
+// "New leads today" and "Overdue follow-ups", both linking to Follow-ups. Only for roles that may read the CRM
 export function TeamCrmStatCards() {
   const { can } = usePermissions();
   const { teamMemberId } = useAuth();
@@ -37,14 +37,14 @@ export function TeamCrmStatCards() {
             label: "New leads today",
             value: countText(counts.data?.new_today),
             description: "Created since this morning (IST)",
-            href: TODAY_PATH,
+            href: FOLLOW_UPS_PATH,
           },
           {
             id: "overdue-follow-ups",
             label: "Overdue follow-ups",
             value: countText(counts.data?.overdue),
             description: "Open leads whose next step is past due",
-            href: TODAY_PATH,
+            href: FOLLOW_UPS_PATH,
           },
         ]}
       />

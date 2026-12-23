@@ -40,7 +40,7 @@ export const ORGANIC_TOOL_TEXTS = [
         post_id: {
           type: "string",
           description:
-            "Post row id from the URL (/content-performance/posts/:postId) or recentPosts.",
+            "Post row id from the URL (/posts/:postId) or recentPosts.",
         },
       },
       required: ["post_id"],

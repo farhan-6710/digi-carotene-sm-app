@@ -10,7 +10,6 @@ export const SHOOT_TRAVEL_BUFFER_MINUTES = 30;
 // How far ahead (days, including today) a client can book.
 export const SHOOT_BOOKING_DAYS_AHEAD = 60;
 
-export const SHOOT_BOOKINGS_PATH = "/team-portal/shoot-bookings";
 export const SHOOT_BOOKING_STATUS_PARAM = "status";
 
 export const SHOOT_BOOKING_STATUS_LABELS = {

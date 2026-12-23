@@ -3,7 +3,7 @@ import {
   teamMemberRoleBadgeClass,
   teamMemberRoleLabel,
 } from "@/constants/team/teamMemberRoles";
-import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
+import { SignOutDialog } from "@/components/layout/SignOutDialog";
 import { Button } from "@/components/ui/button";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
 import { cn } from "@/lib/utils";
@@ -87,7 +87,7 @@ export function AccountHeader({
         </div>
       </div>
 
-      <SignOutConfirmationModal signOut={signOut} />
+      <SignOutDialog signOut={signOut} />
     </>
   );
 }
