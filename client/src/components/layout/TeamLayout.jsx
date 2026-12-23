@@ -33,6 +33,7 @@ export function TeamLayout() {
         <GrowthSelectedAdAccountProvider>
           <SidebarLayout
             homePath={isSales ? FOLLOW_UPS_PATH : DASHBOARD_PATH}
+            portalName="Team portal"
             sidebar={getTeamSidebar(permissions, overdue)}
             phoneBar={isSales ? SALES_PHONE_BAR : TEAM_PHONE_BAR}
             newMenu

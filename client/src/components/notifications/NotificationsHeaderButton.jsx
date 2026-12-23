@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Bell } from "lucide-react";
 import { Link } from "react-router";
 
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -22,22 +23,23 @@ export function NotificationsHeaderButton() {
   });
 
   return (
-    <Button
-      asChild
-      type="button"
-      variant="outline"
-      className="touch-area relative w-10 px-0 lg:w-auto lg:px-4"
-      aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
-    >
-      <Link to={NOTIFICATIONS_PATH}>
-        <Bell className="size-4" aria-hidden="true" />
-        <span className="hidden lg:inline">Notifications</span>
-        {count > 0 ? (
-          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground">
-            {count > 9 ? "9+" : count}
-          </span>
-        ) : null}
-      </Link>
-    </Button>
+    <ButtonTooltip label="Notifications">
+      <Button
+        asChild
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
+      >
+        <Link to={NOTIFICATIONS_PATH}>
+          <Bell className="size-4" aria-hidden="true" />
+          {count > 0 ? (
+            <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground">
+              {count > 9 ? "9+" : count}
+            </span>
+          ) : null}
+        </Link>
+      </Button>
+    </ButtonTooltip>
   );
 }

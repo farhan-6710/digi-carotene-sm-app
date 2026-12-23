@@ -50,6 +50,7 @@ export function DatePicker({
       >
         <Calendar
           mode="single"
+          autoFocus
           selected={selectedDate}
           defaultMonth={selectedDate}
           onSelect={(date) => {

@@ -95,7 +95,7 @@ export function MultiSelect({
   if (!label) return field;
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-xs font-medium text-muted-foreground">
+      <label htmlFor={id} className="block text-xs font-semibold text-muted-foreground">
         {label}
       </label>
       {field}
