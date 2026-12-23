@@ -58,6 +58,7 @@ One round with real logins, on test records and a test Growth account: the datab
 
 ## After go-live
 
+- [ ] Clients approve posts, or ask for changes, in the client portal. Today they only read them. Needs a new access rule. After the UI/UX revamp.
 - [ ] CRM Overview: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
 - [ ] Tasks redesign, step 4: dialogs.
 - [ ] Reduced motion for the Framer Motion transitions.
