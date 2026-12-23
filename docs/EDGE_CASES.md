@@ -103,6 +103,9 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Two names start the same.** Problem: a mention could reach the wrong person. Solution: the longest full name wins.
 - **A person loses access to a project.** Problem: its messages would stay in their chat list. Solution: the list leaves out what they may no longer open.
 - **Several people can review one request.** Problem: the others would still see it in the bell. Solution: a review marks it as read for all of them.
+- **One part of Today does not load.** Problem: "nothing waits for you" would be wrong. Solution: the card names the missing part, with "Try again".
+- **A task in review is past its due date.** Problem: the person who made it can do nothing. Solution: it stands with the reviewer.
+- **A post has no time.** Problem: it is not clear when it is late. Solution: it is late from the next day.
 - **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.
 
 ## CRM

@@ -184,7 +184,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 |------|-------|
 | Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip |
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
-| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. The picture opens account, settings, theme and sign out |
+| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. Light or dark has its own button. The picture opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |

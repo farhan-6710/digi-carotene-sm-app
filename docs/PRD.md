@@ -20,7 +20,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Today | `today` | client stats, publishing chart, to-dos, today's and missed posts, Needs Attention |
+| Today | `today` | what needs you, your day by time, next shoots, own to-dos; the numbers of the month, closed at first |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
 | Posts | `posts` | month calendar; filters in the URL |
 | Production plans | `plans` | plans per client |
@@ -34,7 +34,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
-| Notifications | `notifications` | inbox and backdated-post approvals |
+| Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
 | Account | `account` | profile, password |
 
 Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications. Old addresses open the new pages.
@@ -106,7 +106,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
-- Notification types: approvals, tasks, CRM.
+- Notification types: approvals, tasks, new leads.
 
 ## Out of scope (V1)
 
