@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
 // One lead to work on: when, what about, and the buttons to act. ownerName: only in the list of everyone.
-// On a phone the buttons get their own line
+// On a phone the buttons get their own line, and next to an owner the note too
 export function FollowUpsTableRow({ row, ownerName, gridClass, onOpen }) {
   return (
     <DataTableRow
@@ -24,7 +24,7 @@ export function FollowUpsTableRow({ row, ownerName, gridClass, onOpen }) {
           {row.hint}
         </span>
       </div>
-      <div className={row.note ? undefined : "max-md:hidden!"}>
+      <div className={cn(!row.note && "max-md:hidden!", ownerName && "max-md:order-1! max-md:basis-full!")}>
         {row.note ? (
           <span className="line-clamp-2" title={row.note}>
             {row.note}
