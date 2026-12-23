@@ -1,8 +1,9 @@
 import { MAX_HISTORY, MAX_HISTORY_BYTES, NO_ANSWER } from "@/constants/assistant/assistantChat";
 
 // One chat with Pulse. `messages` is what the user sees and `history` what Gemini gets. While an answer is on its way,
-// `status` is "thinking" or "streaming", and `stop` can stop it. These functions return what changes in the chat
-export const EMPTY_CHAT = { messages: [], history: [], status: "idle", error: null, stop: null };
+// `status` is "thinking" or "streaming", and `stop` can stop it. isStopped: the person stopped the last answer. These
+// functions return what changes in the chat
+export const EMPTY_CHAT = { messages: [], history: [], status: "idle", error: null, isStopped: false, stop: null };
 
 const isQuestion = (content) => content.role === "user" && content.parts.some((part) => part.text);
 
@@ -21,7 +22,14 @@ export const addQuestion = (chat, question, stop) => ({
   history: [...trimHistory(chat.history), { role: "user", parts: [{ text: question }] }],
   status: "thinking",
   error: null,
+  isStopped: false,
   stop,
+});
+
+// The chat before its last question, to ask that one again
+export const removeLastQuestion = (chat) => ({
+  messages: chat.messages.slice(0, chat.messages.findLastIndex((message) => message.role === "user")),
+  history: chat.history.slice(0, chat.history.findLastIndex(isQuestion)),
 });
 
 export const hasReply = (chat) => chat.messages.at(-1)?.role === "assistant";
@@ -49,3 +57,6 @@ export const finishReply = (chat, reply) => ({
 
 // The steps so far stay in the history, so the next question can build on them
 export const failReply = (error) => ({ status: "idle", error: error.message, stop: null });
+
+// What was written so far stays on the screen
+export const stopReply = () => ({ status: "idle", isStopped: true, stop: null });

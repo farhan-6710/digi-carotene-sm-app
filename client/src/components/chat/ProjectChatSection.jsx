@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { ProjectChatReaders } from "@/components/chat/ProjectChatReaders";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useChatThread } from "@/hooks/chat/useChatThread";
+import { useLinkedMessage } from "@/hooks/chat/useLinkedMessage";
 import {
   createProjectMessage,
   deleteProjectMessage,
@@ -29,6 +31,8 @@ export function ProjectChatSection({ project, teamMembers }) {
     enabled: canUseChat,
   });
 
+  const { chatRef, messageId } = useLinkedMessage(messages.isSuccess);
+
   const people = useMemo(
     () => getProjectChatPeople({ project, teamMembers, readerId: teamMemberId ?? clientId }),
     [project, teamMembers, teamMemberId, clientId],
@@ -50,7 +54,13 @@ export function ProjectChatSection({ project, teamMembers }) {
   });
 
   if (!canUseChat) return null;
-  if (messages.isPending) return <RowsSkeleton rows={4} className="px-6" />;
+  if (messages.isPending) {
+    return (
+      <div className="raised-card">
+        <RowsSkeleton rows={6} className="px-4 sm:px-5" />
+      </div>
+    );
+  }
 
   const loadError = messages.isError ? (
     <ErrorBanner message={messages.error.message} onRetry={() => void messages.refetch()} />
@@ -58,13 +68,15 @@ export function ProjectChatSection({ project, teamMembers }) {
   if (messages.isLoadingError) return loadError;
 
   return (
-    <section className="space-y-3">
+    <section ref={chatRef} className="space-y-3">
       {loadError}
       {saveError ? <ErrorBanner message={saveError} /> : null}
+      {/* key: another message from the chat window is scrolled to again */}
       <TaskChat
+        key={messageId}
         title="Project chat"
-        description="Message the client, manager, and project team. Use @ to mention someone. Refresh for new replies."
-        placeholder="Write a message… @ people"
+        description={<ProjectChatReaders people={people} isClient={Boolean(clientId) && !teamMemberId} />}
+        placeholder="Write a message, @ for a person…"
         emptyPeopleMessage="No matching people on this project."
         enableSubtaskMentions={false}
         canDeleteOthers={teamRole === "admin"}
@@ -73,6 +85,7 @@ export function ProjectChatSection({ project, teamMembers }) {
         currentClientId={clientId}
         chatParticipants={people}
         {...chatProps}
+        scrollToCommentId={messageId}
         onRefresh={() => void messages.refetch()}
         isRefreshing={messages.isFetching}
       />
