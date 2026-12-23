@@ -1,4 +1,4 @@
-import { getDaysInMonth } from "date-fns";
+import { differenceInCalendarDays, format, getDaysInMonth, parseISO } from "date-fns";
 
 import { COMMITMENT_TYPES } from "@/constants/projects/projectCommitments";
 import { getMonthDays } from "@/utils/posts/monthDays";
@@ -10,6 +10,13 @@ export const getDaysOfMonth = (today) => getMonthDays(today.getFullYear(), today
 
 // Today counts as a day that is left
 export const getDaysLeft = (today) => getDaysInMonth(today) - today.getDate() + 1;
+
+// How many days of this month are over since the project started. Today is not over
+function getDaysOver(project, today) {
+  const start = project.start_date ?? format(new Date(project.created_at), "yyyy-MM-dd");
+  const { from } = getDaysOfMonth(today);
+  return Math.max(0, differenceInCalendarDays(today, parseISO(start > from ? start : from)));
+}
 
 // What a social media project promised for this month, and how far it is. `posts` may hold other projects and months.
 // More stories than promised do not make up for a missing reel. `expected`: how many should be done by last night
@@ -27,7 +34,7 @@ export function getMonthProgress(project, posts, today) {
 
   const promised = sum(types.map((item) => item.promised));
   const done = sum(types.map((item) => Math.min(item.posted, item.promised)));
-  const expected = Math.floor((promised * (today.getDate() - 1)) / getDaysInMonth(today));
+  const expected = Math.floor((promised * getDaysOver(project, today)) / getDaysInMonth(today));
   return { types, monthPosts, promised, done, expected, behindBy: Math.max(0, expected - done) };
 }
 

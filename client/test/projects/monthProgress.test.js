@@ -3,7 +3,13 @@ import { describe, expect, test } from "vitest";
 import { getDaysLeft, getMonthProgress, getProgressLabel, sortByBehind } from "@/utils/projects/monthProgress";
 import { buildCommitmentCards, buildMonthCards, buildTaskCards } from "@/utils/projects/projectNumbers";
 
-const PROJECT = { id: "p1", is_active: true, committed_reels: 6, committed_stories: 6 };
+const PROJECT = {
+  id: "p1",
+  is_active: true,
+  created_at: "2026-10-04T10:00:00Z",
+  committed_reels: 6,
+  committed_stories: 6,
+};
 const makePost = (values) => ({
   project_id: "p1",
   post_type: "reel",
@@ -26,6 +32,13 @@ describe("the progress of a month", () => {
     expect(getProgressLabel(getMonthProgress(PROJECT, [], new Date(2026, 11, 1)))).toBe("On track");
   });
 
+  test("a project that starts during the month is measured from its start", () => {
+    const getExpected = (values) => getMonthProgress({ ...PROJECT, ...values }, [], DEC_16).expected;
+    expect(getExpected({ created_at: "2026-12-16T08:00:00Z" })).toBe(0);
+    expect(getExpected({ start_date: "2026-12-10" })).toBe(2);
+    expect(getExpected({ start_date: "2026-12-20" })).toBe(0);
+  });
+
   test("more reels than promised do not make up for missing stories", () => {
     expect(getMonthProgress(PROJECT, makePosts(9), DEC_16).done).toBe(6);
   });
@@ -44,7 +57,7 @@ describe("the progress of a month", () => {
   test("says when all is done or nothing is promised", () => {
     const all = [...makePosts(6), ...makePosts(6, { post_type: "story" })];
     expect(getProgressLabel(getMonthProgress(PROJECT, all, DEC_16))).toBe("All done");
-    expect(getProgressLabel(getMonthProgress({ id: "p1" }, [], DEC_16))).toBe("Nothing promised");
+    expect(getProgressLabel(getMonthProgress({ ...PROJECT, committed_reels: 0, committed_stories: 0 }, [], DEC_16))).toBe("Nothing promised");
   });
 
   test("today counts as a day that is left", () => {
