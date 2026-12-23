@@ -53,6 +53,7 @@ One round with real logins, on test records and a test Growth account: the datab
 
 ## After go-live
 
+- [ ] CRM Overview: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
 - [ ] Tasks redesign, step 4: dialogs.
 - [ ] Reduced motion for the Framer Motion transitions.
 - [ ] Brand audience, voice, touch icon, theme colour and share image, `TBD` in the brand manifest.
