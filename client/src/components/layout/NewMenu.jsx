@@ -6,7 +6,7 @@ import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
 import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
 import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
 import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
-import { TodoFormDialog } from "@/components/todos/TodoFormDialog";
+import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -43,7 +43,7 @@ export function NewMenu({ align, children }) {
       </DropdownMenu>
 
       <TaskFormDialog task={null} {...formProps("task")} />
-      <TodoFormDialog todo={null} {...formProps("todo")} />
+      {openForm === "todo" ? <TodoFormSheet todo={null} onClose={() => setOpenForm(null)} /> : null}
       <LeadFormDialog lead={null} {...formProps("lead")} />
       <ClientFormDialog client={null} {...formProps("client")} />
       <ProductionPlanFormDialog plan={null} {...formProps("plan")} />

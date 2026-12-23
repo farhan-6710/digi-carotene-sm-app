@@ -1,0 +1,53 @@
+import { useQuery } from "@tanstack/react-query";
+
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { StatsCards } from "@/components/shared/StatsCards";
+import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+import { fetchLeadCounts } from "@/services/crm/leadCountsService";
+
+// A count that did not load shows "—", never 0
+const countText = (count) => String(count ?? "—");
+
+// "New leads today" and "Late follow-ups", both linking to Follow-ups. Only for roles that may read the CRM
+export function LeadNumbers() {
+  const { can } = usePermissions();
+  const { teamMemberId } = useAuth();
+  const canReadLeads = can("crm.read");
+
+  // Count the leads using the leads API. A sales executive gets the numbers of their own leads
+  const counts = useQuery({
+    queryKey: QUERY_KEYS.LEADS_COUNTS,
+    queryFn: fetchLeadCounts,
+    enabled: canReadLeads && Boolean(teamMemberId),
+  });
+
+  if (!canReadLeads) return null;
+
+  return (
+    <>
+      {counts.error ? <ErrorBanner message={counts.error.message} onRetry={() => void counts.refetch()} /> : null}
+      <StatsCards
+        isLoading={counts.isLoading}
+        cards={[
+          {
+            id: "new-leads-today",
+            label: "New leads today",
+            value: countText(counts.data?.new_today),
+            description: "Added since midnight",
+            href: FOLLOW_UPS_PATH,
+          },
+          {
+            id: "overdue-follow-ups",
+            label: "Late follow-ups",
+            value: countText(counts.data?.overdue),
+            description: "Open leads whose next step is late",
+            href: FOLLOW_UPS_PATH,
+          },
+        ]}
+      />
+    </>
+  );
+}

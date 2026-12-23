@@ -1,16 +1,16 @@
-// The notifications in each table on the Notifications page. The order stays the same
-export const getTaskNotifications = (notifications) =>
-  notifications.filter(({ notification_type }) => ["task", "task_digest"].includes(notification_type));
+import { differenceInDays, format, formatDistanceToNowStrict } from "date-fns";
 
-export const getPostDigestNotifications = (notifications) =>
-  notifications.filter(({ notification_type }) => notification_type === "post_digest");
+import { buildLeadDetailPath, LEADS_PATH } from "@/constants/routes/crmRoutes";
+import { buildTaskDetailPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 
-// Which notification belongs to which approval request: { requestId: notificationId }.
-// A pending approval without one has no dismiss button
-export function getApprovalNotificationIds(notifications) {
-  return Object.fromEntries(
-    notifications
-      .filter(({ notification_type, related_id }) => notification_type === "approval" && related_id)
-      .map(({ related_id, id }) => [related_id, id]),
-  );
+// The page of the thing a notification is about: a lead or a task
+export function getNotificationPath({ notification_type, related_id }) {
+  if (notification_type === "lead_assigned") return related_id ? buildLeadDetailPath(related_id) : LEADS_PATH;
+  return related_id ? buildTaskDetailPath(related_id) : TASKS_PATH;
+}
+
+// "5 minutes ago", and after a week the day, such as "Dec 10"
+export function getSentText(createdAt, now = new Date()) {
+  const sent = new Date(createdAt);
+  return differenceInDays(now, sent) < 7 ? formatDistanceToNowStrict(sent, { addSuffix: true }) : format(sent, "MMM d");
 }
