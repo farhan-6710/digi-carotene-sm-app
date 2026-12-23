@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { API_URL } from "@/constants/API";
+import { STILL_HAS_WORK } from "@/constants/team/deleteTeamMember";
 
 // Get all team members
 export async function fetchTeamMembers() {
@@ -63,7 +64,21 @@ export async function deleteTeamMember(id, params) {
   return res.data;
 }
 
-// Delete team members one by one. Stops at the first one that fails
-export async function deleteTeamMembersByIds(ids) {
-  for (const id of new Set(ids)) await deleteTeamMember(id);
+// Delete team members one by one. Those who still have work stay, and the answer is their ids. Stops at any other error
+export async function deleteTeamMembersWithoutWork(ids) {
+  const idsWithWork = [];
+  for (const id of ids) {
+    try {
+      await deleteTeamMember(id);
+    } catch (error) {
+      if (error.code !== STILL_HAS_WORK) throw error;
+      idsWithWork.push(id);
+    }
+  }
+  return idsWithWork;
+}
+
+// End and hand over the work of these team members, and delete them, one by one. Stops at the first one that fails
+export async function deleteTeamMembersWithWork(ids) {
+  for (const id of ids) await deleteTeamMember(id, { force: true });
 }
