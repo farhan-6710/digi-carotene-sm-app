@@ -2,11 +2,11 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
-import { SCOPE_ALL } from "@/constants/crm/today";
+import { SCOPE_ALL } from "@/constants/crm/followUps";
 import { cn } from "@/lib/utils";
 
 // The numbers of the day, and how many open leads have no next step
-export function TodayGlance({ today, noNextStepCount, scope }) {
+export function FollowUpsGlance({ today, noNextStepCount, scope }) {
   const ownerQuery = scope === SCOPE_ALL ? "" : `&owner=${scope}`;
   const load = [
     { label: "Overdue", value: today.overdue.length, alert: today.overdue.length > 0 },

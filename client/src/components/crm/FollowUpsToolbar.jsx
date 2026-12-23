@@ -1,23 +1,23 @@
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { SCOPE_ALL, SCOPE_ME, TODAY_SCOPE_TABS, TODAY_TABS } from "@/constants/crm/today";
+import { SCOPE_ALL, SCOPE_ME, FOLLOW_UPS_SCOPE_TABS, FOLLOW_UPS_TABS } from "@/constants/crm/followUps";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 
 // Switches between to-do, recent activity and all activities, and picks whose leads and which day to show
-export function TodayToolbar({ tab, onTabChange, canViewAll, scope, onScopeChange, date, onDateChange }) {
+export function FollowUpsToolbar({ tab, onTabChange, canViewAll, scope, onScopeChange, date, onDateChange }) {
   const members = useCrmMembers();
   const isMember = scope !== SCOPE_ME && scope !== SCOPE_ALL;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <ViewSwitch label="View" items={TODAY_TABS} value={tab} onChange={onTabChange} />
+      <ViewSwitch label="View" items={FOLLOW_UPS_TABS} value={tab} onChange={onTabChange} />
       <div className="flex flex-wrap items-center gap-2">
         {canViewAll && tab !== "all" ? (
           <>
             <ViewSwitch
               label="Whose leads"
-              items={TODAY_SCOPE_TABS}
+              items={FOLLOW_UPS_SCOPE_TABS}
               value={isMember ? "" : scope}
               onChange={onScopeChange}
             />

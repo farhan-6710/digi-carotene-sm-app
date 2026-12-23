@@ -5,11 +5,11 @@ import { AllLeadActivities } from "@/components/crm/AllLeadActivities";
 import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { LeadNextStepDialog } from "@/components/leads/LeadNextStepDialog";
 import { LogCallSheet } from "@/components/leads/LogCallSheet";
-import { TodaySkeleton } from "@/components/crm/skeletons/TodaySkeleton";
-import { TodayContent } from "@/components/crm/TodayContent";
-import { TodayToolbar } from "@/components/crm/TodayToolbar";
+import { FollowUpsSkeleton } from "@/components/crm/skeletons/FollowUpsSkeleton";
+import { FollowUpsContent } from "@/components/crm/FollowUpsContent";
+import { FollowUpsToolbar } from "@/components/crm/FollowUpsToolbar";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { SCOPE_ALL, SCOPE_ME, TODAY_TAB_PARAM, TODAY_TABS } from "@/constants/crm/today";
+import { SCOPE_ALL, SCOPE_ME, FOLLOW_UPS_TAB_PARAM, FOLLOW_UPS_TABS } from "@/constants/crm/followUps";
 import { FOLLOW_UPS_OWNER_PARAM } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -18,17 +18,17 @@ import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { rescheduleFollowUp } from "@/services/crm/leadActivitiesService";
 import { fetchLeads } from "@/services/crm/leadsService";
-import { fetchToday } from "@/services/crm/todayService";
+import { fetchFollowUps } from "@/services/crm/followUpsService";
 import { quickPickValue } from "@/utils/crm/leadFollowUpPickUtils";
 
-const TAB_IDS = TODAY_TABS.map((item) => item.id);
+const TAB_IDS = FOLLOW_UPS_TABS.map((item) => item.id);
 
 // The first page of the sales roles: what to do today
 export function FollowUpsPage() {
   const { teamMemberId } = useAuth();
   const { settings } = useCrmConfig();
   const canViewAll = usePermissions().canCrm("viewAllLeads");
-  const [tab, setTab] = useUrlParam(TODAY_TAB_PARAM, "todo", TAB_IDS);
+  const [tab, setTab] = useUrlParam(FOLLOW_UPS_TAB_PARAM, "todo", TAB_IDS);
   const [pickedScope, setPickedScope] = useUrlParam(FOLLOW_UPS_OWNER_PARAM, ""); // me, all or the id of a member
   const [date, setDate] = useState(null); // null is today
   const [closing, setClosing] = useState(null);
@@ -41,7 +41,7 @@ export function FollowUpsPage() {
   const ownerId = scope === SCOPE_ALL ? null : memberId;
 
   // Fetch the work of the day, and the leads for the lists beside it
-  const todayQuery = useQuery({ queryKey: QUERY_KEYS.TODAY(ownerId, date), queryFn: () => fetchToday(ownerId, date) });
+  const todayQuery = useQuery({ queryKey: QUERY_KEYS.TODAY(ownerId, date), queryFn: () => fetchFollowUps(ownerId, date) });
   const leadsQuery = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads });
   const error = todayQuery.error ?? leadsQuery.error;
 
@@ -80,7 +80,7 @@ export function FollowUpsPage() {
         </>
       }
     >
-      <TodayToolbar
+      <FollowUpsToolbar
         tab={tab}
         onTabChange={setTab}
         canViewAll={canViewAll}
@@ -91,10 +91,10 @@ export function FollowUpsPage() {
       />
       {tab === "all" ? <AllLeadActivities /> : null}
       {tab !== "all" && (todayQuery.isPending || leadsQuery.isPending) ? (
-        <TodaySkeleton activity={tab === "activity"} showSideCards={!date} />
+        <FollowUpsSkeleton activity={tab === "activity"} showSideCards={!date} />
       ) : null}
       {tab !== "all" && todayQuery.data && leadsQuery.data ? (
-        <TodayContent
+        <FollowUpsContent
           today={todayQuery.data}
           leads={ownerId ? leadsQuery.data.filter((lead) => lead.owner_id === ownerId) : leadsQuery.data}
           tab={tab}

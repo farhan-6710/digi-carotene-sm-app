@@ -25,7 +25,7 @@ export function recentlyActive(leads, limit) {
 }
 
 // Overdue, due today, new uncontacted and meetings, each row with its own actions. Shown in urgency order
-export function buildTodaySections({ today, onLog, onLogNew, onReschedule }) {
+export function buildFollowUpSections({ today, onLog, onLogNew, onReschedule }) {
   const followUp = (row, isOverdue) => ({
     id: row.id,
     leadId: row.lead_id,

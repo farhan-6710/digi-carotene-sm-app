@@ -1,21 +1,21 @@
 import { CircleCheck } from "lucide-react";
 
-import { TodayGlance } from "@/components/crm/TodayGlance";
-import { TodayLeadList } from "@/components/crm/TodayLeadList";
-import { TodaySections } from "@/components/crm/TodaySections";
-import { COLD_PREVIEW_LIMIT, RECENT_ACTIVITY_LIMIT } from "@/constants/crm/today";
+import { FollowUpsGlance } from "@/components/crm/FollowUpsGlance";
+import { FollowUpsLeadList } from "@/components/crm/FollowUpsLeadList";
+import { FollowUpsSections } from "@/components/crm/FollowUpsSections";
+import { COLD_PREVIEW_LIMIT, RECENT_ACTIVITY_LIMIT } from "@/constants/crm/followUps";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/todayUtils";
+import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/followUpsUtils";
 import { cn } from "@/lib/utils";
 
 // The work of the day, with a summary and the leads that go cold beside it (today only).
 // The other tab shows the leads with the latest activity
-export function TodayContent({ today, leads, tab, scope, date, onLog, onLogNew, onReschedule }) {
+export function FollowUpsContent({ today, leads, tab, scope, date, onLog, onLogNew, onReschedule }) {
   const { settings } = useCrmConfig();
 
   if (tab === "activity") {
     return (
-      <TodayLeadList title="Recent activity" empty="Nothing logged yet." leads={recentlyActive(leads, RECENT_ACTIVITY_LIMIT)} />
+      <FollowUpsLeadList title="Recent activity" empty="Nothing logged yet." leads={recentlyActive(leads, RECENT_ACTIVITY_LIMIT)} />
     );
   }
 
@@ -31,13 +31,13 @@ export function TodayContent({ today, leads, tab, scope, date, onLog, onLogNew, 
           <p className="text-sm text-muted-foreground">Nothing due{date ? " on this date" : " today"}.</p>
         </div>
       ) : (
-        <TodaySections today={today} onLog={onLog} onLogNew={onLogNew} onReschedule={onReschedule} />
+        <FollowUpsSections today={today} onLog={onLog} onLogNew={onLogNew} onReschedule={onReschedule} />
       )}
       {showSideCards ? (
         // Sticks to the top of the scrolling page so the summary stays in view while the queue scrolls.
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
-          <TodayGlance today={today} noNextStepCount={noNextStep(leads).length} scope={scope} />
-          <TodayLeadList
+          <FollowUpsGlance today={today} noNextStepCount={noNextStep(leads).length} scope={scope} />
+          <FollowUpsLeadList
             title="Going cold"
             empty="No open lead has gone quiet."
             leads={goingCold(leads, settings.cold_after_days)}

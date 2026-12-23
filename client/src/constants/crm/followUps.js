@@ -1,14 +1,14 @@
 import { AlarmClock, CalendarClock, Sparkles, Users } from "lucide-react";
 
-export const TODAY_TAB_PARAM = "tab";
+export const FOLLOW_UPS_TAB_PARAM = "tab";
 
-export const TODAY_TABS = [
+export const FOLLOW_UPS_TABS = [
   { id: "todo", label: "To-do" },
   { id: "activity", label: "Recent activity" },
   { id: "all", label: "All activities" },
 ];
 
-export const TODAY_SCOPE_TABS = [
+export const FOLLOW_UPS_SCOPE_TABS = [
   { id: "me", label: "My leads" },
   { id: "all", label: "Everyone" },
 ];
@@ -21,7 +21,7 @@ export const RECENT_ACTIVITY_LIMIT = 30;
 export const COLD_PREVIEW_LIMIT = 6;
 
 // Icon and colour per Today queue section; overdue is the only alarming one
-export const TODAY_SECTION_STYLE = {
+export const FOLLOW_UPS_SECTION_STYLE = {
   overdue: { icon: AlarmClock, className: "bg-destructive/10 text-destructive" },
   meetings: { icon: Users, className: "bg-status-sent-for-approval/10 text-status-sent-for-approval" },
   dueToday: { icon: CalendarClock, className: "bg-secondary text-secondary-foreground" },

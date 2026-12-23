@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 // One lead to work on today: when, its stage, call and WhatsApp buttons, and what to do
-export function TodayRow({ row }) {
+export function FollowUpRow({ row }) {
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-5">
       <PersonAvatar name={row.name} className="bg-muted text-muted-foreground" />

@@ -1,18 +1,18 @@
-import { TodayRow } from "@/components/crm/TodayRow";
-import { TODAY_SECTION_STYLE } from "@/constants/crm/today";
-import { buildTodaySections } from "@/utils/crm/todayUtils";
+import { FollowUpRow } from "@/components/crm/FollowUpRow";
+import { FOLLOW_UPS_SECTION_STYLE } from "@/constants/crm/followUps";
+import { buildFollowUpSections } from "@/utils/crm/followUpsUtils";
 import { cn } from "@/lib/utils";
 
 // The work of the day in cards. The parts without work share one "Clear" line
-export function TodaySections(props) {
-  const sections = buildTodaySections(props);
+export function FollowUpsSections(props) {
+  const sections = buildFollowUpSections(props);
   const busy = sections.filter((section) => section.rows.length > 0);
   const clear = sections.filter((section) => section.rows.length === 0);
 
   return (
     <div className="space-y-4">
       {busy.map((section) => {
-        const { icon: Icon, className } = TODAY_SECTION_STYLE[section.id];
+        const { icon: Icon, className } = FOLLOW_UPS_SECTION_STYLE[section.id];
         return (
           <section key={section.id} className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex items-center gap-2.5 border-b border-border px-4 py-2.5 sm:px-5">
@@ -26,7 +26,7 @@ export function TodaySections(props) {
             </div>
             <ul className="divide-y divide-border/60">
               {section.rows.map((row) => (
-                <TodayRow key={row.id} row={row} />
+                <FollowUpRow key={row.id} row={row} />
               ))}
             </ul>
           </section>

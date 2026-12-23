@@ -7,7 +7,7 @@ import { TodoList } from "@/components/todos/TodoList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchToday } from "@/services/crm/todayService";
+import { fetchFollowUps } from "@/services/crm/followUpsService";
 import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/home/homeService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
@@ -40,7 +40,7 @@ export function HomeToday() {
   // The follow-ups and meetings of everyone, only for a role that may read the CRM
   const sales = useQuery({
     queryKey: QUERY_KEYS.TODAY(null, null),
-    queryFn: () => fetchToday(null, null),
+    queryFn: () => fetchFollowUps(null, null),
     enabled: can("crm.read"),
     ...AGAIN_ON_RETURN,
   });

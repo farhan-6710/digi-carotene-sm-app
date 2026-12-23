@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
 import { makeTestLead } from "./leadTestFixtures";
-import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/todayUtils";
+import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/followUpsUtils";
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 
-describe("todayUtils", () => {
+describe("followUpsUtils", () => {
   test("flags open leads untouched for longer than the limit", () => {
     const leads = [
       makeTestLead({ stage: "contacted", last_activity_at: "2026-11-01T10:00:00Z" }),
