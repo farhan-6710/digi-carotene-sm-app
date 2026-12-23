@@ -136,6 +136,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - With steps: `<StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} needsYou={…} />`. The steps are in `POST_STEPS`, `TASK_STEPS` and `LEAD_STEPS`, in the constants of their areas.
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
+- Task lists use `TaskStatusLabel` and `TaskPriorityText`; only High stands out.
+- The posts calendar shows the status as a small sign with a legend, because the bar does not fit there.
 
 ### Pages of one record
 
@@ -168,7 +170,9 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 - **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
-- **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (Follow-ups).
+- **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
+- **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
+- **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **A long list has its own page,** with filters and pages. A summary such as the Dashboard shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
 - **Details of a record:** a card with its title, then rows with label and value.
 
@@ -192,6 +196,6 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 - **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.
 - **Tabs of one area** have the same heading and one component: `TasksTabs`, `ProjectsTabs`, `LeadsTabs`, `ReportsTabs`, `SettingsTabs`, `GrowthTabs`. A tab that the person may not open is not shown.
-- **What you click to change the view never moves.** After a click, tabs and switches stand at the same place, so the next click needs no search. With `tabs`, `PageLayout` keeps the title and the actions in one row, then the tabs, then the description of the open tab. A `ViewSwitch` stands first in its row, on the left; what only one view has comes after it.
+- **What you click to change the view never moves.** After a click, tabs and switches stand at the same place, so the next click needs no search. With `tabs`, `PageLayout` keeps the title and the actions in one row, then the tabs, then the description of the open tab. A `ViewSwitch` stands first in its row, on the left; what only one view has comes after it. What stands below a switch or tabs has `min-h-dvh`, so a short list does not scroll the page back and move them. Arrows stand before the text they change.
 - **Nothing hides behind the phone bar:** it takes its own space below the page. What floats at the bottom right stands above it: `bottom-[calc(4.5rem+env(safe-area-inset-bottom))]` on a phone. The button of Pulse has free space below the page.
 - **iPhone:** the bar and every sheet keep `env(safe-area-inset-bottom)` free.

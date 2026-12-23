@@ -30,7 +30,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A role changes while the person is signed in.** Problem: the screen still shows the old buttons. Solution: the server and the database read the role again for each request. The menus follow when the person returns to the tab or reloads.
 - **Someone calls the server without using the app.** Problem: hidden buttons stop nobody there. Solution: the database checks every read and change with the person's own login.
 - **Someone may change only a part of a project or plan.** Problem: row rules allow or refuse a whole row. Solution: database triggers limit the columns. An SM executive changes the social links, not the rest of the project.
-- **An editor or SM executive opens the Production Planner.** Problem: they work on the content, but don't manage the plan. Solution: they see their assigned plans and edit the content. The buttons to add, edit or delete a plan are not there.
+- **An editor or SM executive opens a production plan.** Problem: they work on the content, but don't manage the plan. Solution: they see their assigned plans and edit the content. The buttons to add, edit or delete a plan are not there.
 - **Someone gives an approval that belongs to another person.** Problem: plan content has three approvals. Solution: a client changes only the client approval, and the shoot incharge only their own. Admins and managers may change all.
 - **An SM executive adds a post for a past day.** Problem: it would change what was already reported. Solution: it becomes an approval request, except for a post that comes from a production plan.
 - **A client cancels a shoot too late.** Problem: the team is already there. Solution: a client can cancel only before the shoot starts, and can't mark it as completed.
@@ -71,15 +71,17 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **The notification of a request fails.** Problem: the request is already saved. Solution: it stays, and is on the approvals page.
 - **A request is approved much later.** Problem: its saved values may no longer be valid. Solution: they are checked again before the post is made.
 - **A posted post gets another status.** Problem: the posted date would be wrong. Solution: "posted" saves the date and time of that moment, and every other status clears them.
+- **Several posts get the status "Posted".** Problem: posts that were posted already would lose their real date. Solution: only posts with another status change, and the message says how many.
 - **One of several new posts fails.** Problem: trying again would add the others twice. Solution: posts are saved one by one, and the saved ones leave the page.
 
 ## Production plans and shoots
 
 - **A shoot is marked as completed too early.** Problem: the content is not approved yet. Solution: it needs all three approvals.
-- **Content is moved to the calendar twice.** Problem: there would be two posts. Solution: only content that is not moved yet can be moved. When the last step fails, the new post is removed again.
+- **Content is moved to Posts twice.** Problem: there would be two posts. Solution: only content that is not moved yet can be moved. When the last step fails, the new post is removed again.
 - **Content goes to a project of another client.** Problem: that client would see it. Solution: the project must be of the same client.
 - **Content is copied.** Problem: the copy would look approved. Solution: it keeps the details, but not the approvals, shoot notes, "completed" or "moved".
 - **Two clients book the same time.** Problem: both saw it as free. Solution: the database accepts one. The other gets a message, and the free times load again.
+- **A shoot is over, but nobody closed it.** Problem: it would disappear among the old ones. Solution: it stays under To complete until an admin or manager completes or cancels it.
 - **Two shoots follow each other.** Problem: the team has to travel. Solution: 30 minutes between shoots stay free.
 - **A client looks at the calendar.** Problem: it could show who else booked. Solution: taken times come without names.
 - **A booking names another client.** Problem: someone could book for others. Solution: the server takes the client from the login.
@@ -91,6 +93,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **The people of a new task can't be saved.** Problem: trying again would make a second task. Solution: the new task is removed again.
 - **An overdue task gets a new date.** Problem: the delay would disappear. Solution: it needs a reason, which stays in the activity.
 - **Some tasks of a bulk change fail.** Problem: one message can't be right for all. Solution: the answer says it for each task, and "Undo" puts back only those that changed.
+- **Chosen dates hide late tasks.** Problem: they would be forgotten. Solution: a notice counts them and shows all dates.
+- **A task has several people.** Problem: grouped by person, only the first seemed busy. Solution: it stands under each of them.
 - **A comment with replies is deleted.** Problem: the replies would lose their place. Solution: a marker without the text stays until no reply is left.
 - **One of several files fails.** Problem: it could stop the others. Solution: files go one by one, and each failure has its own message.
 - **A file is opened with an old link.** Problem: a link can be passed on. Solution: it works for ten minutes, and a new one needs access to the task.
@@ -121,6 +125,9 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A stage or list value is no longer used.** Problem: old leads and reports still hold it. Solution: it is switched off, never deleted.
 - **The settings do not load.** Problem: saving the form would write the defaults over the real ones. Solution: the form is not shown.
 - **A card on the board can't be moved.** Problem: it already shows in the new column. Solution: it goes back.
+- **A meeting is done, but its details were wrong.** Problem: a change would invite people to something that is over. Solution: a done meeting can't be changed, only its result.
+- **A picklist value is switched off.** Problem: leads that have it would lose it. Solution: it stays on them, and nobody can pick it any more.
+- **CRM settings load again while someone edits them.** Problem: what they typed would be lost. Solution: unsaved changes stay until they are saved or undone.
 - **A lead is deleted by mistake.** Problem: its history would be lost. Solution: it goes to "Deleted", where an admin can restore it.
 - **Converting a lead stops halfway.** Problem: there would be a client without its project. Solution: one database function does all of it or nothing.
 - **Monthly and one-time deals are added up.** Problem: the total means nothing. Solution: they stay two numbers.
