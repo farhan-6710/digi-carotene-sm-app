@@ -34,7 +34,7 @@ export function ContactDetails() {
             </dd>
           </div>
           {detail.canCopy ? (
-            <Button type="button" variant="ghost" size="icon-sm" onClick={() => copy(detail)} aria-label={`Copy ${detail.label.toLowerCase()}`}>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => copy(detail)} aria-label={`Copy ${detail.label}`}>
               <Copy aria-hidden="true" />
             </Button>
           ) : null}

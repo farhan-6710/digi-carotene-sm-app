@@ -45,7 +45,7 @@ export function SharedProductionPlanPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="What we want to shoot, and how far each content is. You can read everything here, but not change it."
+        description="What we want to shoot, and how far each content is. You can only read this page."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <ProductionPlanSummaryCard plan={plan} />

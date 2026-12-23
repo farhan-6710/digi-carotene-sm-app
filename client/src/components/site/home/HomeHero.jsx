@@ -13,7 +13,7 @@ export function HomeHero() {
       <div className="space-y-6">
         <p className="font-semibold text-primary">{HOME_HERO.eyebrow}</p>
         <h1 className="text-4xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-5xl">{HOME_HERO.title}</h1>
-        <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{HOME_HERO.text}</p>
+        <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{HOME_HERO.text}</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="accent">
             <Link to="/#contact">

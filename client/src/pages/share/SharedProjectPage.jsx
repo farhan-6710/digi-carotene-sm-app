@@ -45,7 +45,7 @@ export function SharedProjectPage() {
     <PageContent>
       <PageHeader
         heading={project.project_name}
-        description="The social media posts of this project, and how far each one is. You can read everything here, but not change it."
+        description="The social media posts of this project, and how far each one is. You can only read this page."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <SharedProjectFacts project={project} />

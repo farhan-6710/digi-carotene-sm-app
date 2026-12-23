@@ -3,9 +3,13 @@ import { HomeHero } from "@/components/site/home/HomeHero";
 import { HomePortal } from "@/components/site/home/HomePortal";
 import { HomeServices } from "@/components/site/home/HomeServices";
 import { HomeWorkSteps } from "@/components/site/home/HomeWorkSteps";
+import { HOME_HERO } from "@/constants/site/home";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 
-// The home page of the public website. Its title and description for search engines are in index.html
+// The home page of the public website
 export function HomePage() {
+  usePageInfo(HOME_HERO.eyebrow, HOME_HERO.text);
+
   return (
     <>
       <HomeHero />
