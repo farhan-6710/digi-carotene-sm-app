@@ -45,7 +45,7 @@ export function PublishingChart({ points, config }) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          className="font-medium text-muted-foreground"
+          tick={{ fill: "var(--muted-foreground)", fontWeight: 500 }}
         />
         <YAxis
           allowDecimals={false}
@@ -53,7 +53,7 @@ export function PublishingChart({ points, config }) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          className="font-medium text-muted-foreground"
+          tick={{ fill: "var(--muted-foreground)", fontWeight: 500 }}
         />
         <ChartTooltip
           cursor={{ stroke: "var(--border)", strokeWidth: 1 }}
