@@ -26,7 +26,7 @@ function renderShoot(plan) {
         <span className="text-xs leading-none text-muted-foreground">{format(day, "MMM")}</span>
         <span className="mt-0.5 text-base leading-none font-semibold">{format(day, "d")}</span>
       </p>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 wrap-anywhere">
         <Link to={buildProductionPlanDetailPath(plan.id)} className="font-semibold hover:underline">
           {plan.plan_name}
         </Link>

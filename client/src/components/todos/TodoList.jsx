@@ -44,7 +44,9 @@ export function TodoList({ isOnDashboard = false }) {
         {isOnDashboard ? (
           <DashboardCardLink to={TODOS_PATH}>All to-dos</DashboardCardLink>
         ) : (
-          <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />
+          <div className="flex max-sm:w-full">
+            <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />
+          </div>
         )}
       </DashboardCardHeading>
 

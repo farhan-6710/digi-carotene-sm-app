@@ -1,5 +1,6 @@
 import { differenceInCalendarDays, format } from "date-fns";
 
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
 // How many days from today: 0 is today, -1 yesterday
@@ -13,4 +14,4 @@ export function dayText(day, now = new Date()) {
 
 // "Late since yesterday", or for today since which time
 export const lateText = (day, time, now = new Date()) =>
-  `Late since ${daysFromToday(day, now) === 0 ? time : dayText(day, now)}`;
+  keepTimeTogether(`Late since ${daysFromToday(day, now) === 0 ? time : dayText(day, now)}`);

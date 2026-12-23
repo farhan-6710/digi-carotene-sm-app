@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { reviewPostApproval } from "@/services/posts/postApprovalsService";
 import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalDisplayUtils";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 import { dayText } from "@/utils/dashboard/dayText";
@@ -37,14 +38,27 @@ export function PostApprovalRow({ request }) {
     <NeedsYouRow
       kind="approval"
       title={`Approve: ${title}`}
-      detail={`${formatApprovalProjectLabel(request)} · planned for ${formatApprovalPostingTimeLabel(request)}`}
+      detail={keepTimeTogether(
+        `${formatApprovalProjectLabel(request)} · planned for ${formatApprovalPostingTimeLabel(request)}`,
+      )}
       since={`${request.requested_by_name ?? "A teammate"} asked ${dayText(serializeUrlDate(new Date(request.created_at)))}`}
     >
-      <Button size="sm" disabled={review.isPending} onClick={() => review.mutate({ status: "approved" })}>
+      <Button
+        size="sm"
+        className="max-sm:flex-1"
+        disabled={review.isPending}
+        onClick={() => review.mutate({ status: "approved" })}
+      >
         {isApproving ? <LoadingSpinner size="sm" className="text-current" /> : null}
         Approve
       </Button>
-      <Button size="sm" variant="outline" disabled={review.isPending} onClick={() => setIsRejecting(true)}>
+      <Button
+        size="sm"
+        variant="outline"
+        className="max-sm:flex-1"
+        disabled={review.isPending}
+        onClick={() => setIsRejecting(true)}
+      >
         Reject
       </Button>
       <PostApprovalRejectDialog

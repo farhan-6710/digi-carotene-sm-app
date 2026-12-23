@@ -9,11 +9,12 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { TODO_MOTION } from "@/constants/todos/todoMotion";
 import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
 import { END_OF_DAY_TIME } from "@/utils/todos/todoFormUtils";
 
-// One to-do: tick it, click its text to edit it. "More" has Edit and Delete
+// One to-do: tick it, click its text to edit it. "More" has Edit and Delete. On a phone the due date stands below the text
 export function TodoRow({ todo, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const isDone = todo.status === "completed";
@@ -46,20 +47,22 @@ export function TodoRow({ todo, onEdit, onDelete }) {
         <button
           type="button"
           onClick={() => onEdit(todo)}
-          className="flex min-h-8.5 min-w-0 flex-1 cursor-pointer items-start justify-between gap-3 rounded-sm py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="flex min-h-8.5 min-w-0 flex-1 cursor-pointer flex-col items-start justify-between gap-x-3 gap-y-0.5 rounded-sm py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-row"
         >
           <span className="min-w-0">
             <span data-done={isTicked} className="done-line wrap-anywhere data-[done=true]:text-muted-foreground">
               {todo.title}
             </span>
             {todo.description ? (
-              <span className="line-clamp-2 text-xs text-muted-foreground">{todo.description}</span>
+              <span className="line-clamp-2 text-xs wrap-anywhere text-muted-foreground">{todo.description}</span>
             ) : null}
           </span>
-          <span className={cn("shrink-0 pt-0.5 text-right text-xs", isLate ? "font-semibold text-destructive" : "text-muted-foreground")}>
+          <span className={cn("flex shrink-0 gap-1 text-xs sm:block sm:pt-0.5 sm:text-right", isLate ? "font-semibold text-destructive" : "text-muted-foreground")}>
             {isLate ? <span className="sr-only">Late since </span> : null}
             <span className="block first-letter:uppercase">{dayText(todo.eta_date)}</span>
-            {todo.eta_time && todo.eta_time !== END_OF_DAY_TIME ? <span className="block">{todo.eta_time}</span> : null}
+            {todo.eta_time && todo.eta_time !== END_OF_DAY_TIME ? (
+              <span className="max-sm:before:mr-1 max-sm:before:content-['·'] sm:block">{keepTimeTogether(todo.eta_time)}</span>
+            ) : null}
           </span>
         </button>
         <DropdownMenu>

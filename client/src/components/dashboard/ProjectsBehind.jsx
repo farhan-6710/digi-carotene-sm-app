@@ -55,7 +55,13 @@ export function ProjectsBehind() {
     <DashboardCard
       icon={TrendingDown}
       title="Projects behind"
-      link={<DashboardCardLink to={PROMISED_POSTS_PATH}>All promised posts</DashboardCardLink>}
+      link={
+        <DashboardCardLink to={PROMISED_POSTS_PATH}>
+          <span>
+            All<span className="max-sm:sr-only"> promised posts</span>
+          </span>
+        </DashboardCardLink>
+      }
       parts={[
         { name: "projects", query: projects },
         { name: "posts", query: posts },
