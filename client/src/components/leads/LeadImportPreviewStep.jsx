@@ -26,14 +26,14 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span><strong>{rows.length}</strong> rows</span>
         <span><strong>{rows.length - invalid - duplicates}</strong> new</span>
-        <span><strong>{duplicates}</strong> duplicates</span>
+        <span><strong>{duplicates}</strong> already here</span>
         <span className="text-destructive"><strong>{invalid}</strong> with errors (will be skipped)</span>
       </div>
 
       <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         Leads that are already here (same phone or email):
         <Select value={duplicateMode} onValueChange={(value) => onDuplicateModeChange(value)}>
-          <SelectTrigger className="w-52">
+          <SelectTrigger className="w-64">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -60,12 +60,12 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
               <tr key={row.rowNumber}>
                 <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
                 <td className="px-3 py-2">{row.columns.name || "—"}</td>
+                <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
+                  {row.errors.length > 0 ? row.errors.join("; ") : row.duplicateOf ? (row.duplicateOf === "file" ? "Twice in the file" : "Already here") : "New"}
+                </td>
                 <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? "—"}</td>
                 <td className="px-3 py-2">{row.columns.email ?? "—"}</td>
                 <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || "—"}</td>
-                <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
-                  {row.errors.length > 0 ? row.errors.join("; ") : row.duplicateOf ? (row.duplicateOf === "file" ? "Repeated in file" : "Duplicate") : "OK"}
-                </td>
               </tr>
             ))}
           </tbody>

@@ -53,7 +53,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
   ) : showDeleted ? (
     "No deleted leads."
   ) : (
-    "No leads yet. Add the first one, or import a file with More."
+    "No leads yet. Add the first one."
   );
 
   return (

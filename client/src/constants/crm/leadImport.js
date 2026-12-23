@@ -46,13 +46,13 @@ export const META_ADS_SOURCE = "meta_ads";
 export const LEAD_IMPORT_DUPLICATE_MODES = ["skip", "update", "create"];
 
 export const LEAD_IMPORT_DUPLICATE_LABELS = {
-  skip: "Skip duplicates",
-  update: "Update existing lead",
-  create: "Create anyway",
+  skip: "Skip them",
+  update: "Update the lead that is here",
+  create: "Add them again",
 };
 
 export const LEAD_IMPORT_PREVIEW_LIMIT = 200;
-export const LEAD_IMPORT_PREVIEW_HEADERS = ["Row", "Name", "Phone", "Email", "Source", "Status"];
+export const LEAD_IMPORT_PREVIEW_HEADERS = ["Row", "Name", "Result", "Phone", "Email", "Source"];
 // Select value for "this field is not in the file"
 export const LEAD_IMPORT_NOT_MAPPED = "none";
 

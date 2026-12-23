@@ -10,7 +10,7 @@ export function LeadImportSheet({ existingLeads, onClose }) {
 
   return (
     <Sheet open onOpenChange={() => !isImporting && onClose()}>
-      <SheetContent className="sm:max-w-2xl">
+      <SheetContent className="data-[side=right]:sm:max-w-2xl">
         <LeadImportSteps existingLeads={existingLeads} onClose={onClose} />
       </SheetContent>
     </Sheet>
