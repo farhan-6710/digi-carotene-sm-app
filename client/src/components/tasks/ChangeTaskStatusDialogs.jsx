@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { ChangeStatusDialog } from "@/components/tasks/ChangeStatusDialog";
 import { OpenItemsDialog } from "@/components/tasks/OpenItemsDialog";
 
@@ -7,24 +9,28 @@ export function ChangeTaskStatusDialogs({ status }) {
 
   return (
     <>
-      {asking ? (
-        <ChangeStatusDialog
-          action={asking.action}
-          currentReviewerId={asking.task.reviewer_id}
-          isSaving={isSaving}
-          onClose={status.onCancel}
-          onConfirm={status.onAnswer}
-        />
-      ) : null}
-      {stopped ? (
-        <OpenItemsDialog
-          message={stopped.message}
-          overrides={stopped.overrides}
-          isSaving={isSaving}
-          onOverride={status.onOverride}
-          onClose={status.onLeaveStopped}
-        />
-      ) : null}
+      <AnimatePresence>
+        {asking ? (
+          <ChangeStatusDialog
+            key="ChangeStatusDialog"
+            action={asking.action}
+            currentReviewerId={asking.task.reviewer_id}
+            isSaving={isSaving}
+            onClose={status.onCancel}
+            onConfirm={status.onAnswer}
+          />
+        ) : null}
+        {stopped ? (
+          <OpenItemsDialog
+            key="OpenItemsDialog"
+            message={stopped.message}
+            overrides={stopped.overrides}
+            isSaving={isSaving}
+            onOverride={status.onOverride}
+            onClose={status.onLeaveStopped}
+          />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

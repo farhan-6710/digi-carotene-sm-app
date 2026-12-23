@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
 import { ContentRow } from "@/components/production-plans/ContentRow";
@@ -82,28 +83,32 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
         )}
       </FadeIn>
 
-      {openedContent && !isEditing ? (
-        <ContentSheet
-          content={openedContent}
-          plan={plan}
-          access={access}
-          place={`${place + 1} of ${opened.ids.length}`}
-          onPrevious={openAt(place - 1)}
-          onNext={openAt(place + 1)}
-          onEdit={() => setIsEditing(true)}
-          onClose={() => setOpened(null)}
-        />
-      ) : null}
-      {openedContent && isEditing ? (
-        <ContentFormSheet plan={plan} content={openedContent} onClose={() => setIsEditing(false)} />
-      ) : null}
-      {isMoveOpen ? (
-        <MoveToPostsDialog
-          clientId={plan.client_id}
-          contentIds={selection.selectedIds}
-          onClose={() => setIsMoveOpen(false)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {openedContent && !isEditing ? (
+          <ContentSheet
+            key="ContentSheet"
+            content={openedContent}
+            plan={plan}
+            access={access}
+            place={`${place + 1} of ${opened.ids.length}`}
+            onPrevious={openAt(place - 1)}
+            onNext={openAt(place + 1)}
+            onEdit={() => setIsEditing(true)}
+            onClose={() => setOpened(null)}
+          />
+        ) : null}
+        {openedContent && isEditing ? (
+          <ContentFormSheet key="ContentFormSheet" plan={plan} content={openedContent} onClose={() => setIsEditing(false)} />
+        ) : null}
+        {isMoveOpen ? (
+          <MoveToPostsDialog
+            key="MoveToPostsDialog"
+            clientId={plan.client_id}
+            contentIds={selection.selectedIds}
+            onClose={() => setIsMoveOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

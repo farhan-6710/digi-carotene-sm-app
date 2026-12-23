@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { LeadTagDialog } from "@/components/leads/LeadTagDialog";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
@@ -22,9 +24,11 @@ export function LeadsBulkDialogs({ asking, count, lacksValue, isSaving, onClose,
         onCancel={onClose}
         onConfirm={onConfirm}
       />
-      {asking?.action === "tag" ? (
-        <LeadTagDialog count={count} isSaving={isSaving} onCancel={onClose} onConfirm={(tag) => onConfirm({ value: tag })} />
-      ) : null}
+      <AnimatePresence>
+        {asking?.action === "tag" ? (
+          <LeadTagDialog count={count} isSaving={isSaving} onCancel={onClose} onConfirm={(tag) => onConfirm({ value: tag })} />
+        ) : null}
+      </AnimatePresence>
       <ConfirmDialog
         open={asking?.action === "owner"}
         onOpenChange={onClose}

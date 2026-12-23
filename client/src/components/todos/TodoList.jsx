@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { SquareCheckBig } from "lucide-react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
@@ -76,8 +77,10 @@ export function TodoList({ isOnDashboard = false }) {
         />
       ) : null}
 
-      {editingTodo ? <TodoFormSheet todo={editingTodo} onClose={() => setEditingTodo(null)} /> : null}
-      {deletingTodo ? <DeleteTodoDialog todo={deletingTodo} open onOpenChange={() => setDeletingTodo(null)} /> : null}
+      <AnimatePresence>
+        {editingTodo ? <TodoFormSheet key="TodoFormSheet" todo={editingTodo} onClose={() => setEditingTodo(null)} /> : null}
+        {deletingTodo ? <DeleteTodoDialog key="DeleteTodoDialog" todo={deletingTodo} open onOpenChange={() => setDeletingTodo(null)} /> : null}
+      </AnimatePresence>
     </FadeIn>
   );
 }

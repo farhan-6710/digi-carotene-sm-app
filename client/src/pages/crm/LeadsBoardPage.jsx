@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 import { BoardSummary } from "@/components/leads/BoardSummary";
@@ -52,7 +53,9 @@ export function LeadsBoardPage() {
       }
       dialog={
         <>
-          {isAddOpen ? <LeadFormSheet lead={null} onClose={() => setIsAddOpen(false)} /> : null}
+          <AnimatePresence>
+            {isAddOpen ? <LeadFormSheet lead={null} onClose={() => setIsAddOpen(false)} /> : null}
+          </AnimatePresence>
           <LeadStageChangeDialog {...stageDialog} />
         </>
       }

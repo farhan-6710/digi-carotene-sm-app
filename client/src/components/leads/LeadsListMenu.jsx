@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Bookmark, BookmarkPlus, Columns3, Download, Ellipsis, Trash2, Upload } from "lucide-react";
 
 import { LeadColumnsSheet } from "@/components/leads/LeadColumnsSheet";
@@ -70,14 +71,18 @@ export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {openPart === "views" ? <LeadSavedViewsSheet onApply={list.applyView} onClose={close} /> : null}
+      <AnimatePresence>
+        {openPart === "views" ? <LeadSavedViewsSheet onApply={list.applyView} onClose={close} /> : null}
+      </AnimatePresence>
       <SaveLeadViewDialog
         query={list.currentViewQuery}
         open={openPart === "saveView"}
         onOpenChange={close}
       />
-      {openPart === "columns" ? <LeadColumnsSheet columns={columns} onClose={close} /> : null}
-      {openPart === "import" ? <LeadImportSheet existingLeads={leads} onClose={close} /> : null}
+      <AnimatePresence>
+        {openPart === "columns" ? <LeadColumnsSheet key="columns" columns={columns} onClose={close} /> : null}
+        {openPart === "import" ? <LeadImportSheet key="import" existingLeads={leads} onClose={close} /> : null}
+      </AnimatePresence>
     </>
   );
 }
