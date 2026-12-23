@@ -22,7 +22,7 @@ export function SidebarLogo({ homePath, portalName, isCollapsed, onNavigate }) {
           isCollapsed ? "grid-cols-[0fr] opacity-0" : "grid-cols-[1fr]",
         )}
       >
-        <span className="flex min-w-0 flex-col gap-1 overflow-hidden whitespace-nowrap">
+        <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap">
           <span className="pl-2.5 font-logo text-lg leading-tight font-bold">
             <span className="text-brand">{FIRST_WORD}</span> <span className="text-attention">{SECOND_WORD}</span>
           </span>

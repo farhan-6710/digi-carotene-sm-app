@@ -16,8 +16,9 @@
   --secondary: #dcedef;
   --secondary-foreground: #10282c;
 
-  /* Orange means "this waits for you". Never use it for anything else */
+  /* Orange, the accent: what waits for you, and a few highlights. Where it may stand: docs/DESIGN.md */
   --attention: #e25505;
+  --attention-foreground: #ffffff;
   --attention-text: #b04200;
   --attention-soft: #fdeee4;
   --attention-line: #f3c7ab;
@@ -62,6 +63,7 @@
   --secondary-foreground: #e8f0f0;
 
   --attention: #ff7a2e;
+  --attention-foreground: #2b1204;
   --attention-text: #ffa267;
   --attention-soft: #2d1d13;
   --attention-line: #5b3520;
@@ -108,6 +110,7 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
   --color-attention-text: var(--attention-text);
   --color-attention-soft: var(--attention-soft);
   --color-attention-line: var(--attention-line);

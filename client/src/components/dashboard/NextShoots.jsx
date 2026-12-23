@@ -23,7 +23,7 @@ function renderShoot(plan) {
   return (
     <li key={plan.id} className="flex items-center gap-3 py-3">
       <p className="flex size-11 shrink-0 flex-col items-center justify-center rounded-lg border bg-background">
-        <span className="text-xs leading-none text-muted-foreground">{format(day, "MMM")}</span>
+        <span className="text-xs leading-none font-semibold text-attention-text">{format(day, "MMM")}</span>
         <span className="mt-0.5 text-base leading-none font-semibold">{format(day, "d")}</span>
       </p>
       <div className="min-w-0 flex-1">

@@ -81,7 +81,7 @@ export function PostsOnTime() {
             <ChartNumber
               value={chart.compareTotal}
               label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
-              dot="bg-(--chart-2)"
+              dot="bg-attention"
             />
           </dl>
         </div>

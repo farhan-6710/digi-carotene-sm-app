@@ -8,7 +8,13 @@ const CARD_CLASS =
 const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
 
+const ICON_COLORS = {
+  primary: "bg-primary text-primary-foreground",
+  accent: "bg-attention text-attention-foreground",
+};
+
 // One headline number: the label and an icon, then the number with its explanation next to it.
+// iconColor: "primary" or "accent" fills the box of the icon, without it the box is quiet.
 // indicatorId: the same for all cards of a row, so the mark of the chosen card slides
 export function StatCard({ card, indicatorId }) {
   const Icon = card.icon;
@@ -21,7 +27,10 @@ export function StatCard({ card, indicatorId }) {
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>
         <span
           data-shimmer-no-children
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background"
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-lg",
+            ICON_COLORS[card.iconColor] ?? "border bg-background",
+          )}
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

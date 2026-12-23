@@ -8,7 +8,7 @@ const TICK = { fill: "var(--muted-foreground)" };
 export function PostsOnTimeChart({ chart }) {
   const config = {
     primary: { label: chart.primaryLabel, color: "var(--chart-1)" },
-    compare: { label: chart.compareLabel, color: "var(--chart-2)" },
+    compare: { label: chart.compareLabel, color: "var(--attention)" },
   };
 
   return (

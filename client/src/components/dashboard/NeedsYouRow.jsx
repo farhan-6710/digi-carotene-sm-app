@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { DASHBOARD_ICONS } from "@/constants/dashboard/dashboard";
 import { cn } from "@/lib/utils";
 
-// One thing that waits for the person looking: what, for whom and since when. Its icon is red when it is late, else orange.
+// One thing that waits for the person looking: what, for whom and since when. Its icon is orange, and since when is red when it is late.
 // action: the text of the button that opens it. On a phone the whole row opens it instead.
 // children: buttons that solve it right here
 export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, children }) {
@@ -13,12 +13,7 @@ export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, ch
 
   return (
     <li className="relative flex flex-wrap items-center gap-x-3 gap-y-2.5 py-3 sm:flex-nowrap">
-      <span
-        className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-lg",
-          isLate ? "bg-destructive/10 text-destructive" : "bg-attention-soft text-attention-text",
-        )}
-      >
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-attention text-attention-foreground">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
