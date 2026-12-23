@@ -9,12 +9,12 @@ import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
 import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
-// phoneBar: the addresses in that bar. newMenu: true shows the New button. header: what Header needs
-export function SidebarLayout({ homePath, sidebar, phoneBar, newMenu = false, header }) {
+// portalName: the small text under the logo. phoneBar: the addresses in that bar. newMenu: true shows the New button. header: what Header needs
+export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu = false, header }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollPosition = useScrollPosition();
-  const sidebarProps = { homePath, sidebar };
+  const sidebarProps = { homePath, portalName, accountPath: header.accountPath, sidebar };
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-foreground">

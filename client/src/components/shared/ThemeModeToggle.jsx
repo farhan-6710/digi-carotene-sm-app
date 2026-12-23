@@ -4,6 +4,7 @@ import { Moon, Sun } from "lucide-react";
 
 import { useTheme } from "@/providers/themeContext";
 import { cn } from "@/lib/utils";
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { Button } from "@/components/ui/button";
 import { REDUCED_MOTION_QUERY } from "@/constants/shared/reducedMotion";
 
@@ -78,18 +79,20 @@ export function ThemeModeToggle({ className }) {
   });
 
   return (
-    <Button
-      ref={buttonRef}
-      type="button"
-      variant="ghost"
-      size="icon"
-      className={cn(className)}
-      aria-label={
-        isDarkMode ? "Switch to light theme" : "Switch to dark theme"
-      }
-      onClick={() => switchTheme(!isDarkMode)}
-    >
-      <Icon aria-hidden="true" />
-    </Button>
+    <ButtonTooltip label={isDarkMode ? "Light mode" : "Dark mode"}>
+      <Button
+        ref={buttonRef}
+        type="button"
+        variant="ghost"
+        size="icon"
+        className={cn(className)}
+        aria-label={
+          isDarkMode ? "Switch to light theme" : "Switch to dark theme"
+        }
+        onClick={() => switchTheme(!isDarkMode)}
+      >
+        <Icon aria-hidden="true" />
+      </Button>
+    </ButtonTooltip>
   );
 }
