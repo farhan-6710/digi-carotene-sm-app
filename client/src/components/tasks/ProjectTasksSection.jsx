@@ -52,7 +52,10 @@ export function ProjectTasksSection({ projectId, projectKind }) {
       />
       {can("tasks.create") ? (
         <Button type="button" size="sm" onClick={() => setForm({ task: null })}>
-          <Plus aria-hidden="true" /> Add task
+          <Plus aria-hidden="true" />
+          <span>
+            Add<span className="sr-only sm:not-sr-only"> task</span>
+          </span>
         </Button>
       ) : null}
     </>

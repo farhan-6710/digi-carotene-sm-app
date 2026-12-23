@@ -21,7 +21,7 @@ export function TaskChatHeader({
         type="button"
         variant="ghost"
         size="icon-sm"
-        className="shrink-0"
+        className="touch-area relative shrink-0"
         onClick={onRefresh}
         disabled={disabled}
         title="Refresh"

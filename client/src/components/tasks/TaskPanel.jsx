@@ -7,7 +7,7 @@ export function TaskPanel({ title, count, description, aside, children }) {
         <div className="min-w-0">
           <h2 className="section-title">
             {title}
-            {count ? <span className="ml-2 text-sm font-normal text-muted-foreground tabular-nums">{count}</span> : null}
+            {count ? <span className="ml-2 text-sm font-normal whitespace-nowrap text-muted-foreground tabular-nums">{count}</span> : null}
           </h2>
           {description ? <p className="mt-0.5 text-xs text-muted-foreground">{description}</p> : null}
         </div>

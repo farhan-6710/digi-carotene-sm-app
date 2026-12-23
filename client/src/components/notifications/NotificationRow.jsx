@@ -8,6 +8,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { markNotificationRead } from "@/services/notifications/notificationsService";
 import { getNotificationPath, getSentText } from "@/utils/notifications/notificationUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 
 // One notification. A click opens what it is about and marks it as read. The cross only marks it as read
@@ -25,7 +26,7 @@ export function NotificationRow({ notification }) {
   return (
     <li className={cn("relative flex items-start gap-3 px-4 py-3.5 hover:bg-muted/60 sm:px-5", isUnread && "bg-secondary/45")}>
       <span aria-hidden="true" className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", isUnread && "bg-brand")} />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 wrap-anywhere">
         <Link
           to={getNotificationPath(notification)}
           onClick={() => isUnread && markRead.mutate()}
@@ -34,7 +35,7 @@ export function NotificationRow({ notification }) {
           {isUnread ? <span className="sr-only">Unread: </span> : null}
           {notification.title}
         </Link>
-        <p className={cn("mt-0.5 wrap-anywhere", !isUnread && "text-muted-foreground")}>{notification.message}</p>
+        <p className={cn("mt-0.5", !isUnread && "text-muted-foreground")}>{keepTimeTogether(notification.message)}</p>
         <p className="mt-1 text-xs text-muted-foreground">{getSentText(notification.created_at)}</p>
       </div>
       {isUnread ? (

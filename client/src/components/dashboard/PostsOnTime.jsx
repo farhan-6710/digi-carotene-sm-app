@@ -28,7 +28,7 @@ function ChartNumber({ value, label, dot }) {
         {dot ? <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", dot)} /> : null}
         {value}
       </dd>
-      <dt className="mt-1 text-xs text-muted-foreground">{label}</dt>
+      <dt className="mt-1 text-xs text-muted-foreground max-sm:text-pretty">{label}</dt>
     </div>
   );
 }
@@ -53,7 +53,7 @@ export function PostsOnTime() {
   return (
     <FadeIn as="section" aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col raised-card">
       <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
           <span className="text-xs text-muted-foreground">vs</span>
           <PeriodPicker label="Second month" value={compare} onChange={setCompare} presets={[]} hasDates={false} />

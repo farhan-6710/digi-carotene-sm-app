@@ -41,7 +41,7 @@ export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, chang
           className="min-w-0 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <span className="line-clamp-3 font-semibold [overflow-wrap:anywhere]">{task.title}</span>
-          <span className="mt-0.5 block truncate text-xs text-muted-foreground">{task.projects?.project_name ?? "No project"}</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground max-md:line-clamp-2 md:truncate">{task.projects?.project_name ?? "No project"}</span>
         </Link>
         <TaskQuickMenu task={task} changes={changes} onEdit={onEditTask} />
       </div>

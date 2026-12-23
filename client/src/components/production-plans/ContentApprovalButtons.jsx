@@ -23,7 +23,8 @@ export function ContentApprovalButtons({ content, access, size }) {
   return (
     <div className="flex items-center gap-2">
       <Button type="button" variant="outline" size={size} disabled={update.isPending} onClick={() => answer("rejected")}>
-        <RejectIcon aria-hidden="true" />
+        {/* Without its icon on a phone, so that both buttons fit in one row */}
+        <RejectIcon aria-hidden="true" className="max-sm:hidden" />
         {access.isClient ? "Ask for a change" : "Reject"}
       </Button>
       <Button type="button" size={size} disabled={update.isPending} onClick={() => answer("approved")}>

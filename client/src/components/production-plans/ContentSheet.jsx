@@ -81,7 +81,7 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
               <div className="mr-auto flex gap-2">
                 <Button type="button" variant="outline" onClick={onEdit}>
                   <Pencil aria-hidden="true" />
-                  Edit
+                  <span className="sr-only sm:not-sr-only">Edit</span>
                 </Button>
                 <ContentMoreMenu content={content} planId={plan.id} onDeleted={onClose} />
               </div>

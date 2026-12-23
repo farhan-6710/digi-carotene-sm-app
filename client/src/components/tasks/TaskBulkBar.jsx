@@ -13,7 +13,8 @@ import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 import { buildUndoSnapshot, bulkSummaryMessage, summarizeBulkResults } from "@/utils/tasks/taskBulk";
 
-// Stands in place of the search while tasks are selected: change or delete many at once
+// Stands in place of the search while tasks are selected: change or delete many at once. On a phone the number and Clear
+// are above the four buttons
 export function TaskBulkBar({ tasks, onClear }) {
   const queryClient = useQueryClient();
   const [pick, setPick] = useState(null); // the person, project or date to pick for all
@@ -66,8 +67,8 @@ export function TaskBulkBar({ tasks, onClear }) {
   }
 
   return (
-    <div role="toolbar" aria-label="Change the selected tasks" className="flex w-full flex-wrap items-center gap-2 md:w-auto">
-      <span role="status" className="mr-1 font-semibold tabular-nums">{tasks.length} selected</span>
+    <div role="toolbar" aria-label="Change the selected tasks" className="grid w-screen max-w-full grid-cols-[auto_auto_1fr_1fr] items-center gap-2 md:flex md:w-auto md:flex-wrap">
+      <span role="status" className="mr-1 font-semibold tabular-nums max-md:col-span-2 max-md:row-start-1">{tasks.length} selected</span>
       <TaskBulkMenus
         tasks={tasks}
         disabled={isSaving}
@@ -76,7 +77,7 @@ export function TaskBulkBar({ tasks, onClear }) {
         onPick={setPick}
         onDelete={() => setIsDeleteOpen(true)}
       />
-      <Button type="button" variant="ghost" size="sm" disabled={isSaving} onClick={onClear}>
+      <Button type="button" variant="ghost" size="sm" className="max-md:col-span-2 max-md:row-start-1 max-md:justify-self-end" disabled={isSaving} onClick={onClear}>
         <X aria-hidden="true" /> Clear
       </Button>
 

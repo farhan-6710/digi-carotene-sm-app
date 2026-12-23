@@ -41,7 +41,7 @@ export function BlockerPicker({ taskId, excludeIds, onAdded }) {
           {tasks.map((task) => (
             <li key={task.id}>
               <button type="button" disabled={isSaving} onClick={() => addMutation.mutate(task.id)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-muted">
-                <span className="truncate font-medium text-foreground">{task.label}</span>
+                <span className="min-w-0 font-medium text-foreground wrap-anywhere md:truncate">{task.label}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">{task.hint}</span>
               </button>
             </li>

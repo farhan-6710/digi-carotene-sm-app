@@ -33,17 +33,18 @@ export function toPlanData(form) {
   };
 }
 
-// Such as "4 reels, 1 image". Empty when nothing is planned
+// Such as "4 reels, 1 image". Empty when nothing is planned.
+// A number and its word stay on one line: \u00a0 is a space that does not break
 export function formatPlanDeliverables(plan) {
   return [
     plan.reels_count > 0
-      ? `${plan.reels_count} reel${plan.reels_count > 1 ? "s" : ""}`
+      ? `${plan.reels_count}\u00a0reel${plan.reels_count > 1 ? "s" : ""}`
       : null,
     plan.images_count > 0
-      ? `${plan.images_count} image${plan.images_count > 1 ? "s" : ""}`
+      ? `${plan.images_count}\u00a0image${plan.images_count > 1 ? "s" : ""}`
       : null,
     plan.carousels_count > 0
-      ? `${plan.carousels_count} carousel${plan.carousels_count > 1 ? "s" : ""}`
+      ? `${plan.carousels_count}\u00a0carousel${plan.carousels_count > 1 ? "s" : ""}`
       : null,
   ]
     .filter(Boolean)
