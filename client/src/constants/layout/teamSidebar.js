@@ -1,9 +1,9 @@
 import {
   BriefcaseBusiness, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
-  Handshake, House, ListTodo, Megaphone, PhoneCall, Settings, Users,
+  Handshake, LayoutDashboard, ListTodo, Megaphone, PhoneCall, Settings, Users,
 } from "lucide-react";
 
-import { TEAM_HOME } from "@/constants/routes/authRoutes";
+import { DASHBOARD_PATH } from "@/constants/routes/authRoutes";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { FOLLOW_UPS_PATH, LEADS_PATH, MEETINGS_PATH } from "@/constants/routes/crmRoutes";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
@@ -22,7 +22,7 @@ export const TEAM_SIDEBAR = [
   {
     heading: "",
     links: [
-      { label: "Home", to: TEAM_HOME, Icon: House, words: "today dashboard" },
+      { label: "Dashboard", to: DASHBOARD_PATH, Icon: LayoutDashboard, words: "home today" },
       { label: "Tasks", to: TASKS_PATH, Icon: ListTodo, needs: "tasks.read", words: "my tasks" },
     ],
   },
@@ -68,5 +68,5 @@ export const TEAM_SIDEBAR = [
 ];
 
 // The links in the bar at the bottom of a phone. "New" comes in the middle, "Menu" at the end
-export const TEAM_PHONE_BAR = [TEAM_HOME, TASKS_PATH, POSTS_PATH];
+export const TEAM_PHONE_BAR = [DASHBOARD_PATH, TASKS_PATH, POSTS_PATH];
 export const SALES_PHONE_BAR = [FOLLOW_UPS_PATH, LEADS_PATH, TASKS_PATH];

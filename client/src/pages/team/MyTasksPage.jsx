@@ -12,13 +12,13 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { listenForTaskChanges } from "@/lib/socket";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
-import { getWaitingTasks } from "@/utils/home/waitingTasks";
+import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 const ALL_DATES = { mode: "all" };
 
 // The tasks and subtasks of one person: your own, and for admins and managers also those of a teammate.
-// ?show= leaves only those that wait for you, whatever their date: Home links to them
+// ?show= leaves only those that wait for you, whatever their date: the Dashboard links to them
 export function MyTasksPage() {
   const { teamRole, teamMemberId } = useAuth();
   const [viewAs, setViewAs] = useUrlParam(VIEW_AS_PARAM, "");
@@ -35,7 +35,7 @@ export function MyTasksPage() {
   });
   useEffect(listenForTaskChanges, []);
 
-  // Fetch the same tasks as Home, so the numbers are the same
+  // Fetch the same tasks as the Dashboard, so the numbers are the same
   const waitingTasks = useQuery({
     queryKey: QUERY_KEYS.NEEDS_ATTENTION,
     queryFn: fetchNeedsAttention,

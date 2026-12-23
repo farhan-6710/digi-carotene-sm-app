@@ -34,7 +34,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Someone gives an approval that belongs to another person.** Problem: plan content has three approvals. Solution: a client changes only the client approval, and the shoot incharge only their own. Admins and managers may change all.
 - **An SM executive adds a post for a past day.** Problem: it would change what was already reported. Solution: it becomes an approval request, except for a post that comes from a production plan.
 - **A client cancels a shoot too late.** Problem: the team is already there. Solution: a client can cancel only before the shoot starts, and can't mark it as completed.
-- **Someone in sales opens the team portal, or someone else opens the CRM.** Problem: their work is in different places. Solution: sales starts on Follow-ups. A role that may not read the CRM goes to Home.
+- **Someone in sales opens the team portal, or someone else opens the CRM.** Problem: their work is in different places. Solution: sales starts on Follow-ups. A role that may not read the CRM goes to the Dashboard.
 - **Someone opens an old address,** from an email, a notification or a chat. Problem: the page has moved. Solution: it opens the new address with the same id, filters and `#`. A page that the person may not open still leads to their start page.
 - **Someone leaves a form with unsaved changes,** with a link, the search, "Back" or by closing the tab. Problem: what they typed is lost. Solution: a question comes first, on "Add posts" and in every `FormSheet`.
 
@@ -103,8 +103,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Two names start the same.** Problem: a mention could reach the wrong person. Solution: the longest full name wins.
 - **A person loses access to a project.** Problem: its messages would stay in their chat list. Solution: the list leaves out what they may no longer open.
 - **Several people can review one request.** Problem: the others would still see it in the bell. Solution: a review marks it as read for all of them.
-- **One part of Home does not load.** Problem: "nothing waits for you" would be wrong. Solution: the card names the missing part, with "Try again".
-- **Over a hundred posts are late.** Problem: a long list on Home hides the rest. Solution: more than three things of one kind are one row, and its button opens the list of exactly those.
+- **One part of the Dashboard does not load.** Problem: "nothing waits for you" would be wrong. Solution: the card names the missing part, with "Try again".
+- **Over a hundred posts are late.** Problem: a long list on the Dashboard hides the rest. Solution: more than three things of one kind are one row, and its button opens the list of exactly those.
 - **A task in review is past its due date.** Problem: the person who made it can do nothing. Solution: it stands with the reviewer.
 - **A post has no time.** Problem: it is not clear when it is late. Solution: it is late from the next day.
 - **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.

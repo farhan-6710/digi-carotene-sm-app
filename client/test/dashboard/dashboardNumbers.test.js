@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { buildMonthNumbers } from "@/utils/home/monthNumbers";
+import { buildDashboardNumbers } from "@/utils/dashboard/dashboardNumbers";
 
 const ALL = { mode: "all" };
 const THIS_MONTH = { mode: "period", period: "this_month" };
@@ -17,7 +17,7 @@ const LISTS = {
   ],
 };
 const cardsOf = (lists, period) => {
-  const { people, posts, leads } = buildMonthNumbers({ ...lists, period });
+  const { people, posts, leads } = buildDashboardNumbers({ ...lists, period });
   return [...people, ...posts, ...leads];
 };
 const valuesOf = (lists, period = ALL) => cardsOf(lists, period).map((card) => card.value);

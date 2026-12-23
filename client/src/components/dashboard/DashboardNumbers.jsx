@@ -9,12 +9,12 @@ import { fetchClients } from "@/services/clients/clientsService";
 import { fetchLeadCounts } from "@/services/crm/leadCountsService";
 import { fetchAllPosts } from "@/services/posts/postsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
-import { buildMonthNumbers } from "@/utils/home/monthNumbers";
+import { buildDashboardNumbers } from "@/utils/dashboard/dashboardNumbers";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
-// The number cards of This month. Everyone sees the posts, admins and managers also the people, and roles that may read
+// The number cards of the Dashboard. Everyone sees the posts, admins and managers also the people, and roles that may read
 // the CRM also the leads. When a list fails, only its cards have no number
-export function MonthNumbers({ period }) {
+export function DashboardNumbers({ period }) {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
   const canSeePeople = isAdminOrManagerRole(role);
@@ -31,7 +31,7 @@ export function MonthNumbers({ period }) {
   });
 
   const lists = [teamMembers, clients, posts, leadCounts];
-  const cards = buildMonthNumbers({
+  const cards = buildDashboardNumbers({
     teamMembers: teamMembers.data,
     clients: clients.data,
     posts: posts.data,

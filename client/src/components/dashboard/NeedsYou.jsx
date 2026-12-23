@@ -2,9 +2,9 @@ import { CircleCheck } from "lucide-react";
 import { Link } from "react-router";
 
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
-import { NeedsYouRow } from "@/components/home/NeedsYouRow";
-import { PostStatusMenu } from "@/components/home/PostStatusMenu";
-import { HomeCard } from "@/components/home/HomeCard";
+import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
+import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
+import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { Button } from "@/components/ui/button";
 
 // One row with the button that solves it: approve, change the status, or open the page where it is done.
@@ -26,10 +26,10 @@ function renderRow(row) {
   );
 }
 
-// The first card of Home: everything that waits for the person looking, the most urgent first
+// The first card of the Dashboard: everything that waits for the person looking, the most urgent first
 export function NeedsYou({ rows, parts }) {
   return (
-    <HomeCard
+    <DashboardCard
       title="What needs you"
       parts={parts}
       rows={rows}

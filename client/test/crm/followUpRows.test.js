@@ -22,7 +22,7 @@ describe("buildFollowUpRows", () => {
     expect(rows.map((row) => row.kind)).toEqual(["late", "late", "meeting", "today", "new"]);
   });
 
-  test("every late follow-up of the API counts as late, so Home shows the same number", () => {
+  test("every late follow-up of the API counts as late, so the Dashboard shows the same number", () => {
     expect(buildFollowUpRows(DAY).filter((row) => row.kind === "late")).toHaveLength(DAY.overdue.length);
   });
 
