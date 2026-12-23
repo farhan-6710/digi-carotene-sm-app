@@ -71,12 +71,12 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Screen | What |
 |--------|------|
 | Today | work queue, with a summary next to it; My leads, Everyone or one person |
-| Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
+| Leads | number cards that filter, search, filters, saved views, columns, bulk actions, import, export, deleted leads, add |
 | Board | drag by stage; open and weighted value |
 | Meetings | upcoming and past. Attendees get an email with a calendar file |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
-| Lead page | key facts, contact actions, timeline, next steps |
+| Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
 - Win chance comes from the stage; `lead_score` is unused.

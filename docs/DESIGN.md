@@ -152,6 +152,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - It is on the page only while it is open, so it starts fresh every time.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
 - It is a real form: Enter in a field saves. Give every other button inside it `type="button"`.
+- `MoreDetails` (`components/leads/`) keeps the seldom needed fields closed at first. `isOpen` opens them, for example when editing.
 - Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.
 
 ## Patterns

@@ -254,7 +254,7 @@ They have no addresses of their own either: they count and sort what the other a
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
 - An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
-- `LeadFormDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
+- Lead parts are in `components/leads/`. `LeadFormSheet` is shared with the New menu, `LeadImportSheet` with the CRM settings, `LeadStageChangeDialog` with the board, and `LogCallSheet`, `LeadNextStepDialog` and `CloseActivityDialog` with Follow-ups.
 - The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
 - "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
 

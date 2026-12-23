@@ -108,6 +108,8 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 ## CRM
 
 - **A lead is saved, but its follow-up or first note is not.** Problem: "failed" would make people add the lead again. Solution: the lead stays, and the form says what is missing.
+- **A call is saved, but its next follow-up is not.** Problem: "failed" would make people log the call twice. Solution: the call stays, and the app asks to set the follow-up again.
+- **Enter in the search of a merge.** Problem: it would merge, and a merge deletes a lead. Solution: there, Enter does nothing.
 - **The same phone number is written in different ways.** Problem: duplicates would not be found. Solution: numbers are compared in their international form.
 - **Two leads are the same person.** Problem: notes and calls are split. Solution: a merge moves everything into one lead.
 - **The connection is lost during an import.** Problem: sending the rows again could add them twice. Solution: the import stops and never sends a group again. The summary and the file of failed rows name the rows to check.
