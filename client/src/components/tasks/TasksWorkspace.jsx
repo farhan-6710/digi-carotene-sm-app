@@ -76,12 +76,12 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
       onRetry={() => void tasksQuery.refetch()}
       actions={
         can("tasks.create") ? (
-          <div className="flex w-full items-center gap-2 md:w-auto">
+          <>
             <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} />
             <Button onClick={() => setForm({ task: null })}>
               <Plus aria-hidden="true" /> Add task
             </Button>
-          </div>
+          </>
         ) : null
       }
       dialog={
@@ -92,19 +92,23 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-2">
+      {/* List or Board stands first, so it stays in its place when the buttons after it change */}
+      <div className="flex flex-wrap items-start gap-2">
+        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
         <div className="min-w-0 flex-1">
           <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
-        {personPicker ? <div className="order-last w-full md:order-none md:w-auto">{personPicker}</div> : null}
-        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
+        {personPicker ? <div className="w-full md:w-auto md:self-center">{personPicker}</div> : null}
       </div>
-      <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
-      {tasksQuery.isLoadingError ? null : list.view === "board" ? (
-        <TasksBoardView {...viewProps} />
-      ) : (
-        <TasksListView {...viewProps} title={title} layout={layout} />
-      )}
+      {/* At least as high as the screen: a short list must not scroll the page back and move the buttons above */}
+      <div className="min-h-dvh space-y-6">
+        <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
+        {tasksQuery.isLoadingError ? null : list.view === "board" ? (
+          <TasksBoardView {...viewProps} />
+        ) : (
+          <TasksListView {...viewProps} title={title} layout={layout} />
+        )}
+      </div>
     </PageLayout>
   );
 }
