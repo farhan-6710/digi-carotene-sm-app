@@ -16,10 +16,7 @@ export function taskGridStyle(columns, selectable) {
   return { gridTemplateColumns: tracks.join(" ") };
 }
 
-export const taskColumnHeaders = (columns) => [
-  ...columns.map((column) => ({ id: column, label: TASK_COLUMN_LABELS[column] })),
-  { id: "actions", label: "Actions", align: "right" },
-];
+export const taskColumnHeaders = (columns) => columns.map((column) => ({ id: column, label: TASK_COLUMN_LABELS[column] }));
 
 // Keeps Title, and the display order of the chooser, whatever was ticked
 export const withTitleColumn = (picked) =>

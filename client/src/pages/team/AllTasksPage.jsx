@@ -1,11 +1,56 @@
 import { TasksWorkspace } from "@/components/tasks/TasksWorkspace";
+import { ALL_TASKS_QUICK_VIEWS } from "@/constants/tasks/quickViews";
+import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
+import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
+import { matchTasks } from "@/utils/tasks/taskPageFilters";
 
-// All tasks the member works with, across projects
+const NO_TASKS = [];
+
+// All tasks this person works with, across people and projects
 export function AllTasksPage() {
+  const { teamMemberId } = useAuth();
+  const list = useTaskListFilters();
   const tasksQuery = useAllTasks();
+  const tasks = tasksQuery.data ?? NO_TASKS;
+  const isBoard = list.view === "board";
+
+  // Each button says how many tasks it would show with the other filters as they are
+  const countTasks = (view) => {
+    const statusFilter = view.status || DEFAULT_TASK_STATUS_FILTER;
+    const advancedFilters = { ...list.advancedFilters, due: view.due };
+    return matchTasks(tasks, { ...list, statusFilter, advancedFilters }, teamMemberId, new Date()).length;
+  };
+  const views = ALL_TASKS_QUICK_VIEWS.filter((view) => !isBoard || view.boardLabel);
+  const chosen = views.find(
+    (view) =>
+      (isBoard || list.statusFilter === (view.status || DEFAULT_TASK_STATUS_FILTER)) && list.advancedFilters.due === view.due,
+  );
+
+  const quickViews = {
+    items: views.map((view) => ({
+      id: view.id,
+      label: isBoard ? view.boardLabel : view.label,
+      count: tasksQuery.data ? countTasks(view) : undefined,
+    })),
+    value: chosen?.id ?? "",
+    onChange: (id) => {
+      const view = views.find((item) => item.id === id);
+      list.setStatusAndDue(view.status, view.due);
+    },
+    emptyMessage: chosen?.emptyMessage,
+    filterCount: chosen && chosen.id !== "open" ? 1 : 0,
+  };
 
   return (
-    <TasksWorkspace tasksQuery={tasksQuery} activeTab="all" description="Every task you can see, across projects." />
+    <TasksWorkspace
+      page="all"
+      tasks={tasks}
+      tasksQuery={tasksQuery}
+      list={list}
+      quickViews={quickViews}
+      description="Every task you can see, of all people and projects."
+    />
   );
 }

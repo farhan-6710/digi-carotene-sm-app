@@ -18,3 +18,9 @@ export function rescheduledDue(task, days, now) {
   const candidates = times.map((time) => toTaskDueColumns(date, time));
   return candidates.find((due) => Date.parse(due.due_at) > now.getTime()) ?? candidates[candidates.length - 1];
 }
+
+// How many days from today in India to a picked day such as "2026-12-28"
+export function daysUntil(date, now) {
+  const today = fromTaskDueAt(now.toISOString()).eta_date;
+  return Math.round((Date.parse(date) - Date.parse(today)) / DAY_MS);
+}

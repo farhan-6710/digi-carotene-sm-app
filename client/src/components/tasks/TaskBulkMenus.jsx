@@ -1,40 +1,48 @@
-import { ChevronDown, Trash2 } from "lucide-react";
+import { CalendarClock, ChevronDown, Trash2, UserPlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { BULK_MENU_BUTTON_CLASS, BULK_PICKS } from "@/constants/tasks/taskBulk";
 import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { commonStatusActions } from "@/utils/tasks/taskBulk";
 
-// The Status, Priority and More menus for the selected tasks
+// What can be changed for the selected tasks: people, due date and status, and the rest under "More"
 export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, onDelete }) {
   const { teamMemberId, teamRole } = useAuth();
   const { can } = usePermissions();
   const statusActions = commonStatusActions(tasks, { teamMemberId, isAdminOrManager: isAdminOrManagerRole(teamRole) });
-  const hasNoStatus = statusActions.length === 0;
 
-  const menuButton = (label, isDisabled, title) => (
+  const menuButton = (label) => (
     <DropdownMenuTrigger asChild>
-      <Button type="button" variant="outline" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isDisabled} title={title}>
-        {label} <ChevronDown className="size-3.5 opacity-60" />
+      <Button type="button" variant="outline" size="sm" disabled={disabled}>
+        {label} <ChevronDown className="opacity-60" aria-hidden="true" />
       </Button>
     </DropdownMenuTrigger>
   );
 
   return (
     <>
+      <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("assignee")}>
+        <UserPlus aria-hidden="true" /> Assign
+      </Button>
+      <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("due")}>
+        <CalendarClock aria-hidden="true" /> Due date
+      </Button>
       <DropdownMenu>
-        {menuButton("Status", disabled || hasNoStatus, hasNoStatus ? "No status change fits every selected task" : undefined)}
-        <DropdownMenuContent align="start">
+        {menuButton("Status")}
+        <DropdownMenuContent align="start" className="max-w-60">
+          {statusActions.length === 0 ? (
+            <p className="px-2 py-1.5 text-muted-foreground">No status change fits all of these tasks.</p>
+          ) : null}
           {statusActions.map((action) => (
             <DropdownMenuItem key={action.id} onSelect={() => onStatus(action)}>
               {action.label}
@@ -43,28 +51,22 @@ export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, o
         </DropdownMenuContent>
       </DropdownMenu>
       <DropdownMenu>
-        {menuButton("Priority", disabled)}
-        <DropdownMenuContent align="start">
+        {menuButton("More")}
+        <DropdownMenuContent align="end" className="w-52">
+          <DropdownMenuLabel>Priority</DropdownMenuLabel>
           {TASK_PRIORITIES.map((priority) => (
             <DropdownMenuItem key={priority} onSelect={() => onPriority(priority)}>
               {TASK_PRIORITY_LABELS[priority]}
             </DropdownMenuItem>
           ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <DropdownMenu>
-        {menuButton("More", disabled)}
-        <DropdownMenuContent align="end">
-          {BULK_PICKS.map(({ kind, label }) => (
-            <DropdownMenuItem key={kind} onSelect={() => onPick(kind)}>
-              {label}
-            </DropdownMenuItem>
-          ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => onPick("reviewer")}>Set the reviewer</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => onPick("project")}>Move to a project</DropdownMenuItem>
           {can("tasks.delete") ? (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={onDelete}>
-                <Trash2 /> Delete…
+                <Trash2 aria-hidden="true" /> Delete
               </DropdownMenuItem>
             </>
           ) : null}

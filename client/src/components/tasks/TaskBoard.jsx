@@ -6,10 +6,10 @@ import { groupTasksByStatus } from "@/utils/tasks/taskBoard";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-// Desktop: every status side by side. Mobile: a status picker and one column
-export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
+// The tasks by status: all columns next to each other, on a phone one at a time
+export function TaskBoard({ tasks, isLoading, onDropTask, changes, onEditTask }) {
   const [draggingId, setDraggingId] = useState(null);
-  const [mobileStatus, setMobileStatus] = useState("todo");
+  const [phoneStatus, setPhoneStatus] = useState("todo");
   const grouped = useMemo(() => groupTasksByStatus(tasks), [tasks]);
 
   if (isLoading) {
@@ -22,9 +22,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
 
   const columnProps = {
     draggingId,
-    movingId,
-    onDragStart: setDraggingId,
-    onDragEnd: () => setDraggingId(null),
+    cardProps: { onDragStart: setDraggingId, onDragEnd: () => setDraggingId(null), changes, onEditTask },
     onDropTask: (taskId, target) => {
       setDraggingId(null);
       onDropTask(taskId, target);
@@ -39,7 +37,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
         ))}
       </div>
       <div className="space-y-3 md:hidden">
-        <Select value={mobileStatus} onValueChange={(value) => setMobileStatus(value)}>
+        <Select value={phoneStatus} onValueChange={setPhoneStatus}>
           <SelectTrigger className="w-full" aria-label="Status">
             <SelectValue />
           </SelectTrigger>
@@ -51,7 +49,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
             ))}
           </SelectContent>
         </Select>
-        <TaskBoardColumn key={mobileStatus} status={mobileStatus} tasks={grouped.get(mobileStatus) ?? []} {...columnProps} fullWidth />
+        <TaskBoardColumn key={phoneStatus} status={phoneStatus} tasks={grouped.get(phoneStatus) ?? []} isFullWidth {...columnProps} />
       </div>
     </>
   );

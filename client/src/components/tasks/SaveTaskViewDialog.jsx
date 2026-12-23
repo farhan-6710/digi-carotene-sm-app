@@ -40,8 +40,8 @@ export function SaveTaskViewDialog({ query, open, onOpenChange }) {
     <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Save view</DialogTitle>
-          <DialogDescription>Saves the current filters, sort, grouping and List or Board.</DialogDescription>
+          <DialogTitle>Save this view</DialogTitle>
+          <DialogDescription>Keeps the filters, the order, the groups and List or Board. Search and dates are not kept.</DialogDescription>
         </DialogHeader>
         <label className="block text-xs font-semibold text-muted-foreground">
           View name

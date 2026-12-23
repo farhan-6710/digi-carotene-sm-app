@@ -21,7 +21,7 @@ export function QuickAddChips({ parsed, assigneeNames, problems, isPast }) {
         {priority ? <span className={QUICK_ADD_CHIP_CLASS}>{TASK_PRIORITY_LABELS[priority]}</span> : null}
         {type ? <span className={QUICK_ADD_CHIP_CLASS}>{TASK_TYPE_LABELS[type]}</span> : null}
       </div>
-      {isPast ? <p className="text-xs text-destructive">That time has passed. The task will be created as overdue.</p> : null}
+      {isPast ? <p className="text-xs text-destructive">That time has passed. The task will be late from the start.</p> : null}
       {problems.map((problem) => (
         <p key={problem} className="text-xs text-destructive">{problem}</p>
       ))}

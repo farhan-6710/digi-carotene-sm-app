@@ -1,44 +1,40 @@
 import { useMemo } from "react";
 
-import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
-import { RescheduleDialog } from "@/components/tasks/RescheduleDialog";
 import { TaskBulkBar } from "@/components/tasks/TaskBulkBar";
 import { TasksTable } from "@/components/tasks/TasksTable";
-import { TASK_STATUS_FILTER_LABELS } from "@/constants/tasks/taskStatusFilter";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
-import { useListDrop } from "@/hooks/tasks/useListDrop";
-import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
+import { listDropTarget } from "@/utils/tasks/taskListDrop";
 
-// The tasks as a grouped table. Select rows to change many at once, or drag a row to another group
-export function TasksListView({ tasks, isLoading, statusFilter, layout, hasFilters, onAddTask, onEditTask }) {
-  const { teamMemberId, teamRole } = useAuth();
+// The tasks as a list in groups. Tick rows to change many at once, or drag a row to another group
+export function TasksListView({ tasks, title, layout, tools, changes, ...tableProps }) {
+  const { groupBy, columnIds } = layout;
   const ids = useMemo(() => tasks.map((task) => task.id), [tasks]);
   const selection = useBulkSelection(ids);
   const selectedTasks = tasks.filter((task) => selection.isSelected(task.id));
-  const { drop, status, rescheduleDialog } = useListDrop({ tasks, groupBy: layout.groupBy });
+
+  // The task gets the status, priority or day of the group it is dropped on
+  function dropTask(taskId, groupId) {
+    const task = tasks.find((item) => item.id === taskId);
+    const target = listDropTarget(groupBy, groupId, new Date());
+    if (!task || !target) return;
+
+    if (target.kind === "status") changes.status.moveToStatus(task, target.status);
+    if (target.kind === "priority") changes.setPriority(task, target.priority);
+    if (target.kind === "due") changes.moveToDay(task, target.due);
+  }
 
   return (
-    <>
-      <TasksTable
-        title={`${TASK_STATUS_FILTER_LABELS[statusFilter]} tasks`}
-        tasks={tasks}
-        isLoading={isLoading}
-        hasFilters={hasFilters}
-        emptyAction={onAddTask ? { label: "Add task", onClick: onAddTask } : undefined}
-        columnIds={layout.columnIds}
-        groupBy={layout.groupBy}
-        canEditTask={(task) => canEditTaskAccess({ task, teamRole, teamMemberId })}
-        onEditTask={onEditTask}
-        selectedIds={selection.selectedIds}
-        allVisibleSelected={selection.allVisibleSelected}
-        onToggleSelect={selection.toggle}
-        onToggleAllVisible={selection.toggleAllVisible}
-        drop={drop}
-        bulkBar={selectedTasks.length > 0 ? <TaskBulkBar tasks={selectedTasks} onClear={selection.clear} /> : null}
-      />
-      <ChangeTaskStatusDialogs status={status} />
-      {rescheduleDialog.task ? <RescheduleDialog {...rescheduleDialog} /> : null}
-    </>
+    <TasksTable
+      {...tableProps}
+      title={title}
+      tasks={tasks}
+      columnIds={columnIds}
+      groupBy={groupBy}
+      selection={selection}
+      onDropTask={dropTask}
+      canDropOn={(groupId) => Boolean(listDropTarget(groupBy, groupId, new Date()))}
+      changes={changes}
+      tools={selectedTasks.length > 0 ? <TaskBulkBar tasks={selectedTasks} onClear={selection.clear} /> : tools}
+    />
   );
 }

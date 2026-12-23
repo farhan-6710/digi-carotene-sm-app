@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { FormSheet } from "@/components/shared/FormSheet";
 import { TaskFormFields } from "@/components/tasks/TaskFormFields";
-import { TaskFormFooter } from "@/components/tasks/TaskFormFooter";
-import { TaskOverdueConfirm } from "@/components/tasks/TaskOverdueConfirm";
-import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SAVE_FORM } from "@/constants/shared/mutationKeys";
+import { TaskFormMoreFields } from "@/components/tasks/TaskFormMoreFields";
+import { TaskLateConfirm } from "@/components/tasks/TaskLateConfirm";
 import { useTaskProjects } from "@/hooks/tasks/useTaskProjects";
 import { createTask, updateTask } from "@/services/tasks/tasksService";
 import { parseProjectKey } from "@/utils/projects/projectKindUtils";
@@ -20,14 +19,16 @@ import {
 } from "@/utils/tasks/taskFormUtils";
 import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectUtils";
 
-// The fields and buttons inside TaskFormDialog. task: null adds a new one
-export function TaskForm({ task, projectKey, onClose, onDelete }) {
+// Adds or edits a task: the needed fields first, the rest under "More details". task: null adds a new one, on the
+// project of projectKey if there is one. Show it only while it is open
+export function TaskFormSheet({ task, projectKey = "", onClose }) {
   const queryClient = useQueryClient();
   // The version of the task is kept as it was when the form opened, so a save can't hide what someone else changed since
-  const [values, setValues] = useState(() =>
+  const [savedValues] = useState(() =>
     task ? taskToFormValues(task) : { ...emptyTaskFormValues(), projectKey },
   );
-  const [isOverdueOpen, setIsOverdueOpen] = useState(false);
+  const [values, setValues] = useState(savedValues);
+  const [isAskingLate, setIsAskingLate] = useState(false);
 
   // The people of the chosen project, who can be assigned. null without a project
   const { projects } = useTaskProjects();
@@ -37,10 +38,9 @@ export function TaskForm({ task, projectKey, onClose, onDelete }) {
 
   // Save the task using the tasks API
   const saveMutation = useMutation({
-    mutationKey: SAVE_FORM,
     mutationFn: (data) => (task ? updateTask(task.id, { ...data, version: values.version }) : createTask(data)),
     onSuccess: async (_answer, data) => {
-      showToast("success", `"${data.title}" ${task ? "updated" : "created"} successfully.`);
+      showToast("success", `"${data.title}" ${task ? "updated" : "added"}.`);
       await refreshTasks(queryClient);
       onClose();
     },
@@ -49,38 +49,38 @@ export function TaskForm({ task, projectKey, onClose, onDelete }) {
   const isSaving = saveMutation.isPending;
   const taskData = toTaskData(values);
 
-  // A new task whose ETA has passed is asked first. It is still allowed
+  // A new task whose due time has passed is asked first. It is still allowed
   function save() {
-    if (!task && isFormDuePast(values, new Date())) setIsOverdueOpen(true);
+    if (!taskData.ok) return;
+    if (!task && isFormDuePast(values, new Date())) setIsAskingLate(true);
     else saveMutation.mutate(taskData.value);
   }
 
+  const fieldProps = {
+    values,
+    projectMemberIds,
+    onFieldChange: (field, value) => setValues((current) => applyTaskFormFieldChange(current, field, value)),
+    disabled: isSaving,
+  };
+
   return (
     <>
-      <DialogHeader className="shrink-0">
-        <DialogTitle>{task ? "Edit Task" : "Add Task"}</DialogTitle>
-        <DialogDescription>
-          Tie the task to a project, assign one or more people, set priority, and set an ETA deadline.
-        </DialogDescription>
-      </DialogHeader>
-
-      <TaskFormFields
-        isSaving={isSaving}
-        values={values}
-        projectMemberIds={projectMemberIds}
-        onFieldChange={(field, value) => setValues((current) => applyTaskFormFieldChange(current, field, value))}
-      />
-
-      <TaskFormFooter
-        isEditing={task !== null}
+      <FormSheet
+        title={task ? "Edit task" : "Add a task"}
+        description={task ? `${task.key} · ${task.title}` : "Work for someone, on a project. The team can follow it."}
+        hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
         isSaving={isSaving}
         canSave={taskData.ok}
-        onDeleteClick={onDelete}
+        saveLabel={task ? "Save" : "Add task"}
         onSave={save}
-      />
-      <TaskOverdueConfirm
-        open={isOverdueOpen}
-        onOpenChange={setIsOverdueOpen}
+        onClose={onClose}
+      >
+        <TaskFormFields {...fieldProps} />
+        <TaskFormMoreFields {...fieldProps} isEditing={task !== null} />
+      </FormSheet>
+      <TaskLateConfirm
+        open={isAskingLate}
+        onOpenChange={setIsAskingLate}
         onConfirm={() => saveMutation.mutate(taskData.value)}
       />
     </>

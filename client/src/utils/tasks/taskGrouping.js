@@ -23,9 +23,12 @@ export function dueBucket(task, now) {
   return "later";
 }
 
-// A task with several assignees is listed once, under the first
-const assigneeName = (task) => task.assignees.find((a) => a.team_member)?.team_member?.member_name ?? UNASSIGNED_LABEL;
-const projectName = (task) => task.projects?.project_name ?? NO_PROJECT_LABEL;
+// A task of several people stands under each of them, so every group shows all that this person has
+function assigneeNames(task) {
+  const names = task.assignees.flatMap((assignee) => assignee.team_member?.member_name ?? []);
+  return names.length ? names : [UNASSIGNED_LABEL];
+}
+const projectNames = (task) => [task.projects?.project_name ?? NO_PROJECT_LABEL];
 
 function ordered(tasks, ids, labels, keyOf) {
   return ids
@@ -34,11 +37,11 @@ function ordered(tasks, ids, labels, keyOf) {
 }
 
 // By name, A to Z, with the empty bucket last
-function byName(tasks, nameOf, emptyLabel) {
-  const names = [...new Set(tasks.map(nameOf))].sort((a, b) =>
+function byName(tasks, namesOf, emptyLabel) {
+  const names = [...new Set(tasks.flatMap(namesOf))].sort((a, b) =>
     a === emptyLabel ? 1 : b === emptyLabel ? -1 : a.localeCompare(b),
   );
-  return names.map((name) => ({ id: name, label: name, tasks: tasks.filter((task) => nameOf(task) === name) }));
+  return names.map((name) => ({ id: name, label: name, tasks: tasks.filter((task) => namesOf(task).includes(name)) }));
 }
 
 // Splits already filtered and sorted tasks into groups; the order inside a group is kept
@@ -51,9 +54,9 @@ export function groupTasks(tasks, groupBy, now) {
     case "due":
       return ordered(tasks, TASK_DUE_BUCKETS, TASK_DUE_BUCKET_LABELS, (task) => dueBucket(task, now));
     case "assignee":
-      return byName(tasks, assigneeName, UNASSIGNED_LABEL);
+      return byName(tasks, assigneeNames, UNASSIGNED_LABEL);
     case "project":
-      return byName(tasks, projectName, NO_PROJECT_LABEL);
+      return byName(tasks, projectNames, NO_PROJECT_LABEL);
     default:
       return [{ id: "all", label: "", tasks }];
   }

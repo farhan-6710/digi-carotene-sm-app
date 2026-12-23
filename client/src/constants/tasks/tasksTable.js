@@ -1,14 +1,8 @@
-export const TASKS_GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(0,0.55fr)_minmax(0,1fr)_minmax(0,0.6fr)_5rem]";
+// How many rows a group shows at first, and how many "Show more" adds
+export const GROUP_ROWS = 10;
+export const GROUP_MORE_ROWS = 30;
 
-export const TASKS_COLUMNS = [
-  { label: "Title" },
-  { label: "Project" },
-  { label: "Raised by" },
-  { label: "Assigned to" },
-  { label: "Priority" },
-  { label: "ETA" },
-  { label: "Status" },
-  { label: "Actions", align: "right" },
-];
+export const NO_MATCH_MESSAGE = "No tasks match these filters.";
 
-export const NO_TASKS_MESSAGE = "No tasks yet.";
+// The columns of the task list on a project page
+export const PROJECT_TASK_COLUMNS = ["title", "assignees", "priority", "due", "status"];

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
-import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
+import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
 import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
@@ -17,8 +17,6 @@ export function NewMenu({ align, children }) {
   const { can } = usePermissions();
   const navigate = useNavigate();
   const [openForm, setOpenForm] = useState(null);
-  const formProps = (id) => ({ open: openForm === id, onOpenChange: (isOpen) => setOpenForm(isOpen ? id : null) });
-
   const choices = [
     { id: "task", label: "Task", Icon: ListTodo, isShown: can("tasks.create") },
     { id: "todo", label: "To-do", Icon: SquareCheck, isShown: true },
@@ -42,7 +40,7 @@ export function NewMenu({ align, children }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <TaskFormDialog task={null} {...formProps("task")} />
+      {openForm === "task" ? <TaskFormSheet task={null} onClose={() => setOpenForm(null)} /> : null}
       {openForm === "todo" ? <TodoFormSheet todo={null} onClose={() => setOpenForm(null)} /> : null}
       {openForm === "lead" ? <LeadFormSheet lead={null} onClose={() => setOpenForm(null)} /> : null}
       {openForm === "client" ? <ClientFormSheet client={null} onClose={() => setOpenForm(null)} /> : null}

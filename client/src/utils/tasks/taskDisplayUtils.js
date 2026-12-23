@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 
+import { DUE_END_OF_DAY } from "@/constants/tasks/taskForm";
 import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
 
 export function formatTaskEta(etaDate, etaTime) {
@@ -8,9 +9,10 @@ export function formatTaskEta(etaDate, etaTime) {
   return formatPostScheduleLabel(year, month, day, etaTime);
 }
 
-// Compact ETA for mobile list badges (e.g. "Aug 27 · 7:00 PM")
+// The short due time in lists, such as "Aug 27 · 5:00 PM". The end of the day needs no time
 export function formatTaskEtaShort(etaDate, etaTime) {
   const [year, month, day] = etaDate.split("-").map(Number);
   if (!year || !month || !day) return `${etaDate} · ${etaTime}`;
-  return `${format(new Date(year, month - 1, day), "MMM d")} · ${etaTime}`;
+  const date = format(new Date(year, month - 1, day), "MMM d");
+  return etaTime === DUE_END_OF_DAY ? date : `${date} · ${etaTime}`;
 }

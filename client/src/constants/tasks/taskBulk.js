@@ -5,23 +5,16 @@ export const UNDO_WINDOW_MS = 10_000;
 export const BULK_DUE_END_OF_DAY = "7:00 PM";
 
 export const BULK_ASSIGN_MODES = [
-  { id: "replace", label: "Replace" },
-  { id: "add", label: "Add" },
+  { id: "replace", label: "Instead of others" },
+  { id: "add", label: "With the others" },
 ];
 
 export const BULK_DUE_MODES = [
-  { id: "set", label: "Set date" },
-  { id: "shift", label: "Shift days" },
+  { id: "set", label: "To a date" },
+  { id: "shift", label: "By some days" },
 ];
 
-// Bulk "More" menu: each opens one question for the whole selection
-export const BULK_PICKS = [
-  { kind: "assignee", label: "Change assignee…" },
-  { kind: "reviewer", label: "Set reviewer…" },
-  { kind: "due", label: "Change due date…" },
-  { kind: "project", label: "Move to project…" },
-];
-
-export const BULK_PICK_TITLES = { assignee: "Assignee", reviewer: "Reviewer", project: "Project", due: "Due date" };
-
-export const BULK_MENU_BUTTON_CLASS = "h-8 shrink-0 rounded-lg text-xs";
+// What a popup asks for the whole selection
+export const BULK_PICK_TITLES = {
+  assignee: "Assign", reviewer: "Set the reviewer of", project: "Move to a project:", due: "Change the due date of",
+};

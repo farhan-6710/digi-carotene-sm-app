@@ -7,13 +7,13 @@ import { DeleteTasksDialog } from "@/components/tasks/DeleteTasksDialog";
 import { TaskBulkMenus } from "@/components/tasks/TaskBulkMenus";
 import { TaskBulkPickDialog } from "@/components/tasks/TaskBulkPickDialog";
 import { Button } from "@/components/ui/button";
-import { BULK_MENU_BUTTON_CLASS, UNDO_WINDOW_MS } from "@/constants/tasks/taskBulk";
+import { UNDO_WINDOW_MS } from "@/constants/tasks/taskBulk";
 import { updateTasksInBulk } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 import { buildUndoSnapshot, bulkSummaryMessage, summarizeBulkResults } from "@/utils/tasks/taskBulk";
 
-// Shown in the list header while tasks are selected: change or delete many at once. Scrolls sideways on a phone
+// Stands in place of the search while tasks are selected: change or delete many at once
 export function TaskBulkBar({ tasks, onClear }) {
   const queryClient = useQueryClient();
   const [pick, setPick] = useState(null); // the person, project or date to pick for all
@@ -66,8 +66,8 @@ export function TaskBulkBar({ tasks, onClear }) {
   }
 
   return (
-    <div role="toolbar" aria-label="Bulk actions" className="flex max-w-full items-center gap-1.5 overflow-x-auto">
-      <span className="shrink-0 pr-1 text-xs font-semibold text-primary tabular-nums">{tasks.length} selected</span>
+    <div role="toolbar" aria-label="Change the selected tasks" className="flex w-full flex-wrap items-center gap-2 md:w-auto">
+      <span role="status" className="mr-1 font-semibold tabular-nums">{tasks.length} selected</span>
       <TaskBulkMenus
         tasks={tasks}
         disabled={isSaving}
@@ -76,8 +76,8 @@ export function TaskBulkBar({ tasks, onClear }) {
         onPick={setPick}
         onDelete={() => setIsDeleteOpen(true)}
       />
-      <Button type="button" variant="ghost" size="sm" className={BULK_MENU_BUTTON_CLASS} disabled={isSaving} onClick={onClear}>
-        <X /> Clear
+      <Button type="button" variant="ghost" size="sm" disabled={isSaving} onClick={onClear}>
+        <X aria-hidden="true" /> Clear
       </Button>
 
       {pick ? (

@@ -1,3 +1,4 @@
+import { DUE_END_OF_DAY } from "@/constants/tasks/taskForm";
 import { encodeProjectKey, projectKeyToTaskProjectIds } from "@/utils/projects/projectKindUtils";
 import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
@@ -44,19 +45,20 @@ export function taskToFormValues(task) {
   };
 }
 
-// True when the ETA in the form has already passed
+// True when the due time in the form has already passed
 export function isFormDuePast(values, now) {
   const eta = toDateAndTime(values.eta);
   return Boolean(eta) && isTaskOverdue({ eta_date: eta?.date ?? "", eta_time: eta?.time ?? "", status: "todo" }, now);
 }
 
-// Apply one field change; clears assignees/deps when the project changes
+// Change one field. Another project clears its people, and a due date without a time gets the end of the day
 export function applyTaskFormFieldChange(current, field, value) {
   const next = { ...current, [field]: value };
   if (field === "projectKey" && value !== current.projectKey) {
     next.assigneeKeys = [];
     next.followerKeys = [];
   }
+  if (field === "eta" && value) next.eta = { ...value, time: value.time || DUE_END_OF_DAY };
   if (field === "assigneeKeys") {
     const keys = value;
     next.followerKeys = current.followerKeys.filter(
@@ -78,7 +80,7 @@ export function toTaskData(values) {
   }
 
   const eta = toDateAndTime(values.eta);
-  if (!eta) return { ok: false, error: "ETA requires both date and time." };
+  if (!eta) return { ok: false, error: "Pick a due date." };
 
   return {
     ok: true,

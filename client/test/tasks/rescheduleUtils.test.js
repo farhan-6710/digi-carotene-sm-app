@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { isTaskOverdue, rescheduledDue } from "@/utils/tasks/rescheduleUtils";
+import { daysUntil, isTaskOverdue, rescheduledDue } from "@/utils/tasks/rescheduleUtils";
 import { makeTask } from "./taskFixtures";
 
 const task = makeTask({ eta_date: "2026-12-10", eta_time: "11:00 AM" });
@@ -24,5 +24,13 @@ describe("isTaskOverdue", () => {
   test("compares the due time with now", () => {
     expect(isTaskOverdue(task, at("09:00"))).toBe(true);
     expect(isTaskOverdue(makeTask({ eta_date: "", eta_time: "" }), at("09:00"))).toBe(false);
+  });
+});
+
+describe("daysUntil", () => {
+  test("counts days in India, whatever the time", () => {
+    expect(daysUntil("2026-12-14", at("23:30"))).toBe(0);
+    expect(daysUntil("2026-12-16", at("00:30"))).toBe(2);
+    expect(daysUntil("2026-12-10", at("09:00"))).toBe(-4);
   });
 });
