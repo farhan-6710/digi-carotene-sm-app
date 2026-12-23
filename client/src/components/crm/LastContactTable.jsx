@@ -35,7 +35,7 @@ export function LastContactTable({ leads }) {
     <DataTable
       title={isCold ? "Leads going cold" : "Leads by last contact"}
       description={
-        isCold ? `Open leads with nothing logged for ${settings.cold_after_days} days, the quietest first.` : "The latest first."
+        isCold ? `Nothing logged for ${settings.cold_after_days} days. The quietest first.` : "The latest first."
       }
       count={leads ? shownLeads.length : undefined}
       actions={

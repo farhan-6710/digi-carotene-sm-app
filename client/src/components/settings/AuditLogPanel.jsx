@@ -56,7 +56,6 @@ export function AuditLogPanel() {
         <div className="min-h-dvh">
           <DataTable
             title="Audit log"
-            description="Changes to leads and clients, imports, exports and bulk actions. Times are in IST, kept for 2 years."
             count={log.data?.total}
             actions={
               <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
