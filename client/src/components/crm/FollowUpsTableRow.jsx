@@ -26,7 +26,7 @@ export function FollowUpsTableRow({ row, ownerName, gridClass, onOpen }) {
       </div>
       <div className={cn(!row.note && "max-md:hidden!", ownerName && "max-md:order-1! max-md:basis-full!")}>
         {row.note ? (
-          <span className="line-clamp-2" title={row.note}>
+          <span className="line-clamp-4 md:line-clamp-2" title={row.note}>
             {row.note}
           </span>
         ) : (

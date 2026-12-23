@@ -33,7 +33,7 @@ export function MeetingsTableRow({ meeting, leaderName, onOpen }) {
         <span className="block">{meeting.title}</span>
         <span className="block text-xs text-muted-foreground">{venue}</span>
         {meeting.description ? (
-          <span className="mt-1 line-clamp-2" title={meeting.description}>
+          <span className="mt-1 line-clamp-4 md:line-clamp-2" title={meeting.description}>
             {meeting.description}
           </span>
         ) : null}
