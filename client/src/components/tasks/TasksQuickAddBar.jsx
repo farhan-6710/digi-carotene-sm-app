@@ -4,7 +4,7 @@ import { useState } from "react";
 import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
 import { Input } from "@/components/ui/input";
 
-// Compact line in the All tasks header. Enter opens Quick add with the phrase, and the project if one is filtered
+// One line to add a task, above the list. Enter opens Quick add with the text, and the project if one is filtered
 export function TasksQuickAddBar({ projectKey }) {
   const [text, setText] = useState("");
 
@@ -15,13 +15,13 @@ export function TasksQuickAddBar({ projectKey }) {
   };
 
   return (
-    <div className="relative w-full sm:w-72">
+    <div className="relative min-w-0 flex-1 md:w-72 md:flex-none">
       <Zap className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
       <Input
         aria-label="Quick add a task"
         title="Type a task like: Menu design @Sriram fri 5pm !high, then press Enter"
         value={text}
-        placeholder="Quick add: Menu design @Sriram fri…"
+        placeholder="Quick add: Menu design fri…"
         className="pl-8"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => event.key === "Enter" && text.trim() && open()}

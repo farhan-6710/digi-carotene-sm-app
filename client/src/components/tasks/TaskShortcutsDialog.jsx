@@ -4,8 +4,8 @@ import { TASK_SHORTCUTS, SHORTCUTS_HELP_KEY } from "@/constants/tasks/taskShortc
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 
-// Mounted once in the team layout; opens with `?`
-export function TaskShortcutsSheet() {
+// The list of keyboard shortcuts. It opens with `?` on every page
+export function TaskShortcutsDialog() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {

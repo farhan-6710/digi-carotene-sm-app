@@ -1,24 +1,24 @@
-export const TASK_GROUPS = ["status", "assignee", "project", "priority", "due", "none"];
+export const TASK_GROUPS = ["due", "status", "assignee", "project", "priority", "none"];
 export const TASK_GROUP_PARAM = "group";
-export const DEFAULT_TASK_GROUP = "status";
+export const DEFAULT_TASK_GROUP = "due";
 
 export const TASK_GROUP_LABELS = {
   status: "Status",
-  assignee: "Assignee",
+  assignee: "Person",
   project: "Project",
   priority: "Priority",
-  due: "Due",
+  due: "Due date",
   none: "None",
 };
 
 export const TASK_DUE_BUCKET_LABELS = {
-  overdue: "Overdue",
+  overdue: "Late",
   today: "Today",
   tomorrow: "Tomorrow",
   this_week: "Later this week",
   next_week: "Next week",
   later: "Later",
-  earlier: "Earlier (closed)",
+  earlier: "Earlier, closed",
   no_date: "No date",
 };
 

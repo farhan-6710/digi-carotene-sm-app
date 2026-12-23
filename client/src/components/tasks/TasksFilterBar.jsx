@@ -1,111 +1,83 @@
 import { X } from "lucide-react";
 
-import { TaskMoreFilters } from "@/components/tasks/TaskMoreFilters";
-import {
-  ANY_DUE_FILTER,
-  TASK_DUE_SELECT_OPTIONS,
-  TASKS_ALL_PROJECTS,
-  ME_FILTER_VALUE,
-} from "@/constants/tasks/taskFilters";
-import {
-  DEFAULT_TASK_STATUS_FILTER,
-  TASK_STATUS_FILTER_LABELS,
-  TASK_STATUS_FILTERS,
-} from "@/constants/tasks/taskStatusFilter";
-import { DEFAULT_TASK_TAB, TASK_TAB_LABELS } from "@/constants/tasks/taskTabs";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
-import { fetchTeamMembers } from "@/services/team/teamMembersService";
-import { countTaskFilters } from "@/utils/tasks/taskFilterCounts";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { FilterSelect } from "@/components/shared/FilterSelect";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { TaskPeopleFilters } from "@/components/tasks/TaskPeopleFilters";
+import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
+import { TaskStatusFilter } from "@/components/tasks/TaskStatusFilter";
 import { Button } from "@/components/ui/button";
+import {
+  ANY_DUE_FILTER,
+  TASK_DATE_PRESETS,
+  TASK_DUE_SELECT_OPTIONS,
+  TASK_PRIORITY_FILTER_OPTIONS,
+  TASKS_ALL_CLIENTS,
+  TASKS_ALL_PROJECTS,
+} from "@/constants/tasks/taskFilters";
+import { DEFAULT_TASK_TAB, TASK_TAB_LABELS } from "@/constants/tasks/taskTabs";
+import { countTaskFilters } from "@/utils/tasks/taskPageFilters";
 
-// Search, the filters of the tasks and Clear all. `list`: what useTaskListFilters returns
-export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading }) {
-  const { advancedFilters: filters, setAdvancedFilters: onChange } = list;
-  const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
-  const people = [
-    { value: ME_FILTER_VALUE, label: "Me" },
-    ...members.items.map((member) => ({ value: member.id, label: member.member_name })),
-  ];
-  const counts = countTaskFilters(list);
-  const hasScope = list.tab !== DEFAULT_TASK_TAB;
+// The search, the filters and the order of the tasks. list: what useTaskListFilters returns. hasAssignee: show the
+// filter of the people who do the tasks. groupSelect: on a phone the choice of groups stands here too
+export function TasksFilterBar({ list, clientOptions, projectOptions, hasAssignee, groupSelect, isLoading }) {
+  const { advancedFilters: filters, setAdvancedFilters } = list;
+  const filterCount = countTaskFilters(list);
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center md:w-auto">
-      <TableFilters
-        activeCount={counts.primary + counts.more + (hasScope ? 1 : 0)}
-        search={
-          <TableSearchInput
-            value={list.searchQuery}
-            onChange={list.setSearchQuery}
-            placeholder="Search tasks"
-            disabled={isLoading}
-          />
-        }
-      >
-        {list.view === "board" ? null : (
-          <FilterSelect
-            label="Status"
-            value={list.statusFilter}
-            options={TASK_STATUS_FILTERS.map((id) => ({ value: id, label: TASK_STATUS_FILTER_LABELS[id] }))}
-            onChange={list.setStatusFilter}
-            isActive={list.statusFilter !== DEFAULT_TASK_STATUS_FILTER}
-            disabled={isLoading}
-          />
-        )}
-        <FilterMenu
-          label="Assignee"
-          options={people}
-          value={filters.assignees}
-          onChange={(assignees) => onChange({ ...filters, assignees })}
-          onOpenChange={members.onOpenChange}
-          disabled={isLoading}
-        />
-        <FilterSelect
-          label="Project"
-          value={list.projectFilter}
-          options={[{ value: TASKS_ALL_PROJECTS, label: "All" }, ...projectOptions]}
-          onChange={list.setProjectFilter}
-          isActive={list.projectFilter !== TASKS_ALL_PROJECTS}
-          disabled={isLoading}
-        />
-        <FilterSelect
-          label="Due"
-          value={filters.due || ANY_DUE_FILTER}
-          options={TASK_DUE_SELECT_OPTIONS}
-          onChange={(due) => onChange({ ...filters, due: due === ANY_DUE_FILTER ? "" : due })}
-          isActive={Boolean(filters.due)}
-          disabled={isLoading}
-        />
-        <TaskMoreFilters
-          list={list}
-          clientOptions={clientOptions}
-          people={people}
-          onPeopleOpenChange={members.onOpenChange}
-          isLoading={isLoading}
-        />
-        {hasScope ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="border-primary bg-secondary text-secondary-foreground"
-            onClick={() => list.setTab(DEFAULT_TASK_TAB)}
-          >
-            {TASK_TAB_LABELS[list.tab]}
-            <X className="size-3.5" aria-label="Remove" />
-          </Button>
-        ) : null}
-      </TableFilters>
-      {counts.total > 0 ? (
+    <TableFilters
+      activeCount={filterCount}
+      search={
+        <TableSearchInput value={list.searchQuery} onChange={list.setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
+      }
+    >
+      {list.view === "board" ? null : <TaskStatusFilter value={list.statusFilter} onChange={list.setStatusFilter} />}
+      <FilterSelect
+        label="Due"
+        value={filters.due || ANY_DUE_FILTER}
+        options={TASK_DUE_SELECT_OPTIONS}
+        onChange={(due) => setAdvancedFilters({ ...filters, due: due === ANY_DUE_FILTER ? "" : due })}
+        isActive={Boolean(filters.due)}
+      />
+      <PeriodPicker {...list.periodProps} presets={TASK_DATE_PRESETS} label="Due dates" />
+      <TaskPeopleFilters filters={filters} onChange={setAdvancedFilters} hasAssignee={hasAssignee} />
+      <FilterSelect
+        label="Project"
+        value={list.projectFilter}
+        options={[{ value: TASKS_ALL_PROJECTS, label: "All" }, ...projectOptions]}
+        onChange={list.setProjectFilter}
+        isActive={list.projectFilter !== TASKS_ALL_PROJECTS}
+      />
+      <FilterSelect
+        label="Client"
+        value={list.clientFilter}
+        options={[{ value: TASKS_ALL_CLIENTS, label: "All" }, ...clientOptions]}
+        onChange={list.setClientFilter}
+        isActive={list.clientFilter !== TASKS_ALL_CLIENTS}
+      />
+      <FilterMenu
+        label="Priority"
+        options={TASK_PRIORITY_FILTER_OPTIONS}
+        value={filters.priorities}
+        onChange={(priorities) => setAdvancedFilters({ ...filters, priorities })}
+      />
+      <TaskSortSelect value={list.sort} onChange={list.setSort} />
+      {groupSelect ? <div className="*:w-full *:max-w-none md:hidden">{groupSelect}</div> : null}
+
+      {/* Set by a view or an old link, so it can only be taken away here */}
+      {list.tab === DEFAULT_TASK_TAB ? null : (
+        <Button type="button" variant="outline" size="sm" className="border-primary" onClick={() => list.setTab(DEFAULT_TASK_TAB)}>
+          {TASK_TAB_LABELS[list.tab]}
+          <X aria-label="Remove" />
+        </Button>
+      )}
+      {filterCount > 0 || list.searchQuery ? (
         <Button type="button" variant="ghost" size="sm" onClick={list.clearFilters}>
           Clear all
         </Button>
       ) : null}
-    </div>
+    </TableFilters>
   );
 }

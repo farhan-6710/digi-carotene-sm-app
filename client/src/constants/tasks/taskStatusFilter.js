@@ -1,13 +1,13 @@
 export const TASK_STATUS_FILTERS = [
-  "all",
+  "incomplete",
   "todo",
   "in_progress",
   "in_review",
   "waiting_on_client",
   "blocked",
-  "incomplete",
   "done",
   "cancelled",
+  "all",
 ];
 
 export const TASK_STATUS_FILTER_PARAM = "status";
@@ -22,7 +22,7 @@ export const TASK_STATUS_FILTER_LABELS = {
   in_review: "In review",
   waiting_on_client: "Waiting on client",
   blocked: "Blocked",
-  incomplete: "Incomplete",
+  incomplete: "Open",
   done: "Done",
   cancelled: "Cancelled",
 };

@@ -1,94 +1,86 @@
-import { TaskFormMoreFields } from "@/components/tasks/TaskFormMoreFields";
+import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { TaskPeopleSelect } from "@/components/tasks/TaskPeopleSelect";
+import { TaskPrioritySelect } from "@/components/tasks/TaskPrioritySelect";
 import { TaskProjectSelect } from "@/components/tasks/TaskProjectSelect";
+import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
+import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
-import { Button } from "@/components/ui/button";
 
-// The fields of a task. projectMemberIds: who can be assigned, null while no project is chosen
-export function TaskFormFields({ isSaving, values, projectMemberIds, onFieldChange }) {
+// The fields every task needs: what, for which project, who and until when.
+// projectMemberIds: who can be assigned, null while no project is chosen
+export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabled }) {
   const { teamMemberId } = useAuth();
-  const myselfKey = teamMemberId ? encodeTaskAssignee("team", teamMemberId) : null;
-  const canAssignMyself = Boolean(projectMemberIds?.includes(teamMemberId));
+  const myKey = encodeTaskAssignee("team", teamMemberId);
+  const canAssignMe = Boolean(projectMemberIds?.includes(teamMemberId)) && !values.assigneeKeys.includes(myKey);
 
   return (
-    <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Title
+    <>
+      <label className={TASK_FIELD_LABEL_CLASS}>
+        What needs to be done? *
         <input
           value={values.title}
-          onChange={(e) => onFieldChange("title", e.target.value)}
-          className={cn(formFieldClassName, "mt-2")}
-          placeholder="Task title"
-          disabled={isSaving}
+          onChange={(event) => onFieldChange("title", event.target.value)}
+          placeholder="Design the festival menu"
+          disabled={disabled}
+          className={formFieldClassName}
         />
       </label>
-
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={TASK_FIELD_LABEL_CLASS}>
         Description
         <textarea
           value={values.description}
-          onChange={(e) => onFieldChange("description", e.target.value)}
-          className={cn(formFieldClassName, "mt-2 min-h-20 resize-y")}
-          placeholder="Eg:- this is a blocker in my work."
-          disabled={isSaving}
+          onChange={(event) => onFieldChange("description", event.target.value)}
+          placeholder="What the person needs to know"
+          disabled={disabled}
+          className={cn(formFieldClassName, "min-h-20 resize-y")}
         />
       </label>
-
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Select a project
-        <div className="mt-2">
-          <TaskProjectSelect
-            value={values.projectKey}
-            onChange={(projectKey) => onFieldChange("projectKey", projectKey)}
-            disabled={isSaving}
-          />
-        </div>
-      </label>
-
+      <div className="space-y-2">
+        <p className={TASK_FIELD_LABEL_CLASS}>Project *</p>
+        <TaskProjectSelect
+          value={values.projectKey}
+          onChange={(projectKey) => onFieldChange("projectKey", projectKey)}
+          disabled={disabled}
+        />
+      </div>
       <div className="space-y-2">
         <TaskPeopleSelect
-          label="Assign to"
+          label="Who does it? *"
           value={values.assigneeKeys}
           onChange={(keys) => onFieldChange("assigneeKeys", keys)}
           allowedMemberIds={projectMemberIds}
-          disabled={isSaving}
+          disabled={disabled}
         />
-        {myselfKey ? (
+        {canAssignMe ? (
           <Button
             type="button"
             variant="outline"
             size="sm"
-            disabled={
-              isSaving ||
-              !canAssignMyself ||
-              values.assigneeKeys.includes(myselfKey)
-            }
-            onClick={() =>
-              onFieldChange("assigneeKeys", [...values.assigneeKeys, myselfKey])
-            }
+            disabled={disabled}
+            onClick={() => onFieldChange("assigneeKeys", [...values.assigneeKeys, myKey])}
           >
-            Assign myself
+            Assign to me
           </Button>
         ) : null}
       </div>
-
-      <TaskPeopleSelect
-        label="Followers"
-        value={values.followerKeys}
-        onChange={(keys) => onFieldChange("followerKeys", keys)}
-        allowedMemberIds={projectMemberIds}
-        excludeKeys={values.assigneeKeys}
-        disabled={isSaving}
+      <PostDateTimePicker
+        label="Due *"
+        value={values.eta}
+        onChange={(due) => onFieldChange("eta", due)}
+        required
+        disabled={disabled}
       />
-
-      <TaskFormMoreFields
-        isSaving={isSaving}
-        values={values}
-        onFieldChange={onFieldChange}
-      />
-    </div>
+      <div className="space-y-2">
+        <p className={TASK_FIELD_LABEL_CLASS}>Priority</p>
+        <TaskPrioritySelect
+          value={values.priority}
+          onChange={(priority) => onFieldChange("priority", priority)}
+          disabled={disabled}
+        />
+      </div>
+    </>
   );
 }
