@@ -11,7 +11,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar, the initials of a person and the icon boxes of the numbers on the Dashboard.
-- **A little above the page**, as in DayFlow: cards have an edge that catches the light (the text colour, not teal) and a soft shadow, the chosen item of a switch or menu is a raised pill in a `sunken-row`, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
+- **A little above the page**, as in DayFlow: cards have an edge that catches the light (the text colour, not teal) and a soft shadow, the chosen item of a switch or menu is a raised pill (in a switch it slides in a flat `bg-card` row with a thin border), buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
@@ -35,10 +35,11 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 | Token | Use |
 |-------|-----|
-| `primary` | filled buttons, links, the active choice. One step darker than the logo, so that text is readable |
+| `primary` | filled buttons and icons, the active choice. One step darker than the logo, so that its white text is readable, in light and in dark mode |
+| `primary-text`, `destructive-text` | teal and red text, such as links. You write `text-primary` and `text-destructive`; in dark mode they are lighter than the buttons |
 | `brand` | the teal of the logo: bars, lines, focus ring |
 | `secondary` | the light teal behind a chosen or hovered row. Use it with `secondary-foreground`, not `primary` text on a tint |
-| `accent`, `accent-foreground` | the orange of the most important button, and the text on it. One step darker than the logo in light mode |
+| `accent`, `accent-foreground` | the orange of the most important button, and the text on it. White text and one step darker than the logo, in light and in dark mode |
 | `attention`, `attention-text`, `attention-soft`, `attention-line` | the orange of what waits for the person looking: block or dot, text, background, edge |
 | `destructive` | late, errors, delete |
 | `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
@@ -60,7 +61,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-icon` for everything small that is filled with teal, orange or red and is not a button (icon box, number on a link, initials, chosen day), `raised-popup`, and `sunken-row` for the row a raised pill slides in. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet` or `raised-pill` (the chosen item of a switch), `raised-icon` for everything small that is filled with teal, orange or red and is not a button (icon box, number on a link, initials, chosen day), and `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
 | Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.

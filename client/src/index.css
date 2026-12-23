@@ -14,6 +14,8 @@
   --brand: #028595;
   --primary: #027482;
   --primary-foreground: #ffffff;
+  /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
+  --primary-text: #027482;
   --secondary: #dcedef;
   --secondary-foreground: #10282c;
 
@@ -29,6 +31,7 @@
 
   /* Red: late, errors and delete */
   --destructive: #b3261e;
+  --destructive-text: #b3261e;
   --destructive-foreground: #ffffff;
 
   --background: #eef3f3;
@@ -64,21 +67,23 @@
 
 .dark {
   --brand: #00b6cf;
-  --primary: #00b6cf;
-  --primary-foreground: #04262b;
+  --primary: #028090;
+  --primary-foreground: #ffffff;
+  --primary-text: #00b6cf;
   --secondary: #12363c;
   --secondary-foreground: #e8f0f0;
 
-  --accent: #ff7a2e;
-  --accent-foreground: #2b1204;
+  --accent: #c94a00;
+  --accent-foreground: #ffffff;
 
   --attention: #ff7a2e;
   --attention-text: #ffa267;
   --attention-soft: #2d1d13;
   --attention-line: #5b3520;
 
-  --destructive: #ff8a80;
-  --destructive-foreground: #2b0a08;
+  --destructive: #cc3a30;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #ff8a80;
 
   /* The surfaces are the neutral greys of DayFlow */
   --background: #131313;
@@ -128,6 +133,9 @@
   --color-attention-line: var(--attention-line);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  /* text-primary and text-destructive take these, everything else takes the colour of the button */
+  --text-color-primary: var(--primary-text);
+  --text-color-destructive: var(--destructive-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
