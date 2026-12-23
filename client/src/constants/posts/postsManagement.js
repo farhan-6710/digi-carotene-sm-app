@@ -6,14 +6,6 @@ export const SOCIAL_PLATFORMS = [
   "Google",
 ];
 
-export const platformColors = {
-  Instagram: "bg-pink-500",
-  Facebook: "bg-blue-600",
-  LinkedIn: "bg-sky-700",
-  YouTube: "bg-red-600",
-  Google: "bg-[#4285F4]",
-};
-
 export const POST_TYPES = [
   "single_post",
   "carousel",

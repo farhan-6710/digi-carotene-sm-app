@@ -43,10 +43,10 @@ export function ProjectSelect({ value, onChange, disabled = false, selectedLabel
       options={options}
       isLoading={isLoading}
       disabled={disabled}
-      listTitle="Select social media project"
-      emptyMessage="No social media projects found. Create a project first."
-      noMatchMessage="No matching social media projects found."
-      placeholder="Select a social media project"
+      listTitle="Social media projects"
+      emptyMessage="You have no social media projects yet."
+      noMatchMessage="No projects match."
+      placeholder="Select a project"
       mode="value"
       onOpenChange={onOpenChange}
     />

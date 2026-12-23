@@ -56,6 +56,16 @@ export async function updatePostStatus(id, status) {
   return res.data;
 }
 
+// Change the status of several posts. The answer says how many changed: { changed }
+export async function updatePostStatuses(ids, status) {
+  const res = await axios({
+    url: API_URL.UPDATE_POST_STATUSES.url,
+    method: API_URL.UPDATE_POST_STATUSES.type,
+    data: { ids, status },
+  });
+  return res.data;
+}
+
 // Delete a post
 export async function deletePost(id) {
   const res = await axios({ url: `${API_URL.DELETE_POST.url}/${id}`, method: API_URL.DELETE_POST.type });

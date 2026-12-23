@@ -1,62 +1,32 @@
-import { statusColors, statusLabels, statusText } from "@/constants/posts/postsManagement";
-import { isPostedLate } from "@/utils/posts/postDelayUtils";
-import { cn } from "@/lib/utils";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Link } from "react-router";
 
-// One post in a day of the calendar: status dot, project, time, status, and a "Delayed" note when posted late
-export function PostsCalendarPost({ post, onOpenPost }) {
-  const projectName = post.project_name ?? "Unknown project";
-  const isLate =
-    post.status === "posted" &&
-    isPostedLate(post.to_be_posted_date, post.to_be_posted_time, post.posted_date, post.posted_time);
+import { POST_STATUS_ICONS } from "@/constants/posts/postStatusIcons";
+import { statusLabels, statusText } from "@/constants/posts/postsManagement";
+import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
+import { cn } from "@/lib/utils";
+import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
+import { getPostTitle } from "@/utils/posts/postNames";
+
+// One post in a day of the calendar: the sign of its status, the title, the client, and whether it is late or was posted late
+export function PostsCalendarPost({ post }) {
+  const Icon = POST_STATUS_ICONS[post.status];
+  const title = getPostTitle(post);
+  const lateNote = getLateNote(post);
 
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          className="flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-3 py-1.5 text-left transition hover:border-brand/50"
-          onClick={(event) => {
-            event.stopPropagation();
-            onOpenPost(post.id);
-          }}
-          aria-label={`View ${projectName}`}
-        >
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex items-center gap-2">
-              <span
-                className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  statusColors[post.status],
-                )}
-                aria-hidden
-              />
-              <span className="truncate text-sm font-medium">
-                {projectName}
-              </span>
-            </div>
-            {isLate ? (
-              <span className="pl-4 text-xs font-semibold text-destructive">Delayed</span>
-            ) : null}
-          </div>
-          <div className="flex shrink-0 flex-col items-end gap-0.5">
-            <span className="text-xs text-muted-foreground">
-              {post.to_be_posted_time}
-            </span>
-            <span
-              className={cn(
-                "text-xs font-semibold",
-                statusText[post.status],
-              )}
-            >
-              {statusLabels[post.status]}
-            </span>
-          </div>
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p className="font-medium">{projectName}</p>
-      </TooltipContent>
-    </Tooltip>
+    <Link
+      to={buildPostDetailPath(post.id)}
+      title={[title, post.to_be_posted_time, statusLabels[post.status]].join(" · ")}
+      className="block rounded-sm bg-muted/60 px-1.5 py-1 text-xs outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand"
+    >
+      <span className="flex gap-1.5">
+        <Icon className={cn("mt-0.5 size-3.5 shrink-0", statusText[post.status])} aria-hidden="true" />
+        <span className="line-clamp-2 min-w-0 font-medium wrap-break-word">{title}</span>
+      </span>
+      <span className="block truncate text-muted-foreground">{post.client_name ?? post.project_name}</span>
+      {lateNote ? <span className="block text-destructive">{lateNote}</span> : null}
+      {wasPostedLate(post) ? <span className="block text-muted-foreground">Posted late</span> : null}
+      <span className="sr-only">{statusLabels[post.status]}</span>
+    </Link>
   );
 }

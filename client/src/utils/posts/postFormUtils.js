@@ -1,5 +1,8 @@
+import { format } from "date-fns";
+
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
 import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
+import { parseDateTime } from "@/utils/posts/postDelayUtils";
 import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { normalizePostTime } from "@/utils/posts/postTimeUtils";
 
@@ -36,6 +39,18 @@ export function toPostForm(post) {
   };
 }
 
+// What a new status changes. "Posted" starts with the time now, every other status has no posted time
+export function toStatusValues(form, status, now = new Date()) {
+  if (status !== "posted") return { status, postedOn: null };
+  return { status, postedOn: form.postedOn ?? toDayAndTime(now, format(now, "h:mm a")) };
+}
+
+// True when the planned time of the form is over
+export function isPlannedInPast({ toBePostedOn }, now = new Date()) {
+  const planned = toDateAndTime(toBePostedOn);
+  return planned !== null && parseDateTime(planned.date, planned.time) < now;
+}
+
 const toDayAndTime = (date, time) => ({
   year: date.getFullYear(),
   month: date.getMonth() + 1,
@@ -56,9 +71,9 @@ export function hasRequiredPostFields({ projectId, toBePostedOn }) {
 
 // Why the dates can't be sent, or null. The server checks everything else
 export function findPostDateProblem({ toBePostedOn, status, postedOn }) {
-  if (!toDateAndTime(toBePostedOn)) return "To be posted on requires both date and time.";
+  if (!toDateAndTime(toBePostedOn)) return "Pick a day and a time for the post.";
   if (status === "posted" && postedOn && !toDateAndTime(postedOn)) {
-    return "Posted on requires both date and time, or leave both empty.";
+    return "Pick a day and a time for \"Posted on\", or clear it.";
   }
   return null;
 }
