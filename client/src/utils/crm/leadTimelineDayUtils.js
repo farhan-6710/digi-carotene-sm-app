@@ -1,12 +1,13 @@
 import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
 import { addDaysToDate, istDateString } from "@/utils/crm/istDateUtils";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const clockFormat = new Intl.DateTimeFormat("en-IN", { timeZone: BUSINESS_TIMEZONE, hour: "numeric", minute: "2-digit" });
 
 // "4:03 pm" in IST — the day itself is shown by the day heading
 export function timelineClockLabel(iso) {
-  return clockFormat.format(new Date(iso));
+  return keepTimeTogether(clockFormat.format(new Date(iso)));
 }
 
 function dayLabel(key, iso) {

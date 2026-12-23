@@ -14,6 +14,9 @@ export function stageDatesByLead(history) {
   return result;
 }
 
+// A date and time for the file, with a normal space instead of the one that never breaks on the screen
+const dateTimeForFile = (iso) => formatIstDateTime(iso).replace("\u00a0", " ");
+
 function cellValue(lead, column, labels, mask) {
   switch (column) {
     case "name": return lead.name;
@@ -24,8 +27,8 @@ function cellValue(lead, column, labels, mask) {
     case "email": return lead.email ?? "";
     case "stage": return labels.stageLabel(lead.stage);
     case "owner": return lead.owner?.member_name ?? "";
-    case "next_follow_up": return formatIstDateTime(lead.next_follow_up_at);
-    case "last_activity": return formatIstDateTime(lead.last_activity_at);
+    case "next_follow_up": return dateTimeForFile(lead.next_follow_up_at);
+    case "last_activity": return dateTimeForFile(lead.last_activity_at);
     case "source": return labels.picklistLabel("source", lead.source);
     case "industry": return labels.picklistLabel("industry", lead.industry);
     case "created": return formatIstDate(lead.created_at);
