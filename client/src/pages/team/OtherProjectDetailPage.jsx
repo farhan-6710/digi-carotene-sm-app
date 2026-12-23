@@ -65,6 +65,7 @@ export function OtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         back={back}
+        oneSmallAction
         actions={
           <ProjectActions
             onEdit={can("projects.update") ? () => setIsFormOpen(true) : undefined}

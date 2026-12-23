@@ -8,7 +8,7 @@ const countStatus = (items, status) => items.filter((item) => item.status === st
 // "2 reels, 1 story"
 const toPlural = (word) => (word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`);
 const formatMissing = (types) =>
-  types.map(({ one, missing }) => `${missing} ${missing === 1 ? one : toPlural(one)}`).join(", ");
+  types.map(({ one, missing }) => `${missing}\u00a0${missing === 1 ? one : toPlural(one)}`).join(", ");
 
 // The headline numbers of a social media project: how this month goes
 export function buildMonthCards(project, posts, today) {
@@ -22,9 +22,9 @@ export function buildMonthCards(project, posts, today) {
     .filter((item) => item.missing > 0);
   const missing = missingTypes.reduce((total, item) => total + item.missing, 0);
 
-  // A closed project is not late with anything
+  // \u00a0 keeps "8 days left" on one line. A closed project is not late with anything
   const progressText = project.is_active
-    ? `${getProgressLabel(progress)}, ${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
+    ? `${getProgressLabel(progress)}, ${daysLeft}\u00a0${daysLeft === 1 ? "day" : "days"}\u00a0left`
     : "This project is inactive";
 
   return [

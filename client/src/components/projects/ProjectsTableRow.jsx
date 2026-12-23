@@ -37,7 +37,8 @@ export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, is
         {members ? <ProjectTeamAvatars members={orderTeamMembersByIds(members, teamIds)} /> : `${teamIds.length} people`}
       </div>
       {hasLinks ? (
-        <div onClick={stopRowClick} onKeyDown={(event) => event.stopPropagation()}>
+        // On a phone the links have a row of their own
+        <div className="max-md:basis-full! max-md:pb-1" onClick={stopRowClick} onKeyDown={(event) => event.stopPropagation()}>
           <ProjectLinks project={project} />
         </div>
       ) : null}

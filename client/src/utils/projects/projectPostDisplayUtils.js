@@ -1,5 +1,7 @@
 import { format, parseISO } from "date-fns";
 
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
+
 // The day and time of a post, such as "Dec 7, 2026 · 10:00 AM". Without a day: "—"
 export function formatPostDateTime(date, time) {
   if (!date) {
@@ -11,5 +13,5 @@ export function formatPostDateTime(date, time) {
     return dateLabel;
   }
 
-  return `${dateLabel} · ${time}`;
+  return `${dateLabel} · ${keepTimeTogether(time)}`;
 }
