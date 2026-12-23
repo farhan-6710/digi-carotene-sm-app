@@ -13,12 +13,17 @@ export function ProjectPostsSection({ project, posts }) {
   const shownPosts = range ? filterPostsByDateRange(posts, range) : posts;
 
   return (
-    <ProjectPostsTable
-      posts={nextPostsFirst(shownPosts)}
-      canDelete={can("posts.delete")}
-      getPostPath={buildPostDetailPath}
-      periodProps={periodProps}
-      addButton={<AddProjectPostButton project={project} size="sm" className="sm:hidden" />}
-    />
+    // relative: on a phone "Add post" stands in the corner, next to the title of the table
+    <div className="relative">
+      <ProjectPostsTable
+        posts={nextPostsFirst(shownPosts)}
+        canDelete={can("posts.delete")}
+        getPostPath={buildPostDetailPath}
+        periodProps={periodProps}
+        addButton={
+          <AddProjectPostButton project={project} size="sm" className="absolute top-2.5 right-4 sm:hidden" />
+        }
+      />
+    </div>
   );
 }

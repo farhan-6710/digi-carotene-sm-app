@@ -37,12 +37,9 @@ export function ProjectPostsTable({ posts, canDelete = false, getPostPath, perio
         <>
           {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
           {periodProps ? <PeriodPicker {...periodProps} /> : null}
-          {/* Without shrink-0 the button next to it would cover it on a phone */}
-          <div className="shrink-0">
-            <TableFilters activeCount={isFiltered ? 1 : 0}>
-              <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
-            </TableFilters>
-          </div>
+          <TableFilters activeCount={isFiltered ? 1 : 0}>
+            <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
+          </TableFilters>
           {addButton}
         </>
       }
