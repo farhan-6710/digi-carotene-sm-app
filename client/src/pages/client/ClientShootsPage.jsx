@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { BookShootDialog } from "@/components/shoot-bookings/BookShootDialog";
+import { BookShootFormSheet } from "@/components/shoot-bookings/BookShootFormSheet";
 import { ChangeShootStatusDialog } from "@/components/shoot-bookings/ChangeShootStatusDialog";
 import { ShootBookingsFilters } from "@/components/shoot-bookings/ShootBookingsFilters";
 import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useShootBookingFilters } from "@/hooks/shoot-bookings/useShootBookingFilters";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
+import { isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
 
 // The shoots of the signed-in client, who can book and cancel them
 export function ClientShootsPage() {
@@ -43,7 +44,7 @@ export function ClientShootsPage() {
       }
       dialog={
         <>
-          <BookShootDialog plans={plans.data ?? []} open={isBookOpen} onOpenChange={setIsBookOpen} />
+          {isBookOpen ? <BookShootFormSheet plans={plans.data ?? []} onClose={() => setIsBookOpen(false)} /> : null}
           <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>
       }
@@ -51,22 +52,23 @@ export function ClientShootsPage() {
       {bookings.isLoadingError ? null : (
         <ShootBookingsTable
           title="Your shoots"
-          description="Upcoming shoots first. Cancel any upcoming shoot to free the slot."
           bookings={filters.filtered}
           isLoading={bookings.isPending}
           emptyMessage={
             bookings.data?.length
               ? "No shoots match these filters."
-              : "No shoots booked yet. Use Book a shoot to pick a slot."
+              : "No shoots booked yet. Use Book a shoot to pick a time."
           }
-          onStatusChange={setStatusChange}
-          filters={
-            <ShootBookingsFilters
-              filters={filters}
-              searchPlaceholder="Search plan or notes"
-              isLoading={bookings.isPending}
-            />
-          }
+          renderActions={(booking) => (
+            <div className="flex justify-end">
+              {isUpcomingShoot(booking) ? (
+                <Button variant="outline" size="sm" onClick={() => setStatusChange({ booking, status: "cancelled" })}>
+                  Cancel shoot
+                </Button>
+              ) : null}
+            </div>
+          )}
+          filters={<ShootBookingsFilters filters={filters} isLoading={bookings.isPending} />}
         />
       )}
     </PageLayout>

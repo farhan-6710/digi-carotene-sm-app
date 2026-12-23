@@ -7,11 +7,12 @@ import { countWaiting } from "@/utils/production-plans/planProgress";
 export function PlanWaitsFor({ contents, access }) {
   const counts = countWaiting(contents);
   const ownCount = contents.filter((content) => waitsForPerson(content, access)).length;
+  // A name and its number stay on one line: \u00a0 is a space that does not break
   const others = [
     ...APPROVALS.filter(({ id, name }) => counts[id] > 0 && !access.ownApprovals.includes(name)).map(
-      ({ id, label }) => `${label}: ${counts[id]}`,
+      ({ id, label }) => `${label}:\u00a0${counts[id]}`,
     ),
-    counts.rejected > 0 && `Rejected: ${counts.rejected}`,
+    counts.rejected > 0 && `Rejected:\u00a0${counts.rejected}`,
   ].filter(Boolean);
 
   if (!ownCount && !others.length) return <EmptyCell />;

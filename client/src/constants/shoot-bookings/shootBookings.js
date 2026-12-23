@@ -18,14 +18,6 @@ export const SHOOT_BOOKING_STATUS_LABELS = {
   cancelled: "Cancelled",
 };
 
-export const SHOOT_BOOKING_STATUS_STYLES = {
-  booked: "bg-status-scheduled/10 text-status-scheduled border-status-scheduled/20",
-  completed:
-    "bg-status-done/10 text-status-done border-status-done/20",
-  cancelled:
-    "bg-muted text-muted-foreground border-border",
-};
-
 export const shootBookingStatusFilterOptions = [
   { value: "all", label: "All statuses" },
   { value: "booked", label: "Booked" },
@@ -33,33 +25,31 @@ export const shootBookingStatusFilterOptions = [
   { value: "cancelled", label: "Cancelled" },
 ];
 
-export const SHOOT_ACTION_BUTTON_CLASS =
-  "size-8 rounded-lg text-muted-foreground hover:text-foreground";
+// The choices above the list of the team
+export const SHOOTS_SHOW_OPTIONS = [
+  { value: "booked", label: "Coming up", emptyMessage: "No shoots coming up. Clients book them in their portal." },
+  { value: "to-complete", label: "To complete", emptyMessage: "No past shoot is still open." },
+  { value: "completed", label: "Completed", emptyMessage: "No completed shoots yet." },
+  { value: "cancelled", label: "Cancelled", emptyMessage: "No cancelled shoots." },
+];
 
-// Column widths and columns of the shoots table in the client portal
+// Column widths, without and with buttons, and columns of the shoots table in the client portal
 export const SHOOT_BOOKINGS_TABLE = {
-  gridClass:
-    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_5rem]",
-  columns: [
-    { label: "Date" },
-    { label: "Time" },
-    { label: "Length" },
-    { label: "Plan" },
-    { label: "Status" },
-    { label: "Actions", align: "right" },
-  ],
+  gridClass: "grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.6fr)_minmax(0,0.8fr)]",
+  gridClassWithActions: "grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.6fr)_minmax(0,0.8fr)_9rem]",
+  columns: [{ label: "Date" }, { label: "Time" }, { label: "Plan and notes" }, { label: "Status" }],
 };
 
-// Column widths and columns of the shoots table for the team, with the client
+// Column widths, without and with buttons, and columns of the shoots table for the team, with the client
 export const TEAM_SHOOT_BOOKINGS_TABLE = {
-  gridClass:
-    "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_9rem]",
+  gridClass: "grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.7fr)]",
+  gridClassWithActions:
+    "grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.7fr)_13rem]",
   columns: [
     { label: "Client" },
     { label: "Date" },
     { label: "Time" },
-    { label: "Plan" },
+    { label: "Plan and notes" },
     { label: "Status" },
-    { label: "Actions", align: "right" },
   ],
 };

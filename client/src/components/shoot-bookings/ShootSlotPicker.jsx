@@ -5,8 +5,8 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Calendar } from "@/components/ui/calendar";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchShootBusySlots } from "@/services/shoot-bookings/shootBookingsService";
+import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { formatShootDate } from "@/utils/shoot-bookings/shootClockUtils";
 import {
   busyWithout,
   getBookableRange,
@@ -49,7 +49,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
 
       {!isLoading && form.date ? (
         <div className="space-y-4">
-          <p className="text-sm font-semibold text-foreground">{formatShootDate(form.date)}</p>
+          <p className="text-sm font-semibold text-foreground">{formatShootDay(form.date)}</p>
           <ShootTimeGrid
             label="Start time *"
             times={getStartOptions(form.date, busy)}
