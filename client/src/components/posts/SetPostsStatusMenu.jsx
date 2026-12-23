@@ -31,7 +31,11 @@ export function SetPostsStatusMenu({ selectedIds, onDone }) {
       setStatus(null);
       onDone();
     },
-    onError: (error) => showToast("error", error.message),
+    // Many posts are changed in groups, so some can be changed already: load the list again
+    onError: (error) => {
+      showToast("error", error.message);
+      void refreshPosts(queryClient);
+    },
   });
 
   return (
