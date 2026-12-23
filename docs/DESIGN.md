@@ -175,6 +175,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **A long list has its own page,** with filters and pages. A summary such as the Dashboard shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
+- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row is red when it is late, else orange, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion

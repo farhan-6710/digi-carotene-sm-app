@@ -20,7 +20,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | one page: four numbers (team members, active clients, new leads, late follow-ups), what needs you, today by time with own to-dos, next shoots, posted posts of two months, projects behind. Admins and managers see the numbers first, everyone else their own work. A role that may see neither people nor leads has no numbers |
+| Dashboard | `dashboard` | one page: a greeting, four numbers, what needs you with a switch by kind of work (tasks, posts, plans, leads), today by time, own to-dos, posts on time, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
 | Posts | `posts` | the month as a calendar or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |

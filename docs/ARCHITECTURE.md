@@ -214,7 +214,8 @@ Everything else on the Dashboard, and all of Reports, counts and sorts what the 
 - A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
 - The posts and team reports load their lists once. Changing the period loads nothing, and only a list that the open report needs can show an error.
 - The clients report is in its address, so it can be shared: `/team-portal/reports/clients?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
-- Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)).
+- Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)). Everyone else gets cards about their own work, so every role has four (`DashboardNumbers`).
+- "Posts on time" (`utils/dashboard/postsOnTime.js`): a post is on time when it was posted on its planned day or before, so posting some minutes late does not count. A post of a past day that is not posted counts as not on time. This month is compared with the same days of the other month.
 - "What needs you" joins approvals, tasks, plans, posts and late follow-ups (`utils/dashboard/needsYou.js`). What stands there is not repeated in "Today".
 - More than three things of one kind are one row (`utils/dashboard/groupRows.js`). Its button opens the list of exactly those: `posts?show=late` or `changes`, `plans?show=approve` or `rejected`, `tasks?show=reviews`, `late` or `followed`, `follow-ups?owner=all`, and Notifications for approvals. These lists load the same data and use the same rule as the Dashboard, so the numbers are the same.
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildNeedsYou } from "@/utils/dashboard/needsYou";
+import { buildNeedsYou, countByArea } from "@/utils/dashboard/needsYou";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
@@ -83,6 +83,12 @@ describe("What needs you", () => {
     expect(rows[1].title).toBe(`${getAllDatesPosts(posts, "late", NOW).length} late posts`);
     // One by one, a post stands here only once
     expect(ids({ posts: posts.slice(0, 3) }, EXECUTIVE)).toEqual(["p0", "p1", "p2"]);
+  });
+
+  test("the switch counts every thing of an area, also those in one row, and leaves out empty areas", () => {
+    const posts = ["a", "b", "c", "d"].map((id) => post(id));
+    const rows = buildNeedsYou({ posts, tasks: [task("late")] }, MANAGER, NOW);
+    expect(countByArea(rows).map(({ id, count }) => [id, count])).toEqual([["tasks", 1], ["posts", 4]]);
   });
 
   test("tasks of one kind become one row too", () => {
