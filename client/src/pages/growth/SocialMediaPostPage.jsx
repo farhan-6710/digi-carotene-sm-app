@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { useLocation, useParams } from "react-router";
 
 import { mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
 import { PostResults } from "@/components/growth/social-media/PostResults";
@@ -48,11 +49,14 @@ export function SocialMediaPostPage() {
         description={format(new Date(page.post.created_at), "EEEE, MMMM d, yyyy")}
         back={back}
         actions={
-          <GrowthDetailPager
-            entity="post"
-            previousHref={page.previous_id ? `${buildPostDetailPath(page.previous_id)}${search}` : null}
-            nextHref={page.next_id ? `${buildPostDetailPath(page.next_id)}${search}` : null}
-          />
+          <>
+            <AskPulseButton />
+            <GrowthDetailPager
+              entity="post"
+              previousHref={page.previous_id ? `${buildPostDetailPath(page.previous_id)}${search}` : null}
+              nextHref={page.next_id ? `${buildPostDetailPath(page.next_id)}${search}` : null}
+            />
+          </>
         }
       />
 

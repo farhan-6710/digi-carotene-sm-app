@@ -13,5 +13,8 @@ export function getChatLink({ kind, about_id, message_id }, isClient) {
   return `${path}${CHAT_HASH}${message_id}`;
 }
 
-// The id of the message in the address, or null
-export const getLinkedMessageId = (hash) => (hash.startsWith(CHAT_HASH) ? hash.slice(CHAT_HASH.length) : null);
+// The id of the message in the address, or null when there is none or it is not an id
+export function getLinkedMessageId(hash) {
+  const messageId = hash.startsWith(CHAT_HASH) ? hash.slice(CHAT_HASH.length) : "";
+  return /^[\w-]+$/.test(messageId) ? messageId : null;
+}

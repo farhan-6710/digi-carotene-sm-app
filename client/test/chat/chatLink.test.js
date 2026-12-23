@@ -15,4 +15,6 @@ test("the message is read from the address, and another # is none", () => {
   expect(getLinkedMessageId("#chat-m1")).toBe("m1");
   expect(getLinkedMessageId("#subtasks")).toBeNull();
   expect(getLinkedMessageId("")).toBeNull();
+  // Would break the search for the message on the page
+  expect(getLinkedMessageId('#chat-"]')).toBeNull();
 });

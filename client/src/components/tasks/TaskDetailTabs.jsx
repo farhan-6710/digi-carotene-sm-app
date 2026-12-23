@@ -9,6 +9,7 @@ import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { TASK_DETAILS_TAB, TASK_DETAIL_TABS } from "@/constants/tasks/taskDrawer";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useLinkedMessage } from "@/hooks/chat/useLinkedMessage";
 import { useMarkCommentsRead } from "@/hooks/tasks/useMarkCommentsRead";
 import { useTaskChat } from "@/hooks/tasks/useTaskChat";
 import { fetchTaskAttachments } from "@/services/tasks/taskAttachmentsService";
@@ -35,6 +36,14 @@ export function TaskDetailTabs({ task, details }) {
   const subtasksQuery = useQuery({ queryKey: QUERY_KEYS.SUBTASKS(task.id), queryFn: () => fetchSubtasks(task.id) });
   const messages = commentsQuery.data ?? NONE;
 
+  // A row of the chat window opens the comments, also when this task is already open on another tab
+  const { chatRef, messageId, linkKey } = useLinkedMessage(commentsQuery.isSuccess);
+  const [openedLink, setOpenedLink] = useState(null);
+  if (linkKey !== openedLink) {
+    setOpenedLink(linkKey);
+    if (linkKey) setTab("comments");
+  }
+
   const chatProps = useTaskChat({ task });
   const firstUnreadId = useMarkCommentsRead({
     taskId: task.id,
@@ -48,7 +57,7 @@ export function TaskDetailTabs({ task, details }) {
   );
 
   return (
-    <div className="space-y-3">
+    <div ref={chatRef} className="space-y-3">
       <ViewSwitch
         label="Task sections"
         items={details ? [TASK_DETAILS_TAB, ...tabs] : tabs}
@@ -62,6 +71,7 @@ export function TaskDetailTabs({ task, details }) {
       {tab === "comments" && commentsQuery.isPending ? <RowsSkeleton rows={4} /> : null}
       {tab === "comments" && commentsQuery.data ? (
         <TaskChat
+          key={messageId}
           description={task.client_visible ? "The client can read these too. Type @ for a person." : "Only the team can read these. Type @ for a person."}
           messages={messages}
           currentTeamMemberId={teamMemberId}
@@ -69,7 +79,7 @@ export function TaskDetailTabs({ task, details }) {
           {...chatProps}
           onRefresh={() => void commentsQuery.refetch()}
           isRefreshing={commentsQuery.isRefetching}
-          scrollToCommentId={firstUnreadId}
+          scrollToCommentId={messageId ?? firstUnreadId}
           attachments={filesQuery.data}
         />
       ) : null}

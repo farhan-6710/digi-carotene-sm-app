@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
@@ -53,9 +54,12 @@ export function AdsPage() {
       <PageHeader
         heading={headings.ads}
         actions={
-          activeAccount ? (
-            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
-          ) : null
+          <>
+            <AskPulseButton />
+            {activeAccount ? (
+              <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+            ) : null}
+          </>
         }
         tabs={<GrowthTabs activeId="ads" />}
       />
