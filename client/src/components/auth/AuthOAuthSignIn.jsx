@@ -1,12 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { openGooglePopup, signInWithGoogle } from "@/utils/auth/signInWithGoogle";
-import { showToast } from "@/utils/shared/showToast";
 
 // The Google button under the sign-in and sign-up forms
 export function AuthOAuthSignIn({
@@ -19,7 +17,7 @@ export function AuthOAuthSignIn({
   const googleMutation = useMutation({
     mutationFn: (popup) => signInWithGoogle(popup, isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login),
     onSuccess: ({ ok, cancelled, message }) => {
-      if (!ok && !cancelled) onError(message ?? "Google sign-in failed.");
+      if (!ok && !cancelled) onError(message ?? "Signing in with Google did not work. Try again.");
     },
   });
 
@@ -27,20 +25,17 @@ export function AuthOAuthSignIn({
     onBeforeSignIn();
     const popup = openGooglePopup();
     if (popup) googleMutation.mutate(popup);
-    else showToast("error", "Popup blocked. Allow popups for this site and try again.");
+    else onError( "Your browser blocked the Google window. Allow popups for this site and try again.");
   };
 
   const isBusy = disabled || googleMutation.isPending;
 
   return (
     <>
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-border/80" />
-        </div>
-        <div className="relative flex justify-center">
-          <span className={authFormStyles.divider}>Or continue with</span>
-        </div>
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <span className="h-px flex-1 bg-border" />
+        or
+        <span className="h-px flex-1 bg-border" />
       </div>
 
       <Button
@@ -51,7 +46,7 @@ export function AuthOAuthSignIn({
         disabled={isBusy}
       >
         {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
-        {googleMutation.isPending ? "Signing in..." : "Continue with Google"}
+        {googleMutation.isPending ? "Waiting for Google…" : "Continue with Google"}
       </Button>
     </>
   );

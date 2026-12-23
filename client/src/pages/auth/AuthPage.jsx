@@ -2,8 +2,9 @@ import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
+import { LogoPage } from "@/components/site/LogoPage";
+import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { BRAND } from "@/constants/shared/brand";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
 import { buildAuthUrl, safeNextPath } from "@/utils/auth/authUrlParams";
@@ -76,19 +77,14 @@ export function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-12">
-        <div className="mb-8 text-center">
-          <Link
-            to="/"
-            className="text-2xl font-semibold text-muted-foreground transition hover:text-foreground sm:text-3xl"
-          >
-            {BRAND.name}
-          </Link>
-        </div>
-
-        <AuthFormCard view={showResetPassword ? AUTH_FORM_TYPES.resetPassword : formType} />
-      </div>
-    </div>
+    <LogoPage>
+      <AuthFormCard view={showResetPassword ? AUTH_FORM_TYPES.resetPassword : formType} />
+      <p className="text-center text-muted-foreground">
+        Not a client yet?{" "}
+        <Button asChild variant="link" size="inline">
+          <Link to="/#contact">Get in touch</Link>
+        </Button>
+      </p>
+    </LogoPage>
   );
 }

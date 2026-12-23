@@ -1,20 +1,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "react-router";
 
-import {
-  AuthEmailField,
-  AuthFormAlert,
-} from "@/components/auth/AuthFormFields";
+import { AuthField, AuthFormError, AuthSubmitButton } from "@/components/auth/AuthFormFields";
+import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { CheckYourInbox } from "@/components/auth/CheckYourInbox";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { requestPasswordReset } from "@/services/account/accountService";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
-// Asks for the email and sends a link to choose a new password
+// Asks for the email and sends a link to choose a new password. It starts with an error when an older link did not work
 export function ForgotPasswordForm() {
   const { linkError } = useAuth();
   const [email, setEmail] = useState("");
@@ -27,58 +23,44 @@ export function ForgotPasswordForm() {
         redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.resetPassword)}`,
       }),
   });
-  const isSubmitting = resetMutation.isPending;
 
   const onSubmit = (event) => {
     event.preventDefault();
     resetMutation.mutate();
   };
 
-  return (
-    <div className="space-y-6">
-      {resetMutation.isSuccess ? (
+  if (resetMutation.isSuccess) {
+    return (
+      <>
         <CheckYourInbox
-          message="If an account exists for that email, we sent a reset link. Check your inbox."
+          email={email.trim()}
+          text="If this email has an account, we sent it a link. Open it to choose a new password."
           onBack={resetMutation.reset}
         />
-      ) : (
-        <form onSubmit={onSubmit} className="space-y-4">
-          <AuthEmailField
-            id="forgot-password-email"
-            value={email}
-            onChange={setEmail}
-            disabled={isSubmitting}
-          />
+        <AuthSwitchLink question="Remembered it?" label="Sign in" to={AUTH_FORM_TYPES.login} />
+      </>
+    );
+  }
 
-          {resetMutation.isIdle && linkError ? <AuthFormAlert message={linkError} variant="error" /> : null}
-          {resetMutation.isError ? <AuthFormAlert message={resetMutation.error.message} variant="error" /> : null}
-
-          <Button
-            type="submit"
-            className="mt-2 w-full"
-            disabled={isSubmitting || !email.trim()}
-          >
-            {isSubmitting ? (
-              <>
-                <LoadingSpinner size="sm" />
-                Sending link...
-              </>
-            ) : (
-              "Send reset link"
-            )}
-          </Button>
-        </form>
-      )}
-
-      <p className="text-center text-sm text-muted-foreground">
-        Remembered your password?{" "}
-        <Link
-          to={buildAuthUrl(AUTH_FORM_TYPES.login)}
-          className="font-semibold text-primary hover:underline"
-        >
-          Log in
-        </Link>
-      </p>
-    </div>
+  return (
+    <>
+      <AuthFormHeading view={AUTH_FORM_TYPES.forgotPassword} />
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthField
+          id="forgot-password-email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          disabled={resetMutation.isPending}
+        />
+        <AuthFormError message={resetMutation.isIdle ? linkError : resetMutation.error?.message} />
+        <AuthSubmitButton isSaving={resetMutation.isPending} savingLabel="Sending…">
+          Send me a link
+        </AuthSubmitButton>
+      </form>
+      <AuthSwitchLink question="Remembered it?" label="Sign in" to={AUTH_FORM_TYPES.login} />
+    </>
   );
 }

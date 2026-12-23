@@ -1,19 +1,12 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 
-import {
-  AuthEmailField,
-  AuthFormAlert,
-  AuthNameField,
-  AuthPasswordField,
-} from "@/components/auth/AuthFormFields";
+import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
+import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { CheckYourInbox } from "@/components/auth/CheckYourInbox";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
-import { SIGNUP_CONFIRM_MESSAGE } from "@/constants/auth/authPageCopy";
-import { BRAND } from "@/constants/shared/brand";
 import { saveSession } from "@/lib/session";
 import { signup } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
@@ -24,19 +17,14 @@ export function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
-  const [notice, setNotice] = useState(null);
-
-  const clearMessages = () => {
-    setError(null);
-    setNotice(null);
-  };
+  const [isEmailSent, setIsEmailSent] = useState(false);
 
   // Check the form, then create the account. Without a session, the email must be confirmed first
   const signUpMutation = useMutation({
     mutationFn: () => {
-      if (!name.trim()) throw new Error("Name is required.");
+      if (!name.trim()) throw new Error("Enter your name.");
       if (password.length < MIN_AUTH_PASSWORD_LENGTH) {
-        throw new Error(`Password must be at least ${MIN_AUTH_PASSWORD_LENGTH} characters.`);
+        throw new Error(`The password needs at least ${MIN_AUTH_PASSWORD_LENGTH} characters.`);
       }
       return signup({
         full_name: name.trim(),
@@ -45,70 +33,60 @@ export function SignupForm() {
         redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
       });
     },
-    onSuccess: ({ session }) => (session ? saveSession(session) : setNotice(SIGNUP_CONFIRM_MESSAGE)),
+    onSuccess: ({ session }) => (session ? saveSession(session) : setIsEmailSent(true)),
     onError: (signUpError) => setError(signUpError.message),
   });
   const isSubmitting = signUpMutation.isPending;
 
   const onSubmit = (event) => {
     event.preventDefault();
-    clearMessages();
+    setError(null);
     signUpMutation.mutate();
   };
 
-  if (notice) return <CheckYourInbox message={notice} onBack={clearMessages} />;
+  if (isEmailSent) {
+    return (
+      <>
+        <CheckYourInbox
+          email={email.trim()}
+          text="Open the link in our email to finish your account."
+          onBack={() => setIsEmailSent(false)}
+        />
+        <AuthSwitchLink question="You already had an account?" label="Sign in" to={AUTH_FORM_TYPES.login} />
+      </>
+    );
+  }
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={onSubmit} className="space-y-4">
-        <AuthNameField id="signup-name" value={name} onChange={setName} disabled={isSubmitting} />
-
-        <AuthEmailField
+    <>
+      <AuthFormHeading view={AUTH_FORM_TYPES.signup} />
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthField id="signup-name" label="Name" autoComplete="name" value={name} onChange={setName} disabled={isSubmitting} />
+        <AuthField
           id="signup-email"
+          label="Email"
+          type="email"
+          autoComplete="email"
           value={email}
           onChange={setEmail}
           disabled={isSubmitting}
         />
-
         <AuthPasswordField
           id="signup-password"
           label="Password"
+          hint={`At least ${MIN_AUTH_PASSWORD_LENGTH} characters.`}
+          autoComplete="new-password"
           value={password}
           onChange={setPassword}
-          autoComplete="new-password"
-          placeholder="Create a password"
           disabled={isSubmitting}
         />
-
-        {error ? <AuthFormAlert message={error} variant="error" /> : null}
-
-        <Button
-          type="submit"
-          className="mt-2 w-full"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <>
-              <LoadingSpinner size="sm" />
-              Creating account...
-            </>
-          ) : (
-            "Create account"
-          )}
-        </Button>
+        <AuthFormError message={error} />
+        <AuthSubmitButton isSaving={isSubmitting} savingLabel="Creating your account…">
+          Create account
+        </AuthSubmitButton>
       </form>
-
-      <AuthOAuthSignIn
-        disabled={isSubmitting}
-        isSignup
-        onError={setError}
-        onBeforeSignIn={clearMessages}
-      />
-
-      <p className="text-center text-xs text-muted-foreground">
-        After sign-up you may need to wait until {BRAND.name} Management grants
-        team or client portal access.
-      </p>
-    </div>
+      <AuthOAuthSignIn disabled={isSubmitting} isSignup onError={setError} onBeforeSignIn={() => setError(null)} />
+      <AuthSwitchLink question="Already have an account?" label="Sign in" to={AUTH_FORM_TYPES.login} />
+    </>
   );
 }

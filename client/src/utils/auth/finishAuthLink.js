@@ -1,7 +1,6 @@
+import { EXPIRED_LINK_TEXT } from "@/constants/auth/authErrors";
 import { clearCodeVerifier, getCodeVerifier, saveSession } from "@/lib/session";
 import { exchangeCode, refreshSession } from "@/services/auth/authService";
-
-const EXPIRED_LINK_TEXT = "This link has expired or was already used. Sign in, or ask for a new one.";
 
 // What the app was opened with: tokens after the "#" (links in our emails) or a code (Google)
 function readAuthLink() {

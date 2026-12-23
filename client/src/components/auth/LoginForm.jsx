@@ -2,19 +2,16 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router";
 
-import {
-  AuthEmailField,
-  AuthFormAlert,
-  AuthPasswordField,
-} from "@/components/auth/AuthFormFields";
+import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
+import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
-import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { Button } from "@/components/ui/button";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveSession } from "@/lib/session";
 import { login } from "@/services/auth/authService";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // The sign-in form with email and password. It starts with an error when a link from an email did not work
 export function LoginForm() {
@@ -38,58 +35,38 @@ export function LoginForm() {
   };
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={onSubmit} className="space-y-4">
-        <AuthEmailField
+    <>
+      <AuthFormHeading view={AUTH_FORM_TYPES.login} />
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthField
           id="login-email"
+          label="Email"
+          type="email"
+          autoComplete="email"
           value={email}
           onChange={setEmail}
           disabled={isSubmitting}
         />
-
-        <div className="space-y-2">
-          <AuthPasswordField
-            id="login-password"
-            label="Password"
-            value={password}
-            onChange={setPassword}
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            disabled={isSubmitting}
-          />
-          <div className="flex justify-end">
-            <Link
-              to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword)}
-              className="text-xs font-semibold text-primary hover:underline"
-            >
-              Forgot password?
-            </Link>
-          </div>
-        </div>
-
-        {error ? <AuthFormAlert message={error} variant="error" /> : null}
-
-        <Button
-          type="submit"
-          className="mt-2 w-full"
+        <AuthPasswordField
+          id="login-password"
+          label="Password"
+          autoComplete="current-password"
+          value={password}
+          onChange={setPassword}
           disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <>
-              <LoadingSpinner size="sm" />
-              Signing in...
-            </>
-          ) : (
-            "Sign in"
-          )}
-        </Button>
+          labelAction={
+            <Button asChild variant="link" size="inline">
+              <Link to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword)}>Forgot password?</Link>
+            </Button>
+          }
+        />
+        <AuthFormError message={error} />
+        <AuthSubmitButton isSaving={isSubmitting} savingLabel="Signing in…">
+          Sign in
+        </AuthSubmitButton>
       </form>
-
-      <AuthOAuthSignIn
-        disabled={isSubmitting}
-        onError={setError}
-        onBeforeSignIn={() => setError(null)}
-      />
-    </div>
+      <AuthOAuthSignIn disabled={isSubmitting} onError={setError} onBeforeSignIn={() => setError(null)} />
+      <AuthSwitchLink question="First time here?" label="Create your account" to={AUTH_FORM_TYPES.signup} />
+    </>
   );
 }
