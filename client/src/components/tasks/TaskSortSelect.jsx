@@ -5,10 +5,9 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 export function TaskSortSelect({ value, onChange, disabled = false }) {
   return (
     <FilterSelect
-      label="Sort by"
+      label="Sort"
       value={value}
-      options={TASK_SORTS}
-      optionLabel={(sort) => `Sort: ${TASK_SORT_LABELS[sort]}`}
+      options={TASK_SORTS.map((sort) => ({ value: sort, label: TASK_SORT_LABELS[sort] }))}
       onChange={onChange}
       disabled={disabled}
     />

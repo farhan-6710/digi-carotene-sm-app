@@ -26,7 +26,7 @@ export function PublicHeaderMobileMenu({
                 [
                   "block rounded-xl px-4 py-3 text-base font-medium transition-colors",
                   isActive && !link.to.includes("#")
-                    ? "bg-primary/5 text-primary dark:bg-primary/10"
+                    ? "bg-secondary text-secondary-foreground"
                     : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
                 ].join(" ")
               }

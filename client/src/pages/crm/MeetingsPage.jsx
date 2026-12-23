@@ -2,10 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays } from "lucide-react";
 import { useSearchParams } from "react-router";
 
-import { CrmSection } from "@/components/crm/CrmSection";
 import { MeetingDayList } from "@/components/crm/MeetingDayList";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Switch } from "@/components/ui/switch";
 import { MEETINGS_MINE_PARAM, MEETINGS_WHEN_OPTIONS, MEETINGS_WHEN_PARAM } from "@/constants/crm/meetings";
 import { SKELETON_MEETING_DAY } from "@/constants/crm/skeletons";
@@ -39,9 +39,14 @@ export function MeetingsPage() {
     );
 
   return (
-    <CrmSection error={meetingsQuery.error?.message} onRetry={() => void meetingsQuery.refetch()}>
+    <PageLayout
+      heading="Meetings"
+      description="Calls and meetings booked on your leads."
+      error={meetingsQuery.error?.message}
+      onRetry={() => void meetingsQuery.refetch()}
+    >
       <div className="flex flex-wrap items-center gap-4">
-        <SegmentedControl
+        <ViewSwitch
           label="When"
           items={MEETINGS_WHEN_OPTIONS}
           value={when}
@@ -67,6 +72,6 @@ export function MeetingsPage() {
       {days.map((day) => (
         <MeetingDayList key={day.date} day={day} memberName={memberName} />
       ))}
-    </CrmSection>
+    </PageLayout>
   );
 }

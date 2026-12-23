@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   ACTIVITY_BUCKET_COUNT,
   ACTIVITY_COLUMNS,
@@ -39,7 +39,7 @@ export function ActivityTrendCard({ filters }) {
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
           <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
         </div>
-        <SegmentedControl label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} size="sm" />
+        <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} size="sm" />
       </div>
 
       {overview.error ? (

@@ -1,12 +1,15 @@
 import { ChevronDown } from "lucide-react";
 
-import { MultiSelectList } from "@/components/shared/MultiSelectList";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMultiSelect } from "@/hooks/shared/useMultiSelect";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-// A field to pick several options from a list with search
+const OPTION_CLASS = "flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-muted";
+
+// A form field to pick several options. An option with a `group` stands under the name of its group
 export function MultiSelect({
   id,
   value,
@@ -22,7 +25,45 @@ export function MultiSelect({
 }) {
   const select = useMultiSelect({ value, onChange, options, onOpenChange, excludeValues });
 
-  const trigger = (
+  const list = isLoading ? (
+    <RowsSkeleton rows={3} className="px-3" />
+  ) : select.rows.length === 0 ? (
+    <p className="px-3 py-2 text-muted-foreground">{emptyMessage}</p>
+  ) : (
+    <>
+      {select.availableOptions.length > 1 ? (
+        <label className={cn(OPTION_CLASS, "m-1 shrink-0 font-medium")}>
+          <Checkbox
+            checked={select.allSelected || (select.someSelected ? "indeterminate" : false)}
+            onCheckedChange={select.toggleAll}
+          />
+          {select.allSelected ? "Deselect all" : "Select all"}
+          <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">
+            {select.selectedCount} selected
+          </span>
+        </label>
+      ) : null}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t p-1">
+        {select.rows.map((row) =>
+          row.type === "group" ? (
+            <p key={`group-${row.label}`} className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
+              {row.label}
+            </p>
+          ) : (
+            <label key={row.option.value} className={OPTION_CLASS}>
+              <Checkbox
+                checked={value.includes(row.option.value)}
+                onCheckedChange={() => select.toggle(row.option.value)}
+              />
+              <span className="truncate">{row.option.label}</span>
+            </label>
+          ),
+        )}
+      </div>
+    </>
+  );
+
+  const field = (
     <Popover open={select.open} onOpenChange={select.handleOpenChange} modal>
       <PopoverTrigger asChild>
         <Button
@@ -31,60 +72,33 @@ export function MultiSelect({
           variant="outline"
           disabled={disabled}
           title={value.length > 0 ? select.selectedSummary : undefined}
-          className="h-auto w-full min-w-0 justify-between gap-2 overflow-hidden border-brand/60 px-3 py-2 text-sm text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
+          className="h-auto min-h-10 w-full min-w-0 justify-between py-2 font-normal whitespace-normal"
         >
-          {value.length === 0 ? (
-            <span className="min-w-0 flex-1 truncate text-left font-normal text-muted-foreground">
-              {placeholder}
-            </span>
-          ) : (
-            <span className="line-clamp-2 min-w-0 flex-1 overflow-hidden text-left text-sm leading-5 font-normal text-ellipsis text-foreground">
-              {select.selectedPreview}
-            </span>
-          )}
-          <ChevronDown
-            className={cn(
-              "size-3.5 shrink-0 opacity-50 transition-transform",
-              select.open && "rotate-180",
-            )}
-            aria-hidden="true"
-          />
+          <span className={cn("line-clamp-2 min-w-0 flex-1 text-left", value.length === 0 && "text-muted-foreground")}>
+            {value.length === 0 ? placeholder : select.selectedPreview}
+          </span>
+          <ChevronDown className="opacity-60" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        side="bottom"
         collisionPadding={8}
-        className="z-100 flex max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-floating"
+        className="z-100 max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) gap-0 overflow-hidden p-0"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onWheel={(event) => event.stopPropagation()}
       >
-        <MultiSelectList
-          rows={select.rows}
-          value={value}
-          isLoading={isLoading}
-          emptyMessage={emptyMessage}
-          showSelectAll={select.availableOptions.length >= 2}
-          allSelected={select.allSelected}
-          someSelected={select.someSelected}
-          selectedCount={select.selectedCount}
-          onToggleAll={select.toggleAll}
-          onToggle={select.toggle}
-        />
+        {list}
       </PopoverContent>
     </Popover>
   );
 
-  if (!label) {
-    return trigger;
-  }
-
+  if (!label) return field;
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">
+      <label htmlFor={id} className="block text-xs font-medium text-muted-foreground">
         {label}
-      </span>
-      {trigger}
+      </label>
+      {field}
     </div>
   );
 }

@@ -2,14 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PROJECT_COMMITMENTS_DASHBOARD_LIMIT, PROJECT_COMMITMENTS_PATH } from "@/constants/projects/projectCommitments";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
+import { PROJECT_COMMITMENTS_DASHBOARD_LIMIT } from "@/constants/projects/projectCommitments";
+import { buildProjectDetailPath, PROJECT_COMMITMENTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchAllProjects } from "@/services/projects/projectsService";
 import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
 
 // The active projects that promise the most content
-export function TeamProjectCommitments({ dateFilterProps }) {
+export function TeamProjectCommitments({ periodProps }) {
   // Fetch every project the member may open, not only their own
   const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
   const activeProjects = (projects.data ?? []).filter((project) => project.is_active);
@@ -24,7 +24,7 @@ export function TeamProjectCommitments({ dateFilterProps }) {
         <ProjectCommitmentsTable
           rows={rows.slice(0, PROJECT_COMMITMENTS_DASHBOARD_LIMIT)}
           isLoading={projects.isPending}
-          dateFilterProps={dateFilterProps}
+          periodProps={periodProps}
           viewAllPath={PROJECT_COMMITMENTS_PATH}
           paginated={false}
           title="Project commitments"

@@ -16,7 +16,7 @@ export function LeadOutcomePicker({ value, onChange, disabled = false }) {
           className={cn(
             "min-h-10 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50",
             value === outcome
-              ? "border-primary bg-primary/15 text-primary"
+              ? "border-primary bg-secondary text-secondary-foreground"
               : "border-border bg-background hover:bg-muted",
           )}
         >

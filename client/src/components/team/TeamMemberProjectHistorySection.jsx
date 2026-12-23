@@ -1,33 +1,34 @@
 import { useMemo, useState } from "react";
 
+import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import {
   formatAssignmentPeriod,
   getAssignmentKindMeta,
   getAssignmentProjectName,
 } from "@/utils/team/teamMemberAssignmentUtils";
-import { MonthSelector } from "@/components/shared/MonthSelector";
 
 // Every project a team member worked on, with the dates
 export function TeamMemberProjectHistorySection({ assignments }) {
-  const [selectedDate, setSelectedDate] = useState(() => new Date());
+  const [month, setMonth] = useState(() => ({
+    mode: "month",
+    year: new Date().getFullYear(),
+    month: new Date().getMonth() + 1,
+  }));
 
   const filteredAssignments = useMemo(() => {
-    const year = selectedDate.getFullYear();
-    const month = selectedDate.getMonth() + 1;
-
-    const startOfMonth = new Date(year, month - 1, 1);
-    const endOfMonth = new Date(year, month, 0, 23, 59, 59, 999);
+    const { from, to } = getPeriodRange(month);
 
     return assignments.filter((assignment) => {
       const startedAt = new Date(assignment.started_at);
       const endedAt = assignment.ended_at ? new Date(assignment.ended_at) : null;
 
       return (
-        startedAt <= endOfMonth &&
-        (endedAt === null || endedAt >= startOfMonth)
+        startedAt <= to &&
+        (endedAt === null || endedAt >= from)
       );
     });
-  }, [assignments, selectedDate]);
+  }, [assignments, month]);
 
   return (
     <div className="rounded-2xl border border-border bg-card">
@@ -38,11 +39,7 @@ export function TeamMemberProjectHistorySection({ assignments }) {
             All projects this person has worked on, including current assignments.
           </p>
         </div>
-        <MonthSelector
-          year={selectedDate.getFullYear()}
-          month={selectedDate.getMonth() + 1}
-          onSelect={setSelectedDate}
-        />
+        <PeriodPicker label="Month" value={month} onChange={setMonth} presets={[]} hasDates={false} />
       </div>
 
       {filteredAssignments.length === 0 ? (

@@ -14,15 +14,9 @@ export async function fetchMyTasks(params) {
   return res.data;
 }
 
-// Get the open tasks and subtasks for Needs Attention on the dashboard
+// Get the open tasks and subtasks for Needs Attention on Today
 export async function fetchNeedsAttention() {
   const res = await axios({ url: API_URL.GET_NEEDS_ATTENTION.url, method: API_URL.GET_NEEDS_ATTENTION.type });
-  return res.data;
-}
-
-// Search tasks, people and projects
-export async function searchTasks(term) {
-  const res = await axios({ url: API_URL.SEARCH_TASKS.url, method: API_URL.SEARCH_TASKS.type, params: { q: term } });
   return res.data;
 }
 

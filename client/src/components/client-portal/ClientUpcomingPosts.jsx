@@ -5,7 +5,7 @@ import { statusBadgeStyles, statusLabels } from "@/constants/posts/postsManageme
 import { cn } from "@/lib/utils";
 import { getUpcomingPosts } from "@/utils/client-portal/upcomingPosts";
 
-// The next posts of the client on the dashboard
+// The next posts of the client on Home
 export function ClientUpcomingPosts({ posts, isLoading }) {
   const upcoming = getUpcomingPosts(posts);
 

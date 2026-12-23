@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import {
   buildProductionPlanDetailPath,
-  PRODUCTION_PLANNER_PATH,
+  PLANS_PATH,
 } from "@/constants/routes/productionPlansRoutes";
 
 // The production plans of a client, on the client page of the team portal
@@ -20,7 +20,7 @@ export function ClientProductionPlansSection({ plans }) {
       {plans.length === 0 ? (
         <div className="px-6 py-8 text-sm text-muted-foreground">
           No production plans yet.{" "}
-          <Link to={PRODUCTION_PLANNER_PATH} className="text-primary hover:underline">
+          <Link to={PLANS_PATH} className="text-primary hover:underline">
             Create a plan
           </Link>{" "}
           for this client.

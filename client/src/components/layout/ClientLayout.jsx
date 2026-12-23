@@ -1,41 +1,42 @@
-import { useAuth } from "@/hooks/auth/useAuth";
-import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
-import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
-import { CLIENT_GROWTH_BASE_PATH } from "@/constants/routes/clientPortalRoutes";
-import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
-import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
-import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
+import { useMemo } from "react";
+
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
-import { getClientSidebar } from "@/utils/layout/clientSidebar";
+import { CLIENT_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
+import { CLIENT_ACCOUNT_PAGE, CLIENT_PHONE_BAR, CLIENT_SIDEBAR } from "@/constants/layout/clientSidebar";
+import { CLIENT_HOME } from "@/constants/routes/authRoutes";
+import { CLIENT_ACCOUNT_PATH } from "@/constants/routes/clientPortalRoutes";
+import { BRAND } from "@/constants/shared/brand";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
+import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
+import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
+import { GrowthPortalContext } from "@/providers/growthPortalContext";
+import { getClientGrowthTabs } from "@/utils/client-portal/clientGrowthTabs";
 
-// The sidebar and header of the client portal
-function ClientSidebarLayout() {
-  const { hasOrganic, hasAds, isLoading } = useClientGrowthAccounts();
+const SEARCH_PAGES = [...CLIENT_SIDEBAR.flatMap((group) => group.links), CLIENT_ACCOUNT_PAGE];
 
-  // While the accounts load, show every Growth link, so the sidebar does not jump
-  const sidebarConfig = getClientSidebar({ hasOrganic: isLoading || hasOrganic, hasAds: isLoading || hasAds });
-
-  return (
-    <SidebarLayout
-      sidebarConfig={sidebarConfig}
-      accountPath="/client-portal/account"
-      headerActions={<ChatHeaderButton />}
-      mobileNavDescription="Client portal navigation links and quick actions"
-    />
-  );
-}
-
-// The frame around every page of the client portal, with the Growth accounts of this client
+// The frame around every page of the client portal, with the social media and ad accounts of this client
 export function ClientLayout() {
   const { clientId } = useAuth();
+  const { hasOrganic, hasAds } = useClientGrowthAccounts();
+  const growthPortal = useMemo(
+    () => ({ ...CLIENT_GROWTH_PORTAL, tabs: getClientGrowthTabs({ hasOrganic, hasAds }) }),
+    [hasOrganic, hasAds],
+  );
 
   return (
-    <GrowthPortalProvider basePath={CLIENT_GROWTH_BASE_PATH} canManageAccounts={false}>
+    <GrowthPortalContext.Provider value={growthPortal}>
       <GrowthSelectedOrganicAccountProvider clientId={clientId}>
         <GrowthSelectedAdAccountProvider clientId={clientId}>
-          <ClientSidebarLayout />
+          <SidebarLayout
+            homePath={CLIENT_HOME}
+            portalLabel={BRAND.portals.client.label}
+            sidebar={CLIENT_SIDEBAR}
+            phoneBar={CLIENT_PHONE_BAR}
+            header={{ search: { pages: SEARCH_PAGES }, accountPath: CLIENT_ACCOUNT_PATH }}
+          />
         </GrowthSelectedAdAccountProvider>
       </GrowthSelectedOrganicAccountProvider>
-    </GrowthPortalProvider>
+    </GrowthPortalContext.Provider>
   );
 }

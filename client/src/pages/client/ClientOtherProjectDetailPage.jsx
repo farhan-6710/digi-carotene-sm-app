@@ -7,13 +7,12 @@ import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { OtherProjectProfileCard } from "@/components/projects/OtherProjectProfileCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchOtherProject } from "@/services/projects/otherProjectsService";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
 
-const backButton = <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />;
+const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
 // One other project of the client, view only, with its tasks
 export function ClientOtherProjectDetailPage() {
@@ -28,12 +27,12 @@ export function ClientOtherProjectDetailPage() {
   const project = projectQuery.data;
   const error = projectQuery.error?.message;
 
-  if (projectQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void projectQuery.refetch()} />
       </section>
     );
@@ -44,7 +43,7 @@ export function ClientOtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="View-only other project details for your brand."
-        backButton={backButton}
+        back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={() => void projectQuery.refetch()} /> : null}
       <OtherProjectProfileCard project={project} hideClientLink />

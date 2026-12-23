@@ -16,11 +16,11 @@ export const CLIENT_LIFECYCLE_LABELS = {
 };
 
 export const CLIENT_LIFECYCLE_BADGE_CLASS = {
-  onboarding: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  active: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  at_risk: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  onboarding: "bg-status-scheduled/10 text-status-scheduled",
+  active: "bg-status-done/10 text-status-done",
+  at_risk: "bg-status-changes-suggested/10 text-status-changes-suggested",
   paused: "bg-muted text-muted-foreground",
-  churned: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  churned: "bg-destructive/10 text-destructive",
 };
 
 export const CLIENT_LIFECYCLE_OPTIONS = CLIENT_LIFECYCLES.map((value) => ({

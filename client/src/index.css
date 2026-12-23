@@ -143,44 +143,6 @@
   --shadow-floating: var(--floating-shadow);
 }
 
-/* TEMPORARY: old tokens that some files still use. Move those files to the tokens above, then delete this block */
-:root {
-  --accent: #e25505; /* #e25505 (Orange Accent) */
-  --accent-foreground: oklch(0.99 0.003 26.74);
-  --glow-bg-primary: #0284950d;
-  --glow-bg-accent: #e2560514;
-  --contrib-1: oklch(0.9 0.03 199.63);
-  --contrib-2: oklch(0.78 0.05 199.63);
-  --contrib-3: oklch(0.65 0.07 199.63);
-  --contrib-4: oklch(0.52 0.09 199.63);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.25 0.02 199.63);
-  --ring: var(--brand);
-}
-.dark {
-  --glow-bg-primary: #00b7cf19;
-  --glow-bg-accent: #e2560514;
-  --contrib-1: oklch(0.18 0 0);   /* Neutral gray empty state block */
-  --contrib-2: oklch(0.34 0.05 199.63);
-  --contrib-3: oklch(0.46 0.07 199.63);
-  --contrib-4: oklch(0.58 0.09 199.63);
-  --sidebar: var(--card);     /* Visually distinct depth from main background */
-  --sidebar-foreground: oklch(0.92 0 0);
-}
-@theme inline {
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-contrib-1: var(--contrib-1);
-  --color-contrib-2: var(--contrib-2);
-  --color-contrib-3: var(--contrib-3);
-  --color-contrib-4: var(--contrib-4);
-  --color-glow-bg-accent: var(--glow-bg-accent);
-  --color-glow-bg-primary: var(--glow-bg-primary);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --font-mono: var(--font-sans);
-}
-
 @layer base {
   * {
     @apply border-border outline-brand;
@@ -188,6 +150,8 @@
   body {
     @apply bg-background font-sans text-sm text-foreground antialiased;
     font-variant-numeric: tabular-nums;
+    /* The page fills the whole screen of a phone. This keeps it beside the camera when the phone lies on its side */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 }
 
@@ -215,10 +179,13 @@
 
 /* A headline number */
 @utility big-number {
-  font-size: 2.75rem;
+  font-size: 2.25rem;
   font-stretch: 65%;
   font-weight: 800;
   line-height: 0.9;
+  @media (width >= 48rem) {
+    font-size: 2.75rem;
+  }
 }
 
 /* Lets a finger hit a small control: the area around it grows to 44 px. The element needs a position, such as `relative` */

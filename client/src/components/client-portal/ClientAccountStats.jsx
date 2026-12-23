@@ -3,7 +3,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { useClientStatCards } from "@/hooks/client-portal/useClientStatCards";
 
-// The numbers of the client on the account page, the same as on the dashboard
+// The numbers of the client on the account page, the same as on Home
 export function ClientAccountStats({ clientId }) {
   const { cards, isLoading, error, reload } = useClientStatCards(clientId);
 

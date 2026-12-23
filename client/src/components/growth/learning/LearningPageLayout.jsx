@@ -8,8 +8,7 @@ import { LearningNotFound } from "@/components/growth/learning/LearningNotFound"
 import { BenchmarkFormSheet } from "@/components/growth/learning/BenchmarkFormSheet";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -46,11 +45,11 @@ export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, n
   );
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
-  const backLink = <BackLinkButton to={backPath} label={backLabel} />;
+  const back = { to: backPath, label: backLabel };
 
-  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageLoading backButton={backLink} />;
+  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
   if (!view) {
-    return <LearningNotFound backButton={backLink} message={error ?? notFoundMessage} onRetry={error ? retry : undefined} />;
+    return <LearningNotFound back={back} message={error ?? notFoundMessage} onRetry={error ? retry : undefined} />;
   }
 
   const item = { adAccountId: accountId, level, itemId };
@@ -62,7 +61,7 @@ export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, n
       <PageHeader
         heading={view.name}
         description={[view.clientName, platform, detail].filter((part) => part !== undefined).join(" · ")}
-        actions={<BackLinkButton to={backPath} label="Back" />}
+        back={back}
       />
       {tabs}
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}

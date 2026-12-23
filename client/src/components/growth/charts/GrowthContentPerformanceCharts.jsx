@@ -3,7 +3,7 @@ import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
 import { DonutChart } from "@/components/shared/DonutChart";
 import { ContentPostsTable } from "@/components/growth/tables/ContentPostsTable";
 
-// Format charts and the posts table of the live content performance page
+// Format charts and the posts table of the page Social media posts
 export function GrowthContentPerformanceCharts({
   isFacebook,
   typeSplit,
@@ -38,7 +38,7 @@ export function GrowthContentPerformanceCharts({
               : "Engagement rate (%) by content type."
           }
           data={engagementByType}
-          color="var(--accent)"
+          color="var(--chart-2)"
         />
       </div>
 

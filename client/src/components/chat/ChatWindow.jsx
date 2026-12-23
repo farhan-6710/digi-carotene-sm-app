@@ -4,7 +4,7 @@ import { MessageCircle, X } from "lucide-react";
 
 import { ChatList } from "@/components/chat/ChatList";
 import { ChatTabs } from "@/components/chat/ChatTabs";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
 
   return (
     <div
-      className="fixed right-4 bottom-4 z-50 flex h-[80vh] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-floating"
+      className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex h-[80dvh] max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-floating md:bottom-4"
       role="dialog"
       aria-label="Chats"
     >
@@ -61,7 +61,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
 
       <ChatTabs activeTab={activeTab} onTabChange={onTabChange} mentionCount={mentionCount} />
 
-      <ConfirmationModal
+      <ConfirmDialog
         open={Boolean(chatToHide)}
         onOpenChange={(open) => {
           if (!open) setChatToHide(null);

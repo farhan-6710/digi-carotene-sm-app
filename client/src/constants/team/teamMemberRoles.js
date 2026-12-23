@@ -17,12 +17,12 @@ export const TEAM_MEMBER_ROLE_LABELS = {
 };
 
 const TEAM_MEMBER_ROLE_BADGE_CLASS = {
-  sm_executive: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  editor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  manager: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  admin: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  sales_manager: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-  sales_executive: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
+  sm_executive: "bg-status-scheduled/10 text-status-scheduled",
+  editor: "bg-status-done/10 text-status-done",
+  manager: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
+  admin: "bg-status-approved/10 text-status-approved",
+  sales_manager: "bg-status-changes-suggested/10 text-status-changes-suggested",
+  sales_executive: "bg-muted text-foreground",
 };
 
 export const DEFAULT_TEAM_MEMBER_ROLE = "sm_executive";

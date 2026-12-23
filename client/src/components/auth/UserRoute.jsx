@@ -7,7 +7,7 @@ import {
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
-import { CenteredLoading } from "@/components/shared/CenteredLoading";
+import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
 // Opens the waiting page only for people who have no access yet
 export function UserRoute() {
@@ -15,7 +15,7 @@ export function UserRoute() {
   const location = useLocation();
 
   if (loading) {
-    return <CenteredLoading />;
+    return <FullPageSpinner />;
   }
 
   if (hasProfileError) {

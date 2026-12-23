@@ -6,7 +6,6 @@ import { TableSearchInput } from "@/components/shared/TableSearchInput";
 export function ShootBookingsFilters({ filters, searchPlaceholder, isLoading }) {
   return (
     <TableFilters
-      title="Shoot filters"
       activeCount={filters.status === "all" ? 0 : 1}
       search={
         <TableSearchInput

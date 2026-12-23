@@ -1,10 +1,10 @@
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
-import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons";
+import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { cn } from "@/lib/utils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
@@ -49,7 +49,7 @@ export function ProjectsTableRow({
         onClick={stopRowClick}
         onKeyDown={(event) => event.stopPropagation()}
       >
-        <SocialPlatformButtons socials={project.socials} />
+        <SocialProfileLinks socials={project.socials} />
       </div>
 
       <div className="text-sm text-muted-foreground">
@@ -57,7 +57,7 @@ export function ProjectsTableRow({
       </div>
 
       <div>
-        <ActiveStatusLabel isActive={project.is_active} />
+        <StatusLabel label={project.is_active ? "Active" : "Inactive"} isOn={project.is_active} />
       </div>
 
       <div className="flex justify-end">

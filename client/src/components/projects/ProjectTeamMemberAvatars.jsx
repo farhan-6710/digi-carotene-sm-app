@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import {
   Tooltip,
   TooltipContent,
@@ -28,7 +28,7 @@ export function ProjectTeamMemberAvatars({
                 className="inline-flex shrink-0 rounded-full"
                 aria-label={member.member_name}
               >
-                <MemberInitialsAvatar name={member.member_name} />
+                <PersonAvatar name={member.member_name} />
               </Link>
             </TooltipTrigger>
             <TooltipContent side="top">{member.member_name}</TooltipContent>

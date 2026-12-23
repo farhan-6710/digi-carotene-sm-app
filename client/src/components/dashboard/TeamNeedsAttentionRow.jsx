@@ -21,7 +21,7 @@ export function TeamNeedsAttentionRow({ row }) {
           className={cn(
             "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold",
             row.priority === "high" && "bg-destructive/10 text-destructive",
-            row.priority === "medium" && "bg-accent/10 text-accent",
+            row.priority === "medium" && "bg-secondary text-secondary-foreground",
             row.priority === "low" && "bg-muted text-muted-foreground",
           )}
         >

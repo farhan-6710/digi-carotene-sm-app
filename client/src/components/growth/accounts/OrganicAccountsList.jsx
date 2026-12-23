@@ -30,7 +30,7 @@ export function OrganicAccountsList({
       count={accounts.length}
       isEmpty={accounts.length === 0}
       emptyMessage="No organic accounts connected yet."
-      headerAside={
+      actions={
         <Button onClick={onAdd} className="w-full sm:w-auto">
           <Plus className="size-4" />
           Connect Account
@@ -62,7 +62,7 @@ export function OrganicAccountsList({
               className={cn(
                 "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
                 account.is_active
-                  ? "bg-status-done/15 text-status-done"
+                  ? "bg-status-done/10 text-status-done"
                   : "bg-muted text-muted-foreground",
               )}
             >

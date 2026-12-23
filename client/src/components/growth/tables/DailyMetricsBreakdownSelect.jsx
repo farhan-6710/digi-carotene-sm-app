@@ -1,25 +1,21 @@
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { campaignDemographicBreakdownOptions } from "@/constants/growth/campaigns/campaignTables";
 
 // Chooses how a table is split: age, gender, both, or placement
-export function DailyMetricsBreakdownSelect({
-  value,
-  onChange,
-  emptyLabel = "Daily totals",
-}) {
+export function DailyMetricsBreakdownSelect({ value, onChange, emptyLabel = "Daily totals" }) {
   const [open, setOpen] = useState(false);
 
   const selectedLabels = campaignDemographicBreakdownOptions
     .filter((option) => value.includes(option.value))
     .map((option) => option.label);
 
-  const triggerLabel =
-    selectedLabels.length > 0 ? selectedLabels.join(" & ") : emptyLabel;
+  const triggerLabel = selectedLabels.length > 0 ? selectedLabels.join(" & ") : emptyLabel;
 
   const toggle = (option) => {
     const isSelected = value.includes(option.value);
@@ -37,10 +33,7 @@ export function DailyMetricsBreakdownSelect({
     }
 
     const withoutExclusive = value.filter(
-      (item) =>
-        !campaignDemographicBreakdownOptions.find(
-          (candidate) => candidate.value === item,
-        )?.exclusive,
+      (item) => !campaignDemographicBreakdownOptions.find((candidate) => candidate.value === item)?.exclusive,
     );
     onChange([...withoutExclusive, option.value]);
   };
@@ -51,33 +44,19 @@ export function DailyMetricsBreakdownSelect({
         <Button variant="outline" size="sm">
           <span className="text-muted-foreground">Breakdown:</span>
           <span className="font-medium">{triggerLabel}</span>
-          <ChevronDown
-            className={cn("size-4 opacity-60 transition-transform", open && "rotate-180")}
-          />
+          <ChevronDown className={cn("size-4 opacity-60 transition-transform", open && "rotate-180")} />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-48 p-1.5">
-        {campaignDemographicBreakdownOptions.map((option) => {
-          const isSelected = value.includes(option.value);
-          return (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => toggle(option)}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-secondary"
-            >
-              <span
-                className={cn(
-                  "flex size-4 items-center justify-center rounded border border-input transition-colors",
-                  isSelected && "border-primary bg-primary text-primary-foreground",
-                )}
-              >
-                {isSelected ? <Check className="size-3" /> : null}
-              </span>
-              {option.label}
-            </button>
-          );
-        })}
+        {campaignDemographicBreakdownOptions.map((option) => (
+          <label
+            key={option.value}
+            className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-secondary"
+          >
+            <Checkbox checked={value.includes(option.value)} onCheckedChange={() => toggle(option)} />
+            {option.label}
+          </label>
+        ))}
       </PopoverContent>
     </Popover>
   );

@@ -1,4 +1,4 @@
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 // Delete-content and shoot-completed confirmations.
 export function ContentCardConfirmations({ itemName, card }) {
@@ -6,7 +6,7 @@ export function ContentCardConfirmations({ itemName, card }) {
 
   return (
     <>
-      <ConfirmationModal
+      <ConfirmDialog
         open={card.isDeleteOpen}
         onOpenChange={card.setIsDeleteOpen}
         title="Delete content?"
@@ -16,7 +16,7 @@ export function ContentCardConfirmations({ itemName, card }) {
         loading={card.isSaving}
         onConfirm={card.confirmDelete}
       />
-      <ConfirmationModal
+      <ConfirmDialog
         open={card.pendingShootCompleted !== null}
         onOpenChange={(open) => {
           if (!open) card.closeShootConfirm();

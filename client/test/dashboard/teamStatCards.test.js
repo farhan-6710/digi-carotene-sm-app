@@ -15,7 +15,7 @@ const LISTS = {
     post("2026-12-31", "scheduled"),
   ],
 };
-const valuesOf = (lists, filter = ALL) => buildTeamStatCards({ ...lists, filter }).map((card) => card.value);
+const valuesOf = (lists, period = ALL) => buildTeamStatCards({ ...lists, period }).map((card) => card.value);
 
 beforeEach(() => vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 22, 12) }));
 afterEach(() => vi.useRealTimers());
@@ -33,11 +33,11 @@ describe("the number cards of the team dashboard", () => {
   });
 
   test("name the period", () => {
-    const [, , all, allDue] = buildTeamStatCards({ ...LISTS, filter: ALL });
+    const [, , all, allDue] = buildTeamStatCards({ ...LISTS, period: ALL });
     expect(all).toMatchObject({ label: "Total Posts", description: "All content pieces" });
     expect(allDue.description).toBe("Past due and still unpublished");
 
-    const [, , month, monthDue] = buildTeamStatCards({ ...LISTS, filter: THIS_MONTH });
+    const [, , month, monthDue] = buildTeamStatCards({ ...LISTS, period: THIS_MONTH });
     expect(month).toMatchObject({ label: "Posts", description: "Content pieces in this month" });
     expect(monthDue.description).toBe("Past due in this month, still unpublished");
   });

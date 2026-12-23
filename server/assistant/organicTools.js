@@ -13,7 +13,7 @@ async function getAccount(supabase, id) {
 }
 
 // The connected Instagram and Facebook accounts
-export async function listOrganicAccounts({ supabase, basePath }, args) {
+export async function listOrganicAccounts({ supabase, paths }, args) {
   const query = text(args, "query")?.toLowerCase() ?? "";
   const accounts = supabase.from("growth_organic_accounts").select(ORGANIC_ACCOUNT_COLUMNS);
   const { data } = await accounts.order("created_at").order("id").throwOnError();
@@ -25,14 +25,14 @@ export async function listOrganicAccounts({ supabase, basePath }, args) {
       name: account.account_name,
       followers: account.followers,
       lastSyncedAt: account.last_synced_at,
-      link: withOrganicAccount(basePath, account.id),
-      contentLink: withOrganicAccount(`${basePath}/content-performance`, account.id),
+      link: withOrganicAccount(paths.overviewPath, account.id),
+      contentLink: withOrganicAccount(paths.postsPath, account.id),
     })),
   };
 }
 
 // The followers of an account, and its Instagram posts in a period. The posts of a Facebook Page are not stored
-export async function getOrganicAccountOverview({ supabase, basePath }, args) {
+export async function getOrganicAccountOverview({ supabase, paths }, args) {
   const organicAccountId = text(args, "organic_account_id");
   if (!organicAccountId) return { error: "organic_account_id is required." };
   const from = text(args, "from");
@@ -44,15 +44,15 @@ export async function getOrganicAccountOverview({ supabase, basePath }, args) {
   if (!account) return { error: "Organic account not found." };
 
   const { platform, account_name: name } = account;
-  const contentLink = withOrganicAccount(`${basePath}/content-performance`, organicAccountId);
+  const contentLink = withOrganicAccount(paths.postsPath, organicAccountId);
   const profiles = supabase.from("growth_organic_profiles").select("id, username, followers_count");
   const { data } = await profiles.eq("organic_account_id", organicAccountId).order("username").order("id").throwOnError();
   const [profile] = data;
   if (!profile) {
     const note =
       platform === "facebook"
-        ? "Facebook page followers are available; post reach/views/shares are not cached for tools yet. Use the Content Performance UI for live Facebook posts."
-        : "No Instagram profile linked yet. Sync the account from Manage Accounts.";
+        ? "Facebook page followers are available; post reach/views/shares are not cached for tools yet. Use the Social media posts page for live Facebook posts."
+        : "No Instagram profile linked yet. Sync the account in Settings, Connected accounts.";
     return { organicAccountId, platform, name, followers: account.followers, note, contentLink };
   }
 
@@ -78,14 +78,14 @@ export async function getOrganicAccountOverview({ supabase, basePath }, args) {
       caption: (post.caption ?? "").slice(0, 120),
       ...getPostTotals([post]),
       createdAt: post.created_at,
-      link: withOrganicAccount(`${basePath}/content-performance/posts/${post.id}`, organicAccountId),
+      link: withOrganicAccount(`${paths.postsPath}/${post.id}`, organicAccountId),
     })),
     contentLink,
   };
 }
 
 // One stored Instagram post
-export async function getOrganicPostPerformance({ supabase, basePath }, args) {
+export async function getOrganicPostPerformance({ supabase, paths }, args) {
   const postId = text(args, "post_id");
   if (!postId) return { error: "post_id is required." };
   const post = await getPost(supabase, postId);
@@ -93,7 +93,7 @@ export async function getOrganicPostPerformance({ supabase, basePath }, args) {
 
   const profile = await getProfile(supabase, post.account_id);
   const account = await getAccount(supabase, profile?.organic_account_id);
-  const link = `${basePath}/content-performance/posts/${post.id}`;
+  const link = `${paths.postsPath}/${post.id}`;
   return {
     postId: String(post.id),
     metaPostId: post.post_id,

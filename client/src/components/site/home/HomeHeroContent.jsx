@@ -32,7 +32,7 @@ export function HomeHeroContent() {
             }}
           >
             {heroContent.primaryCta.label}
-            <ArrowRight className="ml-2 size-4" />
+            <ArrowRight />
           </a>
         </Button>
         <Button

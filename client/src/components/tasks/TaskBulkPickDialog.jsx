@@ -4,8 +4,8 @@ import { BULK_ASSIGN_MODES, BULK_DUE_MODES, BULK_PICK_TITLES } from "@/constants
 import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
 import { TaskProjectSelect } from "@/components/tasks/TaskProjectSelect";
 import { toBulkValues, EMPTY_PICK_STATE } from "@/utils/tasks/taskBulkValues";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Input } from "@/components/ui/input";
 
 // One question for all selected tasks: a person, a project or a due date. Show it only while there is something to pick
@@ -17,7 +17,7 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
   const values = toBulkValues(kind, state);
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open
       onOpenChange={(open) => (open ? undefined : onClose())}
       title={`${BULK_PICK_TITLES[kind]} for ${count} ${count === 1 ? "task" : "tasks"}`}
@@ -27,7 +27,7 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       onConfirm={() => values && onApply(values)}
     >
       {kind === "assignee" ? (
-        <SegmentedControl label="Assignee mode" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
+        <ViewSwitch label="Assignee mode" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
       ) : null}
       {picksPerson ? (
         <TeamMemberSelect
@@ -40,7 +40,7 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       {kind === "project" ? <TaskProjectSelect value={state.projectKey} onChange={(projectKey) => patch({ projectKey })} /> : null}
       {kind === "due" ? (
         <>
-          <SegmentedControl label="Due mode" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
+          <ViewSwitch label="Due mode" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
           {state.dueMode === "set" ? (
             <Input type="date" value={state.date} onChange={(event) => patch({ date: event.target.value })} />
           ) : (
@@ -48,6 +48,6 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
           )}
         </>
       ) : null}
-    </ConfirmationModal>
+    </ConfirmDialog>
   );
 }

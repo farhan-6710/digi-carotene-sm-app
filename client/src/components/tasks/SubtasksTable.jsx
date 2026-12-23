@@ -24,7 +24,7 @@ export function SubtasksTable({
       emptyMessage={subtasksTable.emptyMessage}
       isLoading={isLoading}
       isEmpty={subtasks.length === 0}
-      headerAside={
+      actions={
         canAdd ? (
           <Button
             type="button"
@@ -32,7 +32,7 @@ export function SubtasksTable({
             className="w-full sm:w-auto"
             disabled={isLoading}
           >
-            <Plus className="mr-2 size-4" />
+            <Plus />
             Add Subtask
           </Button>
         ) : null

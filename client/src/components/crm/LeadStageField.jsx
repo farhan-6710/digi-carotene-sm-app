@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LEAD_FIELD_SELECT_CLASS } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -65,7 +65,7 @@ export function LeadStageField({ lead }) {
         onCancel={() => setNewStage(null)}
         onConfirm={(extras) => stageMutation.mutate(extras)}
       />
-      <ConfirmationModal
+      <ConfirmDialog
         open={newStage !== null && !needsMore}
         onOpenChange={() => setNewStage(null)}
         title={`Move to ${newLabel}?`}

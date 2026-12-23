@@ -1,100 +1,51 @@
-import { useRef, useState } from "react";
-import { Menu } from "lucide-react";
-import { motion } from "framer-motion";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Outlet, useLocation } from "react-router";
 
+import { Header } from "@/components/layout/Header";
+import { PhoneBar } from "@/components/layout/PhoneBar";
+import { MobileSidebar, Sidebar } from "@/components/layout/Sidebar";
 import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
-import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
-import {
-  MobileSidebar,
-  Sidebar,
-} from "@/components/layout/Sidebar";
-import { HeaderSearch } from "@/components/layout/HeaderSearch";
-import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { PageTransitionProvider } from "@/providers/PageTransitionProvider";
-import { HEADER_MOTION } from "@/constants/layout/pageMotion";
-import { Button } from "@/components/ui/button";
 
-// The frame of both portals: sidebar, header and the open page. On a phone the sidebar is a menu
-export function SidebarLayout({
-  sidebarConfig,
-  accountPath,
-  settingsPath,
-  headerActions,
-  mobileNavDescription,
-}) {
+// The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
+// phoneBar: the addresses in that bar. newMenu: true shows the New button. header: what Header needs
+export function SidebarLayout({ homePath, portalLabel, sidebar, phoneBar, newMenu = false, header }) {
+  const { pathname } = useLocation();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
-  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const mainRef = useRef(null);
+  const sidebarProps = { homePath, portalLabel, sidebar };
+
+  // A new page starts at the top
+  useLayoutEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
-    <PageTransitionProvider>
-      <div className="fixed inset-0 flex w-full overflow-hidden bg-background text-foreground">
-        <Sidebar config={sidebarConfig} collapsed={isSidebarCollapsed} />
+    <div className="fixed inset-0 flex overflow-hidden bg-background pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-foreground">
+      <Sidebar {...sidebarProps} isCollapsed={isSidebarCollapsed} />
 
-        <div className="grid min-h-0 min-w-0 w-full flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden">
-          <motion.header
-            {...HEADER_MOTION}
-            className="flex h-16 w-full shrink-0 items-center gap-4 border-b border-border bg-card px-4 sm:px-6"
-          >
-            <Button size="icon"
-              type="button"
-              variant="outline"
-              onClick={() => setIsMobileNavOpen(true)}
-              aria-label="Open navigation menu"
-              className="md:hidden"
-            >
-              <Menu className="size-4" aria-hidden="true" />
-            </Button>
-
-            <Button size="icon"
-              type="button"
-              variant="outline"
-              onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-              aria-label={
-                isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
-              }
-              className="hidden md:inline-flex"
-            >
-              <Menu className="size-4" aria-hidden="true" />
-            </Button>
-
-            <div className="min-w-0 flex-1 items-center gap-4 hidden sm:flex">
-              <HeaderSearch
-                nav={sidebarConfig.nav}
-                placeholder={
-                  sidebarConfig.searchPlaceholder ?? "Search navigation..."
-                }
-              />
-            </div>
-
-            <div className="ml-auto flex items-center gap-3">
-              <div className="hidden sm:block">
-                <ThemeModeToggle />
-              </div>
-              {headerActions}
-              {accountPath ? (
-                <HeaderAccountMenu
-                  accountPath={accountPath}
-                  settingsPath={settingsPath}
-                />
-              ) : null}
-            </div>
-          </motion.header>
-
-          <PageTransition
-            mainRef={mainRef}
-            className="min-h-0 w-full min-w-0 overflow-x-hidden overflow-y-auto px-4 py-6 scrollbar-gutter-stable sm:px-6 lg:px-8"
-          />
-        </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header
+          {...header}
+          homePath={homePath}
+          hasNewMenu={newMenu}
+          isSidebarCollapsed={isSidebarCollapsed}
+          onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        />
+        <main
+          ref={mainRef}
+          className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 lg:px-8"
+        >
+          <Outlet />
+        </main>
+        <PhoneBar
+          links={phoneBar.map((to) => sidebar.flatMap((group) => group.links).find((link) => link.to === to)).filter(Boolean)}
+          hasNewMenu={newMenu}
+          onOpenMenu={() => setIsMenuOpen(true)}
+        />
       </div>
 
-      <MobileSidebar
-        config={sidebarConfig}
-        open={isMobileNavOpen}
-        onOpenChange={setIsMobileNavOpen}
-        sheetDescription={mobileNavDescription}
-      />
-    </PageTransitionProvider>
+      <MobileSidebar {...sidebarProps} open={isMenuOpen} onOpenChange={setIsMenuOpen} />
+    </div>
   );
 }

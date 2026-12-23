@@ -7,8 +7,8 @@ import { fakeSupabase } from "./fakeSupabase";
 const AD_ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000b1";
 const PROFILE = "6f1c1d5e-0000-4000-8000-0000000000c1";
-const PATH = "/growth";
-const caller = { supabase: createUserClient("token"), basePath: PATH };
+const PATHS = { overviewPath: "/growth", postsPath: "/growth/posts", adsPath: "/growth/ads" };
+const caller = { supabase: createUserClient("token"), paths: PATHS };
 const run = (name, args) => runTool(caller, name, args);
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
@@ -57,7 +57,7 @@ describe("what Pulse tells Gemini", () => {
         reason: null, createdAt: "2026-10-20T00:00:00Z",
       },
       kpiConfig: { primaryKpi: "roas", secondaryKpis: ["ctr"] },
-      learningLink: `/growth/campaigns/c1/learning?adAccount=${AD_ACCOUNT}`,
+      learningLink: `/growth/ads/c1/learning?adAccount=${AD_ACCOUNT}`,
     });
 
     fakeSupabase({ "/rest/v1/": [200, []] });
@@ -73,7 +73,7 @@ describe("what Pulse tells Gemini", () => {
     expect(await run("get_organic_post_performance", { post_id: "7" })).toEqual({
       postId: "7", metaPostId: "ig7", organicAccountId: ACCOUNT, accountName: "Shop", caption: "Hello", mediaType: "REEL",
       createdAt: "2026-12-01T10:00:00Z", reach: 10, views: 20, likes: 1, comments: 2, saves: 3, shares: 4, reposts: 5,
-      link: `/growth/content-performance/posts/7?account=${ACCOUNT}`,
+      link: `/growth/posts/7?account=${ACCOUNT}`,
     });
   });
 
@@ -87,9 +87,9 @@ describe("what Pulse tells Gemini", () => {
       totals: { reach: 10, views: 20, likes: 1, comments: 2, saves: 3, shares: 4, reposts: 5 },
       recentPosts: [{
         postId: "7", metaPostId: "ig7", caption: "Hello", reach: 10, views: 20, likes: 1, comments: 2, shares: 4, saves: 3,
-        createdAt: "2026-12-01T10:00:00Z", link: `/growth/content-performance/posts/7?account=${ACCOUNT}`,
+        createdAt: "2026-12-01T10:00:00Z", link: `/growth/posts/7?account=${ACCOUNT}`,
       }],
-      contentLink: `/growth/content-performance?account=${ACCOUNT}`,
+      contentLink: `/growth/posts?account=${ACCOUNT}`,
     });
     const posts = calls.find(({ path }) => path.includes("posts_metrics"));
     expect(params(posts).getAll("created_at")).toEqual(["gte.2026-12-01T00:00:00.000Z"]);
@@ -99,8 +99,8 @@ describe("what Pulse tells Gemini", () => {
     fakeSupabase({ ...ORGANIC, "/rest/v1/growth_organic_profiles": [200, []] });
     expect(await run("get_organic_account_overview", { organic_account_id: ACCOUNT })).toEqual({
       organicAccountId: ACCOUNT, platform: "instagram", name: "Shop", followers: 50,
-      note: "No Instagram profile linked yet. Sync the account from Manage Accounts.",
-      contentLink: `/growth/content-performance?account=${ACCOUNT}`,
+      note: "No Instagram profile linked yet. Sync the account in Settings, Connected accounts.",
+      contentLink: `/growth/posts?account=${ACCOUNT}`,
     });
   });
 
@@ -111,7 +111,7 @@ describe("what Pulse tells Gemini", () => {
     expect(await run("list_organic_accounts", { query: "SHOP" })).toEqual({
       accounts: [{
         organicAccountId: "shop", platform: "facebook", name: "Shop", followers: 1, lastSyncedAt: null,
-        link: "/growth?account=shop", contentLink: "/growth/content-performance?account=shop",
+        link: "/growth?account=shop", contentLink: "/growth/posts?account=shop",
       }],
     });
   });
@@ -127,7 +127,7 @@ describe("what Pulse tells Gemini", () => {
     expect(campaigns[1]).toEqual({
       campaignId: "c1", name: "Diwali Leads", status: "Active", objective: "LEADS",
       days: 2, spend: 21, impressions: 200, reach: 160, clicks: 10, conversions: 4, ctr: 5, cpc: 2.1, cpa: 5.25,
-      link: `/growth/campaigns/c1?adAccount=${AD_ACCOUNT}`, learningLink: `/growth/campaigns/c1/learning?adAccount=${AD_ACCOUNT}`,
+      link: `/growth/ads/c1?adAccount=${AD_ACCOUNT}`, learningLink: `/growth/ads/c1/learning?adAccount=${AD_ACCOUNT}`,
     });
     const days = calls.find(({ path }) => path.startsWith(CAMPAIGN_DAYS));
     expect(params(days).getAll("metric_date")).toEqual(["gte.2026-12-01", "lte.2026-12-31"]);
@@ -142,7 +142,7 @@ describe("what Pulse tells Gemini", () => {
     const args = { ad_account_id: AD_ACCOUNT, from: "2026-12-01" };
     const shared = { campaignId: "c1", from: "2026-12-01", to: null, totals: TOTALS, recentDays: [RECENT_DAY] };
     expect(await run("get_campaign_performance", { ...args, campaign_id: "c1" })).toEqual({
-      ...shared, name: "Diwali Leads", status: "Active", objective: "LEADS", link: `/growth/campaigns/c1?adAccount=${AD_ACCOUNT}`,
+      ...shared, name: "Diwali Leads", status: "Active", objective: "LEADS", link: `/growth/ads/c1?adAccount=${AD_ACCOUNT}`,
     });
     expect(await run("get_adset_performance", { ...args, adset_id: "s1" })).toEqual({ ...shared, adsetId: "s1", name: "Set" });
     expect(await run("get_ad_performance", { ...args, ad_id: "a1" })).toEqual({ ...shared, adId: "a1", adsetId: "s1", name: "Ad" });
@@ -160,7 +160,7 @@ describe("what Pulse tells Gemini", () => {
     const list = await run("list_adsets", { ad_account_id: AD_ACCOUNT, campaign_id: "c1" });
     expect(list.total).toBe(13);
     expect(list.adsets).toHaveLength(12);
-    expect(list.adsets[0]).toEqual({ adsetId: "s0", name: "Set", status: "Active", link: `/growth/campaigns/c1/adsets/s0?adAccount=${AD_ACCOUNT}` });
+    expect(list.adsets[0]).toEqual({ adsetId: "s0", name: "Set", status: "Active", link: `/growth/ads/c1/adsets/s0?adAccount=${AD_ACCOUNT}` });
     expect(await run("list_ads", { ad_account_id: AD_ACCOUNT, adset_id: "s1" })).toEqual({
       ads: [{ adId: "a1", name: "Ad", status: "Paused", campaignId: "c1" }], total: 1,
     });

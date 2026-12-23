@@ -10,10 +10,9 @@ export function LeadSortControl({ filters, onChange }) {
   return (
     <div className="flex items-center gap-1">
       <FilterSelect
-        label="Sort by"
+        label="Sort"
         value={filters.sort}
-        options={LEAD_SORT_KEYS}
-        optionLabel={(key) => `Sort: ${LEAD_SORT_TEXT[key]}`}
+        options={LEAD_SORT_KEYS.map((key) => ({ value: key, label: LEAD_SORT_TEXT[key] }))}
         onChange={(sort) => onChange({ sort, dir: LEAD_SORT_DEFAULT_DIR[sort] })}
       />
       <Button

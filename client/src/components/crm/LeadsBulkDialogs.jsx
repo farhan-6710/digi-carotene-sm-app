@@ -1,6 +1,6 @@
 import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
 import { LeadTagDialog } from "@/components/crm/LeadTagDialog";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { countLeads } from "@/utils/crm/leadListFormatUtils";
 import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
@@ -25,7 +25,7 @@ export function LeadsBulkDialogs({ asking, count, lacksValue, isSaving, onClose,
       {asking?.action === "tag" ? (
         <LeadTagDialog count={count} isSaving={isSaving} onCancel={onClose} onConfirm={(tag) => onConfirm({ value: tag })} />
       ) : null}
-      <ConfirmationModal
+      <ConfirmDialog
         open={asking?.action === "owner"}
         onOpenChange={onClose}
         title={`Reassign ${countLeads(count)} to ${memberName(asking?.value)}?`}
@@ -34,7 +34,7 @@ export function LeadsBulkDialogs({ asking, count, lacksValue, isSaving, onClose,
         loading={isSaving}
         onConfirm={() => onConfirm()}
       />
-      <ConfirmationModal
+      <ConfirmDialog
         open={asking?.action === "delete"}
         onOpenChange={onClose}
         title={`Delete ${countLeads(count)}?`}

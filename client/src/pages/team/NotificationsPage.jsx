@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { NotificationsTable } from "@/components/notifications/NotificationsTable";
 import { PendingApprovals } from "@/components/notifications/PendingApprovals";
-import { buildTaskDetailPath, TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
+import { buildTaskDetailPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchNotifications, markNotificationRead } from "@/services/notifications/notificationsService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
@@ -14,7 +14,7 @@ import {
 } from "@/utils/notifications/notificationUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-const getTaskPath = ({ related_id }) => (related_id ? buildTaskDetailPath(related_id) : TASKS_MANAGEMENT_PATH);
+const getTaskPath = ({ related_id }) => (related_id ? buildTaskDetailPath(related_id) : TASKS_PATH);
 
 // Post approvals to review, and the unread notifications about tasks and posts
 export function NotificationsPage() {

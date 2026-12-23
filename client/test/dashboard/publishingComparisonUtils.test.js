@@ -19,11 +19,11 @@ describe("formatGrowthLabel", () => {
 
 test("this month is compared with the one before it, in January with December of last year", () => {
   expect(getFirstMonths(new Date(2026, 11, 22))).toEqual({
-    primary: { year: 2026, month: 12 },
-    compare: { year: 2026, month: 11 },
+    primary: { mode: "month", year: 2026, month: 12 },
+    compare: { mode: "month", year: 2026, month: 11 },
   });
-  expect(getFirstMonths(new Date(2027, 0, 31)).compare).toEqual({ year: 2026, month: 12 });
-  expect(getFirstMonths(new Date(2026, 2, 31)).compare).toEqual({ year: 2026, month: 2 });
+  expect(getFirstMonths(new Date(2027, 0, 31)).compare).toEqual({ mode: "month", year: 2026, month: 12 });
+  expect(getFirstMonths(new Date(2026, 2, 31)).compare).toEqual({ mode: "month", year: 2026, month: 2 });
 });
 
 describe("buildPublishingComparisonChart", () => {

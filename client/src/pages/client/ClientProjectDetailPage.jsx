@@ -18,18 +18,15 @@ import {
   buildProjectContentPerformancePath,
 } from "@/utils/projects/projectGrowthPaths";
 import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
-import { DateFilters } from "@/components/shared/DateFilters";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { useDateFilters } from "@/hooks/shared/useDateFilters";
-import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 
 const NO_POSTS = [];
-const backButton = <BackLinkButton to={CLIENT_PROJECTS_PATH} label="Back to projects" />;
+const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
 // One social media project of the client: profile with post counts, posts, tasks and chat
 export function ClientProjectDetailPage() {
@@ -54,22 +51,19 @@ export function ClientProjectDetailPage() {
   const campaignAnalyticsHref = hasAds
     ? buildProjectCampaignAnalyticsPath("client", ads[0].id)
     : undefined;
-  const { filter, dateFilterProps } = useDateFilters();
-  const dateFilteredPosts = useMemo(() => {
-    const range = resolveDateFiltersRange(filter);
-    return range ? filterPostsByDateRange(posts, range) : posts;
-  }, [filter, posts]);
+  const { range, periodProps } = usePeriod();
+  const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
   const postStats = useMemo(
     () => buildProjectPostStats(dateFilteredPosts),
     [dateFilteredPosts],
   );
 
-  if (detail.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (detail.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
       </section>
     );
@@ -77,24 +71,25 @@ export function ClientProjectDetailPage() {
 
   return (
     <PageContent>
-      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        {backButton}
-        <TableFilters title="Date filters" activeCount={1} className="w-full sm:w-auto">
-          <DateFilters {...dateFilterProps} />
-        </TableFilters>
-      </div>
+      <PageHeader
+        heading={project.project_name}
+        back={back}
+        actions={
+          <>
+            <ProjectGrowthNavButtons
+              contentPerformanceHref={contentPerformanceHref}
+              campaignAnalyticsHref={campaignAnalyticsHref}
+            />
+            <PeriodPicker {...periodProps} />
+          </>
+        }
+      />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <ProjectProfileCard
         project={project}
         postStats={postStats}
         teamMembers={teamMembers}
         hideClientLink
-        actions={
-          <ProjectGrowthNavButtons
-            contentPerformanceHref={contentPerformanceHref}
-            campaignAnalyticsHref={campaignAnalyticsHref}
-          />
-        }
       />
       <ProjectPostsTable posts={dateFilteredPosts} />
       <ClientProjectTasksSection projectId={project.id} />

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export function NotFoundPage() {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-2xl font-semibold">Page not found</h1>
+      <h1 className="page-title">Page not found</h1>
       <p className="text-sm text-muted-foreground">
         That address does not match a page in the portal.
       </p>

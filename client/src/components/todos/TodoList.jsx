@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// The signed-in member's own to-dos, on the dashboard and in the Work panel of the header
+// The signed-in member's own to-dos, on Today and on the tab My to-dos of Tasks
 export function TodoList({ listClassName, hideHeading = false }) {
   const { teamMemberId } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");

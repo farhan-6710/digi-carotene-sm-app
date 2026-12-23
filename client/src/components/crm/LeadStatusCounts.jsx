@@ -3,7 +3,6 @@ import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
-import { STAT_CARD_HOVER_CLASS } from "@/constants/shared/statCard";
 import { cn } from "@/lib/utils";
 
 // The number of leads by status, which also filters the list, and the value of the open pipeline.
@@ -51,7 +50,7 @@ export function LeadStatusCounts({ leads, isLoading, selectedStages, onStagesCha
             type="button"
             aria-pressed={isActive}
             onClick={() => onStagesChange(LEAD_STATUS_STAGES[status])}
-            className={cn(className, "cursor-pointer", STAT_CARD_HOVER_CLASS)}
+            className={cn(className, "cursor-pointer", "transition-colors hover:bg-muted")}
           >
             {body}
           </button>

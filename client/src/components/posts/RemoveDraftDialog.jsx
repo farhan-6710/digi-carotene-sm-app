@@ -1,4 +1,4 @@
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
 
 // Asks before taking a post off the Add Posts page. draft: null when it is closed
@@ -7,7 +7,7 @@ export function RemoveDraftDialog({ draft, onClose, onRemove }) {
   const label = draft ? formatPostScheduleLabel(year, month, day, time || "—") : "this post";
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={draft !== null}
       onOpenChange={(open) => {
         if (!open) onClose();

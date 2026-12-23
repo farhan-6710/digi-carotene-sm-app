@@ -1,12 +1,11 @@
-export const CRM_BASE_PATH = "/team-portal/crm";
-export const TODAY_PATH = `${CRM_BASE_PATH}/today`;
-export const LEADS_MANAGEMENT_PATH = `${CRM_BASE_PATH}/leads`;
-export const BOARD_PATH = `${CRM_BASE_PATH}/board`;
-export const MEETINGS_PATH = `${CRM_BASE_PATH}/meetings`;
-export const CRM_OVERVIEW_PATH = `${CRM_BASE_PATH}/overview`;
-export const CRM_SETTINGS_PATH = `${CRM_BASE_PATH}/settings`;
-export const WON_LEADS_PATH = `${LEADS_MANAGEMENT_PATH}?stage=won`;
+import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
+
+export const FOLLOW_UPS_PATH = `${TEAM_PORTAL_BASE_PATH}/follow-ups`;
+export const LEADS_PATH = `${TEAM_PORTAL_BASE_PATH}/leads`;
+export const LEADS_BOARD_PATH = `${LEADS_PATH}/board`;
+export const WON_LEADS_PATH = `${LEADS_PATH}?stage=won`;
+export const MEETINGS_PATH = `${TEAM_PORTAL_BASE_PATH}/meetings`;
 
 export function buildLeadDetailPath(leadId) {
-  return `${LEADS_MANAGEMENT_PATH}/${leadId}`;
+  return `${LEADS_PATH}/${leadId}`;
 }

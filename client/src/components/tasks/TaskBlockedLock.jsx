@@ -7,7 +7,7 @@ export function TaskBlockedLock({ blockers }) {
   const tooltip = blockedTooltip(blockers);
   if (!tooltip) return null;
   return (
-    <span title={tooltip} aria-label={tooltip} className="inline-flex shrink-0 text-amber-600">
+    <span title={tooltip} aria-label={tooltip} className="inline-flex shrink-0 text-muted-foreground">
       <Lock className="size-3.5" aria-hidden="true" />
     </span>
   );

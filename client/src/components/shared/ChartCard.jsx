@@ -8,10 +8,10 @@ export function ChartCard({
   children,
 }) {
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card p-4 sm:p-5">
+    <div className="flex min-w-0 flex-col rounded-xl border bg-card p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+          <h2 className="section-title">{title}</h2>
           {description ? (
             <p className="mt-1 text-xs text-muted-foreground">{description}</p>
           ) : null}

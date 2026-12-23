@@ -1,37 +1,27 @@
 import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons";
+import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
 
 // The projects of the client, all three kinds. A row opens the project
-export function ClientProjectsTable({
-  projects,
-  isLoading,
-  searchQuery,
-  onSearchQueryChange,
-}) {
+export function ClientProjectsTable({ projects, isLoading, searchQuery, onSearchQueryChange }) {
   return (
     <DataTable
       title={CLIENT_PROJECTS_TABLE.title}
       description={CLIENT_PROJECTS_TABLE.description}
       gridClass={CLIENT_PROJECTS_TABLE.gridClass}
       columns={CLIENT_PROJECTS_TABLE.columns}
-      emptyMessage={
-        searchQuery.trim()
-          ? "No projects match that search."
-          : CLIENT_PROJECTS_TABLE.emptyMessage
-      }
+      emptyMessage={searchQuery.trim() ? "No projects match that search." : CLIENT_PROJECTS_TABLE.emptyMessage}
       isLoading={isLoading}
       isEmpty={projects.length === 0}
-      headerAside={
+      actions={
         <TableFilters
-          title="Project filters"
           search={
             <TableSearchInput
               value={searchQuery}
@@ -47,31 +37,19 @@ export function ClientProjectsTable({
         <DataTableRow
           key={`${project.project_kind}-${project.id}`}
           to={project.detailPath}
-          className={cn(
-            "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-            CLIENT_PROJECTS_TABLE.gridClass,
-          )}
+          className={cn("grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4", CLIENT_PROJECTS_TABLE.gridClass)}
         >
-          <p className="text-sm font-medium text-foreground">
-            {project.project_name}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {projectKindLabel(project.project_kind)}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {project.manager_name ?? "—"}
-          </p>
+          <p className="text-sm font-medium text-foreground">{project.project_name}</p>
+          <p className="text-sm text-muted-foreground">{projectKindLabel(project.project_kind)}</p>
+          <p className="text-sm text-muted-foreground">{project.manager_name ?? "—"}</p>
           {project.project_kind === "sm" ? (
-            <div
-              onClick={stopRowClick}
-              onKeyDown={(event) => event.stopPropagation()}
-            >
-              <SocialPlatformButtons socials={project.socials} />
+            <div onClick={stopRowClick} onKeyDown={(event) => event.stopPropagation()}>
+              <SocialProfileLinks socials={project.socials} />
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">—</p>
           )}
-          <ActiveStatusLabel label={project.status_label} />
+          <StatusLabel label={project.status_label} isOn={project.status_label === "Active"} />
         </DataTableRow>
       ))}
     </DataTable>

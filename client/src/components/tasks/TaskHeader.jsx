@@ -52,7 +52,9 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
         </span>
         <TaskStatusBadge status={task.status} />
         {isTaskOverdue(task, new Date()) ? (
-          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">Overdue</span>
+          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
+            Overdue
+          </span>
         ) : null}
         <div className="ml-auto flex items-center gap-1">
           {isDrawer ? (
@@ -66,6 +68,7 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
         </div>
       </div>
       <TaskTitle
+        isDrawer={isDrawer}
         title={saving.title ?? task.title}
         canEdit={canEdit && !isSaving}
         isSaving={Boolean(saving.title)}
@@ -80,14 +83,15 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
             </Button>
             <div className="flex items-center gap-2 sm:ml-auto">
               {saving.priority ? (
-                <span role="status" aria-label="Saving priority"><LoadingSpinner size="sm" /></span>
+                <span role="status" aria-label="Saving priority">
+                  <LoadingSpinner size="sm" />
+                </span>
               ) : null}
               <FilterSelect
                 label="Priority"
                 value={saving.priority ?? task.priority}
                 disabled={isSaving}
-                options={TASK_PRIORITIES}
-                optionLabel={(id) => `Priority: ${TASK_PRIORITY_LABELS[id]}`}
+                options={TASK_PRIORITIES.map((id) => ({ value: id, label: TASK_PRIORITY_LABELS[id] }))}
                 onChange={(priority) => save({ priority }, { priority: task.priority })}
               />
             </div>

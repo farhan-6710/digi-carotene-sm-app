@@ -11,7 +11,7 @@ import { TasksTabs } from "@/components/tasks/TasksTabs";
 import { TasksViewBar } from "@/components/tasks/TasksViewBar";
 import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useDateFilters } from "@/hooks/shared/useDateFilters";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { useTaskListLayout } from "@/hooks/tasks/useTaskListLayout";
@@ -24,18 +24,18 @@ import { buildTaskProjectFilterOptions } from "@/utils/tasks/taskProjectFilterUt
 
 const NO_TASKS = [];
 
-// The page of All tasks and My Tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks
+// The page of All tasks and My tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks
 export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicker = null }) {
   const { can } = usePermissions();
   const { teamMemberId } = useAuth();
-  const { resolvedRange, dateFilterProps } = useDateFilters();
+  const { range, periodProps } = usePeriod();
   const list = useTaskListFilters();
   const layout = useTaskListLayout();
   const [dialog, setDialog] = useState({ isOpen: false, task: null });
 
   // Filter in the browser: first the dates, which also decide what the project and client filters offer
   const tasks = tasksQuery.data ?? NO_TASKS;
-  const tasksInPeriod = useMemo(() => filterTasksByPeriod(tasks, resolvedRange), [tasks, resolvedRange]);
+  const tasksInPeriod = useMemo(() => filterTasksByPeriod(tasks, range), [tasks, range]);
   const clientOptions = useMemo(() => buildTaskClientFilterOptions(tasksInPeriod), [tasksInPeriod]);
   const projectOptions = useMemo(
     () => buildTaskProjectFilterOptions(filterTasksByClient(tasksInPeriod, list.clientFilter)),
@@ -67,11 +67,12 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
     <PageLayout
       heading="Tasks"
       description={description}
+      tabs={<TasksTabs activeId={activeTab} />}
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}
       actions={
         <TasksPageActions
-          dateFilterProps={dateFilterProps}
+          periodProps={periodProps}
           projectKey={projectFilter === TASKS_ALL_PROJECTS ? "" : projectFilter}
           onAddTask={can("tasks.create") ? openAddDialog : undefined}
         />
@@ -83,7 +84,6 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
         </>
       }
     >
-      <TasksTabs activeId={activeTab} />
       <div className="flex flex-wrap items-start justify-between gap-2">
         <TasksFilterBar
           list={list}

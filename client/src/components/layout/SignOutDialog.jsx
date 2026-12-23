@@ -1,0 +1,17 @@
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+
+// Asks before signing out
+export function SignOutDialog({ signOut }) {
+  return (
+    <ConfirmDialog
+      open={signOut.isOpen}
+      onOpenChange={signOut.setIsOpen}
+      title="Sign out?"
+      description="You will need to log in again to open the portal."
+      confirmLabel="Sign out"
+      confirmVariant="destructive"
+      loading={signOut.isSigningOut}
+      onConfirm={signOut.confirmSignOut}
+    />
+  );
+}

@@ -1,19 +1,8 @@
 import {
-  CalendarClock,
-  Camera,
-  CheckCircle2,
-  ClipboardList,
-  FileText,
-  FolderKanban,
-  Hourglass,
-  PenLine,
-} from "lucide-react";
-
-import {
   CLIENT_POSTS_PATH,
-  CLIENT_PRODUCTION_PLANNER_PATH,
+  CLIENT_PLANS_PATH,
   CLIENT_PROJECTS_PATH,
-  CLIENT_SHOOT_BOOKINGS_PATH,
+  CLIENT_SHOOTS_PATH,
 } from "@/constants/routes/clientPortalRoutes";
 import { countUpcomingShoots } from "@/utils/shoot-bookings/shootBookingListUtils";
 
@@ -31,7 +20,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Total posts",
       value: posts ? String(posts.length) : NOT_LOADED,
       description: "All content for your brand",
-      icon: FileText,
       href: CLIENT_POSTS_PATH,
     },
     {
@@ -39,7 +27,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Scheduled",
       value: countPosts("scheduled"),
       description: "Waiting to go live",
-      icon: CalendarClock,
       href: CLIENT_POSTS_PATH,
     },
     {
@@ -47,7 +34,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Posted",
       value: countPosts("posted"),
       description: "Published successfully",
-      icon: CheckCircle2,
       href: CLIENT_POSTS_PATH,
     },
     {
@@ -55,7 +41,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Editing",
       value: countPosts("editing"),
       description: "Being prepared by the team",
-      icon: PenLine,
       href: CLIENT_POSTS_PATH,
     },
     {
@@ -63,7 +48,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Awaiting approval",
       value: countPosts("sent_for_approval"),
       description: "Sent to you for review",
-      icon: Hourglass,
       href: CLIENT_POSTS_PATH,
     },
     {
@@ -71,7 +55,6 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Projects",
       value: hasProjects ? String(smProjects.length + devProjects.length + otherProjects.length) : NOT_LOADED,
       description: "Social, development, and other work",
-      icon: FolderKanban,
       href: CLIENT_PROJECTS_PATH,
     },
     {
@@ -79,16 +62,14 @@ export function buildClientStatCards({ posts, smProjects, devProjects, otherProj
       label: "Production plans",
       value: plans ? String(plans.length) : NOT_LOADED,
       description: "Review content and client approval",
-      icon: ClipboardList,
-      href: CLIENT_PRODUCTION_PLANNER_PATH,
+      href: CLIENT_PLANS_PATH,
     },
     {
       id: "client-upcoming-shoots",
       label: "Upcoming shoots",
       value: bookings ? String(countUpcomingShoots(bookings)) : NOT_LOADED,
       description: "Booked shoot slots",
-      icon: Camera,
-      href: CLIENT_SHOOT_BOOKINGS_PATH,
+      href: CLIENT_SHOOTS_PATH,
     },
   ];
 }

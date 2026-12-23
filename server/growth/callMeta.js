@@ -38,7 +38,7 @@ async function callMeta(url, key, signal) {
 
 // Asks Meta for one thing. `key` is needed only for a Facebook Page, and `signal` stops the call
 export function getFromMeta(version, path, params, { key, signal } = {}) {
-  if (!PATH_PATTERN.test(path)) throw providerError("The account ID is not valid. Correct it in Manage Accounts.");
+  if (!PATH_PATTERN.test(path)) throw providerError("The account ID is not valid. Correct it in Connected accounts.");
   const url = new URL(`${META}/${version}/${path}`);
   url.search = new URLSearchParams(params);
   return callMeta(url, key ?? getSystemKey(), signal);

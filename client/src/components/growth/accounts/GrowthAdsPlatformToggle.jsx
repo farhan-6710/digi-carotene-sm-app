@@ -1,5 +1,5 @@
 import { AD_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { AD_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
 // The Meta / Google switch when an ad account is connected
@@ -10,5 +10,5 @@ export function GrowthAdsPlatformToggle({ value, onChange }) {
     icon: AD_PLATFORM_ICON[platform],
   }));
 
-  return <SegmentedControl label="Ads platform" items={items} value={value} onChange={onChange} size="sm" />;
+  return <ViewSwitch label="Ads platform" items={items} value={value} onChange={onChange} size="sm" />;
 }

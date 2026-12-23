@@ -5,12 +5,11 @@ import { Link, useParams, useSearchParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { DayPostsTable } from "@/components/posts/DayPostsTable";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { buildAddPostsPath, buildPostsManagementPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
+import { buildAddPostsPath, buildPostsPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -35,32 +34,30 @@ export function PostsDayPage() {
   const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
   const error = posts.error ?? projects.error;
 
-  const backButton = (
-    <BackLinkButton to={buildPostsManagementPath(day ?? undefined, searchParams)} label="Back to posts" />
-  );
+  const back = { to: buildPostsPath(day ?? undefined, searchParams), label: "Back to posts" };
 
   if (!day) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Posts" back={back} />
         <ErrorBanner message="That date is invalid. Pick a day from the posts calendar." />
       </section>
     );
   }
 
-  if (posts.isPending || projects.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (posts.isPending || projects.isPending) return <DetailPageSkeleton back={back} />;
 
   return (
     <PageContent>
       <PageHeader
         heading={format(day, "EEEE, MMMM d, yyyy")}
         description={`Review and manage every post scheduled for ${format(day, "MMMM d")}.`}
-        backButton={backButton}
+        back={back}
         actions={
           can("posts.create") ? (
             <Button asChild>
               <Link to={buildAddPostsPath({ date: day, returnToDay: true })}>
-                <Plus className="mr-2 size-4" />
+                <Plus />
                 Add Post
               </Link>
             </Button>

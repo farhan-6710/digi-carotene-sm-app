@@ -8,7 +8,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatIstDate, formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
 import { daysInStage, isClosedStage } from "@/utils/crm/leadStageUtils";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -61,7 +61,7 @@ export function LeadCard({
           <p className="truncate text-sm font-semibold text-foreground">{lead.name}</p>
           {lead.company ? <p className="truncate text-xs text-muted-foreground">{lead.company}</p> : null}
         </div>
-        {lead.owner ? <MemberInitialsAvatar name={lead.owner.member_name} className="size-7 text-xs" /> : null}
+        {lead.owner ? <PersonAvatar name={lead.owner.member_name} className="size-7 text-xs" /> : null}
       </div>
 
       {canPickStage ? (

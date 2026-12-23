@@ -9,7 +9,7 @@ import {
 } from "@/utils/clients/clientAccountUtils";
 import { formatRupees } from "@/utils/settings/auditLogUtils";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
@@ -91,7 +91,7 @@ export function ClientsTableRow({
         className={cn(
           "text-sm",
           isRenewalDueSoon(client)
-            ? "font-medium text-amber-700 dark:text-amber-300"
+            ? "font-medium text-attention-text"
             : "text-muted-foreground",
         )}
       >
@@ -103,7 +103,7 @@ export function ClientsTableRow({
       </div>
 
       <div>
-        <ActiveStatusLabel isActive={client.is_active} />
+        <StatusLabel label={client.is_active ? "Active" : "Inactive"} isOn={client.is_active} />
       </div>
 
       <div className="flex justify-end gap-2 text-right">

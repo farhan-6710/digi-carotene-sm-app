@@ -1,10 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import {
-  findReportRangeError,
   readReportRange,
   readReportStatuses,
-  toggleReportStatus,
   withReportRange,
   withReportStatuses,
 } from "@/utils/reports/reportFilters";
@@ -53,22 +51,4 @@ describe("the statuses in the address of a report", () => {
     );
     expect(withReportStatuses(address, []).toString()).toBe("from=2026-03-01");
   });
-});
-
-test("statuses switch on and off one by one, and without the last one all are shown again", () => {
-  const one = toggleReportStatus([], "posted");
-  const two = toggleReportStatus(one, "editing");
-  expect(one).toEqual(["posted"]);
-  expect(two).toEqual(["posted", "editing"]);
-  expect(toggleReportStatus(two, "posted")).toEqual(["editing"]);
-  expect(toggleReportStatus(one, "posted")).toEqual([]);
-});
-
-test("the calendar needs a start date, and an end date that is not before it", () => {
-  expect(findReportRangeError(undefined)).toBe("Select a start date for the report.");
-  expect(findReportRangeError({ from: MARCH_5, to: MARCH_1 })).toBe(
-    "End date must be on or after the start date.",
-  );
-  expect(findReportRangeError({ from: MARCH_1, to: undefined })).toBeNull();
-  expect(findReportRangeError({ from: MARCH_1, to: MARCH_1 })).toBeNull();
 });

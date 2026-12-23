@@ -1,11 +1,11 @@
-import { LogOut, Settings, User } from "lucide-react";
+import { LogOut, Moon, Settings, Sun, User } from "lucide-react";
 import { Link } from "react-router";
 
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { SignOutConfirmationModal } from "@/components/layout/SignOutConfirmationModal";
-import { UserAvatar } from "@/components/shared/UserAvatar";
+import { SignOutDialog } from "@/components/layout/SignOutDialog";
 import { useSignOutConfirm } from "@/hooks/auth/useSignOutConfirm";
-import { cn } from "@/lib/utils";
+import { useTheme } from "@/providers/themeContext";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,41 +18,26 @@ import {
 import {
   getUserAvatarUrl,
   getUserDisplayName,
-  getUserInitials,
 } from "@/utils/auth/authUserDisplay";
 
-// The picture in the header with the menu behind it: account, settings and sign out
+// The picture in the header with the menu behind it: account, settings, light or dark, and sign out
 export function HeaderAccountMenu({
   accountPath,
   settingsPath,
 }) {
   const { user } = useAuth();
   const signOut = useSignOutConfirm();
+  const { isDarkMode, setDarkMode } = useTheme();
+  const ThemeIcon = isDarkMode ? Sun : Moon;
 
   const displayName = getUserDisplayName(user);
-  const initials = getUserInitials(user);
-  const avatarUrl = getUserAvatarUrl(user);
 
   return (
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="outline"
-            aria-label={`Account menu for ${displayName}`}
-            className={cn(
-              "size-9 overflow-hidden rounded-full border border-border p-0",
-              avatarUrl && "bg-transparent",
-            )}
-          >
-            <UserAvatar
-              src={avatarUrl}
-              initials={initials}
-              alt={displayName}
-              className="size-full"
-              initialsClassName="bg-primary/10 text-sm"
-            />
+          <Button type="button" variant="ghost" size="icon" aria-label={`Account menu for ${displayName}`} className="rounded-full">
+            <PersonAvatar name={displayName} src={getUserAvatarUrl(user)} />
           </Button>
         </DropdownMenuTrigger>
 
@@ -80,12 +65,14 @@ export function HeaderAccountMenu({
             </DropdownMenuItem>
           ) : null}
 
+          <DropdownMenuItem onSelect={() => setDarkMode(!isDarkMode)} className="flex items-center gap-2">
+            <ThemeIcon className="size-4" />
+            {isDarkMode ? "Light theme" : "Dark theme"}
+          </DropdownMenuItem>
+
           <DropdownMenuSeparator />
           <DropdownMenuItem
-            onSelect={(event) => {
-              event.preventDefault();
-              signOut.setIsOpen(true);
-            }}
+            onSelect={() => signOut.setIsOpen(true)}
             className="flex items-center gap-2 text-destructive focus:text-destructive"
           >
             <LogOut className="size-4" />
@@ -94,7 +81,7 @@ export function HeaderAccountMenu({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <SignOutConfirmationModal signOut={signOut} />
+      <SignOutDialog signOut={signOut} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { DataTable } from "@/components/shared/DataTable";
 import { POSTS_TOP_CLIENTS_TABLE } from "@/constants/analytics/postsTopClientsTable";
-import { POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
+import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 
 // The clients with the most posts, with how many are posted and how many are not
@@ -15,8 +15,8 @@ export function PostsTopClientsTable({ clients }) {
       columns={POSTS_TOP_CLIENTS_TABLE.columns}
       emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}
       isEmpty={clients.length === 0}
-      headerAside={
-        <Link to={POSTS_MANAGEMENT_PATH} className="w-full text-sm font-medium text-primary hover:underline sm:w-auto">
+      actions={
+        <Link to={POSTS_PATH} className="w-full text-sm font-medium text-primary hover:underline sm:w-auto">
           View all <span aria-hidden="true">↗</span>
         </Link>
       }

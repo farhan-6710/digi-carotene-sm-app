@@ -9,7 +9,6 @@ export function AboutValuesSection() {
     <PublicSection className="border-t border-b border-border/40 bg-card/20 py-20 lg:py-32">
       <PublicSectionHeader
         badge={aboutValuesSectionContent.badge}
-        badgeVariant="accent"
         title={aboutValuesSectionContent.title}
         description={aboutValuesSectionContent.description}
       />
@@ -21,9 +20,9 @@ export function AboutValuesSection() {
           return (
             <div
               key={value.title}
-              className="rounded-2xl border border-border/40 bg-card p-6 transition-all duration-300 hover:border-accent/30 hover:bg-glow-bg-accent"
+              className="rounded-2xl border border-border/40 bg-card p-6 transition-all duration-300 hover:border-primary/30 hover:bg-primary/5"
             >
-              <div className="flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 text-accent">
+              <div className="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/5 text-primary">
                 <Icon className="size-5" />
               </div>
               <h3 className="mt-4 section-title text-foreground">

@@ -5,7 +5,6 @@ export const TASKS_API = {
   GET_TASKS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
   GET_MY_TASKS: { url: `${BASE}/tasks/mine`, type: REQUEST_TYPE.GET },
   GET_NEEDS_ATTENTION: { url: `${BASE}/tasks/needs-attention`, type: REQUEST_TYPE.GET },
-  SEARCH_TASKS: { url: `${BASE}/tasks/search`, type: REQUEST_TYPE.GET },
   GET_CLIENT_TASKS: { url: `${BASE}/tasks/client`, type: REQUEST_TYPE.GET },
   FIND_TASKS_BY_KEY: { url: `${BASE}/tasks/by-key`, type: REQUEST_TYPE.POST },
 

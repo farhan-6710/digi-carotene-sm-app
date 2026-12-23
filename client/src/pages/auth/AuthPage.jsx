@@ -7,7 +7,7 @@ import { BRAND } from "@/constants/shared/brand";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
 import { buildAuthUrl, safeNextPath } from "@/utils/auth/authUrlParams";
-import { CenteredLoading } from "@/components/shared/CenteredLoading";
+import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
 // Sign in, sign up and new password, in one page
 export function AuthPage() {
@@ -41,7 +41,7 @@ export function AuthPage() {
 
   // A link from an email is being opened: wait for what it was for
   if (isOpeningLink) {
-    return <CenteredLoading />;
+    return <FullPageSpinner />;
   }
 
   if (hasProfileError && !isPasswordRecovery) {
@@ -51,7 +51,7 @@ export function AuthPage() {
   // Keep the form on screen while nobody is signed in (BUG-6).
   // Only hold for a user we already know about, until their profile arrives.
   if (user && (loading || !profile) && !isPasswordRecovery) {
-    return <CenteredLoading />;
+    return <FullPageSpinner />;
   }
 
   const showResetPassword =

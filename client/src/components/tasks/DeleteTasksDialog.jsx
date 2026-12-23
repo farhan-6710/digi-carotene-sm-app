@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deleteTasks } from "@/services/tasks/tasksService";
 import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteUtils";
 import { showToast } from "@/utils/shared/showToast";
@@ -25,7 +25,7 @@ export function DeleteTasksDialog({ ids, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Delete selected?"
@@ -36,6 +36,6 @@ export function DeleteTasksDialog({ ids, open, onOpenChange, onDeleted }) {
       onConfirm={() => deleteMutation.mutate()}
     >
       <p className="text-sm font-medium text-destructive">{formatBulkDeleteMessage(ids.length, "task", "tasks")}</p>
-    </ConfirmationModal>
+    </ConfirmDialog>
   );
 }

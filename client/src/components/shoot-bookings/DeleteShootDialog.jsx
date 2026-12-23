@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -26,7 +26,7 @@ export function DeleteShootDialog({ booking, onClose }) {
     : "";
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={booking !== null}
       onOpenChange={onClose}
       title="Delete this shoot?"

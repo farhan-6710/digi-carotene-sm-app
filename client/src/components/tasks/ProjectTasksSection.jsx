@@ -38,8 +38,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
 
   if (!can("tasks.read")) return null;
 
-  const hasFilters =
-    Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
+  const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
 
   return (
     <div className="space-y-3">
@@ -47,44 +46,49 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         <ErrorBanner message={tasksQuery.error.message} onRetry={() => void tasksQuery.refetch()} />
       ) : null}
       {tasksQuery.isLoadingError ? null : (
-      <DataTable
-        title="Project tasks"
-        description="Tasks linked to this project that you can access. Visibility follows your role and assignments."
-        gridClass={TASKS_GRID_CLASS}
-        columns={TASKS_COLUMNS}
-        emptyMessage={hasFilters ? "No tasks match those filters." : "No tasks on this project yet."}
-        isLoading={tasksQuery.isPending}
-        isEmpty={projectTasks.length === 0}
-        count={projectTasks.length}
-        headerAside={
-          can("tasks.create") ? (
-            <Button type="button" size="sm" className="w-full sm:w-auto" onClick={() => setDialog({ isOpen: true, task: null })}>
-              <Plus aria-hidden="true" />
-              Add Task
-            </Button>
-          ) : null
-        }
-        filters={
-          <TaskListFilters
-            isLoading={tasksQuery.isPending}
-            searchQuery={searchQuery}
-            onSearchQueryChange={setSearchQuery}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
-            sort={sort}
-            onSortChange={setSort}
-          />
-        }
-      >
-        {projectTasks.map((task) => (
-          <TasksTableRow
-            key={task.id}
-            task={task}
-            canEdit={canEditTaskAccess({ task, teamRole, teamMemberId })}
-            onEdit={(item) => setDialog({ isOpen: true, task: item })}
-          />
-        ))}
-      </DataTable>
+        <DataTable
+          title="Project tasks"
+          description="Tasks linked to this project that you can access. Visibility follows your role and assignments."
+          gridClass={TASKS_GRID_CLASS}
+          columns={TASKS_COLUMNS}
+          emptyMessage={hasFilters ? "No tasks match those filters." : "No tasks on this project yet."}
+          isLoading={tasksQuery.isPending}
+          isEmpty={projectTasks.length === 0}
+          count={projectTasks.length}
+          actions={
+            <>
+              <TaskListFilters
+                isLoading={tasksQuery.isPending}
+                searchQuery={searchQuery}
+                onSearchQueryChange={setSearchQuery}
+                statusFilter={statusFilter}
+                onStatusFilterChange={setStatusFilter}
+                sort={sort}
+                onSortChange={setSort}
+              />
+              {can("tasks.create") ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="w-full sm:w-auto"
+                  onClick={() => setDialog({ isOpen: true, task: null })}
+                >
+                  <Plus aria-hidden="true" />
+                  Add Task
+                </Button>
+              ) : null}
+            </>
+          }
+        >
+          {projectTasks.map((task) => (
+            <TasksTableRow
+              key={task.id}
+              task={task}
+              canEdit={canEditTaskAccess({ task, teamRole, teamMemberId })}
+              onEdit={(item) => setDialog({ isOpen: true, task: item })}
+            />
+          ))}
+        </DataTable>
       )}
       <TaskFormDialog
         task={dialog.task}

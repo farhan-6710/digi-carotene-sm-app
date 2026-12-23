@@ -1,41 +1,22 @@
-import { useMemo } from "react";
-
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import {
-  TASK_STATUS_FILTERS,
+  DEFAULT_TASK_STATUS_FILTER,
   TASK_STATUS_FILTER_LABELS,
+  TASK_STATUS_FILTERS,
 } from "@/constants/tasks/taskStatusFilter";
-import { ComboBox } from "@/components/shared/ComboBox";
+
+const OPTIONS = TASK_STATUS_FILTERS.map((status) => ({ value: status, label: TASK_STATUS_FILTER_LABELS[status] }));
 
 // Shows only the tasks of one status, above a list of tasks
-export function TaskStatusFilter({
-  value,
-  onChange,
-  disabled = false,
-}) {
-  const options = useMemo(
-    () =>
-      TASK_STATUS_FILTERS.map((filter) => ({
-        value: filter,
-        label: TASK_STATUS_FILTER_LABELS[filter],
-      })),
-    [],
-  );
-
+export function TaskStatusFilter({ value, onChange, disabled = false }) {
   return (
-    <div className="w-full min-w-0 sm:w-[160px]">
-      <ComboBox
-        value={value}
-        onChange={(next) => {
-          if (next) {
-            onChange(next);
-          }
-        }}
-        options={options}
-        disabled={disabled}
-        placeholder="Filter by status"
-        listTitle="Filter by status"
-        mode="value"
-      />
-    </div>
+    <FilterSelect
+      label="Status"
+      value={value}
+      onChange={onChange}
+      options={OPTIONS}
+      isActive={value !== DEFAULT_TASK_STATUS_FILTER}
+      disabled={disabled}
+    />
   );
 }

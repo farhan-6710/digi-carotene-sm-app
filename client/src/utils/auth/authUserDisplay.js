@@ -16,17 +16,6 @@ export function getUserDisplayName(user) {
   );
 }
 
-export function getUserInitials(user) {
-  const displayName = getUserDisplayName(user);
-  const parts = displayName.trim().split(/\s+/).filter(Boolean);
-
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  }
-
-  return displayName.slice(0, 2).toUpperCase();
-}
-
 export function getUserEmail(user) {
   return user?.email ?? "Not provided";
 }

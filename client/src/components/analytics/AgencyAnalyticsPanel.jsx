@@ -9,17 +9,17 @@ import {
   buildPlatformDistribution,
   buildStatusBreakdown,
 } from "@/utils/analytics/postsAnalyticsCompute";
-import { resolveDateFiltersRange } from "@/utils/shared/dateFiltersUtils";
+import { getPeriodRange } from "@/utils/shared/periodUtils";
 
 // The Agency tab: posts by month, status and platform
-export function AgencyAnalyticsPanel({ posts, filter, periodLabel }) {
+export function AgencyAnalyticsPanel({ posts, period, periodLabel }) {
   const view = useMemo(() => {
     return {
       statusBreakdown: buildStatusBreakdown(posts),
       platforms: buildPlatformDistribution(posts),
-      trend: buildMonthlyTrend(posts, resolveDateFiltersRange(filter)),
+      trend: buildMonthlyTrend(posts, getPeriodRange(period)),
     };
-  }, [posts, filter]);
+  }, [posts, period]);
 
   return (
     <PageContent className="space-y-6">

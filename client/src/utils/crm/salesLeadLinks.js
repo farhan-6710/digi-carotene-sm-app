@@ -2,9 +2,9 @@ import { format } from "date-fns";
 
 import { LEAD_PARAM } from "@/constants/crm/leadList";
 import { LEADS_LINK_DATE_PARAM } from "@/constants/crm/salesOverview";
-import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 
-// Leads list URL for a dashboard number (comma-separated multi values)
+// Leads list URL for a number of the sales report (comma-separated multi values)
 export function buildSalesLeadsLink(scope, options = {}) {
   const params = new URLSearchParams();
   const owners = options.ownerId ? [options.ownerId] : scope.filters.ownerIds;
@@ -26,5 +26,5 @@ export function buildSalesLeadsLink(scope, options = {}) {
   }
 
   const query = params.toString();
-  return query ? `${LEADS_MANAGEMENT_PATH}?${query}` : LEADS_MANAGEMENT_PATH;
+  return query ? `${LEADS_PATH}?${query}` : LEADS_PATH;
 }

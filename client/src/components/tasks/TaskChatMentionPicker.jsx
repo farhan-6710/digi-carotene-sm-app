@@ -30,7 +30,7 @@ export function TaskChatMentionPicker({
                   className={cn(
                     "flex w-full items-center px-3 py-2 text-left text-sm transition-colors",
                     index === highlightIndex
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-secondary text-secondary-foreground"
                       : "text-foreground hover:bg-muted",
                   )}
                   onMouseDown={(event) => {
@@ -59,7 +59,7 @@ export function TaskChatMentionPicker({
                 className={cn(
                   "flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors",
                   index === highlightIndex
-                    ? "bg-primary/10 text-primary"
+                    ? "bg-secondary text-secondary-foreground"
                     : "text-foreground hover:bg-muted",
                 )}
                 onMouseDown={(event) => {
@@ -77,7 +77,7 @@ export function TaskChatMentionPicker({
                       className={cn(
                         "rounded-full px-1.5 py-0.5 text-xs font-semibold",
                         index === highlightIndex
-                          ? "bg-primary/15 text-primary"
+                          ? "bg-secondary text-secondary-foreground"
                           : "bg-muted text-muted-foreground",
                       )}
                     >

@@ -16,18 +16,15 @@ export function TaskListFilters({
 }) {
   return (
     <TableFilters
-      title="Task filters"
       activeCount={statusFilter === DEFAULT_TASK_STATUS_FILTER ? 0 : 1}
       className="w-full"
       search={
-        <div className="w-full min-w-0 md:min-w-[200px] md:max-w-sm md:flex-1">
-          <TableSearchInput
-            value={searchQuery}
-            onChange={onSearchQueryChange}
-            placeholder="Search tasks"
-            disabled={isLoading}
-          />
-        </div>
+        <TableSearchInput
+          value={searchQuery}
+          onChange={onSearchQueryChange}
+          placeholder="Search tasks"
+          disabled={isLoading}
+        />
       }
     >
       <TaskStatusFilter value={statusFilter} onChange={onStatusFilterChange} disabled={isLoading} />

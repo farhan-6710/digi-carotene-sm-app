@@ -9,7 +9,6 @@ import {
 import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
-import { TableFilters } from "@/components/shared/TableFilters";
 import { cn } from "@/lib/utils";
 
 // The days of one ad, or its numbers split by age, gender or placement
@@ -35,18 +34,9 @@ export function AdDailyMetricsTable({
       }
       gridClass={gridClass}
       columns={[...leadingColumns, ...adMetricColumns]}
-      headerAside={
+      actions={
         showDemographicBreakdown ? (
-          <TableFilters
-            title="Breakdown"
-            activeCount={breakdowns.length > 0 ? 1 : 0}
-            className="w-full sm:w-72"
-          >
-            <DailyMetricsBreakdownSelect
-              value={breakdowns}
-              onChange={onBreakdownsChange}
-            />
-          </TableFilters>
+          <DailyMetricsBreakdownSelect value={breakdowns} onChange={onBreakdownsChange} />
         ) : undefined
       }
       isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
@@ -82,9 +72,7 @@ export function AdDailyMetricsTable({
                 gridClass,
               )}
             >
-              <div className="text-sm font-medium text-foreground">
-                {dayLabel(row.metric_date)}
-              </div>
+              <div className="text-sm font-medium text-foreground">{dayLabel(row.metric_date)}</div>
               <AdMetricCells metrics={row} currencyCode={currencyCode} />
             </div>
           ))}

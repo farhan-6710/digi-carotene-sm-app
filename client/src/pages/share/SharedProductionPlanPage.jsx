@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -22,7 +22,7 @@ export function SharedProductionPlanPage() {
   const error = shared.error?.message;
   const reload = () => void shared.refetch();
 
-  if (shared.isPending) return <DetailPageLoading />;
+  if (shared.isPending) return <DetailPageSkeleton />;
 
   if (!shared.data) {
     return (

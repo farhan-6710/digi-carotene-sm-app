@@ -98,7 +98,7 @@ export async function deleteLeadActivity(kind, id) {
   return res.data;
 }
 
-// Get the tasks, meetings and calls of every lead, for the Work panel: { tasks, meetings, calls }
+// Get the tasks, meetings and calls of every lead, for All activities of Follow-ups: { tasks, meetings, calls }
 export async function fetchLeadActivities() {
   const res = await axios({ url: API_URL.GET_LEAD_ACTIVITIES.url, method: API_URL.GET_LEAD_ACTIVITIES.type });
   return res.data;

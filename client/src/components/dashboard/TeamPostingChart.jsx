@@ -1,18 +1,17 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TeamPostingAreaChart } from "@/components/dashboard/TeamPostingAreaChart";
 import { TeamPostingGrowthBadge } from "@/components/dashboard/TeamPostingGrowthBadge";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { MonthSelector } from "@/components/shared/MonthSelector";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchPostedPostsForMonth } from "@/services/posts/postsService";
 import {
   buildPublishingComparisonChart,
   formatGrowthLabel,
   getFirstMonths,
-  toMonth,
 } from "@/utils/dashboard/publishingComparisonUtils";
 
 // Fetch the posts that were planned in a month and are posted
@@ -54,9 +53,9 @@ export function TeamPostingChart() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <MonthSelector {...primary} onSelect={(date) => setPrimary(toMonth(date))} />
+          <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
           <span className="text-xs text-muted-foreground">vs</span>
-          <MonthSelector {...compare} onSelect={(date) => setCompare(toMonth(date))} />
+          <PeriodPicker label="Second month" value={compare} onChange={setCompare} presets={[]} hasDates={false} />
           {growthLabel ? <TeamPostingGrowthBadge label={growthLabel} isUp={chart.growthPercent >= 0} /> : null}
         </div>
       </div>
@@ -69,7 +68,7 @@ export function TeamPostingChart() {
             points={chart.points}
             config={{
               currentMonth: { label: chart.primaryLabel, color: "var(--primary)" },
-              previousMonth: { label: chart.compareLabel, color: "var(--accent)" },
+              previousMonth: { label: chart.compareLabel, color: "var(--chart-2)" },
             }}
           />
         </div>

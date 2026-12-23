@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -49,7 +49,7 @@ export function TaskDetailTabs({ task, details }) {
 
   return (
     <div className="space-y-3">
-      <SegmentedControl
+      <ViewSwitch
         label="Task sections"
         items={details ? [TASK_DETAILS_TAB, ...tabs] : tabs}
         value={tab}

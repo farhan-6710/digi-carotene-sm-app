@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { ActiveAssignmentTag } from "@/components/team/ActiveAssignmentTag";
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { showToast } from "@/utils/shared/showToast";
@@ -50,7 +50,7 @@ export function TeamMemberAssignmentsCard({
           </div>
           {canManage ? (
             <Button onClick={onAssignClick}>
-              <Plus className="mr-2 size-4" />
+              <Plus />
               {assignLabel}
             </Button>
           ) : null}
@@ -72,7 +72,7 @@ export function TeamMemberAssignmentsCard({
         </div>
       </div>
 
-      <ConfirmationModal
+      <ConfirmDialog
         open={endingKey !== null}
         onOpenChange={() => setEndingKey(null)}
         title={endTitle}

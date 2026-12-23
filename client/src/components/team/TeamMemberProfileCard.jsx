@@ -26,14 +26,7 @@ export function TeamMemberProfileCard({ member }) {
   return (
     <div className="rounded-2xl border border-border bg-card">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border px-6 py-5">
-        <div>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Profile
-          </p>
-          <h2 className="mt-2 section-title">
-            {member.member_name}
-          </h2>
-        </div>
+        <h2 className="section-title">Profile</h2>
         <span
           className={cn(
             "inline-flex rounded-full px-3 py-1 text-xs font-semibold",

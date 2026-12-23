@@ -6,17 +6,16 @@ import {
   PROJECT_COMMITMENTS_TABLE,
 } from "@/constants/projects/projectCommitmentsTable";
 import { ProjectCommitmentCells } from "@/components/projects/ProjectCommitmentCells";
-import { DateFilters } from "@/components/shared/DateFilters";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { TableFilters } from "@/components/shared/TableFilters";
 import { cn } from "@/lib/utils";
 
 // How many posts of each type are promised for every project
 export function ProjectCommitmentsTable({
   rows,
   isLoading = false,
-  dateFilterProps,
+  periodProps,
   viewAllPath,
   title = PROJECT_COMMITMENTS_TABLE.title,
   description = PROJECT_COMMITMENTS_TABLE.description,
@@ -35,27 +34,16 @@ export function ProjectCommitmentsTable({
       isLoading={isLoading}
       isEmpty={rows.length === 0}
       paginated={paginated}
-      filters={filters}
-      headerAside={
-        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
-          {dateFilterProps ? (
-            <TableFilters
-              title="Date filters"
-              activeCount={1}
-              className="w-full sm:w-auto"
-            >
-              <DateFilters {...dateFilterProps} />
-            </TableFilters>
-          ) : null}
+      actions={
+        <>
+          {filters}
+          {periodProps ? <PeriodPicker {...periodProps} /> : null}
           {viewAllPath ? (
-            <Link
-              to={viewAllPath}
-              className="text-sm font-medium text-primary hover:underline"
-            >
+            <Link to={viewAllPath} className="text-sm font-medium text-primary hover:underline">
               View all <span aria-hidden="true">↗</span>
             </Link>
           ) : null}
-        </div>
+        </>
       }
     >
       {rows.map((row, index) => (
@@ -74,9 +62,7 @@ export function ProjectCommitmentsTable({
                 <span
                   className={cn(
                     "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                    index === 0
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground",
+                    index === 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
                   )}
                 >
                   {index + 1}
@@ -85,20 +71,12 @@ export function ProjectCommitmentsTable({
               <span className="truncate">{row.projectName}</span>
             </div>
             {row.clientName ? (
-              <p
-                className={cn(
-                  "mt-0.5 truncate text-xs text-muted-foreground",
-                  showRank && "pl-7",
-                )}
-              >
+              <p className={cn("mt-0.5 truncate text-xs text-muted-foreground", showRank && "pl-7")}>
                 {row.clientName}
               </p>
             ) : null}
           </div>
-          <ProjectCommitmentCells
-            row={row}
-            emphasize={showRank && index === 0}
-          />
+          <ProjectCommitmentCells row={row} emphasize={showRank && index === 0} />
         </DataTableRow>
       ))}
     </DataTable>

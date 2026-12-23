@@ -11,10 +11,7 @@ import { mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics"
 export function GrowthPostProfileCard({ post, username }) {
   const mediaTypeLabel = mapDbMediaTypeToUi(post.media_type);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const postedOnInstagram = format(
-    new Date(post.created_at),
-    "MMM d, yyyy 'at' h:mm a",
-  );
+  const postedOnInstagram = format(new Date(post.created_at), "MMM d, yyyy 'at' h:mm a");
 
   const details = [
     { label: "Account", value: `@${username}` },
@@ -33,29 +30,16 @@ export function GrowthPostProfileCard({ post, username }) {
             className="size-24 shrink-0 overflow-hidden rounded-xl bg-muted transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
             aria-label="View larger image"
           >
-            <img
-              src={post.post_thumbnail}
-              alt=""
-              className="size-full object-cover"
-            />
+            <img src={post.post_thumbnail} alt="" className="size-full object-cover" />
           </button>
         ) : (
-          <div
-            className="size-24 shrink-0 rounded-xl bg-muted"
-            aria-hidden
-          />
+          <div className="size-24 shrink-0 rounded-xl bg-muted" aria-hidden />
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-muted-foreground">
-            Post details
-          </p>
-          <h2 className="mt-2 section-title">
-            {mediaTypeLabel} post
-          </h2>
+          <h2 className="section-title">Post details</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Total reach, views, and engagement this post has earned since it was
-            published.
+            Total reach, views, and engagement this post has earned since it was published.
           </p>
         </div>
       </div>
@@ -74,20 +58,12 @@ export function GrowthPostProfileCard({ post, username }) {
 
       <div className="divide-y divide-border/60">
         {details.map((detail) => (
-          <GrowthDetailRow
-            key={detail.label}
-            label={detail.label}
-            value={detail.value}
-          />
+          <GrowthDetailRow key={detail.label} label={detail.label} value={detail.value} />
         ))}
 
         <div className="px-4 py-3 sm:px-5">
-          <p className="text-xs font-medium text-muted-foreground">
-            Caption
-          </p>
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
-            {post.caption}
-          </p>
+          <p className="text-xs font-medium text-muted-foreground">Caption</p>
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">{post.caption}</p>
         </div>
       </div>
 

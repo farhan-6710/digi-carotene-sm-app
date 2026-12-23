@@ -1,4 +1,4 @@
-import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { Switch } from "@/components/ui/switch";
@@ -16,30 +16,32 @@ export function ClientsTableFilters({
   bulkBar,
 }) {
   return (
-    <TableFilters
-      title="Client filters"
-      activeCount={(statusFilter !== "active" ? 1 : 0) + (renewalOnly ? 1 : 0)}
-      leading={bulkBar}
-      search={
-        <TableSearchInput
-          value={searchQuery}
-          onChange={onSearchQueryChange}
-          placeholder="Search clients"
+    <>
+      {bulkBar}
+      <TableFilters
+        activeCount={(statusFilter !== "active" ? 1 : 0) + (renewalOnly ? 1 : 0)}
+        search={
+          <TableSearchInput
+            value={searchQuery}
+            onChange={onSearchQueryChange}
+            placeholder="Search clients"
+            disabled={isLoading}
+          />
+        }
+      >
+        <FilterSelect
+          label="Status"
+          value={statusFilter}
+          onChange={onStatusFilterChange}
+          options={ACTIVE_STATUS_FILTER_OPTIONS}
+          isActive={statusFilter !== "active"}
           disabled={isLoading}
         />
-      }
-    >
-      <ActiveStatusFilter
-        value={statusFilter}
-        onChange={onStatusFilterChange}
-        options={ACTIVE_STATUS_FILTER_OPTIONS}
-        disabled={isLoading}
-        placeholder="Filter clients"
-      />
-      <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm text-foreground">
-        <Switch checked={renewalOnly} onCheckedChange={onRenewalOnlyChange} disabled={isLoading} />
-        Renewal in next 30 days
-      </label>
-    </TableFilters>
+        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm text-foreground">
+          <Switch checked={renewalOnly} onCheckedChange={onRenewalOnlyChange} disabled={isLoading} />
+          Renewal in next 30 days
+        </label>
+      </TableFilters>
+    </>
   );
 }

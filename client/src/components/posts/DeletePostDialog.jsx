@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deletePost } from "@/services/posts/postsService";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Remove post?"

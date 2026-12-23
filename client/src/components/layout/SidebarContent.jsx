@@ -1,50 +1,35 @@
-import { SidebarLogo } from "@/components/layout/SidebarLogo";
-import { SidebarGroup } from "@/components/layout/SidebarGroup";
-import { SidebarLink } from "@/components/layout/SidebarLink";
-import { SidebarQuickAction } from "@/components/layout/SidebarQuickAction";
-import { cn } from "@/lib/utils";
-import { usePageTransition } from "@/providers/pageTransitionContext";
-import { resolveActiveNavPath } from "@/utils/layout/sidebarActiveLink";
-import { routePath } from "@/utils/layout/routePath";
+import { useLocation } from "react-router";
 
-// Everything in the sidebar: logo, links and the card at the bottom
-export function SidebarContent({
-  config,
-  collapsed,
-  onNavigate,
-}) {
-  const { activePath } = usePageTransition();
-  const activeNavPath = resolveActiveNavPath(activePath, config.nav);
+import { SidebarLink } from "@/components/layout/SidebarLink";
+import { SidebarLogo } from "@/components/layout/SidebarLogo";
+import { cn } from "@/lib/utils";
+import { isLinkOpen } from "@/utils/layout/openLink";
+
+// Everything in the sidebar: the logo and the links under their headings. Collapsed, a line stands for each heading
+export function SidebarContent({ homePath, portalLabel, sidebar, isCollapsed, onNavigate }) {
+  const { pathname } = useLocation();
 
   return (
-    <div className="flex h-full flex-col">
-      <SidebarLogo config={config} collapsed={collapsed} onNavigate={onNavigate} />
-
-      <nav className={cn("min-h-0 flex-1 space-y-1.5 overflow-y-auto", collapsed ? "p-3" : "p-4")}>
-        {config.nav.map((item) =>
-          item.children && item.children.length > 0 ? (
-            <SidebarGroup
-              key={item.to}
-              item={item}
-              collapsed={collapsed}
-              activePath={activePath}
-              onNavigate={onNavigate}
-            />
-          ) : (
-            <SidebarLink
-              key={item.to}
-              item={item}
-              isActive={routePath(item.to) === activeNavPath}
-              collapsed={collapsed}
-              onNavigate={onNavigate}
-            />
-          ),
-        )}
+    <div className="flex h-full min-h-0 flex-col">
+      <SidebarLogo homePath={homePath} portalLabel={portalLabel} isCollapsed={isCollapsed} onNavigate={onNavigate} />
+      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-y-auto p-3">
+        {sidebar.map(({ heading, links }, index) => (
+          <div key={heading} className={cn("space-y-0.5", isCollapsed && index > 0 && "mt-2 border-t pt-2")}>
+            {heading ? (
+              <p className={isCollapsed ? "sr-only" : "px-3 pt-4 pb-1 text-xs text-muted-foreground"}>{heading}</p>
+            ) : null}
+            {links.map((link) => (
+              <SidebarLink
+                key={link.to}
+                link={link}
+                isOpen={isLinkOpen(link, pathname)}
+                isCollapsed={isCollapsed}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        ))}
       </nav>
-
-      {!collapsed && config.quickAction ? (
-        <SidebarQuickAction action={config.quickAction} onNavigate={onNavigate} />
-      ) : null}
     </div>
   );
 }

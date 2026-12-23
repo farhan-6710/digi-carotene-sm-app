@@ -30,31 +30,26 @@ export function DayPostsTable({ posts, projects, canDelete, filters }) {
       columns={columns}
       emptyMessage={DAY_POSTS_TABLE.emptyMessage}
       isEmpty={filteredPosts.length === 0}
-      headerAside={
-        canDelete ? (
-          <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} />
-        ) : null
-      }
-      filters={
-        <TableFilters
-          title="Day post filters"
-          activeCount={
-            filters.selectedClientIds.length +
-            filters.selectedProjectIds.length +
-            (statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0)
-          }
-          filterCount={3}
-          className="w-full"
-        >
-          <ClientProjectFilters
-            projects={projects}
-            selectedClientIds={filters.selectedClientIds}
-            selectedProjectIds={filters.selectedProjectIds}
-            onClientChange={filters.setSelectedClientIds}
-            onProjectChange={filters.setSelectedProjectIds}
-          />
-          <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
-        </TableFilters>
+      actions={
+        <>
+          {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
+          <TableFilters
+            activeCount={
+              filters.selectedClientIds.length +
+              filters.selectedProjectIds.length +
+              (statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0)
+            }
+          >
+            <ClientProjectFilters
+              projects={projects}
+              selectedClientIds={filters.selectedClientIds}
+              selectedProjectIds={filters.selectedProjectIds}
+              onClientChange={filters.setSelectedClientIds}
+              onProjectChange={filters.setSelectedProjectIds}
+            />
+            <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
+          </TableFilters>
+        </>
       }
     >
       {filteredPosts.map((post) => (

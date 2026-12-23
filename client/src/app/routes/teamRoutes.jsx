@@ -1,77 +1,79 @@
-import { LegacyTasksRedirect } from "@/app/routes/LegacyTasksRedirect";
-import { Navigate } from "react-router";
-
 import * as P from "@/app/routes/teamPages";
-import { teamGrowthChildRoutes } from "@/app/routes/growthRoutes";
+import { adsRoutes, socialMediaRoutes } from "@/app/routes/growthRoutes";
+import { CrmRoute } from "@/components/auth/CrmRoute";
 import { TeamIndexRedirect } from "@/components/auth/TeamIndexRedirect";
 import { TeamRoute } from "@/components/auth/TeamRoute";
-import { CrmRoute } from "@/components/auth/CrmRoute";
-import { CrmLayout } from "@/components/crm/CrmLayout";
-import { CRM_TRANSITION_HANDLE } from "@/constants/crm/navigation";
-import { TODAY_PATH, WON_LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
-// CRM tabs share one header (CrmLayout); the lead page sits outside it with its own back link.
-const crmTabRoutes = [
-  { path: "today", element: <P.TodayPage /> },
-  { path: "leads", element: <P.LeadsManagementPage /> },
-  { path: "board", element: <P.LeadsBoardPage /> },
-  { path: "meetings", element: <P.MeetingsPage /> },
-  { path: "overview", element: <P.OverviewPage /> },
-  { path: "settings", element: <P.CrmSettingsPage /> },
-];
-
+// The pages about sales, only for roles that may read the CRM
 const crmRoutes = [
-  { index: true, element: <Navigate to="today" replace /> },
-  { element: <CrmLayout />, handle: CRM_TRANSITION_HANDLE, children: crmTabRoutes },
+  { path: "follow-ups", element: <P.FollowUpsPage /> },
+  { path: "leads", element: <P.LeadsPage /> },
+  { path: "leads/board", element: <P.LeadsBoardPage /> },
   { path: "leads/:leadId", element: <P.LeadDetailPage /> },
-  { path: "won", element: <Navigate to={WON_LEADS_PATH} replace /> },
-  { path: "my-day", element: <Navigate to={TODAY_PATH} replace /> },
-  { path: "contact", element: <Navigate to={WON_LEADS_PATH} replace /> },
+  { path: "meetings", element: <P.MeetingsPage /> },
+  { path: "reports/sales", element: <P.SalesReportPage /> },
+  { path: "settings/crm", element: <P.CrmSettingsPage /> },
 ];
 
+// The pages with the button of Pulse, the assistant
+const pulseRoutes = [
+  { path: "social-media", children: socialMediaRoutes },
+  { path: "ads", children: adsRoutes },
+  { path: "reports/client-report", element: <P.ClientReportPdfPage /> },
+  { path: "settings/connected-accounts", element: <P.ConnectedAccountsPage /> },
+];
+
+// Everything else, in the order of the sidebar
 const teamPageRoutes = [
   { index: true, element: <TeamIndexRedirect /> },
-  { path: "dashboard", element: <P.TeamDashboardPage /> },
-  { path: "growth-and-analytics", element: <P.GrowthAnalyticsOutlet />, children: teamGrowthChildRoutes },
-  { path: "posts-management", element: <P.PostsManagementPage /> },
-  { path: "posts-management/day/:date", element: <P.PostsDayPage /> },
-  { path: "posts-management/add-post", element: <P.AddPostsPage /> },
-  { path: "posts-management/:postId", element: <P.PostDetailPage /> },
-  { path: "notifications", element: <P.NotificationsPage /> },
-  { path: "post-approvals", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/notifications`} replace /> },
+  { path: "today", element: <P.TodayPage /> },
   { path: "tasks", element: <P.MyTasksPage /> },
-  { path: "tasks/all", element: <P.TasksManagementPage /> },
-  { path: "tasks/:taskId/subtasks/:subtaskId", element: <P.TaskPage /> },
+  { path: "tasks/all", element: <P.AllTasksPage /> },
+  { path: "tasks/to-dos", element: <P.TodosPage /> },
   { path: "tasks/:taskId", element: <P.TaskPage /> },
-  { path: "tasks-management/*", element: <LegacyTasksRedirect /> },
-  { path: "crm", element: <CrmRoute />, children: crmRoutes },
-  { path: "production-planner", element: <P.ProductionPlannerPage /> },
-  { path: "production-planner/:planId", element: <P.ProductionPlanDetailPage /> },
-  { path: "shoot-bookings", element: <P.ShootBookingsPage /> },
-  { path: "projects-management", element: <P.ProjectsManagementPage /> },
-  { path: "projects-management/:projectId", element: <P.ProjectDetailPage /> },
-  { path: "project-commitments", element: <P.ProjectCommitmentsPage /> },
-  { path: "other-projects-management", element: <P.OtherProjectsManagementPage /> },
-  { path: "other-projects-management/:projectId", element: <P.OtherProjectDetailPage /> },
-  { path: "dev-projects-management", element: <P.DevProjectsManagementPage /> },
-  { path: "dev-projects-management/:projectId", element: <P.DevProjectDetailPage /> },
-  { path: "clients-management", element: <P.ClientsManagementPage /> },
-  { path: "clients-management/:clientId", element: <P.ClientDetailPage /> },
-  { path: "team-management", element: <P.TeamManagementPage /> },
-  { path: "team-management/:memberId", element: <P.TeamMemberDetailPage /> },
-  { path: "analytics", element: <P.AnalyticsPage /> },
-  { path: "reports", element: <P.ReportsPage /> },
+  { path: "tasks/:taskId/subtasks/:subtaskId", element: <P.TaskPage /> },
+  { path: "posts", element: <P.PostsPage /> },
+  { path: "posts/add", element: <P.AddPostsPage /> },
+  { path: "posts/day/:date", element: <P.PostsDayPage /> },
+  { path: "posts/:postId", element: <P.PostDetailPage /> },
+  { path: "plans", element: <P.ProductionPlansPage /> },
+  { path: "plans/:planId", element: <P.ProductionPlanDetailPage /> },
+  { path: "shoots", element: <P.ShootsPage /> },
+  { path: "clients", element: <P.ClientsPage /> },
+  { path: "clients/:clientId", element: <P.ClientDetailPage /> },
+  { path: "projects", element: <P.SocialMediaProjectsPage /> },
+  { path: "projects/commitments", element: <P.ProjectCommitmentsPage /> },
+  { path: "projects/development", element: <P.DevelopmentProjectsPage /> },
+  { path: "projects/development/:projectId", element: <P.DevProjectDetailPage /> },
+  { path: "projects/other", element: <P.OtherProjectsPage /> },
+  { path: "projects/other/:projectId", element: <P.OtherProjectDetailPage /> },
+  { path: "projects/:projectId", element: <P.ProjectDetailPage /> },
+  { path: "reports/posts", element: <P.PostsReportPage /> },
+  { path: "reports/clients", element: <P.ClientsReportPage /> },
+  { path: "reports/team", element: <P.TeamReportPage /> },
+  { path: "team", element: <P.TeamPage /> },
+  { path: "team/:memberId", element: <P.TeamMemberDetailPage /> },
+  { path: "settings/general", element: <P.GeneralSettingsPage /> },
+  { path: "settings/audit-log", element: <P.AuditLogPage /> },
+  { path: "notifications", element: <P.NotificationsPage /> },
   { path: "account", element: <P.AccountPage /> },
-  { path: "profile", element: <Navigate to={`${TEAM_PORTAL_BASE_PATH}/account`} replace /> },
-  { path: "settings", element: <P.SettingsPage /> },
 ];
 
-// Team portal (`/team-portal/*`).
+// Team portal (`/team-portal/*`). Old addresses redirect in OldAddressRedirect
 export const teamRoutes = {
   path: TEAM_PORTAL_BASE_PATH,
   element: <TeamRoute />,
   errorElement: <RouteErrorPage />,
-  children: [{ element: <P.TeamLayout />, children: teamPageRoutes }],
+  children: [
+    {
+      element: <P.TeamLayout />,
+      children: [
+        ...teamPageRoutes,
+        { element: <P.PagesWithPulse />, children: pulseRoutes },
+        { element: <CrmRoute />, children: crmRoutes },
+      ],
+    },
+  ],
 };

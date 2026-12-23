@@ -1,6 +1,15 @@
 # Design
 
-Visual and UX system for both portals. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). UI rules: [RULES.md](./RULES.md#ui).
+The rules for every screen of both portals and the website. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). Code rules: [RULES.md](./RULES.md#ui).
+
+## Direction: the stencil
+
+The letters in the logo are narrow, bold and cut by clean lines. The app picks up both.
+
+- **Type:** one font, Archivo. Narrow and heavy for page titles, section titles and big numbers. Normal width for everything you read. No capital letters for labels.
+- **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
+- **Orange means "this waits for you", and nothing else.** Teal is for actions and progress. Red is for late, errors and delete.
+- **Lines, not shadows.** Only what floats has a shadow. Only people are round.
 
 ## Logo
 
@@ -19,69 +28,146 @@ The logos are transparent and work in light and dark. In the app, take the path 
 
 ## Tokens
 
-Brand values (name, colours, fonts): `client/brand_manifest.js`. Tokens live in `client/src/index.css` (`:root` and `.dark`) and mirror the manifest's colours and fonts: change both together. Never hard-code hex values in components.
+They are in `client/src/index.css`, for light and dark. The brand colours and the font are also in `client/brand_manifest.js`: change both together. Components never use a fixed colour, such as `amber-500` or a hex value. The only exceptions are the colours of the social platforms and the drawn browser window on the home page.
 
 | Token | Use |
 |-------|-----|
-| `--primary` | buttons, links, active nav |
-| `--chart-1…5` | Recharts series, in order |
-| `--status-*` | post and task status colours |
-| `--radius` | `0.5rem` |
+| `primary` | filled buttons, links, the active choice. One step darker than the logo, so that text is readable |
+| `brand` | the teal of the logo: bars, lines, focus ring |
+| `secondary` | the light teal behind a chosen or hovered row. Use it with `secondary-foreground`, not `primary` text on a tint |
+| `attention`, `attention-text`, `attention-soft`, `attention-line` | what waits for the person looking: block or dot, text, background, edge |
+| `destructive` | late, errors, delete |
+| `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
+| `foreground`, `muted-foreground` | text, secondary text |
+| `border`, `input`, `track` | lines, the edge of a field, the empty part of a bar |
+| `status-*` | the colour of a post or task status, for text and for a tint of 10% behind it |
+| `chart-1` to `chart-5` | chart series, in this order. Never orange |
 
-Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` toggles `.dark` and stores the choice in `localStorage`.
+- Text has a contrast of at least 4.5 on its background. Never show something by colour alone.
+- Theme: `ThemeProvider` switches `.dark` and remembers the choice.
+
+## Sizes
+
+| What | Size |
+|------|------|
+| Page title, section title, headline number | `page-title`, `section-title`, `big-number` |
+| Normal text, small text | `text-sm` (15 px), `text-xs` (13 px). Nothing is smaller |
+| Button, Input, Select, ComboBox, DatePicker | 40 px |
+| The same inside rows, toolbars and filters | 34 px: `size="sm"`, for an icon `size="icon-sm"` |
+| Corners | 6 px for controls (`rounded-md`), 10 px for cards (`rounded-xl`), round for people |
+| Shadow | `shadow-floating`, only for what floats |
+
+- A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
+- A card is `rounded-xl border bg-card`, with 16 px inside on a phone and 20 px on a computer.
+- Numbers have the same width everywhere, so columns line up.
+- Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
+
+## Page, sheet or popup
+
+| Use | For | Examples |
+|-----|-----|----------|
+| **Page** | a place you go to and may link to | a client, a task, adding several posts |
+| **Sheet** | work on one record without losing the list. From the right, full screen on a phone | task details, add and edit forms, history, filters on a phone |
+| **Popup** | one short decision | delete, reason for a lost lead, reschedule |
+
+- A sheet never opens another sheet. A popup never holds a form with more than three fields.
+- Delete is in the "More" menu of a record, never inside its edit form.
+- A sheet with unsaved changes asks before it closes.
+- Older forms still open in a popup. Build new ones, and every form you touch, with `FormSheet`.
 
 ## Components
 
-- Primitives: shadcn (`radix-nova` style, neutral base, CSS variables) in `client/src/components/ui/`. Add new ones with the shadcn CLI; keep them unmodified where possible. `components/ui/` holds shadcn files only.
-- App building blocks in `client/src/components/shared/`: `PageHeader`, `StatsCards`, `DataTable` + `TablePagination`, `UnderlineTabs`, `SegmentedControl`, `ProfileCardHeader`, `BackLinkButton`, `TableFilters` + `TableSearchInput`, `DatePicker`, `DateRangePicker`, `ErrorBanner`, `LoadingSpinner`, `DetailPageLoading`, `VirtualizedList`, `ConfirmationModal`, `UserAvatar`.
-- The frame around every page in `client/src/components/layout/`: `SidebarLayout`, `Sidebar`, `HeaderSearch`, `HeaderAccountMenu`, `PageLayout`, `PageContent`, `PageTransition`, `SignOutConfirmationModal`.
-- Form controls in `client/src/components/shared/`: `ComboBox`, `MultiSelect`, `MonthSelector`, `PasswordInput`, `TagInput` (tags or email addresses). A control used by one area lives in that area's folder (for example `components/crm/LeadSelectField`).
-- Icons: `lucide-react` only.
-- Charts: Recharts through shadcn `chart.jsx`. Shared: `ChartCard`, `DonutChart`, `HorizontalBarChart` in `components/shared/`.
-- Toasts: `sonner` through `showToast`.
+Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we use. Our own shared parts are in `client/src/components/shared/`. A part that one area uses lives in the folder of that area. Icons: `lucide-react`. Toasts: `showToast`.
+
+**Top of a page**
+
+| Component | When |
+|-----------|------|
+| `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another |
+| `SectionHeading` | the title of a part of the page that is not a card |
+| `PageTabs` | parts of a page that have their own address. `items: { id, label, to, icon }` |
+| `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }`, `size="sm"` in cards and forms |
+| `BackLink` | only where a page has no `PageHeader`, such as a task |
+
+**Choose what is shown**
+
+| Component | When |
+|-----------|------|
+| `TableFilters` | above every list. `search` stays visible, the `children` open with the Filter button. `activeCount` is the number of set filters, without the search |
+| `TableSearchInput` | the search in it |
+| `FilterSelect`, `FilterMenu` | one filter with one choice, or with several. The button says "Status: Active", so it needs no label |
+| `PeriodPicker` | every period. With `usePeriod()` pass `{...periodProps}`. Hide a part with `presets={[]}`, `hasMonths={false}` or `hasDates={false}` |
+
+**Show data**
+
+| Component | When |
+|-----------|------|
+| `DataTable` | every list of records. Details below |
+| `StatsCards` | the headline numbers of a page: `cards: { id, label, value, description, href, delta, deltaLabel, trend }` |
+| `StatusLabel` | every status. Details below |
+| `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
+| `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |
+| `SocialProfileLinks`, `EmptyCell` | links to social profiles, "—" in an empty cell |
+| `VirtualizedList` | very long lists and board columns |
+
+**Forms and questions**
+
+| Component | When |
+|-----------|------|
+| `FormSheet` | add and edit forms. Details below |
+| `ConfirmDialog` | before every delete and other steps that cannot be undone. `BulkDeleteBar` for several rows |
+| `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput`, `ActiveStatusSwitchField` | fields. Text fields use `ui/input`, a text area uses `formFieldClassName` |
+
+**Loading and errors:** `LoadingSkeleton`, `RowsSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`, `FullPageSpinner`, `LoadingSpinner`, `ErrorBanner`.
+
+### DataTable
+
+- A row is one `grid` element with one cell for every column, in the same order, and `px-4 py-3 sm:px-5`. Use `DataTableRow` when the row opens a page.
+- On a phone each row becomes a card by itself: check box, name and buttons on the first line, the other columns below with their names. So a cell never writes its own column name, and a pill stands inside a cell, it is not the cell. `mobileContent` replaces the cards when a list needs something special.
+- The column of the buttons is called "Actions" or has an empty label.
+- `actions` holds the filters and buttons next to the title, `count` the number of rows. 30 rows on a page, unless `paginated={false}`.
+- `contentMinWidthPx` is for tables with many columns: they scroll sideways on a computer.
+- `RowEditButton` is for tables whose rows open no page.
+
+### StatusLabel
+
+- With steps: `<StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} needsYou={…} />`. The steps are in `POST_STEPS`, `TASK_STEPS` and `LEAD_STEPS`, in the constants of their areas.
+- Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
+- `needsYou` makes the next block orange. Pass it only when the person looking has to act.
+
+### FormSheet
+
+```jsx
+{isFormOpen ? <RuleFormSheet rule={rule} onClose={() => setIsFormOpen(false)} /> : null}
+```
+
+- The form component holds the values and the `useMutation`, and returns a `FormSheet` with `title`, `hasUnsavedChanges`, `isSaving`, `canSave`, `saveLabel`, `onSave`, `onClose` and the fields.
+- It is on the page only while it is open, so it starts fresh every time.
+- Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
+- Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.
 
 ## Patterns
 
-| Need | Use |
-|------|-----|
-| Placeholder rows that fill the screen | `utils/shared/skeletonRowCount` |
-| Card header with actions | `ProfileCardHeader` |
-| Pencil in a clickable row, empty cell, mobile column label | `RowEditButton`, `EmptyCell`, `MobileColumnLabel` |
-| Picture of the signed-in user | `UserAvatar`: shows the initials when the picture cannot load |
-| Task assignee text and badges | `formatAssigneeLabel`, `TaskPriorityBadge`, `TaskStatusBadge` |
-| Page title + actions | `PageHeader` |
-| Section with tabs that share one header (e.g. CRM) | Layout route renders the header + `UnderlineTabs` once and an `<Outlet />`; give it `handle: { transitionKey }` so tab switches do not re-animate the header. Child pages wrap their body in a section component that portals actions into the header (`CrmLayout`, `CrmPageHeader`, `CrmSection`) |
-| Sub-pages of a record (detail tabs) | `UnderlineTabs` with `{ id, label, to }` items |
-| List of records | `DataTable` with `TablePagination` (30 per page). Pass `count` for the title badge, `headerAside` for view tools, `filters` for a filter row, `footer` for a hook-driven pager, `mobileContent` for cards below `md`. Rows pad `px-4 py-3 sm:px-5` |
-| Headline numbers | `StatsCards`: one card split into cells by hairlines. Same pattern by hand: `grid gap-px overflow-hidden rounded-xl border border-border bg-border` with `bg-card` cells |
-| Any pill switch (view mode, period, tabs, small filters) | `SegmentedControl`: one rounded pill, active option filled with primary; sizes `sm` (inside cards and dialogs), `md` (default, page toolbars), `lg` (page-header filter bars such as `DateFilters`); `children` adds a control after a divider (how `DateFilters` adds Date range). Do not hand-roll pill buttons |
-| Detail page | Top row: `BackLinkButton` left, period filter right. Profile card starts with `ProfileCardHeader` (eyebrow, title, actions on the right), then a hairline stat strip, then label / value rows |
-| Work list + summary | Main column plus a side column that is `lg:sticky lg:top-6` (CRM → Today) |
-| Filters | `TableFilters` / `MobileFilters` (sheet on mobile) + `TableSearchInput` |
-| Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
-| Dialog or side panel with a form | `XFormDialog` (panel: `XFormSheet`) around `XForm`. It can't be closed while it saves: the form's `useMutation` has `mutationKey: SAVE_FORM`, and the dialog asks `useIsMutating`. A dialog that owns its `useMutation` uses `isPending` |
-| Two fields next to each other in a form that can be narrow | `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`) |
-| Destructive action | `ConfirmationModal` (sign out: `SignOutConfirmationModal` + `useSignOutConfirm`) |
-| Loading | `LoadingSkeleton` (phantom-ui) around the content (tables fill the screen via `skeletonRowCount`); `LoadingSpinner` / `DetailPageLoading` for buttons and route checks. A refetch keeps the current content on screen; a write shows a small spinner on the row or button it changes |
-| Error | `ErrorBanner` + `showToast("error", …)`; both reword raw database and network errors (`constants/shared/friendlyErrors`). When a list fails to load, hide it (`error && rows.length === 0`) so it never says "No … yet". Option lists toast a failed load and retry on the next open (`usePickerOptions`). "Try again" loads the data again |
-| Empty | Short sentence + primary action when the user can create one (`DataTable` `emptyAction`, shown only when nothing is filtered) |
+| State | What the person sees |
+|-------|----------------------|
+| Loading | `LoadingSkeleton` in the shape of the page. A reload keeps the content on the screen |
+| Error | `ErrorBanner` with "Try again". What did not load is hidden, and a number shows "—", never "0" or "nothing here". Raw errors are reworded in `constants/shared/friendlyErrors`. A choice list shows a toast and tries again when it is opened again (`usePickerOptions`) |
+| Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches |
+| Saving | the button is disabled and shows a spinner. A sheet or popup stays open until it is done. A change in a row shows a small spinner on that row |
+| Saved | a toast, then the new data, then the sheet closes |
+| Failed | a toast with the message of the server. The sheet stays open |
 
-## Card style
-
-- Cards: `rounded-xl border border-border bg-card shadow-xs`. Card header bar: `border-b px-4 py-2.5 sm:px-5`, title `text-sm font-semibold`, optional count badge `rounded-full bg-muted px-2 py-0.5 text-xs`.
-- Field labels in strips and detail cards: `text-[11px] font-medium tracking-wide text-muted-foreground uppercase`.
-- Filter controls are compact: `h-8 rounded-lg text-xs` (`FILTER_TRIGGER_CLASS`; one choice → `FilterSelect` (shadcn Select), many → `FilterMenu` (checkbox popover); also `MonthSelector`, `DateRangePicker`). Filter selects carry a placeholder ("All clients"), not a label above. Less used filters go behind `TableFilters` `more` ("Filters · N" popover, sheet on mobile).
-- Buttons use the standard shape (no `rounded-full` pills, no extra shadow); `size="sm"` inside cards and card headers.
-- Active states use the primary colour sparingly: an underline (tabs), an inset bottom bar on a `bg-muted` cell (status strips), a flush rounded primary outline on hover for clickable strip cells (`STAT_CARD_HOVER_CLASS`: flush, with the strip's inner radius; a plain square ring gets clipped at the strip's rounded corners).
+- **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
+- **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
+- **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (CRM Today).
+- **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion
 
-- All values in `client/src/constants/layout/pageMotion.js` (`PAGE_MAIN_MOTION`, `SIDEBAR_MOTION`, `HEADER_MOTION`).
-- Route transitions: `PageTransitionProvider` + `TransitionLink`. Section stagger: `PageContent`.
-- No motion inside presentational components (e.g. stat cards).
+- A sheet slides in 0.2 seconds. Shared components have no other motion.
+- With reduced motion nothing moves: `index.css` switches off every CSS animation. An animation in JavaScript has to ask `REDUCED_MOTION_QUERY`.
+- The values for pages and the sidebar are in `constants/layout/pageMotion.js`.
 
-## Layout
+## Layout, navigation and header
 
-- Every portal page: sidebar + header (`SidebarLayout`, `Sidebar`). The sidebar collapses; **Compact sidebar** in Settings seeds the collapsed state.
-- Mobile first. `LoadingSkeleton` wraps content only while loading. Everything works at 375 px. The CRM board uses a per-card stage picker on mobile and drag-and-drop on desktop.
-- Spacing and type scale: Tailwind defaults. Do not add custom sizes for one screen.
+Every portal page has the sidebar and the header (`SidebarLayout`, `Sidebar`, in `components/layout/`). Tabs that share one header, such as the CRM, render it once in a layout route (`CrmLayout`). Session 3b of the redesign completes this part.

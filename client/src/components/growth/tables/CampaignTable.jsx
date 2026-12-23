@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 // A row for each campaign: its spend, its main number against the benchmark, and a link to its learning tab
 export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
-  const { buildCampaignDetailPath, buildCampaignTabPath } = useGrowthPaths();
+  const { buildCampaignDetailPath, buildCampaignLearningPath } = useGrowthPaths();
   const isGoogle = platform === "google_ads";
   const objectiveLabel = isGoogle ? "Campaign type" : "Objective";
 
@@ -62,7 +62,7 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
           <CampaignTableKpiCells row={row} currencyCode={currencyCode} />
           <div className="text-sm">
             <Link
-              to={buildCampaignTabPath(row.id, "learning", adAccountId)}
+              to={buildCampaignLearningPath(row.id, adAccountId)}
               className="capitalize text-primary hover:underline"
             >
               {row.learningMode ?? "open"}

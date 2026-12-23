@@ -12,31 +12,25 @@ export function ReportsTableRow({ post, clientName }) {
   return (
     <div
       className={cn(
-        "grid gap-3 px-4 py-3 sm:px-5 max-lg:space-y-2 lg:items-center lg:gap-4",
+        "grid items-center gap-4 px-4 py-3 sm:px-5",
         REPORTS_TABLE.gridClass,
       )}
     >
-      <div className="text-sm text-muted-foreground max-lg:hidden">
+      <div className="text-sm text-muted-foreground">
         {clientName}
       </div>
 
-      <div className="text-sm text-foreground max-lg:text-xs">
-        <span className="font-semibold text-muted-foreground lg:hidden">
-          DATE{" "}
-        </span>
+      <div className="text-sm text-foreground">
         {formatReportTableDate(post.to_be_posted_date)}
       </div>
 
-      <div className="text-sm text-muted-foreground max-lg:text-xs">
-        <span className="font-semibold text-muted-foreground lg:hidden">
-          TIME{" "}
-        </span>
+      <div className="text-sm text-muted-foreground">
         {post.to_be_posted_time}
       </div>
 
       <div>
         <span
-          className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusText[post.status]}`}
+          className={`inline-flex items-center gap-2 text-sm font-medium ${statusText[post.status]}`}
         >
           <span
             className={`size-2 rounded-full ${statusColors[post.status]}`}
@@ -45,10 +39,7 @@ export function ReportsTableRow({ post, clientName }) {
         </span>
       </div>
 
-      <div className="text-sm text-muted-foreground max-lg:text-xs">
-        <span className="font-semibold text-muted-foreground lg:hidden">
-          POSTED ON{" "}
-        </span>
+      <div className="text-sm text-muted-foreground">
         {formatPostedOn(post.posted_date, post.posted_time)}
       </div>
     </div>

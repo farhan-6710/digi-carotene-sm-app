@@ -55,16 +55,16 @@ export const QUALIFIED_STAGES = [
 ];
 
 export const STAGE_BADGE_CLASS = {
-  new: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  attempting: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
-  contacted: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  nurture: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
-  qualified: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  meeting: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
-  proposal_sent: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  negotiation: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
-  won: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  lost: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  new: "bg-status-scheduled/10 text-status-scheduled",
+  attempting: "bg-status-scheduled/10 text-status-scheduled",
+  contacted: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
+  nurture: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
+  qualified: "bg-status-approved/10 text-status-approved",
+  meeting: "bg-status-approved/10 text-status-approved",
+  proposal_sent: "bg-status-changes-suggested/10 text-status-changes-suggested",
+  negotiation: "bg-status-changes-suggested/10 text-status-changes-suggested",
+  won: "bg-status-done/10 text-status-done",
+  lost: "bg-destructive/10 text-destructive",
   junk: "bg-muted text-muted-foreground",
 };
 

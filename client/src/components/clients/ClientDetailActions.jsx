@@ -19,7 +19,7 @@ export function ClientDetailActions({ client, canEdit, onEdit, onOpenHistory }) 
     <div className="flex items-center gap-2">
       {canEdit ? (
         <Button type="button" onClick={onEdit}>
-          <Pencil className="mr-2 size-4" />
+          <Pencil />
           Edit Client
         </Button>
       ) : null}
@@ -32,12 +32,12 @@ export function ClientDetailActions({ client, canEdit, onEdit, onOpenHistory }) 
         <DropdownMenuContent align="end">
           {canInvite ? (
             <DropdownMenuItem onSelect={() => setIsInviteOpen(true)}>
-              <Mail className="mr-2 size-4" />
+              <Mail />
               Invite to portal
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuItem onSelect={onOpenHistory}>
-            <History className="mr-2 size-4" />
+            <History />
             History
           </DropdownMenuItem>
         </DropdownMenuContent>

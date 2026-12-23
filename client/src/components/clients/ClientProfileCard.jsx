@@ -50,12 +50,7 @@ export function ClientProfileCard({ client }) {
   return (
     <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
-        <p className="text-xs font-semibold text-muted-foreground">
-          Client profile
-        </p>
-        <h2 className="mt-2 section-title">
-          {client.client_name}
-        </h2>
+        <h2 className="section-title">Client profile</h2>
       </div>
 
       <div className="divide-y divide-border">

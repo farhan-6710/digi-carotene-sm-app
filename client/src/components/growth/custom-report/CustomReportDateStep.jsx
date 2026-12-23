@@ -3,7 +3,7 @@ import {
   CUSTOM_REPORT_MAX_DAYS,
   CUSTOM_REPORT_PERIOD_OPTIONS,
 } from "@/constants/growth/reports/customReport";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { DatePicker } from "@/components/shared/DatePicker";
 
 // Step 4: preset period or a custom date range
@@ -17,7 +17,7 @@ export function CustomReportDateStep({
       title="4. Date range"
       description={
         <>
-          Same windows as Content Performance / Campaign Analytics (max{" "}
+          Same periods as on Social media and Ads (max{" "}
           {CUSTOM_REPORT_MAX_DAYS} days). Organic totals are for posts{" "}
           <span className="text-foreground">published</span> in the range;
           ads use daily campaign metrics in the range.
@@ -25,7 +25,7 @@ export function CustomReportDateStep({
       }
     >
       <div className="mb-3">
-        <SegmentedControl label="Period" items={CUSTOM_REPORT_PERIOD_OPTIONS} value={values.periodId} onChange={onPeriodChange} size="sm" />
+        <ViewSwitch label="Period" items={CUSTOM_REPORT_PERIOD_OPTIONS} value={values.periodId} onChange={onPeriodChange} size="sm" />
       </div>
       {values.periodId === "custom" ? (
         <div className="grid max-w-xl gap-4 sm:grid-cols-2">

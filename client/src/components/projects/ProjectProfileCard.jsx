@@ -5,8 +5,7 @@ import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { projectProfileStatItems } from "@/constants/projects/projectProfileStats";
 import { ProjectTeamMemberAvatars } from "@/components/projects/ProjectTeamMemberAvatars";
 import { cn } from "@/lib/utils";
-import { ProfileCardHeader } from "@/components/shared/ProfileCardHeader";
-import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons";
+import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 
 // The details of a social media project: client, team, dates, status and promised posts
 export function ProjectProfileCard({
@@ -14,7 +13,6 @@ export function ProjectProfileCard({
   postStats,
   teamMembers,
   hideClientLink = false,
-  actions,
 }) {
   const clientName = project.clients?.client_name ?? "—";
 
@@ -43,7 +41,7 @@ export function ProjectProfileCard({
     },
     {
       label: "Socials",
-      value: <SocialPlatformButtons socials={project.socials} />,
+      value: <SocialProfileLinks socials={project.socials} />,
     },
     {
       label: "Start date",
@@ -65,8 +63,6 @@ export function ProjectProfileCard({
 
   return (
     <div className="rounded-xl border border-border bg-card">
-      <ProfileCardHeader eyebrow="Project profile" title={project.project_name} actions={actions} />
-
       <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
         {projectProfileStatItems.map((item) => (
           <div key={item.label} className="bg-card px-4 py-3 sm:px-5">

@@ -6,14 +6,13 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { PostContentDetails } from "@/components/posts/PostContentDetails";
-import { PostDetailBackButton } from "@/components/posts/PostDetailBackButton";
 import { PostDetailSummary } from "@/components/posts/PostDetailSummary";
 import { PostFormDialog } from "@/components/posts/PostFormDialog";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { buildPostsDayPath, buildPostsManagementPath, POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
+import { buildPostsDayPath, buildPostsPath, POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchPost } from "@/services/posts/postsService";
@@ -35,10 +34,18 @@ export function PostDetailPage() {
   const error = postQuery.error?.message;
   const retry = () => void postQuery.refetch();
 
+  // Back goes to the previous page. Opened from a link there is none, so it goes to `path`
+  const backTo = (path, label) => ({
+    to: path,
+    label,
+    onClick: (event) => {
+      event.preventDefault();
+      goBack(navigate, location, path);
+    },
+  });
+
   if (postQuery.isPending) {
-    return (
-      <DetailPageLoading backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />} />
-    );
+    return <DetailPageSkeleton back={backTo(POSTS_PATH, "Back to calendar")} />;
   }
 
   if (!post) {
@@ -47,7 +54,7 @@ export function PostDetailPage() {
         <PageHeader
           heading="Post"
           description="Post details and schedule."
-          backButton={<PostDetailBackButton fallbackTo={POSTS_MANAGEMENT_PATH} label="Back to calendar" />}
+          back={backTo(POSTS_PATH, "Back to calendar")}
         />
         <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
       </section>
@@ -65,15 +72,15 @@ export function PostDetailPage() {
       <PageHeader
         heading={post.post_title?.trim() || "Untitled post"}
         description={`Scheduled for ${format(day, "MMMM d, yyyy")}.`}
-        backButton={<PostDetailBackButton fallbackTo={dayPath} label="Back" />}
+        back={backTo(dayPath, "Back")}
         actions={
           <>
             <Button asChild variant="outline">
-              <Link to={buildPostsManagementPath(day)}>Calendar</Link>
+              <Link to={buildPostsPath(day)}>Calendar</Link>
             </Button>
             {can("posts.update") ? (
               <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
-                <Pencil className="mr-2 size-4" />
+                <Pencil />
                 Edit
               </Button>
             ) : null}

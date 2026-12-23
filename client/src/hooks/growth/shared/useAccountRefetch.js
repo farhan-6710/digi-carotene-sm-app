@@ -27,7 +27,7 @@ export function useAccountRefetch() {
 
   function refetchOrganic(account) {
     if (account.platform !== "instagram") {
-      showToast("info", "Refetch for Facebook Pages is not available yet. Use Manage Accounts to reconnect.");
+      showToast("info", "Refetch for Facebook Pages is not available yet. Use Connected accounts to reconnect.");
       return;
     }
     refetchMutation.mutate({ sync: syncOrganicAccount, account });

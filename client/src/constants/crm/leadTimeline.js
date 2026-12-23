@@ -36,12 +36,12 @@ export const TIMELINE_EMPTY_MESSAGES = {
 
 // Icon chip colour per timeline kind; system rows stay muted so people's work stands out
 export const TIMELINE_ICON_CLASS = {
-  note: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  call: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  meeting: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
-  task: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  follow_up: "bg-primary/15 text-primary",
-  attachment: "bg-slate-500/15 text-slate-700 dark:text-slate-300",
+  note: "bg-status-changes-suggested/10 text-status-changes-suggested",
+  call: "bg-status-scheduled/10 text-status-scheduled",
+  meeting: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
+  task: "bg-status-done/10 text-status-done",
+  follow_up: "bg-secondary text-secondary-foreground",
+  attachment: "bg-muted text-foreground",
   stage: "bg-muted text-muted-foreground",
   audit: "bg-muted text-muted-foreground",
 };

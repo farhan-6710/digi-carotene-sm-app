@@ -4,7 +4,7 @@ import { LeadComposerCallForm } from "@/components/crm/LeadComposerCallForm";
 import { LeadComposerMeetingForm } from "@/components/crm/LeadComposerMeetingForm";
 import { LeadComposerNoteForm } from "@/components/crm/LeadComposerNoteForm";
 import { LeadComposerTaskForm } from "@/components/crm/LeadComposerTaskForm";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { COMPOSER_TABS } from "@/constants/crm/leadFormOptions";
 import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -26,7 +26,7 @@ export function LeadComposer({ lead }) {
         {notesOnly ? (
           <p className="text-xs text-muted-foreground">Converted leads take notes only.</p>
         ) : (
-          <SegmentedControl label="Activity type" items={TABS} value={activeTab} onChange={setTab} size="sm" />
+          <ViewSwitch label="Activity type" items={TABS} value={activeTab} onChange={setTab} size="sm" />
         )}
       </div>
       <div className="p-4 sm:p-5">

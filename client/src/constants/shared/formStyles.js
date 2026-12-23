@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 // A plain text area or field, with the look of Input
 export const formFieldClassName = cn(
-  "mt-2 w-full [&:is(input)]:h-10 rounded-md border border-input bg-card px-3 py-2 text-base transition-colors outline-none sm:text-sm",
+  "mt-2 w-full [&:is(input)]:h-10 rounded-md border border-input bg-card px-3 py-2 text-base font-normal text-foreground transition-colors outline-none sm:text-sm",
   "placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30",
   "disabled:cursor-not-allowed disabled:opacity-50",
 );

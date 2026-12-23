@@ -34,7 +34,7 @@ export function CustomReportAccountsStep({
         <RowsSkeleton />
       ) : hasError ? null : accounts.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-          No connected accounts for this platform. Add them in Manage Accounts.
+          No connected accounts for this platform. Add them in Settings, Connected accounts.
         </p>
       ) : (
         <div className="max-w-xl">

@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -23,7 +23,7 @@ export function SharedProjectPage() {
   const error = shared.error?.message;
   const reload = () => void shared.refetch();
 
-  if (shared.isPending) return <DetailPageLoading />;
+  if (shared.isPending) return <DetailPageSkeleton />;
 
   if (!shared.data) {
     return (

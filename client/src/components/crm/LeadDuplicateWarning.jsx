@@ -10,7 +10,7 @@ export function LeadDuplicateWarning({ duplicates }) {
   if (duplicates.length === 0) return null;
 
   return (
-    <div className="space-y-1 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">
+    <div className="space-y-1 rounded-lg border border-attention-line bg-attention-soft px-3 py-2 text-xs text-attention-text">
       {duplicates.map((dup) => {
         const where = dup.kind === "lead" && dup.stage ? stageLabel(dup.stage) : "Client";
         const to = dup.kind === "lead" ? buildLeadDetailPath(dup.id) : buildClientDetailPath(dup.id);

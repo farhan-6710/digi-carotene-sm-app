@@ -39,7 +39,7 @@ export function ShootBookingsTable({
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={bookings.length === 0}
-      headerAside={filters}
+      actions={filters}
     >
       {bookings.map((booking) => {
         const started = hasShootStarted(booking.shoot_date, booking.start_time);
@@ -74,7 +74,9 @@ export function ShootBookingsTable({
             <p className="truncate text-sm text-muted-foreground">
               {booking.plan_name ?? "—"}
             </p>
-            <ShootBookingStatusBadge status={booking.status} />
+            <div>
+              <ShootBookingStatusBadge status={booking.status} />
+            </div>
             <ShootBookingActions
               booking={booking}
               hasStarted={started}

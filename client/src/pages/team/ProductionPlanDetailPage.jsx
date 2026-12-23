@@ -7,11 +7,10 @@ import { ProductionPlanContentsSection } from "@/components/production-plans/Pro
 import { ProductionPlanDetailActions } from "@/components/production-plans/ProductionPlanDetailActions";
 import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { PRODUCTION_PLANNER_PATH } from "@/constants/routes/productionPlansRoutes";
+import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useDraftPlanContent } from "@/hooks/production-plans/useDraftPlanContent";
@@ -20,7 +19,7 @@ import { fetchProductionPlan } from "@/services/production-plans/productionPlans
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 import { goBack } from "@/utils/shared/goBack";
 
-const backButton = <BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />;
+const back = { to: PLANS_PATH, label: "Back to plans" };
 
 // A production plan: its details and its contents
 export function ProductionPlanDetailPage() {
@@ -42,12 +41,12 @@ export function ProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!plan) {
     return (
       <section className="space-y-4">
-        <PageHeader backButton={backButton} />
+        <PageHeader heading="Production plan" back={back} />
         <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
       </section>
     );
@@ -58,7 +57,7 @@ export function ProductionPlanDetailPage() {
       <PageHeader
         heading={plan.plan_name}
         description="Review plan details and manage individual content with approval status."
-        backButton={backButton}
+        back={back}
         actions={
           <ProductionPlanDetailActions
             plan={plan}
@@ -80,7 +79,7 @@ export function ProductionPlanDetailPage() {
           plan={plan}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, PRODUCTION_PLANNER_PATH)}
+          onDeleted={() => goBack(navigate, location, PLANS_PATH)}
         />
       ) : null}
     </PageContent>

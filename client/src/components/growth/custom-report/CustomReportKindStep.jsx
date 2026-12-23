@@ -1,6 +1,6 @@
 import { CustomReportSection } from "@/components/growth/custom-report/CustomReportSection";
 import { CUSTOM_REPORT_KIND_OPTIONS } from "@/constants/growth/reports/customReport";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 
 // Step 1: organic or ads
 export function CustomReportKindStep({
@@ -16,7 +16,7 @@ export function CustomReportKindStep({
         </>
       }
     >
-      <SegmentedControl label="Account type" items={CUSTOM_REPORT_KIND_OPTIONS} value={values.kind} onChange={onKindChange} size="sm" />
+      <ViewSwitch label="Account type" items={CUSTOM_REPORT_KIND_OPTIONS} value={values.kind} onChange={onKindChange} size="sm" />
     </CustomReportSection>
   );
 }

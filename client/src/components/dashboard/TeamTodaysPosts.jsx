@@ -5,7 +5,7 @@ import { TodaysPostRow } from "@/components/dashboard/TodaysPostRow";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TEAM_DASHBOARD_LIST_MAX_HEIGHT, TODAYS_POSTS_LIMIT } from "@/constants/dashboard/teamDashboard";
-import { POSTS_MANAGEMENT_PATH } from "@/constants/routes/postsRoutes";
+import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchTodayPosts } from "@/services/posts/postsService";
@@ -25,7 +25,7 @@ export function TeamTodaysPosts() {
     <div className="rounded-2xl border border-border bg-card p-6">
       <div className="flex items-center justify-between">
         <div className="text-sm font-semibold text-foreground">Today&apos;s to be posted</div>
-        <Link to={POSTS_MANAGEMENT_PATH} className="text-sm font-medium text-primary hover:underline">
+        <Link to={POSTS_PATH} className="text-sm font-medium text-primary hover:underline">
           View posts <span aria-hidden="true">↗</span>
         </Link>
       </div>

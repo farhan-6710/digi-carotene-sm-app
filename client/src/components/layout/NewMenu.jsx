@@ -1,0 +1,52 @@
+import { useState } from "react";
+import { BriefcaseBusiness, CalendarDays, Clapperboard, Funnel, ListTodo, SquareCheck } from "lucide-react";
+import { useNavigate } from "react-router";
+
+import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
+import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
+import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
+import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
+import { TodoFormDialog } from "@/components/todos/TodoFormDialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+
+// The menu of "New" with what this role may add. Each choice opens its form, a post opens its page.
+// children: the button that opens the menu
+export function NewMenu({ align, children }) {
+  const { can } = usePermissions();
+  const navigate = useNavigate();
+  const [openForm, setOpenForm] = useState(null);
+  const formProps = (id) => ({ open: openForm === id, onOpenChange: (isOpen) => setOpenForm(isOpen ? id : null) });
+
+  const choices = [
+    { id: "task", label: "Task", Icon: ListTodo, isShown: can("tasks.create") },
+    { id: "todo", label: "To-do", Icon: SquareCheck, isShown: true },
+    { id: "post", label: "Post", Icon: CalendarDays, isShown: can("posts.create") },
+    { id: "lead", label: "Lead", Icon: Funnel, isShown: can("crm.read") },
+    { id: "client", label: "Client", Icon: BriefcaseBusiness, isShown: can("clients.create") },
+    { id: "plan", label: "Production plan", Icon: Clapperboard, isShown: can("productionPlans.create") },
+  ].filter((choice) => choice.isShown);
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+        <DropdownMenuContent align={align} className="w-52">
+          {choices.map(({ id, label, Icon }) => (
+            <DropdownMenuItem key={id} onSelect={() => (id === "post" ? navigate(ADD_POSTS_PATH) : setOpenForm(id))}>
+              <Icon aria-hidden="true" />
+              {label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <TaskFormDialog task={null} {...formProps("task")} />
+      <TodoFormDialog todo={null} {...formProps("todo")} />
+      <LeadFormDialog lead={null} {...formProps("lead")} />
+      <ClientFormDialog client={null} {...formProps("client")} />
+      <ProductionPlanFormDialog plan={null} {...formProps("plan")} />
+    </>
+  );
+}

@@ -8,7 +8,7 @@ import { LeadIdentityLine } from "@/components/crm/LeadIdentityLine";
 import { LeadMoreActions } from "@/components/crm/LeadMoreActions";
 import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { Button } from "@/components/ui/button";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 
 // The top of the lead page: who it is, quick contact buttons, and the facts that change most.
@@ -36,10 +36,10 @@ export function LeadDetailHeader({ lead, onOpenDialog }) {
 
       <div className="flex flex-wrap items-start justify-between gap-4 p-4 sm:p-5">
         <div className="flex min-w-0 items-start gap-3">
-          <MemberInitialsAvatar name={lead.name} size="md" className="size-12 text-base" />
+          <PersonAvatar name={lead.name} className="size-12 text-base" />
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-xl font-semibold sm:text-2xl">{lead.name}</h1>
+              <h1 className="page-title">{lead.name}</h1>
               <LeadStageBadge stage={lead.stage} />
             </div>
             <LeadIdentityLine lead={lead} />

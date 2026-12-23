@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { readAnalyticsTab } from "@/constants/analytics/analyticsTabs";
 import { buildClientBreakdowns } from "@/utils/analytics/clientsAnalyticsCompute";
 import { buildYearActivity } from "@/utils/analytics/contributionGrid";
 import { buildMonthlyTrend, buildPostsTopClients } from "@/utils/analytics/postsAnalyticsCompute";
@@ -9,12 +8,6 @@ const post = (to_be_posted_date, status = "posted") => ({ to_be_posted_date, sta
 
 beforeEach(() => vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 31, 12) }));
 afterEach(() => vi.useRealTimers());
-
-test("a tab that is missing or unknown in the address becomes the first one", () => {
-  expect(readAnalyticsTab("agency")).toBe("agency");
-  expect(readAnalyticsTab(null)).toBe("posts");
-  expect(readAnalyticsTab("nope")).toBe("posts");
-});
 
 describe("the publishing trend", () => {
   test("shows the last 12 months without a period, and leaves out older posts", () => {

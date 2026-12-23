@@ -1,14 +1,15 @@
 import { useSearchParams } from "react-router";
 
-import { CrmSection } from "@/components/crm/CrmSection";
 import { CrmSettingsContent } from "@/components/crm/settings/CrmSettingsContent";
 import { CrmSettingsMenu } from "@/components/crm/settings/CrmSettingsMenu";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 
-// CRM → Settings. Admins edit, sales managers read, and everyone sets their own alerts
+// Settings → CRM. Admins edit, sales managers read, and everyone sets their own alerts
 export function CrmSettingsPage() {
   const { canCrm } = usePermissions();
   const { hasSettings, isLoading, error, reload } = useCrmConfig();
@@ -21,7 +22,13 @@ export function CrmSettingsPage() {
     sections.find((section) => section.id === searchParams.get(CRM_SETTINGS_SECTION_PARAM)) ?? sections[0];
 
   return (
-    <CrmSection error={error} onRetry={() => void reload()}>
+    <PageLayout
+      heading="Settings"
+      description="Shape the CRM around how you sell."
+      tabs={<SettingsTabs activeId="crm" />}
+      error={error}
+      onRetry={() => void reload()}
+    >
       {isReadOnly ? (
         <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
           You can view CRM settings. Only admins can change them.
@@ -45,6 +52,6 @@ export function CrmSettingsPage() {
           )}
         </div>
       ) : null}
-    </CrmSection>
+    </PageLayout>
   );
 }

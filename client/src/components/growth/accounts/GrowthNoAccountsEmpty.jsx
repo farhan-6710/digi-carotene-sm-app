@@ -1,7 +1,7 @@
 import { Link2 } from "lucide-react";
+import { Link } from "react-router";
 
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { TransitionLink } from "@/components/layout/TransitionLink";
 import { buttonVariants } from "@/utils/shared/shadcn";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function GrowthNoAccountsEmpty({
   accountKind = "organic",
 }) {
-  const { canManageAccounts, manageAccountsPath } = useGrowthPaths();
+  const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
 
   const title =
     accountKind === "ads"
@@ -18,8 +18,8 @@ export function GrowthNoAccountsEmpty({
 
   const description = canManageAccounts
     ? accountKind === "ads"
-      ? "Please connect an ad account from the Manage Accounts page to view campaign analytics."
-      : "Please connect an account from the Manage Accounts page to view analytics."
+      ? "Please connect an ad account under Settings, Connected accounts, to see your ads."
+      : "Please connect an account under Settings, Connected accounts, to see its numbers."
     : "No accounts are linked yet. Ask your agency team to connect an account.";
 
   return (
@@ -36,12 +36,12 @@ export function GrowthNoAccountsEmpty({
         </p>
       </div>
       {canManageAccounts ? (
-        <TransitionLink
-          to={manageAccountsPath}
+        <Link
+          to={connectedAccountsPath}
           className={cn(buttonVariants(), "rounded-full")}
         >
-          Manage Accounts
-        </TransitionLink>
+          Connected accounts
+        </Link>
       ) : null}
     </div>
   );

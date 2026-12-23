@@ -8,7 +8,7 @@ import { TASK_BOARD_DRAG_TYPE } from "@/constants/tasks/taskBoard";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuses";
 import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -59,7 +59,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
         <span className="flex items-center gap-1.5">
           <TaskPriorityBadge priority={task.priority} />
           {people.slice(0, 3).map((person) => (
-            <MemberInitialsAvatar key={person.id} name={person.member_name} className="size-6 text-xs" />
+            <PersonAvatar key={person.id} name={person.member_name} className="size-6 text-xs" />
           ))}
         </span>
       </div>

@@ -11,7 +11,7 @@ import { createProjectShareLink } from "@/services/share/shareService";
 import { buildProjectCampaignAnalyticsPath, buildProjectContentPerformancePath } from "@/utils/projects/projectGrowthPaths";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
-// The buttons on the profile card of a social media project: Growth links, share and edit
+// The buttons at the top of the page of a social media project: Growth links, share and edit
 export function ProjectDetailActions({ project, onEdit }) {
   const { teamRole, teamMemberId } = useAuth();
   const { canFullyEditProject, canEditProjectSocials } = usePermissions();

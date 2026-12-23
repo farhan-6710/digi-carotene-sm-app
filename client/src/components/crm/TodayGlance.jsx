@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { SCOPE_ALL } from "@/constants/crm/today";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export function TodayGlance({ today, noNextStepCount, scope }) {
       </dl>
       <div className="border-t border-border">
         <Link
-          to={`${LEADS_MANAGEMENT_PATH}?followUp=none${ownerQuery}`}
+          to={`${LEADS_PATH}?followUp=none${ownerQuery}`}
           className="flex items-center justify-between gap-2 px-4 py-2.5 text-sm hover:bg-muted/50 sm:px-5"
         >
           <span className="text-muted-foreground">Open leads with no next step</span>

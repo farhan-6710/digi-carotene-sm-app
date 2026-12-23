@@ -10,7 +10,6 @@ export const SHOOT_TRAVEL_BUFFER_MINUTES = 30;
 // How far ahead (days, including today) a client can book.
 export const SHOOT_BOOKING_DAYS_AHEAD = 60;
 
-export const SHOOT_BOOKINGS_PATH = "/team-portal/shoot-bookings";
 export const SHOOT_BOOKING_STATUS_PARAM = "status";
 
 export const SHOOT_BOOKING_STATUS_LABELS = {
@@ -20,9 +19,9 @@ export const SHOOT_BOOKING_STATUS_LABELS = {
 };
 
 export const SHOOT_BOOKING_STATUS_STYLES = {
-  booked: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20",
+  booked: "bg-status-scheduled/10 text-status-scheduled border-status-scheduled/20",
   completed:
-    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
+    "bg-status-done/10 text-status-done border-status-done/20",
   cancelled:
     "bg-muted text-muted-foreground border-border",
 };

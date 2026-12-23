@@ -20,15 +20,16 @@ export function NotificationsHeaderButton() {
   });
 
   return (
-    <Button size="icon"
+    <Button
       asChild
       type="button"
       variant="outline"
-      className="relative"
+      className="relative w-10 px-0 lg:w-auto lg:px-4"
       aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
     >
       <Link to={NOTIFICATIONS_PATH}>
         <Bell className="size-4" aria-hidden="true" />
+        <span className="hidden lg:inline">Notifications</span>
         {count > 0 ? (
           <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground">
             {count > 9 ? "9+" : count}

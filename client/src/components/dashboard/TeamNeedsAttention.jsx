@@ -6,7 +6,7 @@ import { TeamNeedsAttentionRow } from "@/components/dashboard/TeamNeedsAttention
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { NEEDS_ATTENTION_LIMIT, TEAM_DASHBOARD_LIST_MAX_HEIGHT } from "@/constants/dashboard/teamDashboard";
-import { TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
+import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function TeamNeedsAttention() {
     <div className="rounded-2xl border border-border bg-card p-6">
       <div className="flex items-center justify-between">
         <div className="text-sm font-semibold text-foreground">Needs Attention</div>
-        <Link to={TASKS_MANAGEMENT_PATH} className="text-sm font-medium text-primary hover:underline">
+        <Link to={TASKS_PATH} className="text-sm font-medium text-primary hover:underline">
           View tasks <span aria-hidden="true">↗</span>
         </Link>
       </div>

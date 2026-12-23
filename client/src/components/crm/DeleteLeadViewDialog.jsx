@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteSavedView } from "@/services/crm/crmSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,7 +21,7 @@ export function DeleteLeadViewDialog({ view, onClose }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={view !== null}
       onOpenChange={onClose}
       title="Delete saved view?"

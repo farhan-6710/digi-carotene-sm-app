@@ -33,6 +33,7 @@ import profile from "./routes/profile";
 import projectAssignments from "./routes/projectAssignments";
 import projects from "./routes/projects";
 import salesOverview from "./routes/salesOverview";
+import search from "./routes/search";
 import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
 import taskAttachments from "./routes/taskAttachments";
@@ -103,6 +104,7 @@ app.use("/task-comments", taskComments);
 app.use("/task-dependencies", taskDependencies);
 app.use("/task-saved-views", taskSavedViews);
 app.use("/tasks", tasks);
+app.use("/search", search);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "This address does not exist." });

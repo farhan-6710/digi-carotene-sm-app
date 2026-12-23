@@ -1,10 +1,9 @@
+import { FilterMenu } from "@/components/shared/FilterMenu";
 import { useGoogleDailyColumns } from "@/hooks/growth/campaigns/useGoogleDailyColumns";
 import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
 import { buildGoogleKpiValues, formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { MultiSelect } from "@/components/shared/MultiSelect";
 import { cn } from "@/lib/utils";
 
 // Google daily table — pick any columns; right-click headers to reorder
@@ -28,22 +27,8 @@ export function GoogleCampaignDailyMetricsTable({
       contentMinWidthPx={layout.contentMinWidthPx}
       columns={columns}
       onColumnMove={moveColumn}
-      headerAside={
-        <TableFilters
-          title="Table options"
-          activeCount={columnIds.length > 0 ? 1 : 0}
-          className="w-full sm:w-72"
-        >
-          <MultiSelect
-            id="google-daily-metric-columns"
-            label="Columns"
-            value={columnIds}
-            onChange={setColumnIds}
-            options={metricOptions}
-            placeholder="Select columns"
-            emptyMessage="No metrics available."
-          />
-        </TableFilters>
+      actions={
+        <FilterMenu label="Columns" options={metricOptions} value={columnIds} onChange={setColumnIds} />
       }
       isLoading={false}
       count={rows.length}

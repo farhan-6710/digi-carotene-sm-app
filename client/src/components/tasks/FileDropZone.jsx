@@ -40,7 +40,7 @@ export function FileDropZone({ onFiles, isBusy = false, hint }) {
         }}
       />
       <Button type="button" variant="outline" size="sm" disabled={isBusy} onClick={() => inputRef.current?.click()}>
-        {isBusy ? <LoadingSpinner size="sm" className="mr-2 text-current" /> : <Upload className="mr-2 size-4" />}
+        {isBusy ? <LoadingSpinner size="sm" className="mr-2 text-current" /> : <Upload />}
         {isBusy ? "Uploading..." : "Add files"}
       </Button>
       <span>{hint ?? "or drop files here"}</span>

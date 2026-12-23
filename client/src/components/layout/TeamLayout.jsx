@@ -1,60 +1,54 @@
 import { Navigate, useLocation } from "react-router";
 
-import { TODAY_PATH } from "@/constants/routes/crmRoutes";
-import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
-import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
-import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
-import { teamGrowthBasePath } from "@/constants/growth/shared/navigation";
+import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { QuickAdd } from "@/components/tasks/QuickAdd";
 import { TaskShortcutsSheet } from "@/components/tasks/TaskShortcutsSheet";
-import { TaskSearch } from "@/components/tasks/TaskSearch";
-import { TeamHeaderActions } from "@/components/layout/TeamHeaderActions";
+import { TEAM_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
+import { SALES_PHONE_BAR, TEAM_PHONE_BAR } from "@/constants/layout/teamSidebar";
+import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
+import { TEAM_HOME } from "@/constants/routes/authRoutes";
+import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
+import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
+import { BRAND } from "@/constants/shared/brand";
 import { useOverdueFollowUpsCount } from "@/hooks/crm/useOverdueFollowUpsCount";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { SidebarLayout } from "@/components/layout/SidebarLayout";
-import { getTeamSidebar } from "@/utils/layout/teamSidebar";
+import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
+import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
+import { GrowthPortalContext } from "@/providers/growthPortalContext";
+import { getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
 import { isPathAllowedForSalesRole, isSalesRole } from "@/utils/shared/salesRoleAccess";
 
-// The sidebar and header of the team portal. Sales roles only get the CRM, so another page sends them to Today
-function TeamSidebarLayout() {
-  const { can, role } = usePermissions();
-  const overdue = useOverdueFollowUpsCount();
-  const location = useLocation();
-
-  if (isSalesRole(role) && !isPathAllowedForSalesRole(location.pathname)) {
-    return <Navigate to={TODAY_PATH} replace />;
-  }
-
-  return (
-    <SidebarLayout
-      sidebarConfig={getTeamSidebar({ can, role, overdue })}
-      accountPath="/team-portal/account"
-      settingsPath="/team-portal/settings"
-      headerActions={
-        <>
-          {isSalesRole(role) ? null : <QuickAdd />}
-          {isSalesRole(role) ? null : <TaskSearch />}
-          {isSalesRole(role) ? null : <TaskShortcutsSheet />}
-          <TeamHeaderActions />
-        </>
-      }
-      mobileNavDescription="Team portal navigation links and quick actions"
-    />
-  );
-}
-
-// The frame around every page of the team portal, with the Growth accounts that are chosen
+// The frame around every page of the team portal, with the social media and ad accounts that are chosen.
+// Sales roles only get their own pages, so another page sends them to Follow-ups
 export function TeamLayout() {
+  const permissions = usePermissions();
+  const overdue = useOverdueFollowUpsCount();
+  const { pathname } = useLocation();
+  const isSales = isSalesRole(permissions.role);
+
+  if (isSales && !isPathAllowedForSalesRole(pathname)) return <Navigate to={FOLLOW_UPS_PATH} replace />;
+
   return (
-    <GrowthPortalProvider
-      basePath={teamGrowthBasePath}
-      canManageAccounts={true}
-    >
+    <GrowthPortalContext.Provider value={TEAM_GROWTH_PORTAL}>
       <GrowthSelectedOrganicAccountProvider>
         <GrowthSelectedAdAccountProvider>
-          <TeamSidebarLayout />
+          <SidebarLayout
+            homePath={isSales ? FOLLOW_UPS_PATH : TEAM_HOME}
+            portalLabel={BRAND.portals.team.label}
+            sidebar={getTeamSidebar(permissions, overdue)}
+            phoneBar={isSales ? SALES_PHONE_BAR : TEAM_PHONE_BAR}
+            newMenu
+            header={{
+              search: { pages: getTeamSearchPages(permissions), findsRecords: true },
+              accountPath: ACCOUNT_PATH,
+              settingsPath: GENERAL_SETTINGS_PATH,
+              hasNotifications: true,
+            }}
+          />
+          <QuickAdd />
+          <TaskShortcutsSheet />
         </GrowthSelectedAdAccountProvider>
       </GrowthSelectedOrganicAccountProvider>
-    </GrowthPortalProvider>
+    </GrowthPortalContext.Provider>
   );
 }

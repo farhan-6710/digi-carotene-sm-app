@@ -38,7 +38,7 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
         listTitle="Select fallback owner"
       />
       {!ownerId ? (
-        <p className="text-xs text-amber-700 dark:text-amber-300">
+        <p className="text-xs text-attention-text">
           Not set — unmatched leads go to the first admin until you pick one.
         </p>
       ) : null}

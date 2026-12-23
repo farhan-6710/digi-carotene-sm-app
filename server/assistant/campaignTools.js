@@ -7,7 +7,7 @@ import { getDayTotals, getRecentDays } from "./totals";
 // The names in the answers are fixed: Gemini knows them from the tool texts and from older answers in a chat
 
 // The campaigns of an ad account with their totals, the most expensive first
-export async function listCampaigns({ supabase, basePath }, args) {
+export async function listCampaigns({ supabase, paths }, args) {
   const adAccountId = text(args, "ad_account_id");
   if (!adAccountId) return { error: "ad_account_id is required." };
   const from = text(args, "from");
@@ -30,8 +30,8 @@ export async function listCampaigns({ supabase, basePath }, args) {
       status: campaignDays[0].status,
       objective: campaignDays[0].objective,
       ...getDayTotals(campaignDays),
-      link: withAdAccount(`${basePath}/campaigns/${campaignId}`, adAccountId),
-      learningLink: withAdAccount(`${basePath}/campaigns/${campaignId}/learning`, adAccountId),
+      link: withAdAccount(`${paths.adsPath}/${campaignId}`, adAccountId),
+      learningLink: withAdAccount(`${paths.adsPath}/${campaignId}/learning`, adAccountId),
     }))
     .sort((a, b) => b.spend - a.spend)
     .slice(0, MAX_RESULTS);
@@ -40,7 +40,7 @@ export async function listCampaigns({ supabase, basePath }, args) {
 }
 
 // The totals and the newest days of one campaign
-export async function getCampaignPerformance({ supabase, basePath }, args) {
+export async function getCampaignPerformance({ supabase, paths }, args) {
   const adAccountId = text(args, "ad_account_id");
   const campaignId = text(args, "campaign_id");
   if (!adAccountId || !campaignId) return { error: "ad_account_id and campaign_id are required." };
@@ -63,12 +63,12 @@ export async function getCampaignPerformance({ supabase, basePath }, args) {
     to: to ?? null,
     totals: getDayTotals(days),
     recentDays: getRecentDays(days),
-    link: withAdAccount(`${basePath}/campaigns/${campaignId}`, adAccountId),
+    link: withAdAccount(`${paths.adsPath}/${campaignId}`, adAccountId),
   };
 }
 
 // What a campaign is judged by: its active benchmark and its KPIs
-export async function getCampaignBenchmark({ supabase, basePath }, args) {
+export async function getCampaignBenchmark({ supabase, paths }, args) {
   const adAccountId = text(args, "ad_account_id");
   const campaignId = text(args, "campaign_id");
   if (!adAccountId || !campaignId) return { error: "ad_account_id and campaign_id are required." };
@@ -91,6 +91,6 @@ export async function getCampaignBenchmark({ supabase, basePath }, args) {
       primaryKpi: kpi_config.primary_kpi,
       secondaryKpis: kpi_config.secondary_kpis,
     },
-    learningLink: withAdAccount(`${basePath}/campaigns/${campaignId}/learning`, adAccountId),
+    learningLink: withAdAccount(`${paths.adsPath}/${campaignId}/learning`, adAccountId),
   };
 }

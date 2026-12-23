@@ -31,14 +31,12 @@ export const heroDashboardMeta = {
       value: "12",
       sublabel: "Active specialists",
       icon: "UserRound",
-      color: "primary",
     },
     {
       label: "Total Clients",
       value: "24",
       sublabel: "Registered brands",
       icon: "Users",
-      color: "accent",
     },
   ],
 };

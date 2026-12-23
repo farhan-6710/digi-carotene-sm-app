@@ -7,10 +7,10 @@ import { topPostsFromMetrics } from "@/utils/growth/reports/customReportStats";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
-const FACEBOOK_NOTE = "Facebook post history is live Graph only — use Content Performance for live Facebook posts.";
+const FACEBOOK_NOTE = "Facebook post history is live Graph only — use the posts of Social media for live Facebook posts.";
 const NO_PROFILE_NOTE = "Instagram profile not linked yet.";
 const NO_POSTS_NOTE =
-  "No posts published in this date range (same filter as Content Performance). Try This month or Last 3 months.";
+  "No posts published in this date range (same filter as the posts of Social media). Try This month or Last 3 months.";
 
 // The part of the report about one account whose posts are not stored: only its followers
 export function buildFollowersSection(account) {
@@ -26,7 +26,7 @@ export function buildFollowersSection(account) {
   };
 }
 
-// The part of the report about one Instagram account. The numbers are those of Content Performance and the Overview
+// The part of the report about one Instagram account. The numbers are those of Social media
 export function buildInstagramSection(account, profile, posts, followerDays) {
   const totals = sumPostInteractionTotals(posts);
   const reach = posts.reduce((sum, post) => sum + post.reach, 0);

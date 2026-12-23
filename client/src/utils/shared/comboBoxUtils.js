@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 
 export const comboBoxInputClassName = cn(
-  "w-full cursor-text rounded-lg border border-brand/60 bg-background py-2 pl-3 pr-10 text-sm text-foreground outline-none transition-colors",
-  "placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25",
-  "dark:border-input dark:bg-muted/40",
+  "h-10 w-full cursor-text rounded-md border border-input bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
+  "placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30",
 );
 
 export const comboBoxOptionClassName = (isSelected) =>
@@ -11,7 +10,7 @@ export const comboBoxOptionClassName = (isSelected) =>
     "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium transition-colors",
     "hover:bg-secondary hover:text-secondary-foreground",
     "focus-visible:bg-secondary focus-visible:text-secondary-foreground focus-visible:outline-none",
-    isSelected && "bg-primary/15 text-primary hover:bg-primary/20 hover:text-primary",
+    isSelected && "bg-secondary text-secondary-foreground",
   );
 
 // The options whose name contains the search text

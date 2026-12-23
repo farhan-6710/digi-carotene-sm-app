@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTaskAttachment } from "@/services/tasks/taskAttachmentsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,7 +21,7 @@ export function DeleteAttachmentDialog({ file, taskId, onClose }) {
   });
 
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={file !== null}
       onOpenChange={onClose}
       title="Delete this file?"

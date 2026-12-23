@@ -3,7 +3,7 @@ import { useState } from "react";
 import { DeleteTimelineEntryDialog } from "@/components/crm/DeleteTimelineEntryDialog";
 import { LeadTimelineItem } from "@/components/crm/LeadTimelineItem";
 import { LeadTimelineSystemRun } from "@/components/crm/LeadTimelineSystemRun";
-import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
@@ -31,7 +31,7 @@ export function LeadTimeline({ entries, canEdit, onCloseEntry }) {
     <section className="rounded-xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5 sm:px-5">
         <h2 className="text-sm font-semibold text-foreground">Timeline</h2>
-        <SegmentedControl label="Timeline filter" items={filters} value={filter} onChange={setFilter} size="sm" />
+        <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} size="sm" />
       </div>
 
       {days.length === 0 ? (

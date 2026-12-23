@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 
-import { CenteredLoading } from "@/components/shared/CenteredLoading";
+import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
 // A page that is only downloaded when it is opened. A spinner shows meanwhile
 export function lazyRoutePage(loader, exportName) {
@@ -16,7 +16,7 @@ export function lazyRoutePage(loader, exportName) {
 
   return function LazyRoutePage() {
     return (
-      <Suspense fallback={<CenteredLoading />}>
+      <Suspense fallback={<FullPageSpinner />}>
         <LazyPage />
       </Suspense>
     );

@@ -53,16 +53,16 @@ export function TaskMenu({ task, canDelete, onDeleted }) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => void copyLink()}>
-            <Link2 className="mr-2 size-4" /> Copy link
+            <Link2 /> Copy link
           </DropdownMenuItem>
           {isSubtask ? null : (
             <DropdownMenuItem onSelect={() => copyMutation.mutate()}>
-              <Copy className="mr-2 size-4" /> Duplicate
+              <Copy /> Duplicate
             </DropdownMenuItem>
           )}
           {canDelete ? (
             <DropdownMenuItem onSelect={() => setIsDeleteOpen(true)}>
-              <Trash2 className="mr-2 size-4" /> Delete
+              <Trash2 /> Delete
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuContent>

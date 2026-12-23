@@ -1,17 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { BackLink } from "@/components/shared/BackLink";
 import { LeadPageContent } from "@/components/crm/LeadPageContent";
 import { LeadDetailSkeleton } from "@/components/crm/skeletons/LeadDetailSkeleton";
 import { PageContent } from "@/components/layout/PageContent";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { LEADS_MANAGEMENT_PATH } from "@/constants/routes/crmRoutes";
+import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { fetchLead } from "@/services/crm/leadsService";
-
-const backButton = <BackLinkButton to={LEADS_MANAGEMENT_PATH} label="Back to leads" />;
 
 // One lead: its details, open work and timeline
 export function LeadDetailPage() {
@@ -24,7 +22,7 @@ export function LeadDetailPage() {
   if (leadQuery.isPending || members.isLoading) {
     return (
       <PageContent>
-        {backButton}
+        <BackLink to={LEADS_PATH} label="Back to leads" />
         <LeadDetailSkeleton />
       </PageContent>
     );
@@ -32,7 +30,7 @@ export function LeadDetailPage() {
 
   return (
     <PageContent>
-      {backButton}
+      <BackLink to={LEADS_PATH} label="Back to leads" />
       {leadQuery.isError ? (
         <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />
       ) : null}

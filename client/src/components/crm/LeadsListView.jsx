@@ -59,7 +59,7 @@ export function LeadsListView({
       title={showDeleted ? "Deleted leads" : "Leads"}
       count={totalCount}
       description={showDeleted ? "Admins can restore them" : ""}
-      headerAside={toolbar}
+      actions={toolbar}
       gridClass=""
       gridStyle={gridStyle}
       columns={headers}

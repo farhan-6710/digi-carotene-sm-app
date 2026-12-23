@@ -6,19 +6,18 @@ import { Pencil } from "lucide-react";
 import { PageContent } from "@/components/layout/PageContent";
 import { OtherProjectFormDialog } from "@/components/projects/OtherProjectFormDialog";
 import { OtherProjectProfileCard } from "@/components/projects/OtherProjectProfileCard";
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
-import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { Button } from "@/components/ui/button";
-import { OTHER_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/otherProjectsRoutes";
+import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchOtherProject } from "@/services/projects/otherProjectsService";
 import { goBack } from "@/utils/shared/goBack";
 
-const backButton = <BackLinkButton to={OTHER_PROJECTS_MANAGEMENT_PATH} label="Back to other projects" />;
+const back = { to: OTHER_PROJECTS_PATH, label: "Back to other projects" };
 
 // An other project: profile and tasks
 export function OtherProjectDetailPage() {
@@ -38,12 +37,12 @@ export function OtherProjectDetailPage() {
   const error = projectQuery.error?.message;
   const reload = () => void projectQuery.refetch();
 
-  if (projectQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!project) {
     return (
       <section className="space-y-4">
-        <PageHeader heading="Other project" description="Project details." backButton={backButton} />
+        <PageHeader heading="Other project" description="Project details." back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
       </section>
     );
@@ -54,11 +53,11 @@ export function OtherProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         description="Review other project details, start date, and ETA."
-        backButton={backButton}
+        back={back}
         actions={
           canEdit ? (
             <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
-              <Pencil className="mr-2 size-4" />
+              <Pencil />
               Edit
             </Button>
           ) : null
@@ -75,7 +74,7 @@ export function OtherProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, OTHER_PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, OTHER_PROJECTS_PATH)}
         />
       ) : null}
     </PageContent>

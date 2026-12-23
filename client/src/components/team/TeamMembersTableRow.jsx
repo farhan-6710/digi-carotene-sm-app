@@ -78,7 +78,7 @@ export function TeamMembersTableRow({
         ) : null}
         {isFlaggedAdmin(member) ? (
           <span
-            className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300"
+            className="inline-flex items-center gap-1 rounded-full bg-attention-soft px-2.5 py-0.5 text-xs font-semibold text-attention-text"
             title="Admin email is not on the company domain"
           >
             <ShieldAlert className="size-3" />

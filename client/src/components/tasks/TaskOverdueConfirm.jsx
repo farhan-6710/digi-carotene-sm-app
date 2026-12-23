@@ -1,9 +1,9 @@
-import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 // A new task whose ETA has passed is allowed, after a question
 export function TaskOverdueConfirm({ open, onOpenChange, onConfirm }) {
   return (
-    <ConfirmationModal
+    <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Create as overdue?"

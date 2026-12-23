@@ -2,7 +2,6 @@ import { format } from "date-fns";
 
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
-import { MobileColumnLabel } from "@/components/shared/MobileColumnLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
@@ -28,22 +27,18 @@ export function ProductionPlansTableRow({ plan, canEdit, canDelete, selected, on
         />
       ) : null}
       <div className="min-w-0 text-sm font-medium text-foreground">
-        <MobileColumnLabel label="Plan" />
         <span className="truncate">{plan.plan_name}</span>
       </div>
 
       <div className="text-sm text-muted-foreground">
-        <MobileColumnLabel label="Client" />
         {plan.clients?.client_name ?? "—"}
       </div>
 
       <div className="text-sm text-muted-foreground">
-        <MobileColumnLabel label="Shoot date" />
         {plan.shoot_date ? format(new Date(plan.shoot_date), "MMM d, yyyy") : "—"}
       </div>
 
       <div className="text-sm text-muted-foreground">
-        <MobileColumnLabel label="Deliverables" />
         {formatPlanDeliverables(plan) || <EmptyCell />}
       </div>
 

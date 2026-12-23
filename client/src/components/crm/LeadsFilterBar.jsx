@@ -36,10 +36,7 @@ export function LeadsFilterBar({ filters, onChange, onClear, showSort = true }) 
   const bar = (
     <div className="flex w-full min-w-0 flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
       <TableFilters
-        title="Lead filters"
         activeCount={activeCount}
-        filterCount={showSort ? 9 : 8}
-        className="w-auto flex-wrap"
         search={
           <TableSearchInput value={filters.q} onChange={(q) => onChange({ q })} placeholder="Search leads" />
         }
@@ -58,15 +55,15 @@ export function LeadsFilterBar({ filters, onChange, onClear, showSort = true }) 
         <FilterSelect
           label="Created"
           value={filters.created}
-          options={LEAD_DATE_PRESETS}
-          optionLabel={(preset) => `Created: ${LEAD_DATE_PRESET_LABELS[preset]}`}
+          options={LEAD_DATE_PRESETS.map((preset) => ({ value: preset, label: LEAD_DATE_PRESET_LABELS[preset] }))}
+          isActive={filters.created !== "all"}
           onChange={(created) => onChange({ created })}
         />
         <FilterSelect
           label="Follow-up"
           value={filters.followUp}
-          options={LEAD_FOLLOW_UP_FILTER_OPTIONS}
-          optionLabel={(option) => LEAD_FOLLOW_UP_FILTER_TEXT[option]}
+          options={LEAD_FOLLOW_UP_FILTER_OPTIONS.map((option) => ({ value: option, label: LEAD_FOLLOW_UP_FILTER_TEXT[option] }))}
+          isActive={filters.followUp !== "all"}
           onChange={(followUp) => onChange({ followUp })}
         />
         {showSort ? <LeadSortControl filters={filters} onChange={onChange} /> : null}

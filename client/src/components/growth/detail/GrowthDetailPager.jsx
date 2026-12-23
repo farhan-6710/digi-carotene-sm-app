@@ -1,34 +1,28 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { Button } from "@/components/ui/button";
 
-// "Prev / Next {entity}" buttons on detail pages; disabled when there is no neighbour
+// The links to the campaign, ad set, ad or post before and after this one, for those that exist
 export function GrowthDetailPager({ entity, previousHref, nextHref }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <>
       {previousHref ? (
-        <BackLinkButton to={previousHref} label={`Prev ${entity}`} />
-      ) : (
-        <Button variant="outline" disabled>
-          <ArrowLeft className="mr-2 size-4" />
-          Prev {entity}
-        </Button>
-      )}
-      {nextHref ? (
-        <Button asChild variant="outline">
-          <Link to={nextHref}>
-            Next {entity}
-            <ArrowRight className="ml-2 size-4" />
+        <Button asChild variant="outline" size="sm">
+          <Link to={previousHref}>
+            <ArrowLeft aria-hidden="true" />
+            Previous {entity}
           </Link>
         </Button>
-      ) : (
-        <Button variant="outline" disabled>
-          Next {entity}
-          <ArrowRight className="ml-2 size-4" />
+      ) : null}
+      {nextHref ? (
+        <Button asChild variant="outline" size="sm">
+          <Link to={nextHref}>
+            Next {entity}
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </Button>
-      )}
-    </div>
+      ) : null}
+    </>
   );
 }

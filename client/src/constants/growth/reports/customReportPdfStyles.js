@@ -63,7 +63,6 @@ export const customReportPdfStyles = StyleSheet.create({
   statLabel: {
     fontSize: 8,
     color: customReportPdfColors.muted,
-    textTransform: "uppercase",
   },
   statValue: {
     fontSize: 11,
