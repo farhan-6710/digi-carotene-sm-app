@@ -69,15 +69,16 @@
   --destructive: #ff8a80;
   --destructive-foreground: #2b0a08;
 
-  --background: #0d1618;
+  /* The surfaces are the neutral greys of DayFlow */
+  --background: #131313;
   --foreground: #e8f0f0;
-  --card: #142023;
-  --popover: #182629;
-  --muted: #1f2e32;
+  --card: #1a1a1a;
+  --popover: #141414;
+  --muted: #2a2a2a;
   --muted-foreground: #9bafb2;
-  --border: #27383b;
-  --input: #3b5054;
-  --track: #2b3d41;
+  --border: #2c2c2c;
+  --input: #2c2c2c;
+  --track: #363636;
 
   --status-editing: #9bafb2;
   --status-sent-for-approval: #b9a0f0;

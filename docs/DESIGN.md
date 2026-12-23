@@ -46,6 +46,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 - Text has a contrast of at least 4.5 on its background. Never show something by colour alone.
 - Theme: `ThemeProvider` switches `.dark` and remembers the choice.
+- In dark mode the surfaces are neutral grey, with the same values as DayFlow (`shared/brand/theme.css` there). Teal is only for actions, progress and what is chosen.
 
 ## Sizes
 
