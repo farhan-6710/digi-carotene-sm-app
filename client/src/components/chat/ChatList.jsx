@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { Link } from "react-router";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { getChatLink } from "@/utils/chat/chatLink";
@@ -18,8 +19,9 @@ export function ChatList({ chats, emptyMessage, onOpen, onHide }) {
   }
 
   return (
-    <ul className="divide-y divide-border/60">
-      {chats.map((chat) => (
+    <PagedList
+      rows={chats}
+      renderRow={(chat) => (
         <li key={chat.id} className="flex items-stretch gap-1 pr-1">
           <Link
             to={getChatLink(chat, isClient)}
@@ -45,7 +47,7 @@ export function ChatList({ chats, emptyMessage, onOpen, onHide }) {
             </Button>
           </div>
         </li>
-      ))}
-    </ul>
+      )}
+    />
   );
 }

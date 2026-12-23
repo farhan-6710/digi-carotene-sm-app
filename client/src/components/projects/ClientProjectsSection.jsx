@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
+import { PagedList } from "@/components/shared/PagedList";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { buildProjectDetailPath, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
@@ -34,8 +35,9 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
           .
         </p>
       ) : (
-        <ul className="divide-y">
-          {all.map((project) => (
+        <PagedList
+          rows={all}
+          renderRow={(project) => (
             <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <Link to={buildPath[project.kind](project.id)} className="font-semibold hover:text-primary hover:underline">
@@ -54,8 +56,8 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
                 <ProjectStatusLabel project={project} />
               </div>
             </li>
-          ))}
-        </ul>
+          )}
+        />
       )}
     </section>
   );

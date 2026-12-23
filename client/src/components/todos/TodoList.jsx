@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { AddTodo } from "@/components/todos/AddTodo";
@@ -57,7 +58,7 @@ export function TodoList({ isOnDashboard = false }) {
         </p>
       ) : null}
 
-      {shownTodos.length > 0 ? <ul className="divide-y">{shownTodos.map(renderTodo)}</ul> : null}
+      {shownTodos.length > 0 ? <PagedList rows={shownTodos} renderRow={renderTodo} resetKey={searchQuery} /> : null}
 
       {openTodos.length > shownTodos.length ? (
         <Link to={TODOS_PATH} className="inline-block font-semibold text-primary hover:underline">
@@ -66,9 +67,12 @@ export function TodoList({ isOnDashboard = false }) {
       ) : null}
 
       {doneTodos.length > 0 ? (
-        <DoneTodos count={doneTodos.length} isFound={isSearching && openTodos.length === 0}>
-          {doneTodos.map(renderTodo)}
-        </DoneTodos>
+        <DoneTodos
+          todos={doneTodos}
+          renderTodo={renderTodo}
+          searchQuery={searchQuery}
+          isFound={isSearching && openTodos.length === 0}
+        />
       ) : null}
 
       {editingTodo ? <TodoFormSheet todo={editingTodo} onClose={() => setEditingTodo(null)} /> : null}

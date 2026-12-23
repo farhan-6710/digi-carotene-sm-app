@@ -1,5 +1,6 @@
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
+import { PagedList } from "@/components/shared/PagedList";
 import {
   Sheet,
   SheetContent,
@@ -19,13 +20,16 @@ export function LeadHistorySheet({ entries, onClose }) {
           <SheetTitle>History</SheetTitle>
           <SheetDescription>Who changed this lead, and when (IST).</SheetDescription>
         </SheetHeader>
-        <ul className="min-h-0 flex-1 divide-y overflow-y-auto px-5">
+        <div className="min-h-0 flex-1 overflow-y-auto px-5">
           {entries.length === 0 ? (
-            <li className="py-8 text-center text-muted-foreground">No changes yet.</li>
+            <p className="py-8 text-center text-muted-foreground">No changes yet.</p>
           ) : (
-            entries.map((entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />)
+            <PagedList
+              rows={entries}
+              renderRow={(entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />}
+            />
           )}
-        </ul>
+        </div>
       </SheetContent>
     </Sheet>
   );

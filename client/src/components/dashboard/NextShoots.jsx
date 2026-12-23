@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
+import { DASHBOARD_PAGE_SIZE, NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 
@@ -25,8 +26,10 @@ export function NextShoots({ plans }) {
       <h2 id="next-shoots" className="border-b px-4 py-3.5 section-title sm:px-5">
         Next shoots
       </h2>
-      <ul className="divide-y">
-        {next.map((plan) => (
+      <PagedList
+        rows={next}
+        pageSize={DASHBOARD_PAGE_SIZE}
+        renderRow={(plan) => (
           <li key={plan.id} className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:px-5">
             <p className="font-semibold first-letter:uppercase">{dayText(plan.shoot_date)}</p>
             <div className="min-w-0">
@@ -38,8 +41,8 @@ export function NextShoots({ plans }) {
               </p>
             </div>
           </li>
-        ))}
-      </ul>
+        )}
+      />
     </section>
   );
 }

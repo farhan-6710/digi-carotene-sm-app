@@ -1,6 +1,5 @@
-// How many rows a group shows at first, and how many "Show more" adds
-export const GROUP_ROWS = 10;
-export const GROUP_MORE_ROWS = 30;
+// How many rows a group shows on a page
+export const GROUP_PAGE_SIZE = 10;
 
 export const NO_MATCH_MESSAGE = "No tasks match these filters.";
 

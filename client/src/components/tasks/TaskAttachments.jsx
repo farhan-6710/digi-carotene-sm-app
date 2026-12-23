@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { DeleteAttachmentDialog } from "@/components/tasks/DeleteAttachmentDialog";
 import { AttachmentItem } from "@/components/tasks/AttachmentItem";
@@ -53,16 +54,18 @@ export function TaskAttachments({ task }) {
       {teamMemberId ? <FileDropZone onFiles={uploadMutation.mutate} isBusy={uploadMutation.isPending} hint={HINT} /> : null}
       {filesQuery.isPending ? <RowsSkeleton rows={2} /> : null}
       {filesQuery.isSuccess && files.length === 0 ? <p className="text-sm text-muted-foreground">No files yet.</p> : null}
-      <ul className="space-y-1.5">
-        {files.map((file) => (
+      <PagedList
+        className="space-y-1.5"
+        rows={files}
+        renderRow={(file) => (
           <AttachmentItem
             key={file.id}
             attachment={file}
             canDelete={canDeleteAttachment(file, viewer)}
             onDelete={setToDelete}
           />
-        ))}
-      </ul>
+        )}
+      />
       <DeleteAttachmentDialog file={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
     </TaskPanel>
   );

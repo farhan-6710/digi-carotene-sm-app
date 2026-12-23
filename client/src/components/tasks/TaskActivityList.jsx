@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTaskActivity } from "@/services/tasks/taskPageService";
@@ -23,13 +24,16 @@ export function TaskActivityList({ taskId, version }) {
   if (entries.length === 0) return <p className="text-muted-foreground">No activity yet.</p>;
 
   return (
-    <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-      {entries.map((entry) => (
-        <li key={entry.id} className="px-4 py-3">
-          <p className="text-foreground">{describeTaskActivity(entry)}</p>
-          <p className="text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleString()}</p>
-        </li>
-      ))}
-    </ul>
+    <div className="rounded-xl border bg-card">
+      <PagedList
+        rows={entries}
+        renderRow={(entry) => (
+          <li key={entry.id} className="px-4 py-3">
+            <p className="text-foreground">{describeTaskActivity(entry)}</p>
+            <p className="text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleString()}</p>
+          </li>
+        )}
+      />
+    </div>
   );
 }

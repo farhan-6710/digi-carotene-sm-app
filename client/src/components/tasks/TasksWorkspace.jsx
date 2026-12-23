@@ -106,7 +106,7 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         {tasksQuery.isLoadingError ? null : list.view === "board" ? (
           <TasksBoardView {...viewProps} />
         ) : (
-          <TasksListView {...viewProps} title={title} layout={layout} />
+          <TasksListView {...viewProps} title={title} layout={layout} filterKey={JSON.stringify([quickViews.value, list])} />
         )}
       </div>
     </PageLayout>

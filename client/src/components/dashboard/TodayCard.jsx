@@ -6,7 +6,7 @@ import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { TodoList } from "@/components/todos/TodoList";
 import { statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
-import { DASHBOARD_ICONS, TODAY_LIMIT } from "@/constants/dashboard/dashboard";
+import { DASHBOARD_ICONS, DASHBOARD_PAGE_SIZE } from "@/constants/dashboard/dashboard";
 import { cn } from "@/lib/utils";
 
 // The status at the end of a row. For a post it is a menu, when this role may change it
@@ -49,7 +49,7 @@ export function TodayCard({ rows, parts, canUpdatePosts }) {
       title="Today"
       parts={parts}
       rows={rows}
-      limit={TODAY_LIMIT}
+      pageSize={DASHBOARD_PAGE_SIZE}
       renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePosts={canUpdatePosts} />}
       empty={<p className="px-4 py-6 text-muted-foreground sm:px-5">Nothing more is planned for today.</p>}
     >

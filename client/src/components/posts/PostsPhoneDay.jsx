@@ -2,6 +2,7 @@ import { format } from "date-fns";
 import { Plus } from "lucide-react";
 import { Link } from "react-router";
 
+import { PagedList } from "@/components/shared/PagedList";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import { statusLabels } from "@/constants/posts/postsManagement";
@@ -33,8 +34,11 @@ export function PostsPhoneDay({ day, posts, dayPath, canCreate }) {
       </div>
 
       {posts.length === 0 ? <p className="px-4 pt-2 pb-5 text-muted-foreground">No posts on this day.</p> : null}
-      <ul className="mt-2 divide-y">
-        {posts.map((post) => {
+      <PagedList
+        className="mt-2 divide-y"
+        rows={posts}
+        resetKey={dayPath}
+        renderRow={(post) => {
           const lateNote = getLateNote(post);
           return (
             <li key={post.id}>
@@ -48,8 +52,8 @@ export function PostsPhoneDay({ day, posts, dayPath, canCreate }) {
               </Link>
             </li>
           );
-        })}
-      </ul>
+        }}
+      />
     </section>
   );
 }

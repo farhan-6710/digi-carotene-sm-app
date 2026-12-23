@@ -1,22 +1,27 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { TablePagination } from "@/components/shared/TablePagination";
 import { TaskRow } from "@/components/tasks/TaskRow";
-import { Button } from "@/components/ui/button";
 import { TASK_BOARD_DRAG_TYPE } from "@/constants/tasks/taskBoard";
-import { GROUP_MORE_ROWS, GROUP_ROWS } from "@/constants/tasks/tasksTable";
+import { GROUP_PAGE_SIZE } from "@/constants/tasks/tasksTable";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
-// One group of tasks, which can be closed. It starts with a few rows, so the next groups stay in reach.
+// One group of tasks, which can be closed. It has short pages, so the next groups stay in reach.
+// filterKey: the filters of the page. When they change, the group is back on page 1.
 // onDropTask: rows can be dropped here, undefined when they can't
-export function TaskGroup({ group, onDropTask, rowProps }) {
+export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
   const [isOpen, setIsOpen] = useState(true);
-  const [rowCount, setRowCount] = useState(GROUP_ROWS);
   const [isOver, setIsOver] = useState(false);
   const { tasks } = group;
   const lateCount = tasks.filter((task) => isTaskOverdue(task, new Date())).length;
-  const hiddenCount = tasks.length - rowCount;
+  const { page, pageCount, setPage, start, end } = useTablePagination({
+    total: tasks.length,
+    resetKey: filterKey,
+    pageSize: GROUP_PAGE_SIZE,
+  });
 
   return (
     <section
@@ -50,12 +55,11 @@ export function TaskGroup({ group, onDropTask, rowProps }) {
           <span className="ml-auto shrink-0 text-xs font-medium text-destructive tabular-nums">{lateCount} late</span>
         ) : null}
       </button>
-      {isOpen ? tasks.slice(0, rowCount).map((task) => <TaskRow key={task.id} {...rowProps(task)} />) : null}
-      {isOpen && hiddenCount > 0 ? (
-        <div className="px-4 py-2 sm:px-5">
-          <Button type="button" variant="ghost" size="sm" onClick={() => setRowCount(rowCount + GROUP_MORE_ROWS)}>
-            Show {Math.min(hiddenCount, GROUP_MORE_ROWS)} more of {hiddenCount}
-          </Button>
+      {isOpen ? tasks.slice(start, end).map((task) => <TaskRow key={task.id} {...rowProps(task)} />) : null}
+      {isOpen && pageCount > 1 ? (
+        // On the left, where it stays in sight when the table scrolls sideways
+        <div className="sticky left-0 w-fit px-2 py-1.5 sm:px-3">
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
         </div>
       ) : null}
     </section>

@@ -8,6 +8,7 @@ import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm/settings/DeleteAssignmentRuleDialog";
 import { FallbackOwnerField } from "@/components/crm/settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -67,8 +68,9 @@ export function AssignmentRulesCard({ readOnly }) {
           {readOnly ? "" : " Add a rule to share leads by source, campaign, city or service."}
         </p>
       ) : (
-        <ul className="divide-y divide-border">
-          {rules.map((rule) => (
+        <PagedList
+          rows={rules}
+          renderRow={(rule) => (
             <AssignmentRuleRow
               key={rule.id}
               rule={rule}
@@ -77,8 +79,8 @@ export function AssignmentRulesCard({ readOnly }) {
               onEdit={() => openForm(rule)}
               onDelete={() => setDeletingRule(rule)}
             />
-          ))}
-        </ul>
+          )}
+        />
       )}
 
       {isFormOpen ? (
