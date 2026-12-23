@@ -10,7 +10,7 @@ import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { toFollowUpDefaults } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The three numbers behind follow-ups: the next step, the "No answer" nudge and when a lead goes cold.
+// The three numbers behind follow-ups: the next step, the calls without an answer and when a lead goes cold.
 // draft: only the changed fields, as they were typed
 export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onChange }) {
   const queryClient = useQueryClient();

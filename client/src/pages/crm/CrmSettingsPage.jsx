@@ -8,6 +8,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { cn } from "@/lib/utils";
 
 // Settings → CRM. Admins edit, sales managers read, and everyone sets their own alerts
 export function CrmSettingsPage() {
@@ -35,12 +36,14 @@ export function CrmSettingsPage() {
 
       {/* Without the real settings, show no form: saving the defaults would overwrite the real ones */}
       {isLoading || hasSettings ? (
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
-          <CrmSettingsMenu
-            sections={sections}
-            activeId={openSection.id}
-            onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
-          />
+        <div className={cn("grid min-w-0 gap-4", sections.length > 1 && "lg:grid-cols-[13rem_minmax(0,1fr)]")}>
+          {sections.length > 1 ? (
+            <CrmSettingsMenu
+              sections={sections}
+              activeId={openSection.id}
+              onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
+            />
+          ) : null}
           {isLoading ? (
             <section className="rounded-xl border bg-card p-4 sm:p-5">
               <RowsSkeleton rows={5} />

@@ -35,7 +35,7 @@ export function AssignmentRuleFormSheet({ rule, newPriority, memberOptions, onCl
   return (
     <FormSheet
       title={rule ? "Edit assignment rule" : "Add assignment rule"}
-      description="For new leads without an owner, from an import or the website. The rule with the lowest number is checked first."
+      description="For new leads without an owner, for example from an import. The rule with the lowest number is checked first."
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
       canSave={Boolean(values.name.trim())}

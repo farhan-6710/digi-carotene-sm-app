@@ -45,7 +45,7 @@ export function AssignmentRulesCard({ readOnly }) {
   return (
     <CrmSettingsCard
       title="Assignment rules"
-      description="Who gets a new lead that comes from an import or the website. The first rule that fits decides."
+      description="Who gets a new lead without an owner, for example from an import. The first rule that fits decides."
       actions={
         readOnly ? null : (
           <Button type="button" size="sm" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
@@ -63,7 +63,7 @@ export function AssignmentRulesCard({ readOnly }) {
         <RowsSkeleton />
       ) : rules.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">
-          No rules yet, so every new lead goes to the fallback owner.
+          No rules yet, so every new lead without an owner goes to the fallback owner.
           {readOnly ? "" : " Add a rule to share leads by source, campaign, city or service."}
         </p>
       ) : (

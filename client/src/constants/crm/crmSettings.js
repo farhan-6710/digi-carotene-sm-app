@@ -15,7 +15,7 @@ export const DEFAULT_CRM_SETTINGS = {
 // The fields of the follow-up defaults card. The names are the columns, the server checks the limits
 export const FOLLOW_UP_DEFAULT_FIELDS = [
   { name: "follow_up_offset_days", label: "Next follow-up", hint: "Suggested after a call or a new lead. 0 to 30", unit: "days", min: 0, max: 30 },
-  { name: "no_answer_nudge_attempts", label: "Calls without an answer", hint: "Before a lead counts as hard to reach. 1 to 10", unit: "calls", min: 1, max: 10 },
+  { name: "no_answer_nudge_attempts", label: "Calls without an answer", hint: "Saved, but not used anywhere yet. 1 to 10", unit: "calls", min: 1, max: 10 },
   { name: "cold_after_days", label: "A lead goes cold", hint: "When nothing was logged for so long. 1 to 90", unit: "days", min: 1, max: 90 },
 ];
 
