@@ -205,7 +205,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The numbers on Chat and Notifications in the header are teal |
 | Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
-| Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
+| Phone bar | At most five: the most used pages, New in the middle as an orange circle that stands half above the bar, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |
 
 - **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.
