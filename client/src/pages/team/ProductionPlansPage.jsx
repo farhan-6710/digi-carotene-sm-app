@@ -85,7 +85,7 @@ export function ProductionPlansPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <TabFadeIn tab={show} className="min-h-dvh">
+          <TabFadeIn tab={show}>
             <ProductionPlansTable
               plans={groups[show]}
               person={{ role, memberId: teamMemberId }}

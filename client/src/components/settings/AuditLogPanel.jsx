@@ -53,7 +53,7 @@ export function AuditLogPanel() {
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       {log.isLoadingError ? null : (
         // At least as high as the screen: a short list must not scroll the page back and move the filters
-        <div className="min-h-dvh">
+        <div>
           <DataTable
             title="Audit log"
             count={log.data?.total}

@@ -45,7 +45,7 @@ export function ClientPostsPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page. key: each choice starts unfiltered */}
-          <div className="min-h-dvh">
+          <div>
             <ClientPostsTable
               key={show}
               posts={groups[show]}

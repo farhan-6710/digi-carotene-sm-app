@@ -42,7 +42,7 @@ export function StatCard({ card, indicatorId }) {
         <span
           data-shimmer-no-children
           className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-full",
+            "flex size-8 shrink-0 items-center justify-center rounded-full sm:size-9",
             card.iconColor === "orange" ? "bg-attention/10 text-attention-text" : "bg-primary/10 text-primary",
           )}
         >

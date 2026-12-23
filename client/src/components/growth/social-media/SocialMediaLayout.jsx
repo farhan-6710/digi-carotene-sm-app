@@ -60,7 +60,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
       ) : null}
 
       {/* As high as the screen, so a short list does not move the tabs and the row above */}
-      <div className="min-h-dvh space-y-6">
+      <div className="space-y-6">
         {accounts.isLoading ? (
           <>
             <StatsCards cards={[]} isLoading />

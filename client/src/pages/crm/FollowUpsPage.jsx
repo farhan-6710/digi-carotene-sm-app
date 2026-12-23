@@ -64,8 +64,7 @@ export function FollowUpsPage() {
         ) : null
       }
     >
-      {/* At least as high as the screen: a short list must not scroll the page back and move the tabs */}
-      <div className="min-h-dvh space-y-6">
+      <div className="space-y-6">
         {tab === "todo" ? (
           <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!isLoadingSettings} />
         ) : null}
