@@ -8,6 +8,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { cn } from "@/lib/utils";
 
 // Settings → CRM. Admins edit, sales managers read, and everyone sets their own alerts
 export function CrmSettingsPage() {
@@ -24,27 +25,30 @@ export function CrmSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="Shape the CRM around how you sell."
+      description="How the CRM works for your sales team."
       tabs={<SettingsTabs activeId="crm" />}
       error={error}
       onRetry={() => void reload()}
     >
       {isReadOnly ? (
-        <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
-          You can view CRM settings. Only admins can change them.
+        <p className="text-muted-foreground">
+          Only an admin can change these settings. You can choose your own alerts and import leads.
         </p>
       ) : null}
 
-      {/* Without the real settings, show no form: saving the defaults would overwrite the real ones */}
+      {/* Without the real settings, show no form: saving the defaults would overwrite the real ones.
+          At least as high as the screen: a short section must not scroll the page back and move the menu */}
       {isLoading || hasSettings ? (
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <CrmSettingsMenu
-            sections={sections}
-            activeId={openSection.id}
-            onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
-          />
+        <div className={cn("grid min-h-dvh min-w-0 content-start gap-4", sections.length > 1 && "lg:grid-cols-[13rem_minmax(0,1fr)]")}>
+          {sections.length > 1 ? (
+            <CrmSettingsMenu
+              sections={sections}
+              activeId={openSection.id}
+              onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
+            />
+          ) : null}
           {isLoading ? (
-            <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+            <section className="rounded-xl border bg-card p-4 sm:p-5">
               <RowsSkeleton rows={5} />
             </section>
           ) : (

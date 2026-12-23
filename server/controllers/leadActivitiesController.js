@@ -1,3 +1,4 @@
+import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
 
 // The table of each kind of activity, and the status that means done. An attachment is never open
@@ -17,7 +18,7 @@ export function checkKind(_req, res, next, kind) {
   next();
 }
 
-// Get the tasks, meetings and calls of every lead the user may see, for the Work panel in the header
+// Get the tasks, meetings and calls of every lead the user may see, for the last tab of Follow-ups
 export async function getLeadActivities(_req, res) {
   const { supabase } = res.locals;
   const [tasks, meetings, calls] = await Promise.all([
@@ -51,8 +52,8 @@ export async function getLeadMeetings(_req, res) {
   const query = res.locals.supabase
     .from("lead_meetings")
     .select(
-      `id, lead_id, title, status, from_date, from_time, to_time, venue, meeting_link, owner_id, attendee_ids,
-      lead:leads!inner ( name, stage )`,
+      `id, lead_id, title, description, status, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id,
+      attendee_ids, lead:leads!inner ( name, stage )`,
     )
     .is("lead.deleted_at", null)
     .order("from_date", { ascending: false })
@@ -60,14 +61,19 @@ export async function getLeadMeetings(_req, res) {
   res.json(await getAllRows(query));
 }
 
-// Mark an activity as done: { status: "completed" }. Doing it twice does no harm
+// Mark an activity as done: { status: "completed" }. A meeting can come with its result, { result }, which is its
+// description in the database. Sent again for a meeting that is done, it changes the result
 export async function updateLeadActivityStatus(req, res) {
   const { table, done } = KINDS[req.params.kind];
+  const { result } = req.body;
   if (req.body.status !== "completed" || !done) return res.status(400).json({ error: "Pick a status from the list." });
+  if (result !== undefined && typeof result !== "string") return res.status(400).json({ error: "Write the result as text." });
 
+  const hasResult = req.params.kind === "meeting" && result !== undefined;
+  const columns = hasResult ? { status: done, description: cleanText(result) } : { status: done };
   const { data } = await res.locals.supabase
     .from(table)
-    .update({ status: done })
+    .update(columns)
     .eq("id", req.params.id)
     .select("id")
     .throwOnError();

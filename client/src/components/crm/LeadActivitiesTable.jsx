@@ -1,0 +1,110 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+import { DataTable } from "@/components/shared/DataTable";
+import { DataTableRow } from "@/components/shared/DataTableRow";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FilterSelect } from "@/components/shared/FilterSelect";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { TableFilters } from "@/components/shared/TableFilters";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import {
+  ACTIVITIES_TABLE,
+  ACTIVITY_KIND_LABELS,
+  ACTIVITY_KIND_OPTIONS,
+  ACTIVITY_STATUS_OPTIONS,
+} from "@/constants/crm/allActivities";
+import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { cn } from "@/lib/utils";
+import { fetchLeadActivities } from "@/services/crm/leadActivitiesService";
+import { buildActivityRows } from "@/utils/crm/allActivitiesUtils";
+import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
+
+const KINDS = ACTIVITY_KIND_OPTIONS.map((option) => option.value);
+const STATUSES = ACTIVITY_STATUS_OPTIONS.map((option) => option.value);
+
+// The tasks, calls and meetings of all leads the user may see. It loads when the tab opens
+export function LeadActivitiesTable() {
+  const [kind, setKind] = useUrlParam("kind", "all", KINDS);
+  const [status, setStatus] = useUrlParam("status", "all", STATUSES);
+  const [search, setSearch] = useState("");
+  const { gridClass, columns } = ACTIVITIES_TABLE;
+
+  // Fetch the activities using the lead activities API
+  const activitiesQuery = useQuery({
+    queryKey: QUERY_KEYS.LEAD_ACTIVITIES,
+    queryFn: fetchLeadActivities,
+    select: buildActivityRows,
+  });
+  const activities = (activitiesQuery.data ?? []).filter(
+    (row) =>
+      (kind === "all" || row.kind === kind) &&
+      (status === "all" || row.isOpen === (status === "open")) &&
+      matchesTableSearch(search, [row.title, row.leadName]),
+  );
+  const activeCount = (kind === "all" ? 0 : 1) + (status === "all" ? 0 : 1);
+
+  return (
+    <>
+      {activitiesQuery.error ? (
+        <ErrorBanner message={activitiesQuery.error.message} onRetry={() => void activitiesQuery.refetch()} />
+      ) : null}
+      {activitiesQuery.isLoadingError ? null : (
+        <DataTable
+          title="Tasks, calls and meetings"
+          description="The open ones first, then what is done."
+          count={activitiesQuery.isPending ? undefined : activities.length}
+          actions={
+            <TableFilters
+              activeCount={activeCount}
+              search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search titles and leads" />}
+            >
+              <FilterSelect label="Kind" value={kind} options={ACTIVITY_KIND_OPTIONS} onChange={setKind} isActive={kind !== "all"} />
+              <FilterSelect
+                label="Status"
+                value={status}
+                options={ACTIVITY_STATUS_OPTIONS}
+                onChange={setStatus}
+                isActive={status !== "all"}
+              />
+            </TableFilters>
+          }
+          gridClass={gridClass}
+          columns={columns}
+          isLoading={activitiesQuery.isPending}
+          isEmpty={activities.length === 0}
+          emptyMessage={
+            search || activeCount > 0
+              ? "Nothing matches. Change the search or the filters."
+              : "Nothing here yet. Add a task or log a call on the page of a lead."
+          }
+        >
+          {activities.map((activity) => (
+            <DataTableRow
+              key={activity.id}
+              to={buildLeadDetailPath(activity.leadId)}
+              className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
+            >
+              <p className="font-semibold [overflow-wrap:anywhere]">{activity.title}</p>
+              <p className="[overflow-wrap:anywhere]">{activity.leadName}</p>
+              <p>{ACTIVITY_KIND_LABELS[activity.kind]}</p>
+              <div>
+                <span className="block">
+                  {activity.date ? formatIstDate(`${activity.date}T12:00:00+05:30`) : "No day"}
+                  {activity.time ? `, ${activity.time}` : ""}
+                </span>
+                <span className="block text-xs text-muted-foreground">{activity.hint}</span>
+              </div>
+              <div>
+                <StatusLabel label={activity.isOpen ? "Open" : "Done"} isOn={activity.isOpen} />
+              </div>
+            </DataTableRow>
+          ))}
+        </DataTable>
+      )}
+    </>
+  );
+}

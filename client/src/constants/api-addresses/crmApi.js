@@ -52,6 +52,7 @@ export const CRM_API = {
   UPDATE_LEAD_ACTIVITY_STATUS: { url: `${BASE}/lead-activities`, type: REQUEST_TYPE.PUT },
   DELETE_LEAD_ACTIVITY: { url: `${BASE}/lead-activities`, type: REQUEST_TYPE.DELETE },
   GET_LEAD_MEETINGS: { url: `${BASE}/lead-meetings`, type: REQUEST_TYPE.GET },
+  UPDATE_LEAD_MEETING: { url: `${BASE}/lead-meetings`, type: REQUEST_TYPE.PUT },
 
   // The signed-in member's own saved views of the lead list
   GET_SAVED_VIEWS: { url: `${BASE}/crm-saved-views`, type: REQUEST_TYPE.GET },
@@ -59,7 +60,7 @@ export const CRM_API = {
   DELETE_SAVED_VIEW: { url: `${BASE}/crm-saved-views`, type: REQUEST_TYPE.DELETE },
 
   // Numbers, history and the work of one day
-  GET_TODAY: { url: `${BASE}/crm-today`, type: REQUEST_TYPE.GET },
+  GET_FOLLOW_UPS: { url: `${BASE}/crm-today`, type: REQUEST_TYPE.GET },
   GET_SALES_OVERVIEW: { url: `${BASE}/sales-overview`, type: REQUEST_TYPE.GET },
   GET_LEAD_COUNTS: { url: `${BASE}/leads/counts`, type: REQUEST_TYPE.GET },
   GET_OVERDUE_FOLLOW_UPS_COUNT: { url: `${BASE}/leads/overdue-follow-ups/count`, type: REQUEST_TYPE.GET },

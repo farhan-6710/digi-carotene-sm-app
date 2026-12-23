@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
 import { makeTestLead } from "./leadTestFixtures";
-import { goingCold, noNextStep, recentlyActive } from "@/utils/crm/todayUtils";
+import { byLastContact, goingCold, noNextStep } from "@/utils/crm/followUpsUtils";
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 
-describe("todayUtils", () => {
+describe("followUpsUtils", () => {
   test("flags open leads untouched for longer than the limit", () => {
     const leads = [
       makeTestLead({ stage: "contacted", last_activity_at: "2026-11-01T10:00:00Z" }),
@@ -31,6 +31,16 @@ describe("todayUtils", () => {
       makeTestLead({ name: "New", last_activity_at: "2026-12-07T10:00:00Z" }),
     ];
 
-    expect(recentlyActive(leads, 1)[0].name).toBe("New");
+    expect(byLastContact(leads).map((lead) => lead.name)).toEqual(["New", "Old"]);
+  });
+
+  test("leaves out leads with nothing logged, but the quietest of them goes cold first", () => {
+    const leads = [
+      makeTestLead({ name: "Quiet", stage: "contacted", last_activity_at: "2026-11-01T10:00:00Z" }),
+      makeTestLead({ name: "Never", stage: "new", last_activity_at: null, created_at: "2026-10-01T10:00:00Z" }),
+    ];
+
+    expect(byLastContact(leads).map((lead) => lead.name)).toEqual(["Quiet"]);
+    expect(goingCold(leads, 14, NOW).map((lead) => lead.name)).toEqual(["Never", "Quiet"]);
   });
 });

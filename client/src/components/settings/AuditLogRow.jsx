@@ -1,23 +1,10 @@
-import { Link } from "react-router";
-
-import { AUDIT_ENTITY_OPTIONS } from "@/constants/settings/auditLog";
-import {
-  auditActionLabel,
-  auditEntityPath,
-  formatAuditTime,
-  formatAuditValue,
-  isChangeRow,
-} from "@/utils/settings/auditLogUtils";
+import { AuditChange } from "@/components/settings/AuditChange";
+import { auditActionLabel, formatAuditTime } from "@/utils/settings/auditLogUtils";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 
-// One change: who made it, what changed and when. showEntity: also name the lead or client
-export function AuditLogRow({ entry, lookups, showEntity = false }) {
+// One change in the history of a lead or client: who made it, what changed and when
+export function AuditLogRow({ entry, lookups }) {
   const actorName = entry.actor?.member_name ?? "System";
-  const path = auditEntityPath(entry.entity_type, entry.entity_id);
-  const entityLabel =
-    AUDIT_ENTITY_OPTIONS.find((option) => option.value === entry.entity_type)?.label ??
-    entry.entity_type;
-  const format = (value) => formatAuditValue(entry.field, value, lookups);
 
   return (
     <li className="flex gap-3 py-3">
@@ -28,28 +15,9 @@ export function AuditLogRow({ entry, lookups, showEntity = false }) {
           <span className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
             {auditActionLabel(entry.field)}
           </span>
-          {showEntity ? (
-            path ? (
-              <Link to={path} className="text-primary hover:underline">
-                {entityLabel}: {entry.entity_name ?? "Deleted record"}
-              </Link>
-            ) : (
-              <span className="text-muted-foreground">{entityLabel}</span>
-            )
-          ) : null}
         </p>
         <p className="break-words text-muted-foreground">
-          {isChangeRow(entry.field) ? (
-            <>
-              <span className="line-through decoration-muted-foreground/50">
-                {format(entry.old_value)}
-              </span>
-              {" → "}
-              <span className="text-foreground">{format(entry.new_value)}</span>
-            </>
-          ) : (
-            format(entry.new_value ?? entry.old_value)
-          )}
+          <AuditChange entry={entry} lookups={lookups} />
         </p>
         <p className="text-xs text-muted-foreground">{formatAuditTime(entry.created_at)}</p>
       </div>

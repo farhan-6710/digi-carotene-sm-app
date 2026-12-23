@@ -12,14 +12,24 @@ const call = {
 };
 
 describe("buildActivityRows", () => {
-  const [taskRow, callRow] = buildActivityRows({ tasks: [task], meetings: [], calls: [call] });
-
-  test("shows the lead, the day, the time, the priority and the status", () => {
-    expect(taskRow).toMatchObject({ id: "task-t1", leadName: "Priya", isOpen: true });
-    expect(taskRow.meta).toBe("December 23rd 2026 · 11:00 AM · High · Pending");
+  test("shows the lead, the day, the time and the priority", () => {
+    const [row] = buildActivityRows({ tasks: [task], meetings: [], calls: [] });
+    expect(row).toMatchObject({
+      id: "task-t1", leadName: "Priya", isOpen: true, date: "2026-12-23", time: "11:00 AM", hint: "High priority",
+    });
   });
 
-  test("a completed activity is closed, and a lead that is not there is called Lead", () => {
-    expect(callRow).toMatchObject({ id: "call-c1", leadName: "Lead", isOpen: false });
+  test("a completed activity is done, and a lead that is not there is called Lead", () => {
+    const [row] = buildActivityRows({ tasks: [], meetings: [], calls: [call] });
+    expect(row).toMatchObject({ id: "call-c1", leadName: "Lead", isOpen: false, hint: "5 min" });
+  });
+
+  test("the open ones come first, by day, then what is done, the latest first", () => {
+    const rows = buildActivityRows({
+      tasks: [{ ...task, id: "later", eta_date: "2026-12-24" }, task],
+      meetings: [],
+      calls: [call, { ...call, id: "c2", start_date: "2026-12-22" }],
+    });
+    expect(rows.map((row) => row.id)).toEqual(["task-t1", "task-later", "call-c2", "call-c1"]);
   });
 });

@@ -1,45 +1,41 @@
-import { format } from "date-fns";
+import { LEAD_ACTIVITY_PRIORITY_LABELS, LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadActivities";
+import { istDueAt } from "@/utils/crm/istDateUtils";
 
-import {
-  LEAD_ACTIVITY_PRIORITY_LABELS,
-  LEAD_ACTIVITY_STATUS_LABELS,
-  LEAD_MEETING_VENUE_LABELS,
-} from "@/constants/crm/leadActivities";
-import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
-import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
-
-function dateTimeLabel(date, time) {
-  const parsed = parseUrlDateParam(date);
-  const trimmedTime = time?.trim() ?? "";
-  if (!parsed) return trimmedTime ? `${date} · ${trimmedTime}` : date;
-  if (!trimmedTime) return format(parsed, "MMMM do yyyy");
-  return formatPostScheduleLabel(parsed.getFullYear(), parsed.getMonth() + 1, parsed.getDate(), trimmedTime);
-}
-
-const toRow = (kind, item, details) => ({
+const toRow = (kind, item, { date, time, hint }) => ({
   id: `${kind}-${item.id}`,
   kind,
   title: item.title,
   leadId: item.lead_id,
   leadName: item.lead?.name ?? "Lead",
   isOpen: item.status !== "completed",
-  meta: [...details, LEAD_ACTIVITY_STATUS_LABELS[item.status]].join(" · "),
+  at: date ? istDueAt({ date, time: time ?? "" }).getTime() : 0,
+  date,
+  time,
+  hint,
 });
 
-// One row for each task, meeting and call under All activities
+// One row for each task, meeting and call. The open ones come first, by day, then what is done, the latest first
 export function buildActivityRows({ tasks, meetings, calls }) {
-  return [
+  const rows = [
     ...tasks.map((task) =>
-      toRow("task", task, [dateTimeLabel(task.eta_date, task.eta_time), LEAD_ACTIVITY_PRIORITY_LABELS[task.priority]]),
+      toRow("task", task, {
+        date: task.eta_date,
+        time: task.eta_time,
+        hint: `${LEAD_ACTIVITY_PRIORITY_LABELS[task.priority]} priority`,
+      }),
     ),
     ...meetings.map((meeting) =>
-      toRow("meeting", meeting, [
-        dateTimeLabel(meeting.from_date, meeting.from_time),
-        LEAD_MEETING_VENUE_LABELS[meeting.venue],
-      ]),
+      toRow("meeting", meeting, {
+        date: meeting.from_date,
+        time: meeting.from_time,
+        hint: LEAD_MEETING_VENUE_LABELS[meeting.venue],
+      }),
     ),
     ...calls.map((call) =>
-      toRow("call", call, [dateTimeLabel(call.start_date, call.start_time), `${call.duration_minutes} min`]),
+      toRow("call", call, { date: call.start_date, time: call.start_time, hint: `${call.duration_minutes} min` }),
     ),
   ];
+  const open = rows.filter((row) => row.isOpen).sort((a, b) => a.at - b.at);
+  const done = rows.filter((row) => !row.isOpen).sort((a, b) => b.at - a.at);
+  return [...open, ...done];
 }

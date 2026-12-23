@@ -26,7 +26,13 @@ export function LeadPageContent({ data, back }) {
   // A converted lead only takes notes
   const isConverted = Boolean(lead.converted_client_id);
   const entries = buildLeadTimeline(data, { stageLabel, memberName });
-  const closeItem = (entry) => setClosingItem({ kind: entry.kind, id: entry.refId, label: entry.title });
+  const closeItem = (entry) =>
+    setClosingItem({
+      kind: entry.kind,
+      id: entry.refId,
+      label: entry.title,
+      result: data.meetings.find((meeting) => meeting.id === entry.refId)?.description,
+    });
 
   return (
     <>
