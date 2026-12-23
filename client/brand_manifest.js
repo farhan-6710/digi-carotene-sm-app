@@ -37,11 +37,17 @@ export const BRAND = {
   },
   fonts: { sans: "Ovo", logo: "Merriweather" },
   seo: {
-    title: "Digi Carotene",
-    description: "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",
+    title: "Digital marketing agency in Hyderabad | Digi Carotene",
+    description: "Digi Carotene is a digital marketing agency in Hyderabad. One team plans, shoots and publishes your content, runs your ads and shows you the results.",
     locale: "en",
-    themeColor: "TBD",
-    image: { url: "TBD", width: "TBD", height: "TBD", type: "TBD", alt: "TBD" },
+    themeColor: "#028595",
+    image: {
+      url: "/brand/share-image.png",
+      width: "1200",
+      height: "630",
+      type: "image/png",
+      alt: "Digi Carotene, digital marketing agency in Hyderabad",
+    },
   },
   portals: {
     team: {

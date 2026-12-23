@@ -6,9 +6,9 @@ import { HomeWorkSteps } from "@/components/site/home/HomeWorkSteps";
 import { HOME_HERO } from "@/constants/site/home";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 
-// The home page of the public website
+// The home page of the public website. Its description for search engines is the one of index.html
 export function HomePage() {
-  usePageInfo(HOME_HERO.eyebrow, HOME_HERO.text);
+  usePageInfo(HOME_HERO.eyebrow);
 
   return (
     <>
