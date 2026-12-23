@@ -9,7 +9,7 @@ export function IconText({ icon: Icon, title, text }) {
       </span>
       <div className="space-y-1">
         <h3 className="section-title">{title}</h3>
-        <p className="leading-relaxed text-muted-foreground">{text}</p>
+        <p className="leading-relaxed max-sm:text-pretty text-muted-foreground">{text}</p>
       </div>
     </FadeIn>
   );
