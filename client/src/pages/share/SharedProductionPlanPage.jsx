@@ -2,17 +2,19 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
+import { SharedContents } from "@/components/share/SharedContents";
+import { SharedPageSkeleton } from "@/components/share/SharedPageSkeleton";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedPlan } from "@/services/share/shareService";
-import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { buildSharedContentCards } from "@/utils/share/sharedNumbers";
 
-// A production plan for a guest with a share link: its details and contents, view only
+// A production plan for a guest with a share link: its facts, numbers and contents, view only
 export function SharedProductionPlanPage() {
   const { token } = useParams();
 
@@ -23,14 +25,16 @@ export function SharedProductionPlanPage() {
   });
   const error = shared.error?.message;
   const reload = () => void shared.refetch();
+  usePageInfo(shared.data?.plan.plan_name ?? "Shared production plan");
 
-  if (shared.isPending) return <DetailPageSkeleton />;
+  if (shared.isPending) return <SharedPageSkeleton />;
 
+  if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {
     return (
       <section className="space-y-4">
         <PageHeader heading="Shared production plan" />
-        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ShareLinkNotValid />}
+        <ErrorBanner message={error} onRetry={reload} />
       </section>
     );
   }
@@ -41,11 +45,12 @@ export function SharedProductionPlanPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="View-only production plan. Refresh the page to see the latest data."
+        description="What we want to shoot, and how far each content is. You can read everything here, but not change it."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <ProductionPlanSummaryCard plan={plan} />
-      <ProductionPlanContentsList plan={plan} contents={contents} access={GUEST_PLAN_ACCESS} />
+      <StatsCards cards={buildSharedContentCards(contents)} />
+      <SharedContents plan={plan} contents={contents} />
     </PageContent>
   );
 }
