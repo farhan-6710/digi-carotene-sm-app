@@ -22,7 +22,7 @@ export function PageHeader({ heading, description, back, actions, tabs, oneSmall
       <div
         className={cn(
           "flex min-h-10 items-center justify-between gap-x-4 gap-y-3 lg:flex-nowrap",
-          !oneSmallAction && "flex-wrap",
+          oneSmallAction ? "sm:flex-wrap" : "flex-wrap",
         )}
       >
         <FadeIn kind="heading" isStill={isSamePage} className="min-w-0">
@@ -32,7 +32,7 @@ export function PageHeader({ heading, description, back, actions, tabs, oneSmall
           <FadeIn
             kind="heading"
             isStill={isSamePage}
-            className={cn("flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end", oneSmallAction && "shrink-0")}
+            className={cn("flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end", oneSmallAction && "max-sm:shrink-0")}
           >
             {actions}
           </FadeIn>
