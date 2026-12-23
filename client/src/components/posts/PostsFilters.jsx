@@ -2,10 +2,10 @@ import { ClientProjectFilters } from "@/components/posts/ClientProjectFilters";
 import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { TableFilters } from "@/components/shared/TableFilters";
 
-// The Filter button above every list of posts. filters: from usePostsFilterParams
-export function PostsFilters({ projects, filters }) {
+// The Filter button above every list of posts. filters: from usePostsFilterParams. size: as in TableFilters
+export function PostsFilters({ projects, filters, size }) {
   return (
-    <TableFilters activeCount={filters.activeCount}>
+    <TableFilters activeCount={filters.activeCount} size={size}>
       <ClientProjectFilters
         projects={projects}
         selectedClientIds={filters.clientIds}

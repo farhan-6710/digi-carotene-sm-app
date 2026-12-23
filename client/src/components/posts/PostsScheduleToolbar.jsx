@@ -20,15 +20,15 @@ export function PostsScheduleToolbar({ view, onViewChange, year, month, onMonthC
 
   return (
     <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-      <ViewSwitch label="View" items={POSTS_VIEWS} value={view} onChange={onViewChange} size="sm" />
+      <ViewSwitch label="View" items={POSTS_VIEWS} value={view} onChange={onViewChange} />
       <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:flex-1">
         {/* Both arrows stand before the month, so its length does not move them */}
         {range ? null : (
           <>
-            <Button type="button" variant="outline" size="icon-sm" aria-label="Month before" onClick={() => moveMonth(-1)}>
+            <Button type="button" variant="outline" size="icon" aria-label="Month before" onClick={() => moveMonth(-1)}>
               <ChevronLeft aria-hidden="true" />
             </Button>
-            <Button type="button" variant="outline" size="icon-sm" aria-label="Next month" onClick={() => moveMonth(1)}>
+            <Button type="button" variant="outline" size="icon" aria-label="Next month" onClick={() => moveMonth(1)}>
               <ChevronRight aria-hidden="true" />
             </Button>
           </>
@@ -39,6 +39,7 @@ export function PostsScheduleToolbar({ view, onViewChange, year, month, onMonthC
           onChange={choosePeriod}
           presets={isList ? POSTS_LIST_PRESETS : []}
           hasDates={isList}
+          size="default"
         />
         <div className="ml-auto">{filters}</div>
       </div>

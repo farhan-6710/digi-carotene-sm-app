@@ -11,6 +11,7 @@ export function ViewAsPicker({ value, selfId, onChange }) {
 
   return (
     <FilterSelect
+      size="default"
       label="Viewing"
       value={value}
       options={ids.map((id) => ({ value: id, label: id === selfId ? "Me" : (names.get(id) ?? "…") }))}

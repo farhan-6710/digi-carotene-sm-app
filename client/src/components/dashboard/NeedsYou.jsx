@@ -48,7 +48,6 @@ export function NeedsYou({ rows, parts }) {
         <div className="px-4 pb-1 sm:px-5">
           <ViewSwitch
             label="Kind of work"
-            size="sm"
             items={[{ id: "all", label: "All" }, ...areas]}
             value={area}
             onChange={setChosenArea}

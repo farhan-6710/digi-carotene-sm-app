@@ -66,7 +66,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
 - Button variants: `accent` (orange, once per page), `primary` (teal, the default: save, approve, add inside a card), `outline` (quiet, everything else), `ghost`, `destructive`, `destructive-outline`, `link`.
-- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `ViewSwitch` and `PeriodPicker` have a `size` too; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
+- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `TableFilters` and `PeriodPicker` have a `size` too; `ViewSwitch` is always 36 px, so what stands next to it gets `size="default"`; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
 - A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer.
@@ -97,7 +97,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another |
 | `SectionHeading` | the title of a part of the page that is not a card |
 | `PageTabs` | parts of a page that have their own address. `items: { id, label, to, icon }` |
-| `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }`, `size="sm"` in cards and forms |
+| `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }` |
 | `BackLink` | only where a page has no `PageHeader`, such as a task |
 
 **Choose what is shown**

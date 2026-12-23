@@ -7,8 +7,9 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { cn } from "@/lib/utils";
 
 // The search and one Filter button above a list. The filters inside (children) open in a popover, on a phone in a
-// sheet, and work at once. activeCount: how many of them differ from their default
-export function TableFilters({ search, activeCount = 0, children }) {
+// sheet, and work at once. activeCount: how many of them differ from their default.
+// size: "default" next to a ViewSwitch
+export function TableFilters({ search, activeCount = 0, size = "sm", children }) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const hasFilters = Children.toArray(children).length > 0;
   const buttonClass = activeCount > 0 && "border-primary bg-secondary bg-none text-secondary-foreground";
@@ -27,7 +28,7 @@ export function TableFilters({ search, activeCount = 0, children }) {
         <>
           <Popover>
             <PopoverTrigger asChild>
-              <Button type="button" variant="outline" size="sm" className={cn("hidden md:inline-flex", buttonClass)}>
+              <Button type="button" variant="outline" size={size} className={cn("hidden md:inline-flex", buttonClass)}>
                 {buttonText}
               </Button>
             </PopoverTrigger>
@@ -39,7 +40,7 @@ export function TableFilters({ search, activeCount = 0, children }) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            size={size}
             className={cn("md:hidden", buttonClass)}
             onClick={() => setIsSheetOpen(true)}
           >

@@ -15,7 +15,7 @@ export function CustomReportPlatformStep({
 
   return (
     <CustomReportSection title="2. Platform" description="Filter accounts by platform.">
-      <ViewSwitch label="Platform" items={items} value={values.platform} onChange={onPlatformChange} size="sm" />
+      <ViewSwitch label="Platform" items={items} value={values.platform} onChange={onPlatformChange} />
     </CustomReportSection>
   );
 }

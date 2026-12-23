@@ -16,7 +16,7 @@ export function CustomReportKindStep({
         </>
       }
     >
-      <ViewSwitch label="Account type" items={CUSTOM_REPORT_KIND_OPTIONS} value={values.kind} onChange={onKindChange} size="sm" />
+      <ViewSwitch label="Account type" items={CUSTOM_REPORT_KIND_OPTIONS} value={values.kind} onChange={onKindChange} />
     </CustomReportSection>
   );
 }

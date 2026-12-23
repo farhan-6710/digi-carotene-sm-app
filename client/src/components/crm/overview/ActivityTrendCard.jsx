@@ -39,7 +39,7 @@ export function ActivityTrendCard({ filters }) {
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
           <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
         </div>
-        <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} size="sm" />
+        <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />
       </div>
 
       {overview.error ? (

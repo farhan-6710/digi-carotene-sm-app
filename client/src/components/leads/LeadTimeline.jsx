@@ -36,7 +36,7 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
     <section className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
         <h2 className="section-title">Timeline</h2>
-        <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} size="sm" />
+        <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} />
       </div>
 
       <div className="border-b p-4 sm:px-5">

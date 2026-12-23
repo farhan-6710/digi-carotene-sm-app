@@ -8,7 +8,7 @@ export function LeadDealValueField({ dealType, amount, required, disabled, onDea
   return (
     <div className={cn(LEAD_FIELD_LABEL_CLASS, "space-y-2")}>
       <span className="block">Deal{required ? " *" : ""}</span>
-      <ViewSwitch label="Deal type" items={LEAD_DEAL_TYPE_OPTIONS} value={dealType} onChange={onDealTypeChange} size="sm" />
+      <ViewSwitch label="Deal type" items={LEAD_DEAL_TYPE_OPTIONS} value={dealType} onChange={onDealTypeChange} />
       <label className="block">
         {LEAD_DEAL_AMOUNT_LABEL[dealType]}
         <input
