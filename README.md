@@ -50,6 +50,7 @@ Open http://localhost:5173. Google sign-in works only on that port.
 |------|-------|---------|-------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
 | `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
+| `BUN_VERSION` | Render | the Bun version Render installs | `bun --version` on your computer |
 | `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
 | `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
