@@ -65,6 +65,13 @@ export function ProductionPlanDetailPage() {
         actions={
           <ProductionPlanActions
             plan={plan}
+            shareButton={
+              <ShareLinkButton
+                canShare={canGenerateShareLink(teamRole, teamMemberId, plan.manager_id)}
+                createShareLink={() => createPlanShareLink(plan.id)}
+                buildPath={buildSharedPlanPath}
+              />
+            }
             onAddContent={() => setOpenForm("content")}
             onEdit={() => setOpenForm("plan")}
             onDeleted={() => goBack(navigate, location, PLANS_PATH)}
@@ -74,19 +81,7 @@ export function ProductionPlanDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <ProductionPlanSummaryCard
-        plan={plan}
-        isTeamView
-        shareButton={
-          canGenerateShareLink(teamRole, teamMemberId, plan.manager_id) ? (
-            <ShareLinkButton
-              canShare
-              createShareLink={() => createPlanShareLink(plan.id)}
-              buildPath={buildSharedPlanPath}
-            />
-          ) : null
-        }
-      />
+      <ProductionPlanSummaryCard plan={plan} isTeamView />
       <ProductionPlanContentsList
         plan={plan}
         contents={plan.contents}

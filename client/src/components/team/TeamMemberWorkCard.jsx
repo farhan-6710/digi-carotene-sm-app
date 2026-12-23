@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { Link } from "react-router";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { showToast } from "@/utils/shared/showToast";
@@ -41,8 +42,9 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
       </div>
 
       {rows.length === 0 ? <p className="px-4 py-6 text-muted-foreground sm:px-5">{emptyMessage}</p> : null}
-      <ul className="divide-y">
-        {rows.map((row) => (
+      <PagedList
+        rows={rows}
+        renderRow={(row) => (
           <li key={row.key} className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
             <div className="min-w-0">
               <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
@@ -62,8 +64,8 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
               </Button>
             ) : null}
           </li>
-        ))}
-      </ul>
+        )}
+      />
 
       <ConfirmDialog
         open={ending !== null}

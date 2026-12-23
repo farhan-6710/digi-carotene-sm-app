@@ -34,7 +34,7 @@ export function ShootTimeGrid({
               aria-pressed={time === selected}
               onClick={() => onSelect(time)}
               className={cn(
-                "h-9 rounded-lg border text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                "h-8.5 rounded-lg border text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                 time === selected
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-foreground hover:border-primary hover:text-primary",

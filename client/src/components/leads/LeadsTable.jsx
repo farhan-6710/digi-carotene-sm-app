@@ -46,7 +46,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
   const emptyMessage = hasFilters ? (
     <>
       No leads match these filters.{" "}
-      <Button type="button" variant="link" className="h-auto p-0" onClick={list.clearFilters}>
+      <Button type="button" variant="link" size="inline" onClick={list.clearFilters}>
         Clear filters
       </Button>
     </>

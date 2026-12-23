@@ -2,17 +2,24 @@ import { Link } from "react-router";
 
 import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { ChartCard } from "@/components/shared/ChartCard";
+import { TablePagination } from "@/components/shared/TablePagination";
 import {
   SALES_NUMBER_LINK_CLASS,
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
 } from "@/constants/crm/salesOverview";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 import { cn } from "@/lib/utils";
 
 // Work logged per owner in the period, plus their open leads and overdue follow-ups now
 export function SalesRepTable({ metrics, scope, memberName }) {
+  const { page, pageCount, setPage, start, end } = useTablePagination({
+    total: metrics.reps.length,
+    resetKey: JSON.stringify(scope),
+  });
+
   return (
     <ChartCard
       title="Rep activity"
@@ -30,7 +37,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60">
-            {metrics.reps.map((rep) => (
+            {metrics.reps.slice(start, end).map((rep) => (
               <tr key={rep.ownerId}>
                 <td className={cn(SALES_TD_CLASS, "font-medium")}>{memberName(rep.ownerId)}</td>
                 <td className={SALES_TD_CLASS}>{rep.calls}</td>
@@ -58,6 +65,11 @@ export function SalesRepTable({ metrics, scope, memberName }) {
           </tbody>
         </table>
       </div>
+      {pageCount > 1 ? (
+        <div className="border-t pt-2.5">
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+        </div>
+      ) : null}
     </ChartCard>
   );
 }

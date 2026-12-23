@@ -64,7 +64,7 @@ export function ShootsPage() {
     >
       {bookings.isLoadingError ? null : (
         <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
+          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} size="sm" />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
           <div className="min-h-dvh">
             <ShootBookingsTable

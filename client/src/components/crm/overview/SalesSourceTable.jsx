@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { ChartCard } from "@/components/shared/ChartCard";
+import { TablePagination } from "@/components/shared/TablePagination";
 import {
   SALES_NUMBER_LINK_CLASS,
   SALES_TABLE_CLASS,
@@ -11,12 +12,17 @@ import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { formatPercent } from "@/utils/crm/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { QUALIFIED_STAGES } from "@/constants/crm/leadStages";
 import { Progress } from "@/components/ui/progress";
 
 // Per source, for leads created in the period — which sources produce clients
 export function SalesSourceTable({ metrics, scope }) {
   const { picklistLabel } = useCrmConfig();
+  const { page, pageCount, setPage, start, end } = useTablePagination({
+    total: metrics.sources.length,
+    resetKey: JSON.stringify(scope),
+  });
 
   return (
     <ChartCard
@@ -35,7 +41,7 @@ export function SalesSourceTable({ metrics, scope }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60">
-            {metrics.sources.map((row) => {
+            {metrics.sources.slice(start, end).map((row) => {
               const link = (stages) =>
                 buildSalesLeadsLink(scope, { source: row.source, stages, dateField: "created" });
               return (
@@ -57,6 +63,11 @@ export function SalesSourceTable({ metrics, scope }) {
           </tbody>
         </table>
       </div>
+      {pageCount > 1 ? (
+        <div className="border-t pt-2.5">
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+        </div>
+      ) : null}
     </ChartCard>
   );
 }

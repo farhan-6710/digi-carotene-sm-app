@@ -54,7 +54,7 @@ export function SalesReportPage() {
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-end gap-3">
-          <PeriodPicker {...periodProps} />
+          <PeriodPicker {...periodProps} size="default" />
           <SalesFilterBar
             ownerIds={filters.ownerIds}
             sources={filters.sources}

@@ -13,7 +13,7 @@ export function TeamReportPage() {
       heading="Reports"
       description="How the work is spread over the team."
       tabs={<ReportsTabs activeId="team" />}
-      actions={<PeriodPicker {...periodProps} />}
+      actions={<PeriodPicker {...periodProps} size="default" />}
     >
       <AgencyAnalyticsSection report="team" period={period} periodLabel={periodLabel} />
     </PageLayout>

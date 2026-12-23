@@ -10,11 +10,11 @@ import { taskColumnHeaders, taskGridStyle } from "@/utils/tasks/taskListLayout";
 
 const MENU_COLUMN = { id: "actions", label: "Actions", header: <span className="sr-only">Actions</span> };
 
-// A list of tasks, in groups or without them in pages. selection: what useBulkSelection returns, when rows can be ticked.
+// A list of tasks in pages, with or without groups. filterKey: see TaskGroup. selection: what useBulkSelection returns, when rows can be ticked.
 // onDropTask(taskId, groupId) with canDropOn(groupId): when rows can be dragged to another group
 export function TasksTable({
   title, tasks, isLoading, emptyMessage, tools, columnIds, groupBy = "none", showProject = true,
-  selection, onDropTask, canDropOn, changes, onEditTask,
+  filterKey, selection, onDropTask, canDropOn, changes, onEditTask,
 }) {
   const gridStyle = useMemo(() => taskGridStyle(columnIds, Boolean(selection)), [columnIds, selection]);
   const headers = [...taskColumnHeaders(columnIds), MENU_COLUMN];
@@ -65,6 +65,7 @@ export function TasksTable({
             <TaskGroup
               key={`${groupBy}-${group.id}`}
               group={group}
+              filterKey={filterKey}
               rowProps={rowProps}
               onDropTask={onDropTask && canDropOn(group.id) ? onDropTask : undefined}
             />

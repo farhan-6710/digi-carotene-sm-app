@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { COMPANY_EMAIL_DOMAINS } from "@/constants/team/adminSecurity";
 import { fetchUser } from "@/services/auth/authService";
@@ -46,9 +47,7 @@ export function AdminSecurityNotice({ members }) {
         {user.isLoadingError ? (
           <SecurityLine isFine={false}>
             Your two-step sign-in could not be checked.{" "}
-            <button type="button" className="font-semibold text-primary underline" onClick={() => void user.refetch()}>
-              Try again
-            </button>
+            <Button type="button" variant="link" size="inline" onClick={() => void user.refetch()}>Try again</Button>
           </SecurityLine>
         ) : null}
       </ul>

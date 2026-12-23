@@ -1,8 +1,7 @@
 import { ReorderButtons } from "@/components/crm/settings/ReorderButtons";
 import { StatusLabel } from "@/components/shared/StatusLabel";
+import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { cn } from "@/lib/utils";
 
 // A win chance is a whole number from 0 to 100
 const toWinPercent = (value) => Math.min(100, Math.max(0, Math.round(Number(value) || 0)));
@@ -22,17 +21,18 @@ export function PipelineStageRow({ stage, isFirst, isLast, readOnly, disabled, o
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
       <ReorderButtons label={stage.label} isFirst={isFirst} isLast={isLast} disabled={disabled} onMove={onMove} />
-      <input
+      <Input
         value={stage.label}
         onChange={(event) => onChange({ label: event.target.value })}
         disabled={disabled}
         aria-label={`Name of the stage ${stage.label}`}
-        className={cn(formFieldClassName, "mt-0 min-w-36 flex-1")}
+        size="sm"
+        className="w-auto min-w-36 flex-1"
       />
       <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
         <label className="flex items-center gap-2 text-xs text-muted-foreground">
           Win %
-          <input
+          <Input
             type="number"
             min={0}
             max={100}
@@ -41,7 +41,8 @@ export function PipelineStageRow({ stage, isFirst, isLast, readOnly, disabled, o
             onChange={(event) => onChange({ probability: toWinPercent(event.target.value) })}
             disabled={disabled}
             aria-label={`Win chance of ${stage.label} in percent`}
-            className={cn(formFieldClassName, "mt-0 w-18")}
+            size="sm"
+            className="w-18"
           />
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">

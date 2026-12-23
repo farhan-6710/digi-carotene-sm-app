@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import {
   Sheet,
@@ -46,11 +47,10 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
             </p>
           ) : null}
           {history.data?.length > 0 ? (
-            <ul className="divide-y divide-border">
-              {history.data.map((entry) => (
-                <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />
-              ))}
-            </ul>
+            <PagedList
+              rows={history.data}
+              renderRow={(entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />}
+            />
           ) : null}
         </div>
       </SheetContent>

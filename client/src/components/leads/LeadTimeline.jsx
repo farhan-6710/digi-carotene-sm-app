@@ -4,22 +4,26 @@ import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntr
 import { LeadNoteForm } from "@/components/leads/LeadNoteForm";
 import { LeadTimelineItem } from "@/components/leads/LeadTimelineItem";
 import { LeadTimelineSystemRun } from "@/components/leads/LeadTimelineSystemRun";
+import { TablePagination } from "@/components/shared/TablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { groupTimelineByDay } from "@/utils/crm/leadTimelineDayUtils";
 import { filterTimeline } from "@/utils/crm/leadTimelineUtils";
 
-// Everything that happened with a lead, newest first and by day, with a field for a new note
+// Everything that happened with a lead, newest first, by day and in pages, with a field for a new note
 export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
   const { teamMemberId } = useAuth();
   const { canCrm } = usePermissions();
   const { memberName } = useCrmMembers();
   const [filter, setFilter] = useState("all");
   const [deletingEntry, setDeletingEntry] = useState(null);
-  const days = groupTimelineByDay(filterTimeline(entries, filter));
+  const shown = filterTimeline(entries, filter);
+  const { page, pageCount, setPage, start, end } = useTablePagination({ total: shown.length, resetKey: filter });
+  const days = groupTimelineByDay(shown.slice(start, end));
   const filters = TIMELINE_FILTERS.map((item) => ({ ...item, count: filterTimeline(entries, item.id).length }));
 
   // Only the author and admins may change a note
@@ -68,6 +72,11 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
           ))}
         </div>
       )}
+      {pageCount > 1 ? (
+        <div className="border-t px-4 py-2.5 sm:px-5">
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+        </div>
+      ) : null}
 
       <DeleteTimelineEntryDialog entry={deletingEntry} onClose={() => setDeletingEntry(null)} />
     </section>

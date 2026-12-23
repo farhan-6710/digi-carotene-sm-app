@@ -1,6 +1,5 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
-import { buildPaginationItems } from "@/utils/shared/tablePaginationUtils";
 import {
   Pagination,
   PaginationContent,
@@ -10,8 +9,11 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { keepInPlace } from "@/utils/shared/keepInPlace";
+import { buildPaginationItems } from "@/utils/shared/tablePaginationUtils";
 
-// The page numbers below a table
+// The page numbers below a table or a list. They stay under the pointer when the next page is longer or shorter.
+// On a phone they are one text, "2 of 9", since many numbers do not fit
 export function TablePagination({
   page,
   pageCount,
@@ -22,10 +24,24 @@ export function TablePagination({
     [page, pageCount],
   );
 
+  const pagerRef = useRef(null);
+  const oldTopRef = useRef(null);
+
+  const openPage = (nextPage) => {
+    oldTopRef.current = pagerRef.current.getBoundingClientRect().top;
+    onPageChange(nextPage);
+  };
+
+  useLayoutEffect(() => {
+    if (oldTopRef.current === null) return;
+    keepInPlace(pagerRef.current, oldTopRef.current);
+    oldTopRef.current = null;
+  }, [page]);
+
   if (pageCount <= 1) return null;
 
   return (
-    <Pagination className="justify-end">
+    <Pagination ref={pagerRef} className="justify-end">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
@@ -34,24 +50,27 @@ export function TablePagination({
             className={page <= 1 ? "pointer-events-none opacity-50" : undefined}
             onClick={(event) => {
               event.preventDefault();
-              if (page > 1) onPageChange(page - 1);
+              if (page > 1) openPage(page - 1);
             }}
           />
         </PaginationItem>
 
+        <PaginationItem className="px-2 tabular-nums sm:hidden">
+          {page} of {pageCount}
+        </PaginationItem>
         {items.map((item, index) =>
           item === "ellipsis" ? (
-            <PaginationItem key={`ellipsis-${index}`}>
+            <PaginationItem key={`ellipsis-${index}`} className="hidden sm:block">
               <PaginationEllipsis />
             </PaginationItem>
           ) : (
-            <PaginationItem key={item}>
+            <PaginationItem key={item} className="hidden sm:block">
               <PaginationLink
                 href="#"
                 isActive={item === page}
                 onClick={(event) => {
                   event.preventDefault();
-                  onPageChange(item);
+                  openPage(item);
                 }}
               >
                 {item}
@@ -69,7 +88,7 @@ export function TablePagination({
             }
             onClick={(event) => {
               event.preventDefault();
-              if (page < pageCount) onPageChange(page + 1);
+              if (page < pageCount) openPage(page + 1);
             }}
           />
         </PaginationItem>

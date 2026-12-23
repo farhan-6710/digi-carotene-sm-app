@@ -63,7 +63,7 @@ export function ClientsReportPage() {
       heading="Reports"
       description="View client post activity for any date range. Results are sorted by clients with the most posted content first."
       tabs={<ReportsTabs activeId="clients" />}
-      actions={<PeriodPicker value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />}
+      actions={<PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />}
     >
       <StatsCards cards={buildReportStatCards(summaries, formatReportRange(range))} isLoading={posts.isLoading} />
 

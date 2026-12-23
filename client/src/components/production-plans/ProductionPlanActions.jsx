@@ -11,8 +11,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 
-// The buttons at the top of a production plan: add content, edit, and a "More" menu with Delete
-export function ProductionPlanActions({ plan, onAddContent, onEdit, onDeleted }) {
+// The buttons at the top of a production plan: add content, edit, the link for a guest, and a "More" menu with Delete
+export function ProductionPlanActions({ plan, shareButton, onAddContent, onEdit, onDeleted }) {
   const { can } = usePermissions();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -28,6 +28,7 @@ export function ProductionPlanActions({ plan, onAddContent, onEdit, onDeleted })
           Edit plan
         </Button>
       ) : null}
+      {shareButton}
       {can("productionPlans.delete") ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

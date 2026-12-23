@@ -15,12 +15,13 @@ export const buttonVariants = cva(
           "border-destructive/50 bg-card text-destructive hover:bg-destructive/10",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      // 36 px, and 31 px inside rows and toolbars
+      // 36 px for the actions of a page, 31 px inside rows and toolbars, inline for a link in a text or above a field
       size: {
         default: "h-10 gap-2 px-4",
         sm: "h-8.5 gap-1.5 px-3",
         icon: "size-10",
         "icon-sm": "size-8.5",
+        inline: "h-auto gap-1",
       },
     },
     defaultVariants: {

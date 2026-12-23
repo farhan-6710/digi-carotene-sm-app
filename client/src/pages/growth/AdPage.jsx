@@ -79,7 +79,7 @@ export function AdPage() {
               }
               nextHref={page.next_id ? buildAdDetailPath(campaignId, adsetId, page.next_id, accountId) : null}
             />
-            <PeriodPicker {...periodProps} />
+            <PeriodPicker {...periodProps} size="default" />
           </>
         }
       />

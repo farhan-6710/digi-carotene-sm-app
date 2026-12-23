@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { LeadTimelineSystemRow } from "@/components/leads/LeadTimelineSystemRow";
+import { Button } from "@/components/ui/button";
 
 // Back-to-back system changes: the latest one shows, the rest open on demand
 export function LeadTimelineSystemRun({ entries, memberName }) {
@@ -15,13 +16,9 @@ export function LeadTimelineSystemRun({ entries, memberName }) {
       ))}
       {hidden > 0 ? (
         <li className="pl-11">
-          <button
-            type="button"
-            onClick={() => setExpanded((open) => !open)}
-            className="text-xs font-medium text-primary hover:underline"
-          >
+          <Button type="button" variant="link" size="inline" className="text-xs" onClick={() => setExpanded((open) => !open)}>
             {expanded ? "Show less" : `Show ${hidden} earlier ${hidden === 1 ? "change" : "changes"}`}
-          </button>
+          </Button>
         </li>
       ) : null}
     </>

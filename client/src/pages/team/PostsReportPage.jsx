@@ -13,7 +13,7 @@ export function PostsReportPage() {
       heading="Reports"
       description="How many posts go out, of which kind and with which status."
       tabs={<ReportsTabs activeId="posts" />}
-      actions={<PeriodPicker {...periodProps} />}
+      actions={<PeriodPicker {...periodProps} size="default" />}
     >
       <AgencyAnalyticsSection report="posts" period={period} periodLabel={periodLabel} />
     </PageLayout>
