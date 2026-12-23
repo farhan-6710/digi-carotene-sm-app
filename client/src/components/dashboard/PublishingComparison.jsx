@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { PublishingChart } from "@/components/home/PublishingChart";
-import { PublishingChange } from "@/components/home/PublishingChange";
+import { PublishingChart } from "@/components/dashboard/PublishingChart";
+import { PublishingChange } from "@/components/dashboard/PublishingChange";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -12,7 +12,7 @@ import {
   buildPublishingComparisonChart,
   formatGrowthLabel,
   getFirstMonths,
-} from "@/utils/home/publishingComparison";
+} from "@/utils/dashboard/publishingComparison";
 
 // Fetch the posts that were planned in a month and are posted
 const postedPostsQuery = ({ year, month }) => ({

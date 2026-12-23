@@ -2,7 +2,7 @@ import { lazyRoutePage } from "@/app/lazyRoute";
 
 // Lazy page components for the team portal (route table: teamRoutes.jsx).
 export const TeamLayout = lazyRoutePage(() => import("@/components/layout/TeamLayout"), "TeamLayout");
-export const TeamHomePage = lazyRoutePage(() => import("@/pages/team/TeamHomePage"), "TeamHomePage");
+export const DashboardPage = lazyRoutePage(() => import("@/pages/team/DashboardPage"), "DashboardPage");
 export const PagesWithPulse = lazyRoutePage(() => import("@/pages/growth/PagesWithPulse"), "PagesWithPulse");
 export const PostsPage = lazyRoutePage(() => import("@/pages/team/PostsPage"), "PostsPage");
 export const AddPostsPage = lazyRoutePage(() => import("@/pages/team/AddPostsPage"), "AddPostsPage");

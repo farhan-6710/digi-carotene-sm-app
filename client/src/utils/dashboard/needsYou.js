@@ -2,11 +2,11 @@ import { ALL_FOLLOW_UPS_PATH, buildLeadDetailPath } from "@/constants/routes/crm
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { dayText, lateText } from "@/utils/home/dayText";
-import { groupRows } from "@/utils/home/groupRows";
-import { isPostLate } from "@/utils/home/isPostLate";
-import { getWaitingPlanRows } from "@/utils/home/waitingPlans";
-import { getWaitingTaskRows } from "@/utils/home/waitingTasks";
+import { dayText, lateText } from "@/utils/dashboard/dayText";
+import { groupRows } from "@/utils/dashboard/groupRows";
+import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { getWaitingPlanRows } from "@/utils/dashboard/waitingPlans";
+import { getWaitingTaskRows } from "@/utils/dashboard/waitingTasks";
 
 const titleOf = (post) => post.post_title?.trim() || "Post without a title";
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildNeedsYou } from "@/utils/home/needsYou";
+import { buildNeedsYou } from "@/utils/dashboard/needsYou";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);

@@ -18,5 +18,5 @@ export const POSTS_VIEW_OPTIONS = [
   { id: "changes", label: "Changes", icon: MessageSquareWarning },
 ];
 
-// Those of all dates. They are in the address, so Home can link to them
+// Those of all dates. They are in the address, so the Dashboard can link to them
 export const POSTS_ALL_DATES_VIEWS = ["late", "changes"];

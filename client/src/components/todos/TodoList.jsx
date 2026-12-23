@@ -12,13 +12,14 @@ import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { TodoRow } from "@/components/todos/TodoRow";
 import { TODOS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-const HOME_LIMIT = 6;
+const DASHBOARD_LIMIT = 5;
 
-// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On Home only the first ones, without the search
-export function TodoList({ isOnHome = false }) {
+// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard only the first ones, inside the card Today and without the search
+export function TodoList({ isOnDashboard = false }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
   const [deletingTodo, setDeletingTodo] = useState(null);
@@ -30,16 +31,16 @@ export function TodoList({ isOnHome = false }) {
   const foundTodos = (todos.data ?? []).filter((todo) => matchesTableSearch(searchQuery, [todo.title, todo.description]));
   const openTodos = foundTodos.filter((todo) => todo.status !== "completed");
   const doneTodos = foundTodos.filter((todo) => todo.status === "completed");
-  const shownTodos = isOnHome ? openTodos.slice(0, HOME_LIMIT) : openTodos;
+  const shownTodos = isOnDashboard ? openTodos.slice(0, DASHBOARD_LIMIT) : openTodos;
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <section aria-labelledby="my-todos" className="space-y-3 rounded-xl border bg-card p-4 sm:p-5">
+    <section aria-labelledby="my-todos" className={cn("space-y-3 p-4 sm:p-5", isOnDashboard ? "border-t" : "rounded-xl border bg-card")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="my-todos" className="section-title">
           My to-dos
         </h2>
-        {isOnHome ? null : (
+        {isOnDashboard ? null : (
           <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />
         )}
       </div>

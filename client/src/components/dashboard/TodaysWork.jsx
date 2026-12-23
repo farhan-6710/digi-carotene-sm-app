@@ -1,26 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { NeedsYou } from "@/components/home/NeedsYou";
-import { NextShoots } from "@/components/home/NextShoots";
-import { YourDay } from "@/components/home/YourDay";
-import { TodoList } from "@/components/todos/TodoList";
+import { NeedsYou } from "@/components/dashboard/NeedsYou";
+import { NextShoots } from "@/components/dashboard/NextShoots";
+import { TodayCard } from "@/components/dashboard/TodayCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchToday } from "@/services/crm/todayService";
-import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/home/homeService";
+import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/dashboard/dashboardService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
-import { buildNeedsYou } from "@/utils/home/needsYou";
-import { buildYourDay } from "@/utils/home/yourDay";
+import { buildNeedsYou } from "@/utils/dashboard/needsYou";
+import { buildTodaysRows } from "@/utils/dashboard/todaysRows";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
-// The tab Today of Home: what needs you, your day, the next shoots and your to-dos. Each part loads and fails on its own
-export function HomeToday() {
+// The work of the person looking: what needs you, the next shoots, and today with the to-dos
+export function TodaysWork() {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
   const canUpdatePosts = can("posts.update");
@@ -56,13 +55,13 @@ export function HomeToday() {
     },
     person,
   );
-  const yourDay = buildYourDay(
+  const todaysRows = buildTodaysRows(
     { posts: posts.data, shoots: shoots.data, meetings: sales.data?.meetings, tasks: tasks.data },
     person,
   );
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-5">
         <NeedsYou
           rows={needsYou}
@@ -74,19 +73,18 @@ export function HomeToday() {
             { name: "follow-ups", query: sales },
           ]}
         />
-        <YourDay
-          rows={yourDay}
-          canUpdatePosts={canUpdatePosts}
-          parts={[
-            { name: "posts", query: posts },
-            { name: "shoots", query: shoots },
-            { name: "meetings", query: sales },
-            { name: "tasks", query: tasks },
-          ]}
-        />
         <NextShoots plans={plans.data ?? []} />
       </div>
-      <TodoList isOnHome />
+      <TodayCard
+        rows={todaysRows}
+        canUpdatePosts={canUpdatePosts}
+        parts={[
+          { name: "posts", query: posts },
+          { name: "shoots", query: shoots },
+          { name: "meetings", query: sales },
+          { name: "tasks", query: tasks },
+        ]}
+      />
     </div>
   );
 }

@@ -20,7 +20,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Home | `home` | tab Today: what needs you, your day by time, next shoots, own to-dos. Tab This month: the numbers, two months compared, commitments |
+| Dashboard | `dashboard` | one page: the numbers of a period, what needs you, today by time with own to-dos, next shoots, posted posts of two months, projects behind. Admins and managers see the numbers first, everyone else their own work |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
 | Posts | `posts` | the month as a calendar or a list; the late posts and those with changes, of all dates; filters in the URL |
 | Production plans | `plans` | plans per client; only those to approve or with rejected contents |

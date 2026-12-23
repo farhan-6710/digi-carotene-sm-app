@@ -1,8 +1,8 @@
 import { buildSubtaskDetailPath, buildTaskDetailPath, buildWaitingTasksPath } from "@/constants/routes/tasksRoutes";
-import { PRIORITY_ORDER } from "@/constants/home/home";
+import { PRIORITY_ORDER } from "@/constants/dashboard/dashboard";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
-import { dayText, lateText } from "@/utils/home/dayText";
-import { groupRows } from "@/utils/home/groupRows";
+import { dayText, lateText } from "@/utils/dashboard/dayText";
+import { groupRows } from "@/utils/dashboard/groupRows";
 
 export const isReviewer = (task, memberId) => task.status === "in_review" && task.reviewer_id === memberId;
 export const isAssigned = (task, memberId) => task.assignees.some((assignee) => assignee.team_member_id === memberId);
