@@ -18,7 +18,7 @@ function renderPost(post) {
           {toDayAndTimeText(post.to_be_posted_date, post.to_be_posted_time)}
         </p>
       </div>
-      <ClientPostStatus post={post} className="sm:w-40" />
+      <ClientPostStatus post={post} className="sm:w-52" />
     </li>
   );
 }

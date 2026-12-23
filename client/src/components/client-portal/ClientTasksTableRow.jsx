@@ -1,7 +1,7 @@
+import { ClientTaskDue } from "@/components/client-portal/ClientTaskDue";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -29,7 +29,7 @@ export function ClientTasksTableRow({ task }) {
         {formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client })}
       </p>
       <div>
-        <TaskDueText task={task} />
+        <ClientTaskDue task={task} />
       </div>
       <div>
         <StatusLabel {...status} />

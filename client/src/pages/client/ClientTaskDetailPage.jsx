@@ -41,7 +41,7 @@ export function ClientTaskDetailPage() {
     <PageContent>
       <PageHeader heading={task.title} back={back} />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ClientTaskWaiting task={task}>Write your answer in the comments, or add your files there.</ClientTaskWaiting>
+      <ClientTaskWaiting task={task}>Write your answer in the comments below.</ClientTaskWaiting>
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:items-stretch">
         <ClientTaskFacts task={task} />
         {/* key: a draft belongs to one task */}
