@@ -78,6 +78,7 @@ export function TeamMemberDetailPage() {
       <PageHeader
         heading={member.member_name}
         back={back}
+        oneSmallAction
         actions={
           <TeamMemberDetailActions
             member={member}

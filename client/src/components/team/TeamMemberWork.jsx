@@ -28,7 +28,7 @@ export function TeamMemberWork({ member, projects, plans, assignments, canManage
         memberId={member.id}
         title="Projects"
         emptyMessage="They work on no projects now."
-        assignLabel="Assign projects"
+        assignWhat="projects"
         rows={toProjectRows(projects)}
         canManage={canManage}
         onAssign={() => setOpenSheet("projects")}
@@ -38,7 +38,7 @@ export function TeamMemberWork({ member, projects, plans, assignments, canManage
         memberId={member.id}
         title="Production plans"
         emptyMessage="They work on no production plans now."
-        assignLabel="Assign plans"
+        assignWhat="plans"
         rows={toPlanRows(plans)}
         canManage={canManage}
         onAssign={() => setOpenSheet("plans")}

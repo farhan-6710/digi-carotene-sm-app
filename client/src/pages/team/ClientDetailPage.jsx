@@ -79,6 +79,7 @@ export function ClientDetailPage() {
         heading={client.client_name}
         description={<StatusLabel {...getClientStatus(client)} />}
         back={back}
+        oneSmallAction
         actions={
           <ClientDetailActions
             client={client}
