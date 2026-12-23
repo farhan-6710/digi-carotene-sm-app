@@ -37,6 +37,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
             Lost reason *
             <div className="mt-2">
               <ComboBox
+                listTitle="Reason"
                 mode="value"
                 value={lostReason}
                 onChange={setLostReason}

@@ -23,7 +23,7 @@ export function useChangeTaskStatus() {
     mutationFn: ({ task, action, note, reviewer_id, override }) =>
       updateTaskStatus(task.id, { action: action.id, note, reviewer_id, override }),
     onSuccess: (_answer, { task, action }) => {
-      showToast("success", `"${task.title}": ${action.label.toLowerCase()} done.`);
+      showToast("success", `"${task.title}" moved to ${TASK_STATUS_LABELS[action.to]}.`);
       setAsking(null);
       setStopped(null);
       return refreshTasks(queryClient);

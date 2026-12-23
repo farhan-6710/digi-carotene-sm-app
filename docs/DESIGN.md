@@ -183,6 +183,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Saved | a toast, then the new data, then the sheet closes |
 | Failed | a toast with the message of the server. The sheet stays open |
 
+- **The list of a `ComboBox`** opens on a click, on typing or with the arrow down, never by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`, which screen readers read as its name.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
