@@ -70,6 +70,8 @@ One HTTP monitor on `https://digi-carotene-sm-app.onrender.com/health`, every 5 
 - Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it.
 - https://digi-carotene-sm-app.vercel.app opens too, but nobody can sign in there: the server accepts only the addresses in `CLIENT_ORIGIN`.
 - The Hobby plan is for non-commercial use only, so this project has to move to Pro.
+- `client/public/robots.txt` keeps search engines out of share links, sign-in and the portals.
+- After a deploy that changes the title, description or share picture, send yourself one link in WhatsApp and look at the preview.
 
 ## Domain
 

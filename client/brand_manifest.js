@@ -4,8 +4,6 @@
 export const BRAND = {
   name: "Digi Carotene",
   tagline: "Digital Marketing Agency",
-  description: "Full-service digital marketing with a unified workspace to manage clients, projects, content calendars, and publishing.",
-  positioning: "Strategy, content calendars, and social campaigns — managed in one service workspace for our team and your brand.",
   audience: "TBD",
   voice: "TBD",
   assistant: { name: "Pulse" },
@@ -47,28 +45,6 @@ export const BRAND = {
       height: "630",
       type: "image/png",
       alt: "Digi Carotene, digital marketing agency in Hyderabad",
-    },
-  },
-  portals: {
-    team: {
-      label: "Team Portal",
-      subtitle: "For Digi Carotene team",
-      description: "Manage clients and projects, schedule posts, assign team members, and run analytics and reports across the agency.",
-      features: [
-        { name: "Clients, projects, and post calendar" },
-        { name: "Team roles and project assignments" },
-        { name: "Analytics, reports, and publishing tools" },
-      ],
-    },
-    client: {
-      label: "Client Portal",
-      subtitle: "For registered brands",
-      description: "View your content calendar, track post status, and review account details for your brand.",
-      features: [
-        { name: "Scheduled posts and publishing status" },
-        { name: "Read-only campaign overview" },
-        { name: "Account and performance snapshot" },
-      ],
     },
   },
 };

@@ -33,15 +33,26 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
 | Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
-| Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
+| Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
-| Account | `account` | profile, password |
+| Account | `account` | role, current work, sign-in, password |
 
 Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications. Old addresses open the new pages.
 
 ## Client portal
 
-Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans`, client approval per item), Shoots (`shoots`, book and cancel), Projects (`projects`), Tasks (`tasks`), Results (`results`, own accounts), Account (`account`).
+Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans`, approve each content or ask for a change), Shoots (`shoots`, book and cancel), Projects (`projects`), Tasks (`tasks`), Results (`results`, own accounts), Account (`account`, the brand and the contact at the agency).
+
+Home shows what needs the client, what comes next and four numbers. Tasks show which ones wait for the client.
+
+## Public pages
+
+- Home and About say what the agency does, for whom, and how to get in touch. The contact form sends nothing itself: it opens the visitor's email app or WhatsApp with the message filled in.
+- Guests of a share link can only read.
+
+## Chats
+
+Three tabs: Mentions, Projects and Tasks. The last two show the newest message, from anybody, of each project or task where the person wrote. A row opens the chat at that message.
 
 ## Projects and posts
 
@@ -98,7 +109,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
 - Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
 - An SM executive's, editor's or client's benchmark waits for an admin or manager.
-- **Pulse** answers questions from the stored data with the user's own access. It cannot change anything.
+- **Pulse** answers questions from the stored data with the user's own access. It cannot change anything. An answer can be stopped and asked again.
 - **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.
 
 ## Production plans and shoots
