@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
 import { TaskChat } from "@/components/tasks/TaskChat";
@@ -19,8 +21,9 @@ import { fetchSubtasks } from "@/services/tasks/taskPageService";
 const NONE = [];
 
 // Comments and Activity (and, in the drawer, Details first) under one segmented switch.
+// Only on the page it comes in softly: the drawer slides in itself.
 // The chat is prepared here and not in its tab, so a draft stays when the tab changes
-export function TaskDetailTabs({ task, details }) {
+export function TaskDetailTabs({ task, isDrawer = false, details }) {
   const { teamMemberId } = useAuth();
   const [tab, setTab] = useState(details ? "details" : "comments");
 
@@ -64,26 +67,30 @@ export function TaskDetailTabs({ task, details }) {
         value={tab}
         onChange={setTab}
       />
-      {tab === "details" ? details : null}
-      {tab === "comments" && commentsQuery.isError ? (
-        <ErrorBanner message={commentsQuery.error.message} onRetry={() => void commentsQuery.refetch()} />
-      ) : null}
-      {tab === "comments" && commentsQuery.isPending ? <RowsSkeleton rows={4} /> : null}
-      {tab === "comments" && commentsQuery.data ? (
-        <TaskChat
-          key={messageId}
-          description={task.client_visible ? "The client can read these too. Type @ for a person." : "Only the team can read these. Type @ for a person."}
-          messages={messages}
-          currentTeamMemberId={teamMemberId}
-          subtasks={subtasksQuery.data ?? NONE}
-          {...chatProps}
-          onRefresh={() => void commentsQuery.refetch()}
-          isRefreshing={commentsQuery.isRefetching}
-          scrollToCommentId={messageId ?? firstUnreadId}
-          attachments={filesQuery.data}
-        />
-      ) : null}
-      {tab === "activity" ? <TaskActivityList taskId={task.id} version={task.version} /> : null}
+      <FadeIn isStill={isDrawer}>
+        <TabFadeIn tab={isDrawer ? "" : tab} className="space-y-3">
+          {tab === "details" ? details : null}
+          {tab === "comments" && commentsQuery.isError ? (
+            <ErrorBanner message={commentsQuery.error.message} onRetry={() => void commentsQuery.refetch()} />
+          ) : null}
+          {tab === "comments" && commentsQuery.isPending ? <RowsSkeleton rows={4} /> : null}
+          {tab === "comments" && commentsQuery.data ? (
+            <TaskChat
+              key={messageId}
+              description={task.client_visible ? "The client can read these too. Type @ for a person." : "Only the team can read these. Type @ for a person."}
+              messages={messages}
+              currentTeamMemberId={teamMemberId}
+              subtasks={subtasksQuery.data ?? NONE}
+              {...chatProps}
+              onRefresh={() => void commentsQuery.refetch()}
+              isRefreshing={commentsQuery.isRefetching}
+              scrollToCommentId={messageId ?? firstUnreadId}
+              attachments={filesQuery.data}
+            />
+          ) : null}
+          {tab === "activity" ? <TaskActivityList taskId={task.id} version={task.version} /> : null}
+        </TabFadeIn>
+      </FadeIn>
     </div>
   );
 }

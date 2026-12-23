@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { NotificationRow } from "@/components/notifications/NotificationRow";
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -36,7 +37,7 @@ export function NotificationsPage() {
       onRetry={() => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS })}
     >
       {approvals.data?.length > 0 ? (
-        <section aria-labelledby="waiting-approvals" className="space-y-3">
+        <FadeIn as="section" aria-labelledby="waiting-approvals" className="space-y-3">
           <h2 id="waiting-approvals" className="section-title">
             Waiting for your approval
           </h2>
@@ -46,11 +47,11 @@ export function NotificationsPage() {
               renderRow={(request) => <PostApprovalRow key={request.id} request={request} />}
             />
           </div>
-        </section>
+        </FadeIn>
       ) : null}
 
       {notifications.isLoadingError ? null : (
-        <section aria-labelledby="all-notifications" className="space-y-3">
+        <FadeIn as="section" aria-labelledby="all-notifications" className="space-y-3">
           <h2 id="all-notifications" className="section-title">
             Latest
           </h2>
@@ -71,7 +72,7 @@ export function NotificationsPage() {
               />
             </div>
           )}
-        </section>
+        </FadeIn>
       )}
     </PageLayout>
   );

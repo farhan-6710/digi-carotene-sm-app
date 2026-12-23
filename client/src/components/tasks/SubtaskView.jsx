@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
 import { TaskDescription } from "@/components/tasks/TaskDescription";
 import { TaskFacts } from "@/components/tasks/TaskFacts";
@@ -30,20 +31,29 @@ export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, on
         onEdit={openEditForm}
         onDeleted={onDeleted}
       />
-      <TaskFacts task={subtask} canEdit={canEdit} quickEdit={quickEdit} />
-      <TaskNextStep task={subtask} reviewerName={reviewerName} />
-      <TaskDescription description={subtask.description} canEdit={canEdit} onEdit={openEditForm} />
-      <TaskMoreDetails task={subtask} reviewerName={reviewerName} />
-      <section className="space-y-2">
+      <FadeIn isStill={isDrawer}>
+        <TaskFacts task={subtask} canEdit={canEdit} quickEdit={quickEdit} />
+      </FadeIn>
+      <FadeIn isStill={isDrawer}>
+        <TaskNextStep task={subtask} reviewerName={reviewerName} />
+      </FadeIn>
+      {/* Without a description it is empty, and leaves no gap */}
+      <FadeIn isStill={isDrawer} className="empty:hidden">
+        <TaskDescription description={subtask.description} canEdit={canEdit} onEdit={openEditForm} />
+      </FadeIn>
+      <FadeIn isStill={isDrawer}>
+        <TaskMoreDetails task={subtask} reviewerName={reviewerName} />
+      </FadeIn>
+      <FadeIn as="section" isStill={isDrawer} className="space-y-2">
         <h2 className="section-title">Activity</h2>
         <TaskActivityList taskId={subtask.id} version={subtask.version} />
-      </section>
-      <p className="text-muted-foreground">
+      </FadeIn>
+      <FadeIn as="p" isStill={isDrawer} className="text-muted-foreground">
         Comments are on the task:{" "}
         <Link to={buildPath(subtask.parent)} className="text-primary hover:underline">
           {subtask.parent.title}
         </Link>
-      </p>
+      </FadeIn>
     </div>
   );
 }

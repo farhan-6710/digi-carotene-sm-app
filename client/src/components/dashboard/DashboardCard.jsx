@@ -2,6 +2,7 @@ import { useId } from "react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { LoadErrors } from "@/components/dashboard/LoadErrors";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -16,7 +17,7 @@ export function DashboardCard({ icon, title, count, link, parts, rows, resetKey,
   const isIncomplete = parts.some(({ query }) => query.isError);
 
   return (
-    <section aria-labelledby={titleId} className="flex h-full min-w-0 flex-col raised-card">
+    <FadeIn as="section" aria-labelledby={titleId} className="flex h-full min-w-0 flex-col raised-card">
       <DashboardCardHeading id={titleId} icon={icon} title={title} count={isLoading ? null : count}>
         {link}
       </DashboardCardHeading>
@@ -40,6 +41,6 @@ export function DashboardCard({ icon, title, count, link, parts, rows, resetKey,
           {empty}
         </div>
       )}
-    </section>
+    </FadeIn>
   );
 }

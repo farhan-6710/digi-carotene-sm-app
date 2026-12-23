@@ -1,6 +1,7 @@
 import { Pencil } from "lucide-react";
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { TaskMenu } from "@/components/tasks/TaskMenu";
 import { TaskTitle } from "@/components/tasks/TaskTitle";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ export function TaskHeader({ task, isDrawer, canEdit, quickEdit, buildPath, onEd
 
   return (
     <header className="space-y-1.5">
-      <p className="text-muted-foreground wrap-anywhere">
+      <FadeIn as="p" kind="heading" isStill={isDrawer} className="text-muted-foreground wrap-anywhere">
         {task.key} ·{" "}
         {task.parent ? (
           <>
@@ -24,8 +25,8 @@ export function TaskHeader({ task, isDrawer, canEdit, quickEdit, buildPath, onEd
         ) : (
           (task.projects?.project_name ?? "No project")
         )}
-      </p>
-      <div className="flex items-start justify-between gap-3">
+      </FadeIn>
+      <FadeIn kind="heading" isStill={isDrawer} className="flex items-start justify-between gap-3">
         <TaskTitle
           isDrawer={isDrawer}
           title={saving.title ?? task.title}
@@ -42,7 +43,7 @@ export function TaskHeader({ task, isDrawer, canEdit, quickEdit, buildPath, onEd
           ) : null}
           <TaskMenu task={task} canDelete={canEdit} onDeleted={onDeleted} />
         </div>
-      </div>
+      </FadeIn>
     </header>
   );
 }

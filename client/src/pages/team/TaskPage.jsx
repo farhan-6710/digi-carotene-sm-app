@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { BackLink } from "@/components/shared/BackLink";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { OpenTask } from "@/components/tasks/OpenTask";
 import { OpenTaskForm } from "@/components/tasks/OpenTaskForm";
 import { buildTaskDetailPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
@@ -18,7 +19,9 @@ export function TaskPage() {
 
   return (
     <PageContent className="space-y-3">
-      <BackLink to={TASKS_PATH} label="Back to tasks" />
+      <FadeIn kind="heading">
+        <BackLink to={TASKS_PATH} label="Back to tasks" />
+      </FadeIn>
       <OpenTask idOrKey={subtaskId ?? taskId} onOpenForm={setForm} onDeleted={leave} />
       {form ? <OpenTaskForm form={form} onClose={() => setForm(null)} /> : null}
     </PageContent>
