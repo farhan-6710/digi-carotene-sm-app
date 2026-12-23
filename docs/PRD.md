@@ -21,7 +21,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Area | Path under `/team-portal` | What |
 |------|------|------|
 | Dashboard | `dashboard` | one page: a greeting, four numbers, posts on time, today by time, what needs you with a switch by kind of work (tasks, posts, plans, leads), own to-dos, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else. Green or red says what is new or changed: new team members and clients this month, new leads against the same days of last month, follow-ups that became late in the last 7 days, own late tasks |
-| Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
+| Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos, with quick add for today |
 | Posts | `posts` | a calendar by month, week or day with the chosen day beside it, or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
 | Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
