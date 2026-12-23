@@ -28,19 +28,23 @@ export function AddTodo() {
 
   const add = (event) => {
     event.preventDefault();
-    if (title.trim() && !addMutation.isPending) addMutation.mutate(title);
+    if (addMutation.isPending) return;
+    if (title.trim()) addMutation.mutate(title);
+    // Nothing typed yet: go to the line
+    else event.currentTarget.elements.title.focus();
   };
 
   return (
     <form onSubmit={add} className="flex gap-2">
       <Input
+        name="title"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
         placeholder="Add a to-do for today"
         aria-label="Add a to-do for today"
         enterKeyHint="done"
       />
-      <Button type="submit" size="icon" aria-label="Add to-do" disabled={!title.trim() || addMutation.isPending}>
+      <Button type="submit" variant="accent" size="icon" aria-label="Add to-do" disabled={addMutation.isPending}>
         {addMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Plus />}
       </Button>
     </form>

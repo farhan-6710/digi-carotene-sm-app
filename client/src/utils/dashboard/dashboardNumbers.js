@@ -13,11 +13,11 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");
 
-const card = (id, icon, label, count, description, href, iconColor = "primary") => ({
-  id, icon, label, value: countText(count), description, href, iconColor,
+const card = (id, icon, label, count, description, href) => ({
+  id, icon, label, value: countText(count), description, href, hasTealIcon: true,
 });
 
-// Every number card the Dashboard can show. The role decides which four of them, and one of those is orange
+// Every number card the Dashboard can show. The role decides which four of them
 export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, now = new Date()) {
   const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
   const today = serializeUrlDate(now);
@@ -34,7 +34,7 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
       card("new-leads-today", UserPlus, "New leads", leadCounts?.new_today, "Added today", FOLLOW_UPS_PATH),
       card(
         "late-follow-ups", CalendarClock, "Late follow-ups",
-        leadCounts?.overdue, "Open leads with a late step", FOLLOW_UPS_PATH, "accent",
+        leadCounts?.overdue, "Open leads with a late step", FOLLOW_UPS_PATH,
       ),
     ],
     openTasks: card("open-tasks", ListTodo, "Open tasks", ownTasks?.length, "Given to you", TASKS_PATH),
@@ -48,7 +48,7 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
     ),
     shoots: card(
       "next-shoots", Camera, "Next shoots",
-      plans && getNextShoots(plans, now).length, `In the next ${NEXT_SHOOTS_DAYS} days`, SHOOTS_PATH, "accent",
+      plans && getNextShoots(plans, now).length, `In the next ${NEXT_SHOOTS_DAYS} days`, SHOOTS_PATH,
     ),
   };
 }

@@ -43,13 +43,13 @@ export function Header({
       <div className="flex shrink-0 items-center gap-2 md:ml-auto">
         {hasNewMenu ? (
           <NewMenu align="end">
-            <Button type="button" className="hidden md:inline-flex">
+            <Button type="button" variant="accent" className="hidden md:inline-flex">
               <Plus aria-hidden="true" />
               New
             </Button>
           </NewMenu>
         ) : null}
-        <ThemeModeToggle className="border-input bg-card" />
+        <ThemeModeToggle className="border-border bg-card" />
         <ChatHeaderButton />
         {hasNotifications ? <NotificationsHeaderButton /> : null}
         <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />

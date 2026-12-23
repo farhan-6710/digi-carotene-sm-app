@@ -16,9 +16,12 @@
   --secondary: #dcedef;
   --secondary-foreground: #10282c;
 
-  /* Orange, the accent: what waits for you, and a few highlights. Where it may stand: docs/DESIGN.md */
+  /* Orange, for the most important button. One step darker than the logo, so that its text is readable */
+  --accent: #c94a00;
+  --accent-foreground: #ffffff;
+
+  /* The orange of the logo: what waits for you */
   --attention: #e25505;
-  --attention-foreground: #ffffff;
   --attention-text: #b04200;
   --attention-soft: #fdeee4;
   --attention-line: #f3c7ab;
@@ -62,8 +65,10 @@
   --secondary: #12363c;
   --secondary-foreground: #e8f0f0;
 
+  --accent: #ff7a2e;
+  --accent-foreground: #2b1204;
+
   --attention: #ff7a2e;
-  --attention-foreground: #2b1204;
   --attention-text: #ffa267;
   --attention-soft: #2d1d13;
   --attention-line: #5b3520;
@@ -109,8 +114,9 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-attention: var(--attention);
-  --color-attention-foreground: var(--attention-foreground);
   --color-attention-text: var(--attention-text);
   --color-attention-soft: var(--attention-soft);
   --color-attention-line: var(--attention-line);
