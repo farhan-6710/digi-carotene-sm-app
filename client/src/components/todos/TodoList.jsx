@@ -5,6 +5,7 @@ import { SquareCheckBig } from "lucide-react";
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
@@ -38,7 +39,7 @@ export function TodoList({ isOnDashboard = false }) {
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <section aria-labelledby="my-todos" className={cn("flex min-w-0 flex-col raised-card", isOnDashboard && "h-full")}>
+    <FadeIn as="section" aria-labelledby="my-todos" className={cn("flex min-w-0 flex-col raised-card", isOnDashboard && "h-full")}>
       <DashboardCardHeading id="my-todos" icon={SquareCheckBig} title="My to-dos" count={openTodos.length}>
         {isOnDashboard ? (
           <DashboardCardLink to={TODOS_PATH}>All to-dos</DashboardCardLink>
@@ -72,6 +73,6 @@ export function TodoList({ isOnDashboard = false }) {
 
       {editingTodo ? <TodoFormSheet todo={editingTodo} onClose={() => setEditingTodo(null)} /> : null}
       {deletingTodo ? <DeleteTodoDialog todo={deletingTodo} open onOpenChange={() => setDeletingTodo(null)} /> : null}
-    </section>
+    </FadeIn>
   );
 }
