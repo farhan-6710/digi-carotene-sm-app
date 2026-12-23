@@ -5,17 +5,47 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const load = async (part) => send("GET", `/today/${part}`, { token: await makeToken() });
 
+// What Supabase answers about the signed-in member and the projects they may open
+const signedInAs = (team_role, projects = []) => ({
+  "/rest/v1/profiles": [200, [{ team_members: { id: "me", team_role } }]],
+  "/rest/v1/sm_projects": [200, projects],
+});
+
 // 23 December in India, but still the 22nd for a server in UTC
 beforeEach(() => vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-22T20:00:00Z") }));
 afterEach(() => vi.useRealTimers());
 
 test("the posts are those of today in India, older ones that are not posted, and those with changes", async () => {
   const row = { id: "p1", projects: { project_name: "Lotus social", clients: { client_name: "Lotus" } } };
-  const calls = fakeSupabase({ "/rest/v1/posts": [200, [row]] });
+  const calls = fakeSupabase({ ...signedInAs("admin"), "/rest/v1/posts": [200, [row]] });
   expect((await load("posts")).json()).toEqual([{ id: "p1", project_name: "Lotus social", client_name: "Lotus" }]);
-  expect(params(calls[0]).get("or")).toBe(
+  const query = params(calls.find((call) => call.path.startsWith("/rest/v1/posts")));
+  expect(query.get("or")).toBe(
     "(to_be_posted_date.eq.2026-12-23,and(to_be_posted_date.lt.2026-12-23,status.neq.posted),status.eq.changes_suggested)",
   );
+  // An admin sees the posts of every project
+  expect(query.get("project_id")).toBeNull();
+});
+
+test("a manager gets only the posts of the projects they manage or work on", async () => {
+  const projects = [
+    { id: "managed", manager_id: "me", team: [] },
+    { id: "worked-on", manager_id: "other", team: [{ member_id: "me" }] },
+    { id: "of-others", manager_id: "other", team: [{ member_id: "other" }] },
+  ];
+  const calls = fakeSupabase({ ...signedInAs("manager", projects), "/rest/v1/posts": [200, []] });
+  expect((await load("posts")).statusCode).toBe(200);
+  const query = params(calls.find((call) => call.path.startsWith("/rest/v1/posts")));
+  expect(query.get("project_id")).toBe("in.(managed,worked-on)");
+});
+
+test("someone without projects gets no posts, not all posts", async () => {
+  const calls = fakeSupabase({
+    ...signedInAs("editor", [{ id: "of-others", manager_id: "other", team: [] }]),
+    "/rest/v1/posts": [200, [{ id: "p1", projects: null }]],
+  });
+  expect((await load("posts")).json()).toEqual([]);
+  expect(calls.some((call) => call.path.startsWith("/rest/v1/posts"))).toBe(false);
 });
 
 test("the plans have open contents or a shoot that is still to come", async () => {
@@ -41,14 +71,19 @@ test("the shoots are those of today in India, without cancelled ones", async () 
 });
 
 test("asks the database as the signed-in user, and a role without access gets empty lists", async () => {
-  fakeSupabase({ "/rest/v1/posts": [200, []], "/rest/v1/production_plans": [200, []], "/rest/v1/shoot_bookings": [200, []] });
+  fakeSupabase({
+    ...signedInAs("admin"),
+    "/rest/v1/posts": [200, []],
+    "/rest/v1/production_plans": [200, []],
+    "/rest/v1/shoot_bookings": [200, []],
+  });
   const fetchSpy = vi.spyOn(globalThis, "fetch");
   const token = await makeToken();
   for (const part of ["posts", "plans", "shoots"]) {
     const answer = await send("GET", `/today/${part}`, { token });
     expect([answer.statusCode, answer.json()]).toEqual([200, []]);
   }
-  const reads = fetchSpy.mock.calls.filter(([url]) => String(url).includes("/rest/v1/"));
+  const reads = fetchSpy.mock.calls.filter(([url]) => /rest\/v1\/(posts|production_plans|shoot_bookings)/.test(url));
   expect(reads).toHaveLength(3);
   for (const [, options] of reads) expect(new Headers(options.headers).get("authorization")).toBe(`Bearer ${token}`);
 });

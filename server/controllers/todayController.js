@@ -1,5 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
 import { dateInIndia } from "../lib/indiaTime";
+import { getOwnProjectIds } from "../lib/postProjects";
 import { toClock } from "../lib/shootSlots";
 
 const POST_COLUMNS = `id, post_title, status, to_be_posted_date, to_be_posted_time,
@@ -12,9 +13,13 @@ const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients ( cl
 const SHOOT_COLUMNS = `id, start_time, end_time, notes, status, production_plan_id,
   clients ( client_name ), production_plans ( plan_name )`;
 
-// Get the posts for the Today page: those planned for today, the older ones that are still not posted,
-// and those with suggested changes. Row level security picks the posts that the user may open
+// Get the user's own posts for the Today page: those planned for today, the older ones that are still not posted,
+// and those with suggested changes. All for an admin, else those of the projects they manage or work on
 export async function getTodaysPosts(_req, res) {
+  // No projects means no posts, not all posts
+  const projectIds = await getOwnProjectIds(res.locals);
+  if (projectIds?.length === 0) return res.json([]);
+
   const today = dateInIndia();
   const query = res.locals.supabase
     .from("posts")
@@ -24,6 +29,7 @@ export async function getTodaysPosts(_req, res) {
     )
     .order("to_be_posted_date")
     .order("id");
+  if (projectIds) query.in("project_id", projectIds);
   const rows = await getAllRows(query);
   res.json(
     rows.map(({ projects, ...post }) => ({
