@@ -28,6 +28,13 @@ function getApproverNames(content, answer, access) {
   return unique.length < 2 ? unique.join("") : `${unique.slice(0, -1).join(", ")} and ${unique.at(-1)}`;
 }
 
+// What a client reads while not everything is approved: their own turn first, then what the team does
+function getClientLabel(content) {
+  if (content.client_approval === "pending") return "Waiting for you";
+  if (content.client_approval === "rejected") return "You asked for a change";
+  return isRejected(content) ? "We are changing it" : "We are checking it";
+}
+
 // How far content is, for StatusLabel. The three blocks: approved, shot, in Posts
 export function getContentStatus(content, access) {
   if (content.moved_to_post_id) return { label: "In Posts", steps: 3, done: 3 };
@@ -35,8 +42,9 @@ export function getContentStatus(content, access) {
   if (isAllApproved(content)) return { label: "Ready to shoot", steps: 3, done: 1 };
 
   const answer = isRejected(content) ? "rejected" : "pending";
+  const teamLabel = `${answer === "rejected" ? "Rejected by" : "Waiting for"} ${getApproverNames(content, answer, access)}`;
   return {
-    label: `${answer === "rejected" ? "Rejected by" : "Waiting for"} ${getApproverNames(content, answer, access)}`,
+    label: access.isClient ? getClientLabel(content) : teamLabel,
     steps: 3,
     done: 0,
     isWaiting: answer === "pending",
@@ -44,12 +52,15 @@ export function getContentStatus(content, access) {
   };
 }
 
-// The contents for ?show=: those that wait for one approval, the rejected ones, or those that can be shot
+// The contents for ?show=: those that wait for one approval, the rejected ones, those that can be shot,
+// or for a client those they want changed and those that only wait for the team
 export function filterContents(contents, show) {
   if (show === "all") return contents;
   const open = contents.filter(isOpenContent);
   if (show === "rejected") return open.filter(isRejected);
   if (show === "ready") return open.filter(isAllApproved);
+  if (show === "changes") return open.filter((content) => content.client_approval === "rejected");
+  if (show === "team") return open.filter((content) => content.client_approval === "approved" && !isAllApproved(content));
   const { name } = APPROVALS.find((approval) => approval.id === show);
   return open.filter((content) => content[name] === "pending");
 }

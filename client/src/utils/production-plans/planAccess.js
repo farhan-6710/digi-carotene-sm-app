@@ -2,6 +2,7 @@ import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 // What a person may do on the page of a plan.
 // ownApprovals: the approvals that wait for this person. changeableApprovals: all that they may give or take back.
+// isClient: the client of the plan, who reads other words for the same answers.
 // changesRejected: rejected contents wait for this person, who writes them. isTeam: may edit, copy and delete contents
 
 // Someone of the team. Whoever may open the plan may edit its contents
@@ -25,6 +26,7 @@ export function getTeamPlanAccess({ role, memberId }, plan) {
 // The client of the plan, who gives only the client approval
 export const CLIENT_PLAN_ACCESS = {
   isTeam: false,
+  isClient: true,
   ownApprovals: ["client_approval"],
   changeableApprovals: ["client_approval"],
   changesRejected: false,
