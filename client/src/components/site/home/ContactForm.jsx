@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Mail, MessageCircle } from "lucide-react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { ContactOpened } from "@/components/site/home/ContactOpened";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +27,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={openApp} className="space-y-5 self-start raised-card p-4 sm:p-6">
+    <FadeIn as="form" onSubmit={openApp} className="space-y-5 self-start raised-card p-4 sm:p-6">
       <div className="space-y-2">
         <Label htmlFor="contact-name">Your name</Label>
         <Input
@@ -83,6 +84,6 @@ export function ContactForm() {
         </div>
       </div>
       {openedApp ? <ContactOpened app={openedApp} form={form} /> : null}
-    </form>
+    </FadeIn>
   );
 }

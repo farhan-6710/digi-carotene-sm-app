@@ -1,5 +1,6 @@
 import { Copy } from "lucide-react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { CONTACT_DETAILS } from "@/constants/site/contact";
 import { copyTextToClipboard } from "@/utils/shared/copyTextToClipboard";
@@ -17,7 +18,7 @@ export function ContactDetails() {
   };
 
   return (
-    <dl className="divide-y">
+    <FadeIn as="dl" className="divide-y">
       {CONTACT_DETAILS.map((detail) => (
         <div key={detail.label} className="flex items-center gap-4 py-3">
           <detail.icon className="size-4.5 shrink-0 text-primary" aria-hidden="true" />
@@ -40,6 +41,6 @@ export function ContactDetails() {
           ) : null}
         </div>
       ))}
-    </dl>
+    </FadeIn>
   );
 }

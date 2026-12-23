@@ -1,7 +1,9 @@
+import { FadeIn } from "@/components/shared/FadeIn";
+
 // A filled icon with a short title and text, on the public website
 export function IconText({ icon: Icon, title, text }) {
   return (
-    <div className="flex gap-4">
+    <FadeIn className="flex gap-4">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg raised-icon [--face:var(--primary)] text-primary-foreground">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
@@ -9,6 +11,6 @@ export function IconText({ icon: Icon, title, text }) {
         <h3 className="section-title">{title}</h3>
         <p className="leading-relaxed text-muted-foreground">{text}</p>
       </div>
-    </div>
+    </FadeIn>
   );
 }

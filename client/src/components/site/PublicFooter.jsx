@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { LogoLink } from "@/components/site/LogoLink";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
@@ -14,18 +15,18 @@ export function PublicFooter() {
   return (
     <footer className="border-t bg-card">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="space-y-4">
+        <FadeIn className="space-y-4">
           <LogoLink />
           <p className="max-w-sm leading-relaxed text-muted-foreground">{companyContact.address}</p>
-        </div>
-        <nav aria-label="Pages in the footer" className="flex flex-col items-start gap-3">
+        </FadeIn>
+        <FadeIn as="nav" aria-label="Pages in the footer" className="flex flex-col items-start gap-3">
           {PUBLIC_NAV_LINKS.map(({ label, to }) => (
             <Link key={to} to={to} className={LINK_CLASS}>
               {label}
             </Link>
           ))}
-        </nav>
-        <div className="flex flex-col items-start gap-3">
+        </FadeIn>
+        <FadeIn className="flex flex-col items-start gap-3">
           <a href={companyContact.emailHref} className={LINK_CLASS}>
             {companyContact.email}
           </a>
@@ -41,11 +42,11 @@ export function PublicFooter() {
               </Button>
             ))}
           </div>
-        </div>
+        </FadeIn>
       </div>
-      <p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
+      <FadeIn as="p" className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
         &copy; {new Date().getFullYear()} {BRAND.name}
-      </p>
+      </FadeIn>
     </footer>
   );
 }
