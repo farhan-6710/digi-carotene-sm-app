@@ -5,13 +5,18 @@ import { REPORT_PLATFORM_LABEL } from "@/constants/growth/reports/clientReport";
 import { reportPdfStyles as styles } from "@/constants/growth/reports/reportPdfStyles";
 import { toPdfText } from "@/utils/growth/reports/pdfText";
 
-// One account in the PDF: its name, what is missing, its numbers and its table. Name and numbers stay on one page
+// The height of the start of a table: its title, the names of the columns and two rows
+const TABLE_START = 110;
+
+// One account in the PDF: its name, what is missing, its numbers and its table. Name, numbers and the start of the table
+// stay on one page
 export function ReportPdfAccount({ section }) {
   const { account, stats, table, notes } = section;
 
   return (
-    <View style={styles.account}>
-      <View wrap={false}>
+    // Not one View: only what stands directly on the page moves to the next page together with the start of its table
+    <>
+      <View style={styles.account} wrap={false} minPresenceAhead={table ? TABLE_START : 0}>
         <View style={styles.accountTitle}>
           <Text style={styles.accountPlatform}>{REPORT_PLATFORM_LABEL[account.platform]}</Text>
           <Text style={styles.accountName}>{toPdfText(account.account_name) || "Account"}</Text>
@@ -25,13 +30,13 @@ export function ReportPdfAccount({ section }) {
           {stats.map((stat) => (
             <View key={stat.label} style={styles.stat}>
               <Text style={styles.statLabel}>{stat.label}</Text>
-              <Text style={styles.statValue}>{stat.value}</Text>
+              <Text style={[styles.statValue, stat.value.startsWith("₹") ? styles.statRupee : {}]}>{stat.value}</Text>
               {stat.detail ? <Text style={styles.nameDetail}>{stat.detail}</Text> : null}
             </View>
           ))}
         </View>
       </View>
       {table ? <ReportPdfTable table={table} /> : null}
-    </View>
+    </>
   );
 }

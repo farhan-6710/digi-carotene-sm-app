@@ -39,6 +39,10 @@ export function buildFollowersSection(account) {
   };
 }
 
+// Cuts a long caption after a whole word
+const shorten = (caption) =>
+  caption.length > MAX_CAPTION_LENGTH ? `${caption.slice(0, MAX_CAPTION_LENGTH).replace(/\s\S{0,20}$/, "")}...` : caption;
+
 // The posts with the most reach and likes. The days are in UTC, as the period of the posts is
 function buildTopPostsTable(posts) {
   const best = [...posts].sort((a, b) => b.reach + b.likes - (a.reach + a.likes)).slice(0, REPORT_TOP_POSTS);
@@ -46,15 +50,15 @@ function buildTopPostsTable(posts) {
     const row = toPostRow(post);
     const day = formatReportDay(post.created_at.slice(0, 10));
     const caption = toPdfText(row.caption);
-    const isLong = caption.length > MAX_CAPTION_LENGTH;
     return {
       id: post.id,
-      name: isLong ? `${caption.slice(0, MAX_CAPTION_LENGTH).trim()}...` : caption || row.mediaType,
+      name: shorten(caption) || row.mediaType,
       detail: caption ? `${row.mediaType}, ${day}` : day,
       values: [row.reach, row.views, row.likes, row.comments, row.saves, row.shares].map(formatCompact),
     };
   });
-  return { title: rows.length === 1 ? "The post" : `The ${rows.length} posts with the most reach and likes`, nameColumn: "Post", columns: POST_COLUMNS, rows };
+  const title = rows.length === 1 ? "The post" : `The ${rows.length} posts with the most reach and likes`;
+  return { title, nameColumn: "Post", columns: POST_COLUMNS, rows };
 }
 
 function followersGainedStat(followerDays, from) {

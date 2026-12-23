@@ -25,10 +25,10 @@ export function ReportPdf({ report }) {
           <ReportPdfAccount key={section.account.id} section={section} />
         ))}
 
-        <View style={styles.footer} fixed>
-          <Text>{`${BRAND.name} · ${BRAND.domain} · Confidential`}</Text>
-          <Text render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
-        </View>
+        <Text style={styles.footer} fixed>
+          {`${BRAND.name} · ${BRAND.domain} · Confidential`}
+        </Text>
+        <Text style={styles.pageNumber} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} fixed />
       </Page>
     </Document>
   );

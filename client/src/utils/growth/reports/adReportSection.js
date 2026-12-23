@@ -51,7 +51,7 @@ function buildAdStats(account, rows, currency) {
     ...stat("Reach", reach > 0, () => formatCompact(reach)),
     ...stat("CTR", impressions > 0, () => formatPercent((clicks / impressions) * 100)),
     ...stat("Cost per click", !isGoogle && clicks > 0, () => formatCpm(spend / clicks, currency)),
-    ...stat("Cost per 1,000 views", impressions > 0, () => formatCpm((spend / impressions) * 1000, currency)),
+    ...stat("Cost per 1,000 impressions", impressions > 0, () => formatCpm((spend / impressions) * 1000, currency)),
     ...stat("Frequency", reach > 0, () => formatFrequency(impressions / reach)),
     ...stat("Conversion value", conversionValue > 0, () => formatCurrency(conversionValue, currency)),
     ...LOCAL_ACTIONS.flatMap(([label, field]) => stat(label, sum(field) > 0, () => formatCompact(sum(field)))),
