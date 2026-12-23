@@ -30,8 +30,8 @@ export function AdAccountsList({
       isEmpty={accounts.length === 0}
       emptyMessage="No ad accounts connected yet."
       actions={
-        <Button onClick={onAdd} className="w-full sm:w-auto">
-          <Plus className="size-4" />
+        <Button size="sm" onClick={onAdd}>
+          <Plus aria-hidden="true" />
           Connect Account
         </Button>
       }
