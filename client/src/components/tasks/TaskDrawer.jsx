@@ -1,39 +1,63 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { OpenTask } from "@/components/tasks/OpenTask";
+import { OpenTaskForm } from "@/components/tasks/OpenTaskForm";
+import { TaskDrawerBar } from "@/components/tasks/TaskDrawerBar";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { TASK_DRAWER_PARAM, TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 
-// The panel on the right with the task of ?task= in the address. keys: the tasks of the list behind it, for J and K
+// The panel on the right with the task of ?task= in the address. A form takes its place, and closing the form brings the
+// task back. keys: the tasks of the list behind it, for J and K
 export function TaskDrawer({ keys }) {
   const [openKey, setOpenKey] = useUrlParam(TASK_DRAWER_PARAM, "");
+  const [form, setForm] = useState(null);
 
   useEffect(() => {
-    if (!openKey) return;
+    if (!openKey || form) return;
     const onKeyDown = (event) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.target instanceof Element && event.target.closest(TYPING_SELECTOR)) return;
       const step = event.key === "j" ? 1 : event.key === "k" ? -1 : 0;
-      const next = keys[keys.indexOf(openKey) + step];
-      if (step !== 0 && next) setOpenKey(next);
+      const place = keys.indexOf(openKey);
+      const next = keys[place + step];
+      // A subtask has no place in the list
+      if (place >= 0 && step !== 0 && next) setOpenKey(next);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keys, openKey, setOpenKey]);
+  }, [keys, openKey, setOpenKey, form]);
 
-  const close = () => setOpenKey("");
+  if (form) return <OpenTaskForm form={form} onClose={() => setForm(null)} />;
 
   return (
-    <Sheet open={Boolean(openKey)} onOpenChange={(open) => (open ? undefined : close())}>
+    <Sheet open={Boolean(openKey)} onOpenChange={(open) => (open ? undefined : setOpenKey(""))}>
       <SheetContent
         aria-describedby={undefined}
-        // Escape inside a text field cancels the edit, not the drawer.
-        onEscapeKeyDown={(event) => (event.target instanceof HTMLInputElement ? event.preventDefault() : undefined)}
-        className="w-full gap-0 overflow-y-auto p-4 data-[side=right]:w-full data-[side=right]:sm:max-w-[720px] sm:p-6"
+        // The drawer itself gets the focus, not its first button
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          event.currentTarget.focus();
+        }}
+        // Escape in a field cancels what is typed there, not the drawer
+        onEscapeKeyDown={(event) => (event.target.closest("input, textarea") ? event.preventDefault() : undefined)}
+        className="data-[side=right]:sm:max-w-[720px]"
       >
         <SheetTitle className="sr-only">Task {openKey}</SheetTitle>
-        {openKey ? <OpenTask idOrKey={openKey} isDrawer onDeleted={close} /> : null}
+        {openKey ? (
+          <>
+            <TaskDrawerBar openKey={openKey} keys={keys} onOpen={setOpenKey} />
+            {/* key: another task starts at its top */}
+            <div key={openKey} className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+              <OpenTask
+                idOrKey={openKey}
+                isDrawer
+                onOpenForm={setForm}
+                onDeleted={(task) => setOpenKey(task.parent?.key ?? "")}
+              />
+            </div>
+          </>
+        ) : null}
       </SheetContent>
     </Sheet>
   );

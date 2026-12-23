@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { GripVertical, ListTree, Trash2 } from "lucide-react";
+import { Ellipsis, GripVertical, ListTree, Trash2 } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { CHECKLIST_DRAG_TYPE } from "@/constants/tasks/checklist";
@@ -57,9 +58,9 @@ export function ChecklistItemRow({
         onDropOn();
       }}
       aria-busy={isBusy}
-      className={cn("flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5", (isDragging || isBusy) && "opacity-60")}
+      className={cn("flex items-center gap-3 py-1.5", (isDragging || isBusy) && "opacity-60")}
     >
-      {canEdit ? <GripVertical className="size-4 shrink-0 cursor-grab text-muted-foreground" aria-hidden /> : null}
+      {canEdit ? <GripVertical className="-mr-1 hidden size-4 shrink-0 cursor-grab text-muted-foreground sm:block" aria-hidden /> : null}
       {isBusy ? (
         <span role="status" aria-label="Saving" className="flex size-4 shrink-0 items-center justify-center"><LoadingSpinner size="sm" /></span>
       ) : (
@@ -79,21 +80,28 @@ export function ChecklistItemRow({
         />
       ) : (
         <button
-          type="button" disabled={!canChange} onClick={() => setDraft(item.title)}
-          className={cn("min-w-0 flex-1 break-words text-left text-sm", item.is_done && "text-muted-foreground line-through")}
+          type="button" title={canEdit ? "Click to rename" : undefined} disabled={!canChange} onClick={() => setDraft(item.title)}
+          className={cn("min-w-0 flex-1 rounded-md py-1 text-left wrap-anywhere outline-none focus-visible:ring-2 focus-visible:ring-brand", item.is_done && "text-muted-foreground line-through")}
         >
           {item.title}
         </button>
       )}
       {canEdit ? (
-        <>
-          <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} title="Make a subtask" aria-label={`Make "${item.title}" a subtask`} onClick={() => subtaskMutation.mutate()}>
-            <ListTree className="size-4" />
-          </Button>
-          <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} title="Delete" aria-label={`Delete "${item.title}"`} onClick={onDelete}>
-            <Trash2 className="size-4" />
-          </Button>
-        </>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} aria-label={`More for "${item.title}"`}>
+              <Ellipsis aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => subtaskMutation.mutate()}>
+              <ListTree aria-hidden="true" /> Make it a subtask
+            </DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive" onSelect={onDelete}>
+              <Trash2 aria-hidden="true" /> Delete
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       ) : null}
     </li>
   );

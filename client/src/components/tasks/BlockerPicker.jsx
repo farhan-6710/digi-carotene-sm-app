@@ -11,7 +11,7 @@ import { refreshTasks } from "@/utils/tasks/refreshTasks";
 const NO_PAGES = [];
 
 // Search by key or title; clicking a result makes the task wait for it. Uses the search in the header
-export function DependencyPicker({ taskId, excludeIds }) {
+export function BlockerPicker({ taskId, excludeIds, onAdded }) {
   const queryClient = useQueryClient();
   const [query, setQuery] = useState("");
   const { results, isLoading, error, isSearchable } = useSearch(query, NO_PAGES, true);
@@ -23,7 +23,7 @@ export function DependencyPicker({ taskId, excludeIds }) {
     mutationFn: (depends_on_id) => addTaskDependency(taskId, { depends_on_id }),
     onSuccess: async () => {
       await refreshTasks(queryClient);
-      setQuery("");
+      onAdded();
     },
     onError: (error) => showToast("error", error.message),
   });
@@ -31,7 +31,7 @@ export function DependencyPicker({ taskId, excludeIds }) {
 
   return (
     <div className="space-y-1">
-      <Input aria-label="Add a blocker" placeholder="Add a blocker: search by key or title" value={query} disabled={isSaving} onChange={(event) => setQuery(event.target.value)} />
+      <Input autoFocus aria-label="Search the task that has to be finished first" placeholder="Which task has to be finished first?" value={query} disabled={isSaving} onChange={(event) => setQuery(event.target.value)} />
       {isSaving ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {isSearchable && isLoading ? <p className="text-sm text-muted-foreground">Searching…</p> : null}

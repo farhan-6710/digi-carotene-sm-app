@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { createSubtask } from "@/services/tasks/tasksService";
@@ -31,25 +33,26 @@ export function QuickSubtaskInput({ parentTask }) {
     },
     onError: (error) => showToast("error", error.message),
   });
-  const isSaving = addMutation.isPending;
+  const isAdding = addMutation.isPending;
 
+  function add(event) {
+    event.preventDefault();
+    if (title.trim() && !isAdding) addMutation.mutate(title.trim());
+  }
+
+  // readOnly and not disabled while it saves, so the cursor stays for the next one
   return (
-    <div className="space-y-1.5">
+    <form onSubmit={add} className="flex gap-2">
       <Input
         aria-label="Quick add subtask"
-        placeholder="Add a subtask and press Enter"
+        placeholder="Add a subtask for yourself"
         value={title}
-        disabled={isSaving}
+        readOnly={isAdding}
         onChange={(event) => setTitle(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" && title.trim() && !isSaving) addMutation.mutate(title.trim());
-        }}
       />
-      {isSaving ? (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <LoadingSpinner size="sm" /> Adding subtask…
-        </p>
-      ) : null}
-    </div>
+      <Button type="submit" variant="outline" size="icon" disabled={isAdding || !title.trim()} aria-busy={isAdding} aria-label="Quick add subtask">
+        {isAdding ? <LoadingSpinner size="sm" /> : <Plus aria-hidden="true" />}
+      </Button>
+    </form>
   );
 }

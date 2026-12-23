@@ -3,25 +3,25 @@ import { X } from "lucide-react";
 import { Link } from "react-router";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
-import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
+import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
+import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { cn } from "@/lib/utils";
 import { deleteTaskDependency } from "@/services/tasks/taskDependenciesService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-// A task that blocks the open one, or waits for it. link: { id, task }
-export function DependencyRow({ link, canRemove }) {
+// A task that blocks the open one, or waits for it. link: { id, task }, path: where a click goes
+export function BlockerRow({ link, path, canRemove }) {
   const queryClient = useQueryClient();
-  const drawerPath = useTaskDrawerPath();
   const { key, title, status } = link.task;
 
   // Remove the link using the tasks API. The locks in the lists change with it
   const removeMutation = useMutation({
     mutationFn: () => deleteTaskDependency(link.id),
     onSuccess: () => {
-      showToast("success", "Dependency removed.");
+      showToast("success", "Blocker removed.");
       return refreshTasks(queryClient);
     },
     onError: (error) => showToast("error", error.message),
@@ -31,13 +31,15 @@ export function DependencyRow({ link, canRemove }) {
   return (
     <li
       aria-busy={isRemoving}
-      className={cn("flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm", isRemoving && "opacity-60")}
+      className={cn("flex items-center gap-2 py-2", isRemoving && "opacity-60")}
     >
-      <Link to={drawerPath(key)} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">
-        <span className="shrink-0 text-xs text-muted-foreground">{key}</span>
-        <span className="truncate text-foreground">{title}</span>
+      <Link to={path} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 rounded-md outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand">
+        <span className="min-w-0 flex-1 basis-52 wrap-anywhere">
+          <span className="mr-2 text-xs text-muted-foreground">{key}</span>
+          {title}
+        </span>
+        <StatusLabel label={TASK_STATUS_LABELS[status]} {...TASK_STEPS[status]} className="sm:w-44" />
       </Link>
-      <TaskStatusBadge status={status} />
       {isRemoving ? (
         <span role="status" aria-label="Removing" className="flex size-7 items-center justify-center">
           <LoadingSpinner size="sm" />

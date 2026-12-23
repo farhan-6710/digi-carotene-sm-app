@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createChecklistItem } from "@/services/tasks/taskChecklistService";
@@ -23,21 +25,24 @@ export function NewChecklistItemInput({ taskId, sortOrder }) {
   });
   const isAdding = addMutation.isPending;
 
+  function add(event) {
+    event.preventDefault();
+    if (title.trim() && !isAdding) addMutation.mutate();
+  }
+
+  // readOnly and not disabled while it saves, so the cursor stays for the next one
   return (
-    <>
+    <form onSubmit={add} className="flex gap-2">
       <Input
-        aria-label="Add checklist item"
-        placeholder="Add an item and press Enter"
+        aria-label="Add a step"
+        placeholder="Add a step for yourself"
         value={title}
-        disabled={isAdding}
+        readOnly={isAdding}
         onChange={(event) => setTitle(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" && title.trim() && !isAdding) addMutation.mutate();
-        }}
       />
-      {isAdding ? (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p>
-      ) : null}
-    </>
+      <Button type="submit" variant="outline" size="icon" disabled={isAdding || !title.trim()} aria-busy={isAdding} aria-label="Add a step">
+        {isAdding ? <LoadingSpinner size="sm" /> : <Plus aria-hidden="true" />}
+      </Button>
+    </form>
   );
 }

@@ -41,7 +41,7 @@ export function SubtaskAssignees({ task, value, onChange, disabled }) {
         />
       ) : null}
       <TaskPeopleSelect
-        label="Assign to"
+        label="Who does it? *"
         value={value}
         onChange={onChange}
         allowedMemberIds={memberIds}
@@ -54,7 +54,7 @@ export function SubtaskAssignees({ task, value, onChange, disabled }) {
         disabled={disabled || !memberIds.includes(teamMemberId) || value.includes(myselfKey)}
         onClick={() => onChange([...value, myselfKey])}
       >
-        Assign myself
+        Assign to me
       </Button>
     </div>
   );

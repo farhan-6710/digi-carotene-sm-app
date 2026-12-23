@@ -1,18 +1,23 @@
-import { useState } from "react";
+import { Link } from "react-router";
 
-import { SubtaskDetailSummary } from "@/components/tasks/SubtaskDetailSummary";
-import { SubtaskFormDialog } from "@/components/tasks/SubtaskFormDialog";
 import { TaskActivityList } from "@/components/tasks/TaskActivityList";
+import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { TaskFacts } from "@/components/tasks/TaskFacts";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { TaskMoreDetails } from "@/components/tasks/TaskMoreDetails";
+import { TaskNextStep } from "@/components/tasks/TaskNextStep";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useMemberName } from "@/hooks/tasks/useMemberName";
+import { useQuickTaskEdit } from "@/hooks/tasks/useQuickTaskEdit";
 import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
 
-// An open subtask: details and activity. A subtask has no chat of its own
-export function SubtaskView({ task: subtask, isDrawer, onDeleted }) {
+// An open subtask: the same parts as a task, without comments and lists of its own
+export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, onDeleted }) {
   const { teamRole, teamMemberId } = useAuth();
-  const [isEditOpen, setIsEditOpen] = useState(false);
+  const quickEdit = useQuickTaskEdit(subtask);
+  const reviewerName = useMemberName(subtask.reviewer_id);
   const canEdit = canEditTaskAccess({ task: subtask, teamRole, teamMemberId });
+  const openEditForm = () => onOpenForm({ subtask, parentTask: subtask.parent });
 
   return (
     <div className="space-y-5">
@@ -20,21 +25,25 @@ export function SubtaskView({ task: subtask, isDrawer, onDeleted }) {
         task={subtask}
         isDrawer={isDrawer}
         canEdit={canEdit}
-        onEdit={() => setIsEditOpen(true)}
+        quickEdit={quickEdit}
+        buildPath={buildPath}
+        onEdit={openEditForm}
         onDeleted={onDeleted}
       />
-      <SubtaskDetailSummary subtask={subtask} />
-      <TaskPanel title="Activity">
+      <TaskFacts task={subtask} canEdit={canEdit} quickEdit={quickEdit} />
+      <TaskNextStep task={subtask} reviewerName={reviewerName} />
+      <TaskDescription description={subtask.description} canEdit={canEdit} onEdit={openEditForm} />
+      <TaskMoreDetails task={subtask} reviewerName={reviewerName} />
+      <section className="space-y-2">
+        <h2 className="section-title">Activity</h2>
         <TaskActivityList taskId={subtask.id} version={subtask.version} />
-      </TaskPanel>
-      {canEdit ? (
-        <SubtaskFormDialog
-          subtask={subtask}
-          open={isEditOpen}
-          onOpenChange={setIsEditOpen}
-          onDeleted={onDeleted}
-        />
-      ) : null}
+      </section>
+      <p className="text-muted-foreground">
+        Comments are on the task:{" "}
+        <Link to={buildPath(subtask.parent)} className="text-primary hover:underline">
+          {subtask.parent.title}
+        </Link>
+      </p>
     </div>
   );
 }
