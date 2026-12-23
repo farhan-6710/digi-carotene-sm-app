@@ -1,46 +1,48 @@
-import { AccountCredentialsList } from "@/components/account/AccountCredentialsList";
-import { TeamAccountDetailsCard } from "@/components/account/TeamAccountDetailsCard";
-import { teamAccount } from "@/constants/account/teamAccount";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { AccountHeader } from "@/components/account/AccountHeader";
-import { AccountPasswordCard } from "@/components/account/AccountPasswordCard";
-import { AccountStatsGrid } from "@/components/account/AccountStatsGrid";
-import { PageContent } from "@/components/layout/PageContent";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { BRAND } from "@/constants/shared/brand";
+import { UserRound } from "lucide-react";
+import { Link } from "react-router";
 
-// The account of a team member: profile, details and password
+import { AccountPersonCard } from "@/components/account/AccountPersonCard";
+import { AccountWork } from "@/components/account/AccountWork";
+import { SignInCard } from "@/components/account/SignInCard";
+import { SignOutButton } from "@/components/account/SignOutButton";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Button } from "@/components/ui/button";
+import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
+import { TEAM_MEMBER_ROLE_HINTS } from "@/constants/team/teamMemberRoles";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+
+// The account of a team member: who they are, what they work on now and how they sign in
 export function AccountPage() {
-  const { user, teamRole } = useAuth();
+  const { teamRole, teamMemberId } = useAuth();
+  const { can } = usePermissions();
 
   return (
-    <PageContent>
-      <PageHeader
-        heading="Account"
-        description={`Your ${BRAND.name} team account, sign-in details, and agency performance snapshot.`}
-      />
+    <PageLayout
+      heading="Account"
+      description="Your role, your work and how you sign in."
+      actions={<SignOutButton />}
+    >
+      <AccountPersonCard about={TEAM_MEMBER_ROLE_HINTS[teamRole]}>
+        {can("team.read") ? (
+          <Button asChild variant="outline">
+            <Link to={buildTeamMemberDetailPath(teamMemberId)}>
+              <UserRound aria-hidden="true" />
+              Your team page
+            </Link>
+          </Button>
+        ) : null}
+      </AccountPersonCard>
 
-      <AccountHeader
-        user={user}
-        roleLabel={teamAccount.department}
-        bio={teamAccount.bio}
-        teamRole={teamRole}
-      />
-
-      <AccountStatsGrid stats={teamAccount.stats} />
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        <TeamAccountDetailsCard
-          user={user}
-          teamAccount={teamAccount}
-          teamRole={teamRole}
-        />
-        <AccountCredentialsList
-          credentials={teamAccount.credentials}
-          specializations={teamAccount.specializations}
-        />
-        <AccountPasswordCard user={user} />
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        {/* Sales works on no projects or plans */}
+        {can("projects.read") ? (
+          <div className="min-w-0 space-y-6">
+            <AccountWork />
+          </div>
+        ) : null}
+        <SignInCard emailHelp="Your access belongs to this email. Only an admin can change it." />
       </div>
-    </PageContent>
+    </PageLayout>
   );
 }

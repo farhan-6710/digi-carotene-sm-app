@@ -1,32 +1,45 @@
 import { useState } from "react";
 
+import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { SettingsSectionCard } from "@/components/settings/SettingsSectionCard";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
-import { settingsSections } from "@/constants/settings/settings";
-import { BRAND } from "@/constants/shared/brand";
-import { readSettings, saveSettings } from "@/utils/settings/settingsPreferences";
+import { SettingSwitch } from "@/components/settings/SettingSwitch";
+import { useTheme } from "@/providers/themeContext";
+import { saveCompactSidebar, startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
-// Settings → General: the switches of this browser
+// Settings → General: how the portal looks in this browser
 export function GeneralSettingsPage() {
-  const [settings, setSettings] = useState(readSettings);
+  const { isDarkMode, setDarkMode } = useTheme();
+  const [isSidebarCompact, setIsSidebarCompact] = useState(startsWithCompactSidebar);
 
-  const changeSetting = (id, isOn) => {
-    const next = { ...settings, [id]: isOn };
-    setSettings(next);
-    saveSettings(next);
+  const changeSidebar = (isOn) => {
+    setIsSidebarCompact(isOn);
+    saveCompactSidebar(isOn);
   };
 
   return (
     <PageLayout
       heading="Settings"
-      description={`Manage notifications, appearance, and workflow preferences for the ${BRAND.name} team portal.`}
+      description="How the portal looks for you."
       tabs={<SettingsTabs activeId="general" />}
     >
-      <div className="grid gap-6 lg:grid-cols-2">
-        {settingsSections.map((section) => (
-          <SettingsSectionCard key={section.id} section={section} settings={settings} onSettingChange={changeSetting} />
-        ))}
+      <div className="max-w-2xl">
+        <CrmSettingsCard title="Appearance" description="Saved in this browser only. Nobody else sees a change.">
+          <div className="-my-3 divide-y">
+            <SettingSwitch
+              label="Dark mode"
+              description="Light text on a dark background."
+              checked={isDarkMode}
+              onCheckedChange={setDarkMode}
+            />
+            <SettingSwitch
+              label="Start with a small sidebar"
+              description="On a computer the sidebar shows only icons when you open the portal. Works from the next time you open it."
+              checked={isSidebarCompact}
+              onCheckedChange={changeSidebar}
+            />
+          </div>
+        </CrmSettingsCard>
       </div>
     </PageLayout>
   );
