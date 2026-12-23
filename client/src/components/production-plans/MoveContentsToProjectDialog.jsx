@@ -73,7 +73,7 @@ export function MoveContentsToProjectDialog({ clientId, contentIds, open, onOpen
           <ErrorBanner message={projects.error.message} onRetry={() => void projects.refetch()} />
         ) : (
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">SM project</p>
+            <p className="text-xs font-semibold text-muted-foreground">SM project</p>
             <ComboBox
               value={projectId}
               onChange={setProjectId}

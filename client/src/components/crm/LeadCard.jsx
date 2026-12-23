@@ -70,7 +70,7 @@ export function LeadCard({
             value={lead.stage}
             onValueChange={(value) => onStageChange?.(value)}
           >
-            <SelectTrigger className="h-8 w-full" aria-label="Move to stage">
+            <SelectTrigger size="sm" className="w-full" aria-label="Move to stage">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-[90]">

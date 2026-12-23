@@ -22,7 +22,7 @@ export function TasksQuickAddBar({ projectKey }) {
         title="Type a task like: Menu design @Sriram fri 5pm !high, then press Enter"
         value={text}
         placeholder="Quick add: Menu design @Sriram fri…"
-        className="h-9 pl-8"
+        className="pl-8"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => event.key === "Enter" && text.trim() && open()}
       />

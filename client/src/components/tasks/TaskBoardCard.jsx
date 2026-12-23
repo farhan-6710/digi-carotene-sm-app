@@ -44,7 +44,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
       </Link>
       {onStatusChange ? (
         <Select value={task.status} onValueChange={(next) => onStatusChange(next)}>
-          <SelectTrigger className="h-8 w-full" aria-label="Move to status">
+          <SelectTrigger size="sm" className="w-full" aria-label="Move to status">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="z-[90]">

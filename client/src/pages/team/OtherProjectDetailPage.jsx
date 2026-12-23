@@ -57,7 +57,7 @@ export function OtherProjectDetailPage() {
         backButton={backButton}
         actions={
           canEdit ? (
-            <Button type="button" variant="outline" className="rounded-full" onClick={() => setIsFormOpen(true)}>
+            <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
               <Pencil className="mr-2 size-4" />
               Edit
             </Button>

@@ -10,11 +10,11 @@ export function CampaignTabComingSoon({ tab }) {
       <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground">
         <FolderKanban className="size-5" aria-hidden="true" />
       </div>
-      <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
         Coming soon
       </span>
       <div className="max-w-md space-y-2">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+        <h2 className="section-title text-foreground">
           {copy.title}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">

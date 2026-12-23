@@ -31,11 +31,11 @@ export function GrowthAdProfileCard({
     <div className="space-y-6">
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="border-b border-border px-4 py-4 sm:px-5">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="text-xs font-medium text-muted-foreground">
             Ad details
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h2 className="text-xl font-semibold tracking-tight">
+            <h2 className="section-title">
               {view.ad_name}
             </h2>
             <StatusBadge status={view.status} />

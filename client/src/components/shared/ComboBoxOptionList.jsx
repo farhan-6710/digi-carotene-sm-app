@@ -27,7 +27,7 @@ export function ComboBoxOptionList({
           return (
             <p
               key={`group-${row.label}`}
-              className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+              className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground"
             >
               {row.label}
             </p>

@@ -25,7 +25,7 @@ export function ContentCardHeader({
             className="mt-0.5"
           />
         ) : null}
-        <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+        <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
           {formatContentIndex(index)}
         </span>
         {editingDetails ? (

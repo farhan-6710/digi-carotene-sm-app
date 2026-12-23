@@ -67,7 +67,7 @@ export function OtherProjectProfileCard({
             key={item.label}
             className="bg-card px-4 py-3 sm:px-5 sm:last:odd:col-span-2"
           >
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="text-xs font-medium text-muted-foreground">
               {item.label}
             </p>
             <div className="mt-1 text-sm text-foreground">{item.value}</div>

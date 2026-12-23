@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function ContentApprovalField({ label, status, canChange, disabled, onChange }) {
   return (
     <div className={cn("rounded-lg border border-border/60 bg-muted/20 px-3 py-2.5", canChange && disabled && "opacity-60")}>
-      <p className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</p>
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">{label}</p>
       {canChange ? (
         <ApprovalStatusSelect
           value={status}

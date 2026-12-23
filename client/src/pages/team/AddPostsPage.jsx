@@ -86,7 +86,7 @@ export function AddPostsPage() {
         description={projectName ? `Create and schedule posts for ${projectName}.` : "Create and schedule multiple posts in one go."}
         backButton={<BackLinkButton to={backPath} label={backLabel} />}
         actions={
-          <Button className="rounded-full" onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
+          <Button onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isSaving ? "Creating..." : drafts.length > 1 ? `Save ${drafts.length} posts` : "Save post"}
           </Button>

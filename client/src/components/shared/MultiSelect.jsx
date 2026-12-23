@@ -31,7 +31,7 @@ export function MultiSelect({
           variant="outline"
           disabled={disabled}
           title={value.length > 0 ? select.selectedSummary : undefined}
-          className="h-auto w-full min-w-0 justify-between gap-2 overflow-hidden rounded-lg border border-brand/60 px-3 py-2 text-sm font-medium text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
+          className="h-auto w-full min-w-0 justify-between gap-2 overflow-hidden border-brand/60 px-3 py-2 text-sm text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
         >
           {value.length === 0 ? (
             <span className="min-w-0 flex-1 truncate text-left font-normal text-muted-foreground">

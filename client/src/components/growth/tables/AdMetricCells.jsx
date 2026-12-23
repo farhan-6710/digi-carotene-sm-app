@@ -14,28 +14,28 @@ export function AdMetricCells({ metrics, currencyCode }) {
 
   return (
     <>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatCurrency(metrics.spend, currencyCode)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatCompact(metrics.impressions)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatCompact(metrics.reach)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatCompact(metrics.clicks)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatPercent(ctr)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatCpm(metrics.cpm, currencyCode)}
       </div>
-      <div className="text-right font-mono text-sm text-foreground">
+      <div className="text-right text-sm text-foreground">
         {formatFrequency(metrics.frequency)}
       </div>
-      <div className="text-right font-mono text-sm text-primary">
+      <div className="text-right text-sm text-primary">
         {formatCompact(metrics.conversions)}
       </div>
     </>

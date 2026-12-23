@@ -22,7 +22,6 @@ export function AdsetsTable({
     entityLabel?.plural ?? (isGoogle ? "Ad groups" : "Ad sets");
   const singular =
     entityLabel?.singular ?? (isGoogle ? "Ad group" : "Ad set");
-  const entityColumn = singular.toUpperCase();
   const description = `Spend and performance by ${singular.toLowerCase()} in this campaign.`;
   const emptyMessage = `No ${plural.toLowerCase()} for this campaign yet.`;
 
@@ -32,8 +31,8 @@ export function AdsetsTable({
       description={description}
       gridClass={ADS_TABLE_GRID_CLASS}
       columns={[
-        { label: entityColumn },
-        { label: "STATUS" },
+        { label: singular },
+        { label: "Status" },
         ...adMetricColumns,
       ]}
       isLoading={false}

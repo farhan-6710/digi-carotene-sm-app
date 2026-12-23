@@ -7,10 +7,10 @@ export function AccountStatsGrid({ stats }) {
           key={stat.label}
           className="rounded-2xl border border-border bg-card p-5"
         >
-          <div className="text-xs font-semibold tracking-wider text-muted-foreground">
-            {stat.label.toUpperCase()}
+          <div className="text-xs font-semibold text-muted-foreground">
+            {stat.label}
           </div>
-          <div className="mt-3 text-2xl font-semibold tracking-tight">
+          <div className="mt-3 text-2xl font-semibold">
             {stat.value}
           </div>
         </div>

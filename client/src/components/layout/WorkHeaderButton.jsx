@@ -22,10 +22,10 @@ export function WorkHeaderButton() {
 
   return (
     <>
-      <Button
+      <Button size="icon"
         type="button"
-        variant="secondary"
-        className="relative size-9 rounded-xl border border-border p-0"
+        variant="outline"
+        className="relative"
         aria-label={isOpen ? "Close work panel" : "Open work panel"}
         aria-pressed={isOpen}
         onClick={() => setIsOpen(true)}

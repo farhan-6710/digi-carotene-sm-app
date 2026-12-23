@@ -49,7 +49,7 @@ export function WorkTasksList({ onNavigate }) {
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Search tasks"
           disabled={tasksQuery.isPending}
-          className="h-9 pl-8"
+          className="pl-8"
           aria-label="Search tasks"
         />
       </div>

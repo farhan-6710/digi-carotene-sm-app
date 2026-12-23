@@ -10,7 +10,6 @@ export function ReorderButtons({ label, isFirst, isLast, disabled, onMove }) {
         type="button"
         variant="ghost"
         size="icon"
-        className="size-9"
         disabled={disabled || isFirst}
         onClick={() => onMove(-1)}
         aria-label={`Move ${label} up`}
@@ -21,7 +20,6 @@ export function ReorderButtons({ label, isFirst, isLast, disabled, onMove }) {
         type="button"
         variant="ghost"
         size="icon"
-        className="size-9"
         disabled={disabled || isLast}
         onClick={() => onMove(1)}
         aria-label={`Move ${label} down`}

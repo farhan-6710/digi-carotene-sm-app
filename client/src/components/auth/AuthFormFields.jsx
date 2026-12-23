@@ -6,7 +6,7 @@ import { PasswordInput } from "@/components/shared/PasswordInput";
 export function AuthNameField({ id, value, onChange, disabled = false }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className={authFormStyles.label}>
+      <Label htmlFor={id}>
         Name
       </Label>
       <Input
@@ -16,7 +16,6 @@ export function AuthNameField({ id, value, onChange, disabled = false }) {
         placeholder="Your full name"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={authFormStyles.input}
         required
         disabled={disabled}
       />
@@ -32,7 +31,7 @@ export function AuthEmailField({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className={authFormStyles.label}>
+      <Label htmlFor={id}>
         Email
       </Label>
       <Input
@@ -42,7 +41,6 @@ export function AuthEmailField({
         placeholder="you@company.com"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={authFormStyles.input}
         required
         disabled={disabled}
       />
@@ -61,7 +59,7 @@ export function AuthPasswordField({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className={authFormStyles.label}>
+      <Label htmlFor={id}>
         {label}
       </Label>
       <PasswordInput
@@ -70,7 +68,6 @@ export function AuthPasswordField({
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={authFormStyles.input}
         required
         disabled={disabled}
       />

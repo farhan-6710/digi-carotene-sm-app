@@ -8,14 +8,12 @@ import {
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveSession } from "@/lib/session";
-import { cn } from "@/lib/utils";
 import { login } from "@/services/auth/authService";
 
 // The sign-in form with email and password. It starts with an error when a link from an email did not work
@@ -73,7 +71,7 @@ export function LoginForm() {
 
         <Button
           type="submit"
-          className={cn(authFormStyles.submitButton, "mt-2")}
+          className="mt-2 w-full"
           disabled={isSubmitting}
         >
           {isSubmitting ? (

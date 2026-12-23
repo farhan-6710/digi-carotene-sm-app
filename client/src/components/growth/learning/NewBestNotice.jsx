@@ -32,7 +32,6 @@ export function NewBestNotice({ benchmark, adAccountId, level, itemId, canDismis
             type="button"
             size="sm"
             variant="ghost"
-            className="rounded-full"
             disabled={isDismissing}
             onClick={() => dismiss()}
           >

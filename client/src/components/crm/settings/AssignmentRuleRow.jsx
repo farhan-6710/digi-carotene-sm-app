@@ -54,10 +54,10 @@ export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete })
         />
         {readOnly ? null : (
           <>
-            <Button type="button" variant="ghost" size="icon" className="size-9" onClick={onEdit} disabled={disabled} aria-label={`Edit ${rule.name}`}>
+            <Button type="button" variant="ghost" size="icon" onClick={onEdit} disabled={disabled} aria-label={`Edit ${rule.name}`}>
               <Pencil className="size-4" />
             </Button>
-            <Button type="button" variant="ghost" size="icon" className="size-9 text-destructive" onClick={onDelete} disabled={disabled} aria-label={`Delete ${rule.name}`}>
+            <Button type="button" variant="ghost" size="icon" className="text-destructive" onClick={onDelete} disabled={disabled} aria-label={`Delete ${rule.name}`}>
               <Trash2 className="size-4" />
             </Button>
           </>

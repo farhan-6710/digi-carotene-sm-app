@@ -47,7 +47,7 @@ export function TableFilters({
             <Button
               type="button"
               variant="outline"
-              className="w-full rounded-full sm:w-auto"
+              className="w-full sm:w-auto"
               onClick={() => setOpen(true)}
             >
               <ListFilter className="size-4" />

@@ -75,7 +75,7 @@ export function TaskChatMentionPicker({
                     <span
                       key={role}
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-xs font-semibold tracking-wide uppercase",
+                        "rounded-full px-1.5 py-0.5 text-xs font-semibold",
                         index === highlightIndex
                           ? "bg-primary/15 text-primary"
                           : "bg-muted text-muted-foreground",

@@ -38,7 +38,7 @@ export function SessionActivityGraph({ posts }) {
     <div className="rounded-2xl border border-border bg-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="section-title">
             {year} posts &amp; content activity
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

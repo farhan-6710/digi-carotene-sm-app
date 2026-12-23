@@ -50,7 +50,7 @@ export function ClientAccountCard({ client }) {
   return (
     <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <p className="text-xs font-semibold text-muted-foreground">
           Account
         </p>
       </div>
@@ -60,8 +60,8 @@ export function ClientAccountCard({ client }) {
             key={detail.label}
             className="flex flex-wrap items-center justify-between gap-2 px-6 py-3"
           >
-            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-              {detail.label.toUpperCase()}
+            <span className="text-xs font-semibold text-muted-foreground">
+              {detail.label}
             </span>
             <span className="text-right text-sm text-foreground">{detail.value}</span>
           </div>

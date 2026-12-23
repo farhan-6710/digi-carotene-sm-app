@@ -83,8 +83,8 @@ export function DatePicker({
           <Button
             type="button"
             variant="ghost"
-            size="xs"
-            className="h-auto px-2 py-1 text-xs text-muted-foreground"
+            size="sm"
+            className="h-auto px-2 py-1 text-muted-foreground"
             onClick={onClear}
             disabled={disabled}
           >

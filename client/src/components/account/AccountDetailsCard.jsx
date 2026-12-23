@@ -12,8 +12,8 @@ export function AccountDetailsCard({ title, details }) {
             key={detail.label}
             className="flex flex-wrap items-center justify-between gap-2 px-6 py-3"
           >
-            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-              {detail.label.toUpperCase()}
+            <span className="text-xs font-semibold text-muted-foreground">
+              {detail.label}
             </span>
             <span className="text-sm text-foreground">{detail.value}</span>
           </div>

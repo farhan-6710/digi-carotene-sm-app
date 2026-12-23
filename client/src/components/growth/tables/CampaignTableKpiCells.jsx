@@ -5,7 +5,7 @@ import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
 export function CampaignTableKpiCells({ row, currencyCode }) {
   return (
     <>
-    <div className="text-right font-mono text-sm text-foreground">
+    <div className="text-right text-sm text-foreground">
       {row.primaryKpiCurrent == null
         ? "—"
         : formatKpiValue(row.primaryKpiKey, row.primaryKpiCurrent, currencyCode)}
@@ -18,7 +18,7 @@ export function CampaignTableKpiCells({ row, currencyCode }) {
     <div className="text-right text-sm">
       {row.gapStatus ? (
         <>
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {formatGapPercent(row.gap ?? null)}
           </span>
           <span className="mt-0.5 block text-xs text-muted-foreground">

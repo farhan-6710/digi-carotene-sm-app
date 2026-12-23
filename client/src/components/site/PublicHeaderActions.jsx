@@ -12,7 +12,6 @@ export function PublicHeaderActions() {
       <ThemeModeToggle />
       <Button
         asChild
-        className="rounded-full shadow-floating transition-all duration-300 hover:shadow-primary/20"
       >
         <Link to={AUTH_DASHBOARD_LINK.to} className="flex items-center gap-1.5">
           <LayoutDashboard className="size-4" />

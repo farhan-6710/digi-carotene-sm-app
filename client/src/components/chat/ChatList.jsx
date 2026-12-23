@@ -36,8 +36,8 @@ export function ChatList({ chats, emptyMessage, onOpen, onHide }) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
-              className="size-8 rounded-full p-0 text-muted-foreground hover:text-foreground"
+              size="icon-sm"
+              className="text-muted-foreground hover:text-foreground"
               aria-label={`Remove ${chat.title} from chats`}
               onClick={() => onHide(chat)}
             >

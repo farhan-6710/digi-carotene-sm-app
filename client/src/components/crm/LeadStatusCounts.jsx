@@ -33,7 +33,7 @@ export function LeadStatusCounts({ leads, isLoading, selectedStages, onStagesCha
         const body = (
           <>
             <span className={cn("block text-xs font-medium", isActive ? "text-primary" : "text-muted-foreground")}>{cell.label}</span>
-            <span className="mt-1 block text-2xl font-semibold tracking-tight text-foreground tabular-nums">{cell.value}</span>
+            <span className="mt-1 block text-2xl font-semibold text-foreground tabular-nums">{cell.value}</span>
             <span className="mt-0.5 block truncate text-xs text-muted-foreground">{cell.hint}</span>
           </>
         );

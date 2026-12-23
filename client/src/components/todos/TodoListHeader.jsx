@@ -14,7 +14,7 @@ export function TodoListHeader({ hideHeading, canAdd, onAdd, searchQuery, onSear
             <p className="mt-1 text-xs text-muted-foreground">Personal tasks. Delete after you mark them completed.</p>
           </div>
         )}
-        <Button type="button" size="sm" className="ml-auto shrink-0 rounded-full" disabled={!canAdd} onClick={onAdd}>
+        <Button type="button" size="sm" className="ml-auto shrink-0" disabled={!canAdd} onClick={onAdd}>
           <Plus className="mr-1.5 size-3.5" />
           Add
         </Button>
@@ -31,7 +31,7 @@ export function TodoListHeader({ hideHeading, canAdd, onAdd, searchQuery, onSear
           onChange={(event) => onSearchQueryChange(event.target.value)}
           placeholder="Search to-dos"
           disabled={isSearchDisabled}
-          className="h-9 pl-8"
+          className="pl-8"
           aria-label="Search to-dos"
         />
       </div>

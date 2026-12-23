@@ -50,16 +50,16 @@ export function AnalyticsBreakdownTable({
               ) : null}
             </span>
           </div>
-          <div className="text-right font-mono text-sm font-semibold text-foreground">
+          <div className="text-right text-sm font-semibold text-foreground">
             {row.total}
           </div>
-          <div className="text-right font-mono text-sm text-status-done">
+          <div className="text-right text-sm text-status-done">
             {row.posted}
           </div>
-          <div className="text-right font-mono text-sm text-status-scheduled">
+          <div className="text-right text-sm text-status-scheduled">
             {row.scheduled}
           </div>
-          <div className="text-right font-mono text-sm text-status-editing">
+          <div className="text-right text-sm text-status-editing">
             {row.notPosted}
           </div>
         </div>

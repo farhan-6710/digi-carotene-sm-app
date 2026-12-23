@@ -6,13 +6,11 @@ import {
   AuthEmailField,
   AuthFormAlert,
 } from "@/components/auth/AuthFormFields";
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { cn } from "@/lib/utils";
 import { requestPasswordReset } from "@/services/account/accountService";
 
 // Asks for the email and sends a link to choose a new password
@@ -56,7 +54,7 @@ export function ForgotPasswordForm() {
 
         <Button
           type="submit"
-          className={cn(authFormStyles.submitButton, "mt-2")}
+          className="mt-2 w-full"
           disabled={isSubmitting || !email.trim()}
         >
           {isSubmitting ? (

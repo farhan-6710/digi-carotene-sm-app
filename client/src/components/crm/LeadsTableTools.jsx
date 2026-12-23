@@ -16,7 +16,7 @@ export function LeadsTableTools({ list, columns, isLoadingColumns }) {
       <LeadSavedViewsMenu currentQuery={list.currentViewQuery} onApply={list.applyView} />
       <LeadColumnsChooser columns={columns} disabled={isLoadingColumns} />
       {canCrm("deleteLeads") ? (
-        <Button type="button" size="sm" variant="ghost" className="h-8 text-xs text-muted-foreground" onClick={() => list.setShowDeleted(true)}>
+        <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" onClick={() => list.setShowDeleted(true)}>
           <Trash2 aria-hidden="true" />
           Deleted
         </Button>

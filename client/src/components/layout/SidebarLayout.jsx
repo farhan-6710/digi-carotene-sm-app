@@ -37,24 +37,24 @@ export function SidebarLayout({
             {...HEADER_MOTION}
             className="flex h-16 w-full shrink-0 items-center gap-4 border-b border-border bg-card px-4 sm:px-6"
           >
-            <Button
+            <Button size="icon"
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={() => setIsMobileNavOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex size-9 items-center justify-center rounded-xl border border-border md:hidden"
+              className="md:hidden"
             >
               <Menu className="size-4" aria-hidden="true" />
             </Button>
 
-            <Button
+            <Button size="icon"
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={() => setIsSidebarCollapsed((prev) => !prev)}
               aria-label={
                 isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
               }
-              className="hidden size-9 items-center justify-center rounded-xl md:inline-flex"
+              className="hidden md:inline-flex"
             >
               <Menu className="size-4" aria-hidden="true" />
             </Button>

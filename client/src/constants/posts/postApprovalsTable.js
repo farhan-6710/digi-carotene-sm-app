@@ -5,10 +5,10 @@ export const POST_APPROVALS_TABLE = {
   emptyMessage: "No pending approval requests.",
   gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_5rem]",
   columns: [
-    { label: "POST" },
-    { label: "PROJECT" },
-    { label: "TO BE POSTED" },
-    { label: "REQUESTED" },
-    { label: "ACTIONS", align: "right" },
+    { label: "Post" },
+    { label: "Project" },
+    { label: "To be posted" },
+    { label: "Requested" },
+    { label: "Actions", align: "right" },
   ],
 };

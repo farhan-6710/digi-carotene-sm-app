@@ -28,7 +28,7 @@ export function GrowthNoAccountsEmpty({
         <Link2 className="size-5" aria-hidden="true" />
       </div>
       <div className="max-w-md space-y-2">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+        <h2 className="section-title text-foreground">
           {title}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">

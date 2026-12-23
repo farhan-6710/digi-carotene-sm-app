@@ -7,7 +7,7 @@ export function ShareLayout() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="border-b border-border px-4 py-3 sm:px-6">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <p className="text-xs font-semibold text-muted-foreground">
           Shared view
         </p>
         <p className="text-sm font-medium">{BRAND.name}</p>

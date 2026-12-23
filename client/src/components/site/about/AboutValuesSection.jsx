@@ -26,7 +26,7 @@ export function AboutValuesSection() {
               <div className="flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 text-accent">
                 <Icon className="size-5" />
               </div>
-              <h3 className="mt-4 text-lg font-bold tracking-tight text-foreground">
+              <h3 className="mt-4 section-title text-foreground">
                 {value.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

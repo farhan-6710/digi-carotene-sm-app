@@ -19,7 +19,7 @@ export function CrmActivitySheetGroup({
         type="button"
         className={cn(
           "flex w-full items-center gap-2 rounded-lg px-1 py-2.5 text-left",
-          "text-xs font-semibold tracking-wide text-muted-foreground uppercase",
+          "text-xs font-semibold text-muted-foreground",
           "transition-colors hover:bg-muted/40 hover:text-foreground",
         )}
         aria-expanded={expanded}
@@ -33,7 +33,7 @@ export function CrmActivitySheetGroup({
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground normal-case tracking-normal">
+        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
           {count}
         </span>
       </button>

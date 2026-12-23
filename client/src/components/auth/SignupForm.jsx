@@ -8,14 +8,12 @@ import {
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
 import { SIGNUP_CONFIRM_MESSAGE } from "@/constants/auth/authPageCopy";
 import { BRAND } from "@/constants/shared/brand";
 import { saveSession } from "@/lib/session";
-import { cn } from "@/lib/utils";
 import { signup } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
@@ -84,7 +82,7 @@ export function SignupForm() {
 
         <Button
           type="submit"
-          className={cn(authFormStyles.submitButton, "mt-2")}
+          className="mt-2 w-full"
           disabled={isSubmitting}
         >
           {isSubmitting ? (

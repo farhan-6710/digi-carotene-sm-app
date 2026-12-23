@@ -20,10 +20,10 @@ export function OrganicAccountsList({
       description="Connected Instagram and Facebook profiles for organic insights."
       gridClass={ORGANIC_ACCOUNTS_GRID_CLASS}
       columns={[
-        { label: "ACCOUNT" },
-        { label: "PLATFORM" },
-        { label: "FOLLOWERS", align: "right" },
-        { label: "STATUS" },
+        { label: "Account" },
+        { label: "Platform" },
+        { label: "Followers", align: "right" },
+        { label: "Status" },
         { label: "", align: "right" },
       ]}
       isLoading={isLoading}
@@ -47,14 +47,14 @@ export function OrganicAccountsList({
         >
           <div className="text-sm font-medium text-foreground">
             {account.account_name}
-            <span className="block font-mono text-xs text-muted-foreground">
+            <span className="block text-xs text-muted-foreground">
               {account.account_id}
             </span>
           </div>
           <div>
             <PlatformBadge platform={account.platform} />
           </div>
-          <div className="text-right font-mono text-sm text-foreground">
+          <div className="text-right text-sm text-foreground">
             {formatCompact(account.followers)}
           </div>
           <div>
@@ -72,8 +72,8 @@ export function OrganicAccountsList({
           <div className="flex justify-end">
             <Button
               variant="ghost"
-              size="icon"
-              className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
+              size="icon-sm"
+              className="text-muted-foreground hover:text-foreground"
               onClick={() => onEdit(account)}
             >
               <Pencil className="size-3.5" />

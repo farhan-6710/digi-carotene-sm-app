@@ -4,5 +4,5 @@ export const CLIENT_PRODUCTION_PLANS_TABLE = {
   description: "Open a plan to review content and set your client approval.",
   emptyMessage: "No production plans for your brand yet.",
   gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]",
-  columns: [{ label: "PLAN" }, { label: "SHOOT DATE" }, { label: "DELIVERABLES" }],
+  columns: [{ label: "Plan" }, { label: "Shoot date" }, { label: "Deliverables" }],
 };

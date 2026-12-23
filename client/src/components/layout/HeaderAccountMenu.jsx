@@ -39,7 +39,7 @@ export function HeaderAccountMenu({
         <DropdownMenuTrigger asChild>
           <Button
             type="button"
-            variant="secondary"
+            variant="outline"
             aria-label={`Account menu for ${displayName}`}
             className={cn(
               "size-9 overflow-hidden rounded-full border border-border p-0",

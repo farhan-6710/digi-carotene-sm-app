@@ -39,11 +39,11 @@ export function LearningKpiCards({
                 : "border-border hover:bg-muted/40",
             )}
           >
-            <p className="truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <p className="truncate text-xs font-semibold text-muted-foreground">
               {kpi.label}
               {kpi.primary ? " · Primary" : ""}
             </p>
-            <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+            <p className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
               {formatKpiValue(kpi.key, kpi.current, currencyCode)}
             </p>
             <p className="mt-2 truncate text-xs text-muted-foreground">

@@ -40,7 +40,7 @@ export function LeadTimeline({ entries, canEdit, onCloseEntry }) {
         <div className="space-y-6 p-4 sm:p-5">
           {days.map((day) => (
             <div key={day.key} className="space-y-3">
-              <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{day.label}</h3>
+              <h3 className="text-xs font-medium text-muted-foreground">{day.label}</h3>
               <ol className="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:bg-border">
                 {day.blocks.map((block) =>
                   block.type === "system" ? (

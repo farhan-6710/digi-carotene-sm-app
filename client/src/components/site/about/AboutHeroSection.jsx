@@ -14,7 +14,7 @@ export function AboutHeroSection() {
           label={aboutHeroBadge}
           icon={<Award className="size-3.5" />}
         />
-        <h1 className="bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
+        <h1 className="bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl lg:text-6xl">
           {aboutContent.title}
         </h1>
         <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -40,7 +40,7 @@ export function DayPostsTableRow({ post, canDelete, selected, onToggleSelect }) 
       <p className="truncate text-sm text-muted-foreground">
         {post.post_title?.trim() || "Untitled post"}
       </p>
-      <p className="font-mono text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         {post.to_be_posted_time}
       </p>
       <p className="text-xs text-muted-foreground">

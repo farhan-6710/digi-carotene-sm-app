@@ -54,7 +54,7 @@ export function HeaderSearch({
               }
             }}
             placeholder={placeholder}
-            className="h-9 rounded-full border-brand/40 bg-muted/40 pl-9 shadow-none focus-visible:ring-primary/10 dark:focus-visible:ring-primary/50"
+            className="border-brand/40 bg-muted/40 pl-9 shadow-none focus-visible:ring-primary/10 dark:focus-visible:ring-primary/50"
             aria-label={placeholder}
             aria-expanded={showResults}
             aria-controls="header-search-results"

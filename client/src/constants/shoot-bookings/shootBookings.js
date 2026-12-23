@@ -42,12 +42,12 @@ export const SHOOT_BOOKINGS_TABLE = {
   gridClass:
     "grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_5rem]",
   columns: [
-    { label: "DATE" },
-    { label: "TIME" },
-    { label: "LENGTH" },
-    { label: "PLAN" },
-    { label: "STATUS" },
-    { label: "ACTIONS", align: "right" },
+    { label: "Date" },
+    { label: "Time" },
+    { label: "Length" },
+    { label: "Plan" },
+    { label: "Status" },
+    { label: "Actions", align: "right" },
   ],
 };
 
@@ -56,11 +56,11 @@ export const TEAM_SHOOT_BOOKINGS_TABLE = {
   gridClass:
     "grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.8fr)_9rem]",
   columns: [
-    { label: "CLIENT" },
-    { label: "DATE" },
-    { label: "TIME" },
-    { label: "PLAN" },
-    { label: "STATUS" },
-    { label: "ACTIONS", align: "right" },
+    { label: "Client" },
+    { label: "Date" },
+    { label: "Time" },
+    { label: "Plan" },
+    { label: "Status" },
+    { label: "Actions", align: "right" },
   ],
 };

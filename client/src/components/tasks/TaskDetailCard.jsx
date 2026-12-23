@@ -12,7 +12,7 @@ export function TaskDetailCard({ heading, description, rows }) {
       <dl className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border pt-3 sm:grid-cols-2">
         {rows.map((row) => (
           <div key={row.label} className="min-w-0">
-            <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{row.label}</dt>
+            <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
             <dd className="mt-0.5 text-sm break-words text-foreground">{row.value}</dd>
           </div>
         ))}

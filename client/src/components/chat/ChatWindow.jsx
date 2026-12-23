@@ -34,8 +34,7 @@ export function ChatWindow({ activeTab, onTabChange, hidden, onHide, mentionCoun
         <Button
           type="button"
           variant="ghost"
-          size="sm"
-          className="size-8 rounded-full p-0"
+          size="icon-sm"
           aria-label="Close chats"
           onClick={onClose}
         >

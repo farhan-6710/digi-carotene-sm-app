@@ -45,10 +45,10 @@ export function AssistantComposer({ disabled, onSend }) {
         />
         <Button
           type="submit"
-          size="icon-lg"
+          size="icon"
           disabled={!canSend}
           aria-label="Send"
-          className="size-10 shrink-0 rounded-full"
+          className="shrink-0"
         >
           <SendHorizontal aria-hidden="true" />
         </Button>

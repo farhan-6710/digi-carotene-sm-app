@@ -48,7 +48,7 @@ export function PostsCalendarPost({ post, onOpenPost }) {
             ) : null}
           </div>
           <div className="flex shrink-0 flex-col items-end gap-0.5">
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               {post.to_be_posted_time}
             </span>
             <span

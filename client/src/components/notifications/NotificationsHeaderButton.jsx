@@ -20,11 +20,11 @@ export function NotificationsHeaderButton() {
   });
 
   return (
-    <Button
+    <Button size="icon"
       asChild
       type="button"
-      variant="secondary"
-      className="relative size-9 rounded-xl border border-border p-0"
+      variant="outline"
+      className="relative"
       aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
     >
       <Link to={NOTIFICATIONS_PATH}>

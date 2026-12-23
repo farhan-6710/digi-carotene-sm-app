@@ -9,7 +9,7 @@ export function SalesKpiTile({ label, value, hint, tone = "default", href }) {
   const body = (
     <>
       <span className="block truncate text-xs font-medium text-muted-foreground">{label}</span>
-      <span className={cn("mt-1 block text-2xl font-semibold tracking-tight tabular-nums", VALUE_CLASS[tone])}>{value}</span>
+      <span className={cn("mt-1 block text-2xl font-semibold tabular-nums", VALUE_CLASS[tone])}>{value}</span>
       {hint ? <span className="mt-0.5 block truncate text-xs text-muted-foreground">{hint}</span> : null}
     </>
   );

@@ -93,10 +93,10 @@ export function BenchmarkForm({ view, days, adAccountId, level, itemId, onClose 
       </div>
 
       <SheetFooter className="border-t border-border sm:flex-row sm:justify-end">
-        <Button type="button" variant="outline" className="rounded-full" disabled={isSaving} onClick={onClose}>
+        <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
           Cancel
         </Button>
-        <Button type="button" className="rounded-full" onClick={() => save()} disabled={!canSave}>
+        <Button type="button" onClick={() => save()} disabled={!canSave}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving…" : "Save benchmark"}
         </Button>

@@ -33,7 +33,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         Duplicates (same phone, then email):
         <Select value={duplicateMode} onValueChange={(value) => onDuplicateModeChange(value)}>
-          <SelectTrigger className="h-9 w-52">
+          <SelectTrigger className="w-52">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="z-[90]">

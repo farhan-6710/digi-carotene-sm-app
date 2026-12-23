@@ -16,7 +16,6 @@ export function LearningRangeBar({ rangeNote, rangeDays, onRangeDaysChange }) {
             size="sm"
             variant={rangeDays === opt.days ? "default" : "outline"}
             aria-pressed={rangeDays === opt.days}
-            className="rounded-full"
             onClick={() => onRangeDaysChange(opt.days)}
           >
             {opt.label}

@@ -72,14 +72,14 @@ export function LeadsFilterBar({ filters, onChange, onClear, showSort = true }) 
         {showSort ? <LeadSortControl filters={filters} onChange={onChange} /> : null}
 
         {filters.moved !== "all" ? (
-          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg border-primary text-xs text-primary" onClick={() => onChange({ moved: "all" })}>
+          <Button type="button" variant="outline" size="sm" className="border-primary text-primary" onClick={() => onChange({ moved: "all" })}>
             Stage changed: {LEAD_DATE_PRESET_LABELS[filters.moved]}
             <X className="size-3.5" aria-hidden="true" />
           </Button>
         ) : null}
 
         {activeCount > 0 || filters.q ? (
-          <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={onClear}>
+          <Button type="button" variant="ghost" size="sm" onClick={onClear}>
             Clear all
           </Button>
         ) : null}

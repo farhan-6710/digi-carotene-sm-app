@@ -39,7 +39,7 @@ export function LeadOpenItemsCard({ entries, canClose, onCloseEntry }) {
                   ) : null}
                 </div>
                 {canClose ? (
-                  <Button type="button" size="xs" variant="outline" onClick={() => onCloseEntry(entry)}>
+                  <Button type="button" size="sm" variant="outline" onClick={() => onCloseEntry(entry)}>
                     Done
                   </Button>
                 ) : null}

@@ -70,7 +70,7 @@ export function ChecklistItemRow({
       )}
       {canEdit && draft !== null ? (
         <Input
-          autoFocus aria-label="Rename item" className="h-8 min-w-0 flex-1" value={draft}
+          autoFocus aria-label="Rename item" className="h-8.5 min-w-0 flex-1" value={draft}
           onChange={(event) => setDraft(event.target.value)} onBlur={rename}
           onKeyDown={(event) => {
             if (event.key === "Enter") rename();
@@ -87,10 +87,10 @@ export function ChecklistItemRow({
       )}
       {canEdit ? (
         <>
-          <Button type="button" variant="ghost" size="icon" className="size-8" disabled={isBusy} title="Make a subtask" aria-label={`Make "${item.title}" a subtask`} onClick={() => subtaskMutation.mutate()}>
+          <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} title="Make a subtask" aria-label={`Make "${item.title}" a subtask`} onClick={() => subtaskMutation.mutate()}>
             <ListTree className="size-4" />
           </Button>
-          <Button type="button" variant="ghost" size="icon" className="size-8" disabled={isBusy} title="Delete" aria-label={`Delete "${item.title}"`} onClick={onDelete}>
+          <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} title="Delete" aria-label={`Delete "${item.title}"`} onClick={onDelete}>
             <Trash2 className="size-4" />
           </Button>
         </>

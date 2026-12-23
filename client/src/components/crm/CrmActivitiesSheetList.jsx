@@ -49,7 +49,7 @@ export function CrmActivitiesSheetList({ onNavigate }) {
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Search activities"
           disabled={activitiesQuery.isPending}
-          className="h-9 pl-8"
+          className="pl-8"
           aria-label="Search CRM activities"
         />
       </div>

@@ -7,7 +7,7 @@ export function LeadMergeFieldRows({ lead, other, picked, onPick }) {
     <label key={field} className="flex items-center justify-between gap-3 text-sm">
       <span>{LEAD_MERGE_FIELD_LABELS[field]}</span>
       <Select value={picked[field] ?? "keep"} onValueChange={(value) => onPick(field, value)}>
-        <SelectTrigger className="h-9 w-56" aria-label={`Keep ${LEAD_MERGE_FIELD_LABELS[field]} from`}>
+        <SelectTrigger className="w-56" aria-label={`Keep ${LEAD_MERGE_FIELD_LABELS[field]} from`}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="z-[90]">

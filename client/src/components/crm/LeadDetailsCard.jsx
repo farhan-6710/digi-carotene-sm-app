@@ -15,14 +15,14 @@ export function LeadDetailsCard({ lead, onEdit }) {
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5 sm:px-5">
         <h2 className="text-sm font-semibold text-foreground">Details</h2>
         {onEdit ? (
-          <Button type="button" size="xs" variant="ghost" onClick={onEdit}>
+          <Button type="button" size="sm" variant="ghost" onClick={onEdit}>
             <Pencil aria-hidden="true" /> Edit
           </Button>
         ) : null}
       </div>
       {sections.map((section) => (
         <div key={section.title} className="space-y-2.5 border-b border-border/60 px-4 py-3 last:border-b-0 sm:px-5">
-          <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{section.title}</h3>
+          <h3 className="text-xs font-medium text-muted-foreground">{section.title}</h3>
           <dl className="space-y-2">
             {section.rows.map((row) => (
               <div key={row.label} className="flex items-start justify-between gap-4 text-sm">

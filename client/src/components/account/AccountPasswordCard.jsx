@@ -20,7 +20,7 @@ export function AccountPasswordCard({ user }) {
         <p className="text-sm text-muted-foreground">{ACCOUNT_PASSWORD_HINT}</p>
 
         <div className="mt-4 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             Email
           </p>
           <p className="truncate text-sm font-medium text-foreground">
@@ -29,7 +29,7 @@ export function AccountPasswordCard({ user }) {
         </div>
 
         <div className="mt-4 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             Status
           </p>
           <p

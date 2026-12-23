@@ -11,7 +11,7 @@ export function AccountCredentialsList({
 
       <div className="space-y-6 px-6 py-5">
         <div>
-          <div className="text-xs font-semibold tracking-wider text-muted-foreground">
+          <div className="text-xs font-semibold text-muted-foreground">
             SPECIALIZATIONS
           </div>
           <div className="mt-3 flex flex-wrap gap-2">

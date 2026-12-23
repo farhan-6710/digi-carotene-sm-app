@@ -37,7 +37,7 @@ export function SettingsSectionCard({ section, settings, onSettingChange }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-6">
       <div className="border-b border-border pb-4">
-        <h2 className="text-xl font-semibold text-primary">{section.title}</h2>
+        <h2 className="section-title text-primary">{section.title}</h2>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           {section.description}
         </p>

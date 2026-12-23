@@ -31,7 +31,7 @@ export function SalesNotificationsCard() {
   return (
     <div className="rounded-2xl border border-border bg-card p-6">
       <div className="border-b border-border pb-4">
-        <h2 className="text-xl font-semibold text-primary">Sales notifications</h2>
+        <h2 className="section-title text-primary">Sales notifications</h2>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           Choose which CRM reminders and alerts you receive.
         </p>

@@ -21,7 +21,7 @@ export function TodayGlance({ today, noNextStepCount, scope }) {
       <dl className="grid grid-cols-2 gap-px bg-border">
         {load.map((item) => (
           <div key={item.label} className="bg-card px-4 py-3 sm:px-5">
-            <dd className={cn("text-2xl font-semibold tracking-tight tabular-nums", item.alert ? "text-destructive" : "text-foreground")}>
+            <dd className={cn("text-2xl font-semibold tabular-nums", item.alert ? "text-destructive" : "text-foreground")}>
               {item.value}
             </dd>
             <dt className="text-xs text-muted-foreground">{item.label}</dt>

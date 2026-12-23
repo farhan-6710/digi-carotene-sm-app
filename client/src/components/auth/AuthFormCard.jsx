@@ -17,7 +17,7 @@ export function AuthFormCard({ view }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div className="mb-6 text-center">
-        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </div>
 

@@ -8,9 +8,9 @@ export function LightboxArrows({ onPrevious, onNext }) {
     <>
       <Button
         type="button"
-        variant="secondary"
+        variant="outline"
         size="icon"
-        className="absolute top-1/2 left-0 z-10 size-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background shadow-floating sm:left-2 sm:translate-x-0"
+        className="absolute top-1/2 left-0 z-10 -translate-x-1/2 -translate-y-1/2 bg-background shadow-floating sm:left-2 sm:translate-x-0"
         onClick={onPrevious}
         aria-label="Previous content"
       >
@@ -18,9 +18,9 @@ export function LightboxArrows({ onPrevious, onNext }) {
       </Button>
       <Button
         type="button"
-        variant="secondary"
+        variant="outline"
         size="icon"
-        className="absolute top-1/2 right-0 z-10 size-10 translate-x-1/2 -translate-y-1/2 rounded-full bg-background shadow-floating sm:right-2 sm:translate-x-0"
+        className="absolute top-1/2 right-0 z-10 translate-x-1/2 -translate-y-1/2 bg-background shadow-floating sm:right-2 sm:translate-x-0"
         onClick={onNext}
         aria-label="Next content"
       >

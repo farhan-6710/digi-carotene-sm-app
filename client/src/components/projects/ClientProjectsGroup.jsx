@@ -8,7 +8,7 @@ export function ClientProjectsGroup({ title, kind, projects, buildDetailPath }) 
 
   return (
     <>
-      <div className="bg-muted/30 px-6 py-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <div className="bg-muted/30 px-6 py-2 text-xs font-semibold text-muted-foreground">
         {title}
       </div>
       {projects.map((project) => (

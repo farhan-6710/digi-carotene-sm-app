@@ -9,8 +9,8 @@ export function RowEditButton({ label, onClick }) {
     <Button
       type="button"
       variant="ghost"
-      size="icon"
-      className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
+      size="icon-sm"
+      className="text-muted-foreground hover:text-foreground"
       onClick={(event) => {
         stopRowClick(event);
         onClick();

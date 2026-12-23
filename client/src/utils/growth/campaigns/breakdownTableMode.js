@@ -9,10 +9,10 @@ export function getBreakdownTableMode(breakdowns, showDemographicBreakdown, defa
   const isTwoDimensional = hasAge && hasGender;
 
   let leadingColumns = defaultColumns;
-  if (isTwoDimensional) leadingColumns = [{ label: "AGE" }, { label: "GENDER" }];
-  else if (hasAge) leadingColumns = [{ label: "AGE" }];
-  else if (hasGender) leadingColumns = [{ label: "GENDER" }];
-  else if (hasPlacement) leadingColumns = [{ label: "PLACEMENT" }];
+  if (isTwoDimensional) leadingColumns = [{ label: "Age" }, { label: "Gender" }];
+  else if (hasAge) leadingColumns = [{ label: "Age" }];
+  else if (hasGender) leadingColumns = [{ label: "Gender" }];
+  else if (hasPlacement) leadingColumns = [{ label: "Placement" }];
 
   return {
     hasAge,

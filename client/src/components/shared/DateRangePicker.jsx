@@ -94,7 +94,6 @@ export function DateRangePicker({
               type="button"
               size="sm"
               variant="ghost"
-              className="rounded-full"
               onClick={() => onOpenChange(false)}
             >
               Cancel
@@ -102,7 +101,6 @@ export function DateRangePicker({
             <Button
               type="button"
               size="sm"
-              className="rounded-full"
               onClick={onApply}
               disabled={!range?.from}
             >

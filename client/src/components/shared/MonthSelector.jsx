@@ -54,8 +54,8 @@ export function MonthSelector({
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              className="size-8 shrink-0"
+              size="icon-sm"
+              className="shrink-0"
               aria-label="Previous year"
               onClick={() => setViewYear((current) => current - 1)}
             >
@@ -65,8 +65,8 @@ export function MonthSelector({
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              className="size-8 shrink-0"
+              size="icon-sm"
+              className="shrink-0"
               aria-label="Next year"
               onClick={() => setViewYear((current) => current + 1)}
             >

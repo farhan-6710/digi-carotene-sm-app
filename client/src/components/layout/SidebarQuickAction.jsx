@@ -5,7 +5,7 @@ export function SidebarQuickAction({ action, onNavigate }) {
   return (
     <div className="p-4">
       <div className="rounded-2xl border border-border bg-muted/40 p-4">
-        <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="text-xs font-semibold text-muted-foreground">
           {action.title}
         </div>
         <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">

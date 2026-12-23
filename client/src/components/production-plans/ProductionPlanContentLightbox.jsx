@@ -55,9 +55,8 @@ export function ProductionPlanContentLightbox() {
             </p>
             <Button
               type="button"
-              variant="secondary"
-              size="icon"
-              className="size-8 rounded-full"
+              variant="outline"
+              size="icon-sm"
               onClick={close}
               aria-label="Close preview"
             >

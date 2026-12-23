@@ -22,10 +22,10 @@ export function useGoogleDailyColumns(typeId) {
   const selectedMetrics = columnIds.map((id) => GOOGLE_KPIS[id]);
 
   const columns = [
-    { label: "DATE" },
+    { label: "Date" },
     ...selectedMetrics.map((metric) => ({
       id: metric.id,
-      label: metric.label.toUpperCase(),
+      label: metric.label,
       title: metric.label,
       align: "right",
       reorderable: true,

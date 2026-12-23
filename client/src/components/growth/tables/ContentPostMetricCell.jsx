@@ -8,7 +8,7 @@ export function ContentPostMetricCell({
   return (
     <div
       className={cn(
-        "font-mono text-sm whitespace-nowrap max-sm:text-left sm:text-right",
+        "text-sm whitespace-nowrap max-sm:text-left sm:text-right",
         accent ? "text-primary" : "text-foreground",
       )}
     >

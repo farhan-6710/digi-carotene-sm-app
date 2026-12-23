@@ -57,14 +57,14 @@ export function TodaysPostRow({ row }) {
             </div>
             <div
               className={cn(
-                "shrink-0 text-xs font-semibold uppercase tracking-wide",
+                "shrink-0 text-xs font-semibold",
                 statusText[row.status],
               )}
             >
               {statusLabels[row.status]}
             </div>
           </div>
-          <div className="mt-1 font-mono text-xs text-muted-foreground">
+          <div className="mt-1 text-xs text-muted-foreground">
             {row.scheduleLabel}
           </div>
         </div>
@@ -75,8 +75,8 @@ export function TodaysPostRow({ row }) {
           <Button
             type="button"
             variant="ghost"
-            size="icon"
-            className="size-8 shrink-0 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+            size="icon-sm"
+            className="shrink-0 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             disabled={changeStatus.isPending}
             aria-label={`Actions for ${row.label}`}
           >

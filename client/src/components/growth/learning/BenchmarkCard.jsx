@@ -39,7 +39,7 @@ export function BenchmarkCard({ view, adAccountId, level, itemId, canApprove, on
             <Button type="button" size="sm" onClick={onEdit}>
               {benchmark ? "Edit benchmark" : "Set benchmark"}
             </Button>
-            <Button type="button" size="sm" variant="outline" className="rounded-full" onClick={onHistory}>
+            <Button type="button" size="sm" variant="outline" onClick={onHistory}>
               History
             </Button>
           </div>

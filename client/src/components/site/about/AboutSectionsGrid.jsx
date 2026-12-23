@@ -17,7 +17,7 @@ export function AboutSectionsGrid() {
               <div className="flex size-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/5 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon className="size-6" />
               </div>
-              <h2 className="mt-4 text-xl font-bold tracking-tight text-foreground">
+              <h2 className="mt-4 section-title text-foreground">
                 {section.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

@@ -3,7 +3,7 @@ export function HomeHeroChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-xl border border-border/50 bg-background/80 p-3 text-xs shadow-floating backdrop-blur-md">
+    <div className="rounded-xl border border-border/50 bg-background/80 p-3 text-xs backdrop-blur-md">
       <p className="mb-1 font-bold text-foreground">{payload[0].payload.day}</p>
       <div className="space-y-1">
         <div className="flex items-center gap-2">

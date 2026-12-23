@@ -45,16 +45,16 @@ export function PostsTopClientsTable({ clients }) {
           </div>
           <div
             className={cn(
-              "text-right font-mono text-sm",
+              "text-right text-sm",
               index === 0 ? "font-semibold text-primary" : "text-foreground",
             )}
           >
             {client.posts}
           </div>
-          <div className="text-right font-mono text-sm text-status-done">
+          <div className="text-right text-sm text-status-done">
             {client.posted}
           </div>
-          <div className="text-right font-mono text-sm text-status-editing">
+          <div className="text-right text-sm text-status-editing">
             {client.backlogs}
           </div>
         </div>

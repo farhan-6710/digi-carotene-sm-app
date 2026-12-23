@@ -72,7 +72,7 @@ export function LeadConvertForm({ lead, onClose }) {
               key={match.id}
               type="button"
               size="sm"
-              variant={existingId === match.id ? "secondary" : "outline"}
+              variant={existingId === match.id ? "default" : "outline"}
               onClick={() => setExistingId(existingId === match.id ? null : match.id)}
             >
               Link to {match.client_name}

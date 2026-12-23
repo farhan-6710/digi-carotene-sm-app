@@ -2,13 +2,13 @@ export const PROJECT_COMMITMENTS_GRID_CLASS =
   "grid-cols-[minmax(0,1.6fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)]";
 
 export const PROJECT_COMMITMENTS_COLUMNS = [
-  { label: "PROJECT" },
-  { label: "SINGLE", align: "right" },
-  { label: "CAROUSEL", align: "right" },
-  { label: "REEL", align: "right" },
-  { label: "STORY", align: "right" },
-  { label: "VIDEO", align: "right" },
-  { label: "TOTAL", align: "right" },
+  { label: "Project" },
+  { label: "Single", align: "right" },
+  { label: "Carousel", align: "right" },
+  { label: "Reel", align: "right" },
+  { label: "Story", align: "right" },
+  { label: "Video", align: "right" },
+  { label: "Total", align: "right" },
 ];
 
 export const PROJECT_COMMITMENTS_TABLE = {

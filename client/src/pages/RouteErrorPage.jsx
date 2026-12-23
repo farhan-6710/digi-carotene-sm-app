@@ -17,7 +17,7 @@ export function RouteErrorPage() {
   return (
     <section className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">
       <div className="space-y-2">
-        <h1 className="text-xl font-semibold tracking-tight">
+        <h1 className="text-xl font-semibold">
           {isChunkError ? "Page failed to load" : "Unexpected error"}
         </h1>
         <p className="text-sm text-muted-foreground">

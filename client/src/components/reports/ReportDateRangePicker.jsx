@@ -78,7 +78,6 @@ export function ReportDateRangePicker({ range, onApply, isLoading }) {
           <Button
             type="button"
             size="sm"
-            className="rounded-full"
             onClick={applyRange}
             disabled={!pickedRange?.from || isLoading}
           >

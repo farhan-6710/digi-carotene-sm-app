@@ -36,7 +36,7 @@ export function TaskShortcutsSheet() {
               </span>
               <span className="flex shrink-0 gap-1">
                 {shortcut.keys.map((key) => (
-                  <kbd key={key} className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">{key}</kbd>
+                  <kbd key={key} className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs">{key}</kbd>
                 ))}
               </span>
             </li>

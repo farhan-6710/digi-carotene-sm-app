@@ -2,13 +2,13 @@ export const SUBTASKS_ROW_GRID_CLASS =
   "grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.55fr)_minmax(0,1fr)_minmax(0,0.6fr)_5rem]";
 
 const subtasksColumns = [
-  { label: "TITLE" },
-  { label: "RAISED BY" },
-  { label: "ASSIGNED TO" },
-  { label: "PRIORITY" },
+  { label: "Title" },
+  { label: "Raised by" },
+  { label: "Assigned to" },
+  { label: "Priority" },
   { label: "ETA" },
-  { label: "STATUS" },
-  { label: "ACTIONS", align: "right" },
+  { label: "Status" },
+  { label: "Actions", align: "right" },
 ];
 
 export const subtasksTable = {

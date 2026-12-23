@@ -25,7 +25,7 @@ export function ClientDetailActions({ client, canEdit, onEdit, onOpenHistory }) 
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="icon" className="size-10" aria-label="More actions">
+          <Button type="button" variant="outline" size="icon" aria-label="More actions">
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>

@@ -8,7 +8,7 @@ export function PostLinkFields({ socials, postLinks, onPostLinksChange, disabled
 
   return (
     <div className="animate-in space-y-3 border-t border-border/60 pt-4 duration-200 fade-in">
-      <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+      <span className="block text-xs font-bold text-muted-foreground">
         Post Links
       </span>
       <div className="grid gap-4 sm:grid-cols-2">

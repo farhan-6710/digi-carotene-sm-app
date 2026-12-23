@@ -39,11 +39,11 @@ export function AssistantLauncher() {
   return createPortal(
     <Sheet open={open} onOpenChange={setOpen}>
       <Button
-        size="icon-lg"
+        size="icon"
         aria-label={`Open ${ASSISTANT_NAME} (⌘J)`}
         title={`${ASSISTANT_NAME} (⌘J)`}
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 z-40 size-14 rounded-full shadow-floating transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
+        className="fixed right-5 bottom-5 z-40 size-14 shadow-floating transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
       >
         <AssistantLogo className="size-7" active={isBusy} />
       </Button>

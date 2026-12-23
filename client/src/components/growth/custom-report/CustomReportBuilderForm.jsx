@@ -55,7 +55,6 @@ export function CustomReportBuilderForm({
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full"
                 onClick={onDownload}
               >
                 Download PDF
@@ -63,7 +62,6 @@ export function CustomReportBuilderForm({
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full"
                 onClick={onOpenEmail}
               >
                 Email PDF
@@ -72,7 +70,6 @@ export function CustomReportBuilderForm({
           ) : null}
           <Button
             type="button"
-            className="rounded-full"
             disabled={isGenerating || accounts.length === 0 || values.selectedAccountIds.length === 0}
             onClick={onGenerate}
           >

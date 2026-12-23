@@ -46,7 +46,7 @@ export function AuthOAuthSignIn({
       <Button
         type="button"
         variant="outline"
-        className={authFormStyles.oauthButton}
+        className="w-full"
         onClick={onGoogleClick}
         disabled={isBusy}
       >

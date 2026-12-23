@@ -16,7 +16,7 @@ export function AccountDialogFooter({ isEditing, isSaving, canSave, onRemove, on
           Cancel
         </Button>
       </DialogClose>
-      <Button onClick={onSave} disabled={!canSave || isSaving} className="rounded-full">
+      <Button onClick={onSave} disabled={!canSave || isSaving}>
         {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
         {isSaving ? "Saving..." : isEditing ? "Save Changes" : "Connect Account"}
       </Button>

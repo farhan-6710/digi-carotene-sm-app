@@ -59,7 +59,7 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
           }
           disabled={disabled}
         >
-          <SelectTrigger className="h-10 w-32 rounded-xl" aria-label={`Type of ${item.label}`}>
+          <SelectTrigger className="w-32" aria-label={`Type of ${item.label}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

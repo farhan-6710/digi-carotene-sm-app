@@ -18,7 +18,7 @@ export function StatCardContent({ card, isLoading }) {
           <Icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         )}
       </div>
-      <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{isLoading ? "000" : card.value}</p>
+      <p className="mt-1 text-2xl font-semibold text-foreground tabular-nums">{isLoading ? "000" : card.value}</p>
       {card.description ? <p className="mt-0.5 truncate text-xs text-muted-foreground">{card.description}</p> : null}
       {card.delta && card.deltaLabel && !isLoading ? (
         <StatCardTrend delta={card.delta} deltaLabel={card.deltaLabel} trend={card.trend} />

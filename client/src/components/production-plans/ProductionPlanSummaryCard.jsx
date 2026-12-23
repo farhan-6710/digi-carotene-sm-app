@@ -15,7 +15,7 @@ export function ProductionPlanSummaryCard({
 
   return (
     <div className="rounded-2xl border border-border bg-card px-6 py-5">
-      <h2 className="text-lg font-semibold text-foreground">{plan.plan_name}</h2>
+      <h2 className="section-title text-foreground">{plan.plan_name}</h2>
       {plan.plan_description ? (
         <p className="mt-1 text-sm text-muted-foreground">
           {plan.plan_description}
@@ -24,19 +24,19 @@ export function ProductionPlanSummaryCard({
 
       <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-xs font-semibold text-muted-foreground">
             Client
           </p>
           <p className="mt-1 font-medium text-foreground">{clientName}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-xs font-semibold text-muted-foreground">
             Manager
           </p>
           <p className="mt-1 font-medium text-foreground">{managerName}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-xs font-semibold text-muted-foreground">
             Shoot incharge
           </p>
           <p className="mt-1 font-medium text-foreground">
@@ -44,13 +44,13 @@ export function ProductionPlanSummaryCard({
           </p>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-xs font-semibold text-muted-foreground">
             Shoot date
           </p>
           <p className="mt-1 font-medium text-foreground">{shootDate}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <p className="text-xs font-semibold text-muted-foreground">
             Deliverables
           </p>
           <p className="mt-1 font-medium text-foreground">

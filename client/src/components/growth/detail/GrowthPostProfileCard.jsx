@@ -47,10 +47,10 @@ export function GrowthPostProfileCard({ post, username }) {
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="text-xs font-medium text-muted-foreground">
             Post details
           </p>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight">
+          <h2 className="mt-2 section-title">
             {mediaTypeLabel} post
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -82,7 +82,7 @@ export function GrowthPostProfileCard({ post, username }) {
         ))}
 
         <div className="px-4 py-3 sm:px-5">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="text-xs font-medium text-muted-foreground">
             Caption
           </p>
           <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">

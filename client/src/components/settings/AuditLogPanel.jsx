@@ -48,7 +48,7 @@ export function AuditLogPanel() {
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div>
-        <h2 className="text-lg font-semibold text-primary">Audit log</h2>
+        <h2 className="section-title text-primary">Audit log</h2>
         <p className="mt-1 text-xs text-muted-foreground">
           Creates, deletes and changes to stage, owner, source, value, phone and email on leads and
           clients, plus imports, exports and bulk actions. Times are IST; entries are kept for 2 years.

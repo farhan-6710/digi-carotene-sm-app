@@ -22,14 +22,14 @@ export function TodoRow({ todo, onEdit }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <p className="truncate text-sm font-medium text-foreground">{todo.title}</p>
-            <span className="shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <span className="shrink-0 text-xs font-semibold text-muted-foreground">
               {TODO_STATUS_LABELS[todo.status]}
             </span>
           </div>
           {todo.description ? (
             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{todo.description}</p>
           ) : null}
-          <p className="mt-1.5 font-mono text-xs text-muted-foreground">
+          <p className="mt-1.5 text-xs text-muted-foreground">
             {formatPostScheduleLabel(year, month, day, todo.eta_time)}
           </p>
         </div>
@@ -37,8 +37,8 @@ export function TodoRow({ todo, onEdit }) {
           <Button
             type="button"
             variant="ghost"
-            size="icon"
-            className="size-8 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+            size="icon-sm"
+            className="text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             aria-label="Edit to-do"
             onClick={() => onEdit(todo)}
           >
@@ -48,8 +48,8 @@ export function TodoRow({ todo, onEdit }) {
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              className="size-8 text-muted-foreground hover:bg-muted/60 hover:text-destructive"
+              size="icon-sm"
+              className="text-muted-foreground hover:bg-muted/60 hover:text-destructive"
               aria-label="Delete to-do"
               onClick={() => setIsDeleteOpen(true)}
             >

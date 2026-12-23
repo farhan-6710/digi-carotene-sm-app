@@ -16,7 +16,7 @@ export function WorkTaskRow({ task, onNavigate }) {
         <p className="min-w-0 truncate text-sm font-medium text-foreground">
           {task.title}
         </p>
-        <span className="shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <span className="shrink-0 text-xs font-semibold text-muted-foreground">
           {TASK_STATUS_LABELS[task.status]}
         </span>
       </div>
@@ -25,7 +25,7 @@ export function WorkTaskRow({ task, onNavigate }) {
         {" · "}
         {TASK_PRIORITY_LABELS[task.priority]}
       </p>
-      <p className="mt-1 font-mono text-xs text-muted-foreground">
+      <p className="mt-1 text-xs text-muted-foreground">
         {formatTaskEtaShort(task.eta_date, task.eta_time)}
       </p>
     </TransitionLink>

@@ -51,11 +51,11 @@ export function AttachmentItem({ attachment, canDelete = false, onDelete, compac
         <span className="block truncate text-sm font-medium">{attachment.file_name}</span>
         <span className="block truncate text-xs text-muted-foreground">{meta}</span>
       </button>
-      <Button type="button" variant="ghost" size="icon-xs" aria-label={`Download ${attachment.file_name}`} onClick={download} disabled={downloadMutation.isPending}>
+      <Button type="button" variant="ghost" size="icon-sm" aria-label={`Download ${attachment.file_name}`} onClick={download} disabled={downloadMutation.isPending}>
         <Download className="size-4" />
       </Button>
       {canDelete && onDelete ? (
-        <Button type="button" variant="ghost" size="icon-xs" aria-label={`Delete ${attachment.file_name}`} onClick={() => onDelete(attachment)}>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${attachment.file_name}`} onClick={() => onDelete(attachment)}>
           <Trash2 className="size-4" />
         </Button>
       ) : null}

@@ -70,8 +70,8 @@ export function ProjectProfileCard({
       <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
         {projectProfileStatItems.map((item) => (
           <div key={item.label} className="bg-card px-4 py-3 sm:px-5">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{item.label}</p>
-            <p className={cn("mt-1 text-2xl font-semibold tracking-tight tabular-nums", item.valueClassName)}>
+            <p className="text-xs font-medium text-muted-foreground">{item.label}</p>
+            <p className={cn("mt-1 text-2xl font-semibold tabular-nums", item.valueClassName)}>
               {item.getValue(postStats)}
             </p>
           </div>
@@ -81,7 +81,7 @@ export function ProjectProfileCard({
       <div className="divide-y divide-border/60">
         {details.map((detail) => (
           <div key={detail.label} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
-            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{detail.label}</span>
+            <span className="text-xs font-medium text-muted-foreground">{detail.label}</span>
             <div className="shrink-0 text-sm text-foreground">{detail.value}</div>
           </div>
         ))}
