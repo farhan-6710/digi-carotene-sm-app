@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { gapStatusLabel } from "@/utils/growth/learning/gapStatus";
 import { mainNumberText, otherNumberGroups } from "@/utils/growth/learning/learningWords";
@@ -7,7 +8,7 @@ export function LearningVerdictCard({ view }) {
   const main = view.kpis.find((kpi) => kpi.primary);
 
   return (
-    <section className="space-y-4 raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="space-y-4 raised-card p-4 sm:p-5">
       <div className="space-y-1.5">
         <h2 className="section-title">
           <StatusLabel label={gapStatusLabel(main.status)} isOn={main.status === "on_track"} className="text-[length:inherit]" />
@@ -26,6 +27,6 @@ export function LearningVerdictCard({ view }) {
       <p className="text-xs text-muted-foreground">
         On track: up to 10% worse. A bit behind: up to 25% worse. Far behind: more than that.
       </p>
-    </section>
+    </FadeIn>
   );
 }

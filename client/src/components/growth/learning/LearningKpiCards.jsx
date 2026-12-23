@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 import { GapLabel } from "@/components/growth/learning/GapLabel";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
@@ -17,7 +18,8 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
         const isSelected = selectedKey === kpi.key;
         const target = targetText(kpi.key, view.displayBenchmarkValues, view.currencyCode);
         return (
-          <button
+          <FadeIn
+            as="button"
             key={kpi.key}
             type="button"
             aria-pressed={isSelected}
@@ -35,7 +37,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
             <GapLabel status={kpi.status} gap={kpi.gap} />
             <span className="text-xs text-muted-foreground">{target ? `${targetName}: ${target}` : "Nothing to compare with"}</span>
             <span className="mt-auto pt-1 text-xs text-pretty text-muted-foreground max-sm:hidden">{KPI_EXPLANATIONS[kpi.key]}</span>
-          </button>
+          </FadeIn>
         );
       })}
     </div>

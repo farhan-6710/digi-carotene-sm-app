@@ -4,6 +4,7 @@ import { Download, Mail } from "lucide-react";
 
 import { ReportPreviewAccount } from "@/components/growth/client-report/ReportPreviewAccount";
 import { SendReportDialog } from "@/components/growth/client-report/SendReportDialog";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -46,7 +47,7 @@ export function ReportPreview({ client, accounts, from, to }) {
   });
 
   return (
-    <section aria-label="What is in the report" className="min-w-0 raised-card">
+    <FadeIn as="section" aria-label="What is in the report" className="min-w-0 raised-card">
       <div className="flex items-start justify-between gap-3 border-b px-4 py-4 sm:px-5">
         <div className="min-w-0">
           <h2 className="section-title break-words">{client.name}</h2>
@@ -77,6 +78,6 @@ export function ReportPreview({ client, accounts, from, to }) {
       </div>
 
       {isSendOpen ? <SendReportDialog report={report} clientEmail={client.email} onClose={() => setIsSendOpen(false)} /> : null}
-    </section>
+    </FadeIn>
   );
 }

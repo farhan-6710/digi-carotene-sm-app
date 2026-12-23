@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
 
 // What people see: the picture and the words of a Meta ad. A click on the picture shows it large
@@ -8,7 +9,7 @@ export function AdCreativeCard({ ad }) {
   const [isLarge, setIsLarge] = useState(false);
 
   return (
-    <section className="raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="raised-card p-4 sm:p-5">
       <h2 className="section-title">What people see</h2>
       <div className="mt-4 flex flex-col gap-4 sm:flex-row">
         {ad.thumbnail_url ? (
@@ -35,6 +36,6 @@ export function AdCreativeCard({ ad }) {
           </div>
         </dl>
       </div>
-    </section>
+    </FadeIn>
   );
 }

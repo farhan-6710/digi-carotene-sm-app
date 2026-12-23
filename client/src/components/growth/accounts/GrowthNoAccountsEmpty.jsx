@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { buttonVariants } from "@/utils/shared/shadcn";
@@ -22,7 +23,7 @@ export function GrowthNoAccountsEmpty({
     : "Ask your agency team to connect your account.";
 
   return (
-    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
+    <FadeIn className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
       <Illustration name="no-accounts" />
       <div className="max-w-md space-y-2">
         <h2 className="section-title text-foreground">
@@ -40,6 +41,6 @@ export function GrowthNoAccountsEmpty({
           Connected accounts
         </Link>
       ) : null}
-    </div>
+    </FadeIn>
   );
 }

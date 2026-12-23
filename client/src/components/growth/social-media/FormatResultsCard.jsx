@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/shared/FadeIn";
 import { FORMAT_PLURAL } from "@/constants/growth/social-media/postsList";
 import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
 import { buildFormatResults } from "@/utils/growth/social-media/overviewNumbers";
@@ -9,7 +10,7 @@ export function FormatResultsCard({ posts }) {
   const best = Math.max(...results.map((result) => result.engagement));
 
   return (
-    <section aria-labelledby="format-results" className="raised-card px-4 py-4 sm:px-5">
+    <FadeIn as="section" aria-labelledby="format-results" className="raised-card px-4 py-4 sm:px-5">
       <h2 id="format-results" className="section-title">
         What works best
       </h2>
@@ -36,6 +37,6 @@ export function FormatResultsCard({ posts }) {
           </li>
         ))}
       </ul>
-    </section>
+    </FadeIn>
   );
 }
