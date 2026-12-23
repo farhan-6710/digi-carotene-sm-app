@@ -93,7 +93,8 @@ export function pickChartAxisTicks(labels, maxTicks) {
 
 // How many dates fit under the chart
 export function getSpendTrendMaxAxisTicks(chartWidth) {
-  if (chartWidth < 400) return 5;
+  if (chartWidth < 300) return 3;
+  if (chartWidth < 400) return 4;
   if (chartWidth < 640) return 7;
   if (chartWidth < 1024) return 9;
   return 12;
