@@ -7,6 +7,7 @@ import { MeetingsTableRow } from "@/components/crm/MeetingsTableRow";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterSelect } from "@/components/shared/FilterSelect";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -78,7 +79,7 @@ export function MeetingsPage() {
         <>
           <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
           {/* At least as high as the screen: a short list must not scroll the page back and move the switch */}
-          <div className="min-h-dvh">
+          <TabFadeIn tab={when} className="min-h-dvh">
             <DataTable
               title={MEETINGS_TEXTS[when].title}
               count={meetingsQuery.isPending ? undefined : meetings.length}
@@ -109,7 +110,7 @@ export function MeetingsPage() {
                 />
               ))}
             </DataTable>
-          </div>
+          </TabFadeIn>
         </>
       )}
     </PageLayout>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import { BoardColumn } from "@/components/leads/BoardColumn";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SKELETON_LEADS } from "@/constants/crm/skeletons";
@@ -28,13 +29,13 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
 
   const board = (
     <>
-      <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
+      <FadeIn className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {columns.map((stage) => (
           <BoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...columnProps} />
         ))}
-      </div>
+      </FadeIn>
       {phoneColumn ? (
-        <div className="space-y-3 md:hidden">
+        <FadeIn className="space-y-3 md:hidden">
           <Select value={phoneColumn.key} onValueChange={list.setBoardStage}>
             <SelectTrigger className="w-full" aria-label="Stage">
               <SelectValue />
@@ -48,7 +49,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
             </SelectContent>
           </Select>
           <BoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...columnProps} />
-        </div>
+        </FadeIn>
       ) : null}
     </>
   );

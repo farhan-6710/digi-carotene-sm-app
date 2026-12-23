@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { Link } from "react-router";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -28,7 +29,7 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
   });
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
         <h2 className="section-title">
           {title} <span className="text-sm font-normal text-muted-foreground">{rows.length}</span>
@@ -77,6 +78,6 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
         loading={endMutation.isPending}
         onConfirm={() => endMutation.mutate()}
       />
-    </section>
+    </FadeIn>
   );
 }

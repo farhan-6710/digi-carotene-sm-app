@@ -9,6 +9,7 @@ import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -62,7 +63,7 @@ export function LeadsBoardPage() {
           <div className="max-md:order-last">
             <BoardSummary leads={matchingLeads} isLoading={leadsQuery.isPending} />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <FadeIn className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex w-full sm:w-auto">
               <LeadsFilterBar filters={list.filters} onChange={list.setFilters} onClear={list.clearFilters} />
             </div>
@@ -70,7 +71,7 @@ export function LeadsBoardPage() {
               <Switch checked={list.showClosed} onCheckedChange={list.setShowClosed} />
               Show lost and junk
             </label>
-          </div>
+          </FadeIn>
           <LeadsBoard
             leads={matchingLeads}
             isLoading={leadsQuery.isPending}

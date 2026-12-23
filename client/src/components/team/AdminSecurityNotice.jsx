@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { COMPANY_EMAIL_DOMAINS } from "@/constants/team/adminSecurity";
@@ -31,7 +32,7 @@ export function AdminSecurityNotice({ members }) {
   const user = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
 
   return (
-    <section className="space-y-3 raised-card px-4 py-4 sm:px-5">
+    <FadeIn as="section" className="space-y-3 raised-card px-4 py-4 sm:px-5">
       <h2 className="font-semibold">Admin security</h2>
       <ul className="space-y-2">
         <SecurityLine isFine={flagged.length === 0}>
@@ -54,6 +55,6 @@ export function AdminSecurityNotice({ members }) {
       <p className="text-xs text-muted-foreground">
         For other admins, check it in the Supabase dashboard, under Authentication, Users.
       </p>
-    </section>
+    </FadeIn>
   );
 }

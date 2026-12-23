@@ -1,5 +1,6 @@
 import { Pencil } from "lucide-react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { buildDetailSections, missingLeadFields } from "@/utils/crm/leadDetailRowsUtils";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ export function LeadDetailsCard({ lead, onEdit }) {
   const missing = missingLeadFields(lead, picklistLabel);
 
   return (
-    <section className="overflow-hidden raised-card">
+    <FadeIn as="section" className="overflow-hidden raised-card">
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
         <h2 className="section-title">Details</h2>
         {onEdit ? (
@@ -44,6 +45,6 @@ export function LeadDetailsCard({ lead, onEdit }) {
           <span className="font-semibold text-foreground">Still missing:</span> {missing.join(", ")}
         </p>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

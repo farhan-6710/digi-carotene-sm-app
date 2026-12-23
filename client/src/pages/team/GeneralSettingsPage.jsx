@@ -4,6 +4,7 @@ import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { SettingSwitch } from "@/components/settings/SettingSwitch";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { useTheme } from "@/providers/themeContext";
 import { saveCompactSidebar, startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
@@ -23,7 +24,7 @@ export function GeneralSettingsPage() {
       description="How the portal looks for you."
       tabs={<SettingsTabs activeId="general" />}
     >
-      <div className="max-w-2xl">
+      <FadeIn className="max-w-2xl">
         <CrmSettingsCard title="Appearance" description="Saved in this browser only. Nobody else sees a change.">
           <div className="-my-3 divide-y">
             <SettingSwitch
@@ -40,7 +41,7 @@ export function GeneralSettingsPage() {
             />
           </div>
         </CrmSettingsCard>
-      </div>
+      </FadeIn>
     </PageLayout>
   );
 }

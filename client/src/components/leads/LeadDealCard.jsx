@@ -1,6 +1,7 @@
 import { LeadOwnerField } from "@/components/leads/LeadOwnerField";
 import { LeadStageField } from "@/components/leads/LeadStageField";
 import { LeadWinProgress } from "@/components/leads/LeadWinProgress";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { formatDealValue } from "@/utils/crm/leadListFormatUtils";
 import { daysInStage } from "@/utils/crm/leadStageUtils";
 
@@ -10,7 +11,7 @@ export function LeadDealCard({ lead }) {
   const value = formatDealValue(lead);
 
   return (
-    <section className="space-y-4 raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="space-y-4 raised-card p-4 sm:p-5">
       <h2 className="section-title">Deal</h2>
       <div className="space-y-1.5">
         <p className="text-xs text-muted-foreground">Stage</p>
@@ -35,6 +36,6 @@ export function LeadDealCard({ lead }) {
           </dd>
         </div>
       </dl>
-    </section>
+    </FadeIn>
   );
 }

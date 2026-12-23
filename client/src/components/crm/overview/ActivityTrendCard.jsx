@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   ACTIVITY_BUCKET_COUNT,
@@ -33,7 +35,7 @@ export function ActivityTrendCard({ filters }) {
   });
 
   return (
-    <section className="space-y-3 raised-card p-6">
+    <FadeIn as="section" className="space-y-3 raised-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
@@ -46,32 +48,34 @@ export function ActivityTrendCard({ filters }) {
         <ErrorBanner message={overview.error.message} onRetry={() => void overview.refetch()} />
       ) : null}
 
-      {overview.isLoadingError ? null : overview.isPending ? (
-        <RowsSkeleton rows={4} />
-      ) : (
-        <div className="overflow-x-auto">
-          <table className={SALES_TABLE_CLASS}>
-            <thead>
-              <tr>
-                <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
-                {ACTIVITY_COLUMNS.map((column) => (
-                  <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {scopedActivityTrend(overview.data, filters, grain, ACTIVITY_BUCKET_COUNT).map((bucket) => (
-                <tr key={bucket.label}>
-                  <td className={SALES_TD_CLASS}>{formatIstDate(`${bucket.label}T12:00:00+05:30`)}</td>
+      <TabFadeIn tab={grain}>
+        {overview.isLoadingError ? null : overview.isPending ? (
+          <RowsSkeleton rows={4} />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className={SALES_TABLE_CLASS}>
+              <thead>
+                <tr>
+                  <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
                   {ACTIVITY_COLUMNS.map((column) => (
-                    <td key={column.key} className={SALES_TD_CLASS}>{bucket[column.key]}</td>
+                    <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {scopedActivityTrend(overview.data, filters, grain, ACTIVITY_BUCKET_COUNT).map((bucket) => (
+                  <tr key={bucket.label}>
+                    <td className={SALES_TD_CLASS}>{formatIstDate(`${bucket.label}T12:00:00+05:30`)}</td>
+                    {ACTIVITY_COLUMNS.map((column) => (
+                      <td key={column.key} className={SALES_TD_CLASS}>{bucket[column.key]}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </TabFadeIn>
+    </FadeIn>
   );
 }

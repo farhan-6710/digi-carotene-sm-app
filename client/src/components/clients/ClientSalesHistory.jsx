@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SALES_HISTORY_NOTES_LIMIT } from "@/constants/clients/clientAccount";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
@@ -21,7 +22,7 @@ export function ClientSalesHistory({ lead }) {
   const hiddenNotes = notes.length - SALES_HISTORY_NOTES_LIMIT;
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-4 sm:px-5">
         <h2 className="section-title">Sales history</h2>
         <Link to={buildLeadDetailPath(lead.id)} className="font-semibold text-primary hover:underline">
@@ -72,6 +73,6 @@ export function ClientSalesHistory({ lead }) {
           </div>
         </div>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

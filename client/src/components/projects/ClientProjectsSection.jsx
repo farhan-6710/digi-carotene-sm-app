@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
@@ -23,7 +24,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
   );
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
 
       {all.length === 0 ? (
@@ -59,6 +60,6 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
           )}
         />
       )}
-    </section>
+    </FadeIn>
   );
 }
