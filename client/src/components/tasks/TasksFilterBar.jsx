@@ -21,7 +21,7 @@ import { DEFAULT_TASK_TAB, TASK_TAB_LABELS } from "@/constants/tasks/taskTabs";
 import { countTaskFilters } from "@/utils/tasks/taskPageFilters";
 
 // The search, the filters and the order of the tasks. list: what useTaskListFilters returns. hasAssignee: show the
-// filter of the people who do the tasks. groupSelect: on a phone the choice of groups stands here too
+// filter of the people who do the tasks. groupSelect: on a phone and tablet the choice of groups stands here too
 export function TasksFilterBar({ list, clientOptions, projectOptions, hasAssignee, groupSelect, isLoading }) {
   const { advancedFilters: filters, setAdvancedFilters } = list;
   const filterCount = countTaskFilters(list);
@@ -66,7 +66,7 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, hasAssigne
           onChange={(priorities) => setAdvancedFilters({ ...filters, priorities })}
         />
         <TaskSortSelect value={list.sort} onChange={list.setSort} />
-        {groupSelect ? <div className="md:hidden *:w-full *:max-w-none">{groupSelect}</div> : null}
+        {groupSelect ? <div className="lg:hidden *:w-full *:max-w-none">{groupSelect}</div> : null}
 
         {/* Set by a view or an old link, so it can only be taken away here */}
         {list.tab === DEFAULT_TASK_TAB ? null : (

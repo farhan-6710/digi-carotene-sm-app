@@ -14,9 +14,12 @@ export function TaskDueText({ task, className }) {
   const isLate = isTaskOverdue(task, now);
   const lateText = days === 0 ? "late" : `${-days} ${days === -1 ? "day" : "days"} late`;
 
+  // On a narrow screen the text breaks after the dot, never inside "3 days late"
+  const parts = [DAY_NAMES[days] ?? date, isLate ? lateText : time].filter(Boolean);
+
   return (
     <span className={cn("tabular-nums", isLate && "font-medium text-destructive", className)}>
-      {[DAY_NAMES[days] ?? date, isLate ? lateText : time].filter(Boolean).join(" · ")}
+      {parts.map((part) => part.replaceAll(" ", "\u00a0")).join(" · ")}
     </span>
   );
 }

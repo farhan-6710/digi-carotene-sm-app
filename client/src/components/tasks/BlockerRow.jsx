@@ -50,6 +50,7 @@ export function BlockerRow({ link, path, canRemove }) {
           type="button"
           variant="ghost"
           size="icon-sm"
+          className="touch-area relative"
           aria-label={`Remove blocker ${key}`}
           onClick={() => removeMutation.mutate()}
         >

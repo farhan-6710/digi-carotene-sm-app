@@ -23,20 +23,20 @@ export function TaskChatMessage({
       <div className="min-w-0 flex-1">
         <div className="flex min-h-7 items-center gap-1">
           <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-            <span className="mr-1.5 text-sm font-semibold text-foreground">{isMine ? "You" : authorName}</span>
+            <span className="mr-1.5 inline-block text-sm font-semibold text-foreground">{isMine ? "You" : authorName}</span>
             {message.author_client && !isMine ? "Client · " : null}
-            {format(new Date(message.created_at), "MMM d, h:mm a")}
+            <span className="whitespace-nowrap">{format(new Date(message.created_at), "MMM d, h:mm a")}</span>
             {message.edited_at ? " · edited" : null}
           </p>
           {onReply ? (
-            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} onClick={onReply} title="Reply" aria-label={`Reply to ${authorName}`}>
+            <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" disabled={disabled} onClick={onReply} title="Reply" aria-label={`Reply to ${authorName}`}>
               <Reply aria-hidden="true" />
             </Button>
           ) : null}
           {isMine || canDelete ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} aria-label={`More for the comment of ${authorName}`}>
+                <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" disabled={disabled} aria-label={`More for the comment of ${authorName}`}>
                   <Ellipsis aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>

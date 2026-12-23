@@ -32,10 +32,10 @@ export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, o
   return (
     <>
       <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("assignee")}>
-        <UserPlus aria-hidden="true" /> Assign
+        <UserPlus aria-hidden="true" /> <span className="sr-only md:not-sr-only">Assign</span>
       </Button>
       <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("due")}>
-        <CalendarClock aria-hidden="true" /> Due date
+        <CalendarClock aria-hidden="true" /> <span className="sr-only md:not-sr-only">Due date</span>
       </Button>
       <DropdownMenu>
         {menuButton("Status")}

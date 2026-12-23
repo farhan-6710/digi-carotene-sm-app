@@ -36,7 +36,10 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
       aside={
         readOnly ? null : (
           <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onOpenForm({ subtask: null, parentTask })}>
-            <Plus aria-hidden="true" /> Add subtask
+            <Plus aria-hidden="true" />
+            <span>
+              Add<span className="sr-only sm:not-sr-only"> subtask</span>
+            </span>
           </Button>
         )
       }
