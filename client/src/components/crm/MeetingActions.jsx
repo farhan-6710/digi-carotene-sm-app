@@ -11,7 +11,8 @@ import {
 import { whenOfMeeting } from "@/utils/crm/meetingUtils";
 import { istDateString } from "@/utils/crm/istDateUtils";
 
-// Join a meeting, or say how it went. onOpen gets the form to open: edit, done or delete
+// Join a meeting, or say how it went. onOpen gets the form to open: edit, done or delete.
+// On a phone the buttons are parts of the row itself (contents), so each has its own place there
 export function MeetingActions({ meeting, onOpen }) {
   const isDone = meeting.status === "completed";
   const today = istDateString();
@@ -22,9 +23,9 @@ export function MeetingActions({ meeting, onOpen }) {
   const name = `${meeting.title}, ${meeting.lead?.name ?? "Lead"}`;
 
   return (
-    <div className="flex items-center gap-1.5 md:justify-end">
+    <div className="flex items-center justify-end gap-1.5 max-md:contents">
       {canJoin ? (
-        <Button asChild size="sm" variant="outline" className="max-md:flex-1">
+        <Button asChild size="sm" variant="outline" className="max-md:order-last max-md:w-full">
           <a href={meeting.meeting_link} target="_blank" rel="noreferrer" aria-label={`Join: ${name}`}>
             <Video aria-hidden="true" /> Join
           </a>
@@ -35,7 +36,7 @@ export function MeetingActions({ meeting, onOpen }) {
           type="button"
           size="sm"
           variant="outline"
-          className="max-md:flex-1"
+          className="max-md:order-last max-md:w-full"
           aria-label={`Add result: ${name}`}
           onClick={() => onOpen("done")}
         >
@@ -44,7 +45,7 @@ export function MeetingActions({ meeting, onOpen }) {
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" size="icon-sm" variant="ghost" className="max-md:ml-auto" aria-label={`More for ${name}`}>
+          <Button type="button" size="icon-sm" variant="ghost" className="max-md:-order-1" aria-label={`More for ${name}`}>
             <Ellipsis />
           </Button>
         </DropdownMenuTrigger>

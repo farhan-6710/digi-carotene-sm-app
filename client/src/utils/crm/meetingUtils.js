@@ -1,5 +1,6 @@
 import { addDaysToDate, istDateString, istDueAt } from "@/utils/crm/istDateUtils";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const startsAt = (meeting) => istDueAt({ date: meeting.from_date, time: meeting.from_time }).getTime();
 
@@ -27,3 +28,6 @@ export function meetingDayText(date, today = istDateString()) {
   if (date === addDaysToDate(today, 1)) return "Tomorrow";
   return formatIstDate(`${date}T12:00:00+05:30`);
 }
+
+// "3:00 PM – 3:30 PM". On a narrow screen it breaks only after the dash
+export const meetingTimeText = (meeting) => keepTimeTogether(`${meeting.from_time}\u00a0– ${meeting.to_time}`);
