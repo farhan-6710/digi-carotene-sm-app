@@ -99,7 +99,7 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         <div className="order-last w-full min-w-0 md:order-none md:w-auto md:flex-1">
           <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
-        {personPicker ? <div className="ml-auto max-w-full max-md:*:max-w-full">{personPicker}</div> : null}
+        {personPicker ? <div className="ml-auto max-w-full max-md:*:max-w-full max-md:*:text-sm">{personPicker}</div> : null}
       </div>
       <div className="space-y-6">
         <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />

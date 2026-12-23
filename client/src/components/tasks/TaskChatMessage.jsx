@@ -23,7 +23,7 @@ export function TaskChatMessage({
       <div className="min-w-0 flex-1">
         <div className="flex min-h-7 items-center gap-1">
           <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-            <span className="mr-1.5 text-sm font-semibold text-foreground">{isMine ? "You" : authorName}</span>
+            <span className="mr-1.5 inline-block text-sm font-semibold text-foreground">{isMine ? "You" : authorName}</span>
             {message.author_client && !isMine ? "Client · " : null}
             <span className="whitespace-nowrap">{format(new Date(message.created_at), "MMM d, h:mm a")}</span>
             {message.edited_at ? " · edited" : null}
