@@ -1,3 +1,4 @@
+import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
 
 // The table of each kind of activity, and the status that means done. An attachment is never open
@@ -51,8 +52,8 @@ export async function getLeadMeetings(_req, res) {
   const query = res.locals.supabase
     .from("lead_meetings")
     .select(
-      `id, lead_id, title, status, from_date, from_time, to_time, venue, meeting_link, owner_id, attendee_ids,
-      lead:leads!inner ( name, stage )`,
+      `id, lead_id, title, description, status, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id,
+      attendee_ids, lead:leads!inner ( name, stage )`,
     )
     .is("lead.deleted_at", null)
     .order("from_date", { ascending: false })
@@ -60,14 +61,18 @@ export async function getLeadMeetings(_req, res) {
   res.json(await getAllRows(query));
 }
 
-// Mark an activity as done: { status: "completed" }. Doing it twice does no harm
+// Mark an activity as done: { status: "completed" }. A meeting can come with its result, { result }, which is its
+// description in the database. Doing it twice does no harm
 export async function updateLeadActivityStatus(req, res) {
   const { table, done } = KINDS[req.params.kind];
+  const { result } = req.body;
   if (req.body.status !== "completed" || !done) return res.status(400).json({ error: "Pick a status from the list." });
 
+  const columns = { status: done };
+  if (req.params.kind === "meeting" && result !== undefined) columns.description = cleanText(result);
   const { data } = await res.locals.supabase
     .from(table)
-    .update({ status: done })
+    .update(columns)
     .eq("id", req.params.id)
     .select("id")
     .throwOnError();

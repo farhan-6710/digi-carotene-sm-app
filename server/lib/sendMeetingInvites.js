@@ -6,13 +6,13 @@ import { escapeHtml, sendEmail } from "./sendEmail";
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
 
 // The email about a meeting, with its calendar file
-function buildInvite(meeting) {
+function buildInvite(meeting, subject) {
   const { title, from_date, from_time, to_date, to_time, meeting_link } = meeting;
   const venue = VENUE_LABELS[meeting.venue];
   const link = meeting_link && escapeHtml(meeting_link);
   return {
-    subject: `Meeting: ${title}`,
-    html: `<p>You are invited to a meeting.</p>
+    subject: `${subject}: ${title}`,
+    html: `<p>${subject === "Meeting" ? "You are invited to a meeting." : "The details of this meeting changed."}</p>
 <p><strong>${escapeHtml(title)}</strong></p>
 <p>From: ${formatDay(from_date)}, ${from_time} (India time)<br>
 To: ${formatDay(to_date)}, ${to_time} (India time)<br>
@@ -33,9 +33,9 @@ async function getEmails(supabase, memberIds) {
   return [...new Set(data.map((member) => cleanEmail(member.email)).filter(Boolean))];
 }
 
-// Email a saved meeting to its attendees. Never throws, because the meeting is saved already.
-// Answers { invites_sent, invites_failed, invite_error }
-export async function sendMeetingInvites(supabase, meeting) {
+// Email a saved meeting to its attendees. subject: the first words of the email's subject.
+// Never throws, because the meeting is saved already. Answers { invites_sent, invites_failed, invite_error }
+export async function sendMeetingInvites(supabase, meeting, subject = "Meeting") {
   if (!meeting.attendee_ids.length) return { invites_sent: 0, invites_failed: 0, invite_error: null };
 
   let emails = meeting.attendee_ids; // counts as failed when the addresses can't be loaded
@@ -43,7 +43,7 @@ export async function sendMeetingInvites(supabase, meeting) {
   let invite_error = null;
   try {
     emails = await getEmails(supabase, meeting.attendee_ids);
-    const invite = buildInvite(meeting);
+    const invite = buildInvite(meeting, subject);
 
     // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
     for (const to of emails) {

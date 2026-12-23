@@ -171,6 +171,17 @@ describe("marking as done and deleting", () => {
     expect(calls[0].body).toEqual({ status });
   });
 
+  test("a meeting is saved with its result, and other kinds have none", async () => {
+    const calls = fakeSupabase({ "/rest/v1/": [200, [{ id: CALL_ID }]] });
+    const body = { status: "completed", result: " They want a proposal " };
+    expect((await done("meeting", body)).statusCode).toBe(200);
+    expect((await done("task", body)).statusCode).toBe(200);
+    expect(calls.map((call) => call.body)).toEqual([
+      { status: "completed", description: "They want a proposal" },
+      { status: "completed" },
+    ]);
+  });
+
   test("refuses another status, an attachment and an unknown kind", async () => {
     const calls = fakeSupabase();
     expect((await done("call", { status: "pending" })).statusCode).toBe(400);
