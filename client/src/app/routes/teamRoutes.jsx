@@ -28,7 +28,7 @@ const pulseRoutes = [
 // Everything else, in the order of the sidebar
 const teamPageRoutes = [
   { index: true, element: <TeamIndexRedirect /> },
-  { path: "today", element: <P.TodayPage /> },
+  { path: "home", element: <P.TeamHomePage /> },
   { path: "tasks", element: <P.MyTasksPage /> },
   { path: "tasks/all", element: <P.AllTasksPage /> },
   { path: "tasks/to-dos", element: <P.TodosPage /> },

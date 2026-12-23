@@ -5,7 +5,9 @@ import {
   serializeUrlDate,
 } from "@/utils/shared/urlDateParams";
 
+export const POSTS_SHOW_PARAM = "show";
 export const POSTS_DATE_PARAM = "date";
+export const POSTS_VIEW_PARAM = "view";
 export const POSTS_PROJECT_PARAM = "project";
 export const POSTS_PROJECT_NAME_PARAM = "projectName";
 export const POSTS_FROM_PARAM = "from";

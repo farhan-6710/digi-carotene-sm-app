@@ -1,31 +1,36 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { Pencil } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
+import { DetailsCard } from "@/components/clients/DetailsCard";
 import { PageContent } from "@/components/layout/PageContent";
-import { PostContentDetails } from "@/components/posts/PostContentDetails";
-import { PostDetailSummary } from "@/components/posts/PostDetailSummary";
-import { PostFormDialog } from "@/components/posts/PostFormDialog";
+import { PostContent } from "@/components/posts/PostContent";
+import { PostFacts } from "@/components/posts/PostFacts";
+import { PostFormSheet } from "@/components/posts/PostFormSheet";
+import { PostLinksList } from "@/components/posts/PostLinksList";
+import { PostMoreMenu } from "@/components/posts/PostMoreMenu";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { buildPostsDayPath, buildPostsPath, POSTS_PATH } from "@/constants/routes/postsRoutes";
+import { POSTS_PATH } from "@/constants/routes/postsRoutes";
+import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchPost } from "@/services/posts/postsService";
 import { buildPostContentView } from "@/utils/posts/postContentViewUtils";
+import { listPostLinks } from "@/utils/posts/postDetailUtils";
+import { getPostTitle } from "@/utils/posts/postNames";
+import { toDayAndTimeText } from "@/utils/posts/plannedText";
 import { goBack } from "@/utils/shared/goBack";
-import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
-// One post: its schedule, platforms and links, and the content from its production plan
+// One post: its status and dates, what to make, and where it belongs
 export function PostDetailPage() {
   const { postId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { can } = usePermissions();
+  const canUpdate = usePermissions().can("posts.update");
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the post
@@ -34,73 +39,71 @@ export function PostDetailPage() {
   const error = postQuery.error?.message;
   const retry = () => void postQuery.refetch();
 
-  // Back goes to the previous page. Opened from a link there is none, so it goes to `path`
-  const backTo = (path, label) => ({
-    to: path,
-    label,
+  // Back goes to the previous page. Opened from a link there is none, so it goes to Posts
+  const leave = () => goBack(navigate, location, POSTS_PATH);
+  const back = {
+    to: POSTS_PATH,
+    label: "Back",
     onClick: (event) => {
       event.preventDefault();
-      goBack(navigate, location, path);
+      leave();
     },
-  });
+  };
 
-  if (postQuery.isPending) {
-    return <DetailPageSkeleton back={backTo(POSTS_PATH, "Back to calendar")} />;
-  }
+  if (postQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!post) {
     return (
       <section className="space-y-4">
-        <PageHeader
-          heading="Post"
-          description="Post details and schedule."
-          back={backTo(POSTS_PATH, "Back to calendar")}
-        />
+        <PageHeader heading="Post" back={back} />
         <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
       </section>
     );
   }
 
-  const day = parseUrlDateParam(post.to_be_posted_date);
-  const dayPath = buildPostsDayPath(day);
-
-  // The content comes from the production plan of the post, or from the post itself
-  const content = buildPostContentView(post, post.plan_content);
+  const details = [
+    { label: "Client", value: post.client_name?.trim() || "—" },
+    {
+      label: "Project",
+      value: (
+        <Link to={buildProjectDetailPath(post.project_id)} className="text-primary hover:underline">
+          {post.project_name?.trim() || "Project"}
+        </Link>
+      ),
+    },
+    { label: "Where to see it", value: <PostLinksList links={listPostLinks(post.socials ?? [], post.post_links ?? {})} /> },
+    { label: "Added", value: toDayAndTimeText(post.created_at) },
+  ];
 
   return (
     <PageContent>
       <PageHeader
-        heading={post.post_title?.trim() || "Untitled post"}
-        description={`Scheduled for ${format(day, "MMMM d, yyyy")}.`}
-        back={backTo(dayPath, "Back")}
+        heading={getPostTitle(post)}
+        description={post.client_name ?? post.project_name}
+        back={back}
         actions={
           <>
-            <Button asChild variant="outline">
-              <Link to={buildPostsPath(day)}>Calendar</Link>
-            </Button>
-            {can("posts.update") ? (
+            {canUpdate ? (
               <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
-                <Pencil />
+                <Pencil aria-hidden="true" />
                 Edit
               </Button>
             ) : null}
+            <PostMoreMenu post={post} onDeleted={leave} />
           </>
         }
       />
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
 
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <PostDetailSummary post={post} />
-        {content ? <PostContentDetails content={content} /> : null}
+      <PostFacts post={post} canUpdate={canUpdate} />
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <PostContent content={buildPostContentView(post, post.plan_content)} />
+        <DetailsCard details={details} />
       </div>
 
-      <PostFormDialog
-        post={post}
-        open={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        onDeleted={() => goBack(navigate, location, dayPath)}
-      />
+      {isFormOpen ? <PostFormSheet post={post} onClose={() => setIsFormOpen(false)} /> : null}
     </PageContent>
   );
 }

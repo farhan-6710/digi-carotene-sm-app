@@ -152,6 +152,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - It is on the page only while it is open, so it starts fresh every time.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
 - It is a real form: Enter in a field saves. Give every other button inside it `type="button"`.
+- `MoreDetails` (`components/leads/`) keeps the seldom needed fields closed at first. `isOpen` opens them, for example when editing.
 - Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.
 
 ## Patterns
@@ -168,6 +169,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (Follow-ups).
+- **A long list has its own page,** with filters and pages. A summary such as Home shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion
@@ -183,7 +185,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 |------|-------|
 | Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip |
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
-| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. The picture opens account, settings, theme and sign out |
+| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. Light or dark has its own button. The picture opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |

@@ -50,10 +50,10 @@ describe("adding a to-do", () => {
     const problems = [
       ["To-do title is required.", { title: "  " }],
       ["To-do title is required.", { title: undefined }],
-      ["Pick an ETA date.", { eta_date: "soon" }],
-      ["Pick an ETA date.", { eta_date: undefined }],
-      ["Pick an ETA time.", { eta_time: "noon" }],
-      ["Pick an ETA time.", { eta_time: undefined }],
+      ["Pick a due date.", { eta_date: "soon" }],
+      ["Pick a due date.", { eta_date: undefined }],
+      ["Pick a due time.", { eta_time: "noon" }],
+      ["Pick a due time.", { eta_time: undefined }],
       ["Pick a status from the list.", { status: "done" }],
     ];
     for (const [error, values] of problems) {

@@ -1,65 +1,78 @@
-import { useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
-import { DeleteTodoDialog } from "@/components/todos/DeleteTodoDialog";
 import { Button } from "@/components/ui/button";
-import { TODO_STATUS_DOT_CLASS, TODO_STATUS_LABELS } from "@/constants/todos/todoStatuses";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
+import { updateTodo } from "@/services/todos/todosService";
+import { showToast } from "@/utils/shared/showToast";
+import { daysFromToday, dayText } from "@/utils/home/dayText";
+import { END_OF_DAY_TIME } from "@/utils/todos/todoFormUtils";
 
-// One to-do with its edit button. A completed one can also be deleted here
-export function TodoRow({ todo, onEdit }) {
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [year, month, day] = todo.eta_date.split("-").map(Number);
+// One to-do: tick it, click its text to edit it. "More" has Edit and Delete
+export function TodoRow({ todo, onEdit, onDelete }) {
+  const queryClient = useQueryClient();
+  const isDone = todo.status === "completed";
+  const isLate = !isDone && daysFromToday(todo.eta_date) < 0;
+  const dueText = [dayText(todo.eta_date), todo.eta_time !== END_OF_DAY_TIME && todo.eta_time].filter(Boolean).join(", ");
+
+  // Tick or untick it. After a tick it moves to "Done", so the message has "Undo"
+  const tickMutation = useMutation({
+    mutationFn: (isTicked) => updateTodo(todo.id, { status: isTicked ? "completed" : "pending" }),
+    onSuccess: (_todo, isTicked) => {
+      const undo = { action: { label: "Undo", onClick: () => tickMutation.mutate(false) } };
+      if (isTicked) showToast("success", `Done: ${todo.title}`, undo);
+      return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
+    },
+    onError: (error) => showToast("error", error.message),
+  });
 
   return (
-    <>
-      <div className="flex items-start gap-3 px-1 py-3">
+    <li className="flex items-start gap-3 py-2.5">
+      <Checkbox
+        className="mt-0.5"
+        checked={tickMutation.isPending ? tickMutation.variables : isDone}
+        onCheckedChange={(isTicked) => tickMutation.mutate(isTicked)}
+        disabled={tickMutation.isPending}
+        aria-label={isDone ? `Not done yet: ${todo.title}` : `Done: ${todo.title}`}
+      />
+      <button
+        type="button"
+        onClick={() => onEdit(todo)}
+        className="min-w-0 flex-1 cursor-pointer rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        <span className={cn("block wrap-anywhere", isDone && "text-muted-foreground line-through")}>{todo.title}</span>
+        {todo.description ? (
+          <span className="line-clamp-2 text-xs text-muted-foreground">{todo.description}</span>
+        ) : null}
         <span
-          className={cn("mt-1.5 size-2 shrink-0 rounded-full", TODO_STATUS_DOT_CLASS[todo.status])}
-          aria-hidden="true"
-        />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <p className="truncate text-sm font-medium text-foreground">{todo.title}</p>
-            <span className="shrink-0 text-xs font-semibold text-muted-foreground">
-              {TODO_STATUS_LABELS[todo.status]}
-            </span>
-          </div>
-          {todo.description ? (
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{todo.description}</p>
-          ) : null}
-          <p className="mt-1.5 text-xs text-muted-foreground">
-            {formatPostScheduleLabel(year, month, day, todo.eta_time)}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-0.5">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-            aria-label="Edit to-do"
-            onClick={() => onEdit(todo)}
-          >
-            <Pencil className="size-3.5" />
+          className={cn(
+            "block text-xs first-letter:uppercase",
+            isLate ? "font-semibold text-destructive" : "text-muted-foreground",
+          )}
+        >
+          {isLate ? `late since ${dueText}` : dueText}
+        </span>
+      </button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for ${todo.title}`}>
+            <MoreHorizontal />
           </Button>
-          {todo.status === "completed" ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground hover:bg-muted/60 hover:text-destructive"
-              aria-label="Delete to-do"
-              onClick={() => setIsDeleteOpen(true)}
-            >
-              <Trash2 className="size-3.5" />
-            </Button>
-          ) : null}
-        </div>
-      </div>
-
-      <DeleteTodoDialog todo={todo} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} />
-    </>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem onSelect={() => onEdit(todo)}>
+            <Pencil aria-hidden="true" />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuItem className="text-destructive" onSelect={() => onDelete(todo)}>
+            <Trash2 aria-hidden="true" />
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </li>
   );
 }

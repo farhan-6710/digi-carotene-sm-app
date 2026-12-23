@@ -180,12 +180,15 @@ describe("my tasks", () => {
   });
 });
 
-test("needs attention asks for open work: tasks and subtasks assigned, and only tasks followed", async () => {
+test("Today asks for open work: tasks and subtasks assigned or to review, and only tasks followed", async () => {
   const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, [row()]] });
   expect((await send("GET", "/tasks/needs-attention", { token })).json()).toHaveLength(1);
 
   const queries = callsTo(calls, TASKS).map(params);
-  expect(queries.every((query) => query.get("status").includes("todo") && !query.get("status").includes("done"))).toBe(true);
+  const review = queries.filter((query) => query.has("reviewer_id"));
+  expect(review.map((query) => query.get("status"))).toEqual(["eq.in_review"]);
+  const open = queries.filter((query) => !query.has("reviewer_id"));
+  expect(open.every((query) => query.get("status").includes("todo") && !query.get("status").includes("done"))).toBe(true);
   const topLevelOnly = queries.filter((query) => query.get("parent_id") === "is.null");
   expect(topLevelOnly).toHaveLength(1);
   expect(topLevelOnly[0].get("select")).toContain("mine:task_followers!inner");

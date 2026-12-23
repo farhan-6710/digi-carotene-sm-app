@@ -74,7 +74,7 @@ describe("a new task", () => {
     expect(body.map((row) => row.recipient_team_member_id)).toEqual([ASHA, BOSS, ADMIN]);
     expect(body[0]).toMatchObject({
       notification_type: "task", title: "New task", related_id: TASK,
-      message: "Ravi raised “Banner” on Summer (High priority · ETA 2026-12-20 · 7:00 PM).",
+      message: "Ravi raised “Banner” on Summer (High priority · due 20 Dec 2026, 7:00 PM).",
     });
   });
 

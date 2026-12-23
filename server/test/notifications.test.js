@@ -14,8 +14,8 @@ const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
-describe("the unread notifications", () => {
-  test("are only the signed-in member's own, one query per type, newest first", async () => {
+describe("the notifications", () => {
+  test("are only the signed-in member's own: all unread, the latest read, newest first", async () => {
     const calls = fakeSupabase({
       ...signedInAs(ME),
       [NOTIFICATIONS]: [200, [{ id: "old", created_at: "2026-01-01" }, { id: "new", created_at: "2026-02-01" }]],
@@ -24,17 +24,15 @@ describe("the unread notifications", () => {
 
     expect(params(calls[0]).get("id")).toBe(`eq.${USER_ID}`);
     const asked = calls.slice(1).map(params);
-    expect(asked.map((query) => query.get("notification_type"))).toEqual([
-      "eq.approval",
-      "eq.post_digest",
-      "eq.task",
-      "eq.task_digest",
+    expect(asked.map((query) => [query.get("status"), query.get("limit")])).toEqual([
+      ["eq.unread", "1000"],
+      ["eq.read", "30"],
     ]);
     for (const query of asked) {
       expect(query.get("recipient_team_member_id")).toBe(`eq.${ME}`);
-      expect(query.get("status")).toBe("eq.unread");
+      expect(query.get("notification_type")).toBe("in.(task,task_digest,lead_assigned)");
     }
-    expect(answer.json().map((row) => row.id)).toEqual([...Array(4).fill("new"), ...Array(4).fill("old")]);
+    expect(answer.json().map((row) => row.id)).toEqual(["new", "new", "old", "old"]);
   });
 
   test("are an empty list and a count of 0 for someone who is not in the team", async () => {
@@ -53,7 +51,7 @@ describe("the count for the bell", () => {
     expect(calls[1].method).toBe("HEAD");
     expect(params(calls[1]).get("recipient_team_member_id")).toBe(`eq.${ME}`);
     expect(params(calls[1]).get("status")).toBe("eq.unread");
-    expect(params(calls[1]).get("notification_type")).toBe("in.(post_digest,task,task_digest)");
+    expect(params(calls[1]).get("notification_type")).toBe("in.(task,task_digest,lead_assigned)");
   });
 
   test("is an error, not 0, when the database fails", async () => {

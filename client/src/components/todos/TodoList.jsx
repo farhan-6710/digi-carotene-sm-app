@@ -1,92 +1,77 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { CompletedTodos } from "@/components/todos/CompletedTodos";
-import { TodoFormDialog } from "@/components/todos/TodoFormDialog";
-import { TodoListHeader } from "@/components/todos/TodoListHeader";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { AddTodo } from "@/components/todos/AddTodo";
+import { DeleteTodoDialog } from "@/components/todos/DeleteTodoDialog";
+import { DoneTodos } from "@/components/todos/DoneTodos";
+import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { TodoRow } from "@/components/todos/TodoRow";
+import { TODOS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// The signed-in member's own to-dos, on Today and on the tab My to-dos of Tasks
-export function TodoList({ listClassName, hideHeading = false }) {
-  const { teamMemberId } = useAuth();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isCompletedOpen, setIsCompletedOpen] = useState(false);
+const HOME_LIMIT = 6;
 
-  // The form dialog. No to-do means a new one
-  const [isFormOpen, setIsFormOpen] = useState(false);
+// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On Home only the first ones, without the search
+export function TodoList({ isOnHome = false }) {
+  const [searchQuery, setSearchQuery] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
+  const [deletingTodo, setDeletingTodo] = useState(null);
 
   // Fetch the to-dos using the to-dos API
   const todos = useQuery({ queryKey: QUERY_KEYS.TODOS, queryFn: fetchTodos });
 
-  const openForm = (todo) => {
-    setEditingTodo(todo);
-    setIsFormOpen(true);
-  };
-
   const isSearching = searchQuery.trim() !== "";
-  const shownTodos = (todos.data ?? []).filter((todo) => matchesTableSearch(searchQuery, [todo.title, todo.description]));
-  const openTodos = shownTodos.filter((todo) => todo.status !== "completed");
-  const completedTodos = shownTodos.filter((todo) => todo.status === "completed");
+  const foundTodos = (todos.data ?? []).filter((todo) => matchesTableSearch(searchQuery, [todo.title, todo.description]));
+  const openTodos = foundTodos.filter((todo) => todo.status !== "completed");
+  const doneTodos = foundTodos.filter((todo) => todo.status === "completed");
+  const shownTodos = isOnHome ? openTodos.slice(0, HOME_LIMIT) : openTodos;
+  const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <TodoListHeader
-        hideHeading={hideHeading}
-        canAdd={Boolean(teamMemberId)}
-        onAdd={() => openForm(null)}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        isSearchDisabled={todos.isPending}
-      />
+    <section aria-labelledby="my-todos" className="space-y-3 rounded-xl border bg-card p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="my-todos" className="section-title">
+          My to-dos
+        </h2>
+        {isOnHome ? null : (
+          <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />
+        )}
+      </div>
 
-      {todos.error ? (
-        <div className="mt-4">
-          <ErrorBanner message={todos.error.message} onRetry={() => void todos.refetch()} />
-        </div>
+      <AddTodo />
+
+      {todos.error ? <ErrorBanner message={todos.error.message} onRetry={() => void todos.refetch()} /> : null}
+
+      {todos.isPending ? <RowsSkeleton rows={4} /> : null}
+
+      {todos.data && openTodos.length === 0 ? (
+        <p className="py-2 text-muted-foreground">
+          {isSearching ? "No open to-do matches that search." : "No open to-dos. Write down what you don't want to forget."}
+        </p>
       ) : null}
 
-      {todos.isPending ? (
-        <RowsSkeleton rows={4} />
-      ) : todos.isLoadingError ? null : shownTodos.length === 0 ? (
-        <p className="mt-4 py-6 text-center text-sm text-muted-foreground">
-          {isSearching ? "No to-dos match that search." : "No to-dos yet. Add one to get started."}
-        </p>
-      ) : (
-        <div className={cn("mt-3 overflow-y-auto pr-1", listClassName)}>
-          {openTodos.length > 0 ? (
-            <div className="divide-y divide-border">
-              {openTodos.map((todo) => (
-                <TodoRow key={todo.id} todo={todo} onEdit={openForm} />
-              ))}
-            </div>
-          ) : (
-            <p className="px-1 py-4 text-center text-sm text-muted-foreground">
-              No open to-dos. Expand completed below, or add a new one.
-            </p>
-          )}
+      {shownTodos.length > 0 ? <ul className="divide-y">{shownTodos.map(renderTodo)}</ul> : null}
 
-          {completedTodos.length > 0 ? (
-            <CompletedTodos
-              todos={completedTodos}
-              // When a search finds only completed ones, show them without a click
-              isOpen={isCompletedOpen || (isSearching && openTodos.length === 0)}
-              onToggle={() => setIsCompletedOpen(!isCompletedOpen)}
-              onEdit={openForm}
-              className={openTodos.length > 0 ? "mt-1 border-t border-border pt-1" : undefined}
-            />
-          ) : null}
-        </div>
-      )}
+      {openTodos.length > shownTodos.length ? (
+        <Link to={TODOS_PATH} className="inline-block font-semibold text-primary hover:underline">
+          See all {openTodos.length} to-dos
+        </Link>
+      ) : null}
 
-      <TodoFormDialog todo={editingTodo} open={isFormOpen} onOpenChange={setIsFormOpen} />
-    </div>
+      {doneTodos.length > 0 ? (
+        <DoneTodos count={doneTodos.length} isFound={isSearching && openTodos.length === 0}>
+          {doneTodos.map(renderTodo)}
+        </DoneTodos>
+      ) : null}
+
+      {editingTodo ? <TodoFormSheet todo={editingTodo} onClose={() => setEditingTodo(null)} /> : null}
+      {deletingTodo ? <DeleteTodoDialog todo={deletingTodo} open onOpenChange={() => setDeletingTodo(null)} /> : null}
+    </section>
   );
 }

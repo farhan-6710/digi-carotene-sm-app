@@ -2,7 +2,6 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 import { getMonthDays } from "@/utils/posts/monthDays";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // Get posts, earliest first: the user's own, or with `all`, `project_id` or `client_id` every one they may open.
 // `from` and `to` (days such as "2026-12-31") and `status` narrow the list
@@ -11,7 +10,7 @@ export async function fetchPosts(params) {
   return res.data;
 }
 
-// Get every post, such as for the numbers on Today
+// Get every post, such as for the numbers of "This month" on Home
 export const fetchAllPosts = () => fetchPosts({ all: true });
 
 // Get the posted posts that were planned in a month
@@ -23,12 +22,6 @@ export const fetchPostsByProjectId = (projectId) => fetchPosts({ project_id: pro
 
 // Get the posts of a client
 export const fetchPostsByClientId = (clientId) => fetchPosts({ client_id: clientId });
-
-// Get the posts planned for today, by the clock of the user
-export function fetchTodayPosts() {
-  const today = serializeUrlDate(new Date());
-  return fetchPosts({ all: true, from: today, to: today });
-}
 
 // Get one post. Null when it does not exist or the user may not see it
 export async function fetchPost(id) {
@@ -59,6 +52,16 @@ export async function updatePostStatus(id, status) {
     url: `${API_URL.UPDATE_POST_STATUS.url}/${id}/status`,
     method: API_URL.UPDATE_POST_STATUS.type,
     data: { status },
+  });
+  return res.data;
+}
+
+// Change the status of several posts. The answer says how many changed: { changed }
+export async function updatePostStatuses(ids, status) {
+  const res = await axios({
+    url: API_URL.UPDATE_POST_STATUSES.url,
+    method: API_URL.UPDATE_POST_STATUSES.type,
+    data: { ids, status },
   });
   return res.data;
 }

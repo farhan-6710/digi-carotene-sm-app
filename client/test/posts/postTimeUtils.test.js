@@ -11,9 +11,10 @@ describe("normalizePostTime", () => {
 });
 
 describe("isValidPostTime", () => {
-  test("accepts listed times in any case and rejects others", () => {
+  test("accepts every real time, also one that is not in the list", () => {
     expect(isValidPostTime("10:00 am")).toBe(true);
-    expect(isValidPostTime("10:07 AM")).toBe(false);
+    expect(isValidPostTime("6:07 PM")).toBe(true);
+    expect(isValidPostTime("25:99")).toBe(false);
   });
 });
 

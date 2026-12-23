@@ -1,13 +1,14 @@
+import { formatDay } from "./dates";
 import { saveNotifications } from "./saveNotifications";
 import { TASK_COLUMNS, toTask } from "./taskRow";
 
 const PRIORITY_TEXTS = { high: "High priority", low: "Low priority" };
 
-// "Asha raised “Banner” on Summer campaign (High priority · ETA 2026-12-31 · 5:00 PM)."
+// "Asha raised “Banner” on Summer campaign (High priority · due 31 Dec 2026, 5:00 PM)."
 function toMessage(task) {
   const raiser = task.created_by?.member_name ?? "A teammate";
   const project = task.projects?.project_name ?? "a project";
-  const details = [PRIORITY_TEXTS[task.priority], `ETA ${task.eta_date} · ${task.eta_time}`].filter(Boolean).join(" · ");
+  const details = [PRIORITY_TEXTS[task.priority], `due ${formatDay(task.eta_date)}, ${task.eta_time}`].filter(Boolean).join(" · ");
   return `${raiser} raised “${task.title}” on ${project} (${details}).`;
 }
 

@@ -20,10 +20,10 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Today | `today` | client stats, publishing chart, to-dos, today's and missed posts, Needs Attention |
+| Home | `home` | tab Today: what needs you, your day by time, next shoots, own to-dos. Tab This month: the numbers, two months compared, commitments |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
-| Posts | `posts` | month calendar; filters in the URL |
-| Production plans | `plans` | plans per client |
+| Posts | `posts` | the month as a calendar or a list; the late posts and those with changes, of all dates; filters in the URL |
+| Production plans | `plans` | plans per client; only those to approve or with rejected contents |
 | Shoots | `shoots` | every client booking |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
@@ -34,7 +34,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
-| Notifications | `notifications` | inbox and backdated-post approvals |
+| Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
 | Account | `account` | profile, password |
 
 Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications. Old addresses open the new pages.
@@ -71,12 +71,12 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Screen | What |
 |--------|------|
 | Today | work queue, with a summary next to it; My leads, Everyone or one person |
-| Leads | status counts, filters, saved views, bulk actions, deleted leads, export, add |
+| Leads | number cards that filter, search, filters, saved views, columns, bulk actions, import, export, deleted leads, add |
 | Board | drag by stage; open and weighted value |
 | Meetings | upcoming and past. Attendees get an email with a calendar file |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
-| Lead page | key facts, contact actions, timeline, next steps |
+| Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
 - Win chance comes from the stage; `lead_score` is unused.
@@ -106,7 +106,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
-- Notification types: approvals, tasks, CRM.
+- Notification types: approvals, tasks, new leads.
 
 ## Out of scope (V1)
 

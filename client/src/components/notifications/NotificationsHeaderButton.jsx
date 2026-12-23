@@ -8,15 +8,17 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchNotificationsCount } from "@/services/notifications/notificationsService";
 import { fetchPostApprovalsCount } from "@/services/posts/postApprovalsService";
 
-// The bell in the header. Its number is the pending approvals plus the unread post and task notifications
+// The bell in the header. Its number is the pending approvals plus the unread notifications
 export function NotificationsHeaderButton() {
-  // Fetch both numbers. When one fails there is no number, so the bell never shows a wrong one
+  // Fetch both numbers, and again when the person comes back: someone else may have reviewed a request.
+  // When one fails there is no number, so the bell never shows a wrong one
   const { data: count = 0 } = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT,
     queryFn: async () => {
       const [approvals, notifications] = await Promise.all([fetchPostApprovalsCount(), fetchNotificationsCount()]);
       return approvals + notifications;
     },
+    refetchOnWindowFocus: true,
   });
 
   return (

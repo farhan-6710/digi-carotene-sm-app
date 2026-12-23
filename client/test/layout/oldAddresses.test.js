@@ -30,6 +30,12 @@ describe("an old address", () => {
     expect(open("/client-portal/growth-and-analytics/campaigns/1")).toBe("/client-portal/results/ads/1");
   });
 
+  test("of the first page leads straight to Home", () => {
+    expect(open("/team-portal/today")).toBe("/team-portal/home");
+    expect(open("/team-portal/dashboard")).toBe("/team-portal/home");
+    expect(open("/team-portal/crm/today")).toBe("/team-portal/follow-ups");
+  });
+
   test("with a ?tab= opens the page of that tab", () => {
     expect(open("/team-portal/analytics")).toBe("/team-portal/reports/posts");
     expect(open("/team-portal/analytics?tab=sales&month=2")).toBe("/team-portal/reports/sales?month=2");
@@ -43,7 +49,7 @@ describe("an old address", () => {
   });
 
   test("is only one that existed", () => {
-    expect(open("/team-portal/today")).toBeNull();
+    expect(open("/team-portal/home")).toBeNull();
     expect(open("/team-portal/tasks-managementx")).toBeNull();
   });
 });

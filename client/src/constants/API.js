@@ -9,6 +9,7 @@ import { PRODUCTION_API } from "@/constants/api-addresses/productionApi";
 import { PROJECTS_API } from "@/constants/api-addresses/projectsApi";
 import { SEARCH_API } from "@/constants/api-addresses/searchApi";
 import { TASKS_API } from "@/constants/api-addresses/tasksApi";
+import { HOME_API } from "@/constants/api-addresses/homeApi";
 
 // The address and method of every request to our server, one file for each area in api-addresses/
 export const API_URL = {
@@ -21,6 +22,7 @@ export const API_URL = {
   ...CRM_API,
   ...SEARCH_API,
   ...TASKS_API,
+  ...HOME_API,
   ...GROWTH_API,
   ...ASSISTANT_API,
 };

@@ -47,6 +47,7 @@ import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 // The first match counts, so a longer address comes before the shorter one it starts with
 export const OLD_ADDRESSES = [
   ["/team-portal/dashboard", TEAM_HOME],
+  ["/team-portal/today", TEAM_HOME],
   ["/team-portal/growth-and-analytics/content-performance/posts", SOCIAL_MEDIA_POSTS_PATH],
   ["/team-portal/growth-and-analytics/content-performance", SOCIAL_MEDIA_POSTS_PATH],
   ["/team-portal/growth-and-analytics/campaigns", ADS_PATH],

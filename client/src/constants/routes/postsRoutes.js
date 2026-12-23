@@ -11,10 +11,16 @@ import {
   POSTS_FROM_PROJECT,
   POSTS_PROJECT_NAME_PARAM,
   POSTS_PROJECT_PARAM,
+  POSTS_SHOW_PARAM,
 } from "@/utils/posts/postsManagementUrlParams";
 
 export const POSTS_PATH = `${TEAM_PORTAL_BASE_PATH}/posts`;
 export const ADD_POSTS_PATH = `${POSTS_PATH}/add`;
+
+// The posts of all dates that wait for someone: ?show=late or ?show=changes
+export const LATE_POSTS_PATH = `${POSTS_PATH}?${POSTS_SHOW_PARAM}=late`;
+export const CHANGES_POSTS_PATH = `${POSTS_PATH}?${POSTS_SHOW_PARAM}=changes`;
+
 const POSTS_DAY_PATH = `${POSTS_PATH}/day`;
 
 export function buildPostDetailPath(postId) {

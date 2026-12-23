@@ -272,6 +272,34 @@ describe("changing a post", () => {
   });
 });
 
+describe("changing the status of several posts", () => {
+  const change = (body) => send("PUT", "/posts/status", { token, body });
+
+  test("changes them together, and leaves out those that already have the status", async () => {
+    const calls = fakeSupabase({ [POSTS]: [200, [{ id: POST }]] });
+    expect((await change({ ids: [POST, ITEM], status: "posted" })).json()).toEqual({ changed: 1 });
+    expect(calls).toHaveLength(1);
+    expect(params(calls[0]).get("id")).toBe(`in.(${POST},${ITEM})`);
+    expect(params(calls[0]).get("status")).toBe("neq.posted");
+    expect(calls[0].body).toEqual({ status: "posted", posted_date: "2026-12-22", posted_time: "11:50 PM" });
+  });
+
+  test("many posts go in groups of 200", async () => {
+    const calls = fakeSupabase({ [POSTS]: [200, [{ id: POST }]] });
+    expect((await change({ ids: Array(450).fill(POST), status: "approved" })).json()).toEqual({ changed: 3 });
+    expect(calls).toHaveLength(3);
+  });
+
+  test("nothing changed is not a success, and wrong values are refused", async () => {
+    const calls = fakeSupabase({ [POSTS]: [200, []] });
+    expect((await change({ ids: [POST], status: "posted" })).statusCode).toBe(404);
+    for (const body of [{ ids: [], status: "posted" }, { ids: ["1"], status: "posted" }, { ids: [POST], status: "all" }]) {
+      expect((await change(body)).statusCode).toBe(400);
+    }
+    expect(calls).toHaveLength(1);
+  });
+});
+
 test("a post that is missing or not allowed is a 404, and so is a broken id", async () => {
   fakeSupabase({ ...signedInAs(ADMIN, "admin"), [PROJECTS]: [200, [project(PROJECT, MANAGER)]], [POSTS]: [200, []] });
   for (const [method, address, body] of [

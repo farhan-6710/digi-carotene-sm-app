@@ -13,7 +13,7 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }) {
   const deleteMutation = useMutation({
     mutationFn: () => deletePost(post.id),
     onSuccess: () => {
-      showToast("success", "Post removed successfully.");
+      showToast("success", "Post deleted.");
       void refreshPosts(queryClient);
       onDeleted();
     },
@@ -25,9 +25,9 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }) {
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Remove post?"
-      description="This removes the post from the current day. This action cannot be undone."
-      confirmLabel="Remove Post"
+      title="Delete post?"
+      description="This cannot be undone. If it came from a production plan, its content can be moved to Posts again."
+      confirmLabel="Delete post"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}

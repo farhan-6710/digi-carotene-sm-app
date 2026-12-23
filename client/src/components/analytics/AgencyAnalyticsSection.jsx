@@ -23,7 +23,7 @@ export function AgencyAnalyticsSection({ report, period, periodLabel }) {
   const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
   const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
 
-  // The posts planned in the chosen period, the same ones that Today counts
+  // The posts planned in the chosen period, the same ones that Home counts
   const postsInPeriod = useMemo(() => {
     const range = getPeriodRange(period);
     return range && posts.data ? filterPostsByDateRange(posts.data, range) : posts.data;

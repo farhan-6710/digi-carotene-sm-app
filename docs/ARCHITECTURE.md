@@ -160,8 +160,8 @@ An admin, or the manager of a social media project or production plan, copies a 
 
 | Address | Does |
 |---------|------|
-| `GET /notifications` | the member's own unread notifications, newest first |
-| `GET /notifications/count` | how many of them the bell counts: all but approvals |
+| `GET /notifications` | the member's own notifications about tasks and new leads, newest first: all unread and the latest 30 read |
+| `GET /notifications/count` | how many of them are unread, for the bell |
 | `PUT /notifications/:id` | mark one as read |
 | `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
 
@@ -199,16 +199,24 @@ It has no addresses of its own: each page loads what it shows with the same serv
 
 `GET /search?q=` answers `{ tasks, people, projects, clients, leads }`, a few of each, for the search in the header of the team portal. It reads as the signed-in user, so row level security leaves out what they may not see. Less than two letters finds nothing. The browser finds the pages itself, and in the client portal only those.
 
-## Today and Reports
+## Home and Reports
 
-They have no addresses of their own either: they count and sort what the other areas load, mostly `GET /posts?all=true`.
+| Address | Does |
+|---------|------|
+| `GET /today/posts` | the member's own posts (all for an admin): of today, older ones that are not posted, and those with suggested changes |
+| `GET /today/plans` | the member's own plans (all for an admin) with open contents or a coming shoot, with the approvals of each content |
+| `GET /today/shoots` | the member's own shoots of today (all for an admin) that are not cancelled |
 
-- Each part of Today loads and fails on its own. A number that did not load shows "—", never 0.
+Everything else on Home, and all of Reports, counts and sorts what the other areas load, mostly `GET /posts?all=true`.
+
+- Each part of Home loads and fails on its own. A number that did not load shows "—", never 0.
 - A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
 - The posts and team reports load their lists once. Changing the period loads nothing, and only a list that the open report needs can show an error.
 - The clients report is in its address, so it can be shared: `/team-portal/reports/clients?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
 - Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)).
-- Needs Attention loads `GET /tasks/needs-attention` ([Tasks](#tasks)).
+- "What needs you" joins approvals, tasks, plans, posts and late follow-ups (`utils/home/needsYou.js`). What stands there is not repeated in "Your day".
+- More than three things of one kind are one row (`utils/home/groupRows.js`). Its button opens the list of exactly those: `posts?show=late` or `changes`, `plans?show=approve` or `rejected`, `tasks?show=reviews`, `late` or `followed`, `follow-ups?owner=all`, and Notifications for approvals. These lists load the same data and use the same rule as Home, so the numbers are the same.
+- The open tab is in the address (`home?tab=month`), and only the open tab loads its data.
 
 ## CRM
 
@@ -239,8 +247,8 @@ They have no addresses of their own either: they count and sort what the other a
 | `POST /leads/import`, `POST /leads/import/log` | save up to 200 rows of a file; write the finished import in the audit log |
 | `POST /leads/exports` | the stage dates for the file, and one line in the audit log |
 | `GET`, `POST /crm-saved-views`, `DELETE /crm-saved-views/:id` | the member's own saved views of the list |
-| `GET /leads/counts` | new today and overdue, for Today and the number in the sidebar. A sales executive gets only their own |
-| `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on Today |
+| `GET /leads/counts` | new today and overdue, for Home and the number in the sidebar. A sales executive gets only their own |
+| `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on Home |
 | `GET /audit-log` | one page of 25 changes, for admins. Filters: `?actor=`, `?entity=`, `?action=`, `?from=`, `?to=`; the first page is `?page=0` |
 
 - `useCrmConfig()` gives every screen the stages, picklists and their labels. It needs no provider: all screens share one query. It shows the default stages while the settings load, but the settings page shows no form without the real ones, because saving would overwrite them.
@@ -248,14 +256,14 @@ They have no addresses of their own either: they count and sort what the other a
 - On the settings page, what was typed stays until it is saved, also when the settings load again.
 - Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
 - The sales report counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
-- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Follow-ups, Meetings, the cards on Today, the number in the sidebar and the sales report.
+- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Follow-ups, Meetings, the cards on Home, the number in the sidebar and the sales report.
 - The list and the board load all leads once and filter in the browser (`useMatchingLeads`). The filters live in the address (`useLeadListFilters`).
 - Saving a lead answers `not_saved`: the lead is saved, but its follow-up or first note is not. The form then says which one is missing.
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
 - An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
-- `LeadFormDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
-- The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
+- Lead parts are in `components/leads/`. `LeadFormSheet` is shared with the New menu, `LeadImportSheet` with the CRM settings, `LeadStageChangeDialog` with the board, and `LogCallSheet`, `LeadNextStepDialog` and `CloseActivityDialog` with Follow-ups.
+- The days of Follow-ups are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
 - "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
 
 ## Tasks
@@ -266,7 +274,7 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 |---------|------|
 | `GET /tasks` | the tasks the member works with, without subtasks, for All tasks and project pages |
 | `GET /tasks/mine` | what one person is assigned, subtasks too, and what waits on their review. `?member_id=` shows a teammate, for admins and managers only |
-| `GET /tasks/needs-attention` | the open tasks and subtasks for Today |
+| `GET /tasks/needs-attention` | the open tasks and subtasks for Home, and those to review |
 | `GET /tasks/client` | the tasks a client sees, without subtasks |
 | `GET /tasks/:idOrKey` | one task or subtask, by id or by key (`DC-12`, any case), with its `parent` |
 | `POST /tasks/by-key` | key, title and status of the tasks behind the keys in a text |
@@ -324,7 +332,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 | `providers/` | React contexts and their providers |
 | `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
-- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
+- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `growth`, `home`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
 - One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.

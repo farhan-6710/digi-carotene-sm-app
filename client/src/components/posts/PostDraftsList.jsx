@@ -1,0 +1,47 @@
+import { Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
+
+// The posts on the Add posts page that will be saved together. A click opens one in the form
+export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove }) {
+  return (
+    <aside className="self-start rounded-xl border bg-card p-3 lg:sticky lg:top-6">
+      <h2 className="px-1 pb-2 section-title">{drafts.length} posts to save</h2>
+      <ul className="space-y-1">
+        {drafts.map((draft, index) => {
+          const { year, month, day, time } = draft.form.toBePostedOn;
+          const isActive = draft.id === activeId;
+          return (
+            <li key={draft.id} className={cn("flex items-center rounded-md", isActive ? "bg-secondary" : "hover:bg-muted")}>
+              <button
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => onSelect(draft.id)}
+                disabled={disabled}
+                className="min-w-0 flex-1 cursor-pointer rounded-md px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <span className="block truncate font-medium">{draft.form.postTitle.trim() || "Post without a title"}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {formatPostScheduleLabel(year, month, day, time || "no time")}
+                </span>
+              </button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                className="mr-1 text-muted-foreground"
+                onClick={() => onRemove(draft)}
+                disabled={disabled}
+                aria-label={`Remove post ${index + 1}`}
+              >
+                <Trash2 aria-hidden="true" />
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+  );
+}

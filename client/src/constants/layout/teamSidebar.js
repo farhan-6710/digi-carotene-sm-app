@@ -1,6 +1,6 @@
 import {
-  BriefcaseBusiness, CalendarCheck, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
-  Handshake, ListTodo, Megaphone, PhoneCall, Settings, Users,
+  BriefcaseBusiness, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
+  Handshake, House, ListTodo, Megaphone, PhoneCall, Settings, Users,
 } from "lucide-react";
 
 import { TEAM_HOME } from "@/constants/routes/authRoutes";
@@ -22,7 +22,7 @@ export const TEAM_SIDEBAR = [
   {
     heading: "",
     links: [
-      { label: "Today", to: TEAM_HOME, Icon: CalendarCheck, words: "dashboard home" },
+      { label: "Home", to: TEAM_HOME, Icon: House, words: "today dashboard" },
       { label: "Tasks", to: TASKS_PATH, Icon: ListTodo, needs: "tasks.read", words: "my tasks" },
     ],
   },

@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { Plus } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { DayPostsTable } from "@/components/posts/DayPostsTable";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { PostsFilters } from "@/components/posts/PostsFilters";
+import { PostsTable } from "@/components/posts/PostsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -20,8 +20,9 @@ import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 // The posts of one day
 export function PostsDayPage() {
   const { date } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { can } = usePermissions();
+  const canCreate = usePermissions().can("posts.create");
   const filters = usePostsFilterParams();
   const day = parsePostsDayDateParam(date);
 
@@ -40,25 +41,24 @@ export function PostsDayPage() {
     return (
       <section className="space-y-4">
         <PageHeader heading="Posts" back={back} />
-        <ErrorBanner message="That date is invalid. Pick a day from the posts calendar." />
+        <ErrorBanner message="This day does not exist. Pick one in the calendar of Posts." />
       </section>
     );
   }
 
-  if (posts.isPending || projects.isPending) return <DetailPageSkeleton back={back} />;
+  const addPath = buildAddPostsPath({ date: day, returnToDay: true });
 
   return (
     <PageContent>
       <PageHeader
         heading={format(day, "EEEE, MMMM d, yyyy")}
-        description={`Review and manage every post scheduled for ${format(day, "MMMM d")}.`}
         back={back}
         actions={
-          can("posts.create") ? (
+          canCreate ? (
             <Button asChild>
-              <Link to={buildAddPostsPath({ date: day, returnToDay: true })}>
-                <Plus />
-                Add Post
+              <Link to={addPath}>
+                <Plus aria-hidden="true" />
+                Add posts
               </Link>
             </Button>
           ) : null
@@ -70,14 +70,14 @@ export function PostsDayPage() {
       ) : null}
 
       {posts.isLoadingError || projects.isLoadingError ? null : (
-        <DayPostsTable
-          posts={filterPostsByScope(posts.data, projects.data, {
-            clientIds: filters.selectedClientIds,
-            projectIds: filters.selectedProjectIds,
-          })}
-          projects={projects.data}
-          canDelete={can("posts.delete")}
-          filters={filters}
+        <PostsTable
+          title="Posts of this day"
+          emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned for this day."}
+          emptyAction={canCreate ? { label: "Add posts", onClick: () => navigate(addPath) } : undefined}
+          posts={filterPostsByScope(posts.data ?? [], projects.data ?? [], filters)}
+          isLoading={posts.isPending || projects.isPending}
+          isOneDay
+          actions={<PostsFilters projects={projects.data ?? []} filters={filters} />}
         />
       )}
     </PageContent>

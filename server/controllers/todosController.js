@@ -10,8 +10,8 @@ const TIME_PATTERN = /^\d{1,2}:\d{2} (AM|PM)$/;
 // Why these values can't be saved, or null when they can. A value that was not sent is skipped
 function findProblem({ title, eta_date, eta_time, status }) {
   if (title !== undefined && !isFilled(title)) return "To-do title is required.";
-  if (eta_date !== undefined && !isDate(eta_date)) return "Pick an ETA date.";
-  if (eta_time !== undefined && !TIME_PATTERN.test(eta_time)) return "Pick an ETA time.";
+  if (eta_date !== undefined && !isDate(eta_date)) return "Pick a due date.";
+  if (eta_time !== undefined && !TIME_PATTERN.test(eta_time)) return "Pick a due time.";
   if (status !== undefined && !STATUSES.includes(status)) return "Pick a status from the list.";
   return null;
 }

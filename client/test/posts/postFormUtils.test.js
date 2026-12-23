@@ -2,11 +2,13 @@ import { describe, expect, test } from "vitest";
 
 import {
   findPostDateProblem,
+  isPlannedInPast,
   hasRequiredPostFields,
   moveToNextDay,
   newPostForm,
   toPostData,
   toPostForm,
+  toStatusValues,
 } from "@/utils/posts/postFormUtils";
 
 const POST = {
@@ -70,7 +72,25 @@ test("a posted date needs a time too, but may be left empty", () => {
   const withoutTime = { ...tenOn(5), time: "" };
   expect(findPostDateProblem(form)).toBeNull();
   expect(findPostDateProblem({ ...form, postedOn: null })).toBeNull();
-  expect(findPostDateProblem({ ...form, postedOn: withoutTime })).toBe("Posted on requires both date and time, or leave both empty.");
+  expect(findPostDateProblem({ ...form, postedOn: withoutTime })).toBe('Pick a day and a time for "Posted on", or clear it.');
   expect(findPostDateProblem({ ...form, postedOn: withoutTime, status: "scheduled" })).toBeNull();
-  expect(findPostDateProblem({ ...form, toBePostedOn: withoutTime })).toBe("To be posted on requires both date and time.");
+  expect(findPostDateProblem({ ...form, toBePostedOn: withoutTime })).toBe("Pick a day and a time for the post.");
+});
+
+test("an edit keeps the posted time of a post that went out between the listed times", () => {
+  const form = toPostForm({ ...POST, posted_time: "6:07 PM" });
+  expect(toPostData(form).posted).toEqual({ date: "2026-01-05", time: "6:07 PM" });
+});
+
+test("the status posted starts with the time now, and every other status clears it", () => {
+  const now = new Date(2026, 0, 6, 14, 7);
+  const form = { ...toPostForm(POST), postedOn: null };
+  expect(toStatusValues(form, "posted", now).postedOn).toEqual({ year: 2026, month: 1, day: 6, time: "2:07 PM" });
+  expect(toStatusValues({ ...form, postedOn: tenOn(5) }, "posted", now).postedOn).toEqual(tenOn(5));
+  expect(toStatusValues({ ...form, postedOn: tenOn(5) }, "approved", now).postedOn).toBeNull();
+});
+
+test("a planned time is in the past once it is over", () => {
+  expect(isPlannedInPast({ toBePostedOn: tenOn(5) }, new Date(2026, 0, 5, 10, 1))).toBe(true);
+  expect(isPlannedInPast({ toBePostedOn: tenOn(5) }, new Date(2026, 0, 5, 9, 59))).toBe(false);
 });
