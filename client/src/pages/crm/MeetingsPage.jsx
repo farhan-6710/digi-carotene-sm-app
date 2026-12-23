@@ -77,36 +77,38 @@ export function MeetingsPage() {
       {meetingsQuery.isLoadingError ? null : (
         <>
           <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
-          <DataTable
-            key={`${when}-${person}`}
-            title={MEETINGS_TEXTS[when].title}
-            count={meetingsQuery.isPending ? undefined : meetings.length}
-            actions={
-              <TableFilters
-                activeCount={person === "all" ? 0 : 1}
-                search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
-              >
-                <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
-              </TableFilters>
-            }
-            gridClass={MEETINGS_TABLE.gridClass}
-            columns={MEETINGS_TABLE.columns}
-            isLoading={meetingsQuery.isPending}
-            isEmpty={meetings.length === 0}
-            emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
-            emptyAction={
-              isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
-            }
-          >
-            {meetings.map((meeting) => (
-              <MeetingsTableRow
-                key={meeting.id}
-                meeting={meeting}
-                leaderName={memberName(meeting.owner_id)}
-                onOpen={setOpened}
-              />
-            ))}
-          </DataTable>
+          {/* At least as high as the screen: a short list must not scroll the page back and move the switch */}
+          <div className="min-h-dvh">
+            <DataTable
+              title={MEETINGS_TEXTS[when].title}
+              count={meetingsQuery.isPending ? undefined : meetings.length}
+              actions={
+                <TableFilters
+                  activeCount={person === "all" ? 0 : 1}
+                  search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
+                >
+                  <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
+                </TableFilters>
+              }
+              gridClass={MEETINGS_TABLE.gridClass}
+              columns={MEETINGS_TABLE.columns}
+              isLoading={meetingsQuery.isPending}
+              isEmpty={meetings.length === 0}
+              emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
+              emptyAction={
+                isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
+              }
+            >
+              {meetings.map((meeting) => (
+                <MeetingsTableRow
+                  key={meeting.id}
+                  meeting={meeting}
+                  leaderName={memberName(meeting.owner_id)}
+                  onOpen={setOpened}
+                />
+              ))}
+            </DataTable>
+          </div>
         </>
       )}
     </PageLayout>

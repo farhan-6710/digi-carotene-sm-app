@@ -65,44 +65,46 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
         <>
           <FollowUpsNumbers rows={rows} show={show} day={day} isLoading={dayQuery.isPending} />
           {leads && !day ? <LeadsToCheck leads={leads} scope={scope} /> : null}
-          <DataTable
-            key={`${ownerId}-${day}-${show}-${order}`}
-            title={show && !day ? FOLLOW_UPS_TITLES[show] : `To do ${dayText}`}
-            count={dayQuery.isPending ? undefined : shownRows.length}
-            actions={
-              <FollowUpsFilters
-                search={search}
-                onSearchChange={setSearch}
-                order={order}
-                onOrderChange={setOrder}
-                day={day}
-                onDayChange={setDay}
-              />
-            }
-            gridClass={gridClass}
-            columns={[
-              { label: "Lead" },
-              { label: "When" },
-              { label: "About" },
-              ...(showsOwner ? [{ label: "Owner" }] : []),
-              { label: "Actions", align: "right" },
-            ]}
-            isLoading={dayQuery.isPending}
-            isEmpty={shownRows.length === 0}
-            emptyMessage={
-              search || show ? "Nothing matches. Change the search or the filters." : `All caught up. Nothing to do ${dayText}.`
-            }
-          >
-            {shownRows.map((row) => (
-              <FollowUpsTableRow
-                key={row.id}
-                row={row}
-                ownerName={showsOwner ? memberName(row.ownerId) : null}
-                gridClass={gridClass}
-                onOpen={setOpened}
-              />
-            ))}
-          </DataTable>
+          {/* At least as high as the screen: a short list must not scroll the page back and move the numbers */}
+          <div className="min-h-dvh">
+            <DataTable
+              title={show && !day ? FOLLOW_UPS_TITLES[show] : `To do ${dayText}`}
+              count={dayQuery.isPending ? undefined : shownRows.length}
+              actions={
+                <FollowUpsFilters
+                  search={search}
+                  onSearchChange={setSearch}
+                  order={order}
+                  onOrderChange={setOrder}
+                  day={day}
+                  onDayChange={setDay}
+                />
+              }
+              gridClass={gridClass}
+              columns={[
+                { label: "Lead" },
+                { label: "When" },
+                { label: "About" },
+                ...(showsOwner ? [{ label: "Owner" }] : []),
+                { label: "Actions", align: "right" },
+              ]}
+              isLoading={dayQuery.isPending}
+              isEmpty={shownRows.length === 0}
+              emptyMessage={
+                search || show ? "Nothing matches. Change the search or the filters." : `All caught up. Nothing to do ${dayText}.`
+              }
+            >
+              {shownRows.map((row) => (
+                <FollowUpsTableRow
+                  key={row.id}
+                  row={row}
+                  ownerName={showsOwner ? memberName(row.ownerId) : null}
+                  gridClass={gridClass}
+                  onOpen={setOpened}
+                />
+              ))}
+            </DataTable>
+          </div>
         </>
       )}
       <FollowUpForms opened={opened} leadsById={leadsById} onClose={() => setOpened(null)} />

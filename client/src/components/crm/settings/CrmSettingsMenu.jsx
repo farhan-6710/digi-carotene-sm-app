@@ -4,7 +4,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
-// The list of sections: on the left on a computer, one field on a smaller screen
+// The list of sections: on the left on a computer, where it stays while the section scrolls, one field on a smaller screen
 export function CrmSettingsMenu({ sections, activeId, onSelect }) {
   const indicatorId = useId();
 
@@ -20,7 +20,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
       </div>
       <nav
         aria-label="CRM settings sections"
-        className="hidden flex-col gap-0.5 self-start rounded-xl border bg-card p-2 lg:flex"
+        className="sticky top-6 hidden flex-col gap-0.5 self-start rounded-xl border bg-card p-2 lg:flex"
       >
         {sections.map(({ id, label, Icon }) => (
           <button

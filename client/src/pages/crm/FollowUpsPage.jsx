@@ -64,11 +64,14 @@ export function FollowUpsPage() {
         ) : null
       }
     >
-      {tab === "todo" ? (
-        <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!isLoadingSettings} />
-      ) : null}
-      {tab === "activity" && !leadsQuery.isLoadingError ? <LastContactTable leads={leads} /> : null}
-      {tab === "all" ? <LeadActivitiesTable /> : null}
+      {/* At least as high as the screen: a short list must not scroll the page back and move the tabs */}
+      <div className="min-h-dvh space-y-6">
+        {tab === "todo" ? (
+          <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!isLoadingSettings} />
+        ) : null}
+        {tab === "activity" && !leadsQuery.isLoadingError ? <LastContactTable leads={leads} /> : null}
+        {tab === "all" ? <LeadActivitiesTable /> : null}
+      </div>
     </PageLayout>
   );
 }
