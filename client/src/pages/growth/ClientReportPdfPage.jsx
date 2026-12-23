@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { ReportChoices } from "@/components/growth/client-report/ReportChoices";
 import { ReportEmpty } from "@/components/growth/client-report/ReportEmpty";
 import { ReportLoading } from "@/components/growth/client-report/ReportLoading";
@@ -53,6 +54,7 @@ export function ClientReportPdfPage() {
       heading="Reports"
       description="The results of one client as a PDF, to download or to send by email."
       tabs={<ReportsTabs activeId="client-report" />}
+      actions={<AskPulseButton />}
       error={failed[0]?.error.message}
       onRetry={() => failed.forEach((query) => void query.refetch())}
     >
