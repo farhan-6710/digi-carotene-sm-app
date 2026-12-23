@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { BriefcaseBusiness, CalendarDays, Clapperboard, Funnel, ListTodo, SquareCheck } from "lucide-react";
 import { useNavigate } from "react-router";
 
@@ -40,11 +41,13 @@ export function NewMenu({ align, sideOffset, children }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {openForm === "task" ? <TaskFormSheet task={null} onClose={() => setOpenForm(null)} /> : null}
-      {openForm === "todo" ? <TodoFormSheet todo={null} onClose={() => setOpenForm(null)} /> : null}
-      {openForm === "lead" ? <LeadFormSheet lead={null} onClose={() => setOpenForm(null)} /> : null}
-      {openForm === "client" ? <ClientFormSheet client={null} onClose={() => setOpenForm(null)} /> : null}
-      {openForm === "plan" ? <ProductionPlanFormSheet plan={null} onClose={() => setOpenForm(null)} /> : null}
+      <AnimatePresence>
+        {openForm === "task" ? <TaskFormSheet key="task" task={null} onClose={() => setOpenForm(null)} /> : null}
+        {openForm === "todo" ? <TodoFormSheet key="todo" todo={null} onClose={() => setOpenForm(null)} /> : null}
+        {openForm === "lead" ? <LeadFormSheet key="lead" lead={null} onClose={() => setOpenForm(null)} /> : null}
+        {openForm === "client" ? <ClientFormSheet key="client" client={null} onClose={() => setOpenForm(null)} /> : null}
+        {openForm === "plan" ? <ProductionPlanFormSheet key="plan" plan={null} onClose={() => setOpenForm(null)} /> : null}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useIsPresent } from "framer-motion";
 
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { LeaveDialog } from "@/components/shared/LeaveDialog";
@@ -20,6 +21,7 @@ export function FormSheet({
   children,
 }) {
   const [isAsking, setIsAsking] = useState(false);
+  const isOpen = useIsPresent(); // false while the closing animation plays
 
   const askBeforeLeaving = () => {
     if (isSaving) return;
@@ -29,7 +31,7 @@ export function FormSheet({
 
   const save = (event) => {
     event.preventDefault();
-    onSave();
+    if (isOpen) onSave();
   };
 
   return (
@@ -56,7 +58,7 @@ export function FormSheet({
         </SheetContent>
       </Sheet>
       <LeaveDialog open={isAsking} onStay={() => setIsAsking(false)} onLeave={onClose} />
-      <AskBeforeLeaving hasUnsavedChanges={hasUnsavedChanges && !isSaving} />
+      <AskBeforeLeaving hasUnsavedChanges={hasUnsavedChanges && !isSaving && isOpen} />
     </>
   );
 }

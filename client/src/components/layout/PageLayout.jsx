@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -26,7 +28,7 @@ export function PageLayout({
 
       {children}
 
-      {dialog}
+      <AnimatePresence>{dialog}</AnimatePresence>
     </PageContent>
   );
 }

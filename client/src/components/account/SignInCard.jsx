@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { KeyRound } from "lucide-react";
 
 import { AccountCard } from "@/components/account/AccountCard";
@@ -30,7 +31,9 @@ export function SignInCard({ emailHelp }) {
           {buttonLabel}
         </Button>
       </AccountCard>
-      {isFormOpen ? <PasswordFormSheet title={buttonLabel} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <PasswordFormSheet title={buttonLabel} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
     </>
   );
 }

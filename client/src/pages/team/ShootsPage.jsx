@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
@@ -55,9 +56,11 @@ export function ShootsPage() {
       onRetry={() => void bookings.refetch()}
       dialog={
         <>
-          {editingBooking ? (
-            <EditShootFormSheet booking={editingBooking} onClose={() => setEditingBooking(null)} />
-          ) : null}
+          <AnimatePresence>
+            {editingBooking ? (
+              <EditShootFormSheet booking={editingBooking} onClose={() => setEditingBooking(null)} />
+            ) : null}
+          </AnimatePresence>
           <DeleteShootDialog booking={deletingBooking} onClose={() => setDeletingBooking(null)} />
           <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>

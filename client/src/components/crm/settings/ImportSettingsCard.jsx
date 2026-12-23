@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Download, Upload } from "lucide-react";
 
 import { LeadImportSheet } from "@/components/leads/LeadImportSheet";
@@ -39,7 +40,9 @@ export function ImportSettingsCard() {
           Download template
         </Button>
       </div>
-      {open ? <LeadImportSheet existingLeads={leadsQuery.data ?? NO_LEADS} onClose={() => setOpen(false)} /> : null}
+      <AnimatePresence>
+        {open ? <LeadImportSheet existingLeads={leadsQuery.data ?? NO_LEADS} onClose={() => setOpen(false)} /> : null}
+      </AnimatePresence>
     </CrmSettingsCard>
   );
 }

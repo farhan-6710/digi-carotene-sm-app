@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -80,13 +81,15 @@ export function ProjectTasksSection({ projectId, projectKind }) {
           onEditTask={(task) => setForm({ task })}
         />
       )}
-      {form ? (
-        <TaskFormSheet
-          task={form.task}
-          projectKey={encodeProjectKey(projectKind, projectId)}
-          onClose={() => setForm(null)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {form ? (
+          <TaskFormSheet
+            task={form.task}
+            projectKey={encodeProjectKey(projectKind, projectId)}
+            onClose={() => setForm(null)}
+          />
+        ) : null}
+      </AnimatePresence>
       <TaskChangeDialogs changes={changes} />
       <TaskDrawer keys={projectTasks.map((task) => task.key)} />
     </div>

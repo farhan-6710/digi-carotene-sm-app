@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { LeadNextStepDialog } from "@/components/leads/LeadNextStepDialog";
 import { LogCallSheet } from "@/components/leads/LogCallSheet";
@@ -15,16 +17,19 @@ export function FollowUpForms({ opened, leadsById, onClose }) {
 
   return (
     <>
-      {form === "log" ? <LogCallSheet lead={leadToLog} onClose={onClose} /> : null}
-      {form === "reschedule" ? (
-        <LeadNextStepDialog
-          title="Reschedule follow-up"
-          initial={{ ...quickPickValue("tomorrow"), note: row.note ?? "" }}
-          saveFollowUp={(followUp) => rescheduleFollowUp(row.id, followUp)}
-          savedText="Follow-up rescheduled."
-          onClose={onClose}
-        />
-      ) : null}
+      <AnimatePresence>
+        {form === "log" ? <LogCallSheet key="log" lead={leadToLog} onClose={onClose} /> : null}
+        {form === "reschedule" ? (
+          <LeadNextStepDialog
+            key="reschedule"
+            title="Reschedule follow-up"
+            initial={{ ...quickPickValue("tomorrow"), note: row.note ?? "" }}
+            saveFollowUp={(followUp) => rescheduleFollowUp(row.id, followUp)}
+            savedText="Follow-up rescheduled."
+            onClose={onClose}
+          />
+        ) : null}
+      </AnimatePresence>
       <CloseActivityDialog
         activity={
           form === "done"
