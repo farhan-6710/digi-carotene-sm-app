@@ -12,7 +12,7 @@ import { updatePicklistItem } from "@/services/crm/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // One value of a picklist. The label is saved when you leave the field, the rest at once.
-// readOnly: only the text. onMove: null when it can't move
+// readOnly: only the text. onMove: null when it can't move. On a phone the label has a line of its own, the rest is below
 export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onMove }) {
   const queryClient = useQueryClient();
   // The label while it is being typed. Null means it was not changed
@@ -50,7 +50,7 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
   }
 
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
+    <li className="flex flex-wrap items-center gap-x-2 gap-y-2 py-2.5 sm:gap-x-3">
       {onMove ? (
         <ReorderButtons label={item.label} isFirst={isFirst} isLast={isLast} disabled={disabled} onMove={onMove} />
       ) : null}
@@ -62,7 +62,7 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
         onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
         disabled={disabled}
         size="sm"
-        className="w-auto min-w-36 flex-1"
+        className="max-sm:-order-1 sm:w-auto sm:min-w-36 sm:flex-1"
       />
       {categories ? (
         <Select
@@ -72,7 +72,7 @@ export function PicklistItemRow({ item, isFirst, isLast, isMoving, readOnly, onM
           }
           disabled={disabled}
         >
-          <SelectTrigger size="sm" className="w-32" aria-label={`Type of ${item.label}`}>
+          <SelectTrigger size="sm" className="w-32 max-sm:min-w-0 max-sm:flex-1" aria-label={`Type of ${item.label}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

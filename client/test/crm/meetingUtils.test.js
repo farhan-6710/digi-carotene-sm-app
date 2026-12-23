@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { toMeetingFormValues, toMeetingRequest } from "@/utils/crm/meetingFormUtils";
-import { isMeetingOf, meetingDayText, meetingsOfView } from "@/utils/crm/meetingUtils";
+import { isMeetingOf, meetingDayText, meetingTimeText, meetingsOfView } from "@/utils/crm/meetingUtils";
 
 const meeting = (id, from_date, from_time, extra = {}) =>
   ({ id, from_date, from_time, status: "pending", owner_id: "a", attendee_ids: [], lead: null, ...extra });
@@ -52,5 +52,11 @@ describe("the meeting form", () => {
   test("the owner of the lead leads a new meeting, without one the user does", () => {
     expect(toMeetingFormValues({ lead: { id: "l", owner_id: "o" }, teamMemberId: "me" }).ownerId).toBe("o");
     expect(toMeetingFormValues({ teamMemberId: "me" })).toMatchObject({ leadId: "", ownerId: "me" });
+  });
+});
+
+describe("the time of a meeting", () => {
+  test("breaks only after the dash, so a time and its AM or PM stay together", () => {
+    expect(meetingTimeText({ from_time: "10:00 AM", to_time: "11:30 AM" })).toBe("10:00\u00a0AM\u00a0– 11:30\u00a0AM");
   });
 });

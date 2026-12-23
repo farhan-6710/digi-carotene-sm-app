@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { fetchLeadActivities } from "@/services/crm/leadActivitiesService";
 import { buildActivityRows } from "@/utils/crm/allActivitiesUtils";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const KINDS = ACTIVITY_KIND_OPTIONS.map((option) => option.value);
@@ -95,7 +96,7 @@ export function LeadActivitiesTable() {
               <div>
                 <span className="block">
                   {activity.date ? formatIstDate(`${activity.date}T12:00:00+05:30`) : "No day"}
-                  {activity.time ? `, ${activity.time}` : ""}
+                  {activity.time ? keepTimeTogether(`, ${activity.time}`) : ""}
                 </span>
                 <span className="block text-xs text-muted-foreground">{activity.hint}</span>
               </div>

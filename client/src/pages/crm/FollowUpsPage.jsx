@@ -51,6 +51,11 @@ export function FollowUpsPage() {
   const ownerQuery = pickedScope ? `&${FOLLOW_UPS_OWNER_PARAM}=${pickedScope}` : "";
   const tabs = FOLLOW_UPS_TABS.map((item) => ({ ...item, to: `?${FOLLOW_UPS_TAB_PARAM}=${item.id}${ownerQuery}` }));
 
+  const ownerPicker =
+    canViewAll && tab !== "all" ? (
+      <FilterSelect label="Leads of" value={scope} options={scopeOptions} onChange={setScope} disabled={isLoadingSettings} />
+    ) : null;
+
   return (
     <PageLayout
       heading="Follow-ups"
@@ -58,12 +63,10 @@ export function FollowUpsPage() {
       tabs={<PageTabs label="Follow-ups" items={tabs} activeId={tab} />}
       error={tab === "all" ? null : leadsQuery.error?.message}
       onRetry={() => void leadsQuery.refetch()}
-      actions={
-        canViewAll && tab !== "all" ? (
-          <FilterSelect label="Leads of" value={scope} options={scopeOptions} onChange={setScope} disabled={isLoadingSettings} />
-        ) : null
-      }
+      actions={ownerPicker ? <div className="max-sm:hidden">{ownerPicker}</div> : null}
     >
+      {/* On a phone the picker has its own row below the tabs, so they stand at the same place on all three */}
+      {ownerPicker ? <div className="*:w-full *:max-w-none *:text-sm sm:hidden">{ownerPicker}</div> : null}
       <div className="space-y-6">
         {tab === "todo" ? (
           <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!isLoadingSettings} />

@@ -29,7 +29,7 @@ export function ImportSettingsCard() {
       {leadsQuery.isError ? (
         <ErrorBanner message={leadsQuery.error.message} onRetry={() => void leadsQuery.refetch()} />
       ) : null}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid gap-2 sm:flex sm:flex-wrap">
         {/* Duplicate detection needs the current leads, so wait for them. */}
         <Button type="button" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setOpen(true)}>
           <Upload aria-hidden="true" />

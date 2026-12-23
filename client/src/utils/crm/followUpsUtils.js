@@ -1,6 +1,7 @@
 import { istDateString, istDueAt } from "@/utils/crm/istDateUtils";
 import { formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
 import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const DAY_MS = 86_400_000;
 
@@ -56,7 +57,7 @@ const fromMeeting = (meeting) => ({
   leadId: meeting.lead_id,
   lead: meeting.lead,
   ownerId: meeting.owner_id,
-  when: meeting.from_time,
+  when: keepTimeTogether(meeting.from_time),
   hint: "Meeting",
   note: meeting.title,
   result: meeting.description,
