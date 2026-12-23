@@ -1,0 +1,29 @@
+import { Search } from "lucide-react";
+
+import { Input } from "@/components/ui/input";
+
+// The search field above a table
+export function TableSearchInput({
+  value,
+  onChange,
+  placeholder,
+  disabled = false,
+}) {
+  return (
+    <div className="relative w-full sm:w-[220px]">
+      <Search
+        className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+        aria-hidden="true"
+      />
+      <Input
+        type="search"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        disabled={disabled}
+        className="h-9 pl-8"
+        aria-label={placeholder}
+      />
+    </div>
+  );
+}

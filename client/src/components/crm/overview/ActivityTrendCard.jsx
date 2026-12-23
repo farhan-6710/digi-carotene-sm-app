@@ -1,0 +1,77 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import {
+  ACTIVITY_BUCKET_COUNT,
+  ACTIVITY_COLUMNS,
+  ACTIVITY_GRAINS,
+  SALES_TABLE_CLASS,
+  SALES_TD_CLASS,
+  SALES_TH_CLASS,
+} from "@/constants/crm/salesOverview";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
+import { bucketStart, scopedActivityTrend } from "@/utils/crm/activityTrendUtils";
+import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+
+const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
+
+// The work of the last six days, weeks or months. It has its own range, whatever the period of the page is
+export function ActivityTrendCard({ filters }) {
+  const [grain, setGrain] = useState("month");
+  const firstDay = bucketStart(grain, ACTIVITY_BUCKET_COUNT - 1, new Date());
+  const from = new Date(`${firstDay}T00:00:00+05:30`).toISOString();
+
+  // Fetch the work since that day using the sales overview API
+  const overview = useQuery({
+    queryKey: QUERY_KEYS.SALES_OVERVIEW(from),
+    queryFn: () => fetchSalesOverview({ from }),
+    gcTime: 0,
+  });
+
+  return (
+    <section className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
+          <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
+        </div>
+        <SegmentedControl label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} size="sm" />
+      </div>
+
+      {overview.error ? (
+        <ErrorBanner message={overview.error.message} onRetry={() => void overview.refetch()} />
+      ) : null}
+
+      {overview.isLoadingError ? null : overview.isPending ? (
+        <RowsSkeleton rows={4} />
+      ) : (
+        <div className="overflow-x-auto">
+          <table className={SALES_TABLE_CLASS}>
+            <thead>
+              <tr>
+                <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
+                {ACTIVITY_COLUMNS.map((column) => (
+                  <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {scopedActivityTrend(overview.data, filters, grain, ACTIVITY_BUCKET_COUNT).map((bucket) => (
+                <tr key={bucket.label}>
+                  <td className={SALES_TD_CLASS}>{formatIstDate(`${bucket.label}T12:00:00+05:30`)}</td>
+                  {ACTIVITY_COLUMNS.map((column) => (
+                    <td key={column.key} className={SALES_TD_CLASS}>{bucket[column.key]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,34 @@
+import { TASK_PRIORITY_ORDER } from "@/constants/dashboard/teamDashboard";
+import { buildSubtaskDetailPath, buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
+import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
+import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
+
+// Highest priority first, then earliest ETA date and time.
+const compareByPriority = (a, b) =>
+  TASK_PRIORITY_ORDER[a.priority] - TASK_PRIORITY_ORDER[b.priority] ||
+  a.eta_date.localeCompare(b.eta_date) ||
+  a.eta_time.localeCompare(b.eta_time);
+
+function toItem(work, kind, label, href) {
+  return {
+    id: work.id,
+    kind,
+    label,
+    priority: work.priority,
+    priorityLabel: TASK_PRIORITY_LABELS[work.priority],
+    statusLabel: TASK_STATUS_LABELS[work.status],
+    scheduleLabel: `${work.eta_date} · ${work.eta_time}`,
+    href,
+  };
+}
+
+// Open tasks and subtasks, a subtask being a task with a parent: highest priority first, then earliest ETA.
+export function toNeedsAttentionItems(tasks) {
+  return [...tasks]
+    .sort(compareByPriority)
+    .map((task) =>
+      task.parent_id
+        ? toItem(task, "subtask", `Subtask · ${task.title}`, buildSubtaskDetailPath(task.parent_id, task.id))
+        : toItem(task, "task", `${task.projects?.project_name ?? "Task"} · ${task.title}`, buildTaskDetailPath(task.id)),
+    );
+}

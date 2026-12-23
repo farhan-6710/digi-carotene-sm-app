@@ -1,0 +1,3 @@
+// The first part of every address in the two portals
+export const TEAM_PORTAL_BASE_PATH = "/team-portal";
+export const CLIENT_PORTAL_BASE_PATH = "/client-portal";

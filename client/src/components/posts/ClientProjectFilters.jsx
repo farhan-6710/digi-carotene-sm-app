@@ -1,0 +1,59 @@
+import { useMemo } from "react";
+import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { MultiSelect } from "@/components/shared/MultiSelect";
+
+// Filters posts by client and project. Choosing clients leaves only their projects to choose
+export function ClientProjectFilters({
+  projects,
+  selectedClientIds,
+  selectedProjectIds,
+  onClientChange,
+  onProjectChange,
+}) {
+  const clientOptions = useMemo(() => {
+    const map = new Map();
+
+    for (const project of projects) {
+      if (project.clients) {
+        map.set(project.client_id, project.clients.client_name);
+      }
+    }
+
+    return [...map.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [projects]);
+
+  const projectOptions = useMemo(() => {
+    const shownProjects =
+      selectedClientIds.length > 0
+        ? projects.filter((p) => selectedClientIds.includes(p.client_id))
+        : projects;
+
+    return [...shownProjects]
+      .sort((a, b) => a.project_name.localeCompare(b.project_name))
+      .map((project) => ({
+        value: project.id,
+        label: getProjectDisplayLabel(project),
+      }));
+  }, [projects, selectedClientIds]);
+
+  return (
+    <div className="grid w-full min-w-0 gap-2 sm:w-auto sm:grid-cols-[repeat(2,minmax(11rem,14rem))]">
+      <MultiSelect
+        value={selectedClientIds}
+        onChange={onClientChange}
+        options={clientOptions}
+        placeholder="All clients"
+        emptyMessage="No clients available."
+      />
+      <MultiSelect
+        value={selectedProjectIds}
+        onChange={onProjectChange}
+        options={projectOptions}
+        placeholder="All projects"
+        emptyMessage="No projects available."
+      />
+    </div>
+  );
+}

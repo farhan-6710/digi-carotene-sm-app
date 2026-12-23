@@ -26,7 +26,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Secrets: site keys (config.php) and edge function secrets (supabase/functions/.env)
+# Secrets. config.php and supabase/functions/.env belong to the live site until go-live
 scripts/php/config.php
 .env*
 !.env.example
@@ -36,7 +36,7 @@ scripts/php/config.php
 *.private.md
 
 # Third-party reference screenshots (contain people's names; repo is public)
-src/features/crm/ref-screenshots-from-harmony/
+/ref-screenshots-from-harmony/
 
 # Replaced files awaiting review
 _to_delete/

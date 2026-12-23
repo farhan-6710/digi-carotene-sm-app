@@ -12,44 +12,57 @@ Team and client portal for Digi Carotene, a digital marketing agency.
 
 ## Stack
 
-React 19, Vite, TypeScript, Tailwind 4, shadcn/ui, Supabase, Bun. Static hosting on Hostinger; every push to `main` goes live.
+React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. The client runs on Vercel and the server on Render ([hosting](docs/DEPLOY.md)).
 
 ## Setup
 
-Needs Bun and the `php` CLI. The app reads no `.env`; its keys are in `config.php`.
+Needs only Bun. The server reads `server/.env`; the client reads no `.env`.
 
 ```bash
-bun install
+cp server/.env.example server/.env
+```
+
+Fill in the Supabase URL and publishable key (see [Keys](#keys)). The app starts without the other keys; Growth and Pulse need theirs. Then start the server:
+
+```bash
+bun install --cwd server
 ```
 
 ```bash
-cp scripts/php/config.example.php scripts/php/config.php
+bun run --cwd server dev
 ```
 
-Fill in the two `supabase_*` public keys below, then:
+And in a second terminal the client:
 
 ```bash
-bun run dev
+bun install --cwd client
 ```
+
+```bash
+bun run --cwd client dev
+```
+
+Open http://localhost:5173. Google sign-in works only on that port.
 
 ## Keys
 
 | Name | Where | Purpose | Get it from |
 |------|-------|---------|-------------|
-| `supabase_url`, `supabase_publishable_key` | `config.php` | the browser's Supabase connection (public) | Supabase → Project Settings → API |
-| `supabase_service_key` | `config.php` | secret; nothing reads it today | same page |
-| `resend_api_key`, `resend_from` | `config.php` | secret; nothing reads them today | Resend dashboard |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
+| `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
+| `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
+| `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
+| `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
-| `GEMINI_API_KEY` | edge function secret | assistant | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `META_SYSTEM_USER_TOKEN` | edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
-| `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | edge function secret (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
-| `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` | GitHub Actions secrets | deploy | Hostinger hPanel |
+| `GEMINI_API_KEY` | `server/.env`; for the live site also an edge function secret | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
+| `META_SYSTEM_USER_TOKEN` | `server/.env`; for the live site also an edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
+| `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 
-Edge function secrets: copy `supabase/functions/.env.example`, then see [DEPLOY](docs/DEPLOY.md#edge-functions).
+Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)). The old site on Hostinger has its own until it is removed.
 
 ## Database
 
-Once per machine:
+Run `bunx supabase` in the project root, next to `supabase/`, and the `db:*` scripts in `client/`. Once per machine:
 
 ```bash
 bunx supabase login
@@ -63,26 +76,34 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 
 ## Commands
 
-| Command | Does |
-|---------|------|
-| `bun run dev` | dev server at http://localhost:5173 |
-| `bun run build` | type check and build to `dist/` |
-| `bun run typecheck`, `bun run lint`, `bun test` | checks |
+| Folder | Command | Does |
+|--------|---------|------|
+| `client/` | `bun run dev` | the app at http://localhost:5173 |
+| `client/` | `bun run build` | build to `client/dist/` |
+| `server/` | `bun run dev` | the server at http://localhost:4000, with `server/.env`; restarts after a change |
+| `server/` | `bun run start` | the server as on the host, which sets the values itself |
+| both | `bun run lint`, `bun run test` | checks. They need no `.env` |
 
 ## Layout
 
 ```
-brand_manifest.ts     brand values
-public/               copied into the build as is (icons, .htaccess)
-src/                  the app: app, features, services, shared
-supabase/             migrations and two edge functions
-scripts/              PHP key loader, old migrations
+client/               the app, with its own package.json
+  brand_manifest.js   brand values
+  public/             copied into the build as is
+  src/                app, pages, components, services, hooks, utils, constants, providers, lib
+  test/               Vitest tests, one folder per area
+server/               the Express server, with its own package.json
+  index.js, app.js    opens the port; the server itself, with its routes
+  routes/ controllers/ lib/ growth/ assistant/ test/
+supabase/             migrations
+scripts/              old migrations
+vercel.json           how Vercel builds the client
 docs/                 documentation
 ```
 
 ## Docs
 
-Brand values: [brand_manifest.ts](brand_manifest.ts).
+Brand values: [client/brand_manifest.js](client/brand_manifest.js).
 
 | File | Read it for |
 |------|-------------|
@@ -91,7 +112,7 @@ Brand values: [brand_manifest.ts](brand_manifest.ts).
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | how it works, code layout, data, decisions |
 | [DESIGN](docs/DESIGN.md) | UI components and patterns |
 | [SECURITY](docs/SECURITY.md) | login, roles, access rules |
-| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, edge functions, connecting Meta and Google |
+| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, connecting Meta and Google |
 | [TASKS](docs/TASKS.md) | status and to-dos |
 
 This repository is public: never commit secrets.

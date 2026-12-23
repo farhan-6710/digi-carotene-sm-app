@@ -1,0 +1,100 @@
+import { useState } from "react";
+
+import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+// One column name, with a tooltip when it is cut off. A column that can move opens its menu with a click, a key or a
+// right-click
+export function DataTableHeaderCell({
+  column,
+  truncate,
+  canReorder,
+  canMoveLeft,
+  canMoveRight,
+  onMove,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const fullName = column.title ?? column.label;
+
+  const cellClass = cn("min-w-0", column.align === "right" && "text-right");
+
+  const labelClass = cn(truncate && "block truncate");
+
+  const openFromContextMenu = (event) => {
+    if (!canReorder) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setMenuOpen(true);
+  };
+
+  if (column.header) {
+    return <div className={cellClass}>{column.header}</div>;
+  }
+
+  if (!canReorder) {
+    return (
+      <div className={cellClass}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className={cn(labelClass, "inline-block max-w-full")}>
+              {column.label}
+            </span>
+          </TooltipTrigger>
+          <TooltipContent side="top">{fullName}</TooltipContent>
+        </Tooltip>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cellClass}>
+      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className={cn(
+                  "max-w-full rounded-sm text-left text-[11px] font-medium tracking-wide text-muted-foreground uppercase",
+                  "outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                  column.align === "right" && "ml-auto text-right",
+                  labelClass,
+                )}
+                aria-haspopup="menu"
+                aria-label={`${fullName}. Open column menu to reorder`}
+                onContextMenu={openFromContextMenu}
+              >
+                {column.label}
+              </button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="top">{fullName}</TooltipContent>
+        </Tooltip>
+        <DropdownMenuContent align="start" className="min-w-40">
+          <DropdownMenuItem
+            disabled={!canMoveLeft}
+            onSelect={() => onMove?.("left")}
+          >
+            Move left
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            disabled={!canMoveRight}
+            onSelect={() => onMove?.("right")}
+          >
+            Move right
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}

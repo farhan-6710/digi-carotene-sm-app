@@ -1,0 +1,78 @@
+import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
+import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
+import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
+import { normalizePostTime } from "@/utils/posts/postTimeUtils";
+
+// The form of a new post on this day, with the project already chosen when it is opened from one
+export function newPostForm(date, project) {
+  return {
+    projectId: project?.projectId ?? "",
+    projectName: project?.projectName ?? "",
+    postTitle: "",
+    postType: DEFAULT_POST_TYPE,
+    socials: [],
+    postLinks: {},
+    toBePostedOn: toDayAndTime(date, DEFAULT_POST_TIME),
+    postedOn: null,
+    status: DEFAULT_POST_STATUS,
+  };
+}
+
+// The form of a saved post
+export function toPostForm(post) {
+  const [year, month, day] = post.to_be_posted_date.split("-").map(Number);
+  const projectName = post.project_name ?? "Unknown project";
+
+  return {
+    projectId: post.project_id,
+    projectName: post.client_name ? `${projectName} (${post.client_name})` : projectName,
+    postTitle: post.post_title ?? "",
+    postType: post.post_type,
+    socials: post.socials ?? [],
+    postLinks: post.post_links ?? {},
+    toBePostedOn: { year, month, day, time: normalizePostTime(post.to_be_posted_time) },
+    postedOn: toPostDateTimeValue(post.posted_date, post.posted_time),
+    status: post.status,
+  };
+}
+
+const toDayAndTime = (date, time) => ({
+  year: date.getFullYear(),
+  month: date.getMonth() + 1,
+  day: date.getDate(),
+  time,
+});
+
+// The same post one day later. It keeps the time and clears the posted date
+export function moveToNextDay(form) {
+  const { year, month, day, time } = form.toBePostedOn;
+  return { ...form, toBePostedOn: toDayAndTime(new Date(year, month - 1, day + 1), time), postedOn: null };
+}
+
+// Save is possible once a project, a day and a time are set
+export function hasRequiredPostFields({ projectId, toBePostedOn }) {
+  return Boolean(projectId && toBePostedOn?.time.trim());
+}
+
+// Why the dates can't be sent, or null. The server checks everything else
+export function findPostDateProblem({ toBePostedOn, status, postedOn }) {
+  if (!toDateAndTime(toBePostedOn)) return "To be posted on requires both date and time.";
+  if (status === "posted" && postedOn && !toDateAndTime(postedOn)) {
+    return "Posted on requires both date and time, or leave both empty.";
+  }
+  return null;
+}
+
+// What the server saves. It checks every value
+export function toPostData(form) {
+  return {
+    projectId: form.projectId,
+    postTitle: form.postTitle.trim() || null,
+    postType: form.postType,
+    socials: form.socials.length > 0 ? form.socials : null,
+    postLinks: form.postLinks,
+    toBePostedOn: toDateAndTime(form.toBePostedOn),
+    posted: form.status === "posted" ? toDateAndTime(form.postedOn) : null,
+    status: form.status,
+  };
+}

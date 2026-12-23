@@ -1,0 +1,85 @@
+import { isId, isIdList } from "../lib/checkId";
+import { getAllRows } from "../lib/getAllRows";
+import { saveAdminsOnPlan } from "../lib/planAdmins";
+import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/planColumns";
+import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/planContentColumns";
+
+const TABLE = "production_plans";
+
+// Get the user's own plans, latest shoot first. ?client_id= gets those of one client.
+// Row level security picks them: all for an admin, for others those they manage, shoot or work on,
+// and for a client their own
+export async function getProductionPlans(req, res) {
+  const { client_id } = req.query;
+  if (client_id !== undefined && !isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
+
+  const query = res.locals.supabase
+    .from(TABLE)
+    .select(PLAN_COLUMNS)
+    .order("shoot_date", { ascending: false })
+    .order("id");
+  if (client_id) query.eq("client_id", client_id);
+  res.json(await getAllRows(query));
+}
+
+// Get one plan with its contents, oldest first
+export async function getProductionPlan(req, res) {
+  const { data } = await res.locals.supabase
+    .from(TABLE)
+    .select(`${PLAN_COLUMNS}, contents:${CONTENT_TABLE} ( ${CONTENT_COLUMNS} )`)
+    .eq("id", req.params.id)
+    .order("created_at", { referencedTable: "contents" })
+    .maybeSingle()
+    .throwOnError();
+  if (!data) return res.status(404).json(PLAN_NOT_FOUND);
+  res.json(data);
+}
+
+// Create a plan, then put the admins on its team
+export async function createProductionPlan(req, res) {
+  const problem = findPlanProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const { supabase } = res.locals;
+  const { data } = await supabase.from(TABLE).insert(toPlanColumns(req.body)).select("id").single().throwOnError();
+  await saveAdminsOnPlan(supabase, data.id, req.body);
+  res.status(201).json(data);
+}
+
+// Update a plan, then put the admins on its team
+export async function updateProductionPlan(req, res) {
+  const problem = findPlanProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const { supabase } = res.locals;
+  const { id } = req.params;
+  const { data } = await supabase
+    .from(TABLE)
+    .update(toPlanColumns(req.body))
+    .eq("id", id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(PLAN_NOT_FOUND);
+  await saveAdminsOnPlan(supabase, id, req.body);
+  res.json({ success: true });
+}
+
+// Delete a plan with its contents and team. Its shoots and the posts made from it stay
+export async function deleteProductionPlan(req, res) {
+  await deleteByIds([req.params.id], res);
+}
+
+// Delete several plans at once: { ids }
+export async function deleteProductionPlans(req, res) {
+  const { ids } = req.body;
+  if (!isIdList(ids) || !ids.length) {
+    return res.status(400).json({ error: "Pick plans from the list." });
+  }
+  await deleteByIds(ids, res);
+}
+
+async function deleteByIds(ids, res) {
+  const { data } = await res.locals.supabase.from(TABLE).delete().in("id", ids).select("id").throwOnError();
+  if (!data.length) return res.status(404).json(PLAN_NOT_FOUND);
+  res.json({ success: true });
+}

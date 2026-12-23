@@ -1,0 +1,34 @@
+// The ids of the people named with @Name in a message. When names overlap, the longest wins
+export function extractMentionedIds(body, targets) {
+  const mentionedTeamMemberIds = new Set();
+  const mentionedClientIds = new Set();
+
+  if (!body.trim() || targets.length === 0) {
+    return { mentionedTeamMemberIds: [], mentionedClientIds: [] };
+  }
+
+  const sorted = [...targets].sort((a, b) => b.name.length - a.name.length);
+  const escaped = sorted.map((target) =>
+    target.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+  const regex = new RegExp(
+    `@(?:${escaped.join("|")})(?=\\s|$|[.,!?;:])`,
+    "g",
+  );
+
+  for (const match of body.matchAll(regex)) {
+    const token = match[0].slice(1);
+    const target = sorted.find((item) => item.name === token);
+    if (!target) continue;
+    if (target.kind === "client") {
+      mentionedClientIds.add(target.id);
+    } else {
+      mentionedTeamMemberIds.add(target.id);
+    }
+  }
+
+  return {
+    mentionedTeamMemberIds: [...mentionedTeamMemberIds],
+    mentionedClientIds: [...mentionedClientIds],
+  };
+}

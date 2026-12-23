@@ -1,0 +1,24 @@
+import { ACCOUNT_API } from "@/constants/api-addresses/accountApi";
+import { ASSISTANT_API } from "@/constants/api-addresses/assistantApi";
+import { CRM_API } from "@/constants/api-addresses/crmApi";
+import { GROWTH_API } from "@/constants/api-addresses/growthApi";
+import { MESSAGES_API } from "@/constants/api-addresses/messagesApi";
+import { PEOPLE_API } from "@/constants/api-addresses/peopleApi";
+import { POSTS_API } from "@/constants/api-addresses/postsApi";
+import { PRODUCTION_API } from "@/constants/api-addresses/productionApi";
+import { PROJECTS_API } from "@/constants/api-addresses/projectsApi";
+import { TASKS_API } from "@/constants/api-addresses/tasksApi";
+
+// The address and method of every request to our server, one file for each area in api-addresses/
+export const API_URL = {
+  ...ACCOUNT_API,
+  ...PEOPLE_API,
+  ...PROJECTS_API,
+  ...POSTS_API,
+  ...PRODUCTION_API,
+  ...MESSAGES_API,
+  ...CRM_API,
+  ...TASKS_API,
+  ...GROWTH_API,
+  ...ASSISTANT_API,
+};

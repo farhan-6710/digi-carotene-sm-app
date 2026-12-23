@@ -1,0 +1,42 @@
+import { format } from "date-fns";
+
+import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+
+export function formatAssignmentDate(value) {
+  if (!value) {
+    return "—";
+  }
+
+  return format(new Date(value), "MMM d, yyyy");
+}
+
+export function formatAssignmentPeriod(startedAt, endedAt) {
+  const start = formatAssignmentDate(startedAt);
+
+  if (!endedAt) {
+    return `${start} → not ended yet`;
+  }
+
+  return `${start} → ${formatAssignmentDate(endedAt)}`;
+}
+
+export function getAssignmentProjectName(assignment) {
+  const projectName = assignment.projects?.project_name ?? "Unknown project";
+  const clientName = assignment.projects?.clients?.client_name;
+
+  return clientName ? `${projectName} (${clientName})` : projectName;
+}
+
+export function getAssignmentKindMeta(assignment) {
+  return projectKindLabel(assignment.project_kind);
+}
+
+export function getManagedProjectKindMeta(project) {
+  return `${projectKindLabel(project.project_kind)} · Project manager`;
+}
+
+export function getAssignmentPlanName(assignment) {
+  const planName = assignment.production_plans?.plan_name ?? "Unknown plan";
+  const clientName = assignment.production_plans?.clients?.client_name;
+  return clientName ? `${planName} (${clientName})` : planName;
+}

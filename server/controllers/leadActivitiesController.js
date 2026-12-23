@@ -1,0 +1,88 @@
+import { getAllRows } from "../lib/getAllRows";
+
+// The table of each kind of activity, and the status that means done. An attachment is never open
+const KINDS = {
+  call: { table: "lead_calls", done: "completed" },
+  meeting: { table: "lead_meetings", done: "completed" },
+  task: { table: "lead_tasks", done: "completed" },
+  follow_up: { table: "lead_follow_ups", done: "done" },
+  attachment: { table: "lead_attachments" },
+};
+
+const NOT_FOUND = { error: "This entry was not found, or you can't change it." };
+
+// For router.param("kind", checkKind): the kind in the address must be one of these
+export function checkKind(_req, res, next, kind) {
+  if (!Object.hasOwn(KINDS, kind)) return res.status(404).json({ error: "This address does not exist." });
+  next();
+}
+
+// Get the tasks, meetings and calls of every lead the user may see, for the Work panel in the header
+export async function getLeadActivities(_req, res) {
+  const { supabase } = res.locals;
+  const [tasks, meetings, calls] = await Promise.all([
+    getAllRows(
+      supabase
+        .from("lead_tasks")
+        .select("id, lead_id, title, status, priority, eta_date, eta_time, lead:leads!lead_id ( name )")
+        .order("created_at", { ascending: false })
+        .order("id"),
+    ),
+    getAllRows(
+      supabase
+        .from("lead_meetings")
+        .select("id, lead_id, title, status, venue, from_date, from_time, lead:leads!lead_id ( name )")
+        .order("from_date")
+        .order("id"),
+    ),
+    getAllRows(
+      supabase
+        .from("lead_calls")
+        .select("id, lead_id, title, status, duration_minutes, start_date, start_time, lead:leads!lead_id ( name )")
+        .order("start_date")
+        .order("id"),
+    ),
+  ]);
+  res.json({ tasks, meetings, calls });
+}
+
+// Get every meeting with a lead that is not deleted, for the Meetings page
+export async function getLeadMeetings(_req, res) {
+  const query = res.locals.supabase
+    .from("lead_meetings")
+    .select(
+      `id, lead_id, title, status, from_date, from_time, to_time, venue, meeting_link, owner_id, attendee_ids,
+      lead:leads!inner ( name, stage )`,
+    )
+    .is("lead.deleted_at", null)
+    .order("from_date", { ascending: false })
+    .order("id");
+  res.json(await getAllRows(query));
+}
+
+// Mark an activity as done: { status: "completed" }. Doing it twice does no harm
+export async function updateLeadActivityStatus(req, res) {
+  const { table, done } = KINDS[req.params.kind];
+  if (req.body.status !== "completed" || !done) return res.status(400).json({ error: "Pick a status from the list." });
+
+  const { data } = await res.locals.supabase
+    .from(table)
+    .update({ status: done })
+    .eq("id", req.params.id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json({ success: true });
+}
+
+// Delete an activity
+export async function deleteLeadActivity(req, res) {
+  const { data } = await res.locals.supabase
+    .from(KINDS[req.params.kind].table)
+    .delete()
+    .eq("id", req.params.id)
+    .select("id")
+    .throwOnError();
+  if (!data.length) return res.status(404).json(NOT_FOUND);
+  res.json({ success: true });
+}

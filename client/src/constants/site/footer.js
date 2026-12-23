@@ -1,0 +1,26 @@
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { BRAND } from "@/constants/shared/brand";
+
+export const footerCompanyLinks = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/#services" },
+  { label: "Contact Us", to: "/#contact" },
+];
+
+export const footerPortalLinks = [
+  { label: "Dashboard", to: buildAuthUrl(AUTH_FORM_TYPES.login) },
+];
+
+export const socialLinks = [
+  { platform: "facebook", href: BRAND.socials.facebook, label: "Facebook" },
+  { platform: "instagram", href: BRAND.socials.instagram, label: "Instagram" },
+  { platform: "linkedin", href: BRAND.socials.linkedin, label: "LinkedIn" },
+];
+
+export const PUBLIC_INPUT_CLASS =
+  "mt-2 h-10 w-full rounded-lg border border-border/60 bg-background px-3 text-sm text-foreground shadow-xs transition placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:bg-muted/40 dark:border-input";
+
+export const PUBLIC_TEXTAREA_CLASS =
+  "mt-2 w-full rounded-lg border border-border/60 bg-background px-3 py-2 text-sm text-foreground shadow-xs transition placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:bg-muted/40 dark:border-input resize-none";

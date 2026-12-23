@@ -1,0 +1,16 @@
+import { describe, expect, test } from "vitest";
+
+import { formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
+import { formatNumber, formatPercent } from "@/utils/growth/shared/formatters";
+
+describe("formatGoogleKpiValue", () => {
+  test("shows a dash for missing values", () => {
+    expect(formatGoogleKpiValue("number", null, "INR")).toBe("—");
+    expect(formatGoogleKpiValue("percent", Number.NaN, "INR")).toBe("—");
+  });
+
+  test("formats by kind", () => {
+    expect(formatGoogleKpiValue("percent", 12.5, "INR")).toBe(formatPercent(12.5));
+    expect(formatGoogleKpiValue("number", 1234, "INR")).toBe(formatNumber(1234));
+  });
+});

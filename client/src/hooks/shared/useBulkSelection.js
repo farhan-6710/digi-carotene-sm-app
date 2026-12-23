@@ -1,0 +1,57 @@
+import { useCallback, useMemo, useState } from "react";
+
+// The rows that are ticked. allVisibleIds: the rows of the filtered list. A row that leaves the list, after a filter or a
+// delete, is no longer ticked
+export function useBulkSelection(allVisibleIds) {
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  const visibleSet = useMemo(
+    () => new Set(allVisibleIds.filter(Boolean)),
+    [allVisibleIds],
+  );
+
+  const visibleSelectedIds = useMemo(
+    () => selectedIds.filter((id) => visibleSet.has(id)),
+    [selectedIds, visibleSet],
+  );
+
+  const isSelected = useCallback(
+    (id) => visibleSelectedIds.includes(id),
+    [visibleSelectedIds],
+  );
+
+  const toggle = useCallback((id) => {
+    if (!id) return;
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((row) => row !== id)
+        : [...current, id],
+    );
+  }, []);
+
+  const allVisibleSelected =
+    allVisibleIds.length > 0 &&
+    allVisibleIds.every((id) => visibleSelectedIds.includes(id));
+
+  const toggleAllVisible = useCallback(() => {
+    setSelectedIds((current) => {
+      const everySelected =
+        allVisibleIds.length > 0 &&
+        allVisibleIds.every((id) => current.includes(id));
+      return everySelected ? [] : [...allVisibleIds];
+    });
+  }, [allVisibleIds]);
+
+  const clear = useCallback(() => {
+    setSelectedIds([]);
+  }, []);
+
+  return {
+    selectedIds: visibleSelectedIds,
+    isSelected,
+    toggle,
+    toggleAllVisible,
+    clear,
+    allVisibleSelected,
+  };
+}

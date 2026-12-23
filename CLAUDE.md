@@ -1,22 +1,26 @@
 # Digi Carotene
 
-Team and client portal for a digital marketing agency. React 19, Vite, TypeScript, Supabase, shadcn/ui, Bun.
+Team and client portal for a digital marketing agency. React 19, Vite, Supabase, shadcn/ui, Bun.
+
+Two plain JavaScript apps: `client/` (React, axios, TanStack Query) and `server/` (Express). Every area goes through the server; the client never talks to Supabase. Work on the `dev` branch, without database changes until the [go-live](docs/TASKS.md#next-go-live) is done. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
 
 @docs/RULES.md
 
 ## Commands
 
-`bun run dev` · `bun run build` · `bun run lint` · `bun run typecheck` · `bun test`
+In `client/`: `bun run dev` · `bun run build` · `bun run lint` · `bun run test`
+
+In `server/`: `bun run dev` · `bun run lint` · `bun run test`
 
 ## Read when needed
 
-- Brand values (name, copy, colours, contact): brand_manifest.ts
+- Brand values (name, copy, colours, contact): client/brand_manifest.js
 - What the product does: docs/PRD.md
 - How it works, code layout, data, decisions, gotchas: docs/ARCHITECTURE.md
 - UI work: docs/DESIGN.md
 - Login, roles, RLS: docs/SECURITY.md
 - Keys, setup, commands: README.md
-- Hosting, deploys, migrations, edge functions, Meta and Google setup: docs/DEPLOY.md
+- Hosting, deploys, migrations, Meta and Google setup: docs/DEPLOY.md
 - Status and to-dos: docs/TASKS.md
 - Manager specs (never edit): docs/product/
 

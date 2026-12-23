@@ -1,62 +1,72 @@
 # Tasks
 
-Last updated: 2026-12-18 IST. Update after every change, with the date and time. History is in `git log`.
+Only what is left. Update after every change. History is in `git log`.
 
-## Now
+Last updated: 2026-12-23 IST.
 
-- After the simplification refactor is live: delete the old `assistant` edge function. Until then the live site still uses it.
-- Tasks UI redesign: shell, All tasks, My Tasks, drawer and task page are live. Dialogs (step 4) not started.
-- Database: migrations through `133` applied; `134` (delete shoot bookings) is written, not applied. Until then Delete on a shoot shows an error. Check the first manager and sales logins when they are added.
+## Next: go live
 
-## Waiting on the owner
+- [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server))
+- [ ] Owner: go live on Vercel Hobby for now (decided 2026-12-23). It is for non-commercial use only, so move to Pro later
+- [ ] Owner: `GEMINI_API_KEY`, `RESEND_API_KEY` and `EMAIL_FROM` in `server/.env`, and later on Render ([keys](../README.md#keys)). Without them Pulse does not answer and nothing is emailed
+- [ ] The signed-in check below
+- [ ] 8. Go live on Vercel and Render ([steps](./DEPLOY.md#the-server)), then remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
+- [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
+- [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-go-live))
 
-- [ ] Supabase: sign up once with a new email to check the confirmation email arrives (Resend as custom SMTP, `/auth?form-type=login` allow-listed). Then review existing users.
-- [ ] Check the Tasks page on the live site, including the redesigned shell, lists, drawer and task page. Tell Sai what changed: people "dependencies" became followers, clients are never assignees, clients see only tasks marked visible to them, and emoji reactions were left out.
-- [ ] Signed-in check of the CRM screens and restyled tables.
-- [ ] Delete the Hostinger crons. Keep `public_html/php/config.php`.
-- [ ] Google Ads: set the four Google secrets before connecting the first account ([DEPLOY.md](./DEPLOY.md#connect-google-ads)).
+## The signed-in check
 
-## Done
+One round with real logins, on test records and a test Growth account: the database is live. Growth needs the Meta key, Pulse and emails need the keys above, and emails also the owner's OK to send.
 
-| When (IST) | What |
-|------------|------|
-| 2026-12-18 18:05 | Shoot bookings: Edit (time while upcoming, notes always) and Delete buttons on every row for admins and managers. CRM: optional note on each follow-up (column existed since `084`). Tasks: period filter in the header of My Tasks and All tasks, This Month by default |
-| 2026-12-18 | Tasks: My Tasks now uses the All tasks List and Board (`TasksWorkspace`), scoped to the person (view as kept). Its old section list, calendar move menu and "clear for today" line are gone. Boards show every status column, Done and Cancelled included, with no Status filter. List rows drag between Status, Priority and Due groups. Not yet checked in a browser |
-| 2026-12-17 19:19 | My Tasks has a List / Board switch (`?view=board`); its board shows the open-status columns |
-| 2026-12-17 19:15 | Checklist items private to whoever added them: migration `133` applied, panel says "Only you see these" |
-| 2026-12-17 18:25 | Audit Low items (local, not pushed): reloads keep content app-wide (`useFetch` `isRefreshing`); "Add …" button on empty tables; Phantom skips its block merge if phantom-ui internals change; no types or constants left in `.tsx`; seven single-feature files moved from `shared/` into their feature |
-| 2026-12-17 18:16 | App-wide states (local, not pushed): lists are hidden instead of saying "No … yet" when their load fails; option lists toast a failed load and retry; Manage Accounts, client project tasks, the client Growth gate and subtask assignees show their load errors; task screens use skeletons; raw database errors are reworded |
-| 2026-12-17 17:58 | Tasks pending states (local, not pushed): a background refetch keeps lists on screen instead of a spinner or skeleton; checklist, dependency, attachment, menu, title, priority, lifecycle, My Tasks move and Board drag show a spinner while saving |
-| 2026-12-17 17:48 | Fix (local, not pushed): **Add Subtask** button crashed the app ("reading 'trim'") since `c92bae5`: the click event reached `openAdd` as form values. Task management wiring audited after the refactors; nothing else broken |
-| 2026-12-17 15:58 | Simplification refactor: edge functions cut to two small proxies (`gemini-proxy` and `growth-proxy` deployed, Pulse checked), shared project and Growth code, 7 docs, strict sandbox for Claude Code |
-| 2026-12-17 15:17 | **Confirm email** is on in Supabase (checked) |
-| 2026-12-17 15:15 | Team roles enforced in the database: migrations `131` and `132` applied, `growth-proxy` redeployed. Checked live with one login of each kind in use (admin, SM executive, editor, client, unlinked) and logged out. No manager or sales login exists yet; those roles were tested only in a local copy |
-| 2026-12-17 | Unused root `.env` and `.env.local` removed; `VITE_*` GitHub secrets deleted |
-| 2026-12-17 13:47 | `growth-proxy` token fix deployed and live site updated (`e6bba96`) |
-| 2026-12-17 13:23 | Growth tokens out of the database: migration `130` applied; calls go through `growth-proxy`. Checked with Meta ads and Instagram; Facebook Pages and Google Ads are untested, as none are connected |
-| 2026-12-17 13:19 | Deploys resumed; redesign, website leads and Growth proxy live (`6805a1d`) |
-| 2026-12-17 | Website leads: migration `129` applied, test leads deleted, new Apps Script in place and `migrateOldTabs` run (confirmed by the owner). Site forms call `submit_website_lead`; every lead is also copied to the Google Sheet |
-| 2026-12-17 | `supabase_publishable_key` set in local and server `config.php` |
-| 2026-12-15 | Task manager phases 0–9 and 11 (migrations `113`–`128`) |
+**Logins:** admin (A), project manager (M), SM executive (E), sales manager (SM), sales executive (SE), client (C), a second client, a client without any work, and a new email address. The manager and sales roles were tested only in a local copy.
 
-## Planned
+**On every list:** open it, add, edit, delete, and bulk delete where the page has it. A delete from a record's own page goes back to the list.
 
-Nothing here starts unasked. Task spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.
+1. [ ] **Sign in:** Google and password; sign up with the new email, and see that the confirmation email arrives; open a reset and an invite email on another device; two tabs; sign out; the Account page. After an hour, Tasks, chat, attachments, Pulse and Growth still work.
+2. [ ] **Clients and team** (A, and one other role): a login linked by email; the second question for a member who still has work; assign and end projects; client history and sales history; the client and member pickers in other areas; the client portal.
+3. [ ] **Projects,** all three kinds (A, M, E): close and reopen; the team after an edit; assign and end from the team member page; M hands a project over; E changes the social links; the project page with its posts; the client portal; the project pickers in posts and tasks.
+4. [ ] **Posts** (A, M, E): calendar, list, day and post page; several days at once; the status on the dashboard; a backdated post by E, approved and rejected by A and by M; reports, analytics and the client portal still show posts.
+5. [ ] **Production plans and shoots** (A, M, C): content: add, edit, duplicate, delete, each approval by the person who may give it, "Shoot completed", move to posts, the post page of moved content; assign and end from the team member page; C approves content, books and cancels a shoot; A and M edit, complete, cancel and delete one; two people book the same time.
+6. [ ] **Share links** (A, M): copy the link of a project and of a plan twice (the same link) and open both in a private window; a link that was sent out before; no button for anyone else.
+7. [ ] **Notifications and to-dos** (A, M): the number on the bell, dismiss, approve and reject; a new task and a new approval request reach another member; to-dos on the dashboard and in the Work panel: add, edit, complete, search, delete.
+8. [ ] **Chat** (A, M, a team member, C): project chat: write, mention, edit, delete, refresh; the chat window in both portals: three tabs, the number on the icon, open a row, hide a row; the chat of a task, with a reply and a file.
+9. [ ] **Dashboard, Analytics, Reports** (A, M, E, someone in sales): the numbers against the Posts, Clients and Projects pages; the status of a post of today; Needs Attention; the lead cards; every Analytics tab; a report of a month with several statuses, and its link in another tab.
+10. [ ] **Task lists** (A, M, E): All tasks, My Tasks and a teammate's; every filter, saved views, search; quick add, duplicate; status from the buttons, the board and the list, with a reviewer, a reason, open subtasks and blockers; drag rows and cards; an overdue task to another day; every bulk action and "Undo"; tasks on the project page, in the Work panel and in Needs Attention; two people edit the same task.
+11. [ ] **One task,** page and drawer (A, M, E, C): open by key, by link and with J and K; title and priority with "Undo"; subtasks from the quick line and the dialog; checklist, also an item turned into a subtask; blockers; activity; a task key in a comment and in project chat; the client's list, task and subtask pages.
+12. [ ] **Comments, files, live updates** (A, M, E, C): write, mention, reply, edit and delete; the unread number in the list, and that it goes away; several files on a task and on a comment, one over 50 MB, then open, download and delete them; two people with the same task open see each other's changes without a reload, also after the laptop was asleep.
+13. [ ] **Leads,** list and board (A, SM, SE): duplicates; drag a card, to Lost and to Won too; every bulk action and restore; merge; saved views and columns; import a small file in all three duplicate modes, export; then edit, move, merge and remove from the lead page.
+14. [ ] **Lead page, Today, Meetings** (A, SM, SE): add a note, call, meeting and task; edit and delete a note of your own and of someone else; mark as done, reschedule, first contact; Today for everyone, one person and another day; convert a lead with a first project and an invite, and link one to a client that exists; the Activities tab of the Work panel; the sales history on the client page.
+15. [ ] **CRM settings, Overview, audit log** (A, SM, SE): save, rename, reorder and switch off on test values, and put them back; a test rule; the alert switch; Overview for several periods and owners; the filters and pages of the audit log; the lead cards and the badge on Today.
+16. [ ] **Growth accounts** (A, E, C; someone in sales may do none of it): connect an Instagram, a Facebook and a Meta Ads account, and one that exists already; edit and remove one, and the account choices and links after it. Refetch and compare with Meta; cancel halfway, close the tab halfway, then look at the old numbers; two people Refetch the same account. Google Ads when its keys are there.
+17. [ ] **Growth numbers** (A, E, C, in both portals): the campaign list for several periods against Meta and Google (totals can be higher than on the old site, which stopped at 1,000 rows); a campaign, ad set and ad, with previous and next, and their age, gender and placement; the overview, posts, followers and one post with previous and next, for several periods, on Instagram and Facebook; a Facebook Page for this month and for 90 days; a PDF for organic and for ads.
+18. [ ] **Learning** (A, E, C; opening a tab saves its settings): the tab of a campaign, ad set and ad; propose a benchmark as E and as C, approve and reject it as A, save one directly, "Dismiss", the history.
+19. [ ] **Pulse** (A, E, C; someone in sales may not ask): the suggestions; a question about an account, a campaign, an ad set, an ad and a post, and the numbers against the page; a link in an answer; a second question; close the panel or go to another page while it answers; "Start a new chat" while it answers.
+20. [ ] **Emails:** a meeting with two attendees, and one that ends on the next day, with the calendar file opened in Gmail and Outlook (A, SE); a report to two addresses (A, E). SE may send no report, and E no meeting.
+21. [ ] **Client portal** (C): the numbers on the dashboard and the account page, upcoming posts, projects of all three kinds, posts, plans; tasks and Growth open; the client without any work; sign out and in as the second client.
 
-| Task phase | Scope |
-|------------|-------|
-| 10 (parked) | Inbox: done and snooze, more notification types, automatic followers |
-| 12 (parked) | Scheduled jobs: due reminders, overdue escalation at 0 / 24 / 48 / 72 h, 09:30 summary in the app |
+## Owner, not needed for go-live
+
+- [ ] Google Ads: get the four Google keys before connecting the first account ([how](./DEPLOY.md#connect-google-ads)).
+- [ ] Review the existing users.
+- [ ] Tell Sai what changed in Tasks: people "dependencies" became followers, clients are never assignees, clients see only tasks marked visible to them, and emoji reactions were left out.
+- [ ] The team's Account page shows the same made-up department, bio, numbers and certificates to everyone (`client/src/constants/account/teamAccount.js`): decide what it should show.
+
+## After go-live
+
+- [ ] Tasks redesign, step 4: dialogs.
+- [ ] Reduced motion for the Framer Motion transitions.
+- [ ] Brand audience, voice, touch icon, theme colour and share image, `TBD` in the brand manifest.
+- [ ] Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
+
+**Later task phases.** Nothing here starts unasked. Spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.
+
+| Phase | Scope |
+|-------|-------|
+| 10 | Inbox: done and snooze, more notification types, automatic followers |
+| 12 | Scheduled jobs: due reminders, overdue escalation at 0 / 24 / 48 / 72 h, 09:30 summary in the app |
 | 13 | Calendar and timeline |
 | 14 | Capacity (10:00–19:00 IST, Mon–Sat, 7 h a day) and workload grid |
 | 15 | Recurring tasks and templates |
 | 16 | Time tracking, one timer per user |
 | 17 | Automations |
 | 18 | Reports: on-time rate, throughput, ageing, CSV |
-
-- Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
-
-## Known gaps
-
-- Reduced motion covers CSS animations and the theme toggle, not the Framer Motion transitions.
-- Brand audience, voice, touch icon, theme colour and share image are `TBD` in `brand_manifest.ts`.

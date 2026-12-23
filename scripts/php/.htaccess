@@ -1,6 +1,0 @@
-# Block the folder (config.php holds the keys); allow only the public config loader.
-Require all denied
-
-<Files "public-config.php">
-  Require all granted
-</Files>

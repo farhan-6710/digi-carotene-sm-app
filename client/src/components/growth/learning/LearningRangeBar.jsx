@@ -1,0 +1,28 @@
+import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learning";
+import { Button } from "@/components/ui/button";
+
+// Range note and 7 / 14 / 30 day buttons above the KPI cards
+export function LearningRangeBar({ rangeNote, rangeDays, onRangeDaysChange }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="text-sm text-muted-foreground">
+        {rangeNote}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {LEARNING_RANGE_OPTIONS.map((opt) => (
+          <Button
+            key={opt.days}
+            type="button"
+            size="sm"
+            variant={rangeDays === opt.days ? "default" : "outline"}
+            aria-pressed={rangeDays === opt.days}
+            className="rounded-full"
+            onClick={() => onRangeDaysChange(opt.days)}
+          >
+            {opt.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}

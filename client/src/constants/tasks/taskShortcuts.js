@@ -1,0 +1,11 @@
+// Every task keyboard shortcut. The `?` sheet lists these; none fire while typing or with a dialog open
+export const TASK_SHORTCUTS = [
+  { keys: ["Q", "C"], description: "Quick add a task", scope: "Anywhere" },
+  { keys: ["Ctrl/⌘", "K"], description: "Search tasks", scope: "Anywhere" },
+  { keys: ["?"], description: "Show this list of shortcuts", scope: "Anywhere" },
+  { keys: ["J"], description: "Open the next task", scope: "Task drawer" },
+  { keys: ["K"], description: "Open the previous task", scope: "Task drawer" },
+  { keys: ["Esc"], description: "Close the drawer, a dialog or search", scope: "Dialogs" },
+];
+
+export const SHORTCUTS_HELP_KEY = "?";

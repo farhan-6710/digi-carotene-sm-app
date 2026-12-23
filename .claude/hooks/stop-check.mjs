@@ -6,7 +6,7 @@ import path from "node:path";
 
 const MAX_LINES = 120;
 const SOURCE = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
-const EXEMPT = /(^|\/)(src\/shared\/ui\/[a-z][^/]*\.tsx|[^/]+\.test\.tsx?)$|^_to_delete\//;
+const EXEMPT = /(^|\/)(src\/(shared|components)\/ui\/[a-z][^/]*\.[jt]sx|[^/]+\.test\.[jt]sx?)$|^_to_delete\//;
 
 const input = JSON.parse(readFileSync(0, "utf8") || "{}");
 if (input.stop_hook_active) process.exit(0);
@@ -52,7 +52,7 @@ for (const [dir, files] of packages) {
   const manifest = path.join(dir, "package.json");
   if (!existsSync(manifest) || !isInstalled(dir)) continue;
   if (JSON.parse(readFileSync(manifest, "utf8")).scripts?.typecheck) run(dir, ["run", "typecheck"]);
-  const lintable = files.filter((name) => /\.tsx?$/.test(name));
+  const lintable = files.filter((name) => /\.[jt]sx?$/.test(name));
   if (lintable.length === 0) continue;
   run(dir, ["x", "eslint", ...lintable.map((name) => path.relative(dir, path.join(root, name)))]);
 }

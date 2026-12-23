@@ -1,0 +1,50 @@
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "react-router";
+
+import { PageContent } from "@/components/layout/PageContent";
+import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
+import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
+import { DetailPageLoading } from "@/components/shared/DetailPageLoading";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchSharedProject } from "@/services/share/shareService";
+import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
+
+// A social media project for a guest with a share link: its details and posts, view only
+export function SharedProjectPage() {
+  const { token } = useParams();
+
+  // Fetch the project with its posts
+  const shared = useQuery({
+    queryKey: QUERY_KEYS.SHARED_PROJECT(token),
+    queryFn: () => fetchSharedProject(token),
+  });
+  const error = shared.error?.message;
+  const reload = () => void shared.refetch();
+
+  if (shared.isPending) return <DetailPageLoading />;
+
+  if (!shared.data) {
+    return (
+      <section className="space-y-4">
+        <PageHeader heading="Shared project" />
+        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ErrorBanner message="This share link is invalid." />}
+      </section>
+    );
+  }
+
+  const { project, posts } = shared.data;
+
+  return (
+    <PageContent>
+      <PageHeader
+        heading={project.project_name}
+        description="View-only project details. Refresh the page to see the latest data."
+      />
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+      <ProjectProfileCard project={project} postStats={buildProjectPostStats(posts)} teamMembers={[]} hideClientLink />
+      <ProjectPostsTable posts={posts} />
+    </PageContent>
+  );
+}

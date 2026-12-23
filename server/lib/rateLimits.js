@@ -1,0 +1,56 @@
+import { rateLimit } from "express-rate-limit";
+
+const FIFTEEN_MINUTES = 15 * 60 * 1000;
+const message = { error: "Too many tries. Wait a few minutes and try again." };
+
+// Sign-in routes: slows down someone who is guessing passwords. Counted per address
+export const loginLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message,
+});
+
+// Renewing a login happens by itself, about once an hour in every browser. A whole office shares
+// one address, so it has its own, much higher limit
+export const refreshLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 1000,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message,
+});
+
+// Opening a share link needs no login. A client's whole team can share one address, so normal use never gets here
+export const shareLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message,
+});
+
+// Questions to Pulse, because Gemini's free quota is shared by everyone. Counted per signed-in user, not per address
+export const assistantLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  message: { error: "You asked a lot of questions in a short time. Wait a few minutes and try again." },
+});
+
+// Emails that a person sends: meeting invites and Growth reports together. Resend's free plan stops at 100 a day.
+// Counted per signed-in user. A meeting without attendees sends nothing, so it does not count
+export const emailLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  skip: (req) => req.body?.attendee_ids?.length === 0,
+  message: {
+    error: "You sent a lot of emails in a short time, so nothing was saved or sent. Wait a few minutes and try again.",
+  },
+});

@@ -1,0 +1,82 @@
+import { useMemo, useState } from "react";
+
+import { ContentsMoveToolbar } from "@/components/production-plans/ContentsMoveToolbar";
+import { ProductionPlanContentCards } from "@/components/production-plans/ProductionPlanContentCards";
+import { ProductionPlanContentApprovalFilter } from "@/components/production-plans/ProductionPlanContentApprovalFilter";
+import { DEFAULT_CONTENT_APPROVAL_FILTER } from "@/constants/production-plans/contentApprovalFilters";
+import { ProductionPlanLightboxProvider } from "@/providers/ProductionPlanLightboxProvider";
+import { filterContentsByApproval } from "@/utils/production-plans/contentApprovalFilterUtils";
+import { canMoveContentToPosts } from "@/utils/production-plans/contentApprovalUtils";
+
+const EMPTY_MESSAGE = "No content in this plan yet. Add the first content to get started.";
+
+// The cards, or a text when there are none
+function renderBody(props, filteredContents) {
+  if (filteredContents.length === 0 && !props.draftContent) {
+    return (
+      <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
+        {props.contents.length === 0
+          ? (props.emptyMessage ?? EMPTY_MESSAGE)
+          : "No content matches this approval filter."}
+      </div>
+    );
+  }
+  return <ProductionPlanContentCards list={props} filteredContents={filteredContents} />;
+}
+
+// The contents of a production plan as cards, with a filter on their approvals. A click on a card opens it large
+export function ProductionPlanContentsList(props) {
+  const [approvalFilter, setApprovalFilter] = useState(DEFAULT_CONTENT_APPROVAL_FILTER);
+
+  const filteredContents = useMemo(
+    () => filterContentsByApproval(props.contents, approvalFilter),
+    [props.contents, approvalFilter],
+  );
+  const eligibleInView = filteredContents.filter(canMoveContentToPosts);
+  const selectedIds = props.selectedContentIds ?? [];
+
+  return (
+    <section className="w-full min-w-0 rounded-2xl border border-border bg-card shadow-sm">
+      <div className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="text-sm font-semibold">Plan Content</div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Each piece of content is its own card. Scan titles and notes together, then edit when needed.
+          </p>
+        </div>
+        <ProductionPlanContentApprovalFilter
+          value={approvalFilter}
+          onChange={setApprovalFilter}
+          disabled={props.contents.length === 0}
+        />
+      </div>
+
+      <ProductionPlanLightboxProvider
+        items={filteredContents}
+        actions={{
+          canEdit: props.canEdit,
+          canEditManagerApproval: props.canEditManagerApproval,
+          canEditShootInchargeApproval: props.canEditShootInchargeApproval,
+          canEditClientApproval: props.canEditClientApproval,
+          canEditShootCompleted: props.canEditShootCompleted ?? false,
+          lockDetails: props.lockDetails ?? false,
+          showMutations: props.showMutations ?? true,
+          onSave: props.onSave,
+          onDuplicate: props.onDuplicate,
+          onDelete: props.onDelete,
+        }}
+      >
+        {props.canMoveToPosts && eligibleInView.length > 0 ? (
+          <ContentsMoveToolbar
+            eligibleCount={eligibleInView.length}
+            allSelected={eligibleInView.every((item) => selectedIds.includes(item.id))}
+            selectedCount={selectedIds.length}
+            onToggleAll={props.onToggleSelectAllEligible}
+            onMove={props.onOpenMoveTo}
+          />
+        ) : null}
+        <div className="p-4 sm:p-5">{renderBody(props, filteredContents)}</div>
+      </ProductionPlanLightboxProvider>
+    </section>
+  );
+}
