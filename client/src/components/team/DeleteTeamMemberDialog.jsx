@@ -2,20 +2,19 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { EndWorkDialog } from "@/components/team/EndWorkDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { STILL_HAS_WORK } from "@/constants/team/deleteTeamMember";
 import { deleteTeamMember } from "@/services/team/teamMembersService";
 import { showToast } from "@/utils/shared/showToast";
-
-// The server's code for a team member who still has projects, tasks or plans
-const STILL_LINKED = "TEAM_MEMBER_STILL_LINKED";
 
 // Asks before deleting a team member. When they still have work, it asks a second time: end the work too?
 export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }) {
   const queryClient = useQueryClient();
-  const [isStillLinked, setIsStillLinked] = useState(false);
+  const [hasWork, setHasWork] = useState(false);
 
   const changeOpen = (isOpen) => {
-    setIsStillLinked(false);
+    setHasWork(false);
     onOpenChange(isOpen);
   };
 
@@ -23,7 +22,7 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
   const deleteMutation = useMutation({
     mutationFn: (params) => deleteTeamMember(member.id, params),
     onSuccess: () => {
-      showToast("success", `"${member.member_name}" removed successfully.`);
+      showToast("success", `"${member.member_name}" deleted.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBERS });
       // Clients show the name of their account owner
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
@@ -31,7 +30,7 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
       onDeleted();
     },
     onError: (error, params) => {
-      if (error.code === STILL_LINKED && !params?.force) return setIsStillLinked(true);
+      if (error.code === STILL_HAS_WORK && !params?.force) return setHasWork(true);
       showToast("error", error.message);
       changeOpen(false);
     },
@@ -40,31 +39,22 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
   return (
     <>
       <ConfirmDialog
-        open={open && !isStillLinked}
+        open={open && !hasWork}
         onOpenChange={changeOpen}
-        title="Remove Team Member?"
-        description={`Remove "${member.member_name}" permanently? This action cannot be undone.`}
-        confirmLabel="Remove"
+        title={`Delete ${member.member_name}?`}
+        description="They can no longer open the team portal. This cannot be undone."
+        confirmLabel="Delete team member"
         confirmVariant="destructive"
         loading={deleteMutation.isPending}
         onConfirm={() => deleteMutation.mutate()}
       />
-
-      <ConfirmDialog
-        open={open && isStillLinked}
+      <EndWorkDialog
+        members={[member]}
+        open={open && hasWork}
         onOpenChange={changeOpen}
-        title="End work and remove?"
-        description={`"${member.member_name}" is still linked to projects, tasks, or plans. End those assignments, hand off ownership, and remove this team member?`}
-        confirmLabel="End work and remove"
-        confirmVariant="destructive"
-        loading={deleteMutation.isPending}
+        isDeleting={deleteMutation.isPending}
         onConfirm={() => deleteMutation.mutate({ force: true })}
-      >
-        <p className="text-sm font-medium text-destructive">
-          Active projects they manage will be deactivated. Their tasks will be
-          marked completed. Plans and seats will be ended or reassigned.
-        </p>
-      </ConfirmDialog>
+      />
     </>
   );
 }

@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
-import { Pencil } from "lucide-react";
 
+import { KeyFacts } from "@/components/clients/KeyFacts";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
-import { TeamMemberProfileCard } from "@/components/team/TeamMemberProfileCard";
+import { TeamMemberDetailActions } from "@/components/team/TeamMemberDetailActions";
+import { TeamMemberDetailsCard } from "@/components/team/TeamMemberDetailsCard";
+import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
 import { TeamMemberWork } from "@/components/team/TeamMemberWork";
-import { Button } from "@/components/ui/button";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { teamMemberRoleLabel } from "@/constants/team/teamMemberRoles";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
 import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsService";
@@ -21,13 +22,15 @@ import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: TEAM_PATH, label: "Back to team" };
 
-// One team member: profile, and the projects and plans they work on
+// True for work that has not ended
+const isNow = (assignment) => assignment.ended_at === null;
+
+// One team member: role, what they work on now and before, and their details
 export function TeamMemberDetailPage() {
   const { memberId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
-  const canManage = can("team.update");
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the team member, and their projects and production plans
@@ -59,10 +62,15 @@ export function TeamMemberDetailPage() {
     return (
       <section className="space-y-4">
         <PageHeader heading="Team member" back={back} />
-        <ErrorBanner message={error?.message ?? "Not found."} onRetry={reload} />
+        <ErrorBanner message={error?.message ?? "Team member not found."} onRetry={reload} />
       </section>
     );
   }
+
+  // Their work of now, without what has ended
+  const { assignments, managedProjects } = projectsQuery.data;
+  const projects = { assignments: assignments.filter(isNow), managedProjects };
+  const plans = { ...plansQuery.data, planAssignments: plansQuery.data.planAssignments.filter(isNow) };
 
   return (
     <PageContent>
@@ -70,33 +78,39 @@ export function TeamMemberDetailPage() {
         heading={member.member_name}
         back={back}
         actions={
-          canManage ? (
-            <Button onClick={() => setIsFormOpen(true)}>
-              <Pencil />
-              Edit Profile
-            </Button>
-          ) : null
+          <TeamMemberDetailActions
+            member={member}
+            onEdit={() => setIsFormOpen(true)}
+            onDeleted={() => goBack(navigate, location, TEAM_PATH)}
+          />
         }
       />
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <TeamMemberProfileCard member={member} />
-      <TeamMemberWork
-        memberId={member.id}
-        projects={projectsQuery.data}
-        plans={plansQuery.data}
-        canManage={canManage}
+      <KeyFacts
+        facts={[
+          { label: "Role", value: teamMemberRoleLabel(member.team_role) },
+          { label: "Availability", value: member.on_leave ? "On leave" : "Working" },
+          { label: "Projects now", value: projects.assignments.length + managedProjects.length },
+          { label: "Production plans now", value: plans.planAssignments.length + plans.roleAssignedPlans.length },
+        ]}
       />
 
-      {canManage ? (
-        <TeamMemberFormDialog
-          member={member}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, TEAM_PATH)}
-        />
-      ) : null}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-6">
+          <TeamMemberWork
+            member={member}
+            projects={projects}
+            plans={plans}
+            assignments={assignments}
+            canManage={can("team.update")}
+          />
+        </div>
+        <TeamMemberDetailsCard member={member} />
+      </div>
+
+      {isFormOpen ? <TeamMemberFormSheet member={member} onClose={() => setIsFormOpen(false)} /> : null}
     </PageContent>
   );
 }

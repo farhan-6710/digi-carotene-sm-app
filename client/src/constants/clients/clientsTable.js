@@ -1,18 +1,20 @@
-// Column widths, without and with the checkbox column.
-export const CLIENTS_TABLE_GRID_CLASS = "grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.7fr)_minmax(0,0.5fr)]";
-export const CLIENTS_TABLE_BULK_GRID_CLASS = "grid-cols-[minmax(2.5rem,2.5rem)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.7fr)_minmax(0,0.5fr)]";
-
-// Wide enough for 9 columns; the table scrolls horizontally on small screens.
-export const CLIENTS_TABLE_MIN_WIDTH_PX = 1100;
+// Column widths, without and with the checkbox column
+export const CLIENTS_TABLE_GRID_CLASS =
+  "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,0.8fr)]";
+export const CLIENTS_TABLE_BULK_GRID_CLASS =
+  "grid-cols-[2.5rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,0.8fr)]";
 
 export const CLIENTS_TABLE_COLUMNS = [
-  { label: "Client name" },
-  { label: "Primary contact person" },
-  { label: "Mobile number" },
-  { label: "Website" },
+  { label: "Client" },
   { label: "Account owner" },
-  { label: "Retainer" },
+  { label: "Monthly retainer" },
   { label: "Renewal" },
   { label: "Status" },
-  { label: "Actions", align: "right" },
 ];
+
+// The title of the table, by the status filter
+export const CLIENTS_TABLE_TITLES = {
+  active: "Active clients",
+  inactive: "Inactive clients",
+  all: "All clients",
+};
