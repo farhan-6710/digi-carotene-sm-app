@@ -346,7 +346,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Toast | `utils/shared/showToast` |
 | A link typed without `https://` | `toExternalUrl` in `utils/shared/externalUrl` |
 | A list to pick from in a form or filter | `hooks/shared/usePickerOptions`: a failed load gives one message, and opening the picker tries again |
-| Period filter: All, quick periods or own dates | `hooks/shared/useDateFilters` with `DateFilters` |
+| Period filter: All, quick periods or own dates | `hooks/shared/usePeriod` with `PeriodPicker` |
 | A dialog that stays open while its form saves | `SAVE_FORM` in `constants/shared/mutationKeys` ([DESIGN](./DESIGN.md)) |
 | Back to the last page, or to a list | `utils/shared/goBack` |
 | SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |

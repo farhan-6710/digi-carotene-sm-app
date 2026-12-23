@@ -11,7 +11,7 @@ export function StatusLabel({ label, steps, done = 0, isWaiting, isOn, needsYou,
   const dotClass = needsYou ? "bg-attention" : isOn ? "bg-brand" : "bg-muted-foreground/50";
 
   return (
-    <span className={cn("inline-flex items-center gap-2 text-sm", className)}>
+    <span className={cn("inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm [overflow-wrap:normal]", className)}>
       {steps ? (
         <span aria-hidden="true" className="inline-flex shrink-0 gap-[3px]">
           {Array.from({ length: steps }, (_, index) => (

@@ -15,7 +15,7 @@ export const ME_FILTER_VALUE = "me";
 // In the reviewer filter, tasks that have no reviewer yet
 export const NO_REVIEWER_VALUE = "none";
 
-export const TASK_DUE_FILTER_LABELS = {
+const TASK_DUE_FILTER_LABELS = {
   overdue: "Overdue",
   today: "Due today",
   tomorrow: "Due tomorrow",

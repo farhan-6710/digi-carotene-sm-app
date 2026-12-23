@@ -58,7 +58,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - **Saving:** `isPending` disables the button and shows a spinner. A dialog stays open until the save is done ([how](./DESIGN.md#patterns)).
 - **Saved:** a toast, then `invalidateQueries`, then close the dialog.
 - **Failed:** `onError: (error) => showToast("error", error.message)`. The message comes from the server.
-- Ask with `ConfirmationModal` before every delete.
+- Ask with `ConfirmDialog` before every delete.
 
 ## Server
 
