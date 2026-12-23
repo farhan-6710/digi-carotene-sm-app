@@ -33,7 +33,7 @@ export function LeadTimelineItem({
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="text-sm font-medium text-foreground">{entry.title}</p>
             {entry.isOpen ? (
-              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 uppercase dark:text-amber-300">
+              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 uppercase dark:text-amber-300">
                 Open
               </span>
             ) : null}
@@ -63,7 +63,7 @@ export function LeadTimelineItem({
 
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            {authorName ? <MemberInitialsAvatar name={authorName} className="size-5 text-[9px]" /> : null}
+            {authorName ? <MemberInitialsAvatar name={authorName} className="size-5 text-xs" /> : null}
             {authorName}
           </p>
           {editing ? null : (

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const STATUS_BADGE_CLASS = {
-  Active: "bg-status-posted/15 text-status-posted",
+  Active: "bg-status-done/15 text-status-done",
   Paused: "bg-status-scheduled/15 text-status-scheduled",
   Completed: "bg-muted text-muted-foreground",
 };

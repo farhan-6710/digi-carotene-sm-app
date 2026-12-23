@@ -16,5 +16,5 @@ export const reportStatusFilterActiveStyles = {
   scheduled:
     "border-status-scheduled/50 bg-status-scheduled/20 text-status-scheduled ring-1 ring-status-scheduled/25",
   posted:
-    "border-status-posted/50 bg-status-posted/20 text-status-posted ring-1 ring-status-posted/25",
+    "border-status-done/50 bg-status-done/20 text-status-done ring-1 ring-status-done/25",
 };

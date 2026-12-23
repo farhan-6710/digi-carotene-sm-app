@@ -24,7 +24,7 @@ export function DataTableHeader({
       <TooltipProvider delayDuration={300}>
         <div
           className={cn(
-            "grid gap-4 border-b border-border bg-muted/30 py-2 px-4 text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:px-5",
+            "grid gap-4 border-b border-border bg-muted/30 py-2 px-4 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:px-5",
             isWide ? "min-w-full" : "w-full",
             gridClass,
           )}

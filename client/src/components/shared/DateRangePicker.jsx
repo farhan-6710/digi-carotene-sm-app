@@ -29,7 +29,7 @@ export function DateRangePicker({
         <div
           className={cn(
             "inline-flex h-8 items-center overflow-hidden font-medium",
-            bare ? "rounded-full bg-primary text-sm text-primary-foreground shadow-xs" : "rounded-lg border border-primary bg-primary/10 text-xs text-primary",
+            bare ? "rounded-full bg-primary text-sm text-primary-foreground" : "rounded-lg border border-primary bg-primary/10 text-xs text-primary",
           )}
         >
           <PopoverTrigger asChild>
@@ -69,7 +69,7 @@ export function DateRangePicker({
         </PopoverTrigger>
       )}
       <PopoverContent
-        className="z-[80] w-auto border-muted-foreground/10 p-0 shadow-2xl"
+        className="z-[80] w-auto border-muted-foreground/10 p-0 shadow-floating"
         align="end"
         onKeyDown={onKeyDown}
       >

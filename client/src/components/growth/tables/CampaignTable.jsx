@@ -67,7 +67,7 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
             >
               {row.learningMode ?? "open"}
             </Link>
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
+            <span className="mt-0.5 block text-xs text-muted-foreground">
               CTR {formatPercent(row.ctr)} · {formatCompact(row.conversions)}{" "}
               conv.
             </span>

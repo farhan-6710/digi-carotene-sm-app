@@ -16,7 +16,7 @@ export const monthLabels = [
 export const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 export const legendItems = [
-  { level: 0, className: "bg-status-muted" },
+  { level: 0, className: "bg-muted-foreground" },
   { level: 1, className: "bg-contrib-1" },
   { level: 2, className: "bg-contrib-2" },
   { level: 3, className: "bg-contrib-3" },

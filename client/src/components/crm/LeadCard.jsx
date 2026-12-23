@@ -46,7 +46,7 @@ export function LeadCard({
       onClick={() => navigate(buildLeadDetailPath(lead.id))}
       onKeyDown={(event) => event.key === "Enter" && navigate(buildLeadDetailPath(lead.id))}
       className={cn(
-        "space-y-2 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-colors hover:bg-muted/60",
+        "space-y-2 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:bg-muted/60",
         draggable && "cursor-grab active:cursor-grabbing",
         selected && "border-primary",
       )}
@@ -61,7 +61,7 @@ export function LeadCard({
           <p className="truncate text-sm font-semibold text-foreground">{lead.name}</p>
           {lead.company ? <p className="truncate text-xs text-muted-foreground">{lead.company}</p> : null}
         </div>
-        {lead.owner ? <MemberInitialsAvatar name={lead.owner.member_name} className="size-7 text-[10px]" /> : null}
+        {lead.owner ? <MemberInitialsAvatar name={lead.owner.member_name} className="size-7 text-xs" /> : null}
       </div>
 
       {canPickStage ? (
@@ -91,7 +91,7 @@ export function LeadCard({
       {lead.service_interest.length > 0 ? (
         <div className="flex flex-wrap gap-1">
           {lead.service_interest.map((key) => (
-            <span key={key} className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+            <span key={key} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
               {picklistLabel("service", key)}
             </span>
           ))}

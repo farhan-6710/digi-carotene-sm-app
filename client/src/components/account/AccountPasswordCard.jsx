@@ -35,7 +35,7 @@ export function AccountPasswordCard({ user }) {
           <p
             className={
               hasPassword
-                ? "text-sm font-medium text-status-posted"
+                ? "text-sm font-medium text-status-done"
                 : "text-sm font-medium text-muted-foreground"
             }
           >

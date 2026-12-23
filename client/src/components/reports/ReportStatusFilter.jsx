@@ -16,7 +16,7 @@ export function ReportStatusFilter({ statuses, onChange }) {
 
   return (
     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
-      <span className="shrink-0 text-[11px] font-medium text-muted-foreground">{LABEL}</span>
+      <span className="shrink-0 text-xs font-medium text-muted-foreground">{LABEL}</span>
       <div
         className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/40 p-1"
         role="group"
@@ -26,7 +26,7 @@ export function ReportStatusFilter({ statuses, onChange }) {
           type="button"
           onClick={() => onChange([])}
           className={cn(
-            "inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
+            "inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-semibold transition-all",
             showAll ? reportStatusFilterAllActiveStyle : INACTIVE_CLASS,
           )}
           aria-pressed={showAll}
@@ -43,7 +43,7 @@ export function ReportStatusFilter({ statuses, onChange }) {
               type="button"
               onClick={() => onChange(toggleReportStatus(statuses, status))}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
+                "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-semibold transition-all",
                 isActive ? reportStatusFilterActiveStyles[status] : INACTIVE_CLASS,
               )}
               aria-pressed={isActive}

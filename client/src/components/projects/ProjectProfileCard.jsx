@@ -64,13 +64,13 @@ export function ProjectProfileCard({
   ];
 
   return (
-    <div className="rounded-xl border border-border bg-card shadow-xs">
+    <div className="rounded-xl border border-border bg-card">
       <ProfileCardHeader eyebrow="Project profile" title={project.project_name} actions={actions} />
 
       <div className="grid grid-cols-2 gap-px border-b border-border bg-border sm:grid-cols-4">
         {projectProfileStatItems.map((item) => (
           <div key={item.label} className="bg-card px-4 py-3 sm:px-5">
-            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{item.label}</p>
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{item.label}</p>
             <p className={cn("mt-1 text-2xl font-semibold tracking-tight tabular-nums", item.valueClassName)}>
               {item.getValue(postStats)}
             </p>
@@ -81,7 +81,7 @@ export function ProjectProfileCard({
       <div className="divide-y divide-border/60">
         {details.map((detail) => (
           <div key={detail.label} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5">
-            <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{detail.label}</span>
+            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{detail.label}</span>
             <div className="shrink-0 text-sm text-foreground">{detail.value}</div>
           </div>
         ))}

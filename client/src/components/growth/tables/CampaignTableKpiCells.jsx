@@ -10,7 +10,7 @@ export function CampaignTableKpiCells({ row, currencyCode }) {
         ? "—"
         : formatKpiValue(row.primaryKpiKey, row.primaryKpiCurrent, currencyCode)}
       {row.benchmarkValue != null ? (
-        <span className="block text-[11px] text-muted-foreground">
+        <span className="block text-xs text-muted-foreground">
           vs {formatKpiValue(row.primaryKpiKey, row.benchmarkValue, currencyCode)}
         </span>
       ) : null}
@@ -21,7 +21,7 @@ export function CampaignTableKpiCells({ row, currencyCode }) {
           <span className="font-mono tabular-nums">
             {formatGapPercent(row.gap ?? null)}
           </span>
-          <span className="mt-0.5 block text-[11px] text-muted-foreground">
+          <span className="mt-0.5 block text-xs text-muted-foreground">
             {gapStatusLabel(row.gapStatus)}
           </span>
         </>

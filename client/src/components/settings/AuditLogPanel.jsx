@@ -46,7 +46,7 @@ export function AuditLogPanel() {
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+    <section className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div>
         <h2 className="text-lg font-semibold text-primary">Audit log</h2>
         <p className="mt-1 text-xs text-muted-foreground">

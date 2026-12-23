@@ -3,7 +3,7 @@ export function ProfileCardHeader({ eyebrow, title, children, actions }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">
       <div className="min-w-0 space-y-1">
-        <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{eyebrow}</p>
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{eyebrow}</p>
         <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         {children}
       </div>

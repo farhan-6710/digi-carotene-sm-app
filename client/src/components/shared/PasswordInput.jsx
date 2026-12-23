@@ -36,7 +36,7 @@ export function PasswordInput({
           "absolute top-1/2 right-1 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground",
           "hover:bg-muted hover:text-foreground",
           "disabled:pointer-events-none disabled:opacity-50",
-          "focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:outline-none",
         )}
       >
         {showPassword ? (

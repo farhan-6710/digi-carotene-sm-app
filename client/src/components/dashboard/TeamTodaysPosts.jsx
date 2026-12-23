@@ -22,7 +22,7 @@ export function TeamTodaysPosts() {
   const rows = buildTodaysPosts(posts.data ?? []).slice(0, TODAYS_POSTS_LIMIT);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="flex items-center justify-between">
         <div className="text-sm font-semibold text-foreground">Today&apos;s to be posted</div>
         <Link to={POSTS_MANAGEMENT_PATH} className="text-sm font-medium text-primary hover:underline">

@@ -12,7 +12,7 @@ export function HomePortalCard({ portal }) {
 
   return (
     <div
-      className={`relative rounded-2xl border bg-card p-8 shadow-lg transition-all duration-300 ${
+      className={`relative rounded-2xl border bg-card p-8 shadow-floating transition-all duration-300 ${
         isPrimary
           ? "border-primary/40 bg-glow-bg-primary"
           : "border-accent/40 bg-glow-bg-accent"
@@ -52,7 +52,7 @@ export function HomePortalCard({ portal }) {
           asChild
           variant={isPrimary ? "default" : "outline"}
           className={`w-full rounded-full py-6 font-semibold ${
-            isPrimary ? "shadow-md" : "border-accent/30"
+            isPrimary ? "shadow-floating" : "border-accent/30"
           }`}
         >
           <Link to={portal.ctaTo} className="flex items-center justify-center gap-2">

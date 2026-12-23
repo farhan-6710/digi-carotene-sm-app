@@ -8,7 +8,7 @@ export function TaskUnreadBadge({ unread }) {
     <span
       title={text}
       aria-label={text}
-      className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground"
+      className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground"
     >
       {unreadLabel(unread)}
     </span>

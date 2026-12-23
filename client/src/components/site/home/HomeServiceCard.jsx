@@ -9,7 +9,7 @@ export function HomeServiceCard({ service, index }) {
   const classes = getResponsiveCardClasses(index);
 
   return (
-    <div className={`relative rounded-2xl border bg-card p-6 shadow-md ${classes.card}`}>
+    <div className={`relative rounded-2xl border bg-card p-6 shadow-floating ${classes.card}`}>
       <div
         className={`flex size-12 shrink-0 items-center justify-center rounded-xl border ${classes.icon}`}
       >

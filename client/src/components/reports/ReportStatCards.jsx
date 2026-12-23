@@ -7,7 +7,7 @@ function Trend({ delta, label, trend }) {
     <div className="mt-3 flex items-center gap-2 text-xs">
       <span
         className={`inline-flex items-center gap-1 font-medium ${
-          isPositive ? "text-status-done" : "text-status-missed"
+          isPositive ? "text-status-done" : "text-destructive"
         }`}
       >
         {isPositive ? (
@@ -30,7 +30,7 @@ export function ReportStatCards({ stats }) {
         return (
           <div
             key={stat.label}
-            className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-6"
           >
             <div className="text-xs font-semibold tracking-wider text-muted-foreground">
               {stat.label.toUpperCase()}

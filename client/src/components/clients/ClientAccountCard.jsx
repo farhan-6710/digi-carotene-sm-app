@@ -48,7 +48,7 @@ export function ClientAccountCard({ client }) {
   ];
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
         <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Account

@@ -20,7 +20,7 @@ export function ChatTabs({ activeTab, onTabChange, mentionCount }) {
           >
             {tab.label}
             {tab.id === "mentions" && mentionCount > 0 ? (
-              <span className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-destructive-foreground">
+              <span className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-xs font-semibold text-destructive-foreground">
                 {mentionCount > 9 ? "9+" : mentionCount}
               </span>
             ) : null}

@@ -7,7 +7,7 @@ export const TODO_STATUS_LABELS = {
 export const TODO_STATUS_DOT_CLASS = {
   pending: "bg-muted-foreground/50",
   in_progress: "bg-primary",
-  completed: "bg-status-posted",
+  completed: "bg-status-done",
 };
 
 export const TODO_STATUS_OPTIONS = Object.entries(TODO_STATUS_LABELS).map(([value, label]) => ({ value, label }));

@@ -27,7 +27,7 @@ export function LeadStatusCounts({ leads, isLoading, selectedStages, onStagesCha
   ];
 
   const counts = (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-5">
       {cells.map((cell, index) => {
         const isActive = Boolean(cell.status) && cell.status === active;
         const body = (

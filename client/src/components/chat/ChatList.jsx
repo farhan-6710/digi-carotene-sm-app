@@ -24,11 +24,11 @@ export function ChatList({ chats, emptyMessage, onOpen, onHide }) {
           <Link
             to={getChatLink(chat, isClient)}
             onClick={onOpen}
-            className="min-w-0 flex-1 px-4 py-3 transition hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-w-0 flex-1 px-4 py-3 transition hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="truncate text-sm font-medium text-foreground">{chat.title}</p>
-              <span className="shrink-0 text-[10px] text-muted-foreground">{formatChatTime(chat.created_at)}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{formatChatTime(chat.created_at)}</span>
             </div>
             <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{chat.body}</p>
           </Link>

@@ -58,7 +58,7 @@ export const statusColors = {
   changes_suggested: "bg-status-changes-suggested",
   approved: "bg-status-approved",
   scheduled: "bg-status-scheduled",
-  posted: "bg-status-posted",
+  posted: "bg-status-done",
 };
 
 export const statusText = {
@@ -67,7 +67,7 @@ export const statusText = {
   changes_suggested: "text-status-changes-suggested",
   approved: "text-status-approved",
   scheduled: "text-status-scheduled",
-  posted: "text-status-posted",
+  posted: "text-status-done",
 };
 
 export const statusBadgeStyles = {
@@ -82,5 +82,5 @@ export const statusBadgeStyles = {
   scheduled:
     "border border-status-scheduled/50 bg-status-scheduled/15 text-status-scheduled ring-1 ring-status-scheduled/20",
   posted:
-    "border border-status-posted/50 bg-status-posted/15 text-status-posted ring-1 ring-status-posted/20",
+    "border border-status-done/50 bg-status-done/15 text-status-done ring-1 ring-status-done/20",
 };

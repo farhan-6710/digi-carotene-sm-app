@@ -22,7 +22,7 @@ export function CompletedTodos({ todos, isOpen, onToggle, onEdit, className }) {
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1 truncate">Completed</span>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold tracking-normal text-muted-foreground normal-case tabular-nums">
+        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tracking-normal text-muted-foreground normal-case tabular-nums">
           {todos.length}
         </span>
       </button>

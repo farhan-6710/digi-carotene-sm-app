@@ -1,7 +1,7 @@
 // The card around one section of the CRM settings
 export function CrmSettingsCard({ title, description, actions, children }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+    <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
         <div>
           <h2 className="text-lg font-semibold text-primary">{title}</h2>

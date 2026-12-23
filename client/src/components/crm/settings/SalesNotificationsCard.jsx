@@ -29,7 +29,7 @@ export function SalesNotificationsCard() {
   const isOn = saveMutation.isPending ? saveMutation.variables : preferences.data?.new_lead_assigned;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="border-b border-border pb-4">
         <h2 className="text-xl font-semibold text-primary">Sales notifications</h2>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

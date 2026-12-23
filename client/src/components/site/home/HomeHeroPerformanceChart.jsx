@@ -16,7 +16,7 @@ export function HomeHeroPerformanceChart() {
   return (
     <div className="rounded-xl border border-border/30 bg-muted/10 p-4">
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+        <div className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
           {heroDashboardMeta.performanceLabel}
         </div>
         <div className="flex items-center gap-1 text-xs font-bold text-emerald-500">

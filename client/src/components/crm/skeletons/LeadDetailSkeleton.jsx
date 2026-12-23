@@ -22,7 +22,7 @@ export function LeadDetailSkeleton() {
         </div>
         <div className="min-w-0 space-y-4">
           {["Log activity", "Timeline"].map((title) => (
-            <section key={title} className="rounded-xl border border-border bg-card shadow-xs">
+            <section key={title} className="rounded-xl border border-border bg-card">
               <h2 className="border-b border-border px-4 py-3 text-sm font-semibold sm:px-5">{title}</h2>
               <div className="p-4 sm:p-5">
                 <RowsSkeleton />

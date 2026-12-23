@@ -9,7 +9,7 @@ import {
 // The production plans of a client, on the client page of the team portal
 export function ClientProductionPlansSection({ plans }) {
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
         <div className="text-sm font-semibold">Production plans</div>
         <p className="mt-1 text-xs text-muted-foreground">

@@ -59,7 +59,7 @@ export function ClientDashboardPage() {
           />
           {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
           {posts.isLoadingError ? null : (
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
               <ClientUpcomingPosts posts={posts.data ?? []} isLoading={posts.isPending} />
             </div>
           )}
@@ -71,7 +71,7 @@ export function ClientDashboardPage() {
             <ErrorBanner message={smProjects.error.message} onRetry={() => void smProjects.refetch()} />
           ) : null}
           {smProjects.isLoadingError ? null : (
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className="rounded-2xl border border-border bg-card p-6">
               {smProjects.isPending ? <RowsSkeleton rows={2} /> : <ClientSocialLinks projects={smProjects.data} />}
             </div>
           )}

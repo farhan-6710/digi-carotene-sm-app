@@ -38,7 +38,7 @@ export function TaskChatMessage({
         isEditing && "ring-2 ring-primary-foreground/40",
       )}
     >
-      <div className={cn("mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px]", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
+      <div className={cn("mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
         <span className="font-semibold">
           {authorLabel}
           {isEditing ? " · Editing" : null}

@@ -31,7 +31,7 @@ export function MultiSelect({
           variant="outline"
           disabled={disabled}
           title={value.length > 0 ? select.selectedSummary : undefined}
-          className="h-auto w-full min-w-0 justify-between gap-2 overflow-hidden rounded-lg border border-ring/60 px-3 py-2 text-sm font-medium text-foreground shadow-xs hover:bg-muted/50 dark:border-input dark:bg-muted/40"
+          className="h-auto w-full min-w-0 justify-between gap-2 overflow-hidden rounded-lg border border-brand/60 px-3 py-2 text-sm font-medium text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
         >
           {value.length === 0 ? (
             <span className="min-w-0 flex-1 truncate text-left font-normal text-muted-foreground">
@@ -55,7 +55,7 @@ export function MultiSelect({
         align="start"
         side="bottom"
         collisionPadding={8}
-        className="z-100 flex max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-2xl"
+        className="z-100 flex max-h-[min(20rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) flex-col gap-0 overflow-hidden p-0 shadow-floating"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onWheel={(event) => event.stopPropagation()}
       >

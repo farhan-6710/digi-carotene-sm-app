@@ -31,7 +31,7 @@ export function AccountHeader({
 
   return (
     <>
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
           <div className="flex min-w-0 items-start gap-4">
             <UserAvatar

@@ -23,7 +23,7 @@ export function HomeHeroContent() {
       <div className="flex flex-wrap gap-4 pt-2">
         <Button
           asChild
-          className="rounded-full px-8 py-6 text-base font-semibold shadow-lg transition-all duration-300 hover:shadow-primary/25"
+          className="rounded-full px-8 py-6 text-base font-semibold shadow-floating transition-all duration-300 hover:shadow-primary/25"
         >
           <a
             href={heroContent.primaryCta.to}

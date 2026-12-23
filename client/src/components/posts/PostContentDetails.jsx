@@ -8,7 +8,7 @@ export function PostContentDetails({ content }) {
   const socials = (content.socials ?? []).filter(Boolean);
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-border bg-card shadow-sm">
+    <div className="flex h-full flex-col rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-5 py-4 sm:px-6 sm:py-5">
         <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Post content

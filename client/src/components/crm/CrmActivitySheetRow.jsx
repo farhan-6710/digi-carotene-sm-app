@@ -17,7 +17,7 @@ export function CrmActivitySheetRow({
         <p className="min-w-0 truncate text-sm font-medium text-foreground">
           {activity.title}
         </p>
-        <span className="shrink-0 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <span className="shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {CRM_SHEET_ACTIVITY_KIND_LABELS[activity.kind]}
         </span>
       </div>

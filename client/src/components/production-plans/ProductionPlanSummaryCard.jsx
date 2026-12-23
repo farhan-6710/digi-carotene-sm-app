@@ -14,7 +14,7 @@ export function ProductionPlanSummaryCard({
   const deliverables = formatPlanDeliverables(plan);
 
   return (
-    <div className="rounded-2xl border border-border bg-card px-6 py-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-card px-6 py-5">
       <h2 className="text-lg font-semibold text-foreground">{plan.plan_name}</h2>
       {plan.plan_description ? (
         <p className="mt-1 text-sm text-muted-foreground">

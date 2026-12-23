@@ -15,7 +15,7 @@ export function ContentShootCompleted({
     if (!completed) return null;
     return (
       <div className="rounded-lg border border-border/60 bg-muted/20 px-3 py-2.5">
-        <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Shoot completed</p>
+        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Shoot completed</p>
         <p className="mt-1 text-sm text-foreground">Yes</p>
       </div>
     );
@@ -28,7 +28,7 @@ export function ContentShootCompleted({
       )}
     >
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Shoot completed</p>
+        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Shoot completed</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {allApprovalsDone ? "Confirm after the shoot is done." : "Available once all three approvals are approved."}
         </p>

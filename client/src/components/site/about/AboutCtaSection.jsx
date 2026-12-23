@@ -28,7 +28,7 @@ export function AboutCtaSection() {
           </Button>
           <Button
             asChild
-            className="rounded-full px-6 py-5 font-semibold shadow-md transition-all duration-300 hover:shadow-primary/20"
+            className="rounded-full px-6 py-5 font-semibold shadow-floating transition-all duration-300 hover:shadow-primary/20"
           >
             <Link to={aboutCtaContent.portalCta.to} className="flex items-center gap-1.5">
               {aboutCtaContent.portalCta.label}

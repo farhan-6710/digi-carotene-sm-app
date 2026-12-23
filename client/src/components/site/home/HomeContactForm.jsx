@@ -33,7 +33,7 @@ export function HomeContactForm() {
   return (
     <div className="relative">
       <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 opacity-30 blur-lg" />
-      <div className="relative rounded-2xl border border-border bg-card p-6 shadow-xl sm:p-8">
+      <div className="relative rounded-2xl border border-border bg-card p-6 shadow-floating sm:p-8">
         <form onSubmit={openEmail} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-xs font-semibold text-muted-foreground">
@@ -93,7 +93,7 @@ export function HomeContactForm() {
 
           <Button
             type="submit"
-            className="w-full rounded-full py-6 font-semibold shadow-md hover:shadow-primary/20"
+            className="w-full rounded-full py-6 font-semibold shadow-floating hover:shadow-primary/20"
           >
             <span className="flex items-center justify-center gap-2">
               Send Message

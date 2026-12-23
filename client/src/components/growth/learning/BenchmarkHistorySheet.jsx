@@ -36,7 +36,7 @@ export function BenchmarkHistorySheet({ open, onOpenChange, adAccountId, level, 
                 className="rounded-lg border border-border p-3 text-sm"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase">
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold uppercase">
                     {row.status}
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -50,7 +50,7 @@ export function BenchmarkHistorySheet({ open, onOpenChange, adAccountId, level, 
                 {row.reason ? (
                   <p className="mt-2 text-muted-foreground">{row.reason}</p>
                 ) : null}
-                <pre className="mt-2 overflow-x-auto rounded bg-muted/40 p-2 font-mono text-[11px]">
+                <pre className="mt-2 overflow-x-auto rounded bg-muted/40 p-2 font-mono text-xs">
                   {JSON.stringify(row.values, null, 2)}
                 </pre>
               </div>

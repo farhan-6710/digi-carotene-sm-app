@@ -33,7 +33,7 @@ export function CrmActivitySheetGroup({
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold tabular-nums text-muted-foreground normal-case tracking-normal">
+        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground normal-case tracking-normal">
           {count}
         </span>
       </button>

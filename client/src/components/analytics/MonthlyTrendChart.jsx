@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/chart";
 
 const chartConfig = {
-  posted: { label: "Posted", color: "var(--status-posted)" },
+  posted: { label: "Posted", color: "var(--status-done)" },
   scheduled: { label: "Scheduled", color: "var(--status-scheduled)" },
   notPosted: { label: "Editing", color: "var(--status-editing)" },
 };

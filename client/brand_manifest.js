@@ -1,5 +1,6 @@
 // Every brand value in one place. Plain data, no secrets; unknown values are "TBD".
-// `colors` and `fonts` are also CSS tokens in src/index.css: change both together
+// `colors` and `fonts` are also CSS tokens in src/index.css: change both together. There, primary is --brand and accent
+// is --attention
 export const BRAND = {
   name: "Digi Carotene",
   tagline: "Digital Marketing Agency",
@@ -32,9 +33,9 @@ export const BRAND = {
   colors: {
     light: { primary: "#028595", accent: "#e25505" },
     dark: { primary: "#00b6cf" },
-    charts: ["#028595", "#1ba4b5", "#e25505", "#69c8d4", "#0f5c67"],
+    charts: ["#028595", "#7a3f9d", "#6f9a2f", "#c04a86", "#3558b8"],
   },
-  fonts: { sans: "Ovo", serif: "Ovo", mono: "Fira Code" },
+  fonts: { sans: "Archivo" },
   seo: {
     title: "Digi Carotene",
     description: "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function LeadMetaCell({ label, hint, className, children }) {
   return (
     <div className={cn("min-w-0 space-y-1.5 bg-card px-4 py-3 sm:px-5", className)}>
-      <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{label}</span>
+      <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{label}</span>
       {children}
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>

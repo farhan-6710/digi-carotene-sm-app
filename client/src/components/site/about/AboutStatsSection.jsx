@@ -9,7 +9,7 @@ export function AboutStatsSection() {
         {agencyStats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-border/30 bg-card p-6 text-center shadow-xs transition-colors hover:border-primary/20"
+            className="rounded-2xl border border-border/30 bg-card p-6 text-center transition-colors hover:border-primary/20"
           >
             <div className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
               {stat.value}

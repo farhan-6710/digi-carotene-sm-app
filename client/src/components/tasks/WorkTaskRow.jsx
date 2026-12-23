@@ -16,7 +16,7 @@ export function WorkTaskRow({ task, onNavigate }) {
         <p className="min-w-0 truncate text-sm font-medium text-foreground">
           {task.title}
         </p>
-        <span className="shrink-0 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <span className="shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {TASK_STATUS_LABELS[task.status]}
         </span>
       </div>

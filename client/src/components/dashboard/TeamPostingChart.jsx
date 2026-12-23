@@ -45,7 +45,7 @@ export function TeamPostingChart() {
   const growthLabel = chart && formatGrowthLabel(chart.growthPercent, chart.compareLabel);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <h2 className="text-lg font-semibold tracking-tight">Posts Publishing Comparison</h2>

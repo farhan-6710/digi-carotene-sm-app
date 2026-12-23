@@ -5,7 +5,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
   return (
     <nav
       aria-label="CRM settings sections"
-      className="flex gap-1 overflow-x-auto rounded-2xl border border-border bg-card p-2 shadow-sm lg:flex-col lg:self-start"
+      className="flex gap-1 overflow-x-auto rounded-2xl border border-border bg-card p-2 lg:flex-col lg:self-start"
     >
       {sections.map(({ id, label, Icon }) => (
         <button

@@ -57,7 +57,7 @@ export function ProductionPlanContentLightbox() {
               type="button"
               variant="secondary"
               size="icon"
-              className="size-8 rounded-full shadow-sm"
+              className="size-8 rounded-full"
               onClick={close}
               aria-label="Close preview"
             >

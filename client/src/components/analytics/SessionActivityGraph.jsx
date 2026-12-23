@@ -35,7 +35,7 @@ export function SessionActivityGraph({ posts }) {
   const weekCount = weeks.length;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold tracking-tight">
@@ -63,7 +63,7 @@ export function SessionActivityGraph({ posts }) {
             {monthLabels.map((month) => (
               <div
                 key={month.label}
-                className="flex items-end justify-center text-[11px] leading-none text-muted-foreground"
+                className="flex items-end justify-center text-xs leading-none text-muted-foreground"
                 style={{
                   gridColumn: `${month.startColumn + 2} / ${month.endColumn + 3}`,
                   gridRow: 1,
@@ -75,7 +75,7 @@ export function SessionActivityGraph({ posts }) {
           </div>
 
           <div className="flex gap-1">
-            <div className="flex w-8 shrink-0 flex-col gap-1 text-[11px] leading-none text-muted-foreground">
+            <div className="flex w-8 shrink-0 flex-col gap-1 text-xs leading-none text-muted-foreground">
               {weekdayLabels.map((label, index) => (
                 <span
                   key={label}

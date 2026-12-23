@@ -6,7 +6,7 @@ export function AssistantWelcome({ name, onAsk }) {
   return (
     <div className="relative flex flex-1 flex-col">
       <div className="relative z-10 flex flex-col items-center px-6 pt-8 text-center">
-        <span className="grid size-20 animate-message-in place-items-center rounded-3xl border border-border bg-card text-primary shadow-md">
+        <span className="grid size-20 animate-message-in place-items-center rounded-3xl border border-border bg-card text-primary shadow-floating">
           <AssistantLogo className="size-11" active />
         </span>
         <h2 className="mt-6 text-3xl leading-tight">
@@ -24,7 +24,7 @@ export function AssistantWelcome({ name, onAsk }) {
             <button
               type="button"
               onClick={() => onAsk(label)}
-              className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-border bg-card/80 py-1.5 pr-4 pl-1.5 text-sm shadow-xs transition-colors hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-border bg-card/80 py-1.5 pr-4 pl-1.5 text-sm transition-colors hover:bg-card focus-visible:ring-[3px] focus-visible:ring-brand/50 focus-visible:outline-none"
             >
               <span className="grid size-7 place-items-center rounded-full bg-muted text-foreground">
                 <Icon className="size-3.5" aria-hidden="true" />

@@ -14,7 +14,7 @@ export function AdminSecurityNotice({ members }) {
   const domains = COMPANY_EMAIL_DOMAINS.map((domain) => `@${domain}`).join(" or ");
 
   return (
-    <div className="space-y-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm shadow-sm sm:px-6">
+    <div className="space-y-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm sm:px-6">
       <p className="font-semibold text-foreground">Admin security</p>
       {flagged.length > 0 ? (
         <p className="flex items-start gap-2 text-amber-700 dark:text-amber-300">

@@ -94,7 +94,7 @@ export function AddPostsPage() {
       />
 
       <div className="grid min-h-[28rem] gap-6 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
-        <aside className="rounded-2xl border border-border bg-card p-4 shadow-xs">
+        <aside className="rounded-2xl border border-border bg-card p-4">
           <AddPostsList
             drafts={drafts}
             activeId={activeDraft.id}
@@ -105,7 +105,7 @@ export function AddPostsPage() {
           />
         </aside>
 
-        <section className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
           <PostFormFields form={activeDraft.form} setForm={setActiveForm} disabled={isSaving} lockProject={isProjectLocked} />
         </section>
       </div>

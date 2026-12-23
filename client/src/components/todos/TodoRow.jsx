@@ -22,7 +22,7 @@ export function TodoRow({ todo, onEdit }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <p className="truncate text-sm font-medium text-foreground">{todo.title}</p>
-            <span className="shrink-0 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
+            <span className="shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
               {TODO_STATUS_LABELS[todo.status]}
             </span>
           </div>

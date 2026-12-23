@@ -65,8 +65,8 @@ export function DataTableHeaderCell({
               <button
                 type="button"
                 className={cn(
-                  "max-w-full rounded-sm text-left text-[11px] font-medium tracking-wide text-muted-foreground uppercase",
-                  "outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                  "max-w-full rounded-sm text-left text-xs font-medium tracking-wide text-muted-foreground uppercase",
+                  "outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand",
                   column.align === "right" && "ml-auto text-right",
                   labelClass,
                 )}

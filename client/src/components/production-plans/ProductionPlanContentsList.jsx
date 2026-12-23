@@ -36,7 +36,7 @@ export function ProductionPlanContentsList(props) {
   const selectedIds = props.selectedContentIds ?? [];
 
   return (
-    <section className="w-full min-w-0 rounded-2xl border border-border bg-card shadow-sm">
+    <section className="w-full min-w-0 rounded-2xl border border-border bg-card">
       <div className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="text-sm font-semibold">Plan Content</div>

@@ -16,7 +16,7 @@ export function TodayGlance({ today, noNextStepCount, scope }) {
   ];
 
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+    <section className="overflow-hidden rounded-xl border border-border bg-card">
       <h2 className="border-b border-border px-4 py-2.5 text-sm font-semibold text-foreground sm:px-5">At a glance</h2>
       <dl className="grid grid-cols-2 gap-px bg-border">
         {load.map((item) => (

@@ -14,7 +14,7 @@ export function SidebarLogo({ config, collapsed, onNavigate }) {
       ) : (
         <>
           <img src={BRAND.logo.horizontal} alt={BRAND.name} className="h-8 w-auto" />
-          <p className="text-[10px] font-semibold uppercase leading-none tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase leading-none tracking-wider text-muted-foreground">
             {config.portalLabel}
           </p>
         </>

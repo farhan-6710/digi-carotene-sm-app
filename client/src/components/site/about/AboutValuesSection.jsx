@@ -21,7 +21,7 @@ export function AboutValuesSection() {
           return (
             <div
               key={value.title}
-              className="rounded-2xl border border-border/40 bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/30 hover:bg-glow-bg-accent"
+              className="rounded-2xl border border-border/40 bg-card p-6 transition-all duration-300 hover:border-accent/30 hover:bg-glow-bg-accent"
             >
               <div className="flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 text-accent">
                 <Icon className="size-5" />

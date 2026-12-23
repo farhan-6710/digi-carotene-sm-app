@@ -46,7 +46,7 @@ export function MonthSelector({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[min(100vw-2rem,17.5rem)] border-muted-foreground/10 p-0 shadow-2xl"
+        className="w-[min(100vw-2rem,17.5rem)] border-muted-foreground/10 p-0 shadow-floating"
         align="start"
       >
         <div className="bg-background p-2">
@@ -99,7 +99,7 @@ export function MonthSelector({
                   }}
                   className={cn(
                     "cursor-pointer rounded-md px-2 py-2.5 text-sm font-medium transition-colors",
-                    "hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25",
+                    "hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25",
                     isSelected
                       ? "bg-primary text-primary-foreground hover:bg-primary/90"
                       : "text-foreground",

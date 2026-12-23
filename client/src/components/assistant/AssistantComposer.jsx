@@ -29,7 +29,7 @@ export function AssistantComposer({ disabled, onSend }) {
 
   return (
     <form onSubmit={send} className="shrink-0 px-4 pt-2 pb-3">
-      <div className="flex items-end gap-2 rounded-3xl border border-border bg-card py-1.5 pr-1.5 pl-4 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30">
+      <div className="flex items-end gap-2 rounded-3xl border border-border bg-card py-1.5 pr-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-brand focus-within:ring-[3px] focus-within:ring-brand/30">
         <label htmlFor="growth-assistant-input" className="sr-only">
           Ask {BRAND.assistant.name}
         </label>
