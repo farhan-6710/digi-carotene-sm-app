@@ -1,34 +1,14 @@
-export function getHashId(hash) {
-  return hash.split("#")[1];
-}
+import { REDUCED_MOTION_QUERY } from "@/constants/shared/reducedMotion";
 
-export function scrollToSection(id) {
-  const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-    return true;
+const RETRY_MS = 50;
+const MAX_TRIES = 20;
+
+// Scrolls to a section of the page. Tries again until the section is there, because a page opens a moment later
+export function scrollToSection(id, tries = 0) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.scrollIntoView({ behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? "instant" : "smooth" });
+    return;
   }
-  return false;
-}
-
-const SCROLL_RETRY_MS = 50;
-const SCROLL_MAX_ATTEMPTS = 20;
-
-// Retries until the target section exists (e.g. after route change to home).
-export function scrollToSectionWhenReady(id) {
-  let attempts = 0;
-
-  const tryScroll = () => {
-    if (scrollToSection(id)) return;
-    if (attempts >= SCROLL_MAX_ATTEMPTS) return;
-
-    attempts += 1;
-    window.setTimeout(tryScroll, SCROLL_RETRY_MS);
-  };
-
-  tryScroll();
-}
-
-export function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (tries < MAX_TRIES) window.setTimeout(() => scrollToSection(id, tries + 1), RETRY_MS);
 }

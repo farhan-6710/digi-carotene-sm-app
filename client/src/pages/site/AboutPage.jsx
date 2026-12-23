@@ -1,18 +1,56 @@
-import { AboutCtaSection } from "@/components/site/about/AboutCtaSection";
-import { AboutHeroSection } from "@/components/site/about/AboutHeroSection";
-import { AboutSectionsGrid } from "@/components/site/about/AboutSectionsGrid";
-import { AboutStatsSection } from "@/components/site/about/AboutStatsSection";
-import { AboutValuesSection } from "@/components/site/about/AboutValuesSection";
+import { MessageCircle } from "lucide-react";
+import { Link } from "react-router";
 
-// The About page of the public website
+import { IconText } from "@/components/site/IconText";
+import { LogoRings } from "@/components/site/LogoRings";
+import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
+import { Button } from "@/components/ui/button";
+import { ABOUT_INTRO, ABOUT_TEXTS, ABOUT_VALUES } from "@/constants/site/about";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
+
+// The About page of the public website: who the agency is, whom it helps, how it works and what it stands for
 export function AboutPage() {
+  usePageInfo("About", ABOUT_INTRO.text);
+
   return (
-    <div className="overflow-hidden bg-background text-foreground">
-      <AboutHeroSection />
-      <AboutStatsSection />
-      <AboutSectionsGrid />
-      <AboutValuesSection />
-      <AboutCtaSection />
-    </div>
+    <>
+      <section className="relative isolate mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24">
+        <LogoRings className="top-1/2 right-6 -z-10 hidden w-72 -translate-y-1/2 lg:block" />
+        <div className="max-w-2xl space-y-6">
+          <h1 className="text-4xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-5xl">{ABOUT_INTRO.title}</h1>
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{ABOUT_INTRO.text}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2">
+        {ABOUT_TEXTS.map(({ title, text }) => (
+          <div key={title} className="space-y-3 raised-card p-5 sm:p-7">
+            <h2 className="text-xl font-semibold">{title}</h2>
+            <p className="text-base leading-relaxed text-muted-foreground">{text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+        <PublicSectionHeader title="What you can count on" />
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          {ABOUT_VALUES.map((value) => (
+            <IconText key={value.title} {...value} />
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6">
+          <h2 className="text-2xl leading-tight font-semibold sm:text-3xl">Shall we talk about your brand?</h2>
+          <Button asChild variant="outline">
+            <Link to="/#contact">
+              <MessageCircle aria-hidden="true" />
+              Get in touch
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </>
   );
 }
