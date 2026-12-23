@@ -27,6 +27,11 @@ export function FormSheet({
     else onClose();
   };
 
+  const save = (event) => {
+    event.preventDefault();
+    onSave();
+  };
+
   return (
     <>
       <Sheet open onOpenChange={askBeforeLeaving}>
@@ -35,16 +40,19 @@ export function FormSheet({
             <SheetTitle>{title}</SheetTitle>
             {description ? <SheetDescription>{description}</SheetDescription> : null}
           </SheetHeader>
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">{children}</div>
-          <SheetFooter>
-            <Button type="button" variant="outline" onClick={askBeforeLeaving} disabled={isSaving}>
-              Cancel
-            </Button>
-            <Button type="button" onClick={onSave} disabled={isSaving || !canSave}>
-              {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
-              {saveLabel}
-            </Button>
-          </SheetFooter>
+          {/* A real form, so that Enter in a field saves. noValidate: the server checks the values */}
+          <form noValidate onSubmit={save} className="flex min-h-0 flex-1 flex-col">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">{children}</div>
+            <SheetFooter>
+              <Button type="button" variant="outline" onClick={askBeforeLeaving} disabled={isSaving}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={isSaving || !canSave}>
+                {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
+                {saveLabel}
+              </Button>
+            </SheetFooter>
+          </form>
         </SheetContent>
       </Sheet>
       <LeaveDialog open={isAsking} onStay={() => setIsAsking(false)} onLeave={onClose} />

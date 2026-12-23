@@ -1,5 +1,6 @@
 import { Dialog as SheetPrimitive } from "radix-ui"
 
+import { useReturnFocus } from "@/hooks/shared/useReturnFocus"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
@@ -37,6 +38,8 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }) {
+  const returnFocus = useReturnFocus()
+
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -47,6 +50,7 @@ function SheetContent({
           "fixed z-50 flex flex-col bg-popover text-sm shadow-floating duration-200 ease-out outline-none data-open:animate-in data-closed:animate-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[85vh] data-[side=bottom]:pb-[env(safe-area-inset-bottom)] data-[side=bottom]:rounded-t-xl data-[side=bottom]:border-t data-[side=bottom]:data-open:slide-in-from-bottom data-[side=bottom]:data-closed:slide-out-to-bottom data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:border-r data-[side=left]:pb-[env(safe-area-inset-bottom)] data-[side=left]:pl-[env(safe-area-inset-left)] data-[side=left]:data-open:slide-in-from-left data-[side=left]:data-closed:slide-out-to-left data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-full data-[side=right]:border-l data-[side=right]:pr-[env(safe-area-inset-right)] data-[side=right]:pb-[env(safe-area-inset-bottom)] data-[side=right]:data-open:slide-in-from-right data-[side=right]:data-closed:slide-out-to-right data-[side=right]:sm:max-w-[480px]",
           className
         )}
+        {...returnFocus}
         {...props}
       >
         {children}
