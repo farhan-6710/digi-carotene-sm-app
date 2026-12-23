@@ -42,7 +42,7 @@ export function PostsPhoneCalendar({ weeks, postsByDate, selectedDate, onSelectD
               className={cn(
                 "flex h-12.5 cursor-pointer flex-col items-center justify-center gap-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand",
                 isToday(day) && "font-semibold text-primary",
-                isSelected && "bg-primary text-primary-foreground",
+                isSelected && "raised-icon [--face:var(--primary)] text-primary-foreground",
               )}
             >
               {format(day, "d")}

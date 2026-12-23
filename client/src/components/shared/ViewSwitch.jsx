@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { scrollToChosen } from "@/utils/shared/scrollToChosen";
 
 // A row of choices with one active: how a list shows, or which part of it. As high as the buttons next to it, and the
-// corners inside follow the ones outside. size "sm" fits inside forms and cards.
+// corners inside follow the ones outside.
 // items: { id, label, icon, count, disabled }
-export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
+export function ViewSwitch({ label, items, value, onChange }) {
   const indicatorId = useId();
   const rowRef = useRef(null);
 
@@ -21,10 +21,7 @@ export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
       ref={rowRef}
       role="group"
       aria-label={label}
-      className={cn(
-        "inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md border bg-card p-0.75 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        size === "sm" ? "h-8.5" : "h-10",
-      )}
+      className="inline-flex h-10 max-w-full gap-1 overflow-x-auto rounded-[12px] border border-border bg-card p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;
@@ -36,11 +33,11 @@ export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
             disabled={disabled}
             onClick={() => onChange(id)}
             className={cn(
-              "relative isolate inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] px-3 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+              "relative isolate inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
               isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
-            {isActive ? <SlidingTabIndicator id={indicatorId} radius={7} className="bg-primary" /> : null}
+            {isActive ? <SlidingTabIndicator id={indicatorId} radius={8} className="raised-button raised-pill [--face:var(--primary)]" /> : null}
             {Icon ? <Icon aria-hidden="true" /> : null}
             {text}
             {count === undefined ? null : <span className="tabular-nums">{count}</span>}

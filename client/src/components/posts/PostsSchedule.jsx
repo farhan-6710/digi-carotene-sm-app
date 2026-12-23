@@ -69,7 +69,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
         onMonthChange={changeMonth}
         listRange={listRange}
         onListRangeChange={(period) => changeListRange(toListRange(period))}
-        filters={<PostsFilters projects={projects} filters={filters} />}
+        filters={<PostsFilters projects={projects} filters={filters} size="default" />}
       />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}

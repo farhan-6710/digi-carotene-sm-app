@@ -1,10 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { m } from "framer-motion";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { TODO_MOTION } from "@/constants/todos/todoMotion";
 import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
@@ -16,63 +18,68 @@ export function TodoRow({ todo, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const isDone = todo.status === "completed";
   const isLate = !isDone && daysFromToday(todo.eta_date) < 0;
-  const dueText = [dayText(todo.eta_date), todo.eta_time !== END_OF_DAY_TIME && todo.eta_time].filter(Boolean).join(", ");
 
   // Tick or untick it. After a tick it moves to "Done", so the message has "Undo"
   const tickMutation = useMutation({
-    mutationFn: (isTicked) => updateTodo(todo.id, { status: isTicked ? "completed" : "pending" }),
-    onSuccess: (_todo, isTicked) => {
+    mutationFn: (ticked) => updateTodo(todo.id, { status: ticked ? "completed" : "pending" }),
+    onSuccess: (_todo, ticked) => {
       const undo = { action: { label: "Undo", onClick: () => tickMutation.mutate(false) } };
-      if (isTicked) showToast("success", `Done: ${todo.title}`, undo);
+      if (ticked) showToast("success", `Done: ${todo.title}`, undo);
       return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
     },
     onError: (error) => showToast("error", error.message),
   });
 
+  // Show the tick at once, and keep it while the row moves to "Done"
+  const isTicked = tickMutation.isPending || tickMutation.isSuccess ? tickMutation.variables : isDone;
+
   return (
-    <li className="flex items-start gap-3 py-2.5">
-      <Checkbox
-        className="mt-0.5"
-        checked={tickMutation.isPending ? tickMutation.variables : isDone}
-        onCheckedChange={(isTicked) => tickMutation.mutate(isTicked)}
-        disabled={tickMutation.isPending}
-        aria-label={isDone ? `Not done yet: ${todo.title}` : `Done: ${todo.title}`}
-      />
-      <button
-        type="button"
-        onClick={() => onEdit(todo)}
-        className="min-w-0 flex-1 cursor-pointer rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
-      >
-        <span className={cn("block wrap-anywhere", isDone && "text-muted-foreground line-through")}>{todo.title}</span>
-        {todo.description ? (
-          <span className="line-clamp-2 text-xs text-muted-foreground">{todo.description}</span>
-        ) : null}
-        <span
-          className={cn(
-            "block text-xs first-letter:uppercase",
-            isLate ? "font-semibold text-destructive" : "text-muted-foreground",
-          )}
+    <m.li className="overflow-hidden" {...TODO_MOTION}>
+      <div className="flex items-start gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 sm:px-5">
+        <Checkbox
+          className="mt-1.5"
+          checked={isTicked}
+          onCheckedChange={(ticked) => tickMutation.mutate(ticked)}
+          disabled={tickMutation.isPending}
+          aria-label={isDone ? `Not done yet: ${todo.title}` : `Done: ${todo.title}`}
+        />
+        <button
+          type="button"
+          onClick={() => onEdit(todo)}
+          className="flex min-h-8.5 min-w-0 flex-1 cursor-pointer items-start justify-between gap-3 rounded-sm py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
-          {isLate ? `late since ${dueText}` : dueText}
-        </span>
-      </button>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for ${todo.title}`}>
-            <MoreHorizontal />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onSelect={() => onEdit(todo)}>
-            <Pencil aria-hidden="true" />
-            Edit
-          </DropdownMenuItem>
-          <DropdownMenuItem className="text-destructive" onSelect={() => onDelete(todo)}>
-            <Trash2 aria-hidden="true" />
-            Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </li>
+          <span className="min-w-0">
+            <span data-done={isTicked} className="done-line wrap-anywhere data-[done=true]:text-muted-foreground">
+              {todo.title}
+            </span>
+            {todo.description ? (
+              <span className="line-clamp-2 text-xs text-muted-foreground">{todo.description}</span>
+            ) : null}
+          </span>
+          <span className={cn("shrink-0 pt-0.5 text-right text-xs", isLate ? "font-semibold text-destructive" : "text-muted-foreground")}>
+            {isLate ? <span className="sr-only">Late since </span> : null}
+            <span className="block first-letter:uppercase">{dayText(todo.eta_date)}</span>
+            {todo.eta_time && todo.eta_time !== END_OF_DAY_TIME ? <span className="block">{todo.eta_time}</span> : null}
+          </span>
+        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for ${todo.title}`}>
+              <MoreHorizontal />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem onSelect={() => onEdit(todo)}>
+              <Pencil aria-hidden="true" />
+              Edit
+            </DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive" onSelect={() => onDelete(todo)}>
+              <Trash2 aria-hidden="true" />
+              Delete
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </m.li>
   );
 }

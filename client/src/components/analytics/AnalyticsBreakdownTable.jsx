@@ -35,7 +35,7 @@ export function AnalyticsBreakdownTable({
               className={cn(
                 "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                 index === 0
-                  ? "bg-primary text-primary-foreground"
+                  ? "raised-icon [--face:var(--primary)] text-primary-foreground"
                   : "bg-muted text-muted-foreground",
               )}
             >

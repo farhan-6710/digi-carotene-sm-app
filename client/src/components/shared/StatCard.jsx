@@ -21,7 +21,7 @@ export function StatCard({ card, indicatorId }) {
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>
         <span
           data-shimmer-no-children
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+          className="flex size-9 shrink-0 items-center justify-center rounded-lg raised-icon [--face:var(--primary)] text-primary-foreground"
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

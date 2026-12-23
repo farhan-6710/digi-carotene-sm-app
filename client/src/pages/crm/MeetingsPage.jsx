@@ -76,7 +76,7 @@ export function MeetingsPage() {
     >
       {meetingsQuery.isLoadingError ? null : (
         <>
-          <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} size="sm" />
+          <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
           {/* At least as high as the screen: a short list must not scroll the page back and move the switch */}
           <div className="min-h-dvh">
             <DataTable

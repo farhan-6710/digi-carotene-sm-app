@@ -25,7 +25,7 @@ export function CustomReportDateStep({
       }
     >
       <div className="mb-3">
-        <ViewSwitch label="Period" items={CUSTOM_REPORT_PERIOD_OPTIONS} value={values.periodId} onChange={onPeriodChange} size="sm" />
+        <ViewSwitch label="Period" items={CUSTOM_REPORT_PERIOD_OPTIONS} value={values.periodId} onChange={onPeriodChange} />
       </div>
       {values.periodId === "custom" ? (
         <div className="grid max-w-xl gap-4 sm:grid-cols-2">

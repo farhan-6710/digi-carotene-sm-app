@@ -8,7 +8,7 @@ export function LearningRangeBar({ rangeNote, rangeDays, onRangeDaysChange }) {
       <p className="text-sm text-muted-foreground">
         {rangeNote}
       </p>
-      <ViewSwitch label="Days" items={LEARNING_RANGE_OPTIONS} value={rangeDays} onChange={onRangeDaysChange} size="sm" />
+      <ViewSwitch label="Days" items={LEARNING_RANGE_OPTIONS} value={rangeDays} onChange={onRangeDaysChange} />
     </div>
   );
 }

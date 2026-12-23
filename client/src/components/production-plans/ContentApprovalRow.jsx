@@ -34,7 +34,6 @@ export function ContentApprovalRow({ content, approval, personName, canChange })
           items={choices}
           value={update.isPending ? update.variables.data[approval.name] : status}
           onChange={change}
-          size="sm"
         />
       ) : (
         <StatusLabel

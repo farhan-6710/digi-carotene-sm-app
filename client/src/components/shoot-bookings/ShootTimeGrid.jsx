@@ -1,5 +1,5 @@
+import { Button } from "@/components/ui/button";
 import { formatClock } from "@/utils/shoot-bookings/shootClockUtils";
-import { cn } from "@/lib/utils";
 
 // A grid of times to pick one from
 export function ShootTimeGrid({
@@ -27,21 +27,17 @@ export function ShootTimeGrid({
       ) : (
         <div className="grid grid-cols-3 gap-2 min-[420px]:grid-cols-4">
           {times.map((time) => (
-            <button
+            <Button
               key={time}
               type="button"
+              size="sm"
+              variant={time === selected ? "primary" : "outline"}
               disabled={disabled}
               aria-pressed={time === selected}
               onClick={() => onSelect(time)}
-              className={cn(
-                "h-8.5 rounded-lg border text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                time === selected
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-foreground hover:border-primary hover:text-primary",
-              )}
             >
               {formatClock(time)}
-            </button>
+            </Button>
           ))}
         </div>
       )}

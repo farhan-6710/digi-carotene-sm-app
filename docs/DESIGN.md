@@ -11,7 +11,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar, the initials of a person and the icon boxes of the numbers on the Dashboard.
-- **A little above the page**, as in DayFlow: cards have an edge that catches the light and a soft shadow, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
+- **A little above the page**, as in DayFlow: cards have a soft shadow and a thin edge, which catches the light in dark mode only (on a white card it would be a dark line), the chosen item of a switch or menu is a raised pill (in a switch it slides in a flat `bg-card` row with a thin border), buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
@@ -35,10 +35,11 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 | Token | Use |
 |-------|-----|
-| `primary` | filled buttons, links, the active choice. One step darker than the logo, so that text is readable |
+| `primary` | filled buttons and icons, the active choice. One step darker than the logo, so that its white text is readable, in light and in dark mode |
+| `primary-text`, `destructive-text` | teal and red text, such as links. You write `text-primary` and `text-destructive`; in dark mode they are lighter than the buttons |
 | `brand` | the teal of the logo: bars, lines, focus ring |
 | `secondary` | the light teal behind a chosen or hovered row. Use it with `secondary-foreground`, not `primary` text on a tint |
-| `accent`, `accent-foreground` | the orange of the most important button, and the text on it. One step darker than the logo in light mode |
+| `accent`, `accent-foreground` | the orange of the most important button, and the text on it. White text and one step darker than the logo, in light and in dark mode |
 | `attention`, `attention-text`, `attention-soft`, `attention-line` | the orange of what waits for the person looking: block or dot, text, background, edge |
 | `destructive` | late, errors, delete |
 | `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
@@ -60,12 +61,12 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet` or `raised-pill` (the chosen item of a switch), `raised-icon` for everything small that is filled with teal, orange or red and is not a button (icon box, number on a link, initials, chosen day), and `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
 | Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
 - Button variants: `accent` (orange, once per page), `primary` (teal, the default: save, approve, add inside a card), `outline` (quiet, everything else), `ghost`, `destructive`, `destructive-outline`, `link`.
-- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `ViewSwitch` and `PeriodPicker` have a `size` too; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
+- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `TableFilters` and `PeriodPicker` have a `size` too; `ViewSwitch` is always 36 px, so what stands next to it gets `size="default"`; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
 - A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer.
@@ -96,7 +97,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another |
 | `SectionHeading` | the title of a part of the page that is not a card |
 | `PageTabs` | parts of a page that have their own address. `items: { id, label, to, icon }` |
-| `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }`, `size="sm"` in cards and forms |
+| `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }` |
 | `BackLink` | only where a page has no `PageHeader`, such as a task |
 
 **Choose what is shown**
@@ -185,7 +186,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
-- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
+- **Dashboard:** numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion

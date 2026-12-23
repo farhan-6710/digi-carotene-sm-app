@@ -94,9 +94,9 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
     >
       {/* List or Board stands first, so it stays in its place when the buttons after it change */}
       <div className="flex flex-wrap items-start gap-2">
-        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} size="sm" />
+        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
         <div className="min-w-0 flex-1">
-          <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} size="sm" />
+          <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
         {personPicker ? <div className="w-full md:w-auto md:self-center">{personPicker}</div> : null}
       </div>

@@ -20,7 +20,7 @@ export function SidebarLink({ link, indicatorId, isOpen, isCollapsed, onNavigate
           isOpen ? "font-semibold text-primary-foreground" : "hover:bg-muted",
         )}
       >
-        {isOpen ? <SlidingTabIndicator id={indicatorId} className="bg-primary" /> : null}
+        {isOpen ? <SlidingTabIndicator id={indicatorId} className="raised-button [--face:var(--primary)]" /> : null}
         <Icon className={cn("size-4.5 shrink-0", !isOpen && "text-muted-foreground")} aria-hidden="true" />
         <span
           className={cn(

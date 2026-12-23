@@ -9,7 +9,6 @@ export function BenchmarkModeButtons({ values, onFieldChange }) {
       items={BENCHMARK_MODE_OPTIONS}
       value={values.mode}
       onChange={(mode) => onFieldChange("mode", mode)}
-      size="sm"
     />
   );
 }

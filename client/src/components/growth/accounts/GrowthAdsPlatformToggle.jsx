@@ -10,5 +10,5 @@ export function GrowthAdsPlatformToggle({ value, onChange }) {
     icon: AD_PLATFORM_ICON[platform],
   }));
 
-  return <ViewSwitch label="Ads platform" items={items} value={value} onChange={onChange} size="sm" />;
+  return <ViewSwitch label="Ads platform" items={items} value={value} onChange={onChange} />;
 }
