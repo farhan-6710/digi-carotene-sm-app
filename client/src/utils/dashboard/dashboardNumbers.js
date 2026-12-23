@@ -1,50 +1,54 @@
-import { Building2, CalendarClock, UserPlus, Users } from "lucide-react";
+import { Building2, CalendarClock, Camera, ClipboardCheck, ListTodo, Sun, UserPlus, Users } from "lucide-react";
 
+import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
+import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
+import { buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
+import { getNextShoots } from "@/utils/dashboard/nextShoots";
+import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
+import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");
 
-// The number cards of the Dashboard: { people, leads }
-export function buildDashboardNumbers({ clients, teamMembers, leadCounts }) {
+const card = (id, icon, label, count, description, href) => ({
+  id, icon, label, value: countText(count), description, href,
+});
+
+// Every number card the Dashboard can show. The role decides which four of them
+export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, now = new Date()) {
+  const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
+  const today = serializeUrlDate(now);
+
   return {
     people: [
-      {
-        id: "team-members",
-        icon: Users,
-        label: "Team members",
-        value: countText(teamMembers?.length),
-        description: "On the team now",
-        href: TEAM_PATH,
-      },
-      {
-        id: "clients",
-        icon: Building2,
-        label: "Active clients",
-        value: countText(clients?.filter((client) => client.is_active).length),
-        description: "Marked active",
-        href: CLIENTS_PATH,
-      },
+      card("team-members", Users, "Team members", teamMembers?.length, "On the team now", TEAM_PATH),
+      card(
+        "clients", Building2, "Active clients",
+        clients?.filter((client) => client.is_active).length, "Marked active", CLIENTS_PATH,
+      ),
     ],
     leads: [
-      {
-        id: "new-leads-today",
-        icon: UserPlus,
-        label: "New leads",
-        value: countText(leadCounts?.new_today),
-        description: "Added today",
-        href: FOLLOW_UPS_PATH,
-      },
-      {
-        id: "late-follow-ups",
-        icon: CalendarClock,
-        label: "Late follow-ups",
-        value: countText(leadCounts?.overdue),
-        description: "Open leads with a late step",
-        href: FOLLOW_UPS_PATH,
-      },
+      card("new-leads-today", UserPlus, "New leads", leadCounts?.new_today, "Added today", FOLLOW_UPS_PATH),
+      card(
+        "late-follow-ups", CalendarClock, "Late follow-ups",
+        leadCounts?.overdue, "Open leads with a late step", FOLLOW_UPS_PATH,
+      ),
     ],
+    openTasks: card("open-tasks", ListTodo, "Open tasks", ownTasks?.length, "Given to you", TASKS_PATH),
+    dueToday: card(
+      "due-today", Sun, "Due today",
+      ownTasks?.filter((task) => task.eta_date === today).length, "Your tasks", TASKS_PATH,
+    ),
+    toReview: card(
+      "to-review", ClipboardCheck, "To review",
+      tasks?.filter((task) => isReviewer(task, memberId)).length, "Tasks that wait for you", buildWaitingTasksPath("reviews"),
+    ),
+    shoots: card(
+      "next-shoots", Camera, "Next shoots",
+      plans && getNextShoots(plans, now).length, `In the next ${NEXT_SHOOTS_DAYS} days`, SHOOTS_PATH,
+    ),
   };
 }

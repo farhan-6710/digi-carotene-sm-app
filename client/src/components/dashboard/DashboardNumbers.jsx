@@ -7,12 +7,14 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchLeadCounts } from "@/services/crm/leadCountsService";
+import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
+import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { buildDashboardNumbers } from "@/utils/dashboard/dashboardNumbers";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
-// The number cards of the Dashboard. Admins and managers see the people, and roles that may read the CRM the leads.
-// When a list fails, only its cards have no number
+// The four numbers at the top of the Dashboard: people and leads for an admin, people and own work for a manager,
+// only the own work for everyone else. When a list fails, only its cards have no number
 export function DashboardNumbers() {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
@@ -27,22 +29,33 @@ export function DashboardNumbers() {
     queryFn: fetchLeadCounts,
     enabled: canReadLeads && Boolean(teamMemberId),
   });
+  const tasks = useQuery({ queryKey: QUERY_KEYS.NEEDS_ATTENTION, queryFn: fetchNeedsAttention, enabled: !canReadLeads });
+  const plans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans, enabled: !canReadLeads });
 
-  const lists = [teamMembers, clients, leadCounts];
-  const cards = buildDashboardNumbers({
-    teamMembers: teamMembers.data,
-    clients: clients.data,
-    leadCounts: leadCounts.data,
-  });
-  const shownCards = [...(canSeePeople ? cards.people : []), ...(canReadLeads ? cards.leads : [])];
+  const lists = [teamMembers, clients, leadCounts, tasks, plans];
+  const numbers = buildDashboardNumbers(
+    {
+      teamMembers: teamMembers.data,
+      clients: clients.data,
+      leadCounts: leadCounts.data,
+      tasks: tasks.data,
+      plans: plans.data,
+    },
+    teamMemberId,
+  );
+  const { people, leads, openTasks, dueToday, toReview, shoots } = numbers;
+
+  let cards = [openTasks, dueToday, toReview, shoots];
+  if (canSeePeople) cards = [...people, openTasks, shoots];
+  if (canReadLeads) cards = [...people, ...leads];
+
   const failed = lists.filter((list) => list.isError);
   const retry = () => failed.forEach((list) => void list.refetch());
 
-  if (shownCards.length === 0) return null;
   return (
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
-      <StatsCards cards={shownCards} isLoading={lists.some((list) => list.isLoading)} />
+      <StatsCards cards={cards} isLoading={lists.some((list) => list.isLoading)} />
     </>
   );
 }

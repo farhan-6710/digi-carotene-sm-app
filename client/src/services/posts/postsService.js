@@ -1,7 +1,6 @@
 import axios from "axios";
 
 import { API_URL } from "@/constants/API";
-import { getMonthDays } from "@/utils/posts/monthDays";
 
 // Get posts, earliest first: the user's own, or with `all`, `project_id` or `client_id` every one they may open.
 // `from` and `to` (days such as "2026-12-31") and `status` narrow the list
@@ -12,10 +11,6 @@ export async function fetchPosts(params) {
 
 // Get every post, such as for the numbers on the Dashboard
 export const fetchAllPosts = () => fetchPosts({ all: true });
-
-// Get the posted posts that were planned in a month
-export const fetchPostedPostsForMonth = (year, month) =>
-  fetchPosts({ all: true, status: "posted", ...getMonthDays(year, month) });
 
 // Get the posts of a project
 export const fetchPostsByProjectId = (projectId) => fetchPosts({ project_id: projectId });

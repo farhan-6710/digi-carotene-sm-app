@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
+import { TrendingDown } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { CommitmentBar } from "@/components/projects/CommitmentBar";
 import { PROJECTS_BEHIND_LIMIT } from "@/constants/dashboard/dashboard";
 import { buildProjectDetailPath, PROJECT_COMMITMENTS_PATH } from "@/constants/routes/projectsRoutes";
@@ -13,19 +15,18 @@ import { getDaysOfMonth, getMonthProgress, getProgressLabel, sortByBehind } from
 // One project: how many of its promised posts are done, and how many it is behind
 function renderProject({ project, progress }) {
   return (
-    <li key={project.id} className="space-y-2 px-4 py-3 sm:px-5">
-      <div className="flex items-start justify-between gap-3">
-        <Link to={buildProjectDetailPath(project.id)} className="min-w-0 font-semibold wrap-anywhere hover:underline">
-          {project.project_name}
-        </Link>
-        <span className="shrink-0 text-xs font-semibold text-destructive">{getProgressLabel(progress)}</span>
-      </div>
-      <div className="flex items-center justify-between gap-3">
-        <CommitmentBar {...progress} />
-        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-          {progress.done} of {progress.promised} posted
-        </span>
-      </div>
+    <li
+      key={project.id}
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_11rem_7rem_5.5rem]"
+    >
+      <Link to={buildProjectDetailPath(project.id)} className="font-semibold wrap-anywhere hover:underline">
+        {project.project_name}
+      </Link>
+      <span className="text-right text-xs font-semibold text-destructive sm:order-last">{getProgressLabel(progress)}</span>
+      <CommitmentBar {...progress} />
+      <span className="text-right text-xs text-muted-foreground tabular-nums">
+        {progress.done} of {progress.promised} posted
+      </span>
     </li>
   );
 }
@@ -52,20 +53,20 @@ export function ProjectsBehind() {
 
   return (
     <DashboardCard
+      icon={TrendingDown}
       title="Projects behind"
+      link={<DashboardCardLink to={PROJECT_COMMITMENTS_PATH}>All commitments</DashboardCardLink>}
       parts={[
         { name: "projects", query: projects },
         { name: "posts", query: posts },
       ]}
       rows={sortByBehind(behind).slice(0, PROJECTS_BEHIND_LIMIT)}
       renderRow={renderProject}
-      empty={<p className="px-4 py-6 text-muted-foreground sm:px-5">Every project is on track this month.</p>}
+      empty="Every project is on track this month."
     >
-      <div className="border-t px-4 py-3 sm:px-5">
-        <Link to={PROJECT_COMMITMENTS_PATH} className="font-semibold text-primary hover:underline">
-          See all commitments
-        </Link>
-      </div>
+      <p className="px-4 pb-1 text-xs text-muted-foreground sm:px-5">
+        Posts promised to the client for this month. The line shows where the project should be today.
+      </p>
     </DashboardCard>
   );
 }

@@ -22,6 +22,7 @@ export function groupRows(rows, { sinceWords, ...group }, now) {
     {
       ...group,
       title: `${rows.length} ${group.title}`,
+      count: rows.length,
       detail: namesText(rows.map((row) => row.name)),
       since: oldestText(rows, now, sinceWords),
     },

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { SquareCheckBig } from "lucide-react";
 import { Link } from "react-router";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -19,7 +20,7 @@ import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const DASHBOARD_LIMIT = 5;
 
-// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard only the first ones, inside the card Today and without the search
+// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard only the first ones, without the search
 export function TodoList({ isOnDashboard = false }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
@@ -36,9 +37,10 @@ export function TodoList({ isOnDashboard = false }) {
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <section aria-labelledby="my-todos" className={cn("space-y-3 p-4 sm:p-5", isOnDashboard ? "border-t" : "rounded-xl border bg-card")}>
+    <section aria-labelledby="my-todos" className={cn("space-y-3 rounded-xl border bg-card p-4 sm:p-5", isOnDashboard && "h-full")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="my-todos" className="section-title">
+        <h2 id="my-todos" className="flex items-center gap-2.5 section-title">
+          {isOnDashboard ? <SquareCheckBig className="size-4.5 text-muted-foreground" aria-hidden="true" /> : null}
           My to-dos
         </h2>
         {isOnDashboard ? null : (
