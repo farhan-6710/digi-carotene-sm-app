@@ -15,7 +15,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
           onClick={() => onSelect(id)}
           className={cn(
             "flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium transition-colors",
-            id === activeId ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
+            id === activeId ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
           <Icon className="size-4" aria-hidden="true" />

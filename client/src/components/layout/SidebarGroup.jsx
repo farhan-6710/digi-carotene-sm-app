@@ -44,8 +44,8 @@ export function SidebarGroup({
         className={cn(
           "flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition",
           open || groupActive
-            ? "text-sidebar-foreground"
-            : "text-sidebar-foreground/75 hover:bg-secondary hover:text-secondary-foreground",
+            ? "text-foreground"
+            : "text-foreground/75 hover:bg-secondary hover:text-secondary-foreground",
         )}
       >
         <Icon className="size-4 shrink-0" aria-hidden="true" />

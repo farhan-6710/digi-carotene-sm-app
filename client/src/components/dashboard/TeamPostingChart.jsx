@@ -68,7 +68,7 @@ export function TeamPostingChart() {
             points={chart.points}
             config={{
               currentMonth: { label: chart.primaryLabel, color: "var(--primary)" },
-              previousMonth: { label: chart.compareLabel, color: "var(--accent)" },
+              previousMonth: { label: chart.compareLabel, color: "var(--chart-2)" },
             }}
           />
         </div>

@@ -17,7 +17,7 @@ export function AdminSecurityNotice({ members }) {
     <div className="space-y-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm sm:px-6">
       <p className="font-semibold text-foreground">Admin security</p>
       {flagged.length > 0 ? (
-        <p className="flex items-start gap-2 text-amber-700 dark:text-amber-300">
+        <p className="flex items-start gap-2 text-attention-text">
           <ShieldAlert className="mt-0.5 size-4 shrink-0" />
           <span>
             {flagged.length} admin{flagged.length === 1 ? "" : "s"} not on {domains}:{" "}
@@ -25,7 +25,7 @@ export function AdminSecurityNotice({ members }) {
           </span>
         </p>
       ) : (
-        <p className="flex items-start gap-2 text-emerald-700 dark:text-emerald-300">
+        <p className="flex items-start gap-2 text-status-done">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" />
           All admins use a company email ({domains}).
         </p>
@@ -38,9 +38,9 @@ export function AdminSecurityNotice({ members }) {
               couldn’t check — retry
             </button>
           ) : user.data.has_mfa ? (
-            <span className="text-emerald-700 dark:text-emerald-300">enabled</span>
+            <span className="text-status-done">enabled</span>
           ) : (
-            <span className="text-amber-700 dark:text-amber-300">not enabled</span>
+            <span className="text-attention-text">not enabled</span>
           )}
           . Other admins’ 2FA can only be checked in the Supabase dashboard (Authentication → Users).
         </p>

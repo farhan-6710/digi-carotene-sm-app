@@ -11,10 +11,10 @@ export function PlatformBadge({ platform }) {
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
-        isAccent ? "bg-accent/10 text-accent" : "bg-primary/10 text-primary",
+        isAccent ? "bg-status-sent-for-approval/10 text-status-sent-for-approval" : "bg-secondary text-secondary-foreground",
       )}
     >
-      <span className={cn("size-1.5 rounded-full", isAccent ? "bg-accent" : "bg-primary")} aria-hidden="true" />
+      <span className={cn("size-1.5 rounded-full", isAccent ? "bg-status-sent-for-approval" : "bg-primary")} aria-hidden="true" />
       {PLATFORM_LABEL[platform]}
     </span>
   );

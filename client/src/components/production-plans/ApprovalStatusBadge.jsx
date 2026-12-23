@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 const statusStyles = {
   pending:
-    "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20",
+    "bg-status-sent-for-approval/10 text-status-sent-for-approval border-status-sent-for-approval/20",
   approved:
-    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
+    "bg-status-done/10 text-status-done border-status-done/20",
   rejected:
-    "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20",
+    "bg-destructive/10 text-destructive border-destructive/20",
 };
 
 // An approval status as a coloured label

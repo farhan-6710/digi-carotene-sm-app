@@ -82,7 +82,7 @@ export function SocialsSelect({
                   className={cn(
                     "flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-muted/60",
                     isSelected
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-secondary text-secondary-foreground"
                       : "text-foreground hover:bg-muted",
                   )}
                 >

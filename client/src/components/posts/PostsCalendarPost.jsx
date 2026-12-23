@@ -1,15 +1,14 @@
 import { statusColors, statusLabels, statusText } from "@/constants/posts/postsManagement";
-import { calculateDelay } from "@/utils/posts/postDelayUtils";
+import { isPostedLate } from "@/utils/posts/postDelayUtils";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 // One post in a day of the calendar: status dot, project, time, status, and a "Delayed" note when posted late
 export function PostsCalendarPost({ post, onOpenPost }) {
   const projectName = post.project_name ?? "Unknown project";
-  const delay =
-    post.status === "posted"
-      ? calculateDelay(post.to_be_posted_date, post.to_be_posted_time, post.posted_date, post.posted_time)
-      : null;
+  const isLate =
+    post.status === "posted" &&
+    isPostedLate(post.to_be_posted_date, post.to_be_posted_time, post.posted_date, post.posted_time);
 
   return (
     <Tooltip>
@@ -36,15 +35,8 @@ export function PostsCalendarPost({ post, onOpenPost }) {
                 {projectName}
               </span>
             </div>
-            {delay?.isDelayed ? (
-              <span
-                className={cn(
-                  "pl-4 text-xs font-semibold transition-colors",
-                  delay.hours > 24 ? "text-red-500" : "text-amber-500",
-                )}
-              >
-                Delayed
-              </span>
+            {isLate ? (
+              <span className="pl-4 text-xs font-semibold text-destructive">Delayed</span>
             ) : null}
           </div>
           <div className="flex shrink-0 flex-col items-end gap-0.5">

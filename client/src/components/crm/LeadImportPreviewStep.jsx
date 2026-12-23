@@ -25,8 +25,8 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
     <div className="space-y-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span><strong>{rows.length}</strong> rows</span>
-        <span className="text-emerald-700 dark:text-emerald-300"><strong>{rows.length - invalid - duplicates}</strong> new</span>
-        <span className="text-amber-700 dark:text-amber-300"><strong>{duplicates}</strong> duplicates</span>
+        <span className="text-status-done"><strong>{rows.length - invalid - duplicates}</strong> new</span>
+        <span className="text-attention-text"><strong>{duplicates}</strong> duplicates</span>
         <span className="text-destructive"><strong>{invalid}</strong> with errors (will be skipped)</span>
       </div>
 
@@ -63,7 +63,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
                 <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? "—"}</td>
                 <td className="px-3 py-2">{row.columns.email ?? "—"}</td>
                 <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || "—"}</td>
-                <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : row.duplicateOf ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300")}>
+                <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : row.duplicateOf ? "text-attention-text" : "text-status-done")}>
                   {row.errors.length > 0 ? row.errors.join("; ") : row.duplicateOf ? (row.duplicateOf === "file" ? "Repeated in file" : "Duplicate") : "OK"}
                 </td>
               </tr>

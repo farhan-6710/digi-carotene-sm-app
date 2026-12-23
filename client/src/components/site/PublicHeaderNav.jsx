@@ -19,7 +19,7 @@ export function PublicHeaderNav({ onNavClick }) {
               [
                 "relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-200",
                 !isHash && isActive
-                  ? "text-primary bg-primary/5 dark:bg-primary/10"
+                  ? "bg-secondary text-secondary-foreground"
                   : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
               ].join(" ")
             }

@@ -91,7 +91,7 @@ export function ClientsTableRow({
         className={cn(
           "text-sm",
           isRenewalDueSoon(client)
-            ? "font-medium text-amber-700 dark:text-amber-300"
+            ? "font-medium text-attention-text"
             : "text-muted-foreground",
         )}
       >

@@ -62,7 +62,7 @@ export function OrganicAccountsList({
               className={cn(
                 "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
                 account.is_active
-                  ? "bg-status-done/15 text-status-done"
+                  ? "bg-status-done/10 text-status-done"
                   : "bg-muted text-muted-foreground",
               )}
             >

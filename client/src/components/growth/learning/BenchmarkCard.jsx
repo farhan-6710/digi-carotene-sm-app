@@ -29,7 +29,7 @@ export function BenchmarkCard({ view, adAccountId, level, itemId, canApprove, on
             <p className="text-sm text-destructive">Needs review before trusting gaps.</p>
           ) : null}
           {pendingBenchmark ? (
-            <p className="text-sm text-amber-700 dark:text-amber-300">
+            <p className="text-sm text-attention-text">
               A new benchmark is waiting for approval.
             </p>
           ) : null}

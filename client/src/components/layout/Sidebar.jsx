@@ -21,7 +21,7 @@ export function Sidebar({ config, collapsed }) {
         {...SIDEBAR_MOTION}
         className={cn(
           // Width 0 below md (not display:none) so flex content can fill the viewport.
-          "min-h-0 w-0 shrink-0 overflow-hidden border-0 bg-sidebar text-sidebar-foreground",
+          "min-h-0 w-0 shrink-0 overflow-hidden border-0 bg-card text-foreground",
           "transition-[width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
           "md:border-r md:border-border",
           collapsed ? "md:w-20" : "md:w-64",
@@ -48,7 +48,7 @@ export function MobileSidebar({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-64 max-w-[85vw] gap-0 border-border bg-sidebar p-0 text-sidebar-foreground sm:max-w-xs"
+        className="w-64 max-w-[85vw] gap-0 border-border bg-card p-0 text-foreground sm:max-w-xs"
       >
         <SheetTitle className="sr-only">Navigation menu</SheetTitle>
         <SheetDescription className="sr-only">

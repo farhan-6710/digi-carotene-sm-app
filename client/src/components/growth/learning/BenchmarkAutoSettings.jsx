@@ -72,7 +72,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
         </LearningFormField>
       </div>
       {previewStatus === "insufficient_data" ? (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-800 dark:text-amber-200">
+        <div className="rounded-xl border border-attention-line bg-attention-soft px-3 py-2.5 text-sm text-attention-text">
           Not enough history for auto yet.{" "}
           <button
             type="button"

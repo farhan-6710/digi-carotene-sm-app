@@ -11,7 +11,7 @@ export function TaskKeyChip({ taskKey, info }) {
     <Link
       to={to}
       title={info.title}
-      className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 align-middle text-xs font-semibold text-foreground no-underline hover:bg-accent"
+      className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 align-middle text-xs font-semibold text-foreground no-underline hover:bg-muted"
     >
       {taskKey}
       <TaskStatusBadge status={info.status} className="px-1.5 py-0 text-xs" />

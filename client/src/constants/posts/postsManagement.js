@@ -72,15 +72,15 @@ export const statusText = {
 
 export const statusBadgeStyles = {
   editing:
-    "border border-status-editing/50 bg-status-editing/15 text-status-editing ring-1 ring-status-editing/20",
+    "border border-status-editing/50 bg-status-editing/10 text-status-editing ring-1 ring-status-editing/20",
   sent_for_approval:
-    "border border-status-sent-for-approval/50 bg-status-sent-for-approval/15 text-status-sent-for-approval ring-1 ring-status-sent-for-approval/20",
+    "border border-status-sent-for-approval/50 bg-status-sent-for-approval/10 text-status-sent-for-approval ring-1 ring-status-sent-for-approval/20",
   changes_suggested:
-    "border border-status-changes-suggested/50 bg-status-changes-suggested/15 text-status-changes-suggested ring-1 ring-status-changes-suggested/20",
+    "border border-status-changes-suggested/50 bg-status-changes-suggested/10 text-status-changes-suggested ring-1 ring-status-changes-suggested/20",
   approved:
-    "border border-status-approved/50 bg-status-approved/15 text-status-approved ring-1 ring-status-approved/20",
+    "border border-status-approved/50 bg-status-approved/10 text-status-approved ring-1 ring-status-approved/20",
   scheduled:
-    "border border-status-scheduled/50 bg-status-scheduled/15 text-status-scheduled ring-1 ring-status-scheduled/20",
+    "border border-status-scheduled/50 bg-status-scheduled/10 text-status-scheduled ring-1 ring-status-scheduled/20",
   posted:
-    "border border-status-done/50 bg-status-done/15 text-status-done ring-1 ring-status-done/20",
+    "border border-status-done/50 bg-status-done/10 text-status-done ring-1 ring-status-done/20",
 };

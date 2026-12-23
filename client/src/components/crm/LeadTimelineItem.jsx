@@ -33,7 +33,7 @@ export function LeadTimelineItem({
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="text-sm font-medium text-foreground">{entry.title}</p>
             {entry.isOpen ? (
-              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              <span className="rounded-full bg-attention-soft px-2 py-0.5 text-xs font-semibold text-attention-text">
                 Open
               </span>
             ) : null}

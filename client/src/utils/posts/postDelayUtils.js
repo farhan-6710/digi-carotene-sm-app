@@ -18,23 +18,11 @@ export function parseDateTime(dateStr, timeStr) {
   return new Date(year, month - 1, day, hours, minutes);
 }
 
-export function calculateDelay(toBePostedDate, toBePostedTime, postedDate, postedTime) {
-  if (!postedDate || !postedTime) {
-    return { isDelayed: false, hours: 0 };
-  }
+// Whether a post went out later than planned
+export function isPostedLate(toBePostedDate, toBePostedTime, postedDate, postedTime) {
+  if (!postedDate || !postedTime) return false;
 
-  const toBePostedDateTime = parseDateTime(toBePostedDate, toBePostedTime);
-  const postedDateTime = parseDateTime(postedDate, postedTime);
-
-  if (!toBePostedDateTime || !postedDateTime) {
-    return { isDelayed: false, hours: 0 };
-  }
-
-  const diffMs = postedDateTime.getTime() - toBePostedDateTime.getTime();
-  if (diffMs <= 0) {
-    return { isDelayed: false, hours: 0 };
-  }
-
-  const diffHours = diffMs / (1000 * 60 * 60);
-  return { isDelayed: true, hours: diffHours };
+  const planned = parseDateTime(toBePostedDate, toBePostedTime);
+  const posted = parseDateTime(postedDate, postedTime);
+  return Boolean(planned && posted) && posted > planned;
 }

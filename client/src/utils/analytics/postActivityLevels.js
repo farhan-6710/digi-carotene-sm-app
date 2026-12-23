@@ -1,9 +1,9 @@
 export const postActivityLevelClasses = {
-  0: "bg-muted-foreground",
-  1: "bg-contrib-1",
-  2: "bg-contrib-2",
-  3: "bg-contrib-3",
-  4: "bg-contrib-4",
+  0: "bg-track",
+  1: "bg-brand/25",
+  2: "bg-brand/50",
+  3: "bg-brand/75",
+  4: "bg-brand",
 };
 
 export function getPostActivityLevel(publishedCount) {

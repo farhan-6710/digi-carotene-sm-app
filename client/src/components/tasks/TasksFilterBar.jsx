@@ -93,7 +93,7 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading 
             type="button"
             variant="outline"
             size="sm"
-            className="border-primary bg-primary/10 text-primary"
+            className="border-primary bg-secondary text-secondary-foreground"
             onClick={() => list.setTab(DEFAULT_TASK_TAB)}
           >
             {TASK_TAB_LABELS[list.tab]}

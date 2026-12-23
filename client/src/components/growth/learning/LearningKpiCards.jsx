@@ -5,9 +5,9 @@ import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
 function statusTone(status) {
   switch (status) {
     case "on_track":
-      return "text-emerald-700 dark:text-emerald-300";
+      return "text-status-done";
     case "below":
-      return "text-amber-700 dark:text-amber-300";
+      return "text-status-changes-suggested";
     case "off_track":
       return "text-destructive";
     default:

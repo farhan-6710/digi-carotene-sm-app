@@ -38,7 +38,7 @@ export function GrowthContentPerformanceCharts({
               : "Engagement rate (%) by content type."
           }
           data={engagementByType}
-          color="var(--accent)"
+          color="var(--chart-2)"
         />
       </div>
 

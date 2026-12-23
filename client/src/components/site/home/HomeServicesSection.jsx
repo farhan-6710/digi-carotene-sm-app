@@ -17,8 +17,8 @@ export function HomeServicesSection() {
       />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
-        {servicesData.map((service, index) => (
-          <HomeServiceCard key={service.id} service={service} index={index} />
+        {servicesData.map((service) => (
+          <HomeServiceCard key={service.id} service={service} />
         ))}
       </div>
     </PublicSection>

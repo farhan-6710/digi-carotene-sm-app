@@ -13,7 +13,7 @@ export function HomeHeroChartTooltip({ active, payload }) {
         </div>
         {payload[1] && (
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-accent" />
+            <span className="size-2 rounded-full bg-chart-2" />
             <span className="text-muted-foreground">Previous:</span>
             <span className="font-bold text-foreground">{payload[1].value}k</span>
           </div>

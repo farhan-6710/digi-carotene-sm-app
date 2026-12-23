@@ -15,7 +15,7 @@ export function AnalyticsTabNav({ tabs, activeTab, onTabChange }) {
             className={cn(
               "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors sm:text-sm",
               isActive
-                ? "border-primary bg-primary/10 text-primary"
+                ? "border-primary bg-secondary text-secondary-foreground"
                 : "border-border bg-card text-muted-foreground hover:text-foreground",
             )}
           >

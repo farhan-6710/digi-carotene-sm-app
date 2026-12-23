@@ -14,8 +14,8 @@ export function SalesAttentionBanner({ metrics, scope }) {
 
   if (items.length === 0) {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-sm">
-        <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+      <div className="flex items-center gap-2.5 rounded-xl border border-status-done/30 bg-status-done/5 px-4 py-3 text-sm">
+        <CheckCircle2 className="size-4 shrink-0 text-status-done" aria-hidden="true" />
         <span>Follow-ups are on track. Every open lead has a next step.</span>
       </div>
     );

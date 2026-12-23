@@ -19,7 +19,7 @@ export function HomeHeroPerformanceChart() {
         <div className="text-xs font-bold text-muted-foreground">
           {heroDashboardMeta.performanceLabel}
         </div>
-        <div className="flex items-center gap-1 text-xs font-bold text-emerald-500">
+        <div className="flex items-center gap-1 text-xs font-bold text-status-done">
           <TrendingUp className="size-3.5" />
           {heroDashboardMeta.performanceDelta}
         </div>
@@ -33,8 +33,8 @@ export function HomeHeroPerformanceChart() {
                 <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="colorPrevious" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--accent)" stopOpacity={0.12} />
-                <stop offset="95%" stopColor="var(--accent)" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.12} />
+                <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid
@@ -67,7 +67,7 @@ export function HomeHeroPerformanceChart() {
             <Area
               type="monotone"
               dataKey="previous"
-              stroke="var(--accent)"
+              stroke="var(--chart-2)"
               strokeWidth={1.5}
               strokeDasharray="3 3"
               fillOpacity={1}

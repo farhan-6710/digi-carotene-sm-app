@@ -1,14 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { calculateDelay } from "@/utils/posts/postDelayUtils";
+import { isPostedLate } from "@/utils/posts/postDelayUtils";
 
-describe("calculateDelay", () => {
-  test("measures hours late when posted after the schedule", () => {
-    expect(calculateDelay("2026-12-07", "10:00 AM", "2026-12-07", "1:00 PM")).toEqual({ isDelayed: true, hours: 3 });
+describe("isPostedLate", () => {
+  test("a post is late when it went out after the planned time", () => {
+    expect(isPostedLate("2026-12-07", "10:00 AM", "2026-12-07", "1:00 PM")).toBe(true);
   });
 
-  test("is not delayed when on time, early, or not posted", () => {
-    expect(calculateDelay("2026-12-07", "10:00 AM", "2026-12-07", "9:00 AM").isDelayed).toBe(false);
-    expect(calculateDelay("2026-12-07", "10:00 AM", null, null)).toEqual({ isDelayed: false, hours: 0 });
+  test("a post is not late when it was early or is not out yet", () => {
+    expect(isPostedLate("2026-12-07", "10:00 AM", "2026-12-07", "9:00 AM")).toBe(false);
+    expect(isPostedLate("2026-12-07", "10:00 AM", null, null)).toBe(false);
   });
 });

@@ -32,7 +32,7 @@ export const LEADS_LINK_DATE_PARAM = {
 
 export const SALES_TONE_VALUE_CLASS = {
   default: "text-foreground",
-  good: "text-emerald-700 dark:text-emerald-300",
+  good: "text-status-done",
   bad: "text-destructive",
 };
 
