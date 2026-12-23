@@ -81,12 +81,13 @@ export function PostDetailPage() {
         heading={getPostTitle(post)}
         description={post.client_name ?? post.project_name}
         back={back}
+        oneSmallAction
         actions={
           <>
             {canUpdate ? (
               <Button type="button" variant="outline" onClick={() => setIsFormOpen(true)}>
                 <Pencil aria-hidden="true" />
-                Edit
+                <span className="sr-only sm:not-sr-only">Edit</span>
               </Button>
             ) : null}
             <PostMoreMenu post={post} onDeleted={leave} />

@@ -7,7 +7,7 @@ import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
 import { getPostPlace, getPostTitle } from "@/utils/posts/postNames";
 
-// One post of the chosen day: its time, title, status, and whose it is
+// One post of the chosen day: its time, title, status, and whose it is. On a very narrow phone the time stands above
 export function PostsDayPost({ post }) {
   const lateNote = getLateNote(post);
 
@@ -15,10 +15,10 @@ export function PostsDayPost({ post }) {
     <li>
       <Link
         to={buildPostDetailPath(post.id)}
-        className="flex gap-3 rounded-xl border bg-background px-3 py-2.5 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand"
+        className="flex gap-x-3 gap-y-1 rounded-xl border bg-background px-3 py-2.5 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand max-sm:flex-wrap"
       >
         <span className="w-18 shrink-0 whitespace-nowrap tabular-nums">{post.to_be_posted_time || "No time"}</span>
-        <span className="grid min-w-0 flex-1 gap-1">
+        <span className="grid min-w-0 flex-1 gap-1 max-sm:basis-56">
           <span className="font-semibold wrap-anywhere">{getPostTitle(post)}</span>
           <StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} />
           <span className="text-xs text-muted-foreground wrap-anywhere">

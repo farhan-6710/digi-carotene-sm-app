@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 
 import { parseDateTime } from "@/utils/posts/postDelayUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 export function formatApprovalPostingTimeLabel(request) {
   const { date, time } = request.post_payload.toBePostedOn;
@@ -10,7 +11,7 @@ export function formatApprovalPostingTimeLabel(request) {
     return `${date} · ${time}`;
   }
 
-  return format(postingAt, "MMM d, yyyy · h:mm a");
+  return keepTimeTogether(format(postingAt, "MMM d, yyyy · h:mm a"));
 }
 
 export function formatApprovalPostLabel(request) {
