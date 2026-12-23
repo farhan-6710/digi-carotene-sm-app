@@ -60,6 +60,7 @@ One round with real logins, on test records and a test Growth account: the datab
 
 - [ ] Clients approve posts, or ask for changes, in the client portal. Today they only read them. Needs a new access rule. After the UI/UX revamp.
 - [ ] CRM Overview: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
+- [ ] Scheduled emails of the old site: daily post digest, daily task digest, sales reminders, overdue follow-ups. They run without a signed-in user, so they need the Supabase service role key, which [RULES](./RULES.md#server) forbids: the owner decides first.
 - [ ] Tasks redesign, step 4: dialogs.
 - [ ] Reduced motion for the Framer Motion transitions.
 - [ ] Brand audience, voice, theme colour and share image, `TBD` in the brand manifest.

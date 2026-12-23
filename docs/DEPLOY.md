@@ -105,6 +105,12 @@ VITE_API_URL=https://digi-carotene-sm-app.onrender.com bun run tauri:build
 
 The app is not signed, so macOS and Windows warn on the first open.
 
+To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platform.js` and `DesktopOAuthBridgePage`, with the link scheme `digicarotene://`. The bridge page must be on the live site before the app is built. What behaves differently in a desktop window:
+
+- Share, task and email links are built from `https://digicarotene.in`, not from the window's own address.
+- Links that open a new tab must open in the normal browser.
+- CSV and PDF exports and attachment downloads may do nothing. Test each on macOS and Windows, and save through Tauri where needed.
+
 ## The old site on Hostinger
 
 The static version from before the refactor (last commit `86cd68ff`), on the **Digi Carotene Hostinger account** in `public_html/`. Its keys are in `php/config.php` there. Nothing updates it any more: a push to `main` no longer uploads to Hostinger. It stays until [the clean-up](#what-to-remove-after-go-live), as the way back.
