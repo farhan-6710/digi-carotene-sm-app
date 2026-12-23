@@ -4,13 +4,15 @@ Only what is left. Update after every change. History is in `git log`.
 
 Last updated: 2026-12-23 IST.
 
-## Next: go live
+## Next: go-live
 
-- [ ] Owner: a Render workspace for the server, separate from DayFlow's or paid, and an UptimeRobot monitor ([how](./DEPLOY.md#the-server))
-- [ ] Owner: go live on Vercel Hobby for now (decided 2026-12-23). It is for non-commercial use only, so move to Pro later
-- [ ] Owner: `GEMINI_API_KEY`, `RESEND_API_KEY` and `EMAIL_FROM` in `server/.env`, and later on Render ([keys](../README.md#keys)). Without them Pulse does not answer and nothing is emailed
+Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs)). Left to do:
+
+- [ ] Turn on automatic deploys of the client ([how](./DEPLOY.md#deploys)), after the owner's OK
+- [ ] Owner: move Vercel from Hobby to Pro. Hobby is for non-commercial use only
+- [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
 - [ ] The signed-in check below
-- [ ] 8. Go live on Vercel and Render ([steps](./DEPLOY.md#the-server)), then remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
+- [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
 - [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-go-live))
 

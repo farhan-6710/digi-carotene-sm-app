@@ -55,11 +55,11 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
-| `GEMINI_API_KEY` | `server/.env`; for the live site also an edge function secret | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `META_SYSTEM_USER_TOKEN` | `server/.env`; for the live site also an edge function secret | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
+| `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
+| `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
 | `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 
-Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)). The old site on Hostinger has its own until it is removed.
+Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)). The old site has its own copies until it is [removed](docs/DEPLOY.md#what-to-remove-after-go-live).
 
 ## Database
 
