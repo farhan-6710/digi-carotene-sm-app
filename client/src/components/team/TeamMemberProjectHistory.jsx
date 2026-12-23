@@ -41,7 +41,7 @@ export function TeamMemberProjectHistory({ assignments }) {
               <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
                 {row.name}
               </Link>
-              <p className="text-xs text-muted-foreground">{row.detail}</p>
+              <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
             </li>
           )}
         />

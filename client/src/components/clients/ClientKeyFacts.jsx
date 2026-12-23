@@ -17,7 +17,7 @@ export function ClientKeyFacts({ client, canEdit, onEdit }) {
   if (canEdit && client.is_active) {
     portalAction = client.email ? (
       <Button type="button" variant="outline" size="sm" onClick={() => setIsInviteOpen(true)}>
-        <Mail aria-hidden="true" />
+        <Mail className="max-sm:hidden" aria-hidden="true" />
         Invite to portal
       </Button>
     ) : (

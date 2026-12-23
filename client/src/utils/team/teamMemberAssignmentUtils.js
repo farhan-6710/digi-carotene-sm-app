@@ -9,12 +9,13 @@ import { encodeProjectKey, projectKindLabel } from "@/utils/projects/projectKind
 
 const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 
-const formatDay = (value) => format(new Date(value), "MMM d, yyyy");
+// With spaces that never break, so a narrow screen does not show "Dec 3," and "2026" on two lines
+const formatDay = (value) => format(new Date(value), "MMM d, yyyy").replaceAll(" ", "\u00a0");
 const joinText = (...parts) => parts.filter(Boolean).join(" · ");
 
 // "Since Dec 3, 2026", or "Dec 3, 2026 – Dec 20, 2026" once it has ended
 export function formatAssignmentPeriod(startedAt, endedAt) {
-  return endedAt ? `${formatDay(startedAt)} – ${formatDay(endedAt)}` : `Since ${formatDay(startedAt)}`;
+  return endedAt ? `${formatDay(startedAt)} – ${formatDay(endedAt)}` : `Since\u00a0${formatDay(startedAt)}`;
 }
 
 // The projects on the team member page, as rows: { key, to, name, detail, canEnd }. Those they manage come first.
