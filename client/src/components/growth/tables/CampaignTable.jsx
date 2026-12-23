@@ -32,6 +32,7 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
       isLoading={false}
       count={rows.length}
       isEmpty={rows.length === 0}
+      emptyPicture="no-results"
       emptyMessage="No campaigns for this ad account yet."
     >
       {rows.map((row) => (

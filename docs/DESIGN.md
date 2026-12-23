@@ -25,6 +25,7 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
+| `public/illustrations/` | the pictures of empty screens, see [Empty](#patterns). 272 × 272 px WebP, transparent, for light and dark |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
 In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
@@ -175,7 +176,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 |-------|----------------------|
 | Loading | `LoadingSkeleton` in the shape of the page. A reload keeps the content on the screen |
 | Error | `ErrorBanner` with "Try again". What did not load is hidden, and a number shows "—", never "0" or "nothing here". Raw errors are reworded in `constants/shared/friendlyErrors`. A choice list shows a toast and tries again when it is opened again (`usePickerOptions`) |
-| Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches |
+| Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches. Above it stands a picture (`emptyPicture`, or `Illustration` outside a table): `nothing-found` with filters set, `all-caught-up` when all work is done, `free-day` for a day without plans, else the one of the thing that is missing, such as `no-leads`. Only where a whole table, card or page is empty: menus, board columns, charts and small lines stay text |
 | Saving | the button is disabled and shows a spinner. A sheet or popup stays open until it is done. A change in a row shows a small spinner on that row |
 | Saved | a toast, then the new data, then the sheet closes |
 | Failed | a toast with the message of the server. The sheet stays open |

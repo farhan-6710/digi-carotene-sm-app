@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BellRing, CircleCheck } from "lucide-react";
+import { BellRing } from "lucide-react";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
@@ -36,9 +36,9 @@ export function NeedsYou({ rows, parts }) {
       rows={shownRows}
       resetKey={area}
       renderRow={renderRow}
+      emptyPicture="all-caught-up"
       empty={
         <div>
-          <CircleCheck className="mx-auto mb-2 size-8 text-brand" aria-hidden="true" />
           <p className="font-semibold text-foreground">Nothing waits for you</p>
           <p>You are up to date. Have a good day!</p>
         </div>

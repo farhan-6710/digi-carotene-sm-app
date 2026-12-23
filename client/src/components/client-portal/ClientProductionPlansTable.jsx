@@ -22,6 +22,7 @@ export function ClientProductionPlansTable({
       description={CLIENT_PRODUCTION_PLANS_TABLE.description}
       gridClass={CLIENT_PRODUCTION_PLANS_TABLE.gridClass}
       columns={CLIENT_PRODUCTION_PLANS_TABLE.columns}
+      emptyPicture={searchQuery.trim() ? "nothing-found" : "no-plans"}
       emptyMessage={
         searchQuery.trim()
           ? "No production plans match that search."

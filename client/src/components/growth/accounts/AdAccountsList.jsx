@@ -28,6 +28,7 @@ export function AdAccountsList({
       isLoading={isLoading}
       count={accounts.length}
       isEmpty={accounts.length === 0}
+      emptyPicture="no-accounts"
       emptyMessage="No ad accounts connected yet."
       actions={
         <Button size="sm" onClick={onAdd}>

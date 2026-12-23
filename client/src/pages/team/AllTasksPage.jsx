@@ -39,6 +39,7 @@ export function AllTasksPage() {
       const view = views.find((item) => item.id === id);
       list.setStatusAndDue(view.status, view.due);
     },
+    emptyPicture: chosen?.id === "open" ? "no-tasks" : "all-caught-up",
     emptyMessage: chosen?.emptyMessage,
     filterCount: chosen && chosen.id !== "open" ? 1 : 0,
   };

@@ -29,6 +29,7 @@ export function OrganicAccountsList({
       isLoading={isLoading}
       count={accounts.length}
       isEmpty={accounts.length === 0}
+      emptyPicture="no-accounts"
       emptyMessage="No organic accounts connected yet."
       actions={
         <Button size="sm" onClick={onAdd}>

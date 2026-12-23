@@ -68,6 +68,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
           title="Tasks"
           tasks={projectTasks}
           isLoading={tasksQuery.isPending}
+          emptyPicture={hasFilters ? "nothing-found" : "no-tasks"}
           emptyMessage={hasFilters ? NO_MATCH_MESSAGE : "No open tasks in this project."}
           tools={tools}
           columnIds={PROJECT_TASK_COLUMNS}

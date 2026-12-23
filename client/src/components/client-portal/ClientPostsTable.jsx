@@ -23,6 +23,7 @@ export function ClientPostsTable({
       description={CLIENT_POSTS_TABLE.description}
       gridClass={CLIENT_POSTS_TABLE.gridClass}
       columns={CLIENT_POSTS_TABLE.columns}
+      emptyPicture={searchQuery.trim() || hasStatusFilter ? "nothing-found" : "no-posts"}
       emptyMessage={
         searchQuery.trim() || hasStatusFilter
           ? "No posts match those filters."

@@ -55,6 +55,7 @@ export function AdsTable({
       isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
       count={total}
       isEmpty={total === 0}
+      emptyPicture={breakdownNumbers.isLoadingError ? undefined : "no-results"}
       emptyMessage={
         isBreakdown
           ? breakdownNumbers.isLoadingError

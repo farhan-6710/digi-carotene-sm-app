@@ -11,7 +11,7 @@ import { useDataTableRows } from "@/hooks/shared/useDataTableRows";
 import { getPhoneTableStyles } from "@/utils/shared/phoneTableStyles";
 
 // The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns;
-// mobileContent replaces those cards. Without rows it shows emptyMessage and emptyAction.
+// mobileContent replaces those cards. Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
 // contentMinWidthPx: for a wide table that scrolls sideways on a computer. onColumnMove: columns marked `reorderable` get
 // a menu to move them. footer: another pager than its own. A row is one `grid` with a cell for every column
 export function DataTable({
@@ -21,6 +21,7 @@ export function DataTable({
   columns,
   isLoading,
   isEmpty,
+  emptyPicture,
   emptyMessage,
   emptyAction,
   actions,
@@ -66,7 +67,7 @@ export function DataTable({
           {isLoading ? (
             <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
           ) : isEmpty ? (
-            <DataTableEmpty message={emptyMessage} action={emptyAction} />
+            <DataTableEmpty picture={emptyPicture} message={emptyMessage} action={emptyAction} />
           ) : (
             <div className="divide-y divide-border/60">{visibleChildren}</div>
           )}

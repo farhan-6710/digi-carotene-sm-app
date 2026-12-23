@@ -66,6 +66,7 @@ export function ProjectsList({
           hasLinks={hasLinks}
           buildPath={buildPath}
           deleteByIds={can("projects.delete") ? deleteByIds : undefined}
+          emptyPicture={hasFilters ? "nothing-found" : "no-projects"}
           emptyMessage={hasFilters ? "No projects match the search and filter." : firstSteps}
           emptyAction={canAdd && !hasFilters ? { label: "Add project", onClick: () => setIsAdding(true) } : undefined}
           filters={

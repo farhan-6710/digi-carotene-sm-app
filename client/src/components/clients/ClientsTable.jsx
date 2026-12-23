@@ -27,6 +27,7 @@ export function ClientsTable({ title, clients, isLoading, isFiltered, canDelete,
       count={isLoading ? undefined : clients.length}
       gridClass={gridClass}
       columns={columns}
+      emptyPicture={isFiltered ? "nothing-found" : "no-clients"}
       emptyMessage={
         isFiltered ? "No clients match. Change the search or the filters." : "No clients yet. Add the first one."
       }

@@ -50,6 +50,7 @@ export function LastContactTable({ leads }) {
       columns={columns}
       isLoading={!leads}
       isEmpty={shownLeads.length === 0}
+      emptyPicture={search ? "nothing-found" : isCold ? "all-caught-up" : "no-follow-ups"}
       emptyMessage={
         search ? "No leads match this search." : isCold ? "No open lead has gone quiet." : "Nothing logged yet. Log a call on a lead first."
       }

@@ -17,6 +17,7 @@ export function ClientProjectsTable({ projects, isLoading, searchQuery, onSearch
       description={CLIENT_PROJECTS_TABLE.description}
       gridClass={CLIENT_PROJECTS_TABLE.gridClass}
       columns={CLIENT_PROJECTS_TABLE.columns}
+      emptyPicture={searchQuery.trim() ? "nothing-found" : "no-projects"}
       emptyMessage={searchQuery.trim() ? "No projects match that search." : CLIENT_PROJECTS_TABLE.emptyMessage}
       isLoading={isLoading}
       isEmpty={projects.length === 0}

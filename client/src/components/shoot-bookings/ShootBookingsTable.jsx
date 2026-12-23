@@ -8,6 +8,7 @@ export function ShootBookingsTable({
   title,
   bookings,
   isLoading,
+  emptyPicture,
   emptyMessage,
   isTeamView = false,
   canComplete = false,
@@ -23,6 +24,7 @@ export function ShootBookingsTable({
       count={isLoading ? undefined : bookings.length}
       gridClass={gridClass}
       columns={renderActions ? [...table.columns, { label: "Actions", align: "right" }] : table.columns}
+      emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={bookings.length === 0}

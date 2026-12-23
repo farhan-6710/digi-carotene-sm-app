@@ -1,6 +1,6 @@
-import { Link2 } from "lucide-react";
 import { Link } from "react-router";
 
+import { Illustration } from "@/components/shared/Illustration";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { buttonVariants } from "@/utils/shared/shadcn";
 import { cn } from "@/lib/utils";
@@ -24,9 +24,7 @@ export function GrowthNoAccountsEmpty({
 
   return (
     <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
-      <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground">
-        <Link2 className="size-5" aria-hidden="true" />
-      </div>
+      <Illustration name="no-accounts" />
       <div className="max-w-md space-y-2">
         <h2 className="section-title text-foreground">
           {title}

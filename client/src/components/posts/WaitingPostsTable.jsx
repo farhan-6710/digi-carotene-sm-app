@@ -23,6 +23,7 @@ export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }
       {posts.isLoadingError ? null : (
         <PostsTable
           {...texts}
+          emptyPicture={filters.activeCount > 0 ? "nothing-found" : "all-caught-up"}
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : emptyMessage}
           posts={filterPostsByScope(getAllDatesPosts(posts.data ?? [], show), projects, filters)}
           isLoading={posts.isPending || isLoadingProjects}

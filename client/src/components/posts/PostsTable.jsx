@@ -9,7 +9,7 @@ import { usePermissions } from "@/hooks/shared/usePermissions";
 
 // A list of posts. Who may change posts can change the status in a row, or tick several posts to change or delete them.
 // isOneDay: all are of the same day, so only the time is shown. actions: such as the filters
-export function PostsTable({ title, description, emptyMessage, emptyAction, posts, isLoading, isOneDay, actions }) {
+export function PostsTable({ title, description, emptyPicture, emptyMessage, emptyAction, posts, isLoading, isOneDay, actions }) {
   const canUpdate = usePermissions().can("posts.update");
   const canDelete = usePermissions().can("posts.delete");
   const canSelect = canUpdate || canDelete;
@@ -29,6 +29,7 @@ export function PostsTable({ title, description, emptyMessage, emptyAction, post
     <DataTable
       title={title}
       description={description}
+      emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       emptyAction={emptyAction}
       gridClass={gridClass}

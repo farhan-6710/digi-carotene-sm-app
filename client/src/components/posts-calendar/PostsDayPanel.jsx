@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 
 import { PostsDayPost } from "@/components/posts-calendar/PostsDayPost";
+import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
 import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
 
@@ -38,9 +39,10 @@ export function PostsDayPanel({ day, posts, canCreate }) {
       </div>
 
       {posts.length === 0 ? (
-        <p className="mt-4 rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">
+        <div className="mt-4 grid gap-3 px-4 py-6 text-center text-muted-foreground">
+          <Illustration name="free-day" />
           {canCreate ? "Add a post for this day, or pick another day." : "Pick another day to see its posts."}
-        </p>
+        </div>
       ) : (
         <ul className="-mx-1 mt-4 grid min-h-0 content-start gap-2.5 overflow-y-auto px-1 pb-1">
           {posts.map((post) => (

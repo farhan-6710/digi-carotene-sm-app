@@ -94,6 +94,7 @@ export function MeetingsPage() {
               columns={MEETINGS_TABLE.columns}
               isLoading={meetingsQuery.isPending}
               isEmpty={meetings.length === 0}
+              emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
               emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
               emptyAction={
                 isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }

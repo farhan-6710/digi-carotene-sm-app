@@ -6,7 +6,7 @@ import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
 // The list of production plans, with a check box per row for those who may delete
-export function ProductionPlansTable({ plans, person, isLoading, canDelete, filters, emptyMessage, emptyAction }) {
+export function ProductionPlansTable({ plans, person, isLoading, canDelete, filters, emptyPicture, emptyMessage, emptyAction }) {
   const selection = useBulkSelection(plans.map((plan) => plan.id));
   const columns = useBulkSelectColumns(PRODUCTION_PLANS_TABLE.columns, {
     enabled: canDelete,
@@ -24,6 +24,7 @@ export function ProductionPlansTable({ plans, person, isLoading, canDelete, filt
       columns={columns}
       isLoading={isLoading}
       isEmpty={plans.length === 0}
+      emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       emptyAction={emptyAction}
       actions={

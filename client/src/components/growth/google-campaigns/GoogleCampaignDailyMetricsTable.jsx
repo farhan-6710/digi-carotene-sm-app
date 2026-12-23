@@ -33,6 +33,7 @@ export function GoogleCampaignDailyMetricsTable({
       isLoading={false}
       count={rows.length}
       isEmpty={rows.length === 0}
+      emptyPicture="no-results"
       emptyMessage="This campaign has no daily results in the selected period."
     >
       {days.map(({ row, values }) => (

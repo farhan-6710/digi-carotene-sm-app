@@ -52,6 +52,7 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
   const viewProps = {
     tasks: useTasksWithUnread(shownTasks),
     isLoading: tasksQuery.isPending,
+    emptyPicture: hasFilters ? "nothing-found" : quickViews.emptyPicture,
     emptyMessage: hasFilters ? (
       <>
         {NO_MATCH_MESSAGE}{" "}

@@ -90,6 +90,7 @@ export function ProductionPlansPage() {
               person={{ role, memberId: teamMemberId }}
               isLoading={plans.isPending}
               canDelete={can("productionPlans.delete")}
+              emptyPicture={isFiltered ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
               emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
               emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
               filters={

@@ -24,6 +24,7 @@ export function ClientTasksTable({
       description={CLIENT_TASKS_TABLE.description}
       gridClass={CLIENT_TASKS_TABLE.gridClass}
       columns={CLIENT_TASKS_TABLE.columns}
+      emptyPicture={hasFilters ? "nothing-found" : "no-tasks"}
       emptyMessage={
         hasFilters
           ? "No tasks match those filters."

@@ -78,6 +78,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
       {posts.isLoadingError ? null : isList ? (
         <PostsTable
           title="Posts"
+          emptyPicture={filters.activeCount > 0 ? "nothing-found" : "no-posts"}
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned on these days."}
           posts={shownPosts}
           isLoading={isLoading}

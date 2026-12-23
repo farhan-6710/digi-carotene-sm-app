@@ -29,6 +29,7 @@ export function ProjectPostsTable({ posts, canDelete = false, getPostPath, perio
       title="Posts"
       gridClass={canDelete ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass}
       columns={columns}
+      emptyPicture={isFiltered ? "nothing-found" : "no-posts"}
       emptyMessage={isFiltered ? "No posts with this status." : "No posts in this period."}
       isEmpty={filteredPosts.length === 0}
       count={filteredPosts.length}
