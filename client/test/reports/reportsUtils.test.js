@@ -114,7 +114,7 @@ describe("buildReportStatCards", () => {
 describe("formatters", () => {
   test("format dates and posted-on text", () => {
     expect(formatReportTableDate("2026-03-10")).toBe("Mar 10, 2026");
-    expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00 AM");
+    expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00\u00a0AM");
     expect(formatPostedOn(null, "10:00 AM")).toBe("—");
   });
 

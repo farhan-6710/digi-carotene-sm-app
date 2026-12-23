@@ -35,7 +35,7 @@ export function ActivityTrendCard({ filters }) {
   });
 
   return (
-    <FadeIn as="section" className="space-y-3 raised-card p-6">
+    <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>

@@ -4,6 +4,7 @@ import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { CLIENT_LIFECYCLE_LABELS } from "@/constants/clients/clientAccount";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { AUDIT_ACTION_LABELS } from "@/constants/settings/auditLog";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const istDateTime = new Intl.DateTimeFormat("en-IN", {
   timeZone: BUSINESS_TIMEZONE,
@@ -22,7 +23,7 @@ const rupees = new Intl.NumberFormat("en-IN", {
 
 // "3 Dec 2026, 7:30 pm IST"
 export function formatAuditTime(iso) {
-  return `${istDateTime.format(new Date(iso))} IST`;
+  return `${keepTimeTogether(istDateTime.format(new Date(iso)))}\u00a0IST`;
 }
 
 export function formatRupees(value) {
