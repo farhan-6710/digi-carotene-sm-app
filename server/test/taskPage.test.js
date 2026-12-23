@@ -106,10 +106,10 @@ describe("who may open a task that the database shows", () => {
 });
 
 describe("opening a subtask", () => {
-  test("comes with the id and title of the task above it", async () => {
+  test("comes with the id, key and title of the task above it", async () => {
     fakeSubtask(as("admin"));
     const subtask = (await send("GET", `/tasks/${SUBTASK}`, { token })).json();
-    expect(subtask).toMatchObject({ id: SUBTASK, parent_id: TASK, parent: { id: TASK, title: "Banner" } });
+    expect(subtask).toMatchObject({ id: SUBTASK, parent_id: TASK, parent: { id: TASK, key: "DC-12", title: "Banner" } });
   });
 
   test("needs access to the task above it", async () => {

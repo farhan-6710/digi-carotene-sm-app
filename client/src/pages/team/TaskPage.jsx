@@ -14,7 +14,7 @@ export function TaskPage() {
   const [form, setForm] = useState(null);
 
   // After a subtask is deleted its task opens, after a task the list
-  const leave = (task) => void navigate(task.parent ? buildTaskDetailPath(task.parent.id) : TASKS_PATH, { replace: true });
+  const leave = (task) => void navigate(task.parent ? buildTaskDetailPath(task.parent.key) : TASKS_PATH, { replace: true });
 
   return (
     <PageContent className="space-y-3">
