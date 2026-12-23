@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { GrowthSpendChart } from "@/components/growth/charts/GrowthSpendChart";
 import { CampaignsTable } from "@/components/growth/tables/CampaignsTable";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { useCampaignFilters } from "@/hooks/growth/campaigns/useCampaignFilters";
 import { buildAdNumberCards, buildAttentionCard } from "@/utils/growth/campaigns/adNumberCards";
@@ -20,7 +21,7 @@ export function AdAccountResults({ days, benchmarks, adAccountId, platform, curr
   const campaignCount = `on ${campaigns.length} ${campaigns.length === 1 ? "campaign" : "campaigns"}`;
 
   return (
-    <>
+    <FadeInOnce isShown={!isLoading}>
       <StatsCards
         cards={[
           ...buildAdNumberCards(sumAdDays(days), currencyCode, campaignCount),
@@ -39,6 +40,6 @@ export function AdAccountResults({ days, benchmarks, adAccountId, platform, curr
         currencyCode={currencyCode}
         isLoading={isLoading}
       />
-    </>
+    </FadeInOnce>
   );
 }

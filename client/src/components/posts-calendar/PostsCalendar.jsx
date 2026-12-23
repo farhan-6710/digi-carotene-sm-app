@@ -1,11 +1,10 @@
-import { useState } from "react";
-
 import { PostsCalendarLegend } from "@/components/posts-calendar/PostsCalendarLegend";
 import { PostsCalendarToolbar } from "@/components/posts-calendar/PostsCalendarToolbar";
 import { PostsDayPanel } from "@/components/posts-calendar/PostsDayPanel";
 import { PostsHoursView } from "@/components/posts-calendar/PostsHoursView";
 import { PostsMonthView } from "@/components/posts-calendar/PostsMonthView";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -20,19 +19,10 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
   const canCreate = usePermissions().can("posts.create");
   const postsByDate = groupPostsByDate(posts);
 
-  // Another month is built again when it has loaded. Only the first one comes in softly
-  const [wasLoading, setWasLoading] = useState(isLoading);
-  const [isStill, setIsStill] = useState(false);
-  if (isLoading !== wasLoading) {
-    setWasLoading(isLoading);
-    if (isLoading) setIsStill(true);
-  }
-
   const calendar = (
     <div className="grid grid-cols-1 gap-4 xl:h-[max(32rem,calc(100dvh-20rem))] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
       <FadeIn
         as="section"
-        isStill={isStill}
         className="flex min-h-0 min-w-0 flex-col overflow-hidden raised-card p-3 sm:h-160 sm:p-5 xl:h-auto"
       >
         <PostsCalendarToolbar view={view} onViewChange={onViewChange} selectedDate={selectedDate} onSelectDate={onSelectDate} />
@@ -61,10 +51,9 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
         day={selectedDate}
         posts={postsByDate[serializeUrlDate(selectedDate)] ?? []}
         canCreate={canCreate}
-        isStill={isStill}
       />
     </div>
   );
 
-  return isLoading ? <LoadingSkeleton>{calendar}</LoadingSkeleton> : calendar;
+  return <FadeInOnce isShown={!isLoading}>{isLoading ? <LoadingSkeleton>{calendar}</LoadingSkeleton> : calendar}</FadeInOnce>;
 }

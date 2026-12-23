@@ -53,25 +53,21 @@ export function PostResults({ post, username }) {
       </FadeIn>
 
       <div className="min-w-0 space-y-6">
-        <FadeIn>
-          <KeyFacts facts={facts} />
-        </FadeIn>
+        <KeyFacts facts={facts} />
 
         <FadeIn as="section" className="raised-card">
           <h2 className="border-b px-4 py-4 section-title sm:px-5">Caption</h2>
           <p className="px-4 py-4 leading-relaxed whitespace-pre-wrap wrap-anywhere sm:px-5">{post.caption}</p>
         </FadeIn>
 
-        <FadeIn>
-          <DetailsCard
-            details={[
-              { label: "Account", value: `@${username}` },
-              { label: "Posted", value: format(new Date(post.created_at), "MMM d, yyyy 'at' h:mm a") },
-              { label: "Format", value: mapDbMediaTypeToUi(post.media_type) },
-              { label: "Instagram post ID", value: post.post_id },
-            ]}
-          />
-        </FadeIn>
+        <DetailsCard
+          details={[
+            { label: "Account", value: `@${username}` },
+            { label: "Posted", value: format(new Date(post.created_at), "MMM d, yyyy 'at' h:mm a") },
+            { label: "Format", value: mapDbMediaTypeToUi(post.media_type) },
+            { label: "Instagram post ID", value: post.post_id },
+          ]}
+        />
       </div>
 
       {hasPicture ? (

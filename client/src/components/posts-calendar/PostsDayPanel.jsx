@@ -8,12 +8,12 @@ import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
 import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
 
-// The chosen day beside the calendar, with all its posts. isStill: it does not come in softly
-export function PostsDayPanel({ day, posts, canCreate, isStill }) {
+// The chosen day beside the calendar, with all its posts
+export function PostsDayPanel({ day, posts, canCreate }) {
   const [searchParams] = useSearchParams();
 
   return (
-    <FadeIn as="section" isStill={isStill} className="flex min-h-0 min-w-0 flex-col raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="flex min-h-0 min-w-0 flex-col raised-card p-4 sm:p-5">
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-lg leading-tight">{format(day, "EEEE, d MMM yyyy")}</h2>

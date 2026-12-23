@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
@@ -8,6 +7,7 @@ import { SalesDashboardSkeleton } from "@/components/crm/skeletons/SalesDashboar
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -15,14 +15,12 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useOverviewFilters } from "@/hooks/crm/useOverviewFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
-import { SkeletonContext } from "@/lib/skeletonContext";
 import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
 
 // Reports → Sales: what needs action now, the results of a period, and the reasons behind them
 export function SalesReportPage() {
   // The range is null for "All"
   const { period, range, periodLabel, periodProps } = usePeriod();
-  const [hasChangedPeriod, setHasChangedPeriod] = useState(false);
   const { filters, canViewTeam, setOwnerIds, setSources } = useOverviewFilters();
   const config = useCrmConfig();
   const members = useCrmMembers();
@@ -45,11 +43,6 @@ export function SalesReportPage() {
     void members.reload();
   };
 
-  const changePeriod = (newPeriod) => {
-    setHasChangedPeriod(true);
-    periodProps.onChange(newPeriod);
-  };
-
   const isThisMonth = period.period === "this_month";
   const sourceOptions = config.picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
@@ -63,7 +56,7 @@ export function SalesReportPage() {
     >
       <FadeIn className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <PeriodPicker {...periodProps} onChange={changePeriod} size="default" />
+          <PeriodPicker {...periodProps} size="default" />
           <SalesFilterBar
             ownerIds={filters.ownerIds}
             sources={filters.sources}
@@ -79,22 +72,21 @@ export function SalesReportPage() {
         </p>
       </FadeIn>
 
-      {overview.isLoadingError ? null : isLoading ? (
-        <SalesDashboardSkeleton />
-      ) : overview.data.leads.length === 0 ? (
-        <FadeIn className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          No leads yet.{" "}
-          <Link to={LEADS_PATH} className="font-medium text-primary hover:underline">
-            Add your first lead
-          </Link>{" "}
-          to see sales numbers here.
-        </FadeIn>
-      ) : (
-        // The cards are built again for another period. They come in softly only the first time, then they stand still
-        <SkeletonContext.Provider value={hasChangedPeriod}>
+      <FadeInOnce isShown={!isLoading}>
+        {overview.isLoadingError ? null : isLoading ? (
+          <SalesDashboardSkeleton />
+        ) : overview.data.leads.length === 0 ? (
+          <FadeIn className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+            No leads yet.{" "}
+            <Link to={LEADS_PATH} className="font-medium text-primary hover:underline">
+              Add your first lead
+            </Link>{" "}
+            to see sales numbers here.
+          </FadeIn>
+        ) : (
           <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
-        </SkeletonContext.Provider>
-      )}
+        )}
+      </FadeInOnce>
     </PageLayout>
   );
 }

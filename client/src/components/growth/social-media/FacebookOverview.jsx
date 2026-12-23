@@ -6,6 +6,7 @@ import { BestPostsCard } from "@/components/growth/social-media/BestPostsCard";
 import { OverviewNumbers } from "@/components/growth/social-media/OverviewNumbers";
 import { SocialMediaChart } from "@/components/growth/social-media/SocialMediaChart";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FACEBOOK_CHART_NUMBERS } from "@/constants/growth/social-media/socialMedia";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -38,7 +39,7 @@ export function FacebookOverview({ account, range }) {
   const chartRows = useMemo(() => (query.data ? toFacebookChartRows(query.data) : []), [query.data]);
 
   return (
-    <>
+    <FadeInOnce isShown={!query.isPending}>
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {query.isLoadingError ? null : (
         <OverviewNumbers
@@ -57,6 +58,6 @@ export function FacebookOverview({ account, range }) {
           <BestPostsCard posts={query.data.posts} sortBy={BEST_BY} isFacebook />
         </div>
       ) : null}
-    </>
+    </FadeInOnce>
   );
 }

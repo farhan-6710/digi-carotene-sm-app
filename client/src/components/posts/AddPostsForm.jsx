@@ -1,7 +1,6 @@
 import { Plus } from "lucide-react";
 
 import { PostFormFields } from "@/components/posts/PostFormFields";
-import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -16,7 +15,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
   const needsApproval = !isAdminOrManagerRole(role) && isPlannedInPast(form);
 
   return (
-    <FadeIn as="section" className="raised-card">
+    <section className="raised-card">
       <div className="space-y-5 p-4 sm:p-5">
         <PostFormFields form={form} setForm={setForm} disabled={isSaving} lockProject={isProjectLocked} />
         {needsApproval ? (
@@ -35,6 +34,6 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
           {count > 1 ? `Save ${count} posts` : "Save post"}
         </Button>
       </div>
-    </FadeIn>
+    </section>
   );
 }

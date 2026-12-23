@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -33,17 +34,19 @@ export function ClientTaskComments({ task }) {
         <ErrorBanner message={commentsQuery.error.message} onRetry={() => void commentsQuery.refetch()} />
       ) : null}
       {commentsQuery.data ? (
-        <TaskChat
-          key={messageId}
-          messages={commentsQuery.data}
-          currentTeamMemberId={null}
-          currentClientId={clientId}
-          subtasks={subtasksQuery.data ?? NO_SUBTASKS}
-          {...chatProps}
-          onRefresh={() => void commentsQuery.refetch()}
-          isRefreshing={commentsQuery.isRefetching}
-          scrollToCommentId={messageId}
-        />
+        <FadeIn>
+          <TaskChat
+            key={messageId}
+            messages={commentsQuery.data}
+            currentTeamMemberId={null}
+            currentClientId={clientId}
+            subtasks={subtasksQuery.data ?? NO_SUBTASKS}
+            {...chatProps}
+            onRefresh={() => void commentsQuery.refetch()}
+            isRefreshing={commentsQuery.isRefetching}
+            scrollToCommentId={messageId}
+          />
+        </FadeIn>
       ) : null}
     </div>
   );
