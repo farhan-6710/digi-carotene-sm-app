@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { m, useAnimationControls, useInView, useReducedMotion } from "framer-motion";
 
 import { getEntranceDelay } from "@/lib/entranceTimes";
@@ -23,7 +23,8 @@ export function FadeIn({ kind = "card", as = "div", isStill = false, ...props })
   const ref = useRef(null);
   const controls = useAnimationControls();
   const isInView = useInView(ref, { once: true });
-  const standsStill = isStill || mustStandStill || Boolean(reducedMotion);
+  // Decided once: to change it later would build everything inside again, and lose what was typed
+  const [standsStill] = useState(isStill || mustStandStill || Boolean(reducedMotion));
   const isReady = kind !== "card" || isInView;
 
   useEffect(() => {

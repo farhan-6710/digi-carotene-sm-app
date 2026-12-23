@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 import { Circle } from "lucide-react";
 
+import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { StatCard } from "@/components/shared/StatCard";
 import { cn } from "@/lib/utils";
@@ -21,10 +22,6 @@ const MAX_IN_ONE_ROW = 5;
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {
   const indicatorId = useId();
-  // Loading again builds the cards again. They came in before, so then they stand still
-  const [wasShown, setWasShown] = useState(false);
-  useEffect(() => (isLoading ? undefined : () => setWasShown(true)), [isLoading]);
-
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <div
@@ -39,11 +36,10 @@ export function StatsCards({ cards, isLoading = false }) {
           key={card.id}
           card={isLoading ? { ...card, value: "000", href: null, isActive: false } : card}
           indicatorId={indicatorId}
-          isStill={wasShown}
         />
       ))}
     </div>
   );
 
-  return isLoading ? <LoadingSkeleton>{grid}</LoadingSkeleton> : grid;
+  return <FadeInOnce isShown={!isLoading}>{isLoading ? <LoadingSkeleton>{grid}</LoadingSkeleton> : grid}</FadeInOnce>;
 }
