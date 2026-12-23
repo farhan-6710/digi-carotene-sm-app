@@ -3,13 +3,14 @@ import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
-import { ProjectProfileCard } from "@/components/projects/ProjectProfileCard";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchSharedProject } from "@/services/share/shareService";
-import { buildProjectPostStats } from "@/utils/projects/projectPostStatsUtils";
+import { buildPostCards } from "@/utils/projects/projectNumbers";
 
 // A social media project for a guest with a share link: its details and posts, view only
 export function SharedProjectPage() {
@@ -43,7 +44,8 @@ export function SharedProjectPage() {
         description="View-only project details. Refresh the page to see the latest data."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ProjectProfileCard project={project} postStats={buildProjectPostStats(posts)} teamMembers={[]} hideClientLink />
+      <ProjectFacts project={project} />
+      <StatsCards cards={buildPostCards(posts)} />
       <ProjectPostsTable posts={posts} />
     </PageContent>
   );

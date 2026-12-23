@@ -1,4 +1,4 @@
-import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
+import { PROJECT_STATUS_LABELS } from "@/constants/projects/projectStatus";
 import {
   buildClientDevProjectDetailPath,
   buildClientOtherProjectDetailPath,
@@ -24,7 +24,7 @@ export function buildClientProjectRows({ smProjects, devProjects, otherProjects 
       toRow(project, "sm", buildClientProjectDetailPath(project.id), activeLabel(project)),
     ),
     ...devProjects.map((project) =>
-      toRow(project, "dev", buildClientDevProjectDetailPath(project.id), DEV_PROJECT_STATUS_LABELS[project.status]),
+      toRow(project, "dev", buildClientDevProjectDetailPath(project.id), PROJECT_STATUS_LABELS[project.status]),
     ),
     ...otherProjects.map((project) =>
       toRow(project, "other", buildClientOtherProjectDetailPath(project.id), activeLabel(project)),
