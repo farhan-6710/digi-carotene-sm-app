@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function TableFilters({ search, activeCount = 0, children }) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const hasFilters = Children.toArray(children).length > 0;
-  const buttonClass = activeCount > 0 && "border-primary bg-secondary text-secondary-foreground";
+  const buttonClass = activeCount > 0 && "border-primary bg-secondary bg-none text-secondary-foreground";
   const buttonText = (
     <>
       <ListFilter aria-hidden="true" />

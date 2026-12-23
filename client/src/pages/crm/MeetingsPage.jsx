@@ -67,7 +67,7 @@ export function MeetingsPage() {
       error={meetingsQuery.error?.message}
       onRetry={() => void meetingsQuery.refetch()}
       actions={
-        <Button type="button" onClick={() => setOpened({ form: "add" })}>
+        <Button variant="accent" type="button" onClick={() => setOpened({ form: "add" })}>
           <Plus aria-hidden="true" />
           Add meeting
         </Button>

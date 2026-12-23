@@ -29,7 +29,7 @@ export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, chang
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "space-y-2.5 rounded-lg border bg-card p-3 transition-colors hover:border-brand",
+        "space-y-2.5 raised-card rounded-lg p-3 transition-colors hover:border-brand",
         isDraggable && "cursor-grab active:cursor-grabbing",
         isMoving && "opacity-60",
       )}

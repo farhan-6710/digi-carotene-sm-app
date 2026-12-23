@@ -37,10 +37,10 @@ export function TodoList({ isOnDashboard = false }) {
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <section aria-labelledby="my-todos" className={cn("space-y-3 rounded-xl border bg-card p-4 sm:p-5", isOnDashboard && "h-full")}>
+    <section aria-labelledby="my-todos" className={cn("space-y-3 raised-card p-4 sm:p-5", isOnDashboard && "h-full")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="my-todos" className="flex items-center gap-2.5 section-title">
-          {isOnDashboard ? <SquareCheckBig className="size-4.5 text-muted-foreground" aria-hidden="true" /> : null}
+          {isOnDashboard ? <SquareCheckBig className="size-4.5 text-brand" aria-hidden="true" /> : null}
           My to-dos
         </h2>
         {isOnDashboard ? null : (

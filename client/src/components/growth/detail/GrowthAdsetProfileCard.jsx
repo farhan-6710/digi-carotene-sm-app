@@ -40,7 +40,7 @@ export function GrowthAdsetProfileCard({
 
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="overflow-hidden raised-card">
         <div className="border-b border-border px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="section-title">{isGoogle ? "Ad group details" : "Ad set details"}</h2>

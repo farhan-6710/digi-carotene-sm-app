@@ -44,7 +44,7 @@ export function LeadsBoardPage() {
       error={leadsQuery.error?.message}
       onRetry={() => void leadsQuery.refetch()}
       actions={
-        <Button type="button" onClick={() => setIsAddOpen(true)}>
+        <Button variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
           <Plus aria-hidden="true" />
           Add lead
         </Button>

@@ -59,7 +59,7 @@ export function ClientsPage() {
       onRetry={() => void clients.refetch()}
       actions={
         canCreate ? (
-          <Button onClick={() => setIsFormOpen(true)}>
+          <Button variant="accent" onClick={() => setIsFormOpen(true)}>
             <Plus aria-hidden="true" />
             Add client
           </Button>

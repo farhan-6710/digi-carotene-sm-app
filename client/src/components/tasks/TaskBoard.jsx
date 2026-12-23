@@ -14,7 +14,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, changes, onEditTask })
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-border bg-card px-4">
+      <div className="raised-card px-4">
         <RowsSkeleton rows={6} />
       </div>
     );

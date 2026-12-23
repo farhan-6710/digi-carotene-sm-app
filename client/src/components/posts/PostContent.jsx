@@ -26,7 +26,7 @@ export function PostContent({ content }) {
     : [];
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <h2 className="border-b px-4 py-4 section-title sm:px-5">What to make</h2>
       {texts.length === 0 ? (
         <p className="px-4 py-6 text-muted-foreground sm:px-5">

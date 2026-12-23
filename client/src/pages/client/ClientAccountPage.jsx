@@ -68,7 +68,7 @@ export function ClientAccountPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {isLoading ? (
-          <div className="rounded-2xl border border-border bg-card px-6 py-2 lg:col-span-2">
+          <div className="raised-card px-6 py-2 lg:col-span-2">
             <RowsSkeleton rows={4} />
           </div>
         ) : (

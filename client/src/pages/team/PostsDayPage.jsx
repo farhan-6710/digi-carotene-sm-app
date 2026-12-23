@@ -55,7 +55,7 @@ export function PostsDayPage() {
         back={back}
         actions={
           canCreate ? (
-            <Button asChild>
+            <Button variant="accent" asChild>
               <Link to={addPath}>
                 <Plus aria-hidden="true" />
                 Add posts

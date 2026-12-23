@@ -20,7 +20,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
       </div>
       <nav
         aria-label="CRM settings sections"
-        className="sticky top-6 hidden flex-col gap-0.5 self-start rounded-xl border bg-card p-2 lg:flex"
+        className="sticky top-6 hidden flex-col gap-0.5 self-start raised-card p-2 lg:flex"
       >
         {sections.map(({ id, label, Icon }) => (
           <button

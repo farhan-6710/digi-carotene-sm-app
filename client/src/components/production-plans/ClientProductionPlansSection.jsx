@@ -15,7 +15,7 @@ export function ClientProductionPlansSection({ plans }) {
   const person = { role: teamRole, memberId: teamMemberId };
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Production plans</h2>
 
       {plans.length === 0 ? (

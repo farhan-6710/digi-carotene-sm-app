@@ -8,7 +8,7 @@ export function ChartCard({
   children,
 }) {
   return (
-    <div className="flex min-w-0 flex-col rounded-xl border bg-card p-4 sm:p-5">
+    <div className="flex min-w-0 flex-col raised-card p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="section-title">{title}</h2>

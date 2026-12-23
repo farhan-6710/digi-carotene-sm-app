@@ -58,7 +58,7 @@ export function PeriodPicker({
                       key={preset.label}
                       type="button"
                       size="sm"
-                      variant={isChosen ? "default" : "ghost"}
+                      variant={isChosen ? "primary" : "ghost"}
                       aria-pressed={isChosen}
                       onClick={() => choose(preset.value)}
                     >

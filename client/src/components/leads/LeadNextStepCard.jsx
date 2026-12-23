@@ -28,8 +28,8 @@ export function LeadNextStepCard({ lead, entries, onOpen, onCloseItem }) {
   return (
     <section
       className={cn(
-        "space-y-4 rounded-xl border bg-card p-4 sm:p-5",
-        isLeadWaitingForMe(lead, teamMemberId) && "border-attention-line bg-attention-soft",
+        "space-y-4 raised-card p-4 sm:p-5",
+        isLeadWaitingForMe(lead, teamMemberId) && "border-attention-line [--face:var(--attention-soft)]",
       )}
     >
       <h2 className="section-title">Next step</h2>
@@ -41,7 +41,7 @@ export function LeadNextStepCard({ lead, entries, onOpen, onCloseItem }) {
             Make it a client
           </Button>
         ) : null}
-        <Button type="button" variant={isWon ? "outline" : "default"} onClick={() => onOpen("log")}>
+        <Button type="button" variant={isWon ? "outline" : "accent"} onClick={() => onOpen("log")}>
           Log what happened
         </Button>
         {isOpen ? (

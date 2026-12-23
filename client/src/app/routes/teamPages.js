@@ -24,7 +24,7 @@ export const ProductionPlanDetailPage = lazyRoutePage(() => import("@/pages/team
 export const ShootsPage = lazyRoutePage(() => import("@/pages/team/ShootsPage"), "ShootsPage");
 export const SocialMediaProjectsPage = lazyRoutePage(() => import("@/pages/team/SocialMediaProjectsPage"), "SocialMediaProjectsPage");
 export const ProjectDetailPage = lazyRoutePage(() => import("@/pages/team/ProjectDetailPage"), "ProjectDetailPage");
-export const ProjectCommitmentsPage = lazyRoutePage(() => import("@/pages/team/ProjectCommitmentsPage"), "ProjectCommitmentsPage");
+export const PromisedPostsPage = lazyRoutePage(() => import("@/pages/team/PromisedPostsPage"), "PromisedPostsPage");
 export const OtherProjectsPage = lazyRoutePage(() => import("@/pages/team/OtherProjectsPage"), "OtherProjectsPage");
 export const OtherProjectDetailPage = lazyRoutePage(() => import("@/pages/team/OtherProjectDetailPage"), "OtherProjectDetailPage");
 export const DevelopmentProjectsPage = lazyRoutePage(() => import("@/pages/team/DevelopmentProjectsPage"), "DevelopmentProjectsPage");

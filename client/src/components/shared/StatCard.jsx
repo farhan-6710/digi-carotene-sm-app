@@ -4,7 +4,7 @@ import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 const CARD_CLASS =
-  "relative isolate block min-w-0 rounded-xl border bg-card p-3 sm:p-4 last:odd:col-span-2 lg:last:odd:col-span-1";
+  "relative isolate block min-w-0 raised-card p-3 sm:p-4 last:odd:col-span-2 lg:last:odd:col-span-1";
 const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
 
@@ -21,7 +21,7 @@ export function StatCard({ card, indicatorId }) {
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>
         <span
           data-shimmer-no-children
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background"
+          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

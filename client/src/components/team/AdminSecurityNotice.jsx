@@ -31,7 +31,7 @@ export function AdminSecurityNotice({ members }) {
   const user = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
 
   return (
-    <section className="space-y-3 rounded-xl border bg-card px-4 py-4 sm:px-5">
+    <section className="space-y-3 raised-card px-4 py-4 sm:px-5">
       <h2 className="font-semibold">Admin security</h2>
       <ul className="space-y-2">
         <SecurityLine isFine={flagged.length === 0}>

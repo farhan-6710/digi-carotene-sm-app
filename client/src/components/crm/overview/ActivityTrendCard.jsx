@@ -33,7 +33,7 @@ export function ActivityTrendCard({ filters }) {
   });
 
   return (
-    <section className="space-y-3 rounded-2xl border border-border bg-card p-6">
+    <section className="space-y-3 raised-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>

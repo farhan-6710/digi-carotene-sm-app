@@ -8,8 +8,10 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 
 - **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
-- **Orange means "this waits for you", and nothing else.** Teal is for actions and progress. Red is for late, errors and delete.
-- **Lines, not shadows.** Only what floats has a shadow. Only people are round.
+- **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
+- **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
+- **Full colours, no tints,** for the open link in the sidebar, the initials of a person and the icon boxes of the numbers on the Dashboard.
+- **A little above the page**, as in DayFlow: cards have an edge that catches the light and a soft shadow, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
@@ -25,7 +27,7 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
-In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other use of orange, and the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
+In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
 
 ## Tokens
 
@@ -36,13 +38,14 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | `primary` | filled buttons, links, the active choice. One step darker than the logo, so that text is readable |
 | `brand` | the teal of the logo: bars, lines, focus ring |
 | `secondary` | the light teal behind a chosen or hovered row. Use it with `secondary-foreground`, not `primary` text on a tint |
-| `attention`, `attention-text`, `attention-soft`, `attention-line` | what waits for the person looking: block or dot, text, background, edge |
+| `accent`, `accent-foreground` | the orange of the most important button, and the text on it. One step darker than the logo in light mode |
+| `attention`, `attention-text`, `attention-soft`, `attention-line` | the orange of what waits for the person looking: block or dot, text, background, edge |
 | `destructive` | late, errors, delete |
 | `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
 | `foreground`, `muted-foreground` | text, secondary text |
-| `border`, `input`, `track` | lines, the edge of a field, the empty part of a bar |
+| `border`, `input`, `track` | lines and the edge of an outline button or `FilterSelect`, the edge of a field, the empty part of a bar |
 | `status-*` | the colour of a post or task status, for text and for a tint of 10% behind it |
-| `chart-1` to `chart-5` | chart series, in this order. Never orange |
+| `chart-1` to `chart-5` | chart series, in this order. Never orange, except the second month of Posts on time |
 
 - Text has a contrast of at least 4.5 on its background. Never show something by colour alone.
 - Theme: `ThemeProvider` switches `.dark` and remembers the choice.
@@ -57,11 +60,15 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Shadow | `shadow-floating`, only for what floats |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
+- Button variants: `accent` (orange, once per page), `primary` (teal, the default: save, approve, add inside a card), `outline` (quiet, everything else), `ghost`, `destructive`, `destructive-outline`, `link`.
+- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `ViewSwitch` and `PeriodPicker` have a `size` too; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
+- The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `rounded-xl border bg-card`, with `px-4` inside on a phone and `px-5` on a computer.
+- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 
@@ -106,7 +113,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Component | When |
 |-----------|------|
 | `DataTable` | every list of records. Details below |
-| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one |
+| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one. |
+| `PagedList` | a list in a card or a sheet, with page numbers when it needs them: `rows`, `renderRow`, `resetKey` (a change opens page 1), `pageSize`, `as="ol"`. Where it does not fit: `useTablePagination` with `TablePagination` |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
 | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |
@@ -143,7 +151,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 ### Pages of one record
 
 - Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More".
-- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `CommitmentBar` shows done against promised, with a line where today should be.
+- The share link stands with the other actions of a project or plan.
+- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
 
@@ -174,8 +183,9 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
-- **A long list has its own page,** with filters and pages. A summary such as the Dashboard shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
-- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row is red when it is late, else orange, and on a phone the whole row opens it. It is the only page whose title is a greeting.
+- **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
+- **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
+- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion
@@ -189,8 +199,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | Part | Rules |
 |------|-------|
-| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links and does not scroll with them |
-| Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
+| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links with name and email, and does not scroll with them |
+| Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The numbers on Chat and Notifications in the header are teal |
 | Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |

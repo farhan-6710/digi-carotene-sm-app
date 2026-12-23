@@ -12,7 +12,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
   const { method, window_days, lookback_days, min_results } = values;
 
   return (
-    <section className="space-y-4 rounded-xl border border-border bg-card p-4">
+    <section className="space-y-4 raised-card p-4">
       <div>
         <h3 className="text-sm font-semibold text-foreground">
           Auto settings

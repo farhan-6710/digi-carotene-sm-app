@@ -27,7 +27,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
-| Commitments | `projects/commitments` | promised posts per month, what is done, who is behind |
+| Promised posts | `projects/commitments` | promised posts per month, what is done, who is behind |
 | Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
 | Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
@@ -63,6 +63,7 @@ Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
+- Long lists come in pages. The preview of a lead import shows every row of the file.
 - Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/tasks/taskShortcuts.js`).
 
 ## Sales CRM

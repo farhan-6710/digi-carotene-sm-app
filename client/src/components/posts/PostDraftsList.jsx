@@ -7,7 +7,7 @@ import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
 // The posts on the Add posts page that will be saved together. A click opens one in the form
 export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove }) {
   return (
-    <aside className="self-start rounded-xl border bg-card p-3 lg:sticky lg:top-6">
+    <aside className="self-start raised-card p-3 lg:sticky lg:top-6">
       <h2 className="px-1 pb-2 section-title">{drafts.length} posts to save</h2>
       <ul className="space-y-1">
         {drafts.map((draft, index) => {

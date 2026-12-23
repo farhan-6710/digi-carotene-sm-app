@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchNotifications } from "@/services/notifications/notificationsService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 
-const CARD_CLASS = "overflow-hidden rounded-xl border bg-card";
+const CARD_CLASS = "overflow-hidden raised-card";
 
 // The posts that wait for this member's approval, then all notifications, the newest first
 export function NotificationsPage() {
@@ -54,9 +54,9 @@ export function NotificationsPage() {
             Latest
           </h2>
           {notifications.isPending ? (
-            <RowsSkeleton rows={5} className="rounded-xl border bg-card px-4 sm:px-5" />
+            <RowsSkeleton rows={5} className="raised-card px-4 sm:px-5" />
           ) : notifications.data.length === 0 ? (
-            <p className="rounded-xl border bg-card px-4 py-6 text-muted-foreground sm:px-5">
+            <p className="raised-card px-4 py-6 text-muted-foreground sm:px-5">
               No notifications yet. You hear here about new tasks, reviews and leads.
             </p>
           ) : (

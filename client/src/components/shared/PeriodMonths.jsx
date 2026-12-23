@@ -35,7 +35,7 @@ export function PeriodMonths({ value, onChoose }) {
               key={month}
               type="button"
               size="sm"
-              variant={isChosen ? "default" : "ghost"}
+              variant={isChosen ? "primary" : "ghost"}
               aria-pressed={isChosen}
               onClick={() => onChoose({ mode: "month", year, month })}
             >

@@ -18,7 +18,7 @@ export function PostsMonth({ year, month, selectedDate, onSelectDate, posts, isL
   const getDayPath = (day) => buildPostsDayPath(day, searchParams);
 
   const card = (
-    <section className="overflow-hidden rounded-xl border bg-card">
+    <section className="overflow-hidden raised-card">
       <h2 className="border-b px-4 py-3 font-normal sm:px-5">{getMonthSummary(year, month, postsByDate)}</h2>
       <div className="hidden md:block">
         <PostsCalendar weeks={weeks} postsByDate={postsByDate} getDayPath={getDayPath} canCreate={canCreate} />

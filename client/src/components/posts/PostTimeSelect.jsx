@@ -74,7 +74,7 @@ export function PostTimeSelect({
                   role="option"
                   aria-selected={isSelected}
                   size="sm"
-                  variant={isSelected ? "default" : "outline"}
+                  variant={isSelected ? "primary" : "outline"}
                   className="w-full shrink-0"
                   onClick={() => {
                     onTimeChange(time);

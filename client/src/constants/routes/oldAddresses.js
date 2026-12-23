@@ -22,7 +22,7 @@ import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { ADD_POSTS_PATH, POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
-import { PROJECT_COMMITMENTS_PATH, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { PROMISED_POSTS_PATH, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import {
   CLIENT_REPORT_PDF_PATH,
   CLIENTS_REPORT_PATH,
@@ -71,7 +71,7 @@ export const OLD_ADDRESSES = [
   ["/team-portal/production-planner", PLANS_PATH],
   ["/team-portal/shoot-bookings", SHOOTS_PATH],
   ["/team-portal/projects-management", PROJECTS_PATH],
-  ["/team-portal/project-commitments", PROJECT_COMMITMENTS_PATH],
+  ["/team-portal/project-commitments", PROMISED_POSTS_PATH],
   ["/team-portal/dev-projects-management", DEVELOPMENT_PROJECTS_PATH],
   ["/team-portal/other-projects-management", OTHER_PROJECTS_PATH],
   ["/team-portal/clients-management", CLIENTS_PATH],

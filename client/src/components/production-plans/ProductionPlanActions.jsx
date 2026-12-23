@@ -18,7 +18,7 @@ export function ProductionPlanActions({ plan, shareButton, onAddContent, onEdit,
 
   return (
     <>
-      <Button type="button" onClick={onAddContent}>
+      <Button variant="accent" type="button" onClick={onAddContent}>
         <Plus aria-hidden="true" />
         Add content
       </Button>

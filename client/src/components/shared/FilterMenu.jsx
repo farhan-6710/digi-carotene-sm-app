@@ -20,7 +20,7 @@ export function FilterMenu({ label, options, value, onChange, onOpenChange, disa
           disabled={disabled}
           className={cn(
             "min-w-32 justify-between",
-            value.length > 0 && "border-primary bg-secondary text-secondary-foreground",
+            value.length > 0 && "border-primary bg-secondary bg-none text-secondary-foreground",
           )}
         >
           {label}

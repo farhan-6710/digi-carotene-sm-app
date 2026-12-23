@@ -47,7 +47,7 @@ export function TeamPage() {
       onRetry={() => void members.refetch()}
       actions={
         canCreate ? (
-          <Button onClick={() => setIsFormOpen(true)}>
+          <Button variant="accent" onClick={() => setIsFormOpen(true)}>
             <Plus aria-hidden="true" />
             Add team member
           </Button>

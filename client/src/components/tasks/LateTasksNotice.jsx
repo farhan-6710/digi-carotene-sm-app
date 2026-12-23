@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 export function LateTasksNotice({ count, onShowAllDates }) {
   if (count === 0) return null;
   return (
-    <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border bg-card px-4 py-2 sm:px-5">
+    <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 raised-card px-4 py-2 sm:px-5">
       <p>
         <span className="font-semibold text-destructive">{count === 1 ? "1 late task" : `${count} late tasks`}</span>
         {count === 1 ? " is" : " are"} due outside these dates.

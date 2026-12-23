@@ -10,7 +10,7 @@ export function LeadDealCard({ lead }) {
   const value = formatDealValue(lead);
 
   return (
-    <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
+    <section className="space-y-4 raised-card p-4 sm:p-5">
       <h2 className="section-title">Deal</h2>
       <div className="space-y-1.5">
         <p className="text-xs text-muted-foreground">Stage</p>

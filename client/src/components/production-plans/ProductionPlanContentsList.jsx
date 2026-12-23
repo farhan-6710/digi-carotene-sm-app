@@ -38,7 +38,7 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
 
       {/* Tall enough that a short list does not move the cards on a scrolled page */}
       <div className="min-h-dvh">
-        <section className="overflow-hidden rounded-xl border bg-card">
+        <section className="overflow-hidden raised-card">
           <DataTableTitleBar
             title="Contents"
             count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}

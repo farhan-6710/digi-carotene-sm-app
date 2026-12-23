@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { Progress } from "@/components/ui/progress";
-import { NEXT_SHOOTS_DAYS, NEXT_SHOOTS_LIMIT } from "@/constants/dashboard/dashboard";
+import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -57,7 +57,6 @@ export function NextShoots() {
       link={<DashboardCardLink to={SHOOTS_PATH}>All shoots</DashboardCardLink>}
       parts={[{ name: "production plans", query: plans }]}
       rows={getNextShoots(plans.data ?? [])}
-      limit={NEXT_SHOOTS_LIMIT}
       renderRow={renderShoot}
       empty={`No shoot in the next ${NEXT_SHOOTS_DAYS} days.`}
     />

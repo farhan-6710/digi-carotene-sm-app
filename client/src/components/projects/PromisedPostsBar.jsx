@@ -2,7 +2,7 @@ const BLOCKS = 10;
 
 // A bar cut into blocks, filled as far as the promised posts are done. The line marks where today should be:
 // a bar that ends before the line is behind. The numbers always stand next to it in words
-export function CommitmentBar({ promised, done, expected }) {
+export function PromisedPostsBar({ promised, done, expected }) {
   return (
     <span aria-hidden="true" className="relative flex w-full max-w-44 gap-[3px]">
       {Array.from({ length: BLOCKS }, (_, index) => {

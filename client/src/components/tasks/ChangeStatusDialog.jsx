@@ -24,7 +24,7 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
       title={`${action.label}?`}
       description={QUESTIONS[action.input] ?? NO_APPROVAL_QUESTION}
       confirmLabel={action.label}
-      confirmVariant={action.id === "cancel" ? "destructive" : "default"}
+      confirmVariant={action.id === "cancel" ? "destructive" : "primary"}
       loading={isSaving}
       onConfirm={() => onConfirm({ note, reviewer_id: reviewerId })}
     >

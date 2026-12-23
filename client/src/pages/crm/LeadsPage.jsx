@@ -71,7 +71,7 @@ export function LeadsPage() {
       onRetry={() => void leadsQuery.refetch()}
       actions={
         showDeleted ? null : (
-          <Button type="button" onClick={() => setForm({ lead: null })}>
+          <Button variant="accent" type="button" onClick={() => setForm({ lead: null })}>
             <Plus aria-hidden="true" />
             Add lead
           </Button>

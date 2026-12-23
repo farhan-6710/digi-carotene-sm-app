@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { getDaysLeft, getMonthProgress, getProgressLabel, sortByBehind } from "@/utils/projects/monthProgress";
-import { buildCommitmentCards, buildMonthCards, buildTaskCards } from "@/utils/projects/projectNumbers";
+import { buildPromisedPostsCards, buildMonthCards, buildTaskCards } from "@/utils/projects/projectNumbers";
 
 const PROJECT = {
   id: "p1",
@@ -87,7 +87,7 @@ describe("the headline numbers", () => {
     const closed = { ...PROJECT, is_active: false };
     expect(buildMonthCards(closed, [], DEC_16)[0].description).toBe("This project is inactive");
     const rows = [PROJECT, closed].map((project) => ({ project, progress: getMonthProgress(project, [], DEC_16) }));
-    expect(buildCommitmentCards(rows, DEC_16).map((card) => card.value)).toEqual([1, "0 of 12", 16]);
+    expect(buildPromisedPostsCards(rows, DEC_16).map((card) => card.value)).toEqual([1, "0 of 12", 16]);
   });
 
   test("tasks that did not load are a dash, never 0", () => {

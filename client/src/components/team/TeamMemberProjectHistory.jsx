@@ -23,7 +23,7 @@ export function TeamMemberProjectHistory({ assignments }) {
   });
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
         <h2 className="section-title">Project history</h2>
         <PeriodPicker label="Month" value={month} onChange={setMonth} presets={[]} hasDates={false} />
