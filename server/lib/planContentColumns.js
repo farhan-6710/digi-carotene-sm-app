@@ -39,7 +39,7 @@ export function findContentProblem(content) {
 // an approval, is checked by the database (guard_plan_item_approvals)
 export function findShootCompletedProblem(saved, content) {
   if (content.shoot_completed === undefined || content.shoot_completed === saved.shoot_completed) return null;
-  if (saved.moved_to_post_id) return "This content was already moved to the postings calendar.";
+  if (saved.moved_to_post_id) return "This content was already moved to Posts.";
 
   const isAllApproved = APPROVALS.every((name) => (content[name] ?? saved[name]) === "approved");
   return isAllApproved ? null : "Shoot completed is available once all three approvals are approved.";

@@ -3,8 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
+import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
+import { ProductionPlansFilters } from "@/components/production-plans/ProductionPlansFilters";
 import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import {
   PLANS_ALL_CLIENTS,
@@ -17,10 +19,10 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchTodaysPlans } from "@/services/home/homeService";
 import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
-import { getWaitingPlans } from "@/utils/home/waitingPlans";
+import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/planList";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const SHOW_VALUES = PLANS_SHOW_OPTIONS.map((option) => option.value);
 
@@ -29,76 +31,77 @@ export function ProductionPlansPage() {
   const { teamMemberId } = useAuth();
   const { can, role } = usePermissions();
   const canCreate = can("productionPlans.create");
-  const canEdit = can("productionPlans.update");
-
-  // The filters, kept in the address
-  const [clientFilter, setClientFilter] = useUrlParam(PLANS_CLIENT_PARAM, PLANS_ALL_CLIENTS);
-  const [show, setShow] = useUrlParam(PLANS_SHOW_PARAM, "all", SHOW_VALUES);
-
-  // The form dialog. No plan means a new one
+  const isApprover = isAdminOrManagerRole(role);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingPlan, setEditingPlan] = useState(null);
+
+  // The filters. The client and what is shown are also in the address
+  const [searchQuery, setSearchQuery] = useState("");
+  const [clientId, setClientId] = useUrlParam(PLANS_CLIENT_PARAM, PLANS_ALL_CLIENTS);
+  const [show, setShow] = useUrlParam(PLANS_SHOW_PARAM, "all", SHOW_VALUES);
 
   // Fetch the plans, and the clients for the filter
   const plans = useQuery({ queryKey: QUERY_KEYS.PRODUCTION_PLANS, queryFn: fetchProductionPlans });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
-
-  // The plans that wait for this person, the same as on Home
-  const openPlans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans, enabled: show !== "all" });
-  const person = { memberId: teamMemberId, isApprover: isAdminOrManagerRole(role) };
-  const waitingIds = show === "all" ? [] : getWaitingPlans(openPlans.data ?? [], person)[show].map((plan) => plan.id);
-
-  const openForm = (plan) => {
-    setEditingPlan(plan);
-    setIsFormOpen(true);
-  };
-
   const reload = () => {
     void plans.refetch();
     void clients.refetch();
-    if (openPlans.isError) void openPlans.refetch();
   };
 
-  const shownPlans = (plans.data ?? []).filter(
+  // The plans of the chosen client, for each choice above the list
+  const matches = sortPlansByShoot(plans.data ?? []).filter(
     (plan) =>
-      (clientFilter === PLANS_ALL_CLIENTS || plan.client_id === clientFilter) &&
-      (show === "all" || waitingIds.includes(plan.id)),
+      (clientId === PLANS_ALL_CLIENTS || plan.client_id === clientId) &&
+      matchesTableSearch(searchQuery, [plan.plan_name, plan.clients?.client_name]),
   );
+  const groups = groupPlans(matches, { memberId: teamMemberId, isApprover });
+
+  // Rejected contents wait for those who write them, not for admins and managers
+  const choices = PLANS_SHOW_OPTIONS.filter(({ value }) => value !== "rejected" || !isApprover).map(
+    ({ value, label }) => ({ id: value, label, count: plans.data ? groups[value].length : undefined }),
+  );
+
+  const isFiltered = searchQuery.trim() !== "" || clientId !== PLANS_ALL_CLIENTS;
+  const allEmptyMessage = canCreate ? "No plans yet. Add the first one for a client." : "You are not on a plan yet.";
+  const showEmptyMessage = show === "all" ? allEmptyMessage : "Nothing waits for you here.";
 
   return (
     <PageLayout
       heading="Production plans"
-      description="Create production plans for clients, then open a plan to add content and track approvals."
-      error={(plans.error ?? clients.error ?? openPlans.error)?.message}
+      description="What we shoot for each client, and what still has to be approved before the shoot."
+      error={(plans.error ?? clients.error)?.message}
       onRetry={reload}
       actions={
         canCreate ? (
-          <Button onClick={() => openForm(null)}>
-            <Plus />
-            Add Plan
+          <Button onClick={() => setIsFormOpen(true)}>
+            <Plus aria-hidden="true" />
+            Add plan
           </Button>
         ) : null
       }
-      dialog={
-        canCreate || canEdit ? (
-          <ProductionPlanFormDialog plan={editingPlan} open={isFormOpen} onOpenChange={setIsFormOpen} />
-        ) : null
-      }
+      dialog={isFormOpen ? <ProductionPlanFormSheet plan={null} onClose={() => setIsFormOpen(false)} /> : null}
     >
-      {plans.isLoadingError || openPlans.isLoadingError ? null : (
-        <ProductionPlansTable
-          plans={shownPlans}
-          clients={clients.data ?? []}
-          isLoading={plans.isPending || openPlans.isLoading}
-          canEdit={canEdit}
-          canDelete={can("productionPlans.delete")}
-          onEditPlan={openForm}
-          clientFilter={clientFilter}
-          onClientFilterChange={setClientFilter}
-          show={show}
-          onShowChange={setShow}
-          emptyAction={canCreate ? { label: "Add plan", onClick: () => openForm(null) } : undefined}
-        />
+      {plans.isLoadingError ? null : (
+        <>
+          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
+          <ProductionPlansTable
+            plans={groups[show]}
+            person={{ role, memberId: teamMemberId }}
+            isLoading={plans.isPending}
+            canDelete={can("productionPlans.delete")}
+            emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
+            emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
+            filters={
+              <ProductionPlansFilters
+                searchQuery={searchQuery}
+                onSearchQueryChange={setSearchQuery}
+                clients={clients.data ?? []}
+                clientId={clientId}
+                onClientChange={setClientId}
+                disabled={plans.isPending}
+              />
+            }
+          />
+        </>
       )}
     </PageLayout>
   );

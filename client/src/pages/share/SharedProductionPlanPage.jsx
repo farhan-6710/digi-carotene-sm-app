@@ -9,6 +9,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchSharedPlan } from "@/services/share/shareService";
+import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 
 // A production plan for a guest with a share link: its details and contents, view only
 export function SharedProductionPlanPage() {
@@ -43,16 +44,7 @@ export function SharedProductionPlanPage() {
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <ProductionPlanSummaryCard plan={plan} />
-      <ProductionPlanContentsList
-        contents={contents}
-        canEdit={false}
-        canEditManagerApproval={false}
-        canEditShootInchargeApproval={false}
-        canEditClientApproval={false}
-        lockDetails
-        showMutations={false}
-        emptyMessage="No content in this plan yet."
-      />
+      <ProductionPlanContentsList plan={plan} contents={contents} access={GUEST_PLAN_ACCESS} />
     </PageContent>
   );
 }

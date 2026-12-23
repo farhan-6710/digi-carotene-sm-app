@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
@@ -10,10 +10,8 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { updatePlanContent } from "@/services/production-plans/planContentsService";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
-import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
-import { showToast } from "@/utils/shared/showToast";
+import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 
 const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 
@@ -21,7 +19,6 @@ const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 export function ClientProductionPlanDetailPage() {
   const { planId } = useParams();
   const { clientId } = useAuth();
-  const queryClient = useQueryClient();
 
   // Fetch the plan with its contents
   const planQuery = useQuery({
@@ -31,17 +28,6 @@ export function ClientProductionPlanDetailPage() {
   const plan = planQuery.data;
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
-
-  // Save the client approval and wait until the plan is loaded again.
-  // When it fails, the card gets the error too and shows the saved approval again
-  const approvalMutation = useMutation({
-    mutationFn: ({ content, data }) => updatePlanContent(content.id, { client_approval: data.client_approval }),
-    onSuccess: () => {
-      showToast("success", "Client approval updated.");
-      return refreshProductionPlans(queryClient);
-    },
-    onError: (error) => showToast("error", error.message),
-  });
 
   if (planQuery.isPending) return <DetailPageSkeleton back={back} />;
 
@@ -58,22 +44,12 @@ export function ClientProductionPlanDetailPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="Update Client approval on each content item. Other fields are view-only."
+        description="Read each content, then approve or reject it before the shoot."
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <ProductionPlanSummaryCard plan={plan} />
-      <ProductionPlanContentsList
-        contents={plan.contents}
-        canEdit
-        canEditManagerApproval={false}
-        canEditShootInchargeApproval={false}
-        canEditClientApproval
-        lockDetails
-        showMutations={false}
-        emptyMessage="No content in this plan yet."
-        onSave={(content, data) => approvalMutation.mutateAsync({ content, data })}
-      />
+      <ProductionPlanContentsList plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
     </PageContent>
   );
 }

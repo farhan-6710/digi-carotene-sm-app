@@ -1,15 +1,13 @@
-// Texts, column widths (without and with the checkbox column) and columns of the production plans table
+// Column widths, without and with the check box, and columns of the list of production plans
 export const PRODUCTION_PLANS_TABLE = {
-  title: "Production Plans",
-  description: "Client production schedules and deliverable targets.",
-  emptyMessage: "No production plans yet.",
-  gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]",
-  bulkGridClass: "grid-cols-[minmax(2.5rem,2.5rem)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]",
+  gridClass: "grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1.1fr)]",
+  bulkGridClass:
+    "grid-cols-[2.5rem_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1.1fr)]",
   columns: [
     { label: "Plan" },
-    { label: "Client" },
-    { label: "Shoot date" },
-    { label: "Deliverables" },
-    { label: "Actions", align: "right" },
+    { label: "Shoot" },
+    { label: "Progress" },
+    { label: "Waits for" },
+    { label: "Planned" },
   ],
 };

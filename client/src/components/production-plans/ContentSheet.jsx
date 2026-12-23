@@ -1,0 +1,91 @@
+import { ChevronLeft, ChevronRight, Pencil } from "lucide-react";
+import { Link } from "react-router";
+
+import { ContentApprovalButtons } from "@/components/production-plans/ContentApprovalButtons";
+import { ContentApprovalRow } from "@/components/production-plans/ContentApprovalRow";
+import { ContentDetails } from "@/components/production-plans/ContentDetails";
+import { ContentMoreMenu } from "@/components/production-plans/ContentMoreMenu";
+import { ContentShootButton } from "@/components/production-plans/ContentShootButton";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { APPROVALS } from "@/constants/production-plans/approvals";
+import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
+import { cn } from "@/lib/utils";
+import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } from "@/utils/production-plans/contentStatus";
+
+// All details of one content in a panel, with the three approvals and what this person may do.
+// onPrevious and onNext go through the contents that are in the list. They are missing at its ends
+export function ContentSheet({ content, plan, access, place, onPrevious, onNext, onEdit, onClose }) {
+  const people = [plan.manager?.member_name, plan.shoot_incharge?.member_name, plan.clients?.client_name];
+  const isRejectedNow = isOpenContent(content) && isRejected(content);
+  const hasFooter = access.isTeam || getOwnWaitingApprovals(content, access).length > 0;
+
+  return (
+    <Sheet open onOpenChange={onClose}>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle className="wrap-anywhere">{content.item_name}</SheetTitle>
+          <StatusLabel {...getContentStatus(content, access)} className={cn(isRejectedNow && "text-destructive")} />
+        </SheetHeader>
+
+        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+          <ContentDetails content={content} plan={plan} />
+
+          <section className="border-t pt-5">
+            <h3 className="font-semibold">Approvals</h3>
+            {access.changesRejected && isRejectedNow ? (
+              <p className="mt-1 text-muted-foreground">
+                Ask what has to change and edit the content. Whoever rejected it then approves it here.
+              </p>
+            ) : null}
+            <ul className="mt-1 divide-y">
+              {APPROVALS.map((approval, index) => (
+                <ContentApprovalRow
+                  key={approval.name}
+                  content={content}
+                  approval={approval}
+                  personName={people[index]}
+                  canChange={access.changeableApprovals.includes(approval.name)}
+                />
+              ))}
+            </ul>
+            <ContentShootButton content={content} access={access} />
+            {access.isTeam && content.moved_to_post_id ? (
+              <Button asChild variant="outline" size="sm">
+                <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
+              </Button>
+            ) : null}
+          </section>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 border-t px-5 py-2.5">
+          <Button type="button" variant="ghost" size="sm" disabled={!onPrevious} onClick={onPrevious}>
+            <ChevronLeft aria-hidden="true" />
+            Previous
+          </Button>
+          <SheetDescription className="text-xs">{place}</SheetDescription>
+          <Button type="button" variant="ghost" size="sm" disabled={!onNext} onClick={onNext}>
+            Next
+            <ChevronRight aria-hidden="true" />
+          </Button>
+        </div>
+
+        {hasFooter ? (
+          <SheetFooter className="mt-0 flex-wrap">
+            {access.isTeam ? (
+              <div className="mr-auto flex gap-2">
+                <Button type="button" variant="outline" onClick={onEdit}>
+                  <Pencil aria-hidden="true" />
+                  Edit
+                </Button>
+                <ContentMoreMenu content={content} planId={plan.id} onDeleted={onClose} />
+              </div>
+            ) : null}
+            <ContentApprovalButtons content={content} access={access} />
+          </SheetFooter>
+        ) : null}
+      </SheetContent>
+    </Sheet>
+  );
+}
