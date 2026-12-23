@@ -15,7 +15,8 @@ export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange 
   const isToComplete = isShootToComplete(booking);
 
   return (
-    <div className="flex items-center justify-end gap-2">
+    // No gap on a phone, so that both buttons fit beside the name of the client
+    <div className="flex items-center justify-end sm:gap-2">
       {isToComplete ? (
         <Button type="button" variant="outline" size="sm" onClick={complete}>
           Complete

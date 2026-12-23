@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import {
   formatClock,
   formatDuration,
+  formatShootTime,
   hasShootStarted,
   toClock,
   toMinutes,
@@ -36,5 +37,10 @@ describe("formatters", () => {
     expect(formatDuration("10:00", "10:30")).toBe("30m");
     expect(formatDuration("10:00", "12:00")).toBe("2h");
     expect(formatDuration("10:00", "11:30")).toBe("1h 30m");
+  });
+
+  test("the time of a shoot breaks only between its two times", () => {
+    const time = formatShootTime({ start_time: "10:00:00", end_time: "12:30:00" });
+    expect(time.split(" ")).toEqual(["10:00\u00a0AM\u00a0–", "12:30\u00a0PM"]);
   });
 });

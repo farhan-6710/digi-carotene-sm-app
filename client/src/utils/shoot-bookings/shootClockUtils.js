@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 export function toMinutes(clock) {
@@ -28,9 +29,9 @@ export function formatClock(clock) {
   return format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), "h:mm a");
 }
 
-// The time of a shoot, such as "10:00 AM – 11:30 AM".
+// The time of a shoot, such as "10:00 AM – 11:30 AM". Only for a text on the screen: it breaks between the two times
 export function formatShootTime(booking) {
-  return `${formatClock(booking.start_time)} – ${formatClock(booking.end_time)}`;
+  return keepTimeTogether(`${formatClock(booking.start_time)}\u00a0– ${formatClock(booking.end_time)}`);
 }
 
 export function formatDuration(start, end) {

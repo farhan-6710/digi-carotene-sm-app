@@ -62,6 +62,7 @@ export function ProductionPlanDetailPage() {
       <PageHeader
         heading={plan.plan_name}
         back={back}
+        oneSmallAction
         actions={
           <ProductionPlanActions
             plan={plan}
@@ -87,7 +88,7 @@ export function ProductionPlanDetailPage() {
         contents={plan.contents}
         access={getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan)}
         hasMove={can("posts.create")}
-        emptyAction={{ label: "Add content", onClick: () => setOpenForm("content") }}
+        onAddContent={() => setOpenForm("content")}
       />
 
       {openForm === "plan" ? <ProductionPlanFormSheet plan={plan} onClose={closeForm} /> : null}
