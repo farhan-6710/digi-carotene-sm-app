@@ -1,13 +1,10 @@
 import { AccountCard } from "@/components/account/AccountCard";
-import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
-import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
+import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // What the agency has on file for this client. projects: their social media projects, which hold the social profiles
 export function BrandDetailsCard({ client, projects }) {
   const website = client.website_name?.trim();
-  const socials = projects ? mergeProjectSocials(projects) : {};
-  const hasSocials = Object.values(socials).some(Boolean);
 
   const rows = [
     { label: "Brand", value: client.client_name },
@@ -28,7 +25,7 @@ export function BrandDetailsCard({ client, projects }) {
         "—"
       ),
     },
-    { label: "Social profiles", value: hasSocials ? <SocialProfileLinks socials={socials} /> : "—" },
+    { label: "Social profiles", value: projects ? <ClientSocialLinks projects={projects} /> : "—" },
   ];
 
   return (
