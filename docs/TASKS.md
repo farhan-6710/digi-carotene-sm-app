@@ -10,7 +10,6 @@ Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs
 
 - [ ] Owner: move Vercel from Hobby to Pro. Hobby is for non-commercial use only
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
-- [ ] Owner: approve and apply migration 135 (portal access follows the email and the status, [SECURITY](./SECURITY.md#login)), before the code that comes with it is pushed
 - [ ] The rest of the signed-in check below
 - [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
 - [ ] Owner, before step 9: the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
