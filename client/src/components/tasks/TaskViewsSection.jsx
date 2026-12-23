@@ -16,14 +16,14 @@ export function TaskViewsSection({ title, views, onOpen, onDelete, children }) {
           <li key={view.id} className="flex items-center">
             <button
               type="button"
-              className="min-w-0 flex-1 cursor-pointer truncate rounded-md px-3 py-2.5 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand"
+              className="min-w-0 flex-1 cursor-pointer rounded-md wrap-anywhere md:truncate px-3 py-2.5 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand"
               onClick={() => onOpen(view)}
             >
               {view.name}
               {view.shared && title === "Yours" ? <span className="text-muted-foreground"> · shared</span> : null}
             </button>
             {onDelete ? (
-              <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete the view ${view.name}`} onClick={() => onDelete(view)}>
+              <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={`Delete the view ${view.name}`} onClick={() => onDelete(view)}>
                 <Trash2 aria-hidden="true" />
               </Button>
             ) : null}

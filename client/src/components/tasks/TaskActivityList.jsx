@@ -8,6 +8,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTaskActivity } from "@/services/tasks/taskPageService";
 import { describeTaskActivity } from "@/utils/tasks/taskActivityUtils";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 // What happened to a task, the newest first. A new version of the task loads it again and keeps the list on screen
 export function TaskActivityList({ taskId, version }) {
@@ -32,7 +33,7 @@ export function TaskActivityList({ taskId, version }) {
         renderRow={(entry) => (
           <li key={entry.id} className="px-4 py-2.5 sm:px-5">
             <p className="wrap-anywhere">{describeTaskActivity(entry)}</p>
-            <p className="text-xs text-muted-foreground">{format(new Date(entry.created_at), "MMM d, yyyy · h:mm a")}</p>
+            <p className="text-xs text-muted-foreground">{keepTimeTogether(format(new Date(entry.created_at), "MMM d, yyyy · h:mm a"))}</p>
           </li>
         )}
       />

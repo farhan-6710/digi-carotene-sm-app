@@ -89,7 +89,7 @@ export function ChecklistItemRow({
       {canEdit ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-sm" disabled={isBusy} aria-label={`More for "${item.title}"`}>
+            <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" disabled={isBusy} aria-label={`More for "${item.title}"`}>
               <Ellipsis aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
