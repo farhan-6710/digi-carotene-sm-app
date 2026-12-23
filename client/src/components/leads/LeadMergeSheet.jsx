@@ -53,6 +53,8 @@ export function LeadMergeSheet({ lead, onClose }) {
           setOther(null);
           setSearch(event.target.value);
         }}
+        // Enter in the search must not merge: that deletes a lead
+        onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
         placeholder="Search by name or company"
         aria-label="Find a lead to merge"
         disabled={isSaving}
