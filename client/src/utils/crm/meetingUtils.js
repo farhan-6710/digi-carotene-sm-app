@@ -1,23 +1,29 @@
-import { istDueAt } from "@/utils/crm/istDateUtils";
+import { addDaysToDate, istDateString, istDueAt } from "@/utils/crm/istDateUtils";
+import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
 const startsAt = (meeting) => istDueAt({ date: meeting.from_date, time: meeting.from_time }).getTime();
 
-// Upcoming = not completed and dated today or later (soonest first). Past = completed or dated before today (latest
-// first). Grouped by day
-export function meetingDays(meetings, when, memberId, today) {
-  const direction = when === "upcoming" ? 1 : -1;
-  const matching = meetings
-    .filter((meeting) => !memberId || meeting.owner_id === memberId || meeting.attendee_ids.includes(memberId))
-    .filter((meeting) => {
-      const upcoming = meeting.status !== "completed" && meeting.from_date >= today;
-      return when === "upcoming" ? upcoming : !upcoming;
-    })
-    .sort((a, b) => direction * (startsAt(a) - startsAt(b)));
+// Where a meeting belongs: "past" when it is done, else "upcoming" from today on, else "no_result"
+export function whenOfMeeting(meeting, today) {
+  if (meeting.status === "completed") return "past";
+  return meeting.from_date >= today ? "upcoming" : "no_result";
+}
 
-  return matching.reduce((days, meeting) => {
-    const last = days.at(-1);
-    return last?.date === meeting.from_date
-      ? [...days.slice(0, -1), { ...last, meetings: [...last.meetings, meeting] }]
-      : [...days, { date: meeting.from_date, meetings: [meeting] }];
-  }, []);
+// The meetings of one view: the upcoming ones soonest first, the others latest first
+export function meetingsOfView(meetings, when, today) {
+  const direction = when === "upcoming" ? 1 : -1;
+  return meetings
+    .filter((meeting) => whenOfMeeting(meeting, today) === when)
+    .sort((a, b) => direction * (startsAt(a) - startsAt(b)));
+}
+
+// Whether this member leads the meeting or comes along
+export const isMeetingOf = (meeting, memberId) =>
+  meeting.owner_id === memberId || meeting.attendee_ids.includes(memberId);
+
+// "Today", "Tomorrow" or "3 Dec 2026"
+export function meetingDayText(date, today = istDateString()) {
+  if (date === today) return "Today";
+  if (date === addDaysToDate(today, 1)) return "Tomorrow";
+  return formatIstDate(`${date}T12:00:00+05:30`);
 }

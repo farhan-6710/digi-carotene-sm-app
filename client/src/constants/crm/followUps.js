@@ -1,29 +1,52 @@
-import { AlarmClock, CalendarClock, Sparkles, Users } from "lucide-react";
-
+// What the address keeps: the open tab, the kind of work, the order and the day
 export const FOLLOW_UPS_TAB_PARAM = "tab";
+export const FOLLOW_UPS_SHOW_PARAM = "show";
+export const FOLLOW_UPS_ORDER_PARAM = "order";
+export const FOLLOW_UPS_DAY_PARAM = "day";
 
 export const FOLLOW_UPS_TABS = [
-  { id: "todo", label: "To-do" },
-  { id: "activity", label: "Recent activity" },
-  { id: "all", label: "All activities" },
+  { id: "todo", label: "To do" },
+  { id: "activity", label: "Last contact" },
+  { id: "all", label: "Tasks, calls, meetings" },
 ];
 
-export const FOLLOW_UPS_SCOPE_TABS = [
-  { id: "me", label: "My leads" },
-  { id: "all", label: "Everyone" },
-];
-
+// Whose leads: my own or those of everyone. Anything else is the id of a member
 export const SCOPE_ME = "me";
 export const SCOPE_ALL = "all";
-export const RECENT_ACTIVITY_LIMIT = 30;
 
-// Going-cold leads listed in the Today cards beside the list before "+N more"
-export const COLD_PREVIEW_LIMIT = 6;
+export const FOLLOW_UP_KINDS = ["late", "meeting", "today", "new"];
 
-// Icon and colour per Today queue section; overdue is the only alarming one
-export const FOLLOW_UPS_SECTION_STYLE = {
-  overdue: { icon: AlarmClock, className: "bg-destructive/10 text-destructive" },
-  meetings: { icon: Users, className: "bg-status-sent-for-approval/10 text-status-sent-for-approval" },
-  dueToday: { icon: CalendarClock, className: "bg-secondary text-secondary-foreground" },
-  newLeads: { icon: Sparkles, className: "bg-status-scheduled/10 text-status-scheduled" },
+export const FOLLOW_UPS_TITLES = {
+  late: "Late follow-ups",
+  meeting: "Meetings today",
+  today: "Due today",
+  new: "New leads",
+};
+
+export const FOLLOW_UPS_ORDER_OPTIONS = [
+  { value: "urgent", label: "Longest late first" },
+  { value: "newest", label: "Shortest late first" },
+  { value: "value", label: "Highest deal value" },
+];
+
+// The list of leads by their last contact
+export const LAST_CONTACT_SHOW_OPTIONS = [
+  { value: "latest", label: "Latest first" },
+  { value: "cold", label: "Going cold" },
+];
+
+// Column widths of the to-do list, with and without the owner
+export const FOLLOW_UPS_GRID_CLASS = "md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_15rem]";
+export const FOLLOW_UPS_OWNER_GRID_CLASS =
+  "md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.7fr)_15rem]";
+
+export const LAST_CONTACT_TABLE = {
+  gridClass: "md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)]",
+  columns: [
+    { label: "Lead" },
+    { label: "Stage" },
+    { label: "Last contact" },
+    { label: "Next follow-up" },
+    { label: "Owner" },
+  ],
 };
