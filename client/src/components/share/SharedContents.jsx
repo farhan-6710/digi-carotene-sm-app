@@ -4,6 +4,7 @@ import { ContentRow } from "@/components/production-plans/ContentRow";
 import { ContentSheet } from "@/components/production-plans/ContentSheet";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 
@@ -14,7 +15,7 @@ export function SharedContents({ plan, contents }) {
   const openAt = (index) => (contents[index] ? () => setOpenIndex(index) : undefined);
 
   return (
-    <section className="overflow-hidden raised-card">
+    <FadeIn as="section" className="overflow-hidden raised-card">
       <DataTableTitleBar title="Contents" count={contents.length} description="Open one to read its script and approvals." />
       {contents.length === 0 ? (
         <DataTableEmpty picture="no-plans" message="No contents in this plan yet." />
@@ -48,6 +49,6 @@ export function SharedContents({ plan, contents }) {
           onClose={() => setOpenIndex(null)}
         />
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

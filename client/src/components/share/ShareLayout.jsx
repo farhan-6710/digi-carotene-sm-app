@@ -1,6 +1,7 @@
 import { Eye } from "lucide-react";
 import { Outlet } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { LogoLink } from "@/components/site/LogoLink";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,9 @@ export function ShareLayout() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <LogoLink className="mr-auto" />
+          <FadeIn kind="header" className="mr-auto">
+            <LogoLink />
+          </FadeIn>
           <span className="flex items-center gap-1.5 text-muted-foreground">
             <Eye className="size-4" aria-hidden="true" />
             View only

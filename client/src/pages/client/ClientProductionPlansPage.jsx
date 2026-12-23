@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ClientProductionPlansTable } from "@/components/client-portal/ClientProductionPlansTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TableFilters } from "@/components/shared/TableFilters";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CLIENT_LIST_PARAM, CLIENT_PLANS_CHOICES } from "@/constants/client-portal/listChoices";
@@ -53,7 +54,7 @@ export function ClientProductionPlansPage() {
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
           {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <div className="min-h-dvh">
+          <TabFadeIn tab={show} className="min-h-dvh">
             <ClientProductionPlansTable
               plans={groups[show]}
               isLoading={plans.isPending}
@@ -72,7 +73,7 @@ export function ClientProductionPlansPage() {
                 />
               }
             />
-          </div>
+          </TabFadeIn>
         </>
       )}
     </PageLayout>
