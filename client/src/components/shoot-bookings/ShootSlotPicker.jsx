@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ShootTimeGrid } from "@/components/shoot-bookings/ShootTimeGrid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Calendar } from "@/components/ui/calendar";
@@ -48,7 +49,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
       ) : null}
 
       {!isLoading && form.date ? (
-        <div className="space-y-4">
+        <TabFadeIn tab={form.date} className="space-y-4">
           <p className="text-sm font-semibold text-foreground">{formatShootDay(form.date)}</p>
           <ShootTimeGrid
             label="Start time *"
@@ -68,7 +69,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
               disabled={disabled}
             />
           ) : null}
-        </div>
+        </TabFadeIn>
       ) : null}
     </>
   );

@@ -7,7 +7,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { buildWeekDays } from "@/utils/posts/calendarUtils";
+import { buildWeekDays, getCalendarTitle } from "@/utils/posts/calendarUtils";
 import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
 import { getMonthSummary } from "@/utils/posts/monthSummary";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
@@ -39,7 +39,7 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
         className="flex min-h-0 min-w-0 flex-col overflow-hidden raised-card p-3 sm:h-160 sm:p-5 xl:h-auto"
       >
         <PostsCalendarToolbar view={view} onViewChange={onViewChange} selectedDate={selectedDate} onSelectDate={onSelectDate} />
-        <TabFadeIn tab={view} className="flex min-h-0 flex-1 flex-col">
+        <TabFadeIn tab={getCalendarTitle(view, selectedDate)} className="flex min-h-0 flex-1 flex-col">
           {isLoading ? <LoadingSkeleton className="flex min-h-0 flex-1 flex-col">{postsView}</LoadingSkeleton> : postsView}
         </TabFadeIn>
         <PostsCalendarLegend />

@@ -33,6 +33,7 @@ export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, stat
           : "Select a date range above to populate this table."
       }
       isLoading={isLoading}
+      contentOf={`${periodLabel} ${page}`}
       isEmpty={summaries.length === 0}
       actions={
         <FilterMenu label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />

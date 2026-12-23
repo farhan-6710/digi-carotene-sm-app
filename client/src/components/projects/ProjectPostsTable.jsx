@@ -32,6 +32,7 @@ export function ProjectPostsTable({ posts, canDelete = false, getPostPath, perio
       emptyPicture={isFiltered ? "nothing-found" : "no-posts"}
       emptyMessage={isFiltered ? "No posts with this status." : "No posts in this period."}
       isEmpty={filteredPosts.length === 0}
+      contentOf={JSON.stringify(periodProps?.value)}
       count={filteredPosts.length}
       actions={
         <>

@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AddPicklistValueForm } from "@/components/crm/settings/AddPicklistValueForm";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PicklistItemRow } from "@/components/crm/settings/PicklistItemRow";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import {
@@ -55,7 +56,7 @@ export function PicklistEditorCard({ type, readOnly }) {
       {readOnly ? null : <AddPicklistValueForm type={type} />}
 
       {foundItems.length === 0 ? <p className="py-6 text-center text-muted-foreground">{emptyText}</p> : null}
-      <ul className="divide-y">
+      <TabFadeIn as="ul" tab={page} className="divide-y">
         {foundItems.slice(start, end).map((item) => {
           const index = items.indexOf(item);
           return (
@@ -71,7 +72,7 @@ export function PicklistEditorCard({ type, readOnly }) {
             />
           );
         })}
-      </ul>
+      </TabFadeIn>
       {pageCount > 1 ? (
         <div className="border-t pt-3">
           <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />

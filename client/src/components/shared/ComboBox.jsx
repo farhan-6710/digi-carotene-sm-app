@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { ComboBoxOptionList } from "@/components/shared/ComboBoxOptionList";
 import { useComboBox } from "@/hooks/shared/useComboBox";
 import { cn } from "@/lib/utils";
@@ -41,19 +42,21 @@ export function ComboBox({
             disabled={disabled}
             className={comboBoxInputClassName}
           />
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Show the list"
-            disabled={disabled}
-            onClick={() => combo.handleOpenChange(!combo.open)}
-            className="absolute right-0 top-0 flex h-full w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:cursor-not-allowed"
-          >
-            <ChevronDown
-              className={cn("size-4 opacity-50 transition-transform", combo.open && "rotate-180")}
-              aria-hidden="true"
-            />
-          </button>
+          <ButtonTooltip label="Show the list">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label="Show the list"
+              disabled={disabled}
+              onClick={() => combo.handleOpenChange(!combo.open)}
+              className="absolute right-0 top-0 flex h-full w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:cursor-not-allowed"
+            >
+              <ChevronDown
+                className={cn("size-4 opacity-50 transition-transform", combo.open && "rotate-180")}
+                aria-hidden="true"
+              />
+            </button>
+          </ButtonTooltip>
         </div>
       </PopoverAnchor>
       <PopoverContent

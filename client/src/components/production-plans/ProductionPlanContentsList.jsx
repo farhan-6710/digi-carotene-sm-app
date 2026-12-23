@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
 import { ContentRow } from "@/components/production-plans/ContentRow";
@@ -10,6 +11,7 @@ import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
 import { useContentSelection } from "@/hooks/production-plans/useContentSelection";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
@@ -53,57 +55,63 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
             onMove={() => setIsMoveOpen(true)}
           />
         ) : null}
-        {shown.length === 0 ? (
-          <DataTableEmpty
-            picture={contents.length ? "nothing-found" : "no-plans"}
-            message={contents.length ? "No contents here now." : "No contents in this plan yet."}
-            action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
-          />
-        ) : (
-          <PagedList
-            as="ol"
-            rows={shown}
-            resetKey={show}
-            renderRow={(content) => (
-              <ContentRow
-                key={content.id}
-                content={content}
-                plan={plan}
-                number={contents.indexOf(content) + 1}
-                access={access}
-                onOpen={() => setOpened({ id: content.id, ids: shown.map(({ id }) => id) })}
-                isSelected={selection.selectedIds.includes(content.id)}
-                onToggleSelect={
-                  hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
-                }
-              />
-            )}
-          />
-        )}
+        <TabFadeIn tab={show}>
+          {shown.length === 0 ? (
+            <DataTableEmpty
+              picture={contents.length ? "nothing-found" : "no-plans"}
+              message={contents.length ? "No contents here now." : "No contents in this plan yet."}
+              action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
+            />
+          ) : (
+            <PagedList
+              as="ol"
+              rows={shown}
+              resetKey={show}
+              renderRow={(content) => (
+                <ContentRow
+                  key={content.id}
+                  content={content}
+                  plan={plan}
+                  number={contents.indexOf(content) + 1}
+                  access={access}
+                  onOpen={() => setOpened({ id: content.id, ids: shown.map(({ id }) => id) })}
+                  isSelected={selection.selectedIds.includes(content.id)}
+                  onToggleSelect={
+                    hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
+                  }
+                />
+              )}
+            />
+          )}
+        </TabFadeIn>
       </FadeIn>
 
-      {openedContent && !isEditing ? (
-        <ContentSheet
-          content={openedContent}
-          plan={plan}
-          access={access}
-          place={`${place + 1} of ${opened.ids.length}`}
-          onPrevious={openAt(place - 1)}
-          onNext={openAt(place + 1)}
-          onEdit={() => setIsEditing(true)}
-          onClose={() => setOpened(null)}
-        />
-      ) : null}
-      {openedContent && isEditing ? (
-        <ContentFormSheet plan={plan} content={openedContent} onClose={() => setIsEditing(false)} />
-      ) : null}
-      {isMoveOpen ? (
-        <MoveToPostsDialog
-          clientId={plan.client_id}
-          contentIds={selection.selectedIds}
-          onClose={() => setIsMoveOpen(false)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {openedContent && !isEditing ? (
+          <ContentSheet
+            key="ContentSheet"
+            content={openedContent}
+            plan={plan}
+            access={access}
+            place={`${place + 1} of ${opened.ids.length}`}
+            onPrevious={openAt(place - 1)}
+            onNext={openAt(place + 1)}
+            onEdit={() => setIsEditing(true)}
+            onClose={() => setOpened(null)}
+          />
+        ) : null}
+        {openedContent && isEditing ? (
+          <ContentFormSheet key="ContentFormSheet" plan={plan} content={openedContent} onClose={() => setIsEditing(false)} />
+        ) : null}
+        {isMoveOpen ? (
+          <MoveToPostsDialog
+            key="MoveToPostsDialog"
+            clientId={plan.client_id}
+            contentIds={selection.selectedIds}
+            onClose={() => setIsMoveOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

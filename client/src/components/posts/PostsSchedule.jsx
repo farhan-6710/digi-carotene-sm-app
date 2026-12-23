@@ -82,6 +82,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned on these days."}
           posts={shownPosts}
           isLoading={isLoading}
+          contentOf={`${from} ${to}`}
         />
       ) : (
         <PostsCalendar

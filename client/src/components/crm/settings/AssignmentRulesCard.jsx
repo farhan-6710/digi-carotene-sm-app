@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 import { AssignmentRuleFormSheet } from "@/components/crm/settings/AssignmentRuleFormSheet";
@@ -83,14 +84,16 @@ export function AssignmentRulesCard({ readOnly }) {
         />
       )}
 
-      {isFormOpen ? (
-        <AssignmentRuleFormSheet
-          rule={editingRule}
-          newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
-          memberOptions={ownerOptions}
-          onClose={() => setIsFormOpen(false)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {isFormOpen ? (
+          <AssignmentRuleFormSheet
+            rule={editingRule}
+            newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
+            memberOptions={ownerOptions}
+            onClose={() => setIsFormOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
       <DeleteAssignmentRuleDialog rule={deletingRule} onClose={() => setDeletingRule(null)} />
     </CrmSettingsCard>
   );

@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 import { isDuplicateTag, normalizeTagInput } from "@/utils/shared/tagInputUtils";
 
@@ -58,14 +59,16 @@ export function TagInput({
         >
           <span className="truncate">{tag}</span>
           {!disabled ? (
-            <button
-              type="button"
-              onClick={() => removeTag(tag)}
-              className="rounded-sm text-muted-foreground transition hover:text-foreground"
-              aria-label={`Remove ${tag}`}
-            >
-              <X className="size-3" aria-hidden="true" />
-            </button>
+            <ButtonTooltip label={`Remove ${tag}`}>
+              <button
+                type="button"
+                onClick={() => removeTag(tag)}
+                className="rounded-sm text-muted-foreground transition hover:text-foreground"
+                aria-label={`Remove ${tag}`}
+              >
+                <X className="size-3" aria-hidden="true" />
+              </button>
+            </ButtonTooltip>
           ) : null}
         </span>
       ))}

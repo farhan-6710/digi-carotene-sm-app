@@ -11,8 +11,9 @@ import {
 } from "@/constants/growth/campaigns/campaignTables";
 import { filterCampaigns } from "@/utils/growth/campaigns/filterCampaigns";
 
-// The campaigns of one ad account: what each cost, what it brought and how it does against its benchmark
-export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, currencyCode, isLoading }) {
+// The campaigns of one ad account: what each cost, what it brought and how it does against its benchmark.
+// contentOf: see DataTable
+export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, currencyCode, contentOf, isLoading }) {
   const { search, status, result } = filters;
   const shown = filterCampaigns(campaigns, filters);
 
@@ -52,6 +53,7 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
         </TableFilters>
       }
       isLoading={isLoading}
+      contentOf={contentOf}
       isEmpty={shown.length === 0}
       emptyPicture={campaigns.length > 0 ? "nothing-found" : "no-results"}
       emptyMessage={

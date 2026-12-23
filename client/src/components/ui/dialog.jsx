@@ -1,14 +1,16 @@
 import { Dialog as DialogPrimitive } from "radix-ui"
 
+import { useCloseAnimation } from "@/hooks/shared/useCloseAnimation"
 import { useReturnFocus } from "@/hooks/shared/useReturnFocus"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
 function Dialog({
+  open,
   ...props
 }) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  return <DialogPrimitive.Root data-slot="dialog" open={useCloseAnimation(open)} {...props} />
 }
 
 function DialogPortal({
@@ -66,10 +68,10 @@ function DialogContent({
               variant="ghost"
               className="absolute top-3 right-3"
               size="icon-sm"
+              aria-label="Close"
             >
               <XIcon
               />
-              <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>
         )}

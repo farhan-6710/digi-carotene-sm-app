@@ -1,12 +1,14 @@
-import { useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { format, isSameDay, isToday } from "date-fns";
 
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The days above the hours of a week. They stay on the screen while the hours scroll
 export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
   const rowRef = useRef(null);
+  const indicatorId = useId();
   const selectedDay = serializeUrlDate(selectedDate);
 
   // On a phone the chosen day can be outside the screen
@@ -37,11 +39,12 @@ export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
             <span className="text-xs text-muted-foreground">{format(day, "EEE")}</span>
             <span
               className={cn(
-                "grid size-8 place-items-center rounded-full tabular-nums",
+                "relative isolate grid size-8 place-items-center rounded-full tabular-nums",
                 isToday(day) && !isSelected && "text-primary ring-1 ring-brand",
-                isSelected && "raised-icon text-primary-foreground [--face:var(--primary)]",
+                isSelected && "text-primary-foreground",
               )}
             >
+              {isSelected ? <SlidingTabIndicator id={indicatorId} radius={16} className="raised-icon [--face:var(--primary)]" /> : null}
               {format(day, "d")}
             </span>
           </button>

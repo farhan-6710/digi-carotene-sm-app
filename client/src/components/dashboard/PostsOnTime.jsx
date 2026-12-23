@@ -8,6 +8,7 @@ import { PostsOnTimeChart } from "@/components/dashboard/PostsOnTimeChart";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchPosts } from "@/services/posts/postsService";
@@ -62,31 +63,33 @@ export function PostsOnTime() {
 
       <LoadErrors parts={parts} />
 
-      {isLoading && !chart ? (
-        <LoadingSkeleton>
-          <div className="mx-4 mb-4 h-80 rounded-lg sm:mx-5 sm:mb-5" />
-        </LoadingSkeleton>
-      ) : null}
+      <TabFadeIn tab={JSON.stringify([primary, compare, Boolean(chart)])} className="flex flex-1 flex-col">
+        {isLoading && !chart ? (
+          <LoadingSkeleton>
+            <div className="mx-4 mb-4 h-80 rounded-lg sm:mx-5 sm:mb-5" />
+          </LoadingSkeleton>
+        ) : null}
 
-      {chart ? (
-        <div className="flex flex-1 flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
-          <div className="h-60 lg:h-auto lg:min-h-60 lg:flex-1">
-            <PostsOnTimeChart chart={chart} />
+        {chart ? (
+          <div className="flex flex-1 flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
+            <div className="h-60 lg:h-auto lg:min-h-60 lg:flex-1">
+              <PostsOnTimeChart chart={chart} />
+            </div>
+            <dl className="grid grid-cols-3 divide-x">
+              <ChartNumber
+                value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
+                label="Posted on the planned day"
+              />
+              <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-(--chart-1)" />
+              <ChartNumber
+                value={chart.compareTotal}
+                label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
+                dot="bg-attention"
+              />
+            </dl>
           </div>
-          <dl className="grid grid-cols-3 divide-x">
-            <ChartNumber
-              value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
-              label="Posted on the planned day"
-            />
-            <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-(--chart-1)" />
-            <ChartNumber
-              value={chart.compareTotal}
-              label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
-              dot="bg-attention"
-            />
-          </dl>
-        </div>
-      ) : null}
+        ) : null}
+      </TabFadeIn>
     </FadeIn>
   );
 }
