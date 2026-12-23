@@ -2,7 +2,8 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Count the leads that were added today and the open leads that are overdue: { new_today, overdue }
+// Count the leads added this month and by the same day of the month before, and the open leads that are overdue, with
+// how many became overdue in the last 7 days: { new_this_month, new_last_month, overdue, newly_overdue }
 export async function fetchLeadCounts() {
   const res = await axios({ url: API_URL.GET_LEAD_COUNTS.url, method: API_URL.GET_LEAD_COUNTS.type });
   return res.data;
