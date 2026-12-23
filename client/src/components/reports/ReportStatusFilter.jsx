@@ -1,17 +1,17 @@
 import { statusColors, statusLabels, statusOptions } from "@/constants/posts/postsManagement";
 import {
-  postStatusFilterActiveStyles,
-  postStatusFilterAllActiveStyle,
-  postStatusFilterInactiveStyle,
-} from "@/constants/reports/postStatusFilterStyles";
+  reportStatusFilterActiveStyles,
+  reportStatusFilterAllActiveStyle,
+  reportStatusFilterInactiveStyle,
+} from "@/constants/reports/reportStatusFilterStyles";
 import { cn } from "@/lib/utils";
 import { toggleReportStatus } from "@/utils/reports/reportFilters";
 
 const LABEL = "Filter by status";
-const INACTIVE_CLASS = cn(postStatusFilterInactiveStyle, "hover:bg-muted/50 hover:text-muted-foreground");
+const INACTIVE_CLASS = cn(reportStatusFilterInactiveStyle, "hover:bg-muted/50 hover:text-muted-foreground");
 
 // "All" and one button per status. Several statuses can be on at once; none means all
-export function PostStatusFilter({ statuses, onChange }) {
+export function ReportStatusFilter({ statuses, onChange }) {
   const showAll = statuses.length === 0;
 
   return (
@@ -27,7 +27,7 @@ export function PostStatusFilter({ statuses, onChange }) {
           onClick={() => onChange([])}
           className={cn(
             "inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
-            showAll ? postStatusFilterAllActiveStyle : INACTIVE_CLASS,
+            showAll ? reportStatusFilterAllActiveStyle : INACTIVE_CLASS,
           )}
           aria-pressed={showAll}
         >
@@ -44,7 +44,7 @@ export function PostStatusFilter({ statuses, onChange }) {
               onClick={() => onChange(toggleReportStatus(statuses, status))}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all",
-                isActive ? postStatusFilterActiveStyles[status] : INACTIVE_CLASS,
+                isActive ? reportStatusFilterActiveStyles[status] : INACTIVE_CLASS,
               )}
               aria-pressed={isActive}
             >

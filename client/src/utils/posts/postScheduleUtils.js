@@ -50,7 +50,7 @@ export function toPostDateTimeValue(dateValue, timeValue) {
   };
 }
 
-export function toRepositoryDateTime(value) {
+export function toDateAndTime(value) {
   if (!value?.time.trim() || !isValidPostTime(value.time)) {
     return null;
   }

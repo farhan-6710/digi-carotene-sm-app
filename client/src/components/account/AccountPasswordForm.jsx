@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 
 import { RemovePasswordDialog } from "@/components/account/RemovePasswordDialog";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
 import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
@@ -19,6 +21,7 @@ export function AccountPasswordForm({ isChange, canRemove, onDone }) {
 
   // Check and save the new password
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const invalid = validateNewPassword(password, confirm);
       if (invalid) throw new Error(invalid);
@@ -86,6 +89,7 @@ export function AccountPasswordForm({ isChange, canRemove, onDone }) {
           disabled={isSaving || !password || !confirm}
           onClick={() => saveMutation.mutate()}
         >
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving..." : isChange ? "Update password" : "Set password"}
         </Button>
       </DialogFooter>

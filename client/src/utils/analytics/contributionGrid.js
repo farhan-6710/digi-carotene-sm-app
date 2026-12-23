@@ -1,7 +1,7 @@
 import { monthLabels } from "@/constants/analytics/sessionActivity";
 import { countPostedByDay, getPostActivityLevel } from "@/utils/analytics/postActivityLevels";
 
-/** Local calendar date as `YYYY-MM-DD` (month is 0-based, like `Date#getMonth`). */
+// Local calendar date as `YYYY-MM-DD` (month is 0-based, like `Date#getMonth`).
 function formatDateKey(year, month, day) {
   const paddedMonth = String(month + 1).padStart(2, "0");
   const paddedDay = String(day).padStart(2, "0");
@@ -24,7 +24,7 @@ function buildDayContribution(date, isFuture, dailyCounts) {
   };
 }
 
-/** Week columns for `today`'s calendar year; days after `today` are marked future. */
+// Week columns for `today`'s calendar year; days after `today` are marked future.
 function buildContributionWeeks(dailyCounts, today) {
   const weeks = [];
   const year = today.getFullYear();
@@ -97,7 +97,7 @@ function buildMonthLabels(weeks) {
     }));
 }
 
-/** The activity graph of this calendar year: posted posts per day, by the day they were posted. */
+// The activity graph of this calendar year: posted posts per day, by the day they were posted.
 export function buildYearActivity(posts, today = new Date()) {
   const weeks = buildContributionWeeks(countPostedByDay(posts), today);
   return { year: today.getFullYear(), weeks, monthLabels: buildMonthLabels(weeks) };

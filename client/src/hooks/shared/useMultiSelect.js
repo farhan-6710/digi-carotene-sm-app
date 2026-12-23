@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { MULTI_SELECT_PREVIEW_LIMIT } from "@/constants/shared/formControls";
 import { groupOptionRows } from "@/utils/shared/optionRows";
 
-/** Open state, select-all and the trigger summary for `MultiSelect`. */
+// Open state, select-all and the trigger summary for `MultiSelect`.
 export function useMultiSelect({ value, onChange, options, onOpenChange, excludeValues, fallbackSelectedLabel }) {
   const [open, setOpen] = useState(false);
   const handleOpenChange = (nextOpen) => {

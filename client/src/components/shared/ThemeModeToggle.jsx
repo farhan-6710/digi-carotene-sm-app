@@ -11,6 +11,7 @@ function isInside(rect, x, y) {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
 
+// The sun or moon button that switches between light and dark
 export function ThemeModeToggle({ className }) {
   const { isDarkMode, setDarkMode } = useTheme();
   const buttonRef = useRef(null);

@@ -8,11 +8,12 @@ import { TeamMemberProjectHistorySection } from "@/components/team/TeamMemberPro
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
 
 // The active projects and plans of a team member, with the dialogs to assign more, and the project history
-export function TeamMemberWork({ memberId, work, canManage }) {
+export function TeamMemberWork({ memberId, projects, plans, canManage }) {
   const [isAssignProjectOpen, setIsAssignProjectOpen] = useState(false);
   const [isAssignPlanOpen, setIsAssignPlanOpen] = useState(false);
 
-  const { assignments, managedProjects, planAssignments, roleAssignedPlans } = work;
+  const { assignments, managedProjects } = projects;
+  const { planAssignments, roleAssignedPlans } = plans;
   const activeAssignments = assignments.filter((row) => row.ended_at === null);
   const activePlanAssignments = planAssignments.filter((row) => row.ended_at === null);
 

@@ -4,11 +4,8 @@ import { VIRTUALIZED_LIST_OVERSCAN } from "@/constants/shared/virtualizedList";
 import { useMeasuredWindow } from "@/hooks/shared/useMeasuredWindow";
 import { cn } from "@/lib/utils";
 
-/**
- * Renders only rows near the scroll position (plus overscan above and below).
- * Rows keep their natural height: each is measured and positioned from real heights.
- * Prefer DataTable pagination for tables.
- */
+// A long list that only draws the rows near the scroll position. Rows may have any height. For tables, use the pages of
+// DataTable
 export function VirtualizedList({
   items,
   estimateSize,

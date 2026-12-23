@@ -2,6 +2,7 @@ import { Check, Minus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+// The box of an option in a list: empty, ticked, or a dash when only some are chosen
 export function CheckboxIcon({ checked, partial }) {
   return (
     <span

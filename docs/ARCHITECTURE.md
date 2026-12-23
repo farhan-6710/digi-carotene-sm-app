@@ -195,7 +195,7 @@ An admin, or the manager of a social media project or production plan, copies a 
 It has no addresses of its own: each page loads what it shows with the same services as the team portal, and the server gives a client only their own work.
 
 - `useOwnClient` gives the client's own record. Without one, a page shows only why.
-- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Retry" loads that list again.
+- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Try again" loads that list again.
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
@@ -336,8 +336,8 @@ Every area: `page or component → useQuery / useMutation → service → our se
 | Path | Portal | Pages |
 |------|--------|------|
 | `/`, `/about`, `/auth` | public | `site`, `auth` |
-| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation` |
-| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation` |
+| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation`, shown by role with `utils/layout/teamSidebar` |
+| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation`, with `utils/layout/clientSidebar` |
 | `/user-portal` | signed up, not linked yet | `user` |
 | `/share/project/:token`, `/share/plan/:token` | guest | `share` |
 
@@ -349,8 +349,12 @@ UI components: [DESIGN.md](./DESIGN.md).
 |------|-----|
 | Filter, tab or sort in the URL | `hooks/shared/useUrlParam` |
 | Bulk select and delete in a table | `hooks/shared/`: `useBulkSelection`, `useBulkSelectColumns` |
-| Toast, error text | `utils/shared/showToast`, `errorMessage` |
-| URL without scheme | `utils/shared/externalUrl` |
+| Toast | `utils/shared/showToast` |
+| A link typed without `https://` | `toExternalUrl` in `utils/shared/externalUrl` |
+| A list to pick from in a form or filter | `hooks/shared/usePickerOptions`: a failed load gives one message, and opening the picker tries again |
+| Period filter: All, quick periods or own dates | `hooks/shared/useDateFilters` with `DateFilters` |
+| A dialog that stays open while its form saves | `SAVE_FORM` in `constants/shared/mutationKeys` ([DESIGN](./DESIGN.md)) |
+| Back to the last page, or to a list | `utils/shared/goBack` |
 | SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
@@ -487,7 +491,7 @@ The assistant behind the round button on the Growth pages, in both portals. Ever
 - **The answer** comes in parts, like [Refetch](#meta-and-google): `{ text }` for each piece of text, `{ contents }` for each finished step with data, and a last line with `result` or `error`. Because the steps arrive on the way, an answer that fails halfway still leaves a chat that can go on.
 - **Tools** only read, with the same queries as the pages and as the signed-in user. A tool that fails is an answer to Gemini, not an error on the screen. A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`.
 - The server decides which portal the links in an answer open.
-- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. The database holds none.
+- **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. They are saved with the id of their owner, so another person never gets to see them. The database holds none.
 - "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel or going to another page does not: a toast says when the answer is there.
 - The history has 30 entries at most. The client leaves out the oldest questions; the server refuses a longer one.
 - The model is free and fixed in `askGemini`. When its daily quota is used up, Pulse says so.

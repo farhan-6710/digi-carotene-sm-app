@@ -11,6 +11,7 @@ import {
 import { HomeHeroChartTooltip } from "@/components/site/home/HomeHeroChartTooltip";
 import { heroChartData, heroDashboardMeta } from "@/constants/site/hero";
 
+// The chart in the example dashboard. Its numbers are made up
 export function HomeHeroPerformanceChart() {
   return (
     <div className="rounded-xl border border-border/30 bg-muted/10 p-4">

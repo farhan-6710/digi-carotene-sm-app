@@ -55,7 +55,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - **Loading:** `isPending` shows a skeleton in the shape of the page. A reload keeps the content on screen.
 - **Error:** `isError` shows `ErrorBanner` with "Try again". After `isLoadingError`, hide the content: never show "0" or "nothing here" for data that did not load.
 - **Empty:** loaded, but no rows: say what to do next.
-- **Saving:** `isPending` disables the button and shows a spinner.
+- **Saving:** `isPending` disables the button and shows a spinner. A dialog stays open until the save is done ([how](./DESIGN.md#patterns)).
 - **Saved:** a toast, then `invalidateQueries`, then close the dialog.
 - **Failed:** `onError: (error) => showToast("error", error.message)`. The message comes from the server.
 - Ask with `ConfirmationModal` before every delete.

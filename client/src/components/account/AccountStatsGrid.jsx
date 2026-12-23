@@ -1,3 +1,4 @@
+// The numbers on an account page
 export function AccountStatsGrid({ stats }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">

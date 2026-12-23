@@ -1,6 +1,5 @@
 import { Loader2 } from "lucide-react";
 
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { cn } from "@/lib/utils";
 
 const sizeClasses = {
@@ -9,10 +8,8 @@ const sizeClasses = {
   lg: "size-8",
 };
 
-export function LoadingSpinner({
-  size = "md",
-  className,
-}) {
+// The turning circle on a button that is saving
+export function LoadingSpinner({ size = "md", className }) {
   return (
     <Loader2
       className={cn(
@@ -23,22 +20,4 @@ export function LoadingSpinner({
       aria-hidden="true"
     />
   );
-}
-
-export function CenteredLoading({ className }) {
-  return (
-    <div
-      className={cn(
-        "flex min-h-dvh items-center justify-center bg-background text-foreground",
-        className,
-      )}
-    >
-      <LoadingSpinner />
-    </div>
-  );
-}
-
-/** Content (not action) loading: skeleton rows about `minHeight` tall. */
-export function TableLoadingState({ minHeight = 240 }) {
-  return <RowsSkeleton rows={Math.max(2, Math.round(minHeight / 64))} className="px-6" />;
 }

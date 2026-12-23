@@ -5,6 +5,7 @@ import { PostFormFields } from "@/components/posts/PostFormFields";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { updatePost } from "@/services/posts/postsService";
 import { findPostDateProblem, hasRequiredPostFields, toPostData, toPostForm } from "@/utils/posts/postFormUtils";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
@@ -17,6 +18,7 @@ export function PostForm({ post, onClose, onDelete }) {
 
   // Update the post. The server checks the values, and its message shows in the toast
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => updatePost(post.id, toPostData(form)),
     onSuccess: () => {
       showToast("success", `"${form.postTitle.trim() || "Post"}" updated successfully.`);

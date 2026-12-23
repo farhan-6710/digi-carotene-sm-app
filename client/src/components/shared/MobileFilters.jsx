@@ -8,11 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-/**
- * Mobile filter panel (Sheet). Pair with `TableFilters`:
- * desktop keeps filters inline (`md+`); below `md` one Filters button opens this sheet.
- * Live-updating controlled filters are fine — Close when done.
- */
+// The Filters button on a phone and the panel it opens. The list changes at once; Close only closes the panel
 export function MobileFilters({
   open,
   onOpenChange,

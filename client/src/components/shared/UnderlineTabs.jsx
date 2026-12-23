@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
 
-/** Slim section tabs with an underline on the active one (CRM workspace, Growth detail pages). */
+// Slim section tabs with an underline on the active one (CRM workspace, Growth detail pages).
 export function UnderlineTabs({ label, items, activeId }) {
   return (
     <nav

@@ -7,8 +7,9 @@ import {
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
-import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/CenteredLoading";
 
+// Opens the waiting page only for people who have no access yet
 export function UserRoute() {
   const { loading, user, profile, isTeam, isClient, hasProfileError } = useAuth();
   const location = useLocation();

@@ -6,9 +6,9 @@ import { TaskAssigneesSelect } from "@/components/tasks/TaskAssigneesSelect";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { fetchDevProjectById } from "@/services/projects/devProjectsService";
-import { fetchOtherProjectById } from "@/services/projects/otherProjectsService";
-import { fetchProjectById } from "@/services/projects/projectsService";
+import { fetchDevProject } from "@/services/projects/devProjectsService";
+import { fetchOtherProject } from "@/services/projects/otherProjectsService";
+import { fetchProject } from "@/services/projects/projectsService";
 import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
 import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectPeopleUtils";
 
@@ -22,9 +22,9 @@ export function SubtaskAssignees({ task, value, onChange, disabled }) {
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.TASK_PROJECT(smId ?? devId ?? otherId),
     queryFn: () => {
-      if (smId) return fetchProjectById(smId);
-      if (devId) return fetchDevProjectById(devId);
-      return fetchOtherProjectById(otherId);
+      if (smId) return fetchProject(smId);
+      if (devId) return fetchDevProject(devId);
+      return fetchOtherProject(otherId);
     },
   });
   if (projectQuery.isPending) return <RowsSkeleton rows={1} />;

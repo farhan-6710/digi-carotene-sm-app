@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// A card with a title around a chart. Without data it shows emptyMessage
 export function ChartCard({
   title,
   description,

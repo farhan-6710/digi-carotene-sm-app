@@ -7,6 +7,7 @@ import {
   scrollToTop,
 } from "@/utils/site/scrollToSection";
 
+// Scrolls to the section in the address, such as /#contact, when the page opens
 export function useHashScroll() {
   const location = useLocation();
 

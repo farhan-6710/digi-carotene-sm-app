@@ -6,7 +6,7 @@ export function isSalesRole(role) {
   return resolved !== null && SALES_ROLES.includes(resolved);
 }
 
-/** `/team-portal/crm/leads/1` → allowed; `/team-portal/crmx` → not (segment boundary). */
+// `/team-portal/crm/leads/1` → allowed; `/team-portal/crmx` → not (segment boundary).
 export function isPathAllowedForSalesRole(pathname) {
   return SALES_ROLE_ALLOWED_PATHS.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),

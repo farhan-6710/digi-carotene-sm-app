@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import { Loader2, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { POST_APPROVALS_TABLE } from "@/constants/posts/postApprovalsTable";
 import {
@@ -7,9 +7,11 @@ import {
   formatApprovalPostingTimeLabel,
   formatApprovalProjectLabel,
 } from "@/utils/posts/postApprovalDisplayUtils";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+// One post that waits, with the buttons to approve, reject or dismiss it
 export function PostApprovalsTableRow({
   request,
   isReviewing,
@@ -54,7 +56,7 @@ export function PostApprovalsTableRow({
             onClick={() => onDismiss(request.id)}
           >
             {isDismissing ? (
-              <Loader2 className="size-4 animate-spin" />
+              <LoadingSpinner size="sm" className="text-current" />
             ) : (
               <X className="size-4" />
             )}
@@ -76,7 +78,7 @@ export function PostApprovalsTableRow({
           onClick={() => onApprove(request.id)}
         >
           {isReviewing ? (
-            <Loader2 className="size-4 animate-spin" />
+            <LoadingSpinner size="sm" className="text-current" />
           ) : (
             "Approve"
           )}

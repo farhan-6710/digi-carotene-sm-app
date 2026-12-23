@@ -4,7 +4,7 @@ function digitsOnly(value) {
   return value.replace(/\D/g, "");
 }
 
-/** Contact details derived from `BRAND.contact` / `BRAND.siteUrl`. */
+// Contact details derived from `BRAND.contact` / `BRAND.siteUrl`.
 export const companyContact = {
   phone: BRAND.contact.phone,
   phoneHref: `tel:+${digitsOnly(BRAND.contact.phone)}`,

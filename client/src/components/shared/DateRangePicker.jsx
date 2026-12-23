@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
+// A button that opens a calendar to pick a first and a last day
 export function DateRangePicker({
   open,
   onOpenChange,

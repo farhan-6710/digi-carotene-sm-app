@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** A person's picture, or their initials when there is no picture or it cannot load. */
+// A person's picture, or their initials when there is no picture or it cannot load.
 export function UserAvatar({ src, initials, alt, className, initialsClassName }) {
   const [failedSrc, setFailedSrc] = useState(null);
 

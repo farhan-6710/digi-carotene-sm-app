@@ -7,7 +7,7 @@ export const AUTH_FORM_TYPES = {
   resetPassword: "reset-password",
 };
 
-/** Valid `form-type` query values for `/auth`. */
+// Valid `form-type` query values for `/auth`.
 export const AUTH_FORM_TYPE_VALUES = [
   AUTH_FORM_TYPES.login,
   AUTH_FORM_TYPES.signup,
@@ -15,5 +15,5 @@ export const AUTH_FORM_TYPE_VALUES = [
   AUTH_FORM_TYPES.resetPassword,
 ];
 
-/** Supabase minimum; used for signup validation. */
+// Supabase minimum; used for signup validation.
 export const MIN_AUTH_PASSWORD_LENGTH = 6;

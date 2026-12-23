@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { PageLayout } from "@/components/layout/PageLayout";
 import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchProjectsScoped } from "@/services/projects/projectsService";
-import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
 import { ActiveStatusFilter } from "@/components/shared/ActiveStatusFilter";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { PageLayout } from "@/components/layout/PageLayout";
+import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchProjects } from "@/services/projects/projectsService";
+import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
@@ -20,7 +20,7 @@ export function ProjectCommitmentsPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   // Fetch the projects using the projects API
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
   const isLoading = projects.isPending;
 
   const shownProjects = filterByActiveStatus(projects.data ?? [], statusFilter).filter((project) =>

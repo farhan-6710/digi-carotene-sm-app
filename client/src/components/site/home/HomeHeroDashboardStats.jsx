@@ -2,6 +2,7 @@ import { heroDashboardMeta } from "@/constants/site/hero";
 import { isPrimaryVariant } from "@/utils/site/cardVariantUtils";
 import { getDashboardStatIcon } from "@/utils/site/publicIcons";
 
+// The numbers in the example dashboard. They are made up
 export function HomeHeroDashboardStats() {
   return (
     <>

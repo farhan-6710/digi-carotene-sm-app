@@ -1,20 +1,8 @@
-/**
- * Team portal RBAC for the UI (from `team_members.team_role`).
- * The database enforces the same rules (migrations 108, 118, 131, 132): change both together.
- *
- * HOW TO CHANGE ACCESS
- * 1. Find the role in ROLE_ACCESS below.
- * 2. Set each area to "none" | "read" | "full".
- * 3. Flip seeAll* / socialsOnly if needed.
- *
- * "none" = no access
- * "read" = view only
- * "full" = create + read + update + delete
- *
- * UI should call `can(role, "posts.update")` (via usePermissions) — not `role === "admin"`.
- */
-
-/** ─── Edit role access here (single source of truth) ─── */
+// What each team role (`team_members.team_role`) may do. The database enforces the same rules (migrations 108, 118, 131,
+// 132), so change both together. To change access: find the role in ROLE_ACCESS and set each area to
+//   "none" = no access, "read" = view only, "full" = create, read, update and delete
+// and change seeAllProjects and socialsOnly when needed.
+// Components ask `can("posts.update")` from usePermissions, never `role === "admin"`
 export const ROLE_ACCESS = {
   admin: {
     team: "full",

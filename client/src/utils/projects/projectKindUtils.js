@@ -24,7 +24,7 @@ export function parseProjectKey(value) {
   return null;
 }
 
-/** The three project columns of a task, with only the chosen project filled. Null without a project. */
+// The three project columns of a task, with only the chosen project filled. Null without a project.
 export function projectKeyToTaskProjectIds(key) {
   const parsed = parseProjectKey(key);
   if (!parsed) return null;

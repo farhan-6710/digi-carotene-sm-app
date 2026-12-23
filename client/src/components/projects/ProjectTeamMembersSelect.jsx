@@ -1,22 +1,20 @@
 import { useMemo } from "react";
 
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
+// Picks the team members of a project. seedMembers: the saved ones, also those missing from the list
 export function ProjectTeamMembersSelect({
   value = [],
   onChange,
   excludeMemberIds = [],
   disabled = false,
-  preload = false,
   seedMembers = [],
 }) {
-  const { items: members, isLoading, handleOpenChange } = useLazyEntityList(
-    fetchTeamMembers,
-    { preload },
-  );
+  const { items: members, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
 
   const options = useMemo(() => {
     const seedOptions = seedMembers
@@ -45,7 +43,7 @@ export function ProjectTeamMembersSelect({
       placeholder="Select team members"
       emptyMessage="No team members available."
       excludeValues={excludeMemberIds}
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
     />
   );
 }

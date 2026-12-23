@@ -1,10 +1,11 @@
 import { LayoutDashboard } from "lucide-react";
 import { Link, NavLink } from "react-router";
 
-import { PublicThemeToggle } from "@/components/site/PublicThemeToggle";
+import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { AUTH_DASHBOARD_LINK, publicNavLinks } from "@/constants/site/nav";
 import { Button } from "@/components/ui/button";
 
+// The menu of the public website on a phone
 export function PublicHeaderMobileMenu({
   isOpen,
   onNavClick,
@@ -39,7 +40,7 @@ export function PublicHeaderMobileMenu({
 
         <div className="flex items-center justify-between rounded-xl px-4 py-3">
           <span className="text-sm font-medium text-muted-foreground">Theme</span>
-          <PublicThemeToggle />
+          <ThemeModeToggle />
         </div>
 
         <Button asChild className="w-full justify-center rounded-full">

@@ -21,7 +21,7 @@ const ClientTasksPage = lazyRoutePage(() => import("@/pages/client/ClientTasksPa
 const ClientTaskDetailPage = lazyRoutePage(() => import("@/pages/client/ClientTaskDetailPage"), "ClientTaskDetailPage");
 const ClientSubtaskDetailPage = lazyRoutePage(() => import("@/pages/client/ClientSubtaskDetailPage"), "ClientSubtaskDetailPage");
 
-/** Client portal (`/client-portal/*`). */
+// Client portal (`/client-portal/*`).
 export const clientRoutes = {
   path: CLIENT_PORTAL_BASE_PATH,
   element: <ClientRoute />,

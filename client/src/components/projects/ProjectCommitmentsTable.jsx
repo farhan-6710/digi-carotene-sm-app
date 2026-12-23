@@ -12,6 +12,7 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { cn } from "@/lib/utils";
 
+// How many posts of each type are promised for every project
 export function ProjectCommitmentsTable({
   rows,
   isLoading = false,

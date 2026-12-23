@@ -2,7 +2,8 @@ import { Lock } from "lucide-react";
 
 import { heroDashboardMeta } from "@/constants/site/hero";
 
-export function HomeHeroMacWindowChrome() {
+// The top of the browser window around the example dashboard: coloured dots and an address
+export function HomeHeroBrowserBar() {
   return (
     <div className="flex h-11 items-center justify-between border-b border-border/40 bg-muted/20 px-4">
       <div className="flex items-center gap-1.5">

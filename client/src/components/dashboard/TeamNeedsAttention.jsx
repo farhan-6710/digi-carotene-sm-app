@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
@@ -9,7 +9,6 @@ import { NEEDS_ATTENTION_LIMIT, TEAM_DASHBOARD_LIST_MAX_HEIGHT } from "@/constan
 import { TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useWindowEvents } from "@/hooks/shared/useWindowEvents";
 import { cn } from "@/lib/utils";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { toNeedsAttentionItems } from "@/utils/dashboard/needsAttentionUtils";
@@ -28,10 +27,12 @@ export function TeamNeedsAttention() {
 
   // TanStack Query only notices a hidden page, so also load again when the window gets the focus
   const { refetch } = tasks;
-  const loadAgain = useCallback(() => {
-    if (teamMemberId) void refetch({ cancelRefetch: false });
+  useEffect(() => {
+    if (!teamMemberId) return;
+    const loadAgain = () => void refetch({ cancelRefetch: false });
+    window.addEventListener("focus", loadAgain);
+    return () => window.removeEventListener("focus", loadAgain);
   }, [teamMemberId, refetch]);
-  useWindowEvents(["focus"], loadAgain);
 
   const rows = useMemo(
     () => toNeedsAttentionItems(tasks.data ?? []).slice(0, NEEDS_ATTENTION_LIMIT),

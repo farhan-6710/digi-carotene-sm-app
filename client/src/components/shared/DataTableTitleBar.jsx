@@ -1,4 +1,4 @@
-/** Compact card header: title, count badge and short description on the left; actions on the right; optional filter row. */
+// Compact card header: title, count badge and short description on the left; actions on the right; optional filter row.
 export function DataTableTitleBar({ title, description, headerAside, filters, count }) {
   return (
     <>

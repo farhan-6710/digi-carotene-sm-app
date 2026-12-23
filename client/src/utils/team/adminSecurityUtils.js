@@ -5,7 +5,7 @@ function isCompanyEmail(email) {
   return COMPANY_EMAIL_DOMAINS.includes(domain);
 }
 
-/** Admins whose email is not on the company domain. */
+// Admins whose email is not on the company domain.
 export function isFlaggedAdmin(member) {
   return member.team_role === "admin" && !isCompanyEmail(member.email);
 }

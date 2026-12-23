@@ -1,9 +1,9 @@
-/** Alternates primary/accent in a checkerboard for 2-column grids. */
+// Alternates primary/accent in a checkerboard for 2-column grids.
 function getCheckerboardVariant(index) {
   return (Math.floor(index / 2) + index) % 2 === 0 ? "primary" : "accent";
 }
 
-/** Alternates by row index for single-column (mobile) layouts. */
+// Alternates by row index for single-column (mobile) layouts.
 function getStackedVariant(index) {
   return index % 2 === 0 ? "primary" : "accent";
 }
@@ -28,7 +28,7 @@ function accentIcon(prefix = "") {
   return `${prefix}border-accent/20 ${prefix}bg-accent ${prefix}text-accent-foreground`;
 }
 
-/** Mobile: stacked alternation. sm+: checkerboard for 2-column grids. */
+// Mobile: stacked alternation. sm+: checkerboard for 2-column grids.
 export function getResponsiveCardClasses(index) {
   const mobilePrimary = isPrimaryVariant(getStackedVariant(index));
   const desktopPrimary = isPrimaryVariant(getCheckerboardVariant(index));

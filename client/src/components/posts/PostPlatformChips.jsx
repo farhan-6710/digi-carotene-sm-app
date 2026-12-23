@@ -1,7 +1,7 @@
 import { platformColors } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
-/** Small pills with a colour dot per social platform; "—" when none. */
+// Small pills with a colour dot per social platform; "—" when none.
 export function PostPlatformChips({ platforms, className }) {
   if (platforms.length === 0) return "—";
   return (

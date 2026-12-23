@@ -1,3 +1,4 @@
+// Several lists of options as one, each value once. The last list wins
 export function mergeOptionsByValue(
   ...groups
 ) {

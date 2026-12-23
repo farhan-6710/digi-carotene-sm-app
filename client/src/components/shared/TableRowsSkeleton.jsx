@@ -2,7 +2,7 @@ import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 import { skeletonRowCount } from "@/utils/shared/skeletonRowCount";
 
-/** Placeholder rows on the table's own grid (enough to fill the screen), lined up with its real header. */
+// Placeholder rows on the table's own grid (enough to fill the screen), lined up with its real header.
 export function TableRowsSkeleton({ columns, gridClass, gridStyle }) {
   return (
     <LoadingSkeleton>

@@ -10,6 +10,7 @@ import {
 import { SOCIAL_PLATFORMS } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
+// Picks the social networks of a post
 export function SocialsSelect({
   value = [],
   onChange,

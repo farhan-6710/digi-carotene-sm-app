@@ -2,7 +2,7 @@ import { isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
 
 const slotKey = (booking) => `${booking.shoot_date} ${booking.start_time}`;
 
-/** Upcoming booked shoots first (soonest first), then everything else (newest first). */
+// Upcoming booked shoots first (soonest first), then everything else (newest first).
 export function sortShootBookings(bookings) {
   const upcoming = bookings
     .filter(isUpcomingShoot)

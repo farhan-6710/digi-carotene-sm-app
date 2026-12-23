@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useIsMutating, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProjectSocialFields } from "@/components/projects/ProjectSocialFields";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { updateProjectSocials } from "@/services/projects/projectsService";
 import { toSocialsData, toSocialsForm } from "@/utils/projects/projectFormUtils";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
@@ -20,8 +21,11 @@ import { showToast } from "@/utils/shared/showToast";
 
 // For those who may change only the social links of a project
 export function ProjectSocialsDialog({ project, open, onOpenChange }) {
+  // Closing while it saves would hide what happened
+  const isSaving = useIsMutating({ mutationKey: SAVE_FORM }) > 0;
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
       <DialogContent className="flex max-h-[85vh] max-w-lg! flex-col overflow-hidden">
         <ProjectSocialsForm project={project} onClose={() => onOpenChange(false)} />
       </DialogContent>
@@ -35,6 +39,7 @@ function ProjectSocialsForm({ project, onClose }) {
 
   // Save the social links. The server checks them, and its message shows in the toast
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => updateProjectSocials(project.id, toSocialsData(form)),
     onSuccess: () => {
       showToast("success", `Social links for "${project.project_name}" updated.`);

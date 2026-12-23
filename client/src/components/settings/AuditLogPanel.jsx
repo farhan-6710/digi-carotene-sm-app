@@ -5,7 +5,7 @@ import { AuditLogFiltersBar } from "@/components/settings/AuditLogFiltersBar";
 import { AuditLogPagination } from "@/components/settings/AuditLogPagination";
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
@@ -60,7 +60,7 @@ export function AuditLogPanel() {
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
       {isLoading ? (
-        <TableLoadingState />
+        <RowsSkeleton rows={4} className="px-6" />
       ) : log.isLoadingError ? null : log.data.rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
           {Object.values(filters).some(Boolean)

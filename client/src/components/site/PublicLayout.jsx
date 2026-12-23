@@ -4,6 +4,7 @@ import { PublicFooter } from "@/components/site/PublicFooter";
 import { PublicHeader } from "@/components/site/PublicHeader";
 import { useHashScroll } from "@/hooks/site/useHashScroll";
 
+// The frame around every page of the public website
 export function PublicLayout() {
   useHashScroll();
 

@@ -5,6 +5,7 @@ import {
   ProductionPlanLightboxContext,
 } from "@/providers/productionPlanLightboxContext";
 
+// The large preview of the images and videos of a plan. The content cards open it
 export function ProductionPlanLightboxProvider({
   items,
   actions,

@@ -2,6 +2,7 @@ import { format } from "date-fns";
 
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
+// The name, contact details, website and status of a client
 export function ClientProfileCard({ client }) {
   const website = client.website_name?.trim();
   const details = [

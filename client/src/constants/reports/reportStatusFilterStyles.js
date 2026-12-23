@@ -1,10 +1,10 @@
-export const postStatusFilterAllActiveStyle =
+export const reportStatusFilterAllActiveStyle =
   "border-primary/50 bg-primary/10 text-primary ring-1 ring-primary/25";
 
-export const postStatusFilterInactiveStyle =
+export const reportStatusFilterInactiveStyle =
   "border-border/60 bg-muted/30 text-muted-foreground/55";
 
-export const postStatusFilterActiveStyles = {
+export const reportStatusFilterActiveStyles = {
   editing:
     "border-status-editing/50 bg-status-editing/20 text-status-editing ring-1 ring-status-editing/25",
   sent_for_approval:

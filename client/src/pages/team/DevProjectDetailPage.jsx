@@ -15,8 +15,8 @@ import { Button } from "@/components/ui/button";
 import { DEV_PROJECTS_MANAGEMENT_PATH } from "@/constants/routes/devProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchDevProjectById } from "@/services/projects/devProjectsService";
-import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
+import { fetchDevProject } from "@/services/projects/devProjectsService";
+import { goBack } from "@/utils/shared/goBack";
 
 const backButton = <BackLinkButton to={DEV_PROJECTS_MANAGEMENT_PATH} label="Back to development projects" />;
 
@@ -32,7 +32,7 @@ export function DevProjectDetailPage() {
   // Fetch the project
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.DEV_PROJECT(projectId),
-    queryFn: () => fetchDevProjectById(projectId),
+    queryFn: () => fetchDevProject(projectId),
   });
   const project = projectQuery.data;
   const error = projectQuery.error?.message;
@@ -75,7 +75,7 @@ export function DevProjectDetailPage() {
           project={project}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => navigateBackOrFallback(navigate, location, DEV_PROJECTS_MANAGEMENT_PATH)}
+          onDeleted={() => goBack(navigate, location, DEV_PROJECTS_MANAGEMENT_PATH)}
         />
       ) : null}
     </PageContent>

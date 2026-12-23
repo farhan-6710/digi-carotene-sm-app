@@ -6,6 +6,7 @@ import {
 } from "@/constants/posts/postsManagement";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Picks the type of a post, such as reel or carousel
 export function PostTypeSelect({
   id,
   value,

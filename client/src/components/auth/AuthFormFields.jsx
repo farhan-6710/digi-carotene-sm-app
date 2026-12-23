@@ -79,6 +79,7 @@ export function AuthPasswordField({
   );
 }
 
+// The message above a sign-in form, such as a wrong password
 export function AuthFormAlert({ message, variant }) {
   const className =
     variant === "success" ? authFormStyles.successAlert : authFormStyles.errorAlert;

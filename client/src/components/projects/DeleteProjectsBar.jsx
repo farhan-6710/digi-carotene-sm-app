@@ -17,7 +17,7 @@ export function DeleteProjectsBar({ selectedIds, onClear, deleteByIds, deletedMe
       onClear();
     },
     onError: (error) => showToast("error", error.message),
-    onSettled: () => refreshProjects(queryClient),
+    onSettled: () => void refreshProjects(queryClient),
   });
 
   return (

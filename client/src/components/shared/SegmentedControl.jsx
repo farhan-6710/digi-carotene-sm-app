@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { SEGMENTED_SIZE_CLASS } from "@/constants/shared/segmentedControl";
 
-/** One pill bar of options; the active one is filled with primary. View modes, periods, tabs, small filters. */
+// One pill bar of options; the active one is filled with primary. View modes, periods, tabs, small filters.
 export function SegmentedControl({
   label,
   items,

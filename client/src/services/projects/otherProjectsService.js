@@ -3,7 +3,7 @@ import axios from "axios";
 import { API_URL } from "@/constants/API";
 
 // Get the other projects of the signed-in user: all for an admin, else those they manage or work on
-export async function fetchOtherProjectsScoped() {
+export async function fetchOtherProjects() {
   const res = await axios({ url: API_URL.GET_OTHER_PROJECTS.url, method: API_URL.GET_OTHER_PROJECTS.type });
   return res.data;
 }
@@ -19,7 +19,7 @@ export async function fetchOtherProjectsByClientId(clientId) {
 }
 
 // Get one project. Null when it does not exist or the user may not see it
-export async function fetchOtherProjectById(id) {
+export async function fetchOtherProject(id) {
   try {
     const res = await axios({ url: `${API_URL.GET_OTHER_PROJECT.url}/${id}`, method: API_URL.GET_OTHER_PROJECT.type });
     return res.data;

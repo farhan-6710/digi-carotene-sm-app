@@ -14,12 +14,12 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 const DAY_START = toMinutes(SHOOT_DAY_START);
 const DAY_END = toMinutes(SHOOT_DAY_END);
 
-/** Half-open [start, end) blocks: touching (10:00–11:00 then 11:00–12:00) is fine. */
+// Half-open [start, end) blocks: touching (10:00–11:00 then 11:00–12:00) is fine.
 function blocksOverlap(a, b) {
   return a[0] < b[1] && b[0] < a[1];
 }
 
-/** Each booking also blocks the travel time after it. */
+// Each booking also blocks the travel time after it.
 function busyBlocks(date, busy) {
   return busy
     .filter((slot) => slot.date === date)
@@ -44,7 +44,7 @@ export function getBookableRange(now = new Date()) {
   };
 }
 
-/** Start times with at least the minimum duration free after them. */
+// Start times with at least the minimum duration free after them.
 export function getStartOptions(date, busy, now = new Date()) {
   const blocks = busyBlocks(date, busy);
   const from = earliestStart(date, now);
@@ -62,7 +62,7 @@ export function getStartOptions(date, busy, now = new Date()) {
   return options;
 }
 
-/** End times from start + minimum up to the next booking (or closing time). */
+// End times from start + minimum up to the next booking (or closing time).
 export function getEndOptions(date, start, busy) {
   if (!start) return [];
   const startMinutes = toMinutes(start);
@@ -81,21 +81,21 @@ export function getEndOptions(date, start, busy) {
   return options;
 }
 
-/** Drops one booking's own slot so editing it doesn't count as taken (active bookings never overlap, so only it matches). */
+// Drops one booking's own slot so editing it doesn't count as taken (active bookings never overlap, so only it matches).
 export function busyWithout(busy, own) {
   return busy.filter(
     (slot) => !(slot.date === own.date && slot.start === own.start && slot.end === own.end),
   );
 }
 
-/** True when a day is in the bookable range and has a free start time. */
+// True when a day is in the bookable range and has a free start time.
 export function isDateBookable(date, busy, now = new Date()) {
   const { first, last } = getBookableRange(now);
   if (date < first || date > last) return false;
   return getStartOptions(date, busy, now).length > 0;
 }
 
-/** A form with one field changed. Another date clears the times, and another start time clears the end time. */
+// A form with one field changed. Another date clears the times, and another start time clears the end time.
 export function withShootField(form, field, value) {
   if (field === "date") return { ...form, date: value, start: "", end: "" };
   if (field === "start") return { ...form, start: value, end: "" };

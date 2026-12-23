@@ -5,7 +5,7 @@ import { ProjectPostsTableRow } from "@/components/projects/ProjectPostsTableRow
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
-import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
+import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
@@ -54,7 +54,7 @@ export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPo
             </>
           }
         >
-          <PostStatusSelect value={statusFilter} onChange={setStatusFilter} />
+          <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
         </TableFilters>
       }
     >

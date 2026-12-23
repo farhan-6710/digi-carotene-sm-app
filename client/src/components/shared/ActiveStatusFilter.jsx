@@ -1,5 +1,6 @@
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// All, active or inactive, above a list of clients or projects
 export function ActiveStatusFilter({
   value,
   onChange,

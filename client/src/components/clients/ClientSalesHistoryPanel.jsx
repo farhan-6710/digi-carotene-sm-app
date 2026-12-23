@@ -8,9 +8,9 @@ import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDateTime } from "@/utils/settings/auditLogUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 
-/** Read-only "Sales history" of the source lead (E3-S2). */
+// "Sales history" on the client page: the activities of the lead the client came from
 export function ClientSalesHistoryPanel({ lead }) {
   // Fetch the stages and notes of the lead
   const history = useQuery({
@@ -33,7 +33,7 @@ export function ClientSalesHistoryPanel({ lead }) {
       </div>
 
       <div className="space-y-6 px-6 py-5">
-        {history.isPending ? <TableLoadingState minHeight={120} /> : null}
+        {history.isPending ? <RowsSkeleton rows={2} className="px-6" /> : null}
         {history.isError ? (
           <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />
         ) : null}

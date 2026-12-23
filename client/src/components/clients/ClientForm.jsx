@@ -7,6 +7,7 @@ import { ActiveStatusSwitchField } from "@/components/shared/ActiveStatusSwitchF
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createClient, updateClient } from "@/services/clients/clientsService";
 import { toClientData, toClientForm } from "@/utils/clients/clientFormUtils";
@@ -20,6 +21,7 @@ export function ClientForm({ client, onClose, onDelete }) {
 
   // Update the client, or add a new one. The server checks the values, and its message shows in the toast
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const data = toClientData(form);
       return client ? updateClient(client.id, data) : createClient(data);

@@ -6,6 +6,7 @@ import { heroContent } from "@/constants/site/hero";
 import { scrollToSection } from "@/utils/site/scrollToSection";
 import { Button } from "@/components/ui/button";
 
+// The headline, text and buttons at the top of the home page
 export function HomeHeroContent() {
   return (
     <div className="space-y-6 text-left">

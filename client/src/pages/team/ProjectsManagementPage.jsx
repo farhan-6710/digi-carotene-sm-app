@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { deleteProjectsByIds, fetchProjectsScoped } from "@/services/projects/projectsService";
+import { deleteProjectsByIds, fetchProjects } from "@/services/projects/projectsService";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
@@ -29,7 +29,7 @@ export function ProjectsManagementPage() {
   const [editingProject, setEditingProject] = useState(null);
 
   // Fetch the projects using the projects API
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
 
   const openForm = (project) => {
     setEditingProject(project);

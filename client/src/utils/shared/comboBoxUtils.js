@@ -14,6 +14,7 @@ export const comboBoxOptionClassName = (isSelected) =>
     isSelected && "bg-primary/15 text-primary hover:bg-primary/20 hover:text-primary",
   );
 
+// The options whose name contains the search text
 export function filterComboBoxOptions(options, filterText, mode) {
   const search = filterText.trim().toLowerCase();
   if (mode === "value" && search === "") {

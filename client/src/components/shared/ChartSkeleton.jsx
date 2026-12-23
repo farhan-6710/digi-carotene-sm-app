@@ -1,7 +1,7 @@
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
-/** Chart cards while loading; two or more sit side by side on large screens. */
+// Chart cards while loading; two or more sit side by side on large screens.
 export function ChartSkeleton({ count = 1, chartClassName = "h-64" }) {
   return (
     <LoadingSkeleton>

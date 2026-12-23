@@ -1,6 +1,6 @@
 import { TeamMemberAssignmentsCard } from "@/components/team/TeamMemberAssignmentsCard";
 import { PRODUCTION_PLAN_ROLE_LABELS } from "@/constants/team/productionPlanRoles";
-import { endProductionPlanAssignment } from "@/services/production-plans/planAssignmentsService";
+import { endPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import {
   formatAssignmentDate,
   getAssignmentPlanName,
@@ -48,7 +48,7 @@ export function TeamMemberActiveProductionPlansSection({
       items={items}
       canManage={canManage}
       onAssignClick={onAssignClick}
-      endAssignment={endProductionPlanAssignment}
+      endAssignment={endPlanAssignment}
       endedMessage="Plan assignment ended successfully."
     />
   );

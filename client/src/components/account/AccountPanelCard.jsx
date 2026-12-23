@@ -1,3 +1,4 @@
+// A card with a title on the account page
 export function AccountPanelCard({ title, children }) {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm">

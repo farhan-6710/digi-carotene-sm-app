@@ -13,6 +13,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 const MotionAside = motion.aside;
 
+// The sidebar on a computer
 export function Sidebar({ config, collapsed }) {
   return (
     <TooltipProvider>
@@ -34,6 +35,7 @@ export function Sidebar({ config, collapsed }) {
   );
 }
 
+// The same sidebar as a panel, on a phone
 export function MobileSidebar({
   config,
   open,

@@ -3,8 +3,9 @@ import { ProfileCardHeader } from "@/components/shared/ProfileCardHeader";
 import { Link } from "react-router";
 
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 
+// The details of a project of the kind "other": client, team, dates and status
 export function OtherProjectProfileCard({
   project,
   hideClientLink = false,

@@ -2,6 +2,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CheckboxIcon } from "@/components/shared/CheckboxIcon";
 import { cn } from "@/lib/utils";
 
+// The options inside MultiSelect with their check boxes
 export function MultiSelectList({
   rows,
   value,

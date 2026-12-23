@@ -1,6 +1,7 @@
 import { aboutContent } from "@/constants/site/about";
 import { getSectionIcon } from "@/utils/site/publicIcons";
 
+// The cards about the agency on the About page
 export function AboutSectionsGrid() {
   return (
     <section className="mx-auto max-w-6xl space-y-12 px-6 py-20 lg:px-8 lg:py-32">

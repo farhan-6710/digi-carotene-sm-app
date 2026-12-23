@@ -10,6 +10,7 @@ import {
 import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 
+// Picks the time of a post from a list, or takes a typed one
 export function PostTimeSelect({
   selectedTime,
   summaryLabel,

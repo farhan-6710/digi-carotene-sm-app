@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// The buttons to switch between the parts of the analytics page
 export function AnalyticsTabNav({ tabs, activeTab, onTabChange }) {
   return (
     <div className="flex flex-wrap items-center gap-2 sm:gap-3">

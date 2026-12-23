@@ -14,7 +14,7 @@ export function scrollToSection(id) {
 const SCROLL_RETRY_MS = 50;
 const SCROLL_MAX_ATTEMPTS = 20;
 
-/** Retries until the target section exists (e.g. after route change to home). */
+// Retries until the target section exists (e.g. after route change to home).
 export function scrollToSectionWhenReady(id) {
   let attempts = 0;
 

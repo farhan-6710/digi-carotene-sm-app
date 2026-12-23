@@ -2,10 +2,7 @@ import { useNavigate } from "react-router";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Clickable table row — whole row opens `to`, with hover + pointer.
- * Use `stopRowClick` on action buttons and nested interactive links.
- */
+// A table row that opens `to` when it is clicked. Buttons and links inside it use `stopRowClick`
 export function DataTableRow({
   to,
   className,

@@ -2,12 +2,12 @@ import { addDays, format, parseISO } from "date-fns";
 
 import { RENEWAL_WINDOW_DAYS } from "@/constants/clients/clientAccount";
 
-/** "2026-12-03" → "Dec 3, 2026" (date-only columns, no time zone shift). */
+// "2026-12-03" → "Dec 3, 2026" (date-only columns, no time zone shift).
 export function formatClientDate(date) {
   return date ? format(parseISO(date), "MMM d, yyyy") : "—";
 }
 
-/** Renewal between today and today + 30 days (inclusive). */
+// Renewal between today and today + 30 days (inclusive).
 export function isRenewalDueSoon(client, today = new Date()) {
   if (!client.renewal_date) return false;
   const start = format(today, "yyyy-MM-dd");

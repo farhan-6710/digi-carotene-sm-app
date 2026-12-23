@@ -4,7 +4,7 @@ const DATE_FILTERS_PERIODS = [
   { id: "last_3_months", label: "Last 3 Months" },
 ];
 
-/** "All" plus the quick periods, in the order the date filter bar shows them. */
+// "All" plus the quick periods, in the order the date filter bar shows them.
 export const DATE_FILTERS_ALL = "all";
 export const DATE_FILTERS_OPTIONS = [{ id: DATE_FILTERS_ALL, label: "All" }, ...DATE_FILTERS_PERIODS];
 

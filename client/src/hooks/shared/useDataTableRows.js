@@ -2,7 +2,7 @@ import { Children, isValidElement, useMemo } from "react";
 
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 
-/** Splits table rows into the current page (30 per page by default). */
+// Splits table rows into the current page (30 per page by default).
 export function useDataTableRows(children, paginationEnabled) {
   const childArray = useMemo(() => Children.toArray(children), [children]);
 

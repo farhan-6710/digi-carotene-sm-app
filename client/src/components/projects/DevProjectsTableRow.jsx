@@ -2,7 +2,7 @@ import { DEV_PROJECTS_TABLE } from "@/constants/projects/devProjectsTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { DEV_PROJECT_STATUS_LABELS } from "@/constants/projects/devProjectStatus";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { filterComboBoxOptions } from "@/utils/shared/comboBoxUtils";
 import { groupOptionRows } from "@/utils/shared/optionRows";
 
-/** Open state, search text and selection for `ComboBox`. */
+// Open state, search text and selection for `ComboBox`.
 export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");

@@ -29,7 +29,7 @@ function ActivityCell({ day }) {
   );
 }
 
-/** Current-year grid of posts published per day (status `posted`, by `posted_date`). */
+// Current-year grid of posts published per day (status `posted`, by `posted_date`).
 export function SessionActivityGraph({ posts }) {
   const { year, weeks, monthLabels } = useMemo(() => buildYearActivity(posts), [posts]);
   const weekCount = weeks.length;

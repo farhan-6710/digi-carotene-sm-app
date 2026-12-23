@@ -1,5 +1,5 @@
 import { ClientProjectFilters } from "@/components/posts/ClientProjectFilters";
-import { PostStatusSelect } from "@/components/posts/PostStatusSelect";
+import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { PostsDateRangeFilter } from "@/components/posts/PostsDateRangeFilter";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
@@ -27,7 +27,7 @@ export function PostsFilters({ projects, filters, listView, listRange, onListRan
         onClientChange={filters.setSelectedClientIds}
         onProjectChange={filters.setSelectedProjectIds}
       />
-      <PostStatusSelect value={filters.statusFilter} onChange={filters.setStatusFilter} />
+      <PostStatusFilter value={filters.statusFilter} onChange={filters.setStatusFilter} />
       {listView ? <PostsDateRangeFilter range={listRange} onChange={onListRangeChange} /> : null}
     </TableFilters>
   );

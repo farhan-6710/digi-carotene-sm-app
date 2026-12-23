@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
 import { X } from "lucide-react";
 
+// Picks a day and a time, for a post, a task, a to-do or a meeting. Without `required`, it can be cleared
 export function PostDateTimePicker({
   label,
   value,
@@ -28,7 +29,7 @@ export function PostDateTimePicker({
   const showClearHeader = Boolean(label) || (!required && value && !onRemove);
 
   return (
-    <div className="space-y-2">
+    <div className="@container space-y-2">
       {showClearHeader ? (
         <div className="flex items-center justify-between gap-2">
           {label ? (
@@ -54,12 +55,13 @@ export function PostDateTimePicker({
         </div>
       ) : null}
 
+      {/* Next to each other when the form is wide enough for both, whatever the size of the window */}
       <div
         className={cn(
           "grid items-center gap-2",
           onRemove
-            ? "grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
-            : "sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+            ? "grid-cols-1 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+            : "grid-cols-1 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
         )}
       >
         <DatePicker

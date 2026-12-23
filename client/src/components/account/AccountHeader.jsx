@@ -15,6 +15,7 @@ import {
 } from "@/utils/auth/authUserDisplay";
 import { LogOut } from "lucide-react";
 
+// The picture, name and role of the signed-in user, with the sign out button
 export function AccountHeader({
   user,
   roleLabel,

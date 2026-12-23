@@ -3,10 +3,8 @@ import "@aejkatappaja/phantom-ui";
 
 import { mergeSkeletonBlocks } from "@/utils/shared/mergeSkeletonBlocks";
 
-/**
- * Loading state: phantom-ui measures the real layout inside and shimmers over it (it also handles
- * `inert`, `aria-busy` and reduced motion). Render it only while loading: its host clips overflow.
- */
+// The grey shimmer while something loads. phantom-ui measures the real layout inside and draws over it; it also handles
+// `inert`, `aria-busy` and reduced motion. Show it only while loading: it cuts off what is larger than its box
 export function LoadingSkeleton({ children }) {
   const hostRef = useRef(null);
 

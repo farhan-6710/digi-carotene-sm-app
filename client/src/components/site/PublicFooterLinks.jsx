@@ -6,6 +6,7 @@ import {
   footerPortalLinks,
 } from "@/constants/site/footer";
 
+// The link columns in the public footer
 export function PublicFooterLinks() {
   return (
     <>

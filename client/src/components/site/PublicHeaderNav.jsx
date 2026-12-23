@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 
 import { publicNavLinks } from "@/constants/site/nav";
 
+// The links in the header of the public website
 export function PublicHeaderNav({ onNavClick }) {
   return (
     <nav className="hidden items-center gap-1 md:flex">

@@ -1,12 +1,12 @@
 import { createPortal } from "react-dom";
 
-import { useCrmHeaderSlot } from "@/providers/crmHeaderSlotContext";
+import { useCrmHeaderActions } from "@/providers/crmHeaderActionsContext";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 
 /** Body of one CRM tab: its actions go up into the shared header, the rest renders here. */
 export function CrmSection({ actions, error = null, onRetry, dialog, children }) {
-  const slot = useCrmHeaderSlot();
+  const slot = useCrmHeaderActions();
 
   return (
     <>

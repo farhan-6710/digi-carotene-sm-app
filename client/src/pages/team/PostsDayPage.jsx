@@ -15,7 +15,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchPosts } from "@/services/posts/postsService";
-import { fetchProjectsScoped } from "@/services/projects/projectsService";
+import { fetchProjects } from "@/services/projects/projectsService";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 
 // The posts of one day
@@ -32,7 +32,7 @@ export function PostsDayPage() {
     queryFn: () => fetchPosts({ from: date, to: date }),
     enabled: day !== null,
   });
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
   const error = posts.error ?? projects.error;
 
   const backButton = (

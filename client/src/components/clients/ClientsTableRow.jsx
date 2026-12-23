@@ -9,7 +9,7 @@ import {
 } from "@/utils/clients/clientAccountUtils";
 import { formatRupees } from "@/utils/settings/auditLogUtils";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import { EmptyCell } from "@/components/shared/EmptyCell";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One client in the clients table. A click opens the client
 export function ClientsTableRow({
   client,
   canEdit,

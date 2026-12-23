@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// The Edit button of the client page, and a menu with History
 export function ClientDetailActions({ canEdit, onEdit, onOpenHistory }) {
   return (
     <div className="flex items-center gap-2">

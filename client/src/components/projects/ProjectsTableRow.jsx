@@ -1,6 +1,6 @@
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { PROJECTS_TABLE } from "@/constants/projects/projectsTable";
-import { ActiveStatusLabel } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusLabel } from "@/components/shared/ActiveStatusLabel";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";

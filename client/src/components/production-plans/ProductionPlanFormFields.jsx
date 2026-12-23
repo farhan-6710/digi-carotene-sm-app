@@ -1,21 +1,21 @@
-import { useQuery } from "@tanstack/react-query";
-
 import { PlanSelectField } from "@/components/production-plans/PlanSelectField";
 import { ProductionPlanDeliverableFields } from "@/components/production-plans/ProductionPlanDeliverableFields";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 
 // The fields of a production plan
 export function ProductionPlanFormFields({ form, onFieldChange, disabled }) {
   // Fetch the clients and team members to pick from
-  const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
-  const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+  const clients = usePickerOptions(QUERY_KEYS.CLIENTS, fetchClients);
+  const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
   const memberSelect = {
-    options: (members.data ?? []).map((member) => ({ value: member.id, label: member.member_name })),
-    isLoading: members.isPending,
+    options: members.items.map((member) => ({ value: member.id, label: member.member_name })),
+    isLoading: members.isLoading,
+    onOpenChange: members.onOpenChange,
     listTitle: "Team members",
     emptyMessage: "No team members found.",
     disabled,
@@ -29,8 +29,9 @@ export function ProductionPlanFormFields({ form, onFieldChange, disabled }) {
           label="Select a client *"
           value={form.clientId}
           onChange={(value) => onFieldChange("clientId", value)}
-          options={(clients.data ?? []).map((client) => ({ value: client.id, label: client.client_name }))}
-          isLoading={clients.isPending}
+          options={clients.items.map((client) => ({ value: client.id, label: client.client_name }))}
+          isLoading={clients.isLoading}
+          onOpenChange={clients.onOpenChange}
           placeholder="Search and select client..."
           listTitle="Clients"
           emptyMessage="No clients found."

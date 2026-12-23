@@ -5,7 +5,6 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 export function refreshProductionPlans(queryClient) {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PRODUCTION_PLANS }),
-    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ALL_CLIENT_WORK }),
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ALL_TEAM_MEMBER_WORK }),
   ]);
 }

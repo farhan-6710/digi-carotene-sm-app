@@ -2,7 +2,7 @@ import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFiel
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 
-/** Repository, staging and production URL inputs. */
+// Repository, staging and production URL inputs.
 export function DevProjectLinkFields({ values, onFieldChange, disabled }) {
   return (
     <>

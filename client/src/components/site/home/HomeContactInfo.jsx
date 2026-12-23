@@ -2,6 +2,7 @@ import { PublicSectionHeader } from "@/components/site/PublicSectionHeader";
 import { contactDetails, contactSectionContent } from "@/constants/site/contact";
 import { getContactDetailIcon } from "@/utils/site/publicIcons";
 
+// Email, phone, WhatsApp, address and opening hours
 export function HomeContactInfo() {
   return (
     <div className="space-y-6 text-left">

@@ -1,4 +1,4 @@
-import { toRepositoryDateTime } from "@/utils/posts/postScheduleUtils";
+import { toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKindUtils";
 import { parseAssigneeKeys } from "@/utils/tasks/taskAssigneeListUtils";
 import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
@@ -15,7 +15,7 @@ export function toTaskData(values) {
     return { ok: false, error: "Assign to at least one teammate." };
   }
 
-  const eta = toRepositoryDateTime(values.eta);
+  const eta = toDateAndTime(values.eta);
   if (!eta) return { ok: false, error: "ETA requires both date and time." };
 
   return {

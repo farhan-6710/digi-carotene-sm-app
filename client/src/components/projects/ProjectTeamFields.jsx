@@ -32,7 +32,6 @@ export function ProjectTeamFields({
             value={managerId}
             onChange={onManagerChange}
             disabled={disabled}
-            preload
             seedManager={project?.team_members}
           />
         </div>
@@ -43,7 +42,6 @@ export function ProjectTeamFields({
         onChange={onTeamMemberIdsChange}
         excludeMemberIds={managerId ? [managerId] : []}
         disabled={disabled}
-        preload
         seedMembers={savedMembers.data}
       />
     </>

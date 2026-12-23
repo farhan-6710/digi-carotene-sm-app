@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
-import { formatSocialUrl } from "@/utils/shared/formatSocialUrl";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 test("each network gets the first link that is filled in, over all projects", () => {
   const links = mergeProjectSocials([
@@ -14,5 +14,5 @@ test("each network gets the first link that is filled in, over all projects", ()
 
 test("a link that is not a web address stays harmless", () => {
   const { instagram } = mergeProjectSocials([{ socials: { instagram: "javascript:alert(1)" } }]);
-  expect(formatSocialUrl(instagram)).toBe("https://javascript:alert(1)");
+  expect(toExternalUrl(instagram)).toBe("https://javascript:alert(1)");
 });

@@ -1,6 +1,7 @@
 import { HomeHeroContent } from "@/components/site/home/HomeHeroContent";
 import { HomeHeroDashboard } from "@/components/site/home/HomeHeroDashboard";
 
+// The top of the home page: the headline next to an example dashboard
 export function HomeHeroSection() {
   return (
     <section className="relative border-b border-border py-20 lg:py-32">

@@ -2,14 +2,15 @@ import { FolderKanban } from "lucide-react";
 import { useMemo } from "react";
 
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
-import { fetchProjectsScoped } from "@/services/projects/projectsService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+import { fetchProjects } from "@/services/projects/projectsService";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { ComboBox } from "@/components/shared/ComboBox";
 
-// Picks one of the user's own social media projects, for a post. The list loads at once
+// Picks one of the user's own social media projects, for a post
 export function ProjectSelect({ value, onChange, disabled = false, selectedLabel }) {
-  const { items: projects, isLoading, handleOpenChange } = useLazyEntityList(fetchProjectsScoped, { preload: true });
+  const { items: projects, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.SM_PROJECTS, fetchProjects);
 
   const options = useMemo(() => {
     const seedOptions = value
@@ -47,7 +48,7 @@ export function ProjectSelect({ value, onChange, disabled = false, selectedLabel
       noMatchMessage="No matching social media projects found."
       placeholder="Select a social media project"
       mode="value"
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
     />
   );
 }

@@ -1,7 +1,7 @@
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
 import {
   toPostDateTimeValue,
-  toRepositoryDateTime,
+  toDateAndTime,
 } from "@/utils/posts/postScheduleUtils";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import { assigneeKeysFrom } from "@/utils/tasks/taskAssigneeListUtils";
@@ -44,6 +44,6 @@ export function taskToFormValues(task) {
 
 /** True when the ETA in the form has already passed. */
 export function isFormDuePast(values, now) {
-  const eta = toRepositoryDateTime(values.eta);
+  const eta = toDateAndTime(values.eta);
   return Boolean(eta) && isTaskOverdue({ eta_date: eta?.date ?? "", eta_time: eta?.time ?? "", status: "todo" }, now);
 }

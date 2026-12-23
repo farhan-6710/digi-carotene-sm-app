@@ -7,6 +7,7 @@ import { usePageTransition } from "@/providers/pageTransitionContext";
 import { resolveActiveNavPath } from "@/utils/layout/sidebarActiveLink";
 import { routePath } from "@/utils/layout/routePath";
 
+// Everything in the sidebar: logo, links and the card at the bottom
 export function SidebarContent({
   config,
   collapsed,

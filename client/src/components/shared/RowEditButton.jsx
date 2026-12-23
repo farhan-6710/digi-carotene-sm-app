@@ -3,7 +3,7 @@ import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
-/** Pencil button in a clickable table row; does not open the row. */
+// Pencil button in a clickable table row; does not open the row.
 export function RowEditButton({ label, onClick }) {
   return (
     <Button

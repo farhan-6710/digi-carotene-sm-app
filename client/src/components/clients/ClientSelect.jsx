@@ -2,23 +2,20 @@ import { User } from "lucide-react";
 import { useMemo } from "react";
 
 import { fetchClients } from "@/services/clients/clientsService";
-import { useLazyEntityList } from "@/hooks/shared/useLazyEntityList";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { ComboBox } from "@/components/shared/ComboBox";
 
-export function ClientCombobox({
+// Picks an active client. seedClient: the saved client, shown before the list has loaded and when they are inactive
+export function ClientSelect({
   value,
   onChange,
   disabled = false,
-  activeClientIds = [],
   placeholder = "Search clients...",
-  preload = false,
   seedClient = null,
 }) {
-  const { items: clients, isLoading, handleOpenChange } = useLazyEntityList(
-    fetchClients,
-    { preload },
-  );
+  const { items: clients, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.CLIENTS, fetchClients);
 
   const options = useMemo(() => {
     const seedOptions =
@@ -34,7 +31,6 @@ export function ClientCombobox({
 
     const fetchedOptions = clients
       .filter((client) => client.is_active)
-      .filter((client) => !activeClientIds.includes(client.id))
       .map((client) => ({
         value: client.id,
         label: client.client_name,
@@ -42,7 +38,7 @@ export function ClientCombobox({
       }));
 
     return mergeOptionsByValue(seedOptions, fetchedOptions);
-  }, [activeClientIds, clients, seedClient, value]);
+  }, [clients, seedClient, value]);
 
   return (
     <ComboBox
@@ -56,7 +52,7 @@ export function ClientCombobox({
       emptyMessage="No clients left to assign."
       noMatchMessage="No matching clients found."
       mode="value"
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
     />
   );
 }

@@ -1,3 +1,4 @@
+// The small box with the numbers of one month in the example chart
 export function HomeHeroChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
 

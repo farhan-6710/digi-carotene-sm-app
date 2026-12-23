@@ -16,7 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 
 // Picks the status of a post in its form
-export function StatusSelect({
+export function PostStatusField({
   value,
   onChange,
   disabled = false,

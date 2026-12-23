@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { aboutCtaContent } from "@/constants/site/about";
 import { Button } from "@/components/ui/button";
 
+// The end of the About page, with buttons to the home page and the portal
 export function AboutCtaSection() {
   return (
     <section className="relative bg-card/50 py-20 lg:py-28">

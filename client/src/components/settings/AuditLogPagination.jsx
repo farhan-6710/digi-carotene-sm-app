@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 
+// The buttons to the next and previous page of the audit log
 export function AuditLogPagination({
   page,
   pageCount,

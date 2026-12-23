@@ -5,6 +5,7 @@ import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteUtils";
 import { Button } from "@/components/ui/button";
 
+// The delete button above a table when rows are ticked. It asks first
 export function BulkDeleteBar({
   selectedCount,
   singularLabel,

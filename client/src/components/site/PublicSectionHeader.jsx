@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 
 import { PublicSectionBadge } from "@/components/site/PublicSectionBadge";
 
+// The badge, title and text above a section of the public website
 export function PublicSectionHeader({
   badge,
   badgeVariant = "primary",

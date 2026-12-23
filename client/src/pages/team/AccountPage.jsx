@@ -9,6 +9,7 @@ import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { BRAND } from "@/constants/shared/brand";
 
+// The account of a team member: profile, details and password
 export function AccountPage() {
   const { user, teamRole } = useAuth();
 

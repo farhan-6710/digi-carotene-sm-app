@@ -5,6 +5,7 @@ import { ProductionPlanFormFields } from "@/components/production-plans/Producti
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { createProductionPlan, updateProductionPlan } from "@/services/production-plans/productionPlansService";
 import { hasRequiredPlanFields, toPlanData, toPlanForm } from "@/utils/production-plans/productionPlanFormUtils";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
@@ -17,6 +18,7 @@ export function ProductionPlanForm({ plan, onClose, onDelete }) {
 
   // Update the plan, or add a new one. The server checks the values, and its message shows in the toast
   const saveMutation = useMutation({
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const data = toPlanData(form);
       return plan ? updateProductionPlan(plan.id, data) : createProductionPlan(data);

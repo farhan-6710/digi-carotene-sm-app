@@ -12,6 +12,7 @@ function isSameRoute(pathname, search, to) {
   return routePath(to) === current;
 }
 
+// Lets the old page leave before the next one opens
 export function PageTransitionProvider({ children }) {
   const location = useLocation();
   const navigate = useNavigate();

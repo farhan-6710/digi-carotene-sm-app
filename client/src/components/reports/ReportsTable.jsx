@@ -1,4 +1,4 @@
-import { PostStatusFilter } from "@/components/reports/PostStatusFilter";
+import { ReportStatusFilter } from "@/components/reports/ReportStatusFilter";
 import { ReportsTableRow } from "@/components/reports/ReportsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
@@ -25,7 +25,7 @@ export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, stat
       isEmpty={summaries.length === 0}
       headerAside={
         <TableFilters title="Report filters" activeCount={statuses.length} className="w-full">
-          <PostStatusFilter statuses={statuses} onChange={onStatusesChange} />
+          <ReportStatusFilter statuses={statuses} onChange={onStatusesChange} />
         </TableFilters>
       }
     >

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { comboBoxInputClassName } from "@/utils/shared/comboBoxUtils";
 
+// A field to pick one option from a list with search
 export function ComboBox({
   id,
   value,

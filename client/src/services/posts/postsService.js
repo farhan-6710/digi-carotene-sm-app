@@ -1,7 +1,7 @@
 import axios from "axios";
-import { format, lastDayOfMonth } from "date-fns";
 
 import { API_URL } from "@/constants/API";
+import { getMonthDays } from "@/utils/posts/monthDays";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // Get posts, earliest first: the user's own, or with `all`, `project_id` or `client_id` every one they may open.
@@ -11,12 +11,6 @@ export async function fetchPosts(params) {
   return res.data;
 }
 
-// The first and last day of a month, for `from` and `to`
-export function getMonthDays(year, month) {
-  const firstDay = new Date(year, month - 1, 1);
-  return { from: format(firstDay, "yyyy-MM-dd"), to: format(lastDayOfMonth(firstDay), "yyyy-MM-dd") };
-}
-
 // Get every post, such as for the numbers on the dashboard
 export const fetchAllPosts = () => fetchPosts({ all: true });
 
@@ -24,9 +18,11 @@ export const fetchAllPosts = () => fetchPosts({ all: true });
 export const fetchPostedPostsForMonth = (year, month) =>
   fetchPosts({ all: true, status: "posted", ...getMonthDays(year, month) });
 
-export const fetchPostsForProjectId = (projectId) => fetchPosts({ project_id: projectId });
+// Get the posts of a project
+export const fetchPostsByProjectId = (projectId) => fetchPosts({ project_id: projectId });
 
-export const fetchPostsForClientId = (clientId) => fetchPosts({ client_id: clientId });
+// Get the posts of a client
+export const fetchPostsByClientId = (clientId) => fetchPosts({ client_id: clientId });
 
 // Get the posts planned for today, by the clock of the user
 export function fetchTodayPosts() {
@@ -35,7 +31,7 @@ export function fetchTodayPosts() {
 }
 
 // Get one post. Null when it does not exist or the user may not see it
-export async function fetchPostById(id) {
+export async function fetchPost(id) {
   try {
     const res = await axios({ url: `${API_URL.GET_POST.url}/${id}`, method: API_URL.GET_POST.type });
     return res.data;

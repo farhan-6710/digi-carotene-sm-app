@@ -1,5 +1,6 @@
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
+// Asks before signing out
 export function SignOutConfirmationModal({ signOut }) {
   return (
     <ConfirmationModal

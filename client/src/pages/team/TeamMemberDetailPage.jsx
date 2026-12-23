@@ -15,8 +15,9 @@ import { Button } from "@/components/ui/button";
 import { TEAM_MANAGEMENT_PATH } from "@/constants/routes/teamMembersRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchTeamMemberById } from "@/services/team/teamMembersService";
-import { fetchTeamMemberWork } from "@/services/team/teamMemberWorkService";
+import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
+import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsService";
+import { fetchTeamMember } from "@/services/team/teamMembersService";
 
 const backButton = <BackLinkButton to={TEAM_MANAGEMENT_PATH} label="Back to team" />;
 
@@ -30,23 +31,28 @@ export function TeamMemberDetailPage() {
   // Fetch the team member, and their projects and production plans
   const memberQuery = useQuery({
     queryKey: QUERY_KEYS.TEAM_MEMBER(memberId),
-    queryFn: () => fetchTeamMemberById(memberId),
+    queryFn: () => fetchTeamMember(memberId),
   });
-  const workQuery = useQuery({
-    queryKey: QUERY_KEYS.TEAM_MEMBER_WORK(memberId),
-    queryFn: () => fetchTeamMemberWork(memberId),
+  const projectsQuery = useQuery({
+    queryKey: QUERY_KEYS.TEAM_MEMBER_PROJECTS(memberId),
+    queryFn: () => fetchTeamMemberProjects(memberId),
+  });
+  const plansQuery = useQuery({
+    queryKey: QUERY_KEYS.TEAM_MEMBER_PLANS(memberId),
+    queryFn: () => fetchTeamMemberPlans(memberId),
   });
   const member = memberQuery.data;
-  const error = memberQuery.error ?? workQuery.error;
+  const error = memberQuery.error ?? projectsQuery.error ?? plansQuery.error;
 
   const reload = () => {
     void memberQuery.refetch();
-    void workQuery.refetch();
+    void projectsQuery.refetch();
+    void plansQuery.refetch();
   };
 
-  if (memberQuery.isPending || workQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (memberQuery.isPending || projectsQuery.isPending || plansQuery.isPending) return <DetailPageLoading backButton={backButton} />;
 
-  if (!member || workQuery.isLoadingError) {
+  if (!member || projectsQuery.isLoadingError || plansQuery.isLoadingError) {
     return (
       <section className="space-y-4">
         <PageHeader backButton={backButton} />
@@ -74,7 +80,12 @@ export function TeamMemberDetailPage() {
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
       <TeamMemberProfileCard member={member} />
-      <TeamMemberWork memberId={member.id} work={workQuery.data} canManage={canManage} />
+      <TeamMemberWork
+        memberId={member.id}
+        projects={projectsQuery.data}
+        plans={plansQuery.data}
+        canManage={canManage}
+      />
 
       {canManage ? <TeamMemberFormDialog member={member} open={isFormOpen} onOpenChange={setIsFormOpen} /> : null}
     </PageContent>

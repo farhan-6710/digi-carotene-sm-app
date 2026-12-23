@@ -3,10 +3,7 @@ import { Pencil, ChevronRight } from "lucide-react";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import {
-  formatPostedOnLabel,
-  formatToBePostedOnLabel,
-} from "@/utils/projects/projectPostDisplayUtils";
+import { formatPostDateTime } from "@/utils/projects/projectPostDisplayUtils";
 import {
   statusBadgeStyles,
   statusLabels,
@@ -22,13 +19,13 @@ export function ProjectPostsTableRow({
   postPath,
   onEditPost,
 }) {
-  const toBePostedLabel = formatToBePostedOnLabel(
+  const toBePostedLabel = formatPostDateTime(
     post.to_be_posted_date,
     post.to_be_posted_time,
   );
   const postedLabel =
     post.status === "posted"
-      ? formatPostedOnLabel(post.posted_date, post.posted_time)
+      ? formatPostDateTime(post.posted_date, post.posted_time)
       : "—";
 
   const rowClassName = cn(

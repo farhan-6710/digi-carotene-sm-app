@@ -1,4 +1,4 @@
-import { toRepositoryDateTime } from "@/utils/posts/postScheduleUtils";
+import { toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { parseAssigneeKeys } from "@/utils/tasks/taskAssigneeListUtils";
 import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
@@ -6,7 +6,7 @@ import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 export function toSubtaskData(values) {
   if (!values.title.trim()) return { ok: false, error: "Enter a title." };
 
-  const eta = toRepositoryDateTime(values.eta);
+  const eta = toDateAndTime(values.eta);
   if (!eta) {
     return { ok: false, error: "ETA requires both date and time." };
   }

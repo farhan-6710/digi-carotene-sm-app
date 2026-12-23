@@ -1,4 +1,4 @@
-/** Label above a multi-line value (scripts, notes) in the post content card. */
+// Label above a multi-line value (scripts, notes) in the post content card.
 export function PostDetailBlock({ label, value }) {
   return (
     <div className="space-y-1.5 px-5 py-3 sm:px-6">

@@ -5,13 +5,13 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PROJECT_COMMITMENTS_DASHBOARD_LIMIT, PROJECT_COMMITMENTS_PATH } from "@/constants/projects/projectCommitments";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchProjects } from "@/services/projects/projectsService";
+import { fetchAllProjects } from "@/services/projects/projectsService";
 import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
 
 // The active projects that promise the most content
 export function TeamProjectCommitments({ dateFilterProps }) {
   // Fetch every project the member may open, not only their own
-  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchProjects });
+  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
   const activeProjects = (projects.data ?? []).filter((project) => project.is_active);
   const rows = buildProjectCommitmentRows(activeProjects, buildProjectDetailPath);
 

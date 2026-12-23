@@ -8,6 +8,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { AUTH_PAGE_COPY } from "@/constants/auth/authPageCopy";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
+// The card around the sign-in, sign-up and password forms
 export function AuthFormCard({ view }) {
   const { title, description } = AUTH_PAGE_COPY[view];
   const isSignup = view === AUTH_FORM_TYPES.signup;

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Red count pill next to a sidebar item (e.g. overdue follow-ups on CRM Today). */
+// Red count pill next to a sidebar item (e.g. overdue follow-ups on CRM Today).
 export function SidebarBadge({ count, collapsed = false }) {
   if (!count || count <= 0) return null;
 

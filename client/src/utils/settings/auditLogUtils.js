@@ -34,7 +34,7 @@ export function auditActionLabel(field) {
   return AUDIT_ACTION_LABELS[field] ?? field.replace(/_/g, " ");
 }
 
-/** Turns a stored audit value (ids, keys, numbers) into readable text. */
+// Turns a stored audit value (ids, keys, numbers) into readable text.
 export function formatAuditValue(field, value, lookups) {
   if (value === null || value === "") return "—";
   if (field === "owner") return lookups.memberName(value) ?? "Unknown member";
@@ -50,7 +50,7 @@ export function formatAuditValue(field, value, lookups) {
   return value;
 }
 
-/** Create/delete rows carry the record name, not a before → after change. */
+// Create/delete rows carry the record name, not a before → after change.
 export function isChangeRow(field) {
   return !["created", "deleted", "restored", "purged"].includes(field);
 }

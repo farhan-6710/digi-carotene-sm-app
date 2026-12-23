@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ProfileCardHeader } from "@/components/shared/ProfileCardHeader";
 import { SocialPlatformButtons } from "@/components/shared/SocialPlatformButtons";
 
+// The details of a social media project: client, team, dates, status and promised posts
 export function ProjectProfileCard({
   project,
   postStats,

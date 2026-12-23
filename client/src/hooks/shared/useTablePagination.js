@@ -2,10 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
 
-/**
- * Client-side page slicing for DataTable: data is already loaded;
- * only one page of rows renders at a time.
- */
+// The open page of a table whose rows are all loaded already
 export function useTablePagination({
   total,
   resetKey,

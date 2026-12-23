@@ -1,4 +1,4 @@
-/** Build a compact page list with ellipsis markers (`"ellipsis"`). */
+// Build a compact page list with ellipsis markers (`"ellipsis"`).
 export function buildPaginationItems(page, pageCount) {
   if (pageCount <= 7) {
     return Array.from({ length: pageCount }, (_, index) => index + 1);

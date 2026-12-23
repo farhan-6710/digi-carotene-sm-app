@@ -1,4 +1,4 @@
-/** Inserts a group heading row whenever the option group changes. */
+// Inserts a group heading row whenever the option group changes.
 export function groupOptionRows(options) {
   const rows = [];
   let lastGroup;

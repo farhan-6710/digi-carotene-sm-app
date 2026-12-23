@@ -1,5 +1,6 @@
 import { DatePicker } from "@/components/shared/DatePicker";
 
+// The start and end date in a project form
 export function ProjectDateFields({
   startDate,
   etaDate,

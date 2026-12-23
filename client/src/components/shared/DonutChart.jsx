@@ -4,6 +4,7 @@ import { Cell, Label, Pie, PieChart } from "recharts";
 import { ChartCard } from "@/components/shared/ChartCard";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
+// A card with a ring chart and its legend
 export function DonutChart({
   title,
   description,

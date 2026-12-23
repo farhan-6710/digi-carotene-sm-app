@@ -13,11 +13,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-/**
- * Header cell with full-name tooltip.
- * Reorderable columns: open menu via click, keyboard, or context menu
- * (right-click / trackpad two-finger tap).
- */
+// One column name, with a tooltip when it is cut off. A column that can move opens its menu with a click, a key or a
+// right-click
 export function DataTableHeaderCell({
   column,
   index,

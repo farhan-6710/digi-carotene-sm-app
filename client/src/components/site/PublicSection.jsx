@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// A section of the public website with the width and spacing they all share
 export function PublicSection({
   id,
   className,

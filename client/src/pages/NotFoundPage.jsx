@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
 
-/** Unknown addresses (BUG-2). */
+// The page for an address that does not exist
 export function NotFoundPage() {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">

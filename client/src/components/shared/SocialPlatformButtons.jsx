@@ -4,8 +4,9 @@ import {
   SOCIAL_PLATFORMS,
 } from "@/constants/shared/socialPlatforms";
 import { cn } from "@/lib/utils";
-import { formatSocialUrl } from "@/utils/shared/formatSocialUrl";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
+// A round button for each social network that has a link
 export function SocialPlatformButtons({
   socials,
   className,
@@ -27,7 +28,7 @@ export function SocialPlatformButtons({
           return (
             <a
               key={key}
-              href={formatSocialUrl(url)}
+              href={toExternalUrl(url)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClassName}

@@ -2,7 +2,7 @@ import { format } from "date-fns";
 
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
-/** "December 7, 2026 · 10:00 AM", the raw date if unparseable, or "—". */
+// "December 7, 2026 · 10:00 AM", the raw date if unparseable, or "—".
 export function formatPostSchedule(date, time) {
   if (!date) return "—";
   const parsed = parseUrlDateParam(date);
@@ -10,7 +10,7 @@ export function formatPostSchedule(date, time) {
   return time?.trim() ? `${dateLabel} · ${time}` : dateLabel;
 }
 
-/** Saved link for each selected platform that has one. */
+// Saved link for each selected platform that has one.
 export function listPostLinks(platforms, links) {
   return platforms.flatMap((platform) => {
     const href = links[platform.toLowerCase()]?.trim();

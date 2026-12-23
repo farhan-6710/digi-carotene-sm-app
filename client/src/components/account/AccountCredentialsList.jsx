@@ -1,3 +1,4 @@
+// The specializations and credentials on the team account page
 export function AccountCredentialsList({
   credentials,
   specializations,

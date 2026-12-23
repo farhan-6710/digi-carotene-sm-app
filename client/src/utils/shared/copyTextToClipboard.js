@@ -1,4 +1,4 @@
-/** Copy text after async work (clipboard API often fails once the click gesture is gone). */
+// Copy text after async work (clipboard API often fails once the click gesture is gone).
 export async function copyTextToClipboard(text) {
   try {
     await navigator.clipboard.writeText(text);

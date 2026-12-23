@@ -5,6 +5,7 @@ import { Outlet, useLocation, useMatches } from "react-router";
 import { PAGE_MAIN_MOTION } from "@/constants/layout/pageMotion";
 import { PageTransitionAnimationContext } from "@/providers/pageTransitionContext";
 
+// The open page, with its animation when another page opens. A new page starts at the top
 export function PageTransition({
   mainRef,
   className,

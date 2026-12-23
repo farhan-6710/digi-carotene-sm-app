@@ -18,8 +18,11 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchClientById } from "@/services/clients/clientsService";
-import { fetchClientWork } from "@/services/clients/clientWorkService";
+import { fetchClient } from "@/services/clients/clientsService";
+import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
+import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
+import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
+import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
 const backButton = <BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />;
 
@@ -30,23 +33,34 @@ export function ClientDetailPage() {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
 
-  // Fetch the client, and their projects and production plans
-  const clientQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT(clientId), queryFn: () => fetchClientById(clientId) });
-  const workQuery = useQuery({
-    queryKey: QUERY_KEYS.CLIENT_WORK(clientId),
-    queryFn: () => fetchClientWork(clientId),
+  // Fetch the client, and their projects of all three kinds and production plans
+  const clientQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT(clientId), queryFn: () => fetchClient(clientId) });
+  const projects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_SM_PROJECTS(clientId),
+    queryFn: () => fetchProjectsByClientId(clientId),
+  });
+  const devProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_DEV_PROJECTS(clientId),
+    queryFn: () => fetchDevProjectsByClientId(clientId),
+  });
+  const otherProjects = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_OTHER_PROJECTS(clientId),
+    queryFn: () => fetchOtherProjectsByClientId(clientId),
+  });
+  const plans = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_PRODUCTION_PLANS(clientId),
+    queryFn: () => fetchProductionPlansByClientId(clientId),
   });
   const client = clientQuery.data;
-  const error = clientQuery.error ?? workQuery.error;
 
-  const reload = () => {
-    void clientQuery.refetch();
-    void workQuery.refetch();
-  };
+  // The page shows once everything has loaded
+  const queries = [clientQuery, projects, devProjects, otherProjects, plans];
+  const error = queries.find((query) => query.isError)?.error;
+  const reload = () => queries.forEach((query) => void query.refetch());
 
-  if (clientQuery.isPending || workQuery.isPending) return <DetailPageLoading backButton={backButton} />;
+  if (queries.some((query) => query.isPending)) return <DetailPageLoading backButton={backButton} />;
 
-  if (!client || workQuery.isLoadingError) {
+  if (!client || queries.some((query) => query.isLoadingError)) {
     return (
       <section className="space-y-4">
         <PageHeader backButton={backButton} />
@@ -78,12 +92,12 @@ export function ClientDetailPage() {
       {client.source_lead ? <ClientSalesHistoryPanel lead={client.source_lead} /> : null}
 
       <ClientProjectsSection
-        projects={workQuery.data.projects}
-        devProjects={workQuery.data.devProjects}
-        otherProjects={workQuery.data.otherProjects}
+        projects={projects.data}
+        devProjects={devProjects.data}
+        otherProjects={otherProjects.data}
       />
 
-      <ClientProductionPlansSection plans={workQuery.data.productionPlans} />
+      <ClientProductionPlansSection plans={plans.data} />
 
       {can("clients.update") ? (
         <ClientFormDialog client={client} open={isFormOpen} onOpenChange={setIsFormOpen} />

@@ -1,5 +1,6 @@
 import { legendItems } from "@/constants/analytics/sessionActivity";
 
+// "Less" to "More" with the colours of the activity graph
 export function SessionActivityLegend() {
   return (
     <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">

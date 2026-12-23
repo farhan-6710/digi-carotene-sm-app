@@ -1,4 +1,4 @@
-/** Groups become their sub-links (with the group icon); plain items stay as-is. */
+// Groups become their sub-links (with the group icon); plain items stay as-is.
 export function flattenSidebarLinks(nav) {
   return nav.flatMap((item) =>
     item.children && item.children.length > 0
@@ -11,7 +11,7 @@ export function flattenSidebarLinks(nav) {
   );
 }
 
-/** Case-insensitive label match; an empty query returns every entry. */
+// Case-insensitive label match; an empty query returns every entry.
 export function filterSidebarLinks(entries, query) {
   const normalized = query.trim().toLowerCase();
   if (!normalized) {

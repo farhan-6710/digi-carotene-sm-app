@@ -9,7 +9,7 @@ export async function fetchClients() {
 }
 
 // Get one client. Null when it does not exist or the user may not see it
-export async function fetchClientById(id) {
+export async function fetchClient(id) {
   try {
     const res = await axios({ url: `${API_URL.GET_CLIENT.url}/${id}`, method: API_URL.GET_CLIENT.type });
     return res.data;

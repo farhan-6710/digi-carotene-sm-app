@@ -2,7 +2,7 @@ import { normalizeTeamMemberRole } from "@/constants/team/teamMemberRoles";
 import { CRM_MATRIX } from "@/constants/shared/crmRoleAccess";
 import { ROLE_ACCESS } from "@/constants/shared/roleAccess";
 
-/** Role checks for the team portal UI. Edit access in constants/shared/roleAccess.js. */
+// Role checks for the team portal UI. Edit access in constants/shared/roleAccess.js.
 
 function accessFor(role) {
   const resolved = normalizeTeamMemberRole(role);
@@ -15,7 +15,7 @@ function levelAllows(level, action) {
   return false;
 }
 
-/** Admin or manager (shared override for SM-executive-style actions). */
+// Admin or manager (shared override for SM-executive-style actions).
 export function isAdminOrManagerRole(role) {
   const resolved = normalizeTeamMemberRole(role);
   return resolved === "admin" || resolved === "manager";
@@ -25,7 +25,7 @@ export function isAdminRole(role) {
   return normalizeTeamMemberRole(role) === "admin";
 }
 
-/** Example: can(role, "posts.update") */
+// Example: can(role, "posts.update")
 export function can(role, permission) {
   const access = accessFor(role);
   if (!access) return false;
@@ -34,23 +34,24 @@ export function can(role, permission) {
   return levelAllows(access[resource], action);
 }
 
-/** Full project edit (not socials-only). */
+// Full project edit (not socials-only).
 export function canFullyEditProject(role) {
   return can(role, "projects.update");
 }
 
-/** Full project edit, or SM executive socials-only. */
+// Full project edit, or SM executive socials-only.
 export function canEditProjectSocials(role) {
   const access = accessFor(role);
   if (!access) return false;
   return levelAllows(access.projects, "update") || access.socialsOnly;
 }
 
-/** true = whole agency project list; false = only assigned projects. */
+// true = whole agency project list; false = only assigned projects.
 export function seesAllProjects(role) {
   return accessFor(role)?.seeAllProjects ?? false;
 }
 
+// Example: canCrm(role, "viewAuditLog")
 export function canCrm(role, permission) {
   const resolved = normalizeTeamMemberRole(role);
   return resolved ? CRM_MATRIX[permission].includes(resolved) : false;

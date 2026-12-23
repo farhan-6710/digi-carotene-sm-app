@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import {
   formatApprovalPostLabel,
   formatApprovalPostingTimeLabel,
@@ -16,6 +17,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
+// Asks why a post that waits for approval is rejected
 export function PostApprovalRejectDialog({
   open,
   onOpenChange,
@@ -34,7 +36,7 @@ export function PostApprovalRejectDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isSubmitting && handleOpenChange(isOpen)}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Reject approval request</DialogTitle>
@@ -78,6 +80,7 @@ export function PostApprovalRejectDialog({
             disabled={isSubmitting}
             onClick={() => onConfirm(reason)}
           >
+            {isSubmitting ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Reject request
           </Button>
         </DialogFooter>

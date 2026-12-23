@@ -2,7 +2,7 @@ import { FILTER_TRIGGER_CLASS } from "@/constants/shared/filterControls";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** One-choice filter or sort (shadcn Select, compact). The first option is usually the "all" placeholder. */
+// One-choice filter or sort (shadcn Select, compact). The first option is usually the "all" placeholder.
 export function FilterSelect({ label, value, options, optionLabel, onChange, disabled = false, isActive = false }) {
   return (
     <Select value={value} onValueChange={(next) => onChange(next)} disabled={disabled}>

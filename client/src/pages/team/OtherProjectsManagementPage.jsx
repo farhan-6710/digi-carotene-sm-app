@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { OTHER_PROJECTS_TABLE } from "@/constants/projects/otherProjectsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { deleteOtherProjectsByIds, fetchOtherProjectsScoped } from "@/services/projects/otherProjectsService";
+import { deleteOtherProjectsByIds, fetchOtherProjects } from "@/services/projects/otherProjectsService";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
@@ -29,7 +29,7 @@ export function OtherProjectsManagementPage() {
   const [editingProject, setEditingProject] = useState(null);
 
   // Fetch the projects using the projects API
-  const projects = useQuery({ queryKey: QUERY_KEYS.OTHER_PROJECTS, queryFn: fetchOtherProjectsScoped });
+  const projects = useQuery({ queryKey: QUERY_KEYS.OTHER_PROJECTS, queryFn: fetchOtherProjects });
 
   const openForm = (project) => {
     setEditingProject(project);

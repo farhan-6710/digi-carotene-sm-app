@@ -1,6 +1,7 @@
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { comboBoxOptionClassName } from "@/utils/shared/comboBoxUtils";
 
+// The options inside ComboBox, or a message while they load or when none match
 export function ComboBoxOptionList({
   rows,
   isLoading,

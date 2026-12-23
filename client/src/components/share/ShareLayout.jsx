@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 
 import { BRAND } from "@/constants/shared/brand";
 
+// The frame around a shared page, for a guest without an account
 export function ShareLayout() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">

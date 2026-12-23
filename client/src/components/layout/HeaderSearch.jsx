@@ -13,6 +13,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { filterSidebarLinks, flattenSidebarLinks } from "@/utils/layout/headerSearchUtils";
 
+// The search field in the header that finds pages of the sidebar
 export function HeaderSearch({
   nav,
   placeholder = "Search navigation...",

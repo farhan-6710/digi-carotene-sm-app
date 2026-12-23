@@ -14,8 +14,9 @@ import { buildAddPostsPath, buildPostDetailPath, buildPostsDayPath } from "@/con
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchPosts, getMonthDays } from "@/services/posts/postsService";
-import { fetchProjectsScoped } from "@/services/projects/projectsService";
+import { fetchPosts } from "@/services/posts/postsService";
+import { getMonthDays } from "@/utils/posts/monthDays";
+import { fetchProjects } from "@/services/projects/projectsService";
 import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 import {
@@ -51,7 +52,7 @@ export function PostsManagementPage() {
 
   // Fetch the posts of this month, and the projects for the filters
   const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjectsScoped });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
   const isLoading = posts.isPending || projects.isPending;
 
   const changeListRange = (range) => {

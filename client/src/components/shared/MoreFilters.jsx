@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-/** Desktop "Filters" button for the less used filters; the count shows how many of them are set. */
+// Desktop "Filters" button for the less used filters; the count shows how many of them are set.
 export function MoreFilters({ children, activeCount }) {
   return (
     <Popover>

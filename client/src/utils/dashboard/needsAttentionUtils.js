@@ -3,7 +3,7 @@ import { buildSubtaskDetailPath, buildTaskDetailPath } from "@/constants/routes/
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 
-/** Highest priority first, then earliest ETA date and time. */
+// Highest priority first, then earliest ETA date and time.
 const compareByPriority = (a, b) =>
   TASK_PRIORITY_ORDER[a.priority] - TASK_PRIORITY_ORDER[b.priority] ||
   a.eta_date.localeCompare(b.eta_date) ||
@@ -22,7 +22,7 @@ function toItem(work, kind, label, href) {
   };
 }
 
-/** Open tasks and subtasks, a subtask being a task with a parent: highest priority first, then earliest ETA. */
+// Open tasks and subtasks, a subtask being a task with a parent: highest priority first, then earliest ETA.
 export function toNeedsAttentionItems(tasks) {
   return [...tasks]
     .sort(compareByPriority)

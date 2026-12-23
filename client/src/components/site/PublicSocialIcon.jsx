@@ -1,7 +1,5 @@
-export function SocialIcon({
-  platform,
-  ...props
-}) {
+// The logo of a social network in the footer
+export function PublicSocialIcon({ platform, ...props }) {
   switch (platform) {
     case "facebook":
       return (

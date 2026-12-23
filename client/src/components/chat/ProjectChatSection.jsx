@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TableLoadingState } from "@/components/shared/LoadingSpinner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -50,7 +50,7 @@ export function ProjectChatSection({ project, teamMembers }) {
   });
 
   if (!canUseChat) return null;
-  if (messages.isPending) return <TableLoadingState />;
+  if (messages.isPending) return <RowsSkeleton rows={4} className="px-6" />;
 
   const loadError = messages.isError ? (
     <ErrorBanner message={messages.error.message} onRetry={() => void messages.refetch()} />

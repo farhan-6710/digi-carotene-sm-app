@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import { motion } from "framer-motion";
 
-import { readCompactSidebarPreference } from "@/hooks/settings/useSettingsPreferences";
+import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
 import {
   MobileSidebar,
@@ -15,6 +15,7 @@ import { PageTransitionProvider } from "@/providers/PageTransitionProvider";
 import { HEADER_MOTION } from "@/constants/layout/pageMotion";
 import { Button } from "@/components/ui/button";
 
+// The frame of both portals: sidebar, header and the open page. On a phone the sidebar is a menu
 export function SidebarLayout({
   sidebarConfig,
   accountPath,
@@ -23,7 +24,7 @@ export function SidebarLayout({
   headerActions,
   mobileNavDescription,
 }) {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(readCompactSidebarPreference);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const mainRef = useRef(null);
 

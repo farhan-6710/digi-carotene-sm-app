@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// The small coloured label above a section title
 export function PublicSectionBadge({
   label,
   variant = "primary",

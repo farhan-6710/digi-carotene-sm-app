@@ -6,7 +6,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
-import { fetchPostsForClientId } from "@/services/posts/postsService";
+import { fetchPostsByClientId } from "@/services/posts/postsService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const NO_POSTS = [];
@@ -19,7 +19,7 @@ export function ClientPostsPage() {
   // Fetch the posts
   const posts = useQuery({
     queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
-    queryFn: () => fetchPostsForClientId(clientId),
+    queryFn: () => fetchPostsByClientId(clientId),
     enabled: Boolean(clientId),
   });
 

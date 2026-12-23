@@ -7,8 +7,9 @@ import { BRAND } from "@/constants/shared/brand";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
 import { buildAuthUrl, safeNextPath } from "@/utils/auth/authUrlParams";
-import { CenteredLoading } from "@/components/shared/LoadingSpinner";
+import { CenteredLoading } from "@/components/shared/CenteredLoading";
 
+// Sign in, sign up and new password, in one page
 export function AuthPage() {
   const {
     user,

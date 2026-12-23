@@ -1,4 +1,4 @@
-/** Matches the `clients.lifecycle` CHECK constraint (migration 105). */
+// Matches the `clients.lifecycle` CHECK constraint (migration 105).
 const CLIENT_LIFECYCLES = [
   "onboarding",
   "active",
@@ -32,7 +32,7 @@ export const DEFAULT_CLIENT_LIFECYCLE = "active";
 
 export const SALES_HISTORY_NOTES_LIMIT = 5;
 
-/** "Renewal in next 30 days" list filter. */
+// "Renewal in next 30 days" list filter.
 export const RENEWAL_FILTER_PARAM = "renewal";
 export const RENEWAL_FILTER_VALUE = "30";
 export const RENEWAL_WINDOW_DAYS = 30;

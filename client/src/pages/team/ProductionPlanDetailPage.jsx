@@ -16,9 +16,9 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useDraftPlanContent } from "@/hooks/production-plans/useDraftPlanContent";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchProductionPlanById } from "@/services/production-plans/productionPlansService";
+import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
-import { navigateBackOrFallback } from "@/utils/shared/navigateBackOrFallback";
+import { goBack } from "@/utils/shared/goBack";
 
 const backButton = <BackLinkButton to={PRODUCTION_PLANNER_PATH} label="Back to plans" />;
 
@@ -36,7 +36,7 @@ export function ProductionPlanDetailPage() {
   // Fetch the plan with its contents
   const planQuery = useQuery({
     queryKey: QUERY_KEYS.PRODUCTION_PLAN(planId),
-    queryFn: () => fetchProductionPlanById(planId),
+    queryFn: () => fetchProductionPlan(planId),
   });
   const plan = planQuery.data;
   const error = planQuery.error?.message;
@@ -80,7 +80,7 @@ export function ProductionPlanDetailPage() {
           plan={plan}
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          onDeleted={() => navigateBackOrFallback(navigate, location, PRODUCTION_PLANNER_PATH)}
+          onDeleted={() => goBack(navigate, location, PRODUCTION_PLANNER_PATH)}
         />
       ) : null}
     </PageContent>
