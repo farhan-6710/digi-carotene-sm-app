@@ -25,14 +25,14 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Posts | `posts` | month calendar; filters in the URL |
 | Production plans | `plans` | plans per client |
 | Shoots | `shoots` | every client booking |
-| Clients | `clients` | brands (active or not), their projects and plans |
-| Projects | `projects`, `projects/development`, `projects/other` | SM, Dev, Other; optional start and ETA |
-| Commitments | `projects/commitments` | committed post counts |
+| Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
+| Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
+| Commitments | `projects/commitments` | promised posts per month, what is done, who is behind |
 | Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
 | Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
 | Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
-| Team | `team` | roster; member's projects and plans |
+| Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | inbox and backdated-post approvals |
 | Account | `account` | profile, password |
