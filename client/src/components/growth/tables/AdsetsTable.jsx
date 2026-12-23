@@ -1,68 +1,27 @@
-import { Link } from "react-router";
-
-import { AdMetricCells } from "@/components/growth/tables/AdMetricCells";
-import { adMetricColumns, ADS_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTables";
-import { DataTable } from "@/components/shared/DataTable";
-import { cn } from "@/lib/utils";
+import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
+import { MetricsTable } from "@/components/growth/tables/MetricsTable";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { StatusBadge } from "@/components/growth/shared/StatusBadge";
+import { formatAdMetric } from "@/utils/growth/campaigns/dailyMetricsUtils";
 
-// The ad sets of one campaign (Google: ad groups or asset groups)
-export function AdsetsTable({
-  rows,
-  campaignId,
-  adAccountId,
-  currencyCode,
-  platform = "meta_ads",
-  entityLabel,
-}) {
+// The ad sets of one campaign. A click opens one. itemLabel: what Meta or Google calls them, { singular, plural }
+export function AdsetsTable({ view, adAccountId, columnChoice, itemLabel }) {
   const { buildAdsetDetailPath } = useGrowthPaths();
-  const isGoogle = platform === "google_ads";
-  const plural =
-    entityLabel?.plural ?? (isGoogle ? "Ad groups" : "Ad sets");
-  const singular =
-    entityLabel?.singular ?? (isGoogle ? "Ad group" : "Ad set");
-  const description = `Spend and performance by ${singular.toLowerCase()} in this campaign.`;
-  const emptyMessage = `No ${plural.toLowerCase()} for this campaign yet.`;
 
   return (
-    <DataTable
-      title={plural}
-      description={description}
-      gridClass={ADS_TABLE_GRID_CLASS}
-      columns={[
-        { label: singular },
-        { label: "Status" },
-        ...adMetricColumns,
-      ]}
-      isLoading={false}
-      count={rows.length}
-      isEmpty={rows.length === 0}
-      emptyPicture="no-results"
-      emptyMessage={emptyMessage}
-    >
-      {rows.map((row) => (
-        <div
-          key={row.id}
-          className={cn(
-            "grid items-center gap-2 px-4 py-3 sm:px-5 transition-colors hover:bg-muted/40 sm:gap-3",
-            ADS_TABLE_GRID_CLASS,
-          )}
-        >
-          <div className="min-w-0 text-sm font-medium text-foreground">
-            <Link
-              to={buildAdsetDetailPath(campaignId, row.id, adAccountId)}
-              className="line-clamp-2 text-primary hover:underline"
-            >
-              {row.name}
-            </Link>
-          </div>
-          <div>
-            <StatusBadge status={row.status} />
-          </div>
-          <AdMetricCells metrics={row} currencyCode={currencyCode} />
-        </div>
-      ))}
-    </DataTable>
+    <MetricsTable
+      title={itemLabel.plural}
+      description="Where the money of this campaign went. The most spend comes first."
+      leadingColumns={[{ label: itemLabel.singular }, { label: "Status" }]}
+      isNamed
+      rows={view.adsetRows.map((row) => ({
+        id: row.id,
+        to: buildAdsetDetailPath(view.campaign_id, row.id, adAccountId),
+        leading: [row.name, <AdStatusLabel status={row.status} />],
+        metrics: row,
+      }))}
+      columnChoice={columnChoice}
+      formatMetric={(metrics, column) => formatAdMetric(metrics, column.id, view.currency_code)}
+      emptyMessage={`No ${itemLabel.plural.toLowerCase()} ran in this period. Choose another period.`}
+    />
   );
 }

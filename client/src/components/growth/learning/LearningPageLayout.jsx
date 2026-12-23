@@ -1,35 +1,26 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { BenchmarkCard } from "@/components/growth/learning/BenchmarkCard";
-import { BenchmarkHistorySheet } from "@/components/growth/learning/BenchmarkHistorySheet";
-import { LearningKpiSection } from "@/components/growth/learning/LearningKpiSection";
-import { LearningNotFound } from "@/components/growth/learning/LearningNotFound";
-import { BenchmarkFormSheet } from "@/components/growth/learning/BenchmarkFormSheet";
-import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
+import { AdItemHeader } from "@/components/growth/detail/AdItemHeader";
+import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
+import { LearningResults } from "@/components/growth/learning/LearningResults";
+import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageContent } from "@/components/layout/PageContent";
-import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
 import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
 import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
 import { loadLearning } from "@/utils/growth/learning/loadLearning";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
-// The learning tab of a campaign, ad set or ad. `level` says which, and the item is that campaign, ad set or ad
-export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, notFoundMessage }) {
+// The Learning tab of a campaign, ad set or ad. `level` says which
+export function LearningPageLayout({ level }) {
   const accounts = useGrowthSelectedAdAccount();
   const { accountId, activeAccount } = accounts;
-  const { refetchAd, modalProps } = useAccountRefetch();
-  const { teamRole } = useAuth();
+  const itemPaths = useAdItemPaths(level);
+  const { itemId, label, back } = itemPaths;
   const [rangeDays, setRangeDays] = useState(7);
   const [pickedKpi, setPickedKpi] = useState(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
   // Fetch the days, the KPI settings and the benchmarks
   const query = useQuery({
@@ -45,53 +36,32 @@ export function LearningPageLayout({ level, itemId, tabs, backPath, backLabel, n
   );
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
-  const back = { to: backPath, label: backLabel };
 
   if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
   if (!view) {
-    return <LearningNotFound back={back} message={error ?? notFoundMessage} onRetry={error ? retry : undefined} />;
+    return (
+      <GrowthDetailError
+        back={back}
+        entity="Learning"
+        message={error ?? `There are no numbers for this ${label} yet.`}
+        onRetry={error ? retry : undefined}
+      />
+    );
   }
 
-  const item = { adAccountId: accountId, level, itemId };
-  const hasBenchmarks = level !== "ad";
-  const platform = view.platform === "google_ads" ? "Google Ads" : "Meta";
-  const detail = { campaign: view.status, adset: "Learning" }[level];
   return (
     <PageContent>
-      <PageHeader
-        heading={view.name}
-        description={[view.clientName, platform, detail].filter((part) => part !== undefined).join(" · ")}
-        back={back}
-      />
-      {tabs}
+      <AdItemHeader name={view.name} itemPaths={itemPaths} activeTab="learning" account={activeAccount} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-      <GrowthStaleDataBanner
-        lastSyncedAt={view.lastSyncedAt}
-        isStale={view.isStale}
-        onRefetch={() => refetchAd(activeAccount)}
-        refetchDisabled={modalProps.open}
-      />
-      <GrowthRefetchModal {...modalProps} />
-      <BenchmarkCard
+      <LearningResults
         view={view}
-        {...item}
-        canApprove={isAdminOrManagerRole(teamRole)}
-        onEdit={hasBenchmarks ? () => setIsFormOpen(true) : undefined}
-        onHistory={() => setIsHistoryOpen(true)}
-      />
-      <LearningKpiSection
-        view={view}
+        days={learning.days}
+        item={{ adAccountId: accountId, level, itemId }}
         rangeDays={rangeDays}
         onRangeDaysChange={setRangeDays}
         chartKpi={chartKpi}
         onChartKpiChange={setPickedKpi}
       />
-      {hasBenchmarks ? (
-        <>
-          <BenchmarkFormSheet open={isFormOpen} onOpenChange={setIsFormOpen} view={view} days={learning.days} {...item} />
-          <BenchmarkHistorySheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen} {...item} />
-        </>
-      ) : null}
     </PageContent>
   );
 }

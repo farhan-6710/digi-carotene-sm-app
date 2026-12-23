@@ -9,11 +9,12 @@ import {
   benchmarkPreviewRow,
   buildBenchmarkSaveFields,
   initialBenchmarkForm,
+  typedTarget,
 } from "@/utils/growth/learning/benchmarkFormValues";
 import {
   withFrequencyMax,
   withFrequencyMin,
-  withManualValue,
+  withTypedTarget,
 } from "@/utils/growth/learning/benchmarkManualValues";
 
 const CONFIG = {
@@ -88,6 +89,20 @@ describe("manual value updaters", () => {
   });
 
   test("blank input clears the value", () => {
-    expect(withManualValue({ ctr: 1 }, "ctr", "")).toEqual({ ctr: undefined });
+    expect(withTypedTarget({ ctr: 1 }, "ctr", "")).toEqual({ ctr: undefined });
+  });
+
+  test("a rate is typed as a percentage and saved as a part of 1, also below 1%", () => {
+    const targets = withTypedTarget({}, "ctr", "0.8");
+    expect(targets.ctr).toBeCloseTo(0.008);
+    expect(typedTarget(targets, "ctr")).toBe(0.8);
+  });
+
+  test("a rate that was saved as a percentage before still shows the same", () => {
+    expect(typedTarget({ ctr: 1.4 }, "ctr")).toBe(1.4);
+  });
+
+  test("money is saved as it is typed", () => {
+    expect(withTypedTarget({}, "cost_per_result", "60")).toEqual({ cost_per_result: 60 });
   });
 });

@@ -1,11 +1,7 @@
 import { useMemo } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
-import { getSpendTrendMaxAxisTicks, pickChartAxisTicks } from "@/utils/growth/campaigns/campaignSpendTrend";
 import { ChartCard } from "@/components/shared/ChartCard";
-import { spendChartConfig } from "@/constants/growth/shared/spendTrend";
-import { useChartContainerWidth } from "@/hooks/growth/shared/useChartContainerWidth";
-import { formatCompact } from "@/utils/growth/shared/formatters";
 import {
   ChartContainer,
   ChartLegend,
@@ -13,33 +9,36 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { spendChartConfig } from "@/constants/growth/shared/spendTrend";
+import { useChartContainerWidth } from "@/hooks/growth/shared/useChartContainerWidth";
+import {
+  buildSpendTrend,
+  getSpendTrendMaxAxisTicks,
+  pickChartAxisTicks,
+} from "@/utils/growth/campaigns/campaignSpendTrend";
+import { formatCompactCurrency } from "@/utils/growth/shared/formatters";
 
-// The spend and the conversions of the period, per day or per month
-export function GrowthSpendChart({
-  title,
-  description,
-  data,
-  granularity,
-}) {
+const AXIS_PROPS = { tickLine: false, axisLine: false, tickMargin: 8, className: "text-muted-foreground font-medium" };
+
+// What was spent and the conversions it brought, per day, or per month for a long period.
+// days: the stored days, of one or of many campaigns
+export function GrowthSpendChart({ days, currencyCode }) {
   const { ref, width } = useChartContainerWidth();
-
-  const axisTicks = useMemo(() => {
-    const labels = data.map((point) => point.label);
-    const maxTicks = getSpendTrendMaxAxisTicks(width);
-    return pickChartAxisTicks(labels, maxTicks);
-  }, [data, width]);
-
-  const tooltipLabel = granularity === "day" ? "Date" : "Month";
+  const { points, granularity } = useMemo(() => buildSpendTrend(days), [days]);
+  const dates = pickChartAxisTicks(
+    points.map((point) => point.label),
+    getSpendTrendMaxAxisTicks(width),
+  );
 
   return (
     <ChartCard
-      title={title}
-      description={description}
-      isEmpty={data.length === 0}
+      title={`Spend and conversions per ${granularity}`}
+      isEmpty={points.length === 0}
+      emptyMessage="Nothing ran in this period."
     >
       <div ref={ref} className="w-full">
-        <ChartContainer config={spendChartConfig} className="aspect-auto h-[300px] w-full">
-          <ComposedChart data={data} margin={{ left: -8, right: 8, top: 8 }}>
+        <ChartContainer config={spendChartConfig} className="aspect-auto h-60 w-full">
+          <ComposedChart data={points} margin={{ left: -4, right: -12, top: 8 }}>
             <defs>
               <linearGradient id="growthSpend" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="var(--color-spend)" stopOpacity={0.3} />
@@ -47,44 +46,13 @@ export function GrowthSpendChart({
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border/50" />
-            <XAxis
-              dataKey="label"
-              ticks={axisTicks}
-              interval={0}
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              minTickGap={8}
-              className="text-muted-foreground font-medium"
-            />
-            <YAxis
-              yAxisId="left"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tickFormatter={(value) => formatCompact(Number(value))}
-              className="text-muted-foreground font-medium"
-            />
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              allowDecimals={false}
-              className="text-muted-foreground font-medium"
-            />
-            <ChartTooltip
-              shared
-              content={
-                <ChartTooltipContent
-                  labelFormatter={(label) => `${tooltipLabel} · ${label}`}
-                />
-              }
-            />
+            <XAxis dataKey="label" ticks={dates} interval={0} minTickGap={8} {...AXIS_PROPS} />
+            <YAxis yAxisId="spend" tickFormatter={(value) => formatCompactCurrency(value, currencyCode)} {...AXIS_PROPS} />
+            <YAxis yAxisId="conversions" orientation="right" allowDecimals={false} {...AXIS_PROPS} />
+            <ChartTooltip shared content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             <Area
-              yAxisId="left"
+              yAxisId="spend"
               type="monotone"
               dataKey="spend"
               stroke="var(--color-spend)"
@@ -92,7 +60,7 @@ export function GrowthSpendChart({
               fill="url(#growthSpend)"
             />
             <Line
-              yAxisId="right"
+              yAxisId="conversions"
               type="monotone"
               dataKey="conversions"
               stroke="var(--color-conversions)"

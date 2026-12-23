@@ -1,6 +1,6 @@
 import { ReferenceArea, ReferenceLine } from "recharts";
 
-import { shortDate } from "@/utils/growth/learning/learningChartModel";
+import { dayLabel } from "@/utils/growth/shared/formatters";
 
 // Auto-benchmark windows, the frequency band and the benchmark line for the learning chart. Returned as a keyed array
 // so each stays a direct child of the Recharts chart
@@ -13,8 +13,8 @@ export function renderLearningChartReferences({
   const references = windows.map((w) => (
     <ReferenceArea
       key={`${w.start}-${w.end}`}
-      x1={shortDate(w.start)}
-      x2={shortDate(w.end)}
+      x1={dayLabel(w.start)}
+      x2={dayLabel(w.end)}
       fill="var(--chart-1)"
       fillOpacity={0.1}
     />
@@ -43,9 +43,9 @@ export function renderLearningChartReferences({
         label={{
           value:
             usingDefault
-              ? "Default"
+              ? "Usual"
               : freqRange && freqRange.min !== freqRange.max
-                ? "Ideal mid"
+                ? "Middle"
                 : "Benchmark",
           position: "insideTopRight",
           fontSize: 11,

@@ -3,13 +3,8 @@ import {
   frequencyRangeMid,
   readFrequencyRange,
 } from "@/utils/growth/learning/gapStatus";
-import { formatCompact } from "@/utils/growth/shared/formatters";
-
-export function shortDate(iso) {
-  const parts = iso.slice(0, 10).split("-");
-  if (parts.length !== 3) return iso;
-  return `${parts[1]}/${parts[2]}`;
-}
+import { readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
+import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
 
 // Axis / tooltip labels. Ratios stay as percent so small CTRs do not round to 0
 export function formatChartValue(key, value) {
@@ -34,7 +29,7 @@ export function buildLearningChartModel({
 }) {
   const data = points.map((p) => ({
     date: p.date,
-    label: shortDate(p.date),
+    label: dayLabel(p.date),
     value: p.value,
   }));
 
@@ -46,7 +41,7 @@ export function buildLearningChartModel({
   const benchmarkValue =
     chartKpi === "frequency"
       ? frequencyRangeMid(freqRange)
-      : (values?.[chartKpi] ?? null);
+      : (values ? readKpiValue(values, chartKpi) : null);
   const windows =
     benchmark?.mode === "auto" ? (benchmark.best_windows) : [];
   const showDots = plottedCount > 0 && plottedCount <= 14;
@@ -63,14 +58,13 @@ export function buildLearningChartModel({
     return [Math.max(0, min - pad), max + pad];
   })();
 
-  const description =
-    usingDefault
-      ? "Dashed line is the default benchmark from the full history. Day filters do not move it."
-      : chartKpi === "frequency" && freqRange && freqRange.min !== freqRange.max
-        ? "Shaded horizontal band is the ideal frequency range."
-        : benchmark?.mode === "auto" && windows.length > 0
-          ? "Shaded ranges are the periods used for the auto benchmark."
-          : "Daily values for the selected KPI in the range above.";
+  const description = usingDefault
+    ? "The dashed line is a usual day."
+    : freqRange && freqRange.min !== freqRange.max
+      ? "The shaded part is where it should be."
+      : windows.length > 0
+        ? "The shaded days are the best periods that the benchmark comes from."
+        : null;
 
   return {
     data,

@@ -2,28 +2,23 @@ import { describe, expect, test } from "vitest";
 
 import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
 
-const DATE = [{ label: "Date" }];
-
 describe("getBreakdownTableMode", () => {
-  test("no split keeps the default columns", () => {
-    const mode = getBreakdownTableMode([], true, DATE);
-    expect(mode).toMatchObject({ isBreakdown: false, leadingColumns: DATE, breakdownTitle: "Age & gender" });
+  test("without a split the table shows the days", () => {
+    expect(getBreakdownTableMode([])).toEqual({
+      isBreakdown: false,
+      leadingColumns: [{ label: "Date" }],
+      title: "Day by day",
+    });
   });
 
-  test("age + gender is two-dimensional", () => {
-    const mode = getBreakdownTableMode(["age", "gender"], true, DATE);
-    expect(mode.isTwoDimensional).toBe(true);
+  test("age and gender together give two first columns", () => {
+    const mode = getBreakdownTableMode(["gender", "age"]);
     expect(mode.leadingColumns).toEqual([{ label: "Age" }, { label: "Gender" }]);
+    expect(mode.title).toBe("By age and gender");
   });
 
-  test("single splits and placement title", () => {
-    expect(getBreakdownTableMode(["gender"], true, DATE).leadingColumns).toEqual([{ label: "Gender" }]);
-    const placement = getBreakdownTableMode(["placement"], true, DATE);
-    expect(placement.leadingColumns).toEqual([{ label: "Placement" }]);
-    expect(placement.breakdownTitle).toBe("Placement");
-  });
-
-  test("hidden demographic breakdown ignores the selection", () => {
-    expect(getBreakdownTableMode(["age"], false, DATE).isBreakdown).toBe(false);
+  test("one split gives one first column", () => {
+    expect(getBreakdownTableMode(["gender"]).leadingColumns).toEqual([{ label: "Gender" }]);
+    expect(getBreakdownTableMode(["placement"])).toMatchObject({ isBreakdown: true, title: "By placement" });
   });
 });

@@ -1,82 +1,55 @@
-import { BenchmarkReviewButtons } from "@/components/growth/learning/BenchmarkReviewButtons";
 import { NewBestNotice } from "@/components/growth/learning/NewBestNotice";
-import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/learning";
-import { benchmarkSummary } from "@/utils/growth/learning/benchmarkSummary";
-import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
+import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/learning";
+import { benchmarkSourceText } from "@/utils/growth/learning/learningWords";
+import { formatDay } from "@/utils/growth/learning/learningRange";
 
-// The benchmark in use, and what the user can do with it.
+const USUAL_DAY_TEXT =
+  "No benchmark is set, so the numbers are compared with a usual day: where most days of the whole history are, moved a little toward a better result.";
+
+// What the numbers are compared with, where it comes from, and the buttons to change it.
 // onEdit: undefined for an ad, which has no benchmarks of its own
-export function BenchmarkCard({ view, adAccountId, level, itemId, canApprove, onEdit, onHistory }) {
-  const { learningMode, benchmark, pendingBenchmark } = view;
-  const collecting = learningMode.state === "collecting";
-  const usingDefault = view.benchmarkIsDefault;
-  const primaryLabel = kpiLabel(view.kpiConfig.primary_kpi);
+export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
+  const { learningMode, benchmark } = view;
 
   return (
-    <div className="space-y-3 raised-card p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <h3 className="text-sm font-semibold text-foreground">Benchmark</h3>
-          <p className="text-sm text-muted-foreground">
-            {usingDefault
-              ? `Default · full history · Primary ${primaryLabel}`
-              : collecting
-                ? `Collecting history · ${learningMode.daysOfData} / ${LEARNING_MIN_HISTORY_DAYS} days`
-                : `${benchmarkSummary(benchmark)} · Primary ${primaryLabel}`}
-          </p>
-          {benchmark?.needs_review ? (
-            <p className="text-sm text-destructive">Needs review before trusting gaps.</p>
-          ) : null}
-          {pendingBenchmark ? (
-            <p className="text-sm text-attention-text">
-              A new benchmark is waiting for approval.
-            </p>
-          ) : null}
-        </div>
-        {onEdit ? (
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" onClick={onEdit}>
-              {benchmark ? "Edit benchmark" : "Set benchmark"}
-            </Button>
-            <Button type="button" size="sm" variant="outline" onClick={onHistory}>
-              History
-            </Button>
-          </div>
-        ) : null}
-      </div>
+    <section className="space-y-3 raised-card p-4 sm:p-5">
+      <h2 className="section-title">Compared with</h2>
 
-      {usingDefault ? (
-        <p className="text-sm text-muted-foreground">
-          Default benchmark from all stored days, based on where daily results sit
-          most, nudged a little toward a better result. Day filters do not move it.
+      {benchmark ? (
+        <>
+          <p>{benchmarkSourceText(benchmark)}</p>
+          {benchmark.reason ? <p className="text-muted-foreground wrap-anywhere">{benchmark.reason}</p> : null}
+          <p className="text-xs text-muted-foreground">Benchmark since {formatDay(benchmark.created_at.slice(0, 10))}</p>
+        </>
+      ) : view.benchmarkIsDefault ? (
+        <p>{USUAL_DAY_TEXT}</p>
+      ) : (
+        <p>
+          There is not enough history yet: {learningMode.daysOfData} of {LEARNING_MIN_HISTORY_DAYS} days.
+          {onEdit ? " You can already type in a benchmark." : ""}
         </p>
-      ) : collecting ? (
-        <p className="text-sm text-muted-foreground">
-          Learning needs more daily metrics before auto-benchmarks. You can still set a
-          manual target now.
-        </p>
+      )}
+
+      {benchmark?.needs_review ? (
+        <StatusLabel label="Check this benchmark before you trust the comparison" needsYou={canApprove} />
       ) : null}
 
       {learningMode.newBest ? (
-        <NewBestNotice
-          benchmark={benchmark}
-          adAccountId={adAccountId}
-          level={level}
-          itemId={itemId}
-          canDismiss={canApprove}
-          onReview={onEdit}
-        />
+        <NewBestNotice benchmark={benchmark} {...item} canDismiss={canApprove} onReview={onEdit} />
       ) : null}
 
-      {pendingBenchmark && canApprove ? (
-        <BenchmarkReviewButtons
-          benchmark={pendingBenchmark}
-          adAccountId={adAccountId}
-          level={level}
-          itemId={itemId}
-        />
+      {onEdit ? (
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={onEdit}>
+            {benchmark ? "Edit benchmark" : "Set benchmark"}
+          </Button>
+          <Button type="button" size="sm" variant="ghost" onClick={onHistory}>
+            History
+          </Button>
+        </div>
       ) : null}
-    </div>
+    </section>
   );
 }

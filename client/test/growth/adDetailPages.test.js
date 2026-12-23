@@ -67,12 +67,12 @@ describe("campaign page", () => {
   test("a period without days still shows the name and status", () => {
     const page = campaignPage({ campaign_days: [campaignDay({ status: "Paused" })] });
     const view = buildGrowthCampaignDetailView(page, ACCOUNT, { from: "2026-05-01", to: "2026-05-31" });
-    expect(view).toMatchObject({ campaign_name: "Summer", status: "Paused", spend: 0, dailyRows: [], adsetRows: [] });
+    expect(view).toMatchObject({ name: "Summer", status: "Paused", spend: 0, dailyRows: [], adsetRows: [] });
   });
 
   test("opens with only days of its ad sets", () => {
     const view = buildGrowthCampaignDetailView(campaignPage({ adset_days: [adDay({ spend: 3 })] }), ACCOUNT, ALL_TIME);
-    expect(view).toMatchObject({ campaign_id: "c1", campaign_name: "Campaign", status: "Completed" });
+    expect(view).toMatchObject({ campaign_id: "c1", name: "Campaign", status: "Completed" });
     expect(view.adsetRows[0]).toMatchObject({ name: "Name on the day", status: "Active", spend: 3 });
   });
 
@@ -95,6 +95,6 @@ describe("ad set page", () => {
   test("opens without days, with zeros", () => {
     const page = { adset: { adset_id: "s1", adset_name: "Name now", status: null }, adset_days: [], ads: [], ad_days: [] };
     const view = buildGrowthAdsetDetailView(page, ACCOUNT, ALL_TIME);
-    expect(view).toMatchObject({ adset_name: "Name now", status: "Active", spend: 0, ctr: 0, adRows: [] });
+    expect(view).toMatchObject({ name: "Name now", status: "Active", spend: 0, ctr: 0, dailyRows: [], adRows: [] });
   });
 });

@@ -33,7 +33,7 @@ export function buildGrowthCampaignDetailView(page, account, range) {
 
   return {
     campaign_id: (newestDay ?? page.adset_days[0]).campaign_id,
-    campaign_name: newestDay?.campaign_name ?? "Campaign",
+    name: newestDay?.campaign_name ?? "Campaign",
     status: newestDay?.status ?? "Completed",
     objective: newestDay?.objective ?? null,
     account_name: account.account_name,

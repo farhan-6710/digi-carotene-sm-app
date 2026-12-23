@@ -1,49 +1,47 @@
-import { LearningFormField } from "@/components/growth/learning/LearningFormField";
+import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-// Client agreement fields (client target only) and the reason note
-export function BenchmarkNoteFields({ values, onFieldChange }) {
-  const { mode, agreed_with, agreed_on, reason } = values;
+// Who agreed to a client target and when, and why the benchmark is what it is
+export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
+  const isManual = values.mode === "manual";
 
   return (
     <>
-      {mode === "client_target" ? (
-        <section className="grid gap-4 raised-card p-4 sm:grid-cols-2">
-          <LearningFormField label="Agreed with" htmlFor="agreed-with">
+      {values.mode === "client_target" ? (
+        <>
+          <div className="space-y-2">
+            <Label htmlFor="benchmark-agreed-with">Agreed with</Label>
             <Input
-              id="agreed-with"
-              value={agreed_with}
-              onChange={(e) => onFieldChange("agreed_with", e.target.value)}
-              placeholder="Client contact name"
+              id="benchmark-agreed-with"
+              value={values.agreed_with}
+              disabled={disabled}
+              placeholder="Name of the client contact"
+              onChange={(event) => onFieldChange("agreed_with", event.target.value)}
             />
-          </LearningFormField>
-          <LearningFormField label="Agreed on" htmlFor="agreed-on">
-            <Input
-              id="agreed-on"
-              type="date"
-              value={agreed_on}
-              onChange={(e) => onFieldChange("agreed_on", e.target.value)}
-            />
-          </LearningFormField>
-        </section>
+          </div>
+          <DatePicker
+            label="Agreed on"
+            value={values.agreed_on}
+            onChange={(day) => onFieldChange("agreed_on", day)}
+            clearable
+            onClear={() => onFieldChange("agreed_on", "")}
+            disabled={disabled}
+          />
+        </>
       ) : null}
 
-      <LearningFormField
-        label={mode === "manual" ? "Reason / note *" : "Reason / note"}
-        htmlFor="bench-reason"
-        hint={
-          mode === "manual"
-            ? "Required for manual benchmarks."
-            : "Optional context for the team."
-        }
-      >
+      <div className="space-y-2">
+        <Label htmlFor="benchmark-reason">{isManual ? "Reason *" : "Reason"}</Label>
         <Input
-          id="bench-reason"
-          value={reason}
-          onChange={(e) => onFieldChange("reason", e.target.value)}
-          placeholder="e.g. Best month before the Diwali offer ended"
+          id="benchmark-reason"
+          value={values.reason}
+          disabled={disabled}
+          placeholder="Best month before the Diwali offer ended"
+          onChange={(event) => onFieldChange("reason", event.target.value)}
         />
-      </LearningFormField>
+        {isManual ? <p className="text-xs text-muted-foreground">Targets that are typed in need a reason.</p> : null}
+      </div>
     </>
   );
 }

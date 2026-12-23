@@ -1,31 +1,24 @@
-export const CAMPAIGN_TABLE_GRID_CLASS =
-  "grid-cols-[1.4fr_0.9fr_0.6fr_0.7fr_0.8fr_0.7fr_0.7fr]";
+export const CAMPAIGNS_TABLE_GRID_CLASS =
+  "grid-cols-[minmax(0,1.7fr)_minmax(0,0.7fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(0,1.1fr)_minmax(0,1.1fr)]";
 
-export const AD_DAILY_GRID_CLASS =
-  "grid-cols-[0.85fr_repeat(8,minmax(0,0.72fr))]";
-
-export const AD_METRICS_DOUBLE_GRID_CLASS =
-  "grid-cols-[0.6fr_0.6fr_repeat(8,minmax(0,0.72fr))]";
-
-export const adMetricColumns = [
-  { label: "Spend", align: "right" },
-  { label: "Impressions", align: "right" },
-  { label: "Reach", align: "right" },
-  { label: "Clicks", align: "right" },
-  { label: "CTR", align: "right" },
-  { label: "CPM", align: "right" },
-  { label: "Freq.", align: "right" },
-  { label: "Conversions", align: "right" },
+// The filters of the campaigns. "all" is the default
+export const ALL = "all";
+export const CAMPAIGN_STATUS_OPTIONS = [
+  { value: ALL, label: "All" },
+  { value: "Active", label: "Active" },
+  { value: "Paused", label: "Paused" },
+  { value: "Completed", label: "Completed" },
+];
+export const CAMPAIGN_RESULT_OPTIONS = [
+  { value: ALL, label: "All" },
+  { value: "on_track", label: "On track" },
+  { value: "below", label: "A bit behind" },
+  { value: "off_track", label: "Far behind" },
+  { value: "not_enough_data", label: "Not enough data" },
 ];
 
-export const ADS_TABLE_GRID_CLASS =
-  "grid-cols-[1.4fr_0.7fr_repeat(8,minmax(0,0.72fr))]";
-
-export const ADS_BREAKDOWN_GRID_CLASS =
-  "grid-cols-[1.4fr_repeat(8,minmax(0,0.72fr))]";
-
-// Placement is exclusive: picking it clears age/gender, and vice versa.
-export const campaignDemographicBreakdownOptions = [
+// Placement can't be combined: picking it clears age and gender, and the other way round
+export const BREAKDOWN_OPTIONS = [
   { value: "age", label: "Age" },
   { value: "gender", label: "Gender" },
   { value: "placement", label: "Placement", exclusive: true },

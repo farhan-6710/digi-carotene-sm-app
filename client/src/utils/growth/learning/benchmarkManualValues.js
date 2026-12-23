@@ -1,3 +1,5 @@
+import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
+
 function parseInput(raw) {
   return raw === "" ? undefined : Number(raw);
 }
@@ -18,6 +20,8 @@ export function withFrequencyMax(prev, raw) {
   return { ...prev, frequency_max: max, frequency: mid };
 }
 
-export function withManualValue(prev, key, raw) {
-  return { ...prev, [key]: parseInput(raw) };
+// New target. A rate is typed as a percentage and saved as a part of 1, as Auto saves it: 1.4 becomes 0.014
+export function withTypedTarget(prev, key, raw) {
+  const value = parseInput(raw);
+  return { ...prev, [key]: value !== undefined && LEARNING_RATIO_KPI_KEYS.has(key) ? value / 100 : value };
 }
