@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueries } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 
 import { ReportPreviewAccount } from "@/components/growth/client-report/ReportPreviewAccount";
@@ -77,7 +78,9 @@ export function ReportPreview({ client, accounts, from, to }) {
         ))}
       </div>
 
-      {isSendOpen ? <SendReportDialog report={report} clientEmail={client.email} onClose={() => setIsSendOpen(false)} /> : null}
+      <AnimatePresence>
+        {isSendOpen ? <SendReportDialog report={report} clientEmail={client.email} onClose={() => setIsSendOpen(false)} /> : null}
+      </AnimatePresence>
     </FadeIn>
   );
 }

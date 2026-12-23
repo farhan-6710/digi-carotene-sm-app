@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { MoveTaskDialog } from "@/components/tasks/MoveTaskDialog";
 
@@ -6,7 +8,9 @@ export function TaskChangeDialogs({ changes }) {
   return (
     <>
       <ChangeTaskStatusDialogs status={changes.status} />
-      {changes.reschedule.task ? <MoveTaskDialog {...changes.reschedule} /> : null}
+      <AnimatePresence>
+        {changes.reschedule.task ? <MoveTaskDialog {...changes.reschedule} /> : null}
+      </AnimatePresence>
     </>
   );
 }

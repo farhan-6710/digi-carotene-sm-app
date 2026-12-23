@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { BenchmarkCard } from "@/components/growth/learning/BenchmarkCard";
 import { BenchmarkFormSheet } from "@/components/growth/learning/BenchmarkFormSheet";
@@ -58,12 +59,14 @@ export function LearningResults({ view, days, item, rangeDays, onRangeDaysChange
         fallbackValues={view.benchmarkIsDefault ? view.displayBenchmarkValues : null}
       />
 
-      {openSheet === "form" ? (
-        <BenchmarkFormSheet view={view} days={days} item={item} onClose={() => setOpenSheet(null)} />
-      ) : null}
-      {openSheet === "history" ? (
-        <BenchmarkHistorySheet item={item} kpiKeys={kpiKeys} currencyCode={currencyCode} onClose={() => setOpenSheet(null)} />
-      ) : null}
+      <AnimatePresence>
+        {openSheet === "form" ? (
+          <BenchmarkFormSheet key="form" view={view} days={days} item={item} onClose={() => setOpenSheet(null)} />
+        ) : null}
+        {openSheet === "history" ? (
+          <BenchmarkHistorySheet key="history" item={item} kpiKeys={kpiKeys} currencyCode={currencyCode} onClose={() => setOpenSheet(null)} />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

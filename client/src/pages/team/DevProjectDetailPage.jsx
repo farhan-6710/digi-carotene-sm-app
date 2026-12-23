@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
@@ -78,7 +79,9 @@ export function DevProjectDetailPage() {
       <ProjectTaskNumbers projectId={project.id} projectKind="dev" />
       <ProjectTasksSection projectId={project.id} projectKind="dev" />
 
-      {isFormOpen ? <DevProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <DevProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
       <DeleteProjectDialog
         project={project}
         deleteProject={deleteDevProject}

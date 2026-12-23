@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import { AssignPlansSheet } from "@/components/team/AssignPlansSheet";
 import { AssignProjectsSheet } from "@/components/team/AssignProjectsSheet";
@@ -45,26 +46,30 @@ export function TeamMemberWork({ member, projects, plans, assignments, canManage
       />
       <TeamMemberProjectHistory assignments={assignments} />
 
-      {openSheet === "projects" ? (
-        <AssignProjectsSheet
-          member={member}
-          currentProjectKeys={[
-            ...projects.assignments.map((row) => encodeProjectKey(row.project_kind, row.project_id)),
-            ...projects.managedProjects.map((project) => encodeProjectKey(project.project_kind, project.id)),
-          ]}
-          onClose={closeSheet}
-        />
-      ) : null}
-      {openSheet === "plans" ? (
-        <AssignPlansSheet
-          member={member}
-          currentPlanIds={[
-            ...plans.planAssignments.map((row) => row.production_plan_id),
-            ...plans.roleAssignedPlans.map((plan) => plan.id),
-          ]}
-          onClose={closeSheet}
-        />
-      ) : null}
+      <AnimatePresence>
+        {openSheet === "projects" ? (
+          <AssignProjectsSheet
+            key="projects"
+            member={member}
+            currentProjectKeys={[
+              ...projects.assignments.map((row) => encodeProjectKey(row.project_kind, row.project_id)),
+              ...projects.managedProjects.map((project) => encodeProjectKey(project.project_kind, project.id)),
+            ]}
+            onClose={closeSheet}
+          />
+        ) : null}
+        {openSheet === "plans" ? (
+          <AssignPlansSheet
+            key="plans"
+            member={member}
+            currentPlanIds={[
+              ...plans.planAssignments.map((row) => row.production_plan_id),
+              ...plans.roleAssignedPlans.map((plan) => plan.id),
+            ]}
+            onClose={closeSheet}
+          />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

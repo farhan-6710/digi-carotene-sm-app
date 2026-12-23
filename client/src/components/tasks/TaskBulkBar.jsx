@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
 import { ChangeStatusDialog } from "@/components/tasks/ChangeStatusDialog";
@@ -81,23 +82,27 @@ export function TaskBulkBar({ tasks, onClear }) {
         <X aria-hidden="true" /> Clear
       </Button>
 
-      {pick ? (
-        <TaskBulkPickDialog
-          kind={pick}
-          count={tasks.length}
-          isSaving={isSaving}
-          onApply={(values) => changeMutation.mutate({ action: pick, values })}
-          onClose={() => setPick(null)}
-        />
-      ) : null}
-      {askingAction ? (
-        <ChangeStatusDialog
-          action={askingAction}
-          isSaving={isSaving}
-          onClose={() => setAskingAction(null)}
-          onConfirm={(answer) => saveStatus(askingAction, answer)}
-        />
-      ) : null}
+      <AnimatePresence>
+        {pick ? (
+          <TaskBulkPickDialog
+            key="TaskBulkPickDialog"
+            kind={pick}
+            count={tasks.length}
+            isSaving={isSaving}
+            onApply={(values) => changeMutation.mutate({ action: pick, values })}
+            onClose={() => setPick(null)}
+          />
+        ) : null}
+        {askingAction ? (
+          <ChangeStatusDialog
+            key="ChangeStatusDialog"
+            action={askingAction}
+            isSaving={isSaving}
+            onClose={() => setAskingAction(null)}
+            onConfirm={(answer) => saveStatus(askingAction, answer)}
+          />
+        ) : null}
+      </AnimatePresence>
       <DeleteTasksDialog ids={ids} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDeleted={onClear} />
     </div>
   );
