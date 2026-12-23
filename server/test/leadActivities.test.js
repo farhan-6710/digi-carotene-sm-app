@@ -182,6 +182,12 @@ describe("marking as done and deleting", () => {
     ]);
   });
 
+  test("a result that is not text changes nothing", async () => {
+    const calls = fakeSupabase();
+    expect((await done("meeting", { status: "completed", result: { text: "Yes" } })).statusCode).toBe(400);
+    expect(calls).toHaveLength(0);
+  });
+
   test("refuses another status, an attachment and an unknown kind", async () => {
     const calls = fakeSupabase();
     expect((await done("call", { status: "pending" })).statusCode).toBe(400);

@@ -69,7 +69,7 @@ export async function updateLeadMeeting(req, res) {
     .select(MEETING_COLUMNS)
     .throwOnError();
   if (!data.length) return res.status(404).json({ error: "This meeting was not found, or you can't change it." });
-  res.json({ success: true, ...(await sendMeetingInvites(supabase, data[0], "Meeting changed")) });
+  res.json({ success: true, ...(await sendMeetingInvites(supabase, data[0], { isChanged: true })) });
 }
 
 // Add a task to a lead: { title, eta_date, eta_time, priority, owner_id }

@@ -18,7 +18,7 @@ export function checkKind(_req, res, next, kind) {
   next();
 }
 
-// Get the tasks, meetings and calls of every lead the user may see, for the Work panel in the header
+// Get the tasks, meetings and calls of every lead the user may see, for the last tab of Follow-ups
 export async function getLeadActivities(_req, res) {
   const { supabase } = res.locals;
   const [tasks, meetings, calls] = await Promise.all([
@@ -62,14 +62,15 @@ export async function getLeadMeetings(_req, res) {
 }
 
 // Mark an activity as done: { status: "completed" }. A meeting can come with its result, { result }, which is its
-// description in the database. Doing it twice does no harm
+// description in the database. Sent again for a meeting that is done, it changes the result
 export async function updateLeadActivityStatus(req, res) {
   const { table, done } = KINDS[req.params.kind];
   const { result } = req.body;
   if (req.body.status !== "completed" || !done) return res.status(400).json({ error: "Pick a status from the list." });
+  if (result !== undefined && typeof result !== "string") return res.status(400).json({ error: "Write the result as text." });
 
-  const columns = { status: done };
-  if (req.params.kind === "meeting" && result !== undefined) columns.description = cleanText(result);
+  const hasResult = req.params.kind === "meeting" && result !== undefined;
+  const columns = hasResult ? { status: done, description: cleanText(result) } : { status: done };
   const { data } = await res.locals.supabase
     .from(table)
     .update(columns)
