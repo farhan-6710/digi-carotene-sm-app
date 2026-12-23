@@ -50,11 +50,13 @@ export const QUERY_KEYS = {
 
   // PRODUCTION_PLAN also holds the contents of the plan
   PRODUCTION_PLANS: ["production-plans"],
+  TODAYS_PLANS: ["production-plans", "today"],
   PRODUCTION_PLAN: (planId) => ["production-plans", "one", planId],
   CLIENT_PRODUCTION_PLANS: (clientId) => ["production-plans", "client", clientId],
 
   // The busy slots are the times that are taken, for the booking calendar
   SHOOT_BOOKINGS: ["shoot-bookings"],
+  TODAYS_SHOOTS: (day) => ["shoot-bookings", "today", day],
   SHOOT_BUSY_SLOTS: ["shoot-bookings", "busy-slots"],
 
   // What a guest with a share link sees. It belongs to no account, so it stays when someone signs out
