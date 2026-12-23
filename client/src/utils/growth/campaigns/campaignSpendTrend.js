@@ -71,12 +71,6 @@ export function buildSpendTrend(rows) {
   return { points, granularity: "month" };
 }
 
-export function spendTrendChartTitle(granularity) {
-  return granularity === "day"
-    ? "Daily Spend vs Conversions"
-    : "Monthly Spend vs Conversions";
-}
-
 // Evenly spaced axis labels so every data point stays hoverable via the tooltip
 export function pickChartAxisTicks(labels, maxTicks) {
   if (labels.length === 0) return [];

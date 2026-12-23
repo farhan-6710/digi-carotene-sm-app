@@ -6,9 +6,8 @@ export function ConnectProgressModal({ modalProps, footnote }) {
     <GrowthRefetchModal
       {...modalProps}
       footnote={footnote}
-      title="Connecting account data"
-      description="Pulling the last 90 days and saving this account. This can take a few minutes — please keep this tab open."
-      cancelLabel="Cancel sync"
+      title="Connecting the account"
+      description="The numbers of the last 90 days are loaded. This can take a few minutes. Keep this tab open."
     />
   );
 }

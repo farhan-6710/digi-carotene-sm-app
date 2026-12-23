@@ -20,6 +20,13 @@ export function writeStoredOrganicAccountId(id) {
   }
 }
 
+// The account to show after the person chose another platform: the one of the same client, else the first one there
+export function findAccountOnPlatform(accounts, activeAccount, platform) {
+  const onPlatform = accounts.filter((account) => account.platform === platform);
+  const { client_id } = activeAccount;
+  return onPlatform.find((account) => client_id && account.client_id === client_id) ?? onPlatform[0];
+}
+
 // URL param first, then the id kept in session storage, then the first account
 export function resolveOrganicAccount(accounts, accountParam) {
   if (accountParam) {

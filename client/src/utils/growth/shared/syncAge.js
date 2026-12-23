@@ -9,13 +9,13 @@ export function isSyncStale(lastSyncedAt) {
   return Date.now() - syncedMs > maxAgeMs;
 }
 
-// How long ago the numbers were loaded: "just now", "5h ago" or "2 days ago"
+// How long ago the numbers were loaded: "just now", "5 hours ago" or "2 days ago"
 export function formatSyncAge(lastSyncedAt) {
   const syncedMs = Date.parse(lastSyncedAt ?? "");
-  if (Number.isNaN(syncedMs)) return "never synced";
+  if (Number.isNaN(syncedMs)) return "not loaded yet";
   const diffHours = Math.floor((Date.now() - syncedMs) / (60 * 60 * 1000));
   if (diffHours < 1) return "just now";
-  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? "" : "s"} ago`;
   const days = Math.floor(diffHours / 24);
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }

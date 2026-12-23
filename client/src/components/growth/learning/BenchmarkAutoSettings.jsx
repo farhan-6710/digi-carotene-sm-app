@@ -1,85 +1,74 @@
-import { LearningFormField } from "@/components/growth/learning/LearningFormField";
-import {
-  BENCHMARK_LOOKBACK_DAYS,
-  BENCHMARK_WINDOW_DAYS,
-} from "@/constants/growth/learning/learning";
+import { LeadSelectField } from "@/components/leads/LeadSelectField";
+import { MoreDetails } from "@/components/leads/MoreDetails";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import {
+  BENCHMARK_LOOKBACK_DAYS,
+  BENCHMARK_METHOD_OPTIONS,
+  BENCHMARK_WINDOW_DAYS,
+} from "@/constants/growth/learning/learning";
+import { formatDay } from "@/utils/growth/learning/learningRange";
 
-// Method, window, look-back and minimum results for an auto benchmark
-export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) {
-  const { method, window_days, lookback_days, min_results } = values;
+const WINDOW_OPTIONS = BENCHMARK_WINDOW_DAYS.map((days) => ({ value: String(days), label: `${days} days` }));
+const LOOKBACK_OPTIONS = BENCHMARK_LOOKBACK_DAYS.map((days) => ({ value: String(days), label: `Last ${days} days` }));
+
+// How Auto works out the targets: which periods it used, and the settings to change that
+export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled }) {
+  const isTooShort = preview.status === "insufficient_data";
+  const periods = preview.windows.map((period) => `${formatDay(period.start)} to ${formatDay(period.end)}`);
 
   return (
-    <section className="space-y-4 raised-card p-4">
-      <div>
-        <h3 className="text-sm font-semibold text-foreground">
-          Auto settings
-        </h3>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Built from this campaign’s own best periods.
+    <div className="space-y-4">
+      {isTooShort ? (
+        <p>
+          There is not enough history for Auto yet.{" "}
+          <Button type="button" variant="link" size="inline" onClick={() => onFieldChange("mode", "manual")}>
+            Type the targets in
+          </Button>
         </p>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <LearningFormField label="Method">
-          <Select value={method} onValueChange={(value) => onFieldChange("method", value)}>
-            <SelectTrigger className="w-full" aria-label="Method">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="z-[90]">
-              <SelectItem value="top3">Average of top 3</SelectItem>
-              <SelectItem value="best">Single best window</SelectItem>
-              <SelectItem value="p80">80th percentile</SelectItem>
-            </SelectContent>
-          </Select>
-        </LearningFormField>
-        <LearningFormField label="Window length">
-          <Select value={String(window_days)} onValueChange={(value) => onFieldChange("window_days", Number(value))}>
-            <SelectTrigger className="w-full" aria-label="Window length">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="z-[90]">
-              {BENCHMARK_WINDOW_DAYS.map((days) => (
-                <SelectItem key={days} value={String(days)}>
-                  {days} days
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </LearningFormField>
-        <LearningFormField label="Look back">
-          <Select value={String(lookback_days)} onValueChange={(value) => onFieldChange("lookback_days", Number(value))}>
-            <SelectTrigger className="w-full" aria-label="Look back">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="z-[90]">
-              {BENCHMARK_LOOKBACK_DAYS.map((days) => (
-                <SelectItem key={days} value={String(days)}>
-                  Last {days} days
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </LearningFormField>
-        <LearningFormField label="Min results / window" htmlFor="bench-min">
+      ) : (
+        <p>
+          Its best periods: {periods.join(", ")}. Chosen out of {preview.eligible}.
+        </p>
+      )}
+
+      <MoreDetails label="How the best periods are chosen">
+        <LeadSelectField
+          label="Use"
+          value={values.method}
+          onChange={(method) => method && onFieldChange("method", method)}
+          options={BENCHMARK_METHOD_OPTIONS}
+          disabled={disabled}
+        />
+        <LeadSelectField
+          label="Length of a period"
+          value={String(values.window_days)}
+          onChange={(days) => days && onFieldChange("window_days", Number(days))}
+          options={WINDOW_OPTIONS}
+          disabled={disabled}
+        />
+        <LeadSelectField
+          label="Look back"
+          value={String(values.lookback_days)}
+          onChange={(days) => days && onFieldChange("lookback_days", Number(days))}
+          options={LOOKBACK_OPTIONS}
+          disabled={disabled}
+        />
+        <div className="space-y-2">
+          <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Fewest conversions in a period</Label>
           <Input
-            id="bench-min"
+            id="benchmark-min-results"
             type="number"
             min={1}
-            value={min_results}
-            onChange={(e) => onFieldChange("min_results", Number(e.target.value) || 1)}
+            inputMode="numeric"
+            value={values.min_results}
+            disabled={disabled}
+            onChange={(event) => onFieldChange("min_results", Number(event.target.value) || 1)}
           />
-        </LearningFormField>
-      </div>
-      {previewStatus === "insufficient_data" ? (
-        <div className="rounded-xl border border-attention-line bg-attention-soft px-3 py-2.5 text-sm text-attention-text">
-          Not enough history for auto yet.{" "}
-          <Button type="button" variant="link" size="inline" onClick={() => onFieldChange("mode", "manual")}>
-            Switch to Manual
-          </Button>
         </div>
-      ) : null}
-    </section>
+      </MoreDetails>
+    </div>
   );
 }

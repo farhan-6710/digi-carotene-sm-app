@@ -61,7 +61,7 @@ describe("formatDay / rangeNote", () => {
   });
 
   test("explains an old last day", () => {
-    expect(rangeNote("2020-03-05")).toContain("Ranges count back from 5 Mar 2020");
-    expect(rangeNote(null)).toContain("The range changes current numbers only.");
+    expect(rangeNote("2020-03-05")).toContain("5 Mar 2020, the last day with numbers");
+    expect(rangeNote(null)).toBe("Up to the newest day.");
   });
 });

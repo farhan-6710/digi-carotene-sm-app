@@ -16,6 +16,7 @@ export function toPostRow(post) {
   return {
     id: post.id,
     caption: post.caption,
+    postedAt: post.created_at,
     mediaType: mapDbMediaTypeToUi(post.media_type),
     reach: post.reach,
     views: post.impressions,

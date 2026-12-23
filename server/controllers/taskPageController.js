@@ -32,7 +32,7 @@ async function findTask(supabase, column, value) {
   return data && toTask(data);
 }
 
-// Get one task or subtask, by its id or by a key such as DC-12. A subtask comes with the id and title of its parent,
+// Get one task or subtask, by its id or by a key such as DC-12. A subtask comes with the id, key and title of its parent,
 // and only those who may open the parent may open it. A client gets only what the client portal shows
 export async function getTask(req, res) {
   const { idOrKey } = req.params;
@@ -48,7 +48,12 @@ export async function getTask(req, res) {
   const parent = task.parent_id ? await findTask(supabase, "id", task.parent_id) : null;
   if (task.parent_id && !parent) return res.status(404).json(NOT_FOUND);
   if (member && !mayOpenTask(parent ?? task, member)) return res.status(404).json(NOT_FOUND);
-  res.json({ ...(member ? task : toClientTask(task)), parent: parent && { id: parent.id, title: parent.title } });
+  const { id, title, key } = parent ?? {};
+  res.json(
+    member
+      ? { ...task, parent: parent && { id, title, key } }
+      : { ...toClientTask(task), parent: parent && { id, title } },
+  );
 }
 
 // Get the subtasks of a task, oldest first

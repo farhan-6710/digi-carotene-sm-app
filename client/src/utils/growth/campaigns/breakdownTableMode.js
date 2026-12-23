@@ -1,26 +1,12 @@
-// Which demographic split a metrics table shows. Age + gender is two-dimensional; placement wins over age / gender
-// for the title. Without a split the table uses `defaultColumns`
-export function getBreakdownTableMode(breakdowns, showDemographicBreakdown, defaultColumns) {
-  const effectiveBreakdowns = showDemographicBreakdown ? breakdowns : [];
-  const hasAge = effectiveBreakdowns.includes("age");
-  const hasGender = effectiveBreakdowns.includes("gender");
-  const hasPlacement = effectiveBreakdowns.includes("placement");
-  const isBreakdown = hasAge || hasGender || hasPlacement;
-  const isTwoDimensional = hasAge && hasGender;
-
-  let leadingColumns = defaultColumns;
-  if (isTwoDimensional) leadingColumns = [{ label: "Age" }, { label: "Gender" }];
-  else if (hasAge) leadingColumns = [{ label: "Age" }];
-  else if (hasGender) leadingColumns = [{ label: "Gender" }];
-  else if (hasPlacement) leadingColumns = [{ label: "Placement" }];
+// How the table of days is split. Age and gender together give two first columns. Without a split: the days
+export function getBreakdownTableMode(breakdowns) {
+  const labels = breakdowns.includes("placement")
+    ? ["Placement"]
+    : [breakdowns.includes("age") && "Age", breakdowns.includes("gender") && "Gender"].filter(Boolean);
 
   return {
-    hasAge,
-    hasGender,
-    hasPlacement,
-    isBreakdown,
-    isTwoDimensional,
-    leadingColumns,
-    breakdownTitle: hasPlacement ? "Placement" : "Age & gender",
+    isBreakdown: labels.length > 0,
+    leadingColumns: (labels.length > 0 ? labels : ["Date"]).map((label) => ({ label })),
+    title: labels.length > 0 ? `By ${labels.join(" and ").toLowerCase()}` : "Day by day",
   };
 }

@@ -180,7 +180,7 @@ describe("connecting", () => {
     const failing = (url) => (url.pathname.endsWith("/campaigns") ? { error: { code: 1, message: "Try later." } } : meta(url));
     const calls = fakeProviders({ supabase: database(savedMeta), meta: failing });
     expect(lastLine(await keep(connectAd(META)))).toEqual({
-      error: "Try later. The account is saved. Use Refetch to load its numbers.",
+      error: 'Try later. The account is saved. Use "Update numbers" on its page to load them.',
     });
     expect(writes(calls)).toHaveLength(1);
   });

@@ -68,22 +68,19 @@ export function gapToStatus(gap, volumeOk) {
   return "off_track";
 }
 
-export function formatGapPercent(gap) {
+// The gap in words: "5% better", "32% worse" or "as it should be"
+export function formatGap(gap) {
   if (gap === null) return "—";
-  const pct = Math.round(gap * 100);
-  const sign = pct > 0 ? "+" : "";
-  return `${sign}${pct}%`;
+  const percent = Math.round(Math.abs(gap) * 100);
+  if (percent === 0) return "as it should be";
+  return `${percent}% ${gap > 0 ? "better" : "worse"}`;
 }
 
-export function gapStatusLabel(status) {
-  switch (status) {
-    case "on_track":
-      return "On track";
-    case "below":
-      return "Below";
-    case "off_track":
-      return "Off track";
-    case "not_enough_data":
-      return "Not enough data";
-  }
-}
+const GAP_STATUS_LABELS = {
+  on_track: "On track",
+  below: "A bit behind",
+  off_track: "Far behind",
+  not_enough_data: "Not enough data",
+};
+
+export const gapStatusLabel = (status) => GAP_STATUS_LABELS[status];

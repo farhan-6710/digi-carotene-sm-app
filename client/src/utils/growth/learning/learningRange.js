@@ -33,11 +33,8 @@ export function formatDay(iso) {
   return year === thisYear ? label : `${label} ${year}`;
 }
 
+// Which day the chosen days count back from
 export function rangeNote(end) {
-  const lead = "Select a KPI card to change the chart.";
-  const tail = "The benchmark stays on the full history.";
-  if (!end || end >= addDays(new Date().toISOString().slice(0, 10), -1)) {
-    return `${lead} The range changes current numbers only. ${tail}`;
-  }
-  return `${lead} Ranges count back from ${formatDay(end)}, the last day with results. ${tail}`;
+  if (!end || end >= addDays(new Date().toISOString().slice(0, 10), -1)) return "Up to the newest day.";
+  return `Up to ${formatDay(end)}, the last day with numbers.`;
 }

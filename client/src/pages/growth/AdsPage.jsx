@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
-import { CampaignResults } from "@/components/growth/campaigns/CampaignResults";
+import { AdAccountResults } from "@/components/growth/campaigns/AdAccountResults";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
@@ -23,7 +23,7 @@ import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 const NO_ROWS = [];
 
-// The numbers of all campaigns of one ad account
+// The ads of one account: what was spent, what it brought and which campaign needs attention
 export function AdsPage() {
   const { headings } = useContext(GrowthPortalContext);
   const { range, periodProps } = useGrowthDateRange();
@@ -39,7 +39,7 @@ export function AdsPage() {
     enabled: Boolean(accountId),
   });
 
-  // Fetch the targets for the learning columns. Without them the table still works
+  // Fetch the benchmarks of the campaigns. Without them each campaign is compared with a usual day
   const benchmarks = useQuery({
     queryKey: QUERY_KEYS.ACTIVE_BENCHMARKS(accountId),
     queryFn: () => fetchActiveBenchmarks(accountId),
@@ -52,29 +52,27 @@ export function AdsPage() {
     <PageContent>
       <PageHeader
         heading={headings.ads}
-        description="Track paid performance across Meta and Google Ads."
         actions={
-          hasAccounts ? (
-            <>
-              <GrowthAdAccountSelect />
-              {activeAccount ? (
-                <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
-              ) : null}
-              <PeriodPicker {...periodProps} size="default" />
-            </>
+          activeAccount ? (
+            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
           ) : null
         }
+        tabs={<GrowthTabs activeId="ads" />}
       />
 
-      <GrowthTabs activeId="ads" />
-
       {activeAccount ? (
-        <GrowthStaleDataBanner
-          lastSyncedAt={activeAccount.last_synced_at}
-          isStale={isSyncStale(activeAccount.last_synced_at)}
-          onRefetch={() => refetchAd(activeAccount)}
-          refetchDisabled={modalProps.open}
-        />
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <GrowthAdAccountSelect />
+            <PeriodPicker {...periodProps} size="default" />
+          </div>
+          <GrowthStaleDataBanner
+            lastSyncedAt={activeAccount.last_synced_at}
+            isStale={isSyncStale(activeAccount.last_synced_at)}
+            onRefetch={() => refetchAd(activeAccount)}
+            refetchDisabled={modalProps.open}
+          />
+        </div>
       ) : null}
 
       <GrowthRefetchModal {...modalProps} />
@@ -89,7 +87,7 @@ export function AdsPage() {
           <GrowthNoAccountsEmpty accountKind="ads" />
         )
       ) : campaigns.isLoadingError ? null : (
-        <CampaignResults
+        <AdAccountResults
           days={campaigns.data ?? NO_ROWS}
           benchmarks={benchmarks.data ?? NO_ROWS}
           adAccountId={accountId}

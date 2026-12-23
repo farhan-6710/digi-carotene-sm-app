@@ -4,6 +4,7 @@ import {
   BENCHMARK_DEFAULT_METHOD,
   BENCHMARK_DEFAULT_MIN_RESULTS,
   BENCHMARK_DEFAULT_WINDOW_DAYS,
+  LEARNING_RATIO_KPI_KEYS,
 } from "@/constants/growth/learning/learning";
 import { kpisFromMetricRows, readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
 
@@ -22,6 +23,13 @@ export function benchmarkPreviewRow(key, current7d, previewValues, direction) {
   const current = readKpiValue(current7d, key);
   const { range, target, gap } = compareWithTarget(key, current, previewValues, direction);
   return { current, freqRange: range, target, gap };
+}
+
+// A saved target as it stands in its field: a rate as a percentage. null: an empty field
+export function typedTarget(targets, key) {
+  const target = readKpiValue(targets, key);
+  if (target === null || !LEARNING_RATIO_KPI_KEYS.has(key)) return target;
+  return Number((target * 100).toFixed(4));
 }
 
 // What is sent to the server: auto-only fields are cleared for manual / client targets

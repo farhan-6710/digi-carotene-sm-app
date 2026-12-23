@@ -1,56 +1,49 @@
 import {
   formatCompact,
+  formatConversions,
   formatCpm,
   formatCurrency,
   formatFrequency,
   formatPercent,
 } from "@/utils/growth/shared/formatters";
 
-const METRIC_COL_MIN_PX = 128;
+// The narrowest a column may be
+const METRIC_PX = 100;
+const NAME_PX = 220;
+const SHORT_NAME_PX = 96;
+const TABLE_PADDING_PX = 40;
+const GAP_PX = 16;
 
-const LEADING_COL_PX = 136;
-
-const TABLE_PAD_PX = 48;
-
-// Matches Tailwind `gap-4` on daily metric header/rows
-const GRID_GAP_PX = 16;
-
-// Unlimited metric columns via inline grid-template (avoids Tailwind purge). Fixed px tracks only — header and body
-// are separate grids; `max-content` / content-based fr sizing makes them diverge (wide labels vs short numbers)
-export function dailyMetricsGridLayout(metricCount, leadingCols = 1) {
-  const n = Math.max(metricCount, 1);
-  const leading =
-    leadingCols === 2
-      ? `${LEADING_COL_PX}px ${LEADING_COL_PX}px`
-      : `${LEADING_COL_PX}px`;
-  const metrics = `repeat(${n}, ${METRIC_COL_MIN_PX}px)`;
-  const totalCols = leadingCols + n;
+// The columns of a table of numbers: the first ones say what the row is, one number each follows. They share the free
+// width, and scroll sideways when there are too many. isNamed: the first column is a long name, not a date
+export function metricsGridLayout(leadingCount, metricCount, isNamed = false) {
+  const firstPx = isNamed ? NAME_PX : SHORT_NAME_PX;
+  const widths = [firstPx, ...Array(leadingCount - 1).fill(SHORT_NAME_PX), ...Array(metricCount).fill(METRIC_PX)];
 
   return {
-    gridClass: "grid",
+    // The header and every row are separate grids, so no width may depend on the text in it
     gridStyle: {
-      gridTemplateColumns: `${leading} ${metrics}`,
+      gridTemplateColumns: widths.map((px, index) => `minmax(${px}px, ${isNamed && index === 0 ? 2 : 1}fr)`).join(" "),
     },
-    contentMinWidthPx:
-      leadingCols * LEADING_COL_PX +
-      n * METRIC_COL_MIN_PX +
-      Math.max(0, totalCols - 1) * GRID_GAP_PX +
-      TABLE_PAD_PX,
+    contentMinWidthPx: widths.reduce((sum, px) => sum + px, 0) + (widths.length - 1) * GAP_PX + TABLE_PADDING_PX,
   };
 }
 
-// Display text for one Meta daily-metrics column; CTR is derived from clicks / impressions
-export function formatMetaDailyCell(metrics, columnId, currencyCode) {
+// One number of an ad set, an ad or a day as text. A cost without conversions is a dash
+export function formatAdMetric(metrics, columnId, currencyCode) {
   const ctr = metrics.impressions
     ? Number(((metrics.clicks / metrics.impressions) * 100).toFixed(2))
     : 0;
 
   if (columnId === "spend") return formatCurrency(metrics.spend, currencyCode);
+  if (columnId === "cost_per_conversion") {
+    return metrics.conversions > 0 ? formatCpm(metrics.spend / metrics.conversions, currencyCode) : "—";
+  }
   if (columnId === "impressions") return formatCompact(metrics.impressions);
   if (columnId === "reach") return formatCompact(metrics.reach);
   if (columnId === "clicks") return formatCompact(metrics.clicks);
   if (columnId === "ctr") return formatPercent(ctr);
   if (columnId === "cpm") return formatCpm(metrics.cpm, currencyCode);
   if (columnId === "frequency") return formatFrequency(metrics.frequency);
-  return formatCompact(metrics.conversions);
+  return formatConversions(metrics.conversions);
 }

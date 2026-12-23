@@ -27,8 +27,8 @@ export function OpenTask({ idOrKey, isDrawer = false, onOpenForm, onDeleted }) {
   if (taskQuery.isLoadingError) return errorBanner;
   if (!task) return <DataTableEmpty picture="nothing-found" message="Task not found." />;
 
-  // Another task opens where this one is open. The parent of a subtask comes without a key
-  const buildPath = (other) => (isDrawer ? buildDrawerPath : buildTaskDetailPath)(other.key ?? other.id);
+  // Another task opens where this one is open
+  const buildPath = (other) => (isDrawer ? buildDrawerPath : buildTaskDetailPath)(other.key);
 
   // key: another task starts with fresh fields, so it never shows or saves what belongs to the last one
   const View = task.parent ? SubtaskView : TaskView;

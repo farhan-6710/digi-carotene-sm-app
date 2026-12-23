@@ -59,7 +59,7 @@ Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
-- **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
+- **Detail** (sheet `?task=DC-142` or its own page): the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), files (50 MB), blockers, comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
@@ -91,12 +91,15 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Social media and Ads
 
-- Numbers for Instagram, Facebook Pages, Meta Ads and Google Ads; **Refetch data** updates an account (90 days). Cancelling keeps the old numbers.
+- Numbers for Instagram, Facebook Pages, Meta Ads and Google Ads. **Update numbers** loads the last 90 days of an account again. Cancelling keeps the old numbers.
+- **Social media:** the overview compares the period with the same number of days before it, and shows one chart and the best posts. Posts shows which format works best, and every post with its numbers.
+- **Ads:** four numbers, the active campaigns that are far behind (Need attention), one chart and the campaigns. A campaign, an ad set and an ad have the same page with Overview and Learning.
+- **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
-- Gap to benchmark: on track from −10%, below from −25%, then off track. Frequency uses an ideal range.
+- Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
 - An SM executive's, editor's or client's benchmark waits for an admin or manager.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything.
-- Custom report: PDF for an organic or ad account, to download or to email to up to 10 addresses.
+- **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.
 
 ## Production plans and shoots
 

@@ -1,48 +1,51 @@
 import { AccountClientField } from "@/components/growth/accounts/AccountClientField";
-import { GrowthStaticComboBox } from "@/components/growth/shared/GrowthStaticComboBox";
-import { platformOptions } from "@/constants/growth/accounts/accounts";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { AccountTextField } from "@/components/growth/accounts/AccountTextField";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
+import { ORGANIC_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
+import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
-// Form fields of the organic account dialog
-export function OrganicAccountFields({ values, onFieldChange }) {
+// The fields of an Instagram account or Facebook Page
+export function OrganicAccountFields({ values, clientName, disabled, onFieldChange }) {
+  const isFacebook = values.platform === "facebook";
+  const platforms = ORGANIC_PLATFORM_ORDER.map((platform) => ({
+    id: platform,
+    label: PLATFORM_LABEL[platform],
+    icon: ORGANIC_PLATFORM_ICON[platform],
+    disabled,
+  }));
+
   return (
-    <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">
+    <>
+      <div className="space-y-2">
+        <p className="text-xs font-semibold text-muted-foreground">Platform</p>
+        <ViewSwitch
+          label="Platform"
+          items={platforms}
+          value={values.platform}
+          onChange={(platform) => onFieldChange("platform", platform)}
+        />
+      </div>
       <AccountClientField
         clientId={values.client_id}
-        clientName=""
-        placeholder="Select the client this account belongs to"
+        clientName={clientName}
+        disabled={disabled}
         onChange={(clientId) => onFieldChange("client_id", clientId)}
       />
-
-      <GrowthStaticComboBox
-        label="Platform"
-        value={values.platform}
-        options={platformOptions}
-        onChange={(value) =>
-          onFieldChange("platform", value)
-        }
-        placeholder="Select platform"
+      <AccountTextField
+        label="Account name"
+        value={values.account_name}
+        onChange={(name) => onFieldChange("account_name", name)}
+        placeholder="e.g. Bloom Skincare"
+        disabled={disabled}
       />
-
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Account name
-        <input
-          value={values.account_name}
-          onChange={(event) => onFieldChange("account_name", event.target.value)}
-          placeholder="e.g. Armario Pro"
-          className={formFieldClassName}
-        />
-      </label>
-
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Account ID
-        <input
-          value={values.account_id}
-          onChange={(event) => onFieldChange("account_id", event.target.value)}
-          placeholder="e.g. 17841400000000001"
-          className={formFieldClassName}
-        />
-      </label>
-    </div>
+      <AccountTextField
+        label={isFacebook ? "Page ID" : "Account ID"}
+        hint={`The long number from Meta, not the ${isFacebook ? "name of the Page" : "@name"}.`}
+        value={values.account_id}
+        onChange={(id) => onFieldChange("account_id", id)}
+        placeholder={isFacebook ? "e.g. 109250000000001" : "e.g. 17841400000000001"}
+        disabled={disabled}
+      />
+    </>
   );
 }

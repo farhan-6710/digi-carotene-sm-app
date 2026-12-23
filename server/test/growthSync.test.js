@@ -75,7 +75,7 @@ test("a Facebook Page has no Refetch", async () => {
   const calls = fakeProviders({ supabase: database({ ...INSTAGRAM, platform: "facebook" }) });
   const res = await syncOrganic();
   expect(res.statusCode).toBe(400);
-  expect(res.json().error).toContain("not available yet");
+  expect(res.json().error).toContain("always up to date");
   expect(calls.meta).toHaveLength(0);
 });
 

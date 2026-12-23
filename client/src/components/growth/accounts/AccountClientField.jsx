@@ -1,22 +1,17 @@
 import { ClientSelect } from "@/components/clients/ClientSelect";
 
-// Client picker for growth account dialogs; seeds the saved client so its name shows before search
-export function AccountClientField({ clientId, clientName, placeholder, onChange }) {
+// The client an account belongs to. clientName: the saved name, shown before the list of clients has loaded
+export function AccountClientField({ clientId, clientName, disabled, onChange }) {
   return (
-    <label className="block text-xs font-semibold text-muted-foreground">
-      Client
-      <div className="mt-2">
-        <ClientSelect
-          value={clientId}
-          onChange={onChange}
-          placeholder={placeholder}
-          seedClient={
-            clientId
-              ? { id: clientId, client_name: clientName }
-              : null
-          }
-        />
-      </div>
+    <label className="block space-y-2 text-xs font-semibold text-muted-foreground">
+      <span>Client *</span>
+      <ClientSelect
+        value={clientId}
+        onChange={onChange}
+        disabled={disabled}
+        placeholder="Whose account is it?"
+        seedClient={clientId && clientName ? { id: clientId, client_name: clientName } : null}
+      />
     </label>
   );
 }
