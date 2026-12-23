@@ -33,7 +33,13 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
           />
         </SheetHeader>
 
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+        {/* The keyboard starts here: the arrows scroll, and Enter can't change an approval by accident */}
+        <div
+          role="group"
+          aria-label="Details and approvals"
+          tabIndex={0}
+          className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+        >
           <ContentDetails content={content} plan={plan} />
 
           <section className="border-t pt-5">
@@ -50,24 +56,26 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
               ))}
             </ul>
             {/* This room stays when nothing is in it, so that an answer does not move the switches above */}
-            <div className="min-h-16">
-              {access.changesRejected && isRejectedNow ? (
-                <p className="mb-3 text-muted-foreground">
-                  Ask what has to change and edit the content. Whoever rejected it then approves it above.
-                </p>
-              ) : null}
-              <ContentShootButton content={content} access={access} />
-              {access.isTeam && content.moved_to_post_id ? (
-                <Button asChild variant="outline" size="sm">
-                  <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
-                </Button>
-              ) : null}
-            </div>
+            {access.isTeam ? (
+              <div className="min-h-16">
+                {access.changesRejected && isRejectedNow ? (
+                  <p className="mb-3 text-muted-foreground">
+                    Ask what has to change and edit the content. Whoever rejected it then approves it above.
+                  </p>
+                ) : null}
+                <ContentShootButton content={content} access={access} />
+                {content.moved_to_post_id ? (
+                  <Button asChild variant="outline" size="sm">
+                    <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
           </section>
         </div>
 
         {access.isTeam || access.ownApprovals.length > 0 ? (
-          <SheetFooter className="mt-0 min-h-16 flex-wrap items-center py-3">
+          <SheetFooter className="mt-0 min-h-17 flex-wrap items-center py-3">
             {access.isTeam ? (
               <div className="mr-auto flex gap-2">
                 <Button type="button" variant="outline" onClick={onEdit}>

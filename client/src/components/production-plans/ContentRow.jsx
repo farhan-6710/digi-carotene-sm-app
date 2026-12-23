@@ -41,7 +41,7 @@ export function ContentRow({ content, plan, number, access, onOpen, isSelected, 
       ) : (
         <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{number}</span>
       )}
-      <div className="grid min-w-0 flex-1 items-center gap-x-6 gap-y-2.5 lg:grid-cols-[minmax(0,1fr)_15rem_13.5rem]">
+      <div className="grid min-w-0 flex-1 items-center gap-x-6 gap-y-2.5 lg:grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_15rem_13.5rem]">
         <div className="min-w-0">
           {/* The button covers the whole row. What can be clicked by itself stands above it */}
           <button
@@ -56,8 +56,11 @@ export function ContentRow({ content, plan, number, access, onOpen, isSelected, 
             <p className="mt-1.5 line-clamp-2 text-muted-foreground wrap-anywhere">{content.context_description}</p>
           ) : null}
         </div>
-        <StatusLabel {...getContentStatus(content, access)} className={cn(isRejectedNow && "text-destructive")} />
-        <div className="relative z-10 flex w-fit empty:hidden lg:justify-self-end">
+        <StatusLabel
+          {...getContentStatus(content, access)}
+          className={cn("lg:col-start-1 xl:col-start-2", isRejectedNow && "text-destructive")}
+        />
+        <div className="relative z-10 flex w-fit empty:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end xl:col-start-3 xl:row-span-1">
           <ContentApprovalButtons content={content} access={access} size="sm" />
           {isOpenContent(content) ? <ContentShootButton content={content} access={access} /> : null}
           {access.isTeam && content.moved_to_post_id ? (

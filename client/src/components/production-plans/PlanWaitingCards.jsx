@@ -17,13 +17,14 @@ export function PlanWaitingCards({ contents, access, show }) {
 
   const approvalCards = approvals.map(({ id, name, label }) => {
     const isOwn = access.ownApprovals.includes(name);
-    const person = isOwn ? `you${hasSeveralRoles ? ` as ${label.toLowerCase()}` : ""}` : label.toLowerCase();
+    const ownLabel = hasSeveralRoles ? `You as ${id}` : "Waiting for you";
     const approved = open.filter((content) => content[name] === "approved").length;
     return {
       id,
-      label: `Waiting for ${person}`,
+      // Short enough for one line in a narrow card, so that all numbers stand at the same height
+      label: isOwn ? ownLabel : label,
       value: <span className={isOwn && counts[id] > 0 ? "text-attention-text" : undefined}>{counts[id]}</span>,
-      description: `${approved} of ${open.length} approved`,
+      description: `waiting, ${approved} of ${open.length} approved`,
     };
   });
 

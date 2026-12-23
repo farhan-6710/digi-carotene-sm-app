@@ -25,6 +25,5 @@ export function useContentSelection(contents) {
     selectedIds,
     toggleContentSelected,
     toggleSelectAllEligible,
-    clearSelection: useCallback(() => setTicked([]), []),
   };
 }
