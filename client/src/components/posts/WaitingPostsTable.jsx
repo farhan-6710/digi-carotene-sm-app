@@ -18,7 +18,7 @@ export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }
   const { emptyMessage, ...texts } = WAITING_POSTS_TEXTS[show];
 
   return (
-    <>
+    <div className="space-y-4">
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
       {posts.isLoadingError ? null : (
         <PostsTable
@@ -29,6 +29,6 @@ export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }
           actions={<PostsFilters projects={projects} filters={filters} />}
         />
       )}
-    </>
+    </div>
   );
 }
