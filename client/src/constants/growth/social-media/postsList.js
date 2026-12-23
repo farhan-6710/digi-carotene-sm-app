@@ -20,7 +20,9 @@ export const FACEBOOK_POST_NUMBERS = [
   { id: "engagementRate", label: "Interactions", format: compact("engagementRate") },
 ];
 
-export const INSTAGRAM_POSTS_GRID = "grid-cols-[minmax(0,1fr)_repeat(6,5.25rem)]";
+// Narrower number columns on a tablet, so the caption keeps its room
+export const INSTAGRAM_POSTS_GRID =
+  "grid-cols-[minmax(0,1fr)_repeat(5,3.75rem)_4.75rem] gap-x-2 xl:grid-cols-[minmax(0,1fr)_repeat(6,5.25rem)] xl:gap-x-4";
 export const FACEBOOK_POSTS_GRID = "grid-cols-[minmax(0,1fr)_repeat(4,6rem)]";
 
 export const FORMAT_FILTER_OPTIONS = [

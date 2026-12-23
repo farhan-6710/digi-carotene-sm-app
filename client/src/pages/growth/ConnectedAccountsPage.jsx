@@ -46,11 +46,11 @@ export function ConnectedAccountsPage() {
     clientNames: new Map((clients.data ?? []).map((client) => [client.id, client.client_name])),
   });
 
-  // A number that needs a list that did not load is unknown
-  const isUnknown = { social: !social.data, ads: !ads.data };
+  // Whether a card needs a list that did not load. Then its number is unknown, and its accounts are not shown
+  const isMissing = (cardId) => (cardId !== "ads" && !social.data) || (cardId !== "social" && !ads.data);
   const cards = CARDS.map((card) => ({
     ...card,
-    value: (isUnknown[card.id] ?? (isUnknown.social || isUnknown.ads)) ? "—" : filterAccountRows(rows, card.id).length,
+    value: isMissing(card.id) ? "—" : filterAccountRows(rows, card.id).length,
     href: card.id === "all" ? CONNECTED_ACCOUNTS_PATH : `${CONNECTED_ACCOUNTS_PATH}?show=${card.id}`,
     isActive: card.id === show,
   }));
@@ -74,7 +74,7 @@ export function ConnectedAccountsPage() {
       }
     >
       <StatsCards cards={cards} isLoading={isLoading} />
-      {social.isLoadingError && ads.isLoadingError ? null : (
+      {!isLoading && isMissing(show) ? null : (
         <div className="min-h-dvh">
           <AccountsTable
             title={CARDS.find((card) => card.id === show).label}

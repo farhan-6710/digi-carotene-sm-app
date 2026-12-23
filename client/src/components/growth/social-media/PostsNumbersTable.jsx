@@ -25,7 +25,7 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
 
   const chosenFormat = isFacebook ? "all" : format;
   const shown = sortPosts(filterPosts(posts, { search, format: chosenFormat }), order);
-  const isFiltered = posts.length > 0;
+  const hasPosts = posts.length > 0;
   const orders = [
     { value: "newest", label: "Newest first" },
     ...numbers.map(({ id, label }) => ({ value: id, label: `Most ${label.toLowerCase()}` })),
@@ -39,9 +39,9 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
       gridClass={gridClass}
       columns={[{ label: "Post" }, ...numbers.map(({ label }) => ({ label, align: "right" }))]}
       isEmpty={shown.length === 0}
-      emptyPicture={isFiltered ? "nothing-found" : "no-posts"}
+      emptyPicture={hasPosts ? "nothing-found" : "no-posts"}
       emptyMessage={
-        isFiltered
+        hasPosts
           ? "No posts match. Change the search or the filters."
           : "No posts in this period. Choose another period."
       }
