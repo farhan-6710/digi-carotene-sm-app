@@ -3,34 +3,39 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { ProductionPlanContentsSection } from "@/components/production-plans/ProductionPlanContentsSection";
-import { ProductionPlanDetailActions } from "@/components/production-plans/ProductionPlanDetailActions";
-import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
+import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
+import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
+import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
+import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
+import { ProductionPlanSkeleton } from "@/components/production-plans/ProductionPlanSkeleton";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
+import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useDraftPlanContent } from "@/hooks/production-plans/useDraftPlanContent";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
-import { canGenerateShareLink } from "@/utils/share/shareAccess";
+import { createPlanShareLink } from "@/services/share/shareService";
+import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
 import { goBack } from "@/utils/shared/goBack";
+import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
 const back = { to: PLANS_PATH, label: "Back to plans" };
 
-// A production plan: its details and its contents
+// A production plan: its facts, whose turn it is, and its contents
 export function ProductionPlanDetailPage() {
   const { planId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
   const { teamRole, teamMemberId } = useAuth();
-  const canEditPlan = can("productionPlans.update");
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const draft = useDraftPlanContent(planId);
+
+  // The open form: "plan", "content" (a new one) or null
+  const [openForm, setOpenForm] = useState(null);
+  const closeForm = () => setOpenForm(null);
 
   // Fetch the plan with its contents
   const planQuery = useQuery({
@@ -41,7 +46,7 @@ export function ProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (planQuery.isPending) return <ProductionPlanSkeleton back={back} />;
 
   if (!plan) {
     return (
@@ -56,32 +61,42 @@ export function ProductionPlanDetailPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="Review plan details and manage individual content with approval status."
         back={back}
         actions={
-          <ProductionPlanDetailActions
+          <ProductionPlanActions
             plan={plan}
-            canEditPlan={canEditPlan}
-            canShare={canGenerateShareLink(teamRole, teamMemberId, plan.manager_id)}
-            onEditPlan={() => setIsFormOpen(true)}
-            onAddContent={draft.startDraft}
+            onAddContent={() => setOpenForm("content")}
+            onEdit={() => setOpenForm("plan")}
+            onDeleted={() => goBack(navigate, location, PLANS_PATH)}
           />
         }
       />
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <ProductionPlanSummaryCard plan={plan} />
-      <ProductionPlanContentsSection plan={plan} draft={draft} />
+      <ProductionPlanSummaryCard
+        plan={plan}
+        isTeamView
+        shareButton={
+          canGenerateShareLink(teamRole, teamMemberId, plan.manager_id) ? (
+            <ShareLinkButton
+              canShare
+              createShareLink={() => createPlanShareLink(plan.id)}
+              buildPath={buildSharedPlanPath}
+            />
+          ) : null
+        }
+      />
+      <ProductionPlanContentsList
+        plan={plan}
+        contents={plan.contents}
+        access={getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan)}
+        hasMove={can("posts.create")}
+        emptyAction={{ label: "Add content", onClick: () => setOpenForm("content") }}
+      />
 
-      {canEditPlan ? (
-        <ProductionPlanFormDialog
-          plan={plan}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, PLANS_PATH)}
-        />
-      ) : null}
+      {openForm === "plan" ? <ProductionPlanFormSheet plan={plan} onClose={closeForm} /> : null}
+      {openForm === "content" ? <ContentFormSheet plan={plan} content={null} onClose={closeForm} /> : null}
     </PageContent>
   );
 }

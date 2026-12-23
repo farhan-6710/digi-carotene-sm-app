@@ -5,8 +5,17 @@ import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
 import { TaskProjectSelect } from "@/components/tasks/TaskProjectSelect";
 import { toBulkValues, EMPTY_PICK_STATE } from "@/utils/tasks/taskBulkValues";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DatePicker } from "@/components/shared/DatePicker";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Input } from "@/components/ui/input";
+import { showToast } from "@/utils/shared/showToast";
+
+const MISSING_MESSAGES = {
+  assignee: "Pick a person.",
+  reviewer: "Pick a person.",
+  project: "Pick a project.",
+  due: "Pick a date, or a number of days from -365 to 365.",
+};
 
 // One question for all selected tasks: a person, a project or a due date. Show it only while there is something to pick
 export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) {
@@ -19,15 +28,15 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
   return (
     <ConfirmDialog
       open
-      onOpenChange={(open) => (open ? undefined : onClose())}
-      title={`${BULK_PICK_TITLES[kind]} for ${count} ${count === 1 ? "task" : "tasks"}`}
-      description={kind === "due" ? "Closed tasks keep their date." : "Tasks you cannot change are skipped and listed after."}
+      onOpenChange={onClose}
+      title={`${BULK_PICK_TITLES[kind]} ${count} ${count === 1 ? "task" : "tasks"}`}
+      description={kind === "due" ? "Closed tasks keep their date." : "Tasks that you may not change stay as they are. You see which ones."}
       confirmLabel="Apply"
       loading={isSaving}
-      onConfirm={() => values && onApply(values)}
+      onConfirm={() => (values ? onApply(values) : showToast("error", MISSING_MESSAGES[kind]))}
     >
       {kind === "assignee" ? (
-        <ViewSwitch label="Assignee mode" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
+        <ViewSwitch label="How to assign" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
       ) : null}
       {picksPerson ? (
         <TeamMemberSelect
@@ -40,11 +49,11 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       {kind === "project" ? <TaskProjectSelect value={state.projectKey} onChange={(projectKey) => patch({ projectKey })} /> : null}
       {kind === "due" ? (
         <>
-          <ViewSwitch label="Due mode" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
+          <ViewSwitch label="How to change the date" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
           {state.dueMode === "set" ? (
-            <Input type="date" value={state.date} onChange={(event) => patch({ date: event.target.value })} />
+            <DatePicker value={state.date} onChange={(date) => patch({ date })} disabled={isSaving} />
           ) : (
-            <Input inputMode="numeric" placeholder="Days, e.g. +3 or -2" value={state.shift} onChange={(event) => patch({ shift: event.target.value })} />
+            <Input aria-label="Days" inputMode="numeric" placeholder="Days, such as +3 or -2" value={state.shift} onChange={(event) => patch({ shift: event.target.value })} />
           )}
         </>
       ) : null}

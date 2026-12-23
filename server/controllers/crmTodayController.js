@@ -8,7 +8,9 @@ import { getTeamMember } from "../lib/signedInUser";
 function getFollowUps(supabase, { ownerId, day, isPicked }) {
   const query = supabase
     .from("lead_follow_ups")
-    .select("id, lead_id, follow_up_date, follow_up_time, note, due_at, lead:leads!inner ( name, phone_e164, stage )")
+    .select(
+      "id, lead_id, follow_up_date, follow_up_time, note, due_at, owner_id, lead:leads!inner ( name, phone_e164, stage )",
+    )
     .is("lead.deleted_at", null)
     .eq("status", "pending")
     .lte("due_at", `${day}T23:59:59.999+05:30`);
@@ -33,7 +35,7 @@ function getNewLeads(supabase, ownerId) {
 function getMeetings(supabase, { ownerId, day }) {
   const query = supabase
     .from("lead_meetings")
-    .select("id, lead_id, title, from_time, lead:leads!inner ( name, phone_e164, stage )")
+    .select("id, lead_id, title, description, from_time, owner_id, lead:leads!inner ( name, phone_e164, stage )")
     .is("lead.deleted_at", null)
     .eq("from_date", day)
     .neq("status", "completed");

@@ -12,7 +12,11 @@ export function AuditLogPage() {
   if (!canCrm("viewAuditLog")) return <Navigate to={GENERAL_SETTINGS_PATH} replace />;
 
   return (
-    <PageLayout heading="Settings" description="Who changed what, and when." tabs={<SettingsTabs activeId="audit-log" />}>
+    <PageLayout
+      heading="Settings"
+      description="Who changed what on leads and clients, also with an import, export or bulk action. Kept for 2 years."
+      tabs={<SettingsTabs activeId="audit-log" />}
+    >
       <AuditLogPanel />
     </PageLayout>
   );

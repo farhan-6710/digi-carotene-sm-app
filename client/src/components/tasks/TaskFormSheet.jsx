@@ -1,0 +1,88 @@
+import { useMemo, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { FormSheet } from "@/components/shared/FormSheet";
+import { TaskFormFields } from "@/components/tasks/TaskFormFields";
+import { TaskFormMoreFields } from "@/components/tasks/TaskFormMoreFields";
+import { TaskLateConfirm } from "@/components/tasks/TaskLateConfirm";
+import { useTaskProjects } from "@/hooks/tasks/useTaskProjects";
+import { createTask, updateTask } from "@/services/tasks/tasksService";
+import { parseProjectKey } from "@/utils/projects/projectKindUtils";
+import { showToast } from "@/utils/shared/showToast";
+import { refreshTasks } from "@/utils/tasks/refreshTasks";
+import {
+  applyTaskFormFieldChange,
+  emptyTaskFormValues,
+  isFormDuePast,
+  taskToFormValues,
+  toTaskData,
+} from "@/utils/tasks/taskFormUtils";
+import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectUtils";
+
+// Adds or edits a task: the needed fields first, the rest under "More details". task: null adds a new one, on the
+// project of projectKey if there is one. Show it only while it is open
+export function TaskFormSheet({ task, projectKey = "", onClose }) {
+  const queryClient = useQueryClient();
+  // The version of the task is kept as it was when the form opened, so a save can't hide what someone else changed since
+  const [savedValues] = useState(() =>
+    task ? taskToFormValues(task) : { ...emptyTaskFormValues(), projectKey },
+  );
+  const [values, setValues] = useState(savedValues);
+  const [isAskingLate, setIsAskingLate] = useState(false);
+
+  // The people of the chosen project, who can be assigned. null without a project
+  const { projects } = useTaskProjects();
+  const chosen = parseProjectKey(values.projectKey);
+  const project = chosen ? projects[chosen.kind].find((item) => item.id === chosen.id) : undefined;
+  const projectMemberIds = useMemo(() => (project ? getProjectAssociatedMemberIds(project) : null), [project]);
+
+  // Save the task using the tasks API
+  const saveMutation = useMutation({
+    mutationFn: (data) => (task ? updateTask(task.id, { ...data, version: values.version }) : createTask(data)),
+    onSuccess: async (_answer, data) => {
+      showToast("success", `"${data.title}" ${task ? "updated" : "added"}.`);
+      await refreshTasks(queryClient);
+      onClose();
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = saveMutation.isPending;
+  const taskData = toTaskData(values);
+
+  // A new task whose due time has passed is asked first. It is still allowed
+  function save() {
+    if (!taskData.ok) return;
+    if (!task && isFormDuePast(values, new Date())) setIsAskingLate(true);
+    else saveMutation.mutate(taskData.value);
+  }
+
+  const fieldProps = {
+    values,
+    projectMemberIds,
+    onFieldChange: (field, value) => setValues((current) => applyTaskFormFieldChange(current, field, value)),
+    disabled: isSaving,
+  };
+
+  return (
+    <>
+      <FormSheet
+        title={task ? "Edit task" : "Add a task"}
+        description={task ? `${task.key} · ${task.title}` : "Work for someone, on a project. The team can follow it."}
+        hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
+        isSaving={isSaving}
+        canSave={taskData.ok}
+        saveLabel={task ? "Save" : "Add task"}
+        onSave={save}
+        onClose={onClose}
+      >
+        <TaskFormFields {...fieldProps} />
+        <TaskFormMoreFields {...fieldProps} isEditing={task !== null} />
+      </FormSheet>
+      <TaskLateConfirm
+        open={isAskingLate}
+        onOpenChange={setIsAskingLate}
+        onConfirm={() => saveMutation.mutate(taskData.value)}
+      />
+    </>
+  );
+}

@@ -22,17 +22,6 @@ export async function createLeadCall(leadId, data) {
   return res.data;
 }
 
-// Add a meeting: { title, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id, attendee_ids }.
-// The server emails the attendees and answers { invites_sent, invites_failed, invite_error }
-export async function createLeadMeeting(leadId, data) {
-  const res = await axios({
-    url: `${API_URL.CREATE_LEAD_MEETING.url}/${leadId}/meetings`,
-    method: API_URL.CREATE_LEAD_MEETING.type,
-    data,
-  });
-  return res.data;
-}
-
 // Add a task: { title, eta_date, eta_time, priority, owner_id }
 export async function createLeadTask(leadId, data) {
   const res = await axios({
@@ -79,12 +68,12 @@ export async function rescheduleFollowUp(id, data) {
   return res.data;
 }
 
-// Mark a call, meeting, task or follow_up as done
-export async function updateLeadActivityStatus(kind, id) {
+// Mark a call, meeting, task or follow_up as done. Only a meeting has a result: what came out of it
+export async function updateLeadActivityStatus(kind, id, result) {
   const res = await axios({
     url: `${API_URL.UPDATE_LEAD_ACTIVITY_STATUS.url}/${kind}/${id}/status`,
     method: API_URL.UPDATE_LEAD_ACTIVITY_STATUS.type,
-    data: { status: "completed" },
+    data: { status: "completed", result },
   });
   return res.data;
 }
@@ -98,14 +87,8 @@ export async function deleteLeadActivity(kind, id) {
   return res.data;
 }
 
-// Get the tasks, meetings and calls of every lead, for All activities of Follow-ups: { tasks, meetings, calls }
+// Get the tasks, meetings and calls of every lead, for the last tab of Follow-ups: { tasks, meetings, calls }
 export async function fetchLeadActivities() {
   const res = await axios({ url: API_URL.GET_LEAD_ACTIVITIES.url, method: API_URL.GET_LEAD_ACTIVITIES.type });
-  return res.data;
-}
-
-// Get every meeting with a lead, for the Meetings page
-export async function fetchLeadMeetings() {
-  const res = await axios({ url: API_URL.GET_LEAD_MEETINGS.url, method: API_URL.GET_LEAD_MEETINGS.type });
   return res.data;
 }

@@ -99,6 +99,7 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 | `POST /posts` | add a post. Answers the post, or `{ needs_approval: true }` when it became an approval request |
 | `GET`, `PUT`, `DELETE /posts/:id` | one post |
 | `PUT /posts/:id/status` | change only the status |
+| `PUT /posts/status` | change the status of several posts: `{ ids, status }`. Answers `{ changed }` |
 | `GET /post-approvals`, `GET /post-approvals/count` | the requests that wait for the member's review: all for an admin, else those of the projects they manage |
 | `PUT /post-approvals/:id` | `{ status: "approved" }`, or `{ status: "rejected", rejection_reason }` |
 
@@ -115,11 +116,11 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 
 | Address | Does |
 |---------|------|
-| `GET /production-plans` | the plans the user may open. `?client_id=` gives those of one client |
+| `GET /production-plans` | the plans the user may open, with the approval states of their contents. `?client_id=` gives those of one client |
 | `POST /production-plans`, `GET`, `PUT`, `DELETE /production-plans/:id` | add, read (with its contents), change and delete a plan |
 | `DELETE /production-plans` | delete several: `{ ids }` |
-| `POST /production-plans/:id/contents`, `PUT`, `DELETE /production-plans/contents/:id` | add, change and delete one piece of content |
-| `POST /production-plans/contents/:id/post` | move content to the postings calendar: `{ project_id }` |
+| `POST /production-plans/:id/contents`, `PUT`, `DELETE /production-plans/contents/:id` | add, change and delete one piece of content. The content form never sends approvals |
+| `POST /production-plans/contents/:id/post` | move content to Posts: `{ project_id }` |
 | `POST /production-plans/assignments`, `DELETE /production-plans/assignments/:id` | put a member on a plan, and end that |
 | `GET /team-members/:id/production-plans` | the plans a member works on, manages or shoots |
 
@@ -233,9 +234,10 @@ Everything else on the Dashboard, and all of Reports, counts and sorts what the 
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
 | `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting must end after it starts, and also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
-| `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
-| `GET /lead-activities` | the tasks, meetings and calls of all leads, for "All activities" in Follow-ups |
+| `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment. A meeting also takes its `result` |
+| `GET /lead-activities` | the tasks, meetings and calls of all leads, for the last tab of Follow-ups |
 | `GET /lead-meetings` | every meeting, for Meetings |
+| `PUT /lead-meetings/:id` | change a planned meeting and email its attendees |
 | `GET /crm-today` | the work of one day: `?owner_id=` for one member, `?date=` for another day |
 | `GET /leads/:id/matching-clients`, `POST /leads/:id/client` | clients that look like this lead; "Convert to client", with an invite when asked |
 | `GET /leads/:id/history` | stage changes and notes, for the client page |

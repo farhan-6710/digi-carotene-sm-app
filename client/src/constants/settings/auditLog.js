@@ -38,3 +38,8 @@ export const AUDIT_ACTION_LABELS = {
 export const AUDIT_ACTION_OPTIONS = Object.entries(AUDIT_ACTION_LABELS).map(
   ([value, label]) => ({ value, label }),
 );
+
+export const AUDIT_LOG_TABLE = {
+  gridClass: "md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.6fr)_minmax(0,1fr)]",
+  columns: [{ label: "Who" }, { label: "On" }, { label: "Change" }, { label: "When" }],
+};

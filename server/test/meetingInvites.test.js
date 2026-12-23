@@ -137,6 +137,31 @@ describe("a meeting stays saved, once, when", () => {
   });
 });
 
+describe("changing a meeting", () => {
+  const change = (body) => send("PUT", `/lead-meetings/${SAVED.id}`, { token, body: { ...MEETING, ...body } });
+
+  test("saves only an open meeting, and emails the attendees the new details", async () => {
+    const emails = fakeEmail();
+    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/lead_meetings": [200, [SAVED]] });
+    const answer = await change({ from_time: "10:00 AM" });
+    expect(answer.statusCode).toBe(200);
+    expect(answer.json()).toMatchObject({ success: true, invites_sent: 2 });
+    expect(new URL(calls[0].path, "http://supabase").searchParams.get("status")).toBe("neq.completed");
+    expect(calls[0].body).toMatchObject({ from_time: "10:00 AM", status: "pending" });
+    expect(emails[0].subject).toBe("Meeting changed: Pitch <b>& plan</b>");
+    expect(emails[0].html).toContain("The details of this meeting changed.");
+  });
+
+  test("a wrong value, or a meeting that is done or not theirs, changes and sends nothing", async () => {
+    const emails = fakeEmail();
+    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/lead_meetings": [200, []] });
+    expect((await change({ to_time: "9:00 AM" })).statusCode).toBe(400);
+    expect(calls).toHaveLength(0);
+    expect((await change()).statusCode).toBe(404);
+    expect(emails).toEqual([]);
+  });
+});
+
 test("a meeting that could not be saved sends nothing", async () => {
   const emails = fakeEmail();
   fakeSupabase({ "POST /rest/v1/lead_meetings": [403, { code: "42501", message: "row-level security", details: null }] });

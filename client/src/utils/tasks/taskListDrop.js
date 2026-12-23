@@ -32,3 +32,6 @@ export function listDropTarget(groupBy, groupId, now) {
   const days = bucket ? dueDays(bucket, now) : null;
   return bucket && days !== null ? { kind: "due", due: { label: TASK_DUE_BUCKET_LABELS[bucket].toLowerCase(), days } } : null;
 }
+
+// The days in the menu of a task: today, tomorrow and next week, which starts on Monday
+export const getQuickDays = (now) => ["today", "tomorrow", "next_week"].map((bucket) => listDropTarget("due", bucket, now).due);

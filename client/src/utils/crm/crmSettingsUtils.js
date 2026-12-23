@@ -71,6 +71,10 @@ export function describeRuleConditions(rule, picklistLabel) {
   return parts.length ? parts.join(" · ") : "Any lead";
 }
 
+// Whether a typed number differs from the saved one
+export const hasChangedDefaults = (draft, settings) =>
+  Object.entries(draft).some(([name, text]) => text !== String(settings[name]));
+
 // The follow-up numbers that were changed, as the server saves them
 export function toFollowUpDefaults(draft) {
   return Object.fromEntries(Object.entries(draft).map(([name, text]) => [name, toNumber(text)]));

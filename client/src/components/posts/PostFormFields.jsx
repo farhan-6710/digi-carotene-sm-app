@@ -27,8 +27,11 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
       </label>
 
       <div className="space-y-2">
-        <span className={LABEL_CLASS}>Project *</span>
+        <label htmlFor="post-project" className={LABEL_CLASS}>
+          Project *
+        </label>
         <ProjectSelect
+          id="post-project"
           value={form.projectId}
           onChange={(projectId, projectName) => change({ projectId, projectName })}
           disabled={disabled || lockProject}
@@ -38,8 +41,15 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
 
       <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
         <div className="space-y-2">
-          <span className={LABEL_CLASS}>Type</span>
-          <PostTypeSelect value={form.postType} onChange={(postType) => change({ postType })} disabled={disabled} />
+          <label htmlFor="post-type" className={LABEL_CLASS}>
+            Type
+          </label>
+          <PostTypeSelect
+            id="post-type"
+            value={form.postType}
+            onChange={(postType) => change({ postType })}
+            disabled={disabled}
+          />
         </div>
         <SocialsSelect value={form.socials} onChange={(socials) => change({ socials })} disabled={disabled} />
       </div>

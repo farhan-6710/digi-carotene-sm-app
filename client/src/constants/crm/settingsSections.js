@@ -11,6 +11,6 @@ export const CRM_SETTINGS_SECTIONS = [
   { id: "industry", label: "Industries", Icon: Building2, access: "viewCrmSettings" },
   { id: "city", label: "Cities", Icon: MapPin, access: "viewCrmSettings" },
   { id: "assignment", label: "Assignment rules", Icon: Route, access: "viewCrmSettings" },
-  { id: "alerts", label: "Alerts & defaults", Icon: Bell, access: null },
+  { id: "alerts", label: "Alerts and defaults", Icon: Bell, access: null },
   { id: "import", label: "Import", Icon: Upload, access: "importExportLeads" },
 ];

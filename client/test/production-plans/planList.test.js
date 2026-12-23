@@ -1,0 +1,72 @@
+import { describe, expect, test } from "vitest";
+
+import { waitsForPerson } from "@/utils/production-plans/contentStatus";
+import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/planList";
+import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
+
+const now = new Date(2026, 11, 23);
+const ANSWERS = ["pending", "approved", "rejected"];
+
+test("the next shoot comes first, then the past ones, newest first", () => {
+  const plans = ["2026-11-01", "2027-01-05", "2026-12-01", "2026-12-23"].map((shoot_date) => ({ shoot_date }));
+  expect(sortPlansByShoot(plans, now).map((plan) => plan.shoot_date)).toEqual([
+    "2026-12-23",
+    "2027-01-05",
+    "2026-12-01",
+    "2026-11-01",
+  ]);
+});
+
+test("a shoot day reads as words, with the year only when it is another one", () => {
+  expect([formatShootDay("2026-12-26", now), formatShootDay("2027-01-05", now)]).toEqual([
+    "Sat, Dec 26",
+    "Tue, Jan 5, 2027",
+  ]);
+  expect(["2026-12-23", "2026-12-24", "2026-12-30", "2026-12-20"].map((day) => daysAwayText(day, now))).toEqual([
+    "Today",
+    "Tomorrow",
+    "In 7 days",
+    "3 days ago",
+  ]);
+});
+
+describe("the plans that wait for a person", () => {
+  // One plan for every mix of answers, open and shot
+  const plans = ANSWERS.flatMap((manager) =>
+    ANSWERS.flatMap((incharge) =>
+      [false, true].map((shot) => ({
+        id: `${manager}-${incharge}-${shot}`,
+        shoot_date: "2026-12-26",
+        manager_id: "ben",
+        shoot_incharge_id: "chitra",
+        contents: [
+          {
+            id: "c",
+            manager_approval: manager,
+            shoot_incharge_approval: incharge,
+            client_approval: "approved",
+            shoot_completed: shot,
+            moved_to_post_id: null,
+          },
+        ],
+      })),
+    ),
+  );
+
+  test("the Dashboard, the choices above the list and the orange marks in it all count the same plans", () => {
+    for (const person of [
+      { role: "manager", memberId: "ben" },
+      { role: "admin", memberId: "chitra" },
+      { role: "editor", memberId: "chitra" },
+      { role: "sm_executive", memberId: "dev" },
+    ]) {
+      const isApprover = person.role === "manager" || person.role === "admin";
+      const groups = groupPlans(plans, { memberId: person.memberId, isApprover });
+      const waiting = plans.filter((plan) =>
+        plan.contents.some((content) => waitsForPerson(content, getTeamPlanAccess(person, plan))),
+      );
+      expect(new Set([...groups.approve, ...groups.rejected])).toEqual(new Set(waiting));
+    }
+  });
+});

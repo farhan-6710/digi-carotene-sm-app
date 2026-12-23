@@ -1,50 +1,36 @@
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { MoreDetails } from "@/components/leads/MoreDetails";
+import { TaskPeopleSelect } from "@/components/tasks/TaskPeopleSelect";
 import { TaskTypeSelect } from "@/components/tasks/TaskTypeSelect";
-import { TaskPrioritySelect } from "@/components/tasks/TaskPrioritySelect";
 import { Switch } from "@/components/ui/switch";
+import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
 
-// The lower fields of the task form: priority, type, ETA and "Visible to client"
-export function TaskFormMoreFields({
-  isSaving,
-  values,
-  onFieldChange,
-}) {
+// The seldom needed fields of a task: followers, type and if the client sees it. Open when editing
+export function TaskFormMoreFields({ values, projectMemberIds, onFieldChange, disabled, isEditing }) {
   return (
-    <>
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Priority
-        <div className="mt-2">
-          <TaskPrioritySelect
-            value={values.priority}
-            onChange={(priority) => onFieldChange("priority", priority)}
-            disabled={isSaving}
-          />
-        </div>
-      </label>
-
-      <label className="block text-xs font-semibold text-muted-foreground">
-        Type
-        <div className="mt-2">
-          <TaskTypeSelect value={values.type} onChange={(type) => onFieldChange("type", type)} disabled={isSaving} />
-        </div>
-      </label>
-
-      <PostDateTimePicker
-        label="ETA"
-        value={values.eta}
-        onChange={(eta) => onFieldChange("eta", eta)}
-        required
-        disabled={isSaving}
+    <MoreDetails isOpen={isEditing}>
+      <TaskPeopleSelect
+        label="Followers, who only watch it"
+        value={values.followerKeys}
+        onChange={(keys) => onFieldChange("followerKeys", keys)}
+        allowedMemberIds={projectMemberIds}
+        excludeKeys={values.assigneeKeys}
+        disabled={disabled}
       />
-
-      <label className="flex items-center justify-between gap-4 text-xs font-semibold text-muted-foreground">
-        Visible to client
+      <div className="space-y-2">
+        <p className={TASK_FIELD_LABEL_CLASS}>Type</p>
+        <TaskTypeSelect value={values.type} onChange={(type) => onFieldChange("type", type)} disabled={disabled} />
+      </div>
+      <label className="flex items-center justify-between gap-4">
+        <span>
+          Visible to client
+          <span className="block text-xs text-muted-foreground">The client sees the task, its subtasks and comments.</span>
+        </span>
         <Switch
           checked={values.clientVisible}
           onCheckedChange={(checked) => onFieldChange("clientVisible", checked)}
-          disabled={isSaving}
+          disabled={disabled}
         />
       </label>
-    </>
+    </MoreDetails>
   );
 }

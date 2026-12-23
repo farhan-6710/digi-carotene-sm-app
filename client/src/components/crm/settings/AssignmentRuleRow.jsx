@@ -1,7 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { Ellipsis, Pencil, Trash2 } from "lucide-react";
 
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { ASSIGNMENT_STRATEGY_LABELS } from "@/constants/crm/assignmentRules";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -22,47 +30,52 @@ export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete })
   const statusMutation = useMutation({
     mutationFn: (active) => updateAssignmentRuleStatus(rule.id, active),
     onSuccess: (_answer, active) => {
-      showToast("success", `"${rule.name}" ${active ? "activated" : "paused"}.`);
+      showToast("success", `"${rule.name}" is ${active ? "on" : "off"}.`);
       return queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES });
     },
     onError: (error) => showToast("error", error.message),
   });
-  const disabled = readOnly || statusMutation.isPending;
 
   return (
-    <li className="flex flex-wrap items-start justify-between gap-3 py-3">
-      <div className="min-w-0 flex-1 space-y-1">
-        <p className="text-sm font-medium text-foreground">
-          <span className="mr-2 rounded bg-muted px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground">
-            #{rule.priority}
-          </span>
+    <li className="flex items-start justify-between gap-3 py-3">
+      <div className="min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]">
+        <p className="font-medium">
+          <span className="mr-2 text-muted-foreground tabular-nums">{rule.priority}.</span>
           {rule.name}
         </p>
+        <p className="text-xs text-muted-foreground">{describeRuleConditions(rule, picklistLabel)}</p>
         <p className="text-xs text-muted-foreground">
-          {describeRuleConditions(rule, picklistLabel)}
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {ASSIGNMENT_STRATEGY_LABELS[rule.strategy]} → {memberNames.join(", ") || "No members"}
+          {ASSIGNMENT_STRATEGY_LABELS[rule.strategy]}: {memberNames.join(", ") || "nobody yet"}
         </p>
       </div>
-      <div className="flex items-center gap-1">
-        <Switch
-          checked={rule.active}
-          onCheckedChange={(active) => statusMutation.mutate(active)}
-          disabled={disabled}
-          aria-label={`${rule.name} active`}
-        />
-        {readOnly ? null : (
-          <>
-            <Button type="button" variant="ghost" size="icon" onClick={onEdit} disabled={disabled} aria-label={`Edit ${rule.name}`}>
-              <Pencil className="size-4" />
-            </Button>
-            <Button type="button" variant="ghost" size="icon" className="text-destructive" onClick={onDelete} disabled={disabled} aria-label={`Delete ${rule.name}`}>
-              <Trash2 className="size-4" />
-            </Button>
-          </>
-        )}
-      </div>
+      {readOnly ? (
+        <StatusLabel label={rule.active ? "On" : "Off"} isOn={rule.active} />
+      ) : (
+        <div className="flex items-center gap-2">
+          <Switch
+            checked={rule.active}
+            onCheckedChange={(active) => statusMutation.mutate(active)}
+            disabled={statusMutation.isPending}
+            aria-label={`${rule.name} is on`}
+          />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for ${rule.name}`}>
+                <Ellipsis />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-44">
+              <DropdownMenuItem onSelect={onEdit}>
+                <Pencil aria-hidden="true" /> Edit rule
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-destructive" onSelect={onDelete}>
+                <Trash2 aria-hidden="true" /> Delete rule
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
     </li>
   );
 }

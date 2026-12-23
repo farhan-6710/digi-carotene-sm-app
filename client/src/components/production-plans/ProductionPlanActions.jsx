@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+
+import { DeleteProductionPlanDialog } from "@/components/production-plans/DeleteProductionPlanDialog";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { usePermissions } from "@/hooks/shared/usePermissions";
+
+// The buttons at the top of a production plan: add content, edit, and a "More" menu with Delete
+export function ProductionPlanActions({ plan, onAddContent, onEdit, onDeleted }) {
+  const { can } = usePermissions();
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
+  return (
+    <>
+      <Button type="button" onClick={onAddContent}>
+        <Plus aria-hidden="true" />
+        Add content
+      </Button>
+      {can("productionPlans.update") ? (
+        <Button type="button" variant="outline" onClick={onEdit}>
+          <Pencil aria-hidden="true" />
+          Edit plan
+        </Button>
+      ) : null}
+      {can("productionPlans.delete") ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="outline">
+              <MoreHorizontal aria-hidden="true" />
+              More
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
+              <Trash2 aria-hidden="true" />
+              Delete plan
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+      <DeleteProductionPlanDialog
+        plan={plan}
+        open={isDeleteOpen}
+        onOpenChange={setIsDeleteOpen}
+        onDeleted={onDeleted}
+      />
+    </>
+  );
+}

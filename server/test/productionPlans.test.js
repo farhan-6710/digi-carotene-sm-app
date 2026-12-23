@@ -42,6 +42,14 @@ describe("reading plans", () => {
     expect(ofClient.get("client_id")).toBe(`eq.${CLIENT}`);
   });
 
+  test("the list has the approvals of the contents, but not their texts", async () => {
+    const calls = fakeSupabase({ [PLANS]: [200, []] });
+    await send("GET", "/production-plans", { token });
+    const columns = params(callsTo(calls, PLANS)[0]).get("select");
+    expect(columns).toContain("client_approval");
+    expect(columns).not.toContain("context_description");
+  });
+
   test("a broken client id is refused", async () => {
     fakeSupabase();
     expect((await send("GET", "/production-plans?client_id=x", { token })).statusCode).toBe(400);

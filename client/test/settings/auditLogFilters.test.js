@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { readAuditFilters, readAuditPage, withAuditFilters, withAuditPage } from "@/utils/settings/auditLogFilters";
+import {
+  auditDaysToPeriod,
+  periodToAuditDays,
+  readAuditFilters,
+  readAuditPage,
+  withAuditFilters,
+  withAuditPage,
+} from "@/utils/settings/auditLogFilters";
 
 const address = (text) => new URLSearchParams(text);
 
@@ -33,5 +40,22 @@ describe("the page of the audit log", () => {
   it("is in the address, except the first one", () => {
     expect(withAuditPage(address("tab=audit&entity=lead"), 2).toString()).toBe("tab=audit&entity=lead&page=2");
     expect(withAuditPage(address("tab=audit&page=2"), 0).toString()).toBe("tab=audit");
+  });
+});
+
+describe("the days of the audit log", () => {
+  it("come back from the address as they were picked", () => {
+    const days = { from: "2026-12-01", to: "2026-12-23" };
+    expect(periodToAuditDays(auditDaysToPeriod(days))).toEqual(days);
+  });
+
+  it("are the first and last day of a month, and nothing for all", () => {
+    expect(periodToAuditDays({ mode: "month", year: 2026, month: 2 })).toEqual({ from: "2026-02-01", to: "2026-02-28" });
+    expect(periodToAuditDays({ mode: "all" })).toEqual({ from: null, to: null });
+  });
+
+  it("are not shown as a period when one of them is missing or broken", () => {
+    expect(auditDaysToPeriod({ from: "2026-12-01", to: null })).toBeNull();
+    expect(auditDaysToPeriod({ from: "2026-13-01", to: "2026-12-23" })).toBeNull();
   });
 });

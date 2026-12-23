@@ -6,7 +6,7 @@ import { TaskAttachments } from "@/components/tasks/TaskAttachments";
 import { TaskChecklist } from "@/components/tasks/TaskChecklist";
 import { TaskDependencies } from "@/components/tasks/TaskDependencies";
 import { TaskDetailSummary } from "@/components/tasks/TaskDetailSummary";
-import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
+import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
 import { TaskHeader } from "@/components/tasks/TaskHeader";
 import { buildSubtaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -52,9 +52,7 @@ export function TaskView({ task, isDrawer, onDeleted }) {
           </div>
         </div>
       )}
-      {canEdit ? (
-        <TaskFormDialog task={task} open={isEditOpen} onOpenChange={setIsEditOpen} onDeleted={onDeleted} />
-      ) : null}
+      {isEditOpen ? <TaskFormSheet task={task} onClose={() => setIsEditOpen(false)} /> : null}
     </div>
   );
 }

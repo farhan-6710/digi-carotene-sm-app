@@ -55,6 +55,23 @@ export async function createLeadMeeting(req, res) {
   res.status(201).json({ success: true, ...(await sendMeetingInvites(supabase, meeting)) });
 }
 
+// Change a meeting that is still open, then email its attendees the new details. Answers the same as createLeadMeeting
+export async function updateLeadMeeting(req, res) {
+  const problem = findMeetingProblem(req.body);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const { supabase } = res.locals;
+  const { data } = await supabase
+    .from("lead_meetings")
+    .update(toMeetingColumns(req.body))
+    .eq("id", req.params.id)
+    .neq("status", "completed")
+    .select(MEETING_COLUMNS)
+    .throwOnError();
+  if (!data.length) return res.status(404).json({ error: "This meeting was not found, or you can't change it." });
+  res.json({ success: true, ...(await sendMeetingInvites(supabase, data[0], { isChanged: true })) });
+}
+
 // Add a task to a lead: { title, eta_date, eta_time, priority, owner_id }
 export async function createLeadTask(req, res) {
   const problem = findTaskProblem(req.body);

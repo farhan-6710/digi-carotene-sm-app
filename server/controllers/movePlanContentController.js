@@ -7,7 +7,7 @@ import { getTeamMember } from "../lib/signedInUser";
 const POST_TIME = "10:00 AM";
 const DEFAULT_POST_TYPE = "single_post";
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
-const ALREADY_MOVED = { error: "This content was already moved to the postings calendar." };
+const ALREADY_MOVED = { error: "This content was already moved to Posts." };
 const WRONG_PROJECT = { error: "Please select a valid project or create one first." };
 
 // The post in editing that content becomes, on its own shoot date or else on that of the plan
@@ -29,7 +29,7 @@ function toPostFromContent(content, projectId) {
   };
 }
 
-// Move content to the postings calendar: { project_id }. It creates the post and marks the content as moved.
+// Move content to Posts: { project_id }. It creates the post and marks the content as moved.
 // Such a post needs no approval, also when its date is over
 export async function movePlanContentToPost(req, res) {
   const { project_id } = req.body;

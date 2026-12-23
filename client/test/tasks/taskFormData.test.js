@@ -37,11 +37,11 @@ describe("toTaskData", () => {
     });
   });
 
-  test("errors when ETA is missing", () => {
+  test("errors when the due date is missing", () => {
     const result = toTaskData({ ...baseValues(), eta: null });
     expect(result).toEqual({
       ok: false,
-      error: "ETA requires both date and time.",
+      error: "Pick a due date.",
     });
   });
 

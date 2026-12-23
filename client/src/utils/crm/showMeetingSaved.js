@@ -3,7 +3,7 @@ import { showToast } from "@/utils/shared/showToast";
 // Says that a meeting is saved, and what happened to the invites of its attendees
 export function showMeetingSaved(hasAttendees, { invites_sent, invites_failed, invite_error }) {
   if (!hasAttendees) {
-    showToast("success", "Meeting scheduled.");
+    showToast("success", "Meeting saved.");
     return;
   }
   if (invites_failed > 0 && invites_sent === 0) {
@@ -15,5 +15,5 @@ export function showMeetingSaved(hasAttendees, { invites_sent, invites_failed, i
     showToast("error", `Meeting saved, but ${invites_failed} of ${total} invites failed: ${invite_error}`);
     return;
   }
-  showToast("success", `Meeting scheduled. Invite sent to ${invites_sent} attendee${invites_sent === 1 ? "" : "s"}.`);
+  showToast("success", `Meeting saved. Invite sent to ${invites_sent} attendee${invites_sent === 1 ? "" : "s"}.`);
 }

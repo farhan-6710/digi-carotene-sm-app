@@ -19,8 +19,8 @@ export function hasShootStarted(date, start, now = new Date()) {
 }
 
 // A booked shoot that has not started yet.
-export function isUpcomingShoot(booking) {
-  return booking.status === "booked" && !hasShootStarted(booking.shoot_date, booking.start_time);
+export function isUpcomingShoot(booking, now = new Date()) {
+  return booking.status === "booked" && !hasShootStarted(booking.shoot_date, booking.start_time, now);
 }
 
 export function formatClock(clock) {
@@ -31,11 +31,6 @@ export function formatClock(clock) {
 // The time of a shoot, such as "10:00 AM – 11:30 AM".
 export function formatShootTime(booking) {
   return `${formatClock(booking.start_time)} – ${formatClock(booking.end_time)}`;
-}
-
-export function formatShootDate(date) {
-  const [year, month, day] = date.split("-").map(Number);
-  return format(new Date(year, month - 1, day), "MMM d, yyyy");
 }
 
 export function formatDuration(start, end) {

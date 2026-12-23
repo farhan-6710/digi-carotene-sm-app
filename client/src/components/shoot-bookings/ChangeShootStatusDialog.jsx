@@ -4,8 +4,9 @@ import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SHOOT_BOOKING_STATUS_LABELS } from "@/constants/shoot-bookings/shootBookings";
 import { updateShootBookingStatus } from "@/services/shoot-bookings/shootBookingsService";
+import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
-import { formatShootDate, formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
 
 // Asks before a shoot is completed or cancelled. It is open while there is a change: { booking, status }
 export function ChangeShootStatusDialog({ change, onClose }) {
@@ -24,7 +25,7 @@ export function ChangeShootStatusDialog({ change, onClose }) {
     },
   });
 
-  const shoot = change ? `${formatShootDate(change.booking.shoot_date)}, ${formatShootTime(change.booking)}` : "";
+  const shoot = change ? `${formatShootDay(change.booking.shoot_date)}, ${formatShootTime(change.booking)}` : "";
 
   return (
     <ConfirmDialog

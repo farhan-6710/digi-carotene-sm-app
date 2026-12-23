@@ -40,22 +40,6 @@ const SKELETON_STAGES = ["new", "new", "attempting", "contacted", "contacted", "
 
 export const SKELETON_LEADS = SKELETON_STAGES.map(skeletonLead);
 
-export const SKELETON_MEETING_DAY = {
-  date: "2000-01-01",
-  meetings: [1, 2, 3].map((index) => ({
-    id: `skeleton-meeting-${index}`,
-    lead_id: "skeleton",
-    title: "Meeting title",
-    status: "pending",
-    from_time: "11:00 AM",
-    to_time: "11:30 AM",
-    venue: "online",
-    owner_id: "skeleton-owner",
-    meeting_link: null,
-    lead: { id: "skeleton", name: "Placeholder name", stage: "meeting" },
-  })),
-};
-
 // Placeholder titles for the Overview loading state
 export const SKELETON_SALES_KPIS = ["New leads", "Won", "Win rate", "Won value", "Speed to lead", "Sales cycle"];
 export const SKELETON_SALES_CHARTS = ["Funnel", "Lost reasons"];

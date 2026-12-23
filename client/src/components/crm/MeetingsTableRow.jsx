@@ -1,0 +1,49 @@
+import { MeetingActions } from "@/components/crm/MeetingActions";
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
+import { DataTableRow } from "@/components/shared/DataTableRow";
+import { LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadActivities";
+import { MEETINGS_TABLE } from "@/constants/crm/meetings";
+import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { cn } from "@/lib/utils";
+import { meetingDayText } from "@/utils/crm/meetingUtils";
+import { stopRowClick } from "@/utils/shared/stopRowClick";
+
+// One meeting: when, with whom, where, and its result once it is done. On a phone the buttons get their own line
+export function MeetingsTableRow({ meeting, leaderName, onOpen }) {
+  const venue = LEAD_MEETING_VENUE_LABELS[meeting.venue];
+  const guests = meeting.attendee_ids.length;
+
+  return (
+    <DataTableRow
+      to={buildLeadDetailPath(meeting.lead_id)}
+      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", MEETINGS_TABLE.gridClass)}
+    >
+      <div>
+        <span className="block font-semibold">{meetingDayText(meeting.from_date)}</span>
+        <span className="block text-xs font-normal text-muted-foreground">
+          {meeting.from_time} – {meeting.to_time}
+        </span>
+      </div>
+      <div>
+        <span className="block font-semibold [overflow-wrap:anywhere]">{meeting.lead?.name ?? "Lead"}</span>
+        {meeting.lead ? <LeadStageLabel stage={meeting.lead.stage} /> : null}
+      </div>
+      <div>
+        <span className="block">{meeting.title}</span>
+        <span className="block text-xs text-muted-foreground">{venue}</span>
+        {meeting.description ? (
+          <span className="mt-1 line-clamp-2" title={meeting.description}>
+            {meeting.description}
+          </span>
+        ) : null}
+      </div>
+      <div>
+        {leaderName}
+        {guests > 0 ? <span className="block text-xs text-muted-foreground">and {guests} more</span> : null}
+      </div>
+      <div className="max-md:order-last! max-md:basis-full! max-md:before:hidden!" onClick={stopRowClick}>
+        <MeetingActions meeting={meeting} onOpen={(form) => onOpen({ form, meeting })} />
+      </div>
+    </DataTableRow>
+  );
+}

@@ -3,8 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteShootBooking } from "@/services/shoot-bookings/shootBookingsService";
+import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
-import { formatShootDate, formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
 
 // Asks before deleting a shoot. It is open while there is a booking
 export function DeleteShootDialog({ booking, onClose }) {
@@ -22,7 +23,7 @@ export function DeleteShootDialog({ booking, onClose }) {
   });
 
   const shoot = booking
-    ? `${booking.client_name || "Client"}, ${formatShootDate(booking.shoot_date)}, ${formatShootTime(booking)}`
+    ? `${booking.client_name || "Client"}, ${formatShootDay(booking.shoot_date)}, ${formatShootTime(booking)}`
     : "";
 
   return (

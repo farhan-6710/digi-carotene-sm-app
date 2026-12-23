@@ -1,65 +1,60 @@
 import { Link } from "react-router";
 
-import { TaskDueText } from "@/components/tasks/TaskDueText";
-import { TaskBlockedLock } from "@/components/tasks/TaskBlockedLock";
-import { TaskUnreadBadge } from "@/components/tasks/TaskUnreadBadge";
-import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
-import { TASK_BOARD_DRAG_TYPE } from "@/constants/tasks/taskBoard";
-import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuses";
-import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
+import { TaskBlockedLock } from "@/components/tasks/TaskBlockedLock";
+import { TaskDueText } from "@/components/tasks/TaskDueText";
+import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
+import { TaskQuickMenu } from "@/components/tasks/TaskQuickMenu";
+import { TaskUnreadBadge } from "@/components/tasks/TaskUnreadBadge";
+import { TASK_BOARD_DRAG_TYPE } from "@/constants/tasks/taskBoard";
+import { useTaskDrawerPath } from "@/hooks/tasks/useTaskDrawerPath";
 import { cn } from "@/lib/utils";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-// One task on the board. onStatusChange: shows a status picker, for phones, where nothing can be dragged
-export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, onDragEnd, onStatusChange }) {
+const MAX_PEOPLE = 3;
+
+// One task on the board. Its menu changes the status without dragging. changes: what useTaskChanges returns
+export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, changes, onEditTask }) {
   const drawerPath = useTaskDrawerPath();
+  const isMoving = changes.savingId === task.id;
   const people = task.assignees.flatMap((assignee) => assignee.team_member ?? []);
 
   return (
     <div
-      draggable={draggable}
+      draggable={isDraggable && !isMoving}
+      aria-busy={isMoving}
       onDragStart={(event) => {
         event.dataTransfer.setData(TASK_BOARD_DRAG_TYPE, task.id);
         event.dataTransfer.effectAllowed = "move";
-        onDragStart?.(task.id);
+        onDragStart(task.id);
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "space-y-2 rounded-lg border border-border bg-card p-3 text-left hover:bg-muted/60",
-        draggable && "cursor-grab active:cursor-grabbing",
+        "space-y-2.5 rounded-lg border bg-card p-3 transition-colors hover:border-brand",
+        isDraggable && "cursor-grab active:cursor-grabbing",
         isMoving && "opacity-60",
       )}
-      aria-busy={isMoving}
     >
-      <Link to={drawerPath(task.key)} draggable={false} className="block space-y-1">
-        <span className="block text-xs text-muted-foreground">{task.key} · {task.projects?.project_name ?? "—"}</span>
-        <span className="flex items-start gap-1.5 text-sm font-medium text-foreground">
-          <span className="min-w-0 flex-1">{task.title}</span>
-          <TaskBlockedLock blockers={task.blocked_by} />
-          <TaskUnreadBadge unread={task.unread} />
-          {isMoving ? <span role="status" aria-label="Moving"><LoadingSpinner size="sm" /></span> : null}
-        </span>
-      </Link>
-      {onStatusChange ? (
-        <Select value={task.status} onValueChange={(next) => onStatusChange(next)}>
-          <SelectTrigger size="sm" className="w-full" aria-label="Move to status">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="z-[90]">
-            {TASK_STATUSES.map((status) => (
-              <SelectItem key={status} value={status}>{TASK_STATUS_LABELS[status]}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <TaskDueText task={task} className="text-xs" />
-        <span className="flex items-center gap-1.5">
-          <TaskPriorityBadge priority={task.priority} />
-          {people.slice(0, 3).map((person) => (
-            <PersonAvatar key={person.id} name={person.member_name} className="size-6 text-xs" />
+      <div className="flex items-start gap-2">
+        <Link
+          to={drawerPath(task.key)}
+          draggable={false}
+          className="min-w-0 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          <span className="line-clamp-3 font-semibold [overflow-wrap:anywhere]">{task.title}</span>
+          <span className="mt-0.5 block truncate text-xs text-muted-foreground">{task.projects?.project_name ?? "No project"}</span>
+        </Link>
+        <TaskQuickMenu task={task} changes={changes} onEdit={onEditTask} />
+      </div>
+      <div className="flex min-h-6 flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+        <TaskDueText task={task} />
+        {task.priority === "high" ? <TaskPriorityText priority="high" /> : null}
+        <TaskBlockedLock blockers={task.blocked_by} />
+        <TaskUnreadBadge unread={task.unread ?? 0} />
+        <span className="ml-auto flex gap-1">
+          {people.slice(0, MAX_PEOPLE).map((person) => (
+            <span key={person.id} title={person.member_name}>
+              <PersonAvatar name={person.member_name} className="size-6 text-xs" />
+            </span>
           ))}
         </span>
       </div>

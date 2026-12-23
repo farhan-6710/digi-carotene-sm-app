@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { canMoveContentToPosts } from "@/utils/production-plans/contentApprovalUtils";
+import { canMoveToPosts } from "@/utils/production-plans/contentStatus";
 
 // Which movable contents are ticked. Ids that stop being movable drop out.
 export function useContentSelection(contents) {
   const [ticked, setTicked] = useState([]);
-  const eligibleIds = useMemo(() => contents.filter(canMoveContentToPosts).map((item) => item.id), [contents]);
+  const eligibleIds = useMemo(() => contents.filter(canMoveToPosts).map((item) => item.id), [contents]);
   const selectedIds = useMemo(() => ticked.filter((id) => eligibleIds.includes(id)), [eligibleIds, ticked]);
 
   const toggleContentSelected = useCallback((contentId) => {
@@ -25,6 +25,5 @@ export function useContentSelection(contents) {
     selectedIds,
     toggleContentSelected,
     toggleSelectAllEligible,
-    clearSelection: useCallback(() => setTicked([]), []),
   };
 }

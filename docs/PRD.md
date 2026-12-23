@@ -22,9 +22,9 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 |------|------|------|
 | Dashboard | `dashboard` | one page: the numbers of a period, what needs you, today by time with own to-dos, next shoots, posted posts of two months, projects behind. Admins and managers see the numbers first, everyone else their own work |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
-| Posts | `posts` | the month as a calendar or a list; the late posts and those with changes, of all dates; filters in the URL |
-| Production plans | `plans` | plans per client; only those to approve or with rejected contents |
-| Shoots | `shoots` | every client booking |
+| Posts | `posts` | the month as a calendar or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
+| Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
+| Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
 | Commitments | `projects/commitments` | promised posts per month, what is done, who is behind |
@@ -55,7 +55,8 @@ Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
-- Both task pages have the period filter in the header (All, This Month, Last Month, Last 3 Months, date range), on This Month by default. It goes by due date, for List and Board; tasks with no due date always show.
+- Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
+- Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
@@ -70,10 +71,10 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 | Screen | What |
 |--------|------|
-| Today | work queue, with a summary next to it; My leads, Everyone or one person |
+| Follow-ups | To do, Last contact, and Tasks, calls, meetings; for me, everyone or one person |
 | Leads | number cards that filter, search, filters, saved views, columns, bulk actions, import, export, deleted leads, add |
 | Board | drag by stage; open and weighted value |
-| Meetings | upcoming and past. Attendees get an email with a calendar file |
+| Meetings | upcoming, result missing, done. Attendees get an email with a calendar file. A planned meeting can be changed; when done, it keeps its result |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
 | Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
@@ -83,7 +84,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Fallback owner: the one in settings, else the oldest admin.
 - A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
 - Picklist values are switched off, never deleted. Deleted leads can be restored.
-- Follow-up quick picks default to 11 AM (10 AM–7 PM IST). Each follow-up can carry an optional note, shown on Today, in Up next and on the timeline.
+- Follow-up quick picks default to 11 AM (10 AM–7 PM IST). Each follow-up can carry an optional note, shown on Follow-ups, in Up next and on the timeline.
 - Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
 - Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
 

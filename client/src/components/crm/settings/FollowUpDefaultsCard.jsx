@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
-import { Button } from "@/components/ui/button";
+import { SaveSettingsButtons } from "@/components/crm/settings/SaveSettingsButtons";
 import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -12,15 +10,11 @@ import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { toFollowUpDefaults } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The three numbers behind follow-ups: the next step, the "No answer" nudge and when a lead goes cold
-export function FollowUpDefaultsCard({ readOnly }) {
+// The three numbers behind follow-ups: the next step, the calls without an answer and when a lead goes cold.
+// draft: only the changed fields, as they were typed
+export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onChange }) {
   const queryClient = useQueryClient();
   const { settings } = useCrmConfig();
-  // Only the fields that were changed but not saved yet, as they were typed
-  const [draft, setDraft] = useState({});
-  const hasUnsavedChanges = FOLLOW_UP_DEFAULT_FIELDS.some(
-    ({ name }) => draft[name] !== undefined && draft[name] !== String(settings[name]),
-  );
 
   // Save the numbers using the CRM settings API
   const saveMutation = useMutation({
@@ -30,7 +24,7 @@ export function FollowUpDefaultsCard({ readOnly }) {
       // Show the saved numbers at once, also when loading them again fails
       queryClient.setQueryData(QUERY_KEYS.CRM_SETTINGS, (current) => ({ ...current, settings: savedSettings }));
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SETTINGS });
-      setDraft({});
+      onChange({});
     },
     onError: (error) => showToast("error", error.message),
   });
@@ -38,33 +32,44 @@ export function FollowUpDefaultsCard({ readOnly }) {
   return (
     <CrmSettingsCard
       title="Follow-up defaults"
-      description="Next-step date offered when saving a lead, the 'No answer' nudge, and when an untouched lead counts as going cold."
+      description="For everyone who works with leads."
       actions={
         readOnly ? null : (
-          <Button
-            type="button"
-            disabled={!hasUnsavedChanges || saveMutation.isPending}
-            onClick={() => saveMutation.mutate()}
-          >
-            {saveMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
-            {saveMutation.isPending ? "Saving..." : "Save defaults"}
-          </Button>
+          <SaveSettingsButtons
+            hasUnsavedChanges={hasUnsavedChanges}
+            isSaving={saveMutation.isPending}
+            onSave={() => saveMutation.mutate()}
+            onUndo={() => onChange({})}
+          />
         )
       }
     >
-      <div className="grid gap-4 sm:grid-cols-3">
-        {FOLLOW_UP_DEFAULT_FIELDS.map(({ name, label, min, max }) => (
-          <label key={name} className="block text-xs font-semibold text-muted-foreground">
-            {label}
-            <input
-              type="number"
-              min={min}
-              max={max}
-              value={draft[name] ?? settings[name]}
-              onChange={(event) => setDraft({ ...draft, [name]: event.target.value })}
-              disabled={readOnly || saveMutation.isPending}
-              className={formFieldClassName}
-            />
+      <div className="divide-y">
+        {FOLLOW_UP_DEFAULT_FIELDS.map(({ name, label, hint, unit, min, max }) => (
+          <label key={name} className="flex items-center justify-between gap-4 py-2.5">
+            <span className="min-w-0">
+              <span className="block font-medium">{label}</span>
+              <span className="block text-xs text-muted-foreground">{hint}</span>
+            </span>
+            {readOnly ? (
+              <span className="shrink-0 tabular-nums">
+                {settings[name]} {unit}
+              </span>
+            ) : (
+              <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="number"
+                  min={min}
+                  max={max}
+                  inputMode="numeric"
+                  value={draft[name] ?? settings[name]}
+                  onChange={(event) => onChange({ ...draft, [name]: event.target.value })}
+                  disabled={saveMutation.isPending}
+                  className={`${formFieldClassName} mt-0! w-18!`}
+                />
+                <span className="w-10">{unit}</span>
+              </span>
+            )}
           </label>
         ))}
       </div>

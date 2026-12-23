@@ -1,113 +1,114 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { Columns3, List, Plus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
+import { LateTasksNotice } from "@/components/tasks/LateTasksNotice";
+import { TaskChangeDialogs } from "@/components/tasks/TaskChangeDialogs";
 import { TaskDrawer } from "@/components/tasks/TaskDrawer";
+import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
 import { TasksBoardView } from "@/components/tasks/TasksBoardView";
-import { TasksFilterBar } from "@/components/tasks/TasksFilterBar";
 import { TasksListView } from "@/components/tasks/TasksListView";
-import { TasksPageActions } from "@/components/tasks/TasksPageActions";
+import { TasksQuickAddBar } from "@/components/tasks/TasksQuickAddBar";
 import { TasksTabs } from "@/components/tasks/TasksTabs";
-import { TasksViewBar } from "@/components/tasks/TasksViewBar";
+import { TasksTools } from "@/components/tasks/TasksTools";
+import { Button } from "@/components/ui/button";
+import { TASK_VIEW_LABELS } from "@/constants/tasks/taskBoard";
 import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
+import { TASK_STATUS_FILTER_LABELS } from "@/constants/tasks/taskStatusFilter";
+import { NO_MATCH_MESSAGE } from "@/constants/tasks/tasksTable";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
+import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
 import { useTaskListLayout } from "@/hooks/tasks/useTaskListLayout";
 import { useTasksWithUnread } from "@/hooks/tasks/useTasksWithUnread";
-import { buildTaskClientFilterOptions, filterTasksByClient } from "@/utils/tasks/taskClientFilterUtils";
-import { countTaskFilters } from "@/utils/tasks/taskFilterCounts";
-import { filterTasksByFilters, filterTasksByPeriod } from "@/utils/tasks/taskFilters";
-import { filterTasksList } from "@/utils/tasks/taskListUtils";
-import { buildTaskProjectFilterOptions } from "@/utils/tasks/taskProjectFilterUtils";
+import { countTaskFilters, getLateTasksOutsideDates, matchTasks } from "@/utils/tasks/taskPageFilters";
 
-const NO_TASKS = [];
+const viewLabel = (id) => <span className="sr-only sm:not-sr-only">{TASK_VIEW_LABELS[id]}</span>;
+const VIEW_ITEMS = [
+  { id: "list", label: viewLabel("list"), icon: List },
+  { id: "board", label: viewLabel("board"), icon: Columns3 },
+];
 
-// The page of All tasks and My tasks: filters, List or Board, and the drawer. tasksQuery: the useQuery of its tasks.
-// startPeriod: the dates it starts with
-export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicker = null, startPeriod }) {
+// The page of My tasks and All tasks: quick views, filters, List or Board, and the open task. page: "my" or "all".
+// tasksQuery: the useQuery that `tasks` come from. list: what useTaskListFilters returns. quickViews: the buttons above
+// the list as { items, value, onChange }, the text for an empty list and how many filters the chosen button sets itself
+export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, description, personPicker }) {
   const { can } = usePermissions();
   const { teamMemberId } = useAuth();
-  const { range, periodProps } = usePeriod(startPeriod);
-  const list = useTaskListFilters();
   const layout = useTaskListLayout();
-  const [dialog, setDialog] = useState({ isOpen: false, task: null });
+  const changes = useTaskChanges();
+  const [form, setForm] = useState(null); // { task } while the form is open, task null for a new one
 
-  // Filter in the browser: first the dates, which also decide what the project and client filters offer
-  const tasks = tasksQuery.data ?? NO_TASKS;
-  const tasksInPeriod = useMemo(() => filterTasksByPeriod(tasks, range), [tasks, range]);
-  const clientOptions = useMemo(() => buildTaskClientFilterOptions(tasksInPeriod), [tasksInPeriod]);
-  const projectOptions = useMemo(
-    () => buildTaskProjectFilterOptions(filterTasksByClient(tasksInPeriod, list.clientFilter)),
-    [tasksInPeriod, list.clientFilter],
-  );
-  const shownTasks = useMemo(() => {
-    const { view, tab, clientFilter, projectFilter, searchQuery, sort, advancedFilters } = list;
-    // The columns of the board are the statuses, so it shows them all
-    const statusFilter = view === "board" ? "all" : list.statusFilter;
-    const filters = { tab, teamMemberId, clientFilter, projectFilter, statusFilter, searchQuery, sort };
-    return filterTasksByFilters(filterTasksList(tasksInPeriod, filters), advancedFilters, teamMemberId, new Date());
-  }, [tasksInPeriod, list, teamMemberId]);
-  const hasFilters = countTaskFilters(list).total > 0 || tasksInPeriod.length < tasks.length;
+  // Filter in the browser
+  const shownTasks = useMemo(() => matchTasks(tasks, list, teamMemberId, new Date()), [tasks, list, teamMemberId]);
+  const hiddenLateTasks = getLateTasksOutsideDates(tasks, list, teamMemberId, new Date());
+  const hasFilters = Boolean(list.searchQuery.trim()) || countTaskFilters(list) > quickViews.filterCount;
 
-  // A project that is not in the list any more would hide everything, so go back to all projects
-  const { projectFilter, setProjectFilter } = list;
-  const isUnknownProject =
-    tasksQuery.isSuccess &&
-    projectFilter !== TASKS_ALL_PROJECTS &&
-    !projectOptions.some((option) => option.value === projectFilter);
-  useEffect(() => {
-    if (isUnknownProject) setProjectFilter(TASKS_ALL_PROJECTS);
-  }, [isUnknownProject, setProjectFilter]);
+  // The list is named after the chosen button, or after its status
+  const chosenView = quickViews.items.find((item) => item.id === quickViews.value && item.id !== "open");
+  const title = chosenView?.label ?? `${TASK_STATUS_FILTER_LABELS[list.statusFilter]} tasks`;
 
-  const openAddDialog = () => setDialog({ isOpen: true, task: null });
-  const viewProps = { tasks: useTasksWithUnread(shownTasks), isLoading: tasksQuery.isPending, hasFilters };
+  const viewProps = {
+    tasks: useTasksWithUnread(shownTasks),
+    isLoading: tasksQuery.isPending,
+    emptyMessage: hasFilters ? (
+      <>
+        {NO_MATCH_MESSAGE}{" "}
+        <button type="button" className="cursor-pointer font-medium text-foreground underline" onClick={list.clearFilters}>
+          Clear filters
+        </button>
+      </>
+    ) : (
+      quickViews.emptyMessage
+    ),
+    tools: <TasksTools page={page} tasks={tasks} tasksQuery={tasksQuery} list={list} layout={layout} />,
+    changes,
+    onEditTask: (task) => setForm({ task }),
+  };
 
   return (
     <PageLayout
       heading="Tasks"
       description={description}
-      tabs={<TasksTabs activeId={activeTab} />}
+      tabs={<TasksTabs activeId={page} />}
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}
       actions={
-        <TasksPageActions
-          periodProps={periodProps}
-          projectKey={projectFilter === TASKS_ALL_PROJECTS ? "" : projectFilter}
-          onAddTask={can("tasks.create") ? openAddDialog : undefined}
-        />
+        can("tasks.create") ? (
+          <>
+            <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} />
+            <Button onClick={() => setForm({ task: null })}>
+              <Plus aria-hidden="true" /> Add task
+            </Button>
+          </>
+        ) : null
       }
       dialog={
         <>
-          <TaskFormDialog task={dialog.task} open={dialog.isOpen} onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })} />
+          {form ? <TaskFormSheet task={form.task} onClose={() => setForm(null)} /> : null}
+          <TaskChangeDialogs changes={changes} />
           <TaskDrawer keys={shownTasks.map((task) => task.key)} />
         </>
       }
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <TasksFilterBar
-          list={list}
-          clientOptions={clientOptions}
-          projectOptions={projectOptions}
-          isLoading={tasksQuery.isPending}
-        />
-        <div className="flex flex-wrap items-center gap-2">
-          {viewAsPicker}
-          <TasksViewBar list={list} layout={layout} />
+      {/* List or Board stands first, so it stays in its place when the buttons after it change */}
+      <div className="flex flex-wrap items-start gap-2">
+        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
+        <div className="min-w-0 flex-1">
+          <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
+        {personPicker ? <div className="w-full md:w-auto md:self-center">{personPicker}</div> : null}
       </div>
-      {tasksQuery.isLoadingError ? null : list.view === "board" ? (
-        <TasksBoardView {...viewProps} />
-      ) : (
-        <TasksListView
-          {...viewProps}
-          statusFilter={list.statusFilter}
-          layout={layout}
-          onAddTask={can("tasks.create") ? openAddDialog : undefined}
-          onEditTask={(task) => setDialog({ isOpen: true, task })}
-        />
-      )}
+      {/* At least as high as the screen: a short list must not scroll the page back and move the buttons above */}
+      <div className="min-h-dvh space-y-6">
+        <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
+        {tasksQuery.isLoadingError ? null : list.view === "board" ? (
+          <TasksBoardView {...viewProps} />
+        ) : (
+          <TasksListView {...viewProps} title={title} layout={layout} />
+        )}
+      </div>
     </PageLayout>
   );
 }

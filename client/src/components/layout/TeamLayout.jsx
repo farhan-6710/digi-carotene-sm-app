@@ -2,7 +2,7 @@ import { Navigate, useLocation } from "react-router";
 
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { QuickAdd } from "@/components/tasks/QuickAdd";
-import { TaskShortcutsSheet } from "@/components/tasks/TaskShortcutsSheet";
+import { TaskShortcutsDialog } from "@/components/tasks/TaskShortcutsDialog";
 import { TEAM_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
 import { SALES_PHONE_BAR, TEAM_PHONE_BAR } from "@/constants/layout/teamSidebar";
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
@@ -44,7 +44,7 @@ export function TeamLayout() {
             }}
           />
           <QuickAdd />
-          <TaskShortcutsSheet />
+          <TaskShortcutsDialog />
         </GrowthSelectedAdAccountProvider>
       </GrowthSelectedOrganicAccountProvider>
     </GrowthPortalContext.Provider>

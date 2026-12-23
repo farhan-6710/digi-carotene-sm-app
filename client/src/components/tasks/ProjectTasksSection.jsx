@@ -1,32 +1,31 @@
 import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 
-import { useAuth } from "@/hooks/auth/useAuth";
-import { TaskListFilters } from "@/components/tasks/TaskListFilters";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { TaskChangeDialogs } from "@/components/tasks/TaskChangeDialogs";
 import { TaskDrawer } from "@/components/tasks/TaskDrawer";
-import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
-import { TasksTableRow } from "@/components/tasks/TasksTableRow";
+import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
+import { TaskListFilters } from "@/components/tasks/TaskListFilters";
+import { TasksTable } from "@/components/tasks/TasksTable";
+import { Button } from "@/components/ui/button";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
-import { TASKS_COLUMNS, TASKS_GRID_CLASS } from "@/constants/tasks/tasksTable";
-import { useAllTasks } from "@/hooks/tasks/useAllTasks";
-import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
-import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
-import { DataTable } from "@/components/shared/DataTable";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { NO_MATCH_MESSAGE, PROJECT_TASK_COLUMNS } from "@/constants/tasks/tasksTable";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { Button } from "@/components/ui/button";
+import { useAllTasks } from "@/hooks/tasks/useAllTasks";
+import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
+import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
 
 const NO_TASKS = [];
 
 // The tasks of one project on its page, from the tasks this member works with
 export function ProjectTasksSection({ projectId, projectKind }) {
   const { can } = usePermissions();
-  const { teamMemberId, teamRole } = useAuth();
   const tasksQuery = useAllTasks();
   const tasks = tasksQuery.data ?? NO_TASKS;
-  const [dialog, setDialog] = useState({ isOpen: false, task: null });
+  const changes = useTaskChanges();
+  const [form, setForm] = useState(null); // { task } while the form is open, task null for a new one
   const [sort, setSort] = useState(DEFAULT_TASK_SORT);
   const [statusFilter, setStatusFilter] = useState(DEFAULT_TASK_STATUS_FILTER);
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,62 +39,51 @@ export function ProjectTasksSection({ projectId, projectKind }) {
 
   const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
 
+  const tools = (
+    <>
+      <TaskListFilters
+        isLoading={tasksQuery.isPending}
+        searchQuery={searchQuery}
+        onSearchQueryChange={setSearchQuery}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        sort={sort}
+        onSortChange={setSort}
+      />
+      {can("tasks.create") ? (
+        <Button type="button" size="sm" onClick={() => setForm({ task: null })}>
+          <Plus aria-hidden="true" /> Add task
+        </Button>
+      ) : null}
+    </>
+  );
+
   return (
     <div className="space-y-3">
       {tasksQuery.error ? (
         <ErrorBanner message={tasksQuery.error.message} onRetry={() => void tasksQuery.refetch()} />
       ) : null}
       {tasksQuery.isLoadingError ? null : (
-        <DataTable
-          title="Project tasks"
-          description="Tasks linked to this project that you can access. Visibility follows your role and assignments."
-          gridClass={TASKS_GRID_CLASS}
-          columns={TASKS_COLUMNS}
-          emptyMessage={hasFilters ? "No tasks match those filters." : "No tasks on this project yet."}
+        <TasksTable
+          title="Tasks"
+          tasks={projectTasks}
           isLoading={tasksQuery.isPending}
-          isEmpty={projectTasks.length === 0}
-          count={projectTasks.length}
-          actions={
-            <>
-              <TaskListFilters
-                isLoading={tasksQuery.isPending}
-                searchQuery={searchQuery}
-                onSearchQueryChange={setSearchQuery}
-                statusFilter={statusFilter}
-                onStatusFilterChange={setStatusFilter}
-                sort={sort}
-                onSortChange={setSort}
-              />
-              {can("tasks.create") ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  className="w-full sm:w-auto"
-                  onClick={() => setDialog({ isOpen: true, task: null })}
-                >
-                  <Plus aria-hidden="true" />
-                  Add Task
-                </Button>
-              ) : null}
-            </>
-          }
-        >
-          {projectTasks.map((task) => (
-            <TasksTableRow
-              key={task.id}
-              task={task}
-              canEdit={canEditTaskAccess({ task, teamRole, teamMemberId })}
-              onEdit={(item) => setDialog({ isOpen: true, task: item })}
-            />
-          ))}
-        </DataTable>
+          emptyMessage={hasFilters ? NO_MATCH_MESSAGE : "No open tasks in this project."}
+          tools={tools}
+          columnIds={PROJECT_TASK_COLUMNS}
+          showProject={false}
+          changes={changes}
+          onEditTask={(task) => setForm({ task })}
+        />
       )}
-      <TaskFormDialog
-        task={dialog.task}
-        projectKey={encodeProjectKey(projectKind, projectId)}
-        open={dialog.isOpen}
-        onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })}
-      />
+      {form ? (
+        <TaskFormSheet
+          task={form.task}
+          projectKey={encodeProjectKey(projectKind, projectId)}
+          onClose={() => setForm(null)}
+        />
+      ) : null}
+      <TaskChangeDialogs changes={changes} />
       <TaskDrawer keys={projectTasks.map((task) => task.key)} />
     </div>
   );

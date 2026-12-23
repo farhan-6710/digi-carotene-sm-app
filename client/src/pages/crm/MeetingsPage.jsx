@@ -1,77 +1,116 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays } from "lucide-react";
-import { useSearchParams } from "react-router";
+import { Plus } from "lucide-react";
 
-import { MeetingDayList } from "@/components/crm/MeetingDayList";
+import { MeetingForms } from "@/components/crm/MeetingForms";
+import { MeetingsTableRow } from "@/components/crm/MeetingsTableRow";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { DataTable } from "@/components/shared/DataTable";
+import { FilterSelect } from "@/components/shared/FilterSelect";
+import { TableFilters } from "@/components/shared/TableFilters";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { Switch } from "@/components/ui/switch";
-import { MEETINGS_MINE_PARAM, MEETINGS_WHEN_OPTIONS, MEETINGS_WHEN_PARAM } from "@/constants/crm/meetings";
-import { SKELETON_MEETING_DAY } from "@/constants/crm/skeletons";
+import { Button } from "@/components/ui/button";
+import {
+  MEETINGS_PERSON_PARAM,
+  MEETINGS_TABLE,
+  MEETINGS_TEXTS,
+  MEETINGS_WHEN_OPTIONS,
+  MEETINGS_WHEN_PARAM,
+} from "@/constants/crm/meetings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { fetchLeadMeetings } from "@/services/crm/leadActivitiesService";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { fetchLeadMeetings } from "@/services/crm/leadMeetingsService";
 import { istDateString } from "@/utils/crm/istDateUtils";
-import { meetingDays } from "@/utils/crm/meetingUtils";
+import { isMeetingOf, meetingsOfView } from "@/utils/crm/meetingUtils";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// Every meeting with a lead, by day. The address keeps what is picked
+const VIEWS = MEETINGS_WHEN_OPTIONS.map((item) => item.id);
+
+// Every meeting with a lead: what comes next, which ones still need a result, and what is done
 export function MeetingsPage() {
   const { teamMemberId } = useAuth();
-  const { memberName } = useCrmMembers();
-  const [params, setParams] = useSearchParams();
-  const when = params.get(MEETINGS_WHEN_PARAM) === "past" ? "past" : "upcoming";
-  const onlyMine = params.get(MEETINGS_MINE_PARAM) === "1";
+  const { memberOptions, memberName } = useCrmMembers();
+  const [when, setWhen] = useUrlParam(MEETINGS_WHEN_PARAM, "upcoming", VIEWS);
+  const [person, setPerson] = useUrlParam(MEETINGS_PERSON_PARAM, "all"); // all, me or the id of a member
+  const [search, setSearch] = useState("");
+  const [opened, setOpened] = useState(null);
 
   // Fetch the meetings using the lead meetings API
   const meetingsQuery = useQuery({ queryKey: QUERY_KEYS.LEAD_MEETINGS, queryFn: fetchLeadMeetings });
-  const days = meetingDays(meetingsQuery.data ?? [], when, onlyMine ? teamMemberId : null, istDateString());
+  const memberId = person === "me" ? teamMemberId : person;
+  const matching = (meetingsQuery.data ?? []).filter(
+    (meeting) =>
+      (person === "all" || isMeetingOf(meeting, memberId)) &&
+      matchesTableSearch(search, [meeting.title, meeting.lead?.name, meeting.description]),
+  );
+  const today = istDateString();
+  const meetings = meetingsOfView(matching, when, today);
+  const views = MEETINGS_WHEN_OPTIONS.map((item) => ({
+    ...item,
+    count: meetingsQuery.data ? meetingsOfView(matching, item.id, today).length : undefined,
+  }));
 
-  // Keep only what differs from the default in the address
-  const changeView = (nextWhen, nextOnlyMine) =>
-    setParams(
-      {
-        ...(nextWhen === "past" && { [MEETINGS_WHEN_PARAM]: "past" }),
-        ...(nextOnlyMine && { [MEETINGS_MINE_PARAM]: "1" }),
-      },
-      { replace: true },
-    );
+  const isFiltered = Boolean(search) || person !== "all";
+  const people = [
+    { value: "all", label: "Everyone" },
+    { value: "me", label: "Me" },
+    ...memberOptions.filter((option) => option.value !== teamMemberId),
+  ];
 
   return (
     <PageLayout
       heading="Meetings"
-      description="Calls and meetings booked on your leads."
+      description="What is planned with your leads, and how it went."
       error={meetingsQuery.error?.message}
       onRetry={() => void meetingsQuery.refetch()}
+      actions={
+        <Button type="button" onClick={() => setOpened({ form: "add" })}>
+          <Plus aria-hidden="true" />
+          Add meeting
+        </Button>
+      }
+      dialog={<MeetingForms opened={opened} onClose={() => setOpened(null)} />}
     >
-      <div className="flex flex-wrap items-center gap-4">
-        <ViewSwitch
-          label="When"
-          items={MEETINGS_WHEN_OPTIONS}
-          value={when}
-          onChange={(value) => changeView(value, onlyMine)}
-        />
-        <label className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Switch checked={onlyMine} onCheckedChange={(checked) => changeView(when, checked)} />
-          Only mine
-        </label>
-      </div>
-      {meetingsQuery.isPending ? (
-        <LoadingSkeleton>
-          <MeetingDayList day={SKELETON_MEETING_DAY} memberName={() => "Owner name"} />
-        </LoadingSkeleton>
-      ) : null}
-      {meetingsQuery.data && days.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 py-12 text-center">
-          <CalendarDays className="size-8 text-primary" aria-hidden="true" />
-          <p className="font-semibold">{when === "upcoming" ? "Nothing booked yet" : "No past meetings"}</p>
-          <p className="text-sm text-muted-foreground">Meetings scheduled on a lead show up here.</p>
-        </div>
-      ) : null}
-      {days.map((day) => (
-        <MeetingDayList key={day.date} day={day} memberName={memberName} />
-      ))}
+      {meetingsQuery.isLoadingError ? null : (
+        <>
+          <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
+          {/* At least as high as the screen: a short list must not scroll the page back and move the switch */}
+          <div className="min-h-dvh">
+            <DataTable
+              title={MEETINGS_TEXTS[when].title}
+              count={meetingsQuery.isPending ? undefined : meetings.length}
+              actions={
+                <TableFilters
+                  activeCount={person === "all" ? 0 : 1}
+                  search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
+                >
+                  <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
+                </TableFilters>
+              }
+              gridClass={MEETINGS_TABLE.gridClass}
+              columns={MEETINGS_TABLE.columns}
+              isLoading={meetingsQuery.isPending}
+              isEmpty={meetings.length === 0}
+              emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
+              emptyAction={
+                isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
+              }
+            >
+              {meetings.map((meeting) => (
+                <MeetingsTableRow
+                  key={meeting.id}
+                  meeting={meeting}
+                  leaderName={memberName(meeting.owner_id)}
+                  onOpen={setOpened}
+                />
+              ))}
+            </DataTable>
+          </div>
+        </>
+      )}
     </PageLayout>
   );
 }

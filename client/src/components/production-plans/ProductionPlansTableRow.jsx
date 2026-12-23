@@ -1,50 +1,57 @@
-import { format } from "date-fns";
-
+import { PlanWaitsFor } from "@/components/production-plans/PlanWaitsFor";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import { RowEditButton } from "@/components/shared/RowEditButton";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { cn } from "@/lib/utils";
+import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { getPlanProgress } from "@/utils/production-plans/planProgress";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
-// One production plan in the list. A click opens its page
-export function ProductionPlansTableRow({ plan, canEdit, canDelete, selected, onToggleSelect, onEditPlan }) {
+// One production plan in the list. A click opens its page. person: { role, memberId } of whoever is looking.
+// Without onToggleSelect there is no check box
+export function ProductionPlansTableRow({ plan, person, isSelected, onToggleSelect }) {
+  const access = getTeamPlanAccess(person, plan);
+
   return (
     <DataTableRow
       to={buildProductionPlanDetailPath(plan.id)}
       className={cn(
-        "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-        canDelete ? PRODUCTION_PLANS_TABLE.bulkGridClass : PRODUCTION_PLANS_TABLE.gridClass,
+        "grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5",
+        onToggleSelect ? PRODUCTION_PLANS_TABLE.bulkGridClass : PRODUCTION_PLANS_TABLE.gridClass,
       )}
     >
-      {canDelete ? (
+      {onToggleSelect ? (
         <RowCheckbox
-          checked={selected}
+          checked={isSelected}
           onCheckedChange={() => onToggleSelect(plan.id)}
           ariaLabel={`Select ${plan.plan_name}`}
         />
       ) : null}
-      <div className="min-w-0 text-sm font-medium text-foreground">
-        <span className="truncate">{plan.plan_name}</span>
+      <div>
+        <p className="font-semibold wrap-anywhere">{plan.plan_name}</p>
+        <p className="text-xs font-normal text-muted-foreground">{plan.clients?.client_name}</p>
       </div>
-
-      <div className="text-sm text-muted-foreground">
-        {plan.clients?.client_name ?? "—"}
+      <div>
+        {plan.shoot_date ? (
+          <>
+            <p>{formatShootDay(plan.shoot_date)}</p>
+            <p className="text-xs text-muted-foreground">{daysAwayText(plan.shoot_date)}</p>
+          </>
+        ) : (
+          <EmptyCell />
+        )}
       </div>
-
-      <div className="text-sm text-muted-foreground">
-        {plan.shoot_date ? format(new Date(plan.shoot_date), "MMM d, yyyy") : "—"}
+      <div>
+        <StatusLabel {...getPlanProgress(plan.contents, access)} />
       </div>
-
-      <div className="text-sm text-muted-foreground">
-        {formatPlanDeliverables(plan) || <EmptyCell />}
+      <div>
+        <PlanWaitsFor contents={plan.contents} access={access} />
       </div>
-
-      <div className="flex justify-end">
-        {canEdit ? <RowEditButton label="Edit plan" onClick={() => onEditPlan(plan)} /> : null}
-      </div>
+      <div className="text-muted-foreground">{formatPlanDeliverables(plan) || <EmptyCell />}</div>
     </DataTableRow>
   );
 }
