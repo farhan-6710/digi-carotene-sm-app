@@ -137,6 +137,11 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 
+### Pages of one record
+
+- Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More".
+- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `CommitmentBar` shows done against promised, with a line where today should be.
+
 ### FormSheet
 
 ```jsx
