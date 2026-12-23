@@ -9,7 +9,7 @@ export const comboBoxOptionClassName = (isSelected) =>
   cn(
     "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium transition-colors",
     "hover:bg-secondary hover:text-secondary-foreground",
-    "focus-visible:bg-secondary focus-visible:text-secondary-foreground focus-visible:outline-none",
+    "focus-visible:bg-secondary focus-visible:text-secondary-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
     isSelected && "bg-secondary text-secondary-foreground",
   );
 

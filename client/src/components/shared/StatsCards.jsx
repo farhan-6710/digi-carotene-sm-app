@@ -59,7 +59,7 @@ export function StatsCards({ cards, isLoading = false }) {
             key={card.id}
             to={card.href}
             aria-current={card.isActive ? "true" : undefined}
-            className={cn(CELL_CLASS, "transition-colors", card.isActive ? "bg-secondary" : "hover:bg-muted")}
+            className={cn(CELL_CLASS, "transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset", card.isActive ? "bg-secondary" : "hover:bg-muted")}
           >
             {card.isActive ? (
               <SlidingTabIndicator id={indicatorId} radius={0} className="top-auto z-10 h-0.5 bg-brand" />

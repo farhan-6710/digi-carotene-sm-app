@@ -76,7 +76,7 @@ export function PostDateTimePicker({
         <PostTimeSelect
           selectedTime={value?.time ?? ""}
           summaryLabel={displayLabel}
-          listLabel={`${label || "Schedule"} times`}
+          listLabel={`${(label || "Schedule").replace(" *", "")} times`}
           disabled={disabled || !value}
           onTimeChange={(time) => {
             if (!value) {

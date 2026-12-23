@@ -1,5 +1,6 @@
 import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
+import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // Every detail of a content as text. What is empty is left out, except the script, which is the work to do
 export function ContentDetails({ content, plan }) {
@@ -36,7 +37,7 @@ export function ContentDetails({ content, plan }) {
           <dt className="text-xs text-muted-foreground">Reference</dt>
           <dd className="mt-0.5">
             <a
-              href={content.reference_link}
+              href={toExternalUrl(content.reference_link)}
               target="_blank"
               rel="noopener noreferrer"
               className="break-all text-primary hover:underline"

@@ -28,11 +28,11 @@ export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu
           isSidebarCollapsed={isSidebarCollapsed}
           onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
-        {/* layoutScroll: sliding tabs count with the scroll position */}
+        {/* layoutScroll: sliding tabs count with the scroll position. relative: hidden texts for screen readers stay inside */}
         <m.main
           layoutScroll
           {...scrollPosition}
-          className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 lg:px-8"
+          className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 lg:px-8"
         >
           <Outlet />
         </m.main>

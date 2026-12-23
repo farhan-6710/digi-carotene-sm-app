@@ -4,17 +4,16 @@ import { Link } from "react-router";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
+import { scrollToChosen } from "@/utils/shared/scrollToChosen";
 
 // The parts of a page as links, with a line that slides under the open one. Each part has its own address.
 // label: only once on a page, because the line belongs to it
 export function PageTabs({ label, items, activeId }) {
   const navRef = useRef(null);
 
-  // On a phone the open tab can be outside the row: bring it to the middle. The page itself does not scroll
+  // On a small phone the open tab can be outside the row
   useLayoutEffect(() => {
-    const nav = navRef.current;
-    const tab = nav.querySelector("[aria-current=page]");
-    if (tab) nav.scrollLeft = tab.offsetLeft - nav.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+    scrollToChosen(navRef.current, navRef.current.querySelector("[aria-current=page]"));
   }, [activeId]);
 
   return (
@@ -32,7 +31,7 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-3 font-medium md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 px-1.75 font-medium sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

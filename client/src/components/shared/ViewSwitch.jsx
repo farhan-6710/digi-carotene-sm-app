@@ -1,16 +1,28 @@
-import { useId } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
+import { scrollToChosen } from "@/utils/shared/scrollToChosen";
 
 // A row of choices with one active: how a list shows, or which part of it. As high as the buttons next to it, and the
 // corners inside follow the ones outside. size "sm" fits inside forms and cards.
 // items: { id, label, icon, count, disabled }
 export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
   const indicatorId = useId();
+  const rowRef = useRef(null);
+
+  // On a phone the chosen item can be outside the row
+  useLayoutEffect(() => {
+    scrollToChosen(rowRef.current, rowRef.current.querySelector("[aria-pressed=true]"));
+  }, [value]);
 
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md border bg-card p-0.75">
+    <div
+      ref={rowRef}
+      role="group"
+      aria-label={label}
+      className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md border bg-card p-0.75 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;
         return (
