@@ -1,111 +1,80 @@
 import { useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
+import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
 
-import { CustomReportBuilderForm } from "@/components/growth/custom-report/CustomReportBuilderForm";
-import { EmailReportDialog } from "@/components/growth/custom-report/EmailReportDialog";
-import { PageContent } from "@/components/layout/PageContent";
+import { ReportChoices } from "@/components/growth/client-report/ReportChoices";
+import { ReportEmpty } from "@/components/growth/client-report/ReportEmpty";
+import { ReportPreview } from "@/components/growth/client-report/ReportPreview";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { REPORT_FILE_PREFIX } from "@/constants/growth/reports/customReport";
+import { REPORT_START_PERIOD } from "@/constants/growth/reports/clientReport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePeriod } from "@/hooks/shared/usePeriod";
+import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
-import { buildCustomReport } from "@/utils/growth/reports/buildCustomReport";
-import { withAccounts, withKind, withPeriodId, withPlatform } from "@/utils/growth/reports/customReportForm";
-import { buildCustomReportPdfBlob, downloadBlob } from "@/utils/growth/reports/customReportPdf";
-import { resolveCustomReportPeriod, validateCustomReportRange } from "@/utils/growth/reports/customReportPeriod";
-import { showToast } from "@/utils/shared/showToast";
+import { buildReportClients } from "@/utils/growth/reports/reportClients";
+import { findPeriodProblem } from "@/utils/growth/reports/reportPeriod";
+import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-const NO_ACCOUNTS = [];
-
-// Pick accounts and a period, then make a PDF with their numbers
+// Reports → Client report: choose a client, see what is in the report, then download it as a PDF or send it by email.
+// The address holds the client
 export function ClientReportPdfPage() {
-  const [values, setValues] = useState(() => {
-    const today = format(new Date(), "yyyy-MM-dd");
-    return {
-      kind: "organic",
-      platform: "instagram",
-      selectedAccountIds: [],
-      periodId: "this_month",
-      startDate: today,
-      endDate: today,
-    };
-  });
-  const [isEmailOpen, setIsEmailOpen] = useState(false);
-  const isOrganic = values.kind === "organic";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [leftOutIds, setLeftOutIds] = useState([]);
+  const { range, periodProps } = usePeriod(REPORT_START_PERIOD);
+  const from = serializeUrlDate(range.from);
+  const to = serializeUrlDate(range.to);
 
-  // Fetch the organic or the ad accounts
-  const accountsQuery = useQuery({
-    queryKey: isOrganic ? QUERY_KEYS.ORGANIC_ACCOUNTS() : QUERY_KEYS.AD_ACCOUNTS(),
-    queryFn: () => (isOrganic ? fetchOrganicAccounts() : fetchAdAccounts()),
-  });
-  const accounts = (accountsQuery.data ?? NO_ACCOUNTS).filter((account) => account.platform === values.platform);
+  // Fetch the clients and all connected accounts
+  const clientsQuery = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
+  const organicQuery = useQuery({ queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(), queryFn: () => fetchOrganicAccounts() });
+  const adsQuery = useQuery({ queryKey: QUERY_KEYS.AD_ACCOUNTS(), queryFn: () => fetchAdAccounts() });
+  const queries = [clientsQuery, organicQuery, adsQuery];
+  const failed = queries.filter((query) => query.isError);
+  const isLoaded = queries.every((query) => query.data);
 
-  // Load the numbers and make the PDF in the browser. The finished report is report.data: { pdf, from, to, accountCount }
-  const report = useMutation({
-    mutationFn: async (input) => ({
-      pdf: await buildCustomReportPdfBlob(await buildCustomReport(input)),
-      from: input.from,
-      to: input.to,
-      accountCount: input.accountIds.length,
-    }),
-  });
+  const clients = isLoaded ? buildReportClients(clientsQuery.data, [...organicQuery.data, ...adsQuery.data]) : [];
+  // Who has only one client with accounts needs no choice
+  const withAccounts = clients.filter((client) => client.accounts.length > 0);
+  const chosenId = searchParams.get("client") ?? (withAccounts.length === 1 ? withAccounts[0].id : null);
+  const client = clients.find((one) => one.id === chosenId);
+  const accounts = client?.accounts.filter((account) => !leftOutIds.includes(account.id)) ?? [];
+  const periodProblem = findPeriodProblem(from, to);
 
-  // Any change to the form throws the finished PDF away, as it no longer fits
-  const changeForm = (newValues) => {
-    setValues(newValues);
-    report.reset();
-  };
-
-  const generate = () => {
-    const { from, to } = resolveCustomReportPeriod(values.periodId, values.startDate, values.endDate);
-    const rangeError = validateCustomReportRange(from, to);
-    if (rangeError) {
-      showToast("error", rangeError);
-      return;
-    }
-    // These run only while the form is still the same
-    report.mutate(
-      { kind: values.kind, accountIds: values.selectedAccountIds, from, to },
-      {
-        onSuccess: () => showToast("success", "Report PDF ready — download or email it."),
-        onError: (error) => showToast("error", error.message),
-      },
-    );
+  const changeClient = (id) => {
+    setLeftOutIds([]);
+    setSearchParams(id ? { client: id } : {}, { replace: true });
   };
 
   return (
-    <PageContent>
-      <PageHeader
-        heading="Reports"
-        description="Pick organic or ads accounts and a date range — numbers match Social media and Ads for the same period."
-      />
-
-      <ReportsTabs activeId="client-report" />
-
-      {accountsQuery.isError ? (
-        <ErrorBanner message={accountsQuery.error.message} onRetry={() => void accountsQuery.refetch()} />
-      ) : null}
-
-      <CustomReportBuilderForm
-        values={values}
-        accounts={accounts}
-        isAccountsLoading={accountsQuery.isPending}
-        hasAccountsError={accountsQuery.isLoadingError}
-        isGenerating={report.isPending}
-        hasPdf={Boolean(report.data)}
-        onKindChange={(kind) => changeForm(withKind(values, kind))}
-        onPlatformChange={(platform) => changeForm(withPlatform(values, platform))}
-        onAccountsChange={(ids) => changeForm(withAccounts(values, ids))}
-        onPeriodChange={(periodId) => changeForm(withPeriodId(values, periodId))}
-        onDateChange={(field, date) => changeForm({ ...values, [field]: date })}
-        onGenerate={generate}
-        onDownload={() => downloadBlob(report.data.pdf, `${REPORT_FILE_PREFIX}-${Date.now()}.pdf`)}
-        onOpenEmail={() => setIsEmailOpen(true)}
-      />
-
-      <EmailReportDialog report={report.data} open={isEmailOpen} onOpenChange={setIsEmailOpen} />
-    </PageContent>
+    <PageLayout
+      heading="Reports"
+      description="The results of one client as a PDF, to download or to send by email."
+      tabs={<ReportsTabs activeId="client-report" />}
+      error={failed[0]?.error.message}
+      onRetry={() => failed.forEach((query) => void query.refetch())}
+    >
+      {failed.length > 0 && !isLoaded ? null : (
+        <div className="grid items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[21rem_minmax(0,1fr)]">
+          <ReportChoices
+            clients={clients}
+            isLoading={!isLoaded}
+            client={client}
+            leftOutIds={leftOutIds}
+            periodProps={periodProps}
+            onClientChange={changeClient}
+            onLeftOutChange={setLeftOutIds}
+          />
+          {periodProblem ? (
+            <ErrorBanner message={periodProblem} />
+          ) : client?.accounts.length > 0 ? (
+            <ReportPreview client={client} accounts={accounts} from={from} to={to} />
+          ) : (
+            <ReportEmpty client={client} />
+          )}
+        </div>
+      )}
+    </PageLayout>
   );
 }
