@@ -31,9 +31,9 @@ export function BoardColumn({ stage, leads, isFullWidth, draggingId, canMove, on
         if (leadId) onDropLead(leadId, stage.key);
       }}
       className={cn(
-        "flex shrink-0 flex-col rounded-xl border bg-muted transition-colors",
+        "flex shrink-0 flex-col raised-card",
         isFullWidth ? "w-full" : "w-68",
-        isOver && "border-brand bg-secondary",
+        isOver && "border-brand [--face:var(--secondary)]",
       )}
     >
       <header className="space-y-1 px-3 py-3">

@@ -30,9 +30,9 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDropTask, isFullW
         if (taskId) onDropTask(taskId, status);
       }}
       className={cn(
-        "flex shrink-0 flex-col rounded-xl border bg-muted transition-colors",
+        "flex shrink-0 flex-col raised-card",
         isFullWidth ? "w-full" : "w-68",
-        isOver && "border-brand bg-secondary",
+        isOver && "border-brand [--face:var(--secondary)]",
       )}
     >
       <h2 className="flex items-center justify-between gap-2 px-3 py-3 font-semibold">

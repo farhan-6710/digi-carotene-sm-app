@@ -17,7 +17,7 @@ export function PostsCalendarPost({ post }) {
     <Link
       to={buildPostDetailPath(post.id)}
       title={[title, post.to_be_posted_time, statusLabels[post.status]].join(" · ")}
-      className="block rounded-sm bg-muted/60 px-1.5 py-1 text-xs outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand"
+      className="block rounded-sm border bg-background px-1.5 py-1 text-xs outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand"
     >
       <span className="flex gap-1.5">
         <Icon className={cn("mt-0.5 size-3.5 shrink-0", statusText[post.status])} aria-hidden="true" />

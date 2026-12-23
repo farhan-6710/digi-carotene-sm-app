@@ -19,7 +19,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
       <div className="space-y-5 p-4 sm:p-5">
         <PostFormFields form={form} setForm={setForm} disabled={isSaving} lockProject={isProjectLocked} />
         {needsApproval ? (
-          <p className="rounded-md bg-muted px-3 py-2 text-muted-foreground">
+          <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground">
             This time is over. The project manager or an admin has to approve the post first.
           </p>
         ) : null}
