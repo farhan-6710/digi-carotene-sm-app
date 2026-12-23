@@ -14,7 +14,6 @@ export const ACCOUNT_API = {
   // Password
   REQUEST_PASSWORD_RESET: { url: `${BASE}/auth/password-reset`, type: REQUEST_TYPE.POST },
   UPDATE_PASSWORD: { url: `${BASE}/auth/password`, type: REQUEST_TYPE.PUT },
-  REMOVE_PASSWORD: { url: `${BASE}/auth/password`, type: REQUEST_TYPE.DELETE },
 
   // Profile
   GET_PROFILE: { url: `${BASE}/profile`, type: REQUEST_TYPE.GET },

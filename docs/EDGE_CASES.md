@@ -1,0 +1,152 @@
+# Edge cases
+
+What can go wrong, and how the app deals with it. One bullet per case: the problem, then the solution. How login and roles work: [SECURITY](./SECURITY.md).
+
+## Portal management
+
+- **Someone signs up before they are on a list.** Problem: they have a login, but no portal to open. Solution: they see "Access pending". Adding their email on the Team or Clients page links the login, and "Refresh access" then opens the portal.
+- **The email is typed with capitals or spaces.** Problem: the login and the list would not match. Solution: both are compared in small letters, without spaces around them.
+- **The email of a team member or client changes.** Problem: two logins could belong to one person. Solution: the login with the old email loses access as soon as the new one is saved. A login with the new email is linked at once, or when it is made.
+- **The portal email of a client is cleared.** Problem: a login would stay linked to a client without an email. Solution: it loses access and shows "Access pending".
+- **An email is already in the other list.** Problem: one login can't open both portals. Solution: it is not saved, and the message names the list that has it. This also holds for a new client from a lead.
+- **A client becomes inactive.** Problem: they still have a login. Solution: they see "Access pending" and the database gives them no client data. The team still sees everything. Making the client active gives the access back.
+- **A team member or client is deleted.** Problem: their login still exists. Solution: the login stays, but goes back to "Access pending".
+- **An invite can't be sent.** Problem: the client is inactive or has no email. Solution: the menu hides "Invite to portal", and the server refuses it with the reason.
+- **The invite fails while a lead is converted.** Problem: the client is already saved. Solution: the client stays, and the app says that only the invite failed. Send it again from the client page.
+- **An invited client has no password.** Problem: the link in the email works once. Solution: they set a password on the Account page, or use Google with the same email.
+- **An email link has expired or was already used.** Problem: the link signs nobody in. Solution: the sign-in page says so, and to sign in or ask for a new one.
+- **An email link is opened on another device.** Problem: that browser did not start the sign-up. Solution: sign-up, invite and reset links sign in on any device. Google must finish in the browser where it started.
+- **Someone uses Google and a password with the same email.** Problem: the two could open different things. Solution: the email decides the access, not the way of signing in.
+- **Someone opens a page of the other portal.** Problem: a link or a typed address is not for them. Solution: the app opens the start page of their own portal.
+- **The profile does not load.** Problem: nobody knows yet what the person may open. Solution: "Could not load your account" with "Try again", never "Access pending".
+- **Access changes while the portal is open.** Problem: the screen still shows the old portal. Solution: the database uses the new access at once. The screen follows when the person returns to the tab or reloads.
+- **Someone signs out on another device.** Problem: this device still has a login. Solution: signing out ends the login everywhere. An open screen works until its access token ends, at most an hour, and then asks to sign in.
+
+## Roles (RBAC)
+
+- **The only admin is deleted or gets another role.** Problem: nobody could manage the team any more. Solution: the server refuses it until someone else is an admin.
+- **Someone who is not an admin deletes a team member.** Problem: a delete first ends seats and hands over work. Solution: the server checks for an admin before it changes anything.
+- **A team member who still has work is deleted.** Problem: projects, plans, leads and tasks would lose their owner. Solution: the app asks a second time, then hands the work to another admin, or to another member when there is none.
+- **A role changes while the person is signed in.** Problem: the screen still shows the old buttons. Solution: the server and the database read the role again for each request. The menus follow when the person returns to the tab or reloads.
+- **Someone calls the server without using the app.** Problem: hidden buttons stop nobody there. Solution: the database checks every read and change with the person's own login.
+- **Someone may change only a part of a project or plan.** Problem: row rules allow or refuse a whole row. Solution: database triggers limit the columns. An SM executive changes the social links, not the rest of the project.
+- **An editor or SM executive opens the Production Planner.** Problem: they work on the content, but don't manage the plan. Solution: they see their assigned plans and edit the content. The buttons to add, edit or delete a plan are not there.
+- **Someone gives an approval that belongs to another person.** Problem: plan content has three approvals. Solution: a client changes only the client approval, and the shoot incharge only their own. Admins and managers may change all.
+- **An SM executive adds a post for a past day.** Problem: it would change what was already reported. Solution: it becomes an approval request, except for a post that comes from a production plan.
+- **A client cancels a shoot too late.** Problem: the team is already there. Solution: a client can cancel only before the shoot starts, and can't mark it as completed.
+- **Someone in sales opens the team portal, or someone else opens the CRM.** Problem: their work is in different places. Solution: sales starts on Today. A role that may not read the CRM goes to the dashboard.
+
+## Every area
+
+- **A list has more than 1,000 rows.** Problem: the database returns at most 1,000 at a time and doesn't say so. Solution: long lists are read page by page until all rows are there (`getAllRows`).
+- **Data does not load.** Problem: "0" or "nothing here" would look like a fact. Solution: an error with "Try again", and a number shows "—".
+- **A record is gone, or belongs to someone else.** Problem: a different answer for each would tell that it exists. Solution: both are "not found".
+- **A save or delete changed no row.** Problem: the database does not call that an error. Solution: the server checks it and answers "not found" instead of a success.
+- **The database, Meta or Google fails.** Problem: the raw text means nothing to people and can hold details. Solution: the server logs it, and the screen shows a clear message.
+- **It is just after midnight.** Problem: the server's clock is not in India. Solution: the server works out "today" and "too late" in India time.
+
+## Clients and team
+
+- **A client that other records still need is deleted.** Problem: those records would lose their client. Solution: the database refuses it, and the message says to remove them first.
+- **The login can't be linked while a person is saved.** Problem: the save itself worked. Solution: the save stands, and the server logs the failed link.
+- **An empty number or date.** Problem: it would be saved as 0 or a wrong date. Solution: it is saved as empty.
+
+## Projects
+
+- **A project is closed.** Problem: people would stay on work that ended. Solution: the whole team ends with it, and their history stays.
+- **Someone returns to a project.** Problem: a second row would count them twice. Solution: their old row becomes active again.
+- **A manager hands the project to someone else.** Problem: after that they may not change or read it any more. Solution: the team is saved before the project, and the answer does not need to read it again.
+- **A project with posts is deleted.** Problem: the posts would lose their project. Solution: the delete is refused with the reason.
+- **A link holds code instead of a web address.** Problem: a click would run it. Solution: the server refuses it.
+
+## Posts and approvals
+
+- **Two people review the same request at once.** Problem: the post would exist twice. Solution: only the first review counts. The second person hears that it is no longer pending, and their post is removed again.
+- **The notification of a request fails.** Problem: the request is already saved. Solution: it stays, and is on the approvals page.
+- **A request is approved much later.** Problem: its saved values may no longer be valid. Solution: they are checked again before the post is made.
+- **A posted post gets another status.** Problem: the posted date would be wrong. Solution: "posted" saves the date and time of that moment, and every other status clears them.
+- **One of several new posts fails.** Problem: trying again would add the others twice. Solution: posts are saved one by one, and the saved ones leave the page.
+
+## Production plans and shoots
+
+- **A shoot is marked as completed too early.** Problem: the content is not approved yet. Solution: it needs all three approvals.
+- **Content is moved to the calendar twice.** Problem: there would be two posts. Solution: only content that is not moved yet can be moved. When the last step fails, the new post is removed again.
+- **Content goes to a project of another client.** Problem: that client would see it. Solution: the project must be of the same client.
+- **Content is copied.** Problem: the copy would look approved. Solution: it keeps the details, but not the approvals, shoot notes, "completed" or "moved".
+- **Two clients book the same time.** Problem: both saw it as free. Solution: the database accepts one. The other gets a message, and the free times load again.
+- **Two shoots follow each other.** Problem: the team has to travel. Solution: 30 minutes between shoots stay free.
+- **A client looks at the calendar.** Problem: it could show who else booked. Solution: taken times come without names.
+- **A booking names another client.** Problem: someone could book for others. Solution: the server takes the client from the login.
+
+## Tasks
+
+- **Two people edit the same task.** Problem: the last save would erase the first. Solution: the form sends the version it opened. When that is old, nothing is saved and the person hears why.
+- **A task is completed while others still block it.** Problem: open blockers or subtasks would be forgotten. Solution: the app names them and offers only what the role may do.
+- **The people of a new task can't be saved.** Problem: trying again would make a second task. Solution: the new task is removed again.
+- **An overdue task gets a new date.** Problem: the delay would disappear. Solution: it needs a reason, which stays in the activity.
+- **Some tasks of a bulk change fail.** Problem: one message can't be right for all. Solution: the answer says it for each task, and "Undo" puts back only those that changed.
+- **A comment with replies is deleted.** Problem: the replies would lose their place. Solution: a marker without the text stays until no reply is left.
+- **One of several files fails.** Problem: it could stop the others. Solution: files go one by one, and each failure has its own message.
+- **A file is opened with an old link.** Problem: a link can be passed on. Solution: it works for ten minutes, and a new one needs access to the task.
+- **The live connection is lost.** Problem: changes would be missed. Solution: the tasks load once when it is back. Without it, the app works as usual.
+- **A live update reaches someone who may not see the task.** Problem: it could show its content. Solution: the message has no content. Each browser loads only what it may see.
+
+## Chat, notifications and to-dos
+
+- **Someone sends a message as another person.** Problem: the browser could name any author. Solution: the author comes from the login.
+- **Two names start the same.** Problem: a mention could reach the wrong person. Solution: the longest full name wins.
+- **A person loses access to a project.** Problem: its messages would stay in their chat list. Solution: the list leaves out what they may no longer open.
+- **Several people can review one request.** Problem: the others would still see it in the bell. Solution: a review marks it as read for all of them.
+- **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.
+
+## CRM
+
+- **A lead is saved, but its follow-up or first note is not.** Problem: "failed" would make people add the lead again. Solution: the lead stays, and the form says what is missing.
+- **The same phone number is written in different ways.** Problem: duplicates would not be found. Solution: numbers are compared in their international form.
+- **Two leads are the same person.** Problem: notes and calls are split. Solution: a merge moves everything into one lead.
+- **The connection is lost during an import.** Problem: sending the rows again could add them twice. Solution: the import stops and never sends a group again. The summary and the file of failed rows name the rows to check.
+- **One row of an import is wrong.** Problem: it would stop its whole group. Solution: the others are saved, and the bad row comes back with the reason.
+- **A stage or list value is no longer used.** Problem: old leads and reports still hold it. Solution: it is switched off, never deleted.
+- **The settings do not load.** Problem: saving the form would write the defaults over the real ones. Solution: the form is not shown.
+- **A card on the board can't be moved.** Problem: it already shows in the new column. Solution: it goes back.
+- **A lead is deleted by mistake.** Problem: its history would be lost. Solution: it goes to "Deleted", where an admin can restore it.
+- **Converting a lead stops halfway.** Problem: there would be a client without its project. Solution: one database function does all of it or nothing.
+- **Monthly and one-time deals are added up.** Problem: the total means nothing. Solution: they stay two numbers.
+
+## Growth and Analytics
+
+- **Someone asks for the account of another client.** Problem: our Meta and Google keys can read every account. Solution: the server first checks the account with the person's own login, and takes its id from our own data.
+- **A refetch fails halfway.** Problem: old and new numbers would mix. Solution: everything is loaded before anything is saved. New rows are saved before old ones are removed.
+- **Two people refetch one account at once.** Problem: they would write over each other. Solution: the second is refused until the first is done.
+- **Meta refuses numbers.** Problem: they would be saved as 0. Solution: an error that affects the whole account stops the refetch. Only a number that Meta does not have for one post counts as 0.
+- **Meta or Google sends an error with our key in it.** Problem: the key could reach the screen. Solution: tokens are removed, and the message says only what to do.
+- **The numbers fail to load for a new account.** Problem: connecting again would say that it exists. Solution: the account stays, and the message says to refetch.
+- **An account is already connected.** Problem: its numbers would count twice. Solution: it is refused, with the name it has.
+- **A new benchmark can't be saved.** Problem: the campaign would have none. Solution: it is first saved as waiting, so the active one stays until the new one is ready.
+- **Two people approve a benchmark at once.** Problem: two would be active. Solution: only one becomes active, and the other person hears why.
+- **There are too few days for a benchmark.** Problem: the target would be chance. Solution: the app says that there is not enough data.
+- **There are no views or no spend.** Problem: a rate can't be divided by 0. Solution: it shows 0 or a dash.
+- **One account of a report fails.** Problem: the report would miss it without a word. Solution: the whole report fails and says so.
+
+## Pulse
+
+- **Someone asks about another client.** Problem: the assistant could look up anything. Solution: its tools use the person's own login, so it finds only what they may see.
+- **An answer is cut off.** Problem: half an answer looks finished. Solution: only an answer with its last line counts. Otherwise there is an error, and the chat can go on.
+- **The free quota of the day is used up.** Problem: a general error helps nobody. Solution: it has its own message.
+- **Someone closes the page during an answer.** Problem: the server would go on asking. Solution: it stops.
+- **Another person signs in on the same browser.** Problem: they could read the old chat. Solution: a chat belongs to one login and is never shown to another.
+
+## Emails
+
+- **A meeting is saved, but an invite fails.** Problem: saving again would make a second meeting. Solution: the meeting stays, the other invites still go out, and the app says how many failed and why.
+- **An attendee has no email, or two share one.** Problem: the send would fail or arrive twice. Solution: the first is skipped, and one address gets one email.
+- **Typed text holds HTML or a line break.** Problem: it could change the email. Solution: it is made harmless first.
+- **Someone sends very many emails.** Problem: the email service has a daily limit. Solution: 20 per person in 15 minutes.
+- **A report is too large or not a PDF.** Problem: the email would fail without a clear reason. Solution: the server checks the file and says that 5 MB is the maximum.
+
+## Share links
+
+- **Two people create the link at the same moment.** Problem: one of the two links would stop working. Solution: the first one is kept, and both get it.
+- **A guest opens a link.** Problem: the answer could hold internal fields. Solution: the server sends only the fields that the page shows.
+- **A guest has an old login in the browser.** Problem: it would block the page. Solution: shared pages send no login.
+- **Someone tries many links.** Problem: they could guess one. Solution: 300 opened links per address in 15 minutes.

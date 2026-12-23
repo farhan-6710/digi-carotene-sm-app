@@ -1,3 +1,5 @@
+import { isLastAdmin } from "../lib/isLastAdmin";
+import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 // Seats on projects and plans. A seat is active while ended_at is null
@@ -54,11 +56,18 @@ async function endWork(supabase, memberId, newOwnerId) {
   }
 }
 
-// Delete a team member. When they still have work, the answer has the code TEAM_MEMBER_STILL_LINKED;
+// Delete a team member, only as an admin. When they still have work, the answer has the code TEAM_MEMBER_STILL_LINKED;
 // ?force=true ends and hands over that work first
 export async function deleteTeamMember(req, res) {
   const { supabase } = res.locals;
   const { id } = req.params;
+
+  // Both checks come before anything changes
+  const member = await getTeamMember(res.locals);
+  if (member?.team_role !== "admin") return res.status(403).json({ error: "Only an admin can delete a team member." });
+  if (await isLastAdmin(supabase, id)) {
+    return res.status(409).json({ error: "This is the only admin. Make someone else an admin first." });
+  }
 
   if (req.query.force === "true") {
     const newOwnerId = await findNewOwnerId(supabase, id);

@@ -18,7 +18,7 @@ const row = (values) => ({
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
 const as = (team_role) => ({ [PROFILES]: [200, { team_members: { id: ME, team_role } }] });
-const asClient = { [PROFILES]: [200, { client_id: CLIENT, team_members: null }] };
+const asClient = { [PROFILES]: [200, { client_id: CLIENT, team_members: null, clients: { is_active: true } }] };
 const oneTask = (values) => ({ [`${TASKS}?select`]: [200, [row(values)]] });
 
 const token = await makeToken();

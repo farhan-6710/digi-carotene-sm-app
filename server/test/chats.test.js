@@ -10,7 +10,7 @@ const CLIENT = "6f1c1d5e-0000-4000-8000-0000000000c1";
 
 const token = await makeToken();
 const signedInAs = ({ team_member_id = null, client_id = null }) => ({
-  [PROFILES]: [200, [{ team_member_id, client_id }]],
+  [PROFILES]: [200, [{ team_member_id, client_id, clients: { is_active: true } }]],
 });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const row = (id, created_at, about, body = "Hi") => ({ id, body, created_at, about });

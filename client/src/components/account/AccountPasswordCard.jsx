@@ -3,11 +3,7 @@ import { useState } from "react";
 import { AccountPasswordDialog } from "@/components/account/AccountPasswordDialog";
 import { AccountPanelCard } from "@/components/account/AccountPanelCard";
 import { ACCOUNT_PASSWORD_HINT } from "@/constants/account/accountPassword";
-import {
-  getUserEmail,
-  userCanRemovePassword,
-  userHasPasswordLogin,
-} from "@/utils/auth/authUserDisplay";
+import { getUserEmail, userHasPasswordLogin } from "@/utils/auth/authUserDisplay";
 import { Button } from "@/components/ui/button";
 
 // Shows the sign-in email, with a button to set or change the password
@@ -16,7 +12,6 @@ export function AccountPasswordCard({ user }) {
 
   const email = user?.email ?? "";
   const hasPassword = userHasPasswordLogin(user);
-  const canRemove = userCanRemovePassword(user);
   const displayEmail = getUserEmail(user);
 
   return (
@@ -62,7 +57,6 @@ export function AccountPasswordCard({ user }) {
         onOpenChange={setDialogOpen}
         email={email}
         isChange={hasPassword}
-        canRemove={canRemove}
       />
     </>
   );

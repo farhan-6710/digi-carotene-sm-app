@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { inviteClient } from "../controllers/clientInviteController";
 import {
   createClient,
   deleteClient,
@@ -9,6 +10,7 @@ import {
   updateClient,
 } from "../controllers/clientsController";
 import { checkId } from "../lib/checkId";
+import { emailLimit } from "../lib/rateLimits";
 
 // Addresses for clients, under /clients
 const router = Router();
@@ -19,6 +21,7 @@ router.get("/", getClients);
 router.get("/:id", getClient);
 router.get("/:id/history", getClientHistory);
 router.post("/", createClient);
+router.post("/:id/invite", emailLimit, inviteClient);
 router.put("/:id", updateClient);
 router.delete("/:id", deleteClient);
 

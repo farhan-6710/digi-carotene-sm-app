@@ -1,7 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { authFormStyles } from "@/constants/auth/authFormStyles";
-import { FacebookIcon } from "@/components/auth/FacebookIcon";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { openGooglePopup, signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 import { showToast } from "@/utils/shared/showToast";
 
-// The Google and Facebook buttons under the sign-in and sign-up forms
+// The Google button under the sign-in and sign-up forms
 export function AuthOAuthSignIn({
   disabled = false,
   isSignup = false,
@@ -31,10 +30,6 @@ export function AuthOAuthSignIn({
     else showToast("error", "Popup blocked. Allow popups for this site and try again.");
   };
 
-  // Facebook is a placeholder: portal Facebook sign-in is on hold (docs/SECURITY.md)
-  const onFacebookClick = () =>
-    showToast("info", "Facebook sign-in is coming soon. Use Google or email for now.");
-
   const isBusy = disabled || googleMutation.isPending;
 
   return (
@@ -48,28 +43,16 @@ export function AuthOAuthSignIn({
         </div>
       </div>
 
-      <div className="space-y-2">
-        <Button
-          type="button"
-          variant="outline"
-          className={authFormStyles.oauthButton}
-          onClick={onGoogleClick}
-          disabled={isBusy}
-        >
-          {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
-          {googleMutation.isPending ? "Signing in..." : "Continue with Google"}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className={authFormStyles.oauthButton}
-          onClick={onFacebookClick}
-          disabled={isBusy}
-        >
-          <FacebookIcon />
-          Continue with Facebook
-        </Button>
-      </div>
+      <Button
+        type="button"
+        variant="outline"
+        className={authFormStyles.oauthButton}
+        onClick={onGoogleClick}
+        disabled={isBusy}
+      >
+        {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
+        {googleMutation.isPending ? "Signing in..." : "Continue with Google"}
+      </Button>
     </>
   );
 }

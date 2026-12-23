@@ -1,6 +1,8 @@
 import { clearCodeVerifier, getCodeVerifier, saveSession } from "@/lib/session";
 import { exchangeCode, refreshSession } from "@/services/auth/authService";
 
+const EXPIRED_LINK_TEXT = "This link has expired or was already used. Sign in, or ask for a new one.";
+
 // What the app was opened with: tokens after the "#" (links in our emails) or a code (Google)
 function readAuthLink() {
   const url = new URL(window.location.href);
@@ -10,26 +12,30 @@ function readAuthLink() {
   return {
     refreshToken: hash.get("access_token") && hash.get("refresh_token"),
     isRecovery: hash.get("type") === "recovery",
+    isExpired: hash.get("error_code") === "otp_expired",
     code: getCodeVerifier() && code, // the code is of no use in a browser that did not start the sign-in
   };
 }
 
-// True when the app was opened with a sign-in link. An expired link holds only an error, and signs nobody in
+// True when the app was opened with a link from an email or by Google
 export function hasAuthLink() {
-  const { refreshToken, code } = readAuthLink();
-  return Boolean(refreshToken || code);
+  const { refreshToken, code, isExpired } = readAuthLink();
+  return Boolean(refreshToken || code || isExpired);
 }
 
 async function openAuthLink() {
-  const { refreshToken, isRecovery, code } = readAuthLink();
-  if (!refreshToken && !code) return { isRecovery: false, error: null };
+  const { refreshToken, isRecovery, code, isExpired } = readAuthLink();
+  if (!refreshToken && !code && !isExpired) return { isRecovery: false, error: null };
 
-  // Take the tokens or the code out of the address at once
+  // Take the tokens, the code or the error out of the address at once
   const linkAddress = window.location.href;
   const url = new URL(linkAddress);
   if (code) url.searchParams.delete("code");
   else url.hash = "";
   window.history.replaceState(window.history.state, "", url);
+
+  // An expired link holds only an error, and signs nobody in
+  if (isExpired) return { isRecovery: false, error: new Error(EXPIRED_LINK_TEXT) };
 
   try {
     const session = code

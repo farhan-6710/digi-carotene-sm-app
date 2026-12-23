@@ -13,7 +13,7 @@ const SHOOT_ADDRESS = `/shoot-bookings/${SHOOT}`;
 
 const token = await makeToken({ expires: "10 years" }); // the tests change the clock
 const member = (team_role) => ({ [PROFILES]: [200, [{ team_members: { id: MEMBER, team_role } }]] });
-const client = { [PROFILES]: [200, [{ client_id: CLIENT, team_members: null }]] };
+const client = { [PROFILES]: [200, [{ client_id: CLIENT, team_members: null, clients: { is_active: true } }]] };
 const taken = (shoot_date, start_time, end_time) => ({ shoot_date, start_time, end_time });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const writes = (calls) => calls.filter((call) => call.method !== "GET" && !call.path.startsWith(BUSY));
@@ -67,10 +67,11 @@ describe("booking a shoot", () => {
     });
   });
 
-  test("needs a date and times, a client login, and a plan of that client", async () => {
+  test("needs a date and times, the login of an active client, and a plan of that client", async () => {
     for (const [answers, body, status] of [
       [client, { end_time: "" }, 400],
       [{ [PROFILES]: [200, [{ client_id: null }]] }, {}, 403],
+      [{ [PROFILES]: [200, [{ client_id: CLIENT, clients: { is_active: false } }]] }, {}, 403],
       [{ ...client, [PLANS]: [200, []] }, { production_plan_id: PLAN }, 400],
       [client, { production_plan_id: "x" }, 400],
     ]) {

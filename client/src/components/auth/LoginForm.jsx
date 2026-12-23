@@ -13,15 +13,17 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { saveSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { login } from "@/services/auth/authService";
 
-// The sign-in form with email and password
+// The sign-in form with email and password. It starts with an error when a link from an email did not work
 export function LoginForm() {
+  const { linkError } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(linkError);
 
   // Sign in and save the session. AuthPage then opens the right portal
   const signInMutation = useMutation({

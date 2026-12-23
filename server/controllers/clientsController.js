@@ -1,4 +1,5 @@
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
+import { findEmailProblem } from "../lib/findEmailProblem";
 import { linkLogin } from "../lib/linkLogin";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
@@ -53,7 +54,11 @@ export async function createClient(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
-  const { data, error } = await supabase.from("clients").insert(toClientColumns(req.body)).select(COLUMNS).single();
+  const columns = toClientColumns(req.body);
+  const emailProblem = await findEmailProblem(supabase, columns.email, "team_members");
+  if (emailProblem) return res.status(409).json({ error: emailProblem });
+
+  const { data, error } = await supabase.from("clients").insert(columns).select(COLUMNS).single();
   if (error) return answerSaveError(error, res);
 
   await linkLogin(supabase, data.email);
@@ -66,9 +71,13 @@ export async function updateClient(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
+  const columns = toClientColumns(req.body);
+  const emailProblem = await findEmailProblem(supabase, columns.email, "team_members");
+  if (emailProblem) return res.status(409).json({ error: emailProblem });
+
   const { data, error } = await supabase
     .from("clients")
-    .update(toClientColumns(req.body))
+    .update(columns)
     .eq("id", req.params.id)
     .select(COLUMNS)
     .maybeSingle();

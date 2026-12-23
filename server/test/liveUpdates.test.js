@@ -113,7 +113,11 @@ describe("the live message", () => {
   });
 
   test("goes out when a project or a team member is deleted, because their tasks change", async () => {
-    fakeSupabase({ "/rest/v1": [200, [{ id: TASK }]] });
+    fakeSupabase({
+      [PROFILES]: [200, { team_members: { id: ME, team_role: "admin" } }],
+      "GET /rest/v1/team_members": [200, [{ id: ME }]],
+      "/rest/v1": [200, [{ id: TASK }]],
+    });
     for (const address of ["/projects/sm", "/projects/dev", "/projects/other", "/team-members"]) {
       sent.mockClear();
       expect((await send("DELETE", `${address}/${TASK}`, { token })).statusCode, address).toBe(200);
@@ -129,7 +133,7 @@ describe("the live message", () => {
 
   test("does not go out after a change that was refused or failed", async () => {
     fakeSupabase({
-      [PROFILES]: [200, { team_member_id: ME }],
+      [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME, team_role: "admin" } }],
       [TASKS]: [200, []],
       [COMMENTS]: [200, []],
       [BULK]: [200, [{ task_id: TASK, ok: false, error: "No." }]],

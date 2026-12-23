@@ -41,8 +41,8 @@ export const assistantLimit = rateLimit({
   message: { error: "You asked a lot of questions in a short time. Wait a few minutes and try again." },
 });
 
-// Emails that a person sends: meeting invites and Growth reports together. Resend's free plan stops at 100 a day.
-// Counted per signed-in user. A meeting without attendees sends nothing, so it does not count
+// Emails that a person sends: meeting invites, portal invites and Growth reports together. Resend's free plan stops at
+// 100 a day. Counted per signed-in user. A meeting without attendees sends nothing, so it does not count
 export const emailLimit = rateLimit({
   windowMs: FIFTEEN_MINUTES,
   limit: 20,

@@ -28,15 +28,15 @@ export async function getTeamMemberId({ supabase, userId }) {
   return data?.team_member_id ?? null;
 }
 
-// The client that the signed-in user belongs to, from their profile. Null for the team
+// The client that the signed-in user belongs to, from their profile. Null for the team and for an inactive client
 export async function getClientId({ supabase, userId }) {
   const { data } = await supabase
     .from("profiles")
-    .select("client_id")
+    .select("client_id, clients ( is_active )")
     .eq("id", userId)
     .maybeSingle()
     .throwOnError();
-  return data?.client_id ?? null;
+  return data?.clients?.is_active ? data.client_id : null;
 }
 
 // True for the team except sales. The database knows who that is

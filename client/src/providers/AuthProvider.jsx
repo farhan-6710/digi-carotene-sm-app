@@ -29,6 +29,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => getSession()?.user ?? null);
   const [isOpeningLink, setIsOpeningLink] = useState(hasAuthLink);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const [linkError, setLinkError] = useState(null);
   const signedInUserId = useRef(user?.id ?? null);
 
   const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
@@ -49,13 +50,15 @@ export function AuthProvider({ children }) {
       forgetAccountData();
       signedInUserId.current = nextUserId;
     }
-    if (!nextUser) setIsPasswordRecovery(false);
+    if (nextUser) setLinkError(null);
+    else setIsPasswordRecovery(false);
     setUser(nextUser);
   }, []);
 
   // Finish a sign-in link if the app was opened with one, then follow the saved session
   useEffect(() => {
-    void finishAuthLink().then(({ isRecovery }) => {
+    void finishAuthLink().then(({ isRecovery, error }) => {
+      setLinkError(error?.message ?? null);
       setIsPasswordRecovery(isRecovery);
       followSession();
       setIsOpeningLink(false);
@@ -85,13 +88,14 @@ export function AuthProvider({ children }) {
       isOpeningLink,
       hasProfileError,
       isPasswordRecovery,
+      linkError,
       clearPasswordRecovery,
       refreshProfile,
       signOut,
     }),
     [
       user, profile, teamRole, loading, isOpeningLink, hasProfileError,
-      isPasswordRecovery, clearPasswordRecovery, refreshProfile,
+      isPasswordRecovery, linkError, clearPasswordRecovery, refreshProfile,
     ],
   );
 

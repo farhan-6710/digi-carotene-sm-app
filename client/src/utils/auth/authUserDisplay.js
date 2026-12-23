@@ -75,14 +75,3 @@ export function userHasPasswordLogin(user) {
 
   return (user.identities ?? []).some((identity) => identity.provider === "email");
 }
-
-// True when password can be removed without locking the user out of the app.
-export function userCanRemovePassword(user) {
-  if (!user || !userHasPasswordLogin(user)) {
-    return false;
-  }
-
-  return (user.identities ?? []).some(
-    (identity) => identity.provider !== "email",
-  );
-}

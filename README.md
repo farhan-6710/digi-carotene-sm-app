@@ -115,6 +115,7 @@ Brand values: [client/brand_manifest.js](client/brand_manifest.js).
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | how it works, code layout, data, decisions |
 | [DESIGN](docs/DESIGN.md) | UI components and patterns |
 | [SECURITY](docs/SECURITY.md) | login, roles, access rules |
+| [EDGE_CASES](docs/EDGE_CASES.md) | what can go wrong, and how the app deals with it |
 | [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, connecting Meta and Google |
 | [TASKS](docs/TASKS.md) | status and to-dos |
 
