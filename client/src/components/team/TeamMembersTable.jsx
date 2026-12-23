@@ -1,24 +1,12 @@
+import { DataTable } from "@/components/shared/DataTable";
 import { DeleteTeamMembersBar } from "@/components/team/DeleteTeamMembersBar";
 import { TeamMembersTableRow } from "@/components/team/TeamMembersTableRow";
 import { TEAM_TABLE_BULK_GRID_CLASS, TEAM_TABLE_COLUMNS, TEAM_TABLE_GRID_CLASS } from "@/constants/team/teamTable";
-import { BRAND } from "@/constants/shared/brand";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { DataTable } from "@/components/shared/DataTable";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
-// The list of team members, with a search and a checkbox per row for those who may delete
-export function TeamMembersTable({
-  members,
-  isLoading,
-  canEdit,
-  canDelete,
-  onEditMember,
-  searchQuery,
-  onSearchQueryChange,
-  emptyAction,
-}) {
+// The list of team members, with a checkbox per row for those who may delete. filters: the search and filter above it
+export function TeamMembersTable({ members, isLoading, isFiltered, canDelete, filters, emptyAction }) {
   const selection = useBulkSelection(members.map((member) => member.id));
   const columns = useBulkSelectColumns(TEAM_TABLE_COLUMNS, {
     enabled: canDelete,
@@ -27,35 +15,29 @@ export function TeamMembersTable({
     ariaLabel: "Select all team members",
     disabled: isLoading || members.length === 0,
   });
-  const isFiltered = searchQuery.trim() !== "";
+  const gridClass = canDelete ? TEAM_TABLE_BULK_GRID_CLASS : TEAM_TABLE_GRID_CLASS;
 
   return (
     <DataTable
-      title="Team Directory"
-      description={`${BRAND.name} team and their roles.`}
-      gridClass={canDelete ? TEAM_TABLE_BULK_GRID_CLASS : TEAM_TABLE_GRID_CLASS}
+      title="Team members"
+      count={isLoading ? undefined : members.length}
+      gridClass={gridClass}
       columns={columns}
       emptyMessage={
-        isFiltered
-          ? "No team members match that search."
-          : 'No team members found. Click "Add Team Member" to get started.'
+        isFiltered ? "No team members match. Change the search or the role." : "No team members yet. Add the first one."
       }
-      isLoading={isLoading}
       emptyAction={isFiltered ? undefined : emptyAction}
+      isLoading={isLoading}
       isEmpty={members.length === 0}
       actions={
         <>
-          {canDelete ? <DeleteTeamMembersBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
-          <TableFilters
-            search={
-              <TableSearchInput
-                value={searchQuery}
-                onChange={onSearchQueryChange}
-                placeholder="Search team"
-                disabled={isLoading}
-              />
-            }
-          />
+          {canDelete ? (
+            <DeleteTeamMembersBar
+              selectedMembers={members.filter((member) => selection.isSelected(member.id))}
+              onClear={selection.clear}
+            />
+          ) : null}
+          {filters}
         </>
       }
     >
@@ -63,11 +45,10 @@ export function TeamMembersTable({
         <TeamMembersTableRow
           key={member.id}
           member={member}
-          canEdit={canEdit}
+          gridClass={gridClass}
           canDelete={canDelete}
-          selected={selection.isSelected(member.id)}
-          onToggleSelect={selection.toggle}
-          onEditMember={onEditMember}
+          isSelected={selection.isSelected(member.id)}
+          onToggleSelect={() => selection.toggle(member.id)}
         />
       ))}
     </DataTable>

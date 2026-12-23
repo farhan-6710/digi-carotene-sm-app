@@ -7,15 +7,22 @@ import { groupOptionRows } from "@/utils/shared/optionRows";
 export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [hasTyped, setHasTyped] = useState(false);
 
+  const changeOpen = (nextOpen) => {
+    setOpen(nextOpen);
+    setHasTyped(false);
+    onOpenChange?.(nextOpen);
+  };
+
+  // Typing only searches: the value stays until another option is picked. Emptying the field clears it
   const handleOpenChange = (nextOpen) => {
-    // Only reset the filter when opening from closed. Calling this on every
-    // keystroke (while already open) was wiping the typed search text.
-    if (nextOpen && !open && mode === "value") {
+    if (nextOpen === open) return;
+    if (!nextOpen && mode === "value") {
+      if (hasTyped && query.trim() === "") onChange("");
       setQuery("");
     }
-    setOpen(nextOpen);
-    onOpenChange?.(nextOpen);
+    changeOpen(nextOpen);
   };
 
   const selectedOption = useMemo(
@@ -23,7 +30,7 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
     [options, value],
   );
 
-  const filterText = mode === "text" ? value : query;
+  const filterText = mode === "text" ? value : hasTyped ? query : "";
   const filteredOptions = useMemo(
     () => filterComboBoxOptions(options, filterText, mode),
     [filterText, mode, options],
@@ -31,16 +38,13 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
   const rows = useMemo(() => groupOptionRows(filteredOptions), [filteredOptions]);
 
   const inputValue =
-    mode === "text" ? value : open ? query : (selectedOption?.label ?? query);
+    mode === "text" ? value : hasTyped ? query : (selectedOption?.label ?? query);
 
   const handleInputChange = (nextValue) => {
-    if (mode === "text") {
-      onChange(nextValue);
-    } else {
-      setQuery(nextValue);
-      onChange("");
-    }
-    handleOpenChange(true);
+    if (mode === "text") onChange(nextValue);
+    else setQuery(nextValue);
+    if (!open) changeOpen(true);
+    setHasTyped(true);
   };
 
   const isSelected = (option) =>
@@ -55,8 +59,23 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
       onChange(option.value);
       setQuery(option.label);
     }
-    handleOpenChange(false);
+    changeOpen(false);
   };
 
-  return { open, handleOpenChange, inputValue, handleInputChange, rows, isSelected, pick };
+  // Enter picks the first option that was found, and never sends the form around the field. Tab goes on
+  const handleKeyDown = (event) => {
+    if (!open) return;
+    if (event.key === "Tab") handleOpenChange(false);
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    if (mode === "value" && hasTyped && query.trim() !== "" && filteredOptions.length > 0) pick(filteredOptions[0]);
+    else handleOpenChange(false);
+  };
+
+  // A click selects the name in the field, so that typing starts a new search
+  const handleClick = (event) => {
+    if (mode === "value" && !hasTyped) event.currentTarget.select();
+  };
+
+  return { open, handleOpenChange, inputValue, handleInputChange, handleKeyDown, handleClick, rows, isSelected, pick };
 }

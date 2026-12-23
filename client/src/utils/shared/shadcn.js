@@ -15,7 +15,7 @@ export const buttonVariants = cva(
           "border-destructive/50 bg-card text-destructive hover:bg-destructive/10",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      // 40 px, and 34 px inside rows and toolbars
+      // 36 px, and 31 px inside rows and toolbars
       size: {
         default: "h-10 gap-2 px-4",
         sm: "h-8.5 gap-1.5 px-3",

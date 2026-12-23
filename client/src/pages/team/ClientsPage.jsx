@@ -2,24 +2,32 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
+import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { ClientsTable } from "@/components/clients/ClientsTable";
+import { ClientsTableFilters } from "@/components/clients/ClientsTableFilters";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { RENEWAL_FILTER_PARAM, RENEWAL_FILTER_VALUE } from "@/constants/clients/clientAccount";
+import { CLIENTS_TABLE_TITLES } from "@/constants/clients/clientsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
-import { isRenewalDueSoon } from "@/utils/clients/clientAccountUtils";
+import { getRenewal } from "@/utils/clients/clientAccountUtils";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
+
+// True when the renewal is late or in the next 30 days
+const isRenewalDue = (client) => {
+  const renewal = getRenewal(client);
+  return Boolean(renewal?.isLate || renewal?.isSoon);
+};
 
 // The list of clients
 export function ClientsPage() {
   const { can } = usePermissions();
   const canCreate = can("clients.create");
-  const canEdit = can("clients.update");
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   // The filters. The renewal filter is also in the address, as ?renewal=30
   const [statusFilter, setStatusFilter] = useState("active");
@@ -27,21 +35,12 @@ export function ClientsPage() {
   const [renewal, setRenewal] = useUrlParam(RENEWAL_FILTER_PARAM, "");
   const renewalOnly = renewal === RENEWAL_FILTER_VALUE;
 
-  // The form dialog. No client means a new one
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingClient, setEditingClient] = useState(null);
-
   // Fetch the clients using the clients API
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
 
-  const openForm = (client) => {
-    setEditingClient(client);
-    setIsFormOpen(true);
-  };
-
   const shownClients = filterByActiveStatus(clients.data ?? [], statusFilter).filter(
     (client) =>
-      (!renewalOnly || isRenewalDueSoon(client)) &&
+      (!renewalOnly || isRenewalDue(client)) &&
       matchesTableSearch(searchQuery, [
         client.client_name,
         client.email,
@@ -55,37 +54,38 @@ export function ClientsPage() {
   return (
     <PageLayout
       heading="Clients"
-      description="Manage client companies and contact details. Create projects under each client for social accounts and posts."
+      description="Every brand we work for. Open one to see how it stands and what comes next."
       error={clients.error?.message}
       onRetry={() => void clients.refetch()}
       actions={
         canCreate ? (
-          <Button onClick={() => openForm(null)}>
-            <Plus />
-            Add Client
+          <Button onClick={() => setIsFormOpen(true)}>
+            <Plus aria-hidden="true" />
+            Add client
           </Button>
         ) : null
       }
-      dialog={
-        canCreate || canEdit ? (
-          <ClientFormDialog client={editingClient} open={isFormOpen} onOpenChange={setIsFormOpen} />
-        ) : null
-      }
+      dialog={isFormOpen ? <ClientFormSheet client={null} onClose={() => setIsFormOpen(false)} /> : null}
     >
       {clients.isLoadingError ? null : (
         <ClientsTable
+          title={CLIENTS_TABLE_TITLES[statusFilter]}
           clients={shownClients}
           isLoading={clients.isPending}
-          canEdit={canEdit}
+          isFiltered={searchQuery.trim() !== "" || renewalOnly || statusFilter === "inactive"}
           canDelete={can("clients.delete")}
-          onEditClient={openForm}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
-          renewalOnly={renewalOnly}
-          onRenewalOnlyChange={(isOn) => setRenewal(isOn ? RENEWAL_FILTER_VALUE : "")}
-          emptyAction={canCreate ? { label: "Add client", onClick: () => openForm(null) } : undefined}
+          emptyAction={canCreate ? { label: "Add client", onClick: () => setIsFormOpen(true) } : undefined}
+          filters={
+            <ClientsTableFilters
+              isLoading={clients.isPending}
+              statusFilter={statusFilter}
+              onStatusFilterChange={setStatusFilter}
+              searchQuery={searchQuery}
+              onSearchQueryChange={setSearchQuery}
+              renewalOnly={renewalOnly}
+              onRenewalOnlyChange={(isOn) => setRenewal(isOn ? RENEWAL_FILTER_VALUE : "")}
+            />
+          }
         />
       )}
     </PageLayout>

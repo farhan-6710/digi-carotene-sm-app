@@ -5,18 +5,27 @@ import { SidebarLogo } from "@/components/layout/SidebarLogo";
 import { cn } from "@/lib/utils";
 import { isLinkOpen } from "@/utils/layout/openLink";
 
-// Everything in the sidebar: the logo and the links under their headings. Collapsed, a line stands for each heading
+// Everything in the sidebar: the logo and the links under their headings. Collapsed, a line takes the place of each heading
 export function SidebarContent({ homePath, portalLabel, sidebar, isCollapsed, onNavigate }) {
   const { pathname } = useLocation();
 
   return (
     <div className="flex h-full min-h-0 flex-col">
       <SidebarLogo homePath={homePath} portalLabel={portalLabel} isCollapsed={isCollapsed} onNavigate={onNavigate} />
-      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-y-auto p-3">
-        {sidebar.map(({ heading, links }, index) => (
-          <div key={heading} className={cn("space-y-0.5", isCollapsed && index > 0 && "mt-2 border-t pt-2")}>
+      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 [scrollbar-width:none]">
+        {sidebar.map(({ heading, links }) => (
+          <div key={heading} className="space-y-0.5">
             {heading ? (
-              <p className={isCollapsed ? "sr-only" : "px-3 pt-4 pb-1 text-xs text-muted-foreground"}>{heading}</p>
+              <p className="relative px-3 pt-4 pb-1 text-xs whitespace-nowrap text-muted-foreground">
+                <span className={cn("transition-opacity duration-300", isCollapsed && "opacity-0")}>{heading}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-2 top-1/2 border-t opacity-0 transition-opacity duration-300",
+                    isCollapsed && "opacity-100",
+                  )}
+                />
+              </p>
             ) : null}
             {links.map((link) => (
               <SidebarLink

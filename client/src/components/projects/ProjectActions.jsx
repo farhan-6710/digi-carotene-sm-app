@@ -1,0 +1,50 @@
+import { MoreHorizontal, Pencil } from "lucide-react";
+import { Link } from "react-router";
+
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+// The buttons at the top of the page of a project: Edit, and a "More" menu with its links and Delete.
+// links: { label, to, Icon }. Without onEdit or onDelete that action is not there
+export function ProjectActions({ editLabel = "Edit", onEdit, links = [], onDelete }) {
+  return (
+    <>
+      {onEdit ? (
+        <Button type="button" variant="outline" onClick={onEdit}>
+          <Pencil aria-hidden="true" />
+          {editLabel}
+        </Button>
+      ) : null}
+      {links.length > 0 || onDelete ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="outline">
+              <MoreHorizontal aria-hidden="true" />
+              More
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {links.map(({ label, to, Icon }) => (
+              <DropdownMenuItem key={label} asChild>
+                <Link to={to}>
+                  <Icon aria-hidden="true" />
+                  {label}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+            {onDelete ? (
+              <DropdownMenuItem onSelect={onDelete} className="text-destructive">
+                Delete project
+              </DropdownMenuItem>
+            ) : null}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+    </>
+  );
+}

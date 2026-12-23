@@ -4,17 +4,11 @@ import { ProjectManagerSelect } from "@/components/projects/ProjectManagerSelect
 import { ProjectTeamMembersSelect } from "@/components/projects/ProjectTeamMembersSelect";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
+import { withManager } from "@/utils/projects/projectFormUtils";
 
-// The manager and the team members of a project. The manager cannot also be a team member.
+// The manager and the team members in a project form. The manager cannot also be a team member.
 // project: the saved project, or null for a new one
-export function ProjectTeamFields({
-  project,
-  managerId,
-  teamMemberIds,
-  onManagerChange,
-  onTeamMemberIdsChange,
-  disabled,
-}) {
+export function ProjectTeamFields({ project, form, onChange, disabled }) {
   // Fetch the names of the saved team members, also those missing from the list to pick from.
   // Only for the names: when this fails, the form still holds every id, so saving drops nobody
   const savedMemberIds = project?.team_member_ids ?? [];
@@ -26,11 +20,11 @@ export function ProjectTeamFields({
   return (
     <>
       <label className="block text-xs font-semibold text-muted-foreground">
-        Manager
+        Manager *
         <div className="mt-2">
           <ProjectManagerSelect
-            value={managerId}
-            onChange={onManagerChange}
+            value={form.managerId}
+            onChange={(managerId) => onChange(withManager(form, managerId))}
             disabled={disabled}
             seedManager={project?.team_members}
           />
@@ -38,9 +32,9 @@ export function ProjectTeamFields({
       </label>
 
       <ProjectTeamMembersSelect
-        value={teamMemberIds}
-        onChange={onTeamMemberIdsChange}
-        excludeMemberIds={managerId ? [managerId] : []}
+        value={form.teamMemberIds}
+        onChange={(teamMemberIds) => onChange({ ...form, teamMemberIds })}
+        excludeMemberIds={form.managerId ? [form.managerId] : []}
         disabled={disabled}
         seedMembers={savedMembers.data}
       />

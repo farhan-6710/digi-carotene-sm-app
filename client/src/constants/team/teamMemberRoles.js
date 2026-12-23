@@ -16,6 +16,16 @@ export const TEAM_MEMBER_ROLE_LABELS = {
   sales_executive: "Sales Executive",
 };
 
+// What the role may do, below the role in the team member form. The rules are in constants/shared/roleAccess.js
+export const TEAM_MEMBER_ROLE_HINTS = {
+  sm_executive: "Works on the posts, social links and plans they are assigned to.",
+  editor: "Works on the content of the plans they are assigned to.",
+  manager: "Manages clients, and their own projects and posts. Approves plan content.",
+  admin: "Sees and changes everything, also the team.",
+  sales_manager: "Sees and changes all leads. No projects or posts.",
+  sales_executive: "Sees and changes their own leads. No projects or posts.",
+};
+
 const TEAM_MEMBER_ROLE_BADGE_CLASS = {
   sm_executive: "bg-status-scheduled/10 text-status-scheduled",
   editor: "bg-status-done/10 text-status-done",
