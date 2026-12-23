@@ -37,7 +37,10 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
             <Ellipsis aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuContent
+          align="end"
+          className="max-h-(--radix-dropdown-menu-content-available-height) w-64 overflow-y-auto"
+        >
           {actions.length ? <DropdownMenuLabel>Next step</DropdownMenuLabel> : null}
           {actions.map((action) => (
             <DropdownMenuItem
@@ -52,11 +55,13 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
             <>
               {actions.length ? <DropdownMenuSeparator /> : null}
               <DropdownMenuLabel>Move to</DropdownMenuLabel>
-              {getQuickDays(new Date()).map((day) => (
-                <DropdownMenuItem key={day.label} className="capitalize" onSelect={() => changes.moveToDay(task, day)}>
-                  {day.label}
-                </DropdownMenuItem>
-              ))}
+              <div className="flex">
+                {getQuickDays(new Date()).map((day) => (
+                  <DropdownMenuItem key={day.label} className="flex-1 justify-center whitespace-nowrap" onSelect={() => changes.moveToDay(task, day)}>
+                    <span className="inline-block first-letter:uppercase">{day.label}</span>
+                  </DropdownMenuItem>
+                ))}
+              </div>
               <DropdownMenuItem onSelect={() => changes.askForDay(task)}>
                 <CalendarClock aria-hidden="true" /> Another day
               </DropdownMenuItem>

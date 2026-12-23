@@ -8,14 +8,16 @@ import { TASK_COLUMN_MIN_PX } from "@/constants/tasks/taskColumns";
 import { groupTasks } from "@/utils/tasks/taskGrouping";
 import { taskColumnHeaders, taskGridStyle } from "@/utils/tasks/taskListLayout";
 
+const MENU_COLUMN = { id: "actions", label: "Actions", header: <span className="sr-only">Actions</span> };
+
 // A list of tasks, in groups or without them in pages. selection: what useBulkSelection returns, when rows can be ticked.
 // onDropTask(taskId, groupId) with canDropOn(groupId): when rows can be dragged to another group
 export function TasksTable({
-  title, tasks, isLoading, emptyMessage, emptyAction, tools, columnIds, groupBy = "none", showProject = true,
+  title, tasks, isLoading, emptyMessage, tools, columnIds, groupBy = "none", showProject = true,
   selection, onDropTask, canDropOn, changes, onEditTask,
 }) {
   const gridStyle = useMemo(() => taskGridStyle(columnIds, Boolean(selection)), [columnIds, selection]);
-  const headers = taskColumnHeaders(columnIds);
+  const headers = [...taskColumnHeaders(columnIds), MENU_COLUMN];
   const selectAll = selection
     ? {
         id: "bulk",
@@ -56,7 +58,6 @@ export function TasksTable({
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
       emptyMessage={emptyMessage}
-      emptyAction={emptyAction}
     >
       {groupBy === "none"
         ? tasks.map((task) => <TaskRow key={task.id} {...rowProps(task)} />)

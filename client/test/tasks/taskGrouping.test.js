@@ -22,9 +22,9 @@ describe("groupTasks", () => {
     expect(shape(tasks, "priority")).toEqual(["High:b", "Low:a"]);
   });
 
-  test("groups by first assignee, A to Z, unassigned last", () => {
+  test("lists a task under each of its people, A to Z, unassigned last", () => {
     const tasks = [task("a", {}), task("b", { assignees: person("Zed") }), task("c", { assignees: [...person("Asha"), ...person("Zed")] })];
-    expect(shape(tasks, "assignee")).toEqual(["Asha:c", "Zed:b", "Unassigned:a"]);
+    expect(shape(tasks, "assignee")).toEqual(["Asha:c", "Zed:bc", "Unassigned:a"]);
   });
 
   test("groups by project with the unassigned bucket last", () => {

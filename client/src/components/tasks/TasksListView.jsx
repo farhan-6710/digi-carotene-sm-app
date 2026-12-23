@@ -2,12 +2,11 @@ import { useMemo } from "react";
 
 import { TaskBulkBar } from "@/components/tasks/TaskBulkBar";
 import { TasksTable } from "@/components/tasks/TasksTable";
-import { TASK_STATUS_FILTER_LABELS } from "@/constants/tasks/taskStatusFilter";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 import { listDropTarget } from "@/utils/tasks/taskListDrop";
 
 // The tasks as a list in groups. Tick rows to change many at once, or drag a row to another group
-export function TasksListView({ tasks, statusFilter, layout, tools, changes, ...tableProps }) {
+export function TasksListView({ tasks, title, layout, tools, changes, ...tableProps }) {
   const { groupBy, columnIds } = layout;
   const ids = useMemo(() => tasks.map((task) => task.id), [tasks]);
   const selection = useBulkSelection(ids);
@@ -27,7 +26,7 @@ export function TasksListView({ tasks, statusFilter, layout, tools, changes, ...
   return (
     <TasksTable
       {...tableProps}
-      title={statusFilter === "all" ? "All tasks" : `${TASK_STATUS_FILTER_LABELS[statusFilter]} tasks`}
+      title={title}
       tasks={tasks}
       columnIds={columnIds}
       groupBy={groupBy}

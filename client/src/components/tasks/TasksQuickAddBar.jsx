@@ -21,7 +21,7 @@ export function TasksQuickAddBar({ projectKey }) {
         aria-label="Quick add a task"
         title="Type a task like: Menu design @Sriram fri 5pm !high, then press Enter"
         value={text}
-        placeholder="Quick add: Menu design fri…"
+        placeholder="Quick add a task"
         className="pl-8"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => event.key === "Enter" && text.trim() && open()}

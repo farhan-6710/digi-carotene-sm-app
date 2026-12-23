@@ -15,6 +15,7 @@ import { TasksTools } from "@/components/tasks/TasksTools";
 import { Button } from "@/components/ui/button";
 import { TASK_VIEW_LABELS } from "@/constants/tasks/taskBoard";
 import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
+import { TASK_STATUS_FILTER_LABELS } from "@/constants/tasks/taskStatusFilter";
 import { NO_MATCH_MESSAGE } from "@/constants/tasks/tasksTable";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -44,15 +45,23 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
   const hiddenLateTasks = getLateTasksOutsideDates(tasks, list, teamMemberId, new Date());
   const hasFilters = Boolean(list.searchQuery.trim()) || countTaskFilters(list) > quickViews.filterCount;
 
+  // The list is named after the chosen button, or after its status
+  const chosenView = quickViews.items.find((item) => item.id === quickViews.value && item.id !== "open");
+  const title = chosenView?.label ?? `${TASK_STATUS_FILTER_LABELS[list.statusFilter]} tasks`;
+
   const viewProps = {
     tasks: useTasksWithUnread(shownTasks),
     isLoading: tasksQuery.isPending,
-    emptyMessage: hasFilters ? NO_MATCH_MESSAGE : quickViews.emptyMessage,
-    emptyAction: hasFilters ? (
-      <Button type="button" variant="outline" size="sm" onClick={list.clearFilters}>
-        Clear filters
-      </Button>
-    ) : null,
+    emptyMessage: hasFilters ? (
+      <>
+        {NO_MATCH_MESSAGE}{" "}
+        <button type="button" className="cursor-pointer font-medium text-foreground underline" onClick={list.clearFilters}>
+          Clear filters
+        </button>
+      </>
+    ) : (
+      quickViews.emptyMessage
+    ),
     tools: <TasksTools page={page} tasks={tasks} tasksQuery={tasksQuery} list={list} layout={layout} />,
     changes,
     onEditTask: (task) => setForm({ task }),
@@ -83,18 +92,18 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         </>
       }
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
-        <div className="flex items-center gap-2">
-          {personPicker}
-          <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
+        {personPicker ? <div className="order-last w-full md:order-none md:w-auto">{personPicker}</div> : null}
+        <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
       </div>
       <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
       {tasksQuery.isLoadingError ? null : list.view === "board" ? (
         <TasksBoardView {...viewProps} />
       ) : (
-        <TasksListView {...viewProps} statusFilter={list.statusFilter} layout={layout} />
+        <TasksListView {...viewProps} title={title} layout={layout} />
       )}
     </PageLayout>
   );
