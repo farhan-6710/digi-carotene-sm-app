@@ -1,4 +1,4 @@
-import { FacebookIcon, GoogleIcon } from "@/constants/shared/socialIcons";
+import { FacebookIcon, GoogleIcon, InstagramIcon } from "@/constants/shared/socialIcons";
 
 export const platformOptions = [
   { value: "instagram", label: "Instagram" },
@@ -28,7 +28,14 @@ export const emptyAdForm = {
 };
 
 export const ACCOUNT_SYNC_CANCELLED_MESSAGE =
-  "Sync cancelled. The account may still be saved — use Refetch to finish later.";
+  "Cancelled. If the account is in the list already, load its numbers from there.";
+
+export const FOLLOWER_DAYS_NOTE = "Instagram gives new followers for the last 30 days only.";
+
+export const ORGANIC_PLATFORM_ICON = {
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+};
 
 // Icon per ad platform in the connect dialog's switch
 export const AD_PLATFORM_ICON = {
