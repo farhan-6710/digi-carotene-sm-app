@@ -1,35 +1,51 @@
-import { PublicFooterBrand } from "@/components/site/PublicFooterBrand";
-import { PublicFooterLinks } from "@/components/site/PublicFooterLinks";
+import { Link } from "react-router";
+
+import { LogoLink } from "@/components/site/LogoLink";
+import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
+import { companyContact } from "@/constants/shared/companyContact";
+import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
+import { PUBLIC_NAV_LINKS } from "@/constants/site/nav";
 
-// The footer of the public website
+const LINK_CLASS = "text-muted-foreground hover:text-foreground hover:underline";
+
+// The footer of the public website: logo, address, contact, links and social profiles
 export function PublicFooter() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border/40 bg-card/50">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
-          <PublicFooterBrand />
-          <PublicFooterLinks />
+    <footer className="border-t bg-card">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="space-y-4">
+          <LogoLink />
+          <p className="max-w-sm leading-relaxed text-muted-foreground">{companyContact.address}</p>
         </div>
-
-        <hr className="border-border/40" />
-
-        <div className="flex flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {currentYear} {BRAND.name}. All rights reserved.
-          </p>
-          <div className="flex gap-4">
-            <a href="#" className="transition-colors hover:text-foreground">
-              Privacy Policy
-            </a>
-            <a href="#" className="transition-colors hover:text-foreground">
-              Terms of Service
-            </a>
+        <nav aria-label="Pages in the footer" className="flex flex-col items-start gap-3">
+          {PUBLIC_NAV_LINKS.map(({ label, to }) => (
+            <Link key={to} to={to} className={LINK_CLASS}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex flex-col items-start gap-3">
+          <a href={companyContact.emailHref} className={LINK_CLASS}>
+            {companyContact.email}
+          </a>
+          <a href={companyContact.phoneHref} className={LINK_CLASS}>
+            {companyContact.phone}
+          </a>
+          <div className="flex gap-2">
+            {SOCIAL_PLATFORMS.filter(({ key }) => BRAND.socials[key]).map(({ key, label, Icon }) => (
+              <Button key={key} asChild variant="outline" size="icon-sm">
+                <a href={BRAND.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND.name} on ${label}`}>
+                  <Icon aria-hidden="true" />
+                </a>
+              </Button>
+            ))}
           </div>
         </div>
       </div>
+      <p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
+        &copy; {new Date().getFullYear()} {BRAND.name}
+      </p>
     </footer>
   );
 }

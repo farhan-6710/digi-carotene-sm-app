@@ -1,59 +1,23 @@
-import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { BRAND } from "@/constants/shared/brand";
+import { ChartLine, MessagesSquare, Target } from "lucide-react";
 
-export const aboutContent = {
-  title: `About ${BRAND.name}`,
-  intro: `${BRAND.name} is a digital marketing agency. We help brands grow through structured content, social campaigns, and measurable results — backed by a service management workspace our team uses every day.`,
-  sections: [
-    {
-      title: "Our approach",
-      body: "Every client receives a clear content plan with defined milestones — from strategy and scheduling through publishing and performance review. We combine creative direction, channel expertise, and reporting in one collaborative workflow.",
-    },
-    {
-      title: "Who we help",
-      body: "From local brands building their first social presence to established companies scaling multi-channel campaigns, our team supports a wide range of marketing goals with the same level of attention and professionalism.",
-    },
-    {
-      title: "How we work",
-      body: `The ${BRAND.name} team portal keeps clients, projects, and posts organised — so strategists can focus on creative work while service delivery stays on track behind the scenes.`,
-    },
-  ],
-  values: [
-    {
-      title: "Client-First Strategy",
-      description:
-        "We align our goals directly with your business outcomes, ensuring every post and campaign has a clear purpose.",
-    },
-    {
-      title: "Data-Informed Creativity",
-      description:
-        "We back our creative campaigns with rigorous data and performance analytics to ensure high-impact results.",
-    },
-    {
-      title: "Transparent Reporting",
-      description:
-        "No vanity metrics. We provide clear, honest, and actionable performance reports that show actual business growth.",
-    },
-  ],
+export const ABOUT_INTRO = {
+  title: "Good marketing starts with a clear plan",
+  text: "We are a digital marketing agency in Hyderabad. We plan, make and publish content for brands, run their ads, and show them openly what works.",
 };
 
-export const aboutValuesSectionContent = {
-  badge: "Our Values",
-  title: "The principles that drive our work",
-  description:
-    "Structured creativity, absolute transparency, and delivering real business outcomes for every client we serve.",
-};
-
-export const aboutCtaContent = {
-  title: `Ready to work with ${BRAND.name}?`,
-  description:
-    "Get in touch for agency services, or sign in to your client or team portal to manage content and campaigns.",
-  homeCta: { label: "Back to Home", to: "/" },
-  portalCta: {
-    label: "Sign in",
-    to: buildAuthUrl(AUTH_FORM_TYPES.login),
+export const ABOUT_TEXTS = [
+  {
+    title: "Who we help",
+    text: "Local brands that build their first presence on social media, and established companies that run campaigns on several channels. Both get the same care.",
   },
-};
+  {
+    title: "How we work",
+    text: "Every client has a content plan with dates. Strategy, texts, shoots, publishing and reports are in the hands of one team, which keeps all of it in one place.",
+  },
+];
 
-export const aboutHeroBadge = "Our Story";
+export const ABOUT_VALUES = [
+  { icon: Target, title: "Your goal first", text: "Every post and campaign has a purpose for your business." },
+  { icon: ChartLine, title: "Ideas checked with numbers", text: "We look at what worked before we plan what comes next." },
+  { icon: MessagesSquare, title: "Open reports", text: "You see the real results, also when something did not work." },
+];

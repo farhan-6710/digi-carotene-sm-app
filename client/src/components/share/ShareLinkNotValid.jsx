@@ -1,12 +1,13 @@
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { MessageCard } from "@/components/site/MessageCard";
 
 // Shown to a guest whose share link opens nothing
 export function ShareLinkNotValid() {
   return (
-    <div className="raised-card">
-      <DataTableEmpty
+    <div className="mx-auto max-w-md">
+      <MessageCard
         picture="link-not-valid"
-        message="This share link is not valid. Ask the person who sent it for a new one."
+        title="This link does not work"
+        text="It may be cut off or no longer in use. Ask the person who sent it for a new one."
       />
     </div>
   );

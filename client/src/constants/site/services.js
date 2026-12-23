@@ -1,62 +1,28 @@
-import { BRAND } from "@/constants/shared/brand";
+import { Megaphone, Palette, PenLine, Share2 } from "lucide-react";
 
-export const servicesSectionContent = {
-  badge: "What We Do",
-  title: "Marketing services built for impact",
-  description: `Campaigns and content programmes for brands that partner with ${BRAND.name} — structured, creative, and measurable.`,
-};
-
-export const servicesData = [
+export const SERVICES = [
   {
-    id: "social",
-    title: "Social Media Management",
-    description:
-      "Consistent posting, community engagement, and platform-specific content that builds audience trust and drives organic reach.",
-    icon: "Users",
-    features: [
-      "Platform-specific content creation",
-      "Community management & engagement",
-      "Hashtag & keyword optimization",
-      "Monthly performance reporting",
-    ],
+    icon: Share2,
+    title: "Social media",
+    text: "We keep your channels active with posts made for each platform.",
+    items: ["Posts, reels and stories", "Replies to your community", "A report every month"],
   },
   {
-    id: "content",
-    title: "Content Strategy",
-    description:
-      "Editorial calendars, campaign planning, and creative direction aligned to your brand goals and target audience behavior.",
-    icon: "Layers",
-    features: [
-      "Multi-channel content calendars",
-      "Creative direction & copywriting",
-      "SEO-focused blog & article writing",
-      "Brand voice & tone development",
-    ],
+    icon: PenLine,
+    title: "Content",
+    text: "Ideas, scripts and texts that fit your brand and the people you want to reach.",
+    items: ["A calendar for all channels", "Scripts and captions", "Blog articles for search engines"],
   },
   {
-    id: "paid",
-    title: "Paid Media Campaigns",
-    description:
-      "Targeted ad campaigns across social and search with ongoing optimization, precise audience targeting, and high ROI.",
-    icon: "Activity",
-    features: [
-      "Meta, LinkedIn, and Google Ads",
-      "A/B testing of creatives & copy",
-      "Precise demographic targeting",
-      "Conversion rate optimization",
-    ],
+    icon: Megaphone,
+    title: "Ads",
+    text: "Paid campaigns that we watch and improve while they run.",
+    items: ["Meta, Google and LinkedIn", "Tests with different pictures and texts", "The right audience for each ad"],
   },
   {
-    id: "brand",
-    title: "Brand & Creative",
-    description:
-      "Visual identity, high-quality copy, and campaign assets that keep your messaging cohesive and stunning across all channels.",
-    icon: "Flame",
-    features: [
-      "Logo & visual identity design",
-      "Social media templates",
-      "Ad creative & video assets",
-      "Cohesive brand style guides",
-    ],
+    icon: Palette,
+    title: "Brand and design",
+    text: "One clear look, from the logo to the last ad.",
+    items: ["Logo and visual identity", "Templates for social media", "Pictures and videos for ads"],
   },
 ];

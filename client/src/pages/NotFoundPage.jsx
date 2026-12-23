@@ -1,20 +1,25 @@
 import { Link } from "react-router";
 
-import { Illustration } from "@/components/shared/Illustration";
+import { LogoPage } from "@/components/site/LogoPage";
+import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 
 // The page for an address that does not exist
 export function NotFoundPage() {
+  usePageInfo("Page not found");
+
   return (
-    <section className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">
-      <Illustration name="page-not-found" />
-      <h1 className="page-title">Page not found</h1>
-      <p className="text-sm text-muted-foreground">
-        That address does not match a page in the portal.
-      </p>
-      <Button asChild>
-        <Link to="/">Go home</Link>
-      </Button>
-    </section>
+    <LogoPage>
+      <MessageCard
+        picture="page-not-found"
+        title="Page not found"
+        text="There is no page at this address. Maybe it has a typing mistake, or the page was moved."
+      >
+        <Button asChild>
+          <Link to="/">Go to the home page</Link>
+        </Button>
+      </MessageCard>
+    </LogoPage>
   );
 }

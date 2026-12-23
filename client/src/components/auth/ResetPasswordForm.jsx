@@ -2,17 +2,15 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
-import {
-  AuthFormAlert,
-  AuthPasswordField,
-} from "@/components/auth/AuthFormFields";
-import { useAuth } from "@/hooks/auth/useAuth";
+import { AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
+import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { Button } from "@/components/ui/button";
+import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/constants/account/accountPassword";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
 import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
-import { showToast } from "@/utils/shared/showToast";
 
 const REDIRECT_DELAY_MS = 1200;
 
@@ -33,7 +31,6 @@ export function ResetPasswordForm() {
     onSuccess: (user) => {
       saveUser(user);
       clearPasswordRecovery();
-      showToast("success", "Password changed successfully.");
       window.setTimeout(() => navigate(homePath, { replace: true }), REDIRECT_DELAY_MS);
     },
   });
@@ -46,53 +43,40 @@ export function ResetPasswordForm() {
 
   if (saveMutation.isSuccess) {
     return (
-      <div className="space-y-4">
-        <AuthFormAlert
-          message="Password changed successfully. Redirecting you to your portal…"
-          variant="success"
-        />
+      <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
+        <h1 className="page-title">Your new password is saved</h1>
+        <p className="text-muted-foreground">Your portal opens now.</p>
+        <LoadingSpinner />
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <AuthPasswordField
-        id="reset-password"
-        label="New password"
-        value={password}
-        onChange={setPassword}
-        disabled={isSubmitting}
-        autoComplete="new-password"
-        placeholder="Enter new password"
-      />
-
-      <AuthPasswordField
-        id="reset-password-confirm"
-        label="Confirm password"
-        value={confirm}
-        onChange={setConfirm}
-        disabled={isSubmitting}
-        autoComplete="new-password"
-        placeholder="Confirm new password"
-      />
-
-      {saveMutation.isError ? <AuthFormAlert message={saveMutation.error.message} variant="error" /> : null}
-
-      <Button
-        type="submit"
-        className="mt-2 w-full"
-        disabled={isSubmitting || !password || !confirm}
-      >
-        {isSubmitting ? (
-          <>
-            <LoadingSpinner size="sm" />
-            Updating...
-          </>
-        ) : (
-          "Update password"
-        )}
-      </Button>
-    </form>
+    <>
+      <AuthFormHeading view={AUTH_FORM_TYPES.resetPassword} />
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthPasswordField
+          id="reset-password"
+          label="New password"
+          hint={`At least ${ACCOUNT_PASSWORD_MIN_LENGTH} characters.`}
+          autoComplete="new-password"
+          value={password}
+          onChange={setPassword}
+          disabled={isSubmitting}
+        />
+        <AuthPasswordField
+          id="reset-password-confirm"
+          label="The same password again"
+          autoComplete="new-password"
+          value={confirm}
+          onChange={setConfirm}
+          disabled={isSubmitting}
+        />
+        <AuthFormError message={saveMutation.error?.message} />
+        <AuthSubmitButton isSaving={isSubmitting} savingLabel="Saving…">
+          Save new password
+        </AuthSubmitButton>
+      </form>
+    </>
   );
 }
