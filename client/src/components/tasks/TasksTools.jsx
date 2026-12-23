@@ -44,7 +44,7 @@ export function TasksTools({ page, tasks, tasksQuery, list, layout }) {
         groupSelect={groupSelect}
         isLoading={tasksQuery.isPending}
       />
-      <div className="hidden md:block">{groupSelect}</div>
+      <div className="hidden lg:block">{groupSelect}</div>
       <TasksListMenu page={page} layout={layout} isBoard={isBoard} />
     </div>
   );
