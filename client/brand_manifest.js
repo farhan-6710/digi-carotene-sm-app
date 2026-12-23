@@ -35,7 +35,7 @@ export const BRAND = {
     dark: { primary: "#00b6cf" },
     charts: ["#028595", "#7a3f9d", "#6f9a2f", "#c04a86", "#3558b8"],
   },
-  fonts: { sans: "Archivo" },
+  fonts: { sans: "Ovo", logo: "Merriweather" },
   seo: {
     title: "Digi Carotene",
     description: "Digi Carotene — digital marketing agency service management for clients, projects, content calendars, and team workflows.",

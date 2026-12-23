@@ -1,0 +1,47 @@
+import { useState } from "react";
+import { Link } from "react-router";
+
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
+
+// The projects a team member worked on in one month, also those that have ended
+export function TeamMemberProjectHistory({ assignments }) {
+  const [month, setMonth] = useState(() => ({
+    mode: "month",
+    year: new Date().getFullYear(),
+    month: new Date().getMonth() + 1,
+  }));
+  const { from, to } = getPeriodRange(month);
+
+  const rows = toProjectRows({
+    managedProjects: [],
+    assignments: assignments.filter(
+      ({ started_at, ended_at }) => new Date(started_at) <= to && (ended_at === null || new Date(ended_at) >= from),
+    ),
+  });
+
+  return (
+    <section className="rounded-xl border bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
+        <h2 className="section-title">Project history</h2>
+        <PeriodPicker label="Month" value={month} onChange={setMonth} presets={[]} hasDates={false} />
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="px-4 py-6 text-muted-foreground sm:px-5">They were on no project team in this month.</p>
+      ) : (
+        <ul className="divide-y">
+          {rows.map((row) => (
+            <li key={row.key} className="px-4 py-3 sm:px-5">
+              <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+                {row.name}
+              </Link>
+              <p className="text-xs text-muted-foreground">{row.detail}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

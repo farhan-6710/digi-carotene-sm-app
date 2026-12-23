@@ -165,7 +165,7 @@ describe.each(KINDS)("$kind projects", ({ kind, table, team, open, closed }) => 
       ["Pick a client from the list.", { client_id: "abc" }],
       ["Pick team members from the list.", { team_member_ids: undefined }],
       ["Pick team members from the list.", { team_member_ids: ["abc"] }],
-      ["Enter a valid ETA date.", { eta_date: "soon" }],
+      ["Enter a valid due date.", { eta_date: "soon" }],
       kind === "dev"
         ? ["Pick a status from the list.", { status: "paused" }]
         : ["Pick active or inactive.", { is_active: "yes" }],

@@ -354,7 +354,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Period filter: All, quick periods or own dates | `hooks/shared/usePeriod` with `PeriodPicker` |
 | A dialog that stays open while its form saves | `SAVE_FORM` in `constants/shared/mutationKeys` ([DESIGN](./DESIGN.md)) |
 | Back to the last page, or to a list | `utils/shared/goBack` |
-| SM, dev and other projects | `ProjectsTable`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
+| SM, dev and other projects | `ProjectsList`, `ProjectFacts`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |

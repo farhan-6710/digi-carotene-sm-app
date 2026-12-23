@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { BoardSummary } from "@/components/leads/BoardSummary";
-import { LeadFormDialog } from "@/components/leads/LeadFormDialog";
+import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { LeadsBoard } from "@/components/leads/LeadsBoard";
 import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
@@ -51,7 +51,7 @@ export function LeadsBoardPage() {
       }
       dialog={
         <>
-          <LeadFormDialog lead={null} open={isAddOpen} onOpenChange={setIsAddOpen} />
+          {isAddOpen ? <LeadFormSheet lead={null} onClose={() => setIsAddOpen(false)} /> : null}
           <LeadStageChangeDialog {...stageDialog} />
         </>
       }

@@ -2,73 +2,73 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ProjectCommitmentsTable } from "@/components/projects/ProjectCommitmentsTable";
+import { CommitmentsTable } from "@/components/projects/CommitmentsTable";
+import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
-import { FilterSelect } from "@/components/shared/FilterSelect";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchPosts } from "@/services/posts/postsService";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { buildProjectCommitmentRows } from "@/utils/projects/projectCommitmentsUtils";
-import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { getDaysOfMonth, getMonthProgress, sortByBehind } from "@/utils/projects/monthProgress";
+import { buildCommitmentCards } from "@/utils/projects/projectNumbers";
+import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// How many posts of each type every social media project promises
+// What the social media projects promised for this month, and which of them are behind
 export function ProjectCommitmentsPage() {
-  const [statusFilter, setStatusFilter] = useState("active");
+  const [status, setStatus] = useState("active");
   const [searchQuery, setSearchQuery] = useState("");
+  const today = new Date();
+  const { from, to } = getDaysOfMonth(today);
 
-  // Fetch the projects using the projects API
+  // Fetch the projects, and their posts of this month
   const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
-  const isLoading = projects.isPending;
+  const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
+  const isLoading = projects.isPending || posts.isPending;
+  const reload = () => {
+    void projects.refetch();
+    void posts.refetch();
+  };
 
-  const shownProjects = filterByActiveStatus(projects.data ?? [], statusFilter).filter((project) =>
-    matchesTableSearch(searchQuery, [project.project_name, project.clients?.client_name]),
+  const rows = (projects.data ?? []).map((project) => ({
+    project,
+    progress: getMonthProgress(project, posts.data ?? [], today),
+  }));
+  const shownProjects = filterProjectsByStatus(projects.data ?? [], status).filter((project) =>
+    matchesTableSearch(searchQuery, [
+      project.project_name,
+      project.clients?.client_name,
+      project.team_members?.member_name,
+    ]),
   );
+  const shownRows = sortByBehind(rows.filter((row) => shownProjects.includes(row.project)));
 
   return (
     <PageLayout
       heading="Projects"
-      description="Committed content counts across social media projects."
+      description="What we promised clients for this month, and what is done. The projects that are behind are on top."
       tabs={<ProjectsTabs activeId="commitments" />}
-      error={projects.error?.message}
-      onRetry={() => void projects.refetch()}
+      error={projects.error?.message ?? posts.error?.message}
+      onRetry={reload}
     >
-      {projects.isLoadingError ? null : (
-        <ProjectCommitmentsTable
-          rows={buildProjectCommitmentRows(shownProjects, buildProjectDetailPath)}
-          isLoading={isLoading}
-          showRank={false}
-          emptyMessage={
-            searchQuery.trim() || statusFilter !== "active"
-              ? "No projects match those filters."
-              : "No active projects yet."
-          }
-          filters={
-            <TableFilters
-              activeCount={statusFilter !== "active" ? 1 : 0}
-              search={
-                <TableSearchInput
-                  value={searchQuery}
-                  onChange={setSearchQuery}
-                  placeholder="Search projects"
-                  disabled={isLoading}
-                />
-              }
-            >
-              <FilterSelect
-                label="Status"
-                value={statusFilter}
-                onChange={setStatusFilter}
-                options={PROJECT_STATUS_FILTER_OPTIONS}
-                isActive={statusFilter !== "active"}
+      {projects.isLoadingError || posts.isLoadingError ? null : (
+        <>
+          <StatsCards cards={buildCommitmentCards(rows, today)} isLoading={isLoading} />
+          <CommitmentsTable
+            rows={shownRows}
+            isLoading={isLoading}
+            emptyMessage={rows.length > 0 ? "No projects match the search and filter." : "No social media projects yet."}
+            filters={
+              <ProjectFilters
+                searchQuery={searchQuery}
+                onSearchQueryChange={setSearchQuery}
+                status={status}
+                onStatusChange={setStatus}
                 disabled={isLoading}
               />
-            </TableFilters>
-          }
-        />
+            }
+          />
+        </>
       )}
     </PageLayout>
   );

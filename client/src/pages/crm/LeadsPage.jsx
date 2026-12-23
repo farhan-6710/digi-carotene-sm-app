@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DeletedLeadsNotice } from "@/components/leads/DeletedLeadsNotice";
-import { LeadFormDialog } from "@/components/leads/LeadFormDialog";
+import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { LeadNumbers } from "@/components/leads/LeadNumbers";
 import { LeadsBulkBar } from "@/components/leads/LeadsBulkBar";
 import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
@@ -27,7 +27,7 @@ export function LeadsPage() {
   const { canCrm } = usePermissions();
   const list = useLeadListFilters();
   const showDeleted = list.showDeleted && canCrm("deleteLeads");
-  const [dialog, setDialog] = useState({ isOpen: false, lead: null });
+  const [form, setForm] = useState(null); // { lead } while the form is open, lead: null adds one
 
   // Fetch the leads using the leads API, or only the deleted ones
   const leadsQuery = useQuery(
@@ -71,19 +71,13 @@ export function LeadsPage() {
       onRetry={() => void leadsQuery.refetch()}
       actions={
         showDeleted ? null : (
-          <Button type="button" onClick={() => setDialog({ isOpen: true, lead: null })}>
+          <Button type="button" onClick={() => setForm({ lead: null })}>
             <Plus aria-hidden="true" />
             Add lead
           </Button>
         )
       }
-      dialog={
-        <LeadFormDialog
-          lead={dialog.lead}
-          open={dialog.isOpen}
-          onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })}
-        />
-      }
+      dialog={form ? <LeadFormSheet lead={form.lead} onClose={() => setForm(null)} /> : null}
     >
       {showDeleted ? <DeletedLeadsNotice onApplyView={list.applyView} /> : null}
       {leadsQuery.isLoadingError ? null : (
@@ -96,8 +90,8 @@ export function LeadsPage() {
             isLoading={leadsQuery.isPending || preferencesQuery.isPending}
             showDeleted={showDeleted}
             renderTools={renderTools}
-            onAdd={() => setDialog({ isOpen: true, lead: null })}
-            onEdit={(lead) => setDialog({ isOpen: true, lead })}
+            onAdd={() => setForm({ lead: null })}
+            onEdit={(lead) => setForm({ lead })}
           />
         </>
       )}

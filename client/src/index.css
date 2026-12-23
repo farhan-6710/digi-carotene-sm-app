@@ -1,4 +1,5 @@
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ovo";
+@import "@fontsource/merriweather/latin-700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -94,6 +95,11 @@
   --floating-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
 }
 
+/* One step of every height, width, padding and gap: h-10 is 36 px. Change it here to make the whole app tighter or wider */
+@theme {
+  --spacing: 0.225rem;
+}
+
 @theme inline {
   --color-brand: var(--brand);
   --color-primary: var(--primary);
@@ -122,21 +128,26 @@
   --color-status-scheduled: var(--status-scheduled);
   --color-status-done: var(--status-done);
 
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;
+  /* Only for the name in the logo of the sidebar */
+  --font-logo: "Merriweather", ui-serif, serif;
 
   /* text-sm is the normal text of the app, text-xs the small text. Nothing is smaller */
-  --text-xs: 0.8125rem;
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1.4;
-  --text-sm: 0.9375rem;
+  --text-sm: 0.875rem;
   --text-sm--line-height: 1.45;
 
-  /* 6 px for controls (sm, md, lg), 10 px for cards (xl and up) */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 6px;
-  --radius-xl: 10px;
-  --radius-2xl: 10px;
-  --radius-3xl: 10px;
+  /* 10 px for controls (md, lg), 16 px for cards (xl and up) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+
+  /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Only what floats has a shadow: shadow-floating */
   --shadow-*: initial;
@@ -155,36 +166,34 @@
   }
 }
 
-/* The one title of a page, narrow and heavy like the logo */
+/* The one title of a page */
 @utility page-title {
-  font-size: 2.5rem;
-  font-stretch: 68%;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.005em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: anywhere;
   @media (width >= 48rem) {
-    font-size: 2.875rem;
+    font-size: 1.75rem;
   }
 }
 
 /* The title of a section, a card, a sheet or a popup */
 @utility section-title {
-  font-size: 1.4375rem;
-  font-stretch: 75%;
-  font-weight: 750;
-  line-height: 1.15;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* A headline number */
 @utility big-number {
-  font-size: 2.25rem;
-  font-stretch: 65%;
-  font-weight: 800;
-  line-height: 0.9;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   @media (width >= 48rem) {
-    font-size: 2.75rem;
+    font-size: 1.75rem;
   }
 }
 

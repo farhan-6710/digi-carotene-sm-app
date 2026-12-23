@@ -10,7 +10,7 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        We matched what we could. Name and either Phone or Email are required. Owner is set by your assignment rules.
+        Check which column of the file fills which field. A name and a phone number or email are needed. The assignment rules pick the owner.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {LEAD_IMPORT_FIELDS.map((field) => (
@@ -23,8 +23,8 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
               <SelectTrigger className="mt-1.5 w-full">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="z-[90]">
-                <SelectItem value={NOT_MAPPED}>— Not mapped —</SelectItem>
+              <SelectContent>
+                <SelectItem value={NOT_MAPPED}>Not in the file</SelectItem>
                 {headers.map((header, index) => (
                   <SelectItem key={`${header}-${index}`} value={String(index)}>
                     {header || `Column ${index + 1}`}

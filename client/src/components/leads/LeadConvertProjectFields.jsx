@@ -10,7 +10,7 @@ export function LeadConvertProjectFields({ values, onFieldChange, memberOptions 
         <SelectTrigger className="w-full" aria-label="Project type">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent className="z-[90]">
+        <SelectContent>
           {CONVERT_PROJECT_TYPES.map((item) => (
             <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
           ))}
@@ -22,7 +22,7 @@ export function LeadConvertProjectFields({ values, onFieldChange, memberOptions 
         ariaLabel="Project manager"
         noneLabel="No project manager"
         memberOptions={memberOptions}
-        className="h-9 w-full"
+        className="w-full"
       />
     </div>
   );

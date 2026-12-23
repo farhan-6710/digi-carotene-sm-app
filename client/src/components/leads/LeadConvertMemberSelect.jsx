@@ -15,7 +15,7 @@ export function LeadConvertMemberSelect({
       <SelectTrigger className={className} aria-label={ariaLabel}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="z-[90]">
+      <SelectContent>
         <SelectItem value={CONVERT_NO_OWNER}>{noneLabel}</SelectItem>
         {memberOptions
           .filter((option) => option.value)

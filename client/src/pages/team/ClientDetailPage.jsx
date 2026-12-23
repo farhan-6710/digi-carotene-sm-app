@@ -2,18 +2,19 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { ClientAccountCard } from "@/components/clients/ClientAccountCard";
+import { ClientComingUp } from "@/components/clients/ClientComingUp";
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
-import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
-import { ClientHistorySheet } from "@/components/clients/ClientHistorySheet";
-import { ClientProfileCard } from "@/components/clients/ClientProfileCard";
-import { ClientSalesHistoryPanel } from "@/components/clients/ClientSalesHistoryPanel";
+import { ClientDetailsCard } from "@/components/clients/ClientDetailsCard";
+import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
+import { ClientKeyFacts } from "@/components/clients/ClientKeyFacts";
+import { ClientSalesHistory } from "@/components/clients/ClientSalesHistory";
 import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -22,17 +23,17 @@ import { fetchProductionPlansByClientId } from "@/services/production-plans/prod
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { getClientStatus } from "@/utils/clients/clientAccountUtils";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: CLIENTS_PATH, label: "Back to clients" };
 
-// One client: profile, account, sales history, projects and production plans
+// One client: how they stand, what comes next, their projects, plans and details
 export function ClientDetailPage() {
   const { clientId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { can } = usePermissions();
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the client, and their projects of all three kinds and production plans
@@ -75,43 +76,36 @@ export function ClientDetailPage() {
     <PageContent>
       <PageHeader
         heading={client.client_name}
+        description={<StatusLabel {...getClientStatus(client)} />}
         back={back}
         actions={
           <ClientDetailActions
             client={client}
-            canEdit={can("clients.update")}
             onEdit={() => setIsFormOpen(true)}
-            onOpenHistory={() => setIsHistoryOpen(true)}
+            onDeleted={() => goBack(navigate, location, CLIENTS_PATH)}
           />
         }
       />
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <ClientProfileCard client={client} />
-        <ClientAccountCard client={client} />
+      <ClientKeyFacts client={client} canEdit={can("clients.update")} onEdit={() => setIsFormOpen(true)} />
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-6">
+          <ClientComingUp clientId={client.id} plans={plans.data} />
+          <ClientProjectsSection
+            projects={projects.data}
+            devProjects={devProjects.data}
+            otherProjects={otherProjects.data}
+          />
+          <ClientProductionPlansSection plans={plans.data} />
+          {client.source_lead ? <ClientSalesHistory lead={client.source_lead} /> : null}
+        </div>
+        <ClientDetailsCard client={client} />
       </div>
 
-      {client.source_lead ? <ClientSalesHistoryPanel lead={client.source_lead} /> : null}
-
-      <ClientProjectsSection
-        projects={projects.data}
-        devProjects={devProjects.data}
-        otherProjects={otherProjects.data}
-      />
-
-      <ClientProductionPlansSection plans={plans.data} />
-
-      {can("clients.update") ? (
-        <ClientFormDialog
-          client={client}
-          open={isFormOpen}
-          onOpenChange={setIsFormOpen}
-          onDeleted={() => goBack(navigate, location, CLIENTS_PATH)}
-        />
-      ) : null}
-      <ClientHistorySheet clientId={client.id} open={isHistoryOpen} onOpenChange={setIsHistoryOpen} />
+      {isFormOpen ? <ClientFormSheet client={client} onClose={() => setIsFormOpen(false)} /> : null}
     </PageContent>
   );
 }

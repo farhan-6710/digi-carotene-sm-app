@@ -2,10 +2,9 @@ import { LeadConvertMemberSelect } from "@/components/leads/LeadConvertMemberSel
 import { LeadConvertProjectFields } from "@/components/leads/LeadConvertProjectFields";
 import { CONVERT_TEXT_FIELDS } from "@/constants/crm/leadConvert";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 
-// The fields of the Convert to client dialog
+// The fields of LeadConvertSheet
 export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
   return (
     <>
@@ -16,20 +15,20 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
             type={type}
             value={values[field]}
             onChange={(event) => onFieldChange(field, event.target.value)}
-            className={cn(formFieldClassName, "mt-2")}
+            className={formFieldClassName}
           />
         </label>
       ))}
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2">
         <Checkbox checked={values.makeProject} onCheckedChange={(checked) => onFieldChange("makeProject", checked === true)} />
-        Create first project
+        Also create the first project
       </label>
       {values.makeProject ? (
         <LeadConvertProjectFields values={values} onFieldChange={onFieldChange} memberOptions={memberOptions} />
       ) : null}
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2">
         <Checkbox checked={values.invite} onCheckedChange={(checked) => onFieldChange("invite", checked === true)} />
-        Invite to client portal
+        Invite them to the client portal by email
       </label>
       <label className="block text-xs font-semibold text-muted-foreground">
         Account owner
@@ -39,7 +38,7 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
           ariaLabel="Account owner"
           noneLabel="Unassigned"
           memberOptions={memberOptions}
-          className="mt-2 h-9 w-full"
+          className="mt-2 w-full"
         />
       </label>
     </>

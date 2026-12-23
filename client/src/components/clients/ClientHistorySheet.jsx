@@ -26,15 +26,15 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
-        <SheetHeader className="border-b border-border pr-12">
+      <SheetContent>
+        <SheetHeader>
           <SheetTitle>History</SheetTitle>
           <SheetDescription>
-            Changes to owner, lifecycle, retainer, phone and email. Times in IST.
+            Who changed the owner, lifecycle, retainer, phone or email.
           </SheetDescription>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto px-4 pb-6">
-          {history.isPending ? <RowsSkeleton rows={3} className="px-6" /> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+          {history.isPending ? <RowsSkeleton rows={3} /> : null}
           {history.isError ? (
             <div className="pt-4">
               <ErrorBanner message={history.error.message} onRetry={() => void history.refetch()} />
@@ -42,7 +42,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
           ) : null}
           {history.data?.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
-              No recorded changes yet. Edits to account fields will show up here.
+              Nothing has changed yet.
             </p>
           ) : null}
           {history.data?.length > 0 ? (

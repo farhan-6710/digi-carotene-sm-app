@@ -6,9 +6,9 @@ export const CONVERT_PROJECT_TYPES = [
   { value: "website", label: "Website" },
 ];
 
-// Inputs at the top of the Convert to client dialog
+// The first fields of the form that makes a client of a lead
 export const CONVERT_TEXT_FIELDS = [
   { field: "name", label: "Client name", type: "text" },
-  { field: "email", label: "Email", type: "text" },
-  { field: "retainer", label: "Retainer (₹ / month)", type: "number" },
+  { field: "email", label: "Email", type: "email" },
+  { field: "retainer", label: "Monthly retainer (₹)", type: "number" },
 ];

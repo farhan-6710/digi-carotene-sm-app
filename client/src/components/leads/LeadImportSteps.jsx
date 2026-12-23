@@ -7,7 +7,7 @@ import { LeadImportMappingStep } from "@/components/leads/LeadImportMappingStep"
 import { LeadImportPreviewStep } from "@/components/leads/LeadImportPreviewStep";
 import { LeadImportSummaryStep } from "@/components/leads/LeadImportSummaryStep";
 import { Button } from "@/components/ui/button";
-import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { IMPORT_LEADS, LEAD_IMPORT_MAX_ROWS } from "@/constants/crm/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -18,7 +18,7 @@ import { showToast } from "@/utils/shared/showToast";
 
 const NO_ROWS = [];
 
-// The steps inside LeadImportDialog: file, columns, preview, import, summary
+// The steps inside LeadImportSheet: file, columns, preview, import, summary
 export function LeadImportSteps({ existingLeads, onClose }) {
   const queryClient = useQueryClient();
   const { picklists } = useCrmConfig();
@@ -72,32 +72,33 @@ export function LeadImportSteps({ existingLeads, onClose }) {
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>Import leads</DialogTitle>
-        <DialogDescription>
+      <SheetHeader>
+        <SheetTitle>Import leads</SheetTitle>
+        <SheetDescription>
           {step === "file"
             ? `CSV or XLSX, up to ${LEAD_IMPORT_MAX_ROWS} rows. Meta Lead Ads exports are matched automatically.`
             : file.name}
-        </DialogDescription>
-      </DialogHeader>
-
-      {step === "file" ? <LeadImportFileStep onRead={openFile} /> : null}
-      {step === "map" ? (
-        <LeadImportMappingStep
-          headers={file.headers}
-          mapping={mapping}
-          onChange={(field, index) => setMapping({ ...mapping, [field]: index })}
-        />
-      ) : null}
-      {step === "preview" ? <LeadImportPreviewStep rows={rows} duplicateMode={mode} onDuplicateModeChange={setMode} /> : null}
-      {step === "importing" ? (
-        <p className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-          <LoadingSpinner size="sm" className="text-current" /> Importing… {progress} of {rows.length} rows processed
-        </p>
-      ) : null}
-      {step === "summary" ? <LeadImportSummaryStep summary={importMutation.data} headers={file.headers} /> : null}
-
-      <DialogFooter className="gap-2">
+        </SheetDescription>
+      </SheetHeader>
+      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
+        {step === "file" ? <LeadImportFileStep onRead={openFile} /> : null}
+        {step === "map" ? (
+          <LeadImportMappingStep
+            headers={file.headers}
+            mapping={mapping}
+            onChange={(field, index) => setMapping({ ...mapping, [field]: index })}
+          />
+        ) : null}
+        {step === "preview" ? <LeadImportPreviewStep rows={rows} duplicateMode={mode} onDuplicateModeChange={setMode} /> : null}
+        {step === "importing" ? (
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <LoadingSpinner size="sm" className="text-current" /> Importing… {progress} of {rows.length} rows are done. Keep this page open.
+          </p>
+        ) : null}
+        {step === "summary" ? <LeadImportSummaryStep summary={importMutation.data} headers={file.headers} /> : null}
+      </div>
+      <SheetFooter>
+        {step === "file" ? <Button variant="outline" onClick={onClose}>Cancel</Button> : null}
         {step === "map" ? (
           <>
             <Button variant="outline" onClick={() => setStep("file")}>Back</Button>
@@ -111,7 +112,7 @@ export function LeadImportSteps({ existingLeads, onClose }) {
           </>
         ) : null}
         {step === "summary" ? <Button onClick={onClose}>Done</Button> : null}
-      </DialogFooter>
+      </SheetFooter>
     </>
   );
 }

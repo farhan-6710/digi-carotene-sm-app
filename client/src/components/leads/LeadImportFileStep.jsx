@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Upload } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { LEAD_IMPORT_ACCEPT } from "@/constants/crm/leadImport";
 import { readLeadImportFile } from "@/utils/crm/leadImportFileUtils";
+import { downloadLeadImportTemplate } from "@/utils/crm/leadImportUtils";
 
 // The first step of the import: pick the file. It is read here in the browser
 export function LeadImportFileStep({ onRead }) {
@@ -19,7 +21,7 @@ export function LeadImportFileStep({ onRead }) {
 
   return (
     <>
-      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground hover:border-primary">
+      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-muted-foreground focus-within:border-brand hover:border-brand">
         <Upload className="size-6" aria-hidden="true" />
         <span className="font-medium text-foreground">Choose a file</span>
         <span>.csv or .xlsx</span>
@@ -34,7 +36,10 @@ export function LeadImportFileStep({ onRead }) {
           }}
         />
       </label>
-      {problem ? <p className="text-sm text-destructive">{problem}</p> : null}
+      {problem ? <p role="alert" className="text-destructive">{problem}</p> : null}
+      <Button type="button" variant="ghost" onClick={downloadLeadImportTemplate}>
+        <Download aria-hidden="true" /> Download an empty file to fill in
+      </Button>
     </>
   );
 }

@@ -1,97 +1,43 @@
-import {
-  teamMemberRoleBadgeClass,
-  teamMemberRoleLabel,
-} from "@/constants/team/teamMemberRoles";
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { stopRowClick } from "@/utils/shared/stopRowClick";
-import { cn } from "@/lib/utils";
-import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
-import {
-  TEAM_TABLE_BULK_GRID_CLASS,
-  TEAM_TABLE_GRID_CLASS,
-} from "@/constants/team/teamTable";
-import { RowCheckbox } from "@/components/shared/RowCheckbox";
-import { ShieldAlert } from "lucide-react";
-import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 import { EmptyCell } from "@/components/shared/EmptyCell";
-import { RowEditButton } from "@/components/shared/RowEditButton";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
+import { RowCheckbox } from "@/components/shared/RowCheckbox";
+import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
+import { teamMemberRoleLabel } from "@/constants/team/teamMemberRoles";
+import { cn } from "@/lib/utils";
+import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 
-// One team member in the team table. A click opens the team member
-export function TeamMembersTableRow({
-  member,
-  canEdit,
-  canDelete,
-  selected,
-  onToggleSelect,
-  onEditMember,
-}) {
+// One team member in the list. A click opens the team member
+export function TeamMembersTableRow({ member, gridClass, canDelete, isSelected, onToggleSelect }) {
   return (
     <DataTableRow
       to={buildTeamMemberDetailPath(member.id)}
-      className={cn(
-        "grid items-center gap-2 px-4 py-3 sm:px-5 sm:gap-4",
-        canDelete
-          ? TEAM_TABLE_BULK_GRID_CLASS
-          : TEAM_TABLE_GRID_CLASS,
-      )}
+      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
     >
       {canDelete ? (
         <RowCheckbox
-          checked={selected}
-          onCheckedChange={() => onToggleSelect(member.id)}
+          checked={isSelected}
+          onCheckedChange={onToggleSelect}
           ariaLabel={`Select ${member.member_name}`}
         />
       ) : null}
-      <div className="text-sm font-medium text-foreground">
-        {member.member_name}
+      <div>
+        <div className="flex items-center gap-3">
+          <PersonAvatar name={member.member_name} />
+          <div className="min-w-0">
+            <span className="block font-semibold">{member.member_name}</span>
+            <span className="block text-xs font-normal wrap-anywhere text-muted-foreground">{member.email}</span>
+          </div>
+        </div>
       </div>
-
-      <div className="text-sm text-muted-foreground">
-        <a
-          href={`mailto:${member.email}`}
-          className="text-primary hover:underline"
-          onClick={stopRowClick}
-        >
-          {member.email}
-        </a>
-      </div>
-
-      <div className="text-sm text-muted-foreground">
-        {member.mobile_number || (
-          <EmptyCell />
-        )}
-      </div>
-
-      <div className="flex flex-wrap gap-1 text-sm text-muted-foreground">
-        <span
-          className={cn(
-            "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
-            teamMemberRoleBadgeClass(member.team_role),
-          )}
-        >
-          {teamMemberRoleLabel(member.team_role)}
-        </span>
-        {member.on_leave ? (
-          <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">
-            On leave
-          </span>
-        ) : null}
+      <div>
+        <span className="block">{teamMemberRoleLabel(member.team_role)}</span>
+        {member.on_leave ? <span className="block text-xs text-muted-foreground">On leave</span> : null}
         {isFlaggedAdmin(member) ? (
-          <span
-            className="inline-flex items-center gap-1 rounded-full bg-attention-soft px-2.5 py-0.5 text-xs font-semibold text-attention-text"
-            title="Admin email is not on the company domain"
-          >
-            <ShieldAlert className="size-3" />
-            Email domain
-          </span>
+          <span className="block text-xs text-attention-text">No company email</span>
         ) : null}
       </div>
-
-      <div className="flex justify-end gap-2 text-right">
-        {canEdit ? (
-          <RowEditButton label="Edit" onClick={() => onEditMember(member)} />
-        ) : null}
-      </div>
+      <div>{member.mobile_number || <EmptyCell />}</div>
     </DataTableRow>
   );
 }

@@ -1,0 +1,94 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
+
+import { FormSheet } from "@/components/shared/FormSheet";
+import { LeadConvertFields } from "@/components/leads/LeadConvertFields";
+import { Button } from "@/components/ui/button";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { convertLead, fetchMatchingClients } from "@/services/crm/leadConvertService";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { leadToConvertValues, toConvertData } from "@/utils/crm/leadConvertUtils";
+import { refreshProjects } from "@/utils/projects/refreshProjects";
+import { isSalesRole } from "@/utils/shared/salesRoleAccess";
+import { showToast } from "@/utils/shared/showToast";
+
+// Makes a client of a won lead, or links it to a client that is already there. Show it only while it is open
+export function LeadConvertSheet({ lead, onClose }) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { teamRole } = useAuth();
+  const { memberOptions } = useCrmMembers();
+  const [savedValues] = useState(() => leadToConvertValues(lead));
+  const [values, setValues] = useState(savedValues);
+  const [existingId, setExistingId] = useState(null);
+
+  // Find the clients that look like this lead. They are only a hint, so an error shows nothing
+  const matchesQuery = useQuery({
+    queryKey: QUERY_KEYS.LEAD_MATCHING_CLIENTS(lead.id),
+    queryFn: () => fetchMatchingClients(lead.id),
+  });
+  const matches = matchesQuery.data ?? [];
+
+  // Make or link the client using the leads API
+  const convertMutation = useMutation({
+    mutationFn: () =>
+      convertLead(lead.id, {
+        ...toConvertData(lead, values, existingId),
+        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
+      }),
+    onSuccess: ({ client_id, invite_failed }) => {
+      const savedText = existingId ? "Linked to the client" : "The lead is a client now";
+      if (invite_failed) showToast("error", `${savedText}, but the invite could not be sent.`);
+      else showToast("success", `${savedText}.`);
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      refreshProjects(queryClient);
+      onClose();
+      // Sales roles can't open clients, so they stay on the lead
+      if (!isSalesRole(teamRole)) navigate(buildClientDetailPath(client_id));
+    },
+    onError: (error) => showToast("error", error.message),
+  });
+  const isSaving = convertMutation.isPending;
+
+  return (
+    <FormSheet
+      title="Make it a client"
+      description={`Starts from what is known about ${lead.name}.`}
+      hasUnsavedChanges={existingId !== null || JSON.stringify(values) !== JSON.stringify(savedValues)}
+      isSaving={isSaving}
+      canSave={values.name.trim() !== ""}
+      saveLabel={existingId ? "Link client" : "Create client"}
+      onSave={() => convertMutation.mutate()}
+      onClose={onClose}
+    >
+      {matches.length > 0 ? (
+        <div className="space-y-2 rounded-xl border p-4">
+          <p>There is already a client with a similar name or contact. Link this lead to it?</p>
+          {matches.map((match) => (
+            <Button
+              key={match.id}
+              type="button"
+              size="sm"
+              aria-pressed={existingId === match.id}
+              variant={existingId === match.id ? "default" : "outline"}
+              onClick={() => setExistingId(existingId === match.id ? null : match.id)}
+            >
+              Link to {match.client_name}
+            </Button>
+          ))}
+        </div>
+      ) : null}
+      <LeadConvertFields
+        values={values}
+        onFieldChange={(field, value) => setValues({ ...values, [field]: value })}
+        memberOptions={memberOptions}
+      />
+    </FormSheet>
+  );
+}

@@ -1,50 +1,60 @@
 import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 
-import { COMPANY_EMAIL_DOMAINS } from "@/constants/team/adminSecurity";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { COMPANY_EMAIL_DOMAINS } from "@/constants/team/adminSecurity";
 import { fetchUser } from "@/services/auth/authService";
 import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 
-// Warns about admins without a company email, and reminds them of two-step sign-in
+// One line with a shield: green when it is fine, orange when somebody has to act
+function SecurityLine({ isFine, children }) {
+  const Icon = isFine ? ShieldCheck : ShieldAlert;
+  return (
+    <li className="flex items-start gap-2.5">
+      <Icon
+        className={`mt-0.5 size-4 shrink-0 ${isFine ? "text-status-done" : "text-attention-text"}`}
+        aria-hidden="true"
+      />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+// Names the admins without a company email, and says if the user's own two-step sign-in is on
 export function AdminSecurityNotice({ members }) {
   const flagged = members.filter(isFlaggedAdmin);
-  // Fetch the user's own 2FA status. That of other users is only in the Supabase dashboard
-  const user = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
+  const names = new Intl.ListFormat("en").format(flagged.map((member) => member.member_name));
   const domains = COMPANY_EMAIL_DOMAINS.map((domain) => `@${domain}`).join(" or ");
 
+  // Fetch the user's own two-step sign-in. That of other users is only in the Supabase dashboard
+  const user = useQuery({ queryKey: QUERY_KEYS.USER, queryFn: fetchUser });
+
   return (
-    <div className="space-y-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm sm:px-6">
-      <p className="font-semibold text-foreground">Admin security</p>
-      {flagged.length > 0 ? (
-        <p className="flex items-start gap-2 text-attention-text">
-          <ShieldAlert className="mt-0.5 size-4 shrink-0" />
-          <span>
-            {flagged.length} admin{flagged.length === 1 ? "" : "s"} not on {domains}:{" "}
-            {flagged.map((member) => member.member_name).join(", ")}. Change their email or role.
-          </span>
-        </p>
-      ) : (
-        <p className="flex items-start gap-2 text-status-done">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-          All admins use a company email ({domains}).
-        </p>
-      )}
-      {user.isPending ? null : (
-        <p className="text-muted-foreground">
-          Your 2FA:{" "}
-          {user.isLoadingError ? (
-            <button type="button" className="text-primary underline" onClick={() => void user.refetch()}>
-              couldn’t check — retry
+    <section className="space-y-3 rounded-xl border bg-card px-4 py-4 sm:px-5">
+      <h2 className="font-semibold">Admin security</h2>
+      <ul className="space-y-2">
+        <SecurityLine isFine={flagged.length === 0}>
+          {flagged.length === 0
+            ? "Every admin uses a company email."
+            : `${names} ${flagged.length === 1 ? "is an admin" : "are admins"} without a company email (${domains}). Change the email or the role.`}
+        </SecurityLine>
+        {user.data ? (
+          <SecurityLine isFine={user.data.has_mfa}>
+            Your two-step sign-in (2FA) is {user.data.has_mfa ? "on" : "off"}.
+          </SecurityLine>
+        ) : null}
+        {user.isLoadingError ? (
+          <SecurityLine isFine={false}>
+            Your two-step sign-in could not be checked.{" "}
+            <button type="button" className="font-semibold text-primary underline" onClick={() => void user.refetch()}>
+              Try again
             </button>
-          ) : user.data.has_mfa ? (
-            <span className="text-status-done">enabled</span>
-          ) : (
-            <span className="text-attention-text">not enabled</span>
-          )}
-          . Other admins’ 2FA can only be checked in the Supabase dashboard (Authentication → Users).
-        </p>
-      )}
-    </div>
+          </SecurityLine>
+        ) : null}
+      </ul>
+      <p className="text-xs text-muted-foreground">
+        For other admins, check it in the Supabase dashboard, under Authentication, Users.
+      </p>
+    </section>
   );
 }

@@ -1,7 +1,9 @@
+import { useId } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { Link } from "react-router";
 
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 const SKELETON_CARDS = ["one", "two", "three", "four"].map((id) => ({
@@ -11,7 +13,7 @@ const SKELETON_CARDS = ["one", "two", "three", "four"].map((id) => ({
   description: "Short description",
 }));
 
-const CELL_CLASS = "block min-w-0 bg-card px-4 py-4 sm:px-5 last:odd:col-span-2 lg:last:odd:col-span-1";
+const CELL_CLASS = "relative block min-w-0 bg-card px-4 py-4 sm:px-5 last:odd:col-span-2 lg:last:odd:col-span-1";
 
 // One headline number. The change under it is green, or red when `trend` is "negative"
 function StatContent({ card }) {
@@ -46,6 +48,7 @@ function StatContent({ card }) {
 // and isActive marks the one whose filter is set.
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {
+  const indicatorId = useId();
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
@@ -58,6 +61,9 @@ export function StatsCards({ cards, isLoading = false }) {
             aria-current={card.isActive ? "true" : undefined}
             className={cn(CELL_CLASS, "transition-colors", card.isActive ? "bg-secondary" : "hover:bg-muted")}
           >
+            {card.isActive ? (
+              <SlidingTabIndicator id={indicatorId} radius={0} className="top-auto z-10 h-0.5 bg-brand" />
+            ) : null}
             <StatContent card={card} />
           </Link>
         ) : (

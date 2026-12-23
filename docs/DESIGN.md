@@ -2,14 +2,15 @@
 
 The rules for every screen of both portals and the website. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). Code rules: [RULES.md](./RULES.md#ui).
 
-## Direction: the stencil
+## Direction: calm and clean
 
-The letters in the logo are narrow, bold and cut by clean lines. The app picks up both.
+Small text, soft corners and a lot of quiet space. The cut lines of the logo come back in the progress bars.
 
-- **Type:** one font, Archivo. Narrow and heavy for page titles, section titles and big numbers. Normal width for everything you read. No capital letters for labels.
+- **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
 - **Orange means "this waits for you", and nothing else.** Teal is for actions and progress. Red is for late, errors and delete.
 - **Lines, not shadows.** Only what floats has a shadow. Only people are round.
+- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
 
@@ -18,13 +19,13 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | File | Use |
 |------|-----|
 | `brand/logo-source.png` | the full logo, symbol above name. Not part of the website |
-| `public/brand/logo-horizontal.png` | website header and footer, open sidebar |
-| `public/brand/logo-mark.png` | the symbol alone: collapsed sidebar, header on a phone |
+| `public/brand/logo-horizontal.png` | website header and footer |
+| `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
-The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
+In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other use of orange, and the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
 
 ## Tokens
 
@@ -51,14 +52,15 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | What | Size |
 |------|------|
 | Page title, section title, headline number | `page-title`, `section-title`, `big-number` |
-| Normal text, small text | `text-sm` (15 px), `text-xs` (13 px). Nothing is smaller |
-| Button, Input, Select, ComboBox, DatePicker | 40 px |
-| The same inside rows, toolbars and filters | 34 px: `size="sm"`, for an icon `size="icon-sm"` |
-| Corners | 6 px for controls (`rounded-md`), 10 px for cards (`rounded-xl`), round for people |
+| Normal text, small text | `text-sm` (14 px), `text-xs` (12 px). Nothing is smaller |
+| Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
+| The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
+| Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
 | Shadow | `shadow-floating`, only for what floats |
 
+- Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `rounded-xl border bg-card`, with 16 px inside on a phone and 20 px on a computer.
+- A card is `rounded-xl border bg-card`, with `px-4` inside on a phone and `px-5` on a computer.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 
@@ -135,6 +137,11 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 
+### Pages of one record
+
+- Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More".
+- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `CommitmentBar` shows done against promised, with a line where today should be.
+
 ### FormSheet
 
 ```jsx
@@ -144,6 +151,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet` with `title`, `hasUnsavedChanges`, `isSaving`, `canSave`, `saveLabel`, `onSave`, `onClose` and the fields.
 - It is on the page only while it is open, so it starts fresh every time.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
+- It is a real form: Enter in a field saves. Give every other button inside it `type="button"`.
 - Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.
 
 ## Patterns

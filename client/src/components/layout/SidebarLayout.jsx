@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { m } from "framer-motion";
 import { Outlet } from "react-router";
 
 import { Header } from "@/components/layout/Header";
@@ -9,11 +10,11 @@ import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
 // phoneBar: the addresses in that bar. newMenu: true shows the New button. header: what Header needs
-export function SidebarLayout({ homePath, portalLabel, sidebar, phoneBar, newMenu = false, header }) {
+export function SidebarLayout({ homePath, sidebar, phoneBar, newMenu = false, header }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollPosition = useScrollPosition();
-  const sidebarProps = { homePath, portalLabel, sidebar };
+  const sidebarProps = { homePath, sidebar };
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-foreground">
@@ -27,12 +28,14 @@ export function SidebarLayout({ homePath, portalLabel, sidebar, phoneBar, newMen
           isSidebarCollapsed={isSidebarCollapsed}
           onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
-        <main
+        {/* layoutScroll: sliding tabs count with the scroll position */}
+        <m.main
+          layoutScroll
           {...scrollPosition}
           className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 lg:px-8"
         >
           <Outlet />
-        </main>
+        </m.main>
         <PhoneBar
           links={phoneBar.map((to) => sidebar.flatMap((group) => group.links).find((link) => link.to === to)).filter(Boolean)}
           hasNewMenu={newMenu}

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { BriefcaseBusiness, CalendarDays, Clapperboard, Funnel, ListTodo, SquareCheck } from "lucide-react";
 import { useNavigate } from "react-router";
 
-import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
-import { LeadFormDialog } from "@/components/leads/LeadFormDialog";
+import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
+import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
 import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TodoFormDialog } from "@/components/todos/TodoFormDialog";
@@ -44,8 +44,8 @@ export function NewMenu({ align, children }) {
 
       <TaskFormDialog task={null} {...formProps("task")} />
       <TodoFormDialog todo={null} {...formProps("todo")} />
-      <LeadFormDialog lead={null} {...formProps("lead")} />
-      <ClientFormDialog client={null} {...formProps("client")} />
+      {openForm === "lead" ? <LeadFormSheet lead={null} onClose={() => setOpenForm(null)} /> : null}
+      {openForm === "client" ? <ClientFormSheet client={null} onClose={() => setOpenForm(null)} /> : null}
       <ProductionPlanFormDialog plan={null} {...formProps("plan")} />
     </>
   );

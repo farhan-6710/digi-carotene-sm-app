@@ -8,7 +8,7 @@ export function buildDetailSections(lead, label) {
   const services = lead.service_interest.map((key) => label("service", key));
   const sections = [
     {
-      title: "Deal",
+      title: "Request",
       rows: [
         { label: "Services", value: null, list: services },
         { label: "Source", value: label("source", lead.source) },
