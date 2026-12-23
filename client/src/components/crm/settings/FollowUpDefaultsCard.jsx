@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { Button } from "@/components/ui/button";
 import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm/crmSettings";
@@ -45,6 +46,7 @@ export function FollowUpDefaultsCard({ readOnly }) {
             disabled={!hasUnsavedChanges || saveMutation.isPending}
             onClick={() => saveMutation.mutate()}
           >
+            {saveMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {saveMutation.isPending ? "Saving..." : "Save defaults"}
           </Button>
         )

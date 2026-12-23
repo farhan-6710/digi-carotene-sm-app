@@ -1,7 +1,8 @@
 import { AssistantAvatar } from "@/components/assistant/AssistantAvatar";
-import { ASSISTANT_NAME } from "@/constants/assistant/assistantSuggestions";
+import { ASSISTANT_NAME } from "@/constants/assistant/assistantChat";
 
-export function TypingBubble() {
+// Three moving dots while Pulse thinks
+export function AssistantTypingBubble() {
   return (
     <div
       className="flex animate-message-in items-end gap-2"

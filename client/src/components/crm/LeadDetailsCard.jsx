@@ -4,7 +4,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { buildDetailSections, missingLeadFields } from "@/utils/crm/leadDetailRowsUtils";
 import { Button } from "@/components/ui/button";
 
-/** Deal and profile facts that are filled in; blank key fields collapse into one "Missing" line. */
+// Deal and profile facts that are filled in; blank key fields collapse into one "Missing" line
 export function LeadDetailsCard({ lead, onEdit }) {
   const { picklistLabel } = useCrmConfig();
   const sections = buildDetailSections(lead, picklistLabel).filter((section) => section.rows.length > 0);

@@ -1,5 +1,6 @@
-import { ChevronDown, Loader2 } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
@@ -22,7 +23,7 @@ export function TaskActions({ task }) {
     <>
       {primary ? (
         <Button type="button" size="sm" disabled={isSaving} aria-busy={isSaving} onClick={() => status.changeStatus(task, primary)}>
-          {isSaving ? <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : null}
+          {isSaving ? <LoadingSpinner size="sm" className="text-current motion-reduce:animate-none" /> : null}
           {primary.label}
         </Button>
       ) : null}

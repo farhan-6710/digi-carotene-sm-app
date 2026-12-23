@@ -7,10 +7,7 @@ import { AssistantLogo } from "@/components/assistant/AssistantLogo";
 import { AssistantMessages } from "@/components/assistant/AssistantMessages";
 import { AssistantStatusLine } from "@/components/assistant/AssistantStatusLine";
 import { AssistantWelcome } from "@/components/assistant/AssistantWelcome";
-import {
-  ASSISTANT_NAME,
-  ASSISTANT_SHORTCUT_KEY,
-} from "@/constants/assistant/assistantSuggestions";
+import { ASSISTANT_NAME, ASSISTANT_SHORTCUT_KEY } from "@/constants/assistant/assistantChat";
 import { useAssistant } from "@/hooks/assistant/useAssistant";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { Button } from "@/components/ui/button";

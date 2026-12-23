@@ -5,7 +5,7 @@ import {
 } from "@/utils/growth/content/instagramPostMetrics";
 import { topPostsFromMetrics } from "@/utils/growth/reports/customReportStats";
 import { formatCompact } from "@/utils/growth/shared/formatters";
-import { organicPlatformLabel } from "@/utils/growth/shared/platformConfig";
+import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
 
 const FACEBOOK_NOTE = "Facebook post history is live Graph only — use Content Performance for live Facebook posts.";
 const NO_PROFILE_NOTE = "Instagram profile not linked yet.";
@@ -18,7 +18,7 @@ export function buildFollowersSection(account) {
   return {
     accountId: account.id,
     accountName: account.account_name,
-    platformLabel: organicPlatformLabel(account.platform),
+    platformLabel: PLATFORM_LABEL[account.platform],
     kind: "organic",
     stats: [{ label: isFacebook ? "Page followers" : "Followers", value: formatCompact(account.followers) }],
     topPosts: [],
@@ -34,7 +34,7 @@ export function buildInstagramSection(account, profile, posts, followerDays) {
   return {
     accountId: account.id,
     accountName: account.account_name,
-    platformLabel: organicPlatformLabel(account.platform),
+    platformLabel: PLATFORM_LABEL[account.platform],
     kind: "organic",
     stats: [
       { label: "Followers gained", value: formatCompact(sumFollowersGained(followerDays)) },

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { BackLinkButton } from "@/components/shared/BackLinkButton";
 import { Button } from "@/components/ui/button";
 
-/** "Prev / Next {entity}" buttons on detail pages; disabled when there is no neighbour. */
+// "Prev / Next {entity}" buttons on detail pages; disabled when there is no neighbour
 export function GrowthDetailPager({ entity, previousHref, nextHref }) {
   return (
     <div className="flex flex-wrap items-center gap-2">

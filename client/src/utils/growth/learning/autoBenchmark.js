@@ -3,7 +3,7 @@ import {
   BENCHMARK_DEFAULT_METHOD,
   BENCHMARK_DEFAULT_MIN_RESULTS,
   BENCHMARK_DEFAULT_WINDOW_DAYS,
-} from "@/constants/growth/learning/campaignLearning";
+} from "@/constants/growth/learning/learning";
 import { collectWindowCandidates } from "@/utils/growth/learning/autoBenchmarkCandidates";
 import { toDateOnly } from "@/utils/growth/learning/autoBenchmarkDates";
 import { pickBenchmarkWindows } from "@/utils/growth/learning/autoBenchmarkPicks";
@@ -13,10 +13,7 @@ import {
 } from "@/utils/growth/learning/autoBenchmarkWindows";
 import { kpisFromMetricRows } from "@/utils/growth/learning/kpiFromMetrics";
 
-/**
- * Auto benchmark from daily metrics (PDF §7.2).
- * Uses complete days only, ending no later than 3 days ago.
- */
+// Auto benchmark from daily metrics (PDF §7.2). Uses complete days only, ending no later than 3 days ago
 export function computeAutoBenchmark(dailyRows, cfg) {
   const windowDays = cfg.window_days ?? BENCHMARK_DEFAULT_WINDOW_DAYS;
   const lookbackDays = cfg.lookback_days ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS;

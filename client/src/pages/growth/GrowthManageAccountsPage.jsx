@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { AdAccountDialog } from "@/components/growth/accounts/AdAccountDialog";
+import { AdAccountFormDialog } from "@/components/growth/accounts/AdAccountFormDialog";
 import { AdAccountsList } from "@/components/growth/accounts/AdAccountsList";
-import { OrganicAccountDialog } from "@/components/growth/accounts/OrganicAccountDialog";
+import { OrganicAccountFormDialog } from "@/components/growth/accounts/OrganicAccountFormDialog";
 import { OrganicAccountsList } from "@/components/growth/accounts/OrganicAccountsList";
 import { PageContent } from "@/components/layout/PageContent";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -61,8 +61,8 @@ export function GrowthManageAccountsPage() {
         />
       )}
 
-      <OrganicAccountDialog account={editingOrganic} open={isOrganicOpen} onOpenChange={setIsOrganicOpen} />
-      <AdAccountDialog account={editingAd} open={isAdOpen} onOpenChange={setIsAdOpen} />
+      <OrganicAccountFormDialog account={editingOrganic} open={isOrganicOpen} onOpenChange={setIsOrganicOpen} />
+      <AdAccountFormDialog account={editingAd} open={isAdOpen} onOpenChange={setIsAdOpen} />
     </PageContent>
   );
 }

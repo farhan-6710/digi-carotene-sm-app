@@ -4,10 +4,8 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { ChartCard } from "@/components/shared/ChartCard";
-import {
-  DASHBOARD_POSTS_DATA_METRICS,
-} from "@/constants/growth/dashboard/dashboardPostsData";
-import { buildPostsDataTrend } from "@/utils/growth/dashboard/dashboardPostsData";
+import { DASHBOARD_POSTS_DATA_METRICS } from "@/constants/growth/dashboard/dashboardPostsData";
+import { buildPostsDataTrend } from "@/utils/growth/dashboard/dashboardMetrics";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 const metricOptions = DASHBOARD_POSTS_DATA_METRICS.map((metric) => ({
@@ -15,6 +13,7 @@ const metricOptions = DASHBOARD_POSTS_DATA_METRICS.map((metric) => ({
   label: metric.label,
 }));
 
+// One number of the posts per month, such as reach. The user chooses which number
 export function GrowthPostsDataChart({
   title,
   description,

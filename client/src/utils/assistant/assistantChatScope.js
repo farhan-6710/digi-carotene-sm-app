@@ -1,44 +1,16 @@
-import {
-  GROWTH_AD_ACCOUNT_PARAM,
-  GROWTH_ORGANIC_ACCOUNT_PARAM,
-} from "@/constants/growth/shared/growthUrlParams";
+import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 
-/** Stable sessionStorage key for one Pulse thread (entity-scoped). */
-export function resolveAssistantChatScope(input) {
-  const adAccountId = input.searchParams.get(GROWTH_AD_ACCOUNT_PARAM)?.trim() ?? "";
-  const organicAccountId =
-    input.searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM)?.trim() ?? "";
+// The name of the chat about what is open: a post, ad, ad set, campaign or account. The browser session keeps chats by it
+export function resolveAssistantChatScope({ searchParams, postId, campaignId, adsetId, adId }) {
+  const adAccountId = searchParams.get(GROWTH_AD_ACCOUNT_PARAM)?.trim();
+  const organicAccountId = searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM)?.trim();
 
-  if (input.postId) return `organic:post:${input.postId}`;
-
-  if (input.adId && input.campaignId) {
-    return [
-      "ad",
-      adAccountId || "-",
-      "campaign",
-      input.campaignId,
-      "adset",
-      input.adsetId || "-",
-      "ad",
-      input.adId,
-    ].join(":");
+  if (postId) return `organic:post:${postId}`;
+  if (campaignId) {
+    const campaign = `ad:${adAccountId || "-"}:campaign:${campaignId}`;
+    if (adId) return `${campaign}:adset:${adsetId || "-"}:ad:${adId}`;
+    return adsetId ? `${campaign}:adset:${adsetId}` : campaign;
   }
-
-  if (input.adsetId && input.campaignId) {
-    return [
-      "ad",
-      adAccountId || "-",
-      "campaign",
-      input.campaignId,
-      "adset",
-      input.adsetId,
-    ].join(":");
-  }
-
-  if (input.campaignId) {
-    return ["ad", adAccountId || "-", "campaign", input.campaignId].join(":");
-  }
-
   if (adAccountId) return `ad:${adAccountId}`;
   if (organicAccountId) return `organic:${organicAccountId}`;
   return "general";

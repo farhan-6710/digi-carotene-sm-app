@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** The logo of Pulse: a dial ring with a running arc and a wave across the middle. */
+// The logo of Pulse: a dial ring with a running arc and a wave across the middle
 export function AssistantLogo({ className, active = false }) {
   return (
     <svg

@@ -7,12 +7,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 // Compact many-choice filter (Stage, Owner, Assignee, Columns…): a popover of check boxes.
-export function FilterMenu({ label, options, value, onChange, disabled = false }) {
+export function FilterMenu({ label, options, value, onChange, onOpenChange, disabled = false }) {
   const toggle = (option) =>
     onChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
 
   return (
-    <Popover>
+    <Popover onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <Button
           type="button"

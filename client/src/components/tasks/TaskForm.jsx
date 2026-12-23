@@ -1,22 +1,26 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { TaskDialogFields } from "@/components/tasks/TaskDialogFields";
-import { TaskDialogFooterBar } from "@/components/tasks/TaskDialogFooter";
+import { TaskFormFields } from "@/components/tasks/TaskFormFields";
+import { TaskFormFooter } from "@/components/tasks/TaskFormFooter";
 import { TaskOverdueConfirm } from "@/components/tasks/TaskOverdueConfirm";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SAVE_TASK } from "@/constants/tasks/taskForm";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { useTaskProjects } from "@/hooks/tasks/useTaskProjects";
 import { createTask, updateTask } from "@/services/tasks/tasksService";
 import { parseProjectKey } from "@/utils/projects/projectKindUtils";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
-import { applyTaskFormFieldChange } from "@/utils/tasks/taskDialogFieldUtils";
-import { toTaskData } from "@/utils/tasks/taskFormData";
-import { emptyTaskFormValues, isFormDuePast, taskToFormValues } from "@/utils/tasks/taskFormUtils";
-import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectPeopleUtils";
+import {
+  applyTaskFormFieldChange,
+  emptyTaskFormValues,
+  isFormDuePast,
+  taskToFormValues,
+  toTaskData,
+} from "@/utils/tasks/taskFormUtils";
+import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectUtils";
 
-// The fields and buttons inside TaskDialog. task: null adds a new one
+// The fields and buttons inside TaskFormDialog. task: null adds a new one
 export function TaskForm({ task, projectKey, onClose, onDelete }) {
   const queryClient = useQueryClient();
   // The version of the task is kept as it was when the form opened, so a save can't hide what someone else changed since
@@ -33,7 +37,7 @@ export function TaskForm({ task, projectKey, onClose, onDelete }) {
 
   // Save the task using the tasks API
   const saveMutation = useMutation({
-    mutationKey: SAVE_TASK,
+    mutationKey: SAVE_FORM,
     mutationFn: (data) => (task ? updateTask(task.id, { ...data, version: values.version }) : createTask(data)),
     onSuccess: async (_answer, data) => {
       showToast("success", `"${data.title}" ${task ? "updated" : "created"} successfully.`);
@@ -60,18 +64,17 @@ export function TaskForm({ task, projectKey, onClose, onDelete }) {
         </DialogDescription>
       </DialogHeader>
 
-      <TaskDialogFields
+      <TaskFormFields
         isSaving={isSaving}
         values={values}
         projectMemberIds={projectMemberIds}
         onFieldChange={(field, value) => setValues((current) => applyTaskFormFieldChange(current, field, value))}
       />
 
-      <TaskDialogFooterBar
+      <TaskFormFooter
         isEditing={task !== null}
         isSaving={isSaving}
         canSave={taskData.ok}
-        showDelete
         onDeleteClick={onDelete}
         onSave={save}
       />

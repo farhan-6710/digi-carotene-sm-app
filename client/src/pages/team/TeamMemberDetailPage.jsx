@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { Pencil } from "lucide-react";
 
 import { PageContent } from "@/components/layout/PageContent";
@@ -18,12 +18,15 @@ import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
 import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsService";
 import { fetchTeamMember } from "@/services/team/teamMembersService";
+import { goBack } from "@/utils/shared/goBack";
 
 const backButton = <BackLinkButton to={TEAM_MANAGEMENT_PATH} label="Back to team" />;
 
 // One team member: profile, and the projects and plans they work on
 export function TeamMemberDetailPage() {
   const { memberId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { can } = usePermissions();
   const canManage = can("team.update");
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -87,7 +90,14 @@ export function TeamMemberDetailPage() {
         canManage={canManage}
       />
 
-      {canManage ? <TeamMemberFormDialog member={member} open={isFormOpen} onOpenChange={setIsFormOpen} /> : null}
+      {canManage ? (
+        <TeamMemberFormDialog
+          member={member}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+          onDeleted={() => goBack(navigate, location, TEAM_MANAGEMENT_PATH)}
+        />
+      ) : null}
     </PageContent>
   );
 }

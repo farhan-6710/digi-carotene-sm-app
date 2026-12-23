@@ -36,7 +36,6 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
       const skipped = ids.length - changed;
       const skippedText = skipped > 0 ? ` ${skipped} skipped (already set, converted or not allowed).` : "";
       showToast(changed > 0 ? "success" : "info", `${BULK_ACTION_VERBS[action]} ${countLeads(changed)}.${skippedText}`);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       setAsking(null);
       selection.clear();
     },
@@ -45,6 +44,8 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
       // A question with fields stays open, so nothing has to be typed again
       if (action === "owner" || action === "delete") setAsking(null);
     },
+    // Always refresh: the server may have changed some leads before it failed
+    onSettled: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS }),
   });
   const isSaving = bulkMutation.isPending;
   const changeLeads = (change) => bulkMutation.mutate({ ids: selectedLeads.map((lead) => lead.id), ...change });

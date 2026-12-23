@@ -26,10 +26,8 @@ export const LEAD_IMPORT_FIELD_LABELS = {
   service: "Service interest",
 };
 
-/**
- * Header names (normalised: lower case, non-letters → "_") that auto-map to a field.
- * Includes Meta Lead Ads export headers (full_name, phone_number, campaign_name, form_name…).
- */
+// Header names (normalised: lower case, non-letters → "_") that auto-map to a field. Includes Meta Lead Ads export
+// headers (full_name, phone_number, campaign_name, form_name…)
 export const LEAD_IMPORT_HEADER_ALIASES = {
   name: ["full_name", "name", "lead_name", "contact_name", "customer_name"],
   phone: ["phone_number", "phone", "mobile", "mobile_number", "contact_number", "whatsapp", "whatsapp_number"],
@@ -42,7 +40,7 @@ export const LEAD_IMPORT_HEADER_ALIASES = {
   service: ["service", "services", "service_interest", "interested_in"],
 };
 
-/** Source key used when a row has a campaign (spec E5-S4). */
+// Source key used when a row has a campaign (spec E5-S4)
 export const META_ADS_SOURCE = "meta_ads";
 
 export const LEAD_IMPORT_DUPLICATE_MODES = ["skip", "update", "create"];
@@ -55,8 +53,8 @@ export const LEAD_IMPORT_DUPLICATE_LABELS = {
 
 export const LEAD_IMPORT_PREVIEW_LIMIT = 200;
 export const LEAD_IMPORT_PREVIEW_HEADERS = ["Row", "Name", "Phone", "Email", "Source", "Status"];
-/** Select value for "this field is not in the file". */
+// Select value for "this field is not in the file"
 export const LEAD_IMPORT_NOT_MAPPED = "none";
 
-/** The name of a running import, so the dialog around the steps knows that it is busy. */
+// The name of a running import, so the dialog around the steps knows that it is busy
 export const IMPORT_LEADS = ["import-leads"];

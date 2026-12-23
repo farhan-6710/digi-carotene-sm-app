@@ -1,8 +1,7 @@
-import { MobileLabel } from "@/components/growth/tables/tableBits";
 import { cn } from "@/lib/utils";
 
+// One number of a post
 export function ContentPostMetricCell({
-  label,
   value,
   accent = false,
 }) {
@@ -13,7 +12,6 @@ export function ContentPostMetricCell({
         accent ? "text-primary" : "text-foreground",
       )}
     >
-      <MobileLabel>{label}</MobileLabel>
       {value}
     </div>
   );

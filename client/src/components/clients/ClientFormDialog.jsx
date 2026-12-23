@@ -6,8 +6,8 @@ import { DeleteClientDialog } from "@/components/clients/DeleteClientDialog";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 
-// Adds or edits a client. client: null adds a new one
-export function ClientFormDialog({ client, open, onOpenChange }) {
+// Adds or edits a client. client: null adds a new one. onDeleted: runs after a delete, such as to leave the page
+export function ClientFormDialog({ client, open, onOpenChange, onDeleted }) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const close = () => onOpenChange(false);
 
@@ -29,7 +29,15 @@ export function ClientFormDialog({ client, open, onOpenChange }) {
       </Dialog>
 
       {client ? (
-        <DeleteClientDialog client={client} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDeleted={close} />
+        <DeleteClientDialog
+          client={client}
+          open={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+          onDeleted={() => {
+            close();
+            onDeleted?.();
+          }}
+        />
       ) : null}
     </>
   );

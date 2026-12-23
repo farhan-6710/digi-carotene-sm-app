@@ -6,7 +6,7 @@ import {
 import { SegmentedControl } from "@/components/shared/SegmentedControl";
 import { DatePicker } from "@/components/shared/DatePicker";
 
-/** Step 4: preset period or a custom date range. */
+// Step 4: preset period or a custom date range
 export function CustomReportDateStep({
   values,
   onPeriodChange,

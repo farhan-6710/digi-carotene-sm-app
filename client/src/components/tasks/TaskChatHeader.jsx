@@ -1,7 +1,9 @@
-import { Loader2, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 
+// The title of the chat, with the refresh button
 export function TaskChatHeader({
   title,
   description,
@@ -24,7 +26,7 @@ export function TaskChatHeader({
         disabled={disabled}
       >
         {isRefreshing ? (
-          <Loader2 className="size-3.5 animate-spin" />
+          <LoadingSpinner className="size-3.5 text-current" />
         ) : (
           <RefreshCw className="size-3.5" />
         )}

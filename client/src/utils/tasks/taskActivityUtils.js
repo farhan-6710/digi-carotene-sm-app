@@ -11,7 +11,7 @@ function valueLabel(field, value) {
   return value;
 }
 
-/** One sentence such as "Asha changed status from To do to In progress". */
+// One sentence such as "Asha changed status from To do to In progress"
 export function describeTaskActivity(entry) {
   const who = entry.actor ?? "Someone";
   const field = TASK_ACTIVITY_FIELD_LABELS[entry.field ?? ""] ?? entry.field ?? "task";

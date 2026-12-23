@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 
-/** Link that opens a task in the drawer on the current page, keeping the other URL params. */
+// Link that opens a task in the drawer on the current page, keeping the other URL params
 export function useTaskDrawerPath() {
   const [searchParams] = useSearchParams();
 

@@ -1,4 +1,5 @@
-export function Caret() {
+// The blinking line at the end of an answer that is being typed
+export function AssistantCaret() {
   return (
     <span
       aria-hidden="true"

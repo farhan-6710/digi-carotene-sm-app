@@ -8,13 +8,11 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchAttachmentLink } from "@/services/tasks/taskAttachmentsService";
 import { showToast } from "@/utils/shared/showToast";
 import { fileKind, formatFileSize } from "@/utils/tasks/attachmentFiles";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ATTACHMENT_KIND_ICON, ATTACHMENT_LINK_FRESH_MS } from "@/constants/tasks/attachments";
 
-/** One file: thumbnail or icon, name, size, who and when, with preview, download and delete. */
-export function AttachmentItem({ attachment, canDelete = false, onDelete, isDeleting = false, compact = false }) {
+// One file: thumbnail or icon, name, size, who and when, with preview, download and delete
+export function AttachmentItem({ attachment, canDelete = false, onDelete, compact = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const kind = fileKind(attachment.mime_type, attachment.file_name);
   const Icon = ATTACHMENT_KIND_ICON[kind];
@@ -44,7 +42,7 @@ export function AttachmentItem({ attachment, canDelete = false, onDelete, isDele
   ].filter(Boolean).join(" · ");
 
   return (
-    <li aria-busy={isDeleting} className={cn("flex items-center gap-2 rounded-lg border border-border bg-card p-1.5 text-foreground", isDeleting && "opacity-60")}>
+    <li className="flex items-center gap-2 rounded-lg border border-border bg-card p-1.5 text-foreground">
       <button type="button" onClick={open} aria-label={`Open ${attachment.file_name}`}
         className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-muted-foreground">
         {link ? <img src={link.url} alt="" className="size-full object-cover" /> : <Icon className="size-5" />}
@@ -56,10 +54,7 @@ export function AttachmentItem({ attachment, canDelete = false, onDelete, isDele
       <Button type="button" variant="ghost" size="icon-xs" aria-label={`Download ${attachment.file_name}`} onClick={download} disabled={downloadMutation.isPending}>
         <Download className="size-4" />
       </Button>
-      {isDeleting ? (
-        <span role="status" aria-label="Deleting" className="flex size-6 items-center justify-center"><LoadingSpinner size="sm" /></span>
-      ) : null}
-      {canDelete && onDelete && !isDeleting ? (
+      {canDelete && onDelete ? (
         <Button type="button" variant="ghost" size="icon-xs" aria-label={`Delete ${attachment.file_name}`} onClick={() => onDelete(attachment)}>
           <Trash2 className="size-4" />
         </Button>

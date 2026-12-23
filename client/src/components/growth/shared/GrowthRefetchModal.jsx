@@ -1,5 +1,4 @@
-import { Loader2 } from "lucide-react";
-
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 
+// The progress window while the numbers of an account are loaded again
 export function GrowthRefetchModal({
   open,
   percent,
@@ -36,10 +36,7 @@ export function GrowthRefetchModal({
         </DialogHeader>
 
         <div className="flex flex-col items-center gap-4 py-2">
-          <Loader2
-            className="size-8 animate-spin text-muted-foreground"
-            aria-hidden="true"
-          />
+          <LoadingSpinner size="lg" />
           <p className="text-center text-sm text-muted-foreground">{label}</p>
           <div className="w-full space-y-2">
             <Progress value={percent} />

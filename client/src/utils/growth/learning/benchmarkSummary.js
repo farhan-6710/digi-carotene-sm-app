@@ -1,4 +1,4 @@
-/** One-line description of the benchmark's mode and method. */
+// One-line description of the benchmark's mode and method
 export function benchmarkSummary(b) {
   if (!b) return "No benchmark yet";
   if (b.mode === "auto") {

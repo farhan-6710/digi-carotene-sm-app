@@ -9,7 +9,7 @@ import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/** A note, call, meeting, task, follow-up or attachment on the lead timeline. */
+// A note, call, meeting, task, follow-up or attachment on the lead timeline
 export function LeadTimelineItem({
   entry,
   authorName,

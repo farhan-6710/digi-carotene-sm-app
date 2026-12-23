@@ -256,7 +256,7 @@ They have no addresses of their own either: they count and sort what the other a
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while its dialog is open or it saves.
 - An import is read and checked in the browser and sent in groups of 200, one after the other (`utils/crm/importInGroups.js`). A group that fails ends the import and is never sent again, because its rows may be saved. The summary and the file of failed rows say which rows are missing.
-- `LeadDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
+- `LeadFormDialog`, `LeadMergeDialog` and `LeadStageChangeDialog` are shared with the lead page, `LeadNextStepDialog` and `CloseActivityDialog` with Today.
 - The days of Today are days in India, also on a server in another time zone (`server/lib/indiaTime.js`).
 - "Convert to client" is one database function, so it all happens or nothing does. The invite goes out after it: when only the invite fails, the client stays and the answer says `invite_failed`.
 
@@ -362,7 +362,9 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
 | Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
-| The chosen Growth account | `useGrowthSelectedAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
+| Choose one team member | `components/team/TeamMemberSelect` |
+| A date of the CRM, in India time | `formatIstDate`, `formatIstDateTime` in `utils/crm/leadListFormatUtils` |
+| The chosen Growth account | `useGrowthSelectedOrganicAccount` (Instagram, Facebook), `useGrowthSelectedAdAccount` |
 | The Growth accounts of one client | `hooks/growth/shared/useGrowthAccountsByClientId` |
 | After any change of a Growth account | `utils/growth/refreshGrowth` |
 | Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
@@ -371,6 +373,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | The Growth PDF report | `utils/growth/reports/buildCustomReport` |
 | Type several addresses or tags | `components/shared/TagInput` |
 | Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
+| Addresses of Growth pages, in both portals | `hooks/growth/shared/useGrowthPaths` |
 | Age, gender and placement numbers | `hooks/growth/campaigns/useAdBreakdown` |
 
 On the server, in `server/lib/`:

@@ -1,9 +1,9 @@
 import { AccountClientField } from "@/components/growth/accounts/AccountClientField";
 import { GrowthStaticComboBox } from "@/components/growth/shared/GrowthStaticComboBox";
-import { platformOptions } from "@/constants/growth/accounts/accountsData";
+import { platformOptions } from "@/constants/growth/accounts/accounts";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 
-/** Form fields of the organic account dialog. */
+// Form fields of the organic account dialog
 export function OrganicAccountFields({ values, onFieldChange }) {
   return (
     <div className="flex-1 space-y-4 overflow-y-auto py-1 pr-1">

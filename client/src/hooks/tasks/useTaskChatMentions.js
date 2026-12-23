@@ -7,7 +7,7 @@ import {
   insertMention,
 } from "@/utils/tasks/taskChatMentionUtils";
 
-/** `@person` and `/subtask` picker state for the task chat composer. */
+// `@person` and `/subtask` picker state for the task chat composer
 export function useTaskChatMentions({
   draft,
   onDraftChange,
@@ -75,7 +75,7 @@ export function useTaskChatMentions({
     });
   };
 
-  /** Arrow keys, Enter/Tab and Escape while the picker is open. Returns true when handled. */
+  // Arrow keys, Enter/Tab and Escape while the picker is open. Returns true when handled
   const handlePickerKeyDown = (event) => {
     if (!pickerOpen || optionCount === 0) return false;
     if (event.key === "ArrowDown") {

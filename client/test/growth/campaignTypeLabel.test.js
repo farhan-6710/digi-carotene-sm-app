@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeLabel";
+import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeUtils";
 import { formatCampaignObjective } from "@/utils/growth/shared/formatters";
 
 describe("campaignTypeLabel", () => {

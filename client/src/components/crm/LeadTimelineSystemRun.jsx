@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { LeadTimelineSystemRow } from "@/components/crm/LeadTimelineSystemRow";
 
-/** Back-to-back system changes: the latest one shows, the rest open on demand. */
+// Back-to-back system changes: the latest one shows, the rest open on demand
 export function LeadTimelineSystemRun({ entries, memberName }) {
   const [expanded, setExpanded] = useState(false);
   const hidden = entries.length - 1;

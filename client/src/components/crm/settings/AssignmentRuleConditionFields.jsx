@@ -2,6 +2,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
+// Which leads an assignment rule is for: source, campaign, city and service
 export function AssignmentRuleConditionFields({
   values,
   onFieldChange,

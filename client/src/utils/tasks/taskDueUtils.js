@@ -1,13 +1,13 @@
-/** Tasks store one `due_at` timestamp; forms and lists use an IST date and time label. */
+// Tasks store one `due_at` timestamp; forms and lists use an IST date and time label
 
 const IST_OFFSET_MINUTES = 330;
 const MINUTE_MS = 60_000;
-/** A due time of 7:00 PM means "end of day", not a chosen time. */
+// A due time of 7:00 PM means "end of day", not a chosen time
 const END_OF_DAY_TIME = "7:00 PM";
 
 const pad = (value) => String(value).padStart(2, "0");
 
-/** `"2026-12-20"` + `"5:00 PM"` → the matching UTC timestamp. */
+// `"2026-12-20"` + `"5:00 PM"` → the matching UTC timestamp
 export function toTaskDueColumns(etaDate, etaTime) {
   const match = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(etaTime);
   if (!match) throw new Error("Select a valid due time.");
@@ -19,6 +19,7 @@ export function toTaskDueColumns(etaDate, etaTime) {
   };
 }
 
+// The timestamp as an India date and a time label
 export function fromTaskDueAt(dueAt) {
   // Shift to IST, then read the UTC fields so the browser's own zone does not matter.
   const ist = new Date(new Date(dueAt).getTime() + IST_OFFSET_MINUTES * MINUTE_MS);

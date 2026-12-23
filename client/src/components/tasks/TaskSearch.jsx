@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
-/** Header button and Cmd/Ctrl+K: finds tasks, people and projects from any team page. */
+// Header button and Cmd/Ctrl+K: finds tasks, people and projects from any team page
 export function TaskSearch() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);

@@ -1,10 +1,10 @@
-import { BUSINESS_TIMEZONE } from "@/constants/crm/leadOutcomes";
+import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
 import { addDaysToDate, istDateString } from "@/utils/crm/istDateUtils";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
 const clockFormat = new Intl.DateTimeFormat("en-IN", { timeZone: BUSINESS_TIMEZONE, hour: "numeric", minute: "2-digit" });
 
-/** "4:03 pm" in IST — the day itself is shown by the day heading. */
+// "4:03 pm" in IST — the day itself is shown by the day heading
 export function timelineClockLabel(iso) {
   return clockFormat.format(new Date(iso));
 }
@@ -17,7 +17,7 @@ function dayLabel(key, iso, now) {
   return formatIstDate(iso);
 }
 
-/** Back-to-back system rows (stage flips, field edits) fold into one block so they do not bury notes. */
+// Back-to-back system rows (stage flips, field edits) fold into one block so they do not bury notes
 function toBlocks(entries) {
   return entries.reduce((blocks, entry) => {
     const last = blocks[blocks.length - 1];
@@ -30,7 +30,7 @@ function toBlocks(entries) {
   }, []);
 }
 
-/** Newest-first entries grouped by IST calendar day ("Today", "Yesterday", "7 Dec 2026"). */
+// Newest-first entries grouped by IST calendar day ("Today", "Yesterday", "7 Dec 2026")
 export function groupTimelineByDay(entries, now = new Date()) {
   const groups = entries.reduce((acc, entry) => {
     const key = istDateString(new Date(entry.at));
@@ -41,7 +41,7 @@ export function groupTimelineByDay(entries, now = new Date()) {
   return groups.map((group) => ({ key: group.key, label: dayLabel(group.key, group.at, now), blocks: toBlocks(group.entries) }));
 }
 
-/** Open calls, meetings, tasks and follow-ups, soonest first. */
+// Open calls, meetings, tasks and follow-ups, soonest first
 export function openTimelineItems(entries, limit) {
   return entries
     .filter((entry) => entry.isOpen)

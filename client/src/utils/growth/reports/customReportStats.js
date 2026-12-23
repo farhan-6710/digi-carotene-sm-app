@@ -6,10 +6,12 @@ export function pushStat(stats, label, value) {
   stats.push({ label, value });
 }
 
+// Leaves out a number that is 0
 export function pushIfPositive(stats, label, value, format = formatCompact) {
   if (value > 0) pushStat(stats, label, format(value));
 }
 
+// The best posts for the report, by reach and likes
 export function topPostsFromMetrics(posts) {
   return [...posts]
     .sort((a, b) => b.reach + b.likes - (a.reach + a.likes))
@@ -31,6 +33,7 @@ export function topPostsFromMetrics(posts) {
     });
 }
 
+// The totals of an ad account for the report
 export function sumCampaignRows(rows) {
   return rows.reduce(
     (acc, row) => {

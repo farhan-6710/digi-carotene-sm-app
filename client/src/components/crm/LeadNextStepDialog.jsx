@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadFollowUpPicker } from "@/components/crm/LeadFollowUpPicker";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,6 +48,7 @@ export function LeadNextStepDialog({ title, initial, saveFollowUp, savedText, on
             Cancel
           </Button>
           <Button type="button" disabled={isSaving || !value?.date} onClick={() => saveMutation.mutate()}>
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isSaving ? "Saving..." : "Save follow-up"}
           </Button>
         </DialogFooter>

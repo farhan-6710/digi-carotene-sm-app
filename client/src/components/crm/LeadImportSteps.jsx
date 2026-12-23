@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadImportFileStep } from "@/components/crm/LeadImportFileStep";
 import { LeadImportMappingStep } from "@/components/crm/LeadImportMappingStep";
 import { LeadImportPreviewStep } from "@/components/crm/LeadImportPreviewStep";
@@ -92,7 +92,7 @@ export function LeadImportSteps({ existingLeads, onClose }) {
       {step === "preview" ? <LeadImportPreviewStep rows={rows} duplicateMode={mode} onDuplicateModeChange={setMode} /> : null}
       {step === "importing" ? (
         <p className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> Importing… {progress} of {rows.length} rows processed
+          <LoadingSpinner size="sm" className="text-current" /> Importing… {progress} of {rows.length} rows processed
         </p>
       ) : null}
       {step === "summary" ? <LeadImportSummaryStep summary={importMutation.data} headers={file.headers} /> : null}

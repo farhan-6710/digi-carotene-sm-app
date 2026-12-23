@@ -18,6 +18,7 @@ export function median(values) {
   return sorted[mid];
 }
 
+// How many days of a window the platform was still learning
 export function learningOverlapDays(start, end, learningDates) {
   if (learningDates.size === 0) return 0;
   let count = 0;
@@ -29,6 +30,7 @@ export function learningOverlapDays(start, end, learningDates) {
   return count;
 }
 
+// How many different days have numbers
 export function countDaysOfData(dailyRows) {
   const dates = new Set(dailyRows.map((r) => toDateOnly(r.metric_date)));
   return dates.size;

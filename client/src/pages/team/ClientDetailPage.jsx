@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 import { ClientAccountCard } from "@/components/clients/ClientAccountCard";
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
@@ -23,12 +23,15 @@ import { fetchProductionPlansByClientId } from "@/services/production-plans/prod
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { goBack } from "@/utils/shared/goBack";
 
 const backButton = <BackLinkButton to={CLIENTS_MANAGEMENT_PATH} label="Back to clients" />;
 
 // One client: profile, account, sales history, projects and production plans
 export function ClientDetailPage() {
   const { clientId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { can } = usePermissions();
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -100,7 +103,12 @@ export function ClientDetailPage() {
       <ClientProductionPlansSection plans={plans.data} />
 
       {can("clients.update") ? (
-        <ClientFormDialog client={client} open={isFormOpen} onOpenChange={setIsFormOpen} />
+        <ClientFormDialog
+          client={client}
+          open={isFormOpen}
+          onOpenChange={setIsFormOpen}
+          onDeleted={() => goBack(navigate, location, CLIENTS_MANAGEMENT_PATH)}
+        />
       ) : null}
       <ClientHistorySheet clientId={client.id} open={isHistoryOpen} onOpenChange={setIsHistoryOpen} />
     </PageContent>

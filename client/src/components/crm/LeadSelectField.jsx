@@ -1,6 +1,6 @@
 import { ComboBox } from "@/components/shared/ComboBox";
 
-/** Label + searchable dropdown used across the composer forms. */
+// Label + searchable dropdown used across the composer forms
 export function LeadSelectField({
   label,
   value,

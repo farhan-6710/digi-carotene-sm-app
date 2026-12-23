@@ -28,6 +28,7 @@ function renderWords(text, keyPrefix) {
   });
 }
 
+// A line of an answer with its bold words and its links to pages of this app
 export function renderInline(text, keyPrefix, onNavigate) {
   const nodes = [];
   let last = 0;

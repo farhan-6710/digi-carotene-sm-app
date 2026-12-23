@@ -14,7 +14,7 @@ import { createAssignmentRule, updateAssignmentRule } from "@/services/crm/assig
 import { emptyRuleFormValues, formValuesToRule, ruleToFormValues } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The fields and buttons inside AssignmentRuleDialog. rule: null adds a new one
+// The fields and buttons inside AssignmentRuleFormDialog. rule: null adds a new one
 export function AssignmentRuleForm({ rule, newPriority, memberOptions, onClose }) {
   const queryClient = useQueryClient();
   const [values, setValues] = useState(() => (rule ? ruleToFormValues(rule) : emptyRuleFormValues(newPriority)));

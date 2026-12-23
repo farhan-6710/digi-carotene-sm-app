@@ -1,6 +1,6 @@
 import { TodayRow } from "@/components/crm/TodayRow";
 import { TODAY_SECTION_STYLE } from "@/constants/crm/today";
-import { buildTodaySections } from "@/utils/crm/todayRowsUtils";
+import { buildTodaySections } from "@/utils/crm/todayUtils";
 import { cn } from "@/lib/utils";
 
 // The work of the day in cards. The parts without work share one "Clear" line

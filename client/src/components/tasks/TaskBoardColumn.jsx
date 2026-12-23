@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const getTaskKey = (task) => task.id;
 
-/** One status column: count, drop target, windowed cards. */
+// One status column: count, drop target, windowed cards
 export function TaskBoardColumn({ status, tasks, draggingId, movingId, onDragStart, onDragEnd, onDropTask, fullWidth = false }) {
   const [isOver, setIsOver] = useState(false);
 

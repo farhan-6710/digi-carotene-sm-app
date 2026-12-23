@@ -78,9 +78,9 @@ export function GrowthAdDetailPage() {
             backButton={backButton}
             pager={
               <GrowthDetailPager
-              entity="ad"
-              previousHref={page.previous_id ? buildAdDetailPath(campaignId, adsetId, page.previous_id, accountId) : null}
-              nextHref={page.next_id ? buildAdDetailPath(campaignId, adsetId, page.next_id, accountId) : null}
+                entity="ad"
+                previousHref={page.previous_id ? buildAdDetailPath(campaignId, adsetId, page.previous_id, accountId) : null}
+                nextHref={page.next_id ? buildAdDetailPath(campaignId, adsetId, page.next_id, accountId) : null}
               />
             }
             dateFilterProps={dateFilterProps}

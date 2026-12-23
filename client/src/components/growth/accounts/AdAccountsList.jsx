@@ -3,9 +3,10 @@ import { Pencil, Plus } from "lucide-react";
 import { DataTable } from "@/components/shared/DataTable";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AdsPlatformBadge, MobileLabel } from "@/components/growth/tables/tableBits";
-import { AD_ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accountsData";
+import { PlatformBadge } from "@/components/growth/shared/PlatformBadge";
+import { AD_ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accounts";
 
+// The connected ad accounts, with a button to connect one more
 export function AdAccountsList({
   accounts,
   isLoading = false,
@@ -44,22 +45,18 @@ export function AdAccountsList({
           )}
         >
           <div className="text-sm font-medium text-foreground">
-            <MobileLabel>ACCOUNT</MobileLabel>
             {account.account_name}
             <span className="block font-mono text-xs text-muted-foreground">
               {account.ad_account_id}
             </span>
           </div>
           <div>
-            <MobileLabel>PLATFORM</MobileLabel>
-            <AdsPlatformBadge platform={account.platform} />
+            <PlatformBadge platform={account.platform} />
           </div>
           <div className="text-sm font-medium text-foreground">
-            <MobileLabel>CLIENT</MobileLabel>
             {account.client_name}
           </div>
           <div className="text-sm text-foreground">
-            <MobileLabel>CURRENCY</MobileLabel>
             {account.currency_code}
           </div>
           <div className="flex justify-end">

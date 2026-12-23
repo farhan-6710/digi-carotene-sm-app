@@ -1,6 +1,6 @@
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
-/** Owner (managers/admins only) + Source filters. The period comes from the page picker. */
+// Owner (managers/admins only) + Source filters. The period comes from the page picker
 export function SalesFilterBar({
   ownerIds,
   sources,

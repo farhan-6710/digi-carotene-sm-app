@@ -1,4 +1,4 @@
-/** Ready-made views. Each is a URL query for the All tasks page; "me" means whoever opens it. */
+// Ready-made views. Each is a URL query for the All tasks page; "me" means whoever opens it
 export const TASK_SYSTEM_VIEWS = [
   { id: "my_open", name: "My open tasks", query: "assignee=me" },
   { id: "raised_by_me", name: "Raised by me", query: "tab=raised_by_me" },
@@ -10,5 +10,5 @@ export const TASK_SYSTEM_VIEWS = [
   { id: "recently_done", name: "Recently completed", query: "status=done&sort=updated" },
 ];
 
-/** Opening a task in the drawer is not part of a view. */
+// Opening a task in the drawer is not part of a view
 export const VIEW_EXCLUDED_PARAMS = ["task"];

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** One label / big value cell in a detail card's stat strip. Layout classes come from the card. */
+// One number of a detail card, with its label above it
 export function GrowthDetailStat({ label, value, valueClassName, className }) {
   return (
     <div className={className}>

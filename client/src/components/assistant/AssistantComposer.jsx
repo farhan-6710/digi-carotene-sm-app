@@ -5,7 +5,7 @@ import { BRAND } from "@/constants/shared/brand";
 import { Button } from "@/components/ui/button";
 import { ASSISTANT_MAX_QUESTION_LENGTH } from "@/constants/assistant/assistantChat";
 
-/** Pill input with a round send button. Enter sends, Shift+Enter adds a line. */
+// Pill input with a round send button. Enter sends, Shift+Enter adds a line
 export function AssistantComposer({ disabled, onSend }) {
   const [value, setValue] = useState("");
   const canSend = Boolean(value.trim()) && !disabled;

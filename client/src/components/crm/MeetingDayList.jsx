@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 
 import { LeadWinProgress } from "@/components/crm/LeadWinProgress";
-import { LEAD_ACTIVITY_STATUS_LABELS } from "@/constants/crm/leadActivityStatuses";
-import { LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadMeetingVenues";
+import { LEAD_ACTIVITY_STATUS_LABELS, LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadActivities";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { formatIstDate } from "@/utils/crm/istDateUtils";
+import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
+// The meetings of one day
 export function MeetingDayList({ day, memberName }) {
   return (
     <section className="space-y-2">

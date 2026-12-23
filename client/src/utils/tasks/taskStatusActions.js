@@ -10,6 +10,7 @@ function isAllowed(transition, task, viewer) {
   return task.assignees.some((assignee) => assignee.team_member_id === viewer.teamMemberId);
 }
 
+// What this person may do with the task now
 export function availableTaskActions(task, viewer) {
   return TASK_STATUS_ACTIONS.filter(
     (transition) => transition.from.includes(task.status) && isAllowed(transition, task, viewer),

@@ -10,6 +10,7 @@ import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { DataTable } from "@/components/shared/DataTable";
 import { cn } from "@/lib/utils";
 
+// The posts of the period with their numbers. An Instagram post links to its own page
 export function ContentPostsTable({
   rows,
   variant = "instagram",
@@ -41,7 +42,6 @@ export function ContentPostsTable({
       emptyMessage="No posts found for this period."
     >
       {rows.map((row) => {
-        const canLink = row.linkToDetail !== false && !isFacebook;
         const metrics = metricColumns.map((metric) => ({
           label: metric.label,
           value: metric.value(row),
@@ -58,7 +58,7 @@ export function ContentPostsTable({
           >
             <ContentPostCaptionCell
               row={row}
-              href={canLink ? buildPostDetailPath(row.id) : null}
+              href={isFacebook ? null : buildPostDetailPath(row.id)}
             />
             <div className="hidden text-sm text-muted-foreground sm:block">
               {row.mediaType}

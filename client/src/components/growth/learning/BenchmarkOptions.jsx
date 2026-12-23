@@ -1,7 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
 
-/** Suggest-update checkbox and, for auto benchmarks, the auto-advance switch. */
+// Suggest-update checkbox and, for auto benchmarks, the auto-advance switch
 export function BenchmarkOptions({ values, onFieldChange }) {
   const { mode, suggest_updates, auto_advance } = values;
 

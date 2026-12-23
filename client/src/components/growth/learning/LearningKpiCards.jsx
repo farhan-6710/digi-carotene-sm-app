@@ -15,6 +15,7 @@ function statusTone(status) {
   }
 }
 
+// A card for each KPI: its value, its target and the gap. The chosen card fills the chart
 export function LearningKpiCards({
   kpis,
   currencyCode,

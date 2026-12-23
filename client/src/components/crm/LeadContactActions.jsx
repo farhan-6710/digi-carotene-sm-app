@@ -3,7 +3,7 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 import { Button } from "@/components/ui/button";
 
-/** Call, WhatsApp and Email links. Log the call yourself from the composer. */
+// Call, WhatsApp and Email links. Log the call yourself from the composer
 export function LeadContactActions({ lead }) {
   const phone = lead.phone_e164;
   return (

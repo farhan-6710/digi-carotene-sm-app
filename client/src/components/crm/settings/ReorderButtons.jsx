@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
+// The up and down arrows of a list
 export function ReorderButtons({ label, isFirst, isLast, disabled, onMove }) {
   return (
     <div className="flex shrink-0 gap-1">

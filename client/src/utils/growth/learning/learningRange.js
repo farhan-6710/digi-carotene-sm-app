@@ -11,7 +11,7 @@ function latestOnOrBeforeToday(rows) {
   return latest;
 }
 
-/** Last N days ending on this entity's newest stored day, not on today. */
+// Last N days ending on this entity's newest stored day, not on today
 export function filterRowsByRange(rows, rangeDays) {
   const end = latestOnOrBeforeToday(rows);
   if (!end) return { rows: [], end: null };

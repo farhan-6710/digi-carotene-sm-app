@@ -1,7 +1,7 @@
 import { DateFilters } from "@/components/shared/DateFilters";
 import { TableFilters } from "@/components/shared/TableFilters";
 
-/** Detail page header: back link and pager on the left, the date filter (with optional buttons) on the right. */
+// Detail page header: back link and pager on the left, the date filter (with optional buttons) on the right
 export function GrowthDetailHeaderActions({
   backButton,
   pager,

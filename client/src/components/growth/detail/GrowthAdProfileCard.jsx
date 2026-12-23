@@ -1,12 +1,9 @@
 import { GrowthDetailRow } from "@/components/growth/detail/GrowthDetailRow";
 import { GrowthDetailStat } from "@/components/growth/detail/GrowthDetailStat";
 import { AdDailyMetricsTable } from "@/components/growth/tables/AdDailyMetricsTable";
-import { StatusBadge } from "@/components/growth/tables/tableBits";
+import { StatusBadge } from "@/components/growth/shared/StatusBadge";
 import { DETAIL_STAT_ITEMS } from "@/constants/growth/campaigns/campaignDetailStats";
-import {
-  formatDetailStatValue,
-  summaryOrDash,
-} from "@/utils/growth/shared/detailStatFormat";
+import { formatDetailStatValue, summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
 
 // The card of one ad: its creative and totals, then its days
 export function GrowthAdProfileCard({

@@ -6,7 +6,7 @@ import { groupTasksByStatus } from "@/utils/tasks/taskBoard";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Desktop: every status side by side. Mobile: a status picker and one column. */
+// Desktop: every status side by side. Mobile: a status picker and one column
 export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
   const [draggingId, setDraggingId] = useState(null);
   const [mobileStatus, setMobileStatus] = useState("todo");

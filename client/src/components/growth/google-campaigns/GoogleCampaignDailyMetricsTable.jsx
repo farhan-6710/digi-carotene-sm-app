@@ -1,14 +1,13 @@
-import { MobileLabel } from "@/components/growth/tables/tableBits";
 import { useGoogleDailyColumns } from "@/hooks/growth/campaigns/useGoogleDailyColumns";
-import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsGridLayout";
-import { formatGoogleDailyMetricCell } from "@/utils/growth/campaigns/googleCampaignDailyMetrics";
+import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { buildGoogleKpiValues, formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { cn } from "@/lib/utils";
 
-/** Google daily table — pick any columns; right-click headers to reorder. */
+// Google daily table — pick any columns; right-click headers to reorder
 export function GoogleCampaignDailyMetricsTable({
   rows,
   currencyCode,
@@ -18,6 +17,7 @@ export function GoogleCampaignDailyMetricsTable({
     useGoogleDailyColumns(typeId);
 
   const layout = dailyMetricsGridLayout(Math.max(selectedMetrics.length, 1));
+  const days = rows.map((row) => ({ row, values: buildGoogleKpiValues(row) }));
 
   return (
     <DataTable
@@ -50,7 +50,7 @@ export function GoogleCampaignDailyMetricsTable({
       isEmpty={rows.length === 0}
       emptyMessage="This campaign has no daily results in the selected period."
     >
-      {rows.map((row) => (
+      {days.map(({ row, values }) => (
         <div
           key={row.metric_date}
           className={cn(
@@ -60,7 +60,6 @@ export function GoogleCampaignDailyMetricsTable({
           style={layout.gridStyle}
         >
           <div className="text-sm font-medium text-foreground">
-            <MobileLabel>DATE</MobileLabel>
             {dayLabel(row.metric_date)}
           </div>
           {selectedMetrics.length === 0 ? (
@@ -74,8 +73,7 @@ export function GoogleCampaignDailyMetricsTable({
                   metric.id === "conversions" && "text-primary",
                 )}
               >
-                <MobileLabel>{metric.label.toUpperCase()}</MobileLabel>
-                {formatGoogleDailyMetricCell(row, metric.id, currencyCode)}
+                {formatGoogleKpiValue(metric.format, values[metric.id], currencyCode)}
               </div>
             ))
           )}

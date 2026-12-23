@@ -2,7 +2,7 @@ import { LeadConvertMemberSelect } from "@/components/crm/LeadConvertMemberSelec
 import { CONVERT_NO_OWNER, CONVERT_PROJECT_TYPES } from "@/constants/crm/leadConvert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Type and manager of the first project. */
+// Type and manager of the first project
 export function LeadConvertProjectFields({ values, onFieldChange, memberOptions }) {
   return (
     <div className="grid gap-2 sm:grid-cols-2">

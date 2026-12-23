@@ -1,7 +1,7 @@
 import { CONVERT_NO_OWNER } from "@/constants/crm/leadConvert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Team member picker with a "none" choice. */
+// Team member picker with a "none" choice
 export function LeadConvertMemberSelect({
   value,
   onChange,

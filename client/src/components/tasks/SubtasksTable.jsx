@@ -5,6 +5,7 @@ import { subtasksTable } from "@/constants/tasks/subtasksTable";
 import { DataTable } from "@/components/shared/DataTable";
 import { Button } from "@/components/ui/button";
 
+// The subtasks of a task as a table, with "Add Subtask"
 export function SubtasksTable({
   subtasks,
   isLoading,

@@ -4,9 +4,10 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 import { TaskPriorityBadge } from "@/components/tasks/TaskPriorityBadge";
 import { TaskStatusBadge } from "@/components/tasks/TaskStatusBadge";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeListUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 
+// One subtask in the table. detailPath: the page that a click opens
 export function SubtasksTableRow({
   subtask,
   canEdit,

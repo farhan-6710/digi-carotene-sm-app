@@ -3,7 +3,7 @@ import { FolderKanban } from "lucide-react";
 
 import { ComboBox } from "@/components/shared/ComboBox";
 import { useTaskProjects } from "@/hooks/tasks/useTaskProjects";
-import { buildTaskProjectOptions } from "@/utils/tasks/taskProjectOptionUtils";
+import { buildTaskProjectOptions } from "@/utils/tasks/taskProjectUtils";
 
 // Picks the project of a task, from the active projects of all three kinds
 export function TaskProjectSelect({ value, onChange, disabled = false }) {

@@ -2,7 +2,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
 
-/** Chance of winning the lead, taken from its stage's win % (CRM settings → Pipeline). */
+// Chance of winning the lead, taken from its stage's win % (CRM settings → Pipeline)
 export function LeadWinProgress({ stage, className }) {
   const { stages } = useCrmConfig();
   const percent = stages.find((item) => item.key === stage)?.probability ?? 0;

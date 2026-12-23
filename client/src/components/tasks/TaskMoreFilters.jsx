@@ -1,11 +1,10 @@
-import { TASK_PRIORITY_FILTER_OPTIONS } from "@/constants/tasks/taskFilters";
-import { TASKS_ALL_CLIENTS } from "@/constants/tasks/taskClientFilter";
+import { NO_REVIEWER_VALUE, TASK_PRIORITY_FILTER_OPTIONS, TASKS_ALL_CLIENTS } from "@/constants/tasks/taskFilters";
 import { selectLabel, selectValues } from "@/utils/tasks/taskFilterLabels";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 
-/** The less used filters: inside the "Filters" popover on desktop and the sheet on a phone. */
-export function TaskMoreFilters({ list, clientOptions, people, reviewers, isLoading }) {
+// The less used filters: inside the "Filters" popover on desktop and the sheet on a phone
+export function TaskMoreFilters({ list, clientOptions, people, onPeopleOpenChange, isLoading }) {
   const { advancedFilters: filters, setAdvancedFilters: onChange } = list;
 
   return (
@@ -19,8 +18,22 @@ export function TaskMoreFilters({ list, clientOptions, people, reviewers, isLoad
         isActive={list.clientFilter !== TASKS_ALL_CLIENTS}
         disabled={isLoading}
       />
-      <FilterMenu label="Reviewer" options={reviewers} value={filters.reviewers} onChange={(reviewers) => onChange({ ...filters, reviewers })} disabled={isLoading} />
-      <FilterMenu label="Raised by" options={people} value={filters.raisedBy} onChange={(raisedBy) => onChange({ ...filters, raisedBy })} disabled={isLoading} />
+      <FilterMenu
+        label="Reviewer"
+        options={[{ value: NO_REVIEWER_VALUE, label: "No reviewer" }, ...people]}
+        value={filters.reviewers}
+        onChange={(reviewers) => onChange({ ...filters, reviewers })}
+        onOpenChange={onPeopleOpenChange}
+        disabled={isLoading}
+      />
+      <FilterMenu
+        label="Raised by"
+        options={people}
+        value={filters.raisedBy}
+        onChange={(raisedBy) => onChange({ ...filters, raisedBy })}
+        onOpenChange={onPeopleOpenChange}
+        disabled={isLoading}
+      />
       <FilterMenu
         label="Priority"
         options={TASK_PRIORITY_FILTER_OPTIONS}

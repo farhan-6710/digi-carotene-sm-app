@@ -19,11 +19,11 @@ export function TodayContent({ today, leads, tab, scope, date, onLog, onLogNew, 
     );
   }
 
-  const showRail = !date;
+  const showSideCards = !date;
   const nothingDue = [today.overdue, today.due_today, today.new_leads, today.meetings].every((list) => !list.length);
 
   return (
-    <div className={cn("grid items-start gap-5", showRail && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
+    <div className={cn("grid items-start gap-5", showSideCards && "lg:grid-cols-[minmax(0,1fr)_19rem]")}>
       {nothingDue ? (
         <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-card px-4 py-14 text-center">
           <CircleCheck className="size-8 text-primary" aria-hidden="true" />
@@ -33,7 +33,7 @@ export function TodayContent({ today, leads, tab, scope, date, onLog, onLogNew, 
       ) : (
         <TodaySections today={today} onLog={onLog} onLogNew={onLogNew} onReschedule={onReschedule} />
       )}
-      {showRail ? (
+      {showSideCards ? (
         // Sticks to the top of the scrolling page so the summary stays in view while the queue scrolls.
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
           <TodayGlance today={today} noNextStepCount={noNextStep(leads).length} scope={scope} />

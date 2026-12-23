@@ -4,7 +4,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { LEAD_SORT_DEFAULT_DIR, LEAD_SORT_KEYS, LEAD_SORT_TEXT } from "@/constants/crm/leadList";
 import { Button } from "@/components/ui/button";
 
-/** Sort field (resets direction to that field's default) and an asc / desc toggle. */
+// Sort field (resets direction to that field's default) and an asc / desc toggle
 export function LeadSortControl({ filters, onChange }) {
   const ascending = filters.dir === "asc";
   return (

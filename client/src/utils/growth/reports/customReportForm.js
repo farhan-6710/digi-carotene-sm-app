@@ -7,7 +7,7 @@ function defaultPlatform(kind) {
   return kind === "organic" ? "instagram" : "meta_ads";
 }
 
-/** New report kind: default platform for it, accounts cleared. */
+// New report kind: default platform for it, accounts cleared
 export function withKind(prev, kind) {
   return {
     ...prev,
@@ -25,7 +25,7 @@ export function withPlatform(prev, platform) {
   };
 }
 
-/** Keeps at most the allowed number of accounts. */
+// Keeps at most the allowed number of accounts
 export function withAccounts(prev, ids) {
   return {
     ...prev,
@@ -33,6 +33,7 @@ export function withAccounts(prev, ids) {
   };
 }
 
+// Another period. "Custom range" starts with the dates that were chosen before it
 export function withPeriodId(prev, periodId) {
   if (periodId !== "custom") {
     return { ...prev, periodId };

@@ -9,7 +9,7 @@ function cellText(value) {
   return String(value).trim();
 }
 
-/** Reads a CSV or XLSX file into a header row + data rows (all text). Throws a user-facing message. */
+// Reads a CSV or XLSX file into a header row + data rows (all text). Throws a user-facing message
 export async function readLeadImportFile(file) {
   const name = file.name.toLowerCase();
   let table;

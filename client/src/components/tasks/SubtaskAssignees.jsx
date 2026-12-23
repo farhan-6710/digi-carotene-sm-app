@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TaskAssigneesSelect } from "@/components/tasks/TaskAssigneesSelect";
+import { TaskPeopleSelect } from "@/components/tasks/TaskPeopleSelect";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -10,7 +10,7 @@ import { fetchDevProject } from "@/services/projects/devProjectsService";
 import { fetchOtherProject } from "@/services/projects/otherProjectsService";
 import { fetchProject } from "@/services/projects/projectsService";
 import { encodeTaskAssignee } from "@/utils/tasks/taskAssigneeUtils";
-import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectPeopleUtils";
+import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectUtils";
 
 // Picks who does a subtask: the manager and the team of the project, and whoever is already picked.
 // task: any task on that project
@@ -40,7 +40,13 @@ export function SubtaskAssignees({ task, value, onChange, disabled }) {
           onRetry={() => void projectQuery.refetch()}
         />
       ) : null}
-      <TaskAssigneesSelect value={value} onChange={onChange} allowedMemberIds={memberIds} disabled={disabled} />
+      <TaskPeopleSelect
+        label="Assign to"
+        value={value}
+        onChange={onChange}
+        allowedMemberIds={memberIds}
+        disabled={disabled}
+      />
       <Button
         type="button"
         variant="outline"

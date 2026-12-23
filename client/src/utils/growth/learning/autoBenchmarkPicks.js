@@ -23,7 +23,7 @@ function percentileWindow(sortedBestFirst, p) {
   return sortedBestFirst[index] ?? null;
 }
 
-/** Best window(s) by method: p80 = one window at the 80th percentile, top3 / best = non-overlapping best. */
+// Best window(s) by method: p80 = one window at the 80th percentile, top3 / best = non-overlapping best
 export function pickBenchmarkWindows(candidates, method, direction) {
   const sorted = [...candidates].sort((a, b) =>
     isBetter(a.primaryValue, b.primaryValue, direction) ? -1 : 1,

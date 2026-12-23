@@ -1,6 +1,6 @@
 import { BenchmarkReviewButtons } from "@/components/growth/learning/BenchmarkReviewButtons";
 import { NewBestNotice } from "@/components/growth/learning/NewBestNotice";
-import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/campaignLearning";
+import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/learning";
 import { benchmarkSummary } from "@/utils/growth/learning/benchmarkSummary";
 import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
 import { Button } from "@/components/ui/button";

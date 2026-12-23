@@ -2,7 +2,7 @@ import { LEAD_COLUMN_LABELS } from "@/constants/crm/leadColumns";
 import { formatIstDate, formatIstDateTime, formatDealValue } from "@/utils/crm/leadListFormatUtils";
 import { maskPhone } from "@/utils/crm/leadPhoneUtils";
 
-/** Lead id → stage → most recent time the lead entered that stage. */
+// Lead id → stage → most recent time the lead entered that stage
 export function stageDatesByLead(history) {
   const result = new Map();
   for (const row of history) {
@@ -32,7 +32,7 @@ function cellValue(lead, column, labels, mask) {
   }
 }
 
-/** Header + one row per lead: the given columns, then "Entered <stage>" dates (spec E5-S5). */
+// Header + one row per lead: the given columns, then "Entered <stage>" dates (spec E5-S5)
 export function buildLeadExportRows(leads, columns, labels, stageDates, maskPhones) {
   const header = [
     ...columns.map((column) => LEAD_COLUMN_LABELS[column]),

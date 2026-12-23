@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsGridLayout";
+import { dailyMetricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
 
 describe("dailyMetricsGridLayout", () => {
   test("one leading column plus fixed metric tracks and the scroll width", () => {

@@ -1,4 +1,4 @@
-/** Placeholder-only tabs until Changes / Alerts / Structure / Settings ship. */
+// Placeholder-only tabs until Changes / Alerts / Structure / Settings ship
 const PLACEHOLDER_COPY = {
   changes: {
     title: "Changes tab coming soon",
@@ -30,6 +30,7 @@ export function campaignPlaceholderCopy(tab) {
   return PLACEHOLDER_COPY[tab];
 }
 
+// The tab in the address, or null for a tab that does not exist
 export function resolveCampaignPlaceholderTab(pathname) {
   const segment = pathname.split("/").filter(Boolean).at(-1);
   if (

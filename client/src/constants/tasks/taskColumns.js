@@ -1,4 +1,4 @@
-/** Display order. "title" is always shown. */
+// Display order. "title" is always shown
 export const TASK_COLUMN_IDS = [
   "key", "title", "project", "raised_by", "assignees", "priority", "due", "status", "updated",
 ];
@@ -19,7 +19,7 @@ export const TASK_COLUMN_LABELS = {
   updated: "Updated",
 };
 
-/** CSS grid track per column. */
+// CSS grid track per column
 export const TASK_COLUMN_TRACKS = {
   key: "5rem",
   title: "minmax(12rem,1.6fr)",
@@ -40,5 +40,5 @@ export const TASK_COLUMN_CHOOSER_OPTIONS = TASK_COLUMN_IDS.filter((id) => id !==
 export const TASK_COLUMNS_STORAGE_KEY = "tasks.list.columns";
 export const TASK_SELECT_TRACK = "2.5rem";
 export const TASK_ACTIONS_TRACK = "5rem";
-/** The table needs this width per visible column before it scrolls sideways. */
+// The table needs this width per visible column before it scrolls sideways
 export const TASK_COLUMN_MIN_PX = 120;

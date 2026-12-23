@@ -1,4 +1,4 @@
-/** Split message body so `@Name` and `/Title` tokens can be highlighted. */
+// Split message body so `@Name` and `/Title` tokens can be highlighted
 export function splitMessageWithMentions(body, participantNames, subtaskTitles = []) {
   if (!body) return [{ text: body, isMention: false }];
 

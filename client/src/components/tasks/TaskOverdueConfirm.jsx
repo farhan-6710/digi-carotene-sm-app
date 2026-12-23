@@ -1,6 +1,6 @@
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
-/** A new task whose ETA has passed is allowed, after a question. */
+// A new task whose ETA has passed is allowed, after a question
 export function TaskOverdueConfirm({ open, onOpenChange, onConfirm }) {
   return (
     <ConfirmationModal

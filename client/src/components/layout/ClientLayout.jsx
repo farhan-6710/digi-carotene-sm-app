@@ -3,7 +3,7 @@ import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
 import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
 import { clientGrowthBasePath } from "@/constants/growth/shared/navigation";
 import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
-import { GrowthSelectedAccountProvider } from "@/providers/GrowthSelectedAccountProvider";
+import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { getClientSidebar } from "@/utils/layout/clientSidebar";
@@ -31,11 +31,11 @@ export function ClientLayout() {
 
   return (
     <GrowthPortalProvider basePath={clientGrowthBasePath} canManageAccounts={false}>
-      <GrowthSelectedAccountProvider clientId={clientId}>
+      <GrowthSelectedOrganicAccountProvider clientId={clientId}>
         <GrowthSelectedAdAccountProvider clientId={clientId}>
           <ClientSidebarLayout />
         </GrowthSelectedAdAccountProvider>
-      </GrowthSelectedAccountProvider>
+      </GrowthSelectedOrganicAccountProvider>
     </GrowthPortalProvider>
   );
 }

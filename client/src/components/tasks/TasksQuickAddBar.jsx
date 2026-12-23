@@ -1,10 +1,10 @@
 import { Zap } from "lucide-react";
 import { useState } from "react";
 
-import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/taskEvents";
+import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
 import { Input } from "@/components/ui/input";
 
-/** Compact line in the All tasks header. Enter opens Quick add with the phrase, and the project if one is filtered. */
+// Compact line in the All tasks header. Enter opens Quick add with the phrase, and the project if one is filtered
 export function TasksQuickAddBar({ projectKey }) {
   const [text, setText] = useState("");
 

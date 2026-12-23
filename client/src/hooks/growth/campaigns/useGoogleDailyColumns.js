@@ -1,44 +1,25 @@
 import { useMemo } from "react";
 
 import {
-  DAILY_METRICS_DEFAULT_COLUMN_IDS,
   GOOGLE_DAILY_METRICS_COLUMNS_STORAGE_KEY,
-} from "@/constants/growth/campaigns/googleCampaignDetailLayout";
-import { GOOGLE_CAMPAIGN_KPI_DEFS } from "@/constants/growth/campaigns/googleCampaignTypeMatrix";
-import { googleCampaignRenderableKpis } from "@/utils/growth/campaigns/resolveGoogleCampaignType";
+  GOOGLE_DAILY_METRICS_DEFAULT_COLUMN_IDS,
+} from "@/constants/growth/campaigns/dailyMetricsColumns";
+import { GOOGLE_KPIS } from "@/constants/growth/campaigns/googleKpis";
 import { usePersistedColumnIds } from "@/hooks/shared/usePersistedColumnIds";
+import { googleKpisOfType } from "@/utils/growth/campaigns/campaignTypeUtils";
 
-/** Google daily-metrics columns for this campaign type that the user picked (saved in storage). */
+// The columns the user chose for the days of a Google campaign, kept in this browser
 export function useGoogleDailyColumns(typeId) {
-  const metricOptions = useMemo(
-    () =>
-      googleCampaignRenderableKpis(typeId).map((kpi) => ({
-        value: kpi.id,
-        label: kpi.label,
-      })),
-    [typeId],
-  );
+  const kpis = useMemo(() => googleKpisOfType(typeId), [typeId]);
+  const allowedIds = useMemo(() => new Set(kpis.map((kpi) => kpi.id)), [kpis]);
 
-  const renderableIds = useMemo(
-    () => new Set(metricOptions.map((option) => option.value)),
-    [metricOptions],
-  );
-
+  // Only columns that this campaign type has
   const { columnIds, setColumnIds, moveColumn } = usePersistedColumnIds(
     GOOGLE_DAILY_METRICS_COLUMNS_STORAGE_KEY,
-    DAILY_METRICS_DEFAULT_COLUMN_IDS,
-    renderableIds,
+    GOOGLE_DAILY_METRICS_DEFAULT_COLUMN_IDS,
+    allowedIds,
   );
-
-  const selectedMetrics = useMemo(
-    () =>
-      columnIds
-        .filter((id) =>
-          renderableIds.has(id),
-        )
-        .map((id) => GOOGLE_CAMPAIGN_KPI_DEFS[id]),
-    [columnIds, renderableIds],
-  );
+  const selectedMetrics = columnIds.map((id) => GOOGLE_KPIS[id]);
 
   const columns = [
     { label: "DATE" },
@@ -51,5 +32,12 @@ export function useGoogleDailyColumns(typeId) {
     })),
   ];
 
-  return { metricOptions, columnIds, setColumnIds, moveColumn, selectedMetrics, columns };
+  return {
+    metricOptions: kpis.map((kpi) => ({ value: kpi.id, label: kpi.label })),
+    columnIds,
+    setColumnIds,
+    moveColumn,
+    selectedMetrics,
+    columns,
+  };
 }

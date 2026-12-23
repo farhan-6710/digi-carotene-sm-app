@@ -1,5 +1,5 @@
 import { LEAD_DEAL_TYPE_LABELS } from "@/constants/crm/leadFormOptions";
-import { BUSINESS_TIMEZONE } from "@/constants/crm/leadOutcomes";
+import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { CLIENT_LIFECYCLE_LABELS } from "@/constants/clients/clientAccount";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";

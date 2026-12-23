@@ -14,6 +14,7 @@ function compareCampaignRows(a, b) {
   return b.spend - a.spend;
 }
 
+// One row for each campaign with the totals of its days: active ones first, then by spend
 export function buildCampaignRows(rows) {
   const byCampaign = new Map();
 

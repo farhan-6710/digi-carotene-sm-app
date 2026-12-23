@@ -2,6 +2,7 @@ import { TASK_SEARCH_GROUP_LABELS } from "@/constants/tasks/taskSearch";
 import { searchEmptyMessage } from "@/utils/tasks/taskSearchUtils";
 import { cn } from "@/lib/utils";
 
+// What the search found, in groups: tasks, people and projects
 export function TaskSearchResults({ results, activeIndex, isLoading, query, onSelect, onHover }) {
   if (results.length === 0) {
     return (

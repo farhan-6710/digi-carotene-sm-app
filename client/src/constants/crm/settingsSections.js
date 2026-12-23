@@ -2,7 +2,7 @@ import { Bell, Briefcase, Building2, Columns3, MapPin, Megaphone, Route, Upload,
 
 export const CRM_SETTINGS_SECTION_PARAM = "section";
 
-/** `access: null` = every CRM user (personal notification toggles live there). */
+// `access: null` = every CRM user (personal notification toggles live there)
 export const CRM_SETTINGS_SECTIONS = [
   { id: "pipeline", label: "Pipeline stages", Icon: Columns3, access: "viewCrmSettings" },
   { id: "source", label: "Lead sources", Icon: Megaphone, access: "viewCrmSettings" },

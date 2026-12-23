@@ -6,6 +6,7 @@ import {
 } from "@/constants/tasks/taskPriorities";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Picks the priority of a task or subtask
 export function TaskPrioritySelect({
   value,
   onChange,

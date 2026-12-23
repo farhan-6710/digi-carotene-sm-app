@@ -4,7 +4,7 @@ import { openTimelineItems } from "@/utils/crm/leadTimelineDayUtils";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/** Open calls, meetings, tasks and follow-ups, soonest first, so the next step is never buried in the timeline. */
+// Open calls, meetings, tasks and follow-ups, soonest first, so the next step is never buried in the timeline
 export function LeadOpenItemsCard({ entries, canClose, onCloseEntry }) {
   const items = openTimelineItems(entries, OPEN_ITEMS_LIMIT);
   const total = entries.filter((entry) => entry.isOpen).length;

@@ -86,7 +86,7 @@ export function TodayPage() {
         onDateChange={setDate}
       />
       {todayQuery.isPending || leadsQuery.isPending ? (
-        <TodaySkeleton activity={tab === "activity"} showCards={!date} />
+        <TodaySkeleton activity={tab === "activity"} showSideCards={!date} />
       ) : null}
       {todayQuery.data && leadsQuery.data ? (
         <TodayContent

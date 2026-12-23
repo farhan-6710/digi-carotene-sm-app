@@ -1,12 +1,10 @@
 import { useEffect, useRef } from "react";
 
 import { AssistantReply } from "@/components/assistant/AssistantReply";
-import { TypingBubble } from "@/components/assistant/AssistantTypingBubble";
-import {
-  BUBBLE,
-  FOLLOW_DISTANCE_PX,
-} from "@/constants/assistant/assistantMessages";
+import { AssistantTypingBubble } from "@/components/assistant/AssistantTypingBubble";
+import { BUBBLE, FOLLOW_DISTANCE_PX } from "@/constants/assistant/assistantChat";
 
+// The chat so far. It follows a new answer, unless the user scrolled up
 export function AssistantMessages({
   messages,
   status,
@@ -55,7 +53,7 @@ export function AssistantMessages({
           />
         ),
       )}
-      {status === "thinking" ? <TypingBubble /> : null}
+      {status === "thinking" ? <AssistantTypingBubble /> : null}
       {error ? (
         <p
           role="alert"

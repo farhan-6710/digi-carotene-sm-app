@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { LeadDialogContactFields } from "@/components/crm/LeadDialogContactFields";
-import { LeadDialogDetailFields } from "@/components/crm/LeadDialogDetailFields";
-import { LeadDialogFollowUpField } from "@/components/crm/LeadDialogFollowUpField";
-import { LeadDialogPipelineFields } from "@/components/crm/LeadDialogPipelineFields";
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { LeadFormContactFields } from "@/components/crm/LeadFormContactFields";
+import { LeadFormDetailFields } from "@/components/crm/LeadFormDetailFields";
+import { LeadFollowUpPicker } from "@/components/crm/LeadFollowUpPicker";
+import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { LeadFormPipelineFields } from "@/components/crm/LeadFormPipelineFields";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SAVE_LEAD } from "@/constants/crm/leadFormOptions";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -15,7 +17,7 @@ import { createLead, findLeadDuplicates, updateLead } from "@/services/crm/leads
 import { emptyLeadFormValues, leadToFormValues, toLeadData } from "@/utils/crm/leadFormUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The fields and buttons inside LeadDialog. lead: null adds a new one
+// The fields and buttons inside LeadFormDialog. lead: null adds a new one
 export function LeadForm({ lead, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
@@ -35,7 +37,7 @@ export function LeadForm({ lead, onClose }) {
 
   // Save the lead using the leads API
   const saveMutation = useMutation({
-    mutationKey: SAVE_LEAD,
+    mutationKey: SAVE_FORM,
     mutationFn: () => {
       const data = toLeadData(values, lead);
       return lead ? updateLead(lead.id, data) : createLead(data);
@@ -74,14 +76,25 @@ export function LeadForm({ lead, onClose }) {
 
       <div className="flex-1 overflow-y-auto py-1 pr-1">
         <div className="grid gap-4 sm:grid-cols-2">
-          <LeadDialogContactFields
+          <LeadFormContactFields
             {...fieldProps}
             duplicates={duplicatesQuery.data ?? []}
             onContactBlur={checkDuplicates}
           />
-          <LeadDialogPipelineFields {...fieldProps} />
-          <LeadDialogFollowUpField {...fieldProps} />
-          <LeadDialogDetailFields {...fieldProps} />
+          <LeadFormPipelineFields {...fieldProps} />
+          {/* An existing lead gets its follow-up note on its own page */}
+          {isOpenStage(values.stage) ? (
+            <div className="sm:col-span-2">
+              <LeadFollowUpPicker
+                value={values.followUp}
+                onChange={(followUp) => changeField("followUp", followUp)}
+                note={values.followUpNote}
+                onNoteChange={lead ? undefined : (note) => changeField("followUpNote", note)}
+                disabled={isSaving}
+              />
+            </div>
+          ) : null}
+          <LeadFormDetailFields {...fieldProps} />
         </div>
       </div>
 
@@ -92,6 +105,7 @@ export function LeadForm({ lead, onClose }) {
           </Button>
         </DialogClose>
         <Button onClick={() => saveMutation.mutate()} disabled={isSaving || !values.name.trim()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving..." : lead ? "Save Changes" : "Create Lead"}
         </Button>
       </DialogFooter>

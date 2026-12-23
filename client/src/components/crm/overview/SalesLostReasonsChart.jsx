@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 
 import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
-import { UNSPECIFIED_LOST_REASON } from "@/constants/crm/salesDashboard";
+import { UNSPECIFIED_LOST_REASON } from "@/constants/crm/salesOverview";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 
+// Why leads were lost in the period, as bars
 export function SalesLostReasonsChart({ metrics, scope }) {
   const { picklistLabel } = useCrmConfig();
   const data = metrics.lostReasons.map((row) => ({

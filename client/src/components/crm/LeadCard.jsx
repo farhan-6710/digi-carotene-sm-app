@@ -12,7 +12,7 @@ import { MemberInitialsAvatar } from "@/components/shared/MemberInitialsAvatar";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-/** Lead summary card for the board and the mobile list. */
+// Lead summary card for the board and the mobile list
 export function LeadCard({
   lead,
   selectable = false,

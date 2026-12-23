@@ -3,8 +3,8 @@ import { format } from "date-fns";
 import {
   LEAD_ACTIVITY_PRIORITY_LABELS,
   LEAD_ACTIVITY_STATUS_LABELS,
-} from "@/constants/crm/leadActivityStatuses";
-import { LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadMeetingVenues";
+  LEAD_MEETING_VENUE_LABELS,
+} from "@/constants/crm/leadActivities";
 import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
@@ -26,7 +26,7 @@ const toRow = (kind, item, details) => ({
   meta: [...details, LEAD_ACTIVITY_STATUS_LABELS[item.status]].join(" · "),
 });
 
-/** One row for each task, meeting and call in the Work panel. */
+// One row for each task, meeting and call in the Work panel
 export function buildCrmSheetActivities({ tasks, meetings, calls }) {
   return [
     ...tasks.map((task) =>

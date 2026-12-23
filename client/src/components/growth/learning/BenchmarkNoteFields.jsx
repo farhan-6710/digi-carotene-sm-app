@@ -1,7 +1,7 @@
 import { LearningFormField } from "@/components/growth/learning/LearningFormField";
 import { Input } from "@/components/ui/input";
 
-/** Client agreement fields (client target only) and the reason note. */
+// Client agreement fields (client target only) and the reason note
 export function BenchmarkNoteFields({ values, onFieldChange }) {
   const { mode, agreed_with, agreed_on, reason } = values;
 

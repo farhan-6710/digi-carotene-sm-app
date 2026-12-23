@@ -1,4 +1,4 @@
-/** A complete task with sensible defaults, for tests. */
+// A complete task with sensible defaults, for tests
 export function makeTask(overrides = {}) {
   return {
     key: "DC-1",
@@ -34,7 +34,7 @@ export function makeTask(overrides = {}) {
   };
 }
 
-/** A complete subtask with sensible defaults, for tests. A subtask is a task with a parent. */
+// A complete subtask with sensible defaults, for tests. A subtask is a task with a parent
 export function makeSubtask(overrides = {}) {
   return makeTask({ id: "s1", key: "DC-2", parent_id: "t1", title: "Shoot photos", ...overrides });
 }

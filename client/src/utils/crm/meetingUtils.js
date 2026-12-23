@@ -2,10 +2,8 @@ import { istDueAt } from "@/utils/crm/istDateUtils";
 
 const startsAt = (meeting) => istDueAt({ date: meeting.from_date, time: meeting.from_time }).getTime();
 
-/**
- * Upcoming = not completed and dated today or later (soonest first).
- * Past = completed or dated before today (latest first). Grouped by day.
- */
+// Upcoming = not completed and dated today or later (soonest first). Past = completed or dated before today (latest
+// first). Grouped by day
 export function meetingDays(meetings, when, memberId, today) {
   const direction = when === "upcoming" ? 1 : -1;
   const matching = meetings

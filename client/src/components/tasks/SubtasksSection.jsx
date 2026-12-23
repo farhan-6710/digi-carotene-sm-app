@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QuickSubtaskInput } from "@/components/tasks/QuickSubtaskInput";
-import { SubtaskDialog } from "@/components/tasks/SubtaskDialog";
+import { SubtaskFormDialog } from "@/components/tasks/SubtaskFormDialog";
 import { SubtasksTable } from "@/components/tasks/SubtasksTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -42,7 +42,7 @@ export function SubtasksSection({ parentTask, buildDetailPath, readOnly = false 
         />
       )}
       {readOnly ? null : (
-        <SubtaskDialog
+        <SubtaskFormDialog
           subtask={dialog.subtask}
           parentTask={parentTask}
           open={dialog.isOpen}

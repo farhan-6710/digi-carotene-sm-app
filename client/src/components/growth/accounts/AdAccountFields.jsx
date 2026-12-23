@@ -1,11 +1,11 @@
 import { AccountClientField } from "@/components/growth/accounts/AccountClientField";
 import { GrowthAdsPlatformToggle } from "@/components/growth/accounts/GrowthAdsPlatformToggle";
 import { GrowthStaticComboBox } from "@/components/growth/shared/GrowthStaticComboBox";
-import { currencyOptions } from "@/constants/growth/accounts/accountsData";
+import { currencyOptions } from "@/constants/growth/accounts/accounts";
 import { BRAND } from "@/constants/shared/brand";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 
-/** Form fields of the ad account dialog. */
+// Form fields of the ad account dialog
 export function AdAccountFields({ values, isEditing, onFieldChange }) {
   const isGoogle = values.platform === "google_ads";
 

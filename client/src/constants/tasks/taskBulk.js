@@ -1,7 +1,7 @@
-/** How long the Undo button stays on the toast after a bulk change. */
+// How long the Undo button stays on the toast after a bulk change
 export const UNDO_WINDOW_MS = 10_000;
 
-/** Due date picked for a whole batch ends the day, as a task made without a time does. */
+// Due date picked for a whole batch ends the day, as a task made without a time does
 export const BULK_DUE_END_OF_DAY = "7:00 PM";
 
 export const BULK_ASSIGN_MODES = [
@@ -14,7 +14,7 @@ export const BULK_DUE_MODES = [
   { id: "shift", label: "Shift days" },
 ];
 
-/** Bulk "More" menu: each opens one question for the whole selection. */
+// Bulk "More" menu: each opens one question for the whole selection
 export const BULK_PICKS = [
   { kind: "assignee", label: "Change assignee…" },
   { kind: "reviewer", label: "Set reviewer…" },

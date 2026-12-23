@@ -4,12 +4,12 @@ import { Search } from "lucide-react";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TaskTabFilter } from "@/components/tasks/TaskTabFilter";
+import { SegmentedControl } from "@/components/shared/SegmentedControl";
+import { TASK_TAB_LABELS, TASK_TABS, DEFAULT_TASK_TAB } from "@/constants/tasks/taskTabs";
 import { WorkTaskRow } from "@/components/tasks/WorkTaskRow";
 import { Input } from "@/components/ui/input";
 import { TASKS_MANAGEMENT_PATH } from "@/constants/routes/tasksRoutes";
 import { NO_TASKS_MESSAGE } from "@/constants/tasks/tasksTable";
-import { DEFAULT_TASK_TAB } from "@/constants/tasks/taskTabs";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { filterWorkPanelTasks } from "@/utils/tasks/taskListUtils";
@@ -31,7 +31,12 @@ export function WorkTasksList({ onNavigate }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <TaskTabFilter value={tab} onChange={setTab} disabled={tasksQuery.isPending} />
+      <SegmentedControl
+        label="Tasks"
+        items={TASK_TABS.map((id) => ({ id, label: TASK_TAB_LABELS[id], disabled: tasksQuery.isPending }))}
+        value={tab}
+        onChange={setTab}
+      />
 
       <div className="relative mt-3">
         <Search

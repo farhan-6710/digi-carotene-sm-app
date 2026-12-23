@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 
 import { BoardSummary } from "@/components/crm/BoardSummary";
 import { CrmSection } from "@/components/crm/CrmSection";
-import { LeadDialog } from "@/components/crm/LeadDialog";
+import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
 import { LeadsBoard } from "@/components/crm/LeadsBoard";
 import { LeadsFilterBar } from "@/components/crm/LeadsFilterBar";
 import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
@@ -48,7 +48,7 @@ export function LeadsBoardPage() {
       }
       dialog={
         <>
-          <LeadDialog lead={null} open={isAddOpen} onOpenChange={setIsAddOpen} />
+          <LeadFormDialog lead={null} open={isAddOpen} onOpenChange={setIsAddOpen} />
           <LeadStageChangeDialog {...stageDialog} />
         </>
       }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TaskDialog } from "@/components/tasks/TaskDialog";
+import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TaskDrawer } from "@/components/tasks/TaskDrawer";
 import { TasksBoardView } from "@/components/tasks/TasksBoardView";
 import { TasksFilterBar } from "@/components/tasks/TasksFilterBar";
@@ -9,7 +9,7 @@ import { TasksListView } from "@/components/tasks/TasksListView";
 import { TasksPageActions } from "@/components/tasks/TasksPageActions";
 import { TasksTabs } from "@/components/tasks/TasksTabs";
 import { TasksViewBar } from "@/components/tasks/TasksViewBar";
-import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskProjectFilter";
+import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useDateFilters } from "@/hooks/shared/useDateFilters";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -78,7 +78,7 @@ export function TasksWorkspace({ tasksQuery, activeTab, description, viewAsPicke
       }
       dialog={
         <>
-          <TaskDialog task={dialog.task} open={dialog.isOpen} onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })} />
+          <TaskFormDialog task={dialog.task} open={dialog.isOpen} onOpenChange={(isOpen) => setDialog({ ...dialog, isOpen })} />
           <TaskDrawer keys={shownTasks.map((task) => task.key)} />
         </>
       }

@@ -13,7 +13,8 @@ import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 
-/** Tasks as a grouped table (cards below md). Bulk actions take the card header while rows are selected; rows drag between groups on desktop. */
+// Tasks as a grouped table (cards below md). Bulk actions take the card header while rows are selected; rows drag
+// between groups on desktop
 export function TasksTable(props) {
   const { title, tasks, isLoading, hasFilters, canEditTask, selectedIds, allVisibleSelected, onToggleSelect, onToggleAllVisible, onEditTask, bulkBar, columnIds, groupBy, drop } = props;
   const emptyAction = hasFilters ? undefined : props.emptyAction;

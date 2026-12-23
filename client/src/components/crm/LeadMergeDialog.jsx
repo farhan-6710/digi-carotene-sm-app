@@ -2,11 +2,11 @@ import { useIsMutating } from "@tanstack/react-query";
 
 import { LeadMergeForm } from "@/components/crm/LeadMergeForm";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { MERGE_LEADS } from "@/constants/crm/leadMergeFields";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 
 // Merges another lead into this one
 export function LeadMergeDialog({ lead, open, onOpenChange }) {
-  const isSaving = useIsMutating({ mutationKey: MERGE_LEADS }) > 0;
+  const isSaving = useIsMutating({ mutationKey: SAVE_FORM }) > 0;
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>

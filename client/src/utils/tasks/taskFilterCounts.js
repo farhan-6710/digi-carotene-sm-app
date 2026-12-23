@@ -1,11 +1,10 @@
-import { TASKS_ALL_CLIENTS } from "@/constants/tasks/taskClientFilter";
-import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskProjectFilter";
+import { TASKS_ALL_CLIENTS, TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { DEFAULT_TASK_TAB } from "@/constants/tasks/taskTabs";
 
 const flag = (isSet) => (isSet ? 1 : 0);
 
-/** How many filters are set, split the way the filter row shows them. */
+// How many filters are set, split the way the filter row shows them
 export function countTaskFilters(input) {
   const { advancedFilters: filters } = input;
   const primary =

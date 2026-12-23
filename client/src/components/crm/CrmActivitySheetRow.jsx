@@ -2,6 +2,7 @@ import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { CRM_SHEET_ACTIVITY_KIND_LABELS } from "@/constants/crm/crmActivitySheet";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 
+// One activity in the Work panel. It opens the lead
 export function CrmActivitySheetRow({
   activity,
   onNavigate,

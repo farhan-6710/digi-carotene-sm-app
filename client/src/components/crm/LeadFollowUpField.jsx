@@ -2,7 +2,7 @@ import { formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/** Next follow-up time (flagged when overdue); a button that opens the editor when it can be changed. */
+// Next follow-up time (flagged when overdue); a button that opens the editor when it can be changed
 export function LeadFollowUpField({ lead, onEditFollowUp }) {
   const overdue = isPastDue(lead.next_follow_up_at);
   const when = lead.next_follow_up_at ? formatIstDateTime(lead.next_follow_up_at) : null;

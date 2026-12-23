@@ -1,10 +1,12 @@
-import { Loader2, Send } from "lucide-react";
+import { Send } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { TaskChatFilePicker } from "@/components/tasks/TaskChatFilePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+// The box to write a message, with the files to send, and Send or Save
 export function TaskChatComposer({
   textareaRef,
   draft,
@@ -78,7 +80,7 @@ export function TaskChatComposer({
           onClick={onSend}
         >
           {isSending ? (
-            <Loader2 className="size-4 animate-spin" />
+            <LoadingSpinner size="sm" className="text-current" />
           ) : (
             <Send className="size-4" />
           )}

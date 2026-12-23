@@ -2,7 +2,7 @@ import { Navigate, useLocation } from "react-router";
 
 import { TODAY_PATH } from "@/constants/routes/crmRoutes";
 import { GrowthPortalProvider } from "@/providers/GrowthPortalProvider";
-import { GrowthSelectedAccountProvider } from "@/providers/GrowthSelectedAccountProvider";
+import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
 import { teamGrowthBasePath } from "@/constants/growth/shared/navigation";
 import { QuickAdd } from "@/components/tasks/QuickAdd";
@@ -50,11 +50,11 @@ export function TeamLayout() {
       basePath={teamGrowthBasePath}
       canManageAccounts={true}
     >
-      <GrowthSelectedAccountProvider>
+      <GrowthSelectedOrganicAccountProvider>
         <GrowthSelectedAdAccountProvider>
           <TeamSidebarLayout />
         </GrowthSelectedAdAccountProvider>
-      </GrowthSelectedAccountProvider>
+      </GrowthSelectedOrganicAccountProvider>
     </GrowthPortalProvider>
   );
 }

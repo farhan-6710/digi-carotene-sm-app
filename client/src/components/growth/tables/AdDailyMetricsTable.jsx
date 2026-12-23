@@ -1,18 +1,18 @@
 import { AdMetricCells } from "@/components/growth/tables/AdMetricCells";
 import { DailyMetricsBreakdownSelect } from "@/components/growth/tables/DailyMetricsBreakdownSelect";
 import { DemographicLeadingCells } from "@/components/growth/tables/DemographicLeadingCells";
-import { MobileLabel } from "@/components/growth/tables/tableBits";
 import {
   AD_METRICS_DOUBLE_GRID_CLASS,
   AD_DAILY_GRID_CLASS,
   adMetricColumns,
-} from "@/constants/growth/campaigns/adMetricsTable";
+} from "@/constants/growth/campaigns/campaignTables";
 import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 import { DataTable } from "@/components/shared/DataTable";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { cn } from "@/lib/utils";
 
+// The days of one ad, or its numbers split by age, gender or placement
 export function AdDailyMetricsTable({
   rows,
   currencyCode,
@@ -83,7 +83,6 @@ export function AdDailyMetricsTable({
               )}
             >
               <div className="text-sm font-medium text-foreground">
-                <MobileLabel>DATE</MobileLabel>
                 {dayLabel(row.metric_date)}
               </div>
               <AdMetricCells metrics={row} currencyCode={currencyCode} />

@@ -44,7 +44,7 @@ Fira Code (`--font-mono`) is not loaded, so system mono shows. `ThemeProvider` t
 | Work list + summary | Main column plus a side rail that is `lg:sticky lg:top-6` (CRM → Today) |
 | Filters | `TableFilters` / `MobileFilters` (sheet on mobile) + `TableSearchInput` |
 | Long lists / board columns | `VirtualizedList` (`useMeasuredWindow`, `virtualWindow`) |
-| Dialog with a form | `XFormDialog` around `XForm`. It can't be closed while it saves: the form's `useMutation` has `mutationKey: SAVE_FORM`, and the dialog asks `useIsMutating`. A dialog that owns its `useMutation` uses `isPending` |
+| Dialog or side panel with a form | `XFormDialog` (panel: `XFormSheet`) around `XForm`. It can't be closed while it saves: the form's `useMutation` has `mutationKey: SAVE_FORM`, and the dialog asks `useIsMutating`. A dialog that owns its `useMutation` uses `isPending` |
 | Two fields next to each other in a form that can be narrow | `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`) |
 | Destructive action | `ConfirmationModal` (sign out: `SignOutConfirmationModal` + `useSignOutConfirm`) |
 | Loading | `LoadingSkeleton` (phantom-ui) around the content (tables fill the screen via `skeletonRowCount`); `LoadingSpinner` / `DetailPageLoading` for buttons and route checks. A refetch keeps the current content on screen; a write shows a small spinner on the row or button it changes |

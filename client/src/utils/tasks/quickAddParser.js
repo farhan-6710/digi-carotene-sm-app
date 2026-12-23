@@ -7,7 +7,7 @@ const PRIORITY = /(^|\s)!(\w+)/g;
 const TYPE = /(^|\s)#(\w+)/g;
 const TRAILING_FILLER = /\s+(?:on|by|at|due)\s*$/i;
 
-/** Takes every `<mark>word` out of the text and returns the words. */
+// Takes every `<mark>word` out of the text and returns the words
 function takeMarked(text, pattern) {
   const words = [...text.matchAll(pattern)].map((match) => match[2]);
   return { rest: text.replace(pattern, " "), words };
@@ -19,10 +19,8 @@ function pickOne(words, table, mark) {
   return found ? { ok: true, value: found } : { ok: false, error: `Unknown word "${mark}${words[words.length - 1]}".` };
 }
 
-/**
- * "Menu design @Sriram tomorrow 5pm !high #design" → title, person, due date, priority and type.
- * The last `!` and `#` win. A phrase with no date is due at the end of today.
- */
+// "Menu design @Sriram tomorrow 5pm !high #design" → title, person, due date, priority and type. The last `!` and `#`
+// win. A phrase with no date is due at the end of today
 export function parseQuickAdd(input, now) {
   const mentions = takeMarked(input, MENTION);
   const priorityWords = takeMarked(mentions.rest, PRIORITY);

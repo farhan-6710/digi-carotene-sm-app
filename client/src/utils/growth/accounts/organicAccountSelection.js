@@ -20,7 +20,7 @@ export function writeStoredOrganicAccountId(id) {
   }
 }
 
-/** URL param first, then the id kept in session storage, then the first account. */
+// URL param first, then the id kept in session storage, then the first account
 export function resolveOrganicAccount(accounts, accountParam) {
   if (accountParam) {
     const fromUrl = accounts.find((account) => account.id === accountParam);

@@ -3,19 +3,18 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { SubtaskAssignees } from "@/components/tasks/SubtaskAssignees";
-import { TaskDialogFooterBar } from "@/components/tasks/TaskDialogFooter";
+import { TaskFormFooter } from "@/components/tasks/TaskFormFooter";
 import { TaskPrioritySelect } from "@/components/tasks/TaskPrioritySelect";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { SAVE_TASK } from "@/constants/tasks/taskForm";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { cn } from "@/lib/utils";
 import { createSubtask, updateTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
-import { toSubtaskData } from "@/utils/tasks/subtaskFormData";
-import { emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskFormUtils";
+import { toSubtaskData, emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskFormUtils";
 
-// The fields and buttons inside SubtaskDialog. subtask: null adds a new one to parentTask
+// The fields and buttons inside SubtaskFormDialog. subtask: null adds a new one to parentTask
 export function SubtaskForm({ subtask, parentTask, onClose, onDelete }) {
   const queryClient = useQueryClient();
   // The version is kept as it was when the form opened, so a save can't hide what someone else changed since
@@ -24,7 +23,7 @@ export function SubtaskForm({ subtask, parentTask, onClose, onDelete }) {
 
   // Save the subtask using the tasks API
   const saveMutation = useMutation({
-    mutationKey: SAVE_TASK,
+    mutationKey: SAVE_FORM,
     mutationFn: (data) =>
       subtask ? updateTask(subtask.id, { ...data, version: values.version }) : createSubtask(parentTask.id, data),
     onSuccess: async (_answer, data) => {
@@ -97,11 +96,10 @@ export function SubtaskForm({ subtask, parentTask, onClose, onDelete }) {
         />
       </div>
 
-      <TaskDialogFooterBar
+      <TaskFormFooter
         isEditing={subtask !== null}
         isSaving={isSaving}
         canSave={subtaskData.ok}
-        showDelete
         onDeleteClick={onDelete}
         onSave={() => saveMutation.mutate(subtaskData.value)}
       />

@@ -1,6 +1,6 @@
 const UNITS = ["B", "KB", "MB", "GB"];
 
-/** 1536 -> "1.5 KB". */
+// 1536 -> "1.5 KB"
 export function formatFileSize(bytes) {
   let value = Math.max(0, bytes);
   let unit = 0;
@@ -12,7 +12,7 @@ export function formatFileSize(bytes) {
   return `${text} ${UNITS[unit]}`;
 }
 
-/** What the preview should do with a file. */
+// What the preview should do with a file
 export function fileKind(mimeType, fileName) {
   const mime = (mimeType ?? "").toLowerCase();
   if (mime.startsWith("image/")) return "image";
@@ -21,12 +21,12 @@ export function fileKind(mimeType, fileName) {
   return "file";
 }
 
-/** The uploader, or manager level, may delete. */
+// The uploader, or manager level, may delete
 export function canDeleteAttachment(attachment, viewer) {
   return viewer.isManager || (Boolean(viewer.teamMemberId) && attachment.uploaded_by === viewer.teamMemberId);
 }
 
-/** Comment id -> its files. Files without a comment are left out. */
+// Comment id -> its files. Files without a comment are left out
 export function groupByComment(attachments) {
   return attachments.reduce((groups, item) => {
     if (!item.comment_id) return groups;

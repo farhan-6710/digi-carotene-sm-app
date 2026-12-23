@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 import { CRM_TABS } from "@/constants/crm/navigation";
 import { UnderlineTabs } from "@/components/shared/UnderlineTabs";
 
-/** CRM title, the active section's one-line purpose, section actions, and the underline tab bar. */
+// CRM title, the active section's one-line purpose, section actions, and the underline tab bar
 export function CrmPageHeader({ actionsRef }) {
   const { pathname } = useLocation();
   const active = CRM_TABS.find((tab) => pathname.startsWith(tab.to));

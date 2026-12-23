@@ -1,4 +1,4 @@
-/** The task lifecycle. The `task_transition` database function enforces the same rules. */
+// The task lifecycle. The `task_transition` database function enforces the same rules
 export const TASK_STATUS_ACTIONS = [
   { id: "start", to: "in_progress", label: "Start", from: ["todo"], who: "assignee" },
   { id: "send_for_review", to: "in_review", label: "Send for review", from: ["in_progress"], who: "assignee", input: "reviewer" },

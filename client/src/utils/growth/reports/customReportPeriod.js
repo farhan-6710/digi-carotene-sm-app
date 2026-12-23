@@ -11,7 +11,7 @@ import {
   CUSTOM_REPORT_MAX_DAYS,
 } from "@/constants/growth/reports/customReport";
 
-/** Same calendar windows as Content Performance / Campaign Analytics date filters. */
+// Same calendar windows as Content Performance / Campaign Analytics date filters
 export function resolveCustomReportPeriod(periodId, startDate, endDate, today = new Date()) {
   if (periodId === "this_month") {
     return {

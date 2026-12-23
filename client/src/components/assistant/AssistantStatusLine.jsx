@@ -1,4 +1,4 @@
-import { STATUS_LABEL } from "@/constants/assistant/assistantStatus";
+import { STATUS_LABEL } from "@/constants/assistant/assistantChat";
 import { SheetDescription } from "@/components/ui/sheet";
 
 // What Pulse is doing now, under its name

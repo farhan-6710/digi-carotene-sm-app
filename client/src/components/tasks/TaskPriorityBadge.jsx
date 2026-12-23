@@ -4,6 +4,7 @@ import {
 } from "@/constants/tasks/taskPriorities";
 import { cn } from "@/lib/utils";
 
+// The priority of a task as a coloured badge
 export function TaskPriorityBadge({ priority, className }) {
   return (
     <span

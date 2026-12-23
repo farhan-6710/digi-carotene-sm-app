@@ -7,7 +7,7 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { cn } from "@/lib/utils";
 
-/** A task row with the columns this person chose; it can be dragged onto another group. */
+// A task row with the columns this person chose; it can be dragged onto another group
 export function TaskListRow(props) {
   const { task, columns, gridStyle, canEdit, selectable, selected, onToggleSelect, onEdit, draggable = false, isMoving = false } = props;
   const drawerPath = useTaskDrawerPath();

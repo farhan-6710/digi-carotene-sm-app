@@ -1,6 +1,7 @@
 import { TASK_TYPE_OPTIONS } from "@/constants/tasks/taskTypes";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+// Picks the type of a task
 export function TaskTypeSelect({ value, onChange, disabled = false }) {
   return (
     <ComboBox

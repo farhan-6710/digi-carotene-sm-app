@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadOutcomePicker } from "@/components/crm/LeadOutcomePicker";
 import { Button } from "@/components/ui/button";
 import {
@@ -69,6 +70,7 @@ export function LogFirstContactDialog({ lead, onClose }) {
             Skip
           </Button>
           <Button type="button" disabled={isSaving || !outcome} onClick={() => callMutation.mutate()}>
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Log call
           </Button>
         </DialogFooter>

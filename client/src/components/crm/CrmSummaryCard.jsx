@@ -1,6 +1,6 @@
 import { Progress } from "@/components/ui/progress";
 
-/** Count card with an optional breakdown, used across CRM tabs. */
+// Count card with an optional breakdown, used across CRM tabs
 export function CrmSummaryCard({ label, value, hint, progress, rows, onClick }) {
   const body = (
     <>

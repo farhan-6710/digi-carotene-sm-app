@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -36,6 +37,7 @@ export function LeadTimelineNoteEditor({ noteId, initial, onDone }) {
       />
       <div className="flex gap-2">
         <Button size="sm" disabled={isSaving || !body.trim()} onClick={() => noteMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Save
         </Button>
         <Button size="sm" variant="outline" disabled={isSaving} onClick={onDone}>

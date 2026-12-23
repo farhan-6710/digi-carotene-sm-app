@@ -7,7 +7,7 @@ import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 const noop = () => {};
 const lead = SKELETON_LEADS[0];
 
-/** Same grid as the lead page: header, contact and deal cards, activity and timeline. */
+// Same grid as the lead page: header, contact and deal cards, activity and timeline
 export function LeadDetailSkeleton() {
   return (
     <div className="space-y-4">

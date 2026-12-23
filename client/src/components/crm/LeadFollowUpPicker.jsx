@@ -8,7 +8,7 @@ import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 
-/** Next follow-up: quick date picks, then any date and time (IST), and an optional note. */
+// Next follow-up: quick date picks, then any date and time (IST), and an optional note
 export function LeadFollowUpPicker({
   label = "Next follow-up *",
   value,

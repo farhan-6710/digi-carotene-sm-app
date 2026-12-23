@@ -2,11 +2,12 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadConvertFields } from "@/components/crm/LeadConvertFields";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { CONVERT_LEAD } from "@/constants/crm/leadConvert";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -36,7 +37,7 @@ export function LeadConvertForm({ lead, onClose }) {
 
   // Make or link the client using the leads API
   const convertMutation = useMutation({
-    mutationKey: CONVERT_LEAD,
+    mutationKey: SAVE_FORM,
     mutationFn: () =>
       convertLead(lead.id, {
         ...toConvertData(lead, values, existingId),
@@ -89,6 +90,7 @@ export function LeadConvertForm({ lead, onClose }) {
           Cancel
         </Button>
         <Button type="button" disabled={isSaving || !values.name.trim()} onClick={() => convertMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {existingId ? "Link client" : "Create client"}
         </Button>
       </DialogFooter>

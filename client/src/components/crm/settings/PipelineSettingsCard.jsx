@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PipelineStageRow } from "@/components/crm/settings/PipelineStageRow";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ export function PipelineSettingsCard({ readOnly }) {
             disabled={!hasUnsavedChanges || saveMutation.isPending}
             onClick={() => saveMutation.mutate()}
           >
+            {saveMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {saveMutation.isPending ? "Saving..." : "Save pipeline"}
           </Button>
         )

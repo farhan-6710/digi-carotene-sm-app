@@ -5,7 +5,7 @@ import {
   totalSpend,
 } from "@/utils/growth/learning/kpiFromMetrics";
 
-/** Complete windows that pass every filter, plus how many were excluded and why. */
+// Complete windows that pass every filter, plus how many were excluded and why
 export function collectWindowCandidates(input) {
   const { dates, byDate, windowDays, minResults, goalChange, learningDates, medianSpend, medianClicks } = input;
   const excluded = {

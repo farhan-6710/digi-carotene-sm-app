@@ -7,7 +7,7 @@ import { parseQuickAdd } from "@/utils/tasks/quickAddParser";
 // Monday 14 December 2026, 11:00 in India.
 const now = new Date("2026-12-14T11:00:00+05:30");
 
-/** [phrase, what it should become] */
+// [phrase, what it should become]
 const PHRASES = [
   ["Sorshe menu design @Sriram tomorrow 5pm !high #design", { title: "Sorshe menu design", due: "2026-12-15", time: "5:00 PM", mentions: ["Sriram"], priority: "high", type: "design" }],
   ["Write caption", { title: "Write caption", due: "2026-12-14", time: "7:00 PM" }],

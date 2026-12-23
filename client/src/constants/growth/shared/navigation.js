@@ -48,10 +48,10 @@ function buildGrowthNav(basePath, options = {}) {
   return items;
 }
 
-/** Team portal Growth sub-links (includes Manage Accounts). */
+// Team portal Growth sub-links (includes Manage Accounts)
 export const growthNav = buildGrowthNav(teamGrowthBasePath);
 
-/** Client portal Growth sub-links filtered by linked account types. */
+// Client portal Growth sub-links filtered by linked account types
 export function buildClientGrowthNav(options) {
   const { hasOrganic, hasAds } = options;
   // Before accounts load (or none linked), keep the full read-only set.
@@ -65,7 +65,7 @@ export function buildClientGrowthNav(options) {
   });
 }
 
-/** Default client Growth nav (both types) — prefer buildClientGrowthNav at runtime. */
+// Default client Growth nav (both types) — prefer buildClientGrowthNav at runtime
 export const clientGrowthNav = buildClientGrowthNav({
   hasOrganic: true,
   hasAds: true,

@@ -17,7 +17,7 @@ const TASK_CHAT_MENTION_ROLE_LABELS =
     client: "Client",
   };
 
-/** Client portal: the logged-in brand sees "Myself", not "Client". */
+// Client portal: the logged-in brand sees "Myself", not "Client"
 export function taskChatMentionRoleLabel(role, options = {}) {
   if (role === "client" && options.isClientPortal) return "Myself";
   return TASK_CHAT_MENTION_ROLE_LABELS[role];

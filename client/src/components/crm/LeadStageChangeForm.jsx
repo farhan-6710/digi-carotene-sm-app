@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadDealValueField } from "@/components/crm/LeadDealValueField";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,7 @@ import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
-import { lostReasonOptions } from "@/utils/crm/lostReasonUtils";
+import { lostReasonOptions } from "@/utils/crm/leadStageUtils";
 
 // The fields and buttons inside LeadStageChangeDialog. They start empty each time it opens
 export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, isSaving, onCancel, onConfirm }) {
@@ -75,6 +76,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
           Cancel
         </Button>
         <Button type="button" disabled={isSaving || !isFilled} onClick={confirm}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Move
         </Button>
       </DialogFooter>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadOutcomePicker } from "@/components/crm/LeadOutcomePicker";
 import { LeadSelectField } from "@/components/crm/LeadSelectField";
 import { Button } from "@/components/ui/button";
@@ -68,6 +69,7 @@ export function LeadComposerCallForm({ leadId, defaultOwnerId }) {
       </label>
       <div className="flex justify-end">
         <Button type="button" disabled={isSaving || !outcome || !(minutes > 0)} onClick={() => callMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Log call
         </Button>
       </div>

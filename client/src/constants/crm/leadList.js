@@ -1,4 +1,4 @@
-/** URL query keys for the leads list and board. Filters live in the URL so views can be shared. */
+// URL query keys for the leads list and board. Filters live in the URL so views can be shared
 export const LEAD_PARAM = {
   SEARCH: "q",
   STAGE: "stage",
@@ -15,7 +15,7 @@ export const LEAD_PARAM = {
   DELETED: "deleted",
 };
 
-/** Not part of a saved view (UI mode, not a filter). */
+// Not part of a saved view (UI mode, not a filter)
 export const LEAD_NON_FILTER_PARAMS = [LEAD_PARAM.DELETED];
 
 export const OWNER_ME = "me";
@@ -68,7 +68,7 @@ export const LEAD_SORT_TEXT = {
   expected_value: "Deal value",
 };
 
-/** Direction picked when the user switches to a sort key. */
+// Direction picked when the user switches to a sort key
 export const LEAD_SORT_DEFAULT_DIR = {
   created: "desc",
   next_follow_up: "asc",
@@ -91,12 +91,12 @@ export const DEFAULT_LEAD_FILTERS = {
   dir: "desc",
 };
 
-/** Select size in the lead detail header fields. */
+// Select size in the lead detail header fields
 export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
-/** Placeholder value for "no owner" in the owner select. */
+// Placeholder value for "no owner" in the owner select
 export const LEAD_UNASSIGNED_VALUE = "unassigned";
 
-/** What the toast says after a bulk action: "Moved 3 leads." */
+// What the toast says after a bulk action: "Moved 3 leads."
 export const BULK_ACTION_VERBS = {
   stage: "Moved",
   owner: "Reassigned",

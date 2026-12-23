@@ -42,7 +42,7 @@ function daysAgo(days) {
   return date.toISOString().slice(0, 10);
 }
 
-/** `count` consecutive days ending 3 days ago (the newest day the benchmark may use). */
+// `count` consecutive days ending 3 days ago (the newest day the benchmark may use)
 function rows(count, patch = () => ({})) {
   return Array.from({ length: count }, (_, index) => ({
     ...BASE,

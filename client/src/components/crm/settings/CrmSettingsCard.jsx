@@ -1,3 +1,4 @@
+// The card around one section of the CRM settings
 export function CrmSettingsCard({ title, description, actions, children }) {
   return (
     <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">

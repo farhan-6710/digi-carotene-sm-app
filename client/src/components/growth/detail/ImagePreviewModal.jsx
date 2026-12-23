@@ -4,6 +4,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+// The picture of a post, large
 export function ImagePreviewModal({
   open,
   onOpenChange,

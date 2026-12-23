@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 
-/** "Refetch data" button in growth page filter bars. */
+// "Refetch data" button in growth page filter bars
 export function GrowthRefetchButton({ disabled, onClick }) {
   return (
     <Button

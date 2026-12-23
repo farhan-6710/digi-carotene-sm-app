@@ -1,4 +1,4 @@
-import { TASKS_ALL_CLIENTS } from "@/constants/tasks/taskClientFilter";
+import { TASKS_ALL_CLIENTS } from "@/constants/tasks/taskFilters";
 
 function getTaskClientId(task) {
   return task.projects?.clients?.id ?? task.client_id ?? task.client?.id ?? null;
@@ -15,6 +15,7 @@ export function filterTasksByClient(tasks, clientId) {
   return tasks.filter((task) => getTaskClientId(task) === clientId);
 }
 
+// The clients to choose from: those of the tasks in the list
 export function buildTaskClientFilterOptions(tasks) {
   const byId = new Map();
   for (const task of tasks) {

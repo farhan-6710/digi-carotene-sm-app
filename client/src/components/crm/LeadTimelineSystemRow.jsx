@@ -2,7 +2,7 @@ import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
 import { timelineClockLabel } from "@/utils/crm/leadTimelineDayUtils";
 import { timelineTimeLabel } from "@/utils/crm/leadTimelineUtils";
 
-/** One-line stage / field change: quieter than notes and activities. */
+// One-line stage / field change: quieter than notes and activities
 export function LeadTimelineSystemRow({ entry, authorName }) {
   const Icon = TIMELINE_ICONS[entry.kind];
 

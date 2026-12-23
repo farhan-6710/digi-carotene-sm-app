@@ -6,7 +6,7 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/constants/crm/salesDashboard";
+} from "@/constants/crm/salesOverview";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { formatPercent } from "@/utils/crm/salesFormatUtils";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
@@ -14,7 +14,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { QUALIFIED_STAGES } from "@/constants/crm/leadStages";
 import { Progress } from "@/components/ui/progress";
 
-/** Per source, for leads created in the period — which sources produce clients. */
+// Per source, for leads created in the period — which sources produce clients
 export function SalesSourceTable({ metrics, scope }) {
   const { picklistLabel } = useCrmConfig();
 

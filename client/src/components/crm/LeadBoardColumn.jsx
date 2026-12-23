@@ -8,10 +8,10 @@ import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/constants/shared/virtualizedList"
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
 
-/** Stable reference so VirtualizedList does not rebuild row keys every render. */
+// Stable reference so VirtualizedList does not rebuild row keys every render
 const getLeadKey = (lead) => lead.id;
 
-/** One stage column: count + ₹ total, drop target, windowed cards while scrolling. */
+// One stage column: count + ₹ total, drop target, windowed cards while scrolling
 export function LeadBoardColumn({
   stage,
   leads,

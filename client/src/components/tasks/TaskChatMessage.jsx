@@ -6,6 +6,7 @@ import { TaskChatMessageBody } from "@/components/tasks/TaskChatMessageBody";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+// One message with its files, and the buttons to reply, edit and delete
 export function TaskChatMessage({
   message,
   isMine,

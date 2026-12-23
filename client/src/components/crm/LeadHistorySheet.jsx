@@ -8,7 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-/** ⋯ → History on a lead (E7-S3). Rows come from the detail query. */
+// ⋯ → History on a lead (E7-S3). Rows come from the detail query
 export function LeadHistorySheet({
   open,
   onOpenChange,

@@ -3,9 +3,7 @@ import { useEffect, useState } from "react";
 const MIN_STEP = 1;
 const CATCH_UP_FRAMES = 30;
 
-/**
- * Reveals `target` a few characters per animation frame so streamed chunks still read as typing.
- */
+// Reveals `target` a few characters per animation frame so streamed chunks still read as typing
 export function useTypewriter(target, live) {
   const [shown, setShown] = useState(() => (live ? 0 : target.length));
 

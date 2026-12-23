@@ -1,6 +1,7 @@
 import { TASK_STATUS_BADGE_CLASS, TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { cn } from "@/lib/utils";
 
+// The status of a task as a coloured badge
 export function TaskStatusBadge({ status, className }) {
   return (
     <span

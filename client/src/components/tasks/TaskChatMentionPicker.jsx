@@ -1,6 +1,7 @@
 import { taskChatMentionRoleLabel } from "@/constants/tasks/taskChatMentionRoles";
 import { cn } from "@/lib/utils";
 
+// The list of people or subtasks above the box, while an @ or / is being typed
 export function TaskChatMentionPicker({
   activeMention,
   personOptions,

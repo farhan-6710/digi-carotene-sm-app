@@ -1,5 +1,5 @@
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStatusChips";
+import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
 import { leadsInStages, pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";

@@ -1,5 +1,6 @@
 import { TaskChatMessage } from "@/components/tasks/TaskChatMessage";
 
+// All messages, each with its replies below it
 export function TaskChatMessageList({
   threads,
   currentTeamMemberId,

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Input } from "@/components/ui/input";
 
-/** Click to edit; Enter or leaving the field saves, Escape cancels. */
+// Click to edit; Enter or leaving the field saves, Escape cancels
 export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
   const [draft, setDraft] = useState(null);
 

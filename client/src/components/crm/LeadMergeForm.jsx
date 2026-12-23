@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadMergeFieldRows } from "@/components/crm/LeadMergeFieldRows";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { MERGE_LEADS } from "@/constants/crm/leadMergeFields";
+import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeads, mergeLeads } from "@/services/crm/leadsService";
 import { buildMergeFields, findMergeableLeads } from "@/utils/crm/leadMergeUtils";
@@ -26,7 +27,7 @@ export function LeadMergeForm({ lead, onClose }) {
 
   // Merge the other lead into this one. The server deletes the other one
   const mergeMutation = useMutation({
-    mutationKey: MERGE_LEADS,
+    mutationKey: SAVE_FORM,
     mutationFn: () =>
       mergeLeads({ survivor_id: lead.id, other_id: other.id, fields: buildMergeFields(lead, other, picked) }),
     onSuccess: () => {
@@ -89,6 +90,7 @@ export function LeadMergeForm({ lead, onClose }) {
           Cancel
         </Button>
         <Button type="button" disabled={!other || isSaving} onClick={() => mergeMutation.mutate()}>
+          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Merge
         </Button>
       </DialogFooter>

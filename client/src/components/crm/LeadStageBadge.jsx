@@ -2,6 +2,7 @@ import { STAGE_BADGE_CLASS } from "@/constants/crm/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
 
+// The stage of a lead as a coloured label
 export function LeadStageBadge({ stage, className }) {
   const { stageLabel } = useCrmConfig();
   return (

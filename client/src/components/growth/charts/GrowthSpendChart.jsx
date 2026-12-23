@@ -1,13 +1,10 @@
 import { useMemo } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
+import { getSpendTrendMaxAxisTicks, pickChartAxisTicks } from "@/utils/growth/campaigns/campaignSpendTrend";
 import { ChartCard } from "@/components/shared/ChartCard";
-import {
-  getSpendTrendMaxAxisTicks,
-  spendChartConfig,
-} from "@/constants/growth/shared/spendTrend";
+import { spendChartConfig } from "@/constants/growth/shared/spendTrend";
 import { useChartContainerWidth } from "@/hooks/growth/shared/useChartContainerWidth";
-import { pickChartAxisTicks } from "@/utils/growth/shared/chartAxisTicks";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 import {
   ChartContainer,
@@ -17,6 +14,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
+// The spend and the conversions of the period, per day or per month
 export function GrowthSpendChart({
   title,
   description,
