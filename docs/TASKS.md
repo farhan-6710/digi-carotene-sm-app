@@ -8,10 +8,8 @@ Last updated: 2026-12-23 IST.
 
 Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs)). Left to do:
 
-- [ ] Turn on automatic deploys of the client ([how](./DEPLOY.md#deploys)), after the owner's OK
 - [ ] Owner: move Vercel from Hobby to Pro. Hobby is for non-commercial use only
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
-- [ ] Put the fix for deleting a social media project from its own page on the live site: it is on `dev`. Until then the project is deleted, but the page stays on "Project not found"
 - [ ] The rest of the signed-in check below
 - [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
 - [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase

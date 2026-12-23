@@ -22,7 +22,7 @@ Work happens on `dev`. Only `main` goes live.
 | Part | What a push to `main` does |
 |------|----------------------------|
 | Server | Render deploys it by itself when something in `server/` changed |
-| Client | **Nothing yet: automatic deploys are paused** by `git.deploymentEnabled: false` in `vercel.json`. Change it to `{ "dev": false }`, and every push to `main` deploys while `dev` does not |
+| Client | Vercel deploys it by itself. `git.deploymentEnabled` in `vercel.json` keeps `dev` from deploying |
 | Database | Nothing. Run migrations by hand, **before** pushing app code that needs them |
 
 ## The server
