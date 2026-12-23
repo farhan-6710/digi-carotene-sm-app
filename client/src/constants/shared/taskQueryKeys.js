@@ -1,7 +1,7 @@
 // The names of the task data. QUERY_KEYS includes them, so use them from there
 export const TASK_QUERY_KEYS = {
   // TASKS is every list of tasks. ALL_TASKS is for the All tasks page and project pages, and
-  // NEEDS_ATTENTION for Home. My tasks can also show the tasks of a teammate
+  // NEEDS_ATTENTION for the Dashboard. My tasks can also show the tasks of a teammate
   TASKS: ["tasks"],
   ALL_TASKS: ["tasks", "all"],
   MY_TASKS: (memberId) => ["tasks", "mine", memberId],

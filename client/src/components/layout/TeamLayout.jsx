@@ -6,7 +6,7 @@ import { TaskShortcutsDialog } from "@/components/tasks/TaskShortcutsDialog";
 import { TEAM_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
 import { SALES_PHONE_BAR, TEAM_PHONE_BAR } from "@/constants/layout/teamSidebar";
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
-import { TEAM_HOME } from "@/constants/routes/authRoutes";
+import { DASHBOARD_PATH } from "@/constants/routes/authRoutes";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { useOverdueFollowUpsCount } from "@/hooks/crm/useOverdueFollowUpsCount";
@@ -32,7 +32,7 @@ export function TeamLayout() {
       <GrowthSelectedOrganicAccountProvider>
         <GrowthSelectedAdAccountProvider>
           <SidebarLayout
-            homePath={isSales ? FOLLOW_UPS_PATH : TEAM_HOME}
+            homePath={isSales ? FOLLOW_UPS_PATH : DASHBOARD_PATH}
             sidebar={getTeamSidebar(permissions, overdue)}
             phoneBar={isSales ? SALES_PHONE_BAR : TEAM_PHONE_BAR}
             newMenu

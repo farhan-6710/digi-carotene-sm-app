@@ -13,7 +13,7 @@ const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients ( cl
 const SHOOT_COLUMNS = `id, client_id, start_time, end_time, notes, status, production_plan_id,
   clients ( client_name ), production_plans ( plan_name )`;
 
-// Get the user's own posts for Home: those planned for today, the older ones that are still not posted,
+// Get the user's own posts for the Dashboard: those planned for today, the older ones that are still not posted,
 // and those with suggested changes. All for an admin, else those of the projects they manage or work on
 export async function getTodaysPosts(_req, res) {
   // No projects means no posts, not all posts
@@ -40,7 +40,7 @@ export async function getTodaysPosts(_req, res) {
   );
 }
 
-// Get the production plans for Home: those with open contents, and those whose shoot is still to come.
+// Get the production plans for the Dashboard: those with open contents, and those whose shoot is still to come.
 // Row level security picks the user's own: all for an admin, else those they manage, shoot or work on
 export async function getTodaysPlans(_req, res) {
   const query = res.locals.supabase

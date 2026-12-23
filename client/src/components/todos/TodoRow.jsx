@@ -8,7 +8,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
-import { daysFromToday, dayText } from "@/utils/home/dayText";
+import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
 import { END_OF_DAY_TIME } from "@/utils/todos/todoFormUtils";
 
 // One to-do: tick it, click its text to edit it. "More" has Edit and Delete

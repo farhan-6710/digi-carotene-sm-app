@@ -14,7 +14,7 @@ import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { listenForTaskChanges } from "@/lib/socket";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
-import { getWaitingTasks } from "@/utils/home/waitingTasks";
+import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { withUrlParams } from "@/utils/shared/urlParamUtils";
 import { matchTasks } from "@/utils/tasks/taskPageFilters";
@@ -22,7 +22,7 @@ import { matchTasks } from "@/utils/tasks/taskPageFilters";
 const NO_TASKS = [];
 
 // The tasks and subtasks of one person: your own, and for admins and managers also those of a teammate.
-// The buttons above the list (?show=) leave only those that wait for this person. Home links to them
+// The buttons above the list (?show=) leave only those that wait for this person. The Dashboard links to them
 export function MyTasksPage() {
   const { teamRole, teamMemberId } = useAuth();
   const [, setSearchParams] = useSearchParams();
@@ -43,7 +43,7 @@ export function MyTasksPage() {
   });
   useEffect(listenForTaskChanges, []);
 
-  // Fetch the same tasks as Home, so the numbers are the same
+  // Fetch the same tasks as the Dashboard, so the numbers are the same
   const needsAttention = useQuery({
     queryKey: QUERY_KEYS.NEEDS_ATTENTION,
     queryFn: fetchNeedsAttention,

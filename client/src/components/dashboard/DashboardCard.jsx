@@ -1,12 +1,13 @@
 import { useId, useState } from "react";
 
-import { LoadErrors } from "@/components/home/LoadErrors";
+import { LoadErrors } from "@/components/dashboard/LoadErrors";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 
-// A list on Home with its title. With a limit it shows that many rows until "Show all" is clicked.
-// parts: what it loads, { name, query }. Without rows it shows `empty`, but never when a part did not load
-export function HomeCard({ title, parts, rows, limit, renderRow, empty }) {
+// A list on the Dashboard with its title. With a limit it shows that many rows until "Show all" is clicked.
+// parts: what it loads, { name, query }. Without rows it shows `empty`, but never when a part did not load.
+// children: more below the rows, such as the to-dos
+export function DashboardCard({ title, parts, rows, limit, renderRow, empty, children }) {
   const titleId = useId();
   const [isAllShown, setIsAllShown] = useState(false);
   const isLoading = parts.some(({ query }) => query.isLoading);
@@ -36,6 +37,8 @@ export function HomeCard({ title, parts, rows, limit, renderRow, empty }) {
           </Button>
         </div>
       ) : null}
+
+      {children}
     </section>
   );
 }

@@ -15,13 +15,13 @@ const linksOf = (role) => getTeamSidebar(permissionsOf(role), 3).flatMap((group)
 const labelsOf = (role) => linksOf(role).map((link) => link.label);
 const pagesOf = (role) => getTeamSearchPages(permissionsOf(role)).map((page) => page.to);
 
-const DELIVERY = ["Home", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Reports", "Settings"];
+const DELIVERY = ["Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Reports", "Settings"];
 const SALES = ["Tasks", "Follow-ups", "Leads", "Meetings", "Reports", "Settings"];
 
 describe("the sidebar", () => {
   test("an admin sees 15 links under six headings", () => {
     expect(labelsOf("admin")).toEqual([
-      "Home", "Tasks", "Posts", "Production plans", "Shoots", "Clients", "Projects", "Follow-ups", "Leads", "Meetings",
+      "Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Clients", "Projects", "Follow-ups", "Leads", "Meetings",
       "Social media", "Ads", "Reports", "Team", "Settings",
     ]);
     const headings = getTeamSidebar(permissionsOf("admin"), 0).map((group) => group.heading);

@@ -7,7 +7,7 @@ import {
   TEAM_PORTAL_BASE_PATH,
 } from "@/constants/routes/portalRoutes";
 
-export const TEAM_HOME = `${TEAM_PORTAL_BASE_PATH}/home`;
+export const DASHBOARD_PATH = `${TEAM_PORTAL_BASE_PATH}/dashboard`;
 export const CLIENT_HOME = `${CLIENT_PORTAL_BASE_PATH}/home`;
 export const USER_HOME = "/user-portal";
 export const AUTH_PATH = "/auth";
@@ -18,7 +18,7 @@ export function getHomePathForProfile(profile) {
   }
 
   if (hasTeamPortalAccess(profile)) {
-    return TEAM_HOME;
+    return DASHBOARD_PATH;
   }
 
   if (hasClientPortalAccess(profile)) {

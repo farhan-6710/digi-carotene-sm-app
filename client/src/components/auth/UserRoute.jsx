@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import {
   CLIENT_HOME,
-  TEAM_HOME,
+  DASHBOARD_PATH,
 } from "@/constants/routes/authRoutes";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -29,7 +29,7 @@ export function UserRoute() {
   }
 
   if (isTeam) {
-    return <Navigate to={TEAM_HOME} replace />;
+    return <Navigate to={DASHBOARD_PATH} replace />;
   }
 
   if (isClient) {
