@@ -2,9 +2,11 @@ import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { formatPhone, whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 
-// How to reach a lead: the number, WhatsApp, the email and the website, each one click away
+// How to reach a lead: the number, WhatsApp, the email and the website, each one click away. On a phone the number and
+// WhatsApp share a row
 export function LeadContacts({ lead }) {
   const website = lead.website && (/^https?:\/\//i.test(lead.website) ? lead.website : `https://${lead.website}`);
   const contacts = [
@@ -22,10 +24,10 @@ export function LeadContacts({ lead }) {
     );
   }
   return (
-    <FadeIn as="ul" kind="heading" className="flex flex-wrap gap-2">
+    <FadeIn as="ul" kind="heading" className="grid grid-cols-[max-content_minmax(0,1fr)] gap-2 sm:flex sm:flex-wrap">
       {contacts.map(({ id, Icon, text, href, isExternal }) => (
-        <li key={id} className="max-w-full">
-          <Button asChild variant="outline" className="max-w-full">
+        <li key={id} className={cn("max-w-full", !(lead.phone_e164 && ["phone", "whatsapp"].includes(id)) && "max-sm:col-span-2")}>
+          <Button asChild variant="outline" className="max-w-full max-sm:w-full">
             <a href={href} {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}>
               <Icon aria-hidden="true" />
               <span className="truncate">{text}</span>

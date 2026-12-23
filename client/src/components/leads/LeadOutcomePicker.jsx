@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 // Outcome chips: Connected · No answer · Busy/Call back · Wrong number · Not interested
 export function LeadOutcomePicker({ value, onChange, disabled = false }) {
   return (
-    <div role="radiogroup" aria-label="Outcome" className="flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label="Outcome" className="grid grid-cols-2 gap-2 max-sm:[&>:last-child]:col-span-2 sm:flex sm:flex-wrap">
       {LEAD_OUTCOMES.map((outcome) => (
         <button
           key={outcome}

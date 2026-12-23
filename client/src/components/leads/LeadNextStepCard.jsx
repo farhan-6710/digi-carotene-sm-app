@@ -37,25 +37,25 @@ export function LeadNextStepCard({ lead, entries, onOpen, onCloseItem }) {
       <h2 className="section-title">Next step</h2>
       {nextItem ? <LeadOpenItem item={nextItem} isNext onDone={() => onCloseItem(nextItem)} /> : <p>{emptyText}</p>}
 
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {isWon ? (
-          <Button type="button" onClick={() => onOpen("convert")}>
+          <Button type="button" className="max-sm:col-span-2" onClick={() => onOpen("convert")}>
             Make it a client
           </Button>
         ) : null}
-        <Button type="button" variant={isWon ? "outline" : "accent"} onClick={() => onOpen("log")}>
+        <Button type="button" variant={isWon ? "outline" : "accent"} className="max-sm:col-span-2" onClick={() => onOpen("log")}>
           Log what happened
         </Button>
         {isOpen ? (
           <Button type="button" variant="outline" onClick={() => onOpen("followUp")}>
-            <CalendarClock aria-hidden="true" /> {hasFollowUp ? "Reschedule" : "Set follow-up"}
+            <CalendarClock className="max-sm:hidden" aria-hidden="true" /> {hasFollowUp ? "Reschedule" : "Set follow-up"}
           </Button>
         ) : null}
         <Button type="button" variant="outline" onClick={() => onOpen("meeting")}>
-          <Users aria-hidden="true" /> Plan meeting
+          <Users className="max-sm:hidden" aria-hidden="true" /> Plan meeting
         </Button>
-        <Button type="button" variant="outline" onClick={() => onOpen("task")}>
-          <CheckSquare aria-hidden="true" /> Add task
+        <Button type="button" variant="outline" className={cn(isOpen && "max-sm:col-span-2")} onClick={() => onOpen("task")}>
+          <CheckSquare className="max-sm:hidden" aria-hidden="true" /> Add task
         </Button>
       </div>
 

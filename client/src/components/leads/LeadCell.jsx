@@ -17,9 +17,9 @@ export function LeadCell({ lead, column, showCompany }) {
     case "name":
       return (
         <>
-          <p className="truncate font-semibold text-foreground">{lead.name}</p>
+          <p className="font-semibold text-foreground md:truncate">{lead.name}</p>
           {showCompany && lead.company && lead.company !== lead.name ? (
-            <p className="truncate text-xs font-normal text-muted-foreground">{lead.company}</p>
+            <p className="text-xs font-normal text-muted-foreground md:truncate">{lead.company}</p>
           ) : null}
           {lead.deleted_at ? (
             <p className="text-xs font-normal text-destructive">Deleted {formatIstDate(lead.deleted_at)}</p>
@@ -32,7 +32,7 @@ export function LeadCell({ lead, column, showCompany }) {
       return lead.owner ? (
         <span className="flex min-w-0 items-center gap-2">
           <PersonAvatar name={lead.owner.member_name} className="size-6 text-xs" />
-          <span className="truncate">{lead.owner.member_name}</span>
+          <span className="min-w-0 md:truncate">{lead.owner.member_name}</span>
         </span>
       ) : (
         <span className="text-muted-foreground">Nobody</span>

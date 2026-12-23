@@ -1,5 +1,6 @@
 import { LEAD_DEAL_SUFFIX } from "@/constants/crm/leadFormOptions";
 import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   timeZone: BUSINESS_TIMEZONE,
@@ -27,9 +28,9 @@ export function formatIstDate(iso) {
   return iso ? dateFormat.format(new Date(iso)) : "";
 }
 
-// "3 Dec, 7:30 pm" in IST. Empty for null
+// "3 Dec, 7:30 pm" in IST. The time never breaks over two lines. Empty for null
 export function formatIstDateTime(iso) {
-  return iso ? dateTimeFormat.format(new Date(iso)) : "";
+  return iso ? keepTimeTogether(dateTimeFormat.format(new Date(iso))) : "";
 }
 
 // "₹25,000"; empty when there is no amount
