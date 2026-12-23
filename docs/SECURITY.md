@@ -11,7 +11,7 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
 - Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
-- Emails: a meeting invite goes only to addresses in `team_members`, read as the person who saves the meeting. A Growth report goes to any address, so only the team except sales may send one (`is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
+- Emails: a meeting invite goes only to addresses in `team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
 - Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
@@ -58,7 +58,9 @@ The database enforces `team_members.team_role` on every table (migrations 108 CR
 | `editor` (Editor/Designer) | content of assigned plans | assigned projects, posts and plans, and their clients |
 | `sales_manager`, `sales_executive` | Sales CRM | Sales CRM; clients (to match leads) |
 
-Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Growth and reads shoot bookings.
+Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Social media and Ads and reads shoot bookings.
+
+Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal, and any old address, leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
 
 - Assigned project: its `manager_id` or an active seat (`ended_at IS NULL`). Assigned plan: manager, shoot incharge or active seat.
 - A project is also readable (name and details, not its posts) by anyone who can see one of its tasks.
@@ -83,7 +85,7 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 - Change only the client approval on plan items.
 - See tasks only when `client_visible` is on; read and write those comments; view subtasks without changing them.
 - Read and create future shoot bookings, and cancel their own.
-- Read their own Growth accounts.
+- Read their own social media and ad accounts.
 
 **Other:**
 

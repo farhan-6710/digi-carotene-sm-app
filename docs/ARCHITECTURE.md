@@ -35,7 +35,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 
 | Layer | Choice |
 |-------|--------|
-| UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Framer Motion, Recharts |
+| UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Recharts |
 | Language, build | JavaScript, Vite 8, Bun |
 | Backend | Supabase: Postgres, Auth, Storage |
 | Server | Express 5 on Bun. No crons |
@@ -189,20 +189,24 @@ An admin, or the manager of a social media project or production plan, copies a 
 It has no addresses of its own: each page loads what it shows with the same services as the team portal, and the server gives a client only their own work.
 
 - `useOwnClient` gives the client's own record. Without one, a page shows only why.
-- `useClientStatCards` loads the six lists behind the number cards of the dashboard and the account page. When a list fails, its cards show "—" instead of 0, and "Try again" loads that list again.
+- `useClientStatCards` loads the six lists behind the number cards of Home and the account page. When a list fails, its cards show "—" instead of 0, and "Try again" loads that list again.
 - The query keys start like those of the team portal (`posts`, `projects`, `production-plans`, `shoot-bookings`), so the same refresh functions work here.
 - A detail page also checks that the record belongs to the client, and says "not found" otherwise.
 - `GET /tasks/client` gives the client their tasks. The page of a task or subtask uses `GET /tasks/:idOrKey`, and shows only a subtask that belongs to the task in the address.
-- [Growth](#growth-accounts-and-ad-numbers) shows the accounts of this client only.
+- [Results](#growth-accounts-and-ad-numbers) shows the accounts of this client only.
 
-## Dashboard, Analytics and Reports
+## Search
+
+`GET /search?q=` answers `{ tasks, people, projects, clients, leads }`, a few of each, for the search in the header of the team portal. It reads as the signed-in user, so row level security leaves out what they may not see. Less than two letters finds nothing. The browser finds the pages itself, and in the client portal only those.
+
+## Today and Reports
 
 They have no addresses of their own either: they count and sort what the other areas load, mostly `GET /posts?all=true`.
 
-- Each part of the dashboard loads and fails on its own. A number that did not load shows "—", never 0.
+- Each part of Today loads and fails on its own. A number that did not load shows "—", never 0.
 - A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
-- Analytics loads its lists once. Changing the tab or the period loads nothing, and only a list that the open tab needs can show an error.
-- A report is in its address, so it can be shared: `/team-portal/reports?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
+- The posts and team reports load their lists once. Changing the period loads nothing, and only a list that the open report needs can show an error.
+- The clients report is in its address, so it can be shared: `/team-portal/reports/clients?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
 - Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)).
 - Needs Attention loads `GET /tasks/needs-attention` ([Tasks](#tasks)).
 
@@ -223,7 +227,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting must end after it starts, and also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
 | `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment |
-| `GET /lead-activities` | the tasks, meetings and calls of all leads, for the Work panel |
+| `GET /lead-activities` | the tasks, meetings and calls of all leads, for "All activities" in Follow-ups |
 | `GET /lead-meetings` | every meeting, for Meetings |
 | `GET /crm-today` | the work of one day: `?owner_id=` for one member, `?date=` for another day |
 | `GET /leads/:id/matching-clients`, `POST /leads/:id/client` | clients that look like this lead; "Convert to client", with an invite when asked |
@@ -235,7 +239,7 @@ They have no addresses of their own either: they count and sort what the other a
 | `POST /leads/import`, `POST /leads/import/log` | save up to 200 rows of a file; write the finished import in the audit log |
 | `POST /leads/exports` | the stage dates for the file, and one line in the audit log |
 | `GET`, `POST /crm-saved-views`, `DELETE /crm-saved-views/:id` | the member's own saved views of the list |
-| `GET /leads/counts` | new today and overdue, for the dashboard. A sales executive gets only their own |
+| `GET /leads/counts` | new today and overdue, for Today and the number in the sidebar. A sales executive gets only their own |
 | `GET /leads/overdue-follow-ups/count` | the member's own, for the badge on Today |
 | `GET /audit-log` | one page of 25 changes, for admins. Filters: `?actor=`, `?entity=`, `?action=`, `?from=`, `?to=`; the first page is `?page=0` |
 
@@ -243,8 +247,8 @@ They have no addresses of their own either: they count and sort what the other a
 - `useCrmMembers()` gives the owner, assignee and attendee pickers and the names, from the same list as the Team page.
 - On the settings page, what was typed stays until it is saved, also when the settings load again.
 - Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
-- Overview counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
-- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Today, Meetings, the Work panel, the dashboard cards, the badge and Overview.
+- The sales report counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
+- Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Follow-ups, Meetings, the cards on Today, the number in the sidebar and the sales report.
 - The list and the board load all leads once and filter in the browser (`useMatchingLeads`). The filters live in the address (`useLeadListFilters`).
 - Saving a lead answers `not_saved`: the lead is saved, but its follow-up or first note is not. The form then says which one is missing.
 - The server works out the international phone number of a lead (`server/lib/leadContact.js`). The client only does so to show duplicates before an import.
@@ -260,11 +264,10 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 
 | Address | Does |
 |---------|------|
-| `GET /tasks` | the tasks the member works with, without subtasks, for All tasks, project pages and the Work panel |
+| `GET /tasks` | the tasks the member works with, without subtasks, for All tasks and project pages |
 | `GET /tasks/mine` | what one person is assigned, subtasks too, and what waits on their review. `?member_id=` shows a teammate, for admins and managers only |
-| `GET /tasks/needs-attention` | the open tasks and subtasks for the dashboard |
+| `GET /tasks/needs-attention` | the open tasks and subtasks for Today |
 | `GET /tasks/client` | the tasks a client sees, without subtasks |
-| `GET /tasks/search?q=` | tasks, people and projects for the search in the header |
 | `GET /tasks/:idOrKey` | one task or subtask, by id or by key (`DC-12`, any case), with its `parent` |
 | `POST /tasks/by-key` | key, title and status of the tasks behind the keys in a text |
 | `GET /tasks/:id/subtasks`, `GET /tasks/:id/activity` | its subtasks, oldest first; its history, newest first |
@@ -315,7 +318,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 |------------------|-------|
 | `app/` | the router and `app/routes/`, one route table per portal |
 | `pages/` | one file per page: `team`, `client`, `user`, `site`, `auth`, `share`, and `crm` and `growth` for the two big areas |
-| `components/<area>/` | what the pages show. `shared/` is used by several areas, `layout/` is the frame around every page (sidebar, header, transitions), `ui/` holds shadcn files only |
+| `components/<area>/` | what the pages show. `shared/` is used by several areas, `layout/` is the frame around every page (sidebar, header, phone bar), `ui/` holds shadcn files only |
 | `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
 | `services/<area>/` | every external call |
 | `providers/` | React contexts and their providers |
@@ -324,14 +327,16 @@ Every area: `page or component → useQuery / useMutation → service → our se
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
 - One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
-- `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. Growth routes serve both portals.
+- `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
+- **Every address is built from `constants/routes/`,** never written by hand. The server knows only those that Pulse links to, in `assistantController`: change both together.
+- **An address never dies.** Emails, notifications and chats hold old ones. When an address changes, add the old one to `constants/routes/oldAddresses.js`: `OldAddressRedirect` opens the new one with the same id, filters and `#`. It runs only for addresses that no page has.
 - `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/constants/shared/brand`.
 
 | Path | Portal | Pages |
 |------|--------|------|
 | `/`, `/about`, `/auth` | public | `site`, `auth` |
-| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamNavigation`, shown by role with `utils/layout/teamSidebar` |
-| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientNavigation`, with `utils/layout/clientSidebar` |
+| `/team-portal/*` | team | `team`, `crm`, `growth`; sidebar links in `constants/layout/teamSidebar`, shown by role with `utils/layout/teamSidebar` |
+| `/client-portal/*` | client | `client`, `growth`; sidebar links in `constants/layout/clientSidebar` |
 | `/user-portal` | signed up, not linked yet | `user` |
 | `/share/project/:token`, `/share/plan/:token` | guest | `share` |
 
@@ -364,7 +369,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
 | Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
 | Growth learning tabs | `LearningPageLayout` with a `level` and an `itemId`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
-| The Growth PDF report | `utils/growth/reports/buildCustomReport` |
+| The client report as PDF | `utils/growth/reports/buildCustomReport` |
 | Type several addresses or tags | `components/shared/TagInput` |
 | Refetch, with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
 | Addresses of Growth pages, in both portals | `hooks/growth/shared/useGrowthPaths` |
@@ -480,7 +485,7 @@ The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`)
 
 ## Pulse
 
-The assistant behind the round button on the Growth pages, in both portals. Everything it does is in `server/assistant/`; the browser only shows the chat.
+The assistant behind the round button on Social media, Ads and Results. Everything it does is in `server/assistant/`; the browser only shows the chat.
 
 | Address | Does |
 |---------|------|
@@ -489,7 +494,7 @@ The assistant behind the round button on the Growth pages, in both portals. Ever
 - **One question, step by step:** `readQuestion` checks what was sent, `buildInstructions` writes what Pulse is told, `askGemini` asks Gemini, and `tools` runs what Gemini wants to look up. `answerQuestion` repeats the last two until there is an answer, 8 times at most.
 - **The answer** comes in parts, like [Refetch](#meta-and-google): `{ text }` for each piece of text, `{ contents }` for each finished step with data, and a last line with `result` or `error`. Because the steps arrive on the way, an answer that fails halfway still leaves a chat that can go on.
 - **Tools** only read, with the same queries as the pages and as the signed-in user. A tool that fails is an answer to Gemini, not an error on the screen. A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`.
-- The server decides which portal the links in an answer open.
+- The server decides which portal the links in an answer open. Their addresses are in `assistantController`.
 - **The chats** live in the browser, one for each account, campaign, ad set, ad or post: in the query cache, so an answer reaches its own chat after the user went to another page, and in `sessionStorage`, so they survive a reload. They are removed when someone signs out or another person signs in. They are saved with the id of their owner, so another person never gets to see them. The database holds none.
 - "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel or going to another page does not: a toast says when the answer is there.
 - The history has 30 entries at most. The client leaves out the oldest questions; the server refuses a longer one.

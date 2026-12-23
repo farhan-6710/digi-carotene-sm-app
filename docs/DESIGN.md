@@ -19,7 +19,7 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 |------|-----|
 | `brand/logo-source.png` | the full logo, symbol above name. Not part of the website |
 | `public/brand/logo-horizontal.png` | website header and footer, open sidebar |
-| `public/brand/logo-mark.png` | the symbol alone: collapsed sidebar |
+| `public/brand/logo-mark.png` | the symbol alone: collapsed sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
@@ -72,7 +72,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 
 - A sheet never opens another sheet. A popup never holds a form with more than three fields.
 - Delete is in the "More" menu of a record, never inside its edit form.
-- A sheet with unsaved changes asks before it closes.
+- Unsaved changes are never lost without a question: before the sheet closes, before another page opens and before the tab closes. `FormSheet` does this. A page with a form uses `AskBeforeLeaving`.
 - Older forms still open in a popup. Build new ones, and every form you touch, with `FormSheet`.
 
 ## Components
@@ -159,15 +159,28 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 - **Older form popups:** `XFormDialog` around `XForm`. The form's `useMutation` has `mutationKey: SAVE_FORM`, and the popup asks `useIsMutating`, so it cannot be closed while it saves.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
-- **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (CRM Today).
+- **Work list with a summary:** a main column and a side column with `lg:sticky lg:top-6` (Follow-ups).
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion
 
-- A sheet slides in 0.2 seconds. Shared components have no other motion.
-- With reduced motion nothing moves: `index.css` switches off every CSS animation. An animation in JavaScript has to ask `REDUCED_MOTION_QUERY`.
-- The values for pages and the sidebar are in `constants/layout/pageMotion.js`.
+- Pages change at once. A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse. Nothing else moves.
+- With reduced motion nothing moves: `index.css` switches off every CSS animation. An animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
 
 ## Layout, navigation and header
 
-Every portal page has the sidebar and the header (`SidebarLayout`, `Sidebar`, in `components/layout/`). Tabs that share one header, such as the CRM, render it once in a layout route (`CrmLayout`). Session 3b of the redesign completes this part.
+`TeamLayout` and `ClientLayout` pass their links to one `SidebarLayout` (all in `components/layout/`). A page never draws its own navigation, except `PageTabs`.
+
+| Part | Rules |
+|------|-------|
+| Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip |
+| Number on a link | Only for work that is late: overdue follow-ups. Red, never orange |
+| Header | Search, New, Chat, Notifications, your picture. Words on a wide screen, icons on a phone. The picture opens account, settings, theme and sign out |
+| New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
+| Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
+| Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |
+
+- **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.
+- **Tabs of one area** have the same heading and one component: `TasksTabs`, `ProjectsTabs`, `LeadsTabs`, `ReportsTabs`, `SettingsTabs`, `GrowthTabs`. A tab that the person may not open is not shown.
+- **Nothing hides behind the phone bar:** it takes its own space below the page. What floats at the bottom right stands above it: `bottom-[calc(4.5rem+env(safe-area-inset-bottom))]` on a phone. The button of Pulse has free space below the page.
+- **iPhone:** the bar and every sheet keep `env(safe-area-inset-bottom)` free.

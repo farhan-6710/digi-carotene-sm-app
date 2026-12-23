@@ -20,24 +20,28 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | client stats, publishing chart, to-dos, today's and missed posts, Needs Attention |
-| Team | `team-management` | roster; member's projects and plans |
-| Clients | `clients-management` | brands (active or not), their projects and plans |
-| Projects | `projects-management`, `dev-projects-management`, `other-projects-management` | SM, Dev, Other; optional start and ETA |
-| Commitments | `project-commitments` | committed post counts |
-| Postings | `posts-management` | month calendar; filters in the URL |
-| Tasks | `tasks`, `tasks/all` | below |
-| Production planner | `production-planner` | plans per client |
-| Shoot bookings | `shoot-bookings` | every client booking |
-| Sales CRM | `crm` | below |
+| Today | `today` | client stats, publishing chart, to-dos, today's and missed posts, Needs Attention |
+| Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
+| Posts | `posts` | month calendar; filters in the URL |
+| Production plans | `plans` | plans per client |
+| Shoots | `shoots` | every client booking |
+| Clients | `clients` | brands (active or not), their projects and plans |
+| Projects | `projects`, `projects/development`, `projects/other` | SM, Dev, Other; optional start and ETA |
+| Commitments | `projects/commitments` | committed post counts |
+| Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
+| Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
+| Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
+| Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
+| Team | `team` | roster; member's projects and plans |
+| Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | preferences, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | inbox and backdated-post approvals |
-| Analytics, Reports | `analytics`, `reports` | agency activity; posts per client for a date range |
-| Growth | `growth-and-analytics` | organic, ads, learning benchmarks, accounts, custom reports, assistant (Pulse) |
-| Account, Settings | `account`, `settings` | password, theme, preferences |
+| Account | `account` | profile, password |
+
+Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications. Old addresses open the new pages.
 
 ## Client portal
 
-Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approval per item), Shoot bookings (book, cancel), Growth (own accounts), Account.
+Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans`, client approval per item), Shoots (`shoots`, book and cancel), Projects (`projects`), Tasks (`tasks`), Results (`results`, own accounts), Account (`account`).
 
 ## Projects and posts
 
@@ -52,7 +56,7 @@ Dashboard, Projects, Posts (read-only), Tasks, Production planner (client approv
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages have the period filter in the header (All, This Month, Last Month, Last 3 Months, date range), on This Month by default. It goes by due date, for List and Board; tasks with no due date always show.
-- **My Tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
+- **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (drawer `?task=DC-142` or its own page): actions, subtasks, a checklist (each item private to whoever added it), dependencies, attachments (50 MB), comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
@@ -83,9 +87,9 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
 - Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
 
-## Growth
+## Social media and Ads
 
-- Dashboards for Instagram, Facebook Pages, Meta Ads and Google Ads; **Refetch data** updates an account (90 days). Cancelling keeps the old numbers.
+- Numbers for Instagram, Facebook Pages, Meta Ads and Google Ads; **Refetch data** updates an account (90 days). Cancelling keeps the old numbers.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
 - Gap to benchmark: on track from −10%, below from −25%, then off track. Frequency uses an ideal range.
 - An SM executive's, editor's or client's benchmark waits for an admin or manager.

@@ -181,7 +181,7 @@ Sign up → add that email as a team member (the login links itself) → Clients
 1. Add the client in the app.
 2. The client gives Digi Carotene's portfolio **partner access** to the Page, Instagram and ad account.
 3. Assign those assets to the **system user** (full control).
-4. Growth → Manage Accounts → connect with the account ID.
+4. Settings → Connected accounts → connect with the account ID.
 
 Error `(#10) Application does not have permission` means step 2 or 3 was missed. A new token does not fix it.
 
@@ -189,4 +189,4 @@ Error `(#10) Application does not have permission` means step 2 or 3 was missed.
 
 **Agency, once.** A Manager account (MCC), a developer token ([API Center](https://ads.google.com/aw/apicenter)), and a Google Cloud OAuth client with a refresh token for the scope `https://www.googleapis.com/auth/adwords`. Store the four `GOOGLE_*` values ([where](../README.md#keys)).
 
-**Each client.** Link their account under the MCC, then Manage Accounts → Connect Ad Account → Google with the Customer ID and the Manager ID.
+**Each client.** Link their account under the MCC, then Settings → Connected accounts → Connect Ad Account → Google with the Customer ID and the Manager ID.
