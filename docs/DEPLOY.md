@@ -1,19 +1,33 @@
 # Deploy and setup
 
-The client runs on Vercel and the Express server on Render. Both deploy from `main`. Until the domain points to Vercel, `digicarotene.in` still shows the [old site on Hostinger](#the-old-site-on-hostinger).
+**Live since 2026-12-23** at [digicarotene.in](https://digicarotene.in). The client runs on Vercel, the Express server on Render, and the data is in Supabase.
+
+## Where everything runs
+
+| What | Service | Account | Address or name |
+|------|---------|---------|-----------------|
+| Client (`client/`) | Vercel, Hobby plan | **info@digicarotene.com** | project `digi-carotene-sm-app`, https://digicarotene.in |
+| Server (`server/`) | Render, Free plan | **info@digicarotene.com** | service `digi-carotene-sm-app`, https://digi-carotene-sm-app.onrender.com |
+| Pinger that keeps the server awake | UptimeRobot, free plan | **info@digicarotene.com** | one monitor on `/health` of the server |
+| Database, logins, files | Supabase | **Farhan's account** | project `zobqjcjljathvastszep`, Tokyo |
+| Code | GitHub, public | **Farhan's account** (`farhan-6710`) | [digi-carotene-sm-app](https://github.com/farhan-6710/digi-carotene-sm-app) |
+| DNS of `digicarotene.in` | Hostinger | **info@digicarotene.com** | [records](#domain); the domain itself is registered at GoDaddy |
+
+Vercel, Render, UptimeRobot and Hostinger are on the company account, info@digicarotene.com. **Supabase and the GitHub repository are still on Farhan's account.**
+
+## Deploys
+
+Work happens on `dev`. Only `main` goes live.
+
+| Part | What a push to `main` does |
+|------|----------------------------|
+| Server | Render deploys it by itself when something in `server/` changed |
+| Client | Vercel deploys it by itself. `git.deploymentEnabled` in `vercel.json` keeps `dev` from deploying |
+| Database | Nothing. Run migrations by hand, **before** pushing app code that needs them |
 
 ## The server
 
 Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `server/` ([README](../README.md#setup)). A missing Supabase value stops it at startup with the name of the value.
-
-| Part | Runs on |
-|------|---------|
-| Client (`client/`) | Vercel, deployed from `main`. Its only value is `VITE_API_URL` |
-| Server (`server/`) | Render |
-| Database, logins, files | Supabase, unchanged |
-| Pinger | UptimeRobot calls the server's `/health` every 5 minutes, so a free server does not go to sleep |
-
-Work happens on `dev`. Only a push to `main` goes live, for the client and the server.
 
 **Render**, one Web Service:
 
@@ -24,6 +38,7 @@ Work happens on `dev`. Only a push to `main` goes live, for the client and the s
 | Build Command | `bun install --frozen-lockfile` |
 | Start Command | `bun run start` |
 | Health Check Path | `/health` |
+| Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
 | Instances | 1. Live connections, and which Growth account is being loaded, are kept in memory |
 | Environment | the values below. Do not set `PORT`: Render does that |
@@ -38,25 +53,38 @@ Work happens on `dev`. Only a push to `main` goes live, for the client and the s
 | `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites and no reports by email |
 | the four `GOOGLE_*` values | no Google Ads |
 
-A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. DayFlow already uses them, so this server needs its own Render workspace or a paid instance.
+A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. So add no second free service to this workspace.
 
-**UptimeRobot:** one HTTP monitor on `https://<render address>/health`, every 5 minutes.
+**Is it running?** https://digi-carotene-sm-app.onrender.com/health answers `{"status":"ok"}`.
+
+## UptimeRobot
+
+One HTTP monitor on `https://digi-carotene-sm-app.onrender.com/health`, every 5 minutes. A free Render server goes to sleep without visits, and the next visitor then waits about a minute.
+
+## The client
 
 **Vercel**, one project from this repository:
 
 - Root Directory: the project root, not `client`. `vercel.json` there holds the build settings and sends every address to `index.html`, so a refresh works on any page.
-- Environment: `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so deploy again after changing it.
-- Only for `main`: turn off builds of other branches. The server refuses their addresses.
+- Environment: only `VITE_API_URL=https://digi-carotene-sm-app.onrender.com`, without `/` at the end. The build puts it in the client, so deploy again after changing it.
+- Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it.
+- https://digi-carotene-sm-app.vercel.app opens too, but nobody can sign in there: the server accepts only the addresses in `CLIENT_ORIGIN`.
+- The Hobby plan is for non-commercial use only, so this project has to move to Pro.
 
-**Go live, in this order:**
+## Domain
 
-1. Render, then open `https://<render address>/health`: it answers `{"status":"ok"}`.
-2. Vercel, with that address in `VITE_API_URL`.
-3. Add the `vercel.app` address to `CLIENT_ORIGIN` on Render, after a comma, and sign in there with email and password. Google sign-in works only on the real domain.
-4. Add `digicarotene.in` to the project in Vercel. It shows the DNS records to set. Change them in **Hostinger's DNS settings**: only the website records, never the email ones (MX, SPF, DKIM). The domain is registered at GoDaddy; do not change its nameservers.
-5. Check Google sign-in on `digicarotene.in`, then take the `vercel.app` address out of `CLIENT_ORIGIN`.
+`digicarotene.in` is registered at GoDaddy, and its DNS records are managed at **Hostinger**. Do not change the nameservers. Two records belong to the website:
 
-**Going back:** the database is the same for both versions, so point the website records at Hostinger again. The old site and the edge functions must still exist.
+| Name | Now (Vercel) | Before (old site) |
+|------|--------------|-------------------|
+| `@` | `A` `216.198.79.1` | `ALIAS` `digicarotene.in.cdn.hstgr.net` |
+| `www` | `CNAME` `1e1625100f116540.vercel-dns-017.com` | `CNAME` `www.digicarotene.in.cdn.hstgr.net` |
+
+All other records are for email and Resend. Leave them alone.
+
+## Going back to the old site
+
+The database is the same for both versions, so put the two "before" records back at Hostinger. Delete the `A` record first: Hostinger does not allow it next to an `ALIAS`. This works only while the old site and the edge functions still exist.
 
 ## Desktop app, after go-live
 
@@ -66,7 +94,7 @@ The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`).
 - Release: set the new version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` in `client/src-tauri/`, then run this in `client/`. The address must be given, because without it the client calls `http://localhost:4000`:
 
 ```bash
-VITE_API_URL=https://<render address> bun run tauri:build
+VITE_API_URL=https://digi-carotene-sm-app.onrender.com bun run tauri:build
 ```
 
 | Must match | Where |
@@ -80,10 +108,6 @@ The app is not signed, so macOS and Windows warn on the first open.
 ## The old site on Hostinger
 
 The static version from before the refactor (last commit `86cd68ff`), on the **Digi Carotene Hostinger account** in `public_html/`. Its keys are in `php/config.php` there. Nothing updates it any more: a push to `main` no longer uploads to Hostinger. It stays until [the clean-up](#what-to-remove-after-go-live), as the way back.
-
-## Deploys
-
-Migrations are **not part of a push**. Run them by hand, **before** pushing app code that needs them.
 
 ## Keys
 

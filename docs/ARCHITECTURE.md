@@ -2,7 +2,7 @@
 
 ## Overview
 
-A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Rules for new code: [RULES.md](./RULES.md). Hosting, keys, deploys and the old site that is live until go-live: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Rules for new code: [RULES.md](./RULES.md). Where everything runs, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React, static files on Vercel)

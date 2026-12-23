@@ -7,8 +7,8 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { deleteProject } from "@/services/projects/projectsService";
 
-// Adds or edits a social media project. project: null adds a new one
-export function ProjectFormDialog({ project, open, onOpenChange }) {
+// Adds or edits a social media project. project: null adds a new one. onDeleted: runs after a delete, such as to leave the page
+export function ProjectFormDialog({ project, open, onOpenChange, onDeleted }) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const close = () => onOpenChange(false);
 
@@ -38,7 +38,10 @@ export function ProjectFormDialog({ project, open, onOpenChange }) {
           deleteProject={deleteProject}
           open={isDeleteOpen}
           onOpenChange={setIsDeleteOpen}
-          onDeleted={close}
+          onDeleted={() => {
+            close();
+            onDeleted?.();
+          }}
         />
       ) : null}
     </>

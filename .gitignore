@@ -34,9 +34,3 @@ scripts/php/config.php
 
 # Local-only notes (this repository is public)
 *.private.md
-
-# Third-party reference screenshots (contain people's names; repo is public)
-/ref-screenshots-from-harmony/
-
-# Replaced files awaiting review
-_to_delete/
