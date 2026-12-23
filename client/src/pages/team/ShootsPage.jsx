@@ -65,38 +65,41 @@ export function ShootsPage() {
       {bookings.isLoadingError ? null : (
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          <ShootBookingsTable
-            title="Shoots"
-            bookings={groups[show]}
-            isLoading={bookings.isPending}
-            emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
-            isTeamView
-            canComplete={canManage}
-            renderActions={
-              canManage
-                ? (booking) => (
-                    <ShootBookingActions
-                      booking={booking}
-                      onEdit={setEditingBooking}
-                      onDelete={setDeletingBooking}
-                      onStatusChange={setStatusChange}
+          {/* Tall enough that a short list does not move the switch on a scrolled page */}
+          <div className="min-h-[calc(100dvh-8rem)]">
+            <ShootBookingsTable
+              title="Shoots"
+              bookings={groups[show]}
+              isLoading={bookings.isPending}
+              emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
+              isTeamView
+              canComplete={canManage}
+              renderActions={
+                canManage
+                  ? (booking) => (
+                      <ShootBookingActions
+                        booking={booking}
+                        onEdit={setEditingBooking}
+                        onDelete={setDeletingBooking}
+                        onStatusChange={setStatusChange}
+                      />
+                    )
+                  : undefined
+              }
+              filters={
+                <TableFilters
+                  search={
+                    <TableSearchInput
+                      value={searchQuery}
+                      onChange={setSearchQuery}
+                      placeholder="Search shoots"
+                      disabled={bookings.isPending}
                     />
-                  )
-                : undefined
-            }
-            filters={
-              <TableFilters
-                search={
-                  <TableSearchInput
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                    placeholder="Search shoots"
-                    disabled={bookings.isPending}
-                  />
-                }
-              />
-            }
-          />
+                  }
+                />
+              }
+            />
+          </div>
         </>
       )}
     </PageLayout>

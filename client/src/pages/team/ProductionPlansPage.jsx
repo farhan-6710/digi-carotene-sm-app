@@ -83,24 +83,27 @@ export function ProductionPlansPage() {
       {plans.isLoadingError ? null : (
         <>
           <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          <ProductionPlansTable
-            plans={groups[show]}
-            person={{ role, memberId: teamMemberId }}
-            isLoading={plans.isPending}
-            canDelete={can("productionPlans.delete")}
-            emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
-            emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
-            filters={
-              <ProductionPlansFilters
-                searchQuery={searchQuery}
-                onSearchQueryChange={setSearchQuery}
-                clients={clients.data ?? []}
-                clientId={clientId}
-                onClientChange={setClientId}
-                disabled={plans.isPending}
-              />
-            }
-          />
+          {/* Tall enough that a short list does not move the switch on a scrolled page */}
+          <div className="min-h-[calc(100dvh-8rem)]">
+            <ProductionPlansTable
+              plans={groups[show]}
+              person={{ role, memberId: teamMemberId }}
+              isLoading={plans.isPending}
+              canDelete={can("productionPlans.delete")}
+              emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
+              emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
+              filters={
+                <ProductionPlansFilters
+                  searchQuery={searchQuery}
+                  onSearchQueryChange={setSearchQuery}
+                  clients={clients.data ?? []}
+                  clientId={clientId}
+                  onClientChange={setClientId}
+                  disabled={plans.isPending}
+                />
+              }
+            />
+          </div>
         </>
       )}
     </PageLayout>

@@ -35,51 +35,54 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
     <>
       <PlanWaitingCards contents={contents} access={access} show={show} />
 
-      <section className="overflow-hidden rounded-xl border bg-card">
-        <DataTableTitleBar
-          title="Contents"
-          count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}
-          actions={
-            show === "all" ? null : (
-              <Button type="button" variant="outline" size="sm" onClick={() => setShow("all")}>
-                Show all
-              </Button>
-            )
-          }
-        />
-        {movableCount > 0 ? (
-          <MoveToPostsBar
-            count={movableCount}
-            selectedCount={selection.selectedIds.length}
-            isAllSelected={selection.selectedIds.length === movableCount}
-            onToggleAll={selection.toggleSelectAllEligible}
-            onMove={() => setIsMoveOpen(true)}
+      {/* Tall enough that a short list does not move the cards on a scrolled page */}
+      <div className="min-h-[calc(100dvh-8rem)]">
+        <section className="overflow-hidden rounded-xl border bg-card">
+          <DataTableTitleBar
+            title="Contents"
+            count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}
+            actions={
+              show === "all" ? null : (
+                <Button type="button" variant="outline" size="sm" onClick={() => setShow("all")}>
+                  Show all
+                </Button>
+              )
+            }
           />
-        ) : null}
-        {shown.length === 0 ? (
-          <DataTableEmpty
-            message={contents.length ? "No contents here now." : "No contents in this plan yet."}
-            action={contents.length ? undefined : emptyAction}
-          />
-        ) : (
-          <ol className="divide-y">
-            {shown.map((content) => (
-              <ContentRow
-                key={content.id}
-                content={content}
-                plan={plan}
-                number={contents.indexOf(content) + 1}
-                access={access}
-                onOpen={() => setOpened({ id: content.id, ids: shown.map(({ id }) => id) })}
-                isSelected={selection.selectedIds.includes(content.id)}
-                onToggleSelect={
-                  hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
-                }
-              />
-            ))}
-          </ol>
-        )}
-      </section>
+          {movableCount > 0 ? (
+            <MoveToPostsBar
+              count={movableCount}
+              selectedCount={selection.selectedIds.length}
+              isAllSelected={selection.selectedIds.length === movableCount}
+              onToggleAll={selection.toggleSelectAllEligible}
+              onMove={() => setIsMoveOpen(true)}
+            />
+          ) : null}
+          {shown.length === 0 ? (
+            <DataTableEmpty
+              message={contents.length ? "No contents here now." : "No contents in this plan yet."}
+              action={contents.length ? undefined : emptyAction}
+            />
+          ) : (
+            <ol className="divide-y">
+              {shown.map((content) => (
+                <ContentRow
+                  key={content.id}
+                  content={content}
+                  plan={plan}
+                  number={contents.indexOf(content) + 1}
+                  access={access}
+                  onOpen={() => setOpened({ id: content.id, ids: shown.map(({ id }) => id) })}
+                  isSelected={selection.selectedIds.includes(content.id)}
+                  onToggleSelect={
+                    hasMove && canMoveToPosts(content) ? () => selection.toggleContentSelected(content.id) : undefined
+                  }
+                />
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
 
       {openedContent && !isEditing ? (
         <ContentSheet

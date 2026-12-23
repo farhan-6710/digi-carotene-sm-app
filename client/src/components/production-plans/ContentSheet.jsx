@@ -29,7 +29,7 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
           {/* Always room for two lines, so that the approvals stay in place when the status changes */}
           <StatusLabel
             {...getContentStatus(content, access)}
-            className={cn("min-h-9 content-start", isRejectedNow && "text-destructive")}
+            className={cn("min-h-10 content-start", isRejectedNow && "text-destructive")}
           />
         </SheetHeader>
 
@@ -49,17 +49,20 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
                 />
               ))}
             </ul>
-            {access.changesRejected && isRejectedNow ? (
-              <p className="mb-3 text-muted-foreground">
-                Ask what has to change and edit the content. Whoever rejected it then approves it above.
-              </p>
-            ) : null}
-            <ContentShootButton content={content} access={access} />
-            {access.isTeam && content.moved_to_post_id ? (
-              <Button asChild variant="outline" size="sm">
-                <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
-              </Button>
-            ) : null}
+            {/* This room stays when nothing is in it, so that an answer does not move the switches above */}
+            <div className="min-h-16">
+              {access.changesRejected && isRejectedNow ? (
+                <p className="mb-3 text-muted-foreground">
+                  Ask what has to change and edit the content. Whoever rejected it then approves it above.
+                </p>
+              ) : null}
+              <ContentShootButton content={content} access={access} />
+              {access.isTeam && content.moved_to_post_id ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
+                </Button>
+              ) : null}
+            </div>
           </section>
         </div>
 
