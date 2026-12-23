@@ -6,6 +6,7 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { Checkbox } from "@/components/ui/checkbox";
 import { REPORT_PLATFORM_LABEL, REPORT_PLATFORMS, REPORT_PRESETS } from "@/constants/growth/reports/clientReport";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { NO_CLIENT_GROUP } from "@/utils/growth/reports/reportClients";
 
 // The three choices of a report: the client, its accounts and the period
 export function ReportChoices({ clients, isLoading, client, leftOutIds, periodProps, onClientChange, onLeftOutChange }) {
@@ -55,7 +56,7 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
               </li>
             ))}
           </ul>
-          {client.group !== "Accounts without a client" && missing.length > 0 ? (
+          {client.group !== NO_CLIENT_GROUP && missing.length > 0 ? (
             <p className="text-xs text-muted-foreground">
               Not connected: {missing.map((platform) => REPORT_PLATFORM_LABEL[platform]).join(", ")}.{" "}
               {canManageAccounts ? (

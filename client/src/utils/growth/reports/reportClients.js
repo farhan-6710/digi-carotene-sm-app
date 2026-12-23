@@ -1,5 +1,8 @@
 import { REPORT_PLATFORMS } from "@/constants/growth/reports/clientReport";
 
+// The group of accounts that belong to no client
+export const NO_CLIENT_GROUP = "Accounts without a client";
+
 const byName = (a, b) => a.name.localeCompare(b.name);
 
 function sortAccounts(accounts) {
@@ -28,7 +31,7 @@ export function buildReportClients(clients, accounts) {
   const inGroup = (list, group) => [...list].sort(byName).map((one) => ({ ...one, group }));
   return [
     ...inGroup([...known.filter((one) => one.accounts.length > 0), ...hidden], "With connected accounts"),
-    ...inGroup(alone, "Accounts without a client"),
+    ...inGroup(alone, NO_CLIENT_GROUP),
     ...inGroup(known.filter((one) => one.accounts.length === 0), "No connected account"),
   ];
 }

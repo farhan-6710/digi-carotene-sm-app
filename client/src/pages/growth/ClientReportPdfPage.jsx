@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router";
 
 import { ReportChoices } from "@/components/growth/client-report/ReportChoices";
 import { ReportEmpty } from "@/components/growth/client-report/ReportEmpty";
+import { ReportLoading } from "@/components/growth/client-report/ReportLoading";
 import { ReportPreview } from "@/components/growth/client-report/ReportPreview";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
@@ -68,6 +69,8 @@ export function ClientReportPdfPage() {
           />
           {periodProblem ? (
             <ErrorBanner message={periodProblem} />
+          ) : !isLoaded && chosenId ? (
+            <ReportLoading />
           ) : client?.accounts.length > 0 ? (
             <ReportPreview client={client} accounts={accounts} from={from} to={to} />
           ) : (
