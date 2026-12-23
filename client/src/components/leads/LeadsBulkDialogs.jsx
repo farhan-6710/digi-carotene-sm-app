@@ -38,7 +38,7 @@ export function LeadsBulkDialogs({ asking, count, lacksValue, isSaving, onClose,
         open={asking?.action === "delete"}
         onOpenChange={onClose}
         title={`Delete ${countLeads(count)}?`}
-        description="Deleted leads can be restored from the Deleted view."
+        description="Deleted leads can be restored under More, Deleted leads."
         confirmLabel="Delete"
         confirmVariant="destructive"
         loading={isSaving}

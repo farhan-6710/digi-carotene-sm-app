@@ -1,78 +1,57 @@
 import { useMemo, useState } from "react";
 
-import { LeadBoardColumn } from "@/components/leads/LeadBoardColumn";
+import { BoardColumn } from "@/components/leads/BoardColumn";
+import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SKELETON_LEADS } from "@/constants/crm/skeletons";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { boardStages, groupLeadsByStage } from "@/utils/crm/leadBoardUtils";
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 
-// Kanban (spec E1-S2). Desktop: all columns side by side. Mobile: stage picker + one column
-export function LeadsBoard({ leads, isLoading, showClosed, onShowClosedChange, canDrag, onMove }) {
+const NO_LEADS = [];
+
+// The leads by stage: all columns next to each other, on a phone one at a time. list: what useLeadListFilters gives
+export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
   const { stages } = useCrmConfig();
   const [draggingId, setDraggingId] = useState(null);
-  const [mobileStage, setMobileStage] = useState(null);
-  const columns = useMemo(() => boardStages(stages, showClosed), [stages, showClosed]);
-  const grouped = useMemo(() => groupLeadsByStage(isLoading ? SKELETON_LEADS : leads), [isLoading, leads]);
-  const mobileColumn = columns.find((column) => column.key === mobileStage) ?? columns[0];
+  const columns = boardStages(stages, list.showClosed);
+  const leadsByStage = useMemo(() => groupLeadsByStage(isLoading ? SKELETON_LEADS : leads), [isLoading, leads]);
+  const leadsIn = (stage) => leadsByStage.get(stage.key) ?? NO_LEADS;
+  // The one column of a phone is in the address, so Back returns to it
+  const phoneColumn = columns.find((stage) => stage.key === list.boardStage) ?? columns[0];
 
   const columnProps = {
-    canDrag,
     draggingId,
-    onDragStart: setDraggingId,
-    onDragEnd: () => setDraggingId(null),
-    onDropLead: (leadId, stage) => {
-      setDraggingId(null);
-      onMove(leadId, stage);
-    },
+    canMove,
+    onDropLead: onMove,
+    cardProps: { onMove, onDragStart: setDraggingId, onDragEnd: () => setDraggingId(null) },
   };
 
   const board = (
     <>
       <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {columns.map((stage) => (
-          <LeadBoardColumn key={stage.key} stage={stage} leads={grouped.get(stage.key) ?? []} {...columnProps} />
+          <BoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...columnProps} />
         ))}
       </div>
-
-      {mobileColumn ? (
+      {phoneColumn ? (
         <div className="space-y-3 md:hidden">
-          <Select value={mobileColumn.key} onValueChange={(value) => setMobileStage(value)}>
+          <Select value={phoneColumn.key} onValueChange={list.setBoardStage}>
             <SelectTrigger className="w-full" aria-label="Stage">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               {columns.map((stage) => (
                 <SelectItem key={stage.key} value={stage.key}>
-                  {stage.label} ({grouped.get(stage.key)?.length ?? 0})
+                  {stage.label} ({leadsIn(stage).length})
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <LeadBoardColumn
-            key={mobileColumn.key}
-            stage={mobileColumn}
-            leads={grouped.get(mobileColumn.key) ?? []}
-            {...columnProps}
-            canDrag={canDrag}
-            fullWidth
-            stageOptions={columns}
-            onStageChange={onMove}
-          />
+          <BoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...columnProps} />
         </div>
       ) : null}
     </>
   );
 
-  return (
-    <div className="space-y-3">
-      <label className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Switch checked={showClosed} onCheckedChange={onShowClosedChange} />
-        Show closed (Lost, Junk)
-      </label>
-
-      {isLoading ? <LoadingSkeleton>{board}</LoadingSkeleton> : board}
-    </div>
-  );
+  return isLoading ? <LoadingSkeleton>{board}</LoadingSkeleton> : board;
 }

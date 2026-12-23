@@ -82,9 +82,13 @@ export const LEAD_STATUS_STAGES = {
   all: [],
 };
 
+// What "Likely" means next to a value
+export const LIKELY_TEXT = "Likely: the value times the win chance of each stage";
+
 // Board value cards: which open stages add up in each
 export const BOARD_SUMMARY_GROUPS = [
+  { label: "All open leads", stages: LEAD_STATUS_STAGES.active },
   { label: "Early stage", stages: ["new", "attempting", "contacted", "nurture", "qualified"] },
-  { label: "Meetings", stages: ["meeting"] },
-  { label: "Proposals", stages: ["proposal_sent", "negotiation"] },
+  { label: "Meeting", stages: ["meeting"] },
+  { label: "Proposal", stages: ["proposal_sent", "negotiation"] },
 ];

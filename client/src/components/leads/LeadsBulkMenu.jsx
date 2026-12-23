@@ -8,16 +8,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// A button in the bar of selected leads that opens a list to pick from
+// A button for the selected leads that opens a list to pick from
 export function LeadsBulkMenu({ label, options, disabled, onPick }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button size="sm" variant="outline" disabled={disabled}>
-          {label} <ChevronDown className="size-3.5" />
+          {label} <ChevronDown aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="max-h-72 overflow-y-auto">
+      <DropdownMenuContent align="start" className="max-h-72 overflow-y-auto">
         {options.map((option) => (
           <DropdownMenuItem key={option.value} onSelect={() => onPick(option.value)}>
             {option.label}

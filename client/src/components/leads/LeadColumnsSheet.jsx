@@ -1,18 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { FilterMenu } from "@/components/shared/FilterMenu";
-import { LEAD_COLUMN_CHOOSER_OPTIONS, LEAD_COLUMN_IDS } from "@/constants/crm/leadColumns";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { LEAD_COLUMN_CHOICES, LEAD_COLUMN_IDS, LEAD_COLUMN_LABELS } from "@/constants/crm/leadColumns";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { updateCrmPreferences } from "@/services/crm/crmPreferencesService";
 import { showToast } from "@/utils/shared/showToast";
 
 const SAVE_COLUMNS = ["save-lead-columns"];
 
-// Picks the columns of the list. The name always shows. Desktop only, because phones show cards
-export function LeadColumnsChooser({ columns, disabled }) {
+// The columns of the list, on a phone the lines of each card. The name always shows
+export function LeadColumnsSheet({ columns, onClose }) {
   const queryClient = useQueryClient();
-  const { teamMemberId } = useAuth();
 
   // Save the columns using the CRM preferences API. The list shows them at once, and goes back when saving fails.
   // scope: quick choices are saved one after the other, so the last one stays
@@ -39,20 +38,27 @@ export function LeadColumnsChooser({ columns, disabled }) {
     },
   });
 
-  function changeColumns(chosen) {
-    if (!teamMemberId) return;
-    saveMutation.mutate(LEAD_COLUMN_IDS.filter((id) => id === "name" || chosen.includes(id)));
+  function toggleColumn(column) {
+    const isShown = columns.includes(column);
+    saveMutation.mutate(LEAD_COLUMN_IDS.filter((id) => (id === column ? !isShown : columns.includes(id))));
   }
 
   return (
-    <div className="hidden md:block">
-      <FilterMenu
-        label="Columns"
-        options={LEAD_COLUMN_CHOOSER_OPTIONS}
-        value={columns.filter((id) => id !== "name")}
-        onChange={changeColumns}
-        disabled={disabled}
-      />
-    </div>
+    <Sheet open onOpenChange={onClose}>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Choose columns</SheetTitle>
+          <SheetDescription>What your list shows about each lead, besides the name. Saved at once.</SheetDescription>
+        </SheetHeader>
+        <div className="min-h-0 flex-1 overflow-y-auto p-2">
+          {LEAD_COLUMN_CHOICES.map((column) => (
+            <label key={column} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 hover:bg-muted">
+              <Checkbox checked={columns.includes(column)} onCheckedChange={() => toggleColumn(column)} />
+              {LEAD_COLUMN_LABELS[column]}
+            </label>
+          ))}
+        </div>
+      </SheetContent>
+    </Sheet>
   );
 }

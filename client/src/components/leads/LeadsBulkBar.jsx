@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { RotateCcw, Tag, Trash2 } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
-import { ExportLeadsButton } from "@/components/leads/ExportLeadsButton";
 import { LeadsBulkDialogs } from "@/components/leads/LeadsBulkDialogs";
 import { LeadsBulkMenu } from "@/components/leads/LeadsBulkMenu";
 import { Button } from "@/components/ui/button";
@@ -10,18 +9,20 @@ import { BULK_ACTION_VERBS } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useExportLeads } from "@/hooks/crm/useExportLeads";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { updateLeadsInBulk } from "@/services/crm/leadsService";
 import { countLeads } from "@/utils/crm/leadListFormatUtils";
 import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// How many leads are selected, with everything that can be done with all of them.
+// Stands in the place of the search while leads are selected: how many, and what can be done with all of them
 export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
   const queryClient = useQueryClient();
   const { canCrm } = usePermissions();
   const { stages } = useCrmConfig();
   const { ownerOptions } = useCrmMembers();
+  const exportMutation = useExportLeads();
   // The action that asks something first: { action, value }
   const [asking, setAsking] = useState(null);
 
@@ -57,53 +58,51 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
     else changeLeads({ action: "stage", value: stage });
   }
 
+  const moreOptions = [
+    { value: "tag", label: "Add a tag" },
+    ...(canCrm("importExportLeads") ? [{ value: "export", label: `Export ${countLeads(count)}` }] : []),
+    ...(canCrm("deleteLeads") ? [{ value: "delete", label: `Delete ${countLeads(count)}` }] : []),
+  ];
+
   return (
-    <div className="space-y-2 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 text-sm font-semibold text-foreground">{count} selected</span>
-        {showDeleted ? (
-          <Button size="sm" disabled={isSaving} onClick={() => changeLeads({ action: "restore" })}>
-            <RotateCcw className="size-4" /> Restore
-          </Button>
-        ) : (
-          <>
-            <LeadsBulkMenu
-              label="Change stage"
-              options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
-              disabled={isSaving}
-              onPick={changeStage}
-            />
-            {canCrm("reassignLeads") ? (
-              <LeadsBulkMenu
-                label="Assign owner"
-                options={ownerOptions}
-                disabled={isSaving}
-                onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
-              />
-            ) : null}
-            <Button size="sm" variant="outline" disabled={isSaving} onClick={() => setAsking({ action: "tag" })}>
-              <Tag className="size-4" /> Add tag
-            </Button>
-            <ExportLeadsButton leads={selectedLeads} size="sm">Export CSV</ExportLeadsButton>
-            {canCrm("deleteLeads") ? (
-              <Button size="sm" variant="destructive" disabled={isSaving} onClick={() => setAsking({ action: "delete" })}>
-                <Trash2 className="size-4" /> Delete
-              </Button>
-            ) : null}
-          </>
-        )}
-        <Button size="sm" variant="ghost" className="ml-auto" disabled={isSaving} onClick={selection.clear}>
-          Clear
-        </Button>
-      </div>
+    <>
+      <span className="font-semibold">{count} selected</span>
       {selection.isPageSelected && matchingCount > count ? (
-        <p className="text-xs text-muted-foreground">
-          All {count} leads on this page are selected.{" "}
-          <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={selection.selectAll}>
-            Select all {matchingCount} matching
-          </button>
-        </p>
+        <Button size="sm" variant="link" className="px-1" onClick={selection.selectAll}>
+          Select all {matchingCount}
+        </Button>
       ) : null}
+      {showDeleted ? (
+        <Button size="sm" disabled={isSaving} onClick={() => changeLeads({ action: "restore" })}>
+          <RotateCcw aria-hidden="true" /> Restore
+        </Button>
+      ) : (
+        <>
+          <LeadsBulkMenu
+            label="Change stage"
+            options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
+            disabled={isSaving}
+            onPick={changeStage}
+          />
+          {canCrm("reassignLeads") ? (
+            <LeadsBulkMenu
+              label="Assign owner"
+              options={ownerOptions}
+              disabled={isSaving}
+              onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
+            />
+          ) : null}
+          <LeadsBulkMenu
+            label="More"
+            options={moreOptions}
+            disabled={isSaving || exportMutation.isPending}
+            onPick={(action) => (action === "export" ? exportMutation.mutate(selectedLeads) : setAsking({ action }))}
+          />
+        </>
+      )}
+      <Button size="sm" variant="ghost" disabled={isSaving} onClick={selection.clear}>
+        Clear
+      </Button>
       <LeadsBulkDialogs
         asking={asking}
         count={count}
@@ -112,6 +111,6 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
         onClose={() => setAsking(null)}
         onConfirm={(extras) => changeLeads({ ...asking, ...extras })}
       />
-    </div>
+    </>
   );
 }

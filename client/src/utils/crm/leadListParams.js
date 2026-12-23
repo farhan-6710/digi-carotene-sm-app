@@ -60,10 +60,12 @@ export function withLeadFilters(params, patch) {
     if (value) next.set(key, value);
     else next.delete(key);
   }
+  // Other filters give another list, so start at its first page
+  next.delete(LEAD_PARAM.PAGE);
   return next;
 }
 
-// How many filters (not search/sort) are active — shown on the mobile Filters button
+// How many filters (not search/sort) are active — the number on the Filter button
 export function countActiveLeadFilters(filters) {
   return [
     filters.stages.length > 0,
@@ -81,15 +83,10 @@ export function countActiveLeadFilters(filters) {
 export function savedViewQuery(params) {
   const next = new URLSearchParams(params);
   for (const key of LEAD_NON_FILTER_PARAMS) next.delete(key);
-  next.delete(LEAD_PARAM.CLOSED);
   return next.toString();
 }
 
-// What the empty list says: there are no leads yet, or the filters hide them all
-export function emptyListMessage(filters, showDeleted) {
-  if (showDeleted) return "No deleted leads. Deleted leads can be restored here.";
-  if (countActiveLeadFilters(filters) > 0 || filters.q) {
-    return "No leads match these filters. Clear filters to see all leads.";
-  }
-  return 'No leads yet. Click "Add lead" or import a CSV from Settings to get started.';
+// The page of the list in the address, starting at 1
+export function pageFromParams(params) {
+  return Math.max(1, Math.floor(Number(params.get(LEAD_PARAM.PAGE))) || 1);
 }

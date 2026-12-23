@@ -13,10 +13,12 @@ export const LEAD_PARAM = {
   DIR: "dir",
   CLOSED: "closed",
   DELETED: "deleted",
+  PAGE: "page",
+  BOARD_STAGE: "column",
 };
 
-// Not part of a saved view (UI mode, not a filter)
-export const LEAD_NON_FILTER_PARAMS = [LEAD_PARAM.DELETED];
+// Not part of a saved view, because they are not filters
+export const LEAD_NON_FILTER_PARAMS = [LEAD_PARAM.DELETED, LEAD_PARAM.CLOSED, LEAD_PARAM.PAGE, LEAD_PARAM.BOARD_STAGE];
 
 export const OWNER_ME = "me";
 
@@ -46,7 +48,7 @@ export const LEAD_FOLLOW_UP_FILTER_OPTIONS = [
 
 export const LEAD_FOLLOW_UP_FILTER_TEXT = {
   all: "Any",
-  overdue: "Overdue",
+  overdue: "Late",
   today: "Due today",
   upcoming: "Upcoming",
   none: "No next step",
