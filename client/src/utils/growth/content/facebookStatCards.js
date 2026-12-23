@@ -1,27 +1,33 @@
+import { Eye, FileText, Heart, MessageCircle, Share2, ThumbsUp, UserPlus, Users } from "lucide-react";
+
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 export function buildFacebookDashboardStatCards(account, analytics) {
   return [
     {
       id: "followers",
+      icon: Users,
       label: "Page Followers",
       value: formatCompact(account.followers),
       description: "As of today",
     },
     {
       id: "impressions",
+      icon: Eye,
       label: "Page Media Views",
       value: formatCompact(analytics.pageImpressions),
       description: "In selected range",
     },
     {
       id: "engagements",
+      icon: Heart,
       label: "Post Engagements",
       value: formatCompact(analytics.pageEngagements),
       description: "In selected range",
     },
     {
       id: "fan-adds",
+      icon: UserPlus,
       label: "New Follows",
       value: formatCompact(analytics.fanAdds),
       description:
@@ -42,24 +48,28 @@ export function buildFacebookContentStatCards(posts) {
   return [
     {
       id: "posts",
+      icon: FileText,
       label: "Posts",
       value: formatCompact(count),
       description: "In selected range",
     },
     {
       id: "reactions",
+      icon: ThumbsUp,
       label: "Reactions",
       value: formatCompact(likes),
       description,
     },
     {
       id: "comments",
+      icon: MessageCircle,
       label: "Comments",
       value: formatCompact(comments),
       description,
     },
     {
       id: "shares",
+      icon: Share2,
       label: "Shares",
       value: formatCompact(shares),
       description,

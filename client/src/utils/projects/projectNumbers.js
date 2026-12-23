@@ -1,3 +1,5 @@
+import { CalendarClock, CalendarDays, CalendarPlus, CircleCheck, FileText, Hourglass, ListTodo, Pencil, TriangleAlert } from "lucide-react";
+
 import { getDaysLeft, getMonthProgress, getProgressLabel } from "@/utils/projects/monthProgress";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
@@ -28,19 +30,22 @@ export function buildMonthCards(project, posts, today) {
   return [
     {
       id: "done",
+      icon: CircleCheck,
       label: promised > 0 ? "Promised posts done this month" : "Posted this month",
       value: promised > 0 ? `${done} of ${promised}` : posted,
       description: progressText,
     },
-    { id: "scheduled", label: "Scheduled", value: scheduled, description: "Ready to go out this month" },
+    { id: "scheduled", icon: CalendarClock, label: "Scheduled", value: scheduled, description: "Ready to go out this month" },
     {
       id: "in-progress",
+      icon: Hourglass,
       label: "In progress",
       value: monthPosts.length - posted - scheduled,
       description: "Not scheduled yet",
     },
     {
       id: "missing",
+      icon: CalendarPlus,
       label: "Still to plan",
       value: missing,
       description: missing > 0 ? formatMissing(missingTypes) : "Every promised post has a date",
@@ -53,9 +58,9 @@ export function buildCommitmentCards(rows, today) {
   const active = rows.filter(({ project }) => project.is_active);
   const total = (field) => active.reduce((sum, { progress }) => sum + progress[field], 0);
   return [
-    { id: "behind", label: "Projects behind", value: active.filter(({ progress }) => progress.behindBy > 0).length },
-    { id: "done", label: "Promised posts done", value: `${total("done")} of ${total("promised")}` },
-    { id: "days", label: "Days left this month", value: getDaysLeft(today) },
+    { id: "behind", icon: TriangleAlert, label: "Projects behind", value: active.filter(({ progress }) => progress.behindBy > 0).length },
+    { id: "done", icon: CircleCheck, label: "Promised posts done", value: `${total("done")} of ${total("promised")}` },
+    { id: "days", icon: CalendarDays, label: "Days left this month", value: getDaysLeft(today) },
   ];
 }
 
@@ -63,18 +68,18 @@ export function buildCommitmentCards(rows, today) {
 export function buildTaskCards(tasks, now) {
   const open = tasks?.filter((task) => task.status !== "done" && task.status !== "cancelled");
   return [
-    { id: "open", label: "Open tasks", value: open?.length ?? "—" },
-    { id: "late", label: "Late tasks", value: open?.filter((task) => isTaskOverdue(task, now)).length ?? "—" },
-    { id: "done", label: "Done tasks", value: tasks ? countStatus(tasks, "done") : "—" },
+    { id: "open", icon: ListTodo, label: "Open tasks", value: open?.length ?? "—" },
+    { id: "late", icon: CalendarClock, label: "Late tasks", value: open?.filter((task) => isTaskOverdue(task, now)).length ?? "—" },
+    { id: "done", icon: CircleCheck, label: "Done tasks", value: tasks ? countStatus(tasks, "done") : "—" },
   ];
 }
 
 // The headline numbers for a client or a guest: only the posts, not what is behind
 export function buildPostCards(posts) {
   return [
-    { id: "total", label: "Total posts", value: posts.length },
-    { id: "posted", label: "Posted", value: countStatus(posts, "posted") },
-    { id: "scheduled", label: "Scheduled", value: countStatus(posts, "scheduled") },
-    { id: "editing", label: "Editing", value: countStatus(posts, "editing") },
+    { id: "total", icon: FileText, label: "Total posts", value: posts.length },
+    { id: "posted", icon: CircleCheck, label: "Posted", value: countStatus(posts, "posted") },
+    { id: "scheduled", icon: CalendarClock, label: "Scheduled", value: countStatus(posts, "scheduled") },
+    { id: "editing", icon: Pencil, label: "Editing", value: countStatus(posts, "editing") },
   ];
 }

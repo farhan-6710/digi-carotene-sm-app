@@ -1,3 +1,5 @@
+import { Trophy, Wallet } from "lucide-react";
+
 import { StatsCards } from "@/components/shared/StatsCards";
 import { BOARD_SUMMARY_GROUPS, LIKELY_TEXT } from "@/constants/crm/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -16,13 +18,14 @@ export function BoardSummary({ leads, isLoading }) {
       const card = dealTotalsCard(value);
       return {
         id: group.label,
+        icon: Wallet,
         label: `${group.label} (${count})`,
         ...card,
         description: `${card.description}. Likely ${formatDealTotals(weighted)}`,
         descriptionTooltip: LIKELY_TEXT,
       };
     }),
-    { id: "won", label: `Won this month (${won.length})`, ...dealTotalsCard(sumDealValues(won)) },
+    { id: "won", icon: Trophy, label: `Won this month (${won.length})`, ...dealTotalsCard(sumDealValues(won)) },
   ];
 
   return <StatsCards cards={cards} isLoading={isLoading} />;

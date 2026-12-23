@@ -106,7 +106,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Component | When |
 |-----------|------|
 | `DataTable` | every list of records. Details below |
-| `StatsCards` | the headline numbers of a page: `cards: { id, label, value, description, href, delta, deltaLabel, trend }`. A card with `href` can filter a list: `isActive` marks the chosen one |
+| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
 | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |

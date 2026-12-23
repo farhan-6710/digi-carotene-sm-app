@@ -1,3 +1,5 @@
+import { Camera, CircleX, Hourglass } from "lucide-react";
+
 import { StatsCards } from "@/components/shared/StatsCards";
 import { APPROVALS, CONTENTS_SHOW_PARAM } from "@/constants/production-plans/approvals";
 import { isAllApproved, isOpenContent } from "@/utils/production-plans/contentStatus";
@@ -21,6 +23,7 @@ export function PlanWaitingCards({ contents, access, show }) {
     const approved = open.filter((content) => content[name] === "approved").length;
     return {
       id,
+      icon: Hourglass,
       // Short enough for one line in a narrow card, so that all numbers stand at the same height
       label: isOwn ? ownLabel : label,
       value: <span className={isOwn && counts[id] > 0 ? "text-attention-text" : undefined}>{counts[id]}</span>,
@@ -30,9 +33,10 @@ export function PlanWaitingCards({ contents, access, show }) {
 
   const cards = [
     ...approvalCards,
-    { id: "rejected", label: "Rejected", value: counts.rejected, description: "To change, then approve" },
+    { id: "rejected", icon: CircleX, label: "Rejected", value: counts.rejected, description: "To change, then approve" },
     {
       id: "ready",
+      icon: Camera,
       label: "Ready to shoot",
       value: counts.ready,
       description: open.every(isAllApproved) ? "Everything is approved" : `of ${open.length} not shot yet`,

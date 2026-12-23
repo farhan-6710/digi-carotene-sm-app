@@ -1,3 +1,5 @@
+import { Eye, Heart, UserPlus, Users } from "lucide-react";
+
 import { sumPostInteractionTotals } from "@/utils/growth/content/instagramPostMetrics";
 import { formatCompact, monthLabel } from "@/utils/growth/shared/formatters";
 
@@ -28,12 +30,14 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
   return [
     {
       id: "followers",
+      icon: Users,
       label: "Current Followers",
       value: formatCompact(followers),
       description: "As of today",
     },
     {
       id: "engagement",
+      icon: Heart,
       label: "Posts Interactions",
       value: formatCompact(totalEngagement),
       description: interactionDescription,
@@ -41,12 +45,14 @@ export function buildDashboardStatCards(posts, followers, followersGained) {
     },
     {
       id: "reach",
+      icon: Eye,
       label: "Posts Reach",
       value: formatCompact(totalReach),
       description: "In selected range",
     },
     {
       id: "growth",
+      icon: UserPlus,
       label: "Followers Gained",
       value: formatCompact(followersGained),
       description:
