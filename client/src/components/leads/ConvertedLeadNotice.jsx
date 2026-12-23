@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
@@ -10,7 +11,7 @@ export function ConvertedLeadNotice({ lead }) {
   const client = lead.converted_client;
 
   return (
-    <p className="rounded-xl border bg-secondary px-4 py-3 text-secondary-foreground">
+    <FadeIn as="p" className="rounded-xl border bg-secondary px-4 py-3 text-secondary-foreground">
       This lead is a client now
       {client ? ": " : ""}
       {client && !isSalesRole(teamRole) ? (
@@ -21,6 +22,6 @@ export function ConvertedLeadNotice({ lead }) {
         <strong>{client?.client_name}</strong>
       )}
       . Only notes can be added here.
-    </p>
+    </FadeIn>
   );
 }

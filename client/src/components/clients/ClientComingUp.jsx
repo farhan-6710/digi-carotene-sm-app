@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { ClientComingUpRow } from "@/components/clients/ClientComingUpRow";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -25,7 +26,7 @@ export function ClientComingUp({ clientId, plans }) {
   const lateCount = countLatePosts(posts.data ?? [], today);
 
   return (
-    <section className="raised-card">
+    <FadeIn as="section" className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-4 sm:px-5">
         <div>
           <h2 className="section-title">Coming up</h2>
@@ -59,6 +60,6 @@ export function ClientComingUp({ clientId, plans }) {
           ))}
         </ul>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }
