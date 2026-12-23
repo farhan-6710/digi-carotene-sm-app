@@ -3,11 +3,13 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const CLIENTS = "/rest/v1/clients";
+const MEMBERS = "/rest/v1/team_members";
 const LINK_LOGIN = "/rest/v1/rpc/link_profile_by_email";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const BLOOM = { client_name: " Bloom ", email: " Hello@Bloom.CO ", mobile_number: "  " };
 
 const token = await makeToken();
+const saved = (calls) => calls.find((call) => ["POST", "PATCH"].includes(call.method) && call.path.startsWith(CLIENTS))?.body;
 const linkedEmails = (calls) => calls.filter((call) => call.path === LINK_LOGIN).map((call) => call.body.lookup_email);
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
@@ -17,7 +19,7 @@ describe("saving a client", () => {
     const calls = fakeSupabase({ [`POST ${CLIENTS}`]: [201, { id: ID, email: "hello@bloom.co" }] });
     const answer = await send("POST", "/clients", { token, body: BLOOM });
     expect(answer.statusCode).toBe(201);
-    expect(calls[0].body).toEqual({
+    expect(saved(calls)).toEqual({
       client_name: "Bloom",
       email: "hello@bloom.co",
       primary_contact_name: null,
@@ -68,6 +70,17 @@ describe("saving a client", () => {
       expect(answer.json()).toEqual({ error });
     }
     expect(calls).toHaveLength(0);
+  });
+
+  test("refuses the email of a team member, before anything is saved", async () => {
+    for (const [method, address] of [["POST", "/clients"], ["PUT", `/clients/${ID}`]]) {
+      const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: "m1" }]] });
+      const answer = await send(method, address, { token, body: { ...BLOOM, email: "A_B@bloom.co" } });
+      expect(answer.statusCode).toBe(409);
+      expect(answer.json().error).toContain("belongs to a team member");
+      expect(new URL(calls[0].path, "http://supabase").searchParams.get("email")).toBe("ilike.a\\_b@bloom.co");
+      expect(saved(calls)).toBeUndefined();
+    }
   });
 
   test("says when the email is taken", async () => {

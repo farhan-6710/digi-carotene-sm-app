@@ -53,7 +53,7 @@ export function PostForm({ post, onClose, onDelete }) {
             Cancel
           </Button>
         </DialogClose>
-        <Button onClick={save} disabled={!hasRequiredPostFields(form) || isSaving} className="rounded-full">
+        <Button onClick={save} disabled={!hasRequiredPostFields(form) || isSaving}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving..." : "Save Changes"}
         </Button>

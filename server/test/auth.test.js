@@ -83,13 +83,6 @@ describe("signed-in actions", () => {
     expect(answer.json()).toMatchObject({ id: "1", email: "a@b.co" });
   });
 
-  test("a password stays when it is the only way to sign in", async () => {
-    const calls = fakeSupabase({ "/auth/v1/user": [200, { identities: [{ provider: "email" }] }] });
-    const answer = await send("DELETE", "/auth/password", { token: await makeToken() });
-    expect(answer.statusCode).toBe(409);
-    expect(calls).toHaveLength(1);
-  });
-
   test("signing out ends the login everywhere, and works when it has already ended", async () => {
     const calls = fakeSupabase({ "/auth/v1/logout": [403, { error_code: "session_not_found" }] });
     const answer = await send("POST", "/auth/logout", { token: await makeToken() });

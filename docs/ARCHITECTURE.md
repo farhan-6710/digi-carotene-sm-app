@@ -49,12 +49,14 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 | `POST /auth/google`, `/exchange` | give Google's address, then trade its code for a session |
 | `POST /auth/refresh` | renew the login |
 | `GET /auth/user` | the user as Supabase knows them now, with their 2FA status |
-| `POST /auth/password-reset`, `PUT` and `DELETE /auth/password` | email a reset link, set or remove the password |
-| `GET /profile` | the profile with the team role |
+| `POST /auth/password-reset`, `PUT /auth/password` | email a reset link, set or change the password |
+| `GET /profile` | the profile with the team role. The client of an inactive client is left out |
+
+Who gets into which portal: [SECURITY](./SECURITY.md#login).
 
 - `lib/session.js` keeps the user and tokens in `localStorage` and tells every tab about a change. `AuthProvider` follows it, loads the profile with `useQuery`, and empties the query cache when another person signs in.
 - `freshToken()` in `lib/axios.js` is the only place that renews a login. Requests at the same moment share one renewal, and a browser lock lets one tab at a time do it. Only a refused renewal signs out; no connection, a 429 or a server fault keeps the login.
-- **Email links** (sign-up, invite, reset) return tokens after the `#`, so they work on another device. **Google** returns a code that works only in the browser that started the sign-in. `utils/auth/finishAuthLink.js` handles both.
+- **Email links** (sign-up, invite, reset) return tokens after the `#`, so they work on another device. **Google** returns a code that works only in the browser that started the sign-in. `utils/auth/finishAuthLink.js` handles both, and an expired link: the sign-in page shows our own text, never one from the address.
 
 ## Clients and team members
 
@@ -63,6 +65,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 | `GET`, `POST /clients` | list and add clients |
 | `GET`, `PUT`, `DELETE /clients/:id` | one client |
 | `GET /clients/:id/history` | the newest 500 changes to a client |
+| `POST /clients/:id/invite` | email the client a sign-in link for the portal: `{ redirect_to }` |
 | `GET`, `POST /team-members` | list and add team members. `?ids=a,b` returns only those |
 | `GET /team-members/admins` | id and name of the admins, also for the client portal |
 | `GET`, `PUT`, `DELETE /team-members/:id` | one team member |
@@ -375,6 +378,8 @@ On the server, in `server/lib/`:
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers through `toDatabaseAnswer`. Catch it only for a text of your own |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |
 | Link a login after saving an email | `linkLogin` |
+| Refuse an email that the other portal uses | `findEmailProblem` |
+| Email a client a sign-in link | `sendInvite` |
 | Who is signed in | from `signedInUser`: `getTeamMemberId(res.locals)`, null when they are not in the team, `getTeamMember` with the role too, `getClientId` for a client, and `isDeliveryTeam` for the team except sales |
 | Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February) and `isExactTime` from `dates` |
 | Read more than 1,000 rows | `getAllRows` |

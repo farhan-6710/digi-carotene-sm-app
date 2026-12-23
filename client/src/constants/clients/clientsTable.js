@@ -6,13 +6,13 @@ export const CLIENTS_TABLE_BULK_GRID_CLASS = "grid-cols-[minmax(2.5rem,2.5rem)_m
 export const CLIENTS_TABLE_MIN_WIDTH_PX = 1100;
 
 export const CLIENTS_TABLE_COLUMNS = [
-  { label: "CLIENT NAME" },
-  { label: "PRIMARY CONTACT PERSON" },
-  { label: "MOBILE NUMBER" },
-  { label: "WEBSITE" },
-  { label: "ACCOUNT OWNER" },
-  { label: "RETAINER" },
-  { label: "RENEWAL" },
-  { label: "STATUS" },
-  { label: "ACTIONS", align: "right" },
+  { label: "Client name" },
+  { label: "Primary contact person" },
+  { label: "Mobile number" },
+  { label: "Website" },
+  { label: "Account owner" },
+  { label: "Retainer" },
+  { label: "Renewal" },
+  { label: "Status" },
+  { label: "Actions", align: "right" },
 ];

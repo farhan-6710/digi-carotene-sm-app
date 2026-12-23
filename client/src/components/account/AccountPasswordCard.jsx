@@ -3,11 +3,7 @@ import { useState } from "react";
 import { AccountPasswordDialog } from "@/components/account/AccountPasswordDialog";
 import { AccountPanelCard } from "@/components/account/AccountPanelCard";
 import { ACCOUNT_PASSWORD_HINT } from "@/constants/account/accountPassword";
-import {
-  getUserEmail,
-  userCanRemovePassword,
-  userHasPasswordLogin,
-} from "@/utils/auth/authUserDisplay";
+import { getUserEmail, userHasPasswordLogin } from "@/utils/auth/authUserDisplay";
 import { Button } from "@/components/ui/button";
 
 // Shows the sign-in email, with a button to set or change the password
@@ -16,7 +12,6 @@ export function AccountPasswordCard({ user }) {
 
   const email = user?.email ?? "";
   const hasPassword = userHasPasswordLogin(user);
-  const canRemove = userCanRemovePassword(user);
   const displayEmail = getUserEmail(user);
 
   return (
@@ -25,7 +20,7 @@ export function AccountPasswordCard({ user }) {
         <p className="text-sm text-muted-foreground">{ACCOUNT_PASSWORD_HINT}</p>
 
         <div className="mt-4 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             Email
           </p>
           <p className="truncate text-sm font-medium text-foreground">
@@ -34,13 +29,13 @@ export function AccountPasswordCard({ user }) {
         </div>
 
         <div className="mt-4 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             Status
           </p>
           <p
             className={
               hasPassword
-                ? "text-sm font-medium text-status-posted"
+                ? "text-sm font-medium text-status-done"
                 : "text-sm font-medium text-muted-foreground"
             }
           >
@@ -62,7 +57,6 @@ export function AccountPasswordCard({ user }) {
         onOpenChange={setDialogOpen}
         email={email}
         isChange={hasPassword}
-        canRemove={canRemove}
       />
     </>
   );

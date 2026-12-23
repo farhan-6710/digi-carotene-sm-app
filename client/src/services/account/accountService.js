@@ -23,9 +23,3 @@ export async function updatePassword(data) {
   const res = await axios({ url: API_URL.UPDATE_PASSWORD.url, method: API_URL.UPDATE_PASSWORD.type, data });
   return res.data;
 }
-
-// Remove the password login. Returns the updated user
-export async function removePassword() {
-  const res = await axios({ url: API_URL.REMOVE_PASSWORD.url, method: API_URL.REMOVE_PASSWORD.type });
-  return res.data;
-}

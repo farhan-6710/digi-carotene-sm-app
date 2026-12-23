@@ -73,7 +73,7 @@ export function ProjectCommitmentsTable({
               {showRank ? (
                 <span
                   className={cn(
-                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold shadow-2xs",
+                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                     index === 0
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground",

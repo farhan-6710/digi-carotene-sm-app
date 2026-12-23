@@ -46,7 +46,7 @@ export function ReportDateRangePicker({ range, onApply, isLoading }) {
           type="button"
           variant="outline"
           className={cn(
-            "h-11 gap-2.5 rounded-full border-ring/60 bg-card px-5 text-sm font-semibold shadow-sm",
+            "h-11 gap-2.5 rounded-full border-brand/60 bg-card px-5 text-sm font-semibold",
             !range && "text-muted-foreground",
           )}
         >
@@ -55,7 +55,7 @@ export function ReportDateRangePicker({ range, onApply, isLoading }) {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-auto border-muted-foreground/10 p-0 shadow-2xl"
+        className="w-auto border-muted-foreground/10 p-0 shadow-floating"
         align="end"
         onKeyDown={applyOnEnter}
       >
@@ -78,7 +78,6 @@ export function ReportDateRangePicker({ range, onApply, isLoading }) {
           <Button
             type="button"
             size="sm"
-            className="rounded-full"
             onClick={applyRange}
             disabled={!pickedRange?.from || isLoading}
           >

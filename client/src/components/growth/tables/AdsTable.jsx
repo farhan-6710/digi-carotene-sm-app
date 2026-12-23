@@ -32,7 +32,7 @@ export function AdsTable({
   const { buildAdDetailPath } = useGrowthPaths();
   const isGoogle = platform === "google_ads";
   const parentLabel = isGoogle ? "ad group" : "ad set";
-  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "AD" }, { label: "STATUS" }]);
+  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "Ad" }, { label: "Status" }]);
   const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
   const total = isBreakdown ? breakdownNumbers.rows.length : rows.length;
   const breakdownGrid = isBreakdown ? ADS_BREAKDOWN_GRID_CLASS : ADS_TABLE_GRID_CLASS;

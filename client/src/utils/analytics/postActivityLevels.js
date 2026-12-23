@@ -1,5 +1,5 @@
 export const postActivityLevelClasses = {
-  0: "bg-status-muted",
+  0: "bg-muted-foreground",
   1: "bg-contrib-1",
   2: "bg-contrib-2",
   3: "bg-contrib-3",

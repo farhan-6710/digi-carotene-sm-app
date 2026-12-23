@@ -28,7 +28,6 @@ export function BulkDeleteBar({
           type="button"
           variant="outline"
           size="sm"
-          className="h-8 rounded-full"
           disabled={isDeleting}
           onClick={onClear}
         >
@@ -38,7 +37,6 @@ export function BulkDeleteBar({
           type="button"
           variant="destructive"
           size="sm"
-          className="h-8 rounded-full"
           disabled={isDeleting}
           onClick={() => setConfirmOpen(true)}
         >

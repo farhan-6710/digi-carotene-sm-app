@@ -24,7 +24,7 @@ export function ClientProjectsSection({
     projects.length > 0 || devProjects.length > 0 || otherProjects.length > 0;
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
         <div className="text-sm font-semibold">Projects</div>
         <p className="mt-1 text-xs text-muted-foreground">

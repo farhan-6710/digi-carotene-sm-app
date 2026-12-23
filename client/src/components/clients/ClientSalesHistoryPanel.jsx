@@ -22,9 +22,9 @@ export function ClientSalesHistoryPanel({ lead }) {
   const hiddenNotes = allNotes.length - notes.length;
 
   return (
-    <section className="rounded-2xl border border-border bg-card shadow-sm">
+    <section className="rounded-2xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-6 py-5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <p className="text-xs font-semibold text-muted-foreground">
           Sales history
         </p>
         <Link to={buildLeadDetailPath(lead.id)} className="text-sm text-primary hover:underline">

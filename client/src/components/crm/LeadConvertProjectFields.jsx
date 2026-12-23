@@ -7,7 +7,7 @@ export function LeadConvertProjectFields({ values, onFieldChange, memberOptions 
   return (
     <div className="grid gap-2 sm:grid-cols-2">
       <Select value={values.projectType} onValueChange={(value) => onFieldChange("projectType", value)}>
-        <SelectTrigger className="h-9 w-full" aria-label="Project type">
+        <SelectTrigger className="w-full" aria-label="Project type">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="z-[90]">

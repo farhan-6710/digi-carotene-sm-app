@@ -47,13 +47,13 @@ export function TableFilters({
             <Button
               type="button"
               variant="outline"
-              className="w-full rounded-full sm:w-auto"
+              className="w-full sm:w-auto"
               onClick={() => setOpen(true)}
             >
               <ListFilter className="size-4" />
               Filters
               {activeCount > 0 ? (
-                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
+                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
                   {activeCount}
                 </span>
               ) : null}

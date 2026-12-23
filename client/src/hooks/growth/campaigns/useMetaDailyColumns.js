@@ -19,7 +19,7 @@ export function useMetaDailyColumns() {
 
   const metricColumns = columnIds.map((id) => {
     const { label } = META_DAILY_METRIC_COLUMNS.find((column) => column.id === id);
-    return { id, label: label.toUpperCase(), title: label, align: "right", reorderable: true };
+    return { id, label, title: label, align: "right", reorderable: true };
   });
 
   return { metricOptions, selectedColumnIds: columnIds, setColumnIds, moveColumn, metricColumns };

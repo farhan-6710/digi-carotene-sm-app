@@ -10,12 +10,12 @@ export const PROJECTS_TABLE = {
   gridClass: "grid-cols-[minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(9.75rem,1.2fr)_minmax(0,0.55fr)_minmax(0,4.5rem)_minmax(0,2.75rem)]",
   bulkGridClass: "grid-cols-[minmax(2.5rem,2.5rem)_minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(9.75rem,1.2fr)_minmax(0,0.55fr)_minmax(0,4.5rem)_minmax(0,2.75rem)]",
   columns: [
-    { label: "PROJECT" },
-    { label: "CLIENT" },
-    { label: "MANAGER" },
-    { label: "SOCIALS" },
+    { label: "Project" },
+    { label: "Client" },
+    { label: "Manager" },
+    { label: "Socials" },
     { label: "ETA" },
-    { label: "STATUS" },
-    { label: "ACTIONS", align: "right" },
+    { label: "Status" },
+    { label: "Actions", align: "right" },
   ],
 };

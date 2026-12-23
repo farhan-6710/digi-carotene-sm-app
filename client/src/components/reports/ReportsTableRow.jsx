@@ -21,14 +21,14 @@ export function ReportsTableRow({ post, clientName }) {
       </div>
 
       <div className="text-sm text-foreground max-lg:text-xs">
-        <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
+        <span className="font-semibold text-muted-foreground lg:hidden">
           DATE{" "}
         </span>
         {formatReportTableDate(post.to_be_posted_date)}
       </div>
 
-      <div className="font-mono text-sm text-muted-foreground max-lg:text-xs">
-        <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
+      <div className="text-sm text-muted-foreground max-lg:text-xs">
+        <span className="font-semibold text-muted-foreground lg:hidden">
           TIME{" "}
         </span>
         {post.to_be_posted_time}
@@ -46,7 +46,7 @@ export function ReportsTableRow({ post, clientName }) {
       </div>
 
       <div className="text-sm text-muted-foreground max-lg:text-xs">
-        <span className="font-semibold tracking-wider text-muted-foreground lg:hidden">
+        <span className="font-semibold text-muted-foreground lg:hidden">
           POSTED ON{" "}
         </span>
         {formatPostedOn(post.posted_date, post.posted_time)}

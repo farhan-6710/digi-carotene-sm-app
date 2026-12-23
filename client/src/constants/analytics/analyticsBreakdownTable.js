@@ -3,10 +3,10 @@ export const ANALYTICS_BREAKDOWN_GRID_CLASS =
 
 export function buildAnalyticsBreakdownColumns(nameHeader) {
   return [
-    { label: nameHeader.toUpperCase() },
-    { label: "TOTAL", align: "right" },
-    { label: "POSTED", align: "right" },
-    { label: "SCHEDULED", align: "right" },
-    { label: "NOT POSTED", align: "right" },
+    { label: nameHeader },
+    { label: "Total", align: "right" },
+    { label: "Posted", align: "right" },
+    { label: "Scheduled", align: "right" },
+    { label: "Not posted", align: "right" },
   ];
 }

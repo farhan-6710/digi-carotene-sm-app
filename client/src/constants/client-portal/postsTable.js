@@ -5,10 +5,10 @@ export const CLIENT_POSTS_TABLE = {
   emptyMessage: "No posts for your brand yet.",
   gridClass: "grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.7fr)]",
   columns: [
-    { label: "TITLE" },
-    { label: "PROJECT" },
-    { label: "TO BE POSTED ON" },
-    { label: "PLATFORMS" },
-    { label: "STATUS" },
+    { label: "Title" },
+    { label: "Project" },
+    { label: "To be posted on" },
+    { label: "Platforms" },
+    { label: "Status" },
   ],
 };

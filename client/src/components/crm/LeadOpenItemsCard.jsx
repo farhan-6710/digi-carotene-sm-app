@@ -11,7 +11,7 @@ export function LeadOpenItemsCard({ entries, canClose, onCloseEntry }) {
   if (items.length === 0 && !canClose) return null;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+    <section className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
         <h2 className="text-sm font-semibold text-foreground">Up next</h2>
         {total > 0 ? <span className="text-xs text-muted-foreground tabular-nums">{total} open</span> : null}
@@ -39,7 +39,7 @@ export function LeadOpenItemsCard({ entries, canClose, onCloseEntry }) {
                   ) : null}
                 </div>
                 {canClose ? (
-                  <Button type="button" size="xs" variant="outline" onClick={() => onCloseEntry(entry)}>
+                  <Button type="button" size="sm" variant="outline" onClick={() => onCloseEntry(entry)}>
                     Done
                   </Button>
                 ) : null}

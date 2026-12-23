@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
+// A plain text area or field, with the look of Input
 export const formFieldClassName = cn(
-  "mt-2 w-full rounded-lg border border-ring/60 bg-background px-3 py-2 text-sm text-foreground shadow-xs outline-none transition-colors",
-  "placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+  "mt-2 w-full [&:is(input)]:h-10 rounded-md border border-input bg-card px-3 py-2 text-base transition-colors outline-none sm:text-sm",
+  "placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30",
   "disabled:cursor-not-allowed disabled:opacity-50",
-  "dark:border-input dark:bg-muted/40",
 );

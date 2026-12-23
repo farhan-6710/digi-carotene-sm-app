@@ -1,9 +1,10 @@
 import { isId } from "../lib/checkId";
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { isOwnAddress } from "../lib/clientOrigins";
+import { findEmailProblem } from "../lib/findEmailProblem";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/leadContact";
-import { callAuth } from "../lib/supabaseAuth";
+import { sendInvite } from "../lib/sendInvite";
 
 const PROJECT_TYPES = ["social", "ads", "website"];
 const MATCH_LIMIT = 5;
@@ -52,11 +53,6 @@ function findProblem({ existing_client_id, client, project, invite, redirect_to 
   return null;
 }
 
-// Email the client a sign-in link for the portal. The account is made on the first sign-in, and the database links it
-// to the client with the same email. No code challenge: the link opens on their own device
-const sendInvite = (email, redirect_to) =>
-  callAuth(`/otp?${new URLSearchParams({ redirect_to })}`, { data: { email, create_user: true } });
-
 // Turn a won lead into a client, or link it to a client that exists: { existing_client_id, client, project, invite,
 // redirect_to }. One database function does it all and checks who may do it. Then the invite goes out.
 // Answers { client_id, invite_failed }: the client stays when only the invite failed
@@ -65,8 +61,14 @@ export async function convertLead(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { existing_client_id, project, invite, redirect_to } = req.body;
+  const { supabase } = res.locals;
   const client = toClientColumns(req.body.client);
-  const { data: client_id, error } = await res.locals.supabase.rpc("convert_lead_to_client", {
+
+  // A client that exists keeps its own email
+  const emailProblem = existing_client_id ? null : await findEmailProblem(supabase, client.email, "team_members");
+  if (emailProblem) return res.status(409).json({ error: emailProblem });
+
+  const { data: client_id, error } = await supabase.rpc("convert_lead_to_client", {
     p_lead_id: req.params.id,
     p_client: client,
     p_project: project

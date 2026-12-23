@@ -9,7 +9,7 @@ export function ShootBookingStatusBadge({ status }) {
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase",
+        "inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
         SHOOT_BOOKING_STATUS_STYLES[status],
       )}
     >

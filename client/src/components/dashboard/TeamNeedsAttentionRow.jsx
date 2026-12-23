@@ -7,7 +7,7 @@ export function TeamNeedsAttentionRow({ row }) {
   return (
     <Link
       to={row.href}
-      className="block rounded-xl border border-border bg-background/70 px-4 py-3 transition hover:border-ring/50 hover:bg-muted/30"
+      className="block rounded-xl border border-border bg-background/70 px-4 py-3 transition hover:border-brand/50 hover:bg-muted/30"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -19,7 +19,7 @@ export function TeamNeedsAttentionRow({ row }) {
         </div>
         <span
           className={cn(
-            "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+            "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold",
             row.priority === "high" && "bg-destructive/10 text-destructive",
             row.priority === "medium" && "bg-accent/10 text-accent",
             row.priority === "low" && "bg-muted text-muted-foreground",

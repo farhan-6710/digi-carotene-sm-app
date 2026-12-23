@@ -5,10 +5,10 @@ export const CLIENT_PROJECTS_TABLE = {
   emptyMessage: "No projects for your brand yet.",
   gridClass: "grid-cols-[minmax(0,1.1fr)_minmax(0,0.7fr)_minmax(0,0.6fr)_minmax(0,0.8fr)_minmax(0,0.5fr)]",
   columns: [
-    { label: "PROJECT" },
-    { label: "TYPE" },
-    { label: "MANAGER" },
-    { label: "SOCIALS" },
-    { label: "STATUS" },
+    { label: "Project" },
+    { label: "Type" },
+    { label: "Manager" },
+    { label: "Socials" },
+    { label: "Status" },
   ],
 };

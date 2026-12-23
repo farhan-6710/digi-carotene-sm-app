@@ -4,19 +4,19 @@ export const toastStyleByType = {
   success: {
     icon: CircleCheckIcon,
     toastClassName:
-      "border-status-posted/40 bg-card text-foreground shadow-md",
-    iconClassName: "text-status-posted",
+      "border-status-done/40 bg-card text-foreground shadow-floating",
+    iconClassName: "text-status-done",
   },
   error: {
     icon: OctagonXIcon,
     toastClassName:
-      "border-destructive/40 bg-card text-foreground shadow-md",
+      "border-destructive/40 bg-card text-foreground shadow-floating",
     iconClassName: "text-destructive",
   },
   info: {
     icon: InfoIcon,
     toastClassName:
-      "border-primary/30 bg-card text-foreground shadow-md",
+      "border-primary/30 bg-card text-foreground shadow-floating",
     iconClassName: "text-primary",
   },
 };

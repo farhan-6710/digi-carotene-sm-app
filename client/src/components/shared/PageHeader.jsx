@@ -19,7 +19,7 @@ export function PageHeader({
           {hasTitleBlock ? (
             <div className="min-w-0 w-full lg:min-w-72 lg:flex-1">
               {heading ? (
-                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                <h1 className="text-2xl font-semibold md:text-3xl">
                   {heading}
                 </h1>
               ) : null}

@@ -87,7 +87,7 @@ function LegendDots({ data, formatValue }) {
             style={{ backgroundColor: entry.color }}
           />
           <span className="text-muted-foreground">{entry.label}</span>
-          <span className="font-mono font-medium text-foreground">{formatValue(entry.value)}</span>
+          <span className="font-medium text-foreground">{formatValue(entry.value)}</span>
         </div>
       ))}
     </div>

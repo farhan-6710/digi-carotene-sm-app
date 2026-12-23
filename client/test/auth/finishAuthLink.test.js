@@ -36,13 +36,22 @@ describe("finishAuthLink", () => {
     expect(app.getSession()).not.toBeNull();
   });
 
-  test("an expired link signs nobody in, and keeps who was signed in", async () => {
+  test("an expired or used link says so, signs nobody in and keeps who was signed in", async () => {
     const app = await openApp(`${RESET_PAGE}#error=access_denied&error_code=otp_expired&error_description=Expired`);
     app.saveSession(makeSession("before", 3600));
-    expect(app.hasAuthLink()).toBe(false);
-    expect(await app.finishAuthLink()).toEqual({ isRecovery: false, error: null });
+    expect(app.hasAuthLink()).toBe(true);
+    const { isRecovery, error } = await app.finishAuthLink();
+    expect(isRecovery).toBe(false);
+    expect(error.message).toBe("This link has expired or was already used. Sign in, or ask for a new one.");
+    expect(window.location.href).toBe(RESET_PAGE); // a reload does not say it again
     expect(app.refreshSession).not.toHaveBeenCalled();
     expect(app.getSession().access_token).toBe("before-token");
+  });
+
+  test("another error in the address is not taken for an expired link", async () => {
+    const app = await openApp(`${RESET_PAGE}#error=access_denied&error_description=Cancelled`);
+    expect(app.hasAuthLink()).toBe(false);
+    expect(await app.finishAuthLink()).toEqual({ isRecovery: false, error: null });
   });
 
   test("a link comes back into the address only when the server could not be reached", async () => {

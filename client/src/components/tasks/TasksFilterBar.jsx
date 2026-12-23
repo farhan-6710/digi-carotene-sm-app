@@ -96,14 +96,14 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, isLoading 
           disabled={isLoading}
         />
         {hasScope ? (
-          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg border-primary bg-primary/10 text-xs text-primary" onClick={() => list.setTab(DEFAULT_TASK_TAB)}>
+          <Button type="button" variant="outline" size="sm" className="border-primary bg-primary/10 text-primary" onClick={() => list.setTab(DEFAULT_TASK_TAB)}>
             {TASK_TAB_LABELS[list.tab]}
             <X className="size-3.5" aria-label="Remove" />
           </Button>
         ) : null}
       </TableFilters>
       {counts.total > 0 ? (
-        <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={list.clearFilters}>
+        <Button type="button" variant="ghost" size="sm" onClick={list.clearFilters}>
           Clear all
         </Button>
       ) : null}

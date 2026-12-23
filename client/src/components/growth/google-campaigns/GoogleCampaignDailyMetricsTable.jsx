@@ -69,7 +69,7 @@ export function GoogleCampaignDailyMetricsTable({
               <div
                 key={metric.id}
                 className={cn(
-                  "text-right font-mono text-sm text-foreground",
+                  "text-right text-sm text-foreground",
                   metric.id === "conversions" && "text-primary",
                 )}
               >

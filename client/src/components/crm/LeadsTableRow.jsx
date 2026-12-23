@@ -52,7 +52,7 @@ export function LeadsTableRow({
       case "owner":
         return row.owner ? (
           <span className="flex min-w-0 items-center gap-2">
-            <MemberInitialsAvatar name={row.owner.member_name} className="size-6 text-[10px]" />
+            <MemberInitialsAvatar name={row.owner.member_name} className="size-6 text-xs" />
             <span className="truncate">{row.owner.member_name}</span>
           </span>
         ) : muted(null);

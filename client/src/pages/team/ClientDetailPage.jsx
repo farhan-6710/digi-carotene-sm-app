@@ -78,6 +78,7 @@ export function ClientDetailPage() {
         backButton={backButton}
         actions={
           <ClientDetailActions
+            client={client}
             canEdit={can("clients.update")}
             onEdit={() => setIsFormOpen(true)}
             onOpenHistory={() => setIsHistoryOpen(true)}

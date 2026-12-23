@@ -11,7 +11,7 @@ export function PublicFooterLinks() {
   return (
     <>
       <div>
-        <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <h3 className="text-xs font-semibold text-muted-foreground">
           Company
         </h3>
         <ul className="mt-4 space-y-2 text-sm">
@@ -29,7 +29,7 @@ export function PublicFooterLinks() {
       </div>
 
       <div>
-        <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <h3 className="text-xs font-semibold text-muted-foreground">
           Access
         </h3>
         <ul className="mt-4 space-y-2 text-sm">

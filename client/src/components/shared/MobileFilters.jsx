@@ -34,7 +34,6 @@ export function MobileFilters({
         <SheetFooter className="border-t border-border sm:flex-row sm:justify-end">
           <Button
             type="button"
-            className="rounded-full"
             onClick={() => onOpenChange(false)}
           >
             Done

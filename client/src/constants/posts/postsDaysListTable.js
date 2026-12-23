@@ -4,5 +4,5 @@ export const POSTS_DAYS_LIST_TABLE = {
   description: "Each day as a row. Open a day to review its scheduled posts.",
   emptyMessage: "No days in this month.",
   gridClass: "grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,1.4fr)]",
-  columns: [{ label: "DAY" }, { label: "WEEKDAY" }, { label: "POSTS" }, { label: "STATUS MIX" }],
+  columns: [{ label: "Day" }, { label: "Weekday" }, { label: "Posts" }, { label: "Status mix" }],
 };

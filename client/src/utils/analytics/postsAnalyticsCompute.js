@@ -15,7 +15,7 @@ const STATUS_COLORS = {
   changes_suggested: "var(--status-changes-suggested)",
   approved: "var(--status-approved)",
   scheduled: "var(--status-scheduled)",
-  posted: "var(--status-posted)",
+  posted: "var(--status-done)",
 };
 
 export function buildStatusBreakdown(posts) {

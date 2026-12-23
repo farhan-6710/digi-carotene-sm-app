@@ -40,6 +40,16 @@ export async function updateClient(id, data) {
   return res.data;
 }
 
+// Email a client a sign-in link for the portal: { redirect_to }
+export async function inviteClient(id, data) {
+  const res = await axios({
+    url: `${API_URL.INVITE_CLIENT.url}/${id}/invite`,
+    method: API_URL.INVITE_CLIENT.type,
+    data,
+  });
+  return res.data;
+}
+
 // Delete a client
 export async function deleteClient(id) {
   const res = await axios({ url: `${API_URL.DELETE_CLIENT.url}/${id}`, method: API_URL.DELETE_CLIENT.type });

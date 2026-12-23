@@ -12,7 +12,7 @@ Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
 - [ ] The rest of the signed-in check below
 - [ ] 8. When the new site has worked for some days: remove the old site, the edge functions and their secrets ([list](./DEPLOY.md#what-to-remove-after-go-live))
-- [ ] Owner, before step 9: a square logo (1024 × 1024 PNG) for the app icon, the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
+- [ ] Owner, before step 9: the app id (`com.digicarotene.app` is suggested; hard to change after a release), and the sign-in return address in Supabase
 - [ ] 9. Desktop app with Tauri, copied from DayFlow ([how](./DEPLOY.md#desktop-app-after-go-live))
 
 ## The signed-in check
@@ -27,9 +27,9 @@ One round with real logins, on test records and a test Growth account: the datab
 
 **On every list:** open it, add, edit, delete, and bulk delete where the page has it. A delete from a record's own page goes back to the list.
 
-1. [ ] **Sign in:** Google and password; sign up with the new email, and see that the confirmation email arrives; open a reset and an invite email on another device; two tabs; sign out; the Account page. After an hour, Tasks, chat, attachments, Pulse and Growth still work.
-2. [ ] **Clients and team** (A, and one other role): a login linked by email; the second question for a member who still has work; assign and end projects; client history and sales history; the client and member pickers in other areas; the client portal.
-3. [ ] **Projects,** all three kinds (A, M, E): close and reopen; the team after an edit; assign and end from the team member page; M hands a project over; E changes the social links; the project page with its posts; the client portal; the project pickers in posts and tasks.
+1. [ ] **Sign in:** Google and password; sign up with the new email, and see that the confirmation email arrives; open a reset and an invite email on another device, and one of them a second time; sign up twice before confirming, and see if a second email arrives; two tabs; sign out; the Account page. After an hour, Tasks, chat, attachments, Pulse and Growth still work.
+2. [ ] **Clients and team** (A, and one other role): a login linked by email; the [cases of the portals](./EDGE_CASES.md#portal-management): invite a client, change and clear an email, use one from the other list, make a client inactive and active again, the only admin; the second question for a member who still has work; assign and end projects; client history and sales history; the client and member pickers in other areas; the client portal.
+3. [ ] **Projects,** all three kinds (A, M, E): close and reopen; the team after an edit; assign and end from the team member page; M hands a project over; E changes the social links; the project page with its posts; the client portal; the project pickers in posts and tasks; the menus of E and of an editor: Production Planner and Tasks.
 4. [ ] **Posts** (A, M, E): calendar, list, day and post page; several days at once; the status on the dashboard; a backdated post by E, approved and rejected by A and by M; reports, analytics and the client portal still show posts.
 5. [ ] **Production plans and shoots** (A, M, C): content: add, edit, duplicate, delete, each approval by the person who may give it, "Shoot completed", move to posts, the post page of moved content; assign and end from the team member page; C approves content, books and cancels a shoot; A and M edit, complete, cancel and delete one; two people book the same time.
 6. [ ] **Share links** (A, M): copy the link of a project and of a plan twice (the same link) and open both in a private window; a link that was sent out before; no button for anyone else.
@@ -58,10 +58,12 @@ One round with real logins, on test records and a test Growth account: the datab
 
 ## After go-live
 
+- [ ] Clients approve posts, or ask for changes, in the client portal. Today they only read them. Needs a new access rule. After the UI/UX revamp.
 - [ ] CRM Overview: with a period other than "This Month", a number opens a lead list that ignores the dates, so it can show more leads.
+- [ ] Scheduled emails of the old site: daily post digest, daily task digest, sales reminders, overdue follow-ups. They run without a signed-in user, so they need the Supabase service role key, which [RULES](./RULES.md#server) forbids: the owner decides first.
 - [ ] Tasks redesign, step 4: dialogs.
 - [ ] Reduced motion for the Framer Motion transitions.
-- [ ] Brand audience, voice, touch icon, theme colour and share image, `TBD` in the brand manifest.
+- [ ] Brand audience, voice, theme colour and share image, `TBD` in the brand manifest.
 - [ ] Pulse knowledge retrieval (RAG): awaiting a decision ([brief](./product/Pulse_RAG_Manager_Brief.pdf)).
 
 **Later task phases.** Nothing here starts unasked. Spec: [Developer Requirements v1](./product/specs/Digi%20Carotene%20Task%20Management%20-%20Developer%20Requirements%20v1.pdf); where it differs from the app, the app wins.

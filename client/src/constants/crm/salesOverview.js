@@ -38,7 +38,7 @@ export const SALES_TONE_VALUE_CLASS = {
 
 // One card with a thin line between the numbers
 export const SALES_KPI_GRID_CLASS =
-  "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs md:grid-cols-3 xl:grid-cols-6";
+  "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3 xl:grid-cols-6";
 
 export const SALES_TABLE_CLASS = "w-full min-w-[560px] text-sm";
 export const SALES_TH_CLASS = "px-3 py-2 text-right text-xs font-semibold text-muted-foreground first:text-left";

@@ -41,7 +41,7 @@ export function SocialsSelect({
             type="button"
             variant="outline"
             disabled={disabled}
-            className="h-auto w-full justify-between gap-2 rounded-lg border border-ring/60 bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs hover:bg-muted/50 dark:border-input dark:bg-muted/40"
+            className="h-auto w-full justify-between gap-2 border-brand/60 bg-card px-3 py-2 text-sm text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
           >
             <span className="flex flex-wrap items-center gap-1.5">
               {safeValue.length === 0 ? (
@@ -67,7 +67,7 @@ export function SocialsSelect({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-(--radix-popover-trigger-width) border-muted-foreground/10 p-2 shadow-xl"
+          className="w-(--radix-popover-trigger-width) border-muted-foreground/10 p-2 shadow-floating"
           align="start"
         >
           <div className="flex flex-col gap-1">

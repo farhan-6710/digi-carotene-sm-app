@@ -3,7 +3,7 @@ export const projectProfileStatItems = [
   {
     label: "Posted",
     getValue: (stats) => stats.posted,
-    valueClassName: "text-status-posted",
+    valueClassName: "text-status-done",
   },
   {
     label: "Scheduled",

@@ -13,7 +13,7 @@ import {
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 const triggerClassName =
-  "h-auto w-full justify-start gap-2 rounded-lg border border-ring/60 bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs hover:bg-muted/50 dark:border-input dark:bg-muted/40";
+  "h-auto w-full justify-start gap-2 rounded-lg border border-brand/60 bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40";
 
 // A button that shows the chosen day and opens a calendar
 export function DatePicker({
@@ -48,7 +48,7 @@ export function DatePicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="z-100 w-auto border-muted-foreground/10 p-0 shadow-2xl"
+        className="z-100 w-auto border-muted-foreground/10 p-0 shadow-floating"
         align="start"
       >
         <Calendar
@@ -83,8 +83,8 @@ export function DatePicker({
           <Button
             type="button"
             variant="ghost"
-            size="xs"
-            className="h-auto px-2 py-1 text-[11px] text-muted-foreground"
+            size="sm"
+            className="h-auto px-2 py-1 text-muted-foreground"
             onClick={onClear}
             disabled={disabled}
           >

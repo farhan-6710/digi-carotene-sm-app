@@ -6,12 +6,10 @@ import {
   AuthFormAlert,
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { saveUser } from "@/lib/session";
-import { cn } from "@/lib/utils";
 import { updatePassword } from "@/services/account/accountService";
 import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
 import { showToast } from "@/utils/shared/showToast";
@@ -83,7 +81,7 @@ export function ResetPasswordForm() {
 
       <Button
         type="submit"
-        className={cn(authFormStyles.submitButton, "mt-2")}
+        className="mt-2 w-full"
         disabled={isSubmitting || !password || !confirm}
       >
         {isSubmitting ? (

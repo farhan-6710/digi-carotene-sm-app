@@ -66,7 +66,7 @@ export function TaskSavedViewsMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="sm" className="h-8 rounded-lg text-xs">
+          <Button type="button" variant="outline" size="sm">
             <Bookmark aria-hidden="true" />
             Views
           </Button>

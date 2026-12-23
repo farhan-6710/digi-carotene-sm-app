@@ -26,8 +26,8 @@ export function ContentPostsTable({
       description="Individual post metrics for the selected account and period."
       gridClass={gridClass}
       columns={[
-        { label: "POST" },
-        { label: "TYPE" },
+        { label: "Post" },
+        { label: "Type" },
         ...metricColumns.map((metric) => ({
           label: metric.label,
           align: "right",

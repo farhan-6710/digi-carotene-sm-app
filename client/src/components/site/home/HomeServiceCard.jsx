@@ -9,14 +9,14 @@ export function HomeServiceCard({ service, index }) {
   const classes = getResponsiveCardClasses(index);
 
   return (
-    <div className={`relative rounded-2xl border bg-card p-6 shadow-md ${classes.card}`}>
+    <div className={`relative rounded-2xl border bg-card p-6 ${classes.card}`}>
       <div
         className={`flex size-12 shrink-0 items-center justify-center rounded-xl border ${classes.icon}`}
       >
         {/* eslint-disable-next-line react-hooks/static-components -- icon component picked from a fixed map, not created per render */}
         <Icon className="size-6" />
       </div>
-      <h3 className="mt-4 text-xl font-bold tracking-tight text-foreground">
+      <h3 className="mt-4 section-title text-foreground">
         {service.title}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

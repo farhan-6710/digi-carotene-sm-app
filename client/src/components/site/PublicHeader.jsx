@@ -50,7 +50,7 @@ export function PublicHeader() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "border-b border-border/40 bg-background/80 shadow-sm backdrop-blur-md"
+          ? "border-b border-border/40 bg-background/80 backdrop-blur-md"
           : "border-b border-transparent bg-background/40 backdrop-blur-xs"
       }`}
     >

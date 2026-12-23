@@ -18,7 +18,7 @@ export function StatsCards({ cards, isLoading = false }) {
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <TooltipProvider>
-      <div className="grid w-full min-w-0 grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+      <div className="grid w-full min-w-0 grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
         {shown.map((card) => (
           // A link would shimmer as one solid block.
           <StatCard key={card.id} href={isLoading ? undefined : card.href}>

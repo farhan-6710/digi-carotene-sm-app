@@ -1,6 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
+import { findEmailProblem } from "../lib/findEmailProblem";
 import { isFilled } from "../lib/isFilled";
+import { isLastAdmin } from "../lib/isLastAdmin";
 import { linkLogin } from "../lib/linkLogin";
 
 const COLUMNS = "id, member_name, email, mobile_number, team_role, on_leave, created_at, updated_at";
@@ -78,7 +80,11 @@ export async function createTeamMember(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
-  const { data, error } = await supabase.from("team_members").insert(toColumns(req.body)).select(COLUMNS).single();
+  const columns = toColumns(req.body);
+  const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
+  if (emailProblem) return res.status(409).json({ error: emailProblem });
+
+  const { data, error } = await supabase.from("team_members").insert(columns).select(COLUMNS).single();
   if (error) return answerSaveError(error, res);
 
   await linkLogin(supabase, data.email);
@@ -91,9 +97,16 @@ export async function updateTeamMember(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
+  const columns = toColumns(req.body);
+  const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
+  if (emailProblem) return res.status(409).json({ error: emailProblem });
+  if (columns.team_role !== "admin" && (await isLastAdmin(supabase, req.params.id))) {
+    return res.status(409).json({ error: "This is the only admin. Make someone else an admin first." });
+  }
+
   const { data, error } = await supabase
     .from("team_members")
-    .update(toColumns(req.body))
+    .update(columns)
     .eq("id", req.params.id)
     .select(COLUMNS)
     .maybeSingle();

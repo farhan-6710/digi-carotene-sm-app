@@ -46,7 +46,7 @@ export function TaskChat(props) {
   const attachmentsByComment = useMemo(() => groupByComment(attachments ?? []), [attachments]);
 
   return (
-    <div className="flex h-full max-h-[min(40rem,calc(100dvh-12rem))] min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:min-h-[28rem]">
+    <div className="flex h-full max-h-[min(40rem,calc(100dvh-12rem))] min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-border bg-card lg:min-h-[28rem]">
       <TaskChatHeader
         title={title}
         description={description}

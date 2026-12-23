@@ -10,7 +10,7 @@ export function AssistantTypingBubble() {
       aria-label={`${ASSISTANT_NAME} is thinking`}
     >
       <AssistantAvatar />
-      <span className="flex h-10 items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4 shadow-xs">
+      <span className="flex h-10 items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4">
         {[0, 1, 2].map((dot) => (
           <span
             key={dot}

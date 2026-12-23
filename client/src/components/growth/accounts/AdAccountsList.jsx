@@ -19,10 +19,10 @@ export function AdAccountsList({
       description="Connected Meta and Google ad accounts for paid campaign reporting."
       gridClass={AD_ACCOUNTS_GRID_CLASS}
       columns={[
-        { label: "ACCOUNT" },
-        { label: "PLATFORM" },
-        { label: "CLIENT" },
-        { label: "CURRENCY" },
+        { label: "Account" },
+        { label: "Platform" },
+        { label: "Client" },
+        { label: "Currency" },
         { label: "", align: "right" },
       ]}
       isLoading={isLoading}
@@ -46,7 +46,7 @@ export function AdAccountsList({
         >
           <div className="text-sm font-medium text-foreground">
             {account.account_name}
-            <span className="block font-mono text-xs text-muted-foreground">
+            <span className="block text-xs text-muted-foreground">
               {account.ad_account_id}
             </span>
           </div>
@@ -62,8 +62,8 @@ export function AdAccountsList({
           <div className="flex justify-end">
             <Button
               variant="ghost"
-              size="icon"
-              className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
+              size="icon-sm"
+              className="text-muted-foreground hover:text-foreground"
               onClick={() => onEdit(account)}
             >
               <Pencil className="size-3.5" />

@@ -44,7 +44,7 @@ export function DataTable({
   const truncateHeaders = Boolean(contentMinWidthPx);
 
   return (
-    <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+    <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       <DataTableTitleBar
         title={title}
         description={description}

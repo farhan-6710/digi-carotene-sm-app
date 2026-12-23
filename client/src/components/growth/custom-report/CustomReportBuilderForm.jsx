@@ -23,7 +23,7 @@ export function CustomReportBuilderForm({
   onOpenEmail,
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-6 shadow-xs">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="space-y-6">
         <CustomReportKindStep
           values={values}
@@ -55,7 +55,6 @@ export function CustomReportBuilderForm({
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full"
                 onClick={onDownload}
               >
                 Download PDF
@@ -63,7 +62,6 @@ export function CustomReportBuilderForm({
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full"
                 onClick={onOpenEmail}
               >
                 Email PDF
@@ -72,7 +70,6 @@ export function CustomReportBuilderForm({
           ) : null}
           <Button
             type="button"
-            className="rounded-full"
             disabled={isGenerating || accounts.length === 0 || values.selectedAccountIds.length === 0}
             onClick={onGenerate}
           >

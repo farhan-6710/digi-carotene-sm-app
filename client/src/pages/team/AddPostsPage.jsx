@@ -86,7 +86,7 @@ export function AddPostsPage() {
         description={projectName ? `Create and schedule posts for ${projectName}.` : "Create and schedule multiple posts in one go."}
         backButton={<BackLinkButton to={backPath} label={backLabel} />}
         actions={
-          <Button className="rounded-full" onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
+          <Button onClick={save} disabled={!drafts.every((draft) => hasRequiredPostFields(draft.form)) || isSaving}>
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {isSaving ? "Creating..." : drafts.length > 1 ? `Save ${drafts.length} posts` : "Save post"}
           </Button>
@@ -94,7 +94,7 @@ export function AddPostsPage() {
       />
 
       <div className="grid min-h-[28rem] gap-6 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
-        <aside className="rounded-2xl border border-border bg-card p-4 shadow-xs">
+        <aside className="rounded-2xl border border-border bg-card p-4">
           <AddPostsList
             drafts={drafts}
             activeId={activeDraft.id}
@@ -105,7 +105,7 @@ export function AddPostsPage() {
           />
         </aside>
 
-        <section className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
           <PostFormFields form={activeDraft.form} setForm={setActiveForm} disabled={isSaving} lockProject={isProjectLocked} />
         </section>
       </div>

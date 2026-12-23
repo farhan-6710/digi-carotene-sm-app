@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 
-import { RemovePasswordDialog } from "@/components/account/RemovePasswordDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Button } from "@/components/ui/button";
@@ -14,10 +13,9 @@ import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
 import { showToast } from "@/utils/shared/showToast";
 
 // The fields and buttons inside AccountPasswordDialog
-export function AccountPasswordForm({ isChange, canRemove, onDone }) {
+export function AccountPasswordForm({ isChange, onDone }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [isRemoveOpen, setIsRemoveOpen] = useState(false);
 
   // Check and save the new password
   const saveMutation = useMutation({
@@ -67,18 +65,7 @@ export function AccountPasswordForm({ isChange, canRemove, onDone }) {
         </div>
       </div>
 
-      <DialogFooter className="gap-2 sm:justify-between">
-        {canRemove ? (
-          <Button
-            type="button"
-            variant="destructive-outline"
-            className="mr-auto"
-            disabled={isSaving}
-            onClick={() => setIsRemoveOpen(true)}
-          >
-            Remove password
-          </Button>
-        ) : null}
+      <DialogFooter>
         <DialogClose asChild>
           <Button type="button" variant="outline" disabled={isSaving}>
             Cancel
@@ -93,8 +80,6 @@ export function AccountPasswordForm({ isChange, canRemove, onDone }) {
           {isSaving ? "Saving..." : isChange ? "Update password" : "Set password"}
         </Button>
       </DialogFooter>
-
-      <RemovePasswordDialog open={isRemoveOpen} onOpenChange={setIsRemoveOpen} onRemoved={onDone} />
     </>
   );
 }

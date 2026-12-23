@@ -27,7 +27,7 @@ export function LeadDetailHeader({ lead, onOpenDialog }) {
     );
 
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+    <section className="overflow-hidden rounded-xl border border-border bg-card">
       {converted && lead.converted_client ? (
         <p className="border-b border-border bg-primary/10 px-4 py-2 text-sm sm:px-5">
           Converted to {clientLink}. Only notes can be added now.
@@ -39,7 +39,7 @@ export function LeadDetailHeader({ lead, onOpenDialog }) {
           <MemberInitialsAvatar name={lead.name} size="md" className="size-12 text-base" />
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{lead.name}</h1>
+              <h1 className="truncate text-xl font-semibold sm:text-2xl">{lead.name}</h1>
               <LeadStageBadge stage={lead.stage} />
             </div>
             <LeadIdentityLine lead={lead} />

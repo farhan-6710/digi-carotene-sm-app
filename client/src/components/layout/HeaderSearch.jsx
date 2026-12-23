@@ -54,7 +54,7 @@ export function HeaderSearch({
               }
             }}
             placeholder={placeholder}
-            className="h-9 rounded-full border-ring/40 bg-muted/40 pl-9 shadow-none focus-visible:ring-primary/10 dark:focus-visible:ring-primary/50"
+            className="border-brand/40 bg-muted/40 pl-9 shadow-none focus-visible:ring-primary/10 dark:focus-visible:ring-primary/50"
             aria-label={placeholder}
             aria-expanded={showResults}
             aria-controls="header-search-results"
@@ -66,7 +66,7 @@ export function HeaderSearch({
       <PopoverContent
         id="header-search-results"
         align="start"
-        className="w-(--radix-popover-trigger-width) gap-0 overflow-hidden p-0 shadow-lg"
+        className="w-(--radix-popover-trigger-width) gap-0 overflow-hidden p-0 shadow-floating"
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
         <ScrollArea className="max-h-64">

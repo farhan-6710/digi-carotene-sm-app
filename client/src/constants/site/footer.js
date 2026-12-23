@@ -18,9 +18,3 @@ export const socialLinks = [
   { platform: "instagram", href: BRAND.socials.instagram, label: "Instagram" },
   { platform: "linkedin", href: BRAND.socials.linkedin, label: "LinkedIn" },
 ];
-
-export const PUBLIC_INPUT_CLASS =
-  "mt-2 h-10 w-full rounded-lg border border-border/60 bg-background px-3 text-sm text-foreground shadow-xs transition placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:bg-muted/40 dark:border-input";
-
-export const PUBLIC_TEXTAREA_CLASS =
-  "mt-2 w-full rounded-lg border border-border/60 bg-background px-3 py-2 text-sm text-foreground shadow-xs transition placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:bg-muted/40 dark:border-input resize-none";

@@ -16,14 +16,13 @@ export function AddPostsList({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold text-muted-foreground">
           Posts
         </p>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="rounded-full"
           onClick={onAdd}
           disabled={disabled}
         >
@@ -66,8 +65,8 @@ export function AddPostsList({
                 <Button
                   type="button"
                   variant="ghost"
-                  size="icon"
-                  className="m-1 size-8 shrink-0 rounded-lg text-muted-foreground"
+                  size="icon-sm"
+                  className="m-1 shrink-0 text-muted-foreground"
                   onClick={() => onRemove(draft)}
                   disabled={disabled}
                   aria-label={`Remove post ${index + 1}`}

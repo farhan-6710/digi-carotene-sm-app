@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
   const { buildCampaignDetailPath, buildCampaignTabPath } = useGrowthPaths();
   const isGoogle = platform === "google_ads";
-  const objectiveLabel = isGoogle ? "CAMPAIGN TYPE" : "OBJECTIVE";
+  const objectiveLabel = isGoogle ? "Campaign type" : "Objective";
 
   return (
     <DataTable
@@ -21,13 +21,13 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
       description="Spend, gap to benchmark, and learning mode."
       gridClass={CAMPAIGN_TABLE_GRID_CLASS}
       columns={[
-        { label: "CAMPAIGN" },
+        { label: "Campaign" },
         { label: objectiveLabel },
-        { label: "STATUS" },
-        { label: "SPEND", align: "right" },
-        { label: "PRIMARY KPI", align: "right" },
-        { label: "GAP", align: "right" },
-        { label: "LEARNING" },
+        { label: "Status" },
+        { label: "Spend", align: "right" },
+        { label: "Primary KPI", align: "right" },
+        { label: "Gap", align: "right" },
+        { label: "Learning" },
       ]}
       isLoading={false}
       count={rows.length}
@@ -56,7 +56,7 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
           <div>
             <StatusBadge status={row.status} />
           </div>
-          <div className="text-right font-mono text-sm text-foreground">
+          <div className="text-right text-sm text-foreground">
             {formatCurrency(row.spend, currencyCode)}
           </div>
           <CampaignTableKpiCells row={row} currencyCode={currencyCode} />
@@ -67,7 +67,7 @@ export function CampaignTable({ rows, adAccountId, platform, currencyCode }) {
             >
               {row.learningMode ?? "open"}
             </Link>
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
+            <span className="mt-0.5 block text-xs text-muted-foreground">
               CTR {formatPercent(row.ctr)} · {formatCompact(row.conversions)}{" "}
               conv.
             </span>

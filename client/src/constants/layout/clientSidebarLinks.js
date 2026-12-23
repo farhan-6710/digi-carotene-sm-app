@@ -1,11 +1,10 @@
-import { clientMeta, clientNav } from "@/constants/layout/clientNavigation";
+import { clientNav } from "@/constants/layout/clientNavigation";
 import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
+import { BRAND } from "@/constants/shared/brand";
 
 export const clientSidebarLinks = {
   homeLink: "/client-portal/dashboard",
-  initials: clientMeta.userInitials,
-  brandName: clientMeta.name,
-  brandSubtitle: clientMeta.portalLabel,
+  portalLabel: BRAND.portals.client.label,
   nav: clientNav,
   searchPlaceholder: "Search client portal pages...",
   quickAction: {

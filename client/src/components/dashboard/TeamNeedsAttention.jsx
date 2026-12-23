@@ -40,7 +40,7 @@ export function TeamNeedsAttention() {
   );
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+    <div className="rounded-2xl border border-border bg-card p-6">
       <div className="flex items-center justify-between">
         <div className="text-sm font-semibold text-foreground">Needs Attention</div>
         <Link to={TASKS_MANAGEMENT_PATH} className="text-sm font-medium text-primary hover:underline">

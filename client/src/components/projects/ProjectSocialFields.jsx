@@ -16,7 +16,7 @@ export function ProjectSocialFields({
 }) {
   return (
     <div className="border-t border-border/60 pt-4">
-      <span className="mb-3 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+      <span className="mb-3 block text-xs font-bold text-muted-foreground">
         Social Profiles
       </span>
       <div className="grid gap-4 sm:grid-cols-2">

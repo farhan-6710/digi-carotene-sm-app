@@ -27,7 +27,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "space-y-2 rounded-lg border border-border bg-card p-3 text-left shadow-xs hover:bg-muted/60",
+        "space-y-2 rounded-lg border border-border bg-card p-3 text-left hover:bg-muted/60",
         draggable && "cursor-grab active:cursor-grabbing",
         isMoving && "opacity-60",
       )}
@@ -44,7 +44,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
       </Link>
       {onStatusChange ? (
         <Select value={task.status} onValueChange={(next) => onStatusChange(next)}>
-          <SelectTrigger className="h-8 w-full" aria-label="Move to status">
+          <SelectTrigger size="sm" className="w-full" aria-label="Move to status">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="z-[90]">
@@ -59,7 +59,7 @@ export function TaskBoardCard({ task, draggable, isMoving = false, onDragStart, 
         <span className="flex items-center gap-1.5">
           <TaskPriorityBadge priority={task.priority} />
           {people.slice(0, 3).map((person) => (
-            <MemberInitialsAvatar key={person.id} name={person.member_name} className="size-6 text-[10px]" />
+            <MemberInitialsAvatar key={person.id} name={person.member_name} className="size-6 text-xs" />
           ))}
         </span>
       </div>

@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 import { isDuplicateTag, normalizeTagInput } from "@/utils/shared/tagInputUtils";
 
 const containerClassName = cn(
-  "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-ring/60 bg-background px-2 py-1.5 text-sm shadow-xs transition-colors",
-  "focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25",
+  "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-brand/60 bg-background px-2 py-1.5 text-sm transition-colors",
+  "focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/25",
   "dark:border-input dark:bg-muted/40",
 );
 

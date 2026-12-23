@@ -1,6 +1,5 @@
 import { CLIENT_SHOOT_BOOKINGS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { clientGrowthNav } from "@/constants/growth/shared/navigation";
-import { BRAND } from "@/constants/shared/brand";
 import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 
 export const clientNav = [
@@ -30,9 +29,3 @@ export const clientNav = [
   },
   { label: "Account", to: `${CLIENT_PORTAL_BASE_PATH}/account`, icon: "account" },
 ];
-
-export const clientMeta = {
-  name: BRAND.name,
-  portalLabel: BRAND.portals.client.label,
-  userInitials: "DC",
-};

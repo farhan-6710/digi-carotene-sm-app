@@ -17,8 +17,8 @@ export function taskGridStyle(columns, selectable) {
 }
 
 export const taskColumnHeaders = (columns) => [
-  ...columns.map((column) => ({ id: column, label: TASK_COLUMN_LABELS[column].toUpperCase() })),
-  { id: "actions", label: "ACTIONS", align: "right" },
+  ...columns.map((column) => ({ id: column, label: TASK_COLUMN_LABELS[column] })),
+  { id: "actions", label: "Actions", align: "right" },
 ];
 
 // Keeps Title, and the display order of the chooser, whatever was ticked

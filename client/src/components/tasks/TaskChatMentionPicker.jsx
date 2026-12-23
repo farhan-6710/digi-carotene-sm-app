@@ -15,7 +15,7 @@ export function TaskChatMentionPicker({
   if (!activeMention) return null;
 
   return (
-    <div className="absolute inset-x-4 bottom-full z-20 mb-2 overflow-hidden rounded-xl border border-border bg-popover shadow-lg sm:inset-x-5">
+    <div className="absolute inset-x-4 bottom-full z-20 mb-2 overflow-hidden rounded-xl border border-border bg-popover shadow-floating sm:inset-x-5">
       {activeMention.kind === "subtask" ? (
         subtaskOptions.length === 0 ? (
           <p className="px-3 py-2 text-xs text-muted-foreground">
@@ -75,7 +75,7 @@ export function TaskChatMentionPicker({
                     <span
                       key={role}
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase",
+                        "rounded-full px-1.5 py-0.5 text-xs font-semibold",
                         index === highlightIndex
                           ? "bg-primary/15 text-primary"
                           : "bg-muted text-muted-foreground",

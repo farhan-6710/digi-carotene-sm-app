@@ -12,7 +12,7 @@ export function CrmPageHeader({ actionsRef }) {
     <header className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">CRM</h1>
+          <h1 className="text-2xl font-semibold">CRM</h1>
           {active ? <p className="mt-1 text-sm text-muted-foreground">{active.description}</p> : null}
         </div>
         <div ref={actionsRef} className="flex flex-wrap items-center gap-2 empty:hidden" />

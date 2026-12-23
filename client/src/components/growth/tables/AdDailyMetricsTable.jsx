@@ -21,7 +21,7 @@ export function AdDailyMetricsTable({
   breakdownNumbers,
   showDemographicBreakdown = true,
 }) {
-  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "DATE" }]);
+  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "Date" }]);
   const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
   const gridClass = isTwoDimensional ? AD_METRICS_DOUBLE_GRID_CLASS : AD_DAILY_GRID_CLASS;
 

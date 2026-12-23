@@ -21,7 +21,7 @@ export function PostsCalendar({ year, month, selectedDate, postsByDate, onOpenDa
 
   return (
     <TooltipProvider>
-      <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+      <section className="overflow-hidden rounded-xl border border-border bg-card">
         <DataTableTitleBar
           title="Weeks this month"
           description="Open a day or a post."
@@ -30,7 +30,7 @@ export function PostsCalendar({ year, month, selectedDate, postsByDate, onOpenDa
         <div className={TABLE_HORIZONTAL_SCROLL_CLASS}>
         <div style={{ minWidth: minTableWidth }}>
           <div
-            className="grid border-b border-border bg-muted/30 text-[11px] font-medium tracking-wide text-muted-foreground uppercase"
+            className="grid border-b border-border bg-muted/30 text-xs font-medium text-muted-foreground"
             style={{ gridTemplateColumns }}
           >
             <div className="sticky left-0 z-10 border-r border-border bg-card px-4 py-2">
@@ -39,7 +39,7 @@ export function PostsCalendar({ year, month, selectedDate, postsByDate, onOpenDa
             {weeks.map((week) => (
               <div key={week.label} className="px-4 py-2 text-center">
                 <div className="whitespace-nowrap">{week.label}</div>
-                <div className="whitespace-nowrap text-[11px] font-normal text-muted-foreground normal-case">
+                <div className="whitespace-nowrap text-xs font-normal text-muted-foreground">
                   {week.range}
                 </div>
               </div>

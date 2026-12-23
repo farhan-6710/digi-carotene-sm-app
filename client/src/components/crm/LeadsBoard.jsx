@@ -39,7 +39,7 @@ export function LeadsBoard({ leads, isLoading, showClosed, onShowClosedChange, c
       {mobileColumn ? (
         <div className="space-y-3 md:hidden">
           <Select value={mobileColumn.key} onValueChange={(value) => setMobileStage(value)}>
-            <SelectTrigger className="h-11 w-full rounded-xl" aria-label="Stage">
+            <SelectTrigger className="w-full" aria-label="Stage">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

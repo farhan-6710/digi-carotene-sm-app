@@ -30,7 +30,7 @@ export function TeamMemberProjectHistorySection({ assignments }) {
   }, [assignments, selectedDate]);
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-5">
         <div>
           <div className="text-sm font-semibold">Project history</div>

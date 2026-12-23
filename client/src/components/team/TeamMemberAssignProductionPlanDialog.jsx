@@ -76,7 +76,6 @@ export function TeamMemberAssignProductionPlanDialog({ memberId, open, onOpenCha
             </Button>
           </DialogClose>
           <Button
-            className="rounded-full"
             disabled={selectedPlanIds.length === 0 || isSaving}
             onClick={() => assignMutation.mutate()}
           >

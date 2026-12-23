@@ -38,7 +38,7 @@ export function TeamDashboardPage() {
         <PageContent className="space-y-6 lg:col-span-1">
           <TeamTodaysPosts />
           <TeamNeedsAttention />
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+          <div className="rounded-2xl border border-border bg-card p-6">
             <TodoList listClassName={TEAM_DASHBOARD_LIST_MAX_HEIGHT} />
           </div>
         </PageContent>

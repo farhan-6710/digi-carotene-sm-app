@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { removePassword, requestPasswordReset, updatePassword } from "../controllers/accountController";
+import { requestPasswordReset, updatePassword } from "../controllers/accountController";
 import {
   exchangeCode,
   getUser,
@@ -31,6 +31,5 @@ router.post("/password-reset", requestPasswordReset);
 
 // Only for signed-in users
 router.put("/password", requireUser, updatePassword);
-router.delete("/password", requireUser, removePassword);
 
 export default router;

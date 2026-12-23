@@ -33,7 +33,7 @@ export function LeadTimelineItem({
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="text-sm font-medium text-foreground">{entry.title}</p>
             {entry.isOpen ? (
-              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 uppercase dark:text-amber-300">
+              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
                 Open
               </span>
             ) : null}
@@ -63,20 +63,20 @@ export function LeadTimelineItem({
 
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            {authorName ? <MemberInitialsAvatar name={authorName} className="size-5 text-[9px]" /> : null}
+            {authorName ? <MemberInitialsAvatar name={authorName} className="size-5 text-xs" /> : null}
             {authorName}
           </p>
           {editing ? null : (
             <div className="flex items-center gap-1">
-              {canClose ? <Button size="xs" variant="outline" onClick={onClose}>Mark done</Button> : null}
+              {canClose ? <Button size="sm" variant="outline" onClick={onClose}>Mark done</Button> : null}
               <span className="flex items-center gap-1 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
                 {canEditNote ? (
-                  <Button size="icon-xs" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>
+                  <Button size="icon-sm" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>
                     <Pencil />
                   </Button>
                 ) : null}
                 {canDelete ? (
-                  <Button size="icon-xs" variant="ghost" aria-label="Delete entry" className="text-destructive" onClick={onDelete}>
+                  <Button size="icon-sm" variant="ghost" aria-label="Delete entry" className="text-destructive" onClick={onDelete}>
                     <Trash2 />
                   </Button>
                 ) : null}

@@ -11,7 +11,7 @@ export function CompletedTodos({ todos, isOpen, onToggle, onEdit, className }) {
         type="button"
         className={cn(
           "flex w-full items-center gap-2 rounded-lg px-1 py-2.5 text-left",
-          "text-xs font-semibold tracking-wide text-muted-foreground uppercase",
+          "text-xs font-semibold text-muted-foreground",
           "transition-colors hover:bg-muted/40 hover:text-foreground",
         )}
         aria-expanded={isOpen}
@@ -22,7 +22,7 @@ export function CompletedTodos({ todos, isOpen, onToggle, onEdit, className }) {
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1 truncate">Completed</span>
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold tracking-normal text-muted-foreground normal-case tabular-nums">
+        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground tabular-nums">
           {todos.length}
         </span>
       </button>

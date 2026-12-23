@@ -20,7 +20,7 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
               value={mapping[field] === null ? NOT_MAPPED : String(mapping[field])}
               onValueChange={(value) => onChange(field, value === NOT_MAPPED ? null : Number(value))}
             >
-              <SelectTrigger className="mt-1.5 h-10 w-full">
+              <SelectTrigger className="mt-1.5 w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="z-[90]">

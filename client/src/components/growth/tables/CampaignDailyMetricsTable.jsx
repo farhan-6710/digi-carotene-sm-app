@@ -20,7 +20,7 @@ export function CampaignDailyMetricsTable({
   const { metricOptions, selectedColumnIds, setColumnIds, moveColumn, metricColumns } =
     useMetaDailyColumns();
 
-  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "DATE" }]);
+  const mode = getBreakdownTableMode(breakdowns, showDemographicBreakdown, [{ label: "Date" }]);
   const { isBreakdown, isTwoDimensional, leadingColumns, breakdownTitle } = mode;
 
   const metricCount = Math.max(selectedColumnIds.length, 1);

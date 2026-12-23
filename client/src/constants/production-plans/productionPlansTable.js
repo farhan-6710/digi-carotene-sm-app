@@ -6,10 +6,10 @@ export const PRODUCTION_PLANS_TABLE = {
   gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]",
   bulkGridClass: "grid-cols-[minmax(2.5rem,2.5rem)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_5rem]",
   columns: [
-    { label: "PLAN" },
-    { label: "CLIENT" },
-    { label: "SHOOT DATE" },
-    { label: "DELIVERABLES" },
-    { label: "ACTIONS", align: "right" },
+    { label: "Plan" },
+    { label: "Client" },
+    { label: "Shoot date" },
+    { label: "Deliverables" },
+    { label: "Actions", align: "right" },
   ],
 };

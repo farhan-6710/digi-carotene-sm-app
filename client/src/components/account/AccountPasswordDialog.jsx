@@ -11,13 +11,12 @@ import {
 } from "@/components/ui/dialog";
 import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 
-// Sets, changes or removes the password for signing in with email
+// Sets or changes the password for signing in with email
 export function AccountPasswordDialog({
   open,
   onOpenChange,
   email,
   isChange,
-  canRemove,
 }) {
   // Closing while it saves would hide what happened
   const isSaving = useIsMutating({ mutationKey: SAVE_FORM }) > 0;
@@ -43,7 +42,6 @@ export function AccountPasswordDialog({
 
         <AccountPasswordForm
           isChange={isChange}
-          canRemove={canRemove}
           onDone={() => onOpenChange(false)}
         />
       </DialogContent>

@@ -14,7 +14,7 @@ const HELLO = { project_id: PROJECT, body: "  Hello @Sara  ", mentioned_team_mem
 
 const token = await makeToken();
 const signedInAs = ({ team_member_id = null, client_id = null }) => ({
-  [PROFILES]: [200, [{ team_member_id, client_id }]],
+  [PROFILES]: [200, [{ team_member_id, client_id, clients: { is_active: true } }]],
   [PROJECTS]: [200, [{ id: PROJECT }]],
 });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;

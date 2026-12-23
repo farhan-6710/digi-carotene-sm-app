@@ -34,7 +34,7 @@ export function DependencyRow({ link, canRemove }) {
       className={cn("flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm", isRemoving && "opacity-60")}
     >
       <Link to={drawerPath(key)} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">
-        <span className="shrink-0 font-mono text-xs text-muted-foreground">{key}</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{key}</span>
         <span className="truncate text-foreground">{title}</span>
       </Link>
       <TaskStatusBadge status={status} />
@@ -47,8 +47,7 @@ export function DependencyRow({ link, canRemove }) {
         <Button
           type="button"
           variant="ghost"
-          size="icon"
-          className="size-7"
+          size="icon-sm"
           aria-label={`Remove blocker ${key}`}
           onClick={() => removeMutation.mutate()}
         >

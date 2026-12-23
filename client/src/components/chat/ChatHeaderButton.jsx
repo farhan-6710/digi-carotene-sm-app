@@ -25,17 +25,17 @@ export function ChatHeaderButton() {
 
   return (
     <>
-      <Button
+      <Button size="icon"
         type="button"
-        variant="secondary"
-        className="relative size-9 rounded-xl border border-border p-0"
+        variant="outline"
+        className="relative"
         aria-label={mentionCount > 0 ? `Open chats, ${mentionCount} mentions` : label}
         aria-pressed={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
         <MessageCircle className="size-4" aria-hidden="true" />
         {mentionCount > 0 ? (
-          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground">
+          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold leading-none text-primary-foreground">
             {mentionCount > 9 ? "9+" : mentionCount}
           </span>
         ) : null}

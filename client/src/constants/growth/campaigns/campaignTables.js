@@ -8,14 +8,14 @@ export const AD_METRICS_DOUBLE_GRID_CLASS =
   "grid-cols-[0.6fr_0.6fr_repeat(8,minmax(0,0.72fr))]";
 
 export const adMetricColumns = [
-  { label: "SPEND", align: "right" },
-  { label: "IMPRESSIONS", align: "right" },
-  { label: "REACH", align: "right" },
-  { label: "CLICKS", align: "right" },
+  { label: "Spend", align: "right" },
+  { label: "Impressions", align: "right" },
+  { label: "Reach", align: "right" },
+  { label: "Clicks", align: "right" },
   { label: "CTR", align: "right" },
   { label: "CPM", align: "right" },
-  { label: "FREQ.", align: "right" },
-  { label: "CONVERSIONS", align: "right" },
+  { label: "Freq.", align: "right" },
+  { label: "Conversions", align: "right" },
 ];
 
 export const ADS_TABLE_GRID_CLASS =

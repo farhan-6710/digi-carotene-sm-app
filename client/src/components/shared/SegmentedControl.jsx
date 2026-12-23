@@ -15,7 +15,7 @@ export function SegmentedControl({
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-card shadow-xs",
+        "inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-card",
         SEGMENTED_SIZE_CLASS[size].bar,
       )}
     >
@@ -31,7 +31,7 @@ export function SegmentedControl({
             className={cn(
               "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
               SEGMENTED_SIZE_CLASS[size].option,
-              active ? "bg-primary text-primary-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
+              active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {Icon ? <Icon aria-hidden="true" /> : null}

@@ -81,7 +81,7 @@ export function AuthPage() {
         <div className="mb-8 text-center">
           <Link
             to="/"
-            className="text-2xl font-semibold tracking-wider text-muted-foreground uppercase transition hover:text-foreground sm:text-3xl"
+            className="text-2xl font-semibold text-muted-foreground transition hover:text-foreground sm:text-3xl"
           >
             {BRAND.name}
           </Link>

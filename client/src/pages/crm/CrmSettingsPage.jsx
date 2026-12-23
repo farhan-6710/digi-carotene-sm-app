@@ -37,7 +37,7 @@ export function CrmSettingsPage() {
             onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
           />
           {isLoading ? (
-            <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
               <RowsSkeleton rows={5} />
             </section>
           ) : (

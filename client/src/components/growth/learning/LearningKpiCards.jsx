@@ -33,17 +33,17 @@ export function LearningKpiCards({
             onClick={() => onSelect(kpi.key)}
             aria-pressed={selected}
             className={cn(
-              "rounded-xl border bg-card p-5 text-left shadow-xs transition",
+              "rounded-xl border bg-card p-5 text-left transition",
               selected
                 ? "border-primary/50 ring-1 ring-primary/20"
                 : "border-border hover:bg-muted/40",
             )}
           >
-            <p className="truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <p className="truncate text-xs font-semibold text-muted-foreground">
               {kpi.label}
               {kpi.primary ? " · Primary" : ""}
             </p>
-            <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+            <p className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
               {formatKpiValue(kpi.key, kpi.current, currencyCode)}
             </p>
             <p className="mt-2 truncate text-xs text-muted-foreground">

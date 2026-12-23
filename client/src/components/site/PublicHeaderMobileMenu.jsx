@@ -43,7 +43,7 @@ export function PublicHeaderMobileMenu({
           <ThemeModeToggle />
         </div>
 
-        <Button asChild className="w-full justify-center rounded-full">
+        <Button asChild className="w-full">
           <Link to={AUTH_DASHBOARD_LINK.to} className="flex items-center gap-1.5">
             <LayoutDashboard className="size-4" />
             {AUTH_DASHBOARD_LINK.label}

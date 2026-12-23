@@ -9,8 +9,8 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
-- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees and reports together).
-- Invites are only for signed-in team members.
+- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
+- Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
 - Emails: a meeting invite goes only to addresses in `team_members`, read as the person who saves the meeting. A Growth report goes to any address, so only the team except sales may send one (`is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
 - Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
@@ -21,24 +21,30 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 
 ## Login
 
-Supabase Auth, through the server's `/auth` routes: email and password, or Google. The browser keeps the session in `localStorage`.
+Supabase Auth, through the server's `/auth` routes: email and password, or Google. The browser keeps the session in `localStorage`. Everyone signs in on the same page, and the email decides which portal opens. What can go wrong: [EDGE_CASES](./EDGE_CASES.md#portal-management).
 
-1. Sign up or sign in at `/auth`. A trigger creates `profiles` with `role = user`.
-2. `link_profile_by_email` (trigger, plus an RPC fallback) matches the email to `team_members` or `clients`.
-3. The user refreshes (or clicks "Refresh access" on `/user-portal`) and lands in the right portal.
+1. Sign up or sign in at `/auth`, or open an invite. A trigger creates `profiles` with `role = user`.
+2. `link_profile_by_email` looks for the email in `team_members`, then in `clients`, and links the login. It runs for a new login, and each time a team member or client is added or saved.
+3. The user lands in the right portal. Someone who was waiting refreshes, or clicks "Refresh access".
 
 | `profiles.role` | Needs | Lands on |
 |-----------------|-------|----------|
-| `user` | — | `/user-portal` |
+| `user` | — | `/user-portal`, "Access pending" |
 | `team` | `team_member_id` | `/team-portal` |
-| `client` | `client_id` | `/client-portal` |
+| `client` | `client_id`, and the client is active | `/client-portal` |
 
-- Signing out ends the login on every device. An access token that is already out works until it ends (at most an hour).
-- A profile that does not load shows an error with "Try again", never "no access yet".
-- Email confirmation is on (2026-12-17). Keep it on: a new login gets its role by matching its email to the roster.
-- Facebook login is a placeholder; do not wire it to the Business Meta app. Google login uses a separate consumer OAuth app.
-- The Account page sets, changes or removes a password (remove only if another identity remains). Reset uses the Supabase email.
-- Deleting a team member or client resets linked profiles to `role = user`.
+| To do | How | Who |
+|-------|-----|-----|
+| Let a team member in | Add them on the Team page. They sign up with that email, or use Google | admin |
+| Let a client in | Add a portal email, then "Invite to portal" on the client page. They can also sign up themselves | admin, manager |
+| Move access to another email | Change the email of the team member or client | as above |
+| Pause a client's portal | Make the client inactive | admin, manager |
+| Take access away | Delete the team member, or clear the client's portal email | as above |
+
+- Email confirmation is on (2026-12-17). Keep it on: the email gives the access, so it must be proven.
+- Google login uses its own consumer OAuth app.
+- The Account page sets or changes a password. Reset uses the Supabase email.
+- Left out on purpose: one login for both portals, a portal switcher, separate sign-in pages, several logins for one client, invites for team members, and a "send again" button for the confirmation email.
 
 ## Team roles
 
@@ -83,7 +89,8 @@ Everyone also has their tasks, own to-dos and own notifications. Every role exce
 
 - Helpers: `current_team_role()`, `is_delivery_team()` (all but sales), `my_project_ids()`, `my_plan_ids()`.
 - RLS picks rows, not columns. Triggers `guard_assigned_work` (projects, plans) and `guard_plan_item_approvals` limit the columns a role, or a client, may change.
-- `team_members`: only admins write. `profiles`: nobody writes from the browser; `link_profile_by_email` and the delete triggers do.
+- Every client rule goes through `current_profile_client_id()`, which is null while the client is inactive (migration 135).
+- `team_members`: only admins write, and the server keeps at least one admin. `profiles`: nobody writes from the browser; `link_profile_by_email` and the triggers on `team_members` and `clients` do.
 - Shoot bookings: only admin and manager update or delete (delete: migration 134). A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
 - Plan content moves to posts only through a team member, into one of their own projects of the same client. The server checks this.
 - Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch saves as the signed-in user. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.

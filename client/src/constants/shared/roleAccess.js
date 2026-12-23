@@ -34,7 +34,8 @@ export const ROLE_ACCESS = {
     // View assigned projects only (manager or active team seat) — not agency-wide.
     projects: "read",
     posts: "full",
-    productionPlans: "none",
+    // Assigned plans: whoever sees a plan may edit its content, but not the plan itself.
+    productionPlans: "read",
     tasks: "full",
     leads: "none",
     crm: "none",
@@ -46,8 +47,8 @@ export const ROLE_ACCESS = {
     clients: "none",
     projects: "read",
     posts: "read",
-    productionPlans: "none",
-    tasks: "none",
+    productionPlans: "read",
+    tasks: "full",
     leads: "none",
     crm: "none",
     seeAllProjects: false,

@@ -81,7 +81,6 @@ export function TeamMemberAssignProjectDialog({ memberId, open, onOpenChange, ac
             </Button>
           </DialogClose>
           <Button
-            className="rounded-full"
             disabled={selectedProjectIds.length === 0 || isSaving}
             onClick={() => assignMutation.mutate()}
           >

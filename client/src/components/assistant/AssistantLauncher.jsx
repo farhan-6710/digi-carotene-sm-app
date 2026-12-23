@@ -39,18 +39,18 @@ export function AssistantLauncher() {
   return createPortal(
     <Sheet open={open} onOpenChange={setOpen}>
       <Button
-        size="icon-lg"
+        size="icon"
         aria-label={`Open ${ASSISTANT_NAME} (⌘J)`}
         title={`${ASSISTANT_NAME} (⌘J)`}
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 z-40 size-14 rounded-full shadow-lg transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
+        className="fixed right-5 bottom-5 z-40 size-14 shadow-floating transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
       >
         <AssistantLogo className="size-7" active={isBusy} />
       </Button>
 
-      <SheetContent className="w-full gap-0 overflow-hidden bg-background p-0 sm:inset-y-3 sm:right-3 sm:h-auto sm:max-w-md sm:rounded-2xl sm:border sm:shadow-xl">
+      <SheetContent className="w-full gap-0 overflow-hidden bg-background p-0 sm:inset-y-3 sm:right-3 sm:h-auto sm:max-w-md sm:rounded-2xl sm:border sm:shadow-floating">
         <header className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-4 pr-14">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary shadow-xs">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary">
             <AssistantLogo className="size-6" active={isBusy} />
           </span>
           <div className="min-w-0 flex-1">

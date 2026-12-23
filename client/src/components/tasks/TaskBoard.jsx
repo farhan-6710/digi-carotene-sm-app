@@ -40,7 +40,7 @@ export function TaskBoard({ tasks, isLoading, onDropTask, movingId }) {
       </div>
       <div className="space-y-3 md:hidden">
         <Select value={mobileStatus} onValueChange={(value) => setMobileStatus(value)}>
-          <SelectTrigger className="h-11 w-full rounded-xl" aria-label="Status">
+          <SelectTrigger className="w-full" aria-label="Status">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

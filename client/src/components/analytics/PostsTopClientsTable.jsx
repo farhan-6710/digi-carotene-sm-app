@@ -33,7 +33,7 @@ export function PostsTopClientsTable({ clients }) {
           <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <span
               className={cn(
-                "inline-flex size-5 items-center justify-center rounded-full text-[10px] font-bold shadow-2xs",
+                "inline-flex size-5 items-center justify-center rounded-full text-xs font-bold",
                 index === 0
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground",
@@ -45,16 +45,16 @@ export function PostsTopClientsTable({ clients }) {
           </div>
           <div
             className={cn(
-              "text-right font-mono text-sm",
+              "text-right text-sm",
               index === 0 ? "font-semibold text-primary" : "text-foreground",
             )}
           >
             {client.posts}
           </div>
-          <div className="text-right font-mono text-sm text-status-posted">
+          <div className="text-right text-sm text-status-done">
             {client.posted}
           </div>
-          <div className="text-right font-mono text-sm text-status-editing">
+          <div className="text-right text-sm text-status-editing">
             {client.backlogs}
           </div>
         </div>

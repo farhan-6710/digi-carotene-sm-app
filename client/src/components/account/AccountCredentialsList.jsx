@@ -4,14 +4,14 @@ export function AccountCredentialsList({
   specializations,
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-sm">
+    <div className="rounded-2xl border border-border bg-card">
       <div className="border-b border-border px-6 py-5">
         <div className="text-sm font-semibold">Credentials & focus areas</div>
       </div>
 
       <div className="space-y-6 px-6 py-5">
         <div>
-          <div className="text-xs font-semibold tracking-wider text-muted-foreground">
+          <div className="text-xs font-semibold text-muted-foreground">
             SPECIALIZATIONS
           </div>
           <div className="mt-3 flex flex-wrap gap-2">

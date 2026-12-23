@@ -9,7 +9,7 @@ export function ProjectCommitFields({
 }) {
   return (
     <div className="border-t border-border/60 pt-4">
-      <h4 className="mb-3 text-xs font-bold tracking-wider text-muted-foreground uppercase">
+      <h4 className="mb-3 text-xs font-bold text-muted-foreground">
         Committed content
       </h4>
       <div className="grid grid-cols-2 gap-3">

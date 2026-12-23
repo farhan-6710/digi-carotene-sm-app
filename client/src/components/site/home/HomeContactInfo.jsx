@@ -22,7 +22,7 @@ export function HomeContactInfo() {
                 <Icon className="size-5" />
               </div>
               <div>
-                <div className="text-xs font-bold text-muted-foreground uppercase">
+                <div className="text-xs font-bold text-muted-foreground">
                   {detail.label}
                 </div>
                 {detail.href ? (

@@ -6,16 +6,16 @@ import {
   AuthEmailField,
   AuthFormAlert,
 } from "@/components/auth/AuthFormFields";
-import { authFormStyles } from "@/constants/auth/authFormStyles";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { requestPasswordReset } from "@/services/account/accountService";
 
 // Asks for the email and sends a link to choose a new password
 export function ForgotPasswordForm() {
+  const { linkError } = useAuth();
   const [email, setEmail] = useState("");
 
   // Email a link to choose a new password
@@ -43,6 +43,7 @@ export function ForgotPasswordForm() {
           disabled={isSubmitting}
         />
 
+        {resetMutation.isIdle && linkError ? <AuthFormAlert message={linkError} variant="error" /> : null}
         {resetMutation.isError ? <AuthFormAlert message={resetMutation.error.message} variant="error" /> : null}
         {resetMutation.isSuccess ? (
           <AuthFormAlert
@@ -53,7 +54,7 @@ export function ForgotPasswordForm() {
 
         <Button
           type="submit"
-          className={cn(authFormStyles.submitButton, "mt-2")}
+          className="mt-2 w-full"
           disabled={isSubmitting || !email.trim()}
         >
           {isSubmitting ? (

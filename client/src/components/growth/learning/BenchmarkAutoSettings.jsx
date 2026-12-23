@@ -23,7 +23,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
       <div className="grid gap-4 sm:grid-cols-2">
         <LearningFormField label="Method">
           <Select value={method} onValueChange={(value) => onFieldChange("method", value)}>
-            <SelectTrigger className="h-9 w-full" aria-label="Method">
+            <SelectTrigger className="w-full" aria-label="Method">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-[90]">
@@ -35,7 +35,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
         </LearningFormField>
         <LearningFormField label="Window length">
           <Select value={String(window_days)} onValueChange={(value) => onFieldChange("window_days", Number(value))}>
-            <SelectTrigger className="h-9 w-full" aria-label="Window length">
+            <SelectTrigger className="w-full" aria-label="Window length">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-[90]">
@@ -49,7 +49,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, previewStatus }) 
         </LearningFormField>
         <LearningFormField label="Look back">
           <Select value={String(lookback_days)} onValueChange={(value) => onFieldChange("lookback_days", Number(value))}>
-            <SelectTrigger className="h-9 w-full" aria-label="Look back">
+            <SelectTrigger className="w-full" aria-label="Look back">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-[90]">

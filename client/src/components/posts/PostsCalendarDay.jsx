@@ -27,7 +27,7 @@ export function PostsCalendarDay({ date, posts, isSelected, onOpenDay, onOpenPos
     >
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>Date</span>
-        <span className="font-mono">{dateLabel}</span>
+        <span>{dateLabel}</span>
       </div>
 
       <div className="mt-3 flex max-h-[160px] flex-1 flex-col gap-1.5 overflow-y-auto pr-1">

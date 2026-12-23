@@ -16,7 +16,7 @@ export function PostsCalendarPost({ post, onOpenPost }) {
       <TooltipTrigger asChild>
         <button
           type="button"
-          className="flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-3 py-1.5 text-left transition hover:border-ring/50"
+          className="flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-3 py-1.5 text-left transition hover:border-brand/50"
           onClick={(event) => {
             event.stopPropagation();
             onOpenPost(post.id);
@@ -39,7 +39,7 @@ export function PostsCalendarPost({ post, onOpenPost }) {
             {delay?.isDelayed ? (
               <span
                 className={cn(
-                  "pl-4 text-[10px] font-semibold transition-colors",
+                  "pl-4 text-xs font-semibold transition-colors",
                   delay.hours > 24 ? "text-red-500" : "text-amber-500",
                 )}
               >
@@ -48,12 +48,12 @@ export function PostsCalendarPost({ post, onOpenPost }) {
             ) : null}
           </div>
           <div className="flex shrink-0 flex-col items-end gap-0.5">
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               {post.to_be_posted_time}
             </span>
             <span
               className={cn(
-                "text-[11px] font-semibold",
+                "text-xs font-semibold",
                 statusText[post.status],
               )}
             >

@@ -31,7 +31,7 @@ export function BenchmarkTargetCell({
               type="number"
               step="any"
               min={0}
-              className="h-8 w-[4.5rem]"
+              className="h-8.5 w-[4.5rem]"
               placeholder="Min"
               aria-label="Frequency min"
               value={manualValues.frequency_min ?? ""}
@@ -44,7 +44,7 @@ export function BenchmarkTargetCell({
               type="number"
               step="any"
               min={0}
-              className="h-8 w-[4.5rem]"
+              className="h-8.5 w-[4.5rem]"
               placeholder="Max"
               aria-label="Frequency max"
               value={manualValues.frequency_max ?? ""}
@@ -62,7 +62,7 @@ export function BenchmarkTargetCell({
         <Input
           type="number"
           step="any"
-          className="h-8"
+          className="h-8.5"
           value={manualValues[kpiKey] ?? ""}
           onChange={(e) =>
             onManualValuesChange((prev) => withManualValue(prev, kpiKey, e.target.value))

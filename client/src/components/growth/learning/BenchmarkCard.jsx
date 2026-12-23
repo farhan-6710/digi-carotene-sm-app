@@ -14,7 +14,7 @@ export function BenchmarkCard({ view, adAccountId, level, itemId, canApprove, on
   const primaryLabel = kpiLabel(view.kpiConfig.primary_kpi);
 
   return (
-    <div className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-xs">
+    <div className="space-y-3 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="text-sm font-semibold text-foreground">Benchmark</h3>
@@ -39,7 +39,7 @@ export function BenchmarkCard({ view, adAccountId, level, itemId, canApprove, on
             <Button type="button" size="sm" onClick={onEdit}>
               {benchmark ? "Edit benchmark" : "Set benchmark"}
             </Button>
-            <Button type="button" size="sm" variant="outline" className="rounded-full" onClick={onHistory}>
+            <Button type="button" size="sm" variant="outline" onClick={onHistory}>
               History
             </Button>
           </div>

@@ -38,7 +38,7 @@ export function TaskChatMessage({
         isEditing && "ring-2 ring-primary-foreground/40",
       )}
     >
-      <div className={cn("mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px]", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
+      <div className={cn("mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
         <span className="font-semibold">
           {authorLabel}
           {isEditing ? " · Editing" : null}
@@ -49,17 +49,17 @@ export function TaskChatMessage({
             {message.edited_at ? " · edited" : null}
           </span>
           {onReply ? (
-            <Button type="button" variant="ghost" size="icon-xs" disabled={disabled} className={iconBtn} onClick={onReply} aria-label="Reply">
+            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onReply} aria-label="Reply">
               <Reply className="size-3" />
             </Button>
           ) : null}
           {isMine ? (
-            <Button type="button" variant="ghost" size="icon-xs" disabled={disabled} className={iconBtn} onClick={onEdit} aria-label="Edit message">
+            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onEdit} aria-label="Edit message">
               <Pencil className="size-3" />
             </Button>
           ) : null}
           {canDelete ? (
-            <Button type="button" variant="ghost" size="icon-xs" disabled={disabled} className={iconBtn} onClick={onDelete} aria-label="Delete message">
+            <Button type="button" variant="ghost" size="icon-sm" disabled={disabled} className={iconBtn} onClick={onDelete} aria-label="Delete message">
               <Trash2 className="size-3" />
             </Button>
           ) : null}

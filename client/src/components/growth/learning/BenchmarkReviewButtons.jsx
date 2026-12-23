@@ -31,7 +31,6 @@ export function BenchmarkReviewButtons({ benchmark, adAccountId, level, itemId }
         type="button"
         size="sm"
         variant="outline"
-        className="rounded-full"
         disabled={isSaving}
         onClick={() => review("rejected")}
       >

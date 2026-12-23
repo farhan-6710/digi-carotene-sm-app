@@ -34,7 +34,7 @@ export function PostStatusField({
             type="button"
             variant="outline"
             disabled={disabled}
-            className="h-auto w-full justify-between gap-2 rounded-lg border border-ring/60 bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs hover:bg-muted/50 dark:border-input dark:bg-muted/40"
+            className="h-auto w-full justify-between gap-2 border-brand/60 bg-card px-3 py-2 text-sm text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40"
           >
             <span className="flex items-center gap-2">
               <span
@@ -55,7 +55,7 @@ export function PostStatusField({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-[var(--radix-popover-trigger-width)] border-muted-foreground/10 p-1 shadow-xl"
+          className="w-[var(--radix-popover-trigger-width)] border-muted-foreground/10 p-1 shadow-floating"
           align="start"
         >
           <div className="flex flex-col gap-0.5">

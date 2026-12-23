@@ -27,13 +27,13 @@ export function LeadStatusCounts({ leads, isLoading, selectedStages, onStagesCha
   ];
 
   const counts = (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-xs lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-5">
       {cells.map((cell, index) => {
         const isActive = Boolean(cell.status) && cell.status === active;
         const body = (
           <>
             <span className={cn("block text-xs font-medium", isActive ? "text-primary" : "text-muted-foreground")}>{cell.label}</span>
-            <span className="mt-1 block text-2xl font-semibold tracking-tight text-foreground tabular-nums">{cell.value}</span>
+            <span className="mt-1 block text-2xl font-semibold text-foreground tabular-nums">{cell.value}</span>
             <span className="mt-0.5 block truncate text-xs text-muted-foreground">{cell.hint}</span>
           </>
         );

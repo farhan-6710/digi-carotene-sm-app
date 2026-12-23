@@ -14,7 +14,7 @@ export function TodaySections(props) {
       {busy.map((section) => {
         const { icon: Icon, className } = TODAY_SECTION_STYLE[section.id];
         return (
-          <section key={section.id} className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+          <section key={section.id} className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex items-center gap-2.5 border-b border-border px-4 py-2.5 sm:px-5">
               <span className={cn("flex size-7 items-center justify-center rounded-full", className)}>
                 <Icon className="size-3.5" aria-hidden="true" />

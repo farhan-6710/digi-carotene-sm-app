@@ -33,9 +33,9 @@ export function ProductionPlanContentCard(props) {
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         className={cn(
-          "rounded-xl border border-border/80 bg-card shadow-sm",
+          "rounded-xl border border-border/80 bg-card",
           card.isEditing && "ring-1 ring-primary/20",
-          opensLightbox && "cursor-pointer transition hover:border-ring/40 hover:bg-muted/20",
+          opensLightbox && "cursor-pointer transition hover:border-brand/40 hover:bg-muted/20",
         )}
       >
         <ContentCardHeader

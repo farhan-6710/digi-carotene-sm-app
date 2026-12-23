@@ -27,14 +27,14 @@ export function UserPortalPage() {
         <div className="mb-8 text-center">
           <Link
             to="/"
-            className="text-3xl font-semibold tracking-wider text-muted-foreground uppercase transition hover:text-foreground"
+            className="text-3xl font-semibold text-muted-foreground transition hover:text-foreground"
           >
             {BRAND.name}
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
-          <h1 className="text-lg font-semibold tracking-tight">Access pending</h1>
+        <div className="rounded-2xl border border-border bg-card p-6 text-center">
+          <h1 className="text-lg font-semibold">Access pending</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Your account is active, but portal access has not been configured yet.
             Please contact {BRAND.name} to have team or client portal access
@@ -48,7 +48,7 @@ export function UserPortalPage() {
           <div className="mt-6 flex flex-col gap-2">
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               disabled={refreshMutation.isPending}
               onClick={() => refreshMutation.mutate()}
             >

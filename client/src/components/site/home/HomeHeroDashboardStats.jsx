@@ -8,10 +8,10 @@ export function HomeHeroDashboardStats() {
     <>
       <div className="flex items-center justify-between border-b border-border/40 pb-4">
         <div>
-          <div className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+          <div className="text-xs font-bold text-muted-foreground">
             {heroDashboardMeta.eyebrow}
           </div>
-          <div className="mt-1 text-xl font-extrabold tracking-tight text-foreground">
+          <div className="mt-1 text-xl font-extrabold text-foreground">
             {heroDashboardMeta.title}
           </div>
         </div>
@@ -39,15 +39,15 @@ export function HomeHeroDashboardStats() {
               }`}
             >
               <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-[10px] font-bold tracking-wider uppercase">
+                <span className="text-xs font-bold">
                   {stat.label}
                 </span>
                 <Icon
                   className={`size-4 ${isPrimary ? "text-primary" : "text-accent"}`}
                 />
               </div>
-              <div className="mt-2 text-3xl font-extrabold tracking-tight">{stat.value}</div>
-              <div className="mt-1 text-[10px] text-muted-foreground">{stat.sublabel}</div>
+              <div className="mt-2 text-3xl font-extrabold">{stat.value}</div>
+              <div className="mt-1 text-xs text-muted-foreground">{stat.sublabel}</div>
             </div>
           );
         })}

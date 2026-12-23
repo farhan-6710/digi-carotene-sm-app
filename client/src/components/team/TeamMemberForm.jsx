@@ -71,7 +71,7 @@ export function TeamMemberForm({ member, onClose, onDelete }) {
             Cancel
           </Button>
         </DialogClose>
-        <Button onClick={() => saveMutation.mutate()} disabled={!isFilledIn || isSaving} className="rounded-full">
+        <Button onClick={() => saveMutation.mutate()} disabled={!isFilledIn || isSaving}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           {isSaving ? "Saving..." : member ? "Save Changes" : "Add Team Member"}
         </Button>

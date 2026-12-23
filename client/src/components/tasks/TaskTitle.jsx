@@ -32,7 +32,7 @@ export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
   }
 
   return (
-    <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground" aria-busy={isSaving}>
+    <h2 className="flex items-center gap-2 section-title text-foreground" aria-busy={isSaving}>
       {canEdit ? (
         <button type="button" className="cursor-text text-left hover:underline" onClick={() => setDraft(title)}>
           {title}

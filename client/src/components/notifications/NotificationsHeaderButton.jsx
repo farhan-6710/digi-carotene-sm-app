@@ -20,17 +20,17 @@ export function NotificationsHeaderButton() {
   });
 
   return (
-    <Button
+    <Button size="icon"
       asChild
       type="button"
-      variant="secondary"
-      className="relative size-9 rounded-xl border border-border p-0"
+      variant="outline"
+      className="relative"
       aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
     >
       <Link to={NOTIFICATIONS_PATH}>
         <Bell className="size-4" aria-hidden="true" />
         {count > 0 ? (
-          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-semibold text-primary-foreground">
+          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground">
             {count > 9 ? "9+" : count}
           </span>
         ) : null}

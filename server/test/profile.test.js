@@ -23,8 +23,17 @@ describe("the profile", () => {
   });
 
   test("of a client has no team role", async () => {
-    fakeSupabase({ [PROFILES]: [200, [{ ...CLIENT, team_members: null }]] });
+    fakeSupabase({ [PROFILES]: [200, [{ ...CLIENT, team_members: null, clients: { is_active: true } }]] });
     expect((await send("GET", "/profile", { token })).json()).toEqual({ ...CLIENT, team_role: null });
+  });
+
+  test.each([
+    ["the client is inactive", { is_active: false }],
+    ["the database hides the client", null],
+  ])("opens no portal when %s", async (_case, clients) => {
+    fakeSupabase({ [PROFILES]: [200, [{ ...CLIENT, team_members: null, clients }]] });
+    const answer = await send("GET", "/profile", { token });
+    expect(answer.json()).toEqual({ id: USER_ID, role: "user", client_id: null, team_member_id: null, team_role: null });
   });
 
   test("that does not exist is a 404", async () => {

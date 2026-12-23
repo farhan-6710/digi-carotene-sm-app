@@ -28,7 +28,7 @@ export function LeadTimeline({ entries, canEdit, onCloseEntry }) {
     entry.kind === "note" ? canEditNote(entry) : canEdit && entry.group === "activities";
 
   return (
-    <section className="rounded-xl border border-border bg-card shadow-xs">
+    <section className="rounded-xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5 sm:px-5">
         <h2 className="text-sm font-semibold text-foreground">Timeline</h2>
         <SegmentedControl label="Timeline filter" items={filters} value={filter} onChange={setFilter} size="sm" />
@@ -40,7 +40,7 @@ export function LeadTimeline({ entries, canEdit, onCloseEntry }) {
         <div className="space-y-6 p-4 sm:p-5">
           {days.map((day) => (
             <div key={day.key} className="space-y-3">
-              <h3 className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{day.label}</h3>
+              <h3 className="text-xs font-medium text-muted-foreground">{day.label}</h3>
               <ol className="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:bg-border">
                 {day.blocks.map((block) =>
                   block.type === "system" ? (

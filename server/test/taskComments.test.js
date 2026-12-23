@@ -13,7 +13,7 @@ const NOT_FOUND = { error: "Comment not found." };
 
 const token = await makeToken();
 const signedInAs = ({ team_member_id = null, client_id = null }) => ({
-  [PROFILES]: [200, { team_member_id, client_id }],
+  [PROFILES]: [200, { team_member_id, client_id, clients: { is_active: true } }],
   [TASKS]: [200, { id: TASK }],
 });
 const TEAM = { ...signedInAs({ team_member_id: ME }), [`POST ${COMMENTS}`]: [201, { id: ID }] };

@@ -82,7 +82,7 @@ export function ThemeModeToggle({ className }) {
       ref={buttonRef}
       type="button"
       variant="ghost"
-      size="icon-lg"
+      size="icon"
       className={cn(className)}
       aria-label={
         isDarkMode ? "Switch to light theme" : "Switch to dark theme"

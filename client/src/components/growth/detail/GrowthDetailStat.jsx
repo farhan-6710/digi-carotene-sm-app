@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 export function GrowthDetailStat({ label, value, valueClassName, className }) {
   return (
     <div className={className}>
-      <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+      <p className="text-xs font-medium text-muted-foreground">
         {label}
       </p>
       <p
         className={cn(
-          "mt-1 text-2xl font-semibold tracking-tight tabular-nums",
+          "mt-1 text-2xl font-semibold tabular-nums",
           valueClassName,
         )}
       >
