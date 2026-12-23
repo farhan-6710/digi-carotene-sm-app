@@ -8,24 +8,20 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-// ⋯ → History on a lead (E7-S3). Rows come from the detail query
-export function LeadHistorySheet({
-  open,
-  onOpenChange,
-  entries,
-}) {
+// Who changed what on a lead. Show it only while it is open
+export function LeadHistorySheet({ entries, onClose }) {
   const lookups = useAuditValueLookups();
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
-        <SheetHeader className="border-b border-border pr-12">
+    <Sheet open onOpenChange={onClose}>
+      <SheetContent>
+        <SheetHeader>
           <SheetTitle>History</SheetTitle>
           <SheetDescription>Who changed this lead, and when (IST).</SheetDescription>
         </SheetHeader>
-        <ul className="flex-1 divide-y divide-border overflow-y-auto px-4">
+        <ul className="min-h-0 flex-1 divide-y overflow-y-auto px-5">
           {entries.length === 0 ? (
-            <li className="py-8 text-center text-sm text-muted-foreground">No recorded changes yet.</li>
+            <li className="py-8 text-center text-muted-foreground">No changes yet.</li>
           ) : (
             entries.map((entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />)
           )}

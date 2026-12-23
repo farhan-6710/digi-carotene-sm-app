@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Bookmark, BookmarkPlus, Columns3, Download, Ellipsis, Trash2, Upload } from "lucide-react";
 
 import { LeadColumnsSheet } from "@/components/leads/LeadColumnsSheet";
-import { LeadImportDialog } from "@/components/leads/LeadImportDialog";
+import { LeadImportSheet } from "@/components/leads/LeadImportSheet";
 import { LeadSavedViewsSheet } from "@/components/leads/LeadSavedViewsSheet";
 import { SaveLeadViewDialog } from "@/components/leads/SaveLeadViewDialog";
 import { Button } from "@/components/ui/button";
@@ -77,7 +77,7 @@ export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }
         onOpenChange={close}
       />
       {openPart === "columns" ? <LeadColumnsSheet columns={columns} onClose={close} /> : null}
-      <LeadImportDialog open={openPart === "import"} onOpenChange={close} existingLeads={leads} />
+      {openPart === "import" ? <LeadImportSheet existingLeads={leads} onClose={close} /> : null}
     </>
   );
 }

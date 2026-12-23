@@ -2,12 +2,10 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { FormSheet } from "@/components/shared/FormSheet";
 import { LeadConvertFields } from "@/components/leads/LeadConvertFields";
 import { Button } from "@/components/ui/button";
-import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -19,13 +17,14 @@ import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 import { showToast } from "@/utils/shared/showToast";
 
-// The fields and buttons inside LeadConvertDialog. They start from the lead each time it opens
-export function LeadConvertForm({ lead, onClose }) {
+// Makes a client of a won lead, or links it to a client that is already there. Show it only while it is open
+export function LeadConvertSheet({ lead, onClose }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { teamRole } = useAuth();
   const { memberOptions } = useCrmMembers();
-  const [values, setValues] = useState(() => leadToConvertValues(lead));
+  const [savedValues] = useState(() => leadToConvertValues(lead));
+  const [values, setValues] = useState(savedValues);
   const [existingId, setExistingId] = useState(null);
 
   // Find the clients that look like this lead. They are only a hint, so an error shows nothing
@@ -37,14 +36,13 @@ export function LeadConvertForm({ lead, onClose }) {
 
   // Make or link the client using the leads API
   const convertMutation = useMutation({
-    mutationKey: SAVE_FORM,
     mutationFn: () =>
       convertLead(lead.id, {
         ...toConvertData(lead, values, existingId),
         redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
       }),
     onSuccess: ({ client_id, invite_failed }) => {
-      const savedText = existingId ? "Linked to the existing client" : "Lead converted to a client";
+      const savedText = existingId ? "Linked to the client" : "The lead is a client now";
       if (invite_failed) showToast("error", `${savedText}, but the invite could not be sent.`);
       else showToast("success", `${savedText}.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
@@ -59,19 +57,25 @@ export function LeadConvertForm({ lead, onClose }) {
   const isSaving = convertMutation.isPending;
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle>Convert to client</DialogTitle>
-        <DialogDescription>Creates the client from this won lead, in one step.</DialogDescription>
-      </DialogHeader>
+    <FormSheet
+      title="Make it a client"
+      description={`Starts from what is known about ${lead.name}.`}
+      hasUnsavedChanges={existingId !== null || JSON.stringify(values) !== JSON.stringify(savedValues)}
+      isSaving={isSaving}
+      canSave={values.name.trim() !== ""}
+      saveLabel={existingId ? "Link client" : "Create client"}
+      onSave={() => convertMutation.mutate()}
+      onClose={onClose}
+    >
       {matches.length > 0 ? (
-        <div className="space-y-2 rounded-lg border border-border p-3 text-sm">
-          <p>A client with a similar name or contact already exists.</p>
+        <div className="space-y-2 rounded-xl border p-4">
+          <p>There is already a client with a similar name or contact. Link this lead to it?</p>
           {matches.map((match) => (
             <Button
               key={match.id}
               type="button"
               size="sm"
+              aria-pressed={existingId === match.id}
               variant={existingId === match.id ? "default" : "outline"}
               onClick={() => setExistingId(existingId === match.id ? null : match.id)}
             >
@@ -85,15 +89,6 @@ export function LeadConvertForm({ lead, onClose }) {
         onFieldChange={(field, value) => setValues({ ...values, [field]: value })}
         memberOptions={memberOptions}
       />
-      <DialogFooter>
-        <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
-          Cancel
-        </Button>
-        <Button type="button" disabled={isSaving || !values.name.trim()} onClick={() => convertMutation.mutate()}>
-          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
-          {existingId ? "Link client" : "Create client"}
-        </Button>
-      </DialogFooter>
-    </>
+    </FormSheet>
   );
 }

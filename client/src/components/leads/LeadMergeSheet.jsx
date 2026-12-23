@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check } from "lucide-react";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadMergeFieldRows } from "@/components/leads/LeadMergeFieldRows";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FormSheet } from "@/components/shared/FormSheet";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { Button } from "@/components/ui/button";
-import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { SAVE_FORM } from "@/constants/shared/mutationKeys";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeads, mergeLeads } from "@/services/crm/leadsService";
 import { buildMergeFields, findMergeableLeads } from "@/utils/crm/leadMergeUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The search, the choices and the buttons inside LeadMergeDialog
-export function LeadMergeForm({ lead, onClose }) {
+// Merges another lead into this one: find it, then pick which values stay. Show it only while it is open
+export function LeadMergeSheet({ lead, onClose }) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [other, setOther] = useState(null);
@@ -27,7 +25,6 @@ export function LeadMergeForm({ lead, onClose }) {
 
   // Merge the other lead into this one. The server deletes the other one
   const mergeMutation = useMutation({
-    mutationKey: SAVE_FORM,
     mutationFn: () =>
       mergeLeads({ survivor_id: lead.id, other_id: other.id, fields: buildMergeFields(lead, other, picked) }),
     onSuccess: () => {
@@ -40,13 +37,16 @@ export function LeadMergeForm({ lead, onClose }) {
   const isSaving = mergeMutation.isPending;
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle>Merge with…</DialogTitle>
-        <DialogDescription>
-          The other lead is removed and its notes, calls and history move here.
-        </DialogDescription>
-      </DialogHeader>
+    <FormSheet
+      title="Merge with another lead"
+      description={`The notes, calls and history of the other lead move to ${lead.name}. Then the other lead is deleted.`}
+      hasUnsavedChanges={other !== null}
+      isSaving={isSaving}
+      canSave={other !== null}
+      saveLabel="Merge"
+      onSave={() => mergeMutation.mutate()}
+      onClose={onClose}
+    >
       <Input
         value={search}
         onChange={(event) => {
@@ -61,18 +61,24 @@ export function LeadMergeForm({ lead, onClose }) {
       {leadsQuery.isLoadingError ? (
         <ErrorBanner message={leadsQuery.error.message} onRetry={() => void leadsQuery.refetch()} />
       ) : null}
-      <ul className="max-h-40 space-y-1 overflow-y-auto">
+      {leadsQuery.isSuccess && matches.length === 0 ? (
+        <p className="text-muted-foreground">No lead with this name or company.</p>
+      ) : null}
+      <ul className="max-h-60 divide-y overflow-y-auto rounded-xl border empty:hidden">
         {matches.map((match) => (
           <li key={match.id}>
             <button
               type="button"
-              className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted"
+              aria-pressed={other?.id === match.id}
+              className="flex min-h-11 w-full items-center gap-2 px-4 py-2 text-left hover:bg-muted aria-pressed:bg-secondary aria-pressed:font-semibold"
               disabled={isSaving}
               onClick={() => setOther(match)}
             >
-              {match.name}
-              {match.company ? ` · ${match.company}` : ""}
-              {other?.id === match.id ? " · selected" : ""}
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                {match.name}
+                {match.company ? ` · ${match.company}` : ""}
+              </span>
+              {other?.id === match.id ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
             </button>
           </li>
         ))}
@@ -85,15 +91,6 @@ export function LeadMergeForm({ lead, onClose }) {
           onPick={(field, value) => setPicked({ ...picked, [field]: value })}
         />
       ) : null}
-      <DialogFooter>
-        <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
-          Cancel
-        </Button>
-        <Button type="button" disabled={!other || isSaving} onClick={() => mergeMutation.mutate()}>
-          {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
-          Merge
-        </Button>
-      </DialogFooter>
-    </>
+    </FormSheet>
   );
 }

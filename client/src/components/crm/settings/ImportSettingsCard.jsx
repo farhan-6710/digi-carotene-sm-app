@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Upload } from "lucide-react";
 
-import { LeadImportDialog } from "@/components/leads/LeadImportDialog";
+import { LeadImportSheet } from "@/components/leads/LeadImportSheet";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/crm/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -39,7 +39,7 @@ export function ImportSettingsCard() {
           Download template
         </Button>
       </div>
-      <LeadImportDialog open={open} onOpenChange={setOpen} existingLeads={leadsQuery.data ?? NO_LEADS} />
+      {open ? <LeadImportSheet existingLeads={leadsQuery.data ?? NO_LEADS} onClose={() => setOpen(false)} /> : null}
     </CrmSettingsCard>
   );
 }
