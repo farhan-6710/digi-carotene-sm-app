@@ -54,20 +54,6 @@ export const QUALIFIED_STAGES = [
   "won",
 ];
 
-export const STAGE_BADGE_CLASS = {
-  new: "bg-status-scheduled/10 text-status-scheduled",
-  attempting: "bg-status-scheduled/10 text-status-scheduled",
-  contacted: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
-  nurture: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
-  qualified: "bg-status-approved/10 text-status-approved",
-  meeting: "bg-status-approved/10 text-status-approved",
-  proposal_sent: "bg-status-changes-suggested/10 text-status-changes-suggested",
-  negotiation: "bg-status-changes-suggested/10 text-status-changes-suggested",
-  won: "bg-status-done/10 text-status-done",
-  lost: "bg-destructive/10 text-destructive",
-  junk: "bg-muted text-muted-foreground",
-};
-
 const DEFAULT_STAGE_PROBABILITY = {
   new: 5,
   attempting: 10,

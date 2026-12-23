@@ -1,0 +1,89 @@
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
+import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { formatDealValue, formatIstDate, formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
+import { formatPhone } from "@/utils/crm/leadPhoneUtils";
+import { isClosedStage } from "@/utils/crm/leadStageUtils";
+import { RowCheckbox } from "@/components/shared/RowCheckbox";
+import { DataTableRow } from "@/components/shared/DataTableRow";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
+import { cn } from "@/lib/utils";
+import { EmptyCell } from "@/components/shared/EmptyCell";
+import { RowEditButton } from "@/components/shared/RowEditButton";
+
+function muted(value) {
+  return value ? value : <EmptyCell />;
+}
+
+// One lead in the table, with the chosen columns
+export function LeadsTableRow({
+  lead,
+  columns,
+  gridStyle,
+  selected,
+  onToggle,
+  canEdit,
+  onEdit,
+  showDeleted,
+}) {
+  const { picklistLabel } = useCrmConfig();
+
+  const cell = (column, row) => {
+    switch (column) {
+      case "name":
+        return (
+          <div className="flex min-w-0 items-center gap-3">
+            <PersonAvatar name={row.name} className="bg-muted text-muted-foreground" />
+            <div className="min-w-0">
+              <p className="truncate font-medium text-foreground">{row.name}</p>
+              {row.company && row.company !== row.name && !columns.includes("company") ? (
+                <p className="truncate text-xs text-muted-foreground">{row.company}</p>
+              ) : null}
+              {showDeleted ? <p className="text-xs text-destructive">Deleted {formatIstDate(row.deleted_at)}</p> : null}
+            </div>
+          </div>
+        );
+      case "company": return muted(row.company);
+      case "website": return muted(row.website);
+      case "deal_value": return muted(formatDealValue(row));
+      case "phone": return muted(formatPhone(row.phone));
+      case "email": return muted(row.email);
+      case "stage": return <LeadStageLabel stage={row.stage} />;
+      case "owner":
+        return row.owner ? (
+          <span className="flex min-w-0 items-center gap-2">
+            <PersonAvatar name={row.owner.member_name} className="size-6 text-xs" />
+            <span className="truncate">{row.owner.member_name}</span>
+          </span>
+        ) : muted(null);
+      case "next_follow_up": {
+        const overdue = !isClosedStage(row.stage) && isPastDue(row.next_follow_up_at);
+        return row.next_follow_up_at ? (
+          <span className={cn(overdue && "font-semibold text-destructive")}>{formatIstDateTime(row.next_follow_up_at)}</span>
+        ) : muted(isClosedStage(row.stage) ? null : "No next step");
+      }
+      case "last_activity": return muted(formatIstDate(row.last_activity_at));
+      case "source": return muted(picklistLabel("source", row.source));
+      case "industry": return muted(picklistLabel("industry", row.industry));
+      case "created": return formatIstDate(row.created_at);
+    }
+  };
+
+  return (
+    <DataTableRow to={buildLeadDetailPath(lead.id)} className="px-4 py-3 sm:px-5">
+      <div className="grid items-center gap-4 text-sm text-foreground/80" style={gridStyle}>
+        <RowCheckbox checked={selected} onCheckedChange={() => onToggle(lead.id)} ariaLabel={`Select ${lead.name}`} />
+        {columns.map((column) => (
+          <div key={column} className="min-w-0 truncate">
+            {cell(column, lead)}
+          </div>
+        ))}
+        <div className="flex justify-end">
+          {canEdit && !showDeleted ? (
+            <RowEditButton label="Edit lead" onClick={() => onEdit(lead)} />
+          ) : null}
+        </div>
+      </div>
+    </DataTableRow>
+  );
+}

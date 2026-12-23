@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { LeadWinProgress } from "@/components/crm/LeadWinProgress";
+import { LeadWinProgress } from "@/components/leads/LeadWinProgress";
 import { LEAD_ACTIVITY_STATUS_LABELS, LEAD_MEETING_VENUE_LABELS } from "@/constants/crm/leadActivities";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";

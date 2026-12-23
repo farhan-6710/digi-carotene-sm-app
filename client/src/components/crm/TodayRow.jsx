@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { MessageCircle, Phone } from "lucide-react";
 
-import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
@@ -18,7 +18,7 @@ export function TodayRow({ row }) {
           <Link to={buildLeadDetailPath(row.leadId)} className="truncate text-sm font-medium hover:underline">
             {row.name}
           </Link>
-          {row.stage ? <LeadStageBadge stage={row.stage} /> : null}
+          {row.stage ? <LeadStageLabel stage={row.stage} /> : null}
         </div>
         <p className={cn("truncate text-xs", row.overdue ? "font-medium text-destructive" : "text-muted-foreground")}>
           {row.meta}

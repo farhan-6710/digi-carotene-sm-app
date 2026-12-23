@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { BackLink } from "@/components/shared/BackLink";
-import { LeadPageContent } from "@/components/crm/LeadPageContent";
-import { LeadDetailSkeleton } from "@/components/crm/skeletons/LeadDetailSkeleton";
+import { LeadPageContent } from "@/components/leads/LeadPageContent";
+import { LeadDetailSkeleton } from "@/components/leads/LeadDetailSkeleton";
 import { PageContent } from "@/components/layout/PageContent";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";

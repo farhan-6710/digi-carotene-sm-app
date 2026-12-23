@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { SALES_HISTORY_NOTES_LIMIT } from "@/constants/clients/clientAccount";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeadHistory } from "@/services/crm/leadsService";
-import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { formatAuditTime } from "@/utils/settings/auditLogUtils";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -47,7 +47,7 @@ export function ClientSalesHistoryPanel({ lead }) {
                 <ol className="space-y-2">
                   {stages.map((entry) => (
                     <li key={entry.id} className="flex flex-wrap items-center gap-2 text-sm">
-                      <LeadStageBadge stage={entry.to_stage} />
+                      <LeadStageLabel stage={entry.to_stage} />
                       <span className="text-muted-foreground">
                         {entry.changer?.member_name ?? "System"} ·{" "}
                         {formatAuditTime(entry.changed_at)}

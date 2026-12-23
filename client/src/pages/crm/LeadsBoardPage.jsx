@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { BoardSummary } from "@/components/crm/BoardSummary";
-import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
-import { LeadsBoard } from "@/components/crm/LeadsBoard";
-import { LeadsFilterBar } from "@/components/crm/LeadsFilterBar";
-import { LeadsTabs } from "@/components/crm/LeadsTabs";
-import { LeadStageChangeDialog } from "@/components/crm/LeadStageChangeDialog";
+import { BoardSummary } from "@/components/leads/BoardSummary";
+import { LeadFormDialog } from "@/components/leads/LeadFormDialog";
+import { LeadsBoard } from "@/components/leads/LeadsBoard";
+import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
+import { LeadsTabs } from "@/components/leads/LeadsTabs";
+import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
