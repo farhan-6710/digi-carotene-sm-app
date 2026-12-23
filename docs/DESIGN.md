@@ -169,7 +169,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ## Layout, navigation and header
 
-`TeamLayout` and `ClientLayout` pass their links to one `SidebarLayout` (all in `components/layout/`). A page never draws its own navigation, except `PageTabs`.
+`TeamLayout` and `ClientLayout` pass their links to one `SidebarLayout` (all in `components/layout/`). A page never draws its own navigation, except `PageTabs`. A new page starts at the top, and Back returns to the same place on the page before.
 
 | Part | Rules |
 |------|-------|
