@@ -11,7 +11,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar, the initials of a person and the icon boxes of the numbers on the Dashboard.
-- **A little above the page**, as in DayFlow: cards have an edge that catches the light and a soft shadow, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
+- **A little above the page**, as in DayFlow: cards have an edge that catches the light (the text colour, not teal) and a soft shadow, the chosen item of a switch or menu is a raised pill in a `sunken-row`, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
@@ -60,7 +60,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`, and `sunken-row` for the row a raised pill slides in. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
 | Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
@@ -185,7 +185,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
-- **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
+- **Dashboard:** numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 
 ## Motion

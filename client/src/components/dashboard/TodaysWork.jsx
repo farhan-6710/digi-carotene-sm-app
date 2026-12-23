@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { NeedsYou } from "@/components/dashboard/NeedsYou";
+import { PostsOnTime } from "@/components/dashboard/PostsOnTime";
 import { TodayCard } from "@/components/dashboard/TodayCard";
+import { TodoList } from "@/components/todos/TodoList";
 import { DASHBOARD_ROW_CLASS } from "@/constants/dashboard/dashboard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -18,7 +20,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
-// The work of the person looking: what needs you, and today by time
+// The chart and today by time, below it what needs you and your to-dos. On a phone the work comes first and the chart last
 export function TodaysWork() {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
@@ -62,16 +64,9 @@ export function TodaysWork() {
 
   return (
     <div className={DASHBOARD_ROW_CLASS}>
-      <NeedsYou
-        rows={needsYou}
-        parts={[
-          { name: "approvals", query: approvals },
-          { name: "tasks", query: tasks },
-          { name: "posts", query: posts },
-          { name: "production plans", query: plans },
-          { name: "follow-ups", query: sales },
-        ]}
-      />
+      <div className="min-w-0 max-lg:order-last">
+        <PostsOnTime />
+      </div>
       <TodayCard
         rows={todaysRows}
         canUpdatePosts={canUpdatePosts}
@@ -82,6 +77,19 @@ export function TodaysWork() {
           { name: "tasks", query: tasks },
         ]}
       />
+      <div className="min-w-0 max-lg:order-first">
+        <NeedsYou
+          rows={needsYou}
+          parts={[
+            { name: "approvals", query: approvals },
+            { name: "tasks", query: tasks },
+            { name: "posts", query: posts },
+            { name: "production plans", query: plans },
+            { name: "follow-ups", query: sales },
+          ]}
+        />
+      </div>
+      <TodoList isOnDashboard />
     </div>
   );
 }

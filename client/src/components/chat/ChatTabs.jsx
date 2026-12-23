@@ -26,7 +26,7 @@ export function ChatTabs({ activeTab, onTabChange, mentionCount }) {
             aria-pressed={isActive}
             onClick={() => onTabChange(tab.id)}
           >
-            {isActive ? <SlidingTabIndicator id={indicatorId} className="bg-primary" /> : null}
+            {isActive ? <SlidingTabIndicator id={indicatorId} className="raised-button [--face:var(--primary)]" /> : null}
             {tab.label}
             {tab.id === "mentions" && mentionCount > 0 ? (
               <span className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-xs font-semibold text-destructive-foreground">

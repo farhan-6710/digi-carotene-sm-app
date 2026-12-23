@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { Clapperboard } from "lucide-react";
+import { Camera } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
@@ -52,7 +52,7 @@ export function NextShoots() {
 
   return (
     <DashboardCard
-      icon={Clapperboard}
+      icon={Camera}
       title="Next shoots"
       link={<DashboardCardLink to={SHOOTS_PATH}>All shoots</DashboardCardLink>}
       parts={[{ name: "production plans", query: plans }]}

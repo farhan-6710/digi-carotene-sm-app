@@ -22,7 +22,7 @@ export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md border bg-card p-0.75 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md sunken-row p-0.75 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         size === "sm" ? "h-8.5" : "h-10",
       )}
     >
@@ -40,7 +40,7 @@ export function ViewSwitch({ label, items, value, onChange, size = "md" }) {
               isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
-            {isActive ? <SlidingTabIndicator id={indicatorId} radius={7} className="bg-primary" /> : null}
+            {isActive ? <SlidingTabIndicator id={indicatorId} radius={7} className="raised-button [--face:var(--primary)]" /> : null}
             {Icon ? <Icon aria-hidden="true" /> : null}
             {text}
             {count === undefined ? null : <span className="tabular-nums">{count}</span>}
