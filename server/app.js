@@ -43,6 +43,7 @@ import taskDependencies from "./routes/taskDependencies";
 import taskSavedViews from "./routes/taskSavedViews";
 import tasks from "./routes/tasks";
 import teamMembers from "./routes/teamMembers";
+import today from "./routes/today";
 import todos from "./routes/todos";
 
 // The whole server without its port, so the tests use the same one
@@ -82,6 +83,7 @@ app.use("/shoot-bookings", shootBookings);
 app.use("/messages", messages);
 app.use("/chats", chats);
 app.use("/notifications", notifications);
+app.use("/today", today);
 app.use("/todos", todos);
 app.use("/assignment-rules", assignmentRules);
 app.use("/assistant", assistant);
