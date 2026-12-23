@@ -17,9 +17,9 @@ export function GrowthRefetchModal({
   label,
   onCancel,
   footnote,
-  title = "Refreshing account data",
-  description = "Pulling the last 90 days and updating this account. This can take a few minutes — please keep this tab open.",
-  cancelLabel = "Cancel refetch",
+  title = "Updating the numbers",
+  description = "The last 90 days are loaded again. This can take a few minutes. Keep this tab open.",
+  cancelLabel = "Cancel",
 }) {
   return (
     <Dialog open={open} onOpenChange={() => undefined}>

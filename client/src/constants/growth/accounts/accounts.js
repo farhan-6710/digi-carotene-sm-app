@@ -1,9 +1,4 @@
-import { FacebookIcon, GoogleIcon } from "@/constants/shared/socialIcons";
-
-export const platformOptions = [
-  { value: "instagram", label: "Instagram" },
-  { value: "facebook", label: "Facebook" },
-];
+import { FacebookIcon, GoogleIcon, InstagramIcon } from "@/constants/shared/socialIcons";
 
 export const currencyOptions = [
   { value: "INR", label: "INR — Indian Rupee" },
@@ -28,14 +23,46 @@ export const emptyAdForm = {
 };
 
 export const ACCOUNT_SYNC_CANCELLED_MESSAGE =
-  "Sync cancelled. The account may still be saved — use Refetch to finish later.";
+  "Cancelled. If the account is in the list already, load its numbers from there.";
 
-// Icon per ad platform in the connect dialog's switch
+export const FOLLOWER_DAYS_NOTE = "Instagram gives new followers for the last 30 days only.";
+
+export const ORGANIC_PLATFORM_ICON = {
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+};
+
+// Icon per ad platform in the switch of the form
 export const AD_PLATFORM_ICON = {
   meta_ads: FacebookIcon,
   google_ads: GoogleIcon,
 };
 
-export const AD_ACCOUNTS_GRID_CLASS = "grid-cols-[1.4fr_1fr_1.1fr_0.8fr_0.5fr]";
+export const ACCOUNT_ICON = { ...ORGANIC_PLATFORM_ICON, ...AD_PLATFORM_ICON };
 
-export const ORGANIC_ACCOUNTS_GRID_CLASS = "grid-cols-[1.4fr_1fr_1fr_0.8fr_0.5fr]";
+export const ACCOUNT_KIND_LABEL = {
+  instagram: "Instagram",
+  facebook: "Facebook Page",
+  meta_ads: "Meta ads",
+  google_ads: "Google ads",
+};
+
+// The list says that numbers are old after this many days
+export const OLD_NUMBERS_DAYS = 7;
+
+export const ACCOUNTS_GRID_CLASS =
+  "grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.8fr)_4rem]";
+
+export const ACCOUNTS_COLUMNS = [
+  { label: "Account" },
+  { label: "Client" },
+  { label: "Numbers" },
+  { label: "Actions", align: "right" },
+];
+
+// What is wrong with an account and what to do about it. Old numbers say how old they are in place of a hint
+export const ACCOUNT_PROBLEMS = {
+  "no-numbers": { label: "No numbers yet", hint: "Load them, then the results show this account.", button: "Load numbers" },
+  "no-client": { label: "No client", hint: "The client can't see these numbers.", button: "Choose client" },
+  "old-numbers": { label: "Old numbers", button: "Update numbers" },
+};

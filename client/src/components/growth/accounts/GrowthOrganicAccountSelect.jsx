@@ -1,68 +1,43 @@
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
-import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
-import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/growthPlatforms";
+import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
+import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
+import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
 
-// Chooses the Instagram or Facebook account of the page
+// Chooses the account of the page, from those on the same platform. SocialMediaControls chooses the platform
 export function GrowthOrganicAccountSelect() {
-  const {
-    accounts,
-    accountId,
-    setAccountId,
-    isLoading,
-  } = useGrowthSelectedOrganicAccount();
+  const { accounts, activeAccount, accountId, setAccountId } = useGrowthSelectedOrganicAccount();
   const [searchParams] = useSearchParams();
+  const { platform } = activeAccount;
 
-  const options = useMemo(() => {
-    const sorted = [...accounts].sort((a, b) => {
-      const platformDiff =
-        ORGANIC_PLATFORM_ORDER.indexOf(a.platform) -
-        ORGANIC_PLATFORM_ORDER.indexOf(b.platform);
-      if (platformDiff !== 0) return platformDiff;
-      return a.account_name.localeCompare(b.account_name);
-    });
+  const options = useMemo(
+    () =>
+      accounts
+        .filter((account) => account.platform === platform)
+        .toSorted((a, b) => a.account_name.localeCompare(b.account_name))
+        .map((account) => ({ value: account.id, label: account.account_name })),
+    [accounts, platform],
+  );
 
-    return sorted.map((account) => {
-      const platformName = PLATFORM_LABEL[account.platform];
-      return {
-        value: account.id,
-        label: account.account_name,
-        group: platformName,
-        badge: (
-          <span className={PLATFORM_TEXT_CLASS[account.platform]}>
-            {platformName}
-          </span>
-        ),
-      };
-    });
-  }, [accounts]);
-
-  // When selection comes from sessionStorage (nav dropped `?account=`), put it
-  // back in the URL so this page stays shareable / refreshable.
+  // The sidebar links have no ?account=. Put the remembered one back, so the address can be shared
   useEffect(() => {
-    if (!accountId) return;
-    if (searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM) === accountId) return;
-    setAccountId(accountId);
+    if (searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM) !== accountId) setAccountId(accountId);
   }, [accountId, searchParams, setAccountId]);
 
   return (
-    <div className="w-full sm:w-72">
+    <div className="min-w-0 flex-1 sm:max-w-72 [&_input]:truncate">
       <ComboBox
         value={accountId}
         onChange={(next) => {
           if (next) setAccountId(next);
         }}
         options={options}
-        isLoading={isLoading}
-        placeholder="Search accounts..."
-        listTitle="Organic accounts"
-        emptyMessage="No organic accounts connected yet."
-        noMatchMessage="No matching accounts found."
+        placeholder="Search accounts"
+        listTitle={`${PLATFORM_LABEL[platform]} accounts`}
+        noMatchMessage="No account with this name."
         mode="value"
-        disabled={options.length === 0 && !isLoading}
       />
     </div>
   );

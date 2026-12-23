@@ -1,71 +1,91 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { CircleAlert, Link2, Megaphone, Share2 } from "lucide-react";
 
-import { AdAccountFormDialog } from "@/components/growth/accounts/AdAccountFormDialog";
-import { AdAccountsList } from "@/components/growth/accounts/AdAccountsList";
-import { OrganicAccountFormDialog } from "@/components/growth/accounts/OrganicAccountFormDialog";
-import { OrganicAccountsList } from "@/components/growth/accounts/OrganicAccountsList";
-import { PageContent } from "@/components/layout/PageContent";
+import { AccountsTable } from "@/components/growth/accounts/AccountsTable";
+import { AdAccountFormSheet } from "@/components/growth/accounts/AdAccountFormSheet";
+import { ConnectAccountMenu } from "@/components/growth/accounts/ConnectAccountMenu";
+import { OrganicAccountFormSheet } from "@/components/growth/accounts/OrganicAccountFormSheet";
+import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { StatsCards } from "@/components/shared/StatsCards";
+import { CONNECTED_ACCOUNTS_PATH } from "@/constants/routes/settingsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { filterAccountRows, toAccountRows } from "@/utils/growth/accounts/accountRows";
 
-// The list of connected organic accounts and the list of ad accounts
+// The cards above the list. A click shows only those accounts
+const CARDS = [
+  { id: "all", icon: Link2, label: "All accounts" },
+  { id: "social", icon: Share2, label: "Social media" },
+  { id: "ads", icon: Megaphone, label: "Ads" },
+  { id: "problems", icon: CircleAlert, label: "Need attention" },
+];
+
+// Which accounts are connected for which client, and which of them have a problem
 export function ConnectedAccountsPage() {
-  // The open dialogs. No account means a new one
-  const [isOrganicOpen, setIsOrganicOpen] = useState(false);
-  const [editingOrganic, setEditingOrganic] = useState(null);
-  const [isAdOpen, setIsAdOpen] = useState(false);
-  const [editingAd, setEditingAd] = useState(null);
+  const [show] = useUrlParam("show", "all", CARDS.map((card) => card.id));
+  // The open form: { kind, account, clientName }. No account connects a new one
+  const [openForm, setOpenForm] = useState(null);
+  const { refetchOrganic, refetchAd, modalProps } = useAccountRefetch();
 
-  // Fetch both lists using the Growth API
-  const organic = useQuery({ queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(), queryFn: () => fetchOrganicAccounts() });
+  // Fetch both kinds of accounts, and the clients for their names
+  const social = useQuery({ queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(), queryFn: () => fetchOrganicAccounts() });
   const ads = useQuery({ queryKey: QUERY_KEYS.AD_ACCOUNTS(), queryFn: () => fetchAdAccounts() });
+  const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
 
-  const openOrganic = (account) => {
-    setEditingOrganic(account);
-    setIsOrganicOpen(true);
-  };
-  const openAd = (account) => {
-    setEditingAd(account);
-    setIsAdOpen(true);
-  };
+  const failed = [social, ads, clients].filter((query) => query.isError);
+  const isLoading = social.isPending || ads.isPending || clients.isPending;
+  const rows = toAccountRows({
+    social: social.data ?? [],
+    ads: ads.data ?? [],
+    clientNames: new Map((clients.data ?? []).map((client) => [client.id, client.client_name])),
+  });
 
+  // Whether a card needs a list that did not load. Then its number is unknown, and its accounts are not shown
+  const isMissing = (cardId) => (cardId !== "ads" && !social.data) || (cardId !== "social" && !ads.data);
+  const cards = CARDS.map((card) => ({
+    ...card,
+    value: isMissing(card.id) ? "—" : filterAccountRows(rows, card.id).length,
+    href: card.id === "all" ? CONNECTED_ACCOUNTS_PATH : `${CONNECTED_ACCOUNTS_PATH}?show=${card.id}`,
+    isActive: card.id === show,
+  }));
+
+  const FormSheet = openForm?.kind === "ads" ? AdAccountFormSheet : OrganicAccountFormSheet;
   return (
-    <PageContent>
-      <PageHeader
-        heading="Settings"
-        description="Connect and manage the organic profiles and ad accounts used across reports."
-      />
-
-      <SettingsTabs activeId="connected-accounts" />
-
-      {organic.isError ? (
-        <ErrorBanner message={organic.error.message} onRetry={() => void organic.refetch()} />
-      ) : null}
-      {organic.isLoadingError ? null : (
-        <OrganicAccountsList
-          accounts={organic.data ?? []}
-          isLoading={organic.isPending}
-          onAdd={() => openOrganic(null)}
-          onEdit={openOrganic}
-        />
+    <PageLayout
+      heading="Settings"
+      description="The social media and ad accounts of your clients. Their numbers fill Social media, Ads and the reports."
+      tabs={<SettingsTabs activeId="connected-accounts" />}
+      actions={<ConnectAccountMenu onChoose={(kind) => setOpenForm({ kind, account: null })} />}
+      error={failed[0]?.error.message}
+      onRetry={() => failed.forEach((query) => void query.refetch())}
+      dialog={
+        <>
+          {openForm ? (
+            <FormSheet account={openForm.account} clientName={openForm.clientName} onClose={() => setOpenForm(null)} />
+          ) : null}
+          <GrowthRefetchModal {...modalProps} />
+        </>
+      }
+    >
+      <StatsCards cards={cards} isLoading={isLoading} />
+      {!isLoading && isMissing(show) ? null : (
+        <div className="min-h-dvh">
+          <AccountsTable
+            title={CARDS.find((card) => card.id === show).label}
+            rows={filterAccountRows(rows, show)}
+            isLoading={isLoading}
+            isFiltered={show !== "all"}
+            onEdit={setOpenForm}
+            onUpdateNumbers={({ kind, account }) => (kind === "ads" ? refetchAd(account) : refetchOrganic(account))}
+          />
+        </div>
       )}
-
-      {ads.isError ? <ErrorBanner message={ads.error.message} onRetry={() => void ads.refetch()} /> : null}
-      {ads.isLoadingError ? null : (
-        <AdAccountsList
-          accounts={ads.data ?? []}
-          isLoading={ads.isPending}
-          onAdd={() => openAd(null)}
-          onEdit={openAd}
-        />
-      )}
-
-      <OrganicAccountFormDialog account={editingOrganic} open={isOrganicOpen} onOpenChange={setIsOrganicOpen} />
-      <AdAccountFormDialog account={editingAd} open={isAdOpen} onOpenChange={setIsAdOpen} />
-    </PageContent>
+    </PageLayout>
   );
 }

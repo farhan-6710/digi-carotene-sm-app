@@ -6,7 +6,7 @@ import { refreshGrowth } from "@/utils/growth/refreshGrowth";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before removing an ad account
-export function DeleteAdAccountDialog({ account, open, onOpenChange, onDeleted }) {
+export function DeleteAdAccountDialog({ account, open, onOpenChange }) {
   const queryClient = useQueryClient();
 
   // Remove the account and its stored numbers, then refresh every page that shows it
@@ -15,7 +15,6 @@ export function DeleteAdAccountDialog({ account, open, onOpenChange, onDeleted }
     onSuccess: () => {
       showToast("success", "Ad account removed.");
       refreshGrowth(queryClient);
-      onDeleted();
     },
     onError: (error) => showToast("error", error.message),
     onSettled: () => onOpenChange(false),
@@ -25,8 +24,8 @@ export function DeleteAdAccountDialog({ account, open, onOpenChange, onDeleted }
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Remove ad account?"
-      description="This removes the ad account and its campaign metrics from the dashboards."
+      title={`Remove ${account.account_name}?`}
+      description="This removes the ad account and its campaign numbers from the results. You can connect it again later."
       confirmLabel="Remove account"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}

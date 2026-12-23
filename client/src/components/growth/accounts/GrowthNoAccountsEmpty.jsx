@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { Illustration } from "@/components/shared/Illustration";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { buttonVariants } from "@/utils/shared/shadcn";
-import { cn } from "@/lib/utils";
 
 // Shown when no account is connected yet, with a link to connect one for who may do that
 export function GrowthNoAccountsEmpty({
@@ -13,14 +12,14 @@ export function GrowthNoAccountsEmpty({
 
   const title =
     accountKind === "ads"
-      ? "No ad accounts connected"
-      : "No accounts connected";
+      ? "No ad account connected yet"
+      : "No account connected yet";
 
   const description = canManageAccounts
     ? accountKind === "ads"
-      ? "Please connect an ad account under Settings, Connected accounts, to see your ads."
-      : "Please connect an account under Settings, Connected accounts, to see its numbers."
-    : "No accounts are linked yet. Ask your agency team to connect an account.";
+      ? "Connect an ad account to see how the ads do."
+      : "Connect an Instagram account or a Facebook Page to see its numbers."
+    : "Ask your agency team to connect your account.";
 
   return (
     <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
@@ -36,7 +35,7 @@ export function GrowthNoAccountsEmpty({
       {canManageAccounts ? (
         <Link
           to={connectedAccountsPath}
-          className={cn(buttonVariants(), "rounded-full")}
+          className={buttonVariants()}
         >
           Connected accounts
         </Link>
