@@ -19,6 +19,7 @@ import {
 } from "@/utils/projects/projectGrowthPaths";
 import { ProjectPageSkeleton } from "@/components/projects/ProjectPageSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
+import { groupClientPosts } from "@/utils/client-portal/clientPosts";
 import { buildPostCards } from "@/utils/projects/projectNumbers";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -84,7 +85,7 @@ export function ClientProjectDetailPage() {
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <ProjectFacts project={project} teamMembers={teamMembers} />
       <StatsCards cards={buildPostCards(dateFilteredPosts)} />
-      <ClientPostsTable posts={dateFilteredPosts} emptyMessage="No posts in this period." />
+      <ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />
       <ClientProjectTasksSection projectId={project.id} />
       <ProjectChatSection key={project.id} project={project} teamMembers={teamMembers} />
     </PageContent>
