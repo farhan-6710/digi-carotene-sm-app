@@ -199,7 +199,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 - **Open task:** the facts, the next step, then the parts, in the same order on the page and in the sheet. A form takes the place of the sheet, and closing it brings the task back.
 - **Results:** Social media and Ads start with one row for the account on the left and the period on the right, then how new the numbers are.
-- **Ask Pulse** (`AskPulseButton`) is the first action in the title row of the results pages, only an icon on a phone. In an answer, a table with more than three columns becomes a list on a phone.
+- **Ask Pulse** (`AskPulseButton`) is the first action in the title row of the results pages, Client report and Connected accounts, only an icon on a phone. In an answer, a table with more than three columns becomes a list on a phone.
 - **Levels of ads:** a campaign, an ad set and an ad share `AdResultsPageLayout` and `LearningPageLayout`. Wide tables of numbers use `MetricsTable`: five columns first, the rest behind Columns, and on a phone the name with its numbers below.
 - **A change or a gap** is said in words or with the number before: "32% worse", "14% from 102K".
 - **An account with a problem** has the button that solves it next to the problem.
@@ -207,8 +207,13 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ## Motion
 
-- Pages change at once. A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse. Nothing else moves.
-- With reduced motion nothing moves: `index.css` switches off every CSS animation. An animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
+The same as in DayFlow. A page opens at once, and its parts come in softly one after another: the title, its actions, the text, then the cards.
+
+- **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
+- **`TabFadeIn`** goes around what a tab or a `ViewSwitch` shows, with `tab` as the choice.
+- **What stands still:** tabs and switches, single rows of a list, cards on a board, forms, what is inside a sheet or popup, skeletons, errors, and a title that stays the same on the next tab. New data, a filter, a search or another page of a table moves nothing.
+- A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse.
+- With reduced motion nothing moves: `FadeIn` and `TabFadeIn` ask for it, and `index.css` switches off every CSS animation. Another animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
 
 ## Layout, navigation and header
 

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import "@aejkatappaja/phantom-ui";
 
+import { SkeletonContext } from "@/lib/skeletonContext";
 import { mergeSkeletonBlocks } from "@/utils/shared/mergeSkeletonBlocks";
 
 // The grey shimmer while something loads. phantom-ui measures the real layout inside and draws over it; it also handles
@@ -40,7 +41,7 @@ export function LoadingSkeleton({ children }) {
       shimmer-color="color-mix(in oklab, var(--card) 70%, transparent)"
       fallback-radius={6}
     >
-      {children}
+      <SkeletonContext.Provider value={true}>{children}</SkeletonContext.Provider>
     </phantom-ui>
   );
 }

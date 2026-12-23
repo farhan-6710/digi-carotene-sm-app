@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 import { cn } from "@/lib/utils";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
@@ -41,7 +42,7 @@ export function DataTable({
   const tableId = useId();
 
   return (
-    <section className="w-full min-w-0 overflow-hidden raised-card">
+    <FadeIn as="section" className="w-full min-w-0 overflow-hidden raised-card">
       <DataTableTitleBar
         title={title}
         description={description}
@@ -81,6 +82,6 @@ export function DataTable({
           {footer ?? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />}
         </div>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

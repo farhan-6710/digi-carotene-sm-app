@@ -499,7 +499,7 @@ The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`)
 
 ## Pulse
 
-The assistant behind Ask Pulse in the title row of Social media, Ads and Results: `PagesWithPulse` and `ClientResultsOutlet` give `AskPulseButton` its `PulseContext`. Ctrl or Cmd + J opens it too, and is the only way on Client report and Connected accounts. Everything it does is in `server/assistant/`; the browser only shows the chat.
+The assistant behind Ask Pulse in the title row of Social media, Ads, Results, Client report and Connected accounts: `PagesWithPulse` and `ClientResultsOutlet` give `AskPulseButton` its `PulseContext`. Ctrl or Cmd + J opens it too. Everything it does is in `server/assistant/`; the browser only shows the chat.
 
 | Address | Does |
 |---------|------|

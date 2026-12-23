@@ -5,6 +5,7 @@ import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
 import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
 import { NewMenu } from "@/components/layout/NewMenu";
 import { NotificationsHeaderButton } from "@/components/notifications/NotificationsHeaderButton";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { HeaderSearch } from "@/components/search/HeaderSearch";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,7 @@ export function Header({
   onToggleSidebar,
 }) {
   return (
-    <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-card px-4 sm:px-6">
+    <FadeIn as="header" kind="header" className="flex h-16 shrink-0 items-center gap-2 border-b bg-card px-4 sm:px-6">
       <Link to={homePath} className="mr-1 shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden">
         <img src={BRAND.logo.mark} alt={`${BRAND.name}, start page`} className="h-8 w-auto" />
       </Link>
@@ -54,6 +55,6 @@ export function Header({
         {hasNotifications ? <NotificationsHeaderButton /> : null}
         <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
       </div>
-    </header>
+    </FadeIn>
   );
 }
