@@ -1,11 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LEAD_FIELD_SELECT_CLASS, LEAD_UNASSIGNED_VALUE } from "@/constants/crm/leadList";
+import { LEAD_UNASSIGNED_VALUE } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { cn } from "@/lib/utils";
 import { updateLeadOwner } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -26,7 +25,7 @@ export function LeadOwnerField({ lead }) {
   });
 
   if (!canCrm("reassignLeads") || lead.converted_client_id) {
-    return <p className="flex h-8 items-center truncate text-sm">{lead.owner?.member_name ?? "Unassigned"}</p>;
+    return <p>{lead.owner?.member_name ?? "Nobody"}</p>;
   }
 
   // Keep the owner in the list, also when they no longer sell
@@ -43,11 +42,11 @@ export function LeadOwnerField({ lead }) {
         if (ownerId !== LEAD_UNASSIGNED_VALUE) ownerMutation.mutate(ownerId);
       }}
     >
-      <SelectTrigger className={cn(LEAD_FIELD_SELECT_CLASS, "min-w-0")} aria-label="Owner">
+      <SelectTrigger className="w-full" aria-label="Owner">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        {lead.owner_id ? null : <SelectItem value={LEAD_UNASSIGNED_VALUE}>Unassigned</SelectItem>}
+        {lead.owner_id ? null : <SelectItem value={LEAD_UNASSIGNED_VALUE}>Nobody</SelectItem>}
         {choices.map((option) => (
           <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
         ))}

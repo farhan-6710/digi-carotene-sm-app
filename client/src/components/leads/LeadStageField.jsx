@@ -3,76 +3,68 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LEAD_FIELD_SELECT_CLASS } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { cn } from "@/lib/utils";
 import { updateLeadStage } from "@/services/crm/leadsService";
 import { missingStageFields } from "@/utils/crm/leadStageUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The stage of a lead. Picking another one asks first, and asks for the reason or value that the stage needs.
+// The stage of a lead. Picking another one saves it, after asking for the reason or value that the stage needs.
 // A converted lead stays Won
 export function LeadStageField({ lead }) {
   const queryClient = useQueryClient();
   const { stages, stageLabel } = useCrmConfig();
-  const [newStage, setNewStage] = useState(null);
+  const [askingStage, setAskingStage] = useState(null); // the stage that needs a reason or a value first
 
   // Save the stage using the leads API
   const stageMutation = useMutation({
-    mutationFn: (extras) => updateLeadStage(lead.id, { stage: newStage, ...extras }),
-    onSuccess: () => {
-      showToast("success", "Stage updated.");
+    mutationFn: ({ stage, extras }) => updateLeadStage(lead.id, { stage, ...extras }),
+    onSuccess: (_lead, { stage }) => {
+      showToast("success", `Moved to ${stageLabel(stage)}.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
-      setNewStage(null);
+      setAskingStage(null);
     },
     onError: (error) => showToast("error", error.message),
   });
 
-  if (lead.converted_client_id) {
-    return (
-      <div className="flex h-8 items-center">
-        <LeadStageLabel stage={lead.stage} />
-      </div>
-    );
+  if (lead.converted_client_id) return <LeadStageLabel stage={lead.stage} />;
+
+  function changeStage(stage) {
+    const { lostReason, expectedValue } = missingStageFields(lead, stage);
+    if (lostReason || expectedValue) setAskingStage(stage);
+    else stageMutation.mutate({ stage });
   }
 
-  const missing = newStage ? missingStageFields(lead, newStage) : {};
-  const needsMore = Boolean(missing.lostReason || missing.expectedValue);
-  const newLabel = newStage ? stageLabel(newStage) : "";
+  const missing = askingStage ? missingStageFields(lead, askingStage) : {};
 
   return (
     <>
-      <Select value={lead.stage} onValueChange={setNewStage}>
-        <SelectTrigger className={cn(LEAD_FIELD_SELECT_CLASS, "min-w-0")} aria-label="Stage">
+      <Select
+        value={stageMutation.isPending ? stageMutation.variables.stage : lead.stage}
+        disabled={stageMutation.isPending}
+        onValueChange={changeStage}
+      >
+        <SelectTrigger className="w-full" aria-label="Stage">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {stages.map((stage) => (
-            <SelectItem key={stage.key} value={stage.key}>{stage.label}</SelectItem>
+            <SelectItem key={stage.key} value={stage.key}>
+              <LeadStageLabel stage={stage.key} />
+            </SelectItem>
           ))}
         </SelectContent>
       </Select>
       <LeadStageChangeDialog
-        open={needsMore}
-        stage={newStage}
+        open={askingStage !== null}
+        stage={askingStage}
         count={1}
         askLostReason={missing.lostReason}
         askExpectedValue={missing.expectedValue}
         isSaving={stageMutation.isPending}
-        onCancel={() => setNewStage(null)}
-        onConfirm={(extras) => stageMutation.mutate(extras)}
-      />
-      <ConfirmDialog
-        open={newStage !== null && !needsMore}
-        onOpenChange={() => setNewStage(null)}
-        title={`Move to ${newLabel}?`}
-        description={`${lead.name} will move from ${stageLabel(lead.stage)} to ${newLabel}.`}
-        confirmLabel="Yes, update stage"
-        loading={stageMutation.isPending}
-        onConfirm={() => stageMutation.mutate()}
+        onCancel={() => setAskingStage(null)}
+        onConfirm={(extras) => stageMutation.mutate({ stage: askingStage, extras })}
       />
     </>
   );

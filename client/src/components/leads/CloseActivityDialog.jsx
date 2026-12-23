@@ -14,7 +14,7 @@ export function CloseActivityDialog({ activity, onClose }) {
   const closeMutation = useMutation({
     mutationFn: () => updateLeadActivityStatus(activity.kind, activity.id),
     onSuccess: () => {
-      showToast("success", `${activity.label} closed.`);
+      showToast("success", `${activity.label} done.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS });
       onClose();
     },
@@ -25,9 +25,9 @@ export function CloseActivityDialog({ activity, onClose }) {
     <ConfirmDialog
       open={activity !== null}
       onOpenChange={onClose}
-      title={`Close ${activity?.label.toLowerCase() ?? "activity"}?`}
-      description="Mark this as done. You can still add a note on the lead afterward."
-      confirmLabel="Proceed"
+      title={`Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
+      description="It stays in the timeline of the lead."
+      confirmLabel="Mark as done"
       loading={closeMutation.isPending}
       onConfirm={() => closeMutation.mutate()}
     />

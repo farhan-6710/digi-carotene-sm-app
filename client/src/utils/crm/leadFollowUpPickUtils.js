@@ -1,9 +1,11 @@
 import { DEFAULT_FOLLOW_UP_TIME } from "@/constants/crm/leadFollowUpPicks";
 import {
   addDaysToDate,
+  isoToIstDateTime,
   istDateString,
   weekdayOfDate,
 } from "@/utils/crm/istDateUtils";
+import { isPastDue } from "@/utils/crm/leadListFormatUtils";
 
 // Quick pick → IST date at the given time (11 AM unless the user already chose one)
 export function quickPickValue(pick, time = DEFAULT_FOLLOW_UP_TIME) {
@@ -16,6 +18,11 @@ export function quickPickValue(pick, time = DEFAULT_FOLLOW_UP_TIME) {
 // Default next step for a new lead: today + the CRM settings offset, 11 AM
 export function defaultFollowUp(offsetDays) {
   return { date: addDaysToDate(istDateString(), Math.max(1, offsetDays)), time: DEFAULT_FOLLOW_UP_TIME };
+}
+
+// The follow-up that the form for a call starts with: the one that is still to come, else the default
+export function followUpAfterCall(nextFollowUpAt, offsetDays) {
+  return nextFollowUpAt && !isPastDue(nextFollowUpAt) ? isoToIstDateTime(nextFollowUpAt) : defaultFollowUp(offsetDays);
 }
 
 // The earliest pending follow-up as form values (the one the server changes); undefined when none is pending

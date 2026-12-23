@@ -4,7 +4,7 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { buildDetailSections, missingLeadFields } from "@/utils/crm/leadDetailRowsUtils";
 import { Button } from "@/components/ui/button";
 
-// Deal and profile facts that are filled in; blank key fields collapse into one "Missing" line
+// What else is known about a lead. The empty fields stand together in one line, so the team knows what to ask
 export function LeadDetailsCard({ lead, onEdit }) {
   const { picklistLabel } = useCrmConfig();
   const sections = buildDetailSections(lead, picklistLabel).filter((section) => section.rows.length > 0);
@@ -12,8 +12,8 @@ export function LeadDetailsCard({ lead, onEdit }) {
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5 sm:px-5">
-        <h2 className="text-sm font-semibold text-foreground">Details</h2>
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
+        <h2 className="section-title">Details</h2>
         {onEdit ? (
           <Button type="button" size="sm" variant="ghost" onClick={onEdit}>
             <Pencil aria-hidden="true" /> Edit
@@ -30,7 +30,7 @@ export function LeadDetailsCard({ lead, onEdit }) {
                 <dd className="flex min-w-0 flex-wrap justify-end gap-1 text-right font-medium break-words text-foreground">
                   {row.list
                     ? row.list.map((item) => (
-                        <span key={item} className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium">{item}</span>
+                        <span key={item} className="rounded-full bg-muted px-2 py-0.5 text-xs">{item}</span>
                       ))
                     : row.value}
                 </dd>
@@ -40,8 +40,8 @@ export function LeadDetailsCard({ lead, onEdit }) {
         </div>
       ))}
       {missing.length > 0 ? (
-        <p className="bg-muted/30 px-4 py-3 text-xs text-muted-foreground sm:px-5">
-          <span className="font-medium text-foreground">Missing:</span> {missing.join(", ")}
+        <p className="px-4 py-3 text-xs text-muted-foreground sm:px-5">
+          <span className="font-semibold text-foreground">Still missing:</span> {missing.join(", ")}
         </p>
       ) : null}
     </section>

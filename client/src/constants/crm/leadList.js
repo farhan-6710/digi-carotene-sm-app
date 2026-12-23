@@ -93,8 +93,6 @@ export const DEFAULT_LEAD_FILTERS = {
   dir: "desc",
 };
 
-// Select size in the lead detail header fields
-export const LEAD_FIELD_SELECT_CLASS = "h-8 w-full min-w-40 rounded-lg";
 // Placeholder value for "no owner" in the owner select
 export const LEAD_UNASSIGNED_VALUE = "unassigned";
 

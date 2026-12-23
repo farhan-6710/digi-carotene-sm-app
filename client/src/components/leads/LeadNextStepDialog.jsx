@@ -49,7 +49,7 @@ export function LeadNextStepDialog({ title, initial, saveFollowUp, savedText, on
           </Button>
           <Button type="button" disabled={isSaving || !value?.date} onClick={() => saveMutation.mutate()}>
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
-            {isSaving ? "Saving..." : "Save follow-up"}
+            Save follow-up
           </Button>
         </DialogFooter>
       </DialogContent>

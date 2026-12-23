@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router";
 import { AllLeadActivities } from "@/components/crm/AllLeadActivities";
 import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { LeadNextStepDialog } from "@/components/leads/LeadNextStepDialog";
-import { LogFirstContactDialog } from "@/components/leads/LogFirstContactDialog";
+import { LogCallSheet } from "@/components/leads/LogCallSheet";
 import { TodaySkeleton } from "@/components/crm/skeletons/TodaySkeleton";
 import { TodayContent } from "@/components/crm/TodayContent";
 import { TodayToolbar } from "@/components/crm/TodayToolbar";
@@ -65,7 +65,7 @@ export function FollowUpsPage() {
         <>
           <CloseActivityDialog activity={closing} onClose={() => setClosing(null)} />
           {firstContactLead ? (
-            <LogFirstContactDialog lead={firstContactLead} onClose={() => setFirstContactLead(null)} />
+            <LogCallSheet lead={firstContactLead} onClose={() => setFirstContactLead(null)} />
           ) : null}
           {rescheduling ? (
             <LeadNextStepDialog

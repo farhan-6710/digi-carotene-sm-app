@@ -10,7 +10,7 @@ import { createLeadNote } from "@/services/crm/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds a note to a lead
-export function LeadComposerNoteForm({ leadId }) {
+export function LeadNoteForm({ leadId }) {
   const queryClient = useQueryClient();
   const [body, setBody] = useState("");
 
@@ -28,21 +28,22 @@ export function LeadComposerNoteForm({ leadId }) {
   const canSave = !isSaving && body.trim() !== "";
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       <textarea
         value={body}
         onChange={(event) => setBody(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && canSave) noteMutation.mutate();
         }}
-        placeholder="What happened? What did they ask for?"
+        placeholder="Write a note"
+        rows={2}
         disabled={isSaving}
         aria-label="Note"
-        className={cn(formFieldClassName, "min-h-20 resize-none")}
+        className={cn(formFieldClassName, "mt-0")}
       />
       <div className="flex items-center justify-between gap-3">
         <p className="hidden text-xs text-muted-foreground sm:block">Ctrl / ⌘ + Enter to save</p>
-        <Button type="button" className="ml-auto" disabled={!canSave} onClick={() => noteMutation.mutate()}>
+        <Button type="button" size="sm" variant="outline" className="ml-auto" disabled={!canSave} onClick={() => noteMutation.mutate()}>
           {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Add note
         </Button>

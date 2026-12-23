@@ -27,6 +27,3 @@ export const TODAY_SECTION_STYLE = {
   dueToday: { icon: CalendarClock, className: "bg-secondary text-secondary-foreground" },
   newLeads: { icon: Sparkles, className: "bg-status-scheduled/10 text-status-scheduled" },
 };
-
-// How long the call takes that is saved with "Log first contact"
-export const FIRST_CONTACT_MINUTES = 5;

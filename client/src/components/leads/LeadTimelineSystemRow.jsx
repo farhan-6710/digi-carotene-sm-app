@@ -9,7 +9,7 @@ export function LeadTimelineSystemRow({ entry, authorName }) {
   return (
     <li className="relative flex items-start gap-3">
       <span className="relative z-10 flex size-8 shrink-0 items-center justify-center">
-        <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground ring-4 ring-card">
+        <span className="flex size-6 items-center justify-center rounded-md bg-muted text-muted-foreground ring-4 ring-card">
           <Icon className="size-3" aria-hidden="true" />
         </span>
       </span>

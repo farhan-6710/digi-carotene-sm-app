@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { LeadTimelineNoteEditor } from "@/components/leads/LeadTimelineNoteEditor";
-import { TIMELINE_ICONS, TIMELINE_ICON_CLASS } from "@/constants/crm/leadTimeline";
+import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
 import { timelineClockLabel } from "@/utils/crm/leadTimelineDayUtils";
 import { timelineTimeLabel } from "@/utils/crm/leadTimelineUtils";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
@@ -25,7 +25,7 @@ export function LeadTimelineItem({
 
   return (
     <li className="group relative flex gap-3">
-      <span className={cn("relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full ring-4 ring-card", TIMELINE_ICON_CLASS[entry.kind])}>
+      <span className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground ring-4 ring-card">
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 space-y-2 pt-1">
@@ -33,7 +33,7 @@ export function LeadTimelineItem({
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <p className="text-sm font-medium text-foreground">{entry.title}</p>
             {entry.isOpen ? (
-              <span className="rounded-full bg-attention-soft px-2 py-0.5 text-xs font-semibold text-attention-text">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
                 Open
               </span>
             ) : null}
@@ -49,7 +49,7 @@ export function LeadTimelineItem({
           <p
             className={cn(
               "text-sm whitespace-pre-wrap",
-              isNote ? "rounded-lg border border-border/60 bg-muted/40 px-3 py-2 text-foreground" : "text-muted-foreground",
+              isNote ? "rounded-md bg-muted px-3 py-2" : "text-muted-foreground",
             )}
           >
             {entry.detail}
