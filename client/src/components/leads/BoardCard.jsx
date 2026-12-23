@@ -35,7 +35,7 @@ export function BoardCard({ lead, canMove, onMove, onDragStart, onDragEnd }) {
     >
       <div>
         <p className="font-semibold [overflow-wrap:anywhere]">{lead.name}</p>
-        {lead.company ? <p className="truncate text-xs text-muted-foreground">{lead.company}</p> : null}
+        {lead.company ? <p className="text-xs text-muted-foreground md:truncate">{lead.company}</p> : null}
       </div>
       <div className="space-y-0.5 text-xs">
         {dealValue ? <p>{dealValue}</p> : null}

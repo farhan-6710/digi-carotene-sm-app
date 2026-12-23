@@ -77,6 +77,7 @@ export function LeadConvertSheet({ lead, onClose }) {
               size="sm"
               aria-pressed={existingId === match.id}
               variant={existingId === match.id ? "primary" : "outline"}
+              className="h-auto min-h-8.5 max-w-full py-1 text-left whitespace-normal"
               onClick={() => setExistingId(existingId === match.id ? null : match.id)}
             >
               Link to {match.client_name}

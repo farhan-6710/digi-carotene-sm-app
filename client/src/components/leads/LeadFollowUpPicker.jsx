@@ -19,7 +19,7 @@ export function LeadFollowUpPicker({
   return (
     <div className="space-y-2">
       <span className="block text-xs font-semibold text-muted-foreground">When do you talk again? *</span>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 max-sm:*:grow">
         {FOLLOW_UP_QUICK_PICKS.map((pick) => (
           <Button
             key={pick.id}

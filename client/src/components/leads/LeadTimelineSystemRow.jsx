@@ -13,7 +13,7 @@ export function LeadTimelineSystemRow({ entry, authorName }) {
           <Icon className="size-3" aria-hidden="true" />
         </span>
       </span>
-      <p className="min-w-0 flex-1 pt-1.5 text-sm text-muted-foreground">
+      <p className="min-w-0 flex-1 pt-1.5 text-sm [overflow-wrap:anywhere] text-muted-foreground">
         <span className="text-foreground">{entry.title}</span>
         {authorName ? ` · ${authorName}` : ""}
         {entry.detail ? <span className="block text-xs">{entry.detail}</span> : null}

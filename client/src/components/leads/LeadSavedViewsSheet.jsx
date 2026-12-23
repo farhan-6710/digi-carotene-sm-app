@@ -12,7 +12,7 @@ import { READY_MADE_LEAD_VIEWS } from "@/constants/crm/leadViews";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchSavedViews } from "@/services/crm/crmSavedViewsService";
 
-const VIEW_CLASS = "min-w-0 flex-1 cursor-pointer truncate rounded-md px-3 py-2.5 text-left hover:bg-muted";
+const VIEW_CLASS = "min-w-0 flex-1 cursor-pointer rounded-md px-3 py-2.5 text-left max-sm:[overflow-wrap:anywhere] sm:truncate hover:bg-muted";
 
 // The ready-made views of the list and the member's own ones. A click shows the leads of that view
 export function LeadSavedViewsSheet({ onApply, onClose }) {

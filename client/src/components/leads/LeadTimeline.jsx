@@ -36,7 +36,7 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
 
   return (
     <FadeIn as="section" className="raised-card">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 max-sm:[&>[role=group]]:grid max-sm:[&>[role=group]]:w-full max-sm:[&>[role=group]]:grid-cols-2 max-sm:[&_button]:justify-center sm:px-5">
         <h2 className="section-title">Timeline</h2>
         <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} />
       </div>
