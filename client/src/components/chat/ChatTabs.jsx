@@ -20,7 +20,7 @@ export function ChatTabs({ activeTab, onTabChange, mentionCount }) {
             size="sm"
             variant="ghost"
             className={cn(
-              "isolate h-9 flex-1 text-xs",
+              "isolate flex-1 text-xs",
               isActive ? "text-primary-foreground hover:bg-transparent" : "text-muted-foreground",
             )}
             aria-pressed={isActive}

@@ -68,7 +68,7 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
     <>
       <span className="font-semibold">{count} selected</span>
       {selection.isPageSelected && matchingCount > count ? (
-        <Button size="sm" variant="link" className="px-1" onClick={selection.selectAll}>
+        <Button size="inline" variant="link" onClick={selection.selectAll}>
           Select all {matchingCount}
         </Button>
       ) : null}

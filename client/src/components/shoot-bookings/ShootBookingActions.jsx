@@ -23,7 +23,7 @@ export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange 
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon" aria-label={`More for the shoot of ${booking.client_name}`}>
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for the shoot of ${booking.client_name}`}>
             <MoreHorizontal aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>

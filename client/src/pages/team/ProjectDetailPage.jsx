@@ -79,6 +79,13 @@ export function ProjectDetailPage() {
         actions={
           <SocialMediaProjectActions
             project={project}
+            shareButton={
+              <ShareLinkButton
+                canShare={canGenerateShareLink(teamRole, teamMemberId, project.manager_id)}
+                createShareLink={() => createProjectShareLink(project.id)}
+                buildPath={buildSharedProjectPath}
+              />
+            }
             onEdit={() => setIsFormOpen(true)}
             onDelete={() => setIsDeleteOpen(true)}
           />
@@ -87,20 +94,7 @@ export function ProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
-      <ProjectFacts
-        project={project}
-        teamMembers={detail.data.teamMembers}
-        isTeamView
-        shareButton={
-          canGenerateShareLink(teamRole, teamMemberId, project.manager_id) ? (
-            <ShareLinkButton
-              canShare
-              createShareLink={() => createProjectShareLink(project.id)}
-              buildPath={buildSharedProjectPath}
-            />
-          ) : null
-        }
-      />
+      <ProjectFacts project={project} teamMembers={detail.data.teamMembers} isTeamView />
       {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
       {canSeePosts ? <ProjectPostsSection posts={posts} /> : null}
       <ProjectTasksSection projectId={project.id} projectKind="sm" />

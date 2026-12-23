@@ -22,7 +22,7 @@ export function DashboardPage() {
     <PageLayout
       heading="Dashboard"
       description={format(new Date(), "EEEE, MMMM d")}
-      actions={<PeriodPicker {...periodProps} label="Period of the numbers" />}
+      actions={<PeriodPicker {...periodProps} label="Period of the numbers" size="default" />}
     >
       {isNumbersFirst ? numbers : null}
       <TodaysWork />

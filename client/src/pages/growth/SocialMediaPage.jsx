@@ -45,7 +45,7 @@ export function SocialMediaPage() {
               {canRefetch ? (
                 <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
               ) : null}
-              <PeriodPicker {...periodProps} />
+              <PeriodPicker {...periodProps} size="default" />
             </>
           ) : null
         }

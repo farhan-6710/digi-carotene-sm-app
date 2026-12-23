@@ -9,9 +9,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// The buttons at the top of the page of a project: Edit, and a "More" menu with its links and Delete.
+// The buttons at the top of the page of a project: Edit, the link for a guest (shareButton), and a "More" menu with its links and Delete.
 // links: { label, to, Icon }. Without onEdit or onDelete that action is not there
-export function ProjectActions({ editLabel = "Edit", onEdit, links = [], onDelete }) {
+export function ProjectActions({ editLabel = "Edit", onEdit, shareButton, links = [], onDelete }) {
   return (
     <>
       {onEdit ? (
@@ -20,6 +20,7 @@ export function ProjectActions({ editLabel = "Edit", onEdit, links = [], onDelet
           {editLabel}
         </Button>
       ) : null}
+      {shareButton}
       {links.length > 0 || onDelete ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

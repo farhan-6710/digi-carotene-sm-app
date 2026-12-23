@@ -6,6 +6,7 @@ import { PublicHeaderActions } from "@/components/site/PublicHeaderActions";
 import { PublicHeaderLogo } from "@/components/site/PublicHeaderLogo";
 import { PublicHeaderMobileMenu } from "@/components/site/PublicHeaderMobileMenu";
 import { PublicHeaderNav } from "@/components/site/PublicHeaderNav";
+import { Button } from "@/components/ui/button";
 import { HEADER_SCROLL_THRESHOLD_PX } from "@/constants/site/nav";
 import { scrollToSectionWhenReady, scrollToTop } from "@/utils/site/scrollToSection";
 
@@ -59,13 +60,15 @@ export function PublicHeader() {
         <PublicHeaderNav onNavClick={openLink} />
         <PublicHeaderActions />
 
-        <button
+        <Button
+          variant="outline"
+          size="icon"
+          className="md:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex size-10 items-center justify-center rounded-full border border-border/40 bg-muted/30 text-foreground transition-colors hover:bg-muted/60 md:hidden"
           aria-label="Toggle menu"
         >
-          {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+          {isMenuOpen ? <X /> : <Menu />}
+        </Button>
       </div>
 
       <PublicHeaderMobileMenu isOpen={isMenuOpen} onNavClick={openLink} />

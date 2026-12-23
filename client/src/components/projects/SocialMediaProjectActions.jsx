@@ -9,8 +9,8 @@ import { usePermissions } from "@/hooks/shared/usePermissions";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 import { buildProjectCampaignAnalyticsPath, buildProjectContentPerformancePath } from "@/utils/projects/projectGrowthPaths";
 
-// The buttons at the top of the page of a social media project: add a post, edit, and the results of its client
-export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
+// The buttons at the top of the page of a social media project: add a post, edit, share, and the results of its client
+export function SocialMediaProjectActions({ project, shareButton, onEdit, onDelete }) {
   const { can, canFullyEditProject, canEditProjectSocials } = usePermissions();
   const { organic, ads, hasOrganic, hasAds } = useGrowthAccountsByClientId(project.client_id);
 
@@ -43,6 +43,7 @@ export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
       <ProjectActions
         editLabel={canFullyEditProject ? "Edit" : "Edit social links"}
         onEdit={canEditProjectSocials ? onEdit : undefined}
+        shareButton={shareButton}
         links={links}
         onDelete={can("projects.delete") ? onDelete : undefined}
       />

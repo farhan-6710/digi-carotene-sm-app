@@ -40,9 +40,9 @@ export function PostDateTimePicker({
           {!required && value ? (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
-              className="h-auto px-2 py-1 text-muted-foreground"
+              variant="link"
+              size="inline"
+              className="text-muted-foreground"
               onClick={() => onChange(null)}
               disabled={disabled}
             >

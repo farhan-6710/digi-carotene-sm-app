@@ -35,7 +35,7 @@ export function TaskChatComposer({
       {replyingToName ? (
         <p className="mb-2 flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
           <span className="truncate">Replying to {replyingToName}</span>
-          <button type="button" className="shrink-0 underline" onClick={onCancelReply}>Cancel</button>
+          <Button type="button" variant="link" size="inline" className="text-xs" onClick={onCancelReply}>Cancel</Button>
         </p>
       ) : null}
       <textarea

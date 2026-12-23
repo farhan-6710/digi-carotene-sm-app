@@ -28,9 +28,8 @@ export function GrowthStaleDataBanner({
       {onRefetch ? (
         <Button
           type="button"
-          variant="outline"
+          variant="destructive-outline"
           size="sm"
-          className="shrink-0 border-destructive/40 bg-background text-destructive hover:bg-destructive/10"
           onClick={onRefetch}
           disabled={refetchDisabled}
         >

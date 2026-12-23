@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Link2 } from "lucide-react";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { copyTextToClipboard } from "@/utils/shared/copyTextToClipboard";
 import { showToast } from "@/utils/shared/showToast";
@@ -20,9 +21,9 @@ export function ShareLinkButton({ canShare, createShareLink, buildPath }) {
   if (!canShare) return null;
 
   return (
-    <Button type="button" size="sm" variant="outline" onClick={() => copyLink.mutate()} disabled={copyLink.isPending}>
-      <Link2 aria-hidden="true" />
-      {copyLink.isPending ? "Copying..." : "Copy share link"}
+    <Button type="button" variant="outline" onClick={() => copyLink.mutate()} disabled={copyLink.isPending}>
+      {copyLink.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Link2 aria-hidden="true" />}
+      Copy share link
     </Button>
   );
 }

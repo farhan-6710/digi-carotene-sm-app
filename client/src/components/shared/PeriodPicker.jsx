@@ -10,7 +10,7 @@ import { formatPeriod, isSamePreset } from "@/utils/shared/periodUtils";
 
 // One button with the chosen period. It opens the quick choices, the months of a year and a calendar for own dates.
 // value: see constants/shared/periods, null when nothing is chosen. A page without quick choices, months or dates
-// turns them off
+// turns them off. size: "default" in the header of a page
 export function PeriodPicker({
   value,
   onChange,
@@ -18,6 +18,7 @@ export function PeriodPicker({
   hasMonths = true,
   hasDates = true,
   label = "Period",
+  size = "sm",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showDates, setShowDates] = useState(false);
@@ -37,7 +38,7 @@ export function PeriodPicker({
   return (
     <Popover open={isOpen} onOpenChange={changeOpen}>
       <PopoverTrigger asChild>
-        <Button type="button" variant="outline" size="sm" aria-label={`${label}: ${text}`}>
+        <Button type="button" variant="outline" size={size} aria-label={`${label}: ${text}`}>
           <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
           <span className="truncate tabular-nums">{text}</span>
           <ChevronDown className="opacity-60" aria-hidden="true" />

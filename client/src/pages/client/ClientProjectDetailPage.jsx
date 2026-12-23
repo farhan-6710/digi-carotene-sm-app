@@ -77,7 +77,7 @@ export function ClientProjectDetailPage() {
               contentPerformanceHref={contentPerformanceHref}
               campaignAnalyticsHref={campaignAnalyticsHref}
             />
-            <PeriodPicker {...periodProps} />
+            <PeriodPicker {...periodProps} size="default" />
           </>
         }
       />
