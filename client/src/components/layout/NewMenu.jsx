@@ -3,7 +3,7 @@ import { BriefcaseBusiness, CalendarDays, Clapperboard, Funnel, ListTodo, Square
 import { useNavigate } from "react-router";
 
 import { ClientFormDialog } from "@/components/clients/ClientFormDialog";
-import { LeadFormDialog } from "@/components/crm/LeadFormDialog";
+import { LeadFormDialog } from "@/components/leads/LeadFormDialog";
 import { ProductionPlanFormDialog } from "@/components/production-plans/ProductionPlanFormDialog";
 import { TaskFormDialog } from "@/components/tasks/TaskFormDialog";
 import { TodoFormDialog } from "@/components/todos/TodoFormDialog";

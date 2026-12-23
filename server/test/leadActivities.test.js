@@ -5,13 +5,12 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 const OWNER_ID = "22222222-2222-4222-8222-222222222222";
 const CALL_ID = "33333333-3333-4333-8333-333333333333";
+const CALL = { outcome: "connected", duration_minutes: 5, note: " Will call back ", owner_id: OWNER_ID };
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
 afterEach(() => vi.useRealTimers());
 
 describe("logging a call", () => {
-  const CALL = { outcome: "connected", duration_minutes: 5, note: " Will call back ", owner_id: OWNER_ID };
-
   test("saves it as done, with the day and time in India", async () => {
     // 20:30 on the 21st in London is already 02:00 on the 22nd in India
     vi.useFakeTimers({ now: new Date("2026-12-21T20:30:00Z"), toFake: ["Date"] });
@@ -41,6 +40,36 @@ describe("logging a call", () => {
     const answer = await send("POST", `/leads/${LEAD_ID}/calls`, { token: await makeToken(), body });
     expect(answer.statusCode).toBe(400);
     expect(answer.json()).toEqual({ error });
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe("logging a call with the next follow-up", () => {
+  const FOLLOW_UP = { date: "2026-12-31", time: "11:00 AM", note: "Send prices" };
+  const FOLLOW_UPS = "/rest/v1/lead_follow_ups";
+  const log = async (follow_up) =>
+    send("POST", `/leads/${LEAD_ID}/calls`, { token: await makeToken(), body: { ...CALL, follow_up } });
+
+  test("moves the open follow-up of the lead", async () => {
+    const calls = fakeSupabase({ "/rest/v1/lead_calls": [201, null], [FOLLOW_UPS]: [200, [{ id: CALL_ID }]] });
+    const answer = await log(FOLLOW_UP);
+    expect(answer.statusCode).toBe(201);
+    expect(answer.json()).toEqual({ success: true, not_saved: [] });
+    expect(calls.at(-1).body).toEqual({ follow_up_date: "2026-12-31", follow_up_time: "11:00 AM", note: "Send prices" });
+  });
+
+  test("keeps the call and says what is missing when the follow-up fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fakeSupabase({ "/rest/v1/lead_calls": [201, null], [FOLLOW_UPS]: [500, { message: "down" }] });
+    const answer = await log(FOLLOW_UP);
+    expect(answer.statusCode).toBe(201);
+    expect(answer.json()).toEqual({ success: true, not_saved: ["next follow-up"] });
+  });
+
+  test("refuses a wrong day before anything is saved", async () => {
+    const calls = fakeSupabase();
+    const answer = await log({ ...FOLLOW_UP, date: "soon" });
+    expect(answer.statusCode).toBe(400);
     expect(calls).toHaveLength(0);
   });
 });

@@ -42,9 +42,8 @@ export function groupTimelineByDay(entries) {
 }
 
 // Open calls, meetings, tasks and follow-ups, soonest first
-export function openTimelineItems(entries, limit) {
+export function openTimelineItems(entries) {
   return entries
     .filter((entry) => entry.isOpen)
-    .sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime())
-    .slice(0, limit);
+    .sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime());
 }

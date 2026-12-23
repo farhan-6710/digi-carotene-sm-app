@@ -28,7 +28,7 @@ export function ChatHeaderButton() {
       <Button
         type="button"
         variant="outline"
-        className="relative w-10 px-0 lg:w-auto lg:px-4"
+        className="touch-area relative w-10 px-0 lg:w-auto lg:px-4"
         aria-label={mentionCount > 0 ? `Open chats, ${mentionCount} mentions` : label}
         aria-pressed={isOpen}
         onClick={() => setIsOpen(!isOpen)}

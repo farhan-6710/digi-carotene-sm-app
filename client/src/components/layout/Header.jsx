@@ -39,7 +39,7 @@ export function Header({
 
       <HeaderSearch {...search} />
 
-      <div className="ml-auto flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 md:ml-auto">
         {hasNewMenu ? (
           <NewMenu align="end">
             <Button type="button" className="hidden md:inline-flex">

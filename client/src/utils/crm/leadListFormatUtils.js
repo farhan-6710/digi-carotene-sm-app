@@ -32,7 +32,8 @@ export function formatIstDateTime(iso) {
   return iso ? dateTimeFormat.format(new Date(iso)) : "";
 }
 
-function formatInr(amount) {
+// "₹25,000"; empty when there is no amount
+export function formatInr(amount) {
   return amount === null || amount === undefined ? "" : inrFormat.format(amount);
 }
 

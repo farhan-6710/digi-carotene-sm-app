@@ -39,8 +39,8 @@ export function PhoneBar({ links, hasNewMenu, onOpenMenu }) {
       {hasNewMenu ? (
         <NewMenu align="center">
           <button type="button" className={cn(ITEM_CLASS, "text-foreground")}>
-            <span className="grid h-6 w-9 place-items-center rounded-md bg-primary text-primary-foreground">
-              <Plus className="size-4.5" aria-hidden="true" />
+            <span className="grid h-5 w-9 place-items-center rounded-md bg-primary text-primary-foreground">
+              <Plus className="size-4" aria-hidden="true" />
             </span>
             New
           </button>

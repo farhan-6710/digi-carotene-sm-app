@@ -10,7 +10,7 @@ import { formatIstDateTime } from "@/utils/crm/leadListFormatUtils";
 const atIso = (date, time) => istDueAt({ date, time }).toISOString();
 
 function statusText(isOpen, outcome) {
-  if (isOpen) return "Open";
+  if (isOpen) return "";
   return outcome ? LEAD_OUTCOME_LABELS[outcome] : "Done";
 }
 

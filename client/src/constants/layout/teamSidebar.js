@@ -1,6 +1,6 @@
 import {
   BriefcaseBusiness, CalendarCheck, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
-  ListTodo, Megaphone, PhoneCall, Settings, Users,
+  Handshake, ListTodo, Megaphone, PhoneCall, Settings, Users,
 } from "lucide-react";
 
 import { TEAM_HOME } from "@/constants/routes/authRoutes";
@@ -44,9 +44,9 @@ export const TEAM_SIDEBAR = [
   {
     heading: "Sales",
     links: [
-      { label: "Follow-ups", to: FOLLOW_UPS_PATH, Icon: PhoneCall, needs: "crm.read", words: "crm today" },
+      { label: "Follow-ups", to: FOLLOW_UPS_PATH, Icon: PhoneCall, needs: "crm.read", words: "crm today followups" },
       { label: "Leads", to: LEADS_PATH, Icon: Funnel, needs: "crm.read", words: "crm" },
-      { label: "Meetings", to: MEETINGS_PATH, Icon: Users, needs: "crm.read", words: "crm" },
+      { label: "Meetings", to: MEETINGS_PATH, Icon: Handshake, needs: "crm.read", words: "crm" },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const TEAM_SIDEBAR = [
       { label: "Social media", to: SOCIAL_MEDIA_PATH, Icon: ChartColumn, needs: "projects.read", words: "growth overview" },
       { label: "Ads", to: ADS_PATH, Icon: Megaphone, needs: "projects.read", words: "campaign analytics growth" },
       { label: "Reports", to: POSTS_REPORT_PATH, area: REPORTS_PATH, Icon: FileChartColumn, needs: "projects.read", words: "analytics" },
-      { label: "Reports", to: SALES_REPORT_PATH, area: REPORTS_PATH, Icon: FileChartColumn, onlySales: true, words: "crm overview" },
+      { label: "Reports", to: SALES_REPORT_PATH, area: REPORTS_PATH, Icon: FileChartColumn, onlySales: true, words: "sales crm overview" },
     ],
   },
   {

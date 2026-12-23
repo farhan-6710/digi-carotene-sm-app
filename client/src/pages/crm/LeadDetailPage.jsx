@@ -1,47 +1,61 @@
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 
-import { BackLink } from "@/components/shared/BackLink";
-import { LeadPageContent } from "@/components/crm/LeadPageContent";
-import { LeadDetailSkeleton } from "@/components/crm/skeletons/LeadDetailSkeleton";
 import { PageContent } from "@/components/layout/PageContent";
+import { LeadPageContent } from "@/components/leads/LeadPageContent";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { fetchLead } from "@/services/crm/leadsService";
+import { goBack } from "@/utils/shared/goBack";
 
-// One lead: its details, open work and timeline
+// One lead: who it is, the next step, its timeline and details
 export function LeadDetailPage() {
   const { leadId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const members = useCrmMembers();
+
+  // Back to where the user came from, such as page 2 of a filtered list or Follow-ups
+  const back = {
+    to: LEADS_PATH,
+    label: "Back",
+    onClick: (event) => {
+      event.preventDefault();
+      goBack(navigate, location, LEADS_PATH);
+    },
+  };
 
   // Fetch the lead, and everything on its timeline, using the leads API
   const leadQuery = useQuery({ queryKey: QUERY_KEYS.LEAD(leadId), queryFn: () => fetchLead(leadId) });
 
-  if (leadQuery.isPending || members.isLoading) {
+  if (leadQuery.isPending || members.isLoading) return <DetailPageSkeleton back={back} />;
+
+  const error = leadQuery.isError ? (
+    <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />
+  ) : null;
+
+  if (!leadQuery.data) {
     return (
       <PageContent>
-        <BackLink to={LEADS_PATH} label="Back to leads" />
-        <LeadDetailSkeleton />
+        <PageHeader
+          heading="Lead"
+          description={error ? "" : "This lead is not here. It may be deleted, or you may not see it."}
+          back={back}
+        />
+        {error}
       </PageContent>
     );
   }
 
   return (
     <PageContent>
-      <BackLink to={LEADS_PATH} label="Back to leads" />
-      {leadQuery.isError ? (
-        <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />
-      ) : null}
-      {leadQuery.data === null ? (
-        <div className="rounded-xl border border-border bg-card px-4 py-12 text-center">
-          <p className="font-semibold">Lead not available</p>
-          <p className="text-sm text-muted-foreground">It may have been removed, or you do not have access.</p>
-        </div>
-      ) : null}
+      {error}
       {/* key: what was typed for one lead never shows on another */}
-      {leadQuery.data ? <LeadPageContent key={leadId} data={leadQuery.data} /> : null}
+      <LeadPageContent key={leadId} data={leadQuery.data} back={back} />
     </PageContent>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Upload } from "lucide-react";
 
-import { LeadImportDialog } from "@/components/crm/LeadImportDialog";
+import { LeadImportDialog } from "@/components/leads/LeadImportDialog";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/crm/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

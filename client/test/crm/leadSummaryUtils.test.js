@@ -1,16 +1,16 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_STAGE_CONFIG, LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
-import { pipelineTotals, statusChipFor, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
+import { dealTotalsCard, pipelineTotals, stageGroupOf, wonThisMonth } from "@/utils/crm/leadSummaryUtils";
 import { makeTestLead } from "./leadTestFixtures";
 
 describe("leadSummaryUtils", () => {
-  test("matches a status chip regardless of stage order", () => {
+  test("finds the group of stages regardless of stage order", () => {
     const reversed = [...LEAD_STATUS_STAGES.active].reverse();
 
-    expect(statusChipFor(reversed)).toBe("active");
-    expect(statusChipFor([])).toBe("all");
-    expect(statusChipFor(["new"])).toBeNull();
+    expect(stageGroupOf(reversed)).toBe("active");
+    expect(stageGroupOf([])).toBe("all");
+    expect(stageGroupOf(["new"])).toBeNull();
   });
 
   test("weights pipeline value by stage win %", () => {
@@ -30,6 +30,15 @@ describe("leadSummaryUtils", () => {
     ];
 
     expect(pipelineTotals(leads, DEFAULT_STAGE_CONFIG).value).toEqual({ monthly: 20000, oneTime: 150000 });
+  });
+
+  test("a number card shows the monthly value big and names the one-time value next to it", () => {
+    expect(dealTotalsCard({ monthly: 20000, oneTime: 150000 })).toEqual({
+      value: "₹20,000",
+      description: "a month + ₹1,50,000 one-time",
+    });
+    expect(dealTotalsCard({ monthly: 0, oneTime: 150000 })).toEqual({ value: "₹1,50,000", description: "one-time" });
+    expect(dealTotalsCard({ monthly: 0, oneTime: 0 })).toEqual({ value: "₹0", description: "a month" });
   });
 
   test("counts only wins moved this month", () => {
