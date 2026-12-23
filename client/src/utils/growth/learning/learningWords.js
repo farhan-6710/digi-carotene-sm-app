@@ -24,7 +24,7 @@ export function mainNumberText(view) {
   const name = main.label;
   const target = targetText(main.key, view.displayBenchmarkValues, view.currencyCode);
 
-  if (main.current === null) return `There is no ${name.toLowerCase()} in these days, because there were no results.`;
+  if (main.current === null) return `${name} is not known for these days, because there were no results.`;
   const current = `${name} is ${formatKpiValue(main.key, main.current, view.currencyCode)}`;
   if (target === null) return `${current}. There is nothing to compare it with yet.`;
   if (main.status === "not_enough_data") {

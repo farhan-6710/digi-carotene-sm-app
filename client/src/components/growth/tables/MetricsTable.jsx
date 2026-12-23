@@ -16,7 +16,7 @@ export function MetricsTable({
   formatMetric,
   actions,
   isLoading = false,
-  emptyPicture = "no-results",
+  didNotLoad = false,
   emptyMessage,
 }) {
   const { allColumns, chosenColumns, setColumnIds, moveColumn } = columnChoice;
@@ -26,7 +26,7 @@ export function MetricsTable({
     <DataTable
       title={title}
       description={description}
-      count={isLoading ? undefined : rows.length}
+      count={isLoading || didNotLoad ? undefined : rows.length}
       gridStyle={gridStyle}
       contentMinWidthPx={contentMinWidthPx}
       columns={[
@@ -53,8 +53,8 @@ export function MetricsTable({
       }
       isLoading={isLoading}
       isEmpty={rows.length === 0}
-      emptyPicture={emptyPicture}
-      emptyMessage={emptyMessage}
+      emptyPicture={didNotLoad ? undefined : "no-results"}
+      emptyMessage={didNotLoad ? "These numbers could not be loaded." : emptyMessage}
     >
       {rows.map((row) => (
         <MetricsTableRow

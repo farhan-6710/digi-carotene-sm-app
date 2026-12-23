@@ -23,8 +23,9 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
 
       <div className="px-4 py-3 md:hidden">
         <div className="flex items-start justify-between gap-3">
-          <span className="min-w-0 font-semibold wrap-anywhere">{row.leading[0]}</span>
-          {row.leading[1] ? <span className="shrink-0">{row.leading[1]}</span> : null}
+          {/* The genders below an age have no first text */}
+          <span className="min-w-0 font-semibold wrap-anywhere">{row.leading[0] || row.leading[1]}</span>
+          {row.leading[0] && row.leading[1] ? <span className="shrink-0">{row.leading[1]}</span> : null}
         </div>
         <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5">
           {numbers.map((number) => (

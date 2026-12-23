@@ -38,7 +38,7 @@ export function BreakdownSelect({ value, onChange }) {
     <Popover>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline" size="sm">
-          Split by: {triggerLabel}
+          <span className="sr-only sm:not-sr-only">Split by:</span> {triggerLabel}
           <ChevronDown className="opacity-60" aria-hidden="true" />
         </Button>
       </PopoverTrigger>

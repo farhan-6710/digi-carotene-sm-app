@@ -1,6 +1,7 @@
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 
 // Who agreed to a client target and when, and why the benchmark is what it is
 export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
@@ -11,7 +12,7 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
       {values.mode === "client_target" ? (
         <>
           <div className="space-y-2">
-            <Label htmlFor="benchmark-agreed-with">Agreed with</Label>
+            <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-agreed-with">Agreed with</Label>
             <Input
               id="benchmark-agreed-with"
               value={values.agreed_with}
@@ -32,7 +33,7 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
       ) : null}
 
       <div className="space-y-2">
-        <Label htmlFor="benchmark-reason">{isManual ? "Reason *" : "Reason"}</Label>
+        <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-reason">{isManual ? "Reason *" : "Reason"}</Label>
         <Input
           id="benchmark-reason"
           value={values.reason}

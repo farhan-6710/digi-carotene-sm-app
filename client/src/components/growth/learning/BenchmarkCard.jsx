@@ -27,7 +27,9 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
         <p>{USUAL_DAY_TEXT}</p>
       ) : (
         <p>
-          There is not enough history yet: {learningMode.daysOfData} of {LEARNING_MIN_HISTORY_DAYS} days.
+          {learningMode.daysOfData < LEARNING_MIN_HISTORY_DAYS
+            ? `There is not enough history yet: ${learningMode.daysOfData} of ${LEARNING_MIN_HISTORY_DAYS} days.`
+            : "There is nothing to compare with yet, because there were no results."}
           {onEdit ? " You can already type in a benchmark." : ""}
         </p>
       )}

@@ -3,6 +3,7 @@ import { MoreDetails } from "@/components/leads/MoreDetails";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_METHOD_OPTIONS,
@@ -56,7 +57,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
           disabled={disabled}
         />
         <div className="space-y-2">
-          <Label htmlFor="benchmark-min-results">Fewest conversions in a period</Label>
+          <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Fewest conversions in a period</Label>
           <Input
             id="benchmark-min-results"
             type="number"

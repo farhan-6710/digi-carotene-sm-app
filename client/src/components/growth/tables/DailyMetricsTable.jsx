@@ -36,8 +36,8 @@ export function DailyMetricsTable({ level, itemId, view, range, isGoogle, column
         formatMetric={(metrics, column) => formatAdMetric(metrics, column.id, view.currency_code)}
         actions={isGoogle ? null : <BreakdownSelect value={breakdowns} onChange={setBreakdowns} />}
         isLoading={isBreakdown && breakdownNumbers.isLoading}
-        emptyPicture={didNotLoad ? undefined : "no-results"}
-        emptyMessage={didNotLoad ? "These numbers could not be loaded." : "Nothing ran in this period. Choose another period."}
+        didNotLoad={didNotLoad}
+        emptyMessage="Nothing ran in this period. Choose another period."
       />
     </>
   );
