@@ -57,7 +57,10 @@ export function TaskChat(props) {
 
       <div
         ref={messagesContainerRef}
-        className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-4 sm:px-5"
+        role="log"
+        aria-label={title}
+        tabIndex={0}
+        className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-4 -outline-offset-2 sm:px-5"
       >
         <TaskChatMessageList
           threads={threads}

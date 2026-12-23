@@ -1,5 +1,6 @@
 import { useContext } from "react";
 
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
@@ -30,9 +31,12 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
       heading={headings.social}
       tabs={<GrowthTabs activeId={activeTab} />}
       actions={
-        isInstagram ? (
-          <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
-        ) : null
+        <>
+          <AskPulseButton />
+          {isInstagram ? (
+            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
+          ) : null}
+        </>
       }
       error={accounts.error}
       onRetry={accounts.retry}

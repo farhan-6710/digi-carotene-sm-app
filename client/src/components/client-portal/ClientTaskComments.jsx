@@ -5,6 +5,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TaskChat } from "@/components/tasks/TaskChat";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useLinkedMessage } from "@/hooks/chat/useLinkedMessage";
 import { useTaskChat } from "@/hooks/tasks/useTaskChat";
 import { fetchTaskComments } from "@/services/tasks/taskCommentsService";
 import { fetchSubtasks } from "@/services/tasks/taskPageService";
@@ -22,16 +23,18 @@ export function ClientTaskComments({ task }) {
   });
   const subtasksQuery = useQuery({ queryKey: QUERY_KEYS.SUBTASKS(task.id), queryFn: () => fetchSubtasks(task.id) });
   const chatProps = useTaskChat({ task });
+  const { chatRef, messageId } = useLinkedMessage(commentsQuery.isSuccess);
 
   if (commentsQuery.isPending) return <RowsSkeleton rows={4} />;
 
   return (
-    <div className="space-y-3">
+    <div ref={chatRef} className="space-y-3">
       {commentsQuery.isError ? (
         <ErrorBanner message={commentsQuery.error.message} onRetry={() => void commentsQuery.refetch()} />
       ) : null}
       {commentsQuery.data ? (
         <TaskChat
+          key={messageId}
           messages={commentsQuery.data}
           currentTeamMemberId={null}
           currentClientId={clientId}
@@ -39,6 +42,7 @@ export function ClientTaskComments({ task }) {
           {...chatProps}
           onRefresh={() => void commentsQuery.refetch()}
           isRefreshing={commentsQuery.isRefetching}
+          scrollToCommentId={messageId}
         />
       ) : null}
     </div>

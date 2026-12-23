@@ -1,0 +1,55 @@
+import { Link } from "react-router";
+
+import { AssistantTable } from "@/components/assistant/AssistantTable";
+import { IN_APP_LINK, LINK_OR_BOLD } from "@/constants/assistant/answerText";
+import { getAnswerBlocks } from "@/utils/assistant/answerBlocks";
+
+// A line of an answer with its bold words, and its links to pages of this app. A link to another website is only text
+function renderLine(line, onNavigate) {
+  const parts = [];
+  let end = 0;
+  for (const match of line.matchAll(LINK_OR_BOLD)) {
+    const [whole, label, href, bold] = match;
+    parts.push(line.slice(end, match.index));
+    end = match.index + whole.length;
+    if (bold) {
+      parts.push(<strong key={match.index} className="font-semibold">{renderLine(bold, onNavigate)}</strong>);
+    } else if (IN_APP_LINK.test(href)) {
+      parts.push(
+        <Link key={match.index} to={href} onClick={onNavigate} className="font-medium text-primary underline underline-offset-4">
+          {label}
+        </Link>,
+      );
+    } else {
+      parts.push(label);
+    }
+  }
+  return [...parts, line.slice(end)];
+}
+
+// The text of an answer: paragraphs, small headings, lists and tables
+export function AssistantAnswerText({ text, onNavigate }) {
+  const show = (line) => renderLine(line, onNavigate);
+
+  return (
+    <div className="space-y-3 leading-relaxed wrap-anywhere">
+      {getAnswerBlocks(text).map((block, index) => {
+        if (block.type === "table") return <AssistantTable key={index} head={block.head} rows={block.rows} renderCell={show} />;
+        if (block.type === "heading") return <h3 key={index} className="font-semibold">{show(block.lines[0])}</h3>;
+        if (block.type === "paragraph") {
+          return <p key={index} className="whitespace-pre-line">{show(block.lines.join("\n"))}</p>;
+        }
+        const List = block.type === "numbers" ? "ol" : "ul";
+        return (
+          <List
+            key={index}
+            start={block.start}
+            className={`space-y-1.5 pl-5 marker:text-muted-foreground ${List === "ol" ? "list-decimal" : "list-disc"}`}
+          >
+            {block.lines.map((line, lineIndex) => <li key={lineIndex}>{show(line)}</li>)}
+          </List>
+        );
+      })}
+    </div>
+  );
+}

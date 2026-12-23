@@ -29,8 +29,25 @@ describe("the chat window", () => {
     const { projects, tasks } = (await send("GET", "/chats", { token })).json();
     expect(projects.map((chat) => [chat.id, chat.title, chat.body])).toEqual([["p1", "Launch", "new"], ["p2", "Reels", "Hi"]]);
     expect(tasks).toEqual([
-      { id: "t1", kind: "task", about_id: "t1", title: "Task", body: "Hi", created_at: "2026-12-01" },
+      {
+        id: "t1", message_id: "c1", kind: "task", about_id: "t1", title: "Task", body: "Hi", created_at: "2026-12-01",
+        author_name: "Someone", is_client: false, is_mine: false,
+      },
     ]);
+  });
+
+  test("a project where the person wrote shows the newest message of anybody, and who wrote it", async () => {
+    const launch = { id: "p1", title: "Launch" };
+    const mine = { ...row("m1", "2026-12-01", launch), author_team_member_id: ME, author: { member_name: "Asha" } };
+    const reply = { ...row("m2", "2026-12-02", launch, "Yes"), author_client_id: CLIENT, author_client: { client_name: "Lotus" } };
+    const calls = fakeSupabase({
+      ...signedInAs({ team_member_id: ME }),
+      [PROJECTS]: [200, [mine, reply]],
+      [TASKS]: [200, []],
+    });
+    const { projects } = (await send("GET", "/chats", { token })).json();
+    expect(projects).toMatchObject([{ id: "p1", message_id: "m2", body: "Yes", author_name: "Lotus", is_client: true, is_mine: false }]);
+    expect(callsTo(calls, PROJECTS).some((query) => query.get("sm_project_id") === "in.(p1)")).toBe(true);
   });
 
   test("lists every mention, of tasks and projects together, newest first", async () => {

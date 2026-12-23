@@ -1,25 +1,20 @@
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
-const MIN_STEP = 1;
+// The rest of the text is shown within about half a second
 const CATCH_UP_FRAMES = 30;
 
-// Reveals `target` a few characters per animation frame so streamed chunks still read as typing
-export function useTypewriter(target, live) {
-  const [shown, setShown] = useState(() => (live ? 0 : target.length));
+// Shows a text a few letters at a time, so the pieces of an answer read as typing. A text that is not new is there at
+// once, and so is every text with reduced motion
+export function useTypewriter(text, isNew) {
+  const isReduced = useReducedMotion();
+  const [length, setLength] = useState(isNew ? 0 : text.length);
 
   useEffect(() => {
-    if (shown >= target.length) return;
-    const frame = requestAnimationFrame(() => {
-      const hidden = target.length - shown;
-      setShown(
-        Math.min(
-          target.length,
-          shown + Math.max(MIN_STEP, Math.ceil(hidden / CATCH_UP_FRAMES)),
-        ),
-      );
-    });
+    if (isReduced || length >= text.length) return;
+    const frame = requestAnimationFrame(() => setLength(length + Math.ceil((text.length - length) / CATCH_UP_FRAMES)));
     return () => cancelAnimationFrame(frame);
-  }, [shown, target.length]);
+  }, [isReduced, length, text.length]);
 
-  return { text: target.slice(0, shown), isTyping: shown < target.length };
+  return isReduced ? text : text.slice(0, length);
 }
