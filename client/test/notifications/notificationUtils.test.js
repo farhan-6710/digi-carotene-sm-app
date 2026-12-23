@@ -1,36 +1,23 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  getApprovalNotificationIds,
-  getPostDigestNotifications,
-  getTaskNotifications,
-} from "@/utils/notifications/notificationUtils";
+import { getNotificationPath, getSentText } from "@/utils/notifications/notificationUtils";
 
-const NOTIFICATIONS = [
-  { id: "n1", notification_type: "task_digest", related_id: null },
-  { id: "n2", notification_type: "approval", related_id: "r1" },
-  { id: "n3", notification_type: "post_digest", related_id: null },
-  { id: "n4", notification_type: "task", related_id: "t1" },
-  { id: "n5", notification_type: "approval", related_id: null },
-];
-const ids = (notifications) => notifications.map(({ id }) => id);
-
-describe("the tables on the Notifications page", () => {
-  test("tasks and task digests share one table, in the order they came", () => {
-    expect(ids(getTaskNotifications(NOTIFICATIONS))).toEqual(["n1", "n4"]);
+describe("where a notification leads", () => {
+  test("a task opens its page, a new lead its page", () => {
+    expect(getNotificationPath({ notification_type: "task", related_id: "t1" })).toBe("/team-portal/tasks/t1");
+    expect(getNotificationPath({ notification_type: "lead_assigned", related_id: "l1" })).toBe("/team-portal/leads/l1");
   });
 
-  test("post digests have their own table", () => {
-    expect(ids(getPostDigestNotifications(NOTIFICATIONS))).toEqual(["n3"]);
+  test("the daily task mail has no single task, so it opens the list", () => {
+    expect(getNotificationPath({ notification_type: "task_digest", related_id: null })).toBe("/team-portal/tasks");
   });
 });
 
-describe("the dismiss button of an approval", () => {
-  test("finds the approval's notification and skips the ones without a request", () => {
-    expect(getApprovalNotificationIds(NOTIFICATIONS)).toEqual({ r1: "n2" });
-  });
+describe("when a notification came", () => {
+  const now = new Date(2026, 11, 20, 12, 0);
 
-  test("is not there without notifications", () => {
-    expect(getApprovalNotificationIds([])).toEqual({});
+  test("in words for a week, then the day", () => {
+    expect(getSentText(new Date(2026, 11, 20, 11, 55), now)).toBe("5 minutes ago");
+    expect(getSentText(new Date(2026, 11, 10, 9, 0), now)).toBe("Dec 10");
   });
 });

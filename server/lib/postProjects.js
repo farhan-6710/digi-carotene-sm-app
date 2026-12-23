@@ -7,7 +7,7 @@ const COLUMNS = `id, project_name, client_id, manager_id, clients ( client_name 
 const selectProjects = (supabase) => supabase.from("sm_projects").select(COLUMNS).is("team.ended_at", null);
 
 // The ids of the projects whose posts the user sees: those they manage or work on. Null means all, for an admin
-async function getOwnProjectIds(locals) {
+export async function getOwnProjectIds(locals) {
   const member = await getTeamMember(locals);
   if (!member) return [];
   if (member.team_role === "admin") return null;

@@ -40,7 +40,8 @@ export async function getMyTasks(req, res) {
   res.json(tasks.filter((task) => isPersonsTask(task, personId)));
 }
 
-// Get the open tasks for Needs Attention: the tasks and subtasks the member is assigned to, and the tasks they follow
+// Get the open tasks for the Today page: the tasks and subtasks the member is assigned to or has to review,
+// and the tasks they follow
 export async function getNeedsAttention(_req, res) {
   const { supabase } = res.locals;
   const member = await getTeamMember(res.locals);
@@ -51,6 +52,7 @@ export async function getNeedsAttention(_req, res) {
   const lists = await Promise.all([
     getAllRows(selectOpen(ASSIGNED)),
     getAllRows(selectOpen(FOLLOWED).is("parent_id", null)),
+    getAllRows(selectTasks(supabase).eq("status", "in_review").eq("reviewer_id", member.id)),
   ]);
   res.json(mergeTasks(lists).map(toTask));
 }

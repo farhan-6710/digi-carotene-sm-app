@@ -1,37 +1,56 @@
-import { format } from "date-fns";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
+import { Link } from "react-router";
 
-import { DataTableRow } from "@/components/shared/DataTableRow";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { NOTIFICATIONS_TABLE_GRID_CLASS } from "@/constants/notifications/notificationsTable";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { stopRowClick } from "@/utils/shared/stopRowClick";
+import { markNotificationRead } from "@/services/notifications/notificationsService";
+import { getNotificationPath, getSentText } from "@/utils/notifications/notificationUtils";
+import { showToast } from "@/utils/shared/showToast";
 
-// One notification with its dismiss button. With `to`, a click on the row opens that page
-export function NotificationRow({ notification, to, isDismissing, onDismiss }) {
-  const Row = to ? DataTableRow : "div";
+// One notification. A click opens what it is about and marks it as read. The cross only marks it as read
+export function NotificationRow({ notification }) {
+  const queryClient = useQueryClient();
+  const isUnread = notification.status === "unread";
+
+  // Mark it as read. It stays busy until the list and the bell are loaded again
+  const markRead = useMutation({
+    mutationFn: () => markNotificationRead(notification.id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS }),
+    onError: (error) => showToast("error", error.message),
+  });
 
   return (
-    <Row {...(to && { to })} className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", NOTIFICATIONS_TABLE_GRID_CLASS)}>
-      <p className="min-w-0 truncate text-sm font-medium text-foreground">{notification.title}</p>
-      <p className="min-w-0 truncate text-sm text-muted-foreground">{notification.message}</p>
-      <p className="text-sm text-muted-foreground">{format(new Date(notification.created_at), "MMM d, yyyy")}</p>
-      <div className="flex items-center justify-end">
+    <li className={cn("relative flex items-start gap-3 px-4 py-3.5 hover:bg-muted/60 sm:px-5", isUnread && "bg-secondary/45")}>
+      <span aria-hidden="true" className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", isUnread && "bg-brand")} />
+      <div className="min-w-0 flex-1">
+        <Link
+          to={getNotificationPath(notification)}
+          onClick={() => isUnread && markRead.mutate()}
+          className={cn("after:absolute after:inset-0", isUnread ? "font-semibold" : "text-muted-foreground")}
+        >
+          {isUnread ? <span className="sr-only">Unread: </span> : null}
+          {notification.title}
+        </Link>
+        <p className={cn("mt-0.5 wrap-anywhere", !isUnread && "text-muted-foreground")}>{notification.message}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{getSentText(notification.created_at)}</p>
+      </div>
+      {isUnread ? (
         <Button
           type="button"
-          size="sm"
+          size="icon-sm"
           variant="ghost"
-          disabled={isDismissing}
-          aria-label="Dismiss notification"
-          onClick={(event) => {
-            stopRowClick(event);
-            onDismiss(notification.id);
-          }}
+          className="z-10"
+          disabled={markRead.isPending}
+          aria-label={`Dismiss: ${notification.title}`}
+          title="Dismiss"
+          onClick={() => markRead.mutate()}
         >
-          {isDismissing ? <LoadingSpinner size="sm" className="text-current" /> : <X className="size-4" />}
+          {markRead.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <X />}
         </Button>
-      </div>
-    </Row>
+      ) : null}
+    </li>
   );
 }
