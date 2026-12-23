@@ -9,7 +9,7 @@ export function getPhoneTableStyles(tableId, columns) {
   const cellStyles = columns.map((column, index) => {
     const cell = `${row} > :nth-child(${index + 1})`;
     if (index < nameIndex) return `${cell} { order: -3; align-self: center; }`;
-    if (index === nameIndex) return `${cell} { order: -2; flex: 1 1 60%; align-self: center; font-weight: 600; }`;
+    if (index === nameIndex) return `${cell} { order: -2; flex: 1 1 50%; align-self: center; font-weight: 600; }`;
     if (ACTION_LABELS.includes(column.label)) return `${cell} { order: -1; align-self: center; }`;
     return `${cell} { flex: 0 0 calc(50% - 8px); }
       ${cell}::before { content: ${JSON.stringify(column.label)}; }`;

@@ -3,8 +3,8 @@ import { useState } from "react";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Input } from "@/components/ui/input";
 
-// Click to edit; Enter or leaving the field saves, Escape cancels
-export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
+// The title of an open task: the main heading of its page, but not of the drawer. Click to edit; Enter or leaving the field saves, Escape cancels
+export function TaskTitle({ title, isDrawer, canEdit, isSaving = false, onSave }) {
   const [draft, setDraft] = useState(null);
 
   const finish = () => {
@@ -31,8 +31,10 @@ export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
     );
   }
 
+  const Heading = isDrawer ? "h2" : "h1";
+
   return (
-    <h2 className="flex items-center gap-2 section-title text-foreground" aria-busy={isSaving}>
+    <Heading className="flex items-center gap-2 section-title text-foreground" aria-busy={isSaving}>
       {canEdit ? (
         <button type="button" className="cursor-text text-left hover:underline" onClick={() => setDraft(title)}>
           {title}
@@ -41,6 +43,6 @@ export function TaskTitle({ title, canEdit, isSaving = false, onSave }) {
         title
       )}
       {isSaving ? <span role="status" aria-label="Saving title"><LoadingSpinner size="sm" /></span> : null}
-    </h2>
+    </Heading>
   );
 }

@@ -177,10 +177,13 @@
 
 /* A headline number */
 @utility big-number {
-  font-size: 2.75rem;
+  font-size: 2.25rem;
   font-stretch: 65%;
   font-weight: 800;
   line-height: 0.9;
+  @media (width >= 48rem) {
+    font-size: 2.75rem;
+  }
 }
 
 /* Lets a finger hit a small control: the area around it grows to 44 px. The element needs a position, such as `relative` */

@@ -10,7 +10,7 @@ const SKELETON_CARDS = ["one", "two", "three", "four"].map((id) => ({
   description: "Short description",
 }));
 
-const CELL_CLASS = "block min-w-0 bg-card px-4 py-4 sm:px-5 sm:last:odd:col-span-2 lg:last:odd:col-span-1";
+const CELL_CLASS = "block min-w-0 bg-card px-4 py-4 sm:px-5 last:odd:col-span-2 lg:last:odd:col-span-1";
 
 // One headline number. The change under it is green, or red when `trend` is "negative"
 function StatContent({ card }) {
@@ -46,7 +46,7 @@ function StatContent({ card }) {
 export function StatsCards({ cards, isLoading = false }) {
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
-    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
       {shown.map((card) =>
         // While loading there is no link, because it would shimmer as one solid block
         card.href && !isLoading ? (

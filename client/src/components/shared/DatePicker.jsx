@@ -12,9 +12,6 @@ import {
 } from "@/components/ui/popover";
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-const triggerClassName =
-  "h-auto w-full justify-start gap-2 rounded-lg border border-brand/60 bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted/50 dark:border-input dark:bg-muted/40";
-
 // A button that shows the chosen day and opens a calendar
 export function DatePicker({
   label,
@@ -39,9 +36,9 @@ export function DatePicker({
           type="button"
           variant="outline"
           disabled={disabled}
-          className={triggerClassName}
+          className="w-full justify-start font-normal"
         >
-          <CalendarIcon className="size-3.5 opacity-70" aria-hidden="true" />
+          <CalendarIcon className="size-4 opacity-70" aria-hidden="true" />
           <span className={cn("truncate", !selectedDate && "text-muted-foreground")}>
             {displayValue}
           </span>

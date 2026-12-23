@@ -74,7 +74,9 @@ export function ShootBookingsTable({
             <p className="truncate text-sm text-muted-foreground">
               {booking.plan_name ?? "—"}
             </p>
-            <ShootBookingStatusBadge status={booking.status} />
+            <div>
+              <ShootBookingStatusBadge status={booking.status} />
+            </div>
             <ShootBookingActions
               booking={booking}
               hasStarted={started}

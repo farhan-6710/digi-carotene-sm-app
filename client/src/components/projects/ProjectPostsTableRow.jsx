@@ -1,13 +1,12 @@
 import { Pencil, ChevronRight } from "lucide-react";
 
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { POST_STEPS } from "@/constants/posts/postSteps";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { formatPostDateTime } from "@/utils/projects/projectPostDisplayUtils";
-import {
-  statusBadgeStyles,
-  statusLabels,
-} from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 
 // One post on a project page. With a postPath, a click opens the post
@@ -19,14 +18,8 @@ export function ProjectPostsTableRow({
   postPath,
   onEditPost,
 }) {
-  const toBePostedLabel = formatPostDateTime(
-    post.to_be_posted_date,
-    post.to_be_posted_time,
-  );
-  const postedLabel =
-    post.status === "posted"
-      ? formatPostDateTime(post.posted_date, post.posted_time)
-      : "—";
+  const toBePostedLabel = formatPostDateTime(post.to_be_posted_date, post.to_be_posted_time);
+  const postedLabel = post.status === "posted" ? formatPostDateTime(post.posted_date, post.posted_time) : "—";
 
   const rowClassName = cn(
     "grid gap-2 px-4 py-3 sm:px-5 sm:items-center sm:gap-4",
@@ -43,23 +36,14 @@ export function ProjectPostsTableRow({
         />
       ) : null}
       <div>
-        <p className="text-sm font-medium text-foreground">
-          {post.post_title?.trim() || "Untitled post"}
-        </p>
+        <p className="text-sm font-medium text-foreground">{post.post_title?.trim() || "Untitled post"}</p>
       </div>
       <p className="text-sm text-muted-foreground">{toBePostedLabel}</p>
       <p className="text-sm text-muted-foreground">{postedLabel}</p>
-      <p className="text-xs text-muted-foreground">
-        {(post.socials ?? []).join(", ") || "—"}
-      </p>
-      <span
-        className={[
-          "inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold",
-          statusBadgeStyles[post.status],
-        ].join(" ")}
-      >
-        {statusLabels[post.status]}
-      </span>
+      <p className="text-xs text-muted-foreground">{(post.socials ?? []).join(", ") || "—"}</p>
+      <div>
+        <StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} />
+      </div>
       <div className="flex items-center justify-end gap-1">
         {onEditPost ? (
           <button
@@ -76,10 +60,7 @@ export function ProjectPostsTableRow({
         ) : null}
         {postPath ? (
           <>
-            <ChevronRight
-              className="size-4 text-muted-foreground"
-              aria-hidden="true"
-            />
+            <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
             <span className="sr-only">View post details</span>
           </>
         ) : null}

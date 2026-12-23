@@ -68,6 +68,7 @@ export function TaskHeader({ task, isDrawer, canEdit, onEdit, onDeleted }) {
         </div>
       </div>
       <TaskTitle
+        isDrawer={isDrawer}
         title={saving.title ?? task.title}
         canEdit={canEdit && !isSaving}
         isSaving={Boolean(saving.title)}
