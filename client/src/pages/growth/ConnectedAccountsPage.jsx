@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Link2, Megaphone, Share2 } from "lucide-react";
 
+import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { AccountsTable } from "@/components/growth/accounts/AccountsTable";
 import { AdAccountFormSheet } from "@/components/growth/accounts/AdAccountFormSheet";
 import { ConnectAccountMenu } from "@/components/growth/accounts/ConnectAccountMenu";
@@ -61,7 +62,12 @@ export function ConnectedAccountsPage() {
       heading="Settings"
       description="The social media and ad accounts of your clients. Their numbers fill Social media, Ads and the reports."
       tabs={<SettingsTabs activeId="connected-accounts" />}
-      actions={<ConnectAccountMenu onChoose={(kind) => setOpenForm({ kind, account: null })} />}
+      actions={
+        <>
+          <AskPulseButton />
+          <ConnectAccountMenu onChoose={(kind) => setOpenForm({ kind, account: null })} />
+        </>
+      }
       error={failed[0]?.error.message}
       onRetry={() => failed.forEach((query) => void query.refetch())}
       dialog={
