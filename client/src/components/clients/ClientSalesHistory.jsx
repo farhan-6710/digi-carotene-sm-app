@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
-import { LeadStageBadge } from "@/components/crm/LeadStageBadge";
+import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SALES_HISTORY_NOTES_LIMIT } from "@/constants/clients/clientAccount";
@@ -43,7 +43,7 @@ export function ClientSalesHistory({ lead }) {
             <ol className="space-y-2">
               {stages.map((entry) => (
                 <li key={entry.id} className="flex flex-wrap items-center gap-2">
-                  <LeadStageBadge stage={entry.to_stage} />
+                  <LeadStageLabel stage={entry.to_stage} />
                   <span className="text-muted-foreground">
                     {entry.changer?.member_name ?? "System"} · {formatAuditTime(entry.changed_at)}
                   </span>

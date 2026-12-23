@@ -1,0 +1,59 @@
+import { useNavigate } from "react-router";
+
+import { BoardMoveMenu } from "@/components/leads/BoardMoveMenu";
+import { LeadNextFollowUp } from "@/components/leads/LeadNextFollowUp";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
+import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { cn } from "@/lib/utils";
+import { formatDealValue } from "@/utils/crm/leadListFormatUtils";
+import { daysInStage } from "@/utils/crm/leadStageUtils";
+
+// One lead on the board. It opens its page, and moves by dragging or with its Move button
+export function BoardCard({ lead, canMove, onMove, onDragStart, onDragEnd }) {
+  const navigate = useNavigate();
+  const open = () => navigate(buildLeadDetailPath(lead.id));
+  const days = daysInStage(lead.stage_changed_at);
+  const dealValue = formatDealValue(lead);
+
+  return (
+    <div
+      role="link"
+      tabIndex={0}
+      draggable={canMove}
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", lead.id);
+        event.dataTransfer.effectAllowed = "move";
+        onDragStart(lead.id);
+      }}
+      onDragEnd={onDragEnd}
+      onClick={open}
+      onKeyDown={(event) => event.key === "Enter" && event.target === event.currentTarget && open()}
+      className={cn(
+        "space-y-3 rounded-lg border bg-card p-3 transition-colors hover:border-brand",
+        canMove && "md:cursor-grab md:active:cursor-grabbing",
+      )}
+    >
+      <div>
+        <p className="font-semibold [overflow-wrap:anywhere]">{lead.name}</p>
+        {lead.company ? <p className="truncate text-xs text-muted-foreground">{lead.company}</p> : null}
+      </div>
+      <div className="space-y-0.5 text-xs">
+        {dealValue ? <p>{dealValue}</p> : null}
+        <p>
+          <LeadNextFollowUp lead={lead} />
+        </p>
+      </div>
+      <div className="flex min-h-8.5 items-center gap-2">
+        {lead.owner ? (
+          <span title={lead.owner.member_name}>
+            <PersonAvatar name={lead.owner.member_name} className="size-6 text-xs" />
+          </span>
+        ) : null}
+        <span className="min-w-0 flex-1 text-xs text-muted-foreground">
+          {days === 0 ? "New here today" : `${days} day${days === 1 ? "" : "s"} here`}
+        </span>
+        {canMove ? <BoardMoveMenu lead={lead} onMove={(stage) => onMove(lead.id, stage)} /> : null}
+      </div>
+    </div>
+  );
+}

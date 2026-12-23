@@ -3,13 +3,12 @@ import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
 const hasValue = (row) => Boolean(row.value) || Boolean(row.list?.length);
 
-// Sidebar sections. Phone, email, company, city, owner and value live in the header, so only the rest is listed here;
-// empty rows are dropped (see missingLeadFields)
+// The parts of the Details card. The other cards of the page show the rest. Empty rows are dropped (see missingLeadFields)
 export function buildDetailSections(lead, label) {
   const services = lead.service_interest.map((key) => label("service", key));
   const sections = [
     {
-      title: "Deal",
+      title: "Request",
       rows: [
         { label: "Services", value: null, list: services },
         { label: "Source", value: label("source", lead.source) },

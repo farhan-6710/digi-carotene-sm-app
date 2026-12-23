@@ -54,20 +54,6 @@ export const QUALIFIED_STAGES = [
   "won",
 ];
 
-export const STAGE_BADGE_CLASS = {
-  new: "bg-status-scheduled/10 text-status-scheduled",
-  attempting: "bg-status-scheduled/10 text-status-scheduled",
-  contacted: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
-  nurture: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
-  qualified: "bg-status-approved/10 text-status-approved",
-  meeting: "bg-status-approved/10 text-status-approved",
-  proposal_sent: "bg-status-changes-suggested/10 text-status-changes-suggested",
-  negotiation: "bg-status-changes-suggested/10 text-status-changes-suggested",
-  won: "bg-status-done/10 text-status-done",
-  lost: "bg-destructive/10 text-destructive",
-  junk: "bg-muted text-muted-foreground",
-};
-
 const DEFAULT_STAGE_PROBABILITY = {
   new: 5,
   attempting: 10,
@@ -96,9 +82,13 @@ export const LEAD_STATUS_STAGES = {
   all: [],
 };
 
+// What "Likely" means next to a value
+export const LIKELY_TEXT = "Likely: the value times the win chance of each stage";
+
 // Board value cards: which open stages add up in each
 export const BOARD_SUMMARY_GROUPS = [
+  { label: "All open leads", stages: LEAD_STATUS_STAGES.active },
   { label: "Early stage", stages: ["new", "attempting", "contacted", "nurture", "qualified"] },
-  { label: "Meetings", stages: ["meeting"] },
-  { label: "Proposals", stages: ["proposal_sent", "negotiation"] },
+  { label: "Meeting", stages: ["meeting"] },
+  { label: "Proposal", stages: ["proposal_sent", "negotiation"] },
 ];

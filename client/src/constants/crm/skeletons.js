@@ -40,11 +40,6 @@ const SKELETON_STAGES = ["new", "new", "attempting", "contacted", "contacted", "
 
 export const SKELETON_LEADS = SKELETON_STAGES.map(skeletonLead);
 
-// `count` placeholder leads (stages cycle), e.g. to fill the leads table while it loads
-export function buildSkeletonLeads(count) {
-  return Array.from({ length: count }, (_, index) => skeletonLead(SKELETON_STAGES[index % SKELETON_STAGES.length], index));
-}
-
 export const SKELETON_MEETING_DAY = {
   date: "2000-01-01",
   meetings: [1, 2, 3].map((index) => ({
