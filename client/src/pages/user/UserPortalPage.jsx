@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { BRAND } from "@/constants/shared/brand";
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
+import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -34,7 +35,8 @@ export function UserPortalPage() {
         </div>
 
         <div className="raised-card p-6 text-center">
-          <h1 className="page-title">Access pending</h1>
+          <Illustration name="access-pending" />
+          <h1 className="mt-3 page-title">Access pending</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Your account is active, but portal access has not been configured yet.
             Please contact {BRAND.name} to have team or client portal access

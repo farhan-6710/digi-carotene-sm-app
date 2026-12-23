@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -53,7 +54,7 @@ export function TaskAttachments({ task }) {
       ) : null}
       {teamMemberId ? <FileDropZone onFiles={uploadMutation.mutate} isBusy={uploadMutation.isPending} hint={HINT} /> : null}
       {filesQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-      {filesQuery.isSuccess && files.length === 0 ? <p className="text-sm text-muted-foreground">No files yet.</p> : null}
+      {filesQuery.isSuccess && files.length === 0 ? <DataTableEmpty picture="no-files" message="No files yet." /> : null}
       <PagedList
         className="space-y-1.5"
         rows={files}

@@ -8,6 +8,7 @@ import {
   AuthPasswordField,
 } from "@/components/auth/AuthFormFields";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
+import { CheckYourInbox } from "@/components/auth/CheckYourInbox";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
@@ -55,6 +56,8 @@ export function SignupForm() {
     signUpMutation.mutate();
   };
 
+  if (notice) return <CheckYourInbox message={notice} onBack={clearMessages} />;
+
   return (
     <div className="space-y-6">
       <form onSubmit={onSubmit} className="space-y-4">
@@ -78,7 +81,6 @@ export function SignupForm() {
         />
 
         {error ? <AuthFormAlert message={error} variant="error" /> : null}
-        {notice ? <AuthFormAlert message={notice} variant="success" /> : null}
 
         <Button
           type="submit"

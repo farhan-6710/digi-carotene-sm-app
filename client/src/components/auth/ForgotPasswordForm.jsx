@@ -6,6 +6,7 @@ import {
   AuthEmailField,
   AuthFormAlert,
 } from "@/components/auth/AuthFormFields";
+import { CheckYourInbox } from "@/components/auth/CheckYourInbox";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
@@ -35,38 +36,39 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={onSubmit} className="space-y-4">
-        <AuthEmailField
-          id="forgot-password-email"
-          value={email}
-          onChange={setEmail}
-          disabled={isSubmitting}
+      {resetMutation.isSuccess ? (
+        <CheckYourInbox
+          message="If an account exists for that email, we sent a reset link. Check your inbox."
+          onBack={resetMutation.reset}
         />
-
-        {resetMutation.isIdle && linkError ? <AuthFormAlert message={linkError} variant="error" /> : null}
-        {resetMutation.isError ? <AuthFormAlert message={resetMutation.error.message} variant="error" /> : null}
-        {resetMutation.isSuccess ? (
-          <AuthFormAlert
-            message="If an account exists for that email, we sent a reset link. Check your inbox."
-            variant="success"
+      ) : (
+        <form onSubmit={onSubmit} className="space-y-4">
+          <AuthEmailField
+            id="forgot-password-email"
+            value={email}
+            onChange={setEmail}
+            disabled={isSubmitting}
           />
-        ) : null}
 
-        <Button
-          type="submit"
-          className="mt-2 w-full"
-          disabled={isSubmitting || !email.trim()}
-        >
-          {isSubmitting ? (
-            <>
-              <LoadingSpinner size="sm" />
-              Sending link...
-            </>
-          ) : (
-            "Send reset link"
-          )}
-        </Button>
-      </form>
+          {resetMutation.isIdle && linkError ? <AuthFormAlert message={linkError} variant="error" /> : null}
+          {resetMutation.isError ? <AuthFormAlert message={resetMutation.error.message} variant="error" /> : null}
+
+          <Button
+            type="submit"
+            className="mt-2 w-full"
+            disabled={isSubmitting || !email.trim()}
+          >
+            {isSubmitting ? (
+              <>
+                <LoadingSpinner size="sm" />
+                Sending link...
+              </>
+            ) : (
+              "Send reset link"
+            )}
+          </Button>
+        </form>
+      )}
 
       <p className="text-center text-sm text-muted-foreground">
         Remembered your password?{" "}
