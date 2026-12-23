@@ -65,42 +65,45 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
   ];
 
   return (
-    <>
+    // On a phone the number and Clear are one row, the actions two by two below it
+    <div className="flex w-screen max-w-full flex-wrap items-center gap-2 sm:contents">
       <span className="font-semibold">{count} selected</span>
       {selection.isPageSelected && matchingCount > count ? (
         <Button size="inline" variant="link" onClick={selection.selectAll}>
           Select all {matchingCount}
         </Button>
       ) : null}
-      {showDeleted ? (
-        <Button size="sm" disabled={isSaving} onClick={() => changeLeads({ action: "restore" })}>
-          <RotateCcw aria-hidden="true" /> Restore
-        </Button>
-      ) : (
-        <>
-          <LeadsBulkMenu
-            label="Change stage"
-            options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
-            disabled={isSaving}
-            onPick={changeStage}
-          />
-          {canCrm("reassignLeads") ? (
+      <div className="order-1 grid w-full grid-cols-2 gap-2 sm:contents [&>:last-child:nth-child(odd)]:col-span-2">
+        {showDeleted ? (
+          <Button size="sm" disabled={isSaving} onClick={() => changeLeads({ action: "restore" })}>
+            <RotateCcw aria-hidden="true" /> Restore
+          </Button>
+        ) : (
+          <>
             <LeadsBulkMenu
-              label="Assign owner"
-              options={ownerOptions}
+              label="Change stage"
+              options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
               disabled={isSaving}
-              onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
+              onPick={changeStage}
             />
-          ) : null}
-          <LeadsBulkMenu
-            label="More"
-            options={moreOptions}
-            disabled={isSaving || exportMutation.isPending}
-            onPick={(action) => (action === "export" ? exportMutation.mutate(selectedLeads) : setAsking({ action }))}
-          />
-        </>
-      )}
-      <Button size="sm" variant="ghost" disabled={isSaving} onClick={selection.clear}>
+            {canCrm("reassignLeads") ? (
+              <LeadsBulkMenu
+                label="Assign owner"
+                options={ownerOptions}
+                disabled={isSaving}
+                onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
+              />
+            ) : null}
+            <LeadsBulkMenu
+              label="More"
+              options={moreOptions}
+              disabled={isSaving || exportMutation.isPending}
+              onPick={(action) => (action === "export" ? exportMutation.mutate(selectedLeads) : setAsking({ action }))}
+            />
+          </>
+        )}
+      </div>
+      <Button size="sm" variant="ghost" className="max-sm:ml-auto" disabled={isSaving} onClick={selection.clear}>
         Clear
       </Button>
       <LeadsBulkDialogs
@@ -111,6 +114,6 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
         onClose={() => setAsking(null)}
         onConfirm={(extras) => changeLeads({ ...asking, ...extras })}
       />
-    </>
+    </div>
   );
 }

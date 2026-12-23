@@ -42,7 +42,11 @@ export function PromisedPostsTableRow({ project, progress }) {
         />
       </div>
       {types.map((item) => (
-        <div key={item.type} className="text-right text-muted-foreground tabular-nums">
+        // On a phone three next to each other
+        <div
+          key={item.type}
+          className="text-right text-muted-foreground tabular-nums max-md:flex-[0_0_calc((100%-32px)/3)]!"
+        >
           {item.promised > 0 ? `${item.posted} of ${item.promised}` : item.posted || <EmptyCell />}
         </div>
       ))}

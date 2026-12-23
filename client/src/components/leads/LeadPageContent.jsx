@@ -41,6 +41,7 @@ export function LeadPageContent({ data, back }) {
           heading={lead.name}
           description={[lead.company, picklistLabel("city", lead.city)].filter(Boolean).join(" · ")}
           back={back}
+          oneSmallAction
           actions={<LeadMoreMenu lead={lead} onOpen={setOpenPart} />}
         />
         <LeadContacts lead={lead} />

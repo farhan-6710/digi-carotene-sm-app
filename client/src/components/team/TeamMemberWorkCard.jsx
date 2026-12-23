@@ -12,7 +12,7 @@ import { showToast } from "@/utils/shared/showToast";
 
 // The projects or the plans a team member works on now, as links. rows: made by toProjectRows or toPlanRows.
 // canManage: with buttons to assign more and to end one. endAssignment: ends the row with this key
-export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel, rows, canManage, onAssign, endAssignment }) {
+export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, rows, canManage, onAssign, endAssignment }) {
   const queryClient = useQueryClient();
   const [ending, setEnding] = useState(null);
 
@@ -37,7 +37,7 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
         {canManage ? (
           <Button type="button" variant="outline" size="sm" onClick={onAssign}>
             <Plus aria-hidden="true" />
-            {assignLabel}
+            Assign<span className="sr-only sm:not-sr-only"> {assignWhat}</span>
           </Button>
         ) : null}
       </div>
@@ -51,7 +51,7 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
               <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
                 {row.name}
               </Link>
-              <p className="text-xs text-muted-foreground">{row.detail}</p>
+              <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
             </div>
             {canManage && row.canEnd ? (
               <Button

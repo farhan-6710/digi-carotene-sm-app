@@ -32,7 +32,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         Leads that are already here (same phone or email):
         <Select value={duplicateMode} onValueChange={(value) => onDuplicateModeChange(value)}>
-          <SelectTrigger className="w-64">
+          <SelectTrigger className="w-full sm:w-64">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

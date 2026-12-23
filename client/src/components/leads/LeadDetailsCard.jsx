@@ -28,7 +28,7 @@ export function LeadDetailsCard({ lead, onEdit }) {
             {section.rows.map((row) => (
               <div key={row.label} className="flex items-start justify-between gap-4 text-sm">
                 <dt className="shrink-0 text-muted-foreground">{row.label}</dt>
-                <dd className="flex min-w-0 flex-wrap justify-end gap-1 text-right font-medium break-words text-foreground">
+                <dd className="flex min-w-0 flex-wrap justify-end gap-1 text-right font-medium [overflow-wrap:anywhere] text-foreground">
                   {row.list
                     ? row.list.map((item) => (
                         <span key={item} className="rounded-full bg-muted px-2 py-0.5 text-xs">{item}</span>

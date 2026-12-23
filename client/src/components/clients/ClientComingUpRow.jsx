@@ -24,7 +24,7 @@ export function ClientComingUpRow({ item, today }) {
         >
           {isPost ? post.post_title || "Post without a title" : plan.plan_name}
         </Link>
-        <span className="block text-xs text-muted-foreground">
+        <span className="block text-xs wrap-anywhere text-muted-foreground">
           {isPost ? `${postTypeLabels[post.post_type]} · ${post.project_name ?? "Project"}` : "Shoot"}
         </span>
       </span>

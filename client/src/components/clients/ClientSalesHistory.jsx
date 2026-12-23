@@ -41,12 +41,13 @@ export function ClientSalesHistory({ lead }) {
           <div className="space-y-2">
             <h3 className="font-semibold">Stages</h3>
             {stages.length === 0 ? <p className="text-muted-foreground">No stage changes recorded.</p> : null}
-            <ol className="space-y-2">
+            <ol className="space-y-3 sm:space-y-2">
               {stages.map((entry) => (
-                <li key={entry.id} className="flex flex-wrap items-center gap-2">
+                <li key={entry.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <LeadStageLabel stage={entry.to_stage} />
                   <span className="text-muted-foreground">
-                    {entry.changer?.member_name ?? "System"} · {formatAuditTime(entry.changed_at)}
+                    {entry.changer?.member_name ?? "System"} ·{" "}
+                    <span className="whitespace-nowrap">{formatAuditTime(entry.changed_at)}</span>
                   </span>
                 </li>
               ))}
@@ -60,7 +61,8 @@ export function ClientSalesHistory({ lead }) {
                 <li key={note.id} className="rounded-md border bg-background px-3 py-2">
                   <p className="break-words whitespace-pre-wrap">{note.body}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {note.author?.member_name ?? "Unknown"} · {formatAuditTime(note.created_at)}
+                    {note.author?.member_name ?? "Unknown"} ·{" "}
+                    <span className="whitespace-nowrap">{formatAuditTime(note.created_at)}</span>
                   </p>
                 </li>
               ))}

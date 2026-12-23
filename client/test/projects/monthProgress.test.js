@@ -77,10 +77,10 @@ describe("the headline numbers", () => {
   test("a project shows what is done, scheduled, in progress and still to plan", () => {
     const posts = [...makePosts(2), makePost({ status: "scheduled" }), makePost({ status: "approved", post_type: "story" })];
     const cards = cardsById(buildMonthCards(PROJECT, posts, DEC_16));
-    expect(cards.done).toMatchObject({ value: "2 of 12", description: "Behind by 3, 16 days left" });
+    expect(cards.done).toMatchObject({ value: "2 of 12", description: "Behind by 3, 16\u00a0days\u00a0left" });
     expect(cards.scheduled.value).toBe(1);
     expect(cards["in-progress"].value).toBe(1);
-    expect(cards.missing).toMatchObject({ value: 8, description: "3 reels, 5 stories" });
+    expect(cards.missing).toMatchObject({ value: 8, description: "3\u00a0reels, 5\u00a0stories" });
   });
 
   test("an inactive project is never behind", () => {
