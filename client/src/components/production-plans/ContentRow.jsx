@@ -27,7 +27,7 @@ function getSummary(content, plan) {
 // One content in the list of a plan: what it is, whose turn it is and the next step. A click opens all its details.
 // Without onToggleSelect there is no check box
 export function ContentRow({ content, plan, number, access, onOpen, isSelected, onToggleSelect }) {
-  const isRejectedNow = isOpenContent(content) && isRejected(content);
+  const isRejectedNow = !access.isClient && isOpenContent(content) && isRejected(content);
 
   return (
     <li className="relative flex gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">

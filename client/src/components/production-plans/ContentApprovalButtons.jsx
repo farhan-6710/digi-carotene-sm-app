@@ -1,27 +1,30 @@
-import { Check, X } from "lucide-react";
+import { Check, MessageSquareWarning, X } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
 import { getOwnWaitingApprovals } from "@/utils/production-plans/contentStatus";
 
-// "Reject" and "Approve" for whoever this content waits for. They answer for every role this person has on the plan
+// "Reject" and "Approve" for whoever this content waits for. A client reads "Ask for a change" instead of "Reject". They answer for every role this person has on the plan
 export function ContentApprovalButtons({ content, access, size }) {
   const update = useUpdateContent(content.id);
   const waiting = getOwnWaitingApprovals(content, access);
   if (!waiting.length) return null;
 
+  const rejectedText = access.isClient ? `You asked for a change in "${content.item_name}".` : `"${content.item_name}" rejected.`;
+  const RejectIcon = access.isClient ? MessageSquareWarning : X;
+
   const answer = (status) =>
     update.mutate({
       data: Object.fromEntries(waiting.map((name) => [name, status])),
-      message: `"${content.item_name}" ${status}.`,
+      message: status === "rejected" ? rejectedText : `"${content.item_name}" approved.`,
     });
 
   return (
     <div className="flex items-center gap-2">
       <Button type="button" variant="outline" size={size} disabled={update.isPending} onClick={() => answer("rejected")}>
-        <X aria-hidden="true" />
-        Reject
+        <RejectIcon aria-hidden="true" />
+        {access.isClient ? "Ask for a change" : "Reject"}
       </Button>
       <Button type="button" size={size} disabled={update.isPending} onClick={() => answer("approved")}>
         {update.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Check aria-hidden="true" />}

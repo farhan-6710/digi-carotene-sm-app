@@ -1,38 +1,48 @@
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 
+import { ClientNeedsYou } from "@/components/client-portal/ClientNeedsYou";
+import { ClientNextPosts } from "@/components/client-portal/ClientNextPosts";
+import { ClientNextShoots } from "@/components/client-portal/ClientNextShoots";
+import { ClientNumbers } from "@/components/client-portal/ClientNumbers";
 import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
-import { ClientUpcomingPosts } from "@/components/client-portal/ClientUpcomingPosts";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { StatsCards } from "@/components/shared/StatsCards";
-import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
+import { Button } from "@/components/ui/button";
+import { DASHBOARD_ROW_CLASS } from "@/constants/dashboard/dashboard";
+import { CLIENT_RESULTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useClientStatCards } from "@/hooks/client-portal/useClientStatCards";
 import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
 import { fetchPostsByClientId } from "@/services/posts/postsService";
+import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
+import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
+import { fetchClientTasks } from "@/services/tasks/taskPageService";
 
-const DESCRIPTION = "Overview of your content schedule, projects, production plans, and social profiles.";
+const DESCRIPTION = "What needs you, what comes next, and how much is done.";
 
-// The first page of the client portal: numbers, upcoming posts and social profiles.
-// Each part loads and fails on its own
+// The first page of the client portal. Each card loads and fails on its own
 export function ClientHomePage() {
   const { clientId, clientQuery, problem } = useOwnClient();
-  const stats = useClientStatCards(clientId);
+  const enabled = Boolean(clientId);
 
-  // Fetch the posts, and the social media projects with their social links
+  // Fetch the plans and tasks that can wait for the client, then what comes next, and the social links of the projects
+  const plans = useQuery({
+    queryKey: QUERY_KEYS.CLIENT_PRODUCTION_PLANS(clientId),
+    queryFn: () => fetchProductionPlansByClientId(clientId),
+    enabled,
+  });
+  const tasks = useQuery({ queryKey: QUERY_KEYS.CLIENT_TASKS, queryFn: fetchClientTasks, enabled });
   const posts = useQuery({
     queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
     queryFn: () => fetchPostsByClientId(clientId),
-    enabled: Boolean(clientId),
+    enabled,
   });
+  const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings, enabled });
   const smProjects = useQuery({
     queryKey: QUERY_KEYS.CLIENT_SM_PROJECTS(clientId),
     queryFn: () => fetchProjectsByClientId(clientId),
-    enabled: Boolean(clientId),
+    enabled,
   });
 
   if (problem) return <PageLayout heading="Your brand" description={DESCRIPTION} error={problem} />;
@@ -43,39 +53,23 @@ export function ClientHomePage() {
       description={DESCRIPTION}
       error={clientQuery.error?.message}
       onRetry={() => void clientQuery.refetch()}
+      actions={
+        <Button asChild variant="outline">
+          <Link to={CLIENT_RESULTS_PATH}>
+            See your results
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </Button>
+      }
     >
-      {stats.error ? <ErrorBanner message={stats.error} onRetry={stats.reload} /> : null}
-      <StatsCards cards={stats.cards} isLoading={stats.isLoading} />
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <SectionHeading
-            heading="Upcoming posts"
-            actions={
-              <Link to={CLIENT_POSTS_PATH} className="text-xs font-semibold text-primary hover:underline">
-                View all
-              </Link>
-            }
-          />
-          {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
-          {posts.isLoadingError ? null : (
-            <div className="overflow-hidden raised-card">
-              <ClientUpcomingPosts posts={posts.data ?? []} isLoading={posts.isPending} />
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-4">
-          <SectionHeading heading="Social profiles" />
-          {smProjects.error ? (
-            <ErrorBanner message={smProjects.error.message} onRetry={() => void smProjects.refetch()} />
-          ) : null}
-          {smProjects.isLoadingError ? null : (
-            <div className="raised-card p-6">
-              {smProjects.isPending ? <RowsSkeleton rows={2} /> : <ClientSocialLinks projects={smProjects.data} />}
-            </div>
-          )}
-        </div>
+      <div className={DASHBOARD_ROW_CLASS}>
+        <ClientNeedsYou plans={plans} tasks={tasks} clientId={clientId} />
+        <ClientNextShoots bookings={bookings} />
+      </div>
+      <ClientNumbers posts={posts} bookings={bookings} />
+      <div className={DASHBOARD_ROW_CLASS}>
+        <ClientNextPosts posts={posts} />
+        <ClientSocialLinks projects={smProjects} />
       </div>
     </PageLayout>
   );

@@ -1,5 +1,3 @@
-import { format } from "date-fns";
-
 export function getUserDisplayName(user) {
   if (!user) {
     return "Guest";
@@ -32,35 +30,4 @@ export function getUserAvatarUrl(user) {
     metadata.picture ??
     null
   );
-}
-
-export function getUserJoinedDate(user) {
-  if (!user?.created_at) {
-    return "Not provided";
-  }
-
-  return format(new Date(user.created_at), "MMMM yyyy");
-}
-
-export function getUserAuthProvider(user) {
-  const provider = user?.app_metadata?.provider;
-
-  if (!provider || typeof provider !== "string") {
-    return "Not provided";
-  }
-
-  return provider.charAt(0).toUpperCase() + provider.slice(1);
-}
-
-// True when the user can sign in with email + password (signup or Account set).
-export function userHasPasswordLogin(user) {
-  if (!user) {
-    return false;
-  }
-
-  if (user.user_metadata?.password_set === true) {
-    return true;
-  }
-
-  return (user.identities ?? []).some((identity) => identity.provider === "email");
 }

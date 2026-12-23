@@ -1,57 +1,64 @@
+import { useState } from "react";
+
 import { ClientPostsTableRow } from "@/components/client-portal/ClientPostsTableRow";
-import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
-import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { DataTable } from "@/components/shared/DataTable";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { DataTable } from "@/components/shared/DataTable";
+import { CLIENT_POST_STATUS_LABELS } from "@/constants/client-portal/clientStatusWords";
+import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// The posts of the client, view only
-export function ClientPostsTable({
-  posts,
-  isLoading,
-  searchQuery,
-  onSearchQueryChange,
-  statusFilter,
-  onStatusFilterChange,
-}) {
-  const hasStatusFilter = statusFilter !== POST_STATUS_SELECT_ALL;
+const ALL = "all";
+const STATUS_OPTIONS = [
+  { value: ALL, label: "All" },
+  ...Object.entries(CLIENT_POST_STATUS_LABELS).map(([value, label]) => ({ value, label })),
+];
+
+// Posts of the client, view only, with a search and a status filter.
+// hasStatusFilter: not when all posts have the same status
+export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilter = true }) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [status, setStatus] = useState(ALL);
+
+  const shown = posts.filter(
+    (post) =>
+      (status === ALL || post.status === status) &&
+      matchesTableSearch(searchQuery, [post.post_title, post.project_name, (post.socials ?? []).join(" ")]),
+  );
+  const isFiltered = searchQuery.trim() !== "" || status !== ALL;
 
   return (
     <DataTable
-      title={CLIENT_POSTS_TABLE.title}
-      description={CLIENT_POSTS_TABLE.description}
+      title="Posts"
+      count={isLoading ? undefined : shown.length}
       gridClass={CLIENT_POSTS_TABLE.gridClass}
       columns={CLIENT_POSTS_TABLE.columns}
-      emptyPicture={searchQuery.trim() || hasStatusFilter ? "nothing-found" : "no-posts"}
-      emptyMessage={
-        searchQuery.trim() || hasStatusFilter
-          ? "No posts match those filters."
-          : CLIENT_POSTS_TABLE.emptyMessage
-      }
+      emptyPicture={isFiltered ? "nothing-found" : "no-posts"}
+      emptyMessage={isFiltered ? "No posts match these filters." : emptyMessage}
       isLoading={isLoading}
-      isEmpty={posts.length === 0}
+      isEmpty={shown.length === 0}
       actions={
         <TableFilters
-          activeCount={hasStatusFilter ? 1 : 0}
+          activeCount={status === ALL ? 0 : 1}
           search={
-            <TableSearchInput
-              value={searchQuery}
-              onChange={onSearchQueryChange}
-              placeholder="Search posts"
-              disabled={isLoading}
-            />
+            <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search posts" disabled={isLoading} />
           }
         >
-          <PostStatusFilter
-            value={statusFilter}
-            onChange={onStatusFilterChange}
-            disabled={isLoading}
-          />
+          {hasStatusFilter ? (
+            <FilterSelect
+              label="Status"
+              value={status}
+              options={STATUS_OPTIONS}
+              onChange={setStatus}
+              disabled={isLoading}
+              isActive={status !== ALL}
+            />
+          ) : null}
         </TableFilters>
       }
     >
-      {posts.map((post) => (
+      {shown.map((post) => (
         <ClientPostsTableRow key={post.id} post={post} />
       ))}
     </DataTable>

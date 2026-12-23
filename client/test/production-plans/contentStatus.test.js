@@ -59,6 +59,38 @@ describe("whose turn it is", () => {
   });
 });
 
+describe("the words for a client", () => {
+  const labelFor = (content) => getContentStatus(content, CLIENT_PLAN_ACCESS).label;
+
+  test("are their own turn first, also when the manager rejected it", () => {
+    const content = make("rejected", "pending", "pending");
+    expect(getContentStatus(content, CLIENT_PLAN_ACCESS)).toMatchObject({ label: "Waiting for you", needsYou: true });
+  });
+
+  test("never say rejected, and tell that the team works on it when nothing waits for them", () => {
+    expect(labelFor(make("approved", "approved", "rejected"))).toBe("You asked for a change");
+    expect(labelFor(make("pending", "approved", "approved"))).toBe("We are checking it");
+    expect(labelFor(make("approved", "rejected", "approved"))).toBe("We are changing it");
+    expect(labelFor(make(...APPROVED))).toBe("Ready to shoot");
+  });
+
+  test("change nothing for the team and a guest", () => {
+    const content = make("approved", "approved", "rejected");
+    expect([manager, GUEST_PLAN_ACCESS].map((access) => getContentStatus(content, access).label)).toEqual([
+      "Rejected by client",
+      "Rejected by client",
+    ]);
+  });
+
+  test("put every open content in exactly one of their four lists", () => {
+    const answers = ["pending", "approved", "rejected"];
+    const all = answers.flatMap((a) => answers.flatMap((b) => answers.map((c) => make(a, b, c))));
+    const lists = ["client", "changes", "team", "ready"].map((show) => filterContents(all, show));
+    expect(lists.flat()).toHaveLength(all.length);
+    expect(new Set(lists.flat()).size).toBe(all.length);
+  });
+});
+
 describe("the progress of a plan", () => {
   const label = (contents) => getPlanProgress(contents, writer).label;
   const shot = make(...APPROVED, { shoot_completed: true });

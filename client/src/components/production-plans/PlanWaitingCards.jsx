@@ -1,4 +1,4 @@
-import { Camera, CircleX, Hourglass } from "lucide-react";
+import { Camera, CircleX, Hourglass, MessageSquareWarning, UsersRound } from "lucide-react";
 
 import { StatsCards } from "@/components/shared/StatsCards";
 import { APPROVALS, CONTENTS_SHOW_PARAM } from "@/constants/production-plans/approvals";
@@ -6,6 +6,7 @@ import { isAllApproved, isOpenContent } from "@/utils/production-plans/contentSt
 import { countWaiting } from "@/utils/production-plans/planProgress";
 
 // Whose turn it is: how many contents wait for each approval, how many are rejected and how many can be shot.
+// A client sees only their own approval, and one card for all that the team still does.
 // A card shows its contents in the list below, a second click shows all again
 export function PlanWaitingCards({ contents, access, show }) {
   const counts = countWaiting(contents);
@@ -15,7 +16,8 @@ export function PlanWaitingCards({ contents, access, show }) {
 
   // The approvals of the person looking come first
   const isOwnApproval = ({ name }) => access.ownApprovals.includes(name);
-  const approvals = [...APPROVALS.filter(isOwnApproval), ...APPROVALS.filter((item) => !isOwnApproval(item))];
+  const otherApprovals = access.isClient ? [] : APPROVALS.filter((item) => !isOwnApproval(item));
+  const approvals = [...APPROVALS.filter(isOwnApproval), ...otherApprovals];
 
   const approvalCards = approvals.map(({ id, name, label }) => {
     const isOwn = access.ownApprovals.includes(name);
@@ -31,9 +33,16 @@ export function PlanWaitingCards({ contents, access, show }) {
     };
   });
 
+  const changeCards = access.isClient
+    ? [
+        { id: "changes", icon: MessageSquareWarning, label: "Change asked", value: counts.changes, description: "by you, we work on it" },
+        { id: "team", icon: UsersRound, label: "With our team", value: counts.team, description: "you approved, we finish it" },
+      ]
+    : [{ id: "rejected", icon: CircleX, label: "Rejected", value: counts.rejected, description: "To change, then approve" }];
+
   const cards = [
     ...approvalCards,
-    { id: "rejected", icon: CircleX, label: "Rejected", value: counts.rejected, description: "To change, then approve" },
+    ...changeCards,
     {
       id: "ready",
       icon: Camera,

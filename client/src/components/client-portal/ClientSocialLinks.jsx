@@ -1,48 +1,42 @@
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedinIcon,
-  YoutubeIcon,
-} from "@/constants/shared/socialIcons";
+import { Share2 } from "lucide-react";
+
+import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from "@/constants/shared/socialIcons";
 import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
-const socialEntries = [
-  { key: "instagram", label: "Instagram", Icon: InstagramIcon },
-  { key: "facebook", label: "Facebook", Icon: FacebookIcon },
-  { key: "linkedin", label: "LinkedIn", Icon: LinkedinIcon },
-  { key: "youtube", label: "YouTube", Icon: YoutubeIcon },
+const NETWORKS = [
+  { id: "instagram", label: "Instagram", Icon: InstagramIcon },
+  { id: "facebook", label: "Facebook", Icon: FacebookIcon },
+  { id: "linkedin", label: "LinkedIn", Icon: LinkedinIcon },
+  { id: "youtube", label: "YouTube", Icon: YoutubeIcon },
 ];
 
-// Buttons to the social profiles of the client, from the links on their projects
+// The social profiles of the client on Home, from the links on their projects. A click opens the profile in a new tab
 export function ClientSocialLinks({ projects }) {
-  const socials = mergeProjectSocials(projects);
-  const links = socialEntries.filter(({ key }) => socials[key]);
-
-  if (links.length === 0) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        No social profiles on file yet.
-      </p>
-    );
-  }
+  const links = mergeProjectSocials(projects.data ?? []);
 
   return (
-    <div className="flex flex-wrap gap-2">
-      {links.map(({ key, label, Icon }) => (
-        <a
-          key={key}
-          href={toExternalUrl(socials[key])}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-foreground transition hover:bg-muted/60"
-        >
-          <span className="flex size-7 items-center justify-center rounded-lg border border-border bg-card">
-            <Icon className="size-4" />
-          </span>
-          {label}
-        </a>
-      ))}
-    </div>
+    <DashboardCard
+      icon={Share2}
+      title="Your social profiles"
+      parts={[{ name: "social profiles", query: projects }]}
+      rows={NETWORKS.filter(({ id }) => links[id])}
+      renderRow={({ id, label, Icon }) => (
+        <li key={id}>
+          <a
+            href={toExternalUrl(links[id])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center gap-3 font-medium hover:underline"
+          >
+            <Icon className="size-4.5" aria-hidden="true" />
+            {label}
+          </a>
+        </li>
+      )}
+      emptyPicture="nothing-found"
+      empty="Your profiles are not linked yet. Send us the links in the chat."
+    />
   );
 }

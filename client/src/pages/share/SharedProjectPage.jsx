@@ -3,15 +3,16 @@ import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
-import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { SharedPageSkeleton } from "@/components/share/SharedPageSkeleton";
+import { SharedProjectFacts } from "@/components/share/SharedProjectFacts";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedProject } from "@/services/share/shareService";
-import { buildPostCards } from "@/utils/projects/projectNumbers";
+import { buildSharedPostCards } from "@/utils/share/sharedNumbers";
 
 // A social media project for a guest with a share link: its details and posts, view only
 export function SharedProjectPage() {
@@ -24,14 +25,16 @@ export function SharedProjectPage() {
   });
   const error = shared.error?.message;
   const reload = () => void shared.refetch();
+  usePageInfo(shared.data?.project.project_name ?? "Shared project");
 
-  if (shared.isPending) return <DetailPageSkeleton />;
+  if (shared.isPending) return <SharedPageSkeleton />;
 
+  if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {
     return (
       <section className="space-y-4">
         <PageHeader heading="Shared project" />
-        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ShareLinkNotValid />}
+        <ErrorBanner message={error} onRetry={reload} />
       </section>
     );
   }
@@ -42,11 +45,11 @@ export function SharedProjectPage() {
     <PageContent>
       <PageHeader
         heading={project.project_name}
-        description="View-only project details. Refresh the page to see the latest data."
+        description="The social media posts of this project, and how far each one is. You can only read this page."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ProjectFacts project={project} />
-      <StatsCards cards={buildPostCards(posts)} />
+      <SharedProjectFacts project={project} />
+      <StatsCards cards={buildSharedPostCards(posts)} />
       <ProjectPostsTable posts={posts} />
     </PageContent>
   );

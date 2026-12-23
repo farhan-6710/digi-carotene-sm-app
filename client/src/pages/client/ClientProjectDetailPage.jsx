@@ -4,12 +4,12 @@ import { useParams } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
+import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
-import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
@@ -19,6 +19,7 @@ import {
 } from "@/utils/projects/projectGrowthPaths";
 import { ProjectPageSkeleton } from "@/components/projects/ProjectPageSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
+import { groupClientPosts } from "@/utils/client-portal/clientPosts";
 import { buildPostCards } from "@/utils/projects/projectNumbers";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -84,7 +85,7 @@ export function ClientProjectDetailPage() {
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <ProjectFacts project={project} teamMembers={teamMembers} />
       <StatsCards cards={buildPostCards(dateFilteredPosts)} />
-      <ProjectPostsTable posts={dateFilteredPosts} />
+      <ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />
       <ClientProjectTasksSection projectId={project.id} />
       <ProjectChatSection key={project.id} project={project} teamMembers={teamMembers} />
     </PageContent>

@@ -42,7 +42,7 @@ describe("finishAuthLink", () => {
     expect(app.hasAuthLink()).toBe(true);
     const { isRecovery, error } = await app.finishAuthLink();
     expect(isRecovery).toBe(false);
-    expect(error.message).toBe("This link has expired or was already used. Sign in, or ask for a new one.");
+    expect(error.message).toBe("This link is too old or was already used. Sign in, or ask for a new one.");
     expect(window.location.href).toBe(RESET_PAGE); // a reload does not say it again
     expect(app.refreshSession).not.toHaveBeenCalled();
     expect(app.getSession().access_token).toBe("before-token");

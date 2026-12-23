@@ -1,14 +1,16 @@
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { APPROVAL_STATUS_LABELS } from "@/constants/production-plans/approvals";
+import { APPROVAL_STATUS_LABELS, CLIENT_APPROVAL_STATUS_LABELS } from "@/constants/production-plans/approvals";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
 import { cn } from "@/lib/utils";
 
-// One of the three approvals: who gives it, and below that the answer, or a switch for those who may change it
-export function ContentApprovalRow({ content, approval, personName, canChange }) {
+// One of the three approvals: who gives it, and below that the answer, or a switch for those who may change it.
+// isClient: with the words for a client
+export function ContentApprovalRow({ content, approval, personName, canChange, isClient }) {
   const update = useUpdateContent(content.id);
   const status = content[approval.name];
-  const choices = Object.entries(APPROVAL_STATUS_LABELS).map(([id, label]) => ({
+  const labels = isClient ? CLIENT_APPROVAL_STATUS_LABELS : APPROVAL_STATUS_LABELS;
+  const choices = Object.entries(labels).map(([id, label]) => ({
     id,
     label,
     disabled: update.isPending,
@@ -18,7 +20,7 @@ export function ContentApprovalRow({ content, approval, personName, canChange })
     if (next === status) return;
     update.mutate({
       data: { [approval.name]: next },
-      message: `${approval.label} approval: ${APPROVAL_STATUS_LABELS[next].toLowerCase()}.`,
+      message: `${approval.label} approval: ${labels[next].toLowerCase()}.`,
     });
   };
 
@@ -37,9 +39,9 @@ export function ContentApprovalRow({ content, approval, personName, canChange })
         />
       ) : (
         <StatusLabel
-          label={APPROVAL_STATUS_LABELS[status]}
+          label={labels[status]}
           isOn={status === "approved"}
-          className={cn(status === "rejected" && "text-destructive")}
+          className={cn(status === "rejected" && !isClient && "text-destructive")}
         />
       )}
     </li>

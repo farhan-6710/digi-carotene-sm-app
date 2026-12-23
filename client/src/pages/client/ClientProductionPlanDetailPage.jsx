@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
+import { ClientPlanHelp } from "@/components/client-portal/ClientPlanHelp";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
@@ -44,7 +45,7 @@ export function ClientProductionPlanDetailPage() {
     <PageContent>
       <PageHeader
         heading={plan.plan_name}
-        description="Read each content, then approve or reject it before the shoot."
+        description={<ClientPlanHelp />}
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}

@@ -1,4 +1,5 @@
-import { Illustration } from "@/components/shared/Illustration";
+import { LogoPage } from "@/components/site/LogoPage";
+import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 
@@ -7,20 +8,20 @@ export function ProfileLoadError() {
   const { refreshProfile, signOut } = useAuth();
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-background px-6 text-foreground">
-      <div role="alert" className="w-full max-w-md raised-card p-6 text-center">
-        <Illustration name="no-connection" />
-        <h1 className="mt-3 page-title">Could not load your account</h1>
-        <p className="mt-3 text-sm text-muted-foreground">Check your connection and try again.</p>
-        <div className="mt-6 flex flex-col gap-2">
-          <Button type="button" onClick={() => void refreshProfile()}>
-            Try again
-          </Button>
-          <Button type="button" variant="outline" onClick={() => void signOut()}>
-            Sign out
-          </Button>
-        </div>
-      </div>
-    </div>
+    <LogoPage>
+      <MessageCard
+        role="alert"
+        picture="no-connection"
+        title="Could not load your account"
+        text="Check your connection and try again."
+      >
+        <Button type="button" onClick={() => void refreshProfile()}>
+          Try again
+        </Button>
+        <Button type="button" variant="outline" onClick={() => void signOut()}>
+          Sign out
+        </Button>
+      </MessageCard>
+    </LogoPage>
   );
 }

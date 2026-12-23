@@ -1,25 +1,22 @@
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { BRAND } from "@/constants/shared/brand";
 
-// Card heading for each `/auth` view.
+// The title and text above each form of `/auth`
 export const AUTH_PAGE_COPY = {
   [AUTH_FORM_TYPES.login]: {
-    title: "Log in",
-    description: `Sign in to the ${BRAND.name} team or client portal.`,
+    title: "Sign in",
+    text: "For our clients and our team.",
   },
   [AUTH_FORM_TYPES.signup]: {
-    title: "Create account",
-    description: "Create your account with email and password.",
+    title: "Create your account",
+    text: `Use the email address that ${BRAND.name} has from you. Then your portal opens by itself.`,
   },
   [AUTH_FORM_TYPES.forgotPassword]: {
-    title: "Reset password",
-    description: "We’ll email you a link to choose a new password.",
+    title: "Choose a new password",
+    text: "Enter your email. We send you a link to choose a new password.",
   },
   [AUTH_FORM_TYPES.resetPassword]: {
     title: "Choose a new password",
-    description: `Enter a new password for your ${BRAND.name} account.`,
+    text: "You use it from now on to sign in.",
   },
 };
-
-export const SIGNUP_CONFIRM_MESSAGE =
-  "Check your email and open the link to finish creating your account.";

@@ -1,16 +1,22 @@
-import { HomeContactSection } from "@/components/site/home/HomeContactSection";
-import { HomeHeroSection } from "@/components/site/home/HomeHeroSection";
-import { HomePortalsSection } from "@/components/site/home/HomePortalsSection";
-import { HomeServicesSection } from "@/components/site/home/HomeServicesSection";
+import { HomeContact } from "@/components/site/home/HomeContact";
+import { HomeHero } from "@/components/site/home/HomeHero";
+import { HomePortal } from "@/components/site/home/HomePortal";
+import { HomeServices } from "@/components/site/home/HomeServices";
+import { HomeWorkSteps } from "@/components/site/home/HomeWorkSteps";
+import { HOME_HERO } from "@/constants/site/home";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 
-// The home page of the public website
+// The home page of the public website. Its description for search engines is the one of index.html
 export function HomePage() {
+  usePageInfo(HOME_HERO.eyebrow);
+
   return (
-    <div className="overflow-hidden bg-background text-foreground">
-      <HomeHeroSection />
-      <HomeServicesSection />
-      <HomePortalsSection />
-      <HomeContactSection />
-    </div>
+    <>
+      <HomeHero />
+      <HomeServices />
+      <HomeWorkSteps />
+      <HomePortal />
+      <HomeContact />
+    </>
   );
 }

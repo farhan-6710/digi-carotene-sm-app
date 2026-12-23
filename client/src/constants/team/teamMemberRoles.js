@@ -26,15 +26,6 @@ export const TEAM_MEMBER_ROLE_HINTS = {
   sales_executive: "Sees and changes their own leads. No projects or posts.",
 };
 
-const TEAM_MEMBER_ROLE_BADGE_CLASS = {
-  sm_executive: "bg-status-scheduled/10 text-status-scheduled",
-  editor: "bg-status-done/10 text-status-done",
-  manager: "bg-status-sent-for-approval/10 text-status-sent-for-approval",
-  admin: "bg-status-approved/10 text-status-approved",
-  sales_manager: "bg-status-changes-suggested/10 text-status-changes-suggested",
-  sales_executive: "bg-muted text-foreground",
-};
-
 export const DEFAULT_TEAM_MEMBER_ROLE = "sm_executive";
 
 // Roles eligible to be assigned as a project manager.
@@ -56,10 +47,4 @@ export function teamMemberRoleLabel(role) {
   const normalized = normalizeTeamMemberRole(role);
   if (!normalized) return "Unknown role";
   return TEAM_MEMBER_ROLE_LABELS[normalized];
-}
-
-export function teamMemberRoleBadgeClass(role) {
-  const normalized = normalizeTeamMemberRole(role);
-  if (!normalized) return "bg-muted text-muted-foreground";
-  return TEAM_MEMBER_ROLE_BADGE_CLASS[normalized];
 }

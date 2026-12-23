@@ -14,11 +14,13 @@ export function AuditLogTableRow({ entry, lookups }) {
     <div className={cn("grid items-start gap-4 px-4 py-3 sm:px-5", AUDIT_LOG_TABLE.gridClass)}>
       <p className="font-semibold">{entry.actor?.member_name ?? "System"}</p>
       <div>
-        {path ? (
+        {path && entry.entity_name ? (
           <Link to={path} className="block text-primary hover:underline [overflow-wrap:anywhere]">
-            {entry.entity_name ?? "Deleted record"}
+            {entry.entity_name}
           </Link>
         ) : null}
+        {/* It has no page any more */}
+        {path && !entry.entity_name ? <span className="block">Deleted record</span> : null}
         <span className={path ? "block text-xs text-muted-foreground" : undefined}>{entityLabel}</span>
       </div>
       <div className="[overflow-wrap:anywhere]">

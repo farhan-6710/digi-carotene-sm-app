@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
+import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
+import { ClientTaskWaiting } from "@/components/client-portal/ClientTaskWaiting";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { SubtaskDetailSummary } from "@/components/tasks/SubtaskDetailSummary";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
@@ -26,7 +27,7 @@ export function ClientSubtaskDetailPage() {
   if (subtask?.parent?.id !== taskId) {
     return (
       <section className="space-y-4">
-        <PageHeader heading="Subtask" description="Subtask details." back={back} />
+        <PageHeader heading="Subtask" back={back} />
         <ErrorBanner message={error ?? "Subtask not found."} onRetry={error ? reload : undefined} />
       </section>
     );
@@ -36,12 +37,20 @@ export function ClientSubtaskDetailPage() {
     <PageContent>
       <PageHeader
         heading={subtask.title}
-        description="Review this subtask and its requirements."
+        description={
+          <>
+            A part of the task{" "}
+            <Link to={back.to} className="text-primary hover:underline">
+              {subtask.parent.title}
+            </Link>
+          </>
+        }
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <div className="mx-auto w-full max-w-2xl">
-        <SubtaskDetailSummary subtask={subtask} />
+      <div className="max-w-2xl space-y-4">
+        <ClientTaskWaiting task={subtask}>Open the task above and write your answer in its comments.</ClientTaskWaiting>
+        <ClientTaskFacts task={subtask} />
       </div>
     </PageContent>
   );

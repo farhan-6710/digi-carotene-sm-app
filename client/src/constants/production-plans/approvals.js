@@ -8,6 +8,10 @@ export const APPROVALS = [
 
 export const APPROVAL_STATUS_LABELS = { pending: "Waiting", approved: "Approved", rejected: "Rejected" };
 
-// Only the contents of a plan with this state: ?show=manager, incharge, client, rejected or ready
+// The same answers in the words of a client
+export const CLIENT_APPROVAL_STATUS_LABELS = { ...APPROVAL_STATUS_LABELS, rejected: "Change asked" };
+
+// Only the contents of a plan with this state: ?show=manager, incharge, client, rejected or ready.
+// A client has two more: changes (they asked for one) and team (they approved, the team did not yet)
 export const CONTENTS_SHOW_PARAM = "show";
-export const CONTENTS_SHOW_VALUES = [...APPROVALS.map(({ id }) => id), "rejected", "ready"];
+export const CONTENTS_SHOW_VALUES = [...APPROVALS.map(({ id }) => id), "rejected", "ready", "changes", "team"];
