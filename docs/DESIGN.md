@@ -2,14 +2,15 @@
 
 The rules for every screen of both portals and the website. Code structure: [ARCHITECTURE.md](./ARCHITECTURE.md). Code rules: [RULES.md](./RULES.md#ui).
 
-## Direction: the stencil
+## Direction: calm and clean
 
-The letters in the logo are narrow, bold and cut by clean lines. The app picks up both.
+Small text, soft corners and a lot of quiet space. The cut lines of the logo come back in the progress bars.
 
-- **Type:** one font, Archivo. Narrow and heavy for page titles, section titles and big numbers. Normal width for everything you read. No capital letters for labels.
+- **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
 - **Orange means "this waits for you", and nothing else.** Teal is for actions and progress. Red is for late, errors and delete.
 - **Lines, not shadows.** Only what floats has a shadow. Only people are round.
+- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade.
 
 ## Logo
 
@@ -51,14 +52,15 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | What | Size |
 |------|------|
 | Page title, section title, headline number | `page-title`, `section-title`, `big-number` |
-| Normal text, small text | `text-sm` (15 px), `text-xs` (13 px). Nothing is smaller |
-| Button, Input, Select, ComboBox, DatePicker | 40 px |
-| The same inside rows, toolbars and filters | 34 px: `size="sm"`, for an icon `size="icon-sm"` |
-| Corners | 6 px for controls (`rounded-md`), 10 px for cards (`rounded-xl`), round for people |
+| Normal text, small text | `text-sm` (14 px), `text-xs` (12 px). Nothing is smaller |
+| Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
+| The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
+| Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
 | Shadow | `shadow-floating`, only for what floats |
 
+- Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `rounded-xl border bg-card`, with 16 px inside on a phone and 20 px on a computer.
+- A card is `rounded-xl border bg-card`, with `px-4` inside on a phone and `px-5` on a computer.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 

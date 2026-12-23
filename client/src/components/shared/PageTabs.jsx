@@ -28,7 +28,7 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 pt-0.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              "inline-flex h-12.5 shrink-0 md:h-11 items-center gap-1.5 border-b-2 px-3 pt-0.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
               active
                 ? "border-brand text-foreground"
                 : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
