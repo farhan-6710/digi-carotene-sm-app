@@ -33,7 +33,7 @@ describe("committed counts of a social media project", () => {
     for (const wrong of [-1, 1.5, "abc"]) {
       const answer = await save({ committed_carousels: wrong, committed_reels: -2 });
       expect(answer.statusCode).toBe(400);
-      expect(answer.json()).toEqual({ error: "Committed carousels must be a whole number 0 or greater." });
+      expect(answer.json()).toEqual({ error: "Carousels must be a whole number 0 or greater." });
     }
   });
 });

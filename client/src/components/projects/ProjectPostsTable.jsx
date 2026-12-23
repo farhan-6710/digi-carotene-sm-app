@@ -1,21 +1,20 @@
-import { Link } from "react-router";
-import { Plus } from "lucide-react";
-
 import { ProjectPostsTableRow } from "@/components/projects/ProjectPostsTableRow";
-import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
-import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
 import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
 import { DataTable } from "@/components/shared/DataTable";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
+import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
+import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
-import { Button } from "@/components/ui/button";
 
-// The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it
-export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPostPath, onEditPost }) {
+// The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it.
+// periodProps: from usePeriod, when the table has its own period
+export function ProjectPostsTable({ posts, canDelete = false, getPostPath, periodProps }) {
   const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
+  const isFiltered = statusFilter !== POST_STATUS_SELECT_ALL;
   const selection = useBulkSelection(canDelete ? filteredPosts.map((post) => post.id) : []);
   const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {
     enabled: canDelete,
@@ -27,25 +26,17 @@ export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPo
 
   return (
     <DataTable
-      title={PROJECT_POSTS_TABLE.title}
-      description={PROJECT_POSTS_TABLE.description}
+      title="Posts"
       gridClass={canDelete ? PROJECT_POSTS_TABLE.bulkGridClass : PROJECT_POSTS_TABLE.gridClass}
       columns={columns}
-      emptyMessage={PROJECT_POSTS_TABLE.emptyMessage}
+      emptyMessage={isFiltered ? "No posts with this status." : "No posts in this period."}
       isEmpty={filteredPosts.length === 0}
       count={filteredPosts.length}
       actions={
         <>
           {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
-          {addPostHref ? (
-            <Button asChild size="sm">
-              <Link to={addPostHref}>
-                <Plus aria-hidden="true" />
-                Add Post
-              </Link>
-            </Button>
-          ) : null}
-          <TableFilters activeCount={statusFilter !== POST_STATUS_SELECT_ALL ? 1 : 0}>
+          {periodProps ? <PeriodPicker {...periodProps} /> : null}
+          <TableFilters activeCount={isFiltered ? 1 : 0}>
             <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
           </TableFilters>
         </>
@@ -55,11 +46,9 @@ export function ProjectPostsTable({ posts, canDelete = false, addPostHref, getPo
         <ProjectPostsTableRow
           key={post.id}
           post={post}
-          canDelete={canDelete}
-          selected={selection.isSelected(post.id)}
-          onToggleSelect={selection.toggle}
-          postPath={getPostPath?.(post.id)}
-          onEditPost={onEditPost}
+          isSelected={selection.isSelected(post.id)}
+          onToggleSelect={canDelete ? selection.toggle : undefined}
+          to={getPostPath?.(post.id)}
         />
       ))}
     </DataTable>

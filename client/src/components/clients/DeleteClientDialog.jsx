@@ -13,7 +13,7 @@ export function DeleteClientDialog({ client, open, onOpenChange, onDeleted }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteClient(client.id),
     onSuccess: () => {
-      showToast("success", `"${client.client_name}" removed successfully.`);
+      showToast("success", `"${client.client_name}" deleted.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
       onDeleted();
     },
@@ -25,9 +25,9 @@ export function DeleteClientDialog({ client, open, onOpenChange, onDeleted }) {
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Remove client?"
-      description="This permanently deletes the client. Remove linked projects first."
-      confirmLabel="Remove client"
+      title={`Delete ${client.client_name}?`}
+      description="This cannot be undone. A client who still has projects or plans can't be deleted: make them inactive instead."
+      confirmLabel="Delete client"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}

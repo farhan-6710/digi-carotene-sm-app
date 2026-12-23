@@ -1,61 +1,69 @@
 import { useState } from "react";
 
-import { TeamMemberActiveProductionPlansSection } from "@/components/team/TeamMemberActiveProductionPlansSection";
-import { TeamMemberActiveProjectsSection } from "@/components/team/TeamMemberActiveProjectsSection";
-import { TeamMemberAssignProductionPlanDialog } from "@/components/team/TeamMemberAssignProductionPlanDialog";
-import { TeamMemberAssignProjectDialog } from "@/components/team/TeamMemberAssignProjectDialog";
-import { TeamMemberProjectHistorySection } from "@/components/team/TeamMemberProjectHistorySection";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { AssignPlansSheet } from "@/components/team/AssignPlansSheet";
+import { AssignProjectsSheet } from "@/components/team/AssignProjectsSheet";
+import { TeamMemberProjectHistory } from "@/components/team/TeamMemberProjectHistory";
+import { TeamMemberWorkCard } from "@/components/team/TeamMemberWorkCard";
+import { endPlanAssignment } from "@/services/production-plans/planAssignmentsService";
+import { endProjectAssignment } from "@/services/projects/projectAssignmentsService";
+import { encodeProjectKey, parseProjectKey } from "@/utils/projects/projectKindUtils";
+import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
 
-// The active projects and plans of a team member, with the dialogs to assign more, and the project history
-export function TeamMemberWork({ memberId, projects, plans, canManage }) {
-  const [isAssignProjectOpen, setIsAssignProjectOpen] = useState(false);
-  const [isAssignPlanOpen, setIsAssignPlanOpen] = useState(false);
+// key: of a row made by toProjectRows
+function endProjectWork(key) {
+  const { kind, id } = parseProjectKey(key);
+  return endProjectAssignment(kind, id);
+}
 
-  const { assignments, managedProjects } = projects;
-  const { planAssignments, roleAssignedPlans } = plans;
-  const activeAssignments = assignments.filter((row) => row.ended_at === null);
-  const activePlanAssignments = planAssignments.filter((row) => row.ended_at === null);
+// What a team member works on now, projects and plans, with the sheets to assign more, and their project history.
+// projects and plans: only the work of now, assignments: also what has ended
+export function TeamMemberWork({ member, projects, plans, assignments, canManage }) {
+  const [openSheet, setOpenSheet] = useState(null);
+  const closeSheet = () => setOpenSheet(null);
 
   return (
     <>
-      <TeamMemberActiveProjectsSection
-        memberId={memberId}
-        assignments={activeAssignments}
-        managedProjects={managedProjects}
+      <TeamMemberWorkCard
+        memberId={member.id}
+        title="Projects"
+        emptyMessage="They work on no projects now."
+        assignLabel="Assign projects"
+        rows={toProjectRows(projects)}
         canManage={canManage}
-        onAssignClick={() => setIsAssignProjectOpen(true)}
+        onAssign={() => setOpenSheet("projects")}
+        endAssignment={endProjectWork}
       />
-      <TeamMemberActiveProductionPlansSection
-        memberId={memberId}
-        assignments={activePlanAssignments}
-        roleAssignments={roleAssignedPlans}
+      <TeamMemberWorkCard
+        memberId={member.id}
+        title="Production plans"
+        emptyMessage="They work on no production plans now."
+        assignLabel="Assign plans"
+        rows={toPlanRows(plans)}
         canManage={canManage}
-        onAssignClick={() => setIsAssignPlanOpen(true)}
+        onAssign={() => setOpenSheet("plans")}
+        endAssignment={endPlanAssignment}
       />
-      <TeamMemberProjectHistorySection assignments={assignments} />
+      <TeamMemberProjectHistory assignments={assignments} />
 
-      {canManage ? (
-        <>
-          <TeamMemberAssignProjectDialog
-            memberId={memberId}
-            open={isAssignProjectOpen}
-            onOpenChange={setIsAssignProjectOpen}
-            activeProjectIds={[
-              ...activeAssignments.map((row) => encodeProjectKey(row.project_kind, row.project_id)),
-              ...managedProjects.map((project) => encodeProjectKey(project.project_kind, project.id)),
-            ]}
-          />
-          <TeamMemberAssignProductionPlanDialog
-            memberId={memberId}
-            open={isAssignPlanOpen}
-            onOpenChange={setIsAssignPlanOpen}
-            activePlanIds={[
-              ...activePlanAssignments.map((row) => row.production_plan_id),
-              ...roleAssignedPlans.map((plan) => plan.id),
-            ]}
-          />
-        </>
+      {openSheet === "projects" ? (
+        <AssignProjectsSheet
+          member={member}
+          currentProjectKeys={[
+            ...projects.assignments.map((row) => encodeProjectKey(row.project_kind, row.project_id)),
+            ...projects.managedProjects.map((project) => encodeProjectKey(project.project_kind, project.id)),
+          ]}
+          onClose={closeSheet}
+        />
+      ) : null}
+      {openSheet === "plans" ? (
+        <AssignPlansSheet
+          member={member}
+          currentPlanIds={[
+            ...plans.planAssignments.map((row) => row.production_plan_id),
+            ...plans.roleAssignedPlans.map((plan) => plan.id),
+          ]}
+          onClose={closeSheet}
+        />
       ) : null}
     </>
   );

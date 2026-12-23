@@ -38,7 +38,7 @@ export function PostStatusMenu({ post }) {
           type="button"
           variant="outline"
           size="sm"
-          className="font-normal"
+          className="h-auto min-h-8.5 py-1 text-left font-normal"
           disabled={changeStatus.isPending}
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >

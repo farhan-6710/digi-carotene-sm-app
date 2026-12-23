@@ -1,39 +1,22 @@
-import { useState } from "react";
-
-import { PostFormDialog } from "@/components/posts/PostFormDialog";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
-import { buildAddPostsPath, buildPostDetailPath } from "@/constants/routes/postsRoutes";
+import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
+import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
+import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
 
-// The posts of a social media project, with adding, editing and deleting
-export function ProjectPostsSection({ project, posts }) {
+// The posts of a social media project in the chosen period, the next one on top. A row opens the post
+export function ProjectPostsSection({ posts }) {
   const { can } = usePermissions();
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingPost, setEditingPost] = useState(null);
-
-  const addPostPath = buildAddPostsPath({
-    date: new Date(),
-    projectId: project.id,
-    projectName: getProjectDisplayLabel(project),
-    returnToProject: true,
-  });
-
-  const openForm = (post) => {
-    setEditingPost(post);
-    setIsFormOpen(true);
-  };
+  const { range, periodProps } = usePeriod();
+  const shownPosts = range ? filterPostsByDateRange(posts, range) : posts;
 
   return (
-    <>
-      <ProjectPostsTable
-        posts={posts}
-        canDelete={can("posts.delete")}
-        addPostHref={can("posts.create") ? addPostPath : undefined}
-        getPostPath={buildPostDetailPath}
-        onEditPost={can("posts.update") ? openForm : undefined}
-      />
-      {editingPost ? <PostFormDialog post={editingPost} open={isFormOpen} onOpenChange={setIsFormOpen} /> : null}
-    </>
+    <ProjectPostsTable
+      posts={nextPostsFirst(shownPosts)}
+      canDelete={can("posts.delete")}
+      getPostPath={buildPostDetailPath}
+      periodProps={periodProps}
+    />
   );
 }

@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
-import { DevProjectProfileCard } from "@/components/projects/DevProjectProfileCard";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchDevProject } from "@/services/projects/devProjectsService";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
@@ -46,7 +46,7 @@ export function ClientDevProjectDetailPage() {
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={() => void projectQuery.refetch()} /> : null}
-      <DevProjectProfileCard project={project} hideClientLink />
+      <ProjectFacts project={project} />
       <ClientProjectTasksSection projectId={project.id} />
     </PageContent>
   );

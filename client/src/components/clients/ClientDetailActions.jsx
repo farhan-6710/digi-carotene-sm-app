@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { History, Mail, MoreHorizontal, Pencil } from "lucide-react";
+import { History, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
-import { InviteClientDialog } from "@/components/clients/InviteClientDialog";
+import { ClientHistorySheet } from "@/components/clients/ClientHistorySheet";
+import { DeleteClientDialog } from "@/components/clients/DeleteClientDialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,40 +10,45 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { usePermissions } from "@/hooks/shared/usePermissions";
 
-// The Edit button of the client page, and a menu with the portal invite and History
-export function ClientDetailActions({ client, canEdit, onEdit, onOpenHistory }) {
-  const [isInviteOpen, setIsInviteOpen] = useState(false);
-  const canInvite = canEdit && client.is_active && client.email;
+// The Edit button of the client page, and the "More" menu with History and Delete
+export function ClientDetailActions({ client, onEdit, onDeleted }) {
+  const { can } = usePermissions();
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
-    <div className="flex items-center gap-2">
-      {canEdit ? (
+    <>
+      {can("clients.update") ? (
         <Button type="button" onClick={onEdit}>
-          <Pencil />
-          Edit Client
+          <Pencil aria-hidden="true" />
+          Edit client
         </Button>
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="outline" size="icon" aria-label="More actions">
-            <MoreHorizontal className="size-4" />
+          <Button type="button" variant="outline">
+            <MoreHorizontal aria-hidden="true" />
+            More
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          {canInvite ? (
-            <DropdownMenuItem onSelect={() => setIsInviteOpen(true)}>
-              <Mail />
-              Invite to portal
-            </DropdownMenuItem>
-          ) : null}
-          <DropdownMenuItem onSelect={onOpenHistory}>
-            <History />
+        <DropdownMenuContent>
+          <DropdownMenuItem onSelect={() => setIsHistoryOpen(true)}>
+            <History className="size-4" aria-hidden="true" />
             History
           </DropdownMenuItem>
+          {can("clients.delete") ? (
+            <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
+              <Trash2 className="size-4" aria-hidden="true" />
+              Delete client
+            </DropdownMenuItem>
+          ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
-      <InviteClientDialog client={client} open={isInviteOpen} onOpenChange={setIsInviteOpen} />
-    </div>
+
+      <ClientHistorySheet clientId={client.id} open={isHistoryOpen} onOpenChange={setIsHistoryOpen} />
+      <DeleteClientDialog client={client} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDeleted={onDeleted} />
+    </>
   );
 }

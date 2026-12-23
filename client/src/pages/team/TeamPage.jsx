@@ -3,12 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
+import { FilterSelect } from "@/components/shared/FilterSelect";
+import { TableFilters } from "@/components/shared/TableFilters";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { AdminSecurityNotice } from "@/components/team/AdminSecurityNotice";
-import { TeamMemberFormDialog } from "@/components/team/TeamMemberFormDialog";
+import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
 import { TeamMembersTable } from "@/components/team/TeamMembersTable";
 import { Button } from "@/components/ui/button";
-import { BRAND } from "@/constants/shared/brand";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { teamMemberRoleLabel } from "@/constants/team/teamMemberRoles";
+import { ALL_ROLES, ROLE_FILTER_OPTIONS } from "@/constants/team/teamTable";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
@@ -17,59 +21,73 @@ import { matchesTableSearch } from "@/utils/shared/tableSearch";
 export function TeamPage() {
   const { can } = usePermissions();
   const canCreate = can("team.create");
-  const canEdit = can("team.update");
   const [searchQuery, setSearchQuery] = useState("");
-
-  // The form dialog. No team member means a new one
+  const [roleFilter, setRoleFilter] = useState(ALL_ROLES);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingMember, setEditingMember] = useState(null);
 
   // Fetch the team members using the team members API
   const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
 
-  const openForm = (member) => {
-    setEditingMember(member);
-    setIsFormOpen(true);
-  };
-
-  const shownMembers = (members.data ?? []).filter((member) =>
-    matchesTableSearch(searchQuery, [member.member_name, member.email, member.mobile_number, member.team_role]),
+  const shownMembers = (members.data ?? []).filter(
+    (member) =>
+      (roleFilter === ALL_ROLES || member.team_role === roleFilter) &&
+      matchesTableSearch(searchQuery, [
+        member.member_name,
+        member.email,
+        member.mobile_number,
+        teamMemberRoleLabel(member.team_role),
+      ]),
   );
 
   return (
     <PageLayout
       heading="Team"
-      description={`Manage ${BRAND.name} specialists — SM executives, editors/designers, managers, sales managers/executives, and admins — with roles and contact details.`}
+      description="Everyone who works here and what they may do. Open a person to see their work."
       error={members.error?.message}
       onRetry={() => void members.refetch()}
       actions={
         canCreate ? (
-          <Button onClick={() => openForm(null)}>
-            <Plus />
-            Add Team Member
+          <Button onClick={() => setIsFormOpen(true)}>
+            <Plus aria-hidden="true" />
+            Add team member
           </Button>
         ) : null
       }
-      dialog={
-        canCreate || canEdit ? (
-          <TeamMemberFormDialog member={editingMember} open={isFormOpen} onOpenChange={setIsFormOpen} />
-        ) : null
-      }
+      dialog={isFormOpen ? <TeamMemberFormSheet member={null} onClose={() => setIsFormOpen(false)} /> : null}
     >
-      {members.isSuccess ? <AdminSecurityNotice members={members.data} /> : null}
-
       {members.isLoadingError ? null : (
         <TeamMembersTable
           members={shownMembers}
           isLoading={members.isPending}
-          canEdit={canEdit}
+          isFiltered={searchQuery.trim() !== "" || roleFilter !== ALL_ROLES}
           canDelete={can("team.delete")}
-          onEditMember={openForm}
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
-          emptyAction={canCreate ? { label: "Add team member", onClick: () => openForm(null) } : undefined}
+          emptyAction={canCreate ? { label: "Add team member", onClick: () => setIsFormOpen(true) } : undefined}
+          filters={
+            <TableFilters
+              activeCount={roleFilter === ALL_ROLES ? 0 : 1}
+              search={
+                <TableSearchInput
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Search team"
+                  disabled={members.isPending}
+                />
+              }
+            >
+              <FilterSelect
+                label="Role"
+                value={roleFilter}
+                onChange={setRoleFilter}
+                options={ROLE_FILTER_OPTIONS}
+                isActive={roleFilter !== ALL_ROLES}
+                disabled={members.isPending}
+              />
+            </TableFilters>
+          }
         />
       )}
+
+      {members.isSuccess ? <AdminSecurityNotice members={members.data} /> : null}
     </PageLayout>
   );
 }

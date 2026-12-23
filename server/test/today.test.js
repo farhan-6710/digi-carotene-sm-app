@@ -63,11 +63,37 @@ test("the plans have open contents or a shoot that is still to come", async () =
 
 test("the shoots are those of today in India, without cancelled ones", async () => {
   const row = { id: "s1", start_time: "10:00:00", end_time: "12:30:00", clients: { client_name: "Lotus" }, production_plans: null };
-  const calls = fakeSupabase({ "/rest/v1/shoot_bookings": [200, [row]] });
+  const calls = fakeSupabase({ ...signedInAs("admin"), "/rest/v1/shoot_bookings": [200, [row]] });
   expect((await load("shoots")).json()).toEqual([
     { id: "s1", start_time: "10:00", end_time: "12:30", client_name: "Lotus", plan_name: null },
   ]);
-  expect([params(calls[0]).get("shoot_date"), params(calls[0]).get("status")]).toEqual(["eq.2026-12-23", "neq.cancelled"]);
+  const query = params(calls.find((call) => call.path.startsWith("/rest/v1/shoot_bookings")));
+  expect([query.get("shoot_date"), query.get("status")]).toEqual(["eq.2026-12-23", "neq.cancelled"]);
+});
+
+const shoot = (id, client_id, plan_name) => ({
+  id, client_id, start_time: "10:00:00", end_time: "11:00:00", production_plans: plan_name ? { plan_name } : null,
+});
+
+test("a member gets only the shoots of their plans and of the clients of their projects", async () => {
+  const shoots = [shoot("my-plan", "c9", "January"), shoot("my-client", "c1"), shoot("of-others", "c2")];
+  const calls = fakeSupabase({
+    ...signedInAs("editor", [{ id: "p1", client_id: "c1", manager_id: "other", team: [{ member_id: "me" }] }]),
+    "/rest/v1/shoot_bookings": [200, shoots],
+  });
+  expect((await load("shoots")).json().map((row) => row.id)).toEqual(["my-plan", "my-client"]);
+  // The clients are those of the member's own projects
+  expect(calls.some((call) => params(call).get("id") === "in.(p1)")).toBe(true);
+});
+
+test("someone without projects gets only the shoots of their plans, an admin every shoot", async () => {
+  const shoots = [shoot("my-plan", "c1", "January"), shoot("of-others", "c1")];
+  const others = [{ id: "p1", client_id: "c1", manager_id: "other", team: [] }];
+  fakeSupabase({ ...signedInAs("editor", others), "/rest/v1/shoot_bookings": [200, shoots] });
+  expect((await load("shoots")).json().map((row) => row.id)).toEqual(["my-plan"]);
+
+  fakeSupabase({ ...signedInAs("admin", others), "/rest/v1/shoot_bookings": [200, shoots] });
+  expect((await load("shoots")).json()).toHaveLength(2);
 });
 
 test("asks the database as the signed-in user, and a role without access gets empty lists", async () => {

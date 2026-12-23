@@ -10,7 +10,7 @@ const POST_COLUMNS = `id, post_title, status, to_be_posted_date, to_be_posted_ti
 const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients ( client_name ),
   contents:production_plan_items ( id, manager_approval, shoot_incharge_approval, client_approval )`;
 
-const SHOOT_COLUMNS = `id, start_time, end_time, notes, status, production_plan_id,
+const SHOOT_COLUMNS = `id, client_id, start_time, end_time, notes, status, production_plan_id,
   clients ( client_name ), production_plans ( plan_name )`;
 
 // Get the user's own posts for the Today page: those planned for today, the older ones that are still not posted,
@@ -41,7 +41,7 @@ export async function getTodaysPosts(_req, res) {
 }
 
 // Get the production plans for the Today page: those with open contents, and those whose shoot is still to come.
-// Row level security picks the plans that the user may open
+// Row level security picks the user's own: all for an admin, else those they manage, shoot or work on
 export async function getTodaysPlans(_req, res) {
   const query = res.locals.supabase
     .from("production_plans")
@@ -59,17 +59,34 @@ export async function getTodaysPlans(_req, res) {
   );
 }
 
-// Get the shoots of today that are not cancelled, the earliest first
+// The ids of the clients of these projects
+async function getClientIds(supabase, projectIds) {
+  const { data } = await supabase.from("sm_projects").select("client_id").in("id", projectIds).throwOnError();
+  return data.map((project) => project.client_id);
+}
+
+// Get the user's own shoots of today that are not cancelled, the earliest first: all for an admin,
+// else those of their plans and of the clients of their projects
 export async function getTodaysShoots(_req, res) {
-  const { data } = await res.locals.supabase
+  const { supabase } = res.locals;
+  const { data } = await supabase
     .from("shoot_bookings")
     .select(SHOOT_COLUMNS)
     .eq("shoot_date", dateInIndia())
     .neq("status", "cancelled")
     .order("start_time")
     .throwOnError();
+
+  // Everyone in the delivery team may read every shoot, but row level security gives only the user's own plans:
+  // a shoot that comes with its plan is theirs
+  const projectIds = await getOwnProjectIds(res.locals);
+  const clientIds = projectIds?.length ? await getClientIds(supabase, projectIds) : [];
+  const shoots = projectIds
+    ? data.filter((shoot) => shoot.production_plans || clientIds.includes(shoot.client_id))
+    : data;
+
   res.json(
-    data.map(({ clients, production_plans, ...shoot }) => ({
+    shoots.map(({ client_id: _clientId, clients, production_plans, ...shoot }) => ({
       ...shoot,
       start_time: toClock(shoot.start_time),
       end_time: toClock(shoot.end_time),

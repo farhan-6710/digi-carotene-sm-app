@@ -1,84 +1,62 @@
 import { Link } from "react-router";
 
-import {
-  buildDevProjectDetailPath,
-  DEVELOPMENT_PROJECTS_PATH,
-} from "@/constants/routes/devProjectsRoutes";
-import {
-  buildOtherProjectDetailPath,
-  OTHER_PROJECTS_PATH,
-} from "@/constants/routes/otherProjectsRoutes";
-import {
-  buildProjectDetailPath,
-  PROJECTS_PATH,
-} from "@/constants/routes/projectsRoutes";
-import { ClientProjectsGroup } from "@/components/projects/ClientProjectsGroup";
+import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
+import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
+import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
+import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
+import { buildProjectDetailPath, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
+import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 
-// The projects of a client, one list per kind, on the client page of the team portal
-export function ClientProjectsSection({
-  projects,
-  devProjects,
-  otherProjects,
-}) {
-  const hasAny =
-    projects.length > 0 || devProjects.length > 0 || otherProjects.length > 0;
+const buildPath = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
+
+// The projects of a client, all three kinds, the running ones first. On the client page of the team portal
+export function ClientProjectsSection({ projects, devProjects, otherProjects }) {
+  const all = filterProjectsByStatus(
+    [
+      ...projects.map((project) => ({ ...project, kind: "sm" })),
+      ...devProjects.map((project) => ({ ...project, kind: "dev" })),
+      ...otherProjects.map((project) => ({ ...project, kind: "other" })),
+    ],
+    "all",
+  );
 
   return (
-    <div className="rounded-2xl border border-border bg-card">
-      <div className="border-b border-border px-6 py-5">
-        <div className="text-sm font-semibold">Projects</div>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Social media, development, and other projects linked to this client.
-        </p>
-      </div>
+    <section className="rounded-xl border bg-card">
+      <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
 
-      {!hasAny ? (
-        <div className="px-6 py-8 text-sm text-muted-foreground">
+      {all.length === 0 ? (
+        <p className="px-4 py-8 text-muted-foreground sm:px-5">
           No projects yet.{" "}
-          <Link
-            to={PROJECTS_PATH}
-            className="text-primary hover:underline"
-          >
-            Create a social media project
-          </Link>
-          ,{" "}
-          <Link
-            to={DEVELOPMENT_PROJECTS_PATH}
-            className="text-primary hover:underline"
-          >
-            a development project
-          </Link>
-          , or{" "}
-          <Link
-            to={OTHER_PROJECTS_PATH}
-            className="text-primary hover:underline"
-          >
-            another project
+          <Link to={PROJECTS_PATH} className="text-primary hover:underline">
+            Add one on the Projects page
           </Link>
           .
-        </div>
+        </p>
       ) : (
-        <div className="divide-y divide-border">
-          <ClientProjectsGroup
-            title="Social media projects"
-            kind="sm"
-            projects={projects}
-            buildDetailPath={buildProjectDetailPath}
-          />
-          <ClientProjectsGroup
-            title="Development projects"
-            kind="dev"
-            projects={devProjects}
-            buildDetailPath={buildDevProjectDetailPath}
-          />
-          <ClientProjectsGroup
-            title="Other projects"
-            kind="other"
-            projects={otherProjects}
-            buildDetailPath={buildOtherProjectDetailPath}
-          />
-        </div>
+        <ul className="divide-y">
+          {all.map((project) => (
+            <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <Link to={buildPath[project.kind](project.id)} className="font-semibold hover:text-primary hover:underline">
+                  {project.project_name}
+                </Link>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {projectKindLabel(project.kind)}, managed by {project.team_members?.member_name ?? "nobody"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                {project.eta_date ? (
+                  <span className="text-muted-foreground">
+                    Due <ProjectDueDate project={project} />
+                  </span>
+                ) : null}
+                <ProjectStatusLabel project={project} />
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
+    </section>
   );
 }

@@ -13,13 +13,19 @@ export function SidebarLink({ link, isOpen, isCollapsed, onNavigate }) {
       onClick={onNavigate}
       aria-current={isOpen ? "page" : undefined}
       className={cn(
-        "group relative flex h-11 items-center gap-3 rounded-md px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset md:h-9.5",
-        isCollapsed && "justify-center px-0",
+        "group relative flex h-12.5 items-center gap-3 rounded-md px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset md:h-9.5",
         isOpen ? "bg-secondary font-semibold text-secondary-foreground" : "hover:bg-muted",
       )}
     >
       <Icon className={cn("size-4.5 shrink-0", !isOpen && "text-muted-foreground")} aria-hidden="true" />
-      <span className={isCollapsed ? "sr-only" : "min-w-0 flex-1 truncate"}>{label}</span>
+      <span
+        className={cn(
+          "min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-opacity duration-300",
+          isCollapsed && "opacity-0",
+        )}
+      >
+        {label}
+      </span>
       <SidebarBadge count={badge} isCollapsed={isCollapsed} />
     </Link>
   );
