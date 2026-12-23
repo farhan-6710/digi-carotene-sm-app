@@ -65,7 +65,7 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
         <LeadSelectField
           label={leadsQuery.isError ? "Lead * (the leads did not load)" : "Lead *"}
           value={leadId}
-          onChange={pickLead}
+          onChange={(next) => next && pickLead(next)}
           options={leadOptions}
           disabled={isSaving}
         />
@@ -105,7 +105,7 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
       <LeadSelectField
         label="Who leads it"
         value={ownerId}
-        onChange={(next) => changeField("ownerId", next)}
+        onChange={(next) => next && changeField("ownerId", next)}
         options={ownerOptions}
         disabled={isSaving}
       />

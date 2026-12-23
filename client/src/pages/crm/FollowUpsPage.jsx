@@ -54,7 +54,7 @@ export function FollowUpsPage() {
   return (
     <PageLayout
       heading="Follow-ups"
-      description="Who to contact today, and which leads go quiet."
+      description={FOLLOW_UPS_TABS.find((item) => item.id === tab).description}
       tabs={<PageTabs label="Follow-ups" items={tabs} activeId={tab} />}
       error={tab === "all" ? null : leadsQuery.error?.message}
       onRetry={() => void leadsQuery.refetch()}

@@ -32,7 +32,7 @@ export function AssignmentRuleMemberFields({
           <span className="block text-xs font-semibold text-muted-foreground">Member *</span>
           <ComboBox
             value={values.memberIds[0] ?? ""}
-            onChange={(next) => onFieldChange("memberIds", next ? [next] : [])}
+            onChange={(next) => next && onFieldChange("memberIds", [next])}
             options={memberOptions}
             disabled={disabled}
             mode="value"

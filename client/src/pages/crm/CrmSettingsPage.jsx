@@ -31,7 +31,9 @@ export function CrmSettingsPage() {
       onRetry={() => void reload()}
     >
       {isReadOnly ? (
-        <p className="text-muted-foreground">You can see these settings. Only an admin can change them.</p>
+        <p className="text-muted-foreground">
+          Only an admin can change these settings. You can choose your own alerts and import leads.
+        </p>
       ) : null}
 
       {/* Without the real settings, show no form: saving the defaults would overwrite the real ones.

@@ -5,9 +5,9 @@ export const FOLLOW_UPS_ORDER_PARAM = "order";
 export const FOLLOW_UPS_DAY_PARAM = "day";
 
 export const FOLLOW_UPS_TABS = [
-  { id: "todo", label: "To do" },
-  { id: "activity", label: "Last contact" },
-  { id: "all", label: "Tasks, calls, meetings" },
+  { id: "todo", label: "To do", description: "Who to contact today, and which leads go quiet." },
+  { id: "activity", label: "Last contact", description: "When something was last logged for each lead." },
+  { id: "all", label: "Tasks, calls, meetings", description: "All work with leads, also what is done." },
 ];
 
 // Whose leads: my own or those of everyone. Anything else is the id of a member
