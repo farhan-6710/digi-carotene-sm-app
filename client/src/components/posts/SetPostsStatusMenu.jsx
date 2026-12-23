@@ -10,7 +10,8 @@ import { updatePostStatuses } from "@/services/posts/postsService";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
 
-// "Set status" above a list with ticked posts: gives all of them the same status, after a question
+// "Set status" above a list with ticked posts: gives all of them the same status, after a question.
+// On a phone it is as wide as the row of buttons below it
 export function SetPostsStatusMenu({ selectedIds, onDone }) {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState(null);
@@ -42,7 +43,7 @@ export function SetPostsStatusMenu({ selectedIds, onDone }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" size="sm">
+          <Button type="button" size="sm" className="max-sm:w-full">
             Set status
             <ChevronDown aria-hidden="true" />
           </Button>
