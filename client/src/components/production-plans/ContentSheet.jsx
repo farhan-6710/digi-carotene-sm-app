@@ -19,14 +19,18 @@ import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } f
 export function ContentSheet({ content, plan, access, place, onPrevious, onNext, onEdit, onClose }) {
   const people = [plan.manager?.member_name, plan.shoot_incharge?.member_name, plan.clients?.client_name];
   const isRejectedNow = isOpenContent(content) && isRejected(content);
-  const hasFooter = access.isTeam || getOwnWaitingApprovals(content, access).length > 0;
+  const isAnswered = !access.isTeam && !getOwnWaitingApprovals(content, access).length;
 
   return (
     <Sheet open onOpenChange={onClose}>
       <SheetContent>
         <SheetHeader>
           <SheetTitle className="wrap-anywhere">{content.item_name}</SheetTitle>
-          <StatusLabel {...getContentStatus(content, access)} className={cn(isRejectedNow && "text-destructive")} />
+          {/* Always room for two lines, so that the approvals stay in place when the status changes */}
+          <StatusLabel
+            {...getContentStatus(content, access)}
+            className={cn("min-h-9 content-start", isRejectedNow && "text-destructive")}
+          />
         </SheetHeader>
 
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
@@ -34,11 +38,6 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
 
           <section className="border-t pt-5">
             <h3 className="font-semibold">Approvals</h3>
-            {access.changesRejected && isRejectedNow ? (
-              <p className="mt-1 text-muted-foreground">
-                Ask what has to change and edit the content. Whoever rejected it then approves it here.
-              </p>
-            ) : null}
             <ul className="mt-1 divide-y">
               {APPROVALS.map((approval, index) => (
                 <ContentApprovalRow
@@ -50,6 +49,11 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
                 />
               ))}
             </ul>
+            {access.changesRejected && isRejectedNow ? (
+              <p className="mb-3 text-muted-foreground">
+                Ask what has to change and edit the content. Whoever rejected it then approves it above.
+              </p>
+            ) : null}
             <ContentShootButton content={content} access={access} />
             {access.isTeam && content.moved_to_post_id ? (
               <Button asChild variant="outline" size="sm">
@@ -59,6 +63,23 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
           </section>
         </div>
 
+        {access.isTeam || access.ownApprovals.length > 0 ? (
+          <SheetFooter className="mt-0 min-h-16 flex-wrap items-center py-3">
+            {access.isTeam ? (
+              <div className="mr-auto flex gap-2">
+                <Button type="button" variant="outline" onClick={onEdit}>
+                  <Pencil aria-hidden="true" />
+                  Edit
+                </Button>
+                <ContentMoreMenu content={content} planId={plan.id} onDeleted={onClose} />
+              </div>
+            ) : null}
+            <ContentApprovalButtons content={content} access={access} />
+            {isAnswered ? <p className="text-muted-foreground">Nothing waits for you here.</p> : null}
+          </SheetFooter>
+        ) : null}
+
+        {/* Always at the very bottom, so that it stays in place from one content to the next */}
         <div className="flex items-center justify-between gap-2 border-t px-5 py-2.5">
           <Button type="button" variant="ghost" size="sm" disabled={!onPrevious} onClick={onPrevious}>
             <ChevronLeft aria-hidden="true" />
@@ -70,21 +91,6 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
             <ChevronRight aria-hidden="true" />
           </Button>
         </div>
-
-        {hasFooter ? (
-          <SheetFooter className="mt-0 flex-wrap">
-            {access.isTeam ? (
-              <div className="mr-auto flex gap-2">
-                <Button type="button" variant="outline" onClick={onEdit}>
-                  <Pencil aria-hidden="true" />
-                  Edit
-                </Button>
-                <ContentMoreMenu content={content} planId={plan.id} onDeleted={onClose} />
-              </div>
-            ) : null}
-            <ContentApprovalButtons content={content} access={access} />
-          </SheetFooter>
-        ) : null}
       </SheetContent>
     </Sheet>
   );

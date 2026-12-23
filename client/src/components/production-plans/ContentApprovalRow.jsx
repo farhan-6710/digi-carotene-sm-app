@@ -4,7 +4,7 @@ import { APPROVAL_STATUS_LABELS } from "@/constants/production-plans/approvals";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
 import { cn } from "@/lib/utils";
 
-// One of the three approvals: who gives it and the answer, with a switch for those who may change it
+// One of the three approvals: who gives it, and below that the answer, or a switch for those who may change it
 export function ContentApprovalRow({ content, approval, personName, canChange }) {
   const update = useUpdateContent(content.id);
   const status = content[approval.name];
@@ -23,11 +23,11 @@ export function ContentApprovalRow({ content, approval, personName, canChange })
   };
 
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-      <div className="min-w-0">
-        <p className="font-medium">{approval.label}</p>
-        {personName ? <p className="text-xs text-muted-foreground">{personName}</p> : null}
-      </div>
+    <li className="space-y-2 py-3">
+      <p>
+        <span className="font-medium">{approval.label}</span>
+        {personName ? <span className="text-muted-foreground"> · {personName}</span> : null}
+      </p>
       {canChange ? (
         <ViewSwitch
           label={`${approval.label} approval`}

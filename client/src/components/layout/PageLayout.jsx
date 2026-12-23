@@ -19,9 +19,8 @@ export function PageLayout({
         heading={heading}
         description={description}
         actions={actions}
+        tabs={tabs}
       />
-
-      {tabs}
 
       {error ? <ErrorBanner message={error} onRetry={onRetry} /> : null}
 

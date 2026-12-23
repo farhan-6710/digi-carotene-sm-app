@@ -5,8 +5,8 @@ import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { parseDateTime } from "@/utils/posts/postDelayUtils";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { isPostLate } from "@/utils/home/isPostLate";
-import { getTaskPath, isAssigned, isReviewer } from "@/utils/home/waitingTasks";
+import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { getTaskPath, isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
 // "14:30" as "2:30 PM"
@@ -57,8 +57,8 @@ const toTaskRow = (task) => ({
   to: getTaskPath(task),
 });
 
-// The rows of "Your day" by time, those without a time last. What stands in "What needs you" is not here again
-export function buildYourDay({ posts = [], shoots = [], meetings = [], tasks = [] }, person, now = new Date()) {
+// The rows of "Today" by time, those without a time last. What stands in "What needs you" is not here again
+export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks = [] }, person, now = new Date()) {
   const today = serializeUrlDate(now);
   const isInNeedsYou = (post) =>
     (person.canUpdatePosts && isPostLate(post, now)) || (!person.isApprover && post.status === "changes_suggested");

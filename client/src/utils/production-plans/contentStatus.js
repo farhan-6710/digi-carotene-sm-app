@@ -1,6 +1,6 @@
 import { APPROVALS } from "@/constants/production-plans/approvals";
 
-// Content whose shoot is not completed yet and that is not a post yet, the same as on Home
+// Content whose shoot is not completed yet and that is not a post yet, the same as on the Dashboard
 export const isOpenContent = (content) => !content.shoot_completed && !content.moved_to_post_id;
 
 export const isAllApproved = (content) => APPROVALS.every(({ name }) => content[name] === "approved");

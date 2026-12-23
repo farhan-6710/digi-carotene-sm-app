@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
-import { PostStatusMenu } from "@/components/home/PostStatusMenu";
+import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -12,7 +12,7 @@ import { POST_STEPS } from "@/constants/posts/postSteps";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { fetchTodaysPosts } from "@/services/home/homeService";
+import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
@@ -24,7 +24,7 @@ export function AllDatesPostsTable({ show, projects, filters }) {
   const canUpdate = usePermissions().can("posts.update");
   const { gridClass, columns, texts } = ALL_DATES_POSTS_TABLE;
 
-  // Fetch the same posts as Home, so the numbers are the same
+  // Fetch the same posts as the Dashboard, so the numbers are the same
   const day = serializeUrlDate(new Date());
   const posts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(day), queryFn: fetchTodaysPosts });
   const shownPosts = filterPostsByScope(getAllDatesPosts(posts.data ?? [], show), projects, {

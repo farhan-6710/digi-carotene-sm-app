@@ -1,4 +1,4 @@
-import { getWaitingPlans } from "@/utils/home/waitingPlans";
+import { getWaitingPlans } from "@/utils/dashboard/waitingPlans";
 import { isOpenContent } from "@/utils/production-plans/contentStatus";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
@@ -13,7 +13,7 @@ export function sortPlansByShoot(plans, now = new Date()) {
   ];
 }
 
-// The plans for each choice above the list. "approve" and "rejected" are the plans that Home counts: it looks only at
+// The plans for each choice above the list. "approve" and "rejected" are the plans that the Dashboard counts: it looks only at
 // the open contents
 export function groupPlans(plans, person) {
   const withOpenContents = plans.map((plan) => ({ ...plan, contents: plan.contents.filter(isOpenContent) }));

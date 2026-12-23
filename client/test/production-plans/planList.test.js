@@ -54,7 +54,7 @@ describe("the plans that wait for a person", () => {
     ),
   );
 
-  test("Home, the choices above the list and the orange marks in it all count the same plans", () => {
+  test("the Dashboard, the choices above the list and the orange marks in it all count the same plans", () => {
     for (const person of [
       { role: "manager", memberId: "ben" },
       { role: "admin", memberId: "chitra" },

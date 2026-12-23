@@ -1,5 +1,5 @@
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
-import { CLIENT_HOME, TEAM_HOME } from "@/constants/routes/authRoutes";
+import { CLIENT_HOME, DASHBOARD_PATH } from "@/constants/routes/authRoutes";
 import {
   CLIENT_PLANS_PATH,
   CLIENT_PROJECTS_PATH,
@@ -46,8 +46,8 @@ import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 // The addresses until December 2026 and where they are now. Links in emails, chat and notes still hold them.
 // The first match counts, so a longer address comes before the shorter one it starts with
 export const OLD_ADDRESSES = [
-  ["/team-portal/dashboard", TEAM_HOME],
-  ["/team-portal/today", TEAM_HOME],
+  ["/team-portal/home", DASHBOARD_PATH],
+  ["/team-portal/today", DASHBOARD_PATH],
   ["/team-portal/growth-and-analytics/content-performance/posts", SOCIAL_MEDIA_POSTS_PATH],
   ["/team-portal/growth-and-analytics/content-performance", SOCIAL_MEDIA_POSTS_PATH],
   ["/team-portal/growth-and-analytics/campaigns", ADS_PATH],
