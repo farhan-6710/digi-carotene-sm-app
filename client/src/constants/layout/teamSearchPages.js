@@ -6,7 +6,7 @@ import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes"
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
-import { PROJECT_COMMITMENTS_PATH } from "@/constants/routes/projectsRoutes";
+import { PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";
 import {
   CLIENT_REPORT_PDF_PATH,
   CLIENTS_REPORT_PATH,
@@ -25,7 +25,7 @@ export const TEAM_SEARCH_PAGES = [
   { label: "Add posts", to: ADD_POSTS_PATH, Icon: CalendarDays, needs: "posts.create" },
   { label: "Development projects", to: DEVELOPMENT_PROJECTS_PATH, Icon: FolderKanban, needs: "projects.read" },
   { label: "Other projects", to: OTHER_PROJECTS_PATH, Icon: FolderKanban, needs: "projects.read" },
-  { label: "Project commitments", to: PROJECT_COMMITMENTS_PATH, Icon: FolderKanban, needs: "projects.read" },
+  { label: "Promised posts", to: PROMISED_POSTS_PATH, Icon: FolderKanban, needs: "projects.read", words: "project commitments" },
   { label: "Leads board", to: LEADS_BOARD_PATH, Icon: Columns3, needs: "crm.read", words: "crm pipeline" },
   { label: "Social media posts", to: SOCIAL_MEDIA_POSTS_PATH, Icon: ChartColumn, needs: "projects.read", words: "content performance" },
   { label: "Clients report", to: CLIENTS_REPORT_PATH, Icon: FileChartColumn, needs: "projects.read", words: "analytics" },

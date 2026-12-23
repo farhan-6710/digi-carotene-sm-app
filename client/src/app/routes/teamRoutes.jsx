@@ -44,7 +44,7 @@ const teamPageRoutes = [
   { path: "clients", element: <P.ClientsPage /> },
   { path: "clients/:clientId", element: <P.ClientDetailPage /> },
   { path: "projects", element: <P.SocialMediaProjectsPage /> },
-  { path: "projects/commitments", element: <P.ProjectCommitmentsPage /> },
+  { path: "projects/commitments", element: <P.PromisedPostsPage /> },
   { path: "projects/development", element: <P.DevelopmentProjectsPage /> },
   { path: "projects/development/:projectId", element: <P.DevProjectDetailPage /> },
   { path: "projects/other", element: <P.OtherProjectsPage /> },
