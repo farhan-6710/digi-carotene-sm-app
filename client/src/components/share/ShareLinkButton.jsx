@@ -23,7 +23,7 @@ export function ShareLinkButton({ canShare, createShareLink, buildPath }) {
   return (
     <Button type="button" variant="outline" onClick={() => copyLink.mutate()} disabled={copyLink.isPending}>
       {copyLink.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Link2 aria-hidden="true" />}
-      Copy share link
+      <span className="sr-only sm:not-sr-only">Copy share link</span>
     </Button>
   );
 }

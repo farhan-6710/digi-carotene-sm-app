@@ -1,3 +1,4 @@
+import { DEFAULT_POST_TIME, POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import {
@@ -12,6 +13,7 @@ import {
   POSTS_PROJECT_NAME_PARAM,
   POSTS_PROJECT_PARAM,
   POSTS_SHOW_PARAM,
+  POSTS_TIME_PARAM,
 } from "@/utils/posts/postsManagementUrlParams";
 
 export const POSTS_PATH = `${TEAM_PORTAL_BASE_PATH}/posts`;
@@ -53,6 +55,10 @@ export function buildAddPostsPath(options) {
     params.set(POSTS_DATE_PARAM, serializeUrlDate(options.date));
   }
 
+  if (options?.time) {
+    params.set(POSTS_TIME_PARAM, options.time);
+  }
+
   if (options?.projectId) {
     params.set(POSTS_PROJECT_PARAM, options.projectId);
   }
@@ -75,9 +81,11 @@ export function parsePostsDayDateParam(dateParam) {
   return parseUrlDateParam(dateParam ?? null) ?? null;
 }
 
-// What the address of the Add Posts page says: the day and project to start with, and where "Back" goes
+// What the address of the Add Posts page says: the day, time and project to start with, and where "Back" goes
 export function readAddPostsAddress(searchParams) {
   const date = parseUrlDateParam(searchParams.get(POSTS_DATE_PARAM)) ?? null;
+  const askedTime = searchParams.get(POSTS_TIME_PARAM);
+  const time = POST_AVAILABLE_TIMES.includes(askedTime) ? askedTime : DEFAULT_POST_TIME;
   const openedFrom = searchParams.get(POSTS_FROM_PARAM);
   const projectId = searchParams.get(POSTS_PROJECT_PARAM)?.trim();
   const project = projectId
@@ -86,10 +94,10 @@ export function readAddPostsAddress(searchParams) {
 
   if (openedFrom === POSTS_FROM_PROJECT) {
     const backPath = project ? buildProjectDetailPath(projectId) : POSTS_PATH;
-    return { date, project, isProjectLocked: project !== null, backPath, backLabel: "Back to project" };
+    return { date, time, project, isProjectLocked: project !== null, backPath, backLabel: "Back to project" };
   }
   if (openedFrom === POSTS_FROM_DAY && date) {
-    return { date, project, isProjectLocked: false, backPath: buildPostsDayPath(date), backLabel: "Back to day" };
+    return { date, time, project, isProjectLocked: false, backPath: buildPostsDayPath(date), backLabel: "Back to day" };
   }
-  return { date, project, isProjectLocked: false, backPath: POSTS_PATH, backLabel: "Back to posts" };
+  return { date, time, project, isProjectLocked: false, backPath: buildPostsPath(date), backLabel: "Back to posts" };
 }

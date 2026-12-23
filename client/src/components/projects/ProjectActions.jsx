@@ -17,7 +17,7 @@ export function ProjectActions({ editLabel = "Edit", onEdit, shareButton, links 
       {onEdit ? (
         <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
-          {editLabel}
+          <span className="sr-only sm:not-sr-only">{editLabel}</span>
         </Button>
       ) : null}
       {shareButton}
@@ -26,7 +26,7 @@ export function ProjectActions({ editLabel = "Edit", onEdit, shareButton, links 
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="outline">
               <MoreHorizontal aria-hidden="true" />
-              More
+              <span className="sr-only sm:not-sr-only">More</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

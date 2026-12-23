@@ -69,7 +69,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 - Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `TableFilters` and `PeriodPicker` have a `size` too; `ViewSwitch` is always 36 px, so what stands next to it gets `size="default"`; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer. So is a column of a board. A box inside a card, such as a note or a post in the calendar, is `border bg-background`. `muted` is only for small things (a label, hover) and, at 30%, for the heading of a table or group, never for a large area.
+- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer. So is a column of a board. A box inside a card, such as a note or a post of the chosen day, is `border bg-background`. `muted` is only for small things (a label, hover) and, at 30%, for the heading of a table or group, never for a large area.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 
@@ -147,7 +147,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 - Task lists use `TaskStatusLabel` and `TaskPriorityText`; only High stands out.
-- The posts calendar shows the status as a small sign with a legend, because the bar does not fit there.
+- The posts calendar (`posts-calendar/`) works as in DayFlow: arrows, title and the switch Month, Week, Day, with the chosen day beside it, below it on a small screen. A post is a dot (month) or a block (week, day) in the colour of its status, red when it is late (`postColor.js`), with a legend, because the bar does not fit there.
+- On a phone the title of a page and its actions share one row. Only the main action keeps its text; Filter, Edit, Share and More show their icon (`sr-only sm:not-sr-only` around the text). A Filter without a search stands next to the title of its table.
 
 ### Pages of one record
 

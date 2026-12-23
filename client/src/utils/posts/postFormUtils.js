@@ -6,8 +6,8 @@ import { parseDateTime } from "@/utils/posts/postDelayUtils";
 import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
 import { normalizePostTime } from "@/utils/posts/postTimeUtils";
 
-// The form of a new post on this day, with the project already chosen when it is opened from one
-export function newPostForm(date, project) {
+// The form of a new post at this day and time, with the project already chosen when it is opened from one
+export function newPostForm(date, project, time = DEFAULT_POST_TIME) {
   return {
     projectId: project?.projectId ?? "",
     projectName: project?.projectName ?? "",
@@ -15,7 +15,7 @@ export function newPostForm(date, project) {
     postType: DEFAULT_POST_TYPE,
     socials: [],
     postLinks: {},
-    toBePostedOn: toDayAndTime(date, DEFAULT_POST_TIME),
+    toBePostedOn: toDayAndTime(date, time),
     postedOn: null,
     status: DEFAULT_POST_STATUS,
   };

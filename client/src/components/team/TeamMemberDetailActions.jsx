@@ -26,7 +26,7 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
         <Button asChild variant="outline">
           <Link to={`${TASKS_PATH}?${VIEW_AS_PARAM}=${member.id}`}>
             <ListTodo aria-hidden="true" />
-            Tasks
+            <span className="sr-only sm:not-sr-only">Tasks</span>
           </Link>
         </Button>
       ) : null}
@@ -42,7 +42,7 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
             <DropdownMenuTrigger asChild>
               <Button type="button" variant="outline">
                 <MoreHorizontal aria-hidden="true" />
-                More
+                <span className="sr-only sm:not-sr-only">More</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>

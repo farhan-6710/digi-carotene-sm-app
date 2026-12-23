@@ -51,7 +51,7 @@ export function PostsDayPage() {
   return (
     <PageContent>
       <PageHeader
-        heading={format(day, "EEEE, MMMM d, yyyy")}
+        heading={format(day, "EEE, MMM d, yyyy")}
         back={back}
         actions={
           canCreate ? (

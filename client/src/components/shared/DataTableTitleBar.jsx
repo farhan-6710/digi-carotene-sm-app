@@ -1,8 +1,9 @@
-// The top of a table: its title, the number of rows and a short text, with the search, filters and buttons
+// The top of a table: its title, the number of rows and a short text, with the search, filters and buttons.
+// On a phone the search has a row of its own; a single button stays next to the title
 export function DataTableTitleBar({ title, description, actions, count }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b px-4 py-3 sm:px-5">
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1 basis-40 sm:flex-initial sm:basis-auto">
         <h2 className="section-title">
           {title}
           {count === undefined ? null : (
@@ -11,7 +12,7 @@ export function DataTableTitleBar({ title, description, actions, count }) {
         </h2>
         {description ? <p className="mt-0.5 text-xs text-muted-foreground">{description}</p> : null}
       </div>
-      {actions ? <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">{actions}</div> : null}
+      {actions ? <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:has-[[type=search]]:w-full">{actions}</div> : null}
     </div>
   );
 }

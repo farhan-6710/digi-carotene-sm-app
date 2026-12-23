@@ -1,6 +1,7 @@
 export const DEFAULT_POST_TIME = "10:00 AM";
 
-function formatHourLabel(hour24, minute) {
+// "2:30 PM" for 14 and 30
+export function formatHourLabel(hour24, minute) {
   const period = hour24 >= 12 ? "PM" : "AM";
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
   const minuteLabel = minute.toString().padStart(2, "0");

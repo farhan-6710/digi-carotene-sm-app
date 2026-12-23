@@ -2,14 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
 import { PostsFilters } from "@/components/posts/PostsFilters";
-import { PostsMonth } from "@/components/posts/PostsMonth";
 import { PostsScheduleToolbar } from "@/components/posts/PostsScheduleToolbar";
 import { PostsTable } from "@/components/posts/PostsTable";
+import { PostsCalendar } from "@/components/posts-calendar/PostsCalendar";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { POSTS_VIEWS } from "@/constants/posts/postsViews";
+import { CALENDAR_VIEWS } from "@/constants/posts/postsViews";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchPosts } from "@/services/posts/postsService";
+import { buildMonthDays } from "@/utils/posts/calendarUtils";
 import { toListRange, toMonthDay } from "@/utils/posts/listPeriod";
 import { getMonthDays } from "@/utils/posts/monthDays";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
@@ -22,25 +23,26 @@ import {
 } from "@/utils/posts/postsManagementUrlParams";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-const VIEW_IDS = POSTS_VIEWS.map((view) => view.id);
+const VIEW_IDS = ["list", ...CALENDAR_VIEWS.map((view) => view.id)];
 
-// The posts of a month as a calendar or a list. The list can also show a week or own dates.
+// The posts as a calendar by month, week or day, or as a list of a month, a week or own dates.
 // filters: from usePostsFilterParams
 export function PostsSchedule({ projects, isLoadingProjects, filters }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [view, setView] = useUrlParam(POSTS_VIEW_PARAM, "calendar", VIEW_IDS);
+  const [view, setView] = useUrlParam(POSTS_VIEW_PARAM, "month", VIEW_IDS);
+  const isList = view === "list";
 
-  // The day in the address decides the month. Without one, it is today
+  // The day in the address decides the month, week and day. Without one, it is today
   const selectedDate = parsePostsDateFromSearchParams(searchParams) ?? new Date();
   const year = selectedDate.getFullYear();
   const month = selectedDate.getMonth() + 1;
 
-  // The days to load: the month, or the dates chosen for the list
+  // The days to load. The calendar always loads the weeks around the month, so another view opens at once
   const listRange = parsePostsListDateRange(searchParams);
-  const { from, to } =
-    view === "list" && listRange
-      ? { from: serializeUrlDate(listRange.from), to: serializeUrlDate(listRange.to) }
-      : getMonthDays(year, month);
+  const monthDays = buildMonthDays(selectedDate);
+  let { from, to } = getMonthDays(year, month);
+  if (isList && listRange) [from, to] = [listRange.from, listRange.to].map(serializeUrlDate);
+  if (!isList) [from, to] = [monthDays[0], monthDays.at(-1)].map(serializeUrlDate);
 
   // Fetch the posts of these days using the posts API
   const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
@@ -62,8 +64,8 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
   return (
     <div className="space-y-4">
       <PostsScheduleToolbar
-        view={view}
-        onViewChange={setView}
+        isList={isList}
+        onIsListChange={(nextIsList) => setView(nextIsList ? "list" : "month")}
         year={year}
         month={month}
         onMonthChange={changeMonth}
@@ -73,7 +75,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
       />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
-      {posts.isLoadingError ? null : view === "list" ? (
+      {posts.isLoadingError ? null : isList ? (
         <PostsTable
           title="Posts"
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned on these days."}
@@ -81,9 +83,9 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
           isLoading={isLoading}
         />
       ) : (
-        <PostsMonth
-          year={year}
-          month={month}
+        <PostsCalendar
+          view={view}
+          onViewChange={setView}
           selectedDate={selectedDate}
           onSelectDate={selectDate}
           posts={shownPosts}

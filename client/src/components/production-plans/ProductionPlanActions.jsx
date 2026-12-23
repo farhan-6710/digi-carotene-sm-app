@@ -25,7 +25,7 @@ export function ProductionPlanActions({ plan, shareButton, onAddContent, onEdit,
       {can("productionPlans.update") ? (
         <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
-          Edit plan
+          <span className="sr-only sm:not-sr-only">Edit plan</span>
         </Button>
       ) : null}
       {shareButton}
@@ -34,7 +34,7 @@ export function ProductionPlanActions({ plan, shareButton, onAddContent, onEdit,
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="outline">
               <MoreHorizontal aria-hidden="true" />
-              More
+              <span className="sr-only sm:not-sr-only">More</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
