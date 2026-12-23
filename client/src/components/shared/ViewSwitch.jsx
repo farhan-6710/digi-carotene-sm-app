@@ -1,27 +1,19 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId } from "react";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { scrollToChosen } from "@/utils/shared/scrollToChosen";
 
 // A row of choices with one active: how a list shows, or which part of it. As high as the buttons next to it, and the
-// corners inside follow the ones outside.
+// corners inside follow the ones outside. Choices that do not fit go to a second row, so none is hidden.
 // items: { id, label, icon, count, disabled }
 export function ViewSwitch({ label, items, value, onChange }) {
   const indicatorId = useId();
-  const rowRef = useRef(null);
-
-  // On a phone the chosen item can be outside the row
-  useLayoutEffect(() => {
-    scrollToChosen(rowRef.current, rowRef.current.querySelector("[aria-pressed=true]"));
-  }, [value]);
 
   return (
     <div
-      ref={rowRef}
       role="group"
       aria-label={label}
-      className="sideways-row inline-flex h-10 max-w-full rounded-[12px] border border-border bg-card p-1 sm:gap-1"
+      className="inline-flex min-h-10 max-w-full flex-wrap gap-y-1 rounded-[12px] border border-border bg-card p-1 sm:gap-1"
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;
@@ -33,7 +25,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
             disabled={disabled}
             onClick={() => onChange(id)}
             className={cn(
-              "relative isolate inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+              "relative isolate inline-flex min-h-7.25 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
               isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
