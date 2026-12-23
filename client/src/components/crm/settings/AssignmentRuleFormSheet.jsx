@@ -43,45 +43,45 @@ export function AssignmentRuleFormSheet({ rule, newPriority, memberOptions, onCl
       onSave={() => saveMutation.mutate()}
       onClose={onClose}
     >
-        <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
-          <label className="block text-xs font-semibold text-muted-foreground">
-            Rule name *
-            <input
-              value={values.name}
-              onChange={(event) => changeField("name", event.target.value)}
-              placeholder="e.g. Meta Ads → Hyderabad team"
-              disabled={isSaving}
-              className={formFieldClassName}
-            />
-          </label>
-          <label className="block text-xs font-semibold text-muted-foreground">
-            Priority
-            <input
-              type="number"
-              value={values.priority}
-              onChange={(event) => changeField("priority", event.target.value)}
-              disabled={isSaving}
-              className={formFieldClassName}
-            />
-          </label>
-        </div>
-
-        <AssignmentRuleConditionFields values={values} onFieldChange={changeField} disabled={isSaving} />
-        <AssignmentRuleMemberFields
-          values={values}
-          onFieldChange={changeField}
-          disabled={isSaving}
-          memberOptions={memberOptions}
-        />
-
-        <label className="flex items-center gap-3 text-sm font-medium">
-          <Switch
-            checked={values.active}
-            onCheckedChange={(checked) => changeField("active", checked)}
+      <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
+        <label className="block text-xs font-semibold text-muted-foreground">
+          Rule name *
+          <input
+            value={values.name}
+            onChange={(event) => changeField("name", event.target.value)}
+            placeholder="e.g. Meta Ads → Hyderabad team"
             disabled={isSaving}
+            className={formFieldClassName}
           />
-          Active
         </label>
+        <label className="block text-xs font-semibold text-muted-foreground">
+          Priority
+          <input
+            type="number"
+            value={values.priority}
+            onChange={(event) => changeField("priority", event.target.value)}
+            disabled={isSaving}
+            className={formFieldClassName}
+          />
+        </label>
+      </div>
+
+      <AssignmentRuleConditionFields values={values} onFieldChange={changeField} disabled={isSaving} />
+      <AssignmentRuleMemberFields
+        values={values}
+        onFieldChange={changeField}
+        disabled={isSaving}
+        memberOptions={memberOptions}
+      />
+
+      <label className="flex items-center gap-3 text-sm font-medium">
+        <Switch
+          checked={values.active}
+          onCheckedChange={(checked) => changeField("active", checked)}
+          disabled={isSaving}
+        />
+        Active
+      </label>
     </FormSheet>
   );
 }
