@@ -53,7 +53,7 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
           </Fact>
         ) : null}
         {teamMembers ? (
-          <Fact label="Team">
+          <Fact label="Team" className="max-sm:col-span-2">
             <ProjectTeamAvatars members={teamMembers} isLinked={isTeamView} />
           </Fact>
         ) : null}
@@ -64,7 +64,7 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
       </dl>
       {project.description?.trim() ? (
         <div className="border-t px-4 py-4 sm:px-5">
-          <p className="max-w-prose whitespace-pre-wrap text-muted-foreground">{project.description}</p>
+          <p className="max-w-prose wrap-anywhere whitespace-pre-wrap text-muted-foreground">{project.description}</p>
         </div>
       ) : null}
     </FadeIn>

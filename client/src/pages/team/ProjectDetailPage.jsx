@@ -76,6 +76,7 @@ export function ProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         back={back}
+        oneSmallAction
         actions={
           <SocialMediaProjectActions
             project={project}
@@ -96,7 +97,7 @@ export function ProjectDetailPage() {
 
       <ProjectFacts project={project} teamMembers={detail.data.teamMembers} isTeamView />
       {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
-      {canSeePosts ? <ProjectPostsSection posts={posts} /> : null}
+      {canSeePosts ? <ProjectPostsSection project={project} posts={posts} /> : null}
       <ProjectTasksSection projectId={project.id} projectKind="sm" />
       <ProjectChatSection key={project.id} project={project} teamMembers={detail.data.teamMembers} />
 
