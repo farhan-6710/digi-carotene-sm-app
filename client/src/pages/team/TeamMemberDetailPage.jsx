@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { KeyFacts } from "@/components/clients/KeyFacts";
+import { KeyFacts } from "@/components/shared/KeyFacts";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";

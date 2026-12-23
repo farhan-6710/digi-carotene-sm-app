@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { OpenTaskSkeleton } from "@/components/tasks/OpenTaskSkeleton";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { SubtaskView } from "@/components/tasks/SubtaskView";
 import { TaskView } from "@/components/tasks/TaskView";
 import { buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
@@ -19,7 +19,7 @@ export function OpenTask({ idOrKey, isDrawer = false, onOpenForm, onDeleted }) {
   const taskQuery = useQuery({ queryKey: QUERY_KEYS.TASK(idOrKey), queryFn: () => fetchTask(idOrKey) });
   const task = taskQuery.data;
 
-  if (taskQuery.isPending) return <OpenTaskSkeleton />;
+  if (taskQuery.isPending) return <DetailPageSkeleton />;
 
   const errorBanner = taskQuery.isError ? (
     <ErrorBanner message={taskQuery.error.message} onRetry={() => void taskQuery.refetch()} />

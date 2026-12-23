@@ -1,15 +1,15 @@
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
-// Two-line list rows, for lists inside cards, sheets, dropdowns and dialogs.
+// The rows of a list while it loads, each with a title and a line below it
 export function RowsSkeleton({ rows = 3, className }) {
   return (
     <LoadingSkeleton>
-      <div className={cn("divide-y divide-border", className)}>
+      <div className={cn("divide-y", className)}>
         {Array.from({ length: rows }, (_, index) => (
-          <div key={index} className="space-y-1.5 py-3">
-            <p className="text-sm font-medium">Placeholder row title</p>
-            <p className="text-xs">A shorter second line of detail</p>
+          <div key={index} className="space-y-2 py-3 text-xs leading-none">
+            <p>The title of the row</p>
+            <p>A longer line with the details of the row</p>
           </div>
         ))}
       </div>

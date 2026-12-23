@@ -57,7 +57,7 @@ export function PostApprovalRejectDialog({
             disabled={isSubmitting}
             rows={4}
             className={cn(
-              "flex min-h-24 w-full rounded-xl border border-input bg-background px-3 py-2",
+              "flex min-h-24 w-full rounded-xl border border-border bg-background px-3 py-2",
               "text-sm text-foreground placeholder:text-muted-foreground",
               "outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/10",
               "disabled:cursor-not-allowed disabled:opacity-50",

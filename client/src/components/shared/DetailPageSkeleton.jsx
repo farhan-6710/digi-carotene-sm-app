@@ -1,26 +1,41 @@
+import { PageContent } from "@/components/layout/PageContent";
 import { BackLink } from "@/components/shared/BackLink";
+import { KeyFacts } from "@/components/shared/KeyFacts";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { StatsCards } from "@/components/shared/StatsCards";
 
-// A page of one item while it loads: the link back works, the title, the list and the details shimmer
-export function DetailPageSkeleton({ back }) {
+// Only their shape is seen, never the words
+const FACTS = ["Fact 1", "Fact 2", "Fact 3", "Fact 4"].map((label) => ({ label, value: "Its value", hint: "A short hint" }));
+
+// The page of one record while it loads. The link back works already.
+// hasNumbers: the page has a row of numbers with one list below it, instead of two columns
+export function DetailPageSkeleton({ back, hasFacts = true, hasNumbers = false }) {
   return (
-    <section className="space-y-6">
+    <PageContent className="@container">
       <div className="space-y-2">
         {back ? <BackLink {...back} /> : null}
         <LoadingSkeleton>
-          <PageHeader heading="Name of the item" description="A line describing this record and its status" />
+          <PageHeader heading="The name of the record" description={hasNumbers ? undefined : "A line below the name"} />
         </LoadingSkeleton>
       </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="raised-card px-6 py-2">
-          <RowsSkeleton rows={5} />
+      {hasFacts ? (
+        <LoadingSkeleton>
+          <KeyFacts facts={FACTS} />
+        </LoadingSkeleton>
+      ) : null}
+      {hasNumbers ? <StatsCards cards={[]} isLoading /> : null}
+      <div className={hasNumbers ? undefined : "grid items-start gap-6 @3xl:grid-cols-[minmax(0,1fr)_20rem]"}>
+        <div className="raised-card px-4 sm:px-5">
+          <RowsSkeleton rows={6} />
         </div>
-        <div className="raised-card px-6 py-2">
-          <RowsSkeleton rows={4} />
-        </div>
+        {hasNumbers ? null : (
+          <div className="raised-card px-4 sm:px-5">
+            <RowsSkeleton rows={4} />
+          </div>
+        )}
       </div>
-    </section>
+    </PageContent>
   );
 }

@@ -3,12 +3,13 @@ import { Link } from "react-router";
 
 import { SalesFilterBar } from "@/components/crm/overview/SalesFilterBar";
 import { SalesNumbers } from "@/components/crm/overview/SalesNumbers";
-import { SalesDashboardSkeleton } from "@/components/crm/skeletons/SalesDashboardSkeleton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
+import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
@@ -74,7 +75,10 @@ export function SalesReportPage() {
 
       <FadeInOnce isShown={!isLoading}>
         {overview.isLoadingError ? null : isLoading ? (
-          <SalesDashboardSkeleton />
+          <>
+            <StatsCards cards={[]} isLoading />
+            <ChartSkeleton count={2} />
+          </>
         ) : overview.data.leads.length === 0 ? (
           <FadeIn className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
             No leads yet.{" "}

@@ -41,8 +41,7 @@
   --muted: #edf1f1;
   --muted-foreground: #4f666a;
   --border: #e2e7e7;
-  /* The edge of a field, and the empty part of a bar */
-  --input: #b9c8c9;
+  /* The empty part of a bar, and the scrollbar */
   --track: #d5dfe0;
 
   --status-editing: #4f666a;
@@ -94,7 +93,6 @@
   --muted: #2a2a2a;
   --muted-foreground: #9bafb2;
   --border: #2c2c2c;
-  --input: #2c2c2c;
   --track: #363636;
 
   --status-editing: #9bafb2;
@@ -144,7 +142,6 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-track: var(--track);
   --color-status-editing: var(--status-editing);
   --color-status-sent-for-approval: var(--status-sent-for-approval);
@@ -271,7 +268,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--input);
+  background: var(--track);
   border-radius: 6px;
 }
 
@@ -296,8 +293,4 @@
 phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
   width: fit-content;
   max-width: 100%;
-}
-/* Keeps a progress bar's colour from peeking out around the skeleton block drawn over it. */
-phantom-ui[loading] :is([data-slot="progress"], [data-slot="progress-indicator"]) {
-  background: transparent;
 }

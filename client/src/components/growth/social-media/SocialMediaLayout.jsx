@@ -6,9 +6,10 @@ import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchBut
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { GrowthTabs } from "@/components/growth/shared/GrowthTabs";
-import { OrganicNumbersSkeleton } from "@/components/growth/shared/OrganicNumbersSkeleton";
 import { SocialMediaControls } from "@/components/growth/social-media/SocialMediaControls";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
+import { StatsCards } from "@/components/shared/StatsCards";
 import { FOLLOWER_DAYS_NOTE } from "@/constants/growth/accounts/accounts";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
@@ -61,7 +62,10 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
       {/* As high as the screen, so a short list does not move the tabs and the row above */}
       <div className="min-h-dvh space-y-6">
         {accounts.isLoading ? (
-          <OrganicNumbersSkeleton />
+          <>
+            <StatsCards cards={[]} isLoading />
+            <ChartSkeleton count={2} />
+          </>
         ) : accounts.isLoadingError ? null : !hasAccounts ? (
           <GrowthNoAccountsEmpty accountKind="organic" />
         ) : isInstagram ? (

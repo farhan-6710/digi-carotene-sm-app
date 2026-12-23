@@ -7,7 +7,7 @@ import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
-import { ProductionPlanSkeleton } from "@/components/production-plans/ProductionPlanSkeleton";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -46,7 +46,7 @@ export function ProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <ProductionPlanSkeleton back={back} />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
 
   if (!plan) {
     return (

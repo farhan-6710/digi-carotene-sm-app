@@ -37,7 +37,7 @@ export function LearningPageLayout({ level }) {
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
 
-  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
+  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} hasFacts={false} hasNumbers />;
   if (!view) {
     return (
       <GrowthDetailError

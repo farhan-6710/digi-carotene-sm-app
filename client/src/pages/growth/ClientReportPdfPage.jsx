@@ -5,11 +5,11 @@ import { useSearchParams } from "react-router";
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { ReportChoices } from "@/components/growth/client-report/ReportChoices";
 import { ReportEmpty } from "@/components/growth/client-report/ReportEmpty";
-import { ReportLoading } from "@/components/growth/client-report/ReportLoading";
 import { ReportPreview } from "@/components/growth/client-report/ReportPreview";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { REPORT_START_PERIOD } from "@/constants/growth/reports/clientReport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
@@ -72,7 +72,9 @@ export function ClientReportPdfPage() {
           {periodProblem ? (
             <ErrorBanner message={periodProblem} />
           ) : !isLoaded && chosenId ? (
-            <ReportLoading />
+            <div className="raised-card px-4 sm:px-5">
+              <RowsSkeleton rows={6} />
+            </div>
           ) : client?.accounts.length > 0 ? (
             <ReportPreview client={client} accounts={accounts} from={from} to={to} />
           ) : (

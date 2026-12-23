@@ -46,7 +46,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | `destructive` | late, errors, delete |
 | `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
 | `foreground`, `muted-foreground` | text, secondary text |
-| `border`, `input`, `track` | lines and the edge of an outline button or `FilterSelect`, the edge of a field, the empty part of a bar |
+| `border`, `track` | lines and the edge of every field, dropdown and outline button, the empty part of a bar |
 | `status-*` | the colour of a post or task status, for text and for a tint of 10% behind it |
 | `chart-1` to `chart-5` | chart series, in this order. Never orange, except the second month of Posts on time |
 
@@ -132,7 +132,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | `ConfirmDialog` | before every delete and other steps that cannot be undone. `BulkDeleteBar` for several rows |
 | `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput`, `ActiveStatusSwitchField` | fields. Text fields use `ui/input`, a text area uses `formFieldClassName` |
 
-**Loading and errors:** `LoadingSkeleton`, `RowsSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`, `FullPageSpinner`, `LoadingSpinner`, `ErrorBanner`.
+**Loading and errors:** `LoadingSkeleton`, `RowsSkeleton`, `BoardSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`, `FullPageSpinner`, `LoadingSpinner`, `ErrorBanner`.
 
 ### DataTable
 
@@ -175,7 +175,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | State | What the person sees |
 |-------|----------------------|
-| Loading | `LoadingSkeleton` in the shape of the page. A reload keeps the content on the screen |
+| Loading | A list `RowsSkeleton`, a board `BoardSkeleton`, a chart `ChartSkeleton`, the page of one record `DetailPageSkeleton`. `DataTable` and `StatsCards` do it with `isLoading`. No skeleton for a single page. Titles, tabs and buttons that are known already stay visible. A reload keeps the content on the screen |
 | Error | `ErrorBanner` with "Try again". What did not load is hidden, and a number shows "—", never "0" or "nothing here". Raw errors are reworded in `constants/shared/friendlyErrors`. A choice list shows a toast and tries again when it is opened again (`usePickerOptions`) |
 | Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches. Above it stands a picture (`emptyPicture`, or `Illustration` outside a table): `nothing-found` with filters set, `all-caught-up` when all work is done, `free-day` for a day without plans, else the one of the thing that is missing, such as `no-leads`. Only where a whole table, card or page is empty: menus, board columns, charts and small lines stay text |
 | Whole page instead of content | `Illustration`, a heading, one sentence and one button: `page-not-found`, `something-went-wrong` (a page broke), `no-connection` (the account did not load), `access-pending`, `link-not-valid` (share links), `check-your-inbox` (after an email was sent, in place of the form) |

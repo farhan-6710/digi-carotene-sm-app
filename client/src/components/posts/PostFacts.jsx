@@ -1,4 +1,4 @@
-import { KeyFacts } from "@/components/clients/KeyFacts";
+import { KeyFacts } from "@/components/shared/KeyFacts";
 import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { postTypeLabels, statusLabels } from "@/constants/posts/postsManagement";

@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
 import { SharedContents } from "@/components/share/SharedContents";
-import { SharedPageSkeleton } from "@/components/share/SharedPageSkeleton";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -27,7 +27,7 @@ export function SharedProductionPlanPage() {
   const reload = () => void shared.refetch();
   usePageInfo(shared.data?.plan.plan_name ?? "Shared production plan");
 
-  if (shared.isPending) return <SharedPageSkeleton />;
+  if (shared.isPending) return <DetailPageSkeleton hasNumbers />;
 
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {

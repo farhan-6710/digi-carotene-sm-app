@@ -26,7 +26,7 @@ export function ClientTaskDetailPage() {
   const error = taskQuery.error?.message;
   const reload = () => void taskQuery.refetch();
 
-  if (taskQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (taskQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} />;
 
   // A subtask has its own page
   if (!task || task.parent) {
