@@ -12,7 +12,8 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card, except the number cards of the Dashboard. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar and the initials of a person.
 - **A little above the page**, as in DayFlow: cards have a soft shadow and a thin edge, which catches the light in dark mode only (on a white card it would be a dark line), the chosen item of a switch or menu is a raised pill (in a switch it slides in a flat `bg-card` row with a thin border), buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
-- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
+- **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches, the phone bar, the days of the calendar, page numbers and every other place where one item stays chosen. A new row of choices uses `PageTabs`, `ViewSwitch` or this part.
+- **A button with only an icon** shows its name on hover and on keyboard focus. `Button` does it for every icon size, with its `title` or else its `aria-label`. An icon that is no `Button` goes into `ButtonTooltip`.
 
 ## Logo
 
@@ -213,10 +214,10 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 The same as in DayFlow. A page opens at once, and its parts come in softly one after another: the title, its actions, the text, then the cards.
 
 - **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `KeyFacts`, `DetailsCard`, `DashboardCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
-- **`TabFadeIn`** goes around what a tab or a `ViewSwitch` shows, with `tab` as the choice.
-- **`FadeInOnce`** goes around parts that a skeleton replaces while they load. The first time they come in softly, and with another account or period they stand still. `StatsCards` has it already.
+- **`TabFadeIn`** goes around what a choice shows, with `tab` as the choice: a tab, a day, a period, an account or a page of a list. The new content comes in softly, and the choice itself stands still. `PagedList` has it for its pages. `DataTable` and `ChartCard` have it too: give them the choice as `contentOf`.
+- **`FadeInOnce`** goes around parts that a skeleton replaces while they load. They come in softly the first time only, as the details of a task do.
 - **A part of a page that also stands in a sheet** keeps its `FadeIn`. The sheet puts `StandStillContext` around it, so there it stands still.
-- **What stands still:** tabs and switches, single rows of a list, cards on a board, forms in the portals, what is inside a sheet or popup, skeletons, errors, and a title that stays the same on the next tab. New data, a filter, a search or another page of a table moves nothing.
+- **What stands still:** tabs and switches, single rows of a list, cards on a board, forms in the portals, what is inside a sheet or popup, skeletons, errors, and a title that stays the same on the next tab. Typing in a search, a filter and data that loads again in the background move nothing.
 - A sheet slides in 0.2 seconds, and the sidebar takes the same time to collapse.
 - With reduced motion nothing moves: `FadeIn` and `TabFadeIn` ask for it, and `index.css` switches off every CSS animation. Another animation in JavaScript has to ask `REDUCED_MOTION_QUERY` (`constants/shared/reducedMotion.js`).
 
@@ -228,7 +229,7 @@ The same as in DayFlow. A page opens at once, and its parts come in softly one a
 |------|-------|
 | Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links with name and email, and does not scroll with them |
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The numbers on Chat and Notifications in the header are teal |
-| Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
+| Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip, then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle as an orange circle that stands half above the bar, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |

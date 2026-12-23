@@ -3,6 +3,7 @@ import {
   SOCIAL_PLATFORM_INACTIVE_CLASS,
   SOCIAL_PLATFORMS,
 } from "@/constants/shared/socialPlatforms";
+import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
@@ -23,29 +24,29 @@ export function SocialProfileLinks({ socials }) {
 
         if (isLinked && url) {
           return (
-            <a
-              key={key}
-              href={toExternalUrl(url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClassName}
-              aria-label={`Open ${label} profile`}
-              title={label}
-            >
-              {icon}
-            </a>
+            <ButtonTooltip key={key} label={label}>
+              <a
+                href={toExternalUrl(url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClassName}
+                aria-label={`Open ${label} profile`}
+              >
+                {icon}
+              </a>
+            </ButtonTooltip>
           );
         }
 
         return (
-          <span
-            key={key}
-            className={buttonClassName}
-            aria-label={`${label} — not linked`}
-            title={`${label} — not linked`}
-          >
-            {icon}
-          </span>
+          <ButtonTooltip key={key} label={`${label} — not linked`}>
+            <span
+              className={buttonClassName}
+              aria-label={`${label} — not linked`}
+            >
+              {icon}
+            </span>
+          </ButtonTooltip>
         );
       })}
     </div>

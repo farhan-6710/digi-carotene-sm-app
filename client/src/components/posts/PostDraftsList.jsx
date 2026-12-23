@@ -1,11 +1,15 @@
+import { useId } from "react";
 import { Trash2 } from "lucide-react";
 
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
 
 // The posts on the Add posts page that will be saved together. A click opens one in the form
 export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove }) {
+  const indicatorId = useId();
+
   return (
     <aside className="self-start raised-card p-3 lg:sticky lg:top-6">
       <h2 className="px-1 pb-2 section-title">{drafts.length} posts to save</h2>
@@ -14,7 +18,8 @@ export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove 
           const { year, month, day, time } = draft.form.toBePostedOn;
           const isActive = draft.id === activeId;
           return (
-            <li key={draft.id} className={cn("flex items-center rounded-md", isActive ? "bg-secondary" : "hover:bg-muted")}>
+            <li key={draft.id} className={cn("relative isolate flex items-center rounded-md", !isActive && "hover:bg-muted")}>
+              {isActive ? <SlidingTabIndicator id={indicatorId} className="bg-secondary" /> : null}
               <button
                 type="button"
                 aria-pressed={isActive}

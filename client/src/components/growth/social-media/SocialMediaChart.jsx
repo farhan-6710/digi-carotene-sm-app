@@ -22,6 +22,7 @@ export function SocialMediaChart({ rows, numbers, range, lastDay }) {
     <ChartCard
       title={`${label} per ${isWeekly ? "week" : "day"}`}
       description={isPostNumber ? "Counted on the day a post went online." : null}
+      contentOf={name}
       isEmpty={points.length === 0}
       emptyMessage={
         name === "newFollowers"

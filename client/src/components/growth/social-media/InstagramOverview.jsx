@@ -1,10 +1,9 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 
 import { BestPostsCard } from "@/components/growth/social-media/BestPostsCard";
 import { OverviewNumbers } from "@/components/growth/social-media/OverviewNumbers";
 import { SocialMediaChart } from "@/components/growth/social-media/SocialMediaChart";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
-import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { INSTAGRAM_CHART_NUMBERS } from "@/constants/growth/social-media/socialMedia";
 import { useInstagramNumbers } from "@/hooks/growth/social-media/useInstagramNumbers";
@@ -28,7 +27,8 @@ export function InstagramOverview({ account, profile, range }) {
   const chartRows = useMemo(() => toInstagramChartRows(now.posts, now.followerDays), [now.posts, now.followerDays]);
 
   return (
-    <FadeInOnce isShown={!now.isLoading}>
+    // key: another account or period comes in softly again
+    <Fragment key={`${account.id} ${range.from} ${range.to}`}>
       {now.error ? <ErrorBanner message={now.error} onRetry={now.retry} /> : null}
 
       {/* The cards need both, so one that did not load never shows as 0 */}
@@ -59,6 +59,6 @@ export function InstagramOverview({ account, profile, range }) {
           )}
         </>
       )}
-    </FadeInOnce>
+    </Fragment>
   );
 }

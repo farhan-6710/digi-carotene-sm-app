@@ -35,6 +35,7 @@ export function LearningPerformanceChart({
     <ChartCard
       title={`${kpiLabel(chartKpi)} per day`}
       description={[KPI_EXPLANATIONS[chartKpi], description].filter(Boolean).join(" ")}
+      contentOf={chartKpi}
       isEmpty={plottedCount === 0}
       emptyMessage={
         data.length === 0

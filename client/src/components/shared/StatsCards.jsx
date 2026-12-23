@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { Circle } from "lucide-react";
 
-import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { StatCard } from "@/components/shared/StatCard";
 import { cn } from "@/lib/utils";
@@ -41,5 +40,5 @@ export function StatsCards({ cards, isLoading = false }) {
     </div>
   );
 
-  return <FadeInOnce isShown={!isLoading}>{isLoading ? <LoadingSkeleton>{grid}</LoadingSkeleton> : grid}</FadeInOnce>;
+  return isLoading ? <LoadingSkeleton>{grid}</LoadingSkeleton> : grid;
 }

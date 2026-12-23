@@ -1,4 +1,8 @@
+import { useId } from "react";
+
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { formatClock } from "@/utils/shoot-bookings/shootClockUtils";
 
 // A grid of times to pick one from
@@ -10,6 +14,8 @@ export function ShootTimeGrid({
   emptyMessage,
   disabled = false,
 }) {
+  const indicatorId = useId();
+
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
@@ -31,11 +37,15 @@ export function ShootTimeGrid({
               key={time}
               type="button"
               size="sm"
-              variant={time === selected ? "primary" : "outline"}
+              variant="outline"
+              className={cn("relative isolate", time === selected && "text-primary-foreground hover:text-primary-foreground")}
               disabled={disabled}
               aria-pressed={time === selected}
               onClick={() => onSelect(time)}
             >
+              {time === selected ? (
+                <SlidingTabIndicator id={indicatorId} className="-inset-px raised-button [--face:var(--primary)]" />
+              ) : null}
               {formatClock(time)}
             </Button>
           ))}

@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { DASHBOARD_PAGE_SIZE } from "@/constants/dashboard/dashboard";
 
 // A list on the Dashboard with its title, as high as the card next to it, with five rows on a page.
@@ -28,13 +29,15 @@ export function DashboardCard({ icon, title, count, link, parts, rows, resetKey,
       {isLoading ? (
         <RowsSkeleton rows={4} className="px-4 sm:px-5" />
       ) : rows.length > 0 ? (
-        <PagedList
-          className="flex-1 divide-y px-4 pb-1.5 sm:px-5"
-          rows={rows}
-          renderRow={renderRow}
-          resetKey={resetKey}
-          pageSize={DASHBOARD_PAGE_SIZE}
-        />
+        <TabFadeIn tab={resetKey} className="flex flex-1 flex-col">
+          <PagedList
+            className="flex-1 divide-y px-4 pb-1.5 sm:px-5"
+            rows={rows}
+            renderRow={renderRow}
+            resetKey={resetKey}
+            pageSize={DASHBOARD_PAGE_SIZE}
+          />
+        </TabFadeIn>
       ) : isIncomplete ? null : (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-8 text-center text-muted-foreground sm:px-5">
           <Illustration name={emptyPicture} />

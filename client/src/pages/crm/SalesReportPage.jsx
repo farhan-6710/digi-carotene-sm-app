@@ -7,7 +7,6 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ReportsTabs } from "@/components/reports/ReportsTabs";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
@@ -73,7 +72,6 @@ export function SalesReportPage() {
         </p>
       </FadeIn>
 
-      <FadeInOnce isShown={!isLoading}>
         {overview.isLoadingError ? null : isLoading ? (
           <>
             <StatsCards cards={[]} isLoading />
@@ -90,7 +88,6 @@ export function SalesReportPage() {
         ) : (
           <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
         )}
-      </FadeInOnce>
     </PageLayout>
   );
 }

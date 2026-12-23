@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 
@@ -6,6 +6,7 @@ import { LeadMergeFieldRows } from "@/components/leads/LeadMergeFieldRows";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeads, mergeLeads } from "@/services/crm/leadsService";
@@ -17,6 +18,7 @@ export function LeadMergeSheet({ lead, onClose }) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [other, setOther] = useState(null);
+  const indicatorId = useId();
   const [picked, setPicked] = useState({});
 
   // Fetch the leads to search in using the leads API
@@ -72,10 +74,11 @@ export function LeadMergeSheet({ lead, onClose }) {
             <button
               type="button"
               aria-pressed={other?.id === match.id}
-              className="flex min-h-11 w-full items-center gap-2 px-4 py-2 text-left hover:bg-muted aria-pressed:bg-secondary aria-pressed:font-semibold"
+              className="relative isolate flex min-h-11 w-full items-center gap-2 px-4 py-2 text-left hover:bg-muted aria-pressed:font-semibold"
               disabled={isSaving}
               onClick={() => setOther(match)}
             >
+              {other?.id === match.id ? <SlidingTabIndicator id={indicatorId} radius={0} className="bg-secondary" /> : null}
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 {match.name}
                 {match.company ? ` · ${match.company}` : ""}

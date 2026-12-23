@@ -1,9 +1,9 @@
+import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { PostsNumbersTable } from "@/components/growth/social-media/PostsNumbersTable";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { FACEBOOK_POST_NUMBERS, FACEBOOK_POSTS_GRID } from "@/constants/growth/social-media/postsList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -20,7 +20,8 @@ export function FacebookPosts({ account, range }) {
   const posts = query.data?.posts ?? [];
 
   return (
-    <FadeInOnce isShown={!query.isPending}>
+    // key: another account or period comes in softly again
+    <Fragment key={`${account.id} ${range.from} ${range.to}`}>
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {query.isLoadingError ? null : <StatsCards cards={buildFacebookPostsCards(posts)} isLoading={query.isPending} />}
       {query.isPending ? <ChartSkeleton /> : null}
@@ -32,6 +33,6 @@ export function FacebookPosts({ account, range }) {
           isFacebook
         />
       ) : null}
-    </FadeInOnce>
+    </Fragment>
   );
 }

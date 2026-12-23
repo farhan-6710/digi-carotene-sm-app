@@ -8,8 +8,8 @@ import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 
 // A list of posts. Who may change posts can change the status in a row, or tick several posts to change or delete them.
-// isOneDay: all are of the same day, so only the time is shown. actions: such as the filters
-export function PostsTable({ title, description, emptyPicture, emptyMessage, emptyAction, posts, isLoading, isOneDay, actions }) {
+// isOneDay: all are of the same day, so only the time is shown. contentOf: see DataTable. actions: such as the filters
+export function PostsTable({ title, description, emptyPicture, emptyMessage, emptyAction, posts, isLoading, isOneDay, contentOf, actions }) {
   const canUpdate = usePermissions().can("posts.update");
   const canDelete = usePermissions().can("posts.delete");
   const canSelect = canUpdate || canDelete;
@@ -35,6 +35,7 @@ export function PostsTable({ title, description, emptyPicture, emptyMessage, emp
       gridClass={gridClass}
       columns={columns}
       isLoading={isLoading}
+      contentOf={contentOf}
       isEmpty={posts.length === 0}
       count={isLoading ? undefined : posts.length}
       actions={

@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
 
 import { ChatsSheet } from "@/components/chat/ChatsSheet";
-import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -30,23 +29,22 @@ export function ChatHeaderButton() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <ButtonTooltip label="Chat">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label={unreadCount > 0 ? `Open chats, ${unreadCount} unread mentions` : "Open chats"}
-          aria-haspopup="dialog"
-          onClick={() => setIsOpen(true)}
-        >
-          <MessageCircle className="size-4" aria-hidden="true" />
-          {unreadCount > 0 ? (
-            <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full raised-icon [--face:var(--primary)] px-1 text-xs font-semibold leading-none text-primary-foreground">
-              {unreadCount > 9 ? "9+" : unreadCount}
-            </span>
-          ) : null}
-        </Button>
-      </ButtonTooltip>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        title="Chat"
+        aria-label={unreadCount > 0 ? `Open chats, ${unreadCount} unread mentions` : "Open chats"}
+        aria-haspopup="dialog"
+        onClick={() => setIsOpen(true)}
+      >
+        <MessageCircle className="size-4" aria-hidden="true" />
+        {unreadCount > 0 ? (
+          <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full raised-icon [--face:var(--primary)] px-1 text-xs font-semibold leading-none text-primary-foreground">
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </span>
+        ) : null}
+      </Button>
       <ChatsSheet
         activeTab={activeTab}
         onTabChange={setActiveTab}

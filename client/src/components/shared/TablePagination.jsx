@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useId, useLayoutEffect, useMemo, useRef } from "react";
 
 import {
   Pagination,
@@ -9,6 +9,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { keepInPlace } from "@/utils/shared/keepInPlace";
 import { buildPaginationItems } from "@/utils/shared/tablePaginationUtils";
 
@@ -24,6 +25,7 @@ export function TablePagination({
     [page, pageCount],
   );
 
+  const indicatorId = useId();
   const pagerRef = useRef(null);
   const oldTopRef = useRef(null);
 
@@ -68,11 +70,13 @@ export function TablePagination({
               <PaginationLink
                 href="#"
                 isActive={item === page}
+                className={item === page ? "relative isolate" : undefined}
                 onClick={(event) => {
                   event.preventDefault();
                   openPage(item);
                 }}
               >
+                {item === page ? <SlidingTabIndicator id={indicatorId} className="border border-border bg-card" /> : null}
                 {item}
               </PaginationLink>
             </PaginationItem>

@@ -1,10 +1,10 @@
+import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { FormatResultsCard } from "@/components/growth/social-media/FormatResultsCard";
 import { PostsNumbersTable } from "@/components/growth/social-media/PostsNumbersTable";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { FadeInOnce } from "@/components/shared/FadeInOnce";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { INSTAGRAM_POST_NUMBERS, INSTAGRAM_POSTS_GRID } from "@/constants/growth/social-media/postsList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -26,7 +26,8 @@ export function InstagramPosts({ profile, range }) {
   const posts = (query.data ?? NO_POSTS).map(toPostRow);
 
   return (
-    <FadeInOnce isShown={!query.isLoading}>
+    // key: another account or period comes in softly again
+    <Fragment key={`${profile?.id} ${range.from} ${range.to}`}>
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
 
       {query.isLoadingError ? null : (
@@ -46,6 +47,6 @@ export function InstagramPosts({ profile, range }) {
           )}
         </>
       )}
-    </FadeInOnce>
+    </Fragment>
   );
 }

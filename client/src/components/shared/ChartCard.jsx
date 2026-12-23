@@ -1,12 +1,15 @@
 import { FadeIn } from "@/components/shared/FadeIn";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 
-// A card with a title around a chart. Without data it shows emptyMessage
+// A card with a title around a chart. Without data it shows emptyMessage.
+// contentOf: what the chart is of, such as the chosen number. It comes in softly when that changes
 export function ChartCard({
   title,
   description,
   action,
   isEmpty = false,
   emptyMessage = "No data available yet.",
+  contentOf,
   children,
 }) {
   return (
@@ -21,13 +24,15 @@ export function ChartCard({
         {action}
       </div>
 
-      {isEmpty ? (
-        <div className="flex min-h-[200px] flex-1 items-center justify-center text-sm text-muted-foreground">
-          {emptyMessage}
-        </div>
-      ) : (
-        <div className="flex-1">{children}</div>
-      )}
+      <TabFadeIn tab={contentOf} className="flex flex-1 flex-col">
+        {isEmpty ? (
+          <div className="flex min-h-[200px] flex-1 items-center justify-center text-sm text-muted-foreground">
+            {emptyMessage}
+          </div>
+        ) : (
+          <div className="flex-1">{children}</div>
+        )}
+      </TabFadeIn>
     </FadeIn>
   );
 }

@@ -10,14 +10,14 @@ export function RowEditButton({ label, onClick }) {
       type="button"
       variant="ghost"
       size="icon-sm"
+      aria-label={label}
       className="text-muted-foreground hover:text-foreground"
       onClick={(event) => {
         stopRowClick(event);
         onClick();
       }}
     >
-      <Pencil className="size-3.5" />
-      <span className="sr-only">{label}</span>
+      <Pencil className="size-3.5" aria-hidden="true" />
     </Button>
   );
 }

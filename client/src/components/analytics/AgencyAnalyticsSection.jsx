@@ -7,6 +7,7 @@ import { EmployeesAnalyticsPanel } from "@/components/analytics/EmployeesAnalyti
 import { PostsAnalyticsPanel } from "@/components/analytics/PostsAnalyticsPanel";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAllPosts } from "@/services/posts/postsService";
@@ -65,7 +66,9 @@ export function AgencyAnalyticsSection({ report, period, periodLabel }) {
   return (
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
-      {renderPanel()}
+      <TabFadeIn tab={periodLabel} className="space-y-6 empty:hidden">
+        {renderPanel()}
+      </TabFadeIn>
     </>
   );
 }

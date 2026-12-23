@@ -97,6 +97,7 @@ export function AdsPage() {
           adAccountId={accountId}
           platform={platform}
           currencyCode={activeAccount?.currency_code ?? "INR"}
+          periodKey={`${accountId} ${range.from} ${range.to}`}
           isLoading={campaigns.isPending}
         />
       )}

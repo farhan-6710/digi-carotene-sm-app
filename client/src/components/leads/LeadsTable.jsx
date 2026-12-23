@@ -64,6 +64,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
       gridStyle={gridStyle}
       columns={headers}
       isLoading={isLoading}
+      contentOf={page}
       isEmpty={matchingLeads.length === 0}
       emptyPicture={hasFilters ? "nothing-found" : "no-leads"}
       emptyMessage={emptyMessage}

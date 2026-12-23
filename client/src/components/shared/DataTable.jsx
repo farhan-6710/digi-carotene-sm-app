@@ -1,5 +1,6 @@
 import { useId } from "react";
 
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
@@ -14,7 +15,9 @@ import { getPhoneTableStyles } from "@/utils/shared/phoneTableStyles";
 // The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns;
 // mobileContent replaces those cards. Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
 // contentMinWidthPx: for a wide table that scrolls sideways on a computer. onColumnMove: columns marked `reorderable` get
-// a menu to move them. footer: another pager than its own. A row is one `grid` with a cell for every column
+// a menu to move them. footer: another pager than its own.
+// contentOf: what the rows are of, such as the period. They come in softly when it changes, when they are loaded and on
+// another page. A row is one `grid` with a cell for every column
 export function DataTable({
   title,
   description,
@@ -34,12 +37,14 @@ export function DataTable({
   count,
   footer,
   mobileContent,
+  contentOf,
 }) {
   const paginationEnabled = paginated && !isLoading && !isEmpty;
   const { visibleChildren, page, pageCount, setPage, showPagination } =
     useDataTableRows(children, paginationEnabled);
 
   const tableId = useId();
+  const tab = `${contentOf} ${page} ${isLoading}`;
 
   return (
     <FadeIn as="section" className="w-full min-w-0 overflow-hidden raised-card">
@@ -65,17 +70,19 @@ export function DataTable({
             onColumnMove={onColumnMove}
           />
 
-          {isLoading ? (
-            <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
-          ) : isEmpty ? (
-            <DataTableEmpty picture={emptyPicture} message={emptyMessage} action={emptyAction} />
-          ) : (
-            <div className="divide-y divide-border/60">{visibleChildren}</div>
-          )}
+          <TabFadeIn tab={tab}>
+            {isLoading ? (
+              <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
+            ) : isEmpty ? (
+              <DataTableEmpty picture={emptyPicture} message={emptyMessage} action={emptyAction} />
+            ) : (
+              <div className="divide-y divide-border/60">{visibleChildren}</div>
+            )}
+          </TabFadeIn>
         </div>
       </div>
 
-      {mobileContent ? <div className="md:hidden">{mobileContent}</div> : null}
+      {mobileContent ? <TabFadeIn tab={tab} className="md:hidden">{mobileContent}</TabFadeIn> : null}
 
       {footer || showPagination ? (
         <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">
