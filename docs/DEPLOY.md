@@ -46,7 +46,7 @@ A free Render workspace gets 750 hours a month for all its free services togethe
 
 - Root Directory: the project root, not `client`. `vercel.json` there holds the build settings and sends every address to `index.html`, so a refresh works on any page.
 - Environment: `VITE_API_URL` with the Render address, without `/` at the end. The build puts it in the client, so deploy again after changing it.
-- Only for `main`: turn off builds of other branches. The server refuses their addresses.
+- **Automatic deploys are paused:** `git.deploymentEnabled` is `false` in `vercel.json`. When the server runs and `VITE_API_URL` is set, change it to `{ "dev": false }`: then every push to `main` deploys, and `dev` does not. The server refuses the addresses of other branches.
 
 **Go live, in this order:**
 
