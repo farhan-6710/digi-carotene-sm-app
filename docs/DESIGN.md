@@ -161,11 +161,13 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 ### FormSheet
 
 ```jsx
-{isFormOpen ? <RuleFormSheet rule={rule} onClose={() => setIsFormOpen(false)} /> : null}
+<AnimatePresence>
+  {isFormOpen ? <RuleFormSheet rule={rule} onClose={() => setIsFormOpen(false)} /> : null}
+</AnimatePresence>
 ```
 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet` with `title`, `hasUnsavedChanges`, `isSaving`, `canSave`, `saveLabel`, `onSave`, `onClose` and the fields.
-- It is on the page only while it is open, so it starts fresh every time.
+- It is on the page only while it is open, so it starts fresh every time. `AnimatePresence` (framer-motion) around it lets it slide out when it closes. Every sheet and popup that is shown this way needs it; the `dialog` of `PageLayout` already has it. Two or more in one `AnimatePresence` each get a `key`.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
 - It is a real form: Enter in a field saves. Give every other button inside it `type="button"`.
 - `MoreDetails` (`components/leads/`) keeps the seldom needed fields closed at first. `isOpen` opens them, for example when editing.

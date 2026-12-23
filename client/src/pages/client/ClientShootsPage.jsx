@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { CalendarPlus } from "lucide-react";
 
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -44,7 +45,9 @@ export function ClientShootsPage() {
       }
       dialog={
         <>
-          {isBookOpen ? <BookShootFormSheet plans={plans.data ?? []} onClose={() => setIsBookOpen(false)} /> : null}
+          <AnimatePresence>
+            {isBookOpen ? <BookShootFormSheet plans={plans.data ?? []} onClose={() => setIsBookOpen(false)} /> : null}
+          </AnimatePresence>
           <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>
       }

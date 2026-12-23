@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { KeyFacts } from "@/components/shared/KeyFacts";
@@ -110,7 +111,9 @@ export function TeamMemberDetailPage() {
         <TeamMemberDetailsCard member={member} />
       </div>
 
-      {isFormOpen ? <TeamMemberFormSheet member={member} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <TeamMemberFormSheet member={member} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
     </PageContent>
   );
 }

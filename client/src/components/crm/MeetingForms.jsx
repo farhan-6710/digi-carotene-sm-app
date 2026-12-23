@@ -1,3 +1,5 @@
+import { AnimatePresence } from "framer-motion";
+
 import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntryDialog";
 import { LeadMeetingFormSheet } from "@/components/leads/LeadMeetingFormSheet";
@@ -8,8 +10,10 @@ export function MeetingForms({ opened, onClose }) {
 
   return (
     <>
-      {form === "add" ? <LeadMeetingFormSheet onClose={onClose} /> : null}
-      {form === "edit" ? <LeadMeetingFormSheet lead={meeting.lead} meeting={meeting} onClose={onClose} /> : null}
+      <AnimatePresence>
+        {form === "add" ? <LeadMeetingFormSheet key="add" onClose={onClose} /> : null}
+        {form === "edit" ? <LeadMeetingFormSheet key="edit" lead={meeting.lead} meeting={meeting} onClose={onClose} /> : null}
+      </AnimatePresence>
       <CloseActivityDialog
         activity={form === "done" ? { kind: "meeting", id: meeting.id, label: "Meeting", result: meeting.description } : null}
         onClose={onClose}

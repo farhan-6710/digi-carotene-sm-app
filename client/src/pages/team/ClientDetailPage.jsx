@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { ClientComingUp } from "@/components/clients/ClientComingUp";
@@ -105,7 +106,9 @@ export function ClientDetailPage() {
         <ClientDetailsCard client={client} />
       </div>
 
-      {isFormOpen ? <ClientFormSheet client={client} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <ClientFormSheet client={client} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
     </PageContent>
   );
 }

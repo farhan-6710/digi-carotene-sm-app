@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { CircleAlert, Link2, Megaphone, Share2 } from "lucide-react";
 
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
@@ -72,9 +73,11 @@ export function ConnectedAccountsPage() {
       onRetry={() => failed.forEach((query) => void query.refetch())}
       dialog={
         <>
-          {openForm ? (
-            <FormSheet account={openForm.account} clientName={openForm.clientName} onClose={() => setOpenForm(null)} />
-          ) : null}
+          <AnimatePresence>
+            {openForm ? (
+              <FormSheet account={openForm.account} clientName={openForm.clientName} onClose={() => setOpenForm(null)} />
+            ) : null}
+          </AnimatePresence>
           <GrowthRefetchModal {...modalProps} />
         </>
       }

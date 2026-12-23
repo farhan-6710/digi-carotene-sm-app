@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
@@ -91,8 +92,10 @@ export function ProductionPlanDetailPage() {
         onAddContent={() => setOpenForm("content")}
       />
 
-      {openForm === "plan" ? <ProductionPlanFormSheet plan={plan} onClose={closeForm} /> : null}
-      {openForm === "content" ? <ContentFormSheet plan={plan} content={null} onClose={closeForm} /> : null}
+      <AnimatePresence>
+        {openForm === "plan" ? <ProductionPlanFormSheet key="plan" plan={plan} onClose={closeForm} /> : null}
+        {openForm === "content" ? <ContentFormSheet key="content" plan={plan} content={null} onClose={closeForm} /> : null}
+      </AnimatePresence>
     </PageContent>
   );
 }

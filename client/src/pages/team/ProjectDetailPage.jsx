@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
@@ -101,7 +102,9 @@ export function ProjectDetailPage() {
       <ProjectTasksSection projectId={project.id} projectKind="sm" />
       <ProjectChatSection key={project.id} project={project} teamMembers={detail.data.teamMembers} />
 
-      {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      <AnimatePresence>
+        {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
+      </AnimatePresence>
       <DeleteProjectDialog
         project={project}
         deleteProject={deleteProject}
