@@ -22,7 +22,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 |------|------|------|
 | Dashboard | `dashboard` | one page: a greeting, four numbers, posts on time, today by time, what needs you with a switch by kind of work (tasks, posts, plans, leads), own to-dos, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos |
-| Posts | `posts` | the month as a calendar or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
+| Posts | `posts` | a calendar by month, week or day with the chosen day beside it, or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
 | Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |

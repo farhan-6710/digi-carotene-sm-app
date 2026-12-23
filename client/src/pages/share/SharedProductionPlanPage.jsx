@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
+import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -29,7 +30,7 @@ export function SharedProductionPlanPage() {
     return (
       <section className="space-y-4">
         <PageHeader heading="Shared production plan" />
-        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ErrorBanner message="This share link is invalid." />}
+        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ShareLinkNotValid />}
       </section>
     );
   }

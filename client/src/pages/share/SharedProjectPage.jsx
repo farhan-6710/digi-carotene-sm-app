@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -30,7 +31,7 @@ export function SharedProjectPage() {
     return (
       <section className="space-y-4">
         <PageHeader heading="Shared project" />
-        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ErrorBanner message="This share link is invalid." />}
+        {error ? <ErrorBanner message={error} onRetry={reload} /> : <ShareLinkNotValid />}
       </section>
     );
   }

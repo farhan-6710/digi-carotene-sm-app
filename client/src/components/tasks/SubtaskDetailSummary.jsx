@@ -5,7 +5,7 @@ import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
 import { CLIENT_NAME_SUFFIX } from "@/constants/tasks/taskDrawer";
 
-// The details of a subtask, with the title of the task above it
+// The details of a subtask in the client portal, with the title of the task above it
 export function SubtaskDetailSummary({ subtask }) {
   return (
     <TaskDetailCard

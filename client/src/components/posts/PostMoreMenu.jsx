@@ -21,7 +21,7 @@ export function PostMoreMenu({ post, onDeleted }) {
         <DropdownMenuTrigger asChild>
           <Button type="button" variant="outline">
             <Ellipsis aria-hidden="true" />
-            More
+            <span className="sr-only sm:not-sr-only">More</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">

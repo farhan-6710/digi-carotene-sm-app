@@ -26,6 +26,7 @@ export function ReportsTable({ summaries, isLoading, hasRange, periodLabel, stat
       }
       gridClass={REPORTS_TABLE.gridClass}
       columns={REPORTS_TABLE.columns}
+      emptyPicture="no-results"
       emptyMessage={
         hasRange
           ? "No client posts found for the selected range and filters."

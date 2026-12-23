@@ -38,6 +38,7 @@ export function AdsetsTable({
       isLoading={false}
       count={rows.length}
       isEmpty={rows.length === 0}
+      emptyPicture="no-results"
       emptyMessage={emptyMessage}
     >
       {rows.map((row) => (

@@ -42,6 +42,7 @@ export function AdDailyMetricsTable({
       isLoading={isBreakdown ? breakdownNumbers.isLoading : false}
       count={isBreakdown ? breakdownNumbers.rows.length : rows.length}
       isEmpty={(isBreakdown ? breakdownNumbers.rows.length : rows.length) === 0}
+      emptyPicture={breakdownNumbers.isLoadingError ? undefined : "no-results"}
       emptyMessage={
         isBreakdown
           ? breakdownNumbers.isLoadingError

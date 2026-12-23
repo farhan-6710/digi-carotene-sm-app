@@ -54,6 +54,7 @@ export function ClientShootsPage() {
           title="Your shoots"
           bookings={filters.filtered}
           isLoading={bookings.isPending}
+          emptyPicture={bookings.data?.length ? "nothing-found" : "no-shoots"}
           emptyMessage={
             bookings.data?.length
               ? "No shoots match these filters."

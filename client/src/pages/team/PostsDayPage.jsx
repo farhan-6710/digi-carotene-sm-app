@@ -51,7 +51,7 @@ export function PostsDayPage() {
   return (
     <PageContent>
       <PageHeader
-        heading={format(day, "EEEE, MMMM d, yyyy")}
+        heading={format(day, "EEE, MMM d, yyyy")}
         back={back}
         actions={
           canCreate ? (
@@ -72,6 +72,7 @@ export function PostsDayPage() {
       {posts.isLoadingError || projects.isLoadingError ? null : (
         <PostsTable
           title="Posts of this day"
+          emptyPicture={filters.activeCount > 0 ? "nothing-found" : "free-day"}
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned for this day."}
           emptyAction={canCreate ? { label: "Add posts", onClick: () => navigate(addPath) } : undefined}
           posts={filterPostsByScope(posts.data ?? [], projects.data ?? [], filters)}

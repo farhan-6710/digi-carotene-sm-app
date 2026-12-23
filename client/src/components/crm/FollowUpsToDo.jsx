@@ -90,6 +90,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
               ]}
               isLoading={dayQuery.isPending}
               isEmpty={shownRows.length === 0}
+              emptyPicture={search || show ? "nothing-found" : "all-caught-up"}
               emptyMessage={
                 search || show ? "Nothing matches. Change the search or the filters." : `All caught up. Nothing to do ${dayText}.`
               }

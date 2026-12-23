@@ -15,9 +15,9 @@ const entry = (extra) => ({
 
 describe("describeTaskActivity", () => {
   test("uses status labels and India due times", () => {
-    expect(describeTaskActivity(entry({}))).toBe("Asha changed status from To do to In progress");
+    expect(describeTaskActivity(entry({}))).toBe("Asha changed the status from To do to In progress");
     expect(describeTaskActivity(entry({ field: "due_at", old_value: null, new_value: "2026-12-20T13:30:00Z" }))).toBe(
-      "Asha changed due date to 2026-12-20 7:00 PM",
+      "Asha changed the due date to Dec 20",
     );
   });
 

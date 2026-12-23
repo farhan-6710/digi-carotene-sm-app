@@ -57,6 +57,7 @@ export function PromisedPostsPage() {
           <PromisedPostsTable
             rows={shownRows}
             isLoading={isLoading}
+            emptyPicture={rows.length > 0 ? "nothing-found" : "no-projects"}
             emptyMessage={rows.length > 0 ? "No projects match the search and filter." : "No social media projects yet."}
             filters={
               <ProjectFilters

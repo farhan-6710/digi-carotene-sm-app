@@ -1,7 +1,7 @@
 export const TASK_CHAT_DEFAULTS = {
-  title: "Task chat",
+  title: "Comments",
   description:
-    "Use @ to mention people and / to mention a subtask.",
-  placeholder: "Write a message… @ people, / subtasks",
+    "Type @ for a person or / for a subtask.",
+  placeholder: "Write a comment…",
   emptyPeopleMessage: "No matching people on this task.",
 };

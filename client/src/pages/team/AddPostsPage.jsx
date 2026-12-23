@@ -23,10 +23,10 @@ export function AddPostsPage() {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const canCreate = usePermissions().can("posts.create");
-  const { date, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
+  const { date, time, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
 
   // The posts to add, and the one that is open in the form
-  const [drafts, setDrafts] = useState(() => [newDraft(newPostForm(date ?? new Date(), project))]);
+  const [drafts, setDrafts] = useState(() => [newDraft(newPostForm(date ?? new Date(), project, time))]);
   const [firstDrafts] = useState(drafts);
   const [activeId, setActiveId] = useState(drafts[0].id);
   const [removingDraft, setRemovingDraft] = useState(null);

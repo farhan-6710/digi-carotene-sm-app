@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Link2, MoreHorizontal, Trash2 } from "lucide-react";
+import { Copy, Ellipsis, Link2, Trash2 } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { DeleteTaskDialog } from "@/components/tasks/DeleteTaskDialog";
@@ -16,7 +16,7 @@ import { copyTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-// The "…" menu of an open task or subtask: copy the link, duplicate, delete
+// "More" of an open task or subtask: copy the link, duplicate, delete
 export function TaskMenu({ task, canDelete, onDeleted }) {
   const queryClient = useQueryClient();
   const isSubtask = Boolean(task.parent_id);
@@ -47,8 +47,9 @@ export function TaskMenu({ task, canDelete, onDeleted }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" size="icon-sm" aria-label="More actions" aria-busy={isCopying} disabled={isCopying}>
-            {isCopying ? <LoadingSpinner size="sm" /> : <MoreHorizontal className="size-4" />}
+          <Button type="button" variant="outline" aria-busy={isCopying} disabled={isCopying}>
+            {isCopying ? <LoadingSpinner size="sm" /> : <Ellipsis aria-hidden="true" />}
+            <span className="sr-only sm:not-sr-only">More</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -61,7 +62,7 @@ export function TaskMenu({ task, canDelete, onDeleted }) {
             </DropdownMenuItem>
           )}
           {canDelete ? (
-            <DropdownMenuItem onSelect={() => setIsDeleteOpen(true)}>
+            <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
               <Trash2 /> Delete
             </DropdownMenuItem>
           ) : null}

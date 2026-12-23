@@ -20,7 +20,7 @@ export function LeadMoreMenu({ lead, onOpen }) {
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline">
           <Ellipsis aria-hidden="true" />
-          More
+          <span className="sr-only sm:not-sr-only">More</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">

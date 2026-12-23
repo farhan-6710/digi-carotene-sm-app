@@ -1,5 +1,6 @@
 import { AuditLogRow } from "@/components/settings/AuditLogRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { PagedList } from "@/components/shared/PagedList";
 import {
   Sheet,
@@ -22,7 +23,7 @@ export function LeadHistorySheet({ entries, onClose }) {
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-5">
           {entries.length === 0 ? (
-            <p className="py-8 text-center text-muted-foreground">No changes yet.</p>
+            <DataTableEmpty picture="no-history" message="No changes yet." />
           ) : (
             <PagedList
               rows={entries}

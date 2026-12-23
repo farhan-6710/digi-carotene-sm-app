@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { NotificationRow } from "@/components/notifications/NotificationRow";
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -56,9 +57,12 @@ export function NotificationsPage() {
           {notifications.isPending ? (
             <RowsSkeleton rows={5} className="raised-card px-4 sm:px-5" />
           ) : notifications.data.length === 0 ? (
-            <p className="raised-card px-4 py-6 text-muted-foreground sm:px-5">
-              No notifications yet. You hear here about new tasks, reviews and leads.
-            </p>
+            <div className="raised-card">
+              <DataTableEmpty
+                picture="all-caught-up"
+                message="No notifications yet. You hear here about new tasks, reviews and leads."
+              />
+            </div>
           ) : (
             <div className={CARD_CLASS}>
               <PagedList

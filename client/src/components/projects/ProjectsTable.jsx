@@ -19,6 +19,7 @@ export function ProjectsTable({
   buildPath,
   deleteByIds,
   filters,
+  emptyPicture,
   emptyMessage,
   emptyAction,
 }) {
@@ -45,6 +46,7 @@ export function ProjectsTable({
       columns={columns}
       isLoading={isLoading}
       isEmpty={projects.length === 0}
+      emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       emptyAction={emptyAction}
       actions={

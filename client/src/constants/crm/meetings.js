@@ -9,9 +9,9 @@ export const MEETINGS_WHEN_OPTIONS = [
 ];
 
 export const MEETINGS_TEXTS = {
-  upcoming: { title: "Upcoming meetings", empty: "No meeting planned. Add the next one." },
-  no_result: { title: "Meetings without a result", empty: "Every past meeting has a result." },
-  past: { title: "Meetings that are done", empty: "No meeting is done yet." },
+  upcoming: { title: "Upcoming meetings", emptyPicture: "no-meetings", empty: "No meeting planned. Add the next one." },
+  no_result: { title: "Meetings without a result", emptyPicture: "all-caught-up", empty: "Every past meeting has a result." },
+  past: { title: "Meetings that are done", emptyPicture: "no-meetings", empty: "No meeting is done yet." },
 };
 
 export const MEETINGS_TABLE = {

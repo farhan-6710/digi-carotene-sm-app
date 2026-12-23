@@ -13,7 +13,7 @@ const MENU_COLUMN = { id: "actions", label: "Actions", header: <span className="
 // A list of tasks in pages, with or without groups. filterKey: see TaskGroup. selection: what useBulkSelection returns, when rows can be ticked.
 // onDropTask(taskId, groupId) with canDropOn(groupId): when rows can be dragged to another group
 export function TasksTable({
-  title, tasks, isLoading, emptyMessage, tools, columnIds, groupBy = "none", showProject = true,
+  title, tasks, isLoading, emptyPicture, emptyMessage, tools, columnIds, groupBy = "none", showProject = true,
   filterKey, selection, onDropTask, canDropOn, changes, onEditTask,
 }) {
   const gridStyle = useMemo(() => taskGridStyle(columnIds, Boolean(selection)), [columnIds, selection]);
@@ -57,6 +57,7 @@ export function TasksTable({
       paginated={groupBy === "none"}
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
+      emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
     >
       {groupBy === "none"

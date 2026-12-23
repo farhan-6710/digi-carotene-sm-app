@@ -1,6 +1,7 @@
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { TableFilters } from "@/components/shared/TableFilters";
 
-// Owner (managers/admins only) + Source filters. The period comes from the page picker
+// The Filter button of the sales numbers, next to the period: the owner, for managers and admins, and the source
 export function SalesFilterBar({
   ownerIds,
   sources,
@@ -11,7 +12,7 @@ export function SalesFilterBar({
   onSourcesChange,
 }) {
   return (
-    <div className="grid w-full grid-cols-1 gap-3 sm:w-auto sm:grid-cols-[repeat(2,minmax(12rem,16rem))]">
+    <TableFilters activeCount={ownerIds.length + sources.length} size="default">
       {canViewTeam ? (
         <MultiSelect
           id="sales-owner-filter"
@@ -30,6 +31,6 @@ export function SalesFilterBar({
         options={sourceOptions}
         placeholder="All sources"
       />
-    </div>
+    </TableFilters>
   );
 }

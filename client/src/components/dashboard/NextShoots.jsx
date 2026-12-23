@@ -58,6 +58,7 @@ export function NextShoots() {
       parts={[{ name: "production plans", query: plans }]}
       rows={getNextShoots(plans.data ?? [])}
       renderRow={renderShoot}
+      emptyPicture="no-shoots"
       empty={`No shoot in the next ${NEXT_SHOOTS_DAYS} days.`}
     />
   );

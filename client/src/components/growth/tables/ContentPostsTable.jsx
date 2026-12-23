@@ -39,6 +39,7 @@ export function ContentPostsTable({
       isLoading={false}
       count={rows.length}
       isEmpty={rows.length === 0}
+      emptyPicture="no-results"
       emptyMessage="No posts found for this period."
     >
       {rows.map((row) => {

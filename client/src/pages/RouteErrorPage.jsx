@@ -1,31 +1,18 @@
-import { useRouteError } from "react-router";
-
+import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
 
+// Shown when a page breaks, or did not load because a new version of the app is out. The console has the error
 export function RouteErrorPage() {
-  const error = useRouteError();
-  const message =
-    error instanceof Error
-      ? error.message
-      : "Something went wrong loading this page.";
-
-  const isChunkError =
-    typeof message === "string" &&
-    (message.includes("Failed to fetch dynamically imported module") ||
-      message.includes("Importing a module script failed"));
-
   return (
-    <section className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center gap-4 px-6 text-center">
-      <div className="space-y-2">
-        <h1 className="page-title">
-          {isChunkError ? "Page failed to load" : "Unexpected error"}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {isChunkError
-            ? "The dev server may be out of date after recent changes. Refresh the page or restart `bun run dev`."
-            : message}
-        </p>
-      </div>
+    <section
+      role="alert"
+      className="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center gap-4 px-6 text-center"
+    >
+      <Illustration name="something-went-wrong" />
+      <h1 className="page-title">This page did not open</h1>
+      <p className="text-sm text-muted-foreground">
+        Refresh the page to try again. If it happens again, tell the person who looks after the app.
+      </p>
       <Button type="button" onClick={() => window.location.reload()}>
         Refresh page
       </Button>

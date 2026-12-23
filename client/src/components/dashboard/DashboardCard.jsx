@@ -2,14 +2,15 @@ import { useId } from "react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { LoadErrors } from "@/components/dashboard/LoadErrors";
+import { Illustration } from "@/components/shared/Illustration";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { DASHBOARD_PAGE_SIZE } from "@/constants/dashboard/dashboard";
 
 // A list on the Dashboard with its title, as high as the card next to it, with five rows on a page.
-// parts: what it loads, { name, query }. Without rows it shows `empty`, but never when a part did not load.
+// parts: what it loads, { name, query }. Without rows it shows emptyPicture and `empty`, but never when a part did not load.
 // resetKey: see PagedList. link: on the right of the title. children: between the title and the rows
-export function DashboardCard({ icon, title, count, link, parts, rows, resetKey, renderRow, empty, children }) {
+export function DashboardCard({ icon, title, count, link, parts, rows, resetKey, renderRow, emptyPicture, empty, children }) {
   const titleId = useId();
   const isLoading = parts.some(({ query }) => query.isLoading);
   const isIncomplete = parts.some(({ query }) => query.isError);
@@ -34,7 +35,8 @@ export function DashboardCard({ icon, title, count, link, parts, rows, resetKey,
           pageSize={DASHBOARD_PAGE_SIZE}
         />
       ) : isIncomplete ? null : (
-        <div className="flex flex-1 items-center justify-center px-4 py-8 text-center text-muted-foreground sm:px-5">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-8 text-center text-muted-foreground sm:px-5">
+          <Illustration name={emptyPicture} />
           {empty}
         </div>
       )}

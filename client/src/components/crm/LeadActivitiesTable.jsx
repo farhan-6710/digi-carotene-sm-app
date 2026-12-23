@@ -76,6 +76,7 @@ export function LeadActivitiesTable() {
           columns={columns}
           isLoading={activitiesQuery.isPending}
           isEmpty={activities.length === 0}
+          emptyPicture={search || activeCount > 0 ? "nothing-found" : "no-follow-ups"}
           emptyMessage={
             search || activeCount > 0
               ? "Nothing matches. Change the search or the filters."

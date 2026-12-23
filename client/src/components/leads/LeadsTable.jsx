@@ -65,6 +65,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
       columns={headers}
       isLoading={isLoading}
       isEmpty={matchingLeads.length === 0}
+      emptyPicture={hasFilters ? "nothing-found" : "no-leads"}
       emptyMessage={emptyMessage}
       emptyAction={hasFilters || showDeleted ? undefined : { label: "Add lead", onClick: onAdd }}
       paginated={false}

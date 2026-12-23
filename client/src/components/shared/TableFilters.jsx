@@ -6,19 +6,15 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
+const ICON_SIZES = { sm: "icon-sm", default: "icon" };
+
 // The search and one Filter button above a list. The filters inside (children) open in a popover, on a phone in a
-// sheet, and work at once. activeCount: how many of them differ from their default.
+// sheet, and work at once. On a phone the button is only the icon, so it fits next to the search. activeCount: how many of them differ from their default.
 // size: "default" next to a ViewSwitch
 export function TableFilters({ search, activeCount = 0, size = "sm", children }) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const hasFilters = Children.toArray(children).length > 0;
   const buttonClass = activeCount > 0 && "border-primary bg-secondary bg-none text-secondary-foreground";
-  const buttonText = (
-    <>
-      <ListFilter aria-hidden="true" />
-      {activeCount > 0 ? `Filter · ${activeCount}` : "Filter"}
-    </>
-  );
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
@@ -29,7 +25,8 @@ export function TableFilters({ search, activeCount = 0, size = "sm", children })
           <Popover>
             <PopoverTrigger asChild>
               <Button type="button" variant="outline" size={size} className={cn("hidden md:inline-flex", buttonClass)}>
-                {buttonText}
+                <ListFilter aria-hidden="true" />
+                {activeCount > 0 ? `Filter · ${activeCount}` : "Filter"}
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="*:w-full *:max-w-none">
@@ -40,11 +37,13 @@ export function TableFilters({ search, activeCount = 0, size = "sm", children })
           <Button
             type="button"
             variant="outline"
-            size={size}
+            size={activeCount > 0 ? size : ICON_SIZES[size]}
+            aria-label={activeCount > 0 ? `Filter, ${activeCount} chosen` : "Filter"}
             className={cn("md:hidden", buttonClass)}
             onClick={() => setIsSheetOpen(true)}
           >
-            {buttonText}
+            <ListFilter aria-hidden="true" />
+            {activeCount > 0 ? activeCount : null}
           </Button>
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetContent side="bottom">

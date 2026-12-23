@@ -71,6 +71,7 @@ export function ShootsPage() {
               title="Shoots"
               bookings={groups[show]}
               isLoading={bookings.isPending}
+              emptyPicture={searchQuery.trim() ? "nothing-found" : show === "to-complete" ? "all-caught-up" : "no-shoots"}
               emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
               isTeamView
               canComplete={canManage}

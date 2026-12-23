@@ -1,22 +1,16 @@
+import { TaskDetailRows } from "@/components/tasks/TaskDetailRows";
 import { TaskPanel } from "@/components/tasks/TaskPanel";
 
-// Task / subtask details: the description, then label / value pairs in two columns
+// The details of a task or subtask in the client portal: the description, then the rest in two columns
 export function TaskDetailCard({ heading, description, rows }) {
   return (
     <TaskPanel title={heading}>
-      {description ? (
-        <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">{description}</p>
-      ) : (
-        <p className="text-sm text-muted-foreground">No description.</p>
-      )}
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border pt-3 sm:grid-cols-2">
-        {rows.map((row) => (
-          <div key={row.label} className="min-w-0">
-            <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-            <dd className="mt-0.5 text-sm break-words text-foreground">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className={description ? "whitespace-pre-wrap wrap-anywhere" : "text-muted-foreground"}>
+        {description || "No description."}
+      </p>
+      <div className="border-t pt-3">
+        <TaskDetailRows rows={rows} />
+      </div>
     </TaskPanel>
   );
 }

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import { ClientComingUpRow } from "@/components/clients/ClientComingUpRow";
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
@@ -49,7 +50,7 @@ export function ClientComingUp({ clientId, plans }) {
         </div>
       ) : null}
       {posts.data && items.length === 0 ? (
-        <p className="px-4 py-6 text-muted-foreground sm:px-5">No posts or shoots are planned yet.</p>
+        <DataTableEmpty picture="free-day" message="No posts or shoots are planned yet." />
       ) : null}
       {posts.data && items.length > 0 ? (
         <ul className="divide-y">

@@ -52,6 +52,7 @@ export function TodayCard({ rows, parts, canUpdatePosts }) {
       parts={parts}
       rows={rows}
       renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePosts={canUpdatePosts} />}
+      emptyPicture="free-day"
       empty="Nothing more is planned for today."
     />
   );

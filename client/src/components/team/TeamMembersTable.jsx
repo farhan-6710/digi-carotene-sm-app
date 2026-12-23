@@ -23,6 +23,7 @@ export function TeamMembersTable({ members, isLoading, isFiltered, canDelete, fi
       count={isLoading ? undefined : members.length}
       gridClass={gridClass}
       columns={columns}
+      emptyPicture={isFiltered ? "nothing-found" : "no-team-members"}
       emptyMessage={
         isFiltered ? "No team members match. Change the search or the role." : "No team members yet. Add the first one."
       }

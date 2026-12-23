@@ -62,6 +62,7 @@ export function ProjectsBehind() {
       ]}
       rows={sortByBehind(behind).slice(0, PROJECTS_BEHIND_LIMIT)}
       renderRow={renderProject}
+      emptyPicture="no-results"
       empty="Every project is on track this month."
     >
       <p className="px-4 pb-1 text-xs text-muted-foreground sm:px-5">

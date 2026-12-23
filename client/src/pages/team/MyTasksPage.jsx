@@ -69,6 +69,7 @@ export function MyTasksPage() {
         (prev) => withUrlParams(prev, { [TASKS_SHOW_PARAM]: id === "open" ? "" : id, [TASK_STATUS_FILTER_PARAM]: "" }),
         { replace: true },
       ),
+    emptyPicture: "all-caught-up",
     emptyMessage: MY_TASKS_EMPTY_MESSAGES[show],
     filterCount: 0,
   };

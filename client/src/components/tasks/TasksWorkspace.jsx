@@ -52,6 +52,7 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
   const viewProps = {
     tasks: useTasksWithUnread(shownTasks),
     isLoading: tasksQuery.isPending,
+    emptyPicture: hasFilters ? "nothing-found" : quickViews.emptyPicture,
     emptyMessage: hasFilters ? (
       <>
         {NO_MATCH_MESSAGE}{" "}
@@ -92,13 +93,13 @@ export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, desc
         </>
       }
     >
-      {/* List or Board stands first, so it stays in its place when the buttons after it change */}
+      {/* List or Board stands first, so it stays in its place when the buttons after it change. On a phone they are in the second row */}
       <div className="flex flex-wrap items-start gap-2">
         <ViewSwitch label="List or board" items={VIEW_ITEMS} value={list.view} onChange={list.setView} />
-        <div className="min-w-0 flex-1">
+        <div className="order-last w-full min-w-0 md:order-none md:w-auto md:flex-1">
           <ViewSwitch label="Which tasks" items={quickViews.items} value={quickViews.value} onChange={quickViews.onChange} />
         </div>
-        {personPicker ? <div className="w-full md:w-auto md:self-center">{personPicker}</div> : null}
+        {personPicker ? <div className="ml-auto">{personPicker}</div> : null}
       </div>
       {/* At least as high as the screen: a short list must not scroll the page back and move the buttons above */}
       <div className="min-h-dvh space-y-6">

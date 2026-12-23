@@ -28,6 +28,7 @@ export function ClientProjectTasksSection({ projectId }) {
           description="Tasks on this project that include your brand. Open one to review and chat."
           gridClass={CLIENT_TASKS_TABLE.gridClass}
           columns={CLIENT_TASKS_TABLE.columns}
+          emptyPicture="no-tasks"
           emptyMessage="No tasks on this project yet."
           isLoading={tasksQuery.isPending}
           isEmpty={projectTasks.length === 0}

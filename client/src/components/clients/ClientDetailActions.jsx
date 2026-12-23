@@ -30,7 +30,7 @@ export function ClientDetailActions({ client, onEdit, onDeleted }) {
         <DropdownMenuTrigger asChild>
           <Button type="button" variant="outline">
             <MoreHorizontal aria-hidden="true" />
-            More
+            <span className="sr-only sm:not-sr-only">More</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>

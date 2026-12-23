@@ -49,7 +49,7 @@ export function LeadTimelineItem({
           <p
             className={cn(
               "text-sm whitespace-pre-wrap",
-              isNote ? "rounded-md bg-muted px-3 py-2" : "text-muted-foreground",
+              isNote ? "rounded-md border bg-background px-3 py-2" : "text-muted-foreground",
             )}
           >
             {entry.detail}

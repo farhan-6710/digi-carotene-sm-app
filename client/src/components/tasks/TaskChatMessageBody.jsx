@@ -1,17 +1,16 @@
 import { TaskKeyChip } from "@/components/tasks/TaskKeyChip";
 import { splitMessageWithMentions } from "@/utils/tasks/taskChatMessagePartsUtils";
 import { splitTextWithTaskKeys } from "@/utils/tasks/taskKeyUtils";
-import { cn } from "@/lib/utils";
 
 // The text of a message, with mentions highlighted and task keys as links
-export function TaskChatMessageBody({ body, participantNames, subtaskTitles, isMine, keyInfo }) {
+export function TaskChatMessageBody({ body, participantNames, subtaskTitles, keyInfo }) {
   const parts = splitMessageWithMentions(body, participantNames, subtaskTitles);
 
   return (
-    <p className="whitespace-pre-wrap break-words">
+    <p className="whitespace-pre-wrap wrap-anywhere">
       {parts.map((part, index) =>
         part.isMention ? (
-          <span key={`${index}-${part.text}`} className={cn("font-semibold", isMine ? "text-primary-foreground underline" : "text-primary")}>
+          <span key={`${index}-${part.text}`} className="font-semibold text-primary">
             {part.text}
           </span>
         ) : (

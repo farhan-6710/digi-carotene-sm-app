@@ -64,6 +64,7 @@ export function AuditLogPanel() {
             columns={AUDIT_LOG_TABLE.columns}
             isLoading={isLoading}
             isEmpty={log.data?.rows.length === 0}
+            emptyPicture={isFiltered ? "nothing-found" : "no-history"}
             emptyMessage={
               isFiltered
                 ? "Nothing matches. Change the days or the filters."

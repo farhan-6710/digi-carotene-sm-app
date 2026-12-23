@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { Link } from "react-router";
 
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { PagedList } from "@/components/shared/PagedList";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -15,7 +16,7 @@ export function ChatList({ chats, emptyMessage, onOpen, onHide }) {
   const { isClient } = useAuth();
 
   if (chats.length === 0) {
-    return <p className="px-4 py-8 text-center text-sm text-muted-foreground">{emptyMessage}</p>;
+    return <DataTableEmpty picture="no-messages" message={emptyMessage} />;
   }
 
   return (

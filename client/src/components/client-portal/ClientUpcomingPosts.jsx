@@ -1,5 +1,6 @@
 import { format, parseISO } from "date-fns";
 
+import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { statusBadgeStyles, statusLabels } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
@@ -12,9 +13,7 @@ export function ClientUpcomingPosts({ posts, isLoading }) {
   if (isLoading) return <RowsSkeleton className="px-6" />;
 
   if (upcoming.length === 0) {
-    return (
-      <p className="px-6 py-10 text-center text-sm text-muted-foreground">No upcoming posts on the calendar.</p>
-    );
+    return <DataTableEmpty picture="free-day" message="No upcoming posts on the calendar." />;
   }
 
   return (

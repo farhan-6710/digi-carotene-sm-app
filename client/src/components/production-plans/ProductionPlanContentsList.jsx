@@ -61,6 +61,7 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
           ) : null}
           {shown.length === 0 ? (
             <DataTableEmpty
+              picture={contents.length ? "nothing-found" : "no-plans"}
               message={contents.length ? "No contents here now." : "No contents in this plan yet."}
               action={contents.length ? undefined : emptyAction}
             />

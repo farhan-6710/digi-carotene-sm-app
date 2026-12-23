@@ -21,10 +21,12 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | File | Use |
 |------|-----|
 | `brand/logo-source.png` | the full logo, symbol above name. Not part of the website |
+| `brand/illustrations/` | the two complete sheets the pictures were cut from, as backup and as the style reference for new ones. Not part of the website |
 | `public/brand/logo-horizontal.png` | website header and footer |
 | `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
+| `public/illustrations/` | the 25 pictures of empty, waiting and error screens, one file each, see [Empty](#patterns). 272 × 272 px WebP, transparent, for light and dark |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
 In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
@@ -69,7 +71,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 - Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `TableFilters` and `PeriodPicker` have a `size` too; `ViewSwitch` is always 36 px, so what stands next to it gets `size="default"`; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer.
+- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer. So is a column of a board. A box inside a card, such as a note or a post of the chosen day, is `border bg-background`. `muted` is only for small things (a label, hover) and, at 30%, for the heading of a table or group, never for a large area.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 
@@ -147,7 +149,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 - Task lists use `TaskStatusLabel` and `TaskPriorityText`; only High stands out.
-- The posts calendar shows the status as a small sign with a legend, because the bar does not fit there.
+- The posts calendar (`posts-calendar/`) works as in DayFlow: arrows, title and the switch Month, Week, Day, with the chosen day beside it, below it on a small screen. A post is a dot (month) or a block (week, day) in the colour of its status, red when it is late (`postColor.js`), with a legend, because the bar does not fit there.
+- On a phone the title of a page and its actions share one row. Only the main action keeps its text; Filter, Edit, Share and More show their icon (`sr-only sm:not-sr-only` around the text). A Filter without a search stands next to the title of its table.
 
 ### Pages of one record
 
@@ -174,7 +177,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 |-------|----------------------|
 | Loading | `LoadingSkeleton` in the shape of the page. A reload keeps the content on the screen |
 | Error | `ErrorBanner` with "Try again". What did not load is hidden, and a number shows "—", never "0" or "nothing here". Raw errors are reworded in `constants/shared/friendlyErrors`. A choice list shows a toast and tries again when it is opened again (`usePickerOptions`) |
-| Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches |
+| Empty | one sentence that says what to do next, with the button for it when the person may add something (`emptyAction`). With filters set it says that nothing matches. Above it stands a picture (`emptyPicture`, or `Illustration` outside a table): `nothing-found` with filters set, `all-caught-up` when all work is done, `free-day` for a day without plans, else the one of the thing that is missing, such as `no-leads`. Only where a whole table, card or page is empty: menus, board columns, charts and small lines stay text |
+| Whole page instead of content | `Illustration`, a heading, one sentence and one button: `page-not-found`, `something-went-wrong` (a page broke), `no-connection` (the account did not load), `access-pending`, `link-not-valid` (share links), `check-your-inbox` (after an email was sent, in place of the form) |
 | Saving | the button is disabled and shows a spinner. A sheet or popup stays open until it is done. A change in a row shows a small spinner on that row |
 | Saved | a toast, then the new data, then the sheet closes |
 | Failed | a toast with the message of the server. The sheet stays open |
@@ -204,7 +208,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The numbers on Chat and Notifications in the header are teal |
 | Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip (`ButtonTooltip`), then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
-| Phone bar | At most five: the most used pages, New in the middle, Menu at the end. Menu opens the sidebar |
+| Phone bar | At most five: the most used pages, New in the middle as an orange circle that stands half above the bar, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |
 
 - **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.

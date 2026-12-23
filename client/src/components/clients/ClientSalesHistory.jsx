@@ -56,7 +56,7 @@ export function ClientSalesHistory({ lead }) {
             {notes.length === 0 ? <p className="text-muted-foreground">No notes on this lead.</p> : null}
             <ul className="space-y-3">
               {notes.slice(0, SALES_HISTORY_NOTES_LIMIT).map((note) => (
-                <li key={note.id} className="rounded-md bg-muted/40 px-3 py-2">
+                <li key={note.id} className="rounded-md border bg-background px-3 py-2">
                   <p className="break-words whitespace-pre-wrap">{note.body}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {note.author?.member_name ?? "Unknown"} · {formatAuditTime(note.created_at)}
