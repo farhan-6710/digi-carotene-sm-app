@@ -22,7 +22,8 @@ import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard five on a page, without the search
+// The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard five on a page, with a line to add one
+// instead of the search
 export function TodoList({ isOnDashboard = false }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
@@ -50,10 +51,12 @@ export function TodoList({ isOnDashboard = false }) {
         )}
       </DashboardCardHeading>
 
-      <div className="space-y-3 border-b px-4 pt-1 pb-4 sm:px-5">
-        <AddTodo />
-        {todos.error ? <ErrorBanner message={todos.error.message} onRetry={() => void todos.refetch()} /> : null}
-      </div>
+      {isOnDashboard || todos.error ? (
+        <div className="space-y-3 border-b px-4 pt-1 pb-4 sm:px-5">
+          {isOnDashboard ? <AddTodo /> : null}
+          {todos.error ? <ErrorBanner message={todos.error.message} onRetry={() => void todos.refetch()} /> : null}
+        </div>
+      ) : null}
 
       {todos.isPending ? <RowsSkeleton rows={4} className="px-4 sm:px-5" /> : null}
 
