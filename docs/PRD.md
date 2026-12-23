@@ -63,6 +63,7 @@ Under `/client-portal`: Home (`home`), Posts (`posts`, read-only), Plans (`plans
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
+- Long lists come in pages. The preview of a lead import shows every row of the file.
 - Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/tasks/taskShortcuts.js`).
 
 ## Sales CRM

@@ -60,6 +60,7 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Shadow | `shadow-floating`, only for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
+- Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `ViewSwitch` and `PeriodPicker` have a `size` too; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
 - A card is `rounded-xl border bg-card`, with `px-4` inside on a phone and `px-5` on a computer.
 - Numbers have the same width everywhere, so columns line up.
@@ -107,6 +108,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 |-----------|------|
 | `DataTable` | every list of records. Details below |
 | `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one |
+| `PagedList` | a list in a card or a sheet, with page numbers when it needs them: `rows`, `renderRow`, `resetKey` (a change opens page 1), `pageSize`, `as="ol"`. Where it does not fit: `useTablePagination` with `TablePagination` |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
 | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |
@@ -143,6 +145,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 ### Pages of one record
 
 - Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More".
+- The share link stands with the other actions of a project or plan.
 - Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
@@ -174,7 +177,8 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
 - **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
-- **A long list has its own page,** with filters and pages. A summary such as the Dashboard shows a few rows, or one row with the number and a button to the filtered list. Never "Show all" with a big number.
+- **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
+- **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
 - **Dashboard:** rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row is red when it is late, else orange, and on a phone the whole row opens it. It is the only page whose title is a greeting.
 - **Details of a record:** a card with its title, then rows with label and value.
 

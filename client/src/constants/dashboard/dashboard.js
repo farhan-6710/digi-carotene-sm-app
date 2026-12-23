@@ -8,9 +8,8 @@ export const DASHBOARD_ROW_CLASS = "grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_min
 // "What needs you" shows up to this many things of one kind one by one. More of them become one row
 export const MAX_SINGLE_ROWS = 3;
 
-// How many rows "What needs you" and "Today" show before "Show more"
-export const NEEDS_YOU_LIMIT = 5;
-export const TODAY_LIMIT = 5;
+// How many rows a card shows on a page
+export const DASHBOARD_PAGE_SIZE = 5;
 
 // The kinds of work in "What needs you", in the order of its switch
 export const NEEDS_YOU_AREAS = [
@@ -28,7 +27,6 @@ export const URGENT_SHOOT_DAYS = 2;
 
 // How far ahead "Next shoots" looks
 export const NEXT_SHOOTS_DAYS = 7;
-export const NEXT_SHOOTS_LIMIT = 4;
 
 export const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
 

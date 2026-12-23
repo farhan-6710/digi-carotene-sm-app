@@ -6,7 +6,6 @@ import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
 import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { NEEDS_YOU_LIMIT } from "@/constants/dashboard/dashboard";
 import { countByArea } from "@/utils/dashboard/needsYou";
 
 // One row with the button that solves it: approve, change the status, or open the page where it is done.
@@ -35,7 +34,7 @@ export function NeedsYou({ rows, parts }) {
       title="What needs you"
       parts={parts}
       rows={shownRows}
-      limit={NEEDS_YOU_LIMIT}
+      resetKey={area}
       renderRow={renderRow}
       empty={
         <div>
