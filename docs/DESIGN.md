@@ -8,10 +8,10 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 
 - **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
-- **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`). So far only the Dashboard follows this. The other pages follow after the owner has seen it.
-- **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, the plus of My to-dos) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
+- **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
+- **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar, the initials of a person and the icon boxes of the numbers on the Dashboard.
-- **Lines, not shadows.** Only what floats has a shadow. Only people are round.
+- **A little above the page**, as in DayFlow: cards have an edge that catches the light and a soft shadow, buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches and the phone bar. Every new row of choices uses `PageTabs`, `ViewSwitch` or this part.
 
 ## Logo
@@ -60,13 +60,15 @@ They are in `client/src/index.css`, for light and dark. The brand colours and th
 | Button, Input, Select, ComboBox, DatePicker | 36 px (`h-10`) |
 | The same inside rows, toolbars and filters | 31 px: `size="sm"`, for an icon `size="icon-sm"` |
 | Corners | 10 px for controls (`rounded-md`), 16 px for cards (`rounded-xl`), round for people |
-| Shadow | `shadow-floating`, only for what floats |
+| Raised parts (`styles/raised.css`) | `raised-card`, `raised-button` with `raised-button-quiet`, `raised-popup`. Set the colour with `[--face:var(--…)]`, not with `bg-…` |
+| Shadow | `shadow-card` is part of `raised-card`; `shadow-floating` for what floats |
 
 - Heights, widths and gaps are steps of `--spacing` (3.6 px) in `index.css`. To make the whole app tighter or wider, change that one value.
+- Button variants: `accent` (orange, once per page), `primary` (teal, the default: save, approve, add inside a card), `outline` (quiet, everything else), `ghost`, `destructive`, `destructive-outline`, `link`.
 - Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `ViewSwitch` and `PeriodPicker` have a `size` too; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
-- A card is `rounded-xl border bg-card`, with `px-4` inside on a phone and `px-5` on a computer.
+- A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer.
 - Numbers have the same width everywhere, so columns line up.
 - Mobile first: everything works at 375 px without scrolling sideways. Only week views and number tables scroll, inside their own card.
 
@@ -111,7 +113,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Component | When |
 |-----------|------|
 | `DataTable` | every list of records. Details below |
-| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one. `hasTealIcon` fills the box of the icon, only on the Dashboard |
+| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one. |
 | `PagedList` | a list in a card or a sheet, with page numbers when it needs them: `rows`, `renderRow`, `resetKey` (a change opens page 1), `pageSize`, `as="ol"`. Where it does not fit: `useTablePagination` with `TablePagination` |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |

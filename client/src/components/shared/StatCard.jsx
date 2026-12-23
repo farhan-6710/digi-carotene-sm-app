@@ -4,12 +4,11 @@ import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 const CARD_CLASS =
-  "relative isolate block min-w-0 rounded-xl border bg-card p-3 sm:p-4 last:odd:col-span-2 lg:last:odd:col-span-1";
+  "relative isolate block min-w-0 raised-card p-3 sm:p-4 last:odd:col-span-2 lg:last:odd:col-span-1";
 const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
 
 // One headline number: the label and an icon, then the number with its explanation next to it.
-// hasTealIcon: the box of the icon is filled, else it is quiet.
 // indicatorId: the same for all cards of a row, so the mark of the chosen card slides
 export function StatCard({ card, indicatorId }) {
   const Icon = card.icon;
@@ -22,10 +21,7 @@ export function StatCard({ card, indicatorId }) {
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>
         <span
           data-shimmer-no-children
-          className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-lg",
-            card.hasTealIcon ? "bg-primary text-primary-foreground" : "border bg-background",
-          )}
+          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

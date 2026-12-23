@@ -6,7 +6,7 @@ export function BenchmarkOptions({ values, onFieldChange }) {
   const { mode, suggest_updates, auto_advance } = values;
 
   return (
-    <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+    <section className="space-y-3 raised-card p-4">
       <label className="flex items-start gap-3 text-sm">
         <Checkbox
           checked={suggest_updates}

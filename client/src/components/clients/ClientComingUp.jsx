@@ -24,7 +24,7 @@ export function ClientComingUp({ clientId, plans }) {
   const lateCount = countLatePosts(posts.data ?? [], today);
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-4 sm:px-5">
         <div>
           <h2 className="section-title">Coming up</h2>

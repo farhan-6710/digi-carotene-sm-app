@@ -33,7 +33,7 @@ export function SocialMediaProjectActions({ project, shareButton, onEdit, onDele
   return (
     <>
       {can("posts.create") ? (
-        <Button asChild>
+        <Button variant="accent" asChild>
           <Link to={addPostPath}>
             <Plus aria-hidden="true" />
             Add post

@@ -11,7 +11,7 @@ export function TasksBoardView({ tasks, isLoading, emptyMessage, tools, changes,
     <div className="space-y-3">
       {tools}
       {tasks.length === 0 && !isLoading ? (
-        <p className="rounded-xl border bg-card px-4 py-6 text-center text-muted-foreground">{emptyMessage}</p>
+        <p className="raised-card px-4 py-6 text-center text-muted-foreground">{emptyMessage}</p>
       ) : null}
       <TaskBoard tasks={tasks} isLoading={isLoading} onDropTask={dropTask} changes={changes} onEditTask={onEditTask} />
     </div>

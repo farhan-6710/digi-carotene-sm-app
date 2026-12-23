@@ -39,7 +39,7 @@ export function ChangeShootStatusDialog({ change, onClose }) {
       }
       confirmLabel={isCancel ? "Cancel shoot" : "Mark completed"}
       cancelLabel={isCancel ? "Keep booking" : "Cancel"}
-      confirmVariant={isCancel ? "destructive" : "default"}
+      confirmVariant={isCancel ? "destructive" : "primary"}
       loading={statusMutation.isPending}
       onConfirm={() => statusMutation.mutate()}
     />

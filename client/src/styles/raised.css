@@ -1,0 +1,96 @@
+/*
+ * What stands a little above the page, as in DayFlow: cards, buttons, and the menus they open.
+ * --face is the colour of the part. Classes such as border-primary or rounded-lg still win over these.
+ */
+@layer components {
+  /* A card: a thin edge that catches the light at the top left and the bottom right, and a soft shadow */
+  .raised-card {
+    --face: var(--card);
+    border: 1px solid transparent;
+    border-radius: var(--radius-xl);
+    background:
+      linear-gradient(var(--face), var(--face)) padding-box,
+      radial-gradient(16rem 5rem at 0% 0%, var(--shine), transparent) border-box,
+      radial-gradient(12rem 3rem at 100% 100%, color-mix(in oklab, var(--shine) 50%, transparent), transparent) border-box,
+      linear-gradient(var(--border), var(--border)) border-box;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* A button: face and edge go from light to dark. Hover lifts it by 1 px, pressing sinks it */
+  .raised-button,
+  .raised-popup {
+    border: 1px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  .raised-button {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 94%, white), color-mix(in srgb, var(--face) 94%, black)),
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 55%, white), color-mix(in srgb, var(--face) 65%, black));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      inset 0 -1px 0 rgb(0 0 0 / 0.14),
+      0 1px 2px color-mix(in srgb, var(--face) 35%, transparent),
+      0 3px 8px color-mix(in srgb, var(--face) 22%, transparent);
+  }
+  .raised-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  .raised-button:active {
+    transform: translateY(1px);
+    filter: none;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.25),
+      0 1px 2px color-mix(in srgb, var(--face) 30%, transparent);
+  }
+  .dark .raised-button:not(:active) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      inset 0 -1px 0 rgb(0 0 0 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 3px 8px rgb(0 0 0 / 0.28);
+  }
+
+  /* The quiet buttons, nearly flat, so they stay in the background */
+  .raised-button-quiet {
+    --face: var(--background);
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 25%, var(--card)), var(--face)),
+      linear-gradient(to bottom, var(--border), color-mix(in srgb, var(--border) 92%, black));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent);
+  }
+  .raised-button-quiet:active {
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.1);
+  }
+  .dark .raised-button-quiet {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--muted) 84%, black), color-mix(in srgb, var(--card) 97%, white)),
+      linear-gradient(to bottom, var(--track), var(--border));
+  }
+  .dark .raised-button-quiet:not(:active) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.025),
+      0 1px 2px rgb(0 0 0 / 0.25);
+  }
+
+  /* A menu or popup that a button opens. Its shadow is shadow-floating */
+  .raised-popup {
+    background-image:
+      linear-gradient(to bottom, var(--popover), var(--popover)),
+      linear-gradient(to bottom, var(--border), color-mix(in srgb, var(--border) 85%, black));
+  }
+  .dark .raised-popup {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--muted) 90%, black), color-mix(in srgb, var(--muted) 65%, black)),
+      linear-gradient(to bottom, color-mix(in srgb, var(--track) 94%, white), var(--track));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .raised-button:is(:hover, :active) {
+      transform: none;
+    }
+  }
+}

@@ -29,7 +29,7 @@ export function ProjectPageSkeleton({ back }) {
         <ProjectFacts project={SAMPLE_PROJECT} />
       </LoadingSkeleton>
       <StatsCards cards={[]} isLoading />
-      <div className="rounded-xl border bg-card px-6 py-2">
+      <div className="raised-card px-6 py-2">
         <RowsSkeleton rows={5} />
       </div>
     </PageContent>

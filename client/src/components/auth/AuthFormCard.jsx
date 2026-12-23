@@ -15,7 +15,7 @@ export function AuthFormCard({ view }) {
   const showSwitchLink = isSignup || view === AUTH_FORM_TYPES.login;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="raised-card p-4 sm:p-6">
       <div className="mb-6 text-center">
         <h2 className="section-title">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>

@@ -14,10 +14,10 @@ export function DetailPageSkeleton({ back }) {
         </LoadingSkeleton>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="rounded-xl border bg-card px-6 py-2">
+        <div className="raised-card px-6 py-2">
           <RowsSkeleton rows={5} />
         </div>
-        <div className="rounded-xl border bg-card px-6 py-2">
+        <div className="raised-card px-6 py-2">
           <RowsSkeleton rows={4} />
         </div>
       </div>

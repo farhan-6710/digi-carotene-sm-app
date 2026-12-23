@@ -4,6 +4,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./styles/theme-transition.css";
+@import "./styles/raised.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -55,6 +56,9 @@
   --chart-4: #c04a86;
   --chart-5: #3558b8;
 
+  /* The light on the edge of a card, and the shadows of cards and of what floats */
+  --shine: rgb(122 172 179 / 0.7);
+  --card-shadow: 0 1px 2px 0 rgb(16 40 44 / 0.05), 0 4px 12px -4px rgb(16 40 44 / 0.09);
   --floating-shadow: 0 16px 40px -12px rgb(16 40 44 / 0.28);
 }
 
@@ -100,6 +104,8 @@
   --chart-4: #d0609c;
   --chart-5: #5b84dc;
 
+  --shine: rgb(232 240 240 / 0.09);
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 6px 16px -4px rgb(0 0 0 / 0.8);
   --floating-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
 }
 
@@ -159,8 +165,9 @@
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Only what floats has a shadow: shadow-floating */
+  /* Cards: shadow-card, already in raised-card. What floats: shadow-floating */
   --shadow-*: initial;
+  --shadow-card: var(--card-shadow);
   --shadow-floating: var(--floating-shadow);
 }
 

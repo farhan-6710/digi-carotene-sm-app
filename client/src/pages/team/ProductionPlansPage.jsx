@@ -72,7 +72,7 @@ export function ProductionPlansPage() {
       onRetry={reload}
       actions={
         canCreate ? (
-          <Button onClick={() => setIsFormOpen(true)}>
+          <Button variant="accent" onClick={() => setIsFormOpen(true)}>
             <Plus aria-hidden="true" />
             Add plan
           </Button>

@@ -27,7 +27,7 @@ export function ProductionPlanSummaryCard({ plan, isTeamView = false }) {
   ];
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-4 py-4 sm:grid-cols-3 sm:px-5 xl:flex xl:flex-wrap xl:justify-between">
         {facts.map(({ label, value }) => (
           <div key={label} className="min-w-0">

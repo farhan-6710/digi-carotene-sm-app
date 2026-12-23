@@ -15,7 +15,7 @@ export function DashboardCard({ icon, title, count, link, parts, rows, resetKey,
   const isIncomplete = parts.some(({ query }) => query.isError);
 
   return (
-    <section aria-labelledby={titleId} className="flex h-full min-w-0 flex-col rounded-xl border bg-card">
+    <section aria-labelledby={titleId} className="flex h-full min-w-0 flex-col raised-card">
       <DashboardCardHeading id={titleId} icon={icon} title={title} count={isLoading ? null : count}>
         {link}
       </DashboardCardHeading>

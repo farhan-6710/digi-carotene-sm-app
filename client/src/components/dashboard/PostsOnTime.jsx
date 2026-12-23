@@ -50,7 +50,7 @@ export function PostsOnTime() {
     : null;
 
   return (
-    <section aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col rounded-xl border bg-card">
+    <section aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col raised-card">
       <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
         <div className="flex flex-wrap items-center gap-2">
           <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />

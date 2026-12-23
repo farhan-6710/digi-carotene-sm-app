@@ -5,7 +5,7 @@ import { buttonVariants } from "@/utils/shared/shadcn";
 
 function Button({
   className,
-  variant = "default",
+  variant = "primary",
   size = "default",
   asChild = false,
   ...props

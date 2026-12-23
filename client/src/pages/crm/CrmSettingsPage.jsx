@@ -48,7 +48,7 @@ export function CrmSettingsPage() {
             />
           ) : null}
           {isLoading ? (
-            <section className="rounded-xl border bg-card p-4 sm:p-5">
+            <section className="raised-card p-4 sm:p-5">
               <RowsSkeleton rows={5} />
             </section>
           ) : (

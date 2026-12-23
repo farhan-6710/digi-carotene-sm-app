@@ -23,7 +23,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
   );
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
 
       {all.length === 0 ? (

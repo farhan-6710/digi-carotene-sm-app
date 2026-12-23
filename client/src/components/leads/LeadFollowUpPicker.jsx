@@ -25,7 +25,7 @@ export function LeadFollowUpPicker({
             key={pick.id}
             type="button"
             size="sm"
-            variant={value?.date === quickPickValue(pick.id).date ? "default" : "outline"}
+            variant={value?.date === quickPickValue(pick.id).date ? "primary" : "outline"}
             disabled={disabled}
             onClick={() => onChange(quickPickValue(pick.id, value?.time || undefined))}
           >

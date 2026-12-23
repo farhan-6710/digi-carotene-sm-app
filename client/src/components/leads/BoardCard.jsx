@@ -29,7 +29,7 @@ export function BoardCard({ lead, canMove, onMove, onDragStart, onDragEnd }) {
       onClick={open}
       onKeyDown={(event) => event.key === "Enter" && event.target === event.currentTarget && open()}
       className={cn(
-        "space-y-3 rounded-lg border bg-card p-3 transition-colors hover:border-brand",
+        "space-y-3 raised-card rounded-lg p-3 transition-colors hover:border-brand",
         canMove && "md:cursor-grab md:active:cursor-grabbing",
       )}
     >

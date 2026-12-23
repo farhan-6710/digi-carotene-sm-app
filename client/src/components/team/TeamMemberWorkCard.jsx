@@ -28,7 +28,7 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignLabel,
   });
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
         <h2 className="section-title">
           {title} <span className="text-sm font-normal text-muted-foreground">{rows.length}</span>

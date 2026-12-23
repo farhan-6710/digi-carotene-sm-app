@@ -26,7 +26,7 @@ export function LeadsToCheck({ leads, scope }) {
   if (links.length === 0) return null;
 
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border bg-card lg:flex lg:divide-x lg:divide-y-0">
+    <ul className="divide-y overflow-hidden raised-card lg:flex lg:divide-x lg:divide-y-0">
       {links.map(({ count, text, to }) => (
         <li key={text} className="lg:flex-1">
           <Link

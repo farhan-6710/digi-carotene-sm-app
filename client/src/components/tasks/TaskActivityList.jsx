@@ -24,7 +24,7 @@ export function TaskActivityList({ taskId, version }) {
   if (entries.length === 0) return <p className="text-muted-foreground">No activity yet.</p>;
 
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="raised-card">
       <PagedList
         rows={entries}
         renderRow={(entry) => (

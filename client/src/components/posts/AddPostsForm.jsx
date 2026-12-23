@@ -15,7 +15,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
   const needsApproval = !isAdminOrManagerRole(role) && isPlannedInPast(form);
 
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="raised-card">
       <div className="space-y-5 p-4 sm:p-5">
         <PostFormFields form={form} setForm={setForm} disabled={isSaving} lockProject={isProjectLocked} />
         {needsApproval ? (

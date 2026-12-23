@@ -35,7 +35,7 @@ export function SessionActivityGraph({ posts }) {
   const weekCount = weeks.length;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6">
+    <div className="raised-card p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="section-title">

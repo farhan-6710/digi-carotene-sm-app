@@ -33,7 +33,7 @@ export function HomePortalCard({ portal }) {
         })}
       </ul>
       <div className="mt-8">
-        <Button asChild variant={isPrimary ? "default" : "outline"} className="w-full">
+        <Button asChild variant={isPrimary ? "primary" : "outline"} className="w-full">
           <Link to={portal.ctaTo} className="flex items-center justify-center gap-2">
             {portal.ctaLabel}
             <ArrowRight className="size-4" />

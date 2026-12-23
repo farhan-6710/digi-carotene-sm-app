@@ -35,7 +35,7 @@ export function PostsPage() {
       onRetry={() => void projects.refetch()}
       actions={
         can("posts.create") ? (
-          <Button asChild>
+          <Button variant="accent" asChild>
             <Link to={ADD_POSTS_PATH}>
               <Plus aria-hidden="true" />
               Add posts

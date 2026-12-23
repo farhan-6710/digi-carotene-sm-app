@@ -5,7 +5,7 @@ export function AccountStatsGrid({ stats }) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl border border-border bg-card p-5"
+          className="raised-card p-5"
         >
           <div className="text-xs font-semibold text-muted-foreground">
             {stat.label}

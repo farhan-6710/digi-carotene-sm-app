@@ -13,7 +13,7 @@ function isInside(rect, x, y) {
 }
 
 // The sun or moon button that switches between light and dark
-export function ThemeModeToggle({ className }) {
+export function ThemeModeToggle({ variant = "ghost", className }) {
   const { isDarkMode, setDarkMode } = useTheme();
   const buttonRef = useRef(null);
   const transitionRef = useRef(null);
@@ -83,7 +83,7 @@ export function ThemeModeToggle({ className }) {
       <Button
         ref={buttonRef}
         type="button"
-        variant="ghost"
+        variant={variant}
         size="icon"
         className={cn(className)}
         aria-label={

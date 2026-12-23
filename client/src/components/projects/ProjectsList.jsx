@@ -50,7 +50,7 @@ export function ProjectsList({
       onRetry={() => void projects.refetch()}
       actions={
         canAdd ? (
-          <Button type="button" onClick={() => setIsAdding(true)}>
+          <Button variant="accent" type="button" onClick={() => setIsAdding(true)}>
             <Plus aria-hidden="true" />
             Add project
           </Button>

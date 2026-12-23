@@ -14,7 +14,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 const countText = (count) => String(count ?? "—");
 
 const card = (id, icon, label, count, description, href) => ({
-  id, icon, label, value: countText(count), description, href, hasTealIcon: true,
+  id, icon, label, value: countText(count), description, href,
 });
 
 // Every number card the Dashboard can show. The role decides which four of them

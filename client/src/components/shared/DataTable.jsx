@@ -40,7 +40,7 @@ export function DataTable({
   const tableId = useId();
 
   return (
-    <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+    <section className="w-full min-w-0 overflow-hidden raised-card">
       <DataTableTitleBar
         title={title}
         description={description}

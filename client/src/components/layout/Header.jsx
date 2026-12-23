@@ -49,7 +49,7 @@ export function Header({
             </Button>
           </NewMenu>
         ) : null}
-        <ThemeModeToggle className="border-border bg-card" />
+        <ThemeModeToggle variant="outline" />
         <ChatHeaderButton />
         {hasNotifications ? <NotificationsHeaderButton /> : null}
         <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />

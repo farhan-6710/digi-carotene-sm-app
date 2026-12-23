@@ -26,7 +26,7 @@ export function ProjectFacts({ project, teamMembers, isTeamView = false }) {
   const hasLinks = "socials" in project || "repo_url" in project;
 
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="raised-card">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-4 py-4 sm:px-5 xl:grid-cols-4">
         <Fact label="Client">
           {isTeamView && project.client_id ? (

@@ -21,7 +21,7 @@ export function GrowthPostProfileCard({ post, username }) {
   ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="overflow-hidden raised-card">
       <div className="flex flex-col gap-4 border-b border-border px-4 py-4 sm:px-5 sm:flex-row sm:items-start">
         {post.post_thumbnail ? (
           <button

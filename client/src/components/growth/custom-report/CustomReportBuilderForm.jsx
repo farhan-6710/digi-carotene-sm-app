@@ -23,7 +23,7 @@ export function CustomReportBuilderForm({
   onOpenEmail,
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="raised-card p-6">
       <div className="space-y-6">
         <CustomReportKindStep
           values={values}

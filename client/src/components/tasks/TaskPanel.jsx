@@ -1,7 +1,7 @@
 // Card for one part of a task (details, checklist, dependencies, files): DESIGN.md card style
 export function TaskPanel({ title, count, aside, children }) {
   return (
-    <section aria-label={title} className="min-w-0 rounded-xl border border-border bg-card">
+    <section aria-label={title} className="min-w-0 raised-card">
       <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         {count === undefined ? null : (
