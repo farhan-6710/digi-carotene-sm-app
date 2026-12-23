@@ -1,4 +1,5 @@
 import { NewBestNotice } from "@/components/growth/learning/NewBestNotice";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/learning";
@@ -14,7 +15,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
   const { learningMode, benchmark } = view;
 
   return (
-    <section className="space-y-3 raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-5">
       <h2 className="section-title">Compared with</h2>
 
       {benchmark ? (
@@ -52,6 +53,6 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
           </Button>
         </div>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

@@ -7,6 +7,7 @@ import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
 import { AdsTable } from "@/components/growth/tables/AdsTable";
 import { DailyMetricsTable } from "@/components/growth/tables/DailyMetricsTable";
 import { GoogleDailyMetricsTable } from "@/components/growth/tables/GoogleDailyMetricsTable";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { useAdColumns } from "@/hooks/growth/campaigns/useAdColumns";
 import { buildAdItemDetails } from "@/utils/growth/campaigns/adItemDetails";
@@ -34,12 +35,14 @@ export function AdItemResults({ level, itemId, view, range, adAccountId, isGoogl
           {level === "adset" && !isGoogle ? <AdsetAudienceCard adset={view} /> : null}
           {level === "ad" && !isGoogle ? <AdCreativeCard ad={view} /> : null}
         </div>
-        <DetailsCard
-          details={[
-            { label: "Status", value: <AdStatusLabel status={view.status} /> },
-            ...buildAdItemDetails(level, view, isGoogle),
-          ]}
-        />
+        <FadeIn>
+          <DetailsCard
+            details={[
+              { label: "Status", value: <AdStatusLabel status={view.status} /> },
+              ...buildAdItemDetails(level, view, isGoogle),
+            ]}
+          />
+        </FadeIn>
       </div>
 
       {level === "campaign" ? (

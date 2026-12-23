@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
@@ -9,7 +10,7 @@ export function ReportEmpty({ client }) {
   const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
 
   return (
-    <section aria-label="What is in the report" className="flex min-h-80 flex-col items-center justify-center gap-3 raised-card px-4 py-10 text-center">
+    <FadeIn as="section" aria-label="What is in the report" className="flex min-h-80 flex-col items-center justify-center gap-3 raised-card px-4 py-10 text-center">
       <Illustration name={client ? "no-accounts" : "no-files"} />
       <h2 className="section-title">{client ? "No connected account" : "Choose a client"}</h2>
       <p className="max-w-sm text-sm text-muted-foreground">
@@ -22,6 +23,6 @@ export function ReportEmpty({ client }) {
           <Link to={connectedAccountsPath}>Connect an account</Link>
         </Button>
       ) : null}
-    </section>
+    </FadeIn>
   );
 }

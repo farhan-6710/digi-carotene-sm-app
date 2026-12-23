@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Link } from "react-router";
 
 import { ComboBox } from "@/components/shared/ComboBox";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { Checkbox } from "@/components/ui/checkbox";
 import { REPORT_PLATFORM_LABEL, REPORT_PLATFORMS, REPORT_PRESETS } from "@/constants/growth/reports/clientReport";
@@ -19,7 +20,7 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
     onLeftOutChange(isIncluded ? leftOutIds.filter((one) => one !== accountId) : [...leftOutIds, accountId]);
 
   return (
-    <section aria-label="Choices" className="space-y-5 raised-card p-4 sm:p-5">
+    <FadeIn as="section" aria-label="Choices" className="space-y-5 raised-card p-4 sm:p-5">
       <div className="space-y-2">
         <label htmlFor={`${id}-client`} className="text-sm font-semibold">
           Client
@@ -73,6 +74,6 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
         <span className="text-sm font-semibold">Period</span>
         <PeriodPicker {...periodProps} presets={REPORT_PRESETS} size="default" />
       </div>
-    </section>
+    </FadeIn>
   );
 }
