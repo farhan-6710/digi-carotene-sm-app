@@ -45,10 +45,10 @@ export function AssignmentRulesCard({ readOnly }) {
   return (
     <CrmSettingsCard
       title="Assignment rules"
-      description="Auto-assign imported and API leads. Rules run in priority order; the first match wins. If nothing matches, the fallback owner gets the lead."
+      description="Who gets a new lead that comes from an import or the website. The first rule that fits decides."
       actions={
         readOnly ? null : (
-          <Button type="button" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
+          <Button type="button" size="sm" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
             <Plus />
             Add rule
           </Button>
@@ -63,8 +63,8 @@ export function AssignmentRulesCard({ readOnly }) {
         <RowsSkeleton />
       ) : rules.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">
-          No rules yet — every unassigned lead goes to the fallback owner.
-          {readOnly ? "" : " Click “Add rule” to route leads by source, campaign, city or service."}
+          No rules yet, so every new lead goes to the fallback owner.
+          {readOnly ? "" : " Add a rule to share leads by source, campaign, city or service."}
         </p>
       ) : (
         <ul className="divide-y divide-border">

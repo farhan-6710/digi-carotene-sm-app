@@ -2,10 +2,12 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
 import { AuditLogFiltersBar } from "@/components/settings/AuditLogFiltersBar";
-import { AuditLogPagination } from "@/components/settings/AuditLogPagination";
-import { AuditLogRow } from "@/components/settings/AuditLogRow";
+import { AuditLogTableRow } from "@/components/settings/AuditLogTableRow";
+import { DataTable } from "@/components/shared/DataTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { TablePagination } from "@/components/shared/TablePagination";
+import { Button } from "@/components/ui/button";
+import { AUDIT_LOG_FILTERS, AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
@@ -16,6 +18,8 @@ import {
   withAuditFilters,
   withAuditPage,
 } from "@/utils/settings/auditLogFilters";
+
+const NO_FILTERS = Object.fromEntries(AUDIT_LOG_FILTERS.map((name) => [name, null]));
 
 // Settings → Audit log: who changed what, newest first. The address holds the filters and the page
 export function AuditLogPanel() {
@@ -45,45 +49,51 @@ export function AuditLogPanel() {
     void members.reload();
   };
 
+  const isFiltered = Object.values(filters).some(Boolean);
+
   return (
-    <section className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
-      <div>
-        <h2 className="section-title text-primary">Audit log</h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Creates, deletes and changes to stage, owner, source, value, phone and email on leads and
-          clients, plus imports, exports and bulk actions. Times are IST; entries are kept for 2 years.
-        </p>
-      </div>
-
-      <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
-
+    <>
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-
-      {isLoading ? (
-        <RowsSkeleton rows={4} className="px-6" />
-      ) : log.isLoadingError ? null : log.data.rows.length === 0 ? (
-        <p className="py-8 text-center text-sm text-muted-foreground">
-          {Object.values(filters).some(Boolean)
-            ? "No entries match these filters. Clear filters to see everything."
-            : "No audit entries yet. Changes to leads and clients will appear here."}
-        </p>
-      ) : (
-        <ul className="divide-y divide-border">
-          {log.data.rows.map((entry) => (
-            <AuditLogRow key={entry.id} entry={entry} lookups={lookups} showEntity />
+      {log.isLoadingError ? null : (
+        <DataTable
+          title="Audit log"
+          description="Changes to leads and clients, imports, exports and bulk actions. Times are in IST, kept for 2 years."
+          count={log.data?.total}
+          actions={
+            <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
+          }
+          gridClass={AUDIT_LOG_TABLE.gridClass}
+          columns={AUDIT_LOG_TABLE.columns}
+          isLoading={isLoading}
+          isEmpty={log.data?.rows.length === 0}
+          emptyMessage={
+            isFiltered
+              ? "Nothing matches these filters."
+              : "Nothing yet. Changes to leads and clients will appear here."
+          }
+          emptyAction={
+            isFiltered ? (
+              <Button type="button" variant="outline" size="sm" onClick={() => changeFilters(NO_FILTERS)}>
+                Clear filters
+              </Button>
+            ) : null
+          }
+          paginated={false}
+          footer={
+            log.data?.page_count > 1 ? (
+              <TablePagination
+                page={log.data.page + 1}
+                pageCount={log.data.page_count}
+                onPageChange={(newPage) => changePage(newPage - 1)}
+              />
+            ) : undefined
+          }
+        >
+          {(log.data?.rows ?? []).map((entry) => (
+            <AuditLogTableRow key={entry.id} entry={entry} lookups={lookups} />
           ))}
-        </ul>
+        </DataTable>
       )}
-
-      {log.data ? (
-        <AuditLogPagination
-          page={log.data.page}
-          pageCount={log.data.page_count}
-          total={log.data.total}
-          disabled={isLoading}
-          onPageChange={changePage}
-        />
-      ) : null}
-    </section>
+    </>
   );
 }

@@ -1,4 +1,6 @@
 import { AUDIT_LOG_FILTERS } from "@/constants/settings/auditLog";
+import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The filters in the address. A filter that is not set is null
 export function readAuditFilters(searchParams) {
@@ -27,4 +29,17 @@ export function withAuditPage(searchParams, page) {
   if (page > 0) next.set("page", String(page));
   else next.delete("page");
   return next;
+}
+
+// The days in the address as the period picker wants them. Null when one of the two is missing or broken
+export function auditDaysToPeriod({ from, to }) {
+  if (!from && !to) return { mode: "all" };
+  const range = { from: parseUrlDateParam(from), to: parseUrlDateParam(to) };
+  return range.from && range.to ? { mode: "range", ...range } : null;
+}
+
+// The first and last day of a period, for the address
+export function periodToAuditDays(period) {
+  const range = getPeriodRange(period);
+  return { from: range && serializeUrlDate(range.from), to: range && serializeUrlDate(range.to) };
 }

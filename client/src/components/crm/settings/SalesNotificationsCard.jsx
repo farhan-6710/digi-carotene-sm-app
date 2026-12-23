@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Switch } from "@/components/ui/switch";
@@ -20,7 +21,7 @@ export function SalesNotificationsCard() {
   const saveMutation = useMutation({
     mutationFn: (isOn) => updateCrmPreferences({ new_lead_assigned: isOn }),
     onSuccess: (savedPreferences) => {
-      showToast("success", "Sales notification preference saved.");
+      showToast("success", "Alert saved.");
       queryClient.setQueryData(QUERY_KEYS.CRM_PREFERENCES, savedPreferences);
     },
     onError: (error) => showToast("error", error.message),
@@ -29,38 +30,25 @@ export function SalesNotificationsCard() {
   const isOn = saveMutation.isPending ? saveMutation.variables : preferences.data?.new_lead_assigned;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6">
-      <div className="border-b border-border pb-4">
-        <h2 className="section-title text-primary">Sales notifications</h2>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-          Choose which CRM reminders and alerts you receive.
-        </p>
-      </div>
-
-      {preferences.isPending ? <RowsSkeleton /> : null}
+    <CrmSettingsCard title="My alerts" description="Only for you. Everyone chooses their own.">
+      {preferences.isPending ? <RowsSkeleton rows={1} /> : null}
       {preferences.error ? (
-        <div className="pt-4">
-          <ErrorBanner message={preferences.error.message} onRetry={() => void preferences.refetch()} />
-        </div>
+        <ErrorBanner message={preferences.error.message} onRetry={() => void preferences.refetch()} />
       ) : null}
 
       {preferences.data ? (
-        <div className="flex items-start justify-between gap-4 pt-4">
-          <div className="space-y-1">
-            <label htmlFor="new-lead-assigned" className="text-sm font-medium text-foreground">
-              New lead assigned
-            </label>
-            <p className="text-xs leading-relaxed text-muted-foreground">Notify me when a lead is assigned to me.</p>
-          </div>
+        <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5">
+          <span className="min-w-0">
+            <span className="block font-medium">New lead for me</span>
+            <span className="block text-xs text-muted-foreground">Tell me when a lead is given to me.</span>
+          </span>
           <Switch
-            id="new-lead-assigned"
             checked={isOn}
             disabled={saveMutation.isPending || !teamMemberId}
             onCheckedChange={(checked) => saveMutation.mutate(checked)}
-            className="mt-0.5 shrink-0 cursor-pointer"
           />
-        </div>
+        </label>
       ) : null}
-    </div>
+    </CrmSettingsCard>
   );
 }

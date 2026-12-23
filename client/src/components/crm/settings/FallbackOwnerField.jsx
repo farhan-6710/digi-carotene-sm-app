@@ -24,22 +24,28 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
     onError: (error) => showToast("error", error.message),
   });
 
+  const ownerName = options.find((option) => option.value === ownerId)?.label;
+
   return (
-    <div className="mb-4 max-w-sm space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">Fallback owner *</span>
-      <ComboBox
-        value={ownerId ?? ""}
-        onChange={(newOwnerId) => newOwnerId && saveMutation.mutate(newOwnerId)}
-        options={options}
-        isLoading={isLoading}
-        disabled={readOnly || saveMutation.isPending}
-        mode="value"
-        placeholder="Select fallback owner"
-        listTitle="Select fallback owner"
-      />
+    <div className="mb-2 max-w-sm space-y-2 pb-2">
+      <span className="block text-xs font-semibold text-muted-foreground">Fallback owner, when no rule fits *</span>
+      {readOnly ? (
+        <p className="font-medium">{isLoading ? "Loading…" : (ownerName ?? "—")}</p>
+      ) : (
+        <ComboBox
+          value={ownerId ?? ""}
+          onChange={(newOwnerId) => newOwnerId && saveMutation.mutate(newOwnerId)}
+          options={options}
+          isLoading={isLoading}
+          disabled={saveMutation.isPending}
+          mode="value"
+          placeholder="Select fallback owner"
+          listTitle="Select fallback owner"
+        />
+      )}
       {!ownerId ? (
-        <p className="text-xs text-attention-text">
-          Not set — unmatched leads go to the first admin until you pick one.
+        <p className="text-xs text-muted-foreground">
+          Not set. These leads go to the first admin until somebody is picked.
         </p>
       ) : null}
     </div>

@@ -1,6 +1,6 @@
 export const ASSIGNMENT_STRATEGY_LABELS = {
-  round_robin: "Round-robin",
-  fixed: "Fixed member",
+  round_robin: "Take turns",
+  fixed: "Always the same person",
 };
 
 export const ASSIGNMENT_STRATEGY_OPTIONS = Object.entries(ASSIGNMENT_STRATEGY_LABELS).map(

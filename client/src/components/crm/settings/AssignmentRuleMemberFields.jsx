@@ -2,7 +2,7 @@ import { ASSIGNMENT_STRATEGY_OPTIONS } from "@/constants/crm/assignmentRules";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
-// Strategy picker plus one member (fixed) or many (rotation)
+// How a rule picks somebody: always one member, or several who take turns
 export function AssignmentRuleMemberFields({
   values,
   onFieldChange,
@@ -14,7 +14,7 @@ export function AssignmentRuleMemberFields({
   return (
     <>
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Strategy</span>
+        <span className="block text-xs font-semibold text-muted-foreground">Who gets the lead</span>
         <ComboBox
           value={values.strategy}
           onChange={(next) =>
@@ -23,7 +23,7 @@ export function AssignmentRuleMemberFields({
           options={ASSIGNMENT_STRATEGY_OPTIONS}
           disabled={disabled}
           mode="value"
-          listTitle="Select strategy"
+          listTitle="Who gets the lead"
         />
       </div>
 
@@ -42,7 +42,7 @@ export function AssignmentRuleMemberFields({
         </div>
       ) : (
         <MultiSelect
-          label="Members * (rotation skips anyone on leave)"
+          label="Members * (anyone on leave is skipped)"
           value={values.memberIds}
           onChange={(next) => onFieldChange("memberIds", next)}
           options={memberOptions}

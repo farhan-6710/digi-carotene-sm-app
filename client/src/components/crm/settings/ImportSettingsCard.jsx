@@ -23,7 +23,7 @@ export function ImportSettingsCard() {
   return (
     <CrmSettingsCard
       title="Import leads"
-      description={`CSV or XLSX, up to ${LEAD_IMPORT_MAX_ROWS} rows, first row = column names. Source, industry and service values match the labels in these settings. Nothing is imported until you confirm.`}
+      description={`A CSV or Excel file with up to ${LEAD_IMPORT_MAX_ROWS} leads and the column names in the first row. Nothing is imported until you confirm.`}
     >
       {leadsQuery.isError ? (
         <ErrorBanner message={leadsQuery.error.message} onRetry={() => void leadsQuery.refetch()} />
@@ -31,11 +31,11 @@ export function ImportSettingsCard() {
       <div className="flex flex-wrap gap-2">
         {/* Duplicate detection needs the current leads, so wait for them. */}
         <Button type="button" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setOpen(true)}>
-          <Upload className="size-4" aria-hidden="true" />
+          <Upload aria-hidden="true" />
           Choose file
         </Button>
         <Button type="button" variant="outline" onClick={downloadLeadImportTemplate}>
-          <Download className="size-4" aria-hidden="true" />
+          <Download aria-hidden="true" />
           Download template
         </Button>
       </div>

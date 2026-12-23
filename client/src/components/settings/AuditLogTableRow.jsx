@@ -1,0 +1,31 @@
+import { Link } from "react-router";
+
+import { AuditChange } from "@/components/settings/AuditChange";
+import { AUDIT_ENTITY_OPTIONS, AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
+import { cn } from "@/lib/utils";
+import { auditActionLabel, auditEntityPath, formatAuditTime } from "@/utils/settings/auditLogUtils";
+
+// One change in the audit log: who, on which lead or client, what and when
+export function AuditLogTableRow({ entry, lookups }) {
+  const path = auditEntityPath(entry.entity_type, entry.entity_id);
+  const entityLabel = AUDIT_ENTITY_OPTIONS.find((option) => option.value === entry.entity_type)?.label ?? entry.entity_type;
+
+  return (
+    <div className={cn("grid items-start gap-4 px-4 py-3 sm:px-5", AUDIT_LOG_TABLE.gridClass)}>
+      <p className="font-semibold">{entry.actor?.member_name ?? "System"}</p>
+      <div>
+        {path ? (
+          <Link to={path} className="block text-primary hover:underline [overflow-wrap:anywhere]">
+            {entry.entity_name ?? "Deleted record"}
+          </Link>
+        ) : null}
+        <span className={path ? "block text-xs text-muted-foreground" : undefined}>{entityLabel}</span>
+      </div>
+      <div className="[overflow-wrap:anywhere]">
+        <span className="block text-xs text-muted-foreground">{auditActionLabel(entry.field)}</span>
+        <AuditChange entry={entry} lookups={lookups} />
+      </div>
+      <p className="text-muted-foreground">{formatAuditTime(entry.created_at)}</p>
+    </div>
+  );
+}

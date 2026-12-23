@@ -24,27 +24,25 @@ export function CrmSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="Shape the CRM around how you sell."
+      description="How the CRM works for your sales team."
       tabs={<SettingsTabs activeId="crm" />}
       error={error}
       onRetry={() => void reload()}
     >
       {isReadOnly ? (
-        <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
-          You can view CRM settings. Only admins can change them.
-        </p>
+        <p className="text-muted-foreground">You can see these settings. Only an admin can change them.</p>
       ) : null}
 
       {/* Without the real settings, show no form: saving the defaults would overwrite the real ones */}
       {isLoading || hasSettings ? (
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
           <CrmSettingsMenu
             sections={sections}
             activeId={openSection.id}
             onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
           />
           {isLoading ? (
-            <section className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+            <section className="rounded-xl border bg-card p-4 sm:p-5">
               <RowsSkeleton rows={5} />
             </section>
           ) : (

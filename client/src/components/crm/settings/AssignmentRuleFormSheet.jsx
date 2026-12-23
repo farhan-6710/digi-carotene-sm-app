@@ -35,7 +35,7 @@ export function AssignmentRuleFormSheet({ rule, newPriority, memberOptions, onCl
   return (
     <FormSheet
       title={rule ? "Edit assignment rule" : "Add assignment rule"}
-      description="Runs on leads created by import or API without an owner. Lowest priority number is checked first; the first match wins."
+      description="For new leads without an owner, from an import or the website. The rule with the lowest number is checked first."
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
       canSave={Boolean(values.name.trim())}
@@ -49,7 +49,7 @@ export function AssignmentRuleFormSheet({ rule, newPriority, memberOptions, onCl
           <input
             value={values.name}
             onChange={(event) => changeField("name", event.target.value)}
-            placeholder="e.g. Meta Ads → Hyderabad team"
+            placeholder="e.g. Meta Ads to the Hyderabad team"
             disabled={isSaving}
             className={formFieldClassName}
           />
@@ -80,7 +80,7 @@ export function AssignmentRuleFormSheet({ rule, newPriority, memberOptions, onCl
           onCheckedChange={(checked) => changeField("active", checked)}
           disabled={isSaving}
         />
-        Active
+        The rule is on
       </label>
     </FormSheet>
   );
