@@ -57,7 +57,7 @@ export function SalesReportPage() {
       <FadeIn className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {/* On a small phone the text is smaller, so two long dates fit beside the Filter button */}
-          <div className="max-[374px]:*:px-2.5 max-[374px]:*:text-xs">
+          <div className={period.mode === "range" ? "max-[374px]:*:px-2.5 max-[374px]:*:text-xs" : undefined}>
             <PeriodPicker {...periodProps} size="default" />
           </div>
           <SalesFilterBar
