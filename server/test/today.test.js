@@ -40,6 +40,19 @@ test("the shoots are those of today in India, without cancelled ones", async () 
   expect([params(calls[0]).get("shoot_date"), params(calls[0]).get("status")]).toEqual(["eq.2026-12-23", "neq.cancelled"]);
 });
 
+test("asks the database as the signed-in user, and a role without access gets empty lists", async () => {
+  fakeSupabase({ "/rest/v1/posts": [200, []], "/rest/v1/production_plans": [200, []], "/rest/v1/shoot_bookings": [200, []] });
+  const fetchSpy = vi.spyOn(globalThis, "fetch");
+  const token = await makeToken();
+  for (const part of ["posts", "plans", "shoots"]) {
+    const answer = await send("GET", `/today/${part}`, { token });
+    expect([answer.statusCode, answer.json()]).toEqual([200, []]);
+  }
+  const reads = fetchSpy.mock.calls.filter(([url]) => String(url).includes("/rest/v1/"));
+  expect(reads).toHaveLength(3);
+  for (const [, options] of reads) expect(new Headers(options.headers).get("authorization")).toBe(`Bearer ${token}`);
+});
+
 test("Today needs a login", async () => {
   fakeSupabase();
   for (const part of ["posts", "plans", "shoots"]) expect((await send("GET", `/today/${part}`)).statusCode).toBe(401);

@@ -7,9 +7,9 @@ const POST_COLUMNS = `id, post_title, status, to_be_posted_date, to_be_posted_ti
 
 // Only the contents that are still open: the shoot is not completed yet
 const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients ( client_name ),
-  contents:production_plan_items ( id, manager_approval, shoot_incharge_approval, client_approval, created_at )`;
+  contents:production_plan_items ( id, manager_approval, shoot_incharge_approval, client_approval )`;
 
-const SHOOT_COLUMNS = `id, shoot_date, start_time, end_time, notes, status, production_plan_id,
+const SHOOT_COLUMNS = `id, start_time, end_time, notes, status, production_plan_id,
   clients ( client_name ), production_plans ( plan_name )`;
 
 // Get the posts for the Today page: those planned for today, the older ones that are still not posted,
