@@ -4,6 +4,7 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Checkbox } from "@/components/ui/checkbox";
+import { CLIENT_TASK_STATUS_LABELS } from "@/constants/client-portal/clientStatusWords";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -13,7 +14,7 @@ import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // One subtask: a tick box that completes it, then what, who, until when and its status. A click opens it.
-// status: what useChangeTaskStatus returns, null for a list without tick boxes
+// status: what useChangeTaskStatus returns, null for a client, who has no tick boxes and their own words for a status
 export function SubtaskRow({ subtask, path, status }) {
   const { teamRole, teamMemberId } = useAuth();
   const isDone = subtask.status === "done";
@@ -54,7 +55,7 @@ export function SubtaskRow({ subtask, path, status }) {
             {people} · <TaskDueText task={subtask} />
           </span>
         </span>
-        <StatusLabel label={TASK_STATUS_LABELS[subtask.status]} {...TASK_STEPS[subtask.status]} className="sm:w-44" />
+        <StatusLabel label={(status ? TASK_STATUS_LABELS : CLIENT_TASK_STATUS_LABELS)[subtask.status]} {...TASK_STEPS[subtask.status]} className="sm:w-44" />
       </Link>
     </li>
   );
