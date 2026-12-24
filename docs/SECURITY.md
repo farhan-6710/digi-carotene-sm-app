@@ -8,6 +8,7 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 
 - `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
 - The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
+- The one-click [test logins](./TEST_ACCOUNTS.md#sign-in-with-one-click) answer 404 unless `APP_ENV` is `development` and the request comes from the same computer. Never set `APP_ENV` or `TEST_ACCOUNTS` on Render. The live client is built without the button.
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
 - Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
@@ -100,7 +101,7 @@ Sales roles open only the addresses in `salesRoleAccess.js`; any other page of t
 - The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`dc_is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
 - The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
 - Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
-- The edge functions `growth-proxy` and `gemini-proxy` of the old site still exist until the clean-up, with the same access ([DEPLOY](./DEPLOY.md#edge-functions-of-the-old-site)).
+- The edge functions `growth-proxy` and `gemini-proxy` of the old site still exist until the clean-up, with the same access ([DEPLOY](./DEPLOY.md#what-to-remove-of-the-old-site)).
 - Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `dc_fetch_shared_project` / `dc_fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 

@@ -48,6 +48,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 | `POST /auth/login`, `/signup`, `/logout` | sign in, create an account, sign out on every device |
 | `POST /auth/google`, `/exchange` | give Google's address, then trade its code for a session |
 | `POST /auth/refresh` | renew the login |
+| `GET /auth/test-accounts`, `POST /auth/test-login` | only in development: the names of the [test accounts](./TEST_ACCOUNTS.md#sign-in-with-one-click), and sign in as one |
 | `GET /auth/user` | the user as Supabase knows them now, with their 2FA status |
 | `POST /auth/password-reset`, `PUT /auth/password` | email a reset link, set or change the password |
 | `GET /profile` | the profile with the team role. The client of an inactive client is left out |
@@ -517,7 +518,7 @@ The assistant behind Ask Pulse in the title row of Social media, Ads, Results, C
 
 Postgres on Supabase, project `zobqjcjljathvastszep`. Plain, flat tables; tasks and the CRM also use RPCs and triggers. Every table has row level security: a new table needs its own policies.
 
-Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. A linked table keeps its short name in an answer: `clients:dc_clients ( client_name )`. Tables that start with `old_` are from before the refactor of December 2026: nothing reads them.
+Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. A linked table keeps its short name in an answer: `clients:dc_clients ( client_name )`. Tables without `dc_` are from before December 2026: nothing reads them, and they will be [deleted](./DEPLOY.md#the-old-tables).
 
 ```
 auth.users → profiles → team_members (team portal) or clients (client portal)
@@ -561,7 +562,7 @@ leads → notes, calls, meetings, tasks, follow-ups, stage history
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
 | Subtasks one level deep; clients are never assignees | Not recorded |
 | A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
-| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
+| No reminders or digests by email since 2026-12-08 | Removed, because they run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
 
 ## Gotchas
 

@@ -15,6 +15,20 @@ One login for each role, to see the app as that person does. What each role may 
 | Client | Claude Test Client | `/client-portal` | only the client's own posts, plans, projects and results |
 | No access yet | Claude Test No Access | `/user-portal` | "Access pending" |
 
+## Sign in with one click
+
+In development the sign-in page has a button "Test accounts", which lists them all. Add this to `server/.env`, with the emails and passwords from `test-accounts.private.md`, and restart the server:
+
+```bash
+APP_ENV=development
+TEST_ACCOUNTS='
+Admin | email | password
+Manager | email | password
+'
+```
+
+One account on each line, between single quotes. Only these two lines switch it on, so never add them on Render ([why](./SECURITY.md#the-server)).
+
 ## Rules
 
 - The app on your computer uses the live database too. Change and delete only what you made for the test, and never write to a real client or lead.
