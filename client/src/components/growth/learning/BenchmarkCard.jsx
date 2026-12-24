@@ -44,7 +44,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
       ) : null}
 
       {onEdit ? (
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <Button type="button" size="sm" variant="outline" onClick={onEdit}>
             {benchmark ? "Edit benchmark" : "Set benchmark"}
           </Button>

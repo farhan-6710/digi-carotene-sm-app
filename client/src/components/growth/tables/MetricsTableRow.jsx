@@ -1,6 +1,6 @@
 import { DataTableRow } from "@/components/shared/DataTableRow";
 
-// One row of a table of numbers. On a phone the numbers are short lines under the name, so many days fit on the screen
+// One row of a table of numbers. On a phone the numbers stand three in a row under the name, at the same place in every row
 export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
   const numbers = columns.map((column) => ({ ...column, text: formatMetric(row.metrics, column) }));
 
@@ -27,10 +27,10 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
           <span className="min-w-0 font-semibold wrap-anywhere">{row.leading[0] || row.leading[1]}</span>
           {row.leading[0] && row.leading[1] ? <span className="shrink-0">{row.leading[1]}</span> : null}
         </div>
-        <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5">
+        <dl className="mt-1.5 flex flex-wrap gap-y-1.5">
           {numbers.map((number) => (
-            <div key={number.id} className="flex items-baseline gap-1.5">
-              <dt className="text-xs text-muted-foreground">{number.label}</dt>
+            <div key={number.id} className="flex w-1/3 flex-col justify-end pr-3 sm:w-1/5">
+              <dt className="text-xs leading-tight text-muted-foreground">{number.label}</dt>
               <dd className="tabular-nums">{number.text}</dd>
             </div>
           ))}
