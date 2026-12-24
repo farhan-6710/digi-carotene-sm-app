@@ -10,7 +10,7 @@ import { HOME_HERO } from "@/constants/site/home";
 // The top of the home page: what the agency does, for whom, how to get in touch, and an example of a content calendar
 export function HomeHero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-16 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20 lg:pb-24">
+    <section className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-16 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-32 lg:pb-28">
       <div className="space-y-6">
         <FadeIn as="p" kind="heading" className="font-semibold text-primary">
           {HOME_HERO.eyebrow}

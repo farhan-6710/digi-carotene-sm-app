@@ -34,3 +34,4 @@ scripts/php/config.php
 
 # Local-only notes (this repository is public)
 *.private.md
+*.private.js

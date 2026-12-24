@@ -517,7 +517,7 @@ The assistant behind Ask Pulse in the title row of Social media, Ads, Results, C
 
 Postgres on Supabase, project `zobqjcjljathvastszep`. Plain, flat tables; tasks and the CRM also use RPCs and triggers. Every table has row level security: a new table needs its own policies.
 
-Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. A linked table keeps its short name in an answer: `clients:dc_clients ( client_name )`. Tables that start with `old_` are from before the refactor of December 2026: nothing reads them.
+Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. A linked table keeps its short name in an answer: `clients:dc_clients ( client_name )`. Tables without `dc_` are from before December 2026: nothing reads them, and they will be [deleted](./DEPLOY.md#the-old-tables).
 
 ```
 auth.users → profiles → team_members (team portal) or clients (client portal)
@@ -561,11 +561,11 @@ leads → notes, calls, meetings, tasks, follow-ups, stage history
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
 | Subtasks one level deep; clients are never assignees | Not recorded |
 | A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
-| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
+| No reminders or digests by email since 2026-12-08 | Removed, because they run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
 
 ## Gotchas
 
-- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or Vercel.
+- `client/bunfig.toml` sets `env = false`: only Vite reads `client/.env`. On the live site the values come from Vercel.
 - `server/bunfig.toml` also sets `env = false`, so lint and tests need no `.env`. `bun run dev` names the file itself (`--env-file=.env`); `bun run start` reads only the values that the host sets.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
