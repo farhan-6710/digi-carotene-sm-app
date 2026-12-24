@@ -1,7 +1,7 @@
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
 import { FOLLOW_UPS_PATH, LEADS_PATH, MEETINGS_PATH } from "@/constants/routes/crmRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
-import { SALES_REPORT_PATH } from "@/constants/routes/reportsRoutes";
+import { SALES_REPORT_PATH } from "@/constants/routes/analyticsReportsRoutes";
 import { AUDIT_LOG_PATH, CRM_SETTINGS_PATH, GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
 

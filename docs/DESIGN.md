@@ -146,7 +146,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ### StatusLabel
 
-- With steps: `<StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} needsYou={…} />`. The steps are in `POST_STEPS`, `TASK_STEPS` and `LEAD_STEPS`, in the constants of their areas.
+- With steps: `<StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} needsYou={…} />`. The steps are in `POST_STEPS` and `TASK_STEPS`, in the constants of their areas. The blocks of a lead show its win chance from the CRM settings, 20% for each block (`getLeadBlocks`).
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 - Task lists use `TaskStatusLabel` and `TaskPriorityText`; only High stands out.
@@ -235,7 +235,7 @@ The same as in DayFlow. A page opens at once, and its parts come in softly one a
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |
 
 - **Page:** `PageLayout` gives heading, description, actions, `tabs`, error and content. Without it, use `PageContent` with a `PageHeader`.
-- **Tabs of one area** have the same heading and one component: `TasksTabs`, `ProjectsTabs`, `LeadsTabs`, `ReportsTabs`, `SettingsTabs`, `GrowthTabs`. A tab that the person may not open is not shown.
+- **Tabs of one area** have the same heading and one component: `TasksTabs`, `ProjectsTabs`, `LeadsTabs`, `AnalyticsReportsTabs`, `SettingsTabs`, `GrowthTabs`. A tab that the person may not open is not shown.
 - **What you click to change the view never moves.** After a click, tabs and switches stand at the same place, so the next click needs no search. With `tabs`, `PageLayout` keeps the title and the actions in one row, then the tabs, then the description of the open tab. A `ViewSwitch` stands first in its row, on the left; what only one view has comes after it. A short list leaves no empty space below it: nothing is forced to the height of the screen. Arrows stand before the text they change.
 - **The tabs of one page have the same actions in the same place.** All three tabs of Tasks have a quick add line (on a phone a button) and the orange add button.
 - **Works from 330 px wide.** Every tab and choice is visible: tabs stand closer together and a switch goes to a second row (already in `PageTabs` and `ViewSwitch`). Never hide a choice behind sideways scrolling, nobody finds it. On a phone a secondary action next to a title is only its icon, with a name for screen readers. On the page of a plan, "Add content" stands in the title bar of the contents there, and "Add post" of a social media project beside the title of its posts. The main button of a card has its own row, the others stand two by two. The period of a report stands below the tabs, and on a client's project page above the numbers. A table of numbers scrolls inside its card, and its first column stays in place. A time stays together: `keepTimeTogether`. A chosen value in a picker is readable, or the picker gets its own row.

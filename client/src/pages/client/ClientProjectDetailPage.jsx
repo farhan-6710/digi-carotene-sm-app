@@ -7,15 +7,15 @@ import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
-import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
+import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import {
-  buildProjectCampaignAnalyticsPath,
-  buildProjectContentPerformancePath,
+  buildProjectAdsPath,
+  buildProjectSocialMediaPath,
 } from "@/utils/projects/projectGrowthPaths";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -48,11 +48,11 @@ export function ClientProjectDetailPage() {
 
   const { organic, ads, hasOrganic, hasAds } =
     useGrowthAccountsByClientId(clientId);
-  const contentPerformanceHref = hasOrganic
-    ? buildProjectContentPerformancePath("client", organic[0].id)
+  const socialMediaHref = hasOrganic
+    ? buildProjectSocialMediaPath("client", organic[0].id)
     : undefined;
-  const campaignAnalyticsHref = hasAds
-    ? buildProjectCampaignAnalyticsPath("client", ads[0].id)
+  const adsHref = hasAds
+    ? buildProjectAdsPath("client", ads[0].id)
     : undefined;
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
@@ -77,8 +77,8 @@ export function ClientProjectDetailPage() {
         actions={
           <>
             <ProjectGrowthNavButtons
-              contentPerformanceHref={contentPerformanceHref}
-              campaignAnalyticsHref={campaignAnalyticsHref}
+              socialMediaHref={socialMediaHref}
+              adsHref={adsHref}
             />
             <div className="max-sm:hidden">
               <PeriodPicker {...periodProps} size="default" />

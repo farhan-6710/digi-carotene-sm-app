@@ -201,7 +201,7 @@ It has no addresses of its own: each page loads what it shows with the same serv
 
 `GET /search?q=` answers `{ tasks, people, projects, clients, leads }`, a few of each, for the search in the header of the team portal. It reads as the signed-in user, so row level security leaves out what they may not see. Less than two letters finds nothing. The browser finds the pages itself, and in the client portal only those.
 
-## Dashboard and Reports
+## Dashboard and Analytics & Reports
 
 | Address | Does |
 |---------|------|
@@ -209,12 +209,12 @@ It has no addresses of its own: each page loads what it shows with the same serv
 | `GET /today/plans` | the member's own plans (all for an admin) with open contents or a coming shoot, with the approvals of each content |
 | `GET /today/shoots` | the member's own shoots of today (all for an admin) that are not cancelled |
 
-Everything else on the Dashboard, and all of Reports, counts and sorts what the other areas load, mostly `GET /posts?all=true`.
+Everything else on the Dashboard, and all of Analytics & Reports, counts and sorts what the other areas load, mostly `GET /posts?all=true`.
 
 - Each part of the Dashboard loads and fails on its own. A number that did not load shows "—", never 0.
 - A part that shows every post or project the member may open uses its own query key (`ALL_POSTS`, `ALL_SM_PROJECTS`), apart from the member's own list. Both start with the same word, so one refresh covers both.
 - The posts and team reports load their lists once. Changing the period loads nothing, and only a list that the open report needs can show an error.
-- The clients report is in its address, so it can be shared: `/team-portal/reports/clients?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
+- The clients report is in its address, so it can be shared: `/team-portal/analytics-reports/clients?from=2026-12-01&to=2026-12-31&status=posted,scheduled`. Only `from` means one day. The statuses filter what is already loaded.
 - Only a member who may read leads sees and loads the two lead cards ([CRM](#crm)). Everyone else gets cards about their own work, so every role has four (`DashboardNumbers`).
 - "Posts on time" (`utils/dashboard/postsOnTime.js`): a post is on time when it was posted on its planned day or before, so posting some minutes late does not count. A post of a past day that is not posted counts as not on time. This month is compared with the same days of the other month.
 - "What needs you" joins approvals, tasks, plans, posts and late follow-ups (`utils/dashboard/needsYou.js`). What stands there is not repeated in "Today".
@@ -335,7 +335,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 | `providers/` | React contexts and their providers |
 | `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
-- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `reports`, `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `crm`, `growth` and `site` have subfolders.
+- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics-reports`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `analytics-reports`, `crm`, `growth` and `site` have subfolders.
 - One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
@@ -381,7 +381,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Campaign, ad set and ad numbers | `services/growth/adNumbersService`; `filterDaysByRange` |
 | Instagram posts, followers and profiles | `services/growth/instagramService`; `toPostRow` and the totals in `utils/growth/content/instagramPostMetrics` |
 | Growth learning tabs | `LearningPageLayout` with a `level`; `loadLearning`, and `refreshBenchmarks` after a change, in `utils/growth/learning/` |
-| The client report as PDF | `utils/growth/reports/loadReportSection` |
+| The client report as PDF | `utils/analytics-reports/client-report/loadReportSection` |
 | Type several addresses or tags | `components/shared/TagInput` |
 | "Update numbers", with its progress window and message | `hooks/growth/shared/useAccountRefetch` with `GrowthRefetchModal`. The window alone: `useSyncProgress` |
 | Addresses of Growth pages, in both portals | `hooks/growth/shared/useGrowthPaths` |

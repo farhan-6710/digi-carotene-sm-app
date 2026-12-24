@@ -27,10 +27,10 @@ import {
   CLIENT_REPORT_PDF_PATH,
   CLIENTS_REPORT_PATH,
   POSTS_REPORT_PATH,
-  REPORTS_PATH,
+  ANALYTICS_REPORTS_PATH,
   SALES_REPORT_PATH,
   TEAM_REPORT_PATH,
-} from "@/constants/routes/reportsRoutes";
+} from "@/constants/routes/analyticsReportsRoutes";
 import {
   AUDIT_LOG_PATH,
   CONNECTED_ACCOUNTS_PATH,
@@ -77,6 +77,11 @@ export const OLD_ADDRESSES = [
   ["/team-portal/clients-management", CLIENTS_PATH],
   ["/team-portal/team-management", TEAM_PATH],
   ["/team-portal/profile", ACCOUNT_PATH],
+  ["/team-portal/reports/posts", POSTS_REPORT_PATH],
+  ["/team-portal/reports/clients", CLIENTS_REPORT_PATH],
+  ["/team-portal/reports/team", TEAM_REPORT_PATH],
+  ["/team-portal/reports/sales", SALES_REPORT_PATH],
+  ["/team-portal/reports/client-report", CLIENT_REPORT_PDF_PATH],
   ["/client-portal/dashboard", CLIENT_HOME],
   ["/client-portal/dev-projects", `${CLIENT_PROJECTS_PATH}/development`],
   ["/client-portal/other-projects", `${CLIENT_PROJECTS_PATH}/other`],
@@ -95,6 +100,7 @@ export const OLD_ADDRESSES_WITH_TABS = {
     newPath: POSTS_REPORT_PATH,
     tabs: { clients: CLIENTS_REPORT_PATH, employees: TEAM_REPORT_PATH, sales: SALES_REPORT_PATH },
   },
-  [REPORTS_PATH]: { newPath: CLIENTS_REPORT_PATH, tabs: {} },
+  "/team-portal/reports": { newPath: CLIENTS_REPORT_PATH, tabs: {} },
+  [ANALYTICS_REPORTS_PATH]: { newPath: POSTS_REPORT_PATH, tabs: {} },
   [SETTINGS_PATH]: { newPath: GENERAL_SETTINGS_PATH, tabs: { audit: AUDIT_LOG_PATH, crm: CRM_SETTINGS_PATH } },
 };

@@ -1,9 +1,9 @@
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { LEAD_STEPS } from "@/constants/crm/leadSteps";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { getLeadBlocks } from "@/utils/crm/leadBlocks";
 
-// The stage of a lead in words, with a bar that shows how far it is. needsYou: the lead waits for the person who is looking
+// The stage of a lead in words, with a bar that shows its win chance from the CRM settings. needsYou: the lead waits for the person who is looking
 export function LeadStageLabel({ stage, needsYou }) {
-  const { stageLabel } = useCrmConfig();
-  return <StatusLabel label={stageLabel(stage)} {...LEAD_STEPS[stage]} needsYou={needsYou} />;
+  const { stages, stageLabel } = useCrmConfig();
+  return <StatusLabel label={stageLabel(stage)} {...getLeadBlocks(stages, stage)} needsYou={needsYou} />;
 }
