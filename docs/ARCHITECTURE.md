@@ -341,7 +341,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
 - **Every address is built from `constants/routes/`,** never written by hand. The server knows only those that Pulse links to, in `assistantController`: change both together.
 - **An address never dies.** Emails, notifications and chats hold old ones. When an address changes, add the old one to `constants/routes/oldAddresses.js`: `OldAddressRedirect` opens the new one with the same id, filters and `#`. It runs only for addresses that no page has.
-- `brand_manifest.js` holds every brand value; app code imports `BRAND` from `@/constants/shared/brand`.
+- `client/brand_manifest.js` is the source of truth for the brand: name, contact, social links, logo files, SEO. Not for colours and fonts, which are in `index.css`. App code imports `BRAND` from `@/constants/shared/brand`. The server can't import it, because Render gives it only `server/`: it has the three values it needs in `server/lib/brand.js`, and `server/test/brand.test.js` fails when they differ.
 
 | Path | Portal | Pages |
 |------|--------|------|
@@ -353,7 +353,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 
 ## Use these before writing your own
 
-`index.html` holds the title, description and link preview, filled from `BRAND.seo` by the plugin in `vite.config.js`. Every address gets this file, so it never names a client and has no `og:url`. `main.jsx` sets the short title of the tab, and `usePageInfo` the title of a page.
+`index.html` holds the title, description and link preview, filled from the brand manifest by the plugin in `vite.config.js`. Every address gets this file, so it never names a client and has no `og:url`. `main.jsx` sets the short title of the tab, and `usePageInfo` the title of a page.
 
 UI components: [DESIGN.md](./DESIGN.md).
 

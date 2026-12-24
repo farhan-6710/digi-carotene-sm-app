@@ -4,7 +4,7 @@ function digitsOnly(value) {
   return value.replace(/\D/g, "");
 }
 
-// Contact details derived from `BRAND.contact` / `BRAND.siteUrl`.
+// The contact details of the brand manifest, with their links
 export const companyContact = {
   phone: BRAND.contact.phone,
   phoneHref: `tel:+${digitsOnly(BRAND.contact.phone)}`,
@@ -14,5 +14,5 @@ export const companyContact = {
   emailHref: `mailto:${BRAND.contact.email}`,
   address: BRAND.contact.address,
   hours: BRAND.contact.hours,
-  domain: new URL(BRAND.siteUrl).host,
+  domain: BRAND.domain,
 };

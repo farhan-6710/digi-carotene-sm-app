@@ -1,9 +1,7 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
-import { BRAND } from "@/constants/shared/brand";
-
-// A PDF cannot read the colours of index.css. These are the greys of the light theme
-const COLORS = { brand: BRAND.colors.light.primary, text: "#1a2a2e", muted: "#5c6b6f", line: "#dce4e6" };
+// A PDF cannot read the colours of index.css. These are the teal of the logo and the greys of the light theme
+const COLORS = { brand: "#028595", text: "#1a2a2e", muted: "#5c6b6f", line: "#dce4e6" };
 
 // Never set a line height on the page: react-pdf applies it twice to the page number, which then disappears
 export const reportPdfStyles = StyleSheet.create({

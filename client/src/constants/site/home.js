@@ -1,7 +1,9 @@
 import { CalendarDays, Camera, ChartLine } from "lucide-react";
 
+import { BRAND } from "@/constants/shared/brand";
+
 export const HOME_HERO = {
-  eyebrow: "Digital marketing agency in Hyderabad",
+  eyebrow: BRAND.tagline,
   title: "Your social media, content and ads, run by one team",
   text: "We plan, shoot and publish for your brand, run your ads and show you the results. You approve the content before we shoot it.",
   audience: "For local brands that start on social media, and for companies with several channels.",

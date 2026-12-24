@@ -34,7 +34,7 @@ In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), 
 
 ## Tokens
 
-They are in `client/src/index.css`, for light and dark. The brand colours and the font are also in `client/brand_manifest.js`: change both together. Components never use a fixed colour, such as `amber-500` or a hex value. The only exception is the colours of the social platforms.
+They are in `client/src/index.css`, for light and dark. The exact logo teal is also in `index.html` (the browser bar on a phone) and `reportPdfStyles.js` (the PDF), which can't read the tokens. Components never use a fixed colour, such as `amber-500` or a hex value. The only exception is the colours of the social platforms.
 
 | Token | Use |
 |-------|-----|

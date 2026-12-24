@@ -89,7 +89,7 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 
 ```
 client/               the app, with its own package.json
-  brand_manifest.js   brand values
+  brand_manifest.js   name, contact, social links, logo files, SEO
   brand/              the logo all other logo files are made from
   public/             logos, icons and the pictures of empty screens, copied into the build as is
   src-tauri/icons/    icons for the later desktop app

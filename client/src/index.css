@@ -8,7 +8,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The brand colours are also in brand_manifest.js: change both together. What each token is for: docs/DESIGN.md */
+/* Every colour of the app. The exact logo teal (#028595) is also in index.html and reportPdfStyles.js, which can't read these.
+   What each token is for: docs/DESIGN.md */
 :root {
   /* The brand teal, for buttons, bars, lines and the focus ring. One step darker than the logo, so that white text on it is readable */
   --primary: #027482;
