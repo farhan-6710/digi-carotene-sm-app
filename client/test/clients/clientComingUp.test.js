@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { countLatePosts, getComingUp } from "@/utils/clients/clientComingUp";
+import { getComingUp } from "@/utils/clients/clientComingUp";
 
 const today = "2026-12-23";
 const posts = [
@@ -17,8 +17,4 @@ const plans = [
 
 test("posts that are not posted and shoots stand together by date, from today on", () => {
   expect(getComingUp(posts, plans, today).map((item) => item.id)).toEqual(["today", "shoot", "later"]);
-});
-
-test("a post is late when its day has passed and it is not posted. One without a day is not late", () => {
-  expect(countLatePosts(posts, today)).toBe(1);
 });

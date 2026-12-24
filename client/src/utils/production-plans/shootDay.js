@@ -15,3 +15,9 @@ export function daysAwayText(day, now = new Date()) {
   const names = { "-1": "Yesterday", 0: "Today", 1: "Tomorrow" };
   return names[days] ?? (days > 0 ? `In ${days} days` : `${-days} days ago`);
 }
+
+// The shoot of a plan in one line: "Shoot Sat, Dec 26, in 3 days"
+export function getShootText(plan, now = new Date()) {
+  if (!plan.shoot_date) return "No shoot date yet";
+  return `Shoot ${formatShootDay(plan.shoot_date, now)}, ${daysAwayText(plan.shoot_date, now).toLowerCase()}`;
+}

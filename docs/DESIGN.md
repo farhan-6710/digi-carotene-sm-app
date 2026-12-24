@@ -155,9 +155,16 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ### Pages of one record
 
-- Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More". On a phone both are icons beside the name, and the Tasks button of a member is in "More".
-- The share link stands with the other actions of a project or plan.
-- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
+Every page of one record has the same order, so a person always knows where to look:
+
+1. **Who or what it is:** `PageHeader` with a `picture` (`PersonAvatar` for a person or client, `RecordPicture` with an icon for the rest, not on a phone), the name, and one line below it with the status and the client. Edit is a white button, Share stands beside it, and Delete is in "More". On a phone they are icons beside the name.
+2. **How to reach them** (leads, clients, team members): `ContactButtons`.
+3. **How it goes:** `StatsCards`, or for a post `PostProgressCard` with its four steps.
+4. **The work** on the left, first what has to be done. **`DetailsCard`** on the right, or below the work on a small screen: the quiet facts, each with an icon. No wall of facts above the work.
+
+- `DetailPageSkeleton` needs `hasPicture` for these pages.
+- A social media project shows its posts, tasks and chat one at a time (`ProjectTabs`), in the address as `?tab=`. A link to a message opens the chat, and what was typed there stays when another part opens.
+- Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
 
@@ -194,7 +201,6 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
 - **Dashboard:** numbers on plain cards, with icons teal and orange in turns, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late. The whole row is a link, with its name and an arrow on the right, on a phone only the arrow. A button stands there only when it does something right here, such as Approve. It is the only page whose title is a greeting.
-- **Details of a record:** a card with its title, then rows with label and value.
 - **Account** (both portals): `AccountPersonCard`, then cards with label and value (`AccountCard`). Only facts from the data.
 - **Pages outside the portals:** `LogoPage` (the logo and a card in the middle). A message for a whole page is a `MessageCard`. `LogoRings` is decoration. `usePageInfo` sets the title and description of the tab.
 - **Words for a client:** statuses come from `clientStatusWords.js`, with the same bar as for the team, and orange stands only on what waits for the client. A plan says "Ask for a change" instead of "Reject", and "We are checking it" while only the team has to answer (`isClient` in `planAccess.js`).

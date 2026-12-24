@@ -1,13 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
+import { FolderKanban } from "lucide-react";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { SharedProjectFacts } from "@/components/share/SharedProjectFacts";
+import { SharedProjectDetailsCard } from "@/components/share/SharedProjectDetailsCard";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
@@ -27,7 +29,7 @@ export function SharedProjectPage() {
   const reload = () => void shared.refetch();
   usePageInfo(shared.data?.project.project_name ?? "Shared project");
 
-  if (shared.isPending) return <DetailPageSkeleton hasNumbers />;
+  if (shared.isPending) return <DetailPageSkeleton hasFacts={false} hasPicture hasNumbers />;
 
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {
@@ -44,13 +46,18 @@ export function SharedProjectPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={FolderKanban} />}
         heading={project.project_name}
         description="The social media posts of this project, and how far each one is. You can only read this page."
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <SharedProjectFacts project={project} />
       <StatsCards cards={buildSharedPostCards(posts)} />
-      <ProjectPostsTable posts={posts} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="min-w-0">
+          <ProjectPostsTable posts={posts} />
+        </div>
+        <SharedProjectDetailsCard project={project} />
+      </div>
     </PageContent>
   );
 }

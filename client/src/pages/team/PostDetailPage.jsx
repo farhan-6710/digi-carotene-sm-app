@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
-import { Pencil } from "lucide-react";
+import { Building2, CalendarPlus, FileText, FolderKanban, Link2, Pencil, Share2 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
-import { DetailsCard } from "@/components/clients/DetailsCard";
+import { DetailsCard } from "@/components/shared/DetailsCard";
 import { PageContent } from "@/components/layout/PageContent";
 import { PostContent } from "@/components/posts/PostContent";
-import { PostFacts } from "@/components/posts/PostFacts";
 import { PostFormSheet } from "@/components/posts/PostFormSheet";
 import { PostLinksList } from "@/components/posts/PostLinksList";
 import { PostMoreMenu } from "@/components/posts/PostMoreMenu";
+import { PostProgressCard } from "@/components/posts/PostProgressCard";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { Button } from "@/components/ui/button";
+import { postTypeLabels } from "@/constants/posts/postsManagement";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -26,7 +28,7 @@ import { getPostTitle } from "@/utils/posts/postNames";
 import { toDayAndTimeText } from "@/utils/posts/plannedText";
 import { goBack } from "@/utils/shared/goBack";
 
-// One post: its status and dates, what to make, and where it belongs
+// One post: how far it is, what to make, and where it belongs
 export function PostDetailPage() {
   const { postId } = useParams();
   const navigate = useNavigate();
@@ -51,7 +53,7 @@ export function PostDetailPage() {
     },
   };
 
-  if (postQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (postQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
 
   if (!post) {
     return (
@@ -62,25 +64,29 @@ export function PostDetailPage() {
     );
   }
 
+  const projectLink = (
+    <Link to={buildProjectDetailPath(post.project_id)} className="text-primary hover:underline">
+      {post.project_name?.trim() || "Project"}
+    </Link>
+  );
   const details = [
-    { label: "Client", value: post.client_name?.trim() || "—" },
+    { label: "Client", value: post.client_name?.trim() || "—", icon: Building2 },
+    { label: "Project", value: projectLink, icon: FolderKanban },
+    { label: "Platforms", value: (post.socials ?? []).join(", ") || "No platform yet", icon: Share2 },
     {
-      label: "Project",
-      value: (
-        <Link to={buildProjectDetailPath(post.project_id)} className="text-primary hover:underline">
-          {post.project_name?.trim() || "Project"}
-        </Link>
-      ),
+      label: "Where to see it",
+      value: <PostLinksList links={listPostLinks(post.socials ?? [], post.post_links ?? {})} />,
+      icon: Link2,
     },
-    { label: "Where to see it", value: <PostLinksList links={listPostLinks(post.socials ?? [], post.post_links ?? {})} /> },
-    { label: "Added", value: toDayAndTimeText(post.created_at) },
+    { label: "Added", value: toDayAndTimeText(post.created_at), icon: CalendarPlus },
   ];
 
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={FileText} />}
         heading={getPostTitle(post)}
-        description={post.client_name ?? post.project_name}
+        description={[postTypeLabels[post.post_type], post.client_name ?? post.project_name].filter(Boolean).join(" · ")}
         back={back}
         oneSmallAction
         actions={
@@ -98,10 +104,11 @@ export function PostDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
 
-      <PostFacts post={post} canUpdate={canUpdate} />
-
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <PostContent content={buildPostContentView(post, post.plan_content)} />
+        <div className="min-w-0 space-y-6">
+          <PostProgressCard post={post} canUpdate={canUpdate} />
+          <PostContent content={buildPostContentView(post, post.plan_content)} />
+        </div>
         <DetailsCard details={details} />
       </div>
 

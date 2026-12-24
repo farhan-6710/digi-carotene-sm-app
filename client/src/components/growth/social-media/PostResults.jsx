@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 
-import { DetailsCard } from "@/components/clients/DetailsCard";
+import { DetailsCard } from "@/components/shared/DetailsCard";
 import { KeyFacts } from "@/components/shared/KeyFacts";
 import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal";
 import { PostPicture } from "@/components/growth/social-media/PostPicture";

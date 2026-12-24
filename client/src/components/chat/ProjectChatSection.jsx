@@ -19,8 +19,9 @@ import {
 } from "@/services/chat/projectMessagesService";
 import { canUseProjectChat, getProjectChatPeople } from "@/utils/chat/projectChatAccess";
 
-// The chat on the page of a social media project. Only its own people see it
-export function ProjectChatSection({ project, teamMembers }) {
+// The chat on the page of a social media project. Only its own people see it.
+// isShown: false while another tab is open. It stays here then, so what was typed is not lost
+export function ProjectChatSection({ project, teamMembers, isShown }) {
   const queryClient = useQueryClient();
   const { teamMemberId, clientId, teamRole } = useAuth();
   const [saveError, setSaveError] = useState(null);
@@ -33,7 +34,7 @@ export function ProjectChatSection({ project, teamMembers }) {
     enabled: canUseChat,
   });
 
-  const { chatRef, messageId } = useLinkedMessage(messages.isSuccess);
+  const { chatRef, messageId } = useLinkedMessage(messages.isSuccess && isShown);
 
   const people = useMemo(
     () => getProjectChatPeople({ project, teamMembers, readerId: teamMemberId ?? clientId }),
@@ -55,7 +56,7 @@ export function ProjectChatSection({ project, teamMembers }) {
     setError: setSaveError,
   });
 
-  if (!canUseChat) return null;
+  if (!canUseChat || !isShown) return null;
   if (messages.isPending) {
     return (
       <div className="raised-card">

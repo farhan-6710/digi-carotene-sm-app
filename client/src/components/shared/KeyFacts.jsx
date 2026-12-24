@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/shared/FadeIn";
 
-// The most important facts of a client or team member, side by side under the name.
+// The most important facts of a record, side by side under the name, such as those of a task.
 // facts: { label, value, hint, action }. action: a button that belongs to the fact
 export function KeyFacts({ facts }) {
   return (

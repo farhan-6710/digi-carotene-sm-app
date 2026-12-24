@@ -1,42 +1,41 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
+import { FolderKanban } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { PageContent } from "@/components/layout/PageContent";
 import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
-import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
 import { ProjectSocialsFormSheet } from "@/components/projects/ProjectSocialsFormSheet";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { ProjectTitleLine } from "@/components/projects/ProjectTitleLine";
 import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
 import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaProjectFormSheet";
-import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { deleteProject } from "@/services/projects/projectsService";
-import { createProjectShareLink } from "@/services/share/shareService";
 import { buildMonthCards } from "@/utils/projects/projectNumbers";
-import { canGenerateShareLink } from "@/utils/share/shareAccess";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
 
-// One social media project: its facts, how the month goes, posts, tasks and chat
+// One social media project: how the month goes, its posts, tasks and chat, and its details
 export function ProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId } = useAuth();
   const { can, canFullyEditProject, seesAllProjects } = usePermissions();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
@@ -49,9 +48,7 @@ export function ProjectDetailPage() {
   const project = detail.data?.project;
   const error = detail.error?.message;
 
-  if (detail.isPending) {
-    return <DetailPageSkeleton back={back} hasNumbers />;
-  }
+  if (detail.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   // A task can make a project readable for someone who does not work on it. This page is only for its own people
   const canViewProject =
@@ -75,19 +72,14 @@ export function ProjectDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={FolderKanban} />}
         heading={project.project_name}
+        description={<ProjectTitleLine project={project} />}
         back={back}
         oneSmallAction
         actions={
           <SocialMediaProjectActions
             project={project}
-            shareButton={
-              <ShareLinkButton
-                canShare={canGenerateShareLink(teamRole, teamMemberId, project.manager_id)}
-                createShareLink={() => createProjectShareLink(project.id)}
-                buildPath={buildSharedProjectPath}
-              />
-            }
             onEdit={() => setIsFormOpen(true)}
             onDelete={() => setIsDeleteOpen(true)}
           />
@@ -96,11 +88,16 @@ export function ProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
-      <ProjectFacts project={project} teamMembers={detail.data.teamMembers} isTeamView />
       {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
-      {canSeePosts ? <ProjectPostsSection project={project} posts={posts} /> : null}
-      <ProjectTasksSection projectId={project.id} projectKind="sm" />
-      <ProjectChatSection key={project.id} project={project} teamMembers={detail.data.teamMembers} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <ProjectTabs
+          project={project}
+          teamMembers={detail.data.teamMembers}
+          posts={canSeePosts ? <ProjectPostsSection project={project} posts={posts} /> : null}
+          tasks={can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
+        />
+        <ProjectDetailsCard project={project} teamMembers={detail.data.teamMembers} />
+      </div>
 
       <AnimatePresence>
         {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

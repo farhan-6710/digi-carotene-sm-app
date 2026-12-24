@@ -12,8 +12,3 @@ export function getComingUp(posts, plans, today) {
 
   return [...nextPosts, ...nextShoots].sort((a, b) => a.date.localeCompare(b.date)).slice(0, COMING_UP_LIMIT);
 }
-
-// How many posts should be out by now, but are not
-export function countLatePosts(posts, today) {
-  return posts.filter((post) => post.status !== "posted" && post.to_be_posted_date < today).length;
-}

@@ -1,4 +1,4 @@
-import { DetailsCard } from "@/components/clients/DetailsCard";
+import { DetailsCard } from "@/components/shared/DetailsCard";
 import { GrowthSpendChart } from "@/components/growth/charts/GrowthSpendChart";
 import { AdCreativeCard } from "@/components/growth/detail/AdCreativeCard";
 import { AdsetAudienceCard } from "@/components/growth/detail/AdsetAudienceCard";

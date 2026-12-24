@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
+import { Clapperboard } from "lucide-react";
 import { useParams } from "react-router";
 
 import { ClientPlanHelp } from "@/components/client-portal/ClientPlanHelp";
 import { PageContent } from "@/components/layout/PageContent";
+import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
-import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
+import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -30,7 +33,7 @@ export function ClientProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   if (!plan || !clientId || plan.client_id !== clientId) {
     return (
@@ -44,13 +47,19 @@ export function ClientProductionPlanDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={Clapperboard} />}
         heading={plan.plan_name}
-        description={<ClientPlanHelp />}
+        description={<ClientPlanHelp plan={plan} />}
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ProductionPlanSummaryCard plan={plan} />
-      <ProductionPlanContentsList plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
+      <PlanWaitingCards contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="min-w-0">
+          <ProductionPlanContentsList plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
+        </div>
+        <ProductionPlanDetailsCard plan={plan} />
+      </div>
     </PageContent>
   );
 }

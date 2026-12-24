@@ -1,14 +1,15 @@
 import { useState } from "react";
 
 import { ConvertedLeadNotice } from "@/components/leads/ConvertedLeadNotice";
-import { LeadContacts } from "@/components/leads/LeadContacts";
 import { LeadDealCard } from "@/components/leads/LeadDealCard";
 import { LeadDetailsCard } from "@/components/leads/LeadDetailsCard";
 import { LeadNextStepCard } from "@/components/leads/LeadNextStepCard";
 import { LeadPageForms } from "@/components/leads/LeadPageForms";
 import { LeadMoreMenu } from "@/components/leads/LeadMoreMenu";
 import { LeadTimeline } from "@/components/leads/LeadTimeline";
+import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
@@ -38,13 +39,14 @@ export function LeadPageContent({ data, back }) {
     <>
       <div className="space-y-4">
         <PageHeader
+          picture={<PersonAvatar name={lead.name} className="size-13 text-base" />}
           heading={lead.name}
           description={[lead.company, picklistLabel("city", lead.city)].filter(Boolean).join(" · ")}
           back={back}
           oneSmallAction
           actions={<LeadMoreMenu lead={lead} onOpen={setOpenPart} />}
         />
-        <LeadContacts lead={lead} />
+        <ContactButtons phone={lead.phone} email={lead.email} website={lead.website} />
       </div>
       {isConverted ? <ConvertedLeadNotice lead={lead} /> : null}
 

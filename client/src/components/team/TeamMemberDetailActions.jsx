@@ -35,7 +35,7 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
         </Button>
       ) : null}
       {can("team.update") ? (
-        <Button type="button" onClick={onEdit}>
+        <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
           <span className="sr-only sm:not-sr-only">Edit</span>
         </Button>
