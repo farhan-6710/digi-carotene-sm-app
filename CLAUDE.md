@@ -2,7 +2,7 @@
 
 Team and client portal for a digital marketing agency. React 19, Vite, Supabase, shadcn/ui, Bun.
 
-Two plain JavaScript apps: `client/` (React, axios, TanStack Query) and `server/` (Express). Every area goes through the server; the client never talks to Supabase. Work on the `dev` branch. Do not merge it into `main` before the [switch to the `dc_` tables](docs/DEPLOY.md#the-switch-to-the-dc_-tables). The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
+Two plain JavaScript apps: `client/` (React, axios, TanStack Query) and `server/` (Express). Every area goes through the server; the client never talks to Supabase. Work on the `dev` branch. The reference for every pattern is the owner's DayFlow project, next to this one in `my-work/my-projects/dayflow` (`apps/web`).
 
 @docs/RULES.md
 
