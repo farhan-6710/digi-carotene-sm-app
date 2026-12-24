@@ -37,11 +37,13 @@ describe("an old address", () => {
   });
 
   test("with a ?tab= opens the page of that tab", () => {
-    expect(open("/team-portal/analytics")).toBe("/team-portal/reports/posts");
-    expect(open("/team-portal/analytics?tab=sales&month=2")).toBe("/team-portal/reports/sales?month=2");
+    expect(open("/team-portal/analytics")).toBe("/team-portal/analytics-reports/posts");
+    expect(open("/team-portal/analytics?tab=sales&month=2")).toBe("/team-portal/analytics-reports/sales?month=2");
+    expect(open("/team-portal/analytics-reports")).toBe("/team-portal/analytics-reports/posts");
+    expect(open("/team-portal/reports/clients?from=2026-12-01")).toBe("/team-portal/analytics-reports/clients?from=2026-12-01");
     expect(open("/team-portal/settings?tab=audit")).toBe("/team-portal/settings/audit-log");
     expect(open("/team-portal/settings")).toBe("/team-portal/settings/general");
-    expect(open("/team-portal/reports")).toBe("/team-portal/reports/clients");
+    expect(open("/team-portal/reports")).toBe("/team-portal/analytics-reports/clients");
   });
 
   test.each(OLD_ADDRESSES)("%s leads to a page that exists", (oldPath) => {
@@ -56,10 +58,10 @@ describe("an old address", () => {
 
 test("sales roles reach the same pages through old addresses as before, and no others", () => {
   const isAllowed = (address) => isPathAllowedForSalesRole(open(address).split("?")[0]);
-  for (const address of ["/crm/today", "/crm/leads/1", "/crm/board", "/crm/overview", "/crm/settings", "/tasks-management", "/profile", "/post-approvals", "/settings"]) {
+  for (const address of ["/crm/today", "/crm/leads/1", "/crm/board", "/crm/overview", "/reports/sales", "/crm/settings", "/tasks-management", "/profile", "/post-approvals", "/settings"]) {
     expect(isAllowed(`/team-portal${address}`), address).toBe(true);
   }
-  for (const address of ["/home", "/today", "/posts-management", "/analytics", "/reports", "/clients-management", "/growth-and-analytics", "/projects-management"]) {
+  for (const address of ["/home", "/today", "/posts-management", "/analytics", "/reports", "/reports/clients", "/clients-management", "/growth-and-analytics", "/projects-management"]) {
     expect(isAllowed(`/team-portal${address}`), address).toBe(false);
   }
 });

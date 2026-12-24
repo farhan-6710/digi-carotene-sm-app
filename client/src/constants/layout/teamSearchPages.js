@@ -12,7 +12,7 @@ import {
   CLIENTS_REPORT_PATH,
   SALES_REPORT_PATH,
   TEAM_REPORT_PATH,
-} from "@/constants/routes/reportsRoutes";
+} from "@/constants/routes/analyticsReportsRoutes";
 import { AUDIT_LOG_PATH, CONNECTED_ACCOUNTS_PATH, CRM_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { SOCIAL_MEDIA_POSTS_PATH } from "@/constants/routes/socialMediaRoutes";
 import { ALL_TASKS_PATH, TODOS_PATH } from "@/constants/routes/tasksRoutes";

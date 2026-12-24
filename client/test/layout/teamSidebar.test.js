@@ -15,14 +15,14 @@ const linksOf = (role) => getTeamSidebar(permissionsOf(role), 3).flatMap((group)
 const labelsOf = (role) => linksOf(role).map((link) => link.label);
 const pagesOf = (role) => getTeamSearchPages(permissionsOf(role)).map((page) => page.to);
 
-const DELIVERY = ["Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Reports", "Settings"];
-const SALES = ["Tasks", "Follow-ups", "Leads", "Meetings", "Reports", "Settings"];
+const DELIVERY = ["Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Analytics & Reports", "Settings"];
+const SALES = ["Tasks", "Follow-ups", "Leads", "Meetings", "Analytics & Reports", "Settings"];
 
 describe("the sidebar", () => {
   test("an admin sees 15 links under six headings", () => {
     expect(labelsOf("admin")).toEqual([
       "Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Clients", "Projects", "Follow-ups", "Leads", "Meetings",
-      "Social media", "Ads", "Reports", "Team", "Settings",
+      "Social media", "Ads", "Analytics & Reports", "Team", "Settings",
     ]);
     const headings = getTeamSidebar(permissionsOf("admin"), 0).map((group) => group.heading);
     expect(headings).toEqual(["", "Content", "Clients", "Sales", "Results", "Agency"]);
@@ -34,7 +34,7 @@ describe("the sidebar", () => {
 
   test.each(["sales_manager", "sales_executive"])("%s sees tasks, sales and the sales report", (role) => {
     expect(labelsOf(role)).toEqual(SALES);
-    expect(linksOf(role).find((link) => link.label === "Reports").to).toBe("/team-portal/reports/sales");
+    expect(linksOf(role).find((link) => link.label === "Analytics & Reports").to).toBe("/team-portal/analytics-reports/sales");
   });
 
   test("the overdue follow-ups are counted on their link only", () => {
@@ -52,9 +52,9 @@ describe("the sidebar", () => {
   });
 });
 
-test("a link is open for all pages below it, and Reports for each report", () => {
-  const link = { to: "/team-portal/reports/posts", area: "/team-portal/reports" };
-  expect(isLinkOpen(link, "/team-portal/reports/sales")).toBe(true);
+test("a link is open for all pages below it, and Analytics & Reports for each report", () => {
+  const link = { to: "/team-portal/analytics-reports/posts", area: "/team-portal/analytics-reports" };
+  expect(isLinkOpen(link, "/team-portal/analytics-reports/sales")).toBe(true);
   expect(isLinkOpen({ to: "/team-portal/leads" }, "/team-portal/leads/12")).toBe(true);
   expect(isLinkOpen({ to: "/team-portal/tasks" }, "/team-portal/tasksx")).toBe(false);
 });

@@ -9,7 +9,7 @@ import { FOLLOW_UPS_PATH, LEADS_PATH, MEETINGS_PATH } from "@/constants/routes/c
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { POSTS_REPORT_PATH, REPORTS_PATH, SALES_REPORT_PATH } from "@/constants/routes/reportsRoutes";
+import { POSTS_REPORT_PATH, ANALYTICS_REPORTS_PATH, SALES_REPORT_PATH } from "@/constants/routes/analyticsReportsRoutes";
 import { GENERAL_SETTINGS_PATH, SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { ADS_PATH, SOCIAL_MEDIA_PATH } from "@/constants/routes/socialMediaRoutes";
@@ -54,8 +54,8 @@ export const TEAM_SIDEBAR = [
     links: [
       { label: "Social media", to: SOCIAL_MEDIA_PATH, Icon: ChartColumn, needs: "projects.read", words: "growth overview" },
       { label: "Ads", to: ADS_PATH, Icon: Megaphone, needs: "projects.read", words: "campaign analytics growth" },
-      { label: "Reports", to: POSTS_REPORT_PATH, area: REPORTS_PATH, Icon: FileChartColumn, needs: "projects.read", words: "analytics" },
-      { label: "Reports", to: SALES_REPORT_PATH, area: REPORTS_PATH, Icon: FileChartColumn, onlySales: true, words: "sales crm overview" },
+      { label: "Analytics & Reports", to: POSTS_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, needs: "projects.read", words: "posts report" },
+      { label: "Analytics & Reports", to: SALES_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, onlySales: true, words: "sales crm overview" },
     ],
   },
   {

@@ -3,7 +3,7 @@ import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermissions } from "@/hooks/shared/usePermissions";
-import { filterPostsByDateRange } from "@/utils/analytics/analyticsFilterUtils";
+import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
 import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
 
 // The posts of a social media project in the chosen period, the next one on top. A row opens the post

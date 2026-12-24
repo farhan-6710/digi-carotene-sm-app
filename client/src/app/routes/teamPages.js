@@ -17,7 +17,7 @@ export const LeadDetailPage = lazyRoutePage(() => import("@/pages/crm/LeadDetail
 export const CrmSettingsPage = lazyRoutePage(() => import("@/pages/crm/CrmSettingsPage"), "CrmSettingsPage");
 export const LeadsBoardPage = lazyRoutePage(() => import("@/pages/crm/LeadsBoardPage"), "LeadsBoardPage");
 export const MeetingsPage = lazyRoutePage(() => import("@/pages/crm/MeetingsPage"), "MeetingsPage");
-export const SalesReportPage = lazyRoutePage(() => import("@/pages/crm/SalesReportPage"), "SalesReportPage");
+export const SalesReportPage = lazyRoutePage(() => import("@/pages/analytics-reports/SalesReportPage"), "SalesReportPage");
 export const FollowUpsPage = lazyRoutePage(() => import("@/pages/crm/FollowUpsPage"), "FollowUpsPage");
 export const ProductionPlansPage = lazyRoutePage(() => import("@/pages/team/ProductionPlansPage"), "ProductionPlansPage");
 export const ProductionPlanDetailPage = lazyRoutePage(() => import("@/pages/team/ProductionPlanDetailPage"), "ProductionPlanDetailPage");
@@ -33,12 +33,12 @@ export const ClientsPage = lazyRoutePage(() => import("@/pages/team/ClientsPage"
 export const ClientDetailPage = lazyRoutePage(() => import("@/pages/team/ClientDetailPage"), "ClientDetailPage");
 export const TeamPage = lazyRoutePage(() => import("@/pages/team/TeamPage"), "TeamPage");
 export const TeamMemberDetailPage = lazyRoutePage(() => import("@/pages/team/TeamMemberDetailPage"), "TeamMemberDetailPage");
-export const PostsReportPage = lazyRoutePage(() => import("@/pages/team/PostsReportPage"), "PostsReportPage");
-export const ClientsReportPage = lazyRoutePage(() => import("@/pages/team/ClientsReportPage"), "ClientsReportPage");
+export const PostsReportPage = lazyRoutePage(() => import("@/pages/analytics-reports/PostsReportPage"), "PostsReportPage");
+export const ClientsReportPage = lazyRoutePage(() => import("@/pages/analytics-reports/ClientsReportPage"), "ClientsReportPage");
 export const AccountPage = lazyRoutePage(() => import("@/pages/team/AccountPage"), "AccountPage");
 export const GeneralSettingsPage = lazyRoutePage(() => import("@/pages/team/GeneralSettingsPage"), "GeneralSettingsPage");
 export const TodosPage = lazyRoutePage(() => import("@/pages/team/TodosPage"), "TodosPage");
 export const AuditLogPage = lazyRoutePage(() => import("@/pages/team/AuditLogPage"), "AuditLogPage");
-export const TeamReportPage = lazyRoutePage(() => import("@/pages/team/TeamReportPage"), "TeamReportPage");
-export const ClientReportPdfPage = lazyRoutePage(() => import("@/pages/growth/ClientReportPdfPage"), "ClientReportPdfPage");
+export const TeamReportPage = lazyRoutePage(() => import("@/pages/analytics-reports/TeamReportPage"), "TeamReportPage");
+export const ClientReportPdfPage = lazyRoutePage(() => import("@/pages/analytics-reports/ClientReportPdfPage"), "ClientReportPdfPage");
 export const ConnectedAccountsPage = lazyRoutePage(() => import("@/pages/growth/ConnectedAccountsPage"), "ConnectedAccountsPage");

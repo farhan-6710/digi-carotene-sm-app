@@ -13,7 +13,7 @@ const crmRoutes = [
   { path: "leads/board", element: <P.LeadsBoardPage /> },
   { path: "leads/:leadId", element: <P.LeadDetailPage /> },
   { path: "meetings", element: <P.MeetingsPage /> },
-  { path: "reports/sales", element: <P.SalesReportPage /> },
+  { path: "analytics-reports/sales", element: <P.SalesReportPage /> },
   { path: "settings/crm", element: <P.CrmSettingsPage /> },
 ];
 
@@ -21,7 +21,7 @@ const crmRoutes = [
 const pulseRoutes = [
   { path: "social-media", children: socialMediaRoutes },
   { path: "ads", children: adsRoutes },
-  { path: "reports/client-report", element: <P.ClientReportPdfPage /> },
+  { path: "analytics-reports/client-report", element: <P.ClientReportPdfPage /> },
   { path: "settings/connected-accounts", element: <P.ConnectedAccountsPage /> },
 ];
 
@@ -50,9 +50,9 @@ const teamPageRoutes = [
   { path: "projects/other", element: <P.OtherProjectsPage /> },
   { path: "projects/other/:projectId", element: <P.OtherProjectDetailPage /> },
   { path: "projects/:projectId", element: <P.ProjectDetailPage /> },
-  { path: "reports/posts", element: <P.PostsReportPage /> },
-  { path: "reports/clients", element: <P.ClientsReportPage /> },
-  { path: "reports/team", element: <P.TeamReportPage /> },
+  { path: "analytics-reports/posts", element: <P.PostsReportPage /> },
+  { path: "analytics-reports/clients", element: <P.ClientsReportPage /> },
+  { path: "analytics-reports/team", element: <P.TeamReportPage /> },
   { path: "team", element: <P.TeamPage /> },
   { path: "team/:memberId", element: <P.TeamMemberDetailPage /> },
   { path: "settings/general", element: <P.GeneralSettingsPage /> },

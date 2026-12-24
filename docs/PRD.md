@@ -31,7 +31,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Follow-ups, Leads, Meetings | `follow-ups`, `leads`, `leads/board`, `meetings` | the sales CRM, below |
 | Social media | `social-media`, `social-media/posts` | numbers of Instagram and Facebook, assistant (Pulse) |
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
-| Reports | `reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
+| Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
