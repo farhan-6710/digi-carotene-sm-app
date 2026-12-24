@@ -7,7 +7,7 @@ The rules for every screen of both portals and the website. Code structure: [ARC
 Small text, soft corners and a lot of quiet space. The cut lines of the logo come back in the progress bars.
 
 - **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
-- **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
+- **The cut bar:** progress is a bar cut into blocks (`StatusLabel`, and `CutProgressBar` over the full width while numbers load). The status is always written next to it.
 - **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card, except the number cards. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar and the initials of a person.

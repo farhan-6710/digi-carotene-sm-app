@@ -1,59 +1,40 @@
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { CutProgressBar } from "@/components/growth/shared/CutProgressBar";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
-// The progress window while the numbers of an account are loaded again
-export function GrowthRefetchModal({
-  open,
-  percent,
-  label,
-  onCancel,
-  footnote,
-  title = "Updating the numbers",
-  description = "The last 90 days are loaded again. This can take a few minutes. Keep this tab open.",
-  cancelLabel = "Cancel",
-}) {
+// The progress window while the numbers of an account are loaded again: how far it is, and what it does now.
+// Only Cancel closes it. footnote: one more line about these numbers
+export function GrowthRefetchModal({ open, percent, label, onCancel, footnote, title = "Updating the numbers" }) {
   return (
     <Dialog open={open} onOpenChange={() => undefined}>
       <DialogContent
         showCloseButton={false}
-        className="sm:max-w-md"
+        className="gap-5 sm:max-w-md"
         onEscapeKeyDown={(event) => event.preventDefault()}
-        onPointerDownOutside={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
       >
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex flex-col items-center gap-4 py-2">
-          <LoadingSpinner size="lg" />
-          <p className="text-center text-sm text-muted-foreground">{label}</p>
-          <div className="w-full space-y-2">
-            <Progress value={percent} />
-            <p className="text-center text-sm font-medium tabular-nums">
-              {percent}%
-            </p>
+        <div className="space-y-3">
+          <div className="flex items-end justify-between gap-4">
+            <div className="min-w-0 space-y-1">
+              <DialogTitle>{title}</DialogTitle>
+              <p aria-live="polite" className="text-muted-foreground">{label}</p>
+            </div>
+            <p aria-hidden="true" className="big-number shrink-0">{percent}%</p>
           </div>
-          {footnote ? (
-            <p className="text-center text-xs text-muted-foreground">{footnote}</p>
-          ) : null}
+          <CutProgressBar percent={percent} label={title} />
         </div>
 
-        <DialogFooter className="sm:justify-center">
+        <div className="flex items-end justify-between gap-4">
+          <div className="space-y-1 text-xs text-muted-foreground">
+            <DialogDescription className="text-xs">
+              Loads the last 90 days. This can take a few minutes, so keep this tab open.
+            </DialogDescription>
+            {footnote ? <p>{footnote}</p> : null}
+          </div>
           <Button type="button" variant="outline" onClick={onCancel}>
-            {cancelLabel}
+            Cancel
           </Button>
-        </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   );
