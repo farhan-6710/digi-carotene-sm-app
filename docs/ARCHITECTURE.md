@@ -366,7 +366,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | A list to pick from in a form or filter | `hooks/shared/usePickerOptions`: a failed load gives one message, and opening the picker tries again |
 | Period filter: All, quick periods or own dates | `hooks/shared/usePeriod` with `PeriodPicker` |
 | Back to the last page, or to a list | `utils/shared/goBack` |
-| SM, dev and other projects | `ProjectsList`, `ProjectFacts`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
+| SM, dev and other projects | `ProjectsList`, `ProjectDetailsCard`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |

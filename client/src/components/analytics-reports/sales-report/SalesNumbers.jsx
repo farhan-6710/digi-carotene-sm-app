@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { ActivityTrendCard } from "@/components/analytics-reports/sales-report/ActivityTrendCard";
 import { SalesAttentionBanner } from "@/components/analytics-reports/sales-report/SalesAttentionBanner";
 import { SalesFunnelCard } from "@/components/analytics-reports/sales-report/SalesFunnelCard";
-import { SalesKpiGrid } from "@/components/analytics-reports/sales-report/SalesKpiGrid";
+import { SalesKpiCards } from "@/components/analytics-reports/sales-report/SalesKpiCards";
 import { SalesLostReasonsChart } from "@/components/analytics-reports/sales-report/SalesLostReasonsChart";
 import { SalesRepTable } from "@/components/analytics-reports/sales-report/SalesRepTable";
 import { SalesSourceTable } from "@/components/analytics-reports/sales-report/SalesSourceTable";
@@ -22,7 +22,7 @@ export function SalesNumbers({ overview, scope, members }) {
   return (
     <>
       <SalesAttentionBanner metrics={metrics} scope={scope} />
-      <SalesKpiGrid metrics={metrics} scope={scope} />
+      <SalesKpiCards metrics={metrics} scope={scope} />
       <div className="grid items-start gap-5 lg:grid-cols-5">
         <div className="min-w-0 lg:col-span-3">
           <SalesFunnelCard metrics={metrics} scope={scope} />

@@ -4,6 +4,8 @@ import { GapLabel } from "@/components/growth/learning/GapLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
+import { STAT_CARD_COLORS } from "@/constants/shared/statCardColors";
+import { cn } from "@/lib/utils";
 import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
 import { targetText } from "@/utils/growth/learning/learningWords";
 
@@ -14,7 +16,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
 
   return (
     <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none">
-      {view.kpis.map((kpi) => {
+      {view.kpis.map((kpi, index) => {
         const isSelected = selectedKey === kpi.key;
         const target = targetText(kpi.key, view.displayBenchmarkValues, view.currencyCode);
         return (
@@ -24,7 +26,10 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelect(kpi.key)}
-            className="relative isolate flex min-w-0 cursor-pointer flex-col gap-1 raised-card p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className={cn(
+              "relative isolate flex min-w-0 cursor-pointer flex-col gap-1 raised-card p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand",
+              STAT_CARD_COLORS[index % STAT_CARD_COLORS.length].line,
+            )}
           >
             {isSelected ? (
               <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-brand bg-secondary" />

@@ -49,16 +49,13 @@ export function DashboardNumbers() {
   if (canSeePeople) cards = [...people, openTasks, shoots];
   if (canReadLeads) cards = [...people, ...leads];
 
-  // The icons are teal and orange in turns
-  const colouredCards = cards.map((card, index) => ({ ...card, iconColor: index % 2 === 0 ? "teal" : "orange" }));
-
   const failed = lists.filter((list) => list.isError);
   const retry = () => failed.forEach((list) => void list.refetch());
 
   return (
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
-      <StatsCards cards={colouredCards} isLoading={lists.some((list) => list.isLoading)} />
+      <StatsCards cards={cards} isLoading={lists.some((list) => list.isLoading)} />
     </>
   );
 }

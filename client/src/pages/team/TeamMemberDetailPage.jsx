@@ -3,11 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { KeyFacts } from "@/components/shared/KeyFacts";
 import { PageContent } from "@/components/layout/PageContent";
+import { ContactButtons } from "@/components/shared/ContactButtons";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { TeamMemberDetailActions } from "@/components/team/TeamMemberDetailActions";
 import { TeamMemberDetailsCard } from "@/components/team/TeamMemberDetailsCard";
 import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
@@ -26,7 +27,7 @@ const back = { to: TEAM_PATH, label: "Back to team" };
 // True for work that has not ended
 const isNow = (assignment) => assignment.ended_at === null;
 
-// One team member: role, what they work on now and before, and their details
+// One team member: how to reach them, what they work on now and before, and their details
 export function TeamMemberDetailPage() {
   const { memberId } = useParams();
   const navigate = useNavigate();
@@ -57,7 +58,7 @@ export function TeamMemberDetailPage() {
   };
 
   if (memberQuery.isPending || projectsQuery.isPending || plansQuery.isPending)
-    return <DetailPageSkeleton back={back} />;
+    return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
 
   if (!member || projectsQuery.isLoadingError || plansQuery.isLoadingError) {
     return (
@@ -76,7 +77,9 @@ export function TeamMemberDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<PersonAvatar name={member.member_name} className="size-13 text-base" />}
         heading={member.member_name}
+        description={`${teamMemberRoleLabel(member.team_role)} · ${member.on_leave ? "On leave" : "Working"}`}
         back={back}
         oneSmallAction
         actions={
@@ -90,14 +93,7 @@ export function TeamMemberDetailPage() {
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <KeyFacts
-        facts={[
-          { label: "Role", value: teamMemberRoleLabel(member.team_role) },
-          { label: "Availability", value: member.on_leave ? "On leave" : "Working" },
-          { label: "Projects now", value: projects.assignments.length + managedProjects.length },
-          { label: "Production plans now", value: plans.planAssignments.length + plans.roleAssignedPlans.length },
-        ]}
-      />
+      <ContactButtons phone={member.mobile_number} email={member.email} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
@@ -109,7 +105,11 @@ export function TeamMemberDetailPage() {
             canManage={can("team.update")}
           />
         </div>
-        <TeamMemberDetailsCard member={member} />
+        <TeamMemberDetailsCard
+          member={member}
+          projectCount={projects.assignments.length + managedProjects.length}
+          planCount={plans.planAssignments.length + plans.roleAssignedPlans.length}
+        />
       </div>
 
       <AnimatePresence>

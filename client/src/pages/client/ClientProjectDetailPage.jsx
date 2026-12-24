@@ -1,16 +1,18 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { FolderKanban } from "lucide-react";
 import { useParams } from "react-router";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { ProjectChatSection } from "@/components/chat/ProjectChatSection";
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
-import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import {
@@ -26,12 +28,13 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 
 const NO_POSTS = [];
 const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
-// One social media project of the client: profile with post counts, posts, tasks and chat
+// One social media project of the client: its post counts, posts, tasks and chat, and its details
 export function ClientProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
@@ -57,7 +60,7 @@ export function ClientProjectDetailPage() {
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
+  if (detail.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
@@ -71,7 +74,9 @@ export function ClientProjectDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={FolderKanban} />}
         heading={project.project_name}
+        description={<ProjectStatusLabel project={project} />}
         back={back}
         oneSmallAction
         actions={
@@ -87,15 +92,20 @@ export function ClientProjectDetailPage() {
         }
       />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
-      <ProjectFacts project={project} teamMembers={teamMembers} />
       {/* On a phone the period does not fit beside the title, so it stands above the numbers it changes */}
       <FadeIn className="sm:hidden">
         <PeriodPicker {...periodProps} size="default" />
       </FadeIn>
       <StatsCards cards={buildPostCards(dateFilteredPosts)} />
-      <ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />
-      <ClientProjectTasksSection projectId={project.id} />
-      <ProjectChatSection key={project.id} project={project} teamMembers={teamMembers} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <ProjectTabs
+          project={project}
+          teamMembers={teamMembers}
+          posts={<ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />}
+          tasks={<ClientProjectTasksSection projectId={project.id} />}
+        />
+        <ProjectDetailsCard project={project} teamMembers={teamMembers} />
+      </div>
     </PageContent>
   );
 }

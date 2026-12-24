@@ -3,18 +3,21 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
+import { ClientAccountCard } from "@/components/clients/ClientAccountCard";
 import { ClientComingUp } from "@/components/clients/ClientComingUp";
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
 import { ClientDetailsCard } from "@/components/clients/ClientDetailsCard";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
-import { ClientKeyFacts } from "@/components/clients/ClientKeyFacts";
+import { ClientNumbers } from "@/components/clients/ClientNumbers";
 import { ClientSalesHistory } from "@/components/clients/ClientSalesHistory";
 import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
+import { ContactButtons } from "@/components/shared/ContactButtons";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -62,7 +65,7 @@ export function ClientDetailPage() {
   const error = queries.find((query) => query.isError)?.error;
   const reload = () => queries.forEach((query) => void query.refetch());
 
-  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} />;
+  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   if (!client || queries.some((query) => query.isLoadingError)) {
     return (
@@ -76,6 +79,7 @@ export function ClientDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<PersonAvatar name={client.client_name} className="size-13 text-base" />}
         heading={client.client_name}
         description={<StatusLabel {...getClientStatus(client)} />}
         back={back}
@@ -91,20 +95,20 @@ export function ClientDetailPage() {
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <ClientKeyFacts client={client} canEdit={can("clients.update")} onEdit={() => setIsFormOpen(true)} />
+      <ContactButtons phone={client.mobile_number} email={client.email} website={client.website_name?.trim()} />
+      <ClientNumbers client={client} plans={plans.data} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <ClientComingUp clientId={client.id} plans={plans.data} />
-          <ClientProjectsSection
-            projects={projects.data}
-            devProjects={devProjects.data}
-            otherProjects={otherProjects.data}
-          />
+          <ClientProjectsSection projects={projects.data} devProjects={devProjects.data} otherProjects={otherProjects.data} />
           <ClientProductionPlansSection plans={plans.data} />
           {client.source_lead ? <ClientSalesHistory lead={client.source_lead} /> : null}
         </div>
-        <ClientDetailsCard client={client} />
+        <div className="min-w-0 space-y-6">
+          <ClientAccountCard client={client} canEdit={can("clients.update")} onEdit={() => setIsFormOpen(true)} />
+          <ClientDetailsCard client={client} />
+        </div>
       </div>
 
       <AnimatePresence>

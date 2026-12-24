@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
+import { FolderKanban } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
 import { OtherProjectFormSheet } from "@/components/projects/OtherProjectFormSheet";
 import { ProjectActions } from "@/components/projects/ProjectActions";
-import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
+import { ProjectTitleLine } from "@/components/projects/ProjectTitleLine";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectTaskNumbers } from "@/components/projects/ProjectTaskNumbers";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -22,7 +25,7 @@ import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: OTHER_PROJECTS_PATH, label: "Back to other projects" };
 
-// One other project: its facts, numbers and tasks
+// One other project: its numbers, tasks and details
 export function OtherProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
@@ -49,7 +52,7 @@ export function OtherProjectDetailPage() {
     void team.refetch();
   };
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   if (!project) {
     return (
@@ -63,7 +66,9 @@ export function OtherProjectDetailPage() {
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={FolderKanban} />}
         heading={project.project_name}
+        description={<ProjectTitleLine project={project} />}
         back={back}
         oneSmallAction
         actions={
@@ -76,9 +81,11 @@ export function OtherProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <ProjectFacts project={project} teamMembers={team.data} isTeamView />
       <ProjectTaskNumbers projectId={project.id} projectKind="other" />
-      <ProjectTasksSection projectId={project.id} projectKind="other" />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <ProjectTasksSection projectId={project.id} projectKind="other" />
+        <ProjectDetailsCard project={project} teamMembers={team.data} />
+      </div>
 
       <AnimatePresence>
         {isFormOpen ? <OtherProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

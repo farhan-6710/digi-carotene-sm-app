@@ -1,14 +1,16 @@
 import { Camera, CircleX, Hourglass, MessageSquareWarning, UsersRound } from "lucide-react";
 
 import { StatsCards } from "@/components/shared/StatsCards";
-import { APPROVALS, CONTENTS_SHOW_PARAM } from "@/constants/production-plans/approvals";
+import { APPROVALS, CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { isAllApproved, isOpenContent } from "@/utils/production-plans/contentStatus";
 import { countWaiting } from "@/utils/production-plans/planProgress";
 
 // Whose turn it is: how many contents wait for each approval, how many are rejected and how many can be shot.
 // A client sees only their own approval, and one card for all that the team still does.
 // A card shows its contents in the list below, a second click shows all again
-export function PlanWaitingCards({ contents, access, show }) {
+export function PlanWaitingCards({ contents, access }) {
+  const [show] = useUrlParam(CONTENTS_SHOW_PARAM, "all", CONTENTS_SHOW_VALUES);
   const counts = countWaiting(contents);
   const hasSeveralRoles = access.ownApprovals.length > 1;
   const open = contents.filter(isOpenContent);

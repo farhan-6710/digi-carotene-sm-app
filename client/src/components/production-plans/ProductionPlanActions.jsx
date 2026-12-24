@@ -28,7 +28,7 @@ export function ProductionPlanActions({ plan, shareButton, onAddContent, onEdit,
         {can("productionPlans.update") ? (
           <Button type="button" variant="outline" onClick={onEdit}>
             <Pencil aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">Edit plan</span>
+            <span className="sr-only sm:not-sr-only">Edit</span>
           </Button>
         ) : null}
         {shareButton}

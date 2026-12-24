@@ -9,7 +9,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **Type:** one font, Ovo, a little bolder for titles and big numbers. Nothing is larger than it must be. No capital letters for labels.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`). The status is always written next to it.
 - **60, 30, 10:** about 60% of a page is surfaces and text, 30% teal (`primary`), 10% orange (`accent`).
-- **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card, except the number cards of the Dashboard. **Red** is for late, errors and delete, as text or a number.
+- **Teal** is for actions, progress and what is chosen. **Orange** is for the most important button (`variant="accent"`: New in the header and the phone bar, and the one main action of a page, such as Add task, Add post or Log on a lead) and for what waits for you. Never for icons of a list or a card, except the number cards. **Red** is for late, errors and delete, as text or a number.
 - **Full colours, no tints,** for the open link in the sidebar and the initials of a person.
 - **A little above the page**, as in DayFlow: cards have a soft shadow and a thin edge, which catches the light in dark mode only (on a white card it would be a dark line), the chosen item of a switch or menu is a raised pill (in a switch it slides in a flat `bg-card` row with a thin border), buttons are shaded, rise by 1 px on hover and sink when pressed. What floats has the largest shadow. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
 - **Smooth moves:** what changes its size uses `ease-smooth` for 500 ms, such as the sidebar. Its icons stay in their place, and only the names fade. The background or line of the chosen item slides to the next one with `SlidingTabIndicator`: in the sidebar, tabs, switches, the phone bar, the days of the calendar, page numbers and every other place where one item stays chosen. A new row of choices uses `PageTabs`, `ViewSwitch` or this part.
@@ -117,7 +117,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | Component | When |
 |-----------|------|
 | `DataTable` | every list of records. Details below |
-| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one. The icon is flat in a soft circle, so it does not look like a button. `iconColor: "orange"` makes it orange, only on the Dashboard. `change: { text, isGood, direction }` stands before the description, green for better and red for worse, with an arrow for a percentage |
+| `StatsCards` | the headline numbers of a page, one card each, laid out as in DayFlow: `cards: { id, icon, label, value, description, href }`. Up to five in one row, six in two rows of three, more in rows of four. A card with `href` can filter a list: `isActive` marks the chosen one. The icon is flat in a soft circle, so it does not look like a button. The line at the top and the icon are teal and orange in turns, on every page (`STAT_CARD_COLORS`, also for the cards of Learning). `change: { text, isGood, direction }` stands before the description, green for better and red for worse, with an arrow for a percentage |
 | `PagedList` | a list in a card or a sheet, with page numbers when it needs them: `rows`, `renderRow`, `resetKey` (a change opens page 1), `pageSize`, `as="ol"`. Where it does not fit: `useTablePagination` with `TablePagination` |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
@@ -155,9 +155,16 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ### Pages of one record
 
-- Clients and team members: the name, `KeyFacts` with four facts, their work on the left and `DetailsCard` on the right. Edit is a button, Delete is in "More". On a phone both are icons beside the name, and the Tasks button of a member is in "More".
-- The share link stands with the other actions of a project or plan.
-- Projects of every kind use `ProjectFacts`, `StatsCards` and `ProjectActions`, and the lists use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
+Every page of one record has the same order, so a person always knows where to look:
+
+1. **Who or what it is:** `PageHeader` with a `picture` (`PersonAvatar` for a person or client, `RecordPicture` with an icon for the rest, not on a phone), the name, and one line below it with the status and the client. Edit is a white button, Share stands beside it, and Delete is in "More". On a phone they are icons beside the name.
+2. **How to reach them** (leads, clients, team members): `ContactButtons`.
+3. **How it goes:** `StatsCards`, or for a post `PostProgressCard` with its four steps.
+4. **The work** on the left, first what has to be done. **`DetailsCard`** on the right, or below the work on a small screen: the quiet facts, each with an icon. No wall of facts above the work.
+
+- `DetailPageSkeleton` needs `hasPicture` for these pages.
+- A social media project shows its posts, tasks and chat one at a time (`ProjectTabs`), in the address as `?tab=`. A link to a message opens the chat, and what was typed there stays when another part opens.
+- Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
 
@@ -193,8 +200,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves. On a phone the actions stand beside the card title, Undo as an icon, and the text below.
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
-- **Dashboard:** numbers on plain cards, with icons teal and orange in turns, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late. The whole row is a link, with its name and an arrow on the right, on a phone only the arrow. A button stands there only when it does something right here, such as Approve. It is the only page whose title is a greeting.
-- **Details of a record:** a card with its title, then rows with label and value.
+- **Dashboard:** no visible title, so the page starts with the numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late. The whole row is a link, with its name and an arrow on the right, on a phone only the arrow. A button stands there only when it does something right here, such as Approve. It is the only page whose title is a greeting.
 - **Account** (both portals): `AccountPersonCard`, then cards with label and value (`AccountCard`). Only facts from the data.
 - **Pages outside the portals:** `LogoPage` (the logo and a card in the middle). A message for a whole page is a `MessageCard`. `LogoRings` is decoration. `usePageInfo` sets the title and description of the tab.
 - **Words for a client:** statuses come from `clientStatusWords.js`, with the same bar as for the team, and orange stands only on what waits for the client. A plan says "Ask for a change" instead of "Reject", and "We are checking it" while only the team has to answer (`isClient` in `planAccess.js`).

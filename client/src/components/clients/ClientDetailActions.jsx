@@ -21,9 +21,9 @@ export function ClientDetailActions({ client, onEdit, onDeleted }) {
   return (
     <>
       {can("clients.update") ? (
-        <Button type="button" onClick={onEdit}>
+        <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Edit client</span>
+          <span className="sr-only sm:not-sr-only">Edit</span>
         </Button>
       ) : null}
       <DropdownMenu>

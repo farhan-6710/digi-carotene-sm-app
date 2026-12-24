@@ -7,7 +7,6 @@ import { ContentSheet } from "@/components/production-plans/ContentSheet";
 import { MoveToPostsBar } from "@/components/production-plans/MoveToPostsBar";
 import { MoveToPostsDialog } from "@/components/production-plans/MoveToPostsDialog";
 import { PlanContentsTitleBar } from "@/components/production-plans/PlanContentsTitleBar";
-import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
@@ -17,7 +16,7 @@ import { useContentSelection } from "@/hooks/production-plans/useContentSelectio
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { canMoveToPosts, filterContents } from "@/utils/production-plans/contentStatus";
 
-// The contents of a plan, for the team, the client and a guest: whose turn it is, then the list.
+// The contents of a plan, for the team, the client and a guest, filtered by the number cards above it (PlanWaitingCards).
 // access: from utils/production-plans/planAccess. hasMove: may move finished contents to Posts.
 // onAddContent: adds a content, for the team
 export function ProductionPlanContentsList({ plan, contents, access, hasMove = false, onAddContent }) {
@@ -37,8 +36,6 @@ export function ProductionPlanContentsList({ plan, contents, access, hasMove = f
 
   return (
     <>
-      <PlanWaitingCards contents={contents} access={access} show={show} />
-
       <FadeIn as="section" className="overflow-hidden raised-card">
         <PlanContentsTitleBar
           count={show === "all" ? contents.length : `${shown.length} of ${contents.length}`}

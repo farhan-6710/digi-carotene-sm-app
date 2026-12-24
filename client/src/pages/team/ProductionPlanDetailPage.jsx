@@ -1,18 +1,22 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
+import { Clapperboard } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
+import { PlanTitleLine } from "@/components/production-plans/PlanTitleLine";
+import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { ProductionPlanSummaryCard } from "@/components/production-plans/ProductionPlanSummaryCard";
+import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -47,7 +51,7 @@ export function ProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasNumbers />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
 
   if (!plan) {
     return (
@@ -58,10 +62,14 @@ export function ProductionPlanDetailPage() {
     );
   }
 
+  const access = getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan);
+
   return (
     <PageContent>
       <PageHeader
+        picture={<RecordPicture icon={Clapperboard} />}
         heading={plan.plan_name}
+        description={<PlanTitleLine plan={plan} />}
         back={back}
         oneSmallAction
         actions={
@@ -83,14 +91,19 @@ export function ProductionPlanDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <ProductionPlanSummaryCard plan={plan} isTeamView />
-      <ProductionPlanContentsList
-        plan={plan}
-        contents={plan.contents}
-        access={getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan)}
-        hasMove={can("posts.create")}
-        onAddContent={() => setOpenForm("content")}
-      />
+      <PlanWaitingCards contents={plan.contents} access={access} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="min-w-0">
+          <ProductionPlanContentsList
+            plan={plan}
+            contents={plan.contents}
+            access={access}
+            hasMove={can("posts.create")}
+            onAddContent={() => setOpenForm("content")}
+          />
+        </div>
+        <ProductionPlanDetailsCard plan={plan} />
+      </div>
 
       <AnimatePresence>
         {openForm === "plan" ? <ProductionPlanFormSheet key="plan" plan={plan} onClose={closeForm} /> : null}

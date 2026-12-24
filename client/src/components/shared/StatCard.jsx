@@ -27,11 +27,12 @@ function StatChange({ text, isGood, direction }) {
 }
 
 // One headline number: the label and an icon, then the number with its explanation next to it.
-// card.iconColor: "orange" for an orange icon, only on the Dashboard. Without it the icon is teal.
+// color: the line at the top and the icon, one of STAT_CARD_COLORS.
 // card.change: { text, isGood, direction }, see StatChange.
 // indicatorId: the same for all cards of a row, so the mark of the chosen card slides.
-export function StatCard({ card, indicatorId }) {
+export function StatCard({ card, color, indicatorId }) {
   const Icon = card.icon;
+  const cardClass = cn(CARD_CLASS, color.line);
   const content = (
     <>
       {card.isActive ? (
@@ -43,7 +44,7 @@ export function StatCard({ card, indicatorId }) {
           data-shimmer-no-children
           className={cn(
             "flex size-8 shrink-0 items-center justify-center rounded-full sm:size-9",
-            card.iconColor === "orange" ? "bg-attention/10 text-attention-text" : "bg-primary/10 text-primary",
+            color.icon,
           )}
         >
           <Icon className="size-4" aria-hidden="true" />
@@ -64,11 +65,11 @@ export function StatCard({ card, indicatorId }) {
   return (
     <FadeIn className={CELL_CLASS}>
       {card.href ? (
-        <Link to={card.href} aria-current={card.isActive ? "true" : undefined} className={cn(CARD_CLASS, LINK_CLASS)}>
+        <Link to={card.href} aria-current={card.isActive ? "true" : undefined} className={cn(cardClass, LINK_CLASS)}>
           {content}
         </Link>
       ) : (
-        <div className={CARD_CLASS}>{content}</div>
+        <div className={cardClass}>{content}</div>
       )}
     </FadeIn>
   );

@@ -17,10 +17,12 @@ export function formatDays(days) {
   return days === null ? "—" : `${days.toFixed(days < 10 ? 1 : 0)} d`;
 }
 
-// "+25% vs previous period" style delta; null when there is nothing to compare
+// How a number compares to the period before: "+25%" with the note "from the previous period". Without a change only the
+// note, and null when there is nothing to compare
 export function formatDelta(current, previous) {
   if (previous === null) return null;
-  if (previous === 0) return current === 0 ? { text: "No change", up: true } : { text: `+${current} new`, up: true };
+  if (current === previous) return { note: "The same as the previous period" };
+  if (previous === 0) return { text: `+${current}`, note: "from 0 in the previous period", up: true };
   const pct = Math.round(((current - previous) / previous) * 100);
-  return { text: `${pct >= 0 ? "+" : ""}${pct}% vs previous period`, up: pct >= 0 };
+  return { text: `${pct >= 0 ? "+" : ""}${pct}%`, note: "from the previous period", up: current > previous };
 }

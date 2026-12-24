@@ -9,11 +9,11 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchPostsByClientId } from "@/services/posts/postsService";
-import { countLatePosts, getComingUp } from "@/utils/clients/clientComingUp";
+import { getComingUp } from "@/utils/clients/clientComingUp";
 import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsManagementUrlParams";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-// "Coming up" on the client page: the next posts and shoots, and how many posts are late
+// "Coming up" on the client page: the next posts and shoots
 export function ClientComingUp({ clientId, plans }) {
   const today = serializeUrlDate(new Date());
 
@@ -23,19 +23,11 @@ export function ClientComingUp({ clientId, plans }) {
     queryFn: () => fetchPostsByClientId(clientId),
   });
   const items = getComingUp(posts.data ?? [], plans, today);
-  const lateCount = countLatePosts(posts.data ?? [], today);
 
   return (
     <FadeIn as="section" className="raised-card">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-4 sm:px-5">
-        <div>
-          <h2 className="section-title">Coming up</h2>
-          {lateCount > 0 ? (
-            <p className="mt-1 text-xs font-semibold text-destructive">
-              {lateCount === 1 ? "1 post is late" : `${lateCount} posts are late`}
-            </p>
-          ) : null}
-        </div>
+        <h2 className="section-title">Coming up</h2>
         <Link
           to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}
           className="font-semibold text-primary hover:underline"

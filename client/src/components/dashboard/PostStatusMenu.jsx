@@ -17,8 +17,9 @@ import { updatePostStatus } from "@/services/posts/postsService";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
 
-// The status of a post as a button that opens the list of statuses to change it
-export function PostStatusMenu({ post }) {
+// The status of a post as a button that opens the list of statuses to change it.
+// hasSteps: with the small bar of steps, off where a larger one stands next to it
+export function PostStatusMenu({ post, hasSteps = true }) {
   const queryClient = useQueryClient();
 
   // Change the status. The button waits until the list shows it
@@ -43,11 +44,15 @@ export function PostStatusMenu({ post }) {
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >
           {/* On a phone only the words, because the bar would push them to a second line */}
-          <StatusLabel
-            label={statusLabels[post.status]}
-            {...POST_STEPS[post.status]}
-            className="max-sm:[&>[aria-hidden]]:hidden"
-          />
+          {hasSteps ? (
+            <StatusLabel
+              label={statusLabels[post.status]}
+              {...POST_STEPS[post.status]}
+              className="max-sm:[&>[aria-hidden]]:hidden"
+            />
+          ) : (
+            statusLabels[post.status]
+          )}
           {changeStatus.isPending ? (
             <LoadingSpinner size="sm" className="text-current" />
           ) : (

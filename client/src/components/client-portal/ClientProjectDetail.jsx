@@ -1,11 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
+import { FolderKanban } from "lucide-react";
 
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
 import { PageContent } from "@/components/layout/PageContent";
-import { ProjectFacts } from "@/components/projects/ProjectFacts";
+import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
+import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordPicture } from "@/components/shared/RecordPicture";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
 
@@ -21,7 +24,7 @@ export function ClientProjectDetail({ queryKey, fetchProject }) {
   const error = projectQuery.error?.message;
   const reload = () => void projectQuery.refetch();
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
@@ -34,10 +37,19 @@ export function ClientProjectDetail({ queryKey, fetchProject }) {
 
   return (
     <PageContent>
-      <PageHeader heading={project.project_name} back={back} />
+      <PageHeader
+        picture={<RecordPicture icon={FolderKanban} />}
+        heading={project.project_name}
+        description={<ProjectStatusLabel project={project} />}
+        back={back}
+      />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ProjectFacts project={project} />
-      <ClientProjectTasksSection projectId={project.id} />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="min-w-0 space-y-3">
+          <ClientProjectTasksSection projectId={project.id} />
+        </div>
+        <ProjectDetailsCard project={project} />
+      </div>
     </PageContent>
   );
 }
