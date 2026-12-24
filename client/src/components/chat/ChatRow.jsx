@@ -20,12 +20,12 @@ export function ChatRow({ chat, link, isUnread, onOpen, onHide }) {
       >
         <PersonAvatar name={chat.author_name} />
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <KindIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 max-sm:items-start">
+            <KindIcon className="size-3.5 shrink-0 text-muted-foreground max-sm:mt-0.75" aria-hidden="true" />
             <span className="sr-only">{chat.kind === "task" ? "Task" : "Project"}</span>
-            <p className={cn("min-w-0 flex-1 truncate", isUnread && "font-semibold")}>{chat.title}</p>
+            <p className={cn("min-w-0 flex-1 wrap-anywhere max-sm:line-clamp-2 sm:truncate", isUnread && "font-semibold")}>{chat.title}</p>
             {isUnread ? (
-              <span className="size-2 shrink-0 rounded-full bg-attention">
+              <span className="size-2 shrink-0 rounded-full bg-attention max-sm:mt-1.5">
                 <span className="sr-only">Unread</span>
               </span>
             ) : null}

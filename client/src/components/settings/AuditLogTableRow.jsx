@@ -27,7 +27,8 @@ export function AuditLogTableRow({ entry, lookups }) {
         <span className="block text-xs text-muted-foreground">{auditActionLabel(entry.field)}</span>
         <AuditChange entry={entry} lookups={lookups} />
       </div>
-      <p className="text-muted-foreground">{formatAuditTime(entry.created_at)}</p>
+      {/* On a phone the time has a row of its own */}
+      <p className="text-muted-foreground max-md:basis-full!">{formatAuditTime(entry.created_at)}</p>
     </div>
   );
 }

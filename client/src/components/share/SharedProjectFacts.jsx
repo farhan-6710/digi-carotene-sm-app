@@ -2,6 +2,7 @@ import { format, parseISO } from "date-fns";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
+import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 const formatDay = (day) => (day ? format(parseISO(day), "MMM d, yyyy") : null);
@@ -39,9 +40,9 @@ export function SharedProjectFacts({ project }) {
 
   if (!facts.length) return null;
   return (
-    <FadeIn as="dl" className="flex flex-wrap gap-x-12 gap-y-4 raised-card px-4 py-4 sm:px-5">
+    <FadeIn as="dl" className="grid grid-cols-2 gap-x-6 gap-y-4 raised-card px-4 py-4 sm:flex sm:flex-wrap sm:gap-x-12 sm:px-5">
       {facts.map(({ label, value }) => (
-        <div key={label} className="min-w-0">
+        <div key={label} className={cn("min-w-0", label === "Channels" && "max-sm:col-span-2")}>
           <dt className="text-xs text-muted-foreground">{label}</dt>
           <dd className="mt-1 wrap-anywhere">{value}</dd>
         </div>

@@ -28,9 +28,9 @@ export function AssistantSheet({ isOpen, onOpenChange, assistant }) {
             <SheetDescription className="text-xs">About {topic.about}</SheetDescription>
           </div>
           {hasChat ? (
-            <Button type="button" variant="outline" size="sm" onClick={startAgain}>
+            <Button type="button" variant="outline" size="sm" title="New chat" onClick={startAgain}>
               <SquarePen aria-hidden="true" />
-              New chat
+              <span className="sr-only sm:not-sr-only">New chat</span>
             </Button>
           ) : null}
         </SheetHeader>

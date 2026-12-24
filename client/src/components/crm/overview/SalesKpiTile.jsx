@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 export function SalesKpiTile({ label, value, hint, tone = "default", href }) {
   const body = (
     <>
-      <span className="block truncate text-xs font-medium text-muted-foreground">{label}</span>
-      <span className={cn("mt-1 block text-2xl font-semibold tabular-nums", VALUE_CLASS[tone])}>{value}</span>
-      {hint ? <span className="mt-0.5 block truncate text-xs text-muted-foreground">{hint}</span> : null}
+      <span className="block text-xs font-medium sm:truncate text-muted-foreground">{label}</span>
+      <span className={cn("mt-1 block text-xl font-semibold tabular-nums wrap-anywhere sm:text-2xl", VALUE_CLASS[tone])}>{value}</span>
+      {hint ? <span className="mt-0.5 block text-xs text-pretty sm:truncate text-muted-foreground">{hint}</span> : null}
     </>
   );
-  const className = "block min-w-0 bg-card px-4 py-3.5";
+  const className = "block min-w-0 bg-card px-3 py-3.5 sm:px-4";
 
   return href ? (
     <Link to={href} className={cn(className, "transition-colors hover:bg-muted")}>

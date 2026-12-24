@@ -1,5 +1,6 @@
 import { format, parseISO } from "date-fns";
 
+import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { formatDays } from "@/utils/shared/periodUtils";
 
 const formatDay = (date) => format(date, "MMM d, yyyy");
@@ -14,5 +15,5 @@ export const formatReportTableDate = (dateValue) => formatDay(parseISO(dateValue
 
 export function formatPostedOn(postedDate, postedTime) {
   if (!postedDate || !postedTime) return "—";
-  return `${formatReportTableDate(postedDate)} · ${postedTime}`;
+  return `${formatReportTableDate(postedDate)} · ${keepTimeTogether(postedTime)}`;
 }

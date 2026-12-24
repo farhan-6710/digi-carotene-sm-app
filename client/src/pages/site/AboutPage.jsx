@@ -49,7 +49,7 @@ export function AboutPage() {
 
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6">
-          <FadeIn as="h2" className="text-2xl leading-tight font-semibold sm:text-3xl">
+          <FadeIn as="h2" className="text-2xl leading-tight font-semibold text-balance sm:text-3xl">
             Shall we talk about your brand?
           </FadeIn>
           <FadeIn>

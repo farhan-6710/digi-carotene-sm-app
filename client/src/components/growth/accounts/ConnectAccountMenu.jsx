@@ -10,7 +10,10 @@ export function ConnectAccountMenu({ onChoose }) {
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="accent">
           <Plus aria-hidden="true" />
-          Connect account
+          {/* On a phone the short text fits beside the title, so the tabs of Settings do not move down */}
+          <span>
+            Connect<span className="max-sm:sr-only"> account</span>
+          </span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
