@@ -17,6 +17,8 @@ import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+const TEST_ACCOUNT_EMAIL_START = "claudetestaccount";
+
 // The list of team members
 export function TeamPage() {
   const { can } = usePermissions();
@@ -28,8 +30,10 @@ export function TeamPage() {
   // Fetch the team members using the team members API
   const members = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
 
+  // The test accounts are not real team members, so the list leaves them out
   const shownMembers = (members.data ?? []).filter(
     (member) =>
+      !member.email?.toLowerCase().startsWith(TEST_ACCOUNT_EMAIL_START) &&
       (roleFilter === ALL_ROLES || member.team_role === roleFilter) &&
       matchesTableSearch(searchQuery, [
         member.member_name,

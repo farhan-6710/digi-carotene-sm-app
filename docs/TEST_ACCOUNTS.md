@@ -28,6 +28,8 @@ What each one is for:
 | Client | Claude Test Client | `/client-portal` | only the client's own posts, plans, projects and results |
 | No access yet | Claude Test No Access | `/user-portal` | "Access pending" |
 
+The Team page leaves out everyone whose email starts with `claudetestaccount`. They still count in the dashboard numbers and can be chosen in forms.
+
 ## Sign in with one click
 
 With `VITE_APP_ENV=development` in `client/.env`, the sign-in page has a button "Test accounts" (`TestAccountsDialog.jsx`). It is only for the check after the database switch and will be removed. Never set the key on Vercel.
