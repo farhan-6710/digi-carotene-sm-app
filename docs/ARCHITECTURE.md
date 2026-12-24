@@ -48,7 +48,6 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 | `POST /auth/login`, `/signup`, `/logout` | sign in, create an account, sign out on every device |
 | `POST /auth/google`, `/exchange` | give Google's address, then trade its code for a session |
 | `POST /auth/refresh` | renew the login |
-| `GET /auth/test-accounts`, `POST /auth/test-login` | only in development: the names of the [test accounts](./TEST_ACCOUNTS.md#sign-in-with-one-click), and sign in as one |
 | `GET /auth/user` | the user as Supabase knows them now, with their 2FA status |
 | `POST /auth/password-reset`, `PUT /auth/password` | email a reset link, set or change the password |
 | `GET /profile` | the profile with the team role. The client of an inactive client is left out |
@@ -566,7 +565,7 @@ leads → notes, calls, meetings, tasks, follow-ups, stage history
 
 ## Gotchas
 
-- `client/bunfig.toml` sets `env = false` and `client/vite.config.js` sets `envDir: false`: nothing reads `client/.env`. `VITE_API_URL` comes from the shell or Vercel.
+- `client/bunfig.toml` sets `env = false`: only Vite reads `client/.env`. On the live site the values come from Vercel.
 - `server/bunfig.toml` also sets `env = false`, so lint and tests need no `.env`. `bun run dev` names the file itself (`--env-file=.env`); `bun run start` reads only the values that the host sets.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.

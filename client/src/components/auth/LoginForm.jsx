@@ -67,7 +67,7 @@ export function LoginForm() {
         </AuthSubmitButton>
       </form>
       <AuthOAuthSignIn disabled={isSubmitting} onError={setError} onBeforeSignIn={() => setError(null)} />
-      {import.meta.env.DEV ? <TestAccountsDialog /> : null}
+      {import.meta.env.DEV && import.meta.env.VITE_APP_ENV === "development" ? <TestAccountsDialog /> : null}
       <AuthSwitchLink question="First time here?" label="Create your account" to={AUTH_FORM_TYPES.signup} />
     </>
   );

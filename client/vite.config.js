@@ -41,8 +41,6 @@ function brandIndexHtmlPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), brandIndexHtmlPlugin()],
-  // Nothing needs client/.env, and the sandbox denies reading it. VITE_API_URL comes from the shell.
-  envDir: false,
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),

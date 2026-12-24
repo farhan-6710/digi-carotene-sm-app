@@ -7,7 +7,6 @@ import { TASK_QUERY_KEYS } from "@/constants/shared/taskQueryKeys";
 export const QUERY_KEYS = {
   PROFILE: ["profile"],
   USER: ["user"],
-  TEST_ACCOUNTS: ["test-accounts"],
 
   CLIENTS: ["clients"],
   CLIENT: (clientId) => ["clients", "one", clientId],

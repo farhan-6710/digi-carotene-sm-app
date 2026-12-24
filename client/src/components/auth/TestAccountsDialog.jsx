@@ -1,29 +1,23 @@
 import { useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { saveSession } from "@/lib/session";
-import { fetchTestAccounts, loginTestAccount } from "@/services/auth/testAccountsService";
+import { login } from "@/services/auth/authService";
+
+// The logins are in a file that git ignores, because the repo is public. Without the file the list is empty
+const files = import.meta.glob("./testAccounts.private.js", { eager: true, import: "TEST_ACCOUNTS" });
 
 // Only in development: a button that opens the list of test accounts, each with "Sign in"
 export function TestAccountsDialog() {
   const [isOpen, setIsOpen] = useState(false);
-
-  // Fetch the names of the test accounts
-  const { data: accounts = [], isPending, isError, error, refetch } = useQuery({
-    queryKey: QUERY_KEYS.TEST_ACCOUNTS,
-    queryFn: fetchTestAccounts,
-    enabled: isOpen,
-  });
+  const accounts = files["./testAccounts.private.js"] ?? [];
 
   // Sign in and save the session. AuthPage then opens the right portal
   const signInMutation = useMutation({
-    mutationFn: (name) => loginTestAccount({ name }),
+    mutationFn: ({ email, password }) => login({ email, password }),
     onSuccess: saveSession,
   });
 
@@ -36,26 +30,21 @@ export function TestAccountsDialog() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Test accounts</DialogTitle>
-            <DialogDescription>Only in development. They open the live data, so change only test records.</DialogDescription>
+            <DialogDescription>They open the live data, so change only test records.</DialogDescription>
           </DialogHeader>
-          {isPending ? <RowsSkeleton rows={8} /> : null}
-          {isError ? <ErrorBanner message={error.message} onRetry={refetch} /> : null}
           {signInMutation.isError ? <ErrorBanner message={signInMutation.error.message} /> : null}
-          {!isPending && !isError && accounts.length === 0 ? <p>Add the accounts to TEST_ACCOUNTS in server/.env.</p> : null}
+          {accounts.length === 0 ? <p>The file testAccounts.private.js is missing.</p> : null}
           <ul className="divide-y">
-            {accounts.map(({ name }) => (
-              <li key={name} className="flex items-center justify-between gap-3 py-2">
-                {name}
+            {accounts.map((account) => (
+              <li key={account.email} className="flex items-center justify-between gap-3 py-2">
+                {account.name}
                 <Button
                   type="button"
                   size="sm"
-                  aria-label={`Sign in as ${name}`}
+                  aria-label={`Sign in as ${account.name}`}
                   disabled={signInMutation.isPending}
-                  onClick={() => signInMutation.mutate(name)}
+                  onClick={() => signInMutation.mutate(account)}
                 >
-                  {signInMutation.isPending && signInMutation.variables === name ? (
-                    <LoadingSpinner size="sm" className="text-current" />
-                  ) : null}
                   Sign in
                 </Button>
               </li>

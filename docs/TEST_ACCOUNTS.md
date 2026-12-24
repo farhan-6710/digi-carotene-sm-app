@@ -2,7 +2,7 @@
 
 One login for each role, to see the app as that person does. What each role may do: [SECURITY.md](./SECURITY.md#team-roles).
 
-**Emails and passwords are never written here.** This repo is public and these logins open the live app. They stand in `test-accounts.private.md` in the project root, which git ignores. A new developer gets that file from the owner.
+**Emails and passwords are never written here.** This repo is public and these logins open the live app. They stand in `client/src/components/auth/testAccounts.private.js`, which git ignores. A new developer gets that file from the owner.
 
 | Role | Name | Opens | Look at |
 |------|------|-------|---------|
@@ -17,17 +17,7 @@ One login for each role, to see the app as that person does. What each role may 
 
 ## Sign in with one click
 
-In development the sign-in page has a button "Test accounts", which lists them all. Add this to `server/.env`, with the emails and passwords from `test-accounts.private.md`, and restart the server:
-
-```bash
-APP_ENV=development
-TEST_ACCOUNTS='
-Admin | email | password
-Manager | email | password
-'
-```
-
-One account on each line, between single quotes. Only these two lines switch it on, so never add them on Render ([why](./SECURITY.md#the-server)).
+With `VITE_APP_ENV=development` in `client/.env`, the sign-in page has a button "Test accounts" (`TestAccountsDialog.jsx`). It is only for the check after the database switch and will be removed. Never set the key on Vercel.
 
 ## Rules
 
@@ -38,7 +28,7 @@ One account on each line, between single quotes. Only these two lines switch it 
 ## Make one
 
 1. In Supabase → Authentication → Users, choose "Add user", then "Create new user", with "Auto Confirm User" on. No confirmation email is sent, so use an address on a domain the company controls: whoever gets its mail can reset the password. Choose a strong password, a different one for each login.
-2. Write the login in `test-accounts.private.md`.
+2. Write the login in `testAccounts.private.js`.
 3. As an admin, add a team member on the Team page with the role, or a client with the portal email on the Clients page. Saving links the login by its email. "No access yet" gets no record.
 4. Sign in once and see that the right portal opens.
 

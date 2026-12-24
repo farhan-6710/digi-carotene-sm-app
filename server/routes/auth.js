@@ -10,7 +10,6 @@ import {
   signup,
   startGoogleLogin,
 } from "../controllers/authController";
-import { getTestAccounts, loginTestAccount, requireDevelopment } from "../controllers/testAccountsController";
 import { loginLimit, refreshLimit } from "../lib/rateLimits";
 import { requireUser } from "../lib/requireUser";
 
@@ -29,10 +28,6 @@ router.post("/signup", signup);
 router.post("/google", startGoogleLogin);
 router.post("/exchange", exchangeCode);
 router.post("/password-reset", requestPasswordReset);
-
-// Only in development
-router.get("/test-accounts", requireDevelopment, getTestAccounts);
-router.post("/test-login", requireDevelopment, loginTestAccount);
 
 // Only for signed-in users
 router.put("/password", requireUser, updatePassword);
