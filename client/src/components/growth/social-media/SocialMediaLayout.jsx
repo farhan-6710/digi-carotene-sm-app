@@ -20,7 +20,7 @@ import { isSyncStale } from "@/utils/growth/shared/syncAge";
 // The frame of Overview and Posts: the title, the tabs, what is chosen and how new the numbers are.
 // renderInstagram, renderFacebook: the content, with { account, profile, range }
 export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }) {
-  const { headings } = useContext(GrowthPortalContext);
+  const { headings, descriptions } = useContext(GrowthPortalContext);
   const { range, periodProps } = useSocialMediaPeriod();
   const { refetchOrganic, modalProps } = useAccountRefetch();
   const accounts = useGrowthSelectedOrganicAccount();
@@ -30,6 +30,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
   return (
     <PageLayout
       heading={headings.social}
+      description={descriptions.social}
       tabs={<GrowthTabs activeId={activeTab} />}
       actions={
         <>

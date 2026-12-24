@@ -26,7 +26,7 @@ const NO_ROWS = [];
 
 // The ads of one account: what was spent, what it brought and which campaign needs attention
 export function AdsPage() {
-  const { headings } = useContext(GrowthPortalContext);
+  const { headings, descriptions } = useContext(GrowthPortalContext);
   const { range, periodProps } = useGrowthDateRange();
   const { refetchAd, modalProps } = useAccountRefetch();
   const accounts = useGrowthSelectedAdAccount();
@@ -53,6 +53,7 @@ export function AdsPage() {
     <PageContent>
       <PageHeader
         heading={headings.ads}
+        description={descriptions.ads}
         actions={
           <>
             <AskPulseButton />

@@ -52,6 +52,7 @@ export function PostsDayPage() {
     <PageContent>
       <PageHeader
         heading={format(day, "EEE, MMM\u00a0d,\u00a0yyyy")}
+        description="Every post that is planned for this day."
         back={back}
         oneSmallAction
         actions={

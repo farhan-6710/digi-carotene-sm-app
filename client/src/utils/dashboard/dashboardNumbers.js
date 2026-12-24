@@ -1,4 +1,3 @@
-import { format, startOfMonth, subMonths } from "date-fns";
 import { Building2, CalendarClock, Camera, ClipboardCheck, ListTodo, Sun, UserPlus, Users } from "lucide-react";
 
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
@@ -8,6 +7,7 @@ import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
+import { formatShortDays, getDaysBefore, periodInWords } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { getChangePercent } from "@/utils/growth/social-media/comparePeriods";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
@@ -19,18 +19,21 @@ const card = (id, icon, label, count, description, href) => ({
   id, icon, label, value: countText(count), href, ...description,
 });
 
-// How many of these were added this month, or what the number means when there are none
-function describeAdded(rows, now, otherwise) {
-  const added = rows?.filter((row) => new Date(row.created_at) >= startOfMonth(now)).length;
-  return added ? { change: { text: `${added} new`, isGood: true }, description: "this month" } : { description: otherwise };
+// How many of these were added in the period. For "All" it says what the number means
+function describeAdded(rows, { period, range }, meaning) {
+  if (!rows || !range) return { description: meaning };
+  const added = rows.filter(({ created_at }) => new Date(created_at) >= range.from && new Date(created_at) <= range.to).length;
+  if (!added) return { description: `None new ${periodInWords(period)}` };
+  return { change: { text: `${added} new`, isGood: true }, description: periodInWords(period) };
 }
 
-// The new leads of this month against the same days of the month before
-function describeNewLeads(leadCounts, now) {
-  if (leadCounts?.new_last_month === undefined) return { description: "Compared with last month" };
-  const before = leadCounts.new_last_month;
-  const description = `${before} by ${format(subMonths(now, 1), "MMM d")}`;
-  const percent = getChangePercent(leadCounts.new_this_month, before);
+// The new leads of the period against the days before it
+function describeNewLeads(leadCounts, { period, range }, now) {
+  const daysBefore = getDaysBefore(range, now);
+  if (!leadCounts || !daysBefore) return { description: range ? `Added ${periodInWords(period)}` : "All leads so far" };
+  const before = leadCounts.new_leads_before;
+  const description = `${before} (${formatShortDays(daysBefore)})`;
+  const percent = getChangePercent(leadCounts.new_leads, before);
   if (!percent) return { description };
   return {
     change: { text: `${Math.abs(percent)}%`, isGood: percent > 0, direction: percent > 0 ? "up" : "down" },
@@ -38,12 +41,13 @@ function describeNewLeads(leadCounts, now) {
   };
 }
 
-// The late follow-ups: how many of them became late in the last 7 days
-function describeLate(leadCounts) {
-  if (leadCounts?.newly_overdue === undefined) return { description: "Open leads with a late step" };
+// The follow-ups that are late now: how many of them became late in the period
+function describeLate(leadCounts, { period, range }) {
+  if (!leadCounts) return { description: "Open leads with a late step" };
   if (leadCounts.overdue === 0) return { change: { text: "None late", isGood: true } };
-  if (leadCounts.newly_overdue === 0) return { description: "None new in the last 7 days" };
-  return { change: { text: `${leadCounts.newly_overdue} new`, isGood: false }, description: "in the last 7 days" };
+  if (!range) return { description: "Open leads with a late step" };
+  if (leadCounts.newly_overdue === 0) return { description: `None new ${periodInWords(period)}` };
+  return { change: { text: `${leadCounts.newly_overdue} new`, isGood: false }, description: periodInWords(period) };
 }
 
 // The own open tasks: how many of them are late
@@ -52,8 +56,9 @@ function describeOpenTasks(tasks, today) {
   return late ? { change: { text: `${late} late`, isGood: false } } : { description: "Given to you" };
 }
 
-// Every number card the Dashboard can show. The role decides which four of them
-export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, now = new Date()) {
+// Every number card the Dashboard can show. The role decides which four of them. chosen: { period, range } from
+// usePeriod. People and late work are counted as they are now, and the text beside them is about the period
+export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, chosen, now = new Date()) {
   const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
   const today = serializeUrlDate(now);
   const activeClients = clients?.filter((client) => client.is_active);
@@ -62,21 +67,21 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
     people: [
       card(
         "team-members", Users, "Team members",
-        teamMembers?.length, describeAdded(teamMembers, now, "On the team now"), TEAM_PATH,
+        teamMembers?.length, describeAdded(teamMembers, chosen, "On the team now"), TEAM_PATH,
       ),
       card(
         "clients", Building2, "Active clients",
-        activeClients?.length, describeAdded(activeClients, now, "Marked active"), CLIENTS_PATH,
+        activeClients?.length, describeAdded(activeClients, chosen, "Marked active"), CLIENTS_PATH,
       ),
     ],
     leads: [
       card(
-        "new-leads", UserPlus, "New leads this month",
-        leadCounts?.new_this_month, describeNewLeads(leadCounts, now), FOLLOW_UPS_PATH,
+        "new-leads", UserPlus, "New leads",
+        leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), FOLLOW_UPS_PATH,
       ),
       card(
         "late-follow-ups", CalendarClock, "Late follow-ups",
-        leadCounts?.overdue, describeLate(leadCounts), FOLLOW_UPS_PATH,
+        leadCounts?.overdue, describeLate(leadCounts, chosen), FOLLOW_UPS_PATH,
       ),
     ],
     openTasks: card("open-tasks", ListTodo, "Open tasks", ownTasks?.length, describeOpenTasks(ownTasks, today), TASKS_PATH),

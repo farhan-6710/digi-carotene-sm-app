@@ -94,7 +94,7 @@ export const QUERY_KEYS = {
   TODAY: (ownerId, date) => ["leads", "today", ownerId, date],
   CLIENT_SALES_HISTORY: (leadId) => ["leads", "sales-history", leadId],
   DELETED_LEADS: ["leads", "deleted"],
-  LEADS_COUNTS: ["leads", "counts"],
+  LEADS_COUNTS: (range) => ["leads", "counts", range],
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
   SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
 

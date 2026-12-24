@@ -9,7 +9,7 @@ describe("the names of the leads and their numbers", () => {
     const leadKeys = [
       QUERY_KEYS.LEADS_LIST,
       QUERY_KEYS.DELETED_LEADS,
-      QUERY_KEYS.LEADS_COUNTS,
+      QUERY_KEYS.LEADS_COUNTS(null),
       QUERY_KEYS.OVERDUE_FOLLOW_UPS,
       QUERY_KEYS.SALES_OVERVIEW("2026-01-01T00:00:00.000Z", "2026-01-31T00:00:00.000Z"),
       QUERY_KEYS.SALES_OVERVIEW(undefined, undefined),
