@@ -4,11 +4,11 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CLIENT_TASK_STATUS_LABELS } from "@/constants/client-portal/clientStatusWords";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
+import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
@@ -21,6 +21,10 @@ export function SubtaskRow({ subtask, path, status }) {
   const isManager = isAdminOrManagerRole(teamRole) || subtask.projects?.manager_id === teamMemberId;
   const complete = availableTaskActions(subtask, { teamMemberId, isManager }).find((action) => action.id === "complete");
   const people = formatAssigneeLabel(subtask.assignees, { empty: "Nobody" });
+
+  const statusLabel = status
+    ? { label: TASK_STATUS_LABELS[subtask.status], ...TASK_STEPS[subtask.status] }
+    : getClientTaskStatus(subtask);
 
   let tickBox = null;
   if (status?.savingId === subtask.id) {
@@ -55,7 +59,7 @@ export function SubtaskRow({ subtask, path, status }) {
             {people} · <TaskDueText task={subtask} />
           </span>
         </span>
-        <StatusLabel label={(status ? TASK_STATUS_LABELS : CLIENT_TASK_STATUS_LABELS)[subtask.status]} {...TASK_STEPS[subtask.status]} className="sm:w-44" />
+        <StatusLabel {...statusLabel} className="sm:w-44" />
       </Link>
     </li>
   );

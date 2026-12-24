@@ -1,25 +1,22 @@
-import { ClientTaskDue } from "@/components/client-portal/ClientTaskDue";
-import { StatusLabel } from "@/components/shared/StatusLabel";
-import { TaskDetailCard } from "@/components/tasks/TaskDetailCard";
-import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
-import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { Flag, Folder, UserPen, UserStar } from "lucide-react";
 
-// What a client sees of a task or a subtask: the description, then how far it is, until when and who does it
+import { DetailsCard } from "@/components/shared/DetailsCard";
+import { PersonName } from "@/components/shared/PersonName";
+import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
+
+// The quiet facts of a task or subtask for a client. What is empty is left out. The project of a task stands in its top card
 export function ClientTaskFacts({ task }) {
+  const askedBy = task.created_by?.member_name;
+  const project = task.parent ? task.projects?.project_name : null;
+  const manager = task.projects?.manager?.member_name;
+
   return (
-    <TaskDetailCard
-      heading="Details"
-      description={task.description}
-      rows={[
-        { label: "Status", value: <StatusLabel {...getClientTaskStatus(task)} /> },
-        { label: "Due", value: <ClientTaskDue task={task} /> },
-        { label: "Done by", value: formatAssigneeLabel(task.assignees) },
-        { label: "Asked by", value: task.created_by?.member_name ?? "—" },
-        { label: "Project", value: task.projects?.project_name ?? "—" },
-        { label: "Project manager", value: task.projects?.manager?.member_name ?? "—" },
-        { label: "Priority", value: <TaskPriorityText priority={task.priority} /> },
-        ...(task.blocked_reason ? [{ label: "On hold because", value: task.blocked_reason }] : []),
+    <DetailsCard
+      details={[
+        ...(project ? [{ label: "Project", icon: Folder, value: project }] : []),
+        ...(manager ? [{ label: "Manager", icon: UserStar, value: <PersonName name={manager} /> }] : []),
+        ...(askedBy ? [{ label: "Asked by", icon: UserPen, value: <PersonName name={askedBy} /> }] : []),
+        { label: "Priority", icon: Flag, value: <TaskPriorityText priority={task.priority} /> },
       ]}
     />
   );

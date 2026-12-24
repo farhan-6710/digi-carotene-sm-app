@@ -1,7 +1,13 @@
 import { describe, expect, test } from "vitest";
 
 import { getDaysLeft, getMonthProgress, getProgressLabel, sortByBehind } from "@/utils/projects/monthProgress";
-import { buildPromisedPostsCards, buildMonthCards, buildTaskCards } from "@/utils/projects/projectNumbers";
+import { getMonthNextStep } from "@/utils/projects/monthNextStep";
+import {
+  buildClientTaskNumbers,
+  buildPostNumbers,
+  buildPromisedPostsCards,
+  buildTaskNumbers,
+} from "@/utils/projects/projectNumbers";
 
 const PROJECT = {
   id: "p1",
@@ -71,31 +77,58 @@ describe("the progress of a month", () => {
   });
 });
 
-describe("the headline numbers", () => {
-  const cardsById = (cards) => Object.fromEntries(cards.map((card) => [card.id, card]));
+describe("the next step of a month", () => {
+  const getText = (values, posts) => getMonthNextStep(getMonthProgress({ ...PROJECT, ...values }, posts, DEC_16), DEC_16);
+  const NOTHING_PROMISED = { committed_reels: 0, committed_stories: 0 };
 
-  test("a project shows what is done, scheduled, in progress and still to plan", () => {
-    const posts = [...makePosts(2), makePost({ status: "scheduled" }), makePost({ status: "approved", post_type: "story" })];
-    const cards = cardsById(buildMonthCards(PROJECT, posts, DEC_16));
-    expect(cards.done).toMatchObject({ value: "2 of 12", description: "Behind by 3, 16\u00a0days\u00a0left" });
-    expect(cards.scheduled.value).toBe(1);
-    expect(cards["in-progress"].value).toBe(1);
-    expect(cards.missing).toMatchObject({ value: 8, description: "3\u00a0reels, 5\u00a0stories" });
+  test("names the late posts first, then what has no day yet", () => {
+    const posts = [...makePosts(5), makePost({ status: "scheduled" }), ...makePosts(5, { post_type: "story" })];
+    expect(getText({}, posts)).toBe("1\u00a0post should be out already. Still to plan this month: 1\u00a0story.");
+    expect(getText({}, [])).toBe("Still to plan this month: 6\u00a0reels, 6\u00a0stories.");
   });
+
+  test("a post of today is not late", () => {
+    const posts = [makePost({ status: "scheduled", to_be_posted_date: "2026-12-16" })];
+    expect(getText({ ...NOTHING_PROMISED, committed_reels: 1 }, posts)).toBe("Every promised post has a day.");
+  });
+
+  test("says when all is out or nothing is promised", () => {
+    expect(getText({ ...NOTHING_PROMISED, committed_reels: 1 }, [makePost()])).toBe("Every promised post of this month is out.");
+    expect(getText(NOTHING_PROMISED, [])).toBe("No posts are promised for this month.");
+  });
+});
+
+describe("the headline numbers", () => {
+  const valuesOf = (numbers) => Object.fromEntries(numbers.map(({ label, value }) => [label, value]));
+  const LATE_TASK = { status: "todo", eta_date: "2026-12-01", eta_time: "5:00 PM" };
+  const TASKS = [LATE_TASK, { status: "done" }, { status: "cancelled" }];
 
   test("an inactive project is never behind", () => {
     const closed = { ...PROJECT, is_active: false };
-    expect(buildMonthCards(closed, [], DEC_16)[0].description).toBe("This project is inactive");
     const rows = [PROJECT, closed].map((project) => ({ project, progress: getMonthProgress(project, [], DEC_16) }));
     expect(buildPromisedPostsCards(rows, DEC_16).map((card) => card.value)).toEqual([1, "0 of 12", 16]);
   });
 
   test("tasks that did not load are a dash, never 0", () => {
-    expect(buildTaskCards(undefined, DEC_16).map((card) => card.value)).toEqual(["—", "—", "—"]);
+    expect(valuesOf(buildTaskNumbers(PROJECT, undefined, DEC_16))).toEqual({ Due: "No date", "Open tasks": "—", "Done tasks": "—" });
   });
 
-  test("a cancelled task is not open", () => {
-    const tasks = [{ status: "todo", eta_date: "2026-12-01", eta_time: "5:00 PM" }, { status: "done" }, { status: "cancelled" }];
-    expect(buildTaskCards(tasks, DEC_16).map((card) => card.value)).toEqual([1, 1, 1]);
+  test("a cancelled task is not open, and only the team sees what is late", () => {
+    const numbers = { Due: "No date", "Open tasks": 1, "Done tasks": 1 };
+    expect(valuesOf(buildTaskNumbers(PROJECT, TASKS, DEC_16))).toEqual({ ...numbers, "Late tasks": 1 });
+    expect(valuesOf(buildClientTaskNumbers(PROJECT, TASKS, DEC_16))).toEqual(numbers);
+  });
+
+  test("the due date says how far away it is while the project runs", () => {
+    const getDue = (values) => buildTaskNumbers({ ...PROJECT, ...values }, [], DEC_16)[0];
+    expect(getDue({ eta_date: "2026-12-17" })).toMatchObject({ value: "Dec 17, 2026", hint: "in 1 day", isBad: false });
+    expect(getDue({ eta_date: "2026-12-16" }).hint).toBe("today");
+    expect(getDue({ eta_date: "2026-12-14" })).toMatchObject({ hint: "2 days late", isBad: true });
+    expect(getDue({ eta_date: "2026-12-14", status: "completed" }).hint).toBeUndefined();
+  });
+
+  test("every post is in exactly one number", () => {
+    const posts = ["posted", "scheduled", "editing", "approved"].map((status) => ({ status }));
+    expect(valuesOf(buildPostNumbers(posts))).toEqual({ Posted: 1, Scheduled: 1, "In the making": 2 });
   });
 });

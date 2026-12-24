@@ -8,6 +8,10 @@ import { fetchOtherProject } from "@/services/projects/otherProjectsService";
 export function ClientOtherProjectDetailPage() {
   const { projectId } = useParams();
   return (
-    <ClientProjectDetail queryKey={QUERY_KEYS.OTHER_PROJECT(projectId)} fetchProject={() => fetchOtherProject(projectId)} />
+    <ClientProjectDetail
+      eyebrow="Other project"
+      queryKey={QUERY_KEYS.OTHER_PROJECT(projectId)}
+      fetchProject={() => fetchOtherProject(projectId)}
+    />
   );
 }

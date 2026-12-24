@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { AdItemHeader } from "@/components/growth/detail/AdItemHeader";
+import { AdItemHero } from "@/components/growth/detail/AdItemHero";
 import { AdItemResults } from "@/components/growth/detail/AdItemResults";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
@@ -30,7 +31,7 @@ export function AdResultsPageLayout({ level }) {
   const { accountId, activeAccount } = accounts;
   const itemPaths = useAdItemPaths(level);
   const { itemId, label, back } = itemPaths;
-  const { range, periodProps } = useGrowthDateRange();
+  const { range, periodProps, periodLabel } = useGrowthDateRange();
 
   // Fetch every stored day once. Another period only filters them here
   const query = useQuery({
@@ -59,7 +60,7 @@ export function AdResultsPageLayout({ level }) {
   }
 
   return (
-    <PageContent>
+    <PageContent className="space-y-5">
       <AdItemHeader name={view.name} itemPaths={itemPaths} activeTab="overview" account={activeAccount} />
 
       <div className="flex items-center justify-between gap-2">
@@ -75,6 +76,15 @@ export function AdResultsPageLayout({ level }) {
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
 
+      <AdItemHero
+        key={`hero ${itemId}`}
+        level={level}
+        itemId={itemId}
+        view={view}
+        account={activeAccount}
+        periodLabel={periodLabel}
+        learningPath={itemPaths.learningPath}
+      />
       <AdItemResults
         key={itemId}
         level={level}

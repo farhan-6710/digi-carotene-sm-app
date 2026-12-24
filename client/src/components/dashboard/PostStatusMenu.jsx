@@ -1,4 +1,3 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, ChevronDown } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
@@ -13,24 +12,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
-import { updatePostStatus } from "@/services/posts/postsService";
-import { refreshPosts } from "@/utils/posts/refreshPosts";
-import { showToast } from "@/utils/shared/showToast";
+import { useChangePostStatus } from "@/hooks/posts/useChangePostStatus";
+import { cn } from "@/lib/utils";
 
 // The status of a post as a button that opens the list of statuses to change it.
-// hasSteps: with the small bar of steps, off where a larger one stands next to it
+// hasSteps: with the small bar of steps, off in the top card of a post, where a larger one stands and the buttons are higher
 export function PostStatusMenu({ post, hasSteps = true }) {
-  const queryClient = useQueryClient();
-
-  // Change the status. The button waits until the list shows it
-  const changeStatus = useMutation({
-    mutationFn: (status) => updatePostStatus(post.id, status),
-    onSuccess: (_post, status) => {
-      showToast("success", `Status changed to "${statusLabels[status]}".`);
-      return refreshPosts(queryClient);
-    },
-    onError: (error) => showToast("error", error.message),
-  });
+  const changeStatus = useChangePostStatus(post.id);
 
   return (
     <DropdownMenu>
@@ -38,8 +26,8 @@ export function PostStatusMenu({ post, hasSteps = true }) {
         <Button
           type="button"
           variant="outline"
-          size="sm"
-          className="h-auto min-h-8.5 py-1 text-left font-normal"
+          size={hasSteps ? "sm" : "default"}
+          className={cn("font-normal", hasSteps && "h-auto min-h-8.5 py-1 text-left")}
           disabled={changeStatus.isPending}
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >

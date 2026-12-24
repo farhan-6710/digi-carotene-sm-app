@@ -36,5 +36,17 @@ export function getClientStatus(client) {
 export function getPortalAccess(client) {
   if (!client.is_active) return { label: "Closed", hint: "The client is inactive" };
   if (!client.email) return { label: "No email", hint: "They can't sign in yet" };
-  return { label: "Can sign in", hint: client.email };
+  return { label: "Can sign in", hint: null };
+}
+
+// The names of the account facts that nobody has filled in yet, such as "renewal date"
+export function getMissingFacts(client) {
+  return [
+    client.services.length === 0 && "services",
+    !client.account_owner_id && "account owner",
+    client.retainer_monthly === null && "retainer",
+    !client.contract_start && "contract start",
+    !client.renewal_date && "renewal date",
+    !client.primary_contact_name && "contact name",
+  ].filter(Boolean);
 }

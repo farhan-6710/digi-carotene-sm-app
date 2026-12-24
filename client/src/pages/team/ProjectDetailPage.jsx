@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
-import { FolderKanban } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
@@ -11,13 +10,11 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectPostsSection } from "@/components/projects/ProjectPostsSection";
 import { ProjectSocialsFormSheet } from "@/components/projects/ProjectSocialsFormSheet";
 import { ProjectTabs } from "@/components/projects/ProjectTabs";
-import { ProjectTitleLine } from "@/components/projects/ProjectTitleLine";
-import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
 import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaProjectFormSheet";
+import { SocialMediaProjectHero } from "@/components/projects/SocialMediaProjectHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
-import { StatsCards } from "@/components/shared/StatsCards";
+import { RecordColumns } from "@/components/shared/RecordColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -25,7 +22,6 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { deleteProject } from "@/services/projects/projectsService";
-import { buildMonthCards } from "@/utils/projects/projectNumbers";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
@@ -70,32 +66,23 @@ export function ProjectDetailPage() {
   const canSeePosts = can("posts.read");
 
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={FolderKanban} />}
-        heading={project.project_name}
-        description={<ProjectTitleLine project={project} />}
+    <PageContent className="space-y-5">
+      <SocialMediaProjectHero
+        project={project}
+        posts={canSeePosts ? posts : null}
         back={back}
-        oneSmallAction
-        actions={
-          <SocialMediaProjectActions
-            project={project}
-            onEdit={() => setIsFormOpen(true)}
-            onDelete={() => setIsDeleteOpen(true)}
-          />
-        }
+        onEdit={() => setIsFormOpen(true)}
+        onDelete={() => setIsDeleteOpen(true)}
       />
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
-      {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={detail.data.teamMembers} />}>
         <ProjectTabs
-          posts={canSeePosts ? <ProjectPostsSection project={project} posts={posts} /> : null}
+          posts={canSeePosts ? <ProjectPostsSection posts={posts} /> : null}
           tasks={can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
         />
-        <ProjectDetailsCard project={project} teamMembers={detail.data.teamMembers} />
-      </div>
+      </RecordColumns>
 
       <AnimatePresence>
         {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

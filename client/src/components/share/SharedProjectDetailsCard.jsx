@@ -1,5 +1,5 @@
 import { format, parseISO } from "date-fns";
-import { Building2, CalendarCheck, CalendarDays, Link2, UserRound } from "lucide-react";
+import { CalendarDays, Link2 } from "lucide-react";
 
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
@@ -27,14 +27,11 @@ function ChannelLinks({ socials }) {
   );
 }
 
-// The details of a shared project. What is not known is left out
+// The quiet facts of a shared project. What is not known is left out, and without any the card is not there
 export function SharedProjectDetailsCard({ project }) {
   const hasChannels = SOCIAL_PLATFORMS.some(({ key }) => project.socials?.[key]?.trim());
   const details = [
-    { label: "Client", value: project.clients?.client_name, icon: Building2 },
-    { label: "Manager", value: project.team_members?.member_name, icon: UserRound },
     { label: "Channels", value: hasChannels ? <ChannelLinks socials={project.socials} /> : null, icon: Link2 },
-    { label: "Due", value: formatDay(project.eta_date), icon: CalendarCheck },
     { label: "Start", value: formatDay(project.start_date), icon: CalendarDays },
   ].filter(({ value }) => value);
 

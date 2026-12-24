@@ -3,20 +3,25 @@ import { FolderKanban } from "lucide-react";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
+import { NextPost } from "@/components/projects/NextPost";
+import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { SharedProjectDetailsCard } from "@/components/share/SharedProjectDetailsCard";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordHero } from "@/components/shared/RecordHero";
+import { RecordNumbers } from "@/components/shared/RecordNumbers";
 import { RecordPicture } from "@/components/shared/RecordPicture";
-import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedProject } from "@/services/share/shareService";
-import { buildSharedPostCards } from "@/utils/share/sharedNumbers";
+import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
+import { buildPostNumbers } from "@/utils/projects/projectNumbers";
 
-// A social media project for a guest with a share link: its details and posts, view only
+// A social media project for a guest with a share link: how far its posts are and what is next, view only
 export function SharedProjectPage() {
   const { token } = useParams();
 
@@ -44,20 +49,20 @@ export function SharedProjectPage() {
   const { project, posts } = shared.data;
 
   return (
-    <PageContent>
-      <PageHeader
+    <PageContent className="space-y-5">
+      <RecordHero
         picture={<RecordPicture icon={FolderKanban} />}
-        heading={project.project_name}
-        description="The social media posts of this project, and how far each one is. You can only read this page."
-      />
+        eyebrow={project.clients?.client_name}
+        title={project.project_name}
+        facts={<ProjectFacts project={project} hasDueDate />}
+        nextStep={<NextPost posts={posts} />}
+      >
+        <RecordNumbers numbers={buildPostNumbers(posts)} />
+      </RecordHero>
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <StatsCards cards={buildSharedPostCards(posts)} />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0">
-          <ProjectPostsTable posts={posts} />
-        </div>
-        <SharedProjectDetailsCard project={project} />
-      </div>
+      <RecordColumns side={<SharedProjectDetailsCard project={project} />}>
+        <ProjectPostsTable posts={nextPostsFirst(posts)} />
+      </RecordColumns>
     </PageContent>
   );
 }

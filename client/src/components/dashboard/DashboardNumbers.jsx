@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -11,11 +11,13 @@ import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { buildDashboardNumbers } from "@/utils/dashboard/dashboardNumbers";
+import { getDaysBefore } from "@/utils/dashboard/numbersPeriod";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 // The four numbers at the top of the Dashboard: people and leads for an admin, people and own work for a manager,
-// only the own work for everyone else. When a list fails, only its cards have no number
-export function DashboardNumbers() {
+// only the own work for everyone else. When a list fails, only its cards have no number.
+// period, range: from usePeriod
+export function DashboardNumbers({ period, range }) {
   const { teamMemberId } = useAuth();
   const { role, can } = usePermissions();
   const canSeePeople = isAdminOrManagerRole(role);
@@ -25,8 +27,9 @@ export function DashboardNumbers() {
   const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers, enabled: canSeePeople });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients, enabled: canSeePeople });
   const leadCounts = useQuery({
-    queryKey: QUERY_KEYS.LEADS_COUNTS,
-    queryFn: fetchLeadCounts,
+    queryKey: QUERY_KEYS.LEADS_COUNTS(range),
+    queryFn: () => fetchLeadCounts(range, getDaysBefore(range)),
+    placeholderData: keepPreviousData, // the cards stay while another period loads
     enabled: canReadLeads && Boolean(teamMemberId),
   });
   const tasks = useQuery({ queryKey: QUERY_KEYS.NEEDS_ATTENTION, queryFn: fetchNeedsAttention, enabled: !canReadLeads });
@@ -42,6 +45,7 @@ export function DashboardNumbers() {
       plans: plans.data,
     },
     teamMemberId,
+    { period, range },
   );
   const { people, leads, openTasks, dueToday, toReview, shoots } = numbers;
 

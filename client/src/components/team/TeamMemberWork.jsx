@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 
 import { AssignPlansSheet } from "@/components/team/AssignPlansSheet";
 import { AssignProjectsSheet } from "@/components/team/AssignProjectsSheet";
-import { TeamMemberProjectHistory } from "@/components/team/TeamMemberProjectHistory";
 import { TeamMemberWorkCard } from "@/components/team/TeamMemberWorkCard";
 import { endPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import { endProjectAssignment } from "@/services/projects/projectAssignmentsService";
@@ -16,11 +14,10 @@ function endProjectWork(key) {
   return endProjectAssignment(kind, id);
 }
 
-// What a team member works on now, projects and plans, with the sheets to assign more, and their project history.
-// projects and plans: only the work of now, assignments: also what has ended
-export function TeamMemberWork({ member, projects, plans, assignments, canManage }) {
-  const [openSheet, setOpenSheet] = useState(null);
-  const closeSheet = () => setOpenSheet(null);
+// What a team member works on now, projects and plans, with the sheets to assign more.
+// openSheet: "projects", "plans" or null
+export function TeamMemberWork({ member, projects, plans, canManage, openSheet, onOpenSheet }) {
+  const closeSheet = () => onOpenSheet(null);
 
   return (
     <>
@@ -31,7 +28,7 @@ export function TeamMemberWork({ member, projects, plans, assignments, canManage
         assignWhat="projects"
         rows={toProjectRows(projects)}
         canManage={canManage}
-        onAssign={() => setOpenSheet("projects")}
+        onAssign={() => onOpenSheet("projects")}
         endAssignment={endProjectWork}
       />
       <TeamMemberWorkCard
@@ -41,10 +38,9 @@ export function TeamMemberWork({ member, projects, plans, assignments, canManage
         assignWhat="plans"
         rows={toPlanRows(plans)}
         canManage={canManage}
-        onAssign={() => setOpenSheet("plans")}
+        onAssign={() => onOpenSheet("plans")}
         endAssignment={endPlanAssignment}
       />
-      <TeamMemberProjectHistory assignments={assignments} />
 
       <AnimatePresence>
         {openSheet === "projects" ? (

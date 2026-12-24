@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getClientStatus, getPortalAccess, getRenewal } from "@/utils/clients/clientAccountUtils";
+import { getClientStatus, getMissingFacts, getPortalAccess, getRenewal } from "@/utils/clients/clientAccountUtils";
 
 const today = new Date(2026, 11, 23, 18);
 const client = { is_active: true, lifecycle: "active", renewal_date: "2027-01-22", email: "hello@bloom.co" };
@@ -32,4 +32,17 @@ test("only an active client with an email can sign in to the portal", () => {
   expect(getPortalAccess(client).label).toBe("Can sign in");
   expect(getPortalAccess({ ...client, email: null }).label).toBe("No email");
   expect(getPortalAccess({ ...client, is_active: false }).label).toBe("Closed");
+});
+
+test("only the account facts that are empty are missing", () => {
+  const filled = {
+    services: ["seo"],
+    account_owner_id: "m1",
+    retainer_monthly: 0,
+    contract_start: "2026-01-01",
+    renewal_date: "2027-01-01",
+    primary_contact_name: "Asha",
+  };
+  expect(getMissingFacts(filled)).toEqual([]);
+  expect(getMissingFacts({ ...filled, services: [], renewal_date: null })).toEqual(["services", "renewal date"]);
 });

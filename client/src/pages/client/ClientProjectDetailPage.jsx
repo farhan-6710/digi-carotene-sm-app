@@ -1,49 +1,48 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { FolderKanban } from "lucide-react";
 import { useParams } from "react-router";
 
-import { useAuth } from "@/hooks/auth/useAuth";
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
+import { ClientProjectHero } from "@/components/client-portal/ClientProjectHero";
 import { ClientProjectTasksSection } from "@/components/client-portal/ClientProjectTasksSection";
-import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
-import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
-import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
-import { ProjectTabs } from "@/components/projects/ProjectTabs";
-import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
-import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
-import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchProjectDetail } from "@/services/projects/projectDetailService";
-import {
-  buildProjectAdsPath,
-  buildProjectSocialMediaPath,
-} from "@/utils/projects/projectGrowthPaths";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { StatsCards } from "@/components/shared/StatsCards";
-import { groupClientPosts } from "@/utils/client-portal/clientPosts";
-import { buildPostCards } from "@/utils/projects/projectNumbers";
-import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
-import { FadeIn } from "@/components/shared/FadeIn";
+import { NextPost } from "@/components/projects/NextPost";
+import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
+import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { PeriodPicker } from "@/components/shared/PeriodPicker";
+import { RecordColumns } from "@/components/shared/RecordColumns";
+import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { usePeriod } from "@/hooks/shared/usePeriod";
+import { fetchProjectDetail } from "@/services/projects/projectDetailService";
+import { fetchClientTasks } from "@/services/tasks/taskPageService";
+import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
+import { isTaskOfProject } from "@/utils/projects/isTaskOfProject";
+import { getDaysOfMonth } from "@/utils/projects/monthProgress";
+import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
+import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectGrowthPaths";
+import { buildPostNumbers } from "@/utils/projects/projectNumbers";
 
 const NO_POSTS = [];
+const NO_TASKS = [];
 const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
-// One social media project of the client: its post counts, posts and tasks, and its details
+// One social media project of the client: how this month goes and what is next, its posts and tasks, and its details
 export function ClientProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
 
-  // Fetch the project with its posts and team members
+  // Fetch the project with its posts and team members, and the tasks of the client
   const detail = useQuery({
     queryKey: QUERY_KEYS.SM_PROJECT(projectId),
     queryFn: () => fetchProjectDetail(projectId),
   });
+  const tasksQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT_TASKS, queryFn: fetchClientTasks });
   const project = detail.data?.project;
   const posts = detail.data?.posts ?? NO_POSTS;
   const teamMembers = detail.data?.teamMembers;
@@ -58,9 +57,9 @@ export function ClientProjectDetailPage() {
     ? buildProjectAdsPath("client", ads[0].id)
     : undefined;
   const { range, periodProps } = usePeriod();
-  const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
+  const shownPosts = range ? filterPostsByDateRange(posts, range) : posts;
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} hasPicture />;
+  if (detail.isPending || tasksQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
@@ -71,39 +70,30 @@ export function ClientProjectDetailPage() {
     );
   }
 
+  const { from, to } = getDaysOfMonth(new Date());
+  const monthPosts = posts.filter((post) => post.to_be_posted_date >= from && post.to_be_posted_date <= to);
+  const tasks = (tasksQuery.data ?? NO_TASKS).filter((task) => isTaskOfProject(task, project.id));
+
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={FolderKanban} />}
-        heading={project.project_name}
-        description={<ProjectStatusLabel project={project} />}
+    <PageContent className="space-y-5">
+      <ClientProjectHero
+        project={project}
+        eyebrow="Social media"
         back={back}
-        oneSmallAction
-        actions={
-          <>
-            <ProjectGrowthNavButtons
-              socialMediaHref={socialMediaHref}
-              adsHref={adsHref}
-            />
-            <div className="max-sm:hidden">
-              <PeriodPicker {...periodProps} size="default" />
-            </div>
-          </>
-        }
+        actions={<ProjectGrowthNavButtons socialMediaHref={socialMediaHref} adsHref={adsHref} />}
+        hasDueDate
+        numbers={buildPostNumbers(monthPosts, "This month")}
+        tasks={tasks}
+        nextStep={<NextPost posts={posts} />}
       />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
-      {/* On a phone the period does not fit beside the title, so it stands above the numbers it changes */}
-      <FadeIn className="sm:hidden">
-        <PeriodPicker {...periodProps} size="default" />
-      </FadeIn>
-      <StatsCards cards={buildPostCards(dateFilteredPosts)} />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={teamMembers} />}>
         <ProjectTabs
-          posts={<ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />}
+          posts={<ClientPostsTable posts={nextPostsFirst(shownPosts)} emptyMessage="No posts in this period." />}
           tasks={<ClientProjectTasksSection projectId={project.id} />}
+          postsPeriod={<PeriodPicker {...periodProps} size="default" />}
         />
-        <ProjectDetailsCard project={project} teamMembers={teamMembers} />
-      </div>
+      </RecordColumns>
     </PageContent>
   );
 }

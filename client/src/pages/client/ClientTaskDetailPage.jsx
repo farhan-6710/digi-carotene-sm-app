@@ -1,15 +1,19 @@
+import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
-import { ClientTaskWaiting } from "@/components/client-portal/ClientTaskWaiting";
+import { ClientTaskHero } from "@/components/client-portal/ClientTaskHero";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordColumns } from "@/components/shared/RecordColumns";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
 import { TaskComments } from "@/components/tasks/TaskComments";
+import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { Button } from "@/components/ui/button";
 import { buildClientSubtaskDetailPath, CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
@@ -19,12 +23,19 @@ const back = { to: CLIENT_TASKS_PATH, label: "Back to tasks" };
 // One task in the client portal, view only, with its comments and subtasks
 export function ClientTaskDetailPage() {
   const { taskId } = useParams();
+  const commentsRef = useRef(null);
 
   // Fetch the task using the tasks API
   const taskQuery = useQuery({ queryKey: QUERY_KEYS.TASK(taskId), queryFn: () => fetchTask(taskId) });
   const task = taskQuery.data;
   const error = taskQuery.error?.message;
   const reload = () => void taskQuery.refetch();
+
+  // Go to the comments and put the cursor in the box
+  function openAnswerBox() {
+    commentsRef.current.scrollIntoView();
+    commentsRef.current.querySelector("textarea")?.focus({ preventScroll: true });
+  }
 
   if (taskQuery.isPending) return <DetailPageSkeleton back={back} />;
 
@@ -39,24 +50,36 @@ export function ClientTaskDetailPage() {
   }
 
   return (
-    <PageContent>
-      <PageHeader heading={task.title} back={back} />
+    <PageContent className="space-y-5">
+      <ClientTaskHero
+        task={task}
+        back={back}
+        eyebrow={task.projects?.project_name}
+        answerButton={
+          <Button type="button" variant="accent" onClick={openAnswerBox}>
+            Write your answer
+          </Button>
+        }
+      />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <ClientTaskWaiting task={task}>Write your answer in the comments below.</ClientTaskWaiting>
-      <div className="grid items-start gap-4 lg:grid-cols-2 lg:items-stretch">
-        <ClientTaskFacts task={task} />
-        {/* key: a draft belongs to one task */}
-        <FadeIn>
-          <TaskComments key={task.id} task={task} />
+      <RecordColumns side={<ClientTaskFacts task={task} />}>
+        <FadeIn className="empty:hidden">
+          <TaskDescription description={task.description} />
         </FadeIn>
-      </div>
-      <FadeIn className="empty:hidden">
-        <SubtasksSection
-          readOnly
-          parentTask={task}
-          buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
-        />
-      </FadeIn>
+        <FadeIn className="empty:hidden">
+          <SubtasksSection
+            readOnly
+            parentTask={task}
+            buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
+          />
+        </FadeIn>
+        <div ref={commentsRef} className="scroll-mt-5">
+          <FadeIn>
+            {/* key: a draft belongs to one task */}
+            <TaskComments key={task.id} task={task} />
+          </FadeIn>
+        </div>
+      </RecordColumns>
     </PageContent>
   );
 }

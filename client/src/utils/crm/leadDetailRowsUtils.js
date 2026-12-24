@@ -1,34 +1,20 @@
 import { websiteSourceDetailLabel } from "@/constants/crm/websiteSourceDetails";
 import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
 
-const hasValue = (row) => Boolean(row.value) || Boolean(row.list?.length);
-
-// The parts of the Details card. The other cards of the page show the rest. Empty rows are dropped (see missingLeadFields)
-export function buildDetailSections(lead, label) {
-  const services = lead.service_interest.map((key) => label("service", key));
-  const sections = [
-    {
-      title: "Request",
-      rows: [
-        { label: "Services", value: null, list: services },
-        { label: "Source", value: label("source", lead.source) },
-        { label: "Website form", value: websiteSourceDetailLabel(lead.source_detail) },
-        { label: "Form page", value: lead.source_url },
-        { label: "Campaign", value: lead.campaign },
-        { label: "Tags", value: null, list: lead.tags },
-        { label: "Lost reason", value: label("lost_reason", lead.lost_reason) },
-        { label: "Lost note", value: lead.lost_note },
-      ],
-    },
-    {
-      title: "Profile",
-      rows: [
-        { label: "Industry", value: label("industry", lead.industry) },
-        { label: "Created", value: formatIstDate(lead.created_at) },
-      ],
-    },
+// The rows of the Details card: { label, value }. The top card and Deal show the rest. Empty rows are dropped
+export function buildLeadDetails(lead, label) {
+  const rows = [
+    { label: "Services", value: lead.service_interest.map((key) => label("service", key)).join(", ") },
+    { label: "Source", value: label("source", lead.source) },
+    { label: "Website form", value: websiteSourceDetailLabel(lead.source_detail) },
+    { label: "Form page", value: lead.source_url },
+    { label: "Campaign", value: lead.campaign },
+    { label: "Industry", value: label("industry", lead.industry) },
+    { label: "Tags", value: lead.tags.join(", ") },
+    { label: "Lost note", value: lead.lost_note },
+    { label: "Added", value: formatIstDate(lead.created_at) },
   ];
-  return sections.map((section) => ({ ...section, rows: section.rows.filter(hasValue) }));
+  return rows.filter((row) => row.value);
 }
 
 // Key fields that are still blank, so the team knows what to ask for next
@@ -38,11 +24,10 @@ export function missingLeadFields(lead, label) {
     { label: "Email", value: lead.email },
     { label: "Company", value: lead.company },
     { label: "City", value: label("city", lead.city) },
-    { label: "Deal value", value: lead.expected_value_monthly === null ? null : "set" },
     { label: "Website", value: lead.website },
-    { label: "Services", value: null, list: lead.service_interest },
+    { label: "Services", value: lead.service_interest.length > 0 },
     { label: "Source", value: label("source", lead.source) },
     { label: "Industry", value: label("industry", lead.industry) },
   ];
-  return checks.filter((row) => !hasValue(row)).map((row) => row.label);
+  return checks.filter((row) => !row.value).map((row) => row.label);
 }

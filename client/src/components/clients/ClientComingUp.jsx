@@ -1,57 +1,49 @@
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
 import { ClientComingUpRow } from "@/components/clients/ClientComingUpRow";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchPostsByClientId } from "@/services/posts/postsService";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsManagementUrlParams";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
-// "Coming up" on the client page: the next posts and shoots
-export function ClientComingUp({ clientId, plans }) {
+// "Coming up" on the client page: the next posts and shoots. postsQuery: the posts of the client.
+// A client who never had a post or shoot does not see it
+export function ClientComingUp({ clientId, postsQuery, plans }) {
   const today = serializeUrlDate(new Date());
-
-  // Fetch the posts of the client using the posts API
-  const posts = useQuery({
-    queryKey: QUERY_KEYS.CLIENT_POSTS(clientId),
-    queryFn: () => fetchPostsByClientId(clientId),
-  });
-  const items = getComingUp(posts.data ?? [], plans, today);
+  const posts = postsQuery.data ?? [];
+  const items = getComingUp(posts, plans, today);
+  if (!postsQuery.isError && posts.length === 0 && items.length === 0) return null;
 
   return (
-    <FadeIn as="section" className="raised-card">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-4 sm:px-5">
-        <h2 className="section-title">Coming up</h2>
-        <Link
-          to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}
-          className="font-semibold text-primary hover:underline"
-        >
-          All posts
-        </Link>
-      </div>
-
-      {posts.isPending ? <RowsSkeleton rows={3} className="px-4 sm:px-5" /> : null}
-      {posts.isError ? (
-        <div className="p-4 sm:p-5">
-          <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} />
-        </div>
-      ) : null}
-      {posts.data && items.length === 0 ? (
-        <DataTableEmpty picture="free-day" message="No posts or shoots are planned yet." />
-      ) : null}
-      {posts.data && items.length > 0 ? (
-        <ul className="divide-y">
-          {items.map((item) => (
-            <ClientComingUpRow key={`${item.kind}-${item.id}`} item={item} today={today} />
-          ))}
-        </ul>
-      ) : null}
+    <FadeIn>
+      <SectionCard
+        title="Coming up"
+        description={postsQuery.data && items.length === 0 ? "No posts or shoots are planned." : null}
+        aside={
+          <Link
+            to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}
+            className="shrink-0 font-semibold text-primary hover:underline"
+          >
+            All posts
+          </Link>
+        }
+      >
+        {postsQuery.isError || items.length > 0 ? (
+          <>
+            {postsQuery.isError ? (
+              <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
+            ) : null}
+            <ul className="divide-y">
+              {items.map((item) => (
+                <ClientComingUpRow key={`${item.kind}-${item.id}`} item={item} today={today} />
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </SectionCard>
     </FadeIn>
   );
 }

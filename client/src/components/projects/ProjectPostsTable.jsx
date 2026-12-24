@@ -11,8 +11,8 @@ import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
 // The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it.
-// periodProps: from usePeriod, when the table has its own period. addButton: adds a post, on a phone
-export function ProjectPostsTable({ posts, canDelete = false, getPostPath, periodProps, addButton }) {
+// periodProps: from usePeriod, when the table has its own period
+export function ProjectPostsTable({ posts, canDelete = false, getPostPath, periodProps }) {
   const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
   const isFiltered = statusFilter !== POST_STATUS_SELECT_ALL;
   const selection = useBulkSelection(canDelete ? filteredPosts.map((post) => post.id) : []);
@@ -41,7 +41,6 @@ export function ProjectPostsTable({ posts, canDelete = false, getPostPath, perio
           <TableFilters activeCount={isFiltered ? 1 : 0}>
             <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
           </TableFilters>
-          {addButton}
         </>
       }
     >

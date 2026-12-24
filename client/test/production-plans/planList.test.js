@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { waitsForPerson } from "@/utils/production-plans/contentStatus";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
 import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/planList";
-import { daysAwayText, formatShootDay, getShootText } from "@/utils/production-plans/shootDay";
+import { daysAwayText, formatShootDay, isPastShoot } from "@/utils/production-plans/shootDay";
 
 const now = new Date(2026, 11, 23);
 const ANSWERS = ["pending", "approved", "rejected"];
@@ -71,7 +71,7 @@ describe("the plans that wait for a person", () => {
   });
 });
 
-test("the shoot of a plan stands in one line, also without a day", () => {
-  expect(getShootText({ shoot_date: "2026-12-26" }, now)).toBe("Shoot Sat, Dec 26, in 3 days");
-  expect(getShootText({ shoot_date: null }, now)).toBe("No shoot date yet");
+test("a shoot is over from the day after, and never without a day", () => {
+  const isOver = (shoot_date) => isPastShoot({ shoot_date }, now);
+  expect(["2026-12-22", "2026-12-23", "2026-12-24", null].map(isOver)).toEqual([true, false, false, false]);
 });

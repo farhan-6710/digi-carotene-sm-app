@@ -1,91 +1,48 @@
-import { useState } from "react";
-import { format } from "date-fns";
-import { Activity, Bookmark, Eye, Heart, MessageCircle, Repeat2, Send, Users } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 
-import { DetailsCard } from "@/components/shared/DetailsCard";
-import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal";
-import { PostPicture } from "@/components/growth/social-media/PostPicture";
+import { PostResultsHero } from "@/components/growth/social-media/PostResultsHero";
+import { PostNumbersCard } from "@/components/growth/social-media/PostNumbersCard";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { StatsCards } from "@/components/shared/StatsCards";
-import { calcPostEngagementRate, mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
-import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
-import { cn } from "@/lib/utils";
+import { RecordColumns } from "@/components/shared/RecordColumns";
+import { SectionCard } from "@/components/shared/SectionCard";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchInstagramPosts } from "@/services/growth/instagramService";
+import { toPostRow } from "@/utils/growth/content/instagramPostMetrics";
+import { getPostVerdict, getUsualPost } from "@/utils/growth/social-media/usualPost";
 
-const PICTURE_CLASS = "w-full rounded-xl [&_svg]:size-8";
+// One Instagram post: how it did next to the other posts of the account, then every number and the caption
+export function PostResults({ post: storedPost, username, back, actions }) {
+  const post = toPostRow(storedPost);
 
-// One Instagram post: its numbers, the picture, the caption and the details
-export function PostResults({ post, username }) {
-  const [isBroken, setIsBroken] = useState(false);
-  const hasPicture = Boolean(post.post_thumbnail) && !isBroken;
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-
-  const cards = [
-    { id: "reach", icon: Users, label: "Reach", value: formatCompact(post.reach), description: "people saw it" },
-    {
-      id: "engagement",
-      icon: Activity,
-      label: "Engagement",
-      value: formatPercent(calcPostEngagementRate(post)),
-      description: "of them reacted",
-    },
-    { id: "views", icon: Eye, label: "Views", value: formatCompact(post.impressions) },
-    { id: "likes", icon: Heart, label: "Likes", value: formatCompact(post.likes) },
-    { id: "comments", icon: MessageCircle, label: "Comments", value: formatCompact(post.comments) },
-    { id: "saves", icon: Bookmark, label: "Saves", value: formatCompact(post.saves) },
-    { id: "shares", icon: Send, label: "Shares", value: formatCompact(post.shares) },
-    { id: "reposts", icon: Repeat2, label: "Reposts", value: formatCompact(post.reposts) },
-  ];
+  // Fetch every stored post of the account, to compare this one with them
+  const postsQuery = useQuery({
+    queryKey: QUERY_KEYS.INSTAGRAM_POSTS(storedPost.account_id, undefined, undefined),
+    queryFn: () => fetchInstagramPosts(storedPost.account_id),
+  });
+  const usual = postsQuery.data ? getUsualPost(post, postsQuery.data.map(toPostRow)) : null;
+  const verdict = postsQuery.data ? getPostVerdict(post, usual) : null;
 
   return (
     <>
-      <StatsCards cards={cards} />
-      <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <FadeIn>
-          {hasPicture ? (
-            <button
-              type="button"
-              onClick={() => setIsPreviewOpen(true)}
-              className="block w-full cursor-zoom-in rounded-xl raised-card p-2 outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              aria-label="Show the picture larger"
-            >
-              <PostPicture
-                src={post.post_thumbnail}
-                onBroken={() => setIsBroken(true)}
-                className={cn(PICTURE_CLASS, "aspect-square max-lg:max-h-80")}
-              />
-            </button>
-          ) : (
-            <div className="raised-card p-2">
-              <PostPicture className={cn(PICTURE_CLASS, "h-28 lg:h-72")} />
-            </div>
-          )}
-        </FadeIn>
-
-        <div className="min-w-0 space-y-6">
-          <FadeIn as="section" className="raised-card">
-            <h2 className="border-b px-4 py-4 section-title sm:px-5">Caption</h2>
-            <p className="px-4 py-4 leading-relaxed whitespace-pre-wrap wrap-anywhere sm:px-5">{post.caption}</p>
+      <PostResultsHero post={post} username={username} usual={usual} verdict={verdict} back={back} actions={actions} />
+      {postsQuery.isError ? (
+        <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
+      ) : null}
+      <RecordColumns
+        side={
+          <FadeIn>
+            <SectionCard title="Caption">
+              <p className="leading-relaxed whitespace-pre-wrap wrap-anywhere">{post.caption || "No caption."}</p>
+              <p className="border-t pt-3 text-xs text-muted-foreground wrap-anywhere">Instagram post ID {storedPost.post_id}</p>
+            </SectionCard>
           </FadeIn>
-
-          <DetailsCard
-            details={[
-              { label: "Account", value: `@${username}` },
-              { label: "Posted", value: format(new Date(post.created_at), "MMM d, yyyy 'at' h:mm a") },
-              { label: "Format", value: mapDbMediaTypeToUi(post.media_type) },
-              { label: "Instagram post ID", value: post.post_id },
-            ]}
-          />
-        </div>
-
-        {hasPicture ? (
-          <ImagePreviewModal
-            open={isPreviewOpen}
-            onOpenChange={setIsPreviewOpen}
-            src={post.post_thumbnail}
-            alt="The picture of this post"
-          />
-        ) : null}
-      </div>
+        }
+      >
+        <FadeIn>
+          <PostNumbersCard post={post} usual={usual} />
+        </FadeIn>
+      </RecordColumns>
     </>
   );
 }

@@ -4,6 +4,7 @@ import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { buildProjectDetailPath, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
@@ -23,43 +24,48 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
     "all",
   );
 
+  if (all.length === 0) {
+    return (
+      <FadeIn>
+        <SectionCard
+          title="Projects"
+          description="No projects yet."
+          aside={
+            <Link to={PROJECTS_PATH} className="shrink-0 font-semibold text-primary hover:underline">
+              Add a project
+            </Link>
+          }
+        />
+      </FadeIn>
+    );
+  }
+
   return (
     <FadeIn as="section" className="raised-card">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
-
-      {all.length === 0 ? (
-        <p className="px-4 py-8 text-muted-foreground sm:px-5">
-          No projects yet.{" "}
-          <Link to={PROJECTS_PATH} className="text-primary hover:underline">
-            Add one on the Projects page
-          </Link>
-          .
-        </p>
-      ) : (
-        <PagedList
-          rows={all}
-          renderRow={(project) => (
-            <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
-              <div className="min-w-0">
-                <Link to={buildPath[project.kind](project.id)} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
-                  {project.project_name}
-                </Link>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {projectKindLabel(project.kind)}, managed by {project.team_members?.member_name ?? "nobody"}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-                {project.eta_date ? (
-                  <span className="text-muted-foreground">
-                    Due <ProjectDueDate project={project} />
-                  </span>
-                ) : null}
-                <ProjectStatusLabel project={project} />
-              </div>
-            </li>
-          )}
-        />
-      )}
+      <PagedList
+        rows={all}
+        renderRow={(project) => (
+          <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
+            <div className="min-w-0">
+              <Link to={buildPath[project.kind](project.id)} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
+                {project.project_name}
+              </Link>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {projectKindLabel(project.kind)}, managed by {project.team_members?.member_name ?? "nobody"}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+              {project.eta_date ? (
+                <span className="text-muted-foreground">
+                  Due <ProjectDueDate project={project} />
+                </span>
+              ) : null}
+              <ProjectStatusLabel project={project} />
+            </div>
+          </li>
+        )}
+      />
     </FadeIn>
   );
 }

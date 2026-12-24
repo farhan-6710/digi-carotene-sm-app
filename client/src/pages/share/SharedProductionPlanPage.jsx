@@ -1,23 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { Clapperboard } from "lucide-react";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
-import { SharedContents } from "@/components/share/SharedContents";
+import { PlanView } from "@/components/production-plans/PlanView";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
-import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedPlan } from "@/services/share/shareService";
-import { getShootText } from "@/utils/production-plans/shootDay";
-import { buildSharedContentCards } from "@/utils/share/sharedNumbers";
+import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 
-// A production plan for a guest with a share link: its facts, numbers and contents, view only
+// A production plan for a guest with a share link: the shoot, how far it is and its contents, view only
 export function SharedProductionPlanPage() {
   const { token } = useParams();
 
@@ -45,20 +40,9 @@ export function SharedProductionPlanPage() {
   const { plan, contents } = shared.data;
 
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={Clapperboard} />}
-        heading={plan.plan_name}
-        description={`${getShootText(plan)}. You see what we want to shoot and how far each content is, and can only read it.`}
-      />
+    <PageContent className="space-y-5">
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <StatsCards cards={buildSharedContentCards(contents)} />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0">
-          <SharedContents plan={plan} contents={contents} />
-        </div>
-        <ProductionPlanDetailsCard plan={plan} />
-      </div>
+      <PlanView plan={plan} contents={contents} access={GUEST_PLAN_ACCESS} eyebrow="Production plan" />
     </PageContent>
   );
 }

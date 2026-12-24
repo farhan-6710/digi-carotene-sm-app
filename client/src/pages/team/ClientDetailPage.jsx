@@ -3,31 +3,28 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-import { ClientAccountCard } from "@/components/clients/ClientAccountCard";
 import { ClientComingUp } from "@/components/clients/ClientComingUp";
-import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
 import { ClientDetailsCard } from "@/components/clients/ClientDetailsCard";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
-import { ClientNumbers } from "@/components/clients/ClientNumbers";
+import { ClientHero } from "@/components/clients/ClientHero";
 import { ClientSalesHistory } from "@/components/clients/ClientSalesHistory";
 import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
-import { ContactButtons } from "@/components/shared/ContactButtons";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { PersonAvatar } from "@/components/shared/PersonAvatar";
-import { StatusLabel } from "@/components/shared/StatusLabel";
+import { RecordColumns } from "@/components/shared/RecordColumns";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchClient } from "@/services/clients/clientsService";
+import { fetchPostsByClientId } from "@/services/posts/postsService";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsService";
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
-import { getClientStatus } from "@/utils/clients/clientAccountUtils";
+import { getClientNextStep } from "@/utils/clients/clientNextStep";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: CLIENTS_PATH, label: "Back to clients" };
@@ -58,14 +55,15 @@ export function ClientDetailPage() {
     queryKey: QUERY_KEYS.CLIENT_PRODUCTION_PLANS(clientId),
     queryFn: () => fetchProductionPlansByClientId(clientId),
   });
+  const posts = useQuery({ queryKey: QUERY_KEYS.CLIENT_POSTS(clientId), queryFn: () => fetchPostsByClientId(clientId) });
   const client = clientQuery.data;
 
-  // The page shows once everything has loaded
+  // The page shows once everything has loaded. Posts that did not load leave out only their own parts
   const queries = [clientQuery, projects, devProjects, otherProjects, plans];
   const error = queries.find((query) => query.isError)?.error;
   const reload = () => queries.forEach((query) => void query.refetch());
 
-  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} hasPicture />;
+  if (posts.isPending || queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!client || queries.some((query) => query.isLoadingError)) {
     return (
@@ -76,40 +74,35 @@ export function ClientDetailPage() {
     );
   }
 
+  const nextStep = getClientNextStep({
+    client,
+    posts: posts.data,
+    plans: plans.data,
+    hasProjects: [projects, devProjects, otherProjects].some((query) => query.data.length > 0),
+    smProject: projects.data.find((project) => project.is_active),
+  });
+  const openForm = () => setIsFormOpen(true);
+
   return (
-    <PageContent>
-      <PageHeader
-        picture={<PersonAvatar name={client.client_name} className="size-13 text-base" />}
-        heading={client.client_name}
-        description={<StatusLabel {...getClientStatus(client)} />}
+    <PageContent className="space-y-5">
+      <ClientHero
+        client={client}
+        posts={posts.data}
+        plans={plans.data}
+        nextStep={nextStep}
         back={back}
-        oneSmallAction
-        actions={
-          <ClientDetailActions
-            client={client}
-            onEdit={() => setIsFormOpen(true)}
-            onDeleted={() => goBack(navigate, location, CLIENTS_PATH)}
-          />
-        }
+        onEdit={openForm}
+        onDeleted={() => goBack(navigate, location, CLIENTS_PATH)}
       />
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <ContactButtons phone={client.mobile_number} email={client.email} website={client.website_name?.trim()} />
-      <ClientNumbers client={client} plans={plans.data} />
-
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 space-y-6">
-          <ClientComingUp clientId={client.id} plans={plans.data} />
-          <ClientProjectsSection projects={projects.data} devProjects={devProjects.data} otherProjects={otherProjects.data} />
-          <ClientProductionPlansSection plans={plans.data} />
-          {client.source_lead ? <ClientSalesHistory lead={client.source_lead} /> : null}
-        </div>
-        <div className="min-w-0 space-y-6">
-          <ClientAccountCard client={client} canEdit={can("clients.update")} onEdit={() => setIsFormOpen(true)} />
-          <ClientDetailsCard client={client} />
-        </div>
-      </div>
+      <RecordColumns side={<ClientDetailsCard client={client} canEdit={can("clients.update")} onEdit={openForm} />}>
+        <ClientComingUp clientId={client.id} postsQuery={posts} plans={plans.data} />
+        <ClientProjectsSection projects={projects.data} devProjects={devProjects.data} otherProjects={otherProjects.data} />
+        <ClientProductionPlansSection plans={plans.data} />
+        {client.source_lead ? <ClientSalesHistory lead={client.source_lead} /> : null}
+      </RecordColumns>
 
       <AnimatePresence>
         {isFormOpen ? <ClientFormSheet client={client} onClose={() => setIsFormOpen(false)} /> : null}

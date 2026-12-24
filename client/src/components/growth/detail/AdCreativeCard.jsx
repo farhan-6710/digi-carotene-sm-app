@@ -1,41 +1,18 @@
-import { useState } from "react";
-
-import { ImagePreviewModal } from "@/components/growth/detail/ImagePreviewModal";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
+import { SectionCard } from "@/components/shared/SectionCard";
 
-// What people see: the picture and the words of a Meta ad. A click on the picture shows it large
+// The words people see in a Meta ad. Its picture stands in the top card
 export function AdCreativeCard({ ad }) {
-  const [isLarge, setIsLarge] = useState(false);
+  const headline = ad.headline?.trim();
+  const text = ad.primary_text?.trim();
+  if (!headline && !text) return null;
 
   return (
-    <FadeIn as="section" className="raised-card p-4 sm:p-5">
-      <h2 className="section-title">What people see</h2>
-      <div className="mt-4 flex flex-col gap-4 sm:flex-row">
-        {ad.thumbnail_url ? (
-          <>
-            <button
-              type="button"
-              aria-label="Show the picture large"
-              onClick={() => setIsLarge(true)}
-              className="shrink-0 cursor-pointer self-start rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <img src={ad.thumbnail_url} alt="" className="size-40 rounded-lg border object-cover" />
-            </button>
-            <ImagePreviewModal open={isLarge} onOpenChange={setIsLarge} src={ad.thumbnail_url} alt={ad.name} />
-          </>
-        ) : null}
-        <dl className="min-w-0 space-y-4">
-          <div>
-            <dt className="text-xs text-muted-foreground">Headline</dt>
-            <dd className="mt-0.5 font-semibold wrap-anywhere">{summaryOrDash(ad.headline)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Text</dt>
-            <dd className="mt-0.5 whitespace-pre-line wrap-anywhere">{summaryOrDash(ad.primary_text)}</dd>
-          </div>
-        </dl>
-      </div>
+    <FadeIn>
+      <SectionCard title="What people read">
+        {headline ? <p className="font-semibold wrap-anywhere">{headline}</p> : null}
+        {text ? <p className="max-w-prose leading-relaxed whitespace-pre-line wrap-anywhere">{text}</p> : null}
+      </SectionCard>
     </FadeIn>
   );
 }

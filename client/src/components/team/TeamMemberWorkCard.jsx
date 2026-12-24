@@ -6,11 +6,15 @@ import { Link } from "react-router";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { showToast } from "@/utils/shared/showToast";
 
+const PAGE_SIZE = 10;
+
 // The projects or the plans a team member works on now, as links. rows: made by toProjectRows or toPlanRows.
+// Without rows it is one low row with emptyMessage.
 // canManage: with buttons to assign more and to end one. endAssignment: ends the row with this key
 export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, rows, canManage, onAssign, endAssignment }) {
   const queryClient = useQueryClient();
@@ -29,44 +33,48 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, 
   });
 
   return (
-    <FadeIn as="section" className="raised-card">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
-        <h2 className="section-title">
-          {title} <span className="text-sm font-normal text-muted-foreground">{rows.length}</span>
-        </h2>
-        {canManage ? (
-          <Button type="button" variant="outline" size="sm" onClick={onAssign}>
-            <Plus aria-hidden="true" />
-            Assign<span className="sr-only sm:not-sr-only"> {assignWhat}</span>
-          </Button>
+    <FadeIn>
+      <SectionCard
+        title={title}
+        count={rows.length > 0 ? rows.length : null}
+        description={rows.length === 0 ? emptyMessage : null}
+        aside={
+          canManage ? (
+            <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={onAssign}>
+              <Plus aria-hidden="true" />
+              Assign<span className="sr-only sm:not-sr-only"> {assignWhat}</span>
+            </Button>
+          ) : null
+        }
+      >
+        {rows.length > 0 ? (
+          <PagedList
+            rows={rows}
+            pageSize={PAGE_SIZE}
+            renderRow={(row) => (
+              <li key={row.key} className="flex items-center justify-between gap-4 py-3">
+                <div className="min-w-0">
+                  <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+                    {row.name}
+                  </Link>
+                  <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
+                </div>
+                {canManage && row.canEnd ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`End work on ${row.name}`}
+                    onClick={() => setEnding(row)}
+                  >
+                    End
+                  </Button>
+                ) : null}
+              </li>
+            )}
+          />
         ) : null}
-      </div>
-
-      {rows.length === 0 ? <p className="px-4 py-6 text-muted-foreground sm:px-5">{emptyMessage}</p> : null}
-      <PagedList
-        rows={rows}
-        renderRow={(row) => (
-          <li key={row.key} className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
-            <div className="min-w-0">
-              <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
-                {row.name}
-              </Link>
-              <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
-            </div>
-            {canManage && row.canEnd ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                aria-label={`End work on ${row.name}`}
-                onClick={() => setEnding(row)}
-              >
-                End
-              </Button>
-            ) : null}
-          </li>
-        )}
-      />
+      </SectionCard>
 
       <ConfirmDialog
         open={ending !== null}

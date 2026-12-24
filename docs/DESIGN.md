@@ -97,7 +97,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 | Component | When |
 |-----------|------|
-| `PageHeader` | once on every page. It is the only main heading. `heading`, `description`, `actions`, and `back={{ to, label }}` on a page below another. `oneSmallAction` keeps an action that is only an icon on a phone beside a long title |
+| `PageHeader` | once on every page, mostly through `PageLayout`. It is the only main heading. `heading`, `actions` beside it (buttons, an input, a `PeriodPicker`), `description` below it in one short sentence, then `tabs`. Every page has a description, except the page of one record. `back={{ to, label }}` on a page below another. `oneSmallAction` keeps an action that is only an icon on a phone beside a long title |
 | `SectionHeading` | the title of a part of the page that is not a card |
 | `PageTabs` | parts of a page that have their own address. `items: { id, label, to, icon }` |
 | `ViewSwitch` | another view of the same data, or one of a few choices. `items: { id, label, icon, count, disabled }` |
@@ -172,7 +172,8 @@ A person opens such a page with three questions: what is this, how is it going, 
 
 - Every fact stands once. What is in the top card is not repeated in the details.
 - Leave out what is empty and nobody can fill in here. "0" and "None" never get a card of their own.
-- One orange button on the page: the next step.
+- One orange button on the page: the next step. For a post it moves the post to its next status, and `PostStatusMenu` with `hasSteps={false}` beside it has every other status.
+- A campaign, ad set and ad keep `PageHeader` with the tabs Overview and Learning, so nothing moves between the two. The top card (`AdItemHero`) starts with the result, not with the name.
 - Boxes of the same size side by side say that all is equally important. Give the work the room, and keep the facts small.
 - `DetailPageSkeleton` has the same shape. `hasPicture` for a page with a picture, `hasSide={false}` without the right column.
 - Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
@@ -207,11 +208,11 @@ A person opens such a page with three questions: what is this, how is it going, 
 - **The list of a `ComboBox`** opens on a click, on typing or with the arrow down, never by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`, which screen readers read as its name.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
-- **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
+- **Whose turn it is** (a production plan): the steps and the next step in the top card, then one compact filter in the title row of the contents (`PlanContentsFilter`), the own choice first. Orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves. On a phone the actions stand beside the card title, Undo as an icon, and the text below.
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.
-- **Dashboard:** no visible title, so the page starts with the numbers, then Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late. The whole row is a link, with its name and an arrow on the right, on a phone only the arrow. A button stands there only when it does something right here, such as Approve. It is the only page whose title is a greeting.
+- **Dashboard:** `PageHeader` with the period of the numbers, then the numbers, Posts on time and Today, What needs you and My to-dos, Projects behind and Next shoots. On a phone What needs you comes first and the chart after the to-dos. Rows of two cards with the same columns (`DASHBOARD_ROW_CLASS`), equally high, so the edges line up and no gap stays open. Every card starts with `DashboardCardHeading`: icon, title, and a link or control on the right. In "What needs you" the icon of a row stands in a quiet box, since when is red when it is late. The whole row is a link, with its name and an arrow on the right, on a phone only the arrow. A button stands there only when it does something right here, such as Approve.
 - **Account** (both portals): `AccountPersonCard`, then cards with label and value (`AccountCard`). Only facts from the data.
 - **Pages outside the portals:** `LogoPage` (the logo and a card in the middle). A message for a whole page is a `MessageCard`. `LogoRings` is decoration. `usePageInfo` sets the title and description of the tab.
 - **Words for a client:** statuses come from `clientStatusWords.js`, with the same bar as for the team, and orange stands only on what waits for the client. A plan says "Ask for a change" instead of "Reject", and "We are checking it" while only the team has to answer (`isClient` in `planAccess.js`).

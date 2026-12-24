@@ -20,7 +20,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work (tasks, posts, plans, leads), own to-dos, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else. Green or red says what is new or changed: new team members and clients this month, new leads against the same days of last month, follow-ups that became late in the last 7 days, own late tasks |
+| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work (tasks, posts, plans, leads), own to-dos, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else. Admins and managers choose the period of the numbers, this month at first. It sets the number of new leads, and what is new beside the others; team members, clients and late follow-ups are always counted as they are now. Green or red says what is new or changed: new team members and clients, new leads against the days before, follow-ups that became late, own late tasks |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos, with quick add for today |
 | Posts | `posts` | a calendar by month, week or day with the chosen day beside it, or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
@@ -101,6 +101,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Numbers for Instagram, Facebook Pages, Meta Ads and Google Ads. **Update numbers** loads the last 90 days of an account again. Cancelling keeps the old numbers.
 - **Social media:** the overview compares the period with the same number of days before it, and shows one chart and the best posts. Posts shows which format works best, and every post with its numbers.
 - **Ads:** four numbers, the active campaigns that are far behind (Need attention), one chart and the campaigns. A campaign, an ad set and an ad have the same page with Overview and Learning.
+- **One post, one ad:** first in words if it did well, then the numbers. A post is compared with the middle of the other stored posts of its account (from 3 days after posting and with at least 3 others), an ad with its benchmark over the last 7 days.
 - **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
 - Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.

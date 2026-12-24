@@ -10,10 +10,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
-import { VIEW_AS_PARAM } from "@/constants/tasks/taskFilters";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { buildMemberTasksPath } from "@/utils/team/teamMemberWorkload";
 
 // The buttons at the top of the team member page: their tasks, Edit, and the "More" menu with Delete.
 // On a phone the tasks are in the "More" menu, so a long name keeps its room
@@ -21,7 +20,7 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
   const { role, can } = usePermissions();
   const canSeeTasks = isAdminOrManagerRole(role);
   const canDelete = can("team.delete");
-  const tasksPath = `${TASKS_PATH}?${VIEW_AS_PARAM}=${member.id}`;
+  const tasksPath = buildMemberTasksPath(member.id);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (

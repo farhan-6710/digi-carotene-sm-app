@@ -6,7 +6,7 @@ const PROFILES = "/rest/v1/dc_profiles";
 const LEADS = "HEAD /rest/v1/dc_leads";
 const FOLLOW_UPS = "HEAD /rest/v1/dc_lead_follow_ups";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
-const NOW = "2026-12-21T19:00:00.000Z"; // half past midnight on the 22nd in India
+const NOW = "2026-12-21T19:00:00.000Z";
 
 const token = await makeToken();
 const signedInAs = (team_role) => ({ [PROFILES]: [200, [{ team_member_id: ME, team_members: { id: ME, team_role } }]] });
@@ -20,30 +20,28 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("the two CRM cards on the dashboard", () => {
-  test("compare this month in India with the same days of the month before, without closed and deleted leads", async () => {
+  test("count the period and the days before it, and what is late now, without closed and deleted leads", async () => {
+    const [from, to] = ["2026-11-30T18:30:00.000Z", "2026-12-31T18:29:59.999Z"];
+    const [before_from, before_to] = ["2026-10-31T18:30:00.000Z", "2026-11-21T19:00:00.000Z"];
     const calls = fakeSupabase({ ...signedInAs("admin"), [LEADS]: counted(4) });
-    const answer = await send("GET", "/leads/counts", { token });
-    expect(answer.json()).toEqual({ new_this_month: 4, new_last_month: 4, overdue: 4, newly_overdue: 4 });
+    const address = `/leads/counts?${new URLSearchParams({ from, to, before_from, before_to })}`;
+    const answer = await send("GET", address, { token });
+    expect(answer.json()).toEqual({ new_leads: 4, new_leads_before: 4, overdue: 4, newly_overdue: 4 });
 
-    const [thisMonth, lastMonth, overdue, newlyOverdue] = calls.slice(1).map(params);
-    expect(thisMonth.getAll("created_at")).toEqual(["gte.2026-11-30T18:30:00.000Z"]);
-    expect(lastMonth.getAll("created_at")).toEqual(["gte.2026-10-31T18:30:00.000Z", "lt.2026-11-21T19:00:00.000Z"]);
-    expect(newlyOverdue.getAll("next_follow_up_at")).toEqual([`lt.${NOW}`, "gte.2026-12-14T19:00:00.000Z"]);
-    expect(overdue.get("next_follow_up_at")).toBe(`lt.${NOW}`);
+    const [added, addedBefore, overdue, newlyOverdue] = calls.slice(1).map(params);
+    expect(added.getAll("created_at")).toEqual([`gte.${from}`, `lte.${to}`]);
+    expect(addedBefore.getAll("created_at")).toEqual([`gte.${before_from}`, `lte.${before_to}`]);
+    expect(overdue.getAll("next_follow_up_at")).toEqual([`lt.${NOW}`]);
+    expect(newlyOverdue.getAll("next_follow_up_at")).toEqual([`lt.${NOW}`, `gte.${from}`, `lte.${to}`]);
     expect(overdue.get("stage")).toBe("not.in.(won,lost,junk)");
-    for (const query of [thisMonth, lastMonth, overdue, newlyOverdue]) expect(query.get("deleted_at")).toBe("is.null");
+    for (const query of [added, addedBefore, overdue, newlyOverdue]) expect(query.get("deleted_at")).toBe("is.null");
   });
 
-  test("never count into this month when the month before is shorter, and find December in January", async () => {
-    vi.setSystemTime(new Date("2026-03-31T06:00:00.000Z"));
-    const inMarch = fakeSupabase({ ...signedInAs("admin"), [LEADS]: counted(1) });
+  test("have no limit without a period, and refuse one that is not a time", async () => {
+    const calls = fakeSupabase({ ...signedInAs("admin"), [LEADS]: counted(4) });
     await send("GET", "/leads/counts", { token });
-    expect(params(inMarch[2]).getAll("created_at")).toEqual(["gte.2026-01-31T18:30:00.000Z", "lt.2026-02-28T18:30:00.000Z"]);
-
-    vi.setSystemTime(new Date("2026-01-01T06:00:00.000Z"));
-    const inJanuary = fakeSupabase({ ...signedInAs("admin"), [LEADS]: counted(1) });
-    await send("GET", "/leads/counts", { token });
-    expect(params(inJanuary[2]).getAll("created_at")).toEqual(["gte.2025-11-30T18:30:00.000Z", "lt.2025-12-01T06:00:00.000Z"]);
+    expect(params(calls[1]).getAll("created_at")).toEqual([]);
+    expect((await send("GET", "/leads/counts?from=yesterday", { token })).statusCode).toBe(400);
   });
 
   test("count only their own leads for a sales executive, and everyone's for the others", async () => {
