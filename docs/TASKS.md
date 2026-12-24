@@ -59,7 +59,7 @@ One round with real logins, on test records and a test Growth account: the datab
 ## After go-live
 
 - [ ] Clients approve posts, or ask for changes, in the client portal. Today they only read them. Needs a new access rule. After the UI/UX revamp.
-- [ ] Sales report: the funnel, Qualified and Won count what a lead ever reached in its history. Their lead lists use the stage of today, so a lead that was lost later is in the number but not in the list.
+- [ ] Sales report: a lead that was won twice in the period counts twice in Won and Win rate, but only once in Won value and in the lead list. "Due today" at the top leaves out follow-ups from earlier today, its lead list shows them.
 - [ ] Scheduled emails of the old site: daily post digest, daily task digest, sales reminders, overdue follow-ups. They run without a signed-in user, so they need the Supabase service role key, which [RULES](./RULES.md#server) forbids: the owner decides first.
 - [ ] Brand audience and voice, `TBD` in the brand manifest.
 - [ ] Privacy and terms pages: the owner supplies the texts.

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { filterLeadsByHistory } from "@/utils/crm/leadHistoryFilter";
 import { filterLeads } from "@/utils/crm/leadListFilterUtils";
 import { parseLeadFilters } from "@/utils/crm/leadListParams";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
@@ -11,15 +12,15 @@ describe("sales dashboard → leads list links", () => {
   test("sends the owners and the exact dates of the period", () => {
     const link = buildSalesLeadsLink(
       { filters: { ownerIds: ["o1", "o2"], sources: [] }, period },
-      { stages: ["won"], dateField: "moved" },
+      { becameInPeriod: ["won"] },
     );
-    expect(link).toBe("/team-portal/leads?stage=won&owner=o1%2Co2&moved=2026-10-01_2026-12-31");
+    expect(link).toBe("/team-portal/leads?owner=o1%2Co2&became=won&became_in=2026-10-01_2026-12-31");
   });
 
   test("the source of a row wins over the filter", () => {
     const link = buildSalesLeadsLink(
       { filters: { ownerIds: [], sources: ["meta_ads"] }, period },
-      { source: "referral", dateField: "created" },
+      { source: "referral", createdInPeriod: true },
     );
     expect(link).toBe("/team-portal/leads?source=referral&created=2026-10-01_2026-12-31");
   });
@@ -39,7 +40,7 @@ describe("sales dashboard → leads list links", () => {
       makeTestLead({ id: "last", created_at: new Date(2026, 11, 31, 23, 59).toISOString() }),
       makeTestLead({ id: "after", created_at: new Date(2027, 0, 1, 0, 0).toISOString() }),
     ];
-    const link = buildSalesLeadsLink({ filters: { ownerIds: [], sources: [] }, period }, { dateField: "created" });
+    const link = buildSalesLeadsLink({ filters: { ownerIds: [], sources: [] }, period }, { createdInPeriod: true });
     const filters = parseLeadFilters(new URL(link, "https://example.com").searchParams);
     expect(filterLeads(leads, filters, null).map((lead) => lead.id)).toEqual(["first", "last"]);
   });
@@ -49,5 +50,24 @@ describe("sales dashboard → leads list links", () => {
     const link = buildSalesLeadsLink({ filters: { ownerIds: [], sources: [] }, period: null }, { source: null });
     const filters = parseLeadFilters(new URL(link, "https://example.com").searchParams);
     expect(filterLeads(leads, filters, null).map((lead) => lead.id)).toEqual(["none"]);
+  });
+
+  test("a lead that was lost later stays in the lists of Qualified and Won, as in the numbers", () => {
+    const at = (month, day) => new Date(2026, month, day).toISOString();
+    const lead = (id, stage) => makeTestLead({ id, stage, created_at: at(9, 5) });
+    const leads = [lead("lost-after-qualified", "lost"), lead("lost-after-won", "lost"), lead("lost-early", "lost"), lead("won-later", "won")];
+    const history = [
+      { lead_id: "lost-after-qualified", to_stage: "qualified", changed_at: at(9, 6) },
+      { lead_id: "lost-after-won", to_stage: "won", changed_at: at(10, 1) },
+      { lead_id: "lost-early", to_stage: "contacted", changed_at: at(9, 7) },
+      { lead_id: "won-later", to_stage: "won", changed_at: new Date(2027, 0, 4).toISOString() },
+    ];
+    const idsOf = (options) => {
+      const link = buildSalesLeadsLink({ filters: { ownerIds: [], sources: [] }, period }, options);
+      const filters = parseLeadFilters(new URL(link, "https://example.com").searchParams);
+      return filterLeads(filterLeadsByHistory(leads, history, filters), filters, null).map(({ id }) => id);
+    };
+    expect(idsOf({ reached: "qualified", createdInPeriod: true })).toEqual(["lost-after-qualified", "lost-after-won", "won-later"]);
+    expect(idsOf({ becameInPeriod: ["won"] })).toEqual(["lost-after-won"]);
   });
 });

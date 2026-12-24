@@ -13,6 +13,7 @@ import { LeadsTable } from "@/components/leads/LeadsTable";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
 import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -35,7 +36,10 @@ export function LeadsPage() {
       ? { queryKey: QUERY_KEYS.DELETED_LEADS, queryFn: fetchDeletedLeads }
       : { queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads },
   );
-  const leads = leadsQuery.data ?? NO_LEADS;
+  const allLeads = leadsQuery.data ?? NO_LEADS;
+  const byHistory = useLeadHistoryFilter(allLeads, list.filters);
+  const leads = byHistory.leads;
+  const isLoading = leadsQuery.isPending || byHistory.isLoading;
   const matchingLeads = useMatchingLeads(leads, list.filters);
 
   // Fetch the member's own choice of columns using the CRM preferences API
@@ -54,9 +58,9 @@ export function LeadsPage() {
         <LeadsListMenu
           list={list}
           columns={columns}
-          leads={leads}
+          leads={allLeads}
           matchingLeads={matchingLeads}
-          isLoading={leadsQuery.isPending || preferencesQuery.isPending}
+          isLoading={isLoading || preferencesQuery.isPending}
         />
       </>
     );
@@ -67,8 +71,11 @@ export function LeadsPage() {
       heading="Leads"
       description="Everyone who may become a client, and what to do next."
       tabs={<LeadsTabs activeId="list" />}
-      error={leadsQuery.error?.message}
-      onRetry={() => void leadsQuery.refetch()}
+      error={(leadsQuery.error ?? byHistory.error)?.message}
+      onRetry={() => {
+        void leadsQuery.refetch();
+        byHistory.reload();
+      }}
       actions={
         showDeleted ? null : (
           <Button variant="accent" type="button" onClick={() => setForm({ lead: null })}>
@@ -80,14 +87,14 @@ export function LeadsPage() {
       dialog={form ? <LeadFormSheet lead={form.lead} onClose={() => setForm(null)} /> : null}
     >
       {showDeleted ? <DeletedLeadsNotice onApplyView={list.applyView} /> : null}
-      {leadsQuery.isLoadingError ? null : (
+      {leadsQuery.isLoadingError || byHistory.isLoadingError ? null : (
         <>
-          {showDeleted ? null : <LeadNumbers leads={leads} list={list} isLoading={leadsQuery.isPending} />}
+          {showDeleted ? null : <LeadNumbers leads={leads} list={list} isLoading={isLoading} />}
           <LeadsTable
             matchingLeads={matchingLeads}
             list={list}
             columns={columns}
-            isLoading={leadsQuery.isPending || preferencesQuery.isPending}
+            isLoading={isLoading || preferencesQuery.isPending}
             showDeleted={showDeleted}
             renderTools={renderTools}
             onAdd={() => setForm({ lead: null })}

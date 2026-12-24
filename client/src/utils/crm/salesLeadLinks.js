@@ -2,7 +2,8 @@ import { LEAD_NO_SOURCE, LEAD_PARAM } from "@/constants/crm/leadList";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { toLeadDateRange } from "@/utils/crm/leadDateRange";
 
-// Leads list URL for a number of the sales report (comma-separated multi values)
+// Leads list URL for a number of the sales report (comma-separated multi values).
+// reached: the leads that ever got that far. becameInPeriod: those that moved to one of these stages in the period
 export function buildSalesLeadsLink(scope, options = {}) {
   const params = new URLSearchParams();
   const owners = options.ownerId ? [options.ownerId] : scope.filters.ownerIds;
@@ -13,9 +14,13 @@ export function buildSalesLeadsLink(scope, options = {}) {
   if (sources.length) params.set(LEAD_PARAM.SOURCE, sources.join(","));
   if (options.followUp) params.set(LEAD_PARAM.FOLLOW_UP, options.followUp);
 
-  if (options.dateField && scope.period) {
-    const key = options.dateField === "created" ? LEAD_PARAM.CREATED : LEAD_PARAM.MOVED;
-    params.set(key, toLeadDateRange(scope.period));
+  if (options.reached) params.set(LEAD_PARAM.REACHED, options.reached);
+  if (options.becameInPeriod) params.set(LEAD_PARAM.BECAME, options.becameInPeriod.join(","));
+
+  if (scope.period) {
+    const dates = toLeadDateRange(scope.period);
+    if (options.createdInPeriod) params.set(LEAD_PARAM.CREATED, dates);
+    if (options.becameInPeriod) params.set(LEAD_PARAM.BECAME_IN, dates);
   }
 
   const query = params.toString();

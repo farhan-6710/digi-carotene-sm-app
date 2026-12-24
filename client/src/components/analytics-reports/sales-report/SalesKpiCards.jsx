@@ -9,8 +9,8 @@ import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 export function SalesKpiCards({ metrics, scope }) {
   const { kpis } = metrics;
   const delta = formatDelta(kpis.newLeads, kpis.previousNewLeads);
-  const createdLink = buildSalesLeadsLink(scope, { dateField: "created" });
-  const wonLink = buildSalesLeadsLink(scope, { stages: ["won"], dateField: "moved" });
+  const createdLink = buildSalesLeadsLink(scope, { createdInPeriod: true });
+  const wonLink = buildSalesLeadsLink(scope, { becameInPeriod: ["won"] });
   const speed = kpis.speedToLeadHours;
   const isFast = speed !== null && speed < SPEED_TO_LEAD_TARGET_HOURS;
 
@@ -31,7 +31,7 @@ export function SalesKpiCards({ metrics, scope }) {
       label: "Win rate",
       value: formatPercent(kpis.winRate),
       description: `${kpis.won} won, ${kpis.lost} lost`,
-      href: buildSalesLeadsLink(scope, { stages: ["won", "lost"], dateField: "moved" }),
+      href: buildSalesLeadsLink(scope, { becameInPeriod: ["won", "lost"] }),
     },
     {
       id: "won-value",
