@@ -16,7 +16,7 @@ export function ChatRow({ chat, link, isUnread, onOpen, onHide }) {
       <Link
         to={link}
         onClick={onOpen}
-        className="flex min-w-0 flex-1 gap-3 py-3 pr-1 pl-5 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+        className="flex min-w-0 flex-1 gap-3 py-3 pr-1 pl-5 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
       >
         <PersonAvatar name={chat.author_name} />
         <div className="min-w-0 flex-1">

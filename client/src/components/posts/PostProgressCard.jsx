@@ -39,7 +39,7 @@ export function PostProgressCard({ post, canUpdate }) {
               aria-hidden="true"
               className={cn(
                 "block h-2 rounded-full",
-                index < done ? "bg-brand" : index === done && isWaiting ? "bg-brand/45" : "bg-track",
+                index < done ? "bg-primary" : index === done && isWaiting ? "bg-primary/45" : "bg-track",
               )}
             />
             <span className={cn("block text-xs", index === current ? "font-semibold" : "text-muted-foreground")}>{name}</span>

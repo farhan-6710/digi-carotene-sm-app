@@ -10,8 +10,7 @@
 
 /* The brand colours are also in brand_manifest.js: change both together. What each token is for: docs/DESIGN.md */
 :root {
-  /* The teal of the logo, for bars, lines and the focus ring. `primary` is one step darker, for buttons and text */
-  --brand: #028595;
+  /* The brand teal, for buttons, bars, lines and the focus ring. One step darker than the logo, so that white text on it is readable */
   --primary: #027482;
   --primary-foreground: #ffffff;
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
@@ -66,7 +65,6 @@
 }
 
 .dark {
-  --brand: #00b6cf;
   --primary: #028090;
   --primary-foreground: #ffffff;
   --primary-text: #00b6cf;
@@ -119,7 +117,6 @@
 }
 
 @theme inline {
-  --color-brand: var(--brand);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -179,7 +176,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-brand;
+    @apply border-border outline-primary;
   }
   body {
     @apply bg-background font-sans text-sm text-foreground antialiased;

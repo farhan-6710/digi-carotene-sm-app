@@ -18,7 +18,7 @@ export function TaskChatMessage({
   const authorName = message.author?.member_name ?? message.author_client?.client_name ?? "Someone";
 
   return (
-    <div data-comment-id={message.id} className={cn("flex gap-2.5 rounded-md", isEditing && "ring-2 ring-brand ring-offset-4 ring-offset-card")}>
+    <div data-comment-id={message.id} className={cn("flex gap-2.5 rounded-md", isEditing && "ring-2 ring-primary ring-offset-4 ring-offset-card")}>
       <PersonAvatar name={authorName} className="size-7" />
       <div className="min-w-0 flex-1">
         <div className="flex min-h-7 items-center gap-1">

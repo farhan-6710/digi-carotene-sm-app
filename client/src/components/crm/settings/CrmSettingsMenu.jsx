@@ -29,7 +29,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
             aria-current={id === activeId ? "page" : undefined}
             onClick={() => onSelect(id)}
             className={cn(
-              "relative isolate flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand",
+              "relative isolate flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
               id === activeId ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

@@ -19,7 +19,7 @@ export function PublicHeaderLinks({ onClick }) {
         onClick={onClick}
         aria-current={isOpen ? "page" : undefined}
         className={cn(
-          "relative isolate rounded-md px-3 py-3 font-medium transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand md:py-2",
+          "relative isolate rounded-md px-3 py-3 font-medium transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary md:py-2",
           isOpen ? "text-secondary-foreground" : "text-muted-foreground",
         )}
       >

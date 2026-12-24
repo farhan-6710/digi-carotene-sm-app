@@ -28,7 +28,7 @@ export function PostsMonthDay({ day, posts, selectedDate, indicatorId, onSelect 
       aria-label={describeDay(day, posts)}
       onClick={onSelect}
       className={cn(
-        "relative isolate flex min-h-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand sm:gap-1.5",
+        "relative isolate flex min-h-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-1.5",
         !isSelected && "hover:bg-secondary/60",
       )}
     >
@@ -37,7 +37,7 @@ export function PostsMonthDay({ day, posts, selectedDate, indicatorId, onSelect 
         className={cn(
           "relative isolate grid size-7 shrink-0 place-items-center rounded-full tabular-nums sm:size-8",
           !isSameMonth(day, selectedDate) && "text-muted-foreground",
-          isToday(day) && !isSelected && "text-primary ring-1 ring-brand",
+          isToday(day) && !isSelected && "text-primary ring-1 ring-primary",
           isSelected && "text-primary-foreground",
         )}
       >

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const CARD_CLASS = "relative isolate block h-full raised-card p-3 sm:p-4";
 const CELL_CLASS = "min-w-0 last:odd:col-span-2 lg:last:odd:col-span-1";
 const LINK_CLASS =
-  "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transition-none";
+  "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none";
 
 // What changed, before the description: green when it is good, red when it is not. direction adds an arrow
 function StatChange({ text, isGood, direction }) {
@@ -36,7 +36,7 @@ export function StatCard({ card, color, indicatorId }) {
   const content = (
     <>
       {card.isActive ? (
-        <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-brand bg-secondary" />
+        <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-primary bg-secondary" />
       ) : null}
       <span className="flex items-start justify-between gap-2">
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>

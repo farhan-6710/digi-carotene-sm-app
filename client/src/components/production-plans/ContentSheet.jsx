@@ -38,7 +38,7 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
           role="group"
           aria-label="Details and approvals"
           tabIndex={0}
-          className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+          className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
         >
           <ContentDetails content={content} plan={plan} />
 

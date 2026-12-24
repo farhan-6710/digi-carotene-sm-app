@@ -9,7 +9,7 @@ export function PromisedPostsBar({ promised, done, expected }) {
         const filled = Math.min(1, Math.max(0, (done / promised) * BLOCKS - index));
         return (
           <span key={index} className="h-[9px] flex-1 overflow-hidden bg-track first:rounded-l-full last:rounded-r-full">
-            <span className="block h-full bg-brand" style={{ width: `${filled * 100}%` }} />
+            <span className="block h-full bg-primary" style={{ width: `${filled * 100}%` }} />
           </span>
         );
       })}

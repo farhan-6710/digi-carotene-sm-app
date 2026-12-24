@@ -19,7 +19,7 @@ export function PostBlock({ post, isSmall }) {
       to={buildPostDetailPath(post.id)}
       title={[title, place, post.to_be_posted_time, statusLabels[post.status], lateNote].filter(Boolean).join(" · ")}
       style={{ "--status": getPostColor(post) }}
-      className="relative flex min-w-0 items-center justify-between gap-3 rounded-md border-l-4 border-l-(--status) bg-[color-mix(in_oklab,var(--status)_14%,var(--card))] px-2 py-1 text-xs outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-brand dark:hover:brightness-110"
+      className="relative flex min-w-0 items-center justify-between gap-3 rounded-md border-l-4 border-l-(--status) bg-[color-mix(in_oklab,var(--status)_14%,var(--card))] px-2 py-1 text-xs outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary dark:hover:brightness-110"
     >
       <span className="min-w-0">
         <span className="block wrap-break-word font-medium max-sm:line-clamp-2 sm:truncate">{title}</span>

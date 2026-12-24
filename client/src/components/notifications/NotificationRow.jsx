@@ -25,7 +25,7 @@ export function NotificationRow({ notification }) {
 
   return (
     <li className={cn("relative flex items-start gap-3 px-4 py-3.5 hover:bg-muted/60 sm:px-5", isUnread && "bg-secondary/45")}>
-      <span aria-hidden="true" className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", isUnread && "bg-brand")} />
+      <span aria-hidden="true" className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", isUnread && "bg-primary")} />
       <div className="min-w-0 flex-1 wrap-anywhere">
         <Link
           to={getNotificationPath(notification)}

@@ -23,7 +23,7 @@ export function FileDropZone({ onFiles, disabled, children }) {
         setIsOver(false);
         if (!disabled && event.dataTransfer.files.length > 0) onFiles(Array.from(event.dataTransfer.files));
       }}
-      className={cn("rounded-xl", isOver && "ring-2 ring-brand")}
+      className={cn("rounded-xl", isOver && "ring-2 ring-primary")}
     >
       {children}
     </div>

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { isLinkOpen } from "@/utils/layout/openLink";
 
 const ITEM_CLASS =
-  "relative isolate flex h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset";
+  "relative isolate flex h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset";
 
 // How far the circle of New stands above the bar, in px (-top-8)
 const CIRCLE_ABOVE_BAR = 32;
@@ -30,7 +30,7 @@ export function PhoneBar({ links, hasNewMenu, onOpenMenu }) {
         aria-current={isOpen ? "page" : undefined}
         className={cn(ITEM_CLASS, isOpen ? "font-semibold text-primary" : "text-muted-foreground")}
       >
-        {isOpen ? <SlidingTabIndicator id={indicatorId} className="inset-x-4 bottom-auto h-0.5 bg-brand" /> : null}
+        {isOpen ? <SlidingTabIndicator id={indicatorId} className="inset-x-4 bottom-auto h-0.5 bg-primary" /> : null}
         <link.Icon className="size-5" aria-hidden="true" />
         <span className="max-w-full truncate px-0.5">{link.label}</span>
         <span className="absolute top-1 left-1/2 ml-1.5">
@@ -48,7 +48,7 @@ export function PhoneBar({ links, hasNewMenu, onOpenMenu }) {
         <NewMenu align="center" sideOffset={CIRCLE_ABOVE_BAR + 8}>
           <button type="button" className={cn(ITEM_CLASS, "group justify-end pb-1.5 text-foreground focus-visible:ring-0")}>
             {/* The edge in the colour of the page cuts the circle out of the bar */}
-            <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-full bg-background p-1 ring-brand group-focus-visible:ring-2">
+            <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-full bg-background p-1 ring-primary group-focus-visible:ring-2">
               <span className="grid size-14 place-items-center rounded-full raised-button text-accent-foreground [--face:var(--accent)]">
                 <Plus className="size-6" aria-hidden="true" />
               </span>

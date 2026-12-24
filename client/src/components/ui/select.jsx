@@ -28,7 +28,7 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         "touch-area relative flex w-fit cursor-pointer items-center justify-between gap-2 px-3 whitespace-nowrap hover:bg-muted",
-        "rounded-md border border-border bg-card text-base font-normal text-foreground transition-colors outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30 sm:text-sm",
+        "rounded-md border border-border bg-card text-base font-normal text-foreground transition-colors outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 sm:text-sm",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         "data-[size=default]:h-10 data-[size=sm]:h-8.5",

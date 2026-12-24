@@ -9,7 +9,7 @@ export function LogoLink({ className }) {
     <Link
       to="/"
       aria-label={`${BRAND.name}, home page`}
-      className={cn("inline-flex shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand", className)}
+      className={cn("inline-flex shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary", className)}
     >
       <img src={BRAND.logo.horizontal} alt="" width="884" height="192" className="h-9 w-auto" />
     </Link>

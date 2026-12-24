@@ -1,6 +1,7 @@
 // Every brand value in one place. Plain data, no secrets; unknown values are "TBD".
-// `colors` and `fonts` are also CSS tokens in src/index.css: change both together. There, primary is --brand and accent
-// is --attention. --primary and --accent are one step darker, for buttons with text
+// `colors` are the exact colours of the logo. The tokens in src/index.css come from them: --primary and --accent are one
+// step darker, so that white text on a button is readable, and --attention is the exact orange. `fonts` are tokens there
+// too: change both together
 export const BRAND = {
   name: "Digi Carotene",
   tagline: "Digital Marketing Agency",

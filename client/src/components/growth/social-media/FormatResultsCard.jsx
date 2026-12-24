@@ -26,7 +26,7 @@ export function FormatResultsCard({ posts }) {
             </p>
             <div className="order-last col-span-2 h-2 overflow-hidden rounded-full bg-track md:order-none md:col-span-1">
               <div
-                className="h-full rounded-full bg-brand"
+                className="h-full rounded-full bg-primary"
                 style={{ width: `${best > 0 ? (engagement / best) * 100 : 0}%` }}
               />
             </div>

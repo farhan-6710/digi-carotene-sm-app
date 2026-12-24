@@ -16,7 +16,7 @@ export function SidebarAccountLink({ accountPath, isCollapsed, onNavigate }) {
           to={accountPath}
           onClick={onNavigate}
           aria-label={`Account of ${name}`}
-          className="flex items-center gap-3 rounded-md px-1.25 py-1.5 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+          className="flex items-center gap-3 rounded-md px-1.25 py-1.5 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
         >
           <PersonAvatar name={name} src={picture} />
           <span className={cn("min-w-0 flex-1 transition-opacity duration-300", isCollapsed && "opacity-0")}>
