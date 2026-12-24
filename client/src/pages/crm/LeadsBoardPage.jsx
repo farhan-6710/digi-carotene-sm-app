@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useLeadBoardMove } from "@/hooks/crm/useLeadBoardMove";
+import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
 import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
 import { usePermissions } from "@/hooks/shared/usePermissions";
@@ -34,7 +35,9 @@ export function LeadsBoardPage() {
   // Fetch the leads using the leads API
   const leadsQuery = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads });
   const { movedLeads, moveLead, stageDialog } = useLeadBoardMove(leadsQuery.data ?? NO_LEADS);
-  const matchingLeads = useMatchingLeads(movedLeads, list.filters);
+  const byHistory = useLeadHistoryFilter(movedLeads, list.filters);
+  const matchingLeads = useMatchingLeads(byHistory.leads, list.filters);
+  const isLoading = leadsQuery.isPending || byHistory.isLoading;
 
   const canEditLead = (lead) => canCrm("viewAllLeads") || lead.owner_id === teamMemberId;
 
@@ -43,8 +46,11 @@ export function LeadsBoardPage() {
       heading="Leads"
       description="Every open lead in its stage. Drag a lead to another stage, or use its Move button."
       tabs={<LeadsTabs activeId="board" />}
-      error={leadsQuery.error?.message}
-      onRetry={() => void leadsQuery.refetch()}
+      error={(leadsQuery.error ?? byHistory.error)?.message}
+      onRetry={() => {
+        void leadsQuery.refetch();
+        byHistory.reload();
+      }}
       actions={
         <Button variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
           <Plus aria-hidden="true" />
@@ -60,11 +66,11 @@ export function LeadsBoardPage() {
         </>
       }
     >
-      {leadsQuery.isLoadingError ? null : (
+      {leadsQuery.isLoadingError || byHistory.isLoadingError ? null : (
         // On a phone the leads come first, then the numbers
         <div className="flex flex-col gap-6">
           <div className="max-md:order-last">
-            <BoardSummary leads={matchingLeads} isLoading={leadsQuery.isPending} />
+            <BoardSummary leads={matchingLeads} isLoading={isLoading} />
           </div>
           <FadeIn className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex w-full sm:w-auto">
@@ -77,7 +83,7 @@ export function LeadsBoardPage() {
           </FadeIn>
           <LeadsBoard
             leads={matchingLeads}
-            isLoading={leadsQuery.isPending}
+            isLoading={isLoading}
             list={list}
             canMove={(lead) => canEditLead(lead) && canLeaveStage(lead)}
             onMove={moveLead}

@@ -1,5 +1,4 @@
-import { X } from "lucide-react";
-
+import { LeadLinkFilters } from "@/components/leads/LeadLinkFilters";
 import { LeadSortControl } from "@/components/leads/LeadSortControl";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { FilterSelect } from "@/components/shared/FilterSelect";
@@ -84,13 +83,7 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
       />
       <LeadSortControl filters={filters} onChange={onChange} />
 
-      {/* Set by a link or a view, so it can only be taken away here */}
-      {filters.moved !== "all" ? (
-        <Button type="button" variant="outline" size="sm" className="border-primary" onClick={() => onChange({ moved: "all" })}>
-          Stage changed: {formatLeadDateFilter(filters.moved)}
-          <X aria-hidden="true" />
-        </Button>
-      ) : null}
+      <LeadLinkFilters filters={filters} onChange={onChange} />
       {activeCount > 0 || filters.q ? (
         <Button type="button" variant="ghost" size="sm" onClick={onClear}>
           Clear all

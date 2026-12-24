@@ -45,15 +45,6 @@ export const VALUE_REQUIRED_STAGES = [
 // Hidden on the board until "Show closed" is on
 export const BOARD_HIDDEN_STAGES = ["lost", "junk"];
 
-// Stages counted as "qualified" in source performance (Qualified or later, excluding Lost/Junk)
-export const QUALIFIED_STAGES = [
-  "qualified",
-  "meeting",
-  "proposal_sent",
-  "negotiation",
-  "won",
-];
-
 const DEFAULT_STAGE_PROBABILITY = {
   new: 5,
   attempting: 10,

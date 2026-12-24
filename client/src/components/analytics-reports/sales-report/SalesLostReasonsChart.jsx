@@ -23,7 +23,7 @@ export function SalesLostReasonsChart({ metrics, scope }) {
       emptyMessage="No leads lost in this period."
       action={
         <Link
-          to={buildSalesLeadsLink(scope, { stages: ["lost"], dateField: "moved" })}
+          to={buildSalesLeadsLink(scope, { stages: ["lost"], becameInPeriod: ["lost"] })}
           className="text-xs font-medium text-primary hover:underline"
         >
           View lost leads
