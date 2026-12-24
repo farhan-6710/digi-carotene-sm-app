@@ -5,16 +5,16 @@ import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from
 import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
-const TEAM_TABLE = "dev_project_team_members";
+const TEAM_TABLE = "dc_dev_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, repo_url, staging_url, production_url,
-  start_date, eta_date, status, created_at, updated_at, clients ( id, client_name ),
+  start_date, eta_date, status, created_at, updated_at, clients:dc_clients ( id, client_name ),
   team_members:manager_id ( id, member_name, team_role ), team:${TEAM_TABLE} ( member_id )`;
 
 const STATUSES = ["active", "inactive", "completed"];
 const NOT_FOUND = { error: "Project not found." };
 
 // Projects with their active team
-const selectProjects = (supabase) => supabase.from("dev_projects").select(COLUMNS).is("team.ended_at", null);
+const selectProjects = (supabase) => supabase.from("dc_dev_projects").select(COLUMNS).is("team.ended_at", null);
 
 // Development projects have a status. is_active says the same as for the other kinds
 const toProject = (row) => ({ ...withTeamMemberIds(row), is_active: row.status === "active" });
@@ -75,7 +75,7 @@ export async function createDevProject(req, res) {
 
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("dev_projects")
+    .from("dc_dev_projects")
     .insert(toColumns(req.body))
     .select("id")
     .single()
@@ -91,7 +91,7 @@ export async function updateDevProject(req, res) {
 
   const { supabase } = res.locals;
   const { id } = req.params;
-  const { data: project } = await supabase.from("dev_projects").select("id").eq("id", id).maybeSingle().throwOnError();
+  const { data: project } = await supabase.from("dc_dev_projects").select("id").eq("id", id).maybeSingle().throwOnError();
   if (!project) return res.status(404).json(NOT_FOUND);
 
   if (req.body.status === "active") await saveProjectTeam(supabase, TEAM_TABLE, id, req.body);
@@ -99,7 +99,7 @@ export async function updateDevProject(req, res) {
 
   // The answer holds no project, because the old manager may no longer see it
   const { data } = await supabase
-    .from("dev_projects")
+    .from("dc_dev_projects")
     .update(toColumns(req.body))
     .eq("id", id)
     .select("id")
@@ -111,7 +111,7 @@ export async function updateDevProject(req, res) {
 // Delete a project
 export async function deleteDevProject(req, res) {
   const { id } = req.params;
-  const { data } = await res.locals.supabase.from("dev_projects").delete().eq("id", id).select("id").throwOnError();
+  const { data } = await res.locals.supabase.from("dc_dev_projects").delete().eq("id", id).select("id").throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
   io.emit("tasks-changed"); // the tasks of the project go with it
   res.json({ success: true });

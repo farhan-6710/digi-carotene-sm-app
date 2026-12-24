@@ -7,9 +7,9 @@ const [PROJECT, CLIENT, MANAGER, ASHA, RAVI, ADMIN] = ["f1", "c1", "a1", "a2", "
 
 // Address, tables, and how each kind of project says that it is closed
 const KINDS = [
-  { kind: "sm", table: "sm_projects", team: "sm_project_team_members", open: { is_active: true }, closed: { is_active: false } },
-  { kind: "dev", table: "dev_projects", team: "dev_project_team_members", open: { status: "active" }, closed: { status: "completed" } },
-  { kind: "other", table: "other_projects", team: "other_project_team_members", open: { is_active: true }, closed: { is_active: false } },
+  { kind: "sm", table: "dc_sm_projects", team: "dc_sm_project_team_members", open: { is_active: true }, closed: { is_active: false } },
+  { kind: "dev", table: "dc_dev_projects", team: "dc_dev_project_team_members", open: { status: "active" }, closed: { status: "completed" } },
+  { kind: "other", table: "dc_other_projects", team: "dc_other_project_team_members", open: { is_active: true }, closed: { is_active: false } },
 ];
 const FORM = {
   project_name: " Launch ",
@@ -20,12 +20,12 @@ const FORM = {
   eta_date: "2026-12-31",
   socials: {},
 };
-const ADMINS = { "/rest/v1/team_members": [200, [{ id: ADMIN }]] };
+const ADMINS = { "/rest/v1/dc_team_members": [200, [{ id: ADMIN }]] };
 
 const token = await makeToken();
 const isWrite = (call) => call.method !== "GET";
 const toStep = ({ method, path }) => `${method} ${path.match(/v1\/(\w+)/)[1]}`;
-const signedInAs = (id, team_role) => ({ "/rest/v1/profiles": [200, [{ team_members: { id, team_role } }]] });
+const signedInAs = (id, team_role) => ({ "/rest/v1/dc_profiles": [200, [{ team_members: { id, team_role } }]] });
 const row = (name, manager_id, memberIds) => ({
   id: name,
   project_name: name,
@@ -62,7 +62,7 @@ describe.each(KINDS)("$kind projects", ({ kind, table, team, open, closed }) => 
   });
 
   test("someone who is not in the team gets an empty list", async () => {
-    fakeSupabase({ "/rest/v1/profiles": [200, [{ team_members: null }]], [rest]: [200, rows] });
+    fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: null }]], [rest]: [200, rows] });
     expect((await send("GET", url, { token })).json()).toEqual([]);
   });
 

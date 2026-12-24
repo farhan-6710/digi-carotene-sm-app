@@ -4,7 +4,7 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [PROJECT, CLIENT, MANAGER, ASHA] = ["f1", "c1", "a1", "a2"].map(id);
-const SM = "/rest/v1/sm_projects";
+const SM = "/rest/v1/dc_sm_projects";
 const FORM = { project_name: "Launch", client_id: CLIENT, manager_id: MANAGER, team_member_ids: [], socials: {} };
 
 const token = await makeToken();
@@ -72,7 +72,7 @@ test("?all=true gives every social media project that row level security allows,
 });
 
 test("a development project is active only with the status active", async () => {
-  fakeSupabase({ "/rest/v1/dev_projects": [200, [{ status: "active", team: [] }, { status: "completed", team: [] }]] });
+  fakeSupabase({ "/rest/v1/dc_dev_projects": [200, [{ status: "active", team: [] }, { status: "completed", team: [] }]] });
   const projects = (await send("GET", `/projects/dev?client_id=${CLIENT}`, { token })).json();
   expect(projects.map((project) => project.is_active)).toEqual([true, false]);
 });
@@ -85,8 +85,8 @@ test("a project with posts cannot be deleted", async () => {
 });
 
 describe("assigning a team member to a project", () => {
-  const TEAM = "/rest/v1/dev_project_team_members";
-  const DEV = "/rest/v1/dev_projects";
+  const TEAM = "/rest/v1/dc_dev_project_team_members";
+  const DEV = "/rest/v1/dc_dev_projects";
   const assign = (member_id = ASHA) =>
     send("POST", "/projects/dev/assignments", { token, body: { project_id: PROJECT, member_id } });
 
@@ -127,10 +127,10 @@ describe("assigning a team member to a project", () => {
 
 test("the projects of a team member come from all three kinds, the newest assignment first", async () => {
   fakeSupabase({
-    "/rest/v1/sm_project_team_members": [200, [{ id: "old", started_at: "2026-01-01T00:00:00Z", ended_at: null }]],
-    "/rest/v1/other_project_team_members": [200, [{ id: "new", started_at: "2026-02-01T00:00:00Z", ended_at: null }]],
-    "/rest/v1/sm_projects": [200, [{ id: "b", project_name: "Bloom" }]],
-    "/rest/v1/dev_projects": [200, [{ id: "a", project_name: "App" }]],
+    "/rest/v1/dc_sm_project_team_members": [200, [{ id: "old", started_at: "2026-01-01T00:00:00Z", ended_at: null }]],
+    "/rest/v1/dc_other_project_team_members": [200, [{ id: "new", started_at: "2026-02-01T00:00:00Z", ended_at: null }]],
+    "/rest/v1/dc_sm_projects": [200, [{ id: "b", project_name: "Bloom" }]],
+    "/rest/v1/dc_dev_projects": [200, [{ id: "a", project_name: "App" }]],
     "/rest/v1/": [200, []],
   });
   const { assignments, managedProjects } = (await send("GET", `/team-members/${ASHA}/projects`, { token })).json();

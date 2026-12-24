@@ -98,8 +98,7 @@ client/               the app, with its own package.json
 server/               the Express server, with its own package.json
   index.js, app.js    opens the port; the server itself, with its routes
   routes/ controllers/ lib/ growth/ assistant/ test/
-supabase/             migrations
-scripts/              old migrations
+supabase/             migrations, and the scripts of the switch to the dc_ tables
 vercel.json           how Vercel builds the client
 docs/                 documentation
 ```

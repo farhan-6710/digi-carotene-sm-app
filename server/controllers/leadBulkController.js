@@ -24,7 +24,7 @@ function findProblem(body) {
 async function fillMissingValues(supabase, ids, { expected_value_monthly, deal_type }) {
   for (let from = 0; from < ids.length; from += GROUP_SIZE) {
     await supabase
-      .from("leads")
+      .from("dc_leads")
       .update({ expected_value_monthly, deal_type })
       .in("id", ids.slice(from, from + GROUP_SIZE))
       .is("expected_value_monthly", null)
@@ -47,7 +47,7 @@ export async function updateLeadsInBulk(req, res) {
   if (action === "stage" && expected_value_monthly != null) await fillMissingValues(supabase, ids, req.body);
 
   const { data } = await supabase
-    .rpc("crm_bulk_update_leads", {
+    .rpc("dc_crm_bulk_update_leads", {
       p_ids: ids,
       p_action: action,
       p_value: value ?? null,

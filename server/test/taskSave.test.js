@@ -3,14 +3,14 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
-const [ME, ASHA, BINA, BOSS, ADMIN, TASK, PROJECT, CLIENT] = ["a1", "a2", "a3", "a4", "a5", "b1", "c1", "e1"].map(id);
+const [ME, ASHA, BINA, BOSS, ADMIN, TASK, PROJECT] = ["a1", "a2", "a3", "a4", "a5", "b1", "c1"].map(id);
 
-const TASKS = "/rest/v1/tasks";
-const ASSIGNEES = "/rest/v1/task_assignees";
-const FOLLOWERS = "/rest/v1/task_followers";
-const NOTIFICATIONS = "/rest/v1/notifications";
-const PROFILES = "/rest/v1/profiles";
-const MEMBERS = "/rest/v1/team_members";
+const TASKS = "/rest/v1/dc_tasks";
+const ASSIGNEES = "/rest/v1/dc_task_assignees";
+const FOLLOWERS = "/rest/v1/dc_task_followers";
+const NOTIFICATIONS = "/rest/v1/dc_notifications";
+const PROFILES = "/rest/v1/dc_profiles";
+const MEMBERS = "/rest/v1/dc_team_members";
 
 const STALE = "Someone else updated this. Reload the page and try again.";
 const DENIED = "You can delete only tasks you raised that are still To do.";
@@ -23,17 +23,15 @@ const SAVED = { id: TASK, key: "DC-1", title: "Banner" };
 const FULL_ROW = {
   ...SAVED, priority: "high", due_at: DUE.due_at, created_by_team_member_id: ME, created_by: { id: ME, member_name: "Ravi" },
   sm_project: { id: PROJECT, project_name: "Summer", manager_id: BOSS, manager: null, clients: null },
-  client_id: null, client: null, blocked_by: [],
-  task_followers: [], task_assignees: [{ team_member_id: ASHA, client_id: null }, { team_member_id: ME, client_id: null }],
+  blocked_by: [],
+  task_followers: [], task_assignees: [ASHA, ME].map((team_member_id) => ({ team_member_id, created_at: "2026-12-01T00:00:00Z" })),
 };
 const ANSWERS = {
   [PROFILES]: [200, { team_member_id: ME }],
   [MEMBERS]: [200, [{ id: ADMIN }]],
   [`POST ${TASKS}`]: [201, SAVED],
   [`GET ${TASKS}`]: [200, FULL_ROW],
-  [`GET ${ASSIGNEES}?select=team_member_id&task_id=eq.${TASK}&team_member_id=not.is.null`]: [200, []],
-  [`GET ${ASSIGNEES}?select=client_id`]: [200, []],
-  [`GET ${ASSIGNEES}`]: [200, [{ team_member_id: ASHA }, { team_member_id: BINA }]],
+  [`GET ${ASSIGNEES}`]: [200, []],
   [`GET ${FOLLOWERS}`]: [200, []],
 };
 
@@ -50,12 +48,19 @@ describe("a new task", () => {
     expect(find(calls, "POST", TASKS)[0].body).toEqual({
       title: "Banner", description: null, priority: "high", type: "design", client_visible: false, ...DUE,
       sm_project_id: PROJECT, dev_project_id: null, other_project_id: null, status: "todo",
-      assigned_to_team_member_id: ASHA, client_id: null, created_by_team_member_id: ME,
+      created_by_team_member_id: ME,
     });
   });
 
   test("gets its assignees, and followers who are not assigned", async () => {
     const calls = fakeSupabase(ANSWERS);
+    const answer = globalThis.fetch;
+    // Once the assignees are saved, the database has them
+    vi.stubGlobal("fetch", async (input, options) => {
+      const res = await answer(input, options);
+      const isRead = options?.method === "GET" && String(input).includes(ASSIGNEES);
+      return isRead && find(calls, "POST", ASSIGNEES).length ? Response.json(find(calls, "POST", ASSIGNEES)[0].body) : res;
+    });
     await send("POST", "/tasks", { token, body: FORM });
     expect(find(calls, "POST", ASSIGNEES)[0].body.map((row) => row.team_member_id)).toEqual([ASHA, BINA]);
     expect(find(calls, "POST", FOLLOWERS)[0].body).toEqual([{ task_id: TASK, team_member_id: BOSS }]);
@@ -135,7 +140,8 @@ describe("a new subtask", () => {
     const calls = fakeSupabase({ ...ANSWERS, [`GET ${TASKS}`]: [200, { id: TASK }] });
     expect((await send("POST", `/tasks/${TASK}/subtasks`, { token, body: { ...body, sm_project_id: PROJECT } })).statusCode).toBe(201);
     const [{ body: saved }] = find(calls, "POST", TASKS);
-    expect(saved).toMatchObject({ parent_id: TASK, title: "Draft", assigned_to_team_member_id: ASHA, status: "todo" });
+    expect(saved).toMatchObject({ parent_id: TASK, title: "Draft", status: "todo" });
+    expect(find(calls, "POST", ASSIGNEES)[0].body).toEqual([{ task_id: TASK, team_member_id: ASHA }]);
     expect(saved).not.toHaveProperty("sm_project_id");
     expect(find(calls, "POST", NOTIFICATIONS)).toHaveLength(0);
   });
@@ -167,19 +173,6 @@ describe("changing a task", () => {
     expect(find(calls, "PATCH", TASKS)[0].body).toEqual({ title: "Fix", description: null });
   });
 
-  test("keeps its first teammate on the task itself", async () => {
-    const calls = fakeSupabase(UPDATED);
-    expect((await put({ assignee_ids: [BINA, ASHA] })).statusCode).toBe(200);
-    expect(find(calls, "PATCH", TASKS)[0].body).toEqual({ assigned_to_team_member_id: BINA, client_id: null });
-  });
-
-  test("can assign it to only a client", async () => {
-    const calls = fakeSupabase(UPDATED);
-    expect((await put({ assignee_ids: [], client_assignee_ids: [CLIENT] })).statusCode).toBe(200);
-    expect(find(calls, "PATCH", TASKS)[0].body).toEqual({ assigned_to_team_member_id: null, client_id: CLIENT });
-    expect(find(calls, "POST", ASSIGNEES).map((call) => call.body)).toEqual([[{ task_id: TASK, client_id: CLIENT }]]);
-  });
-
   test("with nothing sent saves nothing", async () => {
     const calls = fakeSupabase(UPDATED);
     expect((await put({})).statusCode).toBe(200);
@@ -196,7 +189,7 @@ describe("changing a task", () => {
   test("adds new people before it takes off the others", async () => {
     const calls = fakeSupabase({
       ...UPDATED,
-      [`GET ${ASSIGNEES}?select=team_member_id&task_id=eq.${TASK}&team_member_id=not.is.null`]: [200, [{ team_member_id: BOSS }]],
+      [`GET ${ASSIGNEES}`]: [200, [{ team_member_id: BOSS }]],
       [`DELETE ${ASSIGNEES}`]: [200, [{ team_member_id: BOSS }]],
     });
     expect((await put({ assignee_ids: [ASHA] })).statusCode).toBe(200);
@@ -247,12 +240,14 @@ describe("copying a task", () => {
     sm_project_id: PROJECT, dev_project_id: null, other_project_id: null,
     task_assignees: [{ team_member_id: ASHA }], task_followers: [{ team_member_id: BOSS }],
   };
-  const subtask = { ...original, title: "Draft", task_assignees: [], assigned_to_team_member_id: null };
+  const subtask = { ...original, title: "Draft", task_assignees: [] };
   const COPY = {
     // The first match counts, so this goes before the full task for the notifications
     [`GET ${TASKS}?select=id%2Ctitle`]: [200, original],
     ...ANSWERS,
   };
+  // The people of each new task: first the copy, then its subtasks
+  const assigneesOf = (calls) => find(calls, "POST", ASSIGNEES).map((call) => call.body.map((row) => row.team_member_id));
   // The list of subtasks and the one task have almost the same address, so tell them apart here
   const withSubtasks = (answers, subtasks) => {
     const calls = fakeSupabase(answers);
@@ -270,24 +265,23 @@ describe("copying a task", () => {
     expect([res.statusCode, res.json().failed_subtasks]).toEqual([201, 0]);
 
     const [copy, child] = find(calls, "POST", TASKS).map((call) => call.body);
-    expect(copy).toMatchObject({ title: "Copy of Banner", status: "todo", assigned_to_team_member_id: ASHA, client_visible: true, type: "design", sm_project_id: PROJECT });
+    expect(copy).toMatchObject({ title: "Copy of Banner", status: "todo", client_visible: true, type: "design", sm_project_id: PROJECT });
     // A subtask with no teammate on it goes to whoever is duplicating
-    expect(child).toMatchObject({ title: "Draft", status: "todo", parent_id: TASK, assigned_to_team_member_id: ME });
+    expect(child).toMatchObject({ title: "Draft", status: "todo", parent_id: TASK });
+    expect(assigneesOf(calls)).toEqual([[ASHA], [ME]]);
   });
 
   test("keeps the due time, the followers and the teammates of subtasks", async () => {
     const own = { ...subtask, task_assignees: [{ team_member_id: BINA }], due_at: "2026-12-22T09:00:00+00:00", due_has_time: true };
-    const onlyClient = { ...subtask, client_id: CLIENT, task_assignees: [{ team_member_id: null }] };
-    const calls = withSubtasks(COPY, [own, onlyClient]);
+    const calls = withSubtasks(COPY, [own]);
     await send("POST", `/tasks/${TASK}/copy`, { token });
 
-    const [copy, first, second] = find(calls, "POST", TASKS).map((call) => call.body);
+    const [copy, first] = find(calls, "POST", TASKS).map((call) => call.body);
     expect(new Date(copy.due_at)).toEqual(new Date(original.due_at));
     expect(find(calls, "POST", FOLLOWERS)[0].body).toEqual([{ task_id: TASK, team_member_id: BOSS }]);
-    expect(first).toMatchObject({ assigned_to_team_member_id: BINA, due_has_time: true });
+    expect(assigneesOf(calls)).toEqual([[ASHA], [BINA]]);
+    expect(first.due_has_time).toBe(true);
     expect(new Date(first.due_at)).toEqual(new Date(own.due_at));
-    // The client does not come along: the subtask goes to the person who copies
-    expect(second).toMatchObject({ assigned_to_team_member_id: ME, client_id: null });
   });
 
   test("says how many subtasks could not be copied", async () => {

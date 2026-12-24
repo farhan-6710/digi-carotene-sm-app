@@ -5,7 +5,7 @@ import { isFilled } from "./isFilled";
 import { isPlatformList, isPostType } from "./postColumns";
 import { isCodeLink } from "./projectColumns";
 
-export const CONTENT_TABLE = "production_plan_items";
+export const CONTENT_TABLE = "dc_production_plan_items";
 export const CONTENT_COLUMNS = `id, production_plan_id, item_name, shoot_date, context_description, content_pillar,
   script, reference_link, manager_approval, shoot_incharge_approval, client_approval, shoot_completed, shoot_notes,
   post_type, socials, moved_to_post_id, created_at, updated_at`;
@@ -36,7 +36,7 @@ export function findContentProblem(content) {
 }
 
 // Why "Shoot completed" can't change like this, or null when it can. Who may change it, and who may change
-// an approval, is checked by the database (guard_plan_item_approvals)
+// an approval, is checked by the database
 export function findShootCompletedProblem(saved, content) {
   if (content.shoot_completed === undefined || content.shoot_completed === saved.shoot_completed) return null;
   if (saved.moved_to_post_id) return "This content was already moved to Posts.";

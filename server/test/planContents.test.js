@@ -7,11 +7,11 @@ const [PLAN, ITEM, POST, PROJECT, CLIENT, OTHER_CLIENT, MANAGER] = [
   "e1", "d1", "b1", "f1", "c1", "c2", "a1",
 ].map(id);
 
-const PLANS = "/rest/v1/production_plans";
-const ITEMS = "/rest/v1/production_plan_items";
-const POSTS = "/rest/v1/posts";
-const PROJECTS = "/rest/v1/sm_projects";
-const PROFILES = "/rest/v1/profiles";
+const PLANS = "/rest/v1/dc_production_plans";
+const ITEMS = "/rest/v1/dc_production_plan_items";
+const POSTS = "/rest/v1/dc_posts";
+const PROJECTS = "/rest/v1/dc_sm_projects";
+const PROFILES = "/rest/v1/dc_profiles";
 const CONTENT = `/production-plans/contents/${ITEM}`;
 
 const APPROVED = { manager_approval: "approved", shoot_incharge_approval: "approved", client_approval: "approved" };

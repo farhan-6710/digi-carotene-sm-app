@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const AUDIT_LOG = "/rest/v1/audit_log";
-const PROFILES = "/rest/v1/profiles";
+const AUDIT_LOG = "/rest/v1/dc_audit_log";
+const PROFILES = "/rest/v1/dc_profiles";
 const [ME, LEAD, GONE, CLIENT] = ["a1", "b1", "b2", "c1"].map((end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`);
 
 const token = await makeToken();
@@ -51,8 +51,8 @@ test("each row has the name of its lead or client, and null when that is gone", 
     ...signedInAs("admin"),
     ...counted(4),
     [AUDIT_LOG]: [200, rows],
-    "/rest/v1/leads": [200, [{ id: LEAD, name: "Asha" }]],
-    "/rest/v1/clients": [200, [{ id: CLIENT, client_name: "Bloom" }]],
+    "/rest/v1/dc_leads": [200, [{ id: LEAD, name: "Asha" }]],
+    "/rest/v1/dc_clients": [200, [{ id: CLIENT, client_name: "Bloom" }]],
   });
   const answer = (await open()).json();
   expect(answer.rows.map((row) => row.entity_name)).toEqual(["Asha", null, "Bloom", null]);

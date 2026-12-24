@@ -5,8 +5,8 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const token = await makeToken();
 const MEMBER_ID = "33333333-3333-4333-8333-333333333333";
 const VIEW_ID = "44444444-4444-4444-8444-444444444444";
-const VIEWS = "/rest/v1/crm_saved_views";
-const MEMBER = { "/rest/v1/profiles": [200, { team_member_id: MEMBER_ID }] };
+const VIEWS = "/rest/v1/dc_crm_saved_views";
+const MEMBER = { "/rest/v1/dc_profiles": [200, { team_member_id: MEMBER_ID }] };
 
 test("gives the views, oldest first", async () => {
   const calls = fakeSupabase({ [VIEWS]: [200, [{ id: VIEW_ID, name: "Hot", query: "stage=new" }]] });
@@ -26,7 +26,7 @@ test("needs a name, a query and a team member", async () => {
   const save = (body) => send("POST", "/crm-saved-views", { token, body });
   expect((await save({ name: " ", query: "" })).statusCode).toBe(400);
   expect((await save({ name: "Hot" })).statusCode).toBe(400);
-  fakeSupabase({ "/rest/v1/profiles": [200, { team_member_id: null }] });
+  fakeSupabase({ "/rest/v1/dc_profiles": [200, { team_member_id: null }] });
   expect((await save({ name: "Hot", query: "" })).statusCode).toBe(403);
 });
 

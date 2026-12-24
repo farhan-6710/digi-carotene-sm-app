@@ -63,7 +63,7 @@ export function ClientHomePage() {
       }
     >
       <div className={DASHBOARD_ROW_CLASS}>
-        <ClientNeedsYou plans={plans} tasks={tasks} clientId={clientId} />
+        <ClientNeedsYou plans={plans} tasks={tasks} />
         <ClientNextShoots bookings={bookings} />
       </div>
       <ClientNumbers posts={posts} bookings={bookings} />

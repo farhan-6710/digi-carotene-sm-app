@@ -2,39 +2,35 @@ import { describe, expect, test } from "vitest";
 
 import { toClientTask, toTask } from "../lib/taskRow";
 
-const acme = { id: "c1", client_name: "Acme" };
 const row = (values) => ({
   id: "t1", due_at: "2026-12-20T11:30:00+00:00", sm_project: null, dev_project: null, other_project: null,
-  client_id: null, client: null, assigned_to_team_member_id: null, assigned_to: null,
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
 
 describe("the assignees of a task", () => {
-  test("missing names become a dash, and rows without a person are left out", () => {
-    const task_assignees = [
-      { team_member_id: "t1", client_id: null, team_members: null, clients: null },
-      { team_member_id: null, client_id: null, team_members: null, clients: null },
-    ];
+  const assignee = (id, created_at, team_members = { id, member_name: id }) => ({ team_member_id: id, created_at, team_members });
+
+  test("a missing name becomes a dash", () => {
+    const task_assignees = [assignee("m1", "2026-12-01T00:00:00+00:00", null)];
     expect(toTask(row({ task_assignees })).assignees).toEqual([
-      { team_member_id: "t1", client_id: null, team_member: { id: "t1", member_name: "—" }, client: null },
+      { team_member_id: "m1", team_member: { id: "m1", member_name: "—" } },
     ]);
   });
 
-  test("an old task takes the team member on the task itself, then the client, else none", () => {
-    expect(toTask(row({ assigned_to_team_member_id: "t1", client_id: "c1" })).assignees[0].team_member_id).toBe("t1");
-    expect(toTask(row({ client_id: "c1" })).assignees).toEqual([
-      { team_member_id: null, client_id: "c1", team_member: null, client: { id: "c1", client_name: "—" } },
-    ]);
-    expect(toTask(row()).assignees).toEqual([]);
+  test("the one who was assigned first comes first, then by id, and also stands on its own", () => {
+    const task_assignees = [
+      assignee("m3", "2026-12-02T00:00:00+00:00"),
+      assignee("m2", "2026-12-01T00:00:00+00:00"),
+      assignee("m1", "2026-12-02T00:00:00+00:00"),
+    ];
+    const task = toTask(row({ task_assignees }));
+    expect(task.assignees.map((person) => person.team_member_id)).toEqual(["m2", "m1", "m3"]);
+    expect(task).toMatchObject({ assigned_to_team_member_id: "m2", assigned_to: { id: "m2", member_name: "m2" } });
   });
-});
 
-test("the client is the one on the task, then the name of the project's client, else a dash", () => {
-  const sm_project = { id: "p1", manager_id: null, clients: acme };
-  expect(toTask(row({ client_id: "c1", client: acme })).client).toEqual(acme);
-  expect(toTask(row({ client_id: "c1", sm_project })).client).toEqual(acme);
-  expect(toTask(row({ client_id: "c2", sm_project })).client).toEqual({ id: "c2", client_name: "Acme" });
-  expect(toTask(row({ sm_project })).client).toBeNull();
+  test("a task without people has none", () => {
+    expect(toTask(row())).toMatchObject({ assignees: [], assigned_to_team_member_id: null, assigned_to: null });
+  });
 });
 
 test("the due time is a date and time in India", () => {

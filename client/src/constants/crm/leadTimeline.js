@@ -3,7 +3,6 @@ import {
   CheckSquare,
   GitBranch,
   History,
-  Link2,
   Phone,
   StickyNote,
   Users,
@@ -22,7 +21,6 @@ export const TIMELINE_ICONS = {
   meeting: Users,
   task: CheckSquare,
   follow_up: CalendarClock,
-  attachment: Link2,
   stage: GitBranch,
   audit: History,
 };

@@ -7,7 +7,7 @@ import { getPostTotals, sum } from "./totals";
 // One connected account. Null when it is missing or the user may not see it
 async function getAccount(supabase, id) {
   if (!isId(id)) return null;
-  const query = supabase.from("growth_organic_accounts").select(ORGANIC_ACCOUNT_COLUMNS).eq("id", id);
+  const query = supabase.from("dc_growth_organic_accounts").select(ORGANIC_ACCOUNT_COLUMNS).eq("id", id);
   const { data } = await query.maybeSingle().throwOnError();
   return data;
 }
@@ -15,7 +15,7 @@ async function getAccount(supabase, id) {
 // The connected Instagram and Facebook accounts
 export async function listOrganicAccounts({ supabase, paths }, args) {
   const query = text(args, "query")?.toLowerCase() ?? "";
-  const accounts = supabase.from("growth_organic_accounts").select(ORGANIC_ACCOUNT_COLUMNS);
+  const accounts = supabase.from("dc_growth_organic_accounts").select(ORGANIC_ACCOUNT_COLUMNS);
   const { data } = await accounts.order("created_at").order("id").throwOnError();
   const found = data.filter(({ account_name, platform }) => `${account_name} ${platform}`.toLowerCase().includes(query));
   return {
@@ -45,7 +45,7 @@ export async function getOrganicAccountOverview({ supabase, paths }, args) {
 
   const { platform, account_name: name } = account;
   const contentLink = withOrganicAccount(paths.postsPath, organicAccountId);
-  const profiles = supabase.from("growth_organic_profiles").select("id, username, followers_count");
+  const profiles = supabase.from("dc_growth_organic_profiles").select("id, username, followers_count");
   const { data } = await profiles.eq("organic_account_id", organicAccountId).order("username").order("id").throwOnError();
   const [profile] = data;
   if (!profile) {

@@ -43,8 +43,6 @@ export function buildBenchmarkSaveFields(form, preview, previewValues) {
     min_results: mode === "auto" ? form.min_results : null,
     values: previewValues,
     best_windows: mode === "auto" ? preview.windows : [],
-    eligible_windows: mode === "auto" ? preview.eligible : 0,
-    excluded: mode === "auto" ? preview.excluded : {},
     reason: form.reason.trim() || null,
     agreed_with: mode === "client_target" ? form.agreed_with.trim() || null : null,
     agreed_on: mode === "client_target" ? form.agreed_on || null : null,

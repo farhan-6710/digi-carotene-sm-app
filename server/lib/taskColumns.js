@@ -21,15 +21,11 @@ export function findTaskProjectProblem(body) {
   return isId(ids[0]) ? null : "Pick a project from the list.";
 }
 
-// True when the request changes who the task is assigned to. A few old tasks have a client as assignee
-export const hasAssignees = (body) => body.assignee_ids !== undefined || body.client_assignee_ids !== undefined;
-
 // Why these people can't be saved, or null
 function findPeopleProblem(body) {
-  const { assignee_ids = [], client_assignee_ids = [], follower_ids = [] } = body;
-  if (![assignee_ids, client_assignee_ids, follower_ids].every(isIdList)) return "Pick people from the list.";
-  const isEmpty = !assignee_ids.length && !client_assignee_ids.length;
-  if (hasAssignees(body) && isEmpty) {
+  const { assignee_ids = [], follower_ids = [] } = body;
+  if (![assignee_ids, follower_ids].every(isIdList)) return "Pick people from the list.";
+  if (body.assignee_ids !== undefined && !assignee_ids.length) {
     return `Assign the ${body.is_subtask ? "subtask" : "task"} to at least one teammate.`;
   }
   return null;
@@ -47,8 +43,7 @@ export function findTaskProblem(body) {
   return (hasDue ? findDueProblem(body) : null) ?? findPeopleProblem(body);
 }
 
-// The columns to save. A value that was not sent is undefined, and the database keeps what it has.
-// The first assignee is also on the task itself
+// The columns to save. A value that was not sent is undefined, and the database keeps what it has
 export function toTaskColumns(body) {
   return {
     title: body.title?.trim(),
@@ -58,10 +53,6 @@ export function toTaskColumns(body) {
     client_visible: body.client_visible,
     due_at: body.due_at,
     due_has_time: body.due_has_time,
-    ...(hasAssignees(body) && {
-      assigned_to_team_member_id: body.assignee_ids?.[0] ?? null,
-      client_id: body.client_assignee_ids?.[0] ?? null,
-    }),
   };
 }
 

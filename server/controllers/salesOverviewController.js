@@ -6,11 +6,11 @@ const LEAD_COLUMNS = `id, stage, owner_id, source, created_at, first_contacted_a
 
 // Every lead the user may see. Row level security gives a sales executive their own and those without an owner
 const getLeads = (supabase) =>
-  getAllRows(supabase.from("leads").select(LEAD_COLUMNS).is("deleted_at", null).order("id"));
+  getAllRows(supabase.from("dc_leads").select(LEAD_COLUMNS).is("deleted_at", null).order("id"));
 
 // The stage changes since `from`. They have no end on purpose: a lead of the period keeps moving after it
 function getStageChanges(supabase, from) {
-  const query = supabase.from("lead_stage_history").select("lead_id, to_stage, changed_at");
+  const query = supabase.from("dc_lead_stage_history").select("lead_id, to_stage, changed_at");
   if (from) query.gte("changed_at", from);
   return getAllRows(query.order("id"));
 }
@@ -26,7 +26,7 @@ async function getCompleted(supabase, { kind, table, from, to }) {
 
 // The notes that were written in the period
 async function getNotes(supabase, { from, to }) {
-  const query = supabase.from("lead_notes").select("lead_id, author_id, created_at");
+  const query = supabase.from("dc_lead_notes").select("lead_id, author_id, created_at");
   if (from) query.gte("created_at", from);
   if (to) query.lte("created_at", to);
   const rows = await getAllRows(query.order("id"));
@@ -45,9 +45,9 @@ export async function getSalesOverview(req, res) {
   const [leads, history, calls, meetings, followUps, notes] = await Promise.all([
     getLeads(supabase),
     getStageChanges(supabase, from),
-    getCompleted(supabase, { kind: "call", table: "lead_calls", from, to }),
-    getCompleted(supabase, { kind: "meeting", table: "lead_meetings", from, to }),
-    getCompleted(supabase, { kind: "follow_up", table: "lead_follow_ups", from, to }),
+    getCompleted(supabase, { kind: "call", table: "dc_lead_calls", from, to }),
+    getCompleted(supabase, { kind: "meeting", table: "dc_lead_meetings", from, to }),
+    getCompleted(supabase, { kind: "follow_up", table: "dc_lead_follow_ups", from, to }),
     getNotes(supabase, { from, to }),
   ]);
   res.json({ leads, history, activities: [...calls, ...meetings, ...followUps, ...notes] });

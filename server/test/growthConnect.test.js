@@ -6,8 +6,8 @@ import { makeToken, send } from "./testApp";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const CLIENT_ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const token = await makeToken();
-const TEAM = { "POST /rest/v1/rpc/is_delivery_team": [200, true] };
-const NOT_TEAM = { "POST /rest/v1/rpc/is_delivery_team": [200, false] };
+const TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, true] };
+const NOT_TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false] };
 
 const META = { platform: "meta_ads", account_name: " Shop ads ", ad_account_id: " 123 ", currency_code: "", client_id: CLIENT_ID };
 const GOOGLE = { ...META, platform: "google_ads", ad_account_id: "123-456-7890", manager_id: "987 654-3210" };
@@ -20,16 +20,15 @@ const connectOrganic = (body) => send("POST", "/growth/organic-accounts", { toke
 // `saved` is the account as the database gives it back
 const database = (saved, more = {}) => ({
   ...TEAM,
-  "GET /rest/v1/growth_ad_accounts": [200, []],
-  "GET /rest/v1/growth_organic_accounts": [200, []],
-  "GET /rest/v1/clients": [200, { client_name: "Acme" }],
-  "POST /rest/v1/growth_ad_accounts": [201, saved],
-  "POST /rest/v1/growth_organic_accounts": [201, saved],
-  "POST /rest/v1/growth_organic_profiles": [200, { id: "profile" }],
+  "GET /rest/v1/dc_growth_ad_accounts": [200, []],
+  "GET /rest/v1/dc_growth_organic_accounts": [200, []],
+  "POST /rest/v1/dc_growth_ad_accounts": [201, saved],
+  "POST /rest/v1/dc_growth_organic_accounts": [201, saved],
+  "POST /rest/v1/dc_growth_organic_profiles": [200, { id: "profile" }],
   "/rest/v1/": [200, []],
   ...more,
 });
-const savedMeta = { id: ID, platform: "meta_ads", ad_account_id: "act_123" };
+const savedMeta = { id: ID, platform: "meta_ads", ad_account_id: "act_123", client: { client_name: "Acme" } };
 const savedGoogle = { id: ID, platform: "google_ads", ad_account_id: "1234567890", manager_id: "9876543210" };
 const savedInstagram = { id: ID, platform: "instagram", account_id: "178" };
 
@@ -109,12 +108,12 @@ describe("what is checked first", () => {
   });
 
   test("an account that is connected already is a 409 with its name", async () => {
-    const calls = fakeProviders({ supabase: { ...TEAM, "GET /rest/v1/growth_": [200, { account_name: "Shop" }] } });
+    const calls = fakeProviders({ supabase: { ...TEAM, "GET /rest/v1/dc_growth_": [200, { account_name: "Shop" }] } });
     for (const res of [await connectAd(META), await connectAd(GOOGLE), await connectOrganic(FACEBOOK)]) {
       expect(res.statusCode).toBe(409);
       expect(res.json().error).toBe('"Shop" is already connected.');
     }
-    expect(calls.supabase.find(({ path }) => path.includes("growth_ad_accounts")).path).toContain("ad_account_id=eq.act_123");
+    expect(calls.supabase.find(({ path }) => path.includes("dc_growth_ad_accounts")).path).toContain("ad_account_id=eq.act_123");
     expect([...calls.meta, ...calls.google]).toHaveLength(0);
   });
 });
@@ -122,14 +121,15 @@ describe("what is checked first", () => {
 describe("connecting", () => {
   const inserted = (calls) => writes(calls).find(({ path }) => /growth_(ad|organic)_accounts/.test(path)).body;
 
-  test("a Meta ad account gets its clean id, client name and currency, and its numbers", async () => {
+  test("a Meta ad account gets its clean id and currency, and its numbers", async () => {
     const calls = fakeProviders({ supabase: database(savedMeta), meta });
     const res = await keep(connectAd(META));
-    expect(lastLine(res)).toEqual({ result: savedMeta });
+    expect(lastLine(res)).toEqual({
+      result: { id: ID, platform: "meta_ads", ad_account_id: "act_123", client_name: "Acme" },
+    });
     expect(inserted(calls)).toEqual({
       platform: "meta_ads",
       client_id: CLIENT_ID,
-      client_name: "Acme",
       account_name: "Shop ads",
       ad_account_id: "act_123",
       currency_code: "USD",
@@ -139,7 +139,7 @@ describe("connecting", () => {
 
   test("a Google ad account is saved with digits only and its manager", async () => {
     const calls = fakeProviders({ supabase: database(savedGoogle), google });
-    expect(lastLine(await keep(connectAd({ ...GOOGLE, currency_code: "INR" })))).toEqual({ result: savedGoogle });
+    expect(lastLine(await keep(connectAd({ ...GOOGLE, currency_code: "INR" })))).toEqual({ result: { ...savedGoogle, client_name: "" } });
     expect(inserted(calls)).toMatchObject({ ad_account_id: "1234567890", manager_id: "9876543210", currency_code: "INR" });
   });
 
@@ -152,8 +152,8 @@ describe("connecting", () => {
   test("an Instagram account gets a profile and its numbers", async () => {
     const calls = fakeProviders({ supabase: database(savedInstagram), meta });
     expect(lastLine(await keep(connectOrganic(INSTAGRAM)))).toEqual({ result: savedInstagram });
-    expect(inserted(calls)).toMatchObject({ account_id: "178", followers: 50, is_active: true, client_id: CLIENT_ID });
-    expect(writes(calls)[1].path).toContain("growth_organic_profiles");
+    expect(inserted(calls)).toMatchObject({ account_id: "178", followers: 50, client_id: CLIENT_ID });
+    expect(writes(calls)[1].path).toContain("dc_growth_organic_profiles");
   });
 
   test("a Facebook Page is only saved, read with its own key", async () => {
@@ -171,7 +171,7 @@ describe("connecting", () => {
   });
 
   test("someone else connected it in the meantime", async () => {
-    const taken = { "POST /rest/v1/growth_ad_accounts": [409, { code: "23505", message: "x", details: "y" }] };
+    const taken = { "POST /rest/v1/dc_growth_ad_accounts": [409, { code: "23505", message: "x", details: "y" }] };
     fakeProviders({ supabase: database(savedMeta, taken), meta });
     expect(lastLine(await keep(connectAd(META)))).toEqual({ error: "This ad account is already connected." });
   });

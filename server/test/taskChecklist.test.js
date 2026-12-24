@@ -5,8 +5,8 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, TASK, SUBTASK, ITEM] = ["a1", "b1", "b2", "c1"].map(id);
 
-const ITEMS = "/rest/v1/task_checklist_items";
-const PROFILES = "/rest/v1/profiles";
+const ITEMS = "/rest/v1/dc_task_checklist_items";
+const PROFILES = "/rest/v1/dc_profiles";
 const me = { [PROFILES]: [200, { team_member_id: ME }] };
 const saved = { ...me, [ITEMS]: [200, [{ id: ITEM }]] };
 const nothingChanged = { ...me, [ITEMS]: [200, []] };
@@ -114,8 +114,8 @@ describe("turning an item into a subtask", () => {
     ...me,
     [`GET ${ITEMS}`]: [200, [item]],
     [`DELETE ${ITEMS}`]: [200, [{ id: ITEM }]],
-    "POST /rest/v1/tasks": [201, SUBTASK_ROW],
-    "/rest/v1/task_assignees": [200, []],
+    "POST /rest/v1/dc_tasks": [201, SUBTASK_ROW],
+    "/rest/v1/dc_task_assignees": [200, []],
   };
   const turn = () => send("POST", `/task-checklist-items/${ITEM}/subtask`, { token });
 
@@ -124,18 +124,18 @@ describe("turning an item into a subtask", () => {
     const res = await turn();
     expect([res.statusCode, res.json()]).toEqual([201, { ...SUBTASK_ROW, item_removed: true }]);
 
-    const [created] = find(calls, "POST", "/rest/v1/tasks");
+    const [created] = find(calls, "POST", "/rest/v1/dc_tasks");
     expect(created.body).toMatchObject({
       title: "Call", priority: "medium", parent_id: TASK, created_by_team_member_id: ME, status: "todo",
       due_at: item.task.due_at, due_has_time: false,
     });
-    expect(find(calls, "POST", "/rest/v1/task_assignees")[0].body).toEqual([{ task_id: SUBTASK, team_member_id: ME }]);
+    expect(find(calls, "POST", "/rest/v1/dc_task_assignees")[0].body).toEqual([{ task_id: SUBTASK, team_member_id: ME }]);
     expect(calls.indexOf(created)).toBeLessThan(calls.indexOf(find(calls, "DELETE", ITEMS)[0]));
   });
 
   test("keeps the item when the subtask can't be created", async () => {
     const refused = [400, { code: "P0001", message: "No.", details: null }];
-    const calls = fakeSupabase({ ...answers, "POST /rest/v1/tasks": refused });
+    const calls = fakeSupabase({ ...answers, "POST /rest/v1/dc_tasks": refused });
     expect((await turn()).statusCode).toBe(400);
     expect(find(calls, "DELETE", ITEMS)).toHaveLength(0);
   });

@@ -4,16 +4,16 @@ import { getTeamMember } from "../lib/signedInUser";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/smProjectColumns";
 import { io } from "../lib/socket";
 
-const TEAM_TABLE = "sm_project_team_members";
+const TEAM_TABLE = "dc_sm_project_team_members";
 const COLUMNS = `id, project_name, client_id, socials, manager_id, start_date, eta_date, is_active,
   committed_single_posts, committed_carousels, committed_reels, committed_stories, committed_videos,
-  created_at, updated_at, clients ( id, client_name ), team_members:manager_id ( id, member_name, team_role ),
+  created_at, updated_at, clients:dc_clients ( id, client_name ), team_members:manager_id ( id, member_name, team_role ),
   team:${TEAM_TABLE} ( member_id )`;
 
 const NOT_FOUND = { error: "Project not found." };
 
 // Projects with their active team
-const selectProjects = (supabase) => supabase.from("sm_projects").select(COLUMNS).is("team.ended_at", null);
+const selectProjects = (supabase) => supabase.from("dc_sm_projects").select(COLUMNS).is("team.ended_at", null);
 
 // Get the user's own projects: all for an admin, else those they manage or work on.
 // ?client_id= gets the projects of one client, and ?all=true every project the user may open
@@ -46,7 +46,7 @@ export async function createProject(req, res) {
 
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("sm_projects")
+    .from("dc_sm_projects")
     .insert(toSmProjectColumns(req.body))
     .select("id")
     .single()
@@ -62,7 +62,7 @@ export async function updateProject(req, res) {
 
   const { supabase } = res.locals;
   const { id } = req.params;
-  const { data: project } = await supabase.from("sm_projects").select("id").eq("id", id).maybeSingle().throwOnError();
+  const { data: project } = await supabase.from("dc_sm_projects").select("id").eq("id", id).maybeSingle().throwOnError();
   if (!project) return res.status(404).json(NOT_FOUND);
 
   if (req.body.is_active === false) await endProjectTeam(supabase, TEAM_TABLE, id);
@@ -70,7 +70,7 @@ export async function updateProject(req, res) {
 
   // The answer holds no project, because the old manager may no longer see it
   const { data } = await supabase
-    .from("sm_projects")
+    .from("dc_sm_projects")
     .update(toSmProjectColumns(req.body))
     .eq("id", id)
     .select("id")
@@ -86,7 +86,7 @@ export async function updateProjectSocials(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { data } = await res.locals.supabase
-    .from("sm_projects")
+    .from("dc_sm_projects")
     .update({ socials: toSocials(socials) })
     .eq("id", req.params.id)
     .select("id")
@@ -97,7 +97,7 @@ export async function updateProjectSocials(req, res) {
 
 // Delete a project
 export async function deleteProject(req, res) {
-  const { data, error } = await res.locals.supabase.from("sm_projects").delete().eq("id", req.params.id).select("id");
+  const { data, error } = await res.locals.supabase.from("dc_sm_projects").delete().eq("id", req.params.id).select("id");
   if (error?.code === "23503") {
     return res.status(409).json({
       error: "This project has scheduled posts. Remove or reassign those posts first.",

@@ -19,7 +19,7 @@ function toFailedRow(row, error) {
 async function createRows(supabase, rows) {
   if (!rows.length) return [];
   try {
-    await supabase.from("leads").insert(rows.map(toNewLead)).throwOnError();
+    await supabase.from("dc_leads").insert(rows.map(toNewLead)).throwOnError();
     return [];
   } catch (error) {
     if (!toDatabaseAnswer(error)) return rows.map((row) => toFailedRow(row, error));
@@ -28,7 +28,7 @@ async function createRows(supabase, rows) {
   const failed = [];
   for (const row of rows) {
     try {
-      await supabase.from("leads").insert(toNewLead(row)).throwOnError();
+      await supabase.from("dc_leads").insert(toNewLead(row)).throwOnError();
     } catch (error) {
       failed.push(toFailedRow(row, error));
     }
@@ -40,7 +40,7 @@ async function createRows(supabase, rows) {
 async function updateRow(supabase, row) {
   try {
     const { data } = await supabase
-      .from("leads")
+      .from("dc_leads")
       .update(toLeadChanges(row))
       .eq("id", row.lead_id)
       .select("id")
@@ -108,7 +108,7 @@ export async function saveImportLog(req, res) {
 
   const numbers = `${created} created, ${updated} updated, ${skipped} skipped, ${failed} failed`;
   await res.locals.supabase
-    .from("audit_log")
+    .from("dc_audit_log")
     .insert({
       entity_type: "lead_import",
       field: "import",

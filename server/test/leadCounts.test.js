@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const PROFILES = "/rest/v1/profiles";
-const LEADS = "HEAD /rest/v1/leads";
-const FOLLOW_UPS = "HEAD /rest/v1/lead_follow_ups";
+const PROFILES = "/rest/v1/dc_profiles";
+const LEADS = "HEAD /rest/v1/dc_leads";
+const FOLLOW_UPS = "HEAD /rest/v1/dc_lead_follow_ups";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const NOW = "2026-12-21T19:00:00.000Z"; // half past midnight on the 22nd in India
 
@@ -75,7 +75,7 @@ describe("the number in the sidebar", () => {
     expect(query.get("status")).toBe("eq.pending");
     expect(query.get("due_at")).toBe(`lt.${NOW}`);
     expect(query.get("lead.deleted_at")).toBe("is.null");
-    expect(query.get("select")).toContain("leads!inner");
+    expect(query.get("select")).toContain("lead:dc_leads!inner");
   });
 
   test("is 0 for someone who is not in the team", async () => {

@@ -11,7 +11,7 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
 - Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
-- Emails: a meeting invite goes only to addresses in `team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
+- Emails: a meeting invite goes only to addresses in `dc_team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`dc_is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
 - Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
@@ -23,11 +23,11 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 
 Supabase Auth, through the server's `/auth` routes: email and password, or Google. The browser keeps the session in `localStorage`. Everyone signs in on the same page, and the email decides which portal opens. What can go wrong: [EDGE_CASES](./EDGE_CASES.md#portal-management).
 
-1. Sign up or sign in at `/auth`, or open an invite. A trigger creates `profiles` with `role = user`.
-2. `link_profile_by_email` looks for the email in `team_members`, then in `clients`, and links the login. It runs for a new login, and each time a team member or client is added or saved.
+1. Sign up or sign in at `/auth`, or open an invite. A trigger creates `dc_profiles` with `role = user`.
+2. `dc_link_profile_by_email` looks for the email in `dc_team_members`, then in `dc_clients`, and links the login. It runs for a new login, and each time a team member or client is added or saved.
 3. The user lands in the right portal. Someone who was waiting refreshes, or clicks "Refresh access".
 
-| `profiles.role` | Needs | Lands on |
+| `dc_profiles.role` | Needs | Lands on |
 |-----------------|-------|----------|
 | `user` | — | `/user-portal`, "Access pending" |
 | `team` | `team_member_id` | `/team-portal` |
@@ -48,7 +48,7 @@ Supabase Auth, through the server's `/auth` routes: email and password, or Googl
 
 ## Team roles
 
-The database enforces `team_members.team_role` on every table (migrations 108 CRM, 118 tasks, 131 and 132 the rest). The UI mirrors the same rules in `constants/shared/roleAccess.js` (sales: `salesRoleAccess.js`) only to show or hide actions. Change both together.
+The database enforces `dc_team_members.team_role` on every table (`supabase/migrations/003_access.sql`). The UI mirrors the same rules in `constants/shared/roleAccess.js` (sales: `salesRoleAccess.js`) only to show or hide actions. Change both together.
 
 | Role | Can change | Can read |
 |------|------------|----------|
@@ -71,17 +71,17 @@ Sales roles open only the addresses in `salesRoleAccess.js`; any other page of t
 
 ## Row level security
 
-**Team tasks** (migration 118):
+**Team tasks:**
 
 - See: admins, managers, raiser, reviewer, project manager, project teammates, assignees, followers.
 - Edit: admins, managers, project manager, raiser, assignees.
 - Delete: admins, managers, project manager, or the raiser while To do.
-- Status changes go through `task_transition`.
-- Checklist items (migration 133): private to the person who added them. Only that person sees, ticks, edits or deletes them; adding needs the task's edit right.
+- Status changes go through `dc_task_transition`.
+- Checklist items: private to the person who added them. Only that person sees, ticks, edits or deletes them; adding needs the task's edit right.
 
 **Clients:**
 
-- Read their own `clients` row, projects, SM posts and production plans.
+- Read their own `dc_clients` row, projects, SM posts and production plans.
 - Change only the client approval on plan items.
 - See tasks only when `client_visible` is on; read and write those comments; view subtasks without changing them.
 - Read and create future shoot bookings, and cancel their own.
@@ -89,20 +89,20 @@ Sales roles open only the addresses in `salesRoleAccess.js`; any other page of t
 
 **Other:**
 
-- Helpers: `current_team_role()`, `is_delivery_team()` (all but sales), `my_project_ids()`, `my_plan_ids()`.
-- RLS picks rows, not columns. Triggers `guard_assigned_work` (projects, plans) and `guard_plan_item_approvals` limit the columns a role, or a client, may change.
-- Every client rule goes through `current_profile_client_id()`, which is null while the client is inactive (migration 135).
-- `team_members`: only admins write, and the server keeps at least one admin. `profiles`: nobody writes from the browser; `link_profile_by_email` and the triggers on `team_members` and `clients` do.
-- Shoot bookings: only admin and manager update or delete (delete: migration 134). A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
+- Helpers: `dc_current_team_role()`, `dc_is_delivery_team()` (all but sales), `dc_my_project_ids()`, `dc_my_plan_ids()`.
+- RLS picks rows, not columns. Triggers `dc_guard_assigned_work` (projects, plans) and `dc_guard_plan_item_approvals` limit the columns a role, or a client, may change.
+- Every client rule goes through `dc_current_profile_client_id()`, which is null while the client is inactive.
+- `dc_team_members`: only admins write, and the server keeps at least one admin. `dc_profiles`: nobody writes from the browser; `dc_link_profile_by_email` and the triggers on `dc_team_members` and `dc_clients` do.
+- Shoot bookings: only admin and manager update or delete. A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
 - Plan content moves to posts only through a team member, into one of their own projects of the same client. The server checks this.
 - Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch saves as the signed-in user. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.
-- Growth account rows hold no tokens (migration 130). No app table is open to `anon` except `currencies`.
-- The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
+- Growth account rows hold no tokens. No table is open to `anon`: a guest can only call the share functions and `submit_website_lead`.
+- The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`dc_is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
 - The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
 - Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
 - The edge functions `growth-proxy` and `gemini-proxy` of the old site still exist until the clean-up, with the same access ([DEPLOY](./DEPLOY.md#edge-functions-of-the-old-site)).
 - Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
-- Share links: for a guest, the server calls `fetch_shared_project` / `fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
+- Share links: for a guest, the server calls `dc_fetch_shared_project` / `dc_fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 
 ## Secrets
 

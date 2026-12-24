@@ -11,7 +11,6 @@ import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
 import { CLIENT_LIST_PARAM, CLIENT_TASKS_CHOICES } from "@/constants/client-portal/listChoices";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClientTasks } from "@/services/tasks/taskPageService";
 import { groupClientTasks } from "@/utils/client-portal/clientTasks";
@@ -26,7 +25,6 @@ const EMPTY_MESSAGES = {
 
 // The tasks of the signed-in client, view only. Those that wait for them stand first and are orange
 export function ClientTasksPage() {
-  const { clientId } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [show, setShow] = useUrlParam(CLIENT_LIST_PARAM, "open", SHOW_VALUES);
   const [sort, setSort] = useUrlParam(TASK_SORT_PARAM, DEFAULT_TASK_SORT, TASK_SORTS);
@@ -34,7 +32,7 @@ export function ClientTasksPage() {
   // Fetch the tasks using the tasks API
   const tasksQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT_TASKS, queryFn: fetchClientTasks });
   const matches = filterClientTasks(tasksQuery.data ?? [], { statusFilter: "all", searchQuery, sort });
-  const groups = groupClientTasks(matches, clientId);
+  const groups = groupClientTasks(matches);
   const choices = CLIENT_TASKS_CHOICES.map((choice) => ({
     ...choice,
     count: tasksQuery.data ? groups[choice.id].length : undefined,

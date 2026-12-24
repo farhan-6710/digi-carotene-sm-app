@@ -29,7 +29,7 @@ Venue: ${venue}${link ? `<br>\nMeeting link: <a href="${link}">${link}</a>` : ""
 
 // The addresses of these team members. Someone without an address is left out
 async function getEmails(supabase, memberIds) {
-  const { data } = await supabase.from("team_members").select("email").in("id", memberIds).throwOnError();
+  const { data } = await supabase.from("dc_team_members").select("email").in("id", memberIds).throwOnError();
   return [...new Set(data.map((member) => cleanEmail(member.email)).filter(Boolean))];
 }
 

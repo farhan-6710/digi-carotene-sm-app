@@ -5,7 +5,7 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, TASK, TASK_2] = ["a1", "b1", "b2"].map(id);
 const RPC = "/rest/v1/rpc";
-const VIEWS = "/rest/v1/task_saved_views";
+const VIEWS = "/rest/v1/dc_task_saved_views";
 
 const token = await makeToken();
 
@@ -85,7 +85,7 @@ describe("changing many tasks", () => {
 });
 
 describe("saved views", () => {
-  const PROFILE = { "/rest/v1/profiles": [200, { team_member_id: ME }] };
+  const PROFILE = { "/rest/v1/dc_profiles": [200, { team_member_id: ME }] };
 
   test("a view is saved for the signed-in member", async () => {
     const calls = fakeSupabase({ ...PROFILE, [VIEWS]: [201, null] });

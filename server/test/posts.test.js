@@ -7,10 +7,10 @@ const [POST, PROJECT, OTHER_PROJECT, CLIENT, MANAGER, ASHA, ADMIN, ITEM, REQUEST
   "e1", "f1", "f2", "c1", "a1", "a2", "a9", "d1", "b1",
 ].map(id);
 
-const POSTS = "/rest/v1/posts";
-const PROJECTS = "/rest/v1/sm_projects";
-const REQUESTS = "/rest/v1/post_approval_requests";
-const NOTIFICATIONS = "/rest/v1/notifications";
+const POSTS = "/rest/v1/dc_posts";
+const PROJECTS = "/rest/v1/dc_sm_projects";
+const REQUESTS = "/rest/v1/dc_post_approval_requests";
+const NOTIFICATIONS = "/rest/v1/dc_notifications";
 
 // 22 December 2026, 11:50 at night in India. The server's own clock says 18:20 on that day
 const NOW = "2026-12-22T18:20:00Z";
@@ -29,7 +29,7 @@ const ROW = { id: POST, project_id: PROJECT, projects: { project_name: "Skin", c
 
 const token = await makeToken({ expires: "10 years" }); // the tests change the clock
 const signedInAs = (memberId, team_role) => ({
-  "/rest/v1/profiles": [200, [{ team_members: { id: memberId, team_role } }]],
+  "/rest/v1/dc_profiles": [200, [{ team_members: { id: memberId, team_role } }]],
 });
 const project = (projectId, manager_id, memberIds = []) => ({
   id: projectId,
@@ -77,7 +77,7 @@ describe("the list of posts", () => {
   test("without projects, or outside the team, it is empty and not all posts", async () => {
     for (const answers of [
       { ...signedInAs(ASHA, "sm_executive"), [PROJECTS]: [200, [project(PROJECT, MANAGER)]] },
-      { "/rest/v1/profiles": [200, [{ team_members: null }]] },
+      { "/rest/v1/dc_profiles": [200, [{ team_members: null }]] },
     ]) {
       const calls = fakeSupabase({ ...answers, [POSTS]: [200, [ROW]] });
       expect((await send("GET", "/posts", { token })).json()).toEqual([]);
@@ -95,7 +95,7 @@ describe("the list of posts", () => {
     ]) {
       const calls = fakeSupabase(answers);
       expect((await send("GET", address, { token })).statusCode).toBe(200);
-      expect(callsTo(calls, "/rest/v1/profiles")).toEqual([]);
+      expect(callsTo(calls, "/rest/v1/dc_profiles")).toEqual([]);
       expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe(wanted);
     }
     const calls = fakeSupabase({ [PROJECTS]: [200, []] });
@@ -148,7 +148,7 @@ describe("a new post", () => {
       ...signedInAs(ASHA, "sm_executive"),
       ...own,
       ...saved,
-      "/rest/v1/team_members": [200, [{ id: ADMIN }, { id: ASHA }]],
+      "/rest/v1/dc_team_members": [200, [{ id: ADMIN }, { id: ASHA }]],
       [NOTIFICATIONS]: [201, null],
     });
     const answer = await create({ ...PAST, needs_approval: false });
@@ -170,7 +170,7 @@ describe("a new post", () => {
   test("the request stands when its notifications fail", async () => {
     fakeSupabase({
       ...signedInAs(ASHA, "sm_executive"), ...own, ...saved,
-      "/rest/v1/team_members": [500, { code: "XX000", message: "boom", details: "" }],
+      "/rest/v1/dc_team_members": [500, { code: "XX000", message: "boom", details: "" }],
     });
     expect((await create(PAST)).statusCode).toBe(201);
   });
@@ -190,7 +190,7 @@ describe("a new post", () => {
   test("is over by the clock in India, around midnight too", async () => {
     const needsApproval = async (now, date, time) => {
       vi.setSystemTime(new Date(now));
-      fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), ...own, ...saved, "/rest/v1/team_members": [200, []] });
+      fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), ...own, ...saved, "/rest/v1/dc_team_members": [200, []] });
       return (await create({ ...FORM, toBePostedOn: { date, time } })).json().needs_approval === true;
     };
     // 23:50 on the 22nd in India

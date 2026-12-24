@@ -10,12 +10,12 @@ const callTo = (calls, table) => calls.find((call) => call.path.startsWith(`/res
 
 test("gives the leads, the stage changes and what was done", async () => {
   fakeSupabase({
-    "/rest/v1/leads": [200, [{ id: "l1" }]],
-    "/rest/v1/lead_stage_history": [200, [{ lead_id: "l1", to_stage: "won" }]],
-    "/rest/v1/lead_calls": [200, [{ lead_id: "l1", owner_id: "m1", completed_at: FROM }]],
-    "/rest/v1/lead_meetings": [200, []],
-    "/rest/v1/lead_follow_ups": [200, [{ lead_id: "l1", owner_id: null, completed_at: TO }]],
-    "/rest/v1/lead_notes": [200, [{ lead_id: "l1", author_id: "m2", created_at: TO }]],
+    "/rest/v1/dc_leads": [200, [{ id: "l1" }]],
+    "/rest/v1/dc_lead_stage_history": [200, [{ lead_id: "l1", to_stage: "won" }]],
+    "/rest/v1/dc_lead_calls": [200, [{ lead_id: "l1", owner_id: "m1", completed_at: FROM }]],
+    "/rest/v1/dc_lead_meetings": [200, []],
+    "/rest/v1/dc_lead_follow_ups": [200, [{ lead_id: "l1", owner_id: null, completed_at: TO }]],
+    "/rest/v1/dc_lead_notes": [200, [{ lead_id: "l1", author_id: "m2", created_at: TO }]],
   });
   expect((await send("GET", "/sales-overview", { token })).json()).toEqual({
     leads: [{ id: "l1" }],
@@ -31,36 +31,36 @@ test("gives the leads, the stage changes and what was done", async () => {
 test("a period limits what was done, but stage changes have no end and leads no limit", async () => {
   const calls = fakeSupabase({ "/rest/v1/": [200, []] });
   await send("GET", `/sales-overview?from=${FROM}&to=${TO}`, { token });
-  expect(params(callTo(calls, "leads")).has("created_at")).toBe(false);
-  expect(params(callTo(calls, "leads")).get("deleted_at")).toBe("is.null");
-  expect(params(callTo(calls, "lead_stage_history")).getAll("changed_at")).toEqual([`gte.${FROM}`]);
-  for (const table of ["lead_calls", "lead_meetings", "lead_follow_ups"]) {
+  expect(params(callTo(calls, "dc_leads")).has("created_at")).toBe(false);
+  expect(params(callTo(calls, "dc_leads")).get("deleted_at")).toBe("is.null");
+  expect(params(callTo(calls, "dc_lead_stage_history")).getAll("changed_at")).toEqual([`gte.${FROM}`]);
+  for (const table of ["dc_lead_calls", "dc_lead_meetings", "dc_lead_follow_ups"]) {
     expect(params(callTo(calls, table)).getAll("completed_at")).toEqual(["not.is.null", `gte.${FROM}`, `lte.${TO}`]);
   }
-  expect(params(callTo(calls, "lead_notes")).getAll("created_at")).toEqual([`gte.${FROM}`, `lte.${TO}`]);
+  expect(params(callTo(calls, "dc_lead_notes")).getAll("created_at")).toEqual([`gte.${FROM}`, `lte.${TO}`]);
   for (const call of calls) expect(params(call).get("order")).toBe("id.asc");
 });
 
 test("a start without an end goes on until now, and without a period nothing is limited", async () => {
   const calls = fakeSupabase({ "/rest/v1/": [200, []] });
   await send("GET", `/sales-overview?from=${FROM}`, { token });
-  expect(params(callTo(calls, "lead_notes")).getAll("created_at")).toEqual([`gte.${FROM}`]);
+  expect(params(callTo(calls, "dc_lead_notes")).getAll("created_at")).toEqual([`gte.${FROM}`]);
 
   const allCalls = fakeSupabase({ "/rest/v1/": [200, []] });
   await send("GET", "/sales-overview", { token });
-  expect(params(callTo(allCalls, "lead_stage_history")).has("changed_at")).toBe(false);
-  expect(params(callTo(allCalls, "lead_calls")).getAll("completed_at")).toEqual(["not.is.null"]);
+  expect(params(callTo(allCalls, "dc_lead_stage_history")).has("changed_at")).toBe(false);
+  expect(params(callTo(allCalls, "dc_lead_calls")).getAll("completed_at")).toEqual(["not.is.null"]);
 });
 
 test("reads past 1,000 leads", async () => {
-  const calls = fakeSupabase({ "/rest/v1/leads": [200, []], "/rest/v1/": [200, []] });
+  const calls = fakeSupabase({ "/rest/v1/dc_leads": [200, []], "/rest/v1/": [200, []] });
   const page = Array.from({ length: 1000 }, (_, index) => ({ id: index }));
   const isFirst = (path) => new URL(path, "http://x").searchParams.get("offset") === "0";
   const fakeFetch = globalThis.fetch;
   globalThis.fetch = (input, options) =>
-    String(input).includes("/leads?") && isFirst(String(input)) ? Response.json(page) : fakeFetch(input, options);
+    String(input).includes("/dc_leads?") && isFirst(String(input)) ? Response.json(page) : fakeFetch(input, options);
   expect((await send("GET", "/sales-overview", { token })).json().leads).toHaveLength(1000);
-  expect(params(callTo(calls, "leads")).get("offset")).toBe("1000");
+  expect(params(callTo(calls, "dc_leads")).get("offset")).toBe("1000");
 });
 
 test("only exact times are a period", async () => {

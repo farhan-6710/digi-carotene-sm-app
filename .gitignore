@@ -34,3 +34,6 @@ scripts/php/config.php
 
 # Local-only notes (this repository is public)
 *.private.md
+
+# The plan of the database refactor stays on this computer
+DB_REFACTOR_PLAN.md

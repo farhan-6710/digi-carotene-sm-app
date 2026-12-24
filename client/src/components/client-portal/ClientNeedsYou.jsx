@@ -5,7 +5,7 @@ import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
 import { getClientNeedsYouRows } from "@/utils/client-portal/clientNeedsYou";
 
 // The first card on Home: the plans and tasks that wait for the client, each with a button to where it is done
-export function ClientNeedsYou({ plans, tasks, clientId }) {
+export function ClientNeedsYou({ plans, tasks }) {
   return (
     <DashboardCard
       icon={BellRing}
@@ -14,7 +14,7 @@ export function ClientNeedsYou({ plans, tasks, clientId }) {
         { name: "plans", query: plans },
         { name: "tasks", query: tasks },
       ]}
-      rows={getClientNeedsYouRows({ plans: plans.data ?? [], tasks: tasks.data ?? [], clientId })}
+      rows={getClientNeedsYouRows({ plans: plans.data ?? [], tasks: tasks.data ?? [] })}
       renderRow={(row) => <NeedsYouRow key={`${row.kind}-${row.id}`} {...row} />}
       emptyPicture="all-caught-up"
       empty={

@@ -96,7 +96,7 @@ export const PAID_TOOL_TEXTS = [
   {
     name: "get_campaign_benchmark",
     description:
-      "Active Learning-tab benchmark and KPI config for a campaign (targets, mode, best periods).",
+      "Active Learning-tab benchmark for a campaign (targets, mode, best periods).",
     parameters: {
       type: "object",
       properties: {

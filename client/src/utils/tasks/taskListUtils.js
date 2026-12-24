@@ -37,7 +37,6 @@ export function filterTasksList(tasks, filters) {
   return applyTaskListView(scoped, filters, (task) => [
     ...baseSearchFields(task),
     task.projects?.project_name,
-    task.client?.client_name,
     task.projects?.clients?.client_name,
     task.created_by?.member_name,
     task.assigned_to?.member_name,
@@ -59,7 +58,7 @@ export function filterClientTasks(tasks, view) {
   return applyTaskListView(tasks, view, (task) => [
     ...baseSearchFields(task),
     task.projects?.project_name,
-    formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client }, { empty: "" }),
+    formatAssigneeLabel(task.assignees, { empty: "" }),
   ]);
 }
 

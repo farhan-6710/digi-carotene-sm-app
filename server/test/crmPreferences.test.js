@@ -2,8 +2,8 @@ import { beforeEach, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const PREFERENCES = "/rest/v1/crm_user_preferences";
-const PROFILES = "/rest/v1/profiles";
+const PREFERENCES = "/rest/v1/dc_crm_user_preferences";
+const PROFILES = "/rest/v1/dc_profiles";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const OTHER = "6f1c1d5e-0000-4000-8000-0000000000a2";
 

@@ -31,7 +31,6 @@ describe("toTaskData", () => {
       other_project_id: null,
       title: "Ship it",
       assignee_ids: ["tm-1"],
-      client_assignee_ids: [],
       due_at: "2026-03-15T04:30:00.000Z",
       due_has_time: true,
     });
@@ -64,11 +63,11 @@ describe("toTaskData", () => {
     expect(result).toEqual({ ok: false, error: "Select a project." });
   });
 
-  test("drops followers who are assignees, and client keys", () => {
+  test("drops followers who are assignees", () => {
     const result = toTaskData({
       ...baseValues(),
-      assigneeKeys: ["team:tm-1", "client:c-1"],
-      followerKeys: ["team:tm-1", "team:tm-2", "client:c-1"],
+      assigneeKeys: ["team:tm-1"],
+      followerKeys: ["team:tm-1", "team:tm-2"],
     });
     expect(result.ok).toBe(true);
     if (!result.ok) return;

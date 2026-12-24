@@ -6,16 +6,11 @@ import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
 const OPEN_STATUSES = ["todo", "in_progress", "in_review", "waiting_on_client", "blocked"];
 
 // "!inner" keeps only the tasks that this person is on
-const ASSIGNED = `${TASK_COLUMNS}, mine:task_assignees!inner ( team_member_id )`;
-const FOLLOWED = `${TASK_COLUMNS}, mine:task_followers!inner ( team_member_id )`;
+const ASSIGNED = `${TASK_COLUMNS}, mine:dc_task_assignees!inner ( team_member_id )`;
+const FOLLOWED = `${TASK_COLUMNS}, mine:dc_task_followers!inner ( team_member_id )`;
 
-// My Tasks holds what the person is assigned, plus what waits on their review
-function isPersonsTask(task, memberId) {
-  if (task.assignees.some((assignee) => assignee.team_member_id === memberId)) return true;
-  return task.status === "in_review" && task.reviewer_id === memberId;
-}
-
-// Get the tasks and subtasks of the signed-in member. ?member_id= gets those of a teammate, for admins and managers
+// Get the tasks and subtasks of the signed-in member: what they are assigned, plus what waits on their review.
+// ?member_id= gets those of a teammate, for admins and managers
 export async function getMyTasks(req, res) {
   const { member_id } = req.query;
   if (member_id !== undefined && !isId(member_id)) {
@@ -30,14 +25,11 @@ export async function getMyTasks(req, res) {
     return res.status(403).json({ error: "You can see only your own tasks." });
   }
 
-  // Old tasks have their only assignee on the task itself, so those are read as well and checked after
   const lists = await Promise.all([
     getAllRows(selectTasks(supabase, ASSIGNED).eq("mine.team_member_id", personId)),
-    getAllRows(selectTasks(supabase).eq("assigned_to_team_member_id", personId)),
     getAllRows(selectTasks(supabase).eq("status", "in_review").eq("reviewer_id", personId)),
   ]);
-  const tasks = mergeTasks(lists).map(toTask);
-  res.json(tasks.filter((task) => isPersonsTask(task, personId)));
+  res.json(mergeTasks(lists).map(toTask));
 }
 
 // Get the open tasks for the Dashboard: the tasks and subtasks the member is assigned to or has to review,

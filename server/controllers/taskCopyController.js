@@ -5,15 +5,11 @@ import { io } from "../lib/socket";
 import { toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 
 const COLUMNS = `id, title, description, priority, type, client_visible, due_at, due_has_time,
-  sm_project_id, dev_project_id, other_project_id, client_id, assigned_to_team_member_id,
-  task_assignees ( team_member_id ), task_followers ( team_member_id )`;
+  sm_project_id, dev_project_id, other_project_id,
+  task_assignees:dc_task_assignees ( team_member_id ), task_followers:dc_task_followers ( team_member_id )`;
 
-// The teammates on a task. Old tasks have their only assignee on the task itself
-function findAssigneeIds(task) {
-  const ids = task.task_assignees.map((row) => row.team_member_id).filter(Boolean);
-  if (ids.length || !task.assigned_to_team_member_id) return ids;
-  return [task.assigned_to_team_member_id];
-}
+// The teammates on a task
+const findAssigneeIds = (task) => task.task_assignees.map((row) => row.team_member_id);
 
 // Copy a task with its subtasks. All start again as To do, without comments, files and history.
 // Answers { id, key, title, failed_subtasks }, where the last one counts the subtasks that could not be copied
@@ -23,7 +19,7 @@ export async function copyTask(req, res) {
   if (!teamMemberId) return res.status(403).json({ error: "Only a teammate can create a task." });
 
   const { data: task } = await supabase
-    .from("tasks")
+    .from("dc_tasks")
     .select(COLUMNS)
     .eq("id", req.params.id)
     .is("parent_id", null)
@@ -31,7 +27,7 @@ export async function copyTask(req, res) {
     .throwOnError();
   if (!task) return res.status(404).json({ error: "This task was not found." });
   const { data: subtasks } = await supabase
-    .from("tasks")
+    .from("dc_tasks")
     .select(COLUMNS)
     .eq("parent_id", task.id)
     .order("created_at")
@@ -41,7 +37,7 @@ export async function copyTask(req, res) {
   if (!assignee_ids.length) return res.status(400).json({ error: "Assign the task to at least one teammate." });
   const people = { assignee_ids, follower_ids: task.task_followers.map((row) => row.team_member_id) };
   const columns = {
-    ...toTaskColumns({ ...task, title: `Copy of ${task.title}`, assignee_ids }),
+    ...toTaskColumns({ ...task, title: `Copy of ${task.title}` }),
     ...toTaskProjectColumns(task),
     created_by_team_member_id: teamMemberId,
   };
@@ -55,7 +51,7 @@ export async function copyTask(req, res) {
     const ids = findAssigneeIds(subtask);
     const subtaskPeople = { assignee_ids: ids.length ? ids : [teamMemberId] };
     const subtaskColumns = {
-      ...toTaskColumns({ ...subtask, ...subtaskPeople, type: undefined, client_visible: undefined }),
+      ...toTaskColumns({ ...subtask, type: undefined, client_visible: undefined }),
       parent_id: copy.id,
       created_by_team_member_id: teamMemberId,
     };

@@ -2,7 +2,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const RULES = "/rest/v1/assignment_rules";
+const RULES = "/rest/v1/dc_assignment_rules";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000e1";
 const [RAVI, SITA] = ["a1", "a2"].map((end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`);
 const RULE = {

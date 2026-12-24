@@ -1,13 +1,11 @@
 import { TASKS_ALL_CLIENTS } from "@/constants/tasks/taskFilters";
 
 function getTaskClientId(task) {
-  return task.projects?.clients?.id ?? task.client_id ?? task.client?.id ?? null;
+  return task.projects?.clients?.id ?? null;
 }
 
 function getTaskClientName(task) {
-  return (
-    task.projects?.clients?.client_name ?? task.client?.client_name ?? null
-  );
+  return task.projects?.clients?.client_name ?? null;
 }
 
 export function filterTasksByClient(tasks, clientId) {

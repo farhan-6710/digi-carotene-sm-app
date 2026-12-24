@@ -5,10 +5,10 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [SHOOT, PLAN, CLIENT, MEMBER] = ["e1", "e2", "c1", "a1"].map(id);
 
-const SHOOTS = "/rest/v1/shoot_bookings";
-const PLANS = "/rest/v1/production_plans";
-const PROFILES = "/rest/v1/profiles";
-const BUSY = "/rest/v1/rpc/fetch_shoot_busy_slots";
+const SHOOTS = "/rest/v1/dc_shoot_bookings";
+const PLANS = "/rest/v1/dc_production_plans";
+const PROFILES = "/rest/v1/dc_profiles";
+const BUSY = "/rest/v1/rpc/dc_fetch_shoot_busy_slots";
 const SHOOT_ADDRESS = `/shoot-bookings/${SHOOT}`;
 
 const token = await makeToken({ expires: "10 years" }); // the tests change the clock

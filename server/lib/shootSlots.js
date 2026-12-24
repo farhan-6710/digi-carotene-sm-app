@@ -43,7 +43,7 @@ export function hasShootStarted(date, start) {
 // only the times, so a client does not learn who booked them
 export async function getBusySlots(supabase) {
   const { first, last } = getBookableDays();
-  const { data } = await supabase.rpc("fetch_shoot_busy_slots", { p_from: first, p_to: last }).throwOnError();
+  const { data } = await supabase.rpc("dc_fetch_shoot_busy_slots", { p_from: first, p_to: last }).throwOnError();
   return data.map((row) => ({
     date: row.shoot_date,
     start: toClock(row.start_time),

@@ -7,12 +7,12 @@ const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Give the token of a project's share link, for an admin or its manager
 export async function createProjectShareLink(req, res) {
-  await createShareLink("sm_projects", { error: "Project not found." }, req, res);
+  await createShareLink("dc_sm_projects", { error: "Project not found." }, req, res);
 }
 
 // Give the token of a production plan's share link, for an admin or its manager
 export async function createPlanShareLink(req, res) {
-  await createShareLink("production_plans", PLAN_NOT_FOUND, req, res);
+  await createShareLink("dc_production_plans", PLAN_NOT_FOUND, req, res);
 }
 
 // The token is made once and then stays the same, so links that were sent out keep working

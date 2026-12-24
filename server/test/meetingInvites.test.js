@@ -23,8 +23,8 @@ const MEETING = {
 const SAVED = { id: "33333333-3333-4333-8333-333333333333", ...MEETING };
 const PEOPLE = [{ email: " Asha@Example.com " }, { email: "ravi@example.com" }];
 const database = (people = PEOPLE, saved = SAVED) => ({
-  "POST /rest/v1/lead_meetings": [201, saved],
-  "GET /rest/v1/team_members": [200, people],
+  "POST /rest/v1/dc_lead_meetings": [201, saved],
+  "GET /rest/v1/dc_team_members": [200, people],
 });
 
 // Each test is another user, because the emails are counted per user
@@ -129,7 +129,7 @@ describe("a meeting stays saved, once, when", () => {
 
   test("the addresses can't be loaded", async () => {
     const emails = fakeEmail();
-    fakeSupabase({ ...database(), "GET /rest/v1/team_members": [500, { code: "XX000", message: "broken" }] });
+    fakeSupabase({ ...database(), "GET /rest/v1/dc_team_members": [500, { code: "XX000", message: "broken" }] });
     const answer = await plan();
     expect(answer.statusCode).toBe(201);
     expect(answer.json()).toMatchObject({ invites_sent: 0, invites_failed: 2, invite_error: "Something went wrong." });
@@ -142,7 +142,7 @@ describe("changing a meeting", () => {
 
   test("saves only an open meeting, and emails the attendees the new details", async () => {
     const emails = fakeEmail();
-    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/lead_meetings": [200, [SAVED]] });
+    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/dc_lead_meetings": [200, [SAVED]] });
     const answer = await change({ from_time: "10:00 AM" });
     expect(answer.statusCode).toBe(200);
     expect(answer.json()).toMatchObject({ success: true, invites_sent: 2 });
@@ -154,7 +154,7 @@ describe("changing a meeting", () => {
 
   test("a wrong value, or a meeting that is done or not theirs, changes and sends nothing", async () => {
     const emails = fakeEmail();
-    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/lead_meetings": [200, []] });
+    const calls = fakeSupabase({ ...database(), "PATCH /rest/v1/dc_lead_meetings": [200, []] });
     expect((await change({ to_time: "9:00 AM" })).statusCode).toBe(400);
     expect(calls).toHaveLength(0);
     expect((await change()).statusCode).toBe(404);
@@ -164,7 +164,7 @@ describe("changing a meeting", () => {
 
 test("a meeting that could not be saved sends nothing", async () => {
   const emails = fakeEmail();
-  fakeSupabase({ "POST /rest/v1/lead_meetings": [403, { code: "42501", message: "row-level security", details: null }] });
+  fakeSupabase({ "POST /rest/v1/dc_lead_meetings": [403, { code: "42501", message: "row-level security", details: null }] });
   expect((await plan()).statusCode).toBe(403);
   expect(emails).toEqual([]);
 });

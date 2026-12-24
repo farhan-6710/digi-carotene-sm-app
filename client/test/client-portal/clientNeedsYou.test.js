@@ -6,8 +6,8 @@ import { groupClientPlans } from "@/utils/client-portal/clientPlans";
 const NOW = new Date(2026, 11, 22, 12);
 const content = (client_approval, more) => ({ client_approval, shoot_completed: false, moved_to_post_id: null, ...more });
 const plan = (id, shoot_date, contents) => ({ id, plan_name: id, shoot_date, contents });
-const task = (id, eta_date) => ({ id, title: id, eta_date, status: "waiting_on_client", waiting_note: "Photos", assignees: [] });
-const rowsOf = (plans, tasks = []) => getClientNeedsYouRows({ plans, tasks, clientId: "c1" }, NOW);
+const task = (id, eta_date) => ({ id, title: id, eta_date, status: "waiting_on_client", waiting_note: "Photos" });
+const rowsOf = (plans, tasks = []) => getClientNeedsYouRows({ plans, tasks }, NOW);
 
 describe("what needs the client", () => {
   test("is empty when every content is answered, shot or already a post", () => {

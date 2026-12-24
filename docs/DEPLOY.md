@@ -123,7 +123,22 @@ Names, purpose and where to get each: [README](../README.md#keys).
 
 ## Database migrations
 
-Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one. `001`–`111` in `scripts/migrations/` were applied by hand; add nothing there.
+Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one; the next is `005`. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+
+### The switch to the `dc_` tables
+
+Once, in a quiet moment. Everything runs in one transaction: if a step fails or a row is missing, nothing changes. The old site can still show data afterwards, but save nothing, until the new one is live.
+
+1. A fresh backup with `pg_dump`.
+2. In the project root, with the database password. `004` stays out, because the data is copied:
+
+```bash
+psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/001_tables.sql -f supabase/switch/copy_data.sql -f supabase/migrations/002_functions.sql -f supabase/migrations/003_access.sql -f supabase/switch/finish_switch.sql
+```
+
+3. Merge `dev` into `main`, wait for Render and Vercel, and check the live site with a login of each role.
+4. If the new site fails: run `supabase/switch/undo_switch.sql` the same way and put the old `main` back. What was saved in the new tables since the switch is not copied back, except leads from the website.
+5. When everything works: run `supabase/switch/put_old_tables_aside.sql` the same way. It renames the old tables to `old_*`. After that `undo_switch.sql` no longer works. Never delete the backup or the `old_*` tables as part of this.
 
 Setup and commands: [README](../README.md#database).
 

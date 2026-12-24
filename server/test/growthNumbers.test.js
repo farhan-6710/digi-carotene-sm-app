@@ -7,12 +7,12 @@ const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const get = (path) => send("GET", `/growth/${path}`, { token });
 
-const ACCOUNT_ROW = "/rest/v1/growth_ad_accounts";
-const CAMPAIGN_DAYS = "/rest/v1/growth_ad_campaign_daily_metrics";
-const ADSET_DAYS = "/rest/v1/growth_ad_adset_daily_metrics";
-const AD_DAYS = "/rest/v1/growth_ad_daily_metrics";
-const ADSETS = "/rest/v1/growth_ad_adsets";
-const ADS = "/rest/v1/growth_ad_ad?";
+const ACCOUNT_ROW = "/rest/v1/dc_growth_ad_accounts";
+const CAMPAIGN_DAYS = "/rest/v1/dc_growth_campaign_daily_metrics";
+const ADSET_DAYS = "/rest/v1/dc_growth_adset_daily_metrics";
+const AD_DAYS = "/rest/v1/dc_growth_ad_daily_metrics";
+const ADSETS = "/rest/v1/dc_growth_adsets";
+const ADS = "/rest/v1/dc_growth_ads?";
 const callsTo = (calls, start) => calls.filter((call) => call.path.startsWith(start));
 
 test("every address needs a login and an ad account", async () => {
@@ -55,12 +55,11 @@ describe("the campaigns of an account", () => {
     expect(calls).toHaveLength(0);
   });
 
-  test("text becomes a number, decimals stay, and an unknown share is not 0", async () => {
+  test("text becomes a number, decimals stay, and a missing number is 0", async () => {
     const day = { campaign_id: "00123", metric_date: "2026-12-01", spend: "12.50", conversions: "1.5" };
-    const empty = { conversion_value: null, video_views: null, search_impression_share: null, average_cpv: null };
     fakeSupabase({
       [ACCOUNT_ROW]: [200, { id: ACCOUNT }],
-      [CAMPAIGN_DAYS]: [200, [{ ...day, ...empty, active_view_viewability: "0.4" }]],
+      [CAMPAIGN_DAYS]: [200, [{ ...day, conversion_value: null }]],
     });
     expect((await get(path)).json()).toEqual([
       {
@@ -69,10 +68,6 @@ describe("the campaigns of an account", () => {
         spend: 12.5,
         conversions: 1.5,
         conversion_value: 0,
-        video_views: 0,
-        search_impression_share: null,
-        average_cpv: null,
-        active_view_viewability: 0.4,
       },
     ]);
   });

@@ -2,9 +2,9 @@ import { getAllRows } from "../lib/getAllRows";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
 import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
-const TABLE = "shoot_bookings";
+const TABLE = "dc_shoot_bookings";
 const COLUMNS = `id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at,
-  clients ( client_name ), production_plans ( plan_name )`;
+  clients:dc_clients ( client_name ), production_plans:dc_production_plans ( plan_name )`;
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 

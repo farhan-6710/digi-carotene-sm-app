@@ -2,12 +2,13 @@
 
 Only what is left. Update after every change. History is in `git log`.
 
-Last updated: 2026-12-23 IST.
+Last updated: 2026-12-24 IST.
 
 ## Next: go-live
 
 Live since 2026-12-23 ([where everything runs](./DEPLOY.md#where-everything-runs)). Left to do:
 
+- [ ] Owner: the switch to the `dc_` tables ([steps](./DEPLOY.md#the-switch-to-the-dc_-tables)). Until then, do not merge `dev` into `main`
 - [ ] Owner: move Vercel from Hobby to Pro. Hobby is for non-commercial use only
 - [ ] Owner: disconnect this repository from the older Vercel project `digi-carotene` on Farhan's account
 - [ ] The rest of the signed-in check below

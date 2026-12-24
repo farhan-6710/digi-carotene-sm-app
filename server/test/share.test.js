@@ -5,9 +5,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [PROJECT, PLAN, CLIENT, MANAGER, ASHA] = ["f1", "e1", "c1", "a1", "a2"].map(id);
 
-const PROJECT_RPC = "/rest/v1/rpc/fetch_shared_project";
-const PLAN_RPC = "/rest/v1/rpc/fetch_shared_production_plan";
-const PROFILES = "/rest/v1/profiles";
+const PROJECT_RPC = "/rest/v1/rpc/dc_fetch_shared_project";
+const PLAN_RPC = "/rest/v1/rpc/dc_fetch_shared_production_plan";
+const PROFILES = "/rest/v1/dc_profiles";
 
 const CLIENT_ROW = { id: CLIENT, client_name: "Acme", email: "owner@acme.in", phone: "99999", notes: "private" };
 const NOBODY = { id: null, member_name: null };
@@ -112,8 +112,8 @@ describe("opening a share link", () => {
 });
 
 describe.each([
-  { url: `/projects/sm/${PROJECT}/share-link`, rows: "/rest/v1/sm_projects", missing: "Project not found." },
-  { url: `/production-plans/${PLAN}/share-link`, rows: "/rest/v1/production_plans", missing: "Production plan not found." },
+  { url: `/projects/sm/${PROJECT}/share-link`, rows: "/rest/v1/dc_sm_projects", missing: "Project not found." },
+  { url: `/production-plans/${PLAN}/share-link`, rows: "/rest/v1/dc_production_plans", missing: "Production plan not found." },
 ])("the link of $rows", ({ url, rows, missing }) => {
   const signedInAs = (memberId, team_role) => ({
     [PROFILES]: [200, [{ team_members: memberId && { id: memberId, team_role } }]],

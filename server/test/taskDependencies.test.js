@@ -4,8 +4,8 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [TASK, BLOCKER, LINK] = ["b1", "b2", "c1"].map(id);
-const LINKS = "/rest/v1/task_dependencies";
-const RPC = "/rest/v1/rpc/task_add_dependency";
+const LINKS = "/rest/v1/dc_task_dependencies";
+const RPC = "/rest/v1/rpc/dc_task_add_dependency";
 
 const token = await makeToken();
 const add = (body) => send("POST", `/tasks/${TASK}/dependencies`, { token, body });

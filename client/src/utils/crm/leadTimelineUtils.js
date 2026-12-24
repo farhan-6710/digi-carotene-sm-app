@@ -60,15 +60,11 @@ function activityEntries(detail) {
   return [...calls, ...meetings, ...tasks, ...followUps];
 }
 
-// Notes, activities, attachments, stage changes and audit rows, newest first (E6-S3)
+// Notes, activities, stage changes and audit rows, newest first (E6-S3)
 export function buildLeadTimeline(detail, helpers) {
   const notes = detail.notes.map((note) => ({
     id: `note-${note.id}`, refId: note.id, kind: "note", group: "notes", isOpen: false,
     at: note.created_at, authorId: note.author_id, title: "Note", detail: note.body, note,
-  }));
-  const attachments = detail.attachments.map((file) => ({
-    id: `attachment-${file.id}`, refId: file.id, kind: "attachment", group: "activities", isOpen: false,
-    at: file.created_at, authorId: null, title: `Attachment · ${file.label ?? "Link"}`, detail: null, url: file.url,
   }));
   const stages = detail.stage_history.map((row) => ({
     id: `stage-${row.id}`, refId: row.id, kind: "stage", group: "system", isOpen: false,
@@ -85,7 +81,7 @@ export function buildLeadTimeline(detail, helpers) {
       at: row.created_at, authorId: row.actor_id, title: formatAuditEntry(row, helpers), detail: null,
     }));
 
-  return [...notes, ...activityEntries(detail), ...attachments, ...stages, ...audit].sort(
+  return [...notes, ...activityEntries(detail), ...stages, ...audit].sort(
     (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime(),
   );
 }

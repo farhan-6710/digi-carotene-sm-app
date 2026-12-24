@@ -8,7 +8,6 @@ const account = (id) => ({
   account_name: id,
   account_id: id,
   followers: 0,
-  is_active: true,
   client_id: null,
   last_synced_at: null,
 });

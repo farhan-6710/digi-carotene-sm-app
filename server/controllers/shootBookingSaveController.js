@@ -3,7 +3,7 @@ import { cleanText } from "../lib/cleanText";
 import { findSlotProblem, getBusySlots, hasShootStarted, isSlotTaken, SLOT_TAKEN, toClock } from "../lib/shootSlots";
 import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
 
-const TABLE = "shoot_bookings";
+const TABLE = "dc_shoot_bookings";
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_FOUND = { error: "Shoot not found." };
@@ -22,7 +22,7 @@ export async function createShootBooking(req, res) {
   if (production_plan_id) {
     const { data: plans } = isId(production_plan_id)
       ? await supabase
-          .from("production_plans")
+          .from("dc_production_plans")
           .select("id")
           .eq("id", production_plan_id)
           .eq("client_id", client_id)

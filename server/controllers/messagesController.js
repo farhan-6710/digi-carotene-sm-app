@@ -4,8 +4,8 @@ import { isFilled } from "../lib/isFilled";
 import { getClientId, getTeamMemberId } from "../lib/signedInUser";
 
 const COLUMNS = `id, body, created_at, author_team_member_id, author_client_id,
-  author:team_members!author_team_member_id ( member_name ),
-  author_client:clients!author_client_id ( client_name )`;
+  author:dc_team_members!author_team_member_id ( member_name ),
+  author_client:dc_clients!author_client_id ( client_name )`;
 const NOT_VALID = { error: "The request is not valid." };
 const NOT_FOUND = { error: "Message not found." };
 
@@ -22,7 +22,7 @@ export async function getProjectMessages(req, res) {
   if (!isId(project_id)) return res.status(400).json(NOT_VALID);
 
   const query = res.locals.supabase
-    .from("project_messages")
+    .from("dc_project_messages")
     .select(COLUMNS)
     .eq("sm_project_id", project_id)
     .order("created_at")
@@ -45,7 +45,7 @@ export async function createProjectMessage(req, res) {
 
   const { supabase } = res.locals;
   const { data: project } = await supabase
-    .from("sm_projects")
+    .from("dc_sm_projects")
     .select("id")
     .eq("id", project_id)
     .maybeSingle()
@@ -53,7 +53,7 @@ export async function createProjectMessage(req, res) {
   if (!project) return res.status(404).json({ error: "Project not found." });
 
   const { data } = await supabase
-    .from("project_messages")
+    .from("dc_project_messages")
     .insert({
       sm_project_id: project_id,
       author_team_member_id: teamMemberId,
@@ -75,7 +75,7 @@ export async function updateProjectMessage(req, res) {
 
   const { body, mentioned_team_member_ids, mentioned_client_ids } = req.body;
   const { data } = await res.locals.supabase
-    .from("project_messages")
+    .from("dc_project_messages")
     .update({ body: body.trim(), mentioned_team_member_ids, mentioned_client_ids })
     .eq("id", req.params.id)
     .select(COLUMNS)
@@ -88,7 +88,7 @@ export async function updateProjectMessage(req, res) {
 // Delete a message. Row level security allows one's own, and any for an admin
 export async function deleteProjectMessage(req, res) {
   const { data } = await res.locals.supabase
-    .from("project_messages")
+    .from("dc_project_messages")
     .delete()
     .eq("id", req.params.id)
     .select("id")

@@ -13,7 +13,7 @@ export async function getAdset(req, res) {
   const filters = { ad_account_id, adset_id: req.params.adsetId };
 
   const { data: adset } = await supabase
-    .from("growth_ad_adsets")
+    .from("dc_growth_adsets")
     .select(COLUMNS)
     .match(filters)
     .maybeSingle()
@@ -22,7 +22,7 @@ export async function getAdset(req, res) {
 
   const [adset_days, ads, ad_days, neighbors] = await Promise.all([
     getDays(supabase, ADSET_DAYS, filters, { newestFirst: true }),
-    getAllRows(supabase.from("growth_ad_ad").select("ad_id, ad_name, status").match(filters).order("id")),
+    getAllRows(supabase.from("dc_growth_ads").select("ad_id, ad_name, status").match(filters).order("id")),
     getDays(supabase, AD_DAYS, filters),
     getSpendNeighbors(supabase, {
       table: ADSET_DAYS.table,

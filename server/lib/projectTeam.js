@@ -13,7 +13,7 @@ export function isOwnProject(project, teamMemberId) {
 
 // Who should be on the team: the chosen people and every admin, once each. The manager is not a part of it
 async function findWantedIds(supabase, { manager_id, team_member_ids }) {
-  const { data: admins } = await supabase.from("team_members").select("id").eq("team_role", "admin").throwOnError();
+  const { data: admins } = await supabase.from("dc_team_members").select("id").eq("team_role", "admin").throwOnError();
   const ids = new Set([...team_member_ids, ...admins.map((admin) => admin.id)]);
   return [...ids].filter((id) => id && id !== manager_id);
 }

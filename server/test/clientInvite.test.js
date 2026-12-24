@@ -8,8 +8,8 @@ const HOME = "http://localhost:5173/auth?form-type=login";
 
 const token = await makeToken();
 const signedInAs = (team_role, client = { email: "hello@bloom.co", is_active: true }) => ({
-  "/rest/v1/profiles": [200, { team_members: team_role && { id: "m1", team_role } }],
-  "/rest/v1/clients": [200, client ? [client] : []],
+  "/rest/v1/dc_profiles": [200, { team_members: team_role && { id: "m1", team_role } }],
+  "/rest/v1/dc_clients": [200, client ? [client] : []],
 });
 const invite = (body) => send("POST", ADDRESS, { token, body: { redirect_to: HOME, ...body } });
 const emails = (calls) => calls.filter((call) => call.path.startsWith(OTP));

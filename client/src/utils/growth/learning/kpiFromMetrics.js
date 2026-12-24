@@ -10,8 +10,6 @@ function sumMetrics(rows) {
       acc.conversionValue += row.conversion_value ?? 0; // only campaigns have it
       acc.frequencySum += row.frequency;
       acc.cpmSum += row.cpm;
-      acc.searchIsSum += row.search_impression_share ?? 0;
-      acc.searchIsCount += row.search_impression_share == null ? 0 : 1;
       acc.days += 1;
       return acc;
     },
@@ -23,8 +21,6 @@ function sumMetrics(rows) {
       conversionValue: 0,
       frequencySum: 0,
       cpmSum: 0,
-      searchIsSum: 0,
-      searchIsCount: 0,
       days: 0,
     },
   );
@@ -46,8 +42,6 @@ export function kpisFromMetricRows(rows) {
   values.roas = t.spend > 0 ? t.conversionValue / t.spend : undefined;
   values.conversion_rate =
     t.clicks > 0 ? t.conversions / t.clicks : undefined;
-  values.search_impression_share =
-    t.searchIsCount > 0 ? t.searchIsSum / t.searchIsCount : undefined;
 
   return values;
 }

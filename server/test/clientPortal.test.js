@@ -7,7 +7,7 @@ const [OWN, OTHER, CLIENT, OTHER_CLIENT] = ["e1", "e2", "c1", "c2"].map(id);
 
 const row = (rowId, client_id) => ({ id: rowId, client_id, project_id: rowId, status: "active", team: [], contents: [] });
 const ROWS = [row(OWN, CLIENT), row(OTHER, OTHER_CLIENT)];
-const TABLES = ["clients", "sm_projects", "dev_projects", "other_projects", "production_plans", "posts"];
+const TABLES = ["dc_clients", "dc_sm_projects", "dc_dev_projects", "dc_other_projects", "dc_production_plans", "dc_posts"];
 const LISTS = ["/projects/sm", "/projects/dev", "/projects/other", "/production-plans", "/posts"];
 
 const token = await makeToken();
@@ -19,7 +19,7 @@ const isMatch = (filter, value) => !filter || filter === `eq.${value}` || (filte
 // Stands in for Supabase with a client login: row level security gives only the rows of their own client,
 // and the filters of our query narrow them. Returns the login that each query carried
 function fakeClientLogin() {
-  fakeSupabase({ "/rest/v1/profiles": [200, [{ client_id: CLIENT, team_members: null }]], "/rest/v1/": [200, []] });
+  fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ client_id: CLIENT, team_members: null }]], "/rest/v1/": [200, []] });
   const fakeFetch = globalThis.fetch;
   const logins = [];
 
@@ -29,7 +29,7 @@ function fakeClientLogin() {
     const table = pathname.split("/").at(-1);
     if (!TABLES.includes(table)) return fakeFetch(input, options);
 
-    const allowed = table === "clients" ? [{ id: CLIENT }] : ROWS.filter((item) => item.client_id === CLIENT);
+    const allowed = table === "dc_clients" ? [{ id: CLIENT }] : ROWS.filter((item) => item.client_id === CLIENT);
     const columns = ["id", "client_id", "project_id"];
     return Response.json(
       allowed.filter((item) => columns.every((column) => isMatch(searchParams.get(column), item[column]))),

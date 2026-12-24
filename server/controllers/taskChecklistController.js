@@ -5,7 +5,7 @@ import { io } from "../lib/socket";
 import { toTaskColumns } from "../lib/taskColumns";
 
 // Each person sees and changes only their own items: the database decides that
-const TABLE = "task_checklist_items";
+const TABLE = "dc_task_checklist_items";
 const MAX_LENGTH = 300;
 const NOT_FOUND = { error: "This item was not found." };
 
@@ -82,7 +82,7 @@ export async function turnItemIntoSubtask(req, res) {
   const { supabase } = res.locals;
   const { data: item } = await supabase
     .from(TABLE)
-    .select("id, title, task:tasks ( id, due_at, due_has_time )")
+    .select("id, title, task:dc_tasks ( id, due_at, due_has_time )")
     .eq("id", req.params.id)
     .maybeSingle()
     .throwOnError();
@@ -92,7 +92,7 @@ export async function turnItemIntoSubtask(req, res) {
   const people = { assignee_ids: [teamMemberId] };
   const { id: parent_id, due_at, due_has_time } = item.task;
   const columns = {
-    ...toTaskColumns({ title: item.title, priority: "medium", due_at, due_has_time, ...people }),
+    ...toTaskColumns({ title: item.title, priority: "medium", due_at, due_has_time }),
     parent_id,
     created_by_team_member_id: teamMemberId,
   };

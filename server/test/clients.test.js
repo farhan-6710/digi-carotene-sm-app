@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const CLIENTS = "/rest/v1/clients";
-const MEMBERS = "/rest/v1/team_members";
-const LINK_LOGIN = "/rest/v1/rpc/link_profile_by_email";
+const CLIENTS = "/rest/v1/dc_clients";
+const MEMBERS = "/rest/v1/dc_team_members";
+const LINK_LOGIN = "/rest/v1/rpc/dc_link_profile_by_email";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const BLOOM = { client_name: " Bloom ", email: " Hello@Bloom.CO ", mobile_number: "  " };
 
@@ -110,12 +110,12 @@ describe("a client that is missing or not allowed", () => {
   });
 });
 
-test("a client with projects or logins cannot be deleted", async () => {
+test("a client with projects, production plans or shoot bookings cannot be deleted", async () => {
   fakeSupabase({ [CLIENTS]: [409, { code: "23503", message: "violates foreign key constraint" }] });
   const answer = await send("DELETE", `/clients/${ID}`, { token });
   expect(answer.statusCode).toBe(409);
   expect(answer.json().error).toBe(
-    "This client is linked to portal logins or projects. Remove those first, then try again.",
+    "This client still has projects, production plans or shoot bookings. Remove those first, then try again.",
   );
 });
 

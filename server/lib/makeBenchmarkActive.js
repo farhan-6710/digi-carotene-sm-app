@@ -1,4 +1,4 @@
-import { LEVELS } from "./learningLevels";
+import { BENCHMARKS } from "./learningLevels";
 
 const DUPLICATE = "23505";
 const RETIRE_FAILED =
@@ -12,15 +12,14 @@ const logError = (error) => console.error(`Database error ${error.code}: ${error
 
 // Make a waiting benchmark the active one. A campaign or ad set can have only one, so the old one is retired first.
 // Returns null when it worked, or the text that says what went wrong and what is active now
-export async function makeBenchmarkActive(supabase, level, benchmark, userId) {
-  const { idColumn, benchmarksTable } = LEVELS[level];
-  const now = new Date().toISOString();
+export async function makeBenchmarkActive(supabase, benchmark) {
+  const { ad_account_id, level, item_id } = benchmark;
 
   // Not this benchmark itself: someone else may have approved it a moment ago
   const { data: retired, error: retireError } = await supabase
-    .from(benchmarksTable)
-    .update({ status: "superseded", superseded_at: now })
-    .match({ ad_account_id: benchmark.ad_account_id, [idColumn]: benchmark[idColumn], status: "active" })
+    .from(BENCHMARKS)
+    .update({ status: "superseded" })
+    .match({ ad_account_id, level, item_id, status: "active" })
     .neq("id", benchmark.id)
     .select("id");
   if (retireError) {
@@ -29,8 +28,8 @@ export async function makeBenchmarkActive(supabase, level, benchmark, userId) {
   }
 
   const { data: activated, error } = await supabase
-    .from(benchmarksTable)
-    .update({ status: "active", approved_by: userId, approved_at: now })
+    .from(BENCHMARKS)
+    .update({ status: "active" })
     .match({ id: benchmark.id, status: "pending" })
     .select("id");
   if (activated?.length) return null;

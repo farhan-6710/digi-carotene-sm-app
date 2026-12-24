@@ -33,7 +33,7 @@ export async function getTodos(_req, res) {
   if (!teamMemberId) return res.json([]);
 
   const { data } = await res.locals.supabase
-    .from("team_todos")
+    .from("dc_team_todos")
     .select(COLUMNS)
     .eq("team_member_id", teamMemberId)
     .order("eta_date")
@@ -52,7 +52,7 @@ export async function createTodo(req, res) {
   if (!teamMemberId) return res.status(403).json({ error: "Only team members can add to-dos." });
 
   const { data } = await res.locals.supabase
-    .from("team_todos")
+    .from("dc_team_todos")
     .insert({ ...toColumns(req.body), team_member_id: teamMemberId })
     .select(COLUMNS)
     .single()
@@ -66,7 +66,7 @@ export async function updateTodo(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { data } = await res.locals.supabase
-    .from("team_todos")
+    .from("dc_team_todos")
     .update(toColumns(req.body))
     .eq("id", req.params.id)
     .select(COLUMNS)
@@ -79,7 +79,7 @@ export async function updateTodo(req, res) {
 // Delete a to-do
 export async function deleteTodo(req, res) {
   const { data } = await res.locals.supabase
-    .from("team_todos")
+    .from("dc_team_todos")
     .delete()
     .eq("id", req.params.id)
     .select("id")

@@ -38,7 +38,12 @@ export async function createPost(req, res) {
     return res.status(201).json({ needs_approval: true });
   }
 
-  const { data } = await supabase.from("posts").insert(toNewPostColumns(post)).select(POST_COLUMNS).single().throwOnError();
+  const { data } = await supabase
+    .from("dc_posts")
+    .insert(toNewPostColumns(post))
+    .select(POST_COLUMNS)
+    .single()
+    .throwOnError();
   res.status(201).json(toPost(data));
 }
 
@@ -82,7 +87,7 @@ export async function updatePostStatuses(req, res) {
   let changed = 0;
   for (let from = 0; from < ids.length; from += GROUP_SIZE) {
     const { data } = await res.locals.supabase
-      .from("posts")
+      .from("dc_posts")
       .update(columns)
       .in("id", ids.slice(from, from + GROUP_SIZE))
       .neq("status", status)
@@ -97,7 +102,7 @@ export async function updatePostStatuses(req, res) {
 // Update the row and answer with the changed post
 async function savePost(res, id, columns) {
   const { data } = await res.locals.supabase
-    .from("posts")
+    .from("dc_posts")
     .update(columns)
     .eq("id", id)
     .select(POST_COLUMNS)

@@ -9,7 +9,7 @@ import { sendSteps } from "../lib/sendSteps";
 export async function syncAdAccount(req, res) {
   const { supabase } = res.locals;
   const { data: account } = await supabase
-    .from("growth_ad_accounts")
+    .from("dc_growth_ad_accounts")
     .select(AD_ACCOUNT_COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()
@@ -17,7 +17,7 @@ export async function syncAdAccount(req, res) {
   if (!account) return res.status(404).json({ error: "Ad account not found." });
 
   await sendSteps(res, async (steps) => {
-    await syncAccount(supabase, "growth_ad_accounts", account, steps);
+    await syncAccount(supabase, "dc_growth_ad_accounts", account, steps);
     return { success: true };
   });
 }
@@ -26,7 +26,7 @@ export async function syncAdAccount(req, res) {
 export async function syncOrganicAccount(req, res) {
   const { supabase } = res.locals;
   const { data: account } = await supabase
-    .from("growth_organic_accounts")
+    .from("dc_growth_organic_accounts")
     .select(ORGANIC_ACCOUNT_COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()
@@ -38,7 +38,7 @@ export async function syncOrganicAccount(req, res) {
   }
 
   await sendSteps(res, async (steps) => {
-    await syncAccount(supabase, "growth_organic_accounts", account, steps);
+    await syncAccount(supabase, "dc_growth_organic_accounts", account, steps);
     return { success: true };
   });
 }

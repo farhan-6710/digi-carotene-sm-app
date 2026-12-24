@@ -15,7 +15,7 @@ export async function listCampaigns({ supabase, paths }, args) {
   const problem = findAdProblem({ adAccountId, from, to });
   if (problem) return { error: problem };
 
-  const account = supabase.from("growth_ad_accounts").select("id").eq("id", adAccountId);
+  const account = supabase.from("dc_growth_ad_accounts").select("id").eq("id", adAccountId);
   const { data } = await account.maybeSingle().throwOnError();
   if (!data) return { error: "Ad account not found." };
 
@@ -67,7 +67,7 @@ export async function getCampaignPerformance({ supabase, paths }, args) {
   };
 }
 
-// What a campaign is judged by: its active benchmark and its KPIs
+// What a campaign is judged by: its active benchmark
 export async function getCampaignBenchmark({ supabase, paths }, args) {
   const adAccountId = text(args, "ad_account_id");
   const campaignId = text(args, "campaign_id");
@@ -75,8 +75,8 @@ export async function getCampaignBenchmark({ supabase, paths }, args) {
   const problem = findAdProblem({ adAccountId });
   if (problem) return { error: problem };
 
-  const filters = { ad_account_id: adAccountId, campaign_id: campaignId };
-  const { kpi_config, active_benchmark } = await getSavedLearning(supabase, "campaign", filters);
+  const item = { ad_account_id: adAccountId, level: "campaign", item_id: campaignId };
+  const { active_benchmark } = await getSavedLearning(supabase, item);
   return {
     campaignId,
     benchmark: active_benchmark && {
@@ -86,10 +86,6 @@ export async function getCampaignBenchmark({ supabase, paths }, args) {
       bestWindows: active_benchmark.best_windows,
       reason: active_benchmark.reason,
       createdAt: active_benchmark.created_at,
-    },
-    kpiConfig: kpi_config && {
-      primaryKpi: kpi_config.primary_kpi,
-      secondaryKpis: kpi_config.secondary_kpis,
     },
     learningLink: withAdAccount(`${paths.adsPath}/${campaignId}/learning`, adAccountId),
   };

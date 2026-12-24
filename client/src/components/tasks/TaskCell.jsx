@@ -21,7 +21,7 @@ export function TaskCell({ task, column, detail }) {
     case "raised_by":
       return <QuietText text={task.created_by?.member_name ?? "—"} />;
     case "assignees": {
-      const names = formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client }, { empty: "Nobody" });
+      const names = formatAssigneeLabel(task.assignees, { empty: "Nobody" });
       return (
         <p className="flex min-w-0 items-center gap-2" title={names}>
           {names === "Nobody" ? null : <PersonAvatar name={names.split(",")[0]} className="size-6 text-xs" />}

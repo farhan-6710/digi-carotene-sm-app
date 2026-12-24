@@ -41,7 +41,7 @@ export async function movePlanContentToPost(req, res) {
 
   const { data: content } = await supabase
     .from(CONTENT_TABLE)
-    .select(`${CONTENT_COLUMNS}, plan:production_plans ( client_id, shoot_date )`)
+    .select(`${CONTENT_COLUMNS}, plan:dc_production_plans ( client_id, shoot_date )`)
     .eq("id", req.params.id)
     .maybeSingle()
     .throwOnError();
@@ -62,7 +62,7 @@ export async function movePlanContentToPost(req, res) {
   const problem = findPostProblem(post);
   if (problem) return res.status(400).json({ error: problem });
   const { data: saved } = await supabase
-    .from("posts")
+    .from("dc_posts")
     .insert(toNewPostColumns(post))
     .select("id")
     .single()
@@ -77,7 +77,7 @@ export async function movePlanContentToPost(req, res) {
     .select("id");
   if (marked?.length) return res.status(201).json({ post_id: saved.id });
 
-  await supabase.from("posts").delete().eq("id", saved.id).throwOnError();
+  await supabase.from("dc_posts").delete().eq("id", saved.id).throwOnError();
   if (error) throw error;
   res.status(409).json(ALREADY_MOVED);
 }

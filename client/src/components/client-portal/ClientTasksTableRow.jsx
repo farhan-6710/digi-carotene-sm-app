@@ -4,15 +4,13 @@ import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 
 // One task of a client. When it waits for them, the line below the title says what for. A click opens it
 export function ClientTasksTableRow({ task }) {
-  const { clientId } = useAuth();
-  const status = getClientTaskStatus(task, clientId);
+  const status = getClientTaskStatus(task);
   const note = (status.needsYou && task.waiting_note) || task.description;
 
   return (
@@ -26,7 +24,7 @@ export function ClientTasksTableRow({ task }) {
       </div>
       <p className="wrap-anywhere">{task.projects?.project_name ?? <EmptyCell />}</p>
       <p className="wrap-anywhere">
-        {formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client })}
+        {formatAssigneeLabel(task.assignees)}
       </p>
       <div>
         <ClientTaskDue task={task} />

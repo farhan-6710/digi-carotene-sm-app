@@ -19,11 +19,11 @@ const syncOrganic = () => send("POST", `/growth/organic-accounts/${ID}/sync`, { 
 // What the database answers: the account, and one old row next to the row that is saved now
 const database = (account, more = {}) => ({
   ...more,
-  "GET /rest/v1/growth_ad_accounts": [200, account],
-  "GET /rest/v1/growth_organic_accounts": [200, account],
+  "GET /rest/v1/dc_growth_ad_accounts": [200, account],
+  "GET /rest/v1/dc_growth_organic_accounts": [200, account],
   "PATCH /rest/v1/": [200, []],
   "DELETE /rest/v1/": [200, []],
-  "POST /rest/v1/growth_organic_profiles": [200, { id: "profile" }],
+  "POST /rest/v1/dc_growth_organic_profiles": [200, { id: "profile" }],
   "POST /rest/v1/": [200, [{ id: "new" }]],
   "GET /rest/v1/": [200, [{ id: "new" }, { id: "old" }]],
 });
@@ -65,7 +65,7 @@ test("nobody gets in without a login, and Meta is not called", async () => {
 });
 
 test("an account the user may not see is a 404, and Meta is not called", async () => {
-  const calls = fakeProviders({ supabase: { "/rest/v1/growth_": [200, []] } });
+  const calls = fakeProviders({ supabase: { "/rest/v1/dc_growth_": [200, []] } });
   expect((await syncAd()).statusCode).toBe(404);
   expect((await syncOrganic()).statusCode).toBe(404);
   expect(calls.meta).toHaveLength(0);
@@ -131,7 +131,7 @@ describe("Refetch of a Meta ad account", () => {
 
   test("a failure while saving is a clear last line without details, and removes nothing", async () => {
     const failure = { code: "XX000", message: "secret table detail", details: null };
-    const calls = fakeProviders({ supabase: database(META, { "POST /rest/v1/growth_ad_adsets": [500, failure] }), meta: metaAds });
+    const calls = fakeProviders({ supabase: database(META, { "POST /rest/v1/dc_growth_adsets": [500, failure] }), meta: metaAds });
     const res = await syncAd();
     expect(lastLine(res)).toEqual({ error: "Something went wrong. Please try again." });
     expect(writes(calls).some(({ method }) => method !== "POST")).toBe(false);
@@ -194,6 +194,18 @@ describe("Refetch of an Instagram account", () => {
     expect(Number(asked.get("until")) * 1000).toBe(Date.parse("2026-12-22T00:00:00+05:30"));
   });
 
+  test("stored posts that are older than the loaded 90 days stay, and only posts inside them can be removed", async () => {
+    const calls = fakeProviders({ supabase: database(INSTAGRAM), meta: instagram });
+    await syncOrganic();
+    // The posts that may be removed are looked up between the first and the last moment of the period in India
+    const lookup = calls.supabase.find(({ method, path }) => method === "GET" && path.includes("dc_growth_organic_posts"));
+    const { searchParams } = new URL(lookup.path, "http://supabase");
+    expect(searchParams.getAll("created_at")).toEqual(["gte.2026-09-24T18:30:00.000Z", "lte.2026-12-23T18:29:59.999Z"]);
+    expect(searchParams.get("account_id")).toBe("eq.profile");
+    const removed = writes(calls).filter(({ method, path }) => method === "DELETE" && path.includes("dc_growth_organic_posts"));
+    expect(removed.map(({ path }) => new URL(path, "http://supabase").searchParams.get("id"))).toEqual(["in.(old)"]);
+  });
+
   test("a number Meta refuses for one post counts as 0", async () => {
     const meta = (url) => (url.searchParams.get("metric") === "reposts" ? { error: { code: 100, message: "No" } } : instagram(url));
     const calls = fakeProviders({ supabase: database(INSTAGRAM), meta });
@@ -219,7 +231,7 @@ describe("Refetch of an Instagram account", () => {
 describe("closing the reply", () => {
   const supabase = createUserClient(token);
   const makeReply = () => Object.assign(new EventEmitter(), { type: vi.fn(), flushHeaders: vi.fn(), write: vi.fn(), end: vi.fn() });
-  const run = (res) => sendSteps(res, (steps) => syncAccount(supabase, "growth_ad_accounts", META, steps));
+  const run = (res) => sendSteps(res, (steps) => syncAccount(supabase, "dc_growth_ad_accounts", META, steps));
 
   test("before saving it stops, saves nothing and frees the account", async () => {
     const res = makeReply();
@@ -242,7 +254,7 @@ describe("closing the reply", () => {
     const calls = fakeProviders({ supabase: database(META), meta: metaAds });
     const callAll = fetch;
     vi.stubGlobal("fetch", (input, options) => {
-      if (String(input).includes("growth_ad_adsets")) res.emit("close");
+      if (String(input).includes("dc_growth_adsets")) res.emit("close");
       return callAll(input, options);
     });
     await run(res);

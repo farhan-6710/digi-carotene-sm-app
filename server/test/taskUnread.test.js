@@ -4,9 +4,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, OTHER, TASK, SECOND] = ["a1", "a2", "b1", "b2"].map(id);
-const READS = "/rest/v1/task_comment_reads";
-const PROFILES = "/rest/v1/profiles";
-const COUNTS = "/rest/v1/rpc/task_unread_counts";
+const READS = "/rest/v1/dc_task_comment_reads";
+const PROFILES = "/rest/v1/dc_profiles";
+const COUNTS = "/rest/v1/rpc/dc_task_unread_counts";
 const LAST_READ = `/tasks/${TASK}/last-read`;
 
 const token = await makeToken();

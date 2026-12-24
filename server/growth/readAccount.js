@@ -32,20 +32,16 @@ export async function readGoogleAdAccount({ customerId, managerId }, signal) {
   };
 }
 
-// The name, followers and picture of an Instagram account or a Facebook Page
+// The name and followers of an Instagram account or a Facebook Page
 export async function readOrganicAccount(platform, accountId, signal) {
   if (platform === "instagram") {
-    const fields = "username,name,followers_count,profile_picture_url";
+    const fields = "username,name,followers_count";
     const answer = await getFromMeta(INSTAGRAM_VERSION, accountId, { fields }, { signal });
-    return {
-      name: answer.name ?? answer.username,
-      followers: answer.followers_count ?? 0,
-      profile_picture: answer.profile_picture_url ?? null,
-    };
+    return { name: answer.name ?? answer.username, followers: answer.followers_count ?? 0 };
   }
 
   const key = await getPageKey(accountId, signal);
   const fields = "name,fan_count,followers_count";
   const answer = await getFromMeta(PAGES_VERSION, accountId, { fields }, { key, signal });
-  return { name: answer.name, followers: answer.followers_count ?? answer.fan_count ?? 0, profile_picture: null };
+  return { name: answer.name, followers: answer.followers_count ?? answer.fan_count ?? 0 };
 }

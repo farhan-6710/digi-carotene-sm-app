@@ -1,7 +1,7 @@
 import { isFilled } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
-const TABLE = "task_saved_views";
+const TABLE = "dc_task_saved_views";
 const MAX_NAME_LENGTH = 60;
 
 // Get the saved views of the task list, oldest first: the member's own and those that teammates share.

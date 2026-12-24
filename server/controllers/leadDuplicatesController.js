@@ -14,7 +14,7 @@ export async function findLeadDuplicates(req, res) {
   if (!phoneE164 && !validEmail) return res.json([]);
 
   const { data } = await res.locals.supabase
-    .rpc("crm_find_duplicates", {
+    .rpc("dc_crm_find_duplicates", {
       p_phone_e164: phoneE164,
       p_email: validEmail,
       p_exclude_lead_id: exclude_lead_id ?? null,
@@ -32,7 +32,7 @@ export async function mergeLeads(req, res) {
 
   const { name, company, phone, email, website, source, city, industry } = fields ?? {};
   await res.locals.supabase
-    .rpc("crm_merge_leads", {
+    .rpc("dc_crm_merge_leads", {
       p_survivor_id: survivor_id,
       p_other_id: other_id,
       p_fields: {

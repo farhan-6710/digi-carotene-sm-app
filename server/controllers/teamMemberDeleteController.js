@@ -1,39 +1,39 @@
+import { handOverTasks } from "../lib/handOverTasks";
 import { isLastAdmin } from "../lib/isLastAdmin";
 import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 // Seats on projects and plans. A seat is active while ended_at is null
 const SEAT_TABLES = [
-  "sm_project_team_members",
-  "dev_project_team_members",
-  "other_project_team_members",
-  "production_plan_team_members",
+  "dc_sm_project_team_members",
+  "dc_dev_project_team_members",
+  "dc_other_project_team_members",
+  "dc_production_plan_team_members",
 ];
 
 // What someone else takes over: [table, column that names the member, values to save]
 const toHandOffs = (newOwnerId) => [
-  ["sm_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
-  ["other_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
-  ["dev_projects", "manager_id", { status: "inactive", manager_id: newOwnerId }],
-  ["production_plans", "manager_id", { manager_id: newOwnerId }],
-  ["production_plans", "shoot_incharge_id", { shoot_incharge_id: null }],
-  ["leads", "owner_id", { owner_id: newOwnerId }],
-  ["tasks", "assigned_to_team_member_id", { status: "done", assigned_to_team_member_id: newOwnerId }],
-  ["tasks", "created_by_team_member_id", { created_by_team_member_id: newOwnerId }],
+  ["dc_sm_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
+  ["dc_other_projects", "manager_id", { is_active: false, manager_id: newOwnerId }],
+  ["dc_dev_projects", "manager_id", { status: "inactive", manager_id: newOwnerId }],
+  ["dc_production_plans", "manager_id", { manager_id: newOwnerId }],
+  ["dc_production_plans", "shoot_incharge_id", { shoot_incharge_id: null }],
+  ["dc_leads", "owner_id", { owner_id: newOwnerId }],
+  ["dc_tasks", "created_by_team_member_id", { created_by_team_member_id: newOwnerId }],
 ];
 
 // What goes with the member: [table, column that names the member]
-const APPROVAL_REQUESTS = ["post_approval_requests", "requested_by_team_member_id"];
+const APPROVAL_REQUESTS = ["dc_post_approval_requests", "requested_by_team_member_id"];
 const ROWS_TO_DELETE = [
-  ["task_assignees", "team_member_id"],
-  ["task_comments", "author_team_member_id"],
-  ["project_messages", "author_team_member_id"],
+  ["dc_task_assignees", "team_member_id"],
+  ["dc_task_comments", "author_team_member_id"],
+  ["dc_project_messages", "author_team_member_id"],
   APPROVAL_REQUESTS,
 ];
 
 // Who takes over: another admin, else the first other member by name
 async function findNewOwnerId(supabase, memberId) {
-  const others = () => supabase.from("team_members").select("id").neq("id", memberId).order("member_name").limit(1);
+  const others = () => supabase.from("dc_team_members").select("id").neq("id", memberId).order("member_name").limit(1);
 
   const { data: admins } = await others().eq("team_role", "admin").throwOnError();
   if (admins.length) return admins[0].id;
@@ -51,6 +51,7 @@ async function endWork(supabase, memberId, newOwnerId) {
   for (const [table, column, values] of toHandOffs(newOwnerId)) {
     await supabase.from(table).update(values).eq(column, memberId).throwOnError();
   }
+  await handOverTasks(supabase, memberId, newOwnerId);
   for (const [table, column] of ROWS_TO_DELETE) {
     await supabase.from(table).delete().eq(column, memberId).throwOnError();
   }
@@ -82,7 +83,7 @@ export async function deleteTeamMember(req, res) {
     await supabase.from(table).delete().eq(column, id).throwOnError();
   }
 
-  const { data, error } = await supabase.from("team_members").delete().eq("id", id).select("id");
+  const { data, error } = await supabase.from("dc_team_members").delete().eq("id", id).select("id");
   if (error?.code === "23503") {
     return res.status(409).json({
       code: "TEAM_MEMBER_STILL_LINKED",

@@ -3,8 +3,8 @@
 // The signed-in user as a team member: { id, team_role }. Null when they are not in the team
 export async function getTeamMember({ supabase, userId }) {
   const { data } = await supabase
-    .from("profiles")
-    .select("team_members ( id, team_role )")
+    .from("dc_profiles")
+    .select("team_members:dc_team_members ( id, team_role )")
     .eq("id", userId)
     .maybeSingle()
     .throwOnError();
@@ -20,7 +20,7 @@ export const canImportLeads = (member) => ["admin", "sales_manager"].includes(me
 // The signed-in user's own team member id, from their profile. Null when they are not in the team
 export async function getTeamMemberId({ supabase, userId }) {
   const { data } = await supabase
-    .from("profiles")
+    .from("dc_profiles")
     .select("team_member_id")
     .eq("id", userId)
     .maybeSingle()
@@ -31,8 +31,8 @@ export async function getTeamMemberId({ supabase, userId }) {
 // The client that the signed-in user belongs to, from their profile. Null for the team and for an inactive client
 export async function getClientId({ supabase, userId }) {
   const { data } = await supabase
-    .from("profiles")
-    .select("client_id, clients ( is_active )")
+    .from("dc_profiles")
+    .select("client_id, clients:dc_clients ( is_active )")
     .eq("id", userId)
     .maybeSingle()
     .throwOnError();
@@ -41,6 +41,6 @@ export async function getClientId({ supabase, userId }) {
 
 // True for the team except sales. The database knows who that is
 export async function isDeliveryTeam(supabase) {
-  const { data } = await supabase.rpc("is_delivery_team").throwOnError();
+  const { data } = await supabase.rpc("dc_is_delivery_team").throwOnError();
   return data === true;
 }

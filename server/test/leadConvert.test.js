@@ -7,9 +7,9 @@ const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 const CLIENT_ID = "44444444-4444-4444-8444-444444444444";
 const MANAGER_ID = "55555555-5555-4555-8555-555555555555";
 const HOME = "http://localhost:5173/auth";
-const CONVERT = "/rest/v1/rpc/convert_lead_to_client";
-const MEMBERS = "/rest/v1/team_members";
-const DUPLICATES = "/rest/v1/rpc/crm_find_duplicates";
+const CONVERT = "/rest/v1/rpc/dc_convert_lead_to_client";
+const MEMBERS = "/rest/v1/dc_team_members";
+const DUPLICATES = "/rest/v1/rpc/dc_crm_find_duplicates";
 const OTP = "/auth/v1/otp";
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
@@ -113,9 +113,9 @@ describe("clients that look like the lead", () => {
 
   test("puts the same contact first and shows each client once", async () => {
     fakeSupabase({
-      "/rest/v1/leads": [200, [LEAD]],
+      "/rest/v1/dc_leads": [200, [LEAD]],
       [DUPLICATES]: [200, [{ kind: "client", id: "c1", name: "Acme" }, { kind: "lead", id: "l2", name: "Other" }]],
-      "/rest/v1/clients": [200, [{ id: "c1", client_name: "Acme" }, { id: "c2", client_name: "ACME" }]],
+      "/rest/v1/dc_clients": [200, [{ id: "c1", client_name: "Acme" }, { id: "c2", client_name: "ACME" }]],
     });
     expect((await find()).json()).toEqual([
       { id: "c1", client_name: "Acme" },
@@ -125,17 +125,17 @@ describe("clients that look like the lead", () => {
 
   test("reads %, _ and \\ in a name as ordinary characters", async () => {
     const calls = fakeSupabase({
-      "/rest/v1/leads": [200, [LEAD]],
+      "/rest/v1/dc_leads": [200, [LEAD]],
       [DUPLICATES]: [200, []],
-      "/rest/v1/clients": [200, []],
+      "/rest/v1/dc_clients": [200, []],
     });
     await find();
-    const search = calls.find((call) => call.path.startsWith("/rest/v1/clients"));
+    const search = calls.find((call) => call.path.startsWith("/rest/v1/dc_clients"));
     expect(params(search).get("client_name")).toBe("ilike.100\\% \\_Fit\\\\");
   });
 
   test("is a 404 for a lead that is missing or hidden", async () => {
-    fakeSupabase({ "/rest/v1/leads": [200, []] });
+    fakeSupabase({ "/rest/v1/dc_leads": [200, []] });
     expect((await find()).statusCode).toBe(404);
   });
 });

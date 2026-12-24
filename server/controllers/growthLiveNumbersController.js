@@ -24,7 +24,7 @@ export const getBreakdown = (level) => async (req, res) => {
   if (!isValid || !isPeriod({ from, to })) return res.status(400).json(NOT_VALID);
 
   const { data: account } = await res.locals.supabase
-    .from("growth_ad_accounts")
+    .from("dc_growth_ad_accounts")
     .select(AD_ACCOUNT_COLUMNS)
     .eq("id", ad_account_id)
     .maybeSingle()
@@ -41,7 +41,7 @@ export async function getFacebookPageNumbers(req, res) {
   if (!isPeriod({ from, to })) return res.status(400).json(NOT_VALID);
 
   const { data: account } = await res.locals.supabase
-    .from("growth_organic_accounts")
+    .from("dc_growth_organic_accounts")
     .select(ORGANIC_ACCOUNT_COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()

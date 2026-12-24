@@ -25,10 +25,9 @@ describe("toSubtaskData", () => {
   });
 });
 
-test("editing keeps the client and the version of a subtask", () => {
-  const client = { id: "c1", client_name: "Acme" };
-  const assignees = [{ team_member_id: null, client_id: "c1", team_member: null, client }];
+test("editing keeps the people and the version of a subtask", () => {
+  const assignees = [{ team_member_id: "m1", team_member: { id: "m1", member_name: "Asha" } }];
   const values = subtaskToFormValues(makeSubtask({ assignees, version: 7, eta_time: "5:00 PM" }));
-  expect(values).toMatchObject({ version: 7, description: "", assigneeKeys: ["client:c1"] });
-  expect(toSubtaskData(values).value).toMatchObject({ client_assignee_ids: ["c1"], assignee_ids: [] });
+  expect(values).toMatchObject({ version: 7, description: "", assigneeKeys: ["team:m1"] });
+  expect(toSubtaskData(values).value).toMatchObject({ assignee_ids: ["m1"] });
 });

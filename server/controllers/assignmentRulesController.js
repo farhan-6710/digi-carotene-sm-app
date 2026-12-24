@@ -1,7 +1,7 @@
 import { isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 
-const TABLE = "assignment_rules";
+const TABLE = "dc_assignment_rules";
 const COLUMNS = "id, name, conditions, strategy, member_ids, active, priority";
 const STRATEGIES = ["round_robin", "fixed"];
 

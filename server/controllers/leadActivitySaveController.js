@@ -32,7 +32,7 @@ export async function createLeadCall(req, res) {
 
   const { supabase } = res.locals;
   await supabase
-    .from("lead_calls")
+    .from("dc_lead_calls")
     .insert({ ...toCallColumns(req.body), lead_id: req.params.id })
     .throwOnError();
   const isFollowUpSaved = !follow_up || (await trySaveFollowUp(supabase, req.params.id, follow_up));
@@ -47,7 +47,7 @@ export async function createLeadMeeting(req, res) {
 
   const { supabase } = res.locals;
   const { data: meeting } = await supabase
-    .from("lead_meetings")
+    .from("dc_lead_meetings")
     .insert({ ...toMeetingColumns(req.body), lead_id: req.params.id })
     .select(MEETING_COLUMNS)
     .single()
@@ -62,7 +62,7 @@ export async function updateLeadMeeting(req, res) {
 
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("lead_meetings")
+    .from("dc_lead_meetings")
     .update(toMeetingColumns(req.body))
     .eq("id", req.params.id)
     .neq("status", "completed")
@@ -78,7 +78,7 @@ export async function createLeadTask(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   await res.locals.supabase
-    .from("lead_tasks")
+    .from("dc_lead_tasks")
     .insert({ ...toTaskColumns(req.body), lead_id: req.params.id })
     .throwOnError();
   res.status(201).json({ success: true });

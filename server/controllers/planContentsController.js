@@ -15,7 +15,7 @@ export async function createPlanContent(req, res) {
 
   const { supabase } = res.locals;
   const { id } = req.params;
-  const { data: plan } = await supabase.from("production_plans").select("id").eq("id", id).maybeSingle().throwOnError();
+  const { data: plan } = await supabase.from("dc_production_plans").select("id").eq("id", id).maybeSingle().throwOnError();
   if (!plan) return res.status(404).json(PLAN_NOT_FOUND);
 
   const { data } = await supabase

@@ -2,17 +2,17 @@ import { isId } from "../lib/checkId";
 import { PLAN_NOT_FOUND } from "../lib/planColumns";
 
 // An assignment is one team member on one plan. It is active while ended_at is null
-const TABLE = "production_plan_team_members";
+const TABLE = "dc_production_plan_team_members";
 const COLUMNS = `id, production_plan_id, member_id, started_at, ended_at,
-  production_plans ( id, plan_name, client_id, clients ( id, client_name ) )`;
+  production_plans:dc_production_plans ( id, plan_name, client_id, clients:dc_clients ( id, client_name ) )`;
 
 const ALREADY_ASSIGNED = { error: "This team member is already actively assigned to this plan." };
 
 // Get the plans where this member has a role, by name. column: manager_id or shoot_incharge_id
 async function findPlansByRole(supabase, column, memberId) {
   const { data } = await supabase
-    .from("production_plans")
-    .select("id, plan_name, client_id, clients ( id, client_name )")
+    .from("dc_production_plans")
+    .select("id, plan_name, client_id, clients:dc_clients ( id, client_name )")
     .eq(column, memberId)
     .order("plan_name")
     .throwOnError();
@@ -44,7 +44,7 @@ export async function createPlanAssignment(req, res) {
 
   const { supabase } = res.locals;
   const { data: plan } = await supabase
-    .from("production_plans")
+    .from("dc_production_plans")
     .select(`manager_id, shoot_incharge_id, team:${TABLE} ( member_id )`)
     .eq("id", production_plan_id)
     .is("team.ended_at", null)

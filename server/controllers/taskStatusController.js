@@ -21,7 +21,7 @@ export async function updateTaskStatus(req, res) {
   if (reviewer_id && !isId(reviewer_id)) return res.status(400).json({ error: "Pick a reviewer from the list." });
   if (override && !OVERRIDES.includes(override)) return res.status(400).json({ error: "The request is not valid." });
 
-  const { error } = await res.locals.supabase.rpc("task_transition", {
+  const { error } = await res.locals.supabase.rpc("dc_task_transition", {
     p_task_id: req.params.id,
     p_action: action,
     p_note: cleanText(note),
@@ -43,7 +43,7 @@ export async function updateTaskDue(req, res) {
 
   const { due_at, due_has_time, reason } = req.body;
   await res.locals.supabase
-    .rpc("task_reschedule", {
+    .rpc("dc_task_reschedule", {
       p_task_id: req.params.id,
       p_due_at: due_at,
       p_due_has_time: due_has_time,

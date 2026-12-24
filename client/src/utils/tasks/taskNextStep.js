@@ -5,7 +5,7 @@ import { openBlockers } from "@/utils/tasks/taskDependencies";
 // One sentence that says what has to happen next with a task, for the person looking
 export function getNextStepText(task, { teamMemberId, reviewerName }) {
   const isMine = isAssigned(task, teamMemberId);
-  const people = formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client }, { empty: "" });
+  const people = formatAssigneeLabel(task.assignees, { empty: "" });
   const blockers = openBlockers(task.blocked_by ?? []).map((blocker) => blocker.key);
 
   if (task.status === "done") return "Nothing. This task is done.";

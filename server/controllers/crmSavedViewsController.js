@@ -1,7 +1,7 @@
 import { isFilled } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
-const TABLE = "crm_saved_views";
+const TABLE = "dc_crm_saved_views";
 
 // Get the signed-in member's own saved views of the lead list, oldest first. The database hides those of others
 export async function getSavedViews(_req, res) {

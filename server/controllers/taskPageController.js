@@ -19,7 +19,6 @@ function mayOpenTask(task, member) {
     task.projects?.manager_id,
     task.created_by_team_member_id,
     task.reviewer_id,
-    task.assigned_to_team_member_id,
     ...task.assignees.map((assignee) => assignee.team_member_id),
     ...task.followers.map((follower) => follower.id),
   ];
@@ -60,7 +59,7 @@ export async function getTask(req, res) {
 export async function getSubtasks(req, res) {
   const { supabase } = res.locals;
   const query = supabase
-    .from("tasks")
+    .from("dc_tasks")
     .select(TASK_COLUMNS)
     .eq("parent_id", req.params.id)
     .order("created_at")
@@ -73,8 +72,8 @@ export async function getSubtasks(req, res) {
 // Get what happened to a task, the newest first
 export async function getTaskActivity(req, res) {
   const query = res.locals.supabase
-    .from("task_activity")
-    .select("id, action, field, old_value, new_value, created_at, actor:team_members!actor_id ( member_name )")
+    .from("dc_task_activity")
+    .select("id, action, field, old_value, new_value, created_at, actor:dc_team_members!actor_id ( member_name )")
     .eq("task_id", req.params.id)
     .order("created_at", { ascending: false })
     .order("id");
@@ -82,7 +81,7 @@ export async function getTaskActivity(req, res) {
   res.json(entries.map((entry) => ({ ...entry, actor: entry.actor?.member_name ?? null })));
 }
 
-// Get the title and status of the tasks with these keys: { keys }. Unknown, deleted and hidden ones are left out.
+// Get the title and status of the tasks with these keys: { keys }. Unknown and hidden ones are left out.
 // A POST, because the keys of a long chat do not fit in an address
 export async function findTasksByKey(req, res) {
   const { keys } = req.body;
@@ -93,10 +92,9 @@ export async function findTasksByKey(req, res) {
   const tasks = [];
   for (let from = 0; from < keys.length; from += GROUP_SIZE) {
     const { data } = await res.locals.supabase
-      .from("tasks")
+      .from("dc_tasks")
       .select("id, key, title, status")
       .in("key", keys.slice(from, from + GROUP_SIZE))
-      .is("deleted_at", null)
       .throwOnError();
     tasks.push(...data);
   }

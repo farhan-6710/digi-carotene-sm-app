@@ -5,20 +5,19 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, ASHA, TASK, TASK_2, PROJECT] = ["a1", "a2", "b1", "b2", "c1"].map(id);
 
-const TASKS = "/rest/v1/tasks";
-const PROFILES = "/rest/v1/profiles";
-const SM = "/rest/v1/sm_projects";
-const DEV = "/rest/v1/dev_projects";
-const OTHER = "/rest/v1/other_projects";
+const TASKS = "/rest/v1/dc_tasks";
+const PROFILES = "/rest/v1/dc_profiles";
+const SM = "/rest/v1/dc_sm_projects";
+const DEV = "/rest/v1/dc_dev_projects";
+const OTHER = "/rest/v1/dc_other_projects";
 const NO_PROJECTS = { [SM]: [200, []], [DEV]: [200, []], [OTHER]: [200, []] };
 
 const row = (values) => ({
   id: TASK, title: "Banner", status: "todo", parent_id: null, reviewer_id: null, updated_at: "2026-12-01T00:00:00Z",
   due_at: "2026-12-20T13:30:00+00:00", sm_project: null, dev_project: null, other_project: null,
-  client_id: null, client: null, assigned_to_team_member_id: null, assigned_to: null,
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
-const assignedTo = (memberId) => [{ team_member_id: memberId, client_id: null, team_members: null, clients: null }];
+const assignedTo = (memberId) => [{ team_member_id: memberId, created_at: "2026-12-01T00:00:00Z", team_members: null }];
 const as = (team_role) => ({ [PROFILES]: [200, { team_members: { id: ME, team_role } }] });
 
 const token = await makeToken();
@@ -126,40 +125,28 @@ describe("the shape of a task", () => {
     expect(task).not.toHaveProperty("dev_project");
   });
 
-  test("an old task without assignee rows shows the assignee on the task itself", async () => {
-    const assigned_to = { id: ASHA, member_name: "Asha" };
-    const task = await load({ assigned_to_team_member_id: ASHA, assigned_to });
-    expect(task.assignees).toEqual([{ team_member_id: ASHA, client_id: null, team_member: assigned_to, client: null }]);
-  });
-
   test("what blocks the task comes with it, without tasks this person may not see", async () => {
-    const blocker = { id: TASK_2, key: "DC-2", title: "Copy", status: "todo", deleted_at: null };
+    const blocker = { id: TASK_2, key: "DC-2", title: "Copy", status: "todo" };
     expect((await load({ blocked_by: [{ task: blocker }, { task: null }] })).blocked_by).toEqual([blocker]);
   });
 });
 
 describe("my tasks", () => {
-  test("holds what the person is assigned, plus what waits on their review", async () => {
-    const rows = [
-      row({ id: id("d1"), task_assignees: assignedTo(ME) }),
-      row({ id: id("d2"), status: "in_review", reviewer_id: ME, task_assignees: assignedTo(ASHA) }),
-      row({ id: id("d3"), status: "in_progress", reviewer_id: ME, task_assignees: assignedTo(ASHA) }),
-      row({ id: id("d4"), assigned_to_team_member_id: ME, task_assignees: assignedTo(ASHA) }),
-      row({ id: id("d5"), parent_id: TASK, assigned_to_team_member_id: ME }),
-    ];
-    fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, rows] });
-    const tasks = (await send("GET", "/tasks/mine", { token })).json();
-    expect(tasks.map((task) => task.id).sort()).toEqual([id("d1"), id("d2"), id("d5")]);
+  test("holds what the person is assigned, plus what waits on their review, each task once", async () => {
+    const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, [row({ task_assignees: assignedTo(ME) })]] });
+    expect((await send("GET", "/tasks/mine", { token })).json()).toHaveLength(1);
+
+    const [assigned, review, ...others] = callsTo(calls, TASKS).map(params);
+    expect(assigned.get("mine.team_member_id")).toBe(`eq.${ME}`);
+    expect(assigned.get("select")).toContain("mine:dc_task_assignees!inner");
+    expect([review.get("status"), review.get("reviewer_id")]).toEqual(["eq.in_review", `eq.${ME}`]);
+    expect(others).toEqual([]);
   });
 
-  test("keeps a done task of the person, but not one where they are only the reviewer", async () => {
-    const rows = [
-      row({ id: id("d1"), status: "done", task_assignees: assignedTo(ME) }),
-      row({ id: id("d2"), status: "done", reviewer_id: ME, task_assignees: assignedTo(ASHA) }),
-    ];
-    fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, rows] });
-    const tasks = (await send("GET", "/tasks/mine", { token })).json();
-    expect(tasks.map((task) => task.id)).toEqual([id("d1")]);
+  test("keeps a done task of the person", async () => {
+    const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, []] });
+    await send("GET", "/tasks/mine", { token });
+    expect(params(callsTo(calls, TASKS)[0]).has("status")).toBe(false);
   });
 
   test.each(["admin", "manager"])("%s can view a teammate's tasks", async (role) => {
@@ -191,5 +178,5 @@ test("Today asks for open work: tasks and subtasks assigned or to review, and on
   expect(open.every((query) => query.get("status").includes("todo") && !query.get("status").includes("done"))).toBe(true);
   const topLevelOnly = queries.filter((query) => query.get("parent_id") === "is.null");
   expect(topLevelOnly).toHaveLength(1);
-  expect(topLevelOnly[0].get("select")).toContain("mine:task_followers!inner");
+  expect(topLevelOnly[0].get("select")).toContain("mine:dc_task_followers!inner");
 });

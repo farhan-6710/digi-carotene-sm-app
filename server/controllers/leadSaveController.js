@@ -18,7 +18,7 @@ async function saveRest(supabase, leadId, { stage, follow_up, first_note }) {
   }
   if (isFilled(first_note)) {
     try {
-      await supabase.from("lead_notes").insert({ lead_id: leadId, body: first_note.trim() }).throwOnError();
+      await supabase.from("dc_lead_notes").insert({ lead_id: leadId, body: first_note.trim() }).throwOnError();
     } catch (error) {
       console.error(`First note of a saved lead failed: ${error.message}`);
       notSaved.push("first note");
@@ -35,7 +35,7 @@ export async function createLead(req, res) {
 
   const { supabase } = res.locals;
   const { data: lead } = await supabase
-    .from("leads")
+    .from("dc_leads")
     .insert(toLeadColumns(req.body))
     .select("id, name")
     .single()
@@ -51,7 +51,7 @@ export async function updateLead(req, res) {
 
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("leads")
+    .from("dc_leads")
     .update(toLeadColumns(req.body))
     .eq("id", req.params.id)
     .select("id, name")

@@ -1,5 +1,5 @@
 import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
-import { assigneeKeysFrom, parseAssigneeKeys } from "@/utils/tasks/taskAssigneeUtils";
+import { assigneeKeysFrom, parseTeamMemberKeys } from "@/utils/tasks/taskAssigneeUtils";
 import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
 export const emptySubtaskFormValues = () => ({
@@ -12,7 +12,7 @@ export const emptySubtaskFormValues = () => ({
 
 export function subtaskToFormValues(subtask) {
   return {
-    assigneeKeys: assigneeKeysFrom(subtask.assignees, subtask.assigned_to_team_member_id, subtask.client_id),
+    assigneeKeys: assigneeKeysFrom(subtask.assignees),
     version: subtask.version,
     title: subtask.title,
     description: subtask.description ?? "",
@@ -30,8 +30,8 @@ export function toSubtaskData(values) {
     return { ok: false, error: "Pick a due date and time." };
   }
 
-  const { teamMemberIds, clientIds } = parseAssigneeKeys(values.assigneeKeys);
-  if (teamMemberIds.length === 0 && clientIds.length === 0) {
+  const assigneeIds = parseTeamMemberKeys(values.assigneeKeys);
+  if (assigneeIds.length === 0) {
     return { ok: false, error: "Assign to at least one teammate." };
   }
 
@@ -40,8 +40,7 @@ export function toSubtaskData(values) {
     value: {
       title: values.title.trim(),
       description: values.description.trim(),
-      assignee_ids: teamMemberIds,
-      client_assignee_ids: clientIds,
+      assignee_ids: assigneeIds,
       priority: values.priority,
       ...toTaskDueColumns(eta.date, eta.time),
     },

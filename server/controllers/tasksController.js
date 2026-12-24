@@ -5,9 +5,9 @@ import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
 
 // Each kind of project: its table, the table of its team, and its column on a task
 const PROJECT_KINDS = [
-  ["sm_projects", "sm_project_team_members", "sm_project_id"],
-  ["dev_projects", "dev_project_team_members", "dev_project_id"],
-  ["other_projects", "other_project_team_members", "other_project_id"],
+  ["dc_sm_projects", "dc_sm_project_team_members", "sm_project_id"],
+  ["dc_dev_projects", "dc_dev_project_team_members", "dev_project_id"],
+  ["dc_other_projects", "dc_other_project_team_members", "other_project_id"],
 ];
 
 // The ids go into the address of the query, so they go in groups
@@ -45,8 +45,8 @@ export async function getTasks(_req, res) {
   const lists = PROJECT_KINDS.map((kind) => getProjectTasks(supabase, member, kind));
   if (member.team_role !== "manager") {
     // "!inner" keeps only the tasks that this person is on
-    const assigned = `${TASK_COLUMNS}, mine:task_assignees!inner ( team_member_id )`;
-    const followed = `${TASK_COLUMNS}, mine:task_followers!inner ( team_member_id )`;
+    const assigned = `${TASK_COLUMNS}, mine:dc_task_assignees!inner ( team_member_id )`;
+    const followed = `${TASK_COLUMNS}, mine:dc_task_followers!inner ( team_member_id )`;
     lists.push(
       getAllRows(selectTasks(supabase).is("parent_id", null).eq("created_by_team_member_id", member.id)),
       getAllRows(selectTasks(supabase, assigned).is("parent_id", null).eq("mine.team_member_id", member.id)),
