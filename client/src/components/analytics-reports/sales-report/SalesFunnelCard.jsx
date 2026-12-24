@@ -21,15 +21,16 @@ export function SalesFunnelCard({ metrics, scope }) {
         {metrics.funnel.map((step, index) => (
           <li key={step.stage} className="grid grid-cols-[6rem_1fr_auto] items-center gap-2 sm:grid-cols-[6.5rem_1fr_auto] sm:gap-3 text-sm">
             <span className="wrap-anywhere text-muted-foreground sm:truncate">{stageLabel(step.stage)}</span>
-            <div className="h-6 overflow-hidden rounded-md bg-muted">
+            <div className="h-6 overflow-hidden rounded-md bg-track">
               <div
-                className="h-full rounded-md bg-primary/80"
+                className="h-full rounded-md bg-(--chart-1)"
                 style={{ width: `${top ? Math.max((step.count / top) * 100, step.count ? 2 : 0) : 0}%` }}
               />
             </div>
             <span className="flex w-16 items-baseline justify-end gap-1.5 sm:w-24 sm:gap-2">
               <Link
-                to={buildSalesLeadsLink(scope, { stages: SALES_FUNNEL_STAGES.slice(index), dateField: "created" })}
+                // The first step counts every lead of the period, lost ones too, so its list has no stage
+                to={buildSalesLeadsLink(scope, { stages: index === 0 ? [] : SALES_FUNNEL_STAGES.slice(index), dateField: "created" })}
                 className="font-semibold text-foreground hover:text-primary hover:underline"
               >
                 {step.count}

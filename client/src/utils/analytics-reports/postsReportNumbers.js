@@ -3,27 +3,19 @@ import {
   getMonthsInRange,
   getRecentMonths,
 } from "@/utils/analytics-reports/reportMonths";
+import { POST_COLORS } from "@/utils/posts/postColor";
 import {
   SOCIAL_PLATFORMS,
   statusLabels,
   statusOptions,
 } from "@/constants/posts/postsManagement";
 
-const STATUS_COLORS = {
-  editing: "var(--status-editing)",
-  sent_for_approval: "var(--status-sent-for-approval)",
-  changes_suggested: "var(--status-changes-suggested)",
-  approved: "var(--status-approved)",
-  scheduled: "var(--status-scheduled)",
-  posted: "var(--status-done)",
-};
-
 export function buildStatusBreakdown(posts) {
   return statusOptions.map((status) => ({
     key: status,
     label: statusLabels[status],
     value: posts.filter((post) => post.status === status).length,
-    color: STATUS_COLORS[status],
+    color: POST_COLORS[status],
   }));
 }
 

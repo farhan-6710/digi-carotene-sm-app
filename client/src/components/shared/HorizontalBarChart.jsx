@@ -8,7 +8,7 @@ export function HorizontalBarChart({
   title,
   description,
   data,
-  color = "var(--primary)",
+  color = "var(--chart-1)",
   emptyMessage,
   valueLabel = "Posts",
   labelWidth = 120,

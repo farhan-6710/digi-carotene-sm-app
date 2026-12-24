@@ -24,7 +24,7 @@ export function LeadTimelineItem({
   const isNote = entry.kind === "note";
 
   return (
-    <li className="group relative flex gap-3">
+    <li className="relative flex gap-3">
       <span className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground ring-4 ring-card">
         <Icon className="size-4" aria-hidden="true" />
       </span>
@@ -69,18 +69,16 @@ export function LeadTimelineItem({
           {editing ? null : (
             <div className="flex items-center gap-1">
               {canClose ? <Button size="sm" variant="outline" onClick={onClose}>Done</Button> : null}
-              <span className="flex items-center gap-1 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
-                {canEditNote ? (
-                  <Button size="icon-sm" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>
-                    <Pencil />
-                  </Button>
-                ) : null}
-                {canDelete ? (
-                  <Button size="icon-sm" variant="ghost" aria-label="Delete entry" className="text-destructive" onClick={onDelete}>
-                    <Trash2 />
-                  </Button>
-                ) : null}
-              </span>
+              {canEditNote ? (
+                <Button size="icon-sm" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>
+                  <Pencil />
+                </Button>
+              ) : null}
+              {canDelete ? (
+                <Button size="icon-sm" variant="ghost" aria-label="Delete entry" className="text-destructive" onClick={onDelete}>
+                  <Trash2 />
+                </Button>
+              ) : null}
             </div>
           )}
         </div>

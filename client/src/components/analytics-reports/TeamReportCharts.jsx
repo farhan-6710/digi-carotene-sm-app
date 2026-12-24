@@ -2,7 +2,6 @@ import { useMemo } from "react";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { PostsBreakdownTable } from "@/components/analytics-reports/PostsBreakdownTable";
-import { DonutChart } from "@/components/shared/DonutChart";
 import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
 import {
   buildManagerWorkload,
@@ -24,23 +23,23 @@ export function TeamReportCharts({ posts, projects, teamMembers, periodLabel }) 
   return (
     <PageContent className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <DonutChart
-          title="Team by Role"
-          description="Current team composition."
+        <HorizontalBarChart
+          title="Team by role"
+          description="Who is on the team now."
           data={view.roleDistribution}
-          centerLabel="Members"
+          valueLabel="Members"
+          emptyMessage="No team members yet."
         />
         <HorizontalBarChart
-          title="Manager Workload"
-          description={`Posts on managed projects — ${periodLabel.toLowerCase()}.`}
+          title="Manager workload"
+          description={`Posts on managed projects, ${periodLabel.toLowerCase()}.`}
           data={view.workloadChart}
-          color="var(--chart-3)"
           emptyMessage="No managed posts in this period."
         />
       </div>
 
       <PostsBreakdownTable
-        title="Manager Output Breakdown"
+        title="Posts of each manager"
         nameHeader="Manager"
         rows={view.workload}
         emptyMessage="No managed posts in this period."

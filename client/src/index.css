@@ -44,19 +44,12 @@
   /* The empty part of a bar, and the scrollbar */
   --track: #d5dfe0;
 
-  --status-editing: #4f666a;
-  --status-sent-for-approval: #6a47b8;
-  --status-changes-suggested: #a82e6c;
-  --status-approved: #026c79;
-  --status-scheduled: #2a5cb0;
+  /* Green: done, or better than before */
   --status-done: #2a7038;
 
-  /* Neighbours stay apart for colour-blind people, so use them in this order. No orange */
+  /* The two brand colours: teal for the main numbers, orange for what they are compared with */
   --chart-1: #028595;
-  --chart-2: #7a3f9d;
-  --chart-3: #6f9a2f;
-  --chart-4: #c04a86;
-  --chart-5: #3558b8;
+  --chart-2: #e25505;
 
   /* The light on the edge of a card, and the shadows of cards and of what floats.
      No light here: on a white card it can only be a darker line, which looks like a dirty edge */
@@ -94,18 +87,10 @@
   --border: #2c2c2c;
   --track: #363636;
 
-  --status-editing: #9bafb2;
-  --status-sent-for-approval: #b9a0f0;
-  --status-changes-suggested: #f08cbc;
-  --status-approved: #55d3e4;
-  --status-scheduled: #8ab4f8;
   --status-done: #7fcf8c;
 
   --chart-1: #00a3b9;
-  --chart-2: #8f6be0;
-  --chart-3: #8bab45;
-  --chart-4: #d0609c;
-  --chart-5: #5b84dc;
+  --chart-2: #ff7a2e;
 
   --shine: rgb(232 240 240 / 0.09);
   --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
@@ -141,11 +126,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-track: var(--track);
-  --color-status-editing: var(--status-editing);
-  --color-status-sent-for-approval: var(--status-sent-for-approval);
-  --color-status-changes-suggested: var(--status-changes-suggested);
-  --color-status-approved: var(--status-approved);
-  --color-status-scheduled: var(--status-scheduled);
   --color-status-done: var(--status-done);
 
   --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;

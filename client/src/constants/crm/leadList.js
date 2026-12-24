@@ -22,6 +22,9 @@ export const LEAD_NON_FILTER_PARAMS = [LEAD_PARAM.DELETED, LEAD_PARAM.CLOSED, LE
 
 export const OWNER_ME = "me";
 
+// In the source filter: leads without a source
+export const LEAD_NO_SOURCE = "none";
+
 export const LEAD_DATE_PRESETS = [
   "all",
   "today",

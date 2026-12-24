@@ -52,7 +52,7 @@ export function SalesSourceTable({ metrics, scope }) {
                   <td className={SALES_TD_CLASS}><Link to={link(QUALIFIED_STAGES)} className={SALES_NUMBER_LINK_CLASS}>{row.qualified}</Link></td>
                   <td className={SALES_TD_CLASS}><Link to={link(["won"])} className={SALES_NUMBER_LINK_CLASS}>{row.won}</Link></td>
                   <td className={SALES_TD_CLASS}>
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-center justify-end gap-2">
                       <Progress value={(row.winRate ?? 0) * 100} className="h-1.5 w-16" aria-hidden="true" />
                       {formatPercent(row.winRate)}
                     </span>

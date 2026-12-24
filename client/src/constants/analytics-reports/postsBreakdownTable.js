@@ -7,6 +7,6 @@ export function buildPostsBreakdownColumns(nameHeader) {
     { label: "Total", align: "right" },
     { label: "Posted", align: "right" },
     { label: "Scheduled", align: "right" },
-    { label: "Not posted", align: "right" },
+    { label: "In progress", align: "right" },
   ];
 }

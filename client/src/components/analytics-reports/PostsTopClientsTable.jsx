@@ -1,5 +1,4 @@
-import { Link } from "react-router";
-
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { DataTable } from "@/components/shared/DataTable";
 import { POSTS_TOP_CLIENTS_TABLE } from "@/constants/analytics-reports/postsTopClientsTable";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
@@ -18,11 +17,7 @@ export function PostsTopClientsTable({ clients }) {
       columns={POSTS_TOP_CLIENTS_TABLE.columns}
       emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}
       isEmpty={clients.length === 0}
-      actions={
-        <Link to={POSTS_PATH} className="w-full text-sm font-medium text-primary hover:underline sm:w-auto">
-          View all <span aria-hidden="true">↗</span>
-        </Link>
-      }
+      actions={<DashboardCardLink to={POSTS_PATH}>All posts</DashboardCardLink>}
     >
       {clients.map((client, index) => (
         <div
@@ -55,10 +50,10 @@ export function PostsTopClientsTable({ clients }) {
           >
             {client.posts}
           </div>
-          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-status-done")}>
+          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-primary")}>
             {client.posted}
           </div>
-          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-status-editing")}>
+          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm", client.backlogs > 0 ? "text-attention-text" : "text-muted-foreground")}>
             {client.backlogs}
           </div>
         </div>

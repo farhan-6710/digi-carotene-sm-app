@@ -43,21 +43,3 @@ export const statusLabels = {
   scheduled: "Scheduled",
   posted: "Posted",
 };
-
-export const statusColors = {
-  editing: "bg-status-editing",
-  sent_for_approval: "bg-status-sent-for-approval",
-  changes_suggested: "bg-status-changes-suggested",
-  approved: "bg-status-approved",
-  scheduled: "bg-status-scheduled",
-  posted: "bg-status-done",
-};
-
-export const statusText = {
-  editing: "text-status-editing",
-  sent_for_approval: "text-status-sent-for-approval",
-  changes_suggested: "text-status-changes-suggested",
-  approved: "text-status-approved",
-  scheduled: "text-status-scheduled",
-  posted: "text-status-done",
-};

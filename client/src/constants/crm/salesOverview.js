@@ -22,14 +22,6 @@ export const UNSPECIFIED_LOST_REASON = "unspecified";
 // CRM → Overview filter params (kept next to the page's `tab` param)
 export const SALES_FILTER_PARAM = { OWNER: "owner", SOURCE: "source" };
 
-// The exact dates of a period in the links to the lead list. The other parts of a link are in LEAD_PARAM
-export const LEADS_LINK_DATE_PARAM = {
-  CREATED_FROM: "created_from",
-  CREATED_TO: "created_to",
-  MOVED_FROM: "moved_from",
-  MOVED_TO: "moved_to",
-};
-
 // On a phone the first column stands still while the numbers scroll sideways
 const SALES_NAME_COLUMN_CLASS =
   "first:text-left max-sm:first:sticky max-sm:first:left-0 max-sm:first:min-w-24 max-sm:first:bg-card max-sm:first:pl-0";

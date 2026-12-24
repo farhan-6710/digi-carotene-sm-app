@@ -11,7 +11,8 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <PublicHeader />
-      <main className="flex-1 overflow-x-clip">
+      {/* pt-16: the height of the header, which stands above the page */}
+      <main className="flex-1 overflow-x-clip pt-16">
         <Outlet />
       </main>
       <PublicFooter />

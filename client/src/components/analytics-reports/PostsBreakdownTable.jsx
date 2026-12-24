@@ -53,13 +53,13 @@ export function PostsBreakdownTable({
           <div className="text-right text-sm font-semibold text-foreground">
             {row.total}
           </div>
-          <div className="text-right text-sm text-status-done">
+          <div className="text-right text-sm text-primary">
             {row.posted}
           </div>
-          <div className="text-right text-sm text-status-scheduled">
+          <div className="text-right text-sm text-foreground">
             {row.scheduled}
           </div>
-          <div className="text-right text-sm text-status-editing">
+          <div className={cn("text-right text-sm", row.notPosted > 0 ? "text-attention-text" : "text-muted-foreground")}>
             {row.notPosted}
           </div>
         </div>

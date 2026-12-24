@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLocation } from "react-router";
 
@@ -17,11 +18,13 @@ export function PublicHeader() {
   const isMenuOpen = menuPlace === key;
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md"
+    // fixed and layoutScroll: the mark of the open link slides inside the header, also when the click scrolls the page
+    <m.header
+      layoutScroll
+      className="fixed inset-x-0 top-0 z-40 h-16 border-b bg-background/90 backdrop-blur-md"
       onKeyDown={(event) => (event.key === "Escape" ? setMenuPlace(null) : undefined)}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
         <LogoLink className="mr-auto" />
         <nav aria-label="Main pages" className="hidden gap-1 md:mr-4 md:flex">
           <PublicHeaderLinks />
@@ -50,6 +53,6 @@ export function PublicHeader() {
           <PortalButton className="mt-2 sm:hidden" />
         </nav>
       ) : null}
-    </header>
+    </m.header>
   );
 }

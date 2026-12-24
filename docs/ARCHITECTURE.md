@@ -258,7 +258,7 @@ Everything else on the Dashboard, and all of Analytics & Reports, counts and sor
 - `useCrmMembers()` gives the owner, assignee and attendee pickers and the names, from the same list as the Team page.
 - On the settings page, what was typed stays until it is saved, also when the settings load again.
 - Stage and picklist keys never change, because leads and reports hold them. A value is switched off, never deleted.
-- The sales report counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. The activity trend loads its own range.
+- The sales report counts in the browser (`utils/crm/salesMetrics.js`), because the period follows the time zone of the browser. Its links send the exact dates to the lead list in the same filter (`created=2026-11-01_2026-11-30`, `leadDateRange.js`). The activity trend loads its own range.
 - Every list and number of leads has a query key that starts with `leads`: `invalidateQueries({ queryKey: QUERY_KEYS.LEADS })` refreshes the list, the board, the lead page, Follow-ups, Meetings, the cards on the Dashboard, the number in the sidebar and the sales report.
 - The list and the board load all leads once and filter in the browser (`useMatchingLeads`). The filters live in the address (`useLeadListFilters`).
 - Saving a lead answers `not_saved`: the lead is saved, but its follow-up or first note is not. The form then says which one is missing.

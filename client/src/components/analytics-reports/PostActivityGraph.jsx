@@ -18,7 +18,7 @@ function showThisMonth(graph) {
 
 function ActivityCell({ day }) {
   if (!day) {
-    return <span className={`${POST_ACTIVITY_CELL_CLASS} rounded-sm bg-transparent`} />;
+    return <span className={`${POST_ACTIVITY_CELL_CLASS} rounded-[3px] bg-transparent`} />;
   }
 
   const levelClass = postActivityLevelClasses[day.level];
@@ -32,7 +32,7 @@ function ActivityCell({ day }) {
     <span
       title={tooltip}
       aria-label={tooltip}
-      className={`${POST_ACTIVITY_CELL_CLASS} block rounded-sm ${levelClass} transition-opacity hover:opacity-80`}
+      className={`${POST_ACTIVITY_CELL_CLASS} block rounded-[3px] ${levelClass} transition-opacity hover:opacity-80`}
     />
   );
 }
@@ -43,19 +43,16 @@ export function PostActivityGraph({ posts }) {
   const weekCount = weeks.length;
 
   return (
-    <FadeIn className="raised-card p-4 sm:p-6">
+    <FadeIn className="raised-card p-4 sm:p-5">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="section-title">
-            {year} posts &amp; content activity
+            {year} posts per day
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Each square is one day. Darker greens mean more posts published.
+            Each square is one day. A darker teal means more posts published.
           </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Based on daily post completions
-        </p>
       </div>
 
       <div ref={showThisMonth} className="overflow-x-auto pb-2">
