@@ -9,7 +9,7 @@ export function PostActivityLegend() {
         {legendItems.map((item) => (
           <span
             key={item.level}
-            className={`size-[11px] rounded-sm ${item.className}`}
+            className={`size-[11px] rounded-[3px] ${item.className}`}
           />
         ))}
       </div>

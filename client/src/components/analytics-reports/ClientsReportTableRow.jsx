@@ -1,10 +1,7 @@
-import {
-  statusColors,
-  statusLabels,
-  statusText,
-} from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postsManagement";
 import { CLIENTS_REPORT_TABLE } from "@/constants/analytics-reports/clientsReportTable";
 import { formatPostedOn, formatReportTableDate } from "@/utils/analytics-reports/clientsReportFormat";
+import { POST_COLORS } from "@/utils/posts/postColor";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +29,10 @@ export function ClientsReportTableRow({ post, clientName }) {
 
       <div>
         <span
-          className={`inline-flex items-center gap-2 text-sm font-medium ${statusText[post.status]}`}
+          className="inline-flex items-center gap-2 text-sm text-foreground"
         >
           <span
-            className={`size-2 rounded-full ${statusColors[post.status]}`}
+            className="size-2 rounded-full" style={{ backgroundColor: POST_COLORS[post.status] }}
           />
           {statusLabels[post.status]}
         </span>

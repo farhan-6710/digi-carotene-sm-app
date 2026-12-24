@@ -13,7 +13,7 @@ export function ChangeText({ now, before }) {
   const Arrow = percent > 0 ? ArrowUp : ArrowDown;
   return (
     <>
-      <span className={cn("font-semibold whitespace-nowrap", percent > 0 ? "text-primary" : "text-foreground")}>
+      <span className={cn("font-semibold whitespace-nowrap", percent > 0 ? "text-status-done" : "text-destructive")}>
         <Arrow className="mr-0.5 inline size-3 align-[-1px]" aria-hidden="true" />
         <span className="sr-only">{percent > 0 ? "Up" : "Down"} </span>
         {Math.abs(percent)}%

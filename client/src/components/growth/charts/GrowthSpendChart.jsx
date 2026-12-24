@@ -50,7 +50,7 @@ export function GrowthSpendChart({ days, currencyCode }) {
             <YAxis yAxisId="spend" tickFormatter={(value) => formatCompactCurrency(value, currencyCode)} {...AXIS_PROPS} />
             <YAxis yAxisId="conversions" orientation="right" allowDecimals={false} {...AXIS_PROPS} />
             <ChartTooltip shared content={<ChartTooltipContent />} />
-            <ChartLegend content={<ChartLegendContent />} />
+            <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
             <Area
               yAxisId="spend"
               type="monotone"

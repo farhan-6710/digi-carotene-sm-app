@@ -68,9 +68,9 @@ describe("buildRoleDistribution", () => {
   test("counts members per role and drops empty roles", () => {
     const members = [member({ id: "a" }), member({ id: "b" }), member({ id: "c", team_role: "editor" })];
     const result = buildRoleDistribution(members);
-    expect(result.map((row) => [row.key, row.value])).toEqual([
-      ["editor", 1],
-      ["manager", 2],
+    expect(result.map((row) => [row.label, row.value])).toEqual([
+      ["Editor/Designer", 1],
+      ["Manager", 2],
     ]);
   });
 

@@ -32,13 +32,13 @@ export function PostsReportCharts({ posts, allPosts, period, periodLabel }) {
     <PageContent className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-2">
         <DonutChart
-          title="Posts by Status"
+          title="Posts by status"
           description={scopeLabel}
           data={view.statusBreakdown}
           centerLabel="Posts"
         />
         <HorizontalBarChart
-          title="Posts by Platform"
+          title="Posts by platform"
           description={`Platform split for ${periodLabel.toLowerCase()}.`}
           data={view.platforms}
           emptyMessage="No platform data for this period."
@@ -46,8 +46,8 @@ export function PostsReportCharts({ posts, allPosts, period, periodLabel }) {
       </div>
 
       <MonthlyTrendChart
-        title="Publishing Trend"
-        description={`Posts by status — ${periodLabel.toLowerCase()}.`}
+        title="Publishing trend"
+        description={`Posts by status, ${periodLabel.toLowerCase()}.`}
         data={view.trend}
       />
 

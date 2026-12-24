@@ -64,5 +64,5 @@ export const LEARNING_RANGE_OPTIONS = [
 
 export const learningChartConfig = {
   value: { label: "Actual", color: "var(--chart-1)" },
-  benchmark: { label: "Benchmark", color: "var(--muted-foreground)" },
+  benchmark: { label: "Benchmark", color: "var(--chart-2)" },
 };

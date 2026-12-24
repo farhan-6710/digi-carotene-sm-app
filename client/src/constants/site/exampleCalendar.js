@@ -1,6 +1,7 @@
-const POSTED = "bg-status-done";
-const SCHEDULED = "bg-status-scheduled";
-const EDITING = "bg-status-changes-suggested";
+// The same colours as in the calendar of the portal
+const POSTED = "bg-(--chart-1)";
+const SCHEDULED = "bg-(--chart-1)/65";
+const EDITING = "bg-(--chart-2)";
 
 // The colour of the post on a day, in the example calendar of the home page
 export const EXAMPLE_POSTS = {

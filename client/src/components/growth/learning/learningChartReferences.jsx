@@ -37,7 +37,7 @@ export function renderLearningChartReferences({
       <ReferenceLine
         key="benchmark-line"
         y={benchmarkValue}
-        stroke="var(--muted-foreground)"
+        stroke="var(--chart-2)"
         strokeDasharray="4 4"
         strokeWidth={1.5}
         label={{

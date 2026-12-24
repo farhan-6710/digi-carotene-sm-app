@@ -47,8 +47,8 @@ They are in `client/src/index.css`, for light and dark. The exact logo teal is a
 | `background`, `card`, `popover`, `muted` | the page, cards, what floats, quiet areas |
 | `foreground`, `muted-foreground` | text, secondary text |
 | `border`, `track` | lines and the edge of every field, dropdown and outline button, the empty part of a bar |
-| `status-*` | the colour of a post or task status, for text and for a tint of 10% behind it |
-| `chart-1` to `chart-5` | chart series, in this order. Never orange, except the second month of Posts on time |
+| `status-done` | green: done, or better than before |
+| `chart-1`, `chart-2` | the two colours of every chart: teal for the main numbers, orange for the second line, such as another month, the conversions or a benchmark |
 
 - Text has a contrast of at least 4.5 on its background. Never show something by colour alone.
 - Theme: `ThemeProvider` switches `.dark` and remembers the choice.
@@ -70,6 +70,7 @@ They are in `client/src/index.css`, for light and dark. The exact logo teal is a
 - Button variants: `accent` (orange, once per page), `primary` (teal, the default: save, approve, add inside a card), `outline` (quiet, everything else), `ghost`, `destructive`, `destructive-outline`, `link`.
 - Buttons: 36 px for the actions of a page, `size="sm"` (31 px) in rows and toolbars, `variant="link" size="inline"` for a link in a text or above a field. `Input`, `FilterSelect`, `TableFilters` and `PeriodPicker` have a `size` too; `ViewSwitch` is always 36 px, so what stands next to it gets `size="default"`; `PeriodPicker` gets `size="default"` in the header of a page. Controls next to each other are equally high. Never set a height or padding with `className`.
 - The focus ring is for the keyboard. A menu, picker or dialog closed with a click leaves no ring on its button (`skipFocusAfterClick`, already in the parts of `ui/`).
+- Buttons of a row, a note or an entry are always visible, never only on hover.
 - A finger needs 44 px. Small controls such as the check box get it with `touch-area`.
 - A card is `raised-card`, with `px-4` inside on a phone and `px-5` on a computer. So is a column of a board. A box inside a card, such as a note or a post of the chosen day, is `border bg-background`. `muted` is only for small things (a label, hover) and, at 30%, for the heading of a table or group, never for a large area.
 - Numbers have the same width everywhere, so columns line up.
@@ -120,7 +121,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 | `PagedList` | a list in a card or a sheet, with page numbers when it needs them: `rows`, `renderRow`, `resetKey` (a change opens page 1), `pageSize`, `as="ol"`. Where it does not fit: `useTablePagination` with `TablePagination` |
 | `StatusLabel` | every status. Details below |
 | `PersonAvatar` | a person: the picture, or the initials when it is missing or cannot load |
-| `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts |
+| `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` | charts, in `chart-1` and `chart-2` only. Bars with their name beside them are all teal. Red only for lost leads |
 | `SocialProfileLinks`, `EmptyCell` | links to social profiles, "—" in an empty cell |
 | `VirtualizedList` | very long lists and board columns |
 
@@ -149,7 +150,7 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 - Without steps it is a dot: `<StatusLabel label="Active" isOn />`.
 - `needsYou` makes the next block orange. Pass it only when the person looking has to act.
 - Task lists use `TaskStatusLabel` and `TaskPriorityText`; only High stands out.
-- The posts calendar (`posts-calendar/`) works as in DayFlow: arrows, title and the switch Month, Week, Day, with the chosen day beside it, below it on a small screen. A post is a dot (month) or a block (week, day) in the colour of its status, red when it is late (`postColor.js`), with a legend, because the bar does not fit there.
+- The posts calendar (`posts-calendar/`) works as in DayFlow: arrows, title and the switch Month, Week, Day, with the chosen day beside it, below it on a small screen. A post is a dot (month) or a block (week, day) in the colour of its status, with a legend, because the bar does not fit there. `POST_COLORS` (`postColor.js`) is used in the reports too: orange still needs work, teal is ready and strongest when posted, red is late.
 - On a phone the title of a page and its actions share one row. Only the main action keeps its text; Filter, Edit, Share and More show their icon (`sr-only sm:not-sr-only` around the text). A Filter without a search stands next to the title of its table.
 
 ### Pages of one record
@@ -210,7 +211,7 @@ Every page of one record has the same order, so a person always knows where to l
 - **Results:** Social media and Ads start with one row for the account on the left and the period on the right, then how new the numbers are.
 - **Ask Pulse** (`AskPulseButton`) is the first action in the title row of the results pages, Client report and Connected accounts, only an icon on a phone. In an answer, a table with more than three columns becomes a list on a phone.
 - **Levels of ads:** a campaign, an ad set and an ad share `AdResultsPageLayout` and `LearningPageLayout`. Wide tables of numbers use `MetricsTable`: five columns first, the rest behind Columns, and on a phone the name with its numbers below.
-- **A change or a gap** is said in words or with the number before: "32% worse", "14% from 102K".
+- **A change or a gap** is said in words or with the number before: "32% worse", "14% from 102K". Better is green and worse is red, as on the Dashboard. A benchmark that is only a bit behind has no colour.
 - **An account with a problem** has the button that solves it next to the problem.
 - **An email to people outside the team** asks first and lists every address.
 

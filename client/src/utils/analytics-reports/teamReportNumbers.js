@@ -3,21 +3,10 @@ import {
   TEAM_MEMBER_ROLE_LABELS,
 } from "@/constants/team/teamMemberRoles";
 
-const ROLE_COLORS = {
-  sm_executive: "var(--chart-1)",
-  editor: "var(--chart-2)",
-  manager: "var(--chart-3)",
-  admin: "var(--chart-4)",
-  sales_manager: "var(--chart-5)",
-  sales_executive: "var(--chart-1)",
-};
-
 export function buildRoleDistribution(members) {
   return TEAM_MEMBER_ROLES.map((role) => ({
-    key: role,
     label: TEAM_MEMBER_ROLE_LABELS[role],
     value: members.filter((member) => member.team_role === role).length,
-    color: ROLE_COLORS[role],
   })).filter((entry) => entry.value > 0);
 }
 

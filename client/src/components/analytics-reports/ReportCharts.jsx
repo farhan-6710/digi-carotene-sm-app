@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { PostsReportTrends } from "@/components/analytics-reports/PostsReportTrends";
 import { ClientsReportCharts } from "@/components/analytics-reports/ClientsReportCharts";
 import { TeamReportCharts } from "@/components/analytics-reports/TeamReportCharts";
 import { PostsReportCharts } from "@/components/analytics-reports/PostsReportCharts";
@@ -55,12 +54,7 @@ export function ReportCharts({ report, period, periodLabel }) {
     if (report === "team") {
       return <TeamReportCharts {...shared} projects={projects.data} teamMembers={teamMembers.data} />;
     }
-    return (
-      <>
-        <PostsReportCharts {...shared} period={period} allPosts={posts.data} />
-        <PostsReportTrends {...shared} period={period} />
-      </>
-    );
+    return <PostsReportCharts {...shared} period={period} allPosts={posts.data} />;
   };
 
   return (

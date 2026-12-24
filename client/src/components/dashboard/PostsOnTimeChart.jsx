@@ -9,7 +9,7 @@ const LINE_GLOW = { filter: "drop-shadow(0 0 7px color-mix(in srgb, var(--chart-
 export function PostsOnTimeChart({ chart }) {
   const config = {
     primary: { label: chart.primaryLabel, color: "var(--chart-1)" },
-    compare: { label: chart.compareLabel, color: "var(--attention)" },
+    compare: { label: chart.compareLabel, color: "var(--chart-2)" },
   };
 
   return (

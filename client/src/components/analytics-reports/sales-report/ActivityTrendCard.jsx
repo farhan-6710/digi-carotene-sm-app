@@ -35,10 +35,10 @@ export function ActivityTrendCard({ filters }) {
   });
 
   return (
-    <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-6">
+    <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-foreground">Activity trend</h3>
+          <h2 className="section-title">Activity trend</h2>
           <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
         </div>
         <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />

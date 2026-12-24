@@ -9,6 +9,7 @@ export function GapLabel({ status, gap }) {
     <StatusLabel
       label={status === "not_enough_data" ? label : `${label} · ${formatGap(gap)}`}
       isOn={status === "on_track"}
+      className={status === "off_track" && "text-destructive"}
     />
   );
 }
