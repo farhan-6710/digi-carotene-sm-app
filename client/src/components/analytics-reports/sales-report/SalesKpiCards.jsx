@@ -1,0 +1,64 @@
+import { CalendarRange, Percent, Timer, Trophy, UserPlus, Wallet } from "lucide-react";
+
+import { StatsCards } from "@/components/shared/StatsCards";
+import { SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/crm/salesOverview";
+import { formatDays, formatDelta, formatHours, formatInr, formatPercent } from "@/utils/crm/salesFormatUtils";
+import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+
+// The results of the period: leads, wins, value and speed. A click opens the list of these leads
+export function SalesKpiCards({ metrics, scope }) {
+  const { kpis } = metrics;
+  const delta = formatDelta(kpis.newLeads, kpis.previousNewLeads);
+  const createdLink = buildSalesLeadsLink(scope, { dateField: "created" });
+  const wonLink = buildSalesLeadsLink(scope, { stages: ["won"], dateField: "moved" });
+  const speed = kpis.speedToLeadHours;
+  const isFast = speed !== null && speed < SPEED_TO_LEAD_TARGET_HOURS;
+
+  const cards = [
+    {
+      id: "new",
+      icon: UserPlus,
+      label: "New leads",
+      value: kpis.newLeads,
+      change: delta?.text ? { text: delta.text, isGood: delta.up } : null,
+      description: delta?.note ?? "Created in the period",
+      href: createdLink,
+    },
+    { id: "won", icon: Trophy, label: "Won", value: kpis.won, description: "Moved to Won in the period", href: wonLink },
+    {
+      id: "win-rate",
+      icon: Percent,
+      label: "Win rate",
+      value: formatPercent(kpis.winRate),
+      description: `${kpis.won} won, ${kpis.lost} lost`,
+      href: buildSalesLeadsLink(scope, { stages: ["won", "lost"], dateField: "moved" }),
+    },
+    {
+      id: "won-value",
+      icon: Wallet,
+      label: "Won value",
+      value: formatInr(kpis.wonValue.monthly),
+      description: kpis.wonValue.oneTime ? `Per month, and ${formatInr(kpis.wonValue.oneTime)} one-time` : "Per month",
+      href: wonLink,
+    },
+    {
+      id: "speed",
+      icon: Timer,
+      label: "Speed to lead",
+      value: formatHours(speed),
+      change: speed === null ? null : { text: isFast ? "On target" : "Too slow", isGood: isFast },
+      description: `Median, target under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
+      href: createdLink,
+    },
+    {
+      id: "cycle",
+      icon: CalendarRange,
+      label: "Sales cycle",
+      value: formatDays(kpis.salesCycleDays),
+      description: "Median, from created to won",
+      href: wonLink,
+    },
+  ];
+
+  return <StatsCards cards={cards} />;
+}

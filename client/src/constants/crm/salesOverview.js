@@ -30,16 +30,6 @@ export const LEADS_LINK_DATE_PARAM = {
   MOVED_TO: "moved_to",
 };
 
-export const SALES_TONE_VALUE_CLASS = {
-  default: "text-foreground",
-  good: "text-status-done",
-  bad: "text-destructive",
-};
-
-// One card with a thin line between the numbers
-export const SALES_KPI_GRID_CLASS =
-  "grid grid-cols-2 gap-px overflow-hidden raised-card [--face:var(--border)] md:grid-cols-3 xl:grid-cols-6";
-
 // On a phone the first column stands still while the numbers scroll sideways
 const SALES_NAME_COLUMN_CLASS =
   "first:text-left max-sm:first:sticky max-sm:first:left-0 max-sm:first:min-w-24 max-sm:first:bg-card max-sm:first:pl-0";
