@@ -26,7 +26,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
 
   return (
     <section
-      className={cn("divide-y divide-border/60", isOver && "bg-secondary/40 ring-2 ring-brand ring-inset")}
+      className={cn("divide-y divide-border/60", isOver && "bg-secondary/40 ring-2 ring-primary ring-inset")}
       onDragOver={(event) => {
         if (!onDropTask || !event.dataTransfer.types.includes(TASK_BOARD_DRAG_TYPE)) return;
         event.preventDefault();
@@ -47,7 +47,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex min-h-10 w-full cursor-pointer items-center gap-2 bg-muted/30 px-4 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset sm:px-5"
+        className="flex min-h-10 w-full cursor-pointer items-center gap-2 bg-muted/30 px-4 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:px-5"
       >
         <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !isOpen && "-rotate-90")} aria-hidden="true" />
         <span className={cn("truncate font-semibold", group.id === "overdue" && "text-destructive")}>{group.label}</span>

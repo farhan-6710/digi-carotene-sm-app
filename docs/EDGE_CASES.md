@@ -37,7 +37,6 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **An SM executive adds a post for a past day.** Problem: it would change what was already reported. Solution: it becomes an approval request, except for a post that comes from a production plan.
 - **A client cancels a shoot too late.** Problem: the team is already there. Solution: a client can cancel only before the shoot starts, and can't mark it as completed.
 - **Someone in sales opens the team portal, or someone else opens the CRM.** Problem: their work is in different places. Solution: sales starts on Follow-ups. A role that may not read the CRM goes to the Dashboard.
-- **Someone opens an old address,** from an email, a notification or a chat. Problem: the page has moved. Solution: it opens the new address with the same id, filters and `#`. A page that the person may not open still leads to their start page.
 - **Someone leaves a form with unsaved changes,** with a link, the search, "Back" or by closing the tab. Problem: what they typed is lost. Solution: a question comes first, on "Add posts" and in every `FormSheet`.
 
 ## Every area

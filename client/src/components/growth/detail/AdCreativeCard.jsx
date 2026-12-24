@@ -18,7 +18,7 @@ export function AdCreativeCard({ ad }) {
               type="button"
               aria-label="Show the picture large"
               onClick={() => setIsLarge(true)}
-              className="shrink-0 cursor-pointer self-start rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="shrink-0 cursor-pointer self-start rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <img src={ad.thumbnail_url} alt="" className="size-40 rounded-lg border object-cover" />
             </button>

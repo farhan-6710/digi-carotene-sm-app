@@ -1,14 +1,16 @@
 // Every brand value in one place. Plain data, no secrets; unknown values are "TBD".
-// `colors` and `fonts` are also CSS tokens in src/index.css: change both together. There, primary is --brand and accent
-// is --attention. --primary and --accent are one step darker, for buttons with text
+// Colours and fonts are not here: they are tokens in src/index.css.
+// The server can't read this file on Render. Its copy is server/lib/brand.js, and a server test compares the two
 export const BRAND = {
   name: "Digi Carotene",
-  tagline: "Digital Marketing Agency",
+  tagline: "Digital marketing agency in Hyderabad",
   audience: "TBD",
   voice: "TBD",
   assistant: { name: "Pulse" },
   siteUrl: "https://digicarotene.in",
   domain: "digicarotene.in",
+  // An admin of the team portal needs an email address of one of these
+  emailDomains: ["digicarotene.com", "digicarotene.in"],
   contact: {
     phone: "+91 99598 20874",
     whatsApp: "+91 93986 82206",
@@ -21,24 +23,18 @@ export const BRAND = {
     instagram: "https://www.instagram.com/digicarotene/",
     linkedin: "https://www.linkedin.com/company/digicarotene/",
   },
-  // Files in public/, all made from brand/logo-source.png. index.html names the two icons itself
+  // Files in public/, all made from brand/logo-source.png
   logo: {
     mark: "/brand/logo-mark.png",
     horizontal: "/brand/logo-horizontal.png",
     favicon: "/favicon.ico",
     appleTouchIcon: "/icons/apple-touch-icon.png",
   },
-  colors: {
-    light: { primary: "#028595", accent: "#e25505" },
-    dark: { primary: "#00b6cf" },
-    charts: ["#028595", "#7a3f9d", "#6f9a2f", "#c04a86", "#3558b8"],
-  },
-  fonts: { sans: "Ovo", logo: "Merriweather" },
+  // For search engines and the preview of a link. vite.config.js puts it into index.html
   seo: {
     title: "Digital marketing agency in Hyderabad | Digi Carotene",
     description: "Digi Carotene is a digital marketing agency in Hyderabad. One team plans, shoots and publishes your content, runs your ads and shows you the results.",
     locale: "en",
-    themeColor: "#028595",
     image: {
       url: "/brand/share-image.png",
       width: "1200",

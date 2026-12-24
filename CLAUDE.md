@@ -14,7 +14,7 @@ In `server/`: `bun run dev` · `bun run lint` · `bun run test`
 
 ## Read when needed
 
-- Brand values (name, copy, colours, contact): client/brand_manifest.js
+- Brand values (name, contact, social links, logo files, SEO): client/brand_manifest.js
 - What the product does: docs/PRD.md
 - How it works, code layout, data, decisions, gotchas: docs/ARCHITECTURE.md
 - UI work: docs/DESIGN.md

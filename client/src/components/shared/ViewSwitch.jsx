@@ -25,7 +25,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
             disabled={disabled}
             onClick={() => onChange(id)}
             className={cn(
-              "relative isolate inline-flex min-h-7.25 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+              "relative isolate inline-flex min-h-7.25 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
               isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

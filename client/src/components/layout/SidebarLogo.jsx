@@ -13,7 +13,7 @@ export function SidebarLogo({ homePath, portalName, isCollapsed, onNavigate }) {
       to={homePath}
       onClick={onNavigate}
       aria-label={`${BRAND.name} ${portalName}, start page`}
-      className="flex h-16 shrink-0 items-center justify-center border-b outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+      className="flex h-16 shrink-0 items-center justify-center border-b outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
     >
       <img src={BRAND.logo.mark} alt="" className="h-8 w-auto max-w-none shrink-0" />
       <span
@@ -24,7 +24,7 @@ export function SidebarLogo({ homePath, portalName, isCollapsed, onNavigate }) {
       >
         <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap">
           <span className="pl-2.5 font-logo text-lg leading-tight font-bold">
-            <span className="text-brand">{FIRST_WORD}</span> <span className="text-attention">{SECOND_WORD}</span>
+            <span className="text-primary">{FIRST_WORD}</span> <span className="text-attention">{SECOND_WORD}</span>
           </span>
           <span className="pl-2.5 text-xs leading-tight text-muted-foreground">{portalName}</span>
         </span>

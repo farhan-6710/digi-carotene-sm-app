@@ -30,17 +30,16 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | `public/illustrations/` | the 25 pictures of empty, waiting and error screens, one file each, see [Empty](#patterns). 272 × 272 px WebP, transparent, for light and dark |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
-In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `brand` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
+In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `primary` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
 
 ## Tokens
 
-They are in `client/src/index.css`, for light and dark. The brand colours and the font are also in `client/brand_manifest.js`: change both together. Components never use a fixed colour, such as `amber-500` or a hex value. The only exception is the colours of the social platforms.
+They are in `client/src/index.css`, for light and dark. The exact logo teal is also in `index.html` (the browser bar on a phone) and `reportPdfStyles.js` (the PDF), which can't read the tokens. Components never use a fixed colour, such as `amber-500` or a hex value. The only exception is the colours of the social platforms.
 
 | Token | Use |
 |-------|-----|
-| `primary` | filled buttons and icons, the active choice. One step darker than the logo, so that its white text is readable, in light and in dark mode |
+| `primary` | the brand teal: filled buttons and icons, the active choice, bars, lines, focus ring. One step darker than the logo, so that its white text is readable, in light and in dark mode |
 | `primary-text`, `destructive-text` | teal and red text, such as links. You write `text-primary` and `text-destructive`; in dark mode they are lighter than the buttons |
-| `brand` | the teal of the logo: bars, lines, focus ring |
 | `secondary` | the light teal behind a chosen or hovered row. Use it with `secondary-foreground`, not `primary` text on a tint |
 | `accent`, `accent-foreground` | the orange of the most important button, and the text on it. White text and one step darker than the logo, in light and in dark mode |
 | `attention`, `attention-text`, `attention-soft`, `attention-line` | the orange of what waits for the person looking: block or dot, text, background, edge |

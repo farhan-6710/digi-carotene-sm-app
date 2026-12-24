@@ -8,8 +8,8 @@ const BLOCK_CLASS = "h-[9px] w-[17px] first:rounded-l-full last:rounded-r-full";
 // isWaiting marks the next one as waiting for somebody else. Without `steps` it shows a dot, coloured when isOn.
 // needsYou: it waits for the person who is looking. Only that is orange
 export function StatusLabel({ label, steps, done = 0, isWaiting, isOn, needsYou, className }) {
-  const nextBlockClass = needsYou ? "bg-attention" : isWaiting ? "bg-brand/45" : "bg-track";
-  const dotClass = needsYou ? "bg-attention" : isOn ? "bg-brand" : "bg-muted-foreground/50";
+  const nextBlockClass = needsYou ? "bg-attention" : isWaiting ? "bg-primary/45" : "bg-track";
+  const dotClass = needsYou ? "bg-attention" : isOn ? "bg-primary" : "bg-muted-foreground/50";
 
   return (
     <span className={cn("inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm [overflow-wrap:normal]", className)}>
@@ -20,7 +20,7 @@ export function StatusLabel({ label, steps, done = 0, isWaiting, isOn, needsYou,
               key={index}
               className={cn(BLOCK_CLASS, "overflow-hidden", index === Math.floor(done) ? nextBlockClass : "bg-track")}
             >
-              <span className="block h-full bg-brand" style={{ width: `${Math.min(Math.max(done - index, 0), 1) * 100}%` }} />
+              <span className="block h-full bg-primary" style={{ width: `${Math.min(Math.max(done - index, 0), 1) * 100}%` }} />
             </span>
           ))}
         </span>

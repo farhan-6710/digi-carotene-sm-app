@@ -45,7 +45,7 @@ export function PostResults({ post, username }) {
             <button
               type="button"
               onClick={() => setIsPreviewOpen(true)}
-              className="block w-full cursor-zoom-in rounded-xl raised-card p-2 outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="block w-full cursor-zoom-in rounded-xl raised-card p-2 outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Show the picture larger"
             >
               <PostPicture

@@ -12,7 +12,7 @@ export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, ch
 
   return (
     <li className="group relative flex flex-wrap items-center gap-x-3 gap-y-2.5 py-3 sm:flex-nowrap">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-brand">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-primary">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 wrap-anywhere">

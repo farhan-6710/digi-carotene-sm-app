@@ -45,7 +45,7 @@ export function SubtaskRow({ subtask, path, status }) {
       {tickBox}
       <Link
         to={path}
-        className="group flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="group flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <span className="min-w-0 flex-1 basis-52">
           <span className={cn("block font-medium wrap-anywhere group-hover:underline", isDone && "text-muted-foreground")}>

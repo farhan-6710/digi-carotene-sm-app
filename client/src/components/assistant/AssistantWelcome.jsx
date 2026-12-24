@@ -22,7 +22,7 @@ export function AssistantWelcome({ topic, onAsk }) {
               <button
                 type="button"
                 onClick={() => onAsk(question)}
-                className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-md border bg-card px-3.5 py-2 text-left transition-colors outline-none hover:bg-secondary hover:text-secondary-foreground focus-visible:ring-2 focus-visible:ring-brand"
+                className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-md border bg-card px-3.5 py-2 text-left transition-colors outline-none hover:bg-secondary hover:text-secondary-foreground focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {question}
                 <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

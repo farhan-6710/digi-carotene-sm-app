@@ -47,7 +47,7 @@ export function TodoRow({ todo, onEdit, onDelete }) {
         <button
           type="button"
           onClick={() => onEdit(todo)}
-          className="flex min-h-8.5 min-w-0 flex-1 cursor-pointer flex-col items-start justify-between gap-x-3 gap-y-0.5 rounded-sm py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand sm:flex-row"
+          className="flex min-h-8.5 min-w-0 flex-1 cursor-pointer flex-col items-start justify-between gap-x-3 gap-y-0.5 rounded-sm py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row"
         >
           <span className="min-w-0">
             <span data-done={isTicked} className="done-line wrap-anywhere data-[done=true]:text-muted-foreground">

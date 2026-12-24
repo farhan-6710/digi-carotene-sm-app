@@ -2,8 +2,8 @@ import { lazy, Suspense } from "react";
 
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
-// A page that is only downloaded when it is opened. A spinner shows meanwhile
-export function lazyRoutePage(loader, exportName) {
+// A page for the route tables that is only downloaded when it is opened. A spinner shows meanwhile
+export function lazyPage(loader, exportName) {
   const LazyPage = lazy(() =>
     loader().then((module) => {
       const component = module[exportName];
@@ -14,11 +14,14 @@ export function lazyRoutePage(loader, exportName) {
     }),
   );
 
-  return function LazyRoutePage() {
+  // A component of its own for every page, so the next page starts with the spinner and not with the page before it
+  function PageWithSpinner() {
     return (
       <Suspense fallback={<FullPageSpinner />}>
         <LazyPage />
       </Suspense>
     );
-  };
+  }
+
+  return <PageWithSpinner />;
 }

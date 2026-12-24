@@ -60,7 +60,7 @@ The database enforces `team_members.team_role` on every table (migrations 108 CR
 
 Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Social media and Ads and reads shoot bookings.
 
-Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal, and any old address, leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
+Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
 
 - Assigned project: its `manager_id` or an active seat (`ended_at IS NULL`). Assigned plan: manager, shoot incharge or active seat.
 - A project is also readable (name and details, not its posts) by anyone who can see one of its tasks.

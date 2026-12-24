@@ -47,7 +47,7 @@ export function ContentRow({ content, plan, number, access, onOpen, isSelected, 
           <button
             type="button"
             onClick={onOpen}
-            className="cursor-pointer text-left font-semibold wrap-anywhere outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-brand focus-visible:after:ring-inset"
+            className="cursor-pointer text-left font-semibold wrap-anywhere outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
           >
             {content.item_name}
           </button>

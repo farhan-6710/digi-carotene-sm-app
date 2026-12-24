@@ -39,7 +39,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
                   // The whole row is the link
                   <Link
                     to={`${buildPostDetailPath(post.id)}${search}`}
-                    className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-brand"
+                    className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-primary"
                   >
                     {post.caption}
                   </Link>

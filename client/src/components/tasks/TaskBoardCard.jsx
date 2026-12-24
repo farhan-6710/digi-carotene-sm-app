@@ -29,7 +29,7 @@ export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, chang
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "space-y-2.5 raised-card rounded-lg p-3 transition-colors hover:border-brand",
+        "space-y-2.5 raised-card rounded-lg p-3 transition-colors hover:border-primary",
         isDraggable && "cursor-grab active:cursor-grabbing",
         isMoving && "opacity-60",
       )}
@@ -38,7 +38,7 @@ export function TaskBoardCard({ task, isDraggable, onDragStart, onDragEnd, chang
         <Link
           to={drawerPath(task.key)}
           draggable={false}
-          className="min-w-0 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="min-w-0 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span className="line-clamp-3 font-semibold [overflow-wrap:anywhere]">{task.title}</span>
           <span className="mt-0.5 block text-xs text-muted-foreground max-md:line-clamp-2 md:truncate">{task.projects?.project_name ?? "No project"}</span>

@@ -15,7 +15,7 @@ export function PostsDayPost({ post }) {
     <li>
       <Link
         to={buildPostDetailPath(post.id)}
-        className="flex gap-x-3 gap-y-1 rounded-xl border bg-background px-3 py-2.5 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-brand max-sm:flex-wrap"
+        className="flex gap-x-3 gap-y-1 rounded-xl border bg-background px-3 py-2.5 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary max-sm:flex-wrap"
       >
         <span className="w-18 shrink-0 whitespace-nowrap tabular-nums">{post.to_be_posted_time || "No time"}</span>
         <span className="grid min-w-0 flex-1 gap-1 max-sm:basis-56">

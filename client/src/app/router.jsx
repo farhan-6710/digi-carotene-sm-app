@@ -1,13 +1,13 @@
 import { createBrowserRouter } from "react-router";
 
-import { OldAddressRedirect } from "@/app/routes/OldAddressRedirect";
-import { clientRoutes } from "@/app/routes/clientRoutes";
-import { publicRoutes } from "@/app/routes/publicRoutes";
-import { teamRoutes } from "@/app/routes/teamRoutes";
+import { clientRoutes } from "@/app/routes/client-routes/clientRoutes";
+import { publicRoutes } from "@/app/routes/public-routes/publicRoutes";
+import { teamRoutes } from "@/app/routes/team-routes/teamRoutes";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 
 export const router = createBrowserRouter([
   ...publicRoutes,
   teamRoutes,
   clientRoutes,
-  { path: "*", element: <OldAddressRedirect /> },
+  { path: "*", element: <NotFoundPage /> },
 ]);

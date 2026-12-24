@@ -34,13 +34,13 @@ export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
             aria-pressed={isSelected}
             aria-label={format(day, "EEEE, MMMM d")}
             onClick={() => onSelectDate(day)}
-            className="flex cursor-pointer flex-col items-center gap-1 rounded-lg pt-0.5 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+            className="flex cursor-pointer flex-col items-center gap-1 rounded-lg pt-0.5 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
           >
             <span className="text-xs text-muted-foreground">{format(day, "EEE")}</span>
             <span
               className={cn(
                 "relative isolate grid size-8 place-items-center rounded-full tabular-nums",
-                isToday(day) && !isSelected && "text-primary ring-1 ring-brand",
+                isToday(day) && !isSelected && "text-primary ring-1 ring-primary",
                 isSelected && "text-primary-foreground",
               )}
             >

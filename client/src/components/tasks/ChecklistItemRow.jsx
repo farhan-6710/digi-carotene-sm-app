@@ -81,7 +81,7 @@ export function ChecklistItemRow({
       ) : (
         <button
           type="button" title={canEdit ? "Click to rename" : undefined} disabled={!canChange} onClick={() => setDraft(item.title)}
-          className={cn("min-w-0 flex-1 rounded-md py-1 text-left wrap-anywhere outline-none focus-visible:ring-2 focus-visible:ring-brand", item.is_done && "text-muted-foreground line-through")}
+          className={cn("min-w-0 flex-1 rounded-md py-1 text-left wrap-anywhere outline-none focus-visible:ring-2 focus-visible:ring-primary", item.is_done && "text-muted-foreground line-through")}
         >
           {item.title}
         </button>

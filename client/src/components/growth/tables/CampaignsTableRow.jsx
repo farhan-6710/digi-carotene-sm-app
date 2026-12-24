@@ -44,7 +44,7 @@ export function CampaignsTableRow({ campaign, adAccountId, isGoogle, currencyCod
         <Link
           to={buildCampaignLearningPath(campaign.id, adAccountId)}
           aria-label={`Learning of ${campaign.name}`}
-          className="inline-block rounded-md outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand"
+          className="inline-block rounded-md outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary"
           onClick={stopRowClick}
         >
           <GapLabel status={campaign.gapStatus ?? "not_enough_data"} gap={campaign.gap} />

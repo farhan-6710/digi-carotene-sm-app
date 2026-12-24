@@ -12,21 +12,28 @@ function escapeHtmlAttr(value) {
     .replaceAll('"', "&quot;");
 }
 
+// The %BRAND_…% words in index.html
+const BRAND_WORDS = {
+  LOCALE: BRAND.seo.locale,
+  FAVICON: BRAND.logo.favicon,
+  APPLE_TOUCH_ICON: BRAND.logo.appleTouchIcon,
+  NAME: BRAND.name,
+  TITLE: BRAND.seo.title,
+  DESCRIPTION: BRAND.seo.description,
+  IMAGE_URL: BRAND.siteUrl + BRAND.seo.image.url,
+  IMAGE_TYPE: BRAND.seo.image.type,
+  IMAGE_WIDTH: BRAND.seo.image.width,
+  IMAGE_HEIGHT: BRAND.seo.image.height,
+  IMAGE_ALT: BRAND.seo.image.alt,
+};
+
+// Fills index.html from the brand manifest, before Vite looks for the files that it links to
 function brandIndexHtmlPlugin() {
   return {
     name: "brand-index-html",
-    transformIndexHtml(html) {
-      const { title, description, themeColor, image } = BRAND.seo;
-      return html
-        .replaceAll("%BRAND_SEO_TITLE%", escapeHtmlAttr(title))
-        .replaceAll("%BRAND_SEO_DESCRIPTION%", escapeHtmlAttr(description))
-        .replaceAll("%BRAND_NAME%", escapeHtmlAttr(BRAND.name))
-        .replaceAll("%BRAND_THEME_COLOR%", escapeHtmlAttr(themeColor))
-        .replaceAll("%BRAND_IMAGE_URL%", escapeHtmlAttr(BRAND.siteUrl + image.url))
-        .replaceAll("%BRAND_IMAGE_TYPE%", escapeHtmlAttr(image.type))
-        .replaceAll("%BRAND_IMAGE_WIDTH%", escapeHtmlAttr(image.width))
-        .replaceAll("%BRAND_IMAGE_HEIGHT%", escapeHtmlAttr(image.height))
-        .replaceAll("%BRAND_IMAGE_ALT%", escapeHtmlAttr(image.alt));
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) => html.replace(/%BRAND_([A-Z_]+)%/g, (_, word) => escapeHtmlAttr(BRAND_WORDS[word])),
     },
   };
 }
