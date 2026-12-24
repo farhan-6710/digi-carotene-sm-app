@@ -28,7 +28,7 @@ export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, ch
         <p className="mt-0.5 text-xs text-muted-foreground">
           {detail}
           {detail && since ? "\u00a0· " : null}
-          <span className={cn(isLate && "font-semibold text-destructive")}>{since}</span>
+          <span className={cn("inline-block", isLate && "font-semibold text-destructive")}>{since}</span>
         </p>
       </div>
       {action ? (
