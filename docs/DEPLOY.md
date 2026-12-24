@@ -117,7 +117,7 @@ Names, purpose and where to get each: [README](../README.md#keys).
 
 Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
 
-During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and into one SQL file that the owner runs once on the live database. Both must give the same database. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
 ### The old tables
 

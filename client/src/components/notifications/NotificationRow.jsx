@@ -22,7 +22,7 @@ export function NotificationRow({ notification, onRead }) {
   );
 
   return (
-    <li className={cn("relative flex items-start gap-3 px-4 py-3.5 hover:bg-muted/60 sm:px-5", isUnread && "bg-secondary/45")}>
+    <li className="relative flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-primary">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>

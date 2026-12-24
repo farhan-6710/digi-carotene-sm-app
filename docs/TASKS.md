@@ -36,13 +36,7 @@ A refactor for simplicity, from the audit of 2026-12-24. In order of priority, o
 
 ## Owner
 
-- [ ] Run the SQL of points 1, 3 and 9, **after** the new code is live: the code from before stops working without these tables. It deletes the old notifications for good. In the project root:
-
-  ```bash
-  psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 -f supabase/update_live_database.sql
-  ```
-
-  Then delete the empty bucket `task-attachments` in Supabase → Storage, and the file `supabase/update_live_database.sql`.
+- [ ] Delete the empty bucket `task-attachments` in Supabase → Storage. Nothing uses it any more.
 - [ ] Later: delete the old tables ([read first](./DEPLOY.md#the-old-tables)). It can't be undone. In the project root:
 
   ```bash
