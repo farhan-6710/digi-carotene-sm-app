@@ -47,13 +47,21 @@ export function useTaskChatView({
   });
 
   const scrolledToUnread = useRef(false);
+  const isAtEnd = useRef(false);
   useEffect(() => {
     const el = messagesContainerRef.current;
     if (!el) return;
     const target = scrollToCommentId && !scrolledToUnread.current ? el.querySelector(`[data-comment-id="${scrollToCommentId}"]`) : null;
     if (target) scrolledToUnread.current = true;
+    isAtEnd.current = !target;
     el.scrollTop = target ? target.offsetTop - el.offsetTop : el.scrollHeight;
   }, [messages, scrollToCommentId]);
+
+  // The titles of tasks in the messages load later and make the chat longer, so go to the end once more
+  useEffect(() => {
+    const el = messagesContainerRef.current;
+    if (el && isAtEnd.current) el.scrollTop = el.scrollHeight;
+  }, [keyInfo]);
 
   useEffect(() => {
     if (!isEditing && !replyingTo) return;

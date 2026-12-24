@@ -22,7 +22,7 @@ export function ClientPostsTableRow({ post }) {
           {[postTypeLabels[post.post_type], post.project_name].filter(Boolean).join(" · ")}
         </p>
       </div>
-      <p>{toDayAndTimeText(getPostDay(post), getPostTime(post))}</p>
+      <p className="max-md:basis-full!">{toDayAndTimeText(getPostDay(post), getPostTime(post))}</p>
       <div>{links.length > 0 ? <PostLinksList links={links} /> : platforms.join(", ") || <EmptyCell />}</div>
       <div>
         <ClientPostStatus post={post} />

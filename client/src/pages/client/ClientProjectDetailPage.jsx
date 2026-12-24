@@ -24,6 +24,7 @@ import { buildPostCards } from "@/utils/projects/projectNumbers";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 
@@ -72,18 +73,25 @@ export function ClientProjectDetailPage() {
       <PageHeader
         heading={project.project_name}
         back={back}
+        oneSmallAction
         actions={
           <>
             <ProjectGrowthNavButtons
               contentPerformanceHref={contentPerformanceHref}
               campaignAnalyticsHref={campaignAnalyticsHref}
             />
-            <PeriodPicker {...periodProps} size="default" />
+            <div className="max-sm:hidden">
+              <PeriodPicker {...periodProps} size="default" />
+            </div>
           </>
         }
       />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <ProjectFacts project={project} teamMembers={teamMembers} />
+      {/* On a phone the period does not fit beside the title, so it stands above the numbers it changes */}
+      <FadeIn className="sm:hidden">
+        <PeriodPicker {...periodProps} size="default" />
+      </FadeIn>
       <StatsCards cards={buildPostCards(dateFilteredPosts)} />
       <ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />
       <ClientProjectTasksSection projectId={project.id} />

@@ -34,12 +34,12 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
               {isFacebook ? null : <PostPicture src={post.postThumbnail} className="size-11" />}
               <div className="min-w-0 flex-1">
                 {isFacebook ? (
-                  <p className="line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
+                  <p className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
                 ) : (
                   // The whole row is the link
                   <Link
                     to={`${buildPostDetailPath(post.id)}${search}`}
-                    className="line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-brand"
+                    className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-brand"
                   >
                     {post.caption}
                   </Link>
