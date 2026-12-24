@@ -40,9 +40,12 @@ export const SALES_TONE_VALUE_CLASS = {
 export const SALES_KPI_GRID_CLASS =
   "grid grid-cols-2 gap-px overflow-hidden raised-card [--face:var(--border)] md:grid-cols-3 xl:grid-cols-6";
 
-export const SALES_TABLE_CLASS = "w-full min-w-[560px] text-sm";
-export const SALES_TH_CLASS = "px-3 py-2 text-right text-xs font-semibold text-muted-foreground first:text-left";
-export const SALES_TD_CLASS = "px-3 py-2.5 text-right tabular-nums first:text-left";
+// On a phone the first column stands still while the numbers scroll sideways
+const SALES_NAME_COLUMN_CLASS =
+  "first:text-left max-sm:first:sticky max-sm:first:left-0 max-sm:first:min-w-24 max-sm:first:bg-card max-sm:first:pl-0";
+export const SALES_TABLE_CLASS = "w-full min-w-[480px] text-sm sm:min-w-[560px]";
+export const SALES_TH_CLASS = `px-2 py-2 text-right text-xs font-semibold text-muted-foreground sm:px-3 ${SALES_NAME_COLUMN_CLASS}`;
+export const SALES_TD_CLASS = `px-2 py-2.5 text-right tabular-nums sm:px-3 ${SALES_NAME_COLUMN_CLASS}`;
 export const SALES_NUMBER_LINK_CLASS = "font-medium text-foreground hover:text-primary hover:underline";
 
 export const ACTIVITY_GRAINS = [

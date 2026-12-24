@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { getDayOfYear } from "date-fns";
 
 import { weekdayLabels, SESSION_CELL_SIZE_CLASS } from "@/constants/analytics/sessionActivity";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -8,6 +9,12 @@ import {
   postActivityLevelClasses,
 } from "@/utils/analytics/postActivityLevels";
 import { SessionActivityLegend } from "@/components/analytics/SessionActivityLegend";
+
+// On a phone only a part of the year fits, so the graph starts with the weeks before today, not with January
+function showThisMonth(graph) {
+  if (!graph || !window.matchMedia("(width < 40rem)").matches) return;
+  graph.scrollLeft = (getDayOfYear(new Date()) / 365) * graph.scrollWidth - graph.clientWidth + 40;
+}
 
 function ActivityCell({ day }) {
   if (!day) {
@@ -36,7 +43,7 @@ export function SessionActivityGraph({ posts }) {
   const weekCount = weeks.length;
 
   return (
-    <FadeIn className="raised-card p-6">
+    <FadeIn className="raised-card p-4 sm:p-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="section-title">
@@ -51,7 +58,7 @@ export function SessionActivityGraph({ posts }) {
         </p>
       </div>
 
-      <div className="overflow-x-auto pb-2">
+      <div ref={showThisMonth} className="overflow-x-auto pb-2">
         <div className="inline-flex min-w-max flex-col gap-2">
           <div
             className="grid w-max gap-1"

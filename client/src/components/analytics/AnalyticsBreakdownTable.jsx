@@ -30,7 +30,7 @@ export function AnalyticsBreakdownTable({
             index === 0 && "bg-primary/5",
           )}
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+          <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap!">
             <span
               className={cn(
                 "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
@@ -42,9 +42,9 @@ export function AnalyticsBreakdownTable({
               {index + 1}
             </span>
             <span className="min-w-0">
-              <span className="block truncate">{row.name}</span>
+              <span className="block md:truncate">{row.name}</span>
               {row.meta ? (
-                <span className="block truncate text-xs font-normal text-muted-foreground">
+                <span className="block text-xs font-normal md:truncate text-muted-foreground">
                   {row.meta}
                 </span>
               ) : null}

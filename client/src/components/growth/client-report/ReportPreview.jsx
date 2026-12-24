@@ -49,15 +49,15 @@ export function ReportPreview({ client, accounts, from, to }) {
 
   return (
     <FadeIn as="section" aria-label="What is in the report" className="min-w-0 raised-card">
-      <div className="flex items-start justify-between gap-3 border-b px-4 py-4 sm:px-5">
+      <div className="flex items-start justify-between gap-3 border-b max-sm:flex-col max-sm:items-stretch px-4 py-4 sm:px-5">
         <div className="min-w-0">
           <h2 className="section-title break-words">{client.name}</h2>
           <p className="text-sm text-muted-foreground">{formatReportPeriod(from, to)}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-sm:*:flex-1">
           <Button type="button" variant="outline" disabled={Boolean(problem)} onClick={() => setIsSendOpen(true)}>
-            <Mail aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">Send by email</span>
+            <Mail className="max-sm:hidden" aria-hidden="true" />
+            Send by email
           </Button>
           <Button type="button" variant="accent" disabled={Boolean(problem) || download.isPending} onClick={() => download.mutate()}>
             {download.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Download aria-hidden="true" />}

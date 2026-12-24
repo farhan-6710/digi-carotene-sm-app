@@ -58,13 +58,19 @@ export function ClientsReportPage() {
   const shownPosts = posts.data?.filter((post) => statuses.length === 0 || statuses.includes(post.status));
   const summaries = shownPosts && buildClientReportSummaries(shownPosts);
 
+  const periodPicker = (
+    <PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />
+  );
+
   return (
     <PageLayout
       heading="Reports"
       description="View client post activity for any date range. Results are sorted by clients with the most posted content first."
       tabs={<ReportsTabs activeId="clients" />}
-      actions={<PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />}
+      actions={<div className="max-sm:hidden">{periodPicker}</div>}
     >
+      {/* On a phone the period stands below the tabs, as on Sales: long dates beside the title would push the tabs down */}
+      <div className="sm:hidden">{periodPicker}</div>
       <StatsCards cards={buildReportStatCards(summaries, formatReportRange(range))} isLoading={posts.isLoading} />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}

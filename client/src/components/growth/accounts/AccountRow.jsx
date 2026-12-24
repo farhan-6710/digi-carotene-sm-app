@@ -34,11 +34,13 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
           </div>
         </div>
       </div>
-      <div className={cn("wrap-anywhere", !clientName && "text-muted-foreground")}>{clientName ?? "No client"}</div>
-      <div>
+      {/* On a phone an account with a problem has a row for each, so its button fits beside the problem */}
+      <div className={cn("wrap-anywhere", problem && "max-md:basis-full!", !clientName && "text-muted-foreground")}>{clientName ?? "No client"}</div>
+      <div className={cn(problem && "max-md:basis-full!")}>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div>
+          <div className="max-md:min-w-0 max-md:flex-1">
             <StatusLabel
+              className="max-md:flex-nowrap"
               label={problem?.label ?? (isOff ? "Not active" : getNumbersText(account))}
               isOn={!isOff}
               needsYou={Boolean(problem)}
