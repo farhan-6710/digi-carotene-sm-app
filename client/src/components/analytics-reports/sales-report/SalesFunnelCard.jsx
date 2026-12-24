@@ -29,7 +29,8 @@ export function SalesFunnelCard({ metrics, scope }) {
             </div>
             <span className="flex w-16 items-baseline justify-end gap-1.5 sm:w-24 sm:gap-2">
               <Link
-                to={buildSalesLeadsLink(scope, { stages: SALES_FUNNEL_STAGES.slice(index), dateField: "created" })}
+                // The first step counts every lead of the period, lost ones too, so its list has no stage
+                to={buildSalesLeadsLink(scope, { stages: index === 0 ? [] : SALES_FUNNEL_STAGES.slice(index), dateField: "created" })}
                 className="font-semibold text-foreground hover:text-primary hover:underline"
               >
                 {step.count}

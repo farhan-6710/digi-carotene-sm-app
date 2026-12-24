@@ -1,5 +1,7 @@
-import { OWNER_ME } from "@/constants/crm/leadList";
+import { LEAD_NO_SOURCE, OWNER_ME } from "@/constants/crm/leadList";
+import { readLeadDateRange } from "@/utils/crm/leadDateRange";
 import { isClosedStage } from "@/utils/crm/leadStageUtils";
+import { isInPeriod } from "@/utils/crm/salesPeriodUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const DAY_MS = 86_400_000;
@@ -26,8 +28,10 @@ export function datePresetStart(preset, now) {
   return istDayStart(now, 1 - ist.getUTCDate());
 }
 
-function inPreset(iso, preset, now) {
-  const start = datePresetStart(preset, now);
+function matchesDate(iso, filter, now) {
+  const range = readLeadDateRange(filter);
+  if (range) return isInPeriod(iso, range);
+  const start = datePresetStart(filter, now);
   if (!start) return true;
   return iso !== null && new Date(iso).getTime() >= start.getTime();
 }
@@ -54,12 +58,12 @@ export function filterLeads(leads, filters, meId, now = new Date()) {
     (lead) =>
       anyOf(filters.stages, lead.stage) &&
       anyOf(owners, lead.owner_id) &&
-      anyOf(filters.sources, lead.source) &&
+      anyOf(filters.sources, lead.source ?? LEAD_NO_SOURCE) &&
       anyOf(filters.industries, lead.industry) &&
       (filters.services.length === 0 ||
         lead.service_interest.some((key) => filters.services.includes(key))) &&
-      inPreset(lead.created_at, filters.created, now) &&
-      inPreset(lead.stage_changed_at, filters.moved, now) &&
+      matchesDate(lead.created_at, filters.created, now) &&
+      matchesDate(lead.stage_changed_at, filters.moved, now) &&
       matchesFollowUp(lead, filters.followUp, now) &&
       matchesTableSearch(filters.q, [
         lead.name,

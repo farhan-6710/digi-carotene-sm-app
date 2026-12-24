@@ -43,7 +43,6 @@ export function SalesReportPage() {
     void members.reload();
   };
 
-  const isThisMonth = period.period === "this_month";
   const sourceOptions = config.picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
   return (
@@ -89,7 +88,7 @@ export function SalesReportPage() {
             to see sales numbers here.
           </FadeIn>
         ) : (
-          <SalesNumbers overview={overview.data} scope={{ filters, period: range, isThisMonth }} members={members} />
+          <SalesNumbers overview={overview.data} scope={{ filters, period: range }} members={members} />
         )}
     </PageLayout>
   );

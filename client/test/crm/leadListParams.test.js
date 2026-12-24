@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { pageFromParams, savedViewQuery, withLeadFilters } from "@/utils/crm/leadListParams";
+import { pageFromParams, parseLeadFilters, savedViewQuery, withLeadFilters } from "@/utils/crm/leadListParams";
 
 const params = (query) => new URLSearchParams(query);
 
@@ -15,5 +15,10 @@ describe("the leads list in the address", () => {
 
   test("a saved view keeps the filters, not the page or the open column of the board", () => {
     expect(savedViewQuery(params("stage=new&page=2&column=won&closed=1&deleted=1"))).toBe("stage=new");
+  });
+
+  test("exact dates stay when another filter changes, wrong dates count as all time", () => {
+    expect(withLeadFilters(params("created=2026-11-01_2026-11-30"), { stages: ["won"] }).get("created")).toBe("2026-11-01_2026-11-30");
+    expect(["2026-13-01_2026-11-30", "2026-11-01", "abc"].map((created) => parseLeadFilters(params(`created=${created}`)).created)).toEqual(["all", "all", "all"]);
   });
 });

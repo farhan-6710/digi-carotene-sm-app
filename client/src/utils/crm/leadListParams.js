@@ -7,6 +7,7 @@ import {
   LEAD_PARAM,
   LEAD_SORT_KEYS,
 } from "@/constants/crm/leadList";
+import { readLeadDateRange } from "@/utils/crm/leadDateRange";
 
 function list(params, key) {
   return (params.get(key) ?? "")
@@ -17,6 +18,11 @@ function list(params, key) {
 
 function oneOf(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
+}
+
+// A quick choice such as "this_month", or the exact dates that a number of the sales report sends
+function dateFilter(value) {
+  return readLeadDateRange(value) ? value : oneOf(value, LEAD_DATE_PRESETS, "all");
 }
 
 // URL query → filters. Unknown values fall back to defaults
@@ -31,8 +37,8 @@ export function parseLeadFilters(params) {
     sources: list(params, LEAD_PARAM.SOURCE),
     industries: list(params, LEAD_PARAM.INDUSTRY),
     services: list(params, LEAD_PARAM.SERVICE),
-    created: oneOf(params.get(LEAD_PARAM.CREATED), LEAD_DATE_PRESETS, d.created),
-    moved: oneOf(params.get(LEAD_PARAM.MOVED), LEAD_DATE_PRESETS, d.moved),
+    created: dateFilter(params.get(LEAD_PARAM.CREATED)),
+    moved: dateFilter(params.get(LEAD_PARAM.MOVED)),
     followUp: oneOf(params.get(LEAD_PARAM.FOLLOW_UP), LEAD_FOLLOW_UP_FILTER_OPTIONS, d.followUp),
     sort: oneOf(params.get(LEAD_PARAM.SORT), LEAD_SORT_KEYS, d.sort),
     dir: params.get(LEAD_PARAM.DIR) === "asc" ? "asc" : "desc",
