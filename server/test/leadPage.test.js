@@ -5,9 +5,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const token = await makeToken();
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 const NOTE_ID = "33333333-3333-4333-8333-333333333333";
-const LEADS = "/rest/v1/leads";
-const NOTES = "/rest/v1/lead_notes";
-const FOLLOW_UPS = "/rest/v1/lead_follow_ups";
+const LEADS = "/rest/v1/dc_leads";
+const NOTES = "/rest/v1/dc_lead_notes";
+const FOLLOW_UPS = "/rest/v1/dc_lead_follow_ups";
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const NOT_ALLOWED = [403, { code: "42501", message: "row level security", details: null, hint: null }];
 
@@ -23,7 +23,6 @@ describe("one lead", () => {
     expect((await send("GET", `/leads/${LEAD_ID}`, { token })).json()).toEqual({
       lead: LEAD,
       notes: [{ id: NOTE_ID, body: "Hi" }],
-      attachments: [],
       follow_ups: [],
       tasks: [],
       meetings: [],
@@ -31,7 +30,7 @@ describe("one lead", () => {
       stage_history: [],
       audit: [],
     });
-    const audit = calls.find((call) => call.path.startsWith("/rest/v1/audit_log"));
+    const audit = calls.find((call) => call.path.startsWith("/rest/v1/dc_audit_log"));
     expect(params(audit).get("entity_id")).toBe(`eq.${LEAD_ID}`);
     expect(params(audit).get("limit")).toBe("500");
   });
@@ -41,7 +40,7 @@ describe("one lead", () => {
     const page = Array.from({ length: 1000 }, (_, index) => ({ id: index }));
     const fakeFetch = globalThis.fetch;
     globalThis.fetch = (input, options) =>
-      String(input).includes("lead_notes") && String(input).includes("offset=0")
+      String(input).includes("dc_lead_notes") && String(input).includes("offset=0")
         ? Response.json(page)
         : fakeFetch(input, options);
     expect((await send("GET", `/leads/${LEAD_ID}`, { token })).json().notes).toHaveLength(1000);
@@ -58,7 +57,7 @@ describe("one lead", () => {
   test("is an error, not a 404, when one part fails to load", async () => {
     fakeSupabase({
       [LEADS]: [200, LEAD],
-      "/rest/v1/lead_calls": [500, { code: "XX000", message: "secret", details: null }],
+      "/rest/v1/dc_lead_calls": [500, { code: "XX000", message: "secret", details: null }],
       "/rest/v1/": [200, []],
     });
     const answer = await send("GET", `/leads/${LEAD_ID}`, { token });

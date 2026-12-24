@@ -5,10 +5,10 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, OTHER, TASK, COMMENT, FILE] = ["a1", "a2", "b1", "c1", "f1"].map(id);
-const FILES = "/rest/v1/task_attachments";
-const COMMENTS = "/rest/v1/task_comments";
-const PROFILES = "/rest/v1/profiles";
-const TASKS = "/rest/v1/tasks";
+const FILES = "/rest/v1/dc_task_attachments";
+const COMMENTS = "/rest/v1/dc_task_comments";
+const PROFILES = "/rest/v1/dc_profiles";
+const TASKS = "/rest/v1/dc_tasks";
 const UPLOAD = "/storage/v1/object/upload/sign/task-attachments/";
 const LINK = "/storage/v1/object/sign/task-attachments/";
 const MAX_BYTES = 50 * 1024 * 1024;

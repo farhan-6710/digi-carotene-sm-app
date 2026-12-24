@@ -12,7 +12,7 @@ export async function inviteClient(req, res) {
   if (!isAdminOrManager(member)) return res.status(403).json({ error: "You don't have permission to do that." });
 
   const { data: client } = await res.locals.supabase
-    .from("clients")
+    .from("dc_clients")
     .select("email, is_active")
     .eq("id", req.params.id)
     .maybeSingle()

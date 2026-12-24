@@ -6,7 +6,7 @@ import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 
 // One task in the list on a phone: the title, the project and people, then the due date and status
 export function TaskPhoneCard({ task, project, checkbox, menu }) {
-  const people = formatAssigneeLabel(task.assignees, { member: task.assigned_to, client: task.client }, { empty: "Nobody" });
+  const people = formatAssigneeLabel(task.assignees, { empty: "Nobody" });
 
   return (
     <div className="flex items-start gap-3 md:hidden">

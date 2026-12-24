@@ -12,7 +12,7 @@ export const toFollowUpColumns = ({ date, time, note }) => ({
 // False when the follow-up is there, but the user may not change it
 export async function saveNextFollowUp(supabase, leadId, followUp) {
   const { data: pending } = await supabase
-    .from("lead_follow_ups")
+    .from("dc_lead_follow_ups")
     .select("id")
     .eq("lead_id", leadId)
     .eq("status", "pending")
@@ -24,14 +24,14 @@ export async function saveNextFollowUp(supabase, leadId, followUp) {
   const columns = toFollowUpColumns(followUp);
   if (!pending.length) {
     await supabase
-      .from("lead_follow_ups")
+      .from("dc_lead_follow_ups")
       .insert({ ...columns, lead_id: leadId, status: "pending" })
       .throwOnError();
     return true;
   }
 
   const { data } = await supabase
-    .from("lead_follow_ups")
+    .from("dc_lead_follow_ups")
     .update(columns)
     .eq("id", pending[0].id)
     .select("id")

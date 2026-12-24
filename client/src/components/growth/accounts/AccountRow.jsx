@@ -16,8 +16,6 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
   const Icon = ACCOUNT_ICON[platform];
   const problemId = getAccountProblem(account);
   const problem = ACCOUNT_PROBLEMS[problemId];
-  // Only social media accounts can be switched off
-  const isOff = account.is_active === false;
 
   return (
     <div className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", ACCOUNTS_GRID_CLASS)}>
@@ -41,8 +39,8 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
           <div className="max-md:min-w-0 max-md:flex-1">
             <StatusLabel
               className="max-md:flex-nowrap"
-              label={problem?.label ?? (isOff ? "Not active" : getNumbersText(account))}
-              isOn={!isOff}
+              label={problem?.label ?? getNumbersText(account)}
+              isOn
               needsYou={Boolean(problem)}
             />
             {problem ? (

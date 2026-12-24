@@ -11,7 +11,7 @@ export async function listAdsets({ supabase, paths }, args) {
   const problem = findAdProblem({ adAccountId });
   if (problem) return { error: problem };
 
-  const query = supabase.from("growth_ad_adsets").select("adset_id, adset_name, status");
+  const query = supabase.from("dc_growth_adsets").select("adset_id, adset_name, status");
   const filters = { ad_account_id: adAccountId, campaign_id: campaignId };
   const adsets = await getAllRows(query.match(filters).order("adset_name").order("id"));
   return {
@@ -59,7 +59,7 @@ export async function listAds({ supabase }, args) {
   const problem = findAdProblem({ adAccountId });
   if (problem) return { error: problem };
 
-  const query = supabase.from("growth_ad_ad").select("ad_id, campaign_id, ad_name, status");
+  const query = supabase.from("dc_growth_ads").select("ad_id, campaign_id, ad_name, status");
   const filters = { ad_account_id: adAccountId, adset_id: adsetId };
   const ads = await getAllRows(query.match(filters).order("ad_name").order("id"));
   return {

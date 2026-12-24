@@ -12,7 +12,7 @@ export async function getCampaigns(req, res) {
 
   const { supabase } = res.locals;
   const { data: account } = await supabase
-    .from("growth_ad_accounts")
+    .from("dc_growth_ad_accounts")
     .select("id")
     .eq("id", ad_account_id)
     .maybeSingle()
@@ -31,7 +31,7 @@ export async function getCampaign(req, res) {
 
   const [campaign_days, adsets, adset_days, neighbors] = await Promise.all([
     getDays(supabase, CAMPAIGN_DAYS, filters, { newestFirst: true }),
-    getAllRows(supabase.from("growth_ad_adsets").select("adset_id, adset_name, status").match(filters).order("id")),
+    getAllRows(supabase.from("dc_growth_adsets").select("adset_id, adset_name, status").match(filters).order("id")),
     getDays(supabase, ADSET_DAYS, filters),
     getSpendNeighbors(supabase, {
       table: CAMPAIGN_DAYS.table,

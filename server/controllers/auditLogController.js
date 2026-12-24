@@ -3,7 +3,7 @@ import { isDate } from "../lib/dates";
 import { getTeamMember } from "../lib/signedInUser";
 
 const COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,
-  actor:team_members!actor_id ( id, member_name )`;
+  actor:dc_team_members!actor_id ( id, member_name )`;
 const PAGE_SIZE = 25;
 
 // Keep only the rows that match the filters of the address. The days are days in India
@@ -39,7 +39,7 @@ export async function getAuditLog(req, res) {
   // It asks for one row too, because a count without rows would hide why a filter was refused
   const { supabase } = res.locals;
   const { count } = await filterRows(
-    supabase.from("audit_log").select("id", { count: "exact" }),
+    supabase.from("dc_audit_log").select("id", { count: "exact" }),
     req.query,
   )
     .limit(1)
@@ -48,7 +48,7 @@ export async function getAuditLog(req, res) {
   const askedPage = Math.max(0, Math.floor(Number(req.query.page)) || 0);
   const page = Math.min(askedPage, page_count - 1);
 
-  const { data: rows } = await filterRows(supabase.from("audit_log").select(COLUMNS), req.query)
+  const { data: rows } = await filterRows(supabase.from("dc_audit_log").select(COLUMNS), req.query)
     .order("created_at", { ascending: false })
     .order("id")
     .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
@@ -56,8 +56,8 @@ export async function getAuditLog(req, res) {
 
   // Add the name of the lead or client. A record that is gone has none
   const [leadNames, clientNames] = await Promise.all([
-    getNames(supabase, rows, { type: "lead", table: "leads", column: "name" }),
-    getNames(supabase, rows, { type: "client", table: "clients", column: "client_name" }),
+    getNames(supabase, rows, { type: "lead", table: "dc_leads", column: "name" }),
+    getNames(supabase, rows, { type: "client", table: "dc_clients", column: "client_name" }),
   ]);
   const names = new Map([...leadNames, ...clientNames]);
   res.json({

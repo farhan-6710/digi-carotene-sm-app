@@ -64,8 +64,8 @@ function toColumns(settings) {
 export async function getCrmSettings(_req, res) {
   const { supabase } = res.locals;
   const [settings, picklists] = await Promise.all([
-    supabase.from("crm_settings").select(COLUMNS).maybeSingle().throwOnError(),
-    getAllRows(supabase.from("crm_picklists").select(PICKLIST_COLUMNS).order("sort_order").order("id")),
+    supabase.from("dc_crm_settings").select(COLUMNS).maybeSingle().throwOnError(),
+    getAllRows(supabase.from("dc_crm_picklists").select(PICKLIST_COLUMNS).order("sort_order").order("id")),
   ]);
   res.json({ settings: settings.data, picklists });
 }
@@ -76,7 +76,7 @@ export async function updateCrmSettings(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { data } = await res.locals.supabase
-    .from("crm_settings")
+    .from("dc_crm_settings")
     .update(toColumns(req.body))
     .eq("id", true)
     .select(COLUMNS)

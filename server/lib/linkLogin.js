@@ -3,6 +3,6 @@
 export async function linkLogin(supabase, email) {
   if (!email) return;
 
-  const { error } = await supabase.rpc("link_profile_by_email", { lookup_email: email });
+  const { error } = await supabase.rpc("dc_link_profile_by_email", { lookup_email: email });
   if (error) console.error(`Could not link a login: ${error.code} ${error.message}`);
 }

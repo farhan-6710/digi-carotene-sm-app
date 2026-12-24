@@ -17,10 +17,10 @@ describe("the search in the header", () => {
 
   test("finds tasks, people, projects with their kind, clients and leads", async () => {
     fakeSupabase({
-      "/rest/v1/tasks": [200, [{ id: "t", key: "DC-1", title: "Site", status: "todo" }]],
-      "/rest/v1/dev_projects": [200, [{ id: "p", project_name: "Site" }]],
-      "/rest/v1/clients": [200, [{ id: "c", client_name: "Site Co" }]],
-      "/rest/v1/leads": [200, [{ id: "l", name: "Asha", company: "Site Ltd" }]],
+      "/rest/v1/dc_tasks": [200, [{ id: "t", key: "DC-1", title: "Site", status: "todo" }]],
+      "/rest/v1/dc_dev_projects": [200, [{ id: "p", project_name: "Site" }]],
+      "/rest/v1/dc_clients": [200, [{ id: "c", client_name: "Site Co" }]],
+      "/rest/v1/dc_leads": [200, [{ id: "l", name: "Asha", company: "Site Ltd" }]],
       "/rest/v1/": [200, []],
     });
     expect((await search("site")).json()).toEqual({
@@ -32,20 +32,20 @@ describe("the search in the header", () => {
     });
   });
 
-  test("leaves out deleted tasks and leads, and asks only for the columns of the list", async () => {
+  test("leaves out deleted leads, and asks only for the columns of the list", async () => {
     const calls = fakeSupabase({ "/rest/v1/": [200, []] });
     await search("site");
-    expect([callTo(calls, "tasks").get("deleted_at"), callTo(calls, "tasks").get("limit")]).toEqual(["is.null", "8"]);
-    expect([callTo(calls, "leads").get("deleted_at"), callTo(calls, "leads").get("select")]).toEqual(["is.null", "id,name,company"]);
-    expect(callTo(calls, "clients").get("select")).toBe("id,client_name");
+    expect(callTo(calls, "dc_tasks").get("limit")).toBe("8");
+    expect([callTo(calls, "dc_leads").get("deleted_at"), callTo(calls, "dc_leads").get("select")]).toEqual(["is.null", "id,name,company"]);
+    expect(callTo(calls, "dc_clients").get("select")).toBe("id,client_name");
   });
 
   test("searches with the login of the user, so the database decides what they may see", async () => {
     const calls = fakeSupabase({ "/rest/v1/": [200, []] });
     await search("site");
     expect(calls.map((call) => call.path.split("?")[0]).sort()).toEqual([
-      "/rest/v1/clients", "/rest/v1/dev_projects", "/rest/v1/leads", "/rest/v1/other_projects", "/rest/v1/sm_projects",
-      "/rest/v1/tasks", "/rest/v1/team_members",
+      "/rest/v1/dc_clients", "/rest/v1/dc_dev_projects", "/rest/v1/dc_leads", "/rest/v1/dc_other_projects", "/rest/v1/dc_sm_projects",
+      "/rest/v1/dc_tasks", "/rest/v1/dc_team_members",
     ]);
   });
 
@@ -53,11 +53,11 @@ describe("the search in the header", () => {
     const calls = fakeSupabase({ "/rest/v1/": [200, []] });
     await search('a%b_c\\,(d)*"e');
     const pattern = "%a b\\_c d e%";
-    expect(callTo(calls, "tasks").get("or")).toBe(
+    expect(callTo(calls, "dc_tasks").get("or")).toBe(
       `(key.ilike.${pattern},title.ilike.${pattern},description.ilike.${pattern})`,
     );
-    expect(callTo(calls, "clients").get("or")).toBe(`(client_name.ilike.${pattern},primary_contact_name.ilike.${pattern})`);
-    expect(callTo(calls, "leads").get("or")).toBe(`(name.ilike.${pattern},company.ilike.${pattern})`);
+    expect(callTo(calls, "dc_clients").get("or")).toBe(`(client_name.ilike.${pattern},primary_contact_name.ilike.${pattern})`);
+    expect(callTo(calls, "dc_leads").get("or")).toBe(`(name.ilike.${pattern},company.ilike.${pattern})`);
   });
 
   test("too little text finds nothing and asks nothing", async () => {

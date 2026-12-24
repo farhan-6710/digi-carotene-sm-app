@@ -4,9 +4,8 @@ import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUt
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import {
   assigneeKeysFrom,
-  parseAssigneeKeys,
   followerKeysFromTask,
-  parseFollowerKeys,
+  parseTeamMemberKeys,
 } from "@/utils/tasks/taskAssigneeUtils";
 import { toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
 
@@ -33,7 +32,7 @@ export function taskToFormValues(task) {
 
   return {
     projectKey,
-    assigneeKeys: assigneeKeysFrom(task.assignees, task.assigned_to_team_member_id, task.client_id),
+    assigneeKeys: assigneeKeysFrom(task.assignees),
     version: task.version,
     clientVisible: task.client_visible,
     type: task.type,
@@ -74,8 +73,8 @@ export function toTaskData(values) {
   if (!projectIds) return { ok: false, error: "Select a project." };
   if (!values.title.trim()) return { ok: false, error: "Enter a title." };
 
-  const { teamMemberIds, clientIds } = parseAssigneeKeys(values.assigneeKeys);
-  if (teamMemberIds.length === 0 && clientIds.length === 0) {
+  const assigneeIds = parseTeamMemberKeys(values.assigneeKeys);
+  if (assigneeIds.length === 0) {
     return { ok: false, error: "Assign to at least one teammate." };
   }
 
@@ -89,9 +88,8 @@ export function toTaskData(values) {
       ...toTaskDueColumns(eta.date, eta.time),
       title: values.title.trim(),
       description: values.description,
-      assignee_ids: teamMemberIds,
-      client_assignee_ids: clientIds,
-      follower_ids: parseFollowerKeys(values.followerKeys.filter((key) => !values.assigneeKeys.includes(key))),
+      assignee_ids: assigneeIds,
+      follower_ids: parseTeamMemberKeys(values.followerKeys.filter((key) => !values.assigneeKeys.includes(key))),
       priority: values.priority,
       client_visible: values.clientVisible,
       type: values.type,

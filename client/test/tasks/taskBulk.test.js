@@ -16,7 +16,7 @@ const task = (id, status, assigneeId = "me") =>
     reviewer_id: null,
     created_by_team_member_id: "raiser",
     projects: null,
-    assignees: [{ team_member_id: assigneeId, client_id: null, team_member: null, client: null }],
+    assignees: [{ team_member_id: assigneeId, team_member: null }],
   });
 
 const viewer = { teamMemberId: "me", isAdminOrManager: false };

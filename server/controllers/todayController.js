@@ -4,14 +4,14 @@ import { getOwnProjectIds } from "../lib/postProjects";
 import { toClock } from "../lib/shootSlots";
 
 const POST_COLUMNS = `id, project_id, post_title, status, to_be_posted_date, to_be_posted_time,
-  projects:sm_projects ( project_name, clients ( client_name ) )`;
+  projects:dc_sm_projects ( project_name, clients:dc_clients ( client_name ) )`;
 
 // Only the contents that are still open: the shoot is not completed yet
-const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients ( client_name ),
-  contents:production_plan_items ( id, manager_approval, shoot_incharge_approval, client_approval )`;
+const PLAN_COLUMNS = `id, plan_name, shoot_date, shoot_incharge_id, clients:dc_clients ( client_name ),
+  contents:dc_production_plan_items ( id, manager_approval, shoot_incharge_approval, client_approval )`;
 
 const SHOOT_COLUMNS = `id, client_id, start_time, end_time, notes, status, production_plan_id,
-  clients ( client_name ), production_plans ( plan_name )`;
+  clients:dc_clients ( client_name ), production_plans:dc_production_plans ( plan_name )`;
 
 // Get the user's own posts for the Dashboard: those planned for today, the older ones that are still not posted,
 // and those with suggested changes. All for an admin, else those of the projects they manage or work on
@@ -22,7 +22,7 @@ export async function getTodaysPosts(_req, res) {
 
   const today = dateInIndia();
   const query = res.locals.supabase
-    .from("posts")
+    .from("dc_posts")
     .select(POST_COLUMNS)
     .or(
       `to_be_posted_date.eq.${today},and(to_be_posted_date.lt.${today},status.neq.posted),status.eq.changes_suggested`,
@@ -44,7 +44,7 @@ export async function getTodaysPosts(_req, res) {
 // Row level security picks the user's own: all for an admin, else those they manage, shoot or work on
 export async function getTodaysPlans(_req, res) {
   const query = res.locals.supabase
-    .from("production_plans")
+    .from("dc_production_plans")
     .select(PLAN_COLUMNS)
     .eq("contents.shoot_completed", false)
     .is("contents.moved_to_post_id", null)
@@ -61,7 +61,7 @@ export async function getTodaysPlans(_req, res) {
 
 // The ids of the clients of these projects
 async function getClientIds(supabase, projectIds) {
-  const { data } = await supabase.from("sm_projects").select("client_id").in("id", projectIds).throwOnError();
+  const { data } = await supabase.from("dc_sm_projects").select("client_id").in("id", projectIds).throwOnError();
   return data.map((project) => project.client_id);
 }
 
@@ -70,7 +70,7 @@ async function getClientIds(supabase, projectIds) {
 export async function getTodaysShoots(_req, res) {
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("shoot_bookings")
+    .from("dc_shoot_bookings")
     .select(SHOOT_COLUMNS)
     .eq("shoot_date", dateInIndia())
     .neq("status", "cancelled")

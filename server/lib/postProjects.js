@@ -1,10 +1,11 @@
 import { isOwnProject, withTeamMemberIds } from "./projectTeam";
 import { getTeamMember } from "./signedInUser";
 
-const COLUMNS = `id, project_name, client_id, manager_id, clients ( client_name ), team:sm_project_team_members ( member_id )`;
+const COLUMNS = `id, project_name, client_id, manager_id, clients:dc_clients ( client_name ),
+  team:dc_sm_project_team_members ( member_id )`;
 
 // Projects with their active team
-const selectProjects = (supabase) => supabase.from("sm_projects").select(COLUMNS).is("team.ended_at", null);
+const selectProjects = (supabase) => supabase.from("dc_sm_projects").select(COLUMNS).is("team.ended_at", null);
 
 // The ids of the projects whose posts the user sees: those they manage or work on. Null means all, for an admin
 export async function getOwnProjectIds(locals) {
@@ -21,7 +22,7 @@ export async function getOwnProjectIds(locals) {
 export async function getWantedProjectIds({ project_id, client_id, all }, locals) {
   if (project_id) return [project_id];
   if (client_id) {
-    const { data } = await locals.supabase.from("sm_projects").select("id").eq("client_id", client_id).throwOnError();
+    const { data } = await locals.supabase.from("dc_sm_projects").select("id").eq("client_id", client_id).throwOnError();
     return data.map((project) => project.id);
   }
   return all === "true" ? null : getOwnProjectIds(locals);

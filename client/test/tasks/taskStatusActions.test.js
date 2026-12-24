@@ -8,7 +8,7 @@ const task = (status, reviewerId = null) => ({
   status,
   reviewer_id: reviewerId,
   created_by_team_member_id: "raiser",
-  assignees: [{ team_member_id: "worker", client_id: null, team_member: null, client: null }],
+  assignees: [{ team_member_id: "worker", team_member: null }],
 });
 
 const ids = (status, teamMemberId, reviewerId = null, isManager = false) =>

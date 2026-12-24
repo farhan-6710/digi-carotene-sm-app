@@ -10,7 +10,7 @@ export async function getAd(req, res) {
   const { ad_account_id } = req.query;
   const filters = { ad_account_id, ad_id: req.params.adId };
 
-  const { data: ad } = await supabase.from("growth_ad_ad").select(COLUMNS).match(filters).maybeSingle().throwOnError();
+  const { data: ad } = await supabase.from("dc_growth_ads").select(COLUMNS).match(filters).maybeSingle().throwOnError();
   if (!ad) return res.status(404).json({ error: "Ad not found." });
 
   const [ad_days, neighbors] = await Promise.all([

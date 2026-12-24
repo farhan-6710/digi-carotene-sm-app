@@ -5,17 +5,17 @@ const LATEST = 40;
 
 // Who wrote a message: a team member or a client
 const AUTHOR = `author_team_member_id, author_client_id,
-  author:team_members!author_team_member_id ( member_name ), author_client:clients!author_client_id ( client_name )`;
+  author:dc_team_members!author_team_member_id ( member_name ), author_client:dc_clients!author_client_id ( client_name )`;
 
 // The messages of tasks and of projects, with the task or project they are about.
 // !inner leaves out those of a task or project that the person may no longer open
 const selectTaskComments = (supabase) =>
   supabase
-    .from("task_comments")
-    .select(`id, body, created_at, ${AUTHOR}, about:tasks!inner ( id, title )`)
+    .from("dc_task_comments")
+    .select(`id, body, created_at, ${AUTHOR}, about:dc_tasks!inner ( id, title )`)
     .is("deleted_at", null);
 const selectProjectMessages = (supabase) =>
-  supabase.from("project_messages").select(`id, body, created_at, ${AUTHOR}, about:sm_projects!inner ( id, title:project_name )`);
+  supabase.from("dc_project_messages").select(`id, body, created_at, ${AUTHOR}, about:dc_sm_projects!inner ( id, title:project_name )`);
 
 // Run a query for its latest messages, newest first
 async function getLatest(query) {

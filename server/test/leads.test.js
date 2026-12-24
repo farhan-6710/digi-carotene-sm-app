@@ -5,9 +5,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const token = await makeToken();
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 const OWNER_ID = "22222222-2222-4222-8222-222222222222";
-const LEADS = "/rest/v1/leads";
-const FOLLOW_UPS = "/rest/v1/lead_follow_ups";
-const NOTES = "/rest/v1/lead_notes";
+const LEADS = "/rest/v1/dc_leads";
+const FOLLOW_UPS = "/rest/v1/dc_lead_follow_ups";
+const NOTES = "/rest/v1/dc_lead_notes";
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const refuse = (message) => [400, { code: "P0001", message, details: null, hint: null }];
 

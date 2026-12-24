@@ -5,7 +5,7 @@ import { getNextStepText } from "@/utils/tasks/taskNextStep";
 const task = (status, extra) => ({
   status,
   reviewer_id: "boss",
-  assignees: [{ team_member_id: "worker", client_id: null, team_member: { member_name: "Asha" }, client: null }],
+  assignees: [{ team_member_id: "worker", team_member: { member_name: "Asha" } }],
   blocked_by: [],
   ...extra,
 });

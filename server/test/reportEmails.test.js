@@ -7,8 +7,8 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
 
 const ADDRESS = "/growth/report-emails";
-const TEAM = { "POST /rest/v1/rpc/is_delivery_team": [200, true] };
-const NOT_TEAM = { "POST /rest/v1/rpc/is_delivery_team": [200, false] };
+const TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, true] };
+const NOT_TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false] };
 const MB = 1024 * 1024;
 const REPORT = {
   to: ["asha@example.com"],

@@ -28,7 +28,7 @@ export async function getPosts(req, res) {
   if (projectIds?.length === 0) return res.json([]);
 
   const query = res.locals.supabase
-    .from("posts")
+    .from("dc_posts")
     .select(POST_COLUMNS)
     .order("to_be_posted_date")
     .order("to_be_posted_time")
@@ -46,7 +46,7 @@ export async function getPosts(req, res) {
 export async function getPost(req, res) {
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("posts")
+    .from("dc_posts")
     .select(POST_COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()
@@ -57,7 +57,7 @@ export async function getPost(req, res) {
 
 // Delete a post. Content of a production plan that was moved to it can then be moved again
 export async function deletePost(req, res) {
-  const { data } = await res.locals.supabase.from("posts").delete().eq("id", req.params.id).select("id").throwOnError();
+  const { data } = await res.locals.supabase.from("dc_posts").delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json(POST_NOT_FOUND);
   res.json({ success: true });
 }

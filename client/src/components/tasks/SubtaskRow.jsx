@@ -20,7 +20,7 @@ export function SubtaskRow({ subtask, path, status }) {
   const isDone = subtask.status === "done";
   const isManager = isAdminOrManagerRole(teamRole) || subtask.projects?.manager_id === teamMemberId;
   const complete = availableTaskActions(subtask, { teamMemberId, isManager }).find((action) => action.id === "complete");
-  const people = formatAssigneeLabel(subtask.assignees, { member: subtask.assigned_to, client: subtask.client }, { empty: "Nobody" });
+  const people = formatAssigneeLabel(subtask.assignees, { empty: "Nobody" });
 
   let tickBox = null;
   if (status?.savingId === subtask.id) {

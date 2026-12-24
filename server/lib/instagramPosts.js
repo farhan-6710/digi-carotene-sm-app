@@ -1,6 +1,6 @@
 import { getAllRows } from "./getAllRows";
 
-const POSTS = "growth_organic_posts_metrics";
+const POSTS = "dc_growth_organic_posts";
 
 // account_id is the id of the Instagram profile, not of the connected account
 const POST_COLUMNS = `id, account_id, post_id, caption, media_type, created_at, reach, impressions, likes, comments,
@@ -35,7 +35,7 @@ export async function getPostIds(supabase, profileId) {
 // The profile that posts belong to. Null when it is missing or the user may not see it
 export async function getProfile(supabase, id) {
   const { data } = await supabase
-    .from("growth_organic_profiles")
+    .from("dc_growth_organic_profiles")
     .select("username, organic_account_id")
     .eq("id", id)
     .maybeSingle()
@@ -45,7 +45,7 @@ export async function getProfile(supabase, id) {
 
 // The followers a profile gained on each day, oldest first. `from` and `to` are both included
 export async function getFollowers(supabase, profileId, { from, to }) {
-  const query = supabase.from("growth_organic_daily_followers").select("date, followers_gained");
+  const query = supabase.from("dc_growth_organic_daily_followers").select("date, followers_gained");
   query.eq("account_id", profileId);
   if (from) query.gte("date", from);
   if (to) query.lte("date", to);

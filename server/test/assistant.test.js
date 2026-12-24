@@ -9,10 +9,10 @@ import { makeToken, send } from "./testApp";
 const token = await makeToken({ email: "asha@example.com" });
 const PAGE = { current_path: "/x/campaigns/c1", ad_account_id: "", organic_account_id: "", campaign_id: "c1", adset_id: "", ad_id: "", post_id: "" };
 const QUESTION = { question: "How is it going?", history: [], page: PAGE };
-const TEAM = { "POST /rest/v1/rpc/is_delivery_team": [200, true], "/rest/v1/profiles": [200, { client_id: null }] };
-const CLIENT = { "POST /rest/v1/rpc/is_delivery_team": [200, false], "/rest/v1/profiles": [200, { client_id: "client", clients: { is_active: true } }] };
-const NOBODY = { "POST /rest/v1/rpc/is_delivery_team": [200, false], "/rest/v1/profiles": [200, { client_id: null }] };
-const ACCOUNTS = { "/rest/v1/growth_organic_accounts": [200, [{ id: "a1", platform: "instagram", account_name: "Shop", followers: 5 }]] };
+const TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, true], "/rest/v1/dc_profiles": [200, { client_id: null }] };
+const CLIENT = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false], "/rest/v1/dc_profiles": [200, { client_id: "client", clients: { is_active: true } }] };
+const NOBODY = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false], "/rest/v1/dc_profiles": [200, { client_id: null }] };
+const ACCOUNTS = { "/rest/v1/dc_growth_organic_accounts": [200, [{ id: "a1", platform: "instagram", account_name: "Shop", followers: 5 }]] };
 const UNAVAILABLE = "The assistant is unavailable right now. Try again in a moment.";
 const CALL = { functionCall: { id: "call-1", name: "list_organic_accounts", args: {} }, thoughtSignature: "sig" };
 

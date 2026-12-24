@@ -12,18 +12,6 @@ import {
   formatPercent,
 } from "@/utils/growth/shared/formatters";
 
-// Shown only when there are some, because most ad accounts have none of them
-const LOCAL_ACTIONS = [
-  ["Video views", "video_views"],
-  ["Shop visits", "local_shop_visits"],
-  ["Website visits", "local_website_visits"],
-  ["Direction views", "local_direction_views"],
-  ["Calls", "local_calls"],
-  ["Orders", "local_orders"],
-  ["Menu views", "local_menu_views"],
-  ["Other local actions", "local_other_actions"],
-];
-
 function buildAdNotes(account, rows, { from, to }) {
   const firstDay = firstLoadedDay(account);
   const notes = getOldDataNotes(account, to, "Ads");
@@ -54,7 +42,6 @@ function buildAdStats(account, rows, currency) {
     ...stat("Cost per 1,000 impressions", impressions > 0, () => formatCpm((spend / impressions) * 1000, currency)),
     ...stat("Frequency", reach > 0, () => formatFrequency(impressions / reach)),
     ...stat("Conversion value", conversionValue > 0, () => formatCurrency(conversionValue, currency)),
-    ...LOCAL_ACTIONS.flatMap(([label, field]) => stat(label, sum(field) > 0, () => formatCompact(sum(field)))),
   ];
 }
 

@@ -1,7 +1,7 @@
 import { isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 
-const TABLE = "crm_picklists";
+const TABLE = "dc_crm_picklists";
 const TYPES = ["source", "industry", "service", "city", "lost_reason"];
 
 // Some lists sort their values into categories. A new value gets the first one

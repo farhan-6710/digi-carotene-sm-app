@@ -24,7 +24,7 @@ const toMember = (member) => (member?.id ? pick(member, ["id", "member_name"]) :
 
 // Get the project of a share link with its posts, newest planned date first
 export async function getSharedProject(req, res) {
-  const { data } = await guestSupabase.rpc("fetch_shared_project", { p_token: req.params.token }).throwOnError();
+  const { data } = await guestSupabase.rpc("dc_fetch_shared_project", { p_token: req.params.token }).throwOnError();
   if (!data?.project) return res.status(404).json(INVALID_LINK);
 
   res.json({
@@ -40,7 +40,7 @@ export async function getSharedProject(req, res) {
 // Get the production plan of a share link with its contents, oldest first
 export async function getSharedPlan(req, res) {
   const { data } = await guestSupabase
-    .rpc("fetch_shared_production_plan", { p_token: req.params.token })
+    .rpc("dc_fetch_shared_production_plan", { p_token: req.params.token })
     .throwOnError();
   if (!data?.plan) return res.status(404).json(INVALID_LINK);
 

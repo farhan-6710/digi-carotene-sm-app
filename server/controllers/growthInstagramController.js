@@ -13,7 +13,7 @@ function findProblem({ profile_id, from, to }) {
 // Get the Instagram profiles behind the connected accounts, by name
 export async function getInstagramProfiles(_req, res) {
   const query = res.locals.supabase
-    .from("growth_organic_profiles")
+    .from("dc_growth_organic_profiles")
     .select("id, username, followers_count, organic_account_id");
   res.json(await getAllRows(query.order("username").order("id")));
 }

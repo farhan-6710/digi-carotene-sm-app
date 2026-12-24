@@ -78,7 +78,7 @@ export async function updateLeadActivityStatus(kind, id, result) {
   return res.data;
 }
 
-// Delete a call, meeting, task, follow_up or attachment
+// Delete a call, meeting, task or follow_up
 export async function deleteLeadActivity(kind, id) {
   const res = await axios({
     url: `${API_URL.DELETE_LEAD_ACTIVITY.url}/${kind}/${id}`,

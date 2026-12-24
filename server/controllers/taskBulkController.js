@@ -42,7 +42,7 @@ export async function updateTasksInBulk(req, res) {
       ? Object.fromEntries(ids.map((id) => [id, pick(values[id], PREVIOUS)]))
       : pick(values, VALUES[action]);
   const { data } = await res.locals.supabase
-    .rpc("task_bulk", { p_task_ids: ids, p_action: action, p_payload: newValues })
+    .rpc("dc_task_bulk", { p_task_ids: ids, p_action: action, p_payload: newValues })
     .throwOnError();
   if (data.some((result) => result.ok)) io.emit("tasks-changed");
 

@@ -66,12 +66,12 @@ describe("benchmark form values", () => {
   test("save fields clear auto-only values for manual", () => {
     const form = { ...initialBenchmarkForm(null), mode: "manual", reason: "  why " };
     const fields = buildBenchmarkSaveFields(form, PREVIEW, { cost_per_result: 9 });
-    expect(fields).toMatchObject({ method: null, window_days: null, best_windows: [], eligible_windows: 0, reason: "why", agreed_with: null });
+    expect(fields).toMatchObject({ method: null, window_days: null, best_windows: [], reason: "why", agreed_with: null });
   });
 
   test("save fields keep the preview for auto", () => {
     const fields = buildBenchmarkSaveFields(initialBenchmarkForm(null), PREVIEW, PREVIEW.values);
-    expect(fields).toMatchObject({ method: "top3", eligible_windows: 4, excluded: { low_volume: 1 }, reason: null });
+    expect(fields).toMatchObject({ method: "top3", window_days: 7, reason: null });
   });
 
   test("preview row gap follows the KPI direction", () => {

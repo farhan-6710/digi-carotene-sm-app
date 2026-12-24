@@ -5,15 +5,15 @@ import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from
 import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
-const TEAM_TABLE = "other_project_team_members";
+const TEAM_TABLE = "dc_other_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, start_date, eta_date, is_active,
-  created_at, updated_at, clients ( id, client_name ),
+  created_at, updated_at, clients:dc_clients ( id, client_name ),
   team_members:manager_id ( id, member_name, team_role ), team:${TEAM_TABLE} ( member_id )`;
 
 const NOT_FOUND = { error: "Project not found." };
 
 // Projects with their active team
-const selectProjects = (supabase) => supabase.from("other_projects").select(COLUMNS).is("team.ended_at", null);
+const selectProjects = (supabase) => supabase.from("dc_other_projects").select(COLUMNS).is("team.ended_at", null);
 
 // Why this project can't be saved, or null when it can
 function findProblem(body) {
@@ -67,7 +67,7 @@ export async function createOtherProject(req, res) {
 
   const { supabase } = res.locals;
   const { data } = await supabase
-    .from("other_projects")
+    .from("dc_other_projects")
     .insert(toColumns(req.body))
     .select("id")
     .single()
@@ -83,7 +83,7 @@ export async function updateOtherProject(req, res) {
 
   const { supabase } = res.locals;
   const { id } = req.params;
-  const { data: project } = await supabase.from("other_projects").select("id").eq("id", id).maybeSingle().throwOnError();
+  const { data: project } = await supabase.from("dc_other_projects").select("id").eq("id", id).maybeSingle().throwOnError();
   if (!project) return res.status(404).json(NOT_FOUND);
 
   if (req.body.is_active === false) await endProjectTeam(supabase, TEAM_TABLE, id);
@@ -91,7 +91,7 @@ export async function updateOtherProject(req, res) {
 
   // The answer holds no project, because the old manager may no longer see it
   const { data } = await supabase
-    .from("other_projects")
+    .from("dc_other_projects")
     .update(toColumns(req.body))
     .eq("id", id)
     .select("id")
@@ -103,7 +103,7 @@ export async function updateOtherProject(req, res) {
 // Delete a project
 export async function deleteOtherProject(req, res) {
   const { data } = await res.locals.supabase
-    .from("other_projects")
+    .from("dc_other_projects")
     .delete()
     .eq("id", req.params.id)
     .select("id")

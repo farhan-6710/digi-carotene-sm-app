@@ -1,8 +1,7 @@
 const CLOSED_STATUSES = ["done", "cancelled"];
 
-// A blocker still holds the task back unless it is done, cancelled or deleted
-const isOpenBlocker = (blocker) =>
-  !blocker.deleted_at && !CLOSED_STATUSES.includes(blocker.status);
+// A blocker still holds the task back unless it is done or cancelled
+const isOpenBlocker = (blocker) => !CLOSED_STATUSES.includes(blocker.status);
 
 export const openBlockers = (blockers) =>
   blockers.filter(isOpenBlocker);

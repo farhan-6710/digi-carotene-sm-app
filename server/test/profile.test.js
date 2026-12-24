@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { fakeSupabase, makeToken, send, USER_ID } from "./testApp";
 
-const PROFILES = "/rest/v1/profiles";
+const PROFILES = "/rest/v1/dc_profiles";
 const TEAM = { id: USER_ID, role: "team", client_id: null, team_member_id: "m1" };
 const CLIENT = { id: USER_ID, role: "client", client_id: "c1", team_member_id: null };
 

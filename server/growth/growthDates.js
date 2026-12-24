@@ -27,6 +27,12 @@ export function getFollowerDays() {
   return { from: addDays(to, 1 - FOLLOWER_DAYS), to };
 }
 
+// The first and the last moment of these days, for a column that holds moments
+export const getMoments = ({ from, to }) => ({
+  from: new Date(startOfDay(from) * 1000).toISOString(),
+  to: new Date(startOfDay(addDays(to, 1)) * 1000 - 1).toISOString(),
+});
+
 // Without a period, "All time" is the last 90 days, without today
 function getLastDays() {
   const to = getYesterday();

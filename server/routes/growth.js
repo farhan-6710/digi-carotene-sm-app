@@ -13,7 +13,6 @@ import {
   getInstagramPosts,
   getInstagramProfiles,
 } from "../controllers/growthInstagramController";
-import { createKpiSettings } from "../controllers/growthKpiSettingsController";
 import { getAdLearning, getAdsetLearning, getCampaignLearning } from "../controllers/growthLearningController";
 import { getBreakdown, getFacebookPageNumbers } from "../controllers/growthLiveNumbersController";
 import {
@@ -57,7 +56,6 @@ router.post("/report-emails", emailLimit, readReportForm, emailReport);
 router.use("/report-emails", sayReportTooLarge);
 
 // What a campaign or ad set is judged by. `level` says which of the two: campaign or adset
-router.post("/kpi-settings", createKpiSettings);
 router.get("/active-benchmarks", checkAdAccountId, getActiveBenchmarks);
 router.get("/benchmarks", checkAdAccountId, getBenchmarks);
 router.post("/benchmarks", createBenchmark);

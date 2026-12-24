@@ -2,9 +2,9 @@ import { isId } from "../lib/checkId";
 
 // The tables of each kind of project, and how a message calls it. An assignment is one team member on one project
 const KINDS = {
-  sm: { projects: "sm_projects", team: "sm_project_team_members", label: "Project" },
-  dev: { projects: "dev_projects", team: "dev_project_team_members", label: "Development project" },
-  other: { projects: "other_projects", team: "other_project_team_members", label: "Other project" },
+  sm: { projects: "dc_sm_projects", team: "dc_sm_project_team_members", label: "Project" },
+  dev: { projects: "dc_dev_projects", team: "dc_dev_project_team_members", label: "Development project" },
+  other: { projects: "dc_other_projects", team: "dc_other_project_team_members", label: "Other project" },
 };
 
 const ALREADY_ASSIGNED = { error: "This team member is already actively assigned to this project." };
@@ -22,7 +22,7 @@ async function findAssignments(supabase, kind, memberId) {
     .from(team)
     .select(
       `id, project_id, member_id, started_at, ended_at,
-      projects:${projects} ( id, project_name, client_id, clients ( id, client_name ) )`,
+      projects:${projects} ( id, project_name, client_id, clients:dc_clients ( id, client_name ) )`,
     )
     .eq("member_id", memberId)
     .throwOnError();
@@ -33,7 +33,7 @@ async function findAssignments(supabase, kind, memberId) {
 async function findManagedProjects(supabase, kind, memberId) {
   const { data } = await supabase
     .from(KINDS[kind].projects)
-    .select("id, project_name, client_id, manager_id, clients ( id, client_name )")
+    .select("id, project_name, client_id, manager_id, clients:dc_clients ( id, client_name )")
     .eq("manager_id", memberId)
     .throwOnError();
   return data.map((row) => ({ ...row, project_kind: kind }));

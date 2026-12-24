@@ -5,7 +5,8 @@ const DELETE_SIZE = 200;
 
 // Replaces stored rows with the ones just loaded. The new rows go in first, over the old ones with the same `key`
 // (a unique index), and only then the rows that are no longer there go out. So when the database refuses something,
-// the old numbers are still there. `owner` says whose rows these are, and `days` that only those days are replaced
+// the old numbers are still there. `owner` says whose rows these are, and `days` that only rows from
+// `days.from` to `days.to` are replaced
 export async function replaceRows(supabase, { table, key, owner, days, dayColumn }, rows) {
   const newIds = new Set();
   for (let start = 0; start < rows.length; start += SAVE_SIZE) {
@@ -33,12 +34,12 @@ export async function saveAdRows(supabase, adAccountId, days, { adsets, ads, cam
   const inDays = { owner, days, dayColumn: "metric_date" };
   const save = (table, rows) => replaceRows(supabase, table, rows);
 
-  await save({ table: "growth_ad_adsets", key: "ad_account_id,adset_id", owner }, adsets);
-  await save({ table: "growth_ad_ad", key: "ad_account_id,ad_id", owner }, ads);
+  await save({ table: "dc_growth_adsets", key: "ad_account_id,adset_id", owner }, adsets);
+  await save({ table: "dc_growth_ads", key: "ad_account_id,ad_id", owner }, ads);
   await save(
-    { table: "growth_ad_campaign_daily_metrics", key: "ad_account_id,campaign_id,metric_date", ...inDays },
+    { table: "dc_growth_campaign_daily_metrics", key: "ad_account_id,campaign_id,metric_date", ...inDays },
     campaignDays,
   );
-  await save({ table: "growth_ad_adset_daily_metrics", key: "ad_account_id,adset_id,metric_date", ...inDays }, adsetDays);
-  await save({ table: "growth_ad_daily_metrics", key: "ad_account_id,ad_id,metric_date", ...inDays }, adDays);
+  await save({ table: "dc_growth_adset_daily_metrics", key: "ad_account_id,adset_id,metric_date", ...inDays }, adsetDays);
+  await save({ table: "dc_growth_ad_daily_metrics", key: "ad_account_id,ad_id,metric_date", ...inDays }, adDays);
 }

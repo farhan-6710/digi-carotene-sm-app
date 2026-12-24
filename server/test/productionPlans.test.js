@@ -7,9 +7,9 @@ const [PLAN, OTHER_PLAN, CLIENT, MANAGER, INCHARGE, ASHA, ADMIN, BOSS] = [
   "e1", "e2", "c1", "a1", "a3", "a2", "a9", "a8",
 ].map(id);
 
-const PLANS = "/rest/v1/production_plans";
-const TEAM = "/rest/v1/production_plan_team_members";
-const MEMBERS = "/rest/v1/team_members";
+const PLANS = "/rest/v1/dc_production_plans";
+const TEAM = "/rest/v1/dc_production_plan_team_members";
+const MEMBERS = "/rest/v1/dc_team_members";
 
 const FORM = {
   client_id: CLIENT,
@@ -189,7 +189,7 @@ describe("team members on a plan", () => {
   test("a member's plans: those they work on, manage and shoot", async () => {
     fakeSupabase({
       [TEAM]: [200, [{ id: "seat" }]],
-      [`${PLANS}?select=id%2Cplan_name%2Cclient_id%2Cclients%28id%2Cclient_name%29&manager_id`]: [200, [{ id: PLAN }]],
+      [`${PLANS}?select=id%2Cplan_name%2Cclient_id%2Cclients%3Adc_clients%28id%2Cclient_name%29&manager_id`]: [200, [{ id: PLAN }]],
       [PLANS]: [200, [{ id: OTHER_PLAN }]],
     });
     expect((await send("GET", `/team-members/${ASHA}/production-plans`, { token })).json()).toEqual({

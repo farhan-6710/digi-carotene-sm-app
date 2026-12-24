@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { dropOnColumn, groupTasksByStatus } from "@/utils/tasks/taskBoard";
 import { makeTask } from "./taskFixtures";
 
-const worker = [{ team_member_id: "tm-1", client_id: null, team_member: null, client: null }];
+const worker = [{ team_member_id: "tm-1", team_member: null }];
 const assignee = { teamMemberId: "tm-1", isManager: false };
 
 describe("groupTasksByStatus", () => {

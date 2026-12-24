@@ -24,7 +24,6 @@ export function buildDetailSections(lead, label) {
       title: "Profile",
       rows: [
         { label: "Industry", value: label("industry", lead.industry) },
-        { label: "Address", value: lead.address },
         { label: "Created", value: formatIstDate(lead.created_at) },
       ],
     },

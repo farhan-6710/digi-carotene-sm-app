@@ -13,7 +13,7 @@ const MATCH_LIMIT = 5;
 export async function getMatchingClients(req, res) {
   const { supabase } = res.locals;
   const { data: lead } = await supabase
-    .from("leads")
+    .from("dc_leads")
     .select("name, company, email, phone_e164")
     .eq("id", req.params.id)
     .maybeSingle()
@@ -24,13 +24,13 @@ export async function getMatchingClients(req, res) {
   const name = (lead.company || lead.name).trim().replace(/[\\%_]/g, "\\$&");
   const [{ data: sameContact }, { data: sameName }] = await Promise.all([
     supabase
-      .rpc("crm_find_duplicates", {
+      .rpc("dc_crm_find_duplicates", {
         p_phone_e164: lead.phone_e164,
         p_email: lead.email,
         p_exclude_lead_id: req.params.id,
       })
       .throwOnError(),
-    supabase.from("clients").select("id, client_name").ilike("client_name", name).limit(MATCH_LIMIT).throwOnError(),
+    supabase.from("dc_clients").select("id, client_name").ilike("client_name", name).limit(MATCH_LIMIT).throwOnError(),
   ]);
 
   const matches = sameContact
@@ -68,7 +68,7 @@ export async function convertLead(req, res) {
   const emailProblem = existing_client_id ? null : await findEmailProblem(supabase, client.email, "team_members");
   if (emailProblem) return res.status(409).json({ error: emailProblem });
 
-  const { data: client_id, error } = await supabase.rpc("convert_lead_to_client", {
+  const { data: client_id, error } = await supabase.rpc("dc_convert_lead_to_client", {
     p_lead_id: req.params.id,
     p_client: client,
     p_project: project

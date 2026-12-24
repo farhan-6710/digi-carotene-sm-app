@@ -15,11 +15,7 @@ const adDay = (values) => ({
 
 const campaignDay = (values) => ({
   ...adDay({}), campaign_name: "Summer", status: "Active", objective: null,
-  conversion_value: 0, search_impression_share: null, search_budget_lost_impression_share: null,
-  search_rank_lost_impression_share: null, active_view_viewability: null, video_views: 0, average_cpv: null,
-  video_quartile_p25_rate: null, video_quartile_p50_rate: null, video_quartile_p75_rate: null,
-  video_quartile_p100_rate: null, local_shop_visits: 0, local_website_visits: 0, local_direction_views: 0,
-  local_calls: 0, local_orders: 0, local_menu_views: 0, local_other_actions: 0,
+  conversion_value: 0,
   ...values,
 });
 
@@ -49,19 +45,6 @@ describe("campaign page", () => {
     const view = buildGrowthCampaignDetailView(page, ACCOUNT, { from: "2026-03-01", to: "2026-03-02" });
     expect(view).toMatchObject({ spend: 15, conversions: 1.75, ctr: 1.5, cpm: 7.5, currency_code: "USD" });
     expect(view.dailyRows).toHaveLength(2);
-  });
-
-  test("an unknown share is not 0: it stays out of the average", () => {
-    const page = campaignPage({
-      campaign_days: [
-        campaignDay({ search_impression_share: 0.4 }),
-        campaignDay({ search_impression_share: null }),
-        campaignDay({ search_impression_share: 0 }),
-      ],
-    });
-    const view = buildGrowthCampaignDetailView(page, ACCOUNT, ALL_TIME);
-    expect(view.search_impression_share).toBe(0.2);
-    expect(view.average_cpv).toBeNull();
   });
 
   test("a period without days still shows the name and status", () => {

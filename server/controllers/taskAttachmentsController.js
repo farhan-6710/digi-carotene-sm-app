@@ -1,7 +1,7 @@
 import { getAllRows } from "../lib/getAllRows";
 
 const COLUMNS = `id, comment_id, file_name, mime_type, size_bytes, uploaded_by, created_at,
-  uploader:team_members ( member_name )`;
+  uploader:dc_team_members ( member_name )`;
 const NOT_FOUND = { error: "File not found." };
 
 // How long a link works, in seconds. A download starts at once, so its link is shorter
@@ -11,7 +11,7 @@ const DOWNLOAD_SECONDS = 60;
 // Get the files of a task and of its comments, oldest first
 export async function getTaskAttachments(req, res) {
   const query = res.locals.supabase
-    .from("task_attachments")
+    .from("dc_task_attachments")
     .select(COLUMNS)
     .eq("task_id", req.params.id)
     .is("deleted_at", null)
@@ -25,7 +25,7 @@ export async function getAttachmentLink(req, res) {
   const isDownload = req.query.download === "true";
   const { supabase } = res.locals;
   const { data: file } = await supabase
-    .from("task_attachments")
+    .from("dc_task_attachments")
     .select("storage_path, file_name")
     .eq("id", req.params.id)
     .is("deleted_at", null)
@@ -49,7 +49,7 @@ export async function getAttachmentLink(req, res) {
 // and admins and managers
 export async function deleteTaskAttachment(req, res) {
   const { data } = await res.locals.supabase
-    .from("task_attachments")
+    .from("dc_task_attachments")
     .update({ deleted_at: new Date().toISOString() })
     .eq("id", req.params.id)
     .is("deleted_at", null)

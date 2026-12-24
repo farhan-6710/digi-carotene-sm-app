@@ -1,31 +1,23 @@
 import { readBestWindow } from "./bestWindows";
 import { ADSET_DAYS, CAMPAIGN_DAYS } from "./growthDays";
 
-// The tables of a campaign and of an ad set. Their columns are the same, only the id differs
+// Where the days of a campaign and of an ad set are stored
 export const LEVELS = {
-  campaign: {
-    idColumn: "campaign_id",
-    daysTable: CAMPAIGN_DAYS.table,
-    kpiTable: "campaign_kpi_config",
-    benchmarksTable: "campaign_benchmarks",
-  },
-  adset: {
-    idColumn: "adset_id",
-    daysTable: ADSET_DAYS.table,
-    kpiTable: "adset_kpi_config",
-    benchmarksTable: "adset_benchmarks",
-  },
+  campaign: { idColumn: "campaign_id", daysTable: CAMPAIGN_DAYS.table },
+  adset: { idColumn: "adset_id", daysTable: ADSET_DAYS.table },
 };
+
+// The benchmarks of both. `level` says which of the two, and `item_id` is the id of the campaign or ad set
+export const BENCHMARKS = "dc_growth_benchmarks";
 
 export const isLevel = (level) => ["campaign", "adset"].includes(level);
 
-// The numbers a campaign, ad set or ad can be judged by
+// The numbers a campaign, ad set or ad can be judged by. No day has a
+// search_impression_share, but benchmarks that are stored already can have a target for it
 export const KPI_NAMES = [
   "cost_per_result", "results_per_day", "ctr", "cpm", "frequency", "roas", "conversion_rate",
   "search_impression_share",
 ];
-
-export const KPI_COLUMNS = "primary_kpi, primary_direction, secondary_kpis, min_results, last_goal_change_at";
 
 export const BENCHMARK_COLUMNS = `id, campaign_id, mode, method, window_days, lookback_days, min_results, values,
   best_windows, status, reason, agreed_with, agreed_on, auto_advance, suggest_updates, needs_review,

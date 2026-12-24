@@ -14,8 +14,7 @@ const POST = {
 };
 const DAY = {
   campaign_id: "c1", campaign_name: "Offer", metric_date: "2026-11-01", spend: 100, impressions: 1000, reach: 0, clicks: 10,
-  conversions: 2, conversion_value: 0, video_views: 0, local_shop_visits: 0, local_website_visits: 0,
-  local_direction_views: 0, local_calls: 3, local_orders: 0, local_menu_views: 0, local_other_actions: 0,
+  conversions: 2, conversion_value: 0,
 };
 const account = (platform, changes) => ({
   id: "a", account_name: "Lotus", platform, followers: 40, currency_code: "INR", last_synced_at: "2026-12-10T08:00:00Z", ...changes,
@@ -90,7 +89,7 @@ describe("an ad account", () => {
   test("adds up its days and lists every campaign, the highest spend first", async () => {
     fetchCampaigns.mockResolvedValue([DAY, DAY, { ...DAY, campaign_id: "c2", campaign_name: "Brand", spend: 900, impressions: 0, clicks: 0 }]);
     const section = await load("meta_ads");
-    expect(statsOf(section)).toMatchObject({ "Total Spend": "₹1,100", Conversions: "6", CTR: "1.0%", Calls: "9" });
+    expect(statsOf(section)).toMatchObject({ "Total Spend": "₹1,100", Conversions: "6", CTR: "1.0%" });
     expect(section.table.rows.map((row) => [row.name, row.values[3]])).toEqual([["Brand", "—"], ["Offer", "1.0%"]]);
   });
 

@@ -236,7 +236,7 @@ Everything else on the Dashboard, and all of Analytics & Reports, counts and sor
 | `PUT /leads/:id/follow-up`, `PUT /lead-follow-ups/:id` | change the next follow-up of a lead, or make one; reschedule one follow-up |
 | `POST /leads/:id/notes`, `/calls`, `/meetings`, `/tasks` | add one to the timeline. A meeting must end after it starts, and also [invites its attendees by email](#emails) |
 | `PUT`, `DELETE /lead-notes/:id` | change or delete a note: its author or an admin |
-| `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task, follow-up or attachment. A meeting also takes its `result` |
+| `PUT /lead-activities/:kind/:id/status`, `DELETE /lead-activities/:kind/:id` | mark as done, or delete. The kind is a call, meeting, task or follow-up. A meeting also takes its `result` |
 | `GET /lead-activities` | the tasks, meetings and calls of all leads, for the last tab of Follow-ups |
 | `GET /lead-meetings` | every meeting, for Meetings |
 | `PUT /lead-meetings/:id` | change a planned meeting and email its attendees |
@@ -338,7 +338,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 - An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics-reports`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `analytics-reports`, `crm`, `growth` and `site` have subfolders.
 - One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
-- `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
+- `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `dc_profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
 - **Every address is built from `constants/routes/`,** never written by hand. The server knows only those that Pulse links to, in `assistantController`: change both together.
 - An address without a page shows "Page not found". There are no redirects from earlier addresses.
 - `client/brand_manifest.js` is the source of truth for the brand: name, contact, social links, logo files, SEO. Not for colours and fonts, which are in `index.css`. App code imports `BRAND` from `@/constants/shared/brand`. The server can't import it, because Render gives it only `server/`: it has the three values it needs in `server/lib/brand.js`, and `server/test/brand.test.js` fails when they differ.
@@ -405,10 +405,10 @@ On the server, in `server/lib/`:
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
 | Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
 | Read the stored days of campaigns, ad sets or ads, as numbers | `getDays` from `growthDays` |
-| The tables, columns and answers of a campaign's or ad set's settings and benchmarks | `learningLevels`; `benchmarkRow` checks and fills a new one, `bestWindows` reads and writes its periods |
+| The columns and answers of a campaign's or ad set's benchmarks | `learningLevels`; `benchmarkRow` checks and fills a new one, `bestWindows` reads and writes its periods |
 | Make a benchmark the active one | `makeBenchmarkActive` |
 | Read Instagram posts, followers and profiles | `instagramPosts` |
-| The settings and benchmarks of a campaign, ad set or ad | `getSavedLearning` from `savedLearning` |
+| The benchmarks of a campaign, ad set or ad | `getSavedLearning` from `savedLearning` |
 | The previous and next campaign, ad set or ad | `getSpendNeighbors` from `spendNeighbors` |
 | Answer a long job in parts, and stop it when the browser goes away | `sendSteps` |
 | Call Meta or Google Ads | `getFromMeta` and `getAllFromMeta` (follows all pages) from `callMeta`, `searchGoogle` from `callGoogle`, in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
@@ -449,14 +449,13 @@ Every address with numbers needs `?ad_account_id=`. What the user may not see is
 | `GET /growth/instagram-profiles` | the profiles of the Instagram accounts the user may see |
 | `GET /growth/instagram-posts?profile_id=&from=&to=`, and `/growth/instagram-followers` | the posts, or the followers gained per day, both ends included. No period: everything |
 | `GET /growth/instagram-posts/:postId` | one post, its profile, and the id of the previous (newer) and next (older) post |
-| `GET /growth/campaigns/:id/learning`, and the same for ad sets and ads | everything on a learning tab: name, status, goal, all days, settings, and the active and the waiting benchmark |
-| `POST /growth/kpi-settings` | save the settings of a first visit. Settings that exist stay, and the answer is what is saved |
+| `GET /growth/campaigns/:id/learning`, and the same for ad sets and ads | everything on a learning tab: name, status, goal, all days, and the active and the waiting benchmark |
 | `GET /growth/active-benchmarks`, `GET /growth/benchmarks?level=&item_id=` | the active ones, for the campaign list, and the history of one campaign or ad set |
 | `POST /growth/benchmarks` | save a new benchmark. The answer says whether it is active or waits for approval |
 | `PUT /growth/benchmarks/:id/status` | approve or reject a waiting one |
 | `PUT /growth/benchmarks/:id/new-best-dismissal` | hide "New best" for 14 days |
 
-- A `GET` never writes. When a campaign or ad set has no settings yet, the page works out the defaults from its goal and saves them once.
+- A `GET` never writes. The page works out the main numbers of a campaign or ad set from its goal; they are not stored.
 - A new benchmark is always saved as waiting. For an admin or manager the server then retires the old one and activates the new one, the same way as "Approve". If a step fails, the message says which benchmark is active now.
 - The server takes the platform, currency and campaign of a benchmark from the database, and the role from the login.
 - An ad has no benchmark of its own: it uses the goal of its ad set and a default from its own history.
@@ -488,7 +487,7 @@ The server sends two emails, with Nodemailer through Resend (`lib/sendEmail.js`)
 
 | Email | Sent by | To |
 |-------|---------|-----|
-| Meeting invite with a calendar file | `POST /leads/:id/meetings`, after saving | the attendees, at their address in `team_members`, one email each |
+| Meeting invite with a calendar file | `POST /leads/:id/meetings`, after saving | the attendees, at their address in `dc_team_members`, one email each |
 | Growth report | `POST /growth/report-emails`, a form with `to` (once for each address), `from_date`, `to_date`, `account_count` and the file `pdf` | 1 to 10 addresses that the user types. They see each other |
 
 - **A failed invite never undoes the meeting.** The answer has `invites_sent`, `invites_failed` and `invite_error`, and the form says what happened. An attendee without an address is skipped.
@@ -518,6 +517,8 @@ The assistant behind Ask Pulse in the title row of Social media, Ads, Results, C
 
 Postgres on Supabase, project `zobqjcjljathvastszep`. Plain, flat tables; tasks and the CRM also use RPCs and triggers. Every table has row level security: a new table needs its own policies.
 
+Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. A linked table keeps its short name in an answer: `clients:dc_clients ( client_name )`. Tables that start with `old_` are from before the refactor of December 2026: nothing reads them.
+
 ```
 auth.users → profiles → team_members (team portal) or clients (client portal)
 
@@ -529,22 +530,22 @@ clients
   ├── shoot_bookings
   └── growth_organic_accounts, growth_ad_accounts → metrics, benchmarks
 
-leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
+leads → notes, calls, meetings, tasks, follow-ups, stage history
 ```
 
 | Table | Know this |
 |-------|-----------|
-| `*_project_team_members`, `production_plan_team_members` | A seat is active while `ended_at` is null. Every admin gets a seat on save |
-| `tasks` | Subtasks are rows with `parent_id`, so lists filter `parent_id is null`. `due_at` is the only due date; `eta_*` in the app are IST labels from it |
-| `task_comments` | Author is a teammate or a client. `deleted_at` is a soft delete |
-| `task_attachments` + bucket `task-attachments` | Private, 50 MB. Path `{task_id}/{uuid}-{name}` |
-| `task_activity`, `lead_stage_history`, `audit_log` | Written by triggers; the app reads |
-| `leads` | `source_detail` is the website form. The website writes only through the RPC `submit_website_lead` (checks fields, honeypot, rate limits) |
-| `crm_picklists` | Stable `key`, so renaming a label keeps reports right |
-| `shoot_bookings` | An exclusion constraint stops overlaps and reserves 30 minutes for travel |
-| `campaign_benchmarks`, `adset_benchmarks` and `*_kpi_config` | Same columns; ad set rows add `adset_id` |
-| `growth_organic_posts_metrics`, `growth_organic_daily_followers` | `account_id` is the Instagram **profile** id |
-| `task_tags`, `subtasks`, `subtask_assignees`, `crm_backup_*` | Unused |
+| `dc_*_project_team_members`, `dc_production_plan_team_members` | A seat is active while `ended_at` is null. Every admin gets a seat on save |
+| `dc_tasks`, `dc_task_assignees` | The first assignee is the oldest row. Subtasks are rows with `parent_id`, so lists filter `parent_id is null`. `due_at` is the only due date; `eta_*` in the app are IST labels from it |
+| `dc_task_comments` | Author is a teammate or a client. `deleted_at` is a soft delete |
+| `dc_task_attachments` + bucket `task-attachments` | Private, 50 MB. Path `{task_id}/{uuid}-{name}` |
+| `dc_task_activity`, `dc_lead_stage_history`, `dc_audit_log` | Written by triggers; the app reads |
+| `dc_leads` | `source_detail` is the website form. The website writes only through the RPC `submit_website_lead` (checks fields, honeypot, rate limits) |
+| `dc_crm_picklists` | Stable `key`, so renaming a label keeps reports right |
+| `dc_shoot_bookings` | An exclusion constraint stops overlaps and reserves 30 minutes for travel |
+| `dc_clients` | A client with projects, plans or shoot bookings can't be deleted |
+| `dc_growth_benchmarks` | `level` says campaign or ad set, `item_id` is its id at Meta or Google |
+| `dc_growth_organic_posts`, `dc_growth_organic_daily_followers` | `account_id` is the Instagram **profile** id |
 
 ## Decisions
 
@@ -560,7 +561,7 @@ leads → notes, calls, meetings, tasks, follow-ups, attachments, stage history
 | Task keys are `DC-<n>` for every client | A per-client prefix breaks when a task moves |
 | Subtasks one level deep; clients are never assignees | Not recorded |
 | A CRM stage change asks only "Move to X?" | Not recorded. A reason or value is still asked when required |
-| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. The database functions remain (migration 109); old code: `git log --diff-filter=D -- scripts/php` |
+| No reminders or digests by email since 2026-12-08 | Removed; they come back after go-live at the earliest, because they run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
 
 ## Gotchas
 

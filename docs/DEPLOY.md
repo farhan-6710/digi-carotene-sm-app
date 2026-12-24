@@ -77,18 +77,14 @@ One HTTP monitor on `https://digi-carotene-sm-app.onrender.com/health`, every 5 
 
 `digicarotene.in` is registered at GoDaddy, and its DNS records are managed at **Hostinger**. Do not change the nameservers. Two records belong to the website:
 
-| Name | Now (Vercel) | Before (old site) |
-|------|--------------|-------------------|
-| `@` | `A` `216.198.79.1` | `ALIAS` `digicarotene.in.cdn.hstgr.net` |
-| `www` | `CNAME` `1e1625100f116540.vercel-dns-017.com` | `CNAME` `www.digicarotene.in.cdn.hstgr.net` |
+| Name | Record (Vercel) |
+|------|-----------------|
+| `@` | `A` `216.198.79.1` |
+| `www` | `CNAME` `1e1625100f116540.vercel-dns-017.com` |
 
 All other records are for email and Resend. Leave them alone.
 
-## Going back to the old site
-
-The database is the same for both versions, so put the two "before" records back at Hostinger. Delete the `A` record first: Hostinger does not allow it next to an `ALIAS`. This works only while the old site and the edge functions still exist.
-
-## Desktop app, after go-live
+## Desktop app
 
 The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Building it needs Rust, on the system you build for (macOS or Windows).
 
@@ -113,41 +109,27 @@ To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platfor
 - Links that open a new tab must open in the normal browser.
 - CSV and PDF exports and attachment downloads may do nothing. Test each on macOS and Windows, and save through Tauri where needed.
 
-## The old site on Hostinger
-
-The static version from before the refactor (last commit `86cd68ff`), on the **Digi Carotene Hostinger account** in `public_html/`. Its keys are in `php/config.php` there. Nothing updates it any more: a push to `main` no longer uploads to Hostinger. It stays until [the clean-up](#what-to-remove-after-go-live), as the way back.
-
 ## Keys
 
 Names, purpose and where to get each: [README](../README.md#keys).
 
 ## Database migrations
 
-Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one. `001`–`111` in `scripts/migrations/` were applied by hand; add nothing there.
+Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one; the next is `005`. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+
+### The old tables
+
+Since 2026-12-24 the app uses the `dc_` tables. The 71 tables from before are still there, and nobody can save in them.
+
+- **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`. Everything saved since the switch is then lost, except leads from the website.
+- **Delete them** when the signed-in check is done: `supabase/switch/drop_old_tables.sql` ([command](./TASKS.md#next)). It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
+- After that, the `supabase/switch` folder can go. Never delete the backup without asking the owner.
 
 Setup and commands: [README](../README.md#database).
 
-## Edge functions of the old site
+## What to remove of the old site
 
-Two Supabase functions, `gemini-proxy` and `growth-proxy`, hide the Gemini and Meta keys from the browser. A third one, `assistant`, is an older version of Pulse. Only the old site calls them; the server does their work now. Do not delete a function or a secret while the old site may be needed. To deploy one again, check out `86cd68ff` first:
-
-```bash
-bunx supabase functions deploy gemini-proxy --project-ref zobqjcjljathvastszep
-```
-
-```bash
-bunx supabase functions deploy growth-proxy --project-ref zobqjcjljathvastszep
-```
-
-Supabase never shows a stored secret again, so do not delete one there before the new server works with its copy. A changed key goes into `supabase/functions/.env` (gitignored) and `server/.env`, then:
-
-```bash
-bunx supabase secrets set --env-file supabase/functions/.env --project-ref zobqjcjljathvastszep
-```
-
-## What to remove after go-live
-
-Only when the new site has worked for everyone for some days:
+The site from before the refactor (last commit `86cd68ff`) does not work with the new tables, so nothing of it is needed any more:
 
 1. The three functions, and their secrets in Supabase → Edge Functions → Secrets:
 

@@ -15,5 +15,5 @@ function toColumns({ recipient_team_member_id, notification_type, title, message
 
 // Save new notifications. The rows are not read back: the sender may not see them
 export async function saveNotifications(supabase, notifications) {
-  await supabase.from("notifications").insert(notifications.map(toColumns)).throwOnError();
+  await supabase.from("dc_notifications").insert(notifications.map(toColumns)).throwOnError();
 }

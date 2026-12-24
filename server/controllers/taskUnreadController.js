@@ -8,7 +8,7 @@ export async function getUnreadCounts(req, res) {
   const { ids } = req.body;
   if (!isIdList(ids)) return res.status(400).json({ error: "The request is not valid." });
 
-  const rows = await getAllRows(res.locals.supabase.rpc("task_unread_counts", { p_task_ids: ids }).order("task_id"));
+  const rows = await getAllRows(res.locals.supabase.rpc("dc_task_unread_counts", { p_task_ids: ids }).order("task_id"));
   res.json(Object.fromEntries(rows.map((row) => [row.task_id, row.unread])));
 }
 
@@ -16,7 +16,7 @@ export async function getUnreadCounts(req, res) {
 // The database shows everyone only their own row
 export async function getLastRead(req, res) {
   const { data } = await res.locals.supabase
-    .from("task_comment_reads")
+    .from("dc_task_comment_reads")
     .select("last_read_at")
     .eq("task_id", req.params.id)
     .maybeSingle()
@@ -30,7 +30,7 @@ export async function markCommentsRead(req, res) {
   if (!team_member_id) return res.status(403).json({ error: "Only the team can mark comments as read." });
 
   await res.locals.supabase
-    .from("task_comment_reads")
+    .from("dc_task_comment_reads")
     .upsert({ task_id: req.params.id, team_member_id, last_read_at: new Date().toISOString() })
     .throwOnError();
   res.json({ success: true });

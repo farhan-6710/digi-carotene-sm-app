@@ -29,7 +29,7 @@ export function GrowthAdAccountSelect() {
       const platformName = PLATFORM_LABEL[account.platform];
       return {
         value: account.id,
-        label: `${account.account_name} · ${account.client_name}`,
+        label: [account.account_name, account.client_name].filter(Boolean).join(" · "),
         group: platformName,
         badge: (
           <span className={PLATFORM_TEXT_CLASS[account.platform]}>

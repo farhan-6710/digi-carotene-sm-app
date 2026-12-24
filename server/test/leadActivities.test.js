@@ -14,7 +14,7 @@ describe("logging a call", () => {
   test("saves it as done, with the day and time in India", async () => {
     // 20:30 on the 21st in London is already 02:00 on the 22nd in India
     vi.useFakeTimers({ now: new Date("2026-12-21T20:30:00Z"), toFake: ["Date"] });
-    const calls = fakeSupabase({ "/rest/v1/lead_calls": [201, null] });
+    const calls = fakeSupabase({ "/rest/v1/dc_lead_calls": [201, null] });
     const answer = await send("POST", `/leads/${LEAD_ID}/calls`, { token: await makeToken(), body: CALL });
     expect(answer.statusCode).toBe(201);
     expect(calls[0].body).toEqual({
@@ -46,12 +46,12 @@ describe("logging a call", () => {
 
 describe("logging a call with the next follow-up", () => {
   const FOLLOW_UP = { date: "2026-12-31", time: "11:00 AM", note: "Send prices" };
-  const FOLLOW_UPS = "/rest/v1/lead_follow_ups";
+  const FOLLOW_UPS = "/rest/v1/dc_lead_follow_ups";
   const log = async (follow_up) =>
     send("POST", `/leads/${LEAD_ID}/calls`, { token: await makeToken(), body: { ...CALL, follow_up } });
 
   test("moves the open follow-up of the lead", async () => {
-    const calls = fakeSupabase({ "/rest/v1/lead_calls": [201, null], [FOLLOW_UPS]: [200, [{ id: CALL_ID }]] });
+    const calls = fakeSupabase({ "/rest/v1/dc_lead_calls": [201, null], [FOLLOW_UPS]: [200, [{ id: CALL_ID }]] });
     const answer = await log(FOLLOW_UP);
     expect(answer.statusCode).toBe(201);
     expect(answer.json()).toEqual({ success: true, not_saved: [] });
@@ -60,7 +60,7 @@ describe("logging a call with the next follow-up", () => {
 
   test("keeps the call and says what is missing when the follow-up fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    fakeSupabase({ "/rest/v1/lead_calls": [201, null], [FOLLOW_UPS]: [500, { message: "down" }] });
+    fakeSupabase({ "/rest/v1/dc_lead_calls": [201, null], [FOLLOW_UPS]: [500, { message: "down" }] });
     const answer = await log(FOLLOW_UP);
     expect(answer.statusCode).toBe(201);
     expect(answer.json()).toEqual({ success: true, not_saved: ["next follow-up"] });
@@ -88,7 +88,7 @@ describe("scheduling a meeting", () => {
   };
 
   test("saves an open meeting, and nothing that was not asked for", async () => {
-    const calls = fakeSupabase({ "/rest/v1/lead_meetings": [201, { attendee_ids: [] }] });
+    const calls = fakeSupabase({ "/rest/v1/dc_lead_meetings": [201, { attendee_ids: [] }] });
     const body = { ...MEETING, created_by: OWNER_ID };
     const answer = await send("POST", `/leads/${LEAD_ID}/meetings`, { token: await makeToken(), body });
     expect(answer.statusCode).toBe(201);
@@ -125,7 +125,7 @@ describe("scheduling a meeting", () => {
 });
 
 test("a meeting may go on past midnight, into the next day", async () => {
-  fakeSupabase({ "/rest/v1/lead_meetings": [201, { attendee_ids: [] }] });
+  fakeSupabase({ "/rest/v1/dc_lead_meetings": [201, { attendee_ids: [] }] });
   const times = { from_date: "2026-12-31", from_time: "11:30 PM", to_date: "2027-01-01", to_time: "12:15 AM" };
   const body = { title: "Launch night", ...times, venue: "online", owner_id: null, attendee_ids: [] };
   const answer = await send("POST", `/leads/${LEAD_ID}/meetings`, { token: await makeToken(), body });
@@ -136,7 +136,7 @@ describe("adding a task", () => {
   const TASK = { title: "Send the deck", eta_date: "2026-12-31", eta_time: "11:00 AM", priority: "high", owner_id: OWNER_ID };
 
   test("saves an open task", async () => {
-    const calls = fakeSupabase({ "/rest/v1/lead_tasks": [201, null] });
+    const calls = fakeSupabase({ "/rest/v1/dc_lead_tasks": [201, null] });
     const answer = await send("POST", `/leads/${LEAD_ID}/tasks`, { token: await makeToken(), body: TASK });
     expect(answer.statusCode).toBe(201);
     expect(calls[0].body).toEqual({ ...TASK, lead_id: LEAD_ID, status: "pending" });
@@ -161,10 +161,10 @@ describe("marking as done and deleting", () => {
     send("PUT", `/lead-activities/${kind}/${CALL_ID}/status`, { token: await makeToken(), body });
 
   test.each([
-    ["call", "lead_calls", "completed"],
-    ["meeting", "lead_meetings", "completed"],
-    ["task", "lead_tasks", "completed"],
-    ["follow_up", "lead_follow_ups", "done"],
+    ["call", "dc_lead_calls", "completed"],
+    ["meeting", "dc_lead_meetings", "completed"],
+    ["task", "dc_lead_tasks", "completed"],
+    ["follow_up", "dc_lead_follow_ups", "done"],
   ])("a %s gets its own word for done, and no outcome", async (kind, table, status) => {
     const calls = fakeSupabase({ [`/rest/v1/${table}`]: [200, [{ id: CALL_ID }]] });
     expect((await done(kind)).statusCode).toBe(200);
@@ -188,10 +188,9 @@ describe("marking as done and deleting", () => {
     expect(calls).toHaveLength(0);
   });
 
-  test("refuses another status, an attachment and an unknown kind", async () => {
+  test("refuses another status and an unknown kind", async () => {
     const calls = fakeSupabase();
     expect((await done("call", { status: "pending" })).statusCode).toBe(400);
-    expect((await done("attachment")).statusCode).toBe(400);
     expect((await done("note")).statusCode).toBe(404);
     expect((await done("constructor")).statusCode).toBe(404);
     expect(calls).toHaveLength(0);
@@ -199,8 +198,8 @@ describe("marking as done and deleting", () => {
 
   test("deletes one, and answers 404 when nothing changed", async () => {
     const token = await makeToken();
-    const calls = fakeSupabase({ "/rest/v1/lead_attachments": [200, [{ id: CALL_ID }]] });
-    expect((await send("DELETE", `/lead-activities/attachment/${CALL_ID}`, { token })).statusCode).toBe(200);
+    const calls = fakeSupabase({ "/rest/v1/dc_lead_calls": [200, [{ id: CALL_ID }]] });
+    expect((await send("DELETE", `/lead-activities/call/${CALL_ID}`, { token })).statusCode).toBe(200);
     expect(calls[0].method).toBe("DELETE");
 
     fakeSupabase({ "/rest/v1/": [200, []] });
@@ -211,13 +210,13 @@ describe("marking as done and deleting", () => {
 
 test("the Work panel gets the tasks, meetings and calls with the name of their lead", async () => {
   const task = { id: "t1", lead_id: LEAD_ID, title: "Deck", lead: { name: "Priya" } };
-  fakeSupabase({ "/rest/v1/lead_tasks": [200, [task]], "/rest/v1/": [200, []] });
+  fakeSupabase({ "/rest/v1/dc_lead_tasks": [200, [task]], "/rest/v1/": [200, []] });
   const answer = await send("GET", "/lead-activities", { token: await makeToken() });
   expect(answer.json()).toEqual({ tasks: [task], meetings: [], calls: [] });
 });
 
 test("the Meetings page leaves out deleted leads", async () => {
-  const calls = fakeSupabase({ "/rest/v1/lead_meetings": [200, []] });
+  const calls = fakeSupabase({ "/rest/v1/dc_lead_meetings": [200, []] });
   expect((await send("GET", "/lead-meetings", { token: await makeToken() })).json()).toEqual([]);
   expect(params(calls[0]).get("lead.deleted_at")).toBe("is.null");
 });

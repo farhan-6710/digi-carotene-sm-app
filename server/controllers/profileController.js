@@ -1,9 +1,10 @@
-const COLUMNS = "id, role, client_id, team_member_id, team_members ( team_role ), clients ( is_active )";
+const COLUMNS = `id, role, client_id, team_member_id,
+  team_members:dc_team_members ( team_role ), clients:dc_clients ( is_active )`;
 
 // Get the signed-in user's profile, which says what portal they may open, with their team role
 export async function getProfile(_req, res) {
   const { data } = await res.locals.supabase
-    .from("profiles")
+    .from("dc_profiles")
     .select(COLUMNS)
     .eq("id", res.locals.userId)
     .maybeSingle()

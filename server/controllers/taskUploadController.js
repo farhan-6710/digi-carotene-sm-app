@@ -41,7 +41,7 @@ export async function createUploadLink(req, res) {
   if (!(await getTeamMemberId(res.locals))) return res.status(403).json(TEAM_ONLY);
 
   const { supabase } = res.locals;
-  const { data: task } = await supabase.from("tasks").select("id").eq("id", req.params.id).maybeSingle().throwOnError();
+  const { data: task } = await supabase.from("dc_tasks").select("id").eq("id", req.params.id).maybeSingle().throwOnError();
   if (!task) return res.status(404).json({ error: "Task not found." });
 
   const storage_path = buildStoragePath(task.id, req.body.file_name, randomUUID());
@@ -64,7 +64,7 @@ export async function createTaskAttachment(req, res) {
   if (!uploaded_by) return res.status(403).json(TEAM_ONLY);
   if (comment_id) {
     const { data: comment } = await supabase
-      .from("task_comments")
+      .from("dc_task_comments")
       .select("id")
       .eq("id", comment_id)
       .eq("task_id", task_id)
@@ -74,7 +74,7 @@ export async function createTaskAttachment(req, res) {
   }
 
   await supabase
-    .from("task_attachments")
+    .from("dc_task_attachments")
     .insert({ task_id, comment_id, storage_path, file_name, mime_type: cleanText(mime_type), size_bytes, uploaded_by })
     .throwOnError();
   res.status(201).json({ success: true });

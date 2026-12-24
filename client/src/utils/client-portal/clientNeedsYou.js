@@ -44,9 +44,9 @@ const toTaskRow = (task, now) => ({
 });
 
 // Everything that waits for the client, as rows for Home. The lists behind the links show the same plans and tasks
-export function getClientNeedsYouRows({ plans, tasks, clientId }, now = new Date()) {
+export function getClientNeedsYouRows({ plans, tasks }, now = new Date()) {
   const planRows = sortPlansByShoot(groupClientPlans(plans).approve, now).map((plan) => toPlanRow(plan, now));
-  const taskRows = groupClientTasks(tasks, clientId)
+  const taskRows = groupClientTasks(tasks)
     .waiting.toSorted((a, b) => (a.eta_date ?? "9999").localeCompare(b.eta_date ?? "9999"))
     .map((task) => toTaskRow(task, now));
   return [...groupRows(planRows, PLANS_GROUP, now), ...groupRows(taskRows, TASKS_GROUP, now)];

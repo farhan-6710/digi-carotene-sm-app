@@ -8,7 +8,6 @@ const KPI_LABELS = {
   frequency: "Frequency",
   roas: "ROAS",
   conversion_rate: "Conversion rate",
-  search_impression_share: "Search impression share",
 };
 
 const KPI_DIRECTION = {
@@ -19,7 +18,6 @@ const KPI_DIRECTION = {
   frequency: "lower",
   roas: "higher",
   conversion_rate: "higher",
-  search_impression_share: "higher",
 };
 
 export function kpiLabel(key) {
@@ -53,12 +51,7 @@ export function defaultKpisForCampaign(platform, objective) {
       return {
         primary_kpi: "cost_per_result",
         primary_direction: "lower",
-        secondary_kpis: [
-          "results_per_day",
-          "ctr",
-          "conversion_rate",
-          "search_impression_share",
-        ],
+        secondary_kpis: ["results_per_day", "ctr", "conversion_rate"],
       };
     }
     return {

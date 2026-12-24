@@ -7,7 +7,7 @@ import { makeTask } from "./taskFixtures";
 // Monday 14 December 2026, 11:00 in India.
 const now = new Date("2026-12-14T11:00:00+05:30");
 const task = (id, extra) => makeTask({ id, eta_date: "2026-12-14", eta_time: "7:00 PM", status: "todo", ...extra });
-const person = (name) => [{ team_member_id: name, client_id: null, team_member: { id: name, member_name: name }, client: null }];
+const person = (name) => [{ team_member_id: name, team_member: { id: name, member_name: name } }];
 const shape = (tasks, by) =>
   groupTasks(tasks, by, now).map((group) => `${group.label}:${group.tasks.map((t) => t.id).join("")}`);
 

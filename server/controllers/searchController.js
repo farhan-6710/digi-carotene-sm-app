@@ -8,9 +8,9 @@ const LEAD_LIMIT = 4;
 const NOTHING = { tasks: [], people: [], projects: [], clients: [], leads: [] };
 
 const PROJECT_TABLES = [
-  ["sm", "sm_projects"],
-  ["dev", "dev_projects"],
-  ["other", "other_projects"],
+  ["sm", "dc_sm_projects"],
+  ["dev", "dc_dev_projects"],
+  ["other", "dc_other_projects"],
 ];
 
 // Characters with a meaning in a database filter become spaces. "_" stands for any letter there, so it gets a "\"
@@ -27,23 +27,27 @@ export async function search(req, res) {
   const pattern = toPattern(term);
   const [tasks, people, clients, leads, ...projects] = await Promise.all([
     supabase
-      .from("tasks")
+      .from("dc_tasks")
       .select("id, key, title, status")
-      .is("deleted_at", null)
       .or(`key.ilike.${pattern},title.ilike.${pattern},description.ilike.${pattern}`)
       .order("updated_at", { ascending: false })
       .limit(TASK_LIMIT)
       .throwOnError(),
-    supabase.from("team_members").select("id, member_name").ilike("member_name", pattern).limit(PERSON_LIMIT).throwOnError(),
     supabase
-      .from("clients")
+      .from("dc_team_members")
+      .select("id, member_name")
+      .ilike("member_name", pattern)
+      .limit(PERSON_LIMIT)
+      .throwOnError(),
+    supabase
+      .from("dc_clients")
       .select("id, client_name")
       .or(`client_name.ilike.${pattern},primary_contact_name.ilike.${pattern}`)
       .order("client_name")
       .limit(CLIENT_LIMIT)
       .throwOnError(),
     supabase
-      .from("leads")
+      .from("dc_leads")
       .select("id, name, company")
       .is("deleted_at", null)
       .or(`name.ilike.${pattern},company.ilike.${pattern}`)

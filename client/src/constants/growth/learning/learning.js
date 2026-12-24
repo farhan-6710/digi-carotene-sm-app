@@ -23,11 +23,7 @@ export const IDEAL_BENCHMARK_NUDGE = 0.08;
 export const GAP_ON_TRACK_MIN = -0.1;
 export const GAP_BELOW_MIN = -0.25;
 
-export const LEARNING_RATIO_KPI_KEYS = new Set([
-  "ctr",
-  "conversion_rate",
-  "search_impression_share",
-]);
+export const LEARNING_RATIO_KPI_KEYS = new Set(["ctr", "conversion_rate"]);
 
 export const BENCHMARK_MODE_OPTIONS = [
   { id: "auto", label: "Auto" },

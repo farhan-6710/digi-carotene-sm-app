@@ -1,13 +1,12 @@
 import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
 
-// The table of each kind of activity, and the status that means done. An attachment is never open
+// The table of each kind of activity, and the status that means done
 const KINDS = {
-  call: { table: "lead_calls", done: "completed" },
-  meeting: { table: "lead_meetings", done: "completed" },
-  task: { table: "lead_tasks", done: "completed" },
-  follow_up: { table: "lead_follow_ups", done: "done" },
-  attachment: { table: "lead_attachments" },
+  call: { table: "dc_lead_calls", done: "completed" },
+  meeting: { table: "dc_lead_meetings", done: "completed" },
+  task: { table: "dc_lead_tasks", done: "completed" },
+  follow_up: { table: "dc_lead_follow_ups", done: "done" },
 };
 
 const NOT_FOUND = { error: "This entry was not found, or you can't change it." };
@@ -24,22 +23,22 @@ export async function getLeadActivities(_req, res) {
   const [tasks, meetings, calls] = await Promise.all([
     getAllRows(
       supabase
-        .from("lead_tasks")
-        .select("id, lead_id, title, status, priority, eta_date, eta_time, lead:leads!lead_id ( name )")
+        .from("dc_lead_tasks")
+        .select("id, lead_id, title, status, priority, eta_date, eta_time, lead:dc_leads!lead_id ( name )")
         .order("created_at", { ascending: false })
         .order("id"),
     ),
     getAllRows(
       supabase
-        .from("lead_meetings")
-        .select("id, lead_id, title, status, venue, from_date, from_time, lead:leads!lead_id ( name )")
+        .from("dc_lead_meetings")
+        .select("id, lead_id, title, status, venue, from_date, from_time, lead:dc_leads!lead_id ( name )")
         .order("from_date")
         .order("id"),
     ),
     getAllRows(
       supabase
-        .from("lead_calls")
-        .select("id, lead_id, title, status, duration_minutes, start_date, start_time, lead:leads!lead_id ( name )")
+        .from("dc_lead_calls")
+        .select("id, lead_id, title, status, duration_minutes, start_date, start_time, lead:dc_leads!lead_id ( name )")
         .order("start_date")
         .order("id"),
     ),
@@ -50,10 +49,10 @@ export async function getLeadActivities(_req, res) {
 // Get every meeting with a lead that is not deleted, for the Meetings page
 export async function getLeadMeetings(_req, res) {
   const query = res.locals.supabase
-    .from("lead_meetings")
+    .from("dc_lead_meetings")
     .select(
       `id, lead_id, title, description, status, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id,
-      attendee_ids, lead:leads!inner ( name, stage )`,
+      attendee_ids, lead:dc_leads!inner ( name, stage )`,
     )
     .is("lead.deleted_at", null)
     .order("from_date", { ascending: false })
@@ -66,7 +65,7 @@ export async function getLeadMeetings(_req, res) {
 export async function updateLeadActivityStatus(req, res) {
   const { table, done } = KINDS[req.params.kind];
   const { result } = req.body;
-  if (req.body.status !== "completed" || !done) return res.status(400).json({ error: "Pick a status from the list." });
+  if (req.body.status !== "completed") return res.status(400).json({ error: "Pick a status from the list." });
   if (result !== undefined && typeof result !== "string") return res.status(400).json({ error: "Write the result as text." });
 
   const hasResult = req.params.kind === "meeting" && result !== undefined;

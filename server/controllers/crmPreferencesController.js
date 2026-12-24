@@ -1,7 +1,7 @@
 import { isFilled } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
-const TABLE = "crm_user_preferences";
+const TABLE = "dc_crm_user_preferences";
 const COLUMNS = "lead_columns, new_lead_assigned";
 
 // What someone has who never saved anything. The columns of the table start with the same values

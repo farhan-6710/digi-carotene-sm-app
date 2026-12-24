@@ -4,9 +4,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, OTHER, TASK, CLIENT, ID, PARENT] = ["a1", "a2", "b1", "c1", "e1", "e2"].map(id);
-const COMMENTS = "/rest/v1/task_comments";
-const PROFILES = "/rest/v1/profiles";
-const TASKS = "/rest/v1/tasks";
+const COMMENTS = "/rest/v1/dc_task_comments";
+const PROFILES = "/rest/v1/dc_profiles";
+const TASKS = "/rest/v1/dc_tasks";
 const ADDRESS = `/tasks/${TASK}/comments`;
 const HELLO = { body: "  Hello @Sara  ", mentioned_team_member_ids: [OTHER], mentioned_client_ids: [CLIENT] };
 const NOT_FOUND = { error: "Comment not found." };

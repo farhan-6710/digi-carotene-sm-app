@@ -7,7 +7,7 @@ import { EMPTY_TASK_FILTERS, makeTask } from "./taskFixtures";
 const now = new Date("2026-12-14T11:00:00+05:30");
 const task = (id, extra) => makeTask({ id, eta_date: "2026-12-14", eta_time: "7:00 PM", status: "todo", ...extra });
 const ids = (tasks) => tasks.map((t) => t.id);
-const worker = (id) => [{ team_member_id: id, client_id: null, team_member: null, client: null }];
+const worker = (id) => [{ team_member_id: id, team_member: null }];
 
 describe("filterTasksByFilters", () => {
   const tasks = [

@@ -5,16 +5,16 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, ASHA, TASK, SUBTASK, PROJECT, CLIENT] = ["a1", "a2", "b1", "b2", "c1", "d1"].map(id);
 
-const TASKS = "/rest/v1/tasks";
-const PROFILES = "/rest/v1/profiles";
-const ACTIVITY = "/rest/v1/task_activity";
+const TASKS = "/rest/v1/dc_tasks";
+const PROFILES = "/rest/v1/dc_profiles";
+const ACTIVITY = "/rest/v1/dc_task_activity";
 const NOT_FOUND = { error: "Task not found." };
 
 const row = (values) => ({
   id: TASK, key: "DC-12", title: "Banner", status: "todo", parent_id: null, reviewer_id: null, version: 4,
   blocked_reason: "Budget", due_at: "2026-12-20T13:30:00+00:00", created_by_team_member_id: ASHA,
   sm_project: { id: PROJECT, project_name: "Summer", manager_id: ASHA, manager: null, clients: null },
-  dev_project: null, other_project: null, client_id: null, client: null, assigned_to_team_member_id: null, assigned_to: null,
+  dev_project: null, other_project: null,
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
 const as = (team_role) => ({ [PROFILES]: [200, { team_members: { id: ME, team_role } }] });
@@ -87,7 +87,7 @@ describe("who may open a task that the database shows", () => {
     fakeSupabase({ ...as(role), ...oneTask(values) });
     return (await send("GET", `/tasks/${TASK}`, { token })).statusCode;
   };
-  const person = { team_member_id: ME, client_id: null, team_members: null, clients: null };
+  const person = { team_member_id: ME, created_at: "2026-12-01T00:00:00Z", team_members: null };
 
   test.each(["admin", "manager"])("%s may open any", async (role) => expect(await open(role)).toBe(200));
 
@@ -99,7 +99,6 @@ describe("who may open a task that the database shows", () => {
     ["the raiser", { created_by_team_member_id: ME }],
     ["the reviewer", { reviewer_id: ME }],
     ["an assignee", { task_assignees: [person] }],
-    ["the assignee of an old task", { assigned_to_team_member_id: ME }],
     ["a follower", { task_followers: [person] }],
     ["the project manager", { sm_project: { id: PROJECT, manager_id: ME, manager: null, clients: null } }],
   ])("%s may", async (_who, values) => expect(await open("social_media_executive", values)).toBe(200));
@@ -151,12 +150,11 @@ describe("activity", () => {
 describe("tasks by key", () => {
   const find = (keys) => send("POST", "/tasks/by-key", { token, body: { keys } });
 
-  test("leaves out deleted tasks, and those the database does not show", async () => {
+  test("leaves out those the database does not show", async () => {
     const found = [{ id: TASK, key: "DC-12", title: "Banner", status: "todo" }];
     const calls = fakeSupabase({ [TASKS]: [200, found] });
     expect((await find(["DC-12", "DC-404"])).json()).toEqual(found);
-    const query = params(callsTo(calls, TASKS)[0]);
-    expect([query.get("key"), query.get("deleted_at")]).toEqual(["in.(DC-12,DC-404)", "is.null"]);
+    expect(params(callsTo(calls, TASKS)[0]).get("key")).toBe("in.(DC-12,DC-404)");
   });
 
   test("many keys are asked for in groups", async () => {

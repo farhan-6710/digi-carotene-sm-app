@@ -2,12 +2,12 @@ import { describe, expect, test } from "vitest";
 
 import { blockedTooltip, openBlockers } from "@/utils/tasks/taskDependencies";
 
-const blocker = (key, status, deleted_at = null) => ({ key, status: status, deleted_at });
+const blocker = (key, status) => ({ key, status });
 
 describe("task dependencies", () => {
-  test("done, cancelled and deleted blockers do not count", () => {
+  test("done and cancelled blockers do not count", () => {
     expect(openBlockers([])).toEqual([]);
-    expect(openBlockers([blocker("DC-1", "done"), blocker("DC-2", "cancelled"), blocker("DC-3", "todo", "2026-01-01")])).toEqual([]);
+    expect(openBlockers([blocker("DC-1", "done"), blocker("DC-2", "cancelled")])).toEqual([]);
   });
 
   test("lists only open blockers in the tooltip", () => {

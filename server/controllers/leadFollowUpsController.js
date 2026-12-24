@@ -19,7 +19,7 @@ export async function rescheduleFollowUp(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { data } = await res.locals.supabase
-    .from("lead_follow_ups")
+    .from("dc_lead_follow_ups")
     .update(toFollowUpColumns(req.body))
     .eq("id", req.params.id)
     .select("id")

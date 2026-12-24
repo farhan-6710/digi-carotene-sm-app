@@ -7,9 +7,9 @@ import { getTeamMember } from "../lib/signedInUser";
 // The open follow-ups that are due until the end of this day in India. With `isPicked`, only those of the day itself
 function getFollowUps(supabase, { ownerId, day, isPicked }) {
   const query = supabase
-    .from("lead_follow_ups")
+    .from("dc_lead_follow_ups")
     .select(
-      "id, lead_id, follow_up_date, follow_up_time, note, due_at, owner_id, lead:leads!inner ( name, phone_e164, stage )",
+      "id, lead_id, follow_up_date, follow_up_time, note, due_at, owner_id, lead:dc_leads!inner ( name, phone_e164, stage )",
     )
     .is("lead.deleted_at", null)
     .eq("status", "pending")
@@ -22,7 +22,7 @@ function getFollowUps(supabase, { ownerId, day, isPicked }) {
 // The new leads that nobody has called or met yet, oldest first
 function getNewLeads(supabase, ownerId) {
   const query = supabase
-    .from("leads")
+    .from("dc_leads")
     .select("id, name, phone_e164, stage, owner_id")
     .eq("stage", "new")
     .is("first_contacted_at", null)
@@ -34,8 +34,8 @@ function getNewLeads(supabase, ownerId) {
 // The open meetings of this day, which the member has or attends
 function getMeetings(supabase, { ownerId, day }) {
   const query = supabase
-    .from("lead_meetings")
-    .select("id, lead_id, title, description, from_time, owner_id, lead:leads!inner ( name, phone_e164, stage )")
+    .from("dc_lead_meetings")
+    .select("id, lead_id, title, description, from_time, owner_id, lead:dc_leads!inner ( name, phone_e164, stage )")
     .is("lead.deleted_at", null)
     .eq("from_date", day)
     .neq("status", "completed");

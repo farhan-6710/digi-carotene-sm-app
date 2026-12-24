@@ -14,7 +14,7 @@ Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](
 | Guest with a link | view-only shared project or plan |
 | Visitor | public site and sign in |
 
-Planned: a desktop app for macOS and Windows with the same portals ([steps](./DEPLOY.md#desktop-app-after-go-live)).
+Planned: a desktop app for macOS and Windows with the same portals ([steps](./DEPLOY.md#desktop-app)).
 
 ## Team portal
 
@@ -92,7 +92,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
-- Win chance comes from the stage; `lead_score` is unused.
+- Win chance comes from the stage.
 - Fallback owner: the one in settings, else the oldest admin.
 - A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
 - Picklist values are switched off, never deleted. Deleted leads can be restored.

@@ -23,14 +23,14 @@ const DAY = {
 const TOTALS = { days: 1, spend: 10.5, impressions: 100, reach: 80, clicks: 5, conversions: 2, ctr: 5, cpc: 2.1, cpa: 5.25 };
 const RECENT_DAY = { date: "2026-12-02", spend: 10.5, clicks: 5, conversions: 2 };
 
-const CAMPAIGN_DAYS = "/rest/v1/growth_ad_campaign_daily_metrics";
-const ADSET_DAYS = "/rest/v1/growth_ad_adset_daily_metrics";
-const AD_DAYS = "/rest/v1/growth_ad_daily_metrics";
-const ACCOUNTS = "/rest/v1/growth_organic_accounts";
+const CAMPAIGN_DAYS = "/rest/v1/dc_growth_campaign_daily_metrics";
+const ADSET_DAYS = "/rest/v1/dc_growth_adset_daily_metrics";
+const AD_DAYS = "/rest/v1/dc_growth_ad_daily_metrics";
+const ACCOUNTS = "/rest/v1/dc_growth_organic_accounts";
 const ORGANIC = {
   [ACCOUNTS]: [200, { id: ACCOUNT, platform: "instagram", account_name: "Shop", followers: 50, last_synced_at: null }],
-  "/rest/v1/growth_organic_posts_metrics": [200, [POST]],
-  "/rest/v1/growth_organic_daily_followers": [200, [{ date: "2026-12-01", followers_gained: 4 }]],
+  "/rest/v1/dc_growth_organic_posts": [200, [POST]],
+  "/rest/v1/dc_growth_organic_daily_followers": [200, [{ date: "2026-12-01", followers_gained: 4 }]],
 };
 
 beforeEach(() => {
@@ -46,8 +46,7 @@ describe("what Pulse tells Gemini", () => {
       reason: null, created_at: "2026-10-20T00:00:00Z",
     };
     fakeSupabase({
-      "/rest/v1/campaign_benchmarks": [200, benchmark],
-      "/rest/v1/campaign_kpi_config": [200, { primary_kpi: "roas", secondary_kpis: ["ctr"], min_results: 10 }],
+      "/rest/v1/dc_growth_benchmarks": [200, benchmark],
     });
     const args = { ad_account_id: AD_ACCOUNT, campaign_id: "c1" };
     expect(await run("get_campaign_benchmark", args)).toEqual({
@@ -56,19 +55,18 @@ describe("what Pulse tells Gemini", () => {
         mode: "auto", status: "active", values: { roas: 3 }, bestWindows: [{ start: "2026-10-12", end: "2026-10-18" }],
         reason: null, createdAt: "2026-10-20T00:00:00Z",
       },
-      kpiConfig: { primaryKpi: "roas", secondaryKpis: ["ctr"] },
       learningLink: `/growth/ads/c1/learning?adAccount=${AD_ACCOUNT}`,
     });
 
     fakeSupabase({ "/rest/v1/": [200, []] });
-    expect(await run("get_campaign_benchmark", args)).toMatchObject({ benchmark: null, kpiConfig: null });
+    expect(await run("get_campaign_benchmark", args)).toMatchObject({ benchmark: null });
   });
 
   test("one post", async () => {
     fakeSupabase({
       ...ORGANIC,
-      "/rest/v1/growth_organic_posts_metrics": [200, POST],
-      "/rest/v1/growth_organic_profiles": [200, { username: "shop", organic_account_id: ACCOUNT }],
+      "/rest/v1/dc_growth_organic_posts": [200, POST],
+      "/rest/v1/dc_growth_organic_profiles": [200, { username: "shop", organic_account_id: ACCOUNT }],
     });
     expect(await run("get_organic_post_performance", { post_id: "7" })).toEqual({
       postId: "7", metaPostId: "ig7", organicAccountId: ACCOUNT, accountName: "Shop", caption: "Hello", mediaType: "REEL",
@@ -79,7 +77,7 @@ describe("what Pulse tells Gemini", () => {
 
   test("the overview of an account", async () => {
     const profile = { id: PROFILE, username: "shop", followers_count: 90 };
-    const calls = fakeSupabase({ ...ORGANIC, "/rest/v1/growth_organic_profiles": [200, [profile]] });
+    const calls = fakeSupabase({ ...ORGANIC, "/rest/v1/dc_growth_organic_profiles": [200, [profile]] });
     const answer = await run("get_organic_account_overview", { organic_account_id: ACCOUNT, from: "2026-12-01" });
     expect(answer).toEqual({
       organicAccountId: ACCOUNT, platform: "instagram", name: "Shop", username: "shop", followers: 90, followersGained: 4,
@@ -91,12 +89,12 @@ describe("what Pulse tells Gemini", () => {
       }],
       contentLink: `/growth/posts?account=${ACCOUNT}`,
     });
-    const posts = calls.find(({ path }) => path.includes("posts_metrics"));
+    const posts = calls.find(({ path }) => path.includes("dc_growth_organic_posts"));
     expect(params(posts).getAll("created_at")).toEqual(["gte.2026-12-01T00:00:00.000Z"]);
   });
 
   test("an account without an Instagram profile, with a note", async () => {
-    fakeSupabase({ ...ORGANIC, "/rest/v1/growth_organic_profiles": [200, []] });
+    fakeSupabase({ ...ORGANIC, "/rest/v1/dc_growth_organic_profiles": [200, []] });
     expect(await run("get_organic_account_overview", { organic_account_id: ACCOUNT })).toEqual({
       organicAccountId: ACCOUNT, platform: "instagram", name: "Shop", followers: 50,
       note: "No Instagram profile linked yet. Sync the account in Settings, Connected accounts.",
@@ -118,7 +116,7 @@ describe("what Pulse tells Gemini", () => {
 
   test("the campaigns of an account, the most expensive first", async () => {
     const calls = fakeSupabase({
-      "/rest/v1/growth_ad_accounts": [200, { id: AD_ACCOUNT }],
+      "/rest/v1/dc_growth_ad_accounts": [200, { id: AD_ACCOUNT }],
       [CAMPAIGN_DAYS]: [200, [DAY, { ...DAY, campaign_name: "New name" }, { ...DAY, campaign_id: "c2", campaign_name: "Sale", spend: 90 }]],
     });
     const { campaigns, total } = await run("list_campaigns", { ad_account_id: AD_ACCOUNT, from: "2026-12-01", to: "2026-12-31" });
@@ -154,8 +152,8 @@ describe("what Pulse tells Gemini", () => {
   test("the ad sets of a campaign and the ads of an ad set, by name", async () => {
     const adsets = Array.from({ length: 13 }, (_, index) => ({ adset_id: `s${index}`, adset_name: "Set", status: null }));
     const calls = fakeSupabase({
-      "/rest/v1/growth_ad_adsets": [200, adsets],
-      "/rest/v1/growth_ad_ad?": [200, [{ ad_id: "a1", campaign_id: "c1", ad_name: "Ad", status: "Paused" }]],
+      "/rest/v1/dc_growth_adsets": [200, adsets],
+      "/rest/v1/dc_growth_ads?": [200, [{ ad_id: "a1", campaign_id: "c1", ad_name: "Ad", status: "Paused" }]],
     });
     const list = await run("list_adsets", { ad_account_id: AD_ACCOUNT, campaign_id: "c1" });
     expect(list.total).toBe(13);

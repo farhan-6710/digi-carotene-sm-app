@@ -1,7 +1,7 @@
 import { formatCompact, formatCurrency, formatNumber, formatPercent } from "@/utils/growth/shared/formatters";
 
 const twoDecimals = (value) => Number(value.toFixed(2));
-// Google sends a share as 0 to 1. An unknown share stays unknown
+// A share from 0 to 1 as a percentage. An unknown share stays unknown
 const toPercent = (share) => (share === null ? null : twoDecimals(share * 100));
 const divide = (total, by) => (by > 0 ? total / by : null);
 const orNull = (value) => (value > 0 ? value : null);
@@ -19,21 +19,7 @@ export function buildGoogleKpiValues(row) {
     cost_per_conversion: divide(row.spend, row.conversions),
     conversion_rate: toPercent(divide(row.conversions, row.clicks)),
     roas: row.conversion_value > 0 ? divide(row.conversion_value, row.spend) : null,
-    search_impression_share: toPercent(row.search_impression_share),
-    search_lost_is_budget: toPercent(row.search_budget_lost_impression_share),
-    search_lost_is_rank: toPercent(row.search_rank_lost_impression_share),
-    viewability_rate: toPercent(row.active_view_viewability),
     avg_cpm: orNull(row.cpm),
-    video_views: orNull(row.video_views),
-    avg_cpv: row.average_cpv,
-    video_quartile: toPercent(row.video_quartile_p100_rate),
-    local_shop_visits: row.local_shop_visits,
-    local_website_visits: row.local_website_visits,
-    local_direction_views: row.local_direction_views,
-    local_calls: row.local_calls,
-    local_orders: row.local_orders,
-    local_menu_views: row.local_menu_views,
-    local_other_actions: row.local_other_actions,
   };
 }
 

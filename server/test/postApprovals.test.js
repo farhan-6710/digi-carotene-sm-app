@@ -5,9 +5,9 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [POST, PROJECT, OTHER_PROJECT, MANAGER, ASHA, ADMIN, REQUEST] = ["e1", "f1", "f2", "a1", "a2", "a9", "b1"].map(id);
 
-const POSTS = "/rest/v1/posts";
-const REQUESTS = "/rest/v1/post_approval_requests";
-const NOTIFICATIONS = "/rest/v1/notifications";
+const POSTS = "/rest/v1/dc_posts";
+const REQUESTS = "/rest/v1/dc_post_approval_requests";
+const NOTIFICATIONS = "/rest/v1/dc_notifications";
 const SAVED_POST = {
   projectId: PROJECT,
   postTitle: "Launch",
@@ -29,7 +29,7 @@ const ROW = {
 
 const token = await makeToken();
 const signedInAs = (memberId, team_role) => ({
-  "/rest/v1/profiles": [200, [{ team_members: { id: memberId, team_role } }]],
+  "/rest/v1/dc_profiles": [200, [{ team_members: { id: memberId, team_role } }]],
 });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const steps = (calls) => calls.filter((call) => call.method !== "GET").map(({ method, path }) => `${method} ${path.split("?")[0]}`);
@@ -61,7 +61,7 @@ describe("the requests to review", () => {
   });
 
   test("someone outside the team has none", async () => {
-    fakeSupabase({ "/rest/v1/profiles": [200, [{ team_members: null }]] });
+    fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: null }]] });
     expect((await send("GET", "/post-approvals", { token })).json()).toEqual([]);
     expect((await send("GET", "/post-approvals/count", { token })).json()).toEqual({ count: 0 });
   });
@@ -135,7 +135,7 @@ test("only an admin or the project manager may review, and only a pending reques
   for (const [answers, status] of [
     [{ ...signedInAs(ASHA, "sm_executive"), ...pending }, 403],
     [{ ...signedInAs(ASHA, "manager"), ...pending }, 403],
-    [{ "/rest/v1/profiles": [200, [{ team_members: null }]], ...pending }, 403],
+    [{ "/rest/v1/dc_profiles": [200, [{ team_members: null }]], ...pending }, 403],
     [{ ...signedInAs(ADMIN, "admin"), [`GET ${REQUESTS}`]: [200, []] }, 409],
   ]) {
     for (const body of [{ status: "approved" }, { status: "rejected" }]) {

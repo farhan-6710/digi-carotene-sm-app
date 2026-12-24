@@ -5,10 +5,10 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const token = await makeToken();
 const MEMBER_ID = "33333333-3333-4333-8333-333333333333";
 const makeId = (number) => `11111111-1111-4111-8111-${String(number).padStart(12, "0")}`;
-const LEADS = "/rest/v1/leads";
-const AUDIT = "/rest/v1/audit_log";
-const HISTORY = "/rest/v1/lead_stage_history";
-const memberIs = (team_role) => ({ "/rest/v1/profiles": [200, { team_members: { id: MEMBER_ID, team_role } }] });
+const LEADS = "/rest/v1/dc_leads";
+const AUDIT = "/rest/v1/dc_audit_log";
+const HISTORY = "/rest/v1/dc_lead_stage_history";
+const memberIs = (team_role) => ({ "/rest/v1/dc_profiles": [200, { team_members: { id: MEMBER_ID, team_role } }] });
 const isWrite = (call) => call.method !== "GET";
 
 const makeRow = (number, changes = {}) => ({

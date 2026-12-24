@@ -44,7 +44,7 @@ export async function createSubtask(req, res) {
   const teamMemberId = await getTeamMemberId(res.locals);
   if (!teamMemberId) return res.status(403).json({ error: "Only a teammate can create a subtask." });
 
-  const { data: parent } = await supabase.from("tasks").select("id").eq("id", req.params.id).maybeSingle().throwOnError();
+  const { data: parent } = await supabase.from("dc_tasks").select("id").eq("id", req.params.id).maybeSingle().throwOnError();
   if (!parent) return res.status(404).json({ error: "This task was not found." });
 
   const columns = { ...toTaskColumns(subtask), parent_id: parent.id, created_by_team_member_id: teamMemberId };
@@ -66,7 +66,7 @@ export async function updateTask(req, res) {
   const { supabase } = res.locals;
   const columns = { ...toTaskColumns(req.body), ...(hasProject && toTaskProjectColumns(req.body)) };
   if (Object.values(columns).some((value) => value !== undefined)) {
-    const query = supabase.from("tasks").update(columns).eq("id", id);
+    const query = supabase.from("dc_tasks").update(columns).eq("id", id);
     if (version !== undefined) query.eq("version", version);
     const { data } = await query.select("id").throwOnError();
     if (!data.length) return res.status(409).json({ error: CHANGED_BY_OTHERS });
@@ -82,7 +82,7 @@ export async function updateTask(req, res) {
 
 // Delete one task or subtask
 export async function deleteTask(req, res) {
-  const { data } = await res.locals.supabase.from("tasks").delete().eq("id", req.params.id).select("id").throwOnError();
+  const { data } = await res.locals.supabase.from("dc_tasks").delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json({ error: DELETE_DENIED });
   io.emit("tasks-changed");
   res.json({ success: true });
@@ -98,7 +98,7 @@ export async function deleteTasks(req, res) {
   let deleted = 0;
   for (let from = 0; from < ids.length; from += GROUP_SIZE) {
     const group = ids.slice(from, from + GROUP_SIZE);
-    const { data } = await res.locals.supabase.from("tasks").delete().in("id", group).select("id").throwOnError();
+    const { data } = await res.locals.supabase.from("dc_tasks").delete().in("id", group).select("id").throwOnError();
     deleted += data.length;
   }
   if (deleted) io.emit("tasks-changed");

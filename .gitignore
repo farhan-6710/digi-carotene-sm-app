@@ -26,7 +26,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Secrets. config.php and supabase/functions/.env belong to the live site until go-live
+# Secrets. config.php and supabase/functions/.env belong to the old site until it is removed
 scripts/php/config.php
 .env*
 !.env.example

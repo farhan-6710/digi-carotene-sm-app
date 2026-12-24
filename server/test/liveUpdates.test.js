@@ -6,10 +6,10 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, OTHER, TASK, ITEM] = ["a1", "a2", "b1", "c1"].map(id);
-const PROFILES = "/rest/v1/profiles";
-const TASKS = "/rest/v1/tasks";
-const COMMENTS = "/rest/v1/task_comments";
-const BULK = "/rest/v1/rpc/task_bulk";
+const PROFILES = "/rest/v1/dc_profiles";
+const TASKS = "/rest/v1/dc_tasks";
+const COMMENTS = "/rest/v1/dc_task_comments";
+const BULK = "/rest/v1/rpc/dc_task_bulk";
 const token = await makeToken();
 
 // The error a browser gets when it connects, or undefined when it may
@@ -83,13 +83,13 @@ describe("the live message", () => {
     const DUE = { due_at: "2026-12-20T13:30:00.000Z", due_has_time: false };
     const row = {
       ...SAVED, ...DUE, priority: "high", assignees: [], blocked_by: [], task_followers: [],
-      task_assignees: [{ team_member_id: ME, client_id: null }], sm_project_id: OTHER,
+      task_assignees: [{ team_member_id: ME, created_at: "2026-12-01T00:00:00Z" }], sm_project_id: OTHER,
     };
     const answers = {
       [PROFILES]: [200, { team_member_id: ME }],
       [`POST ${TASKS}`]: [201, SAVED],
       [`GET ${TASKS}`]: [200, row],
-      "/rest/v1/task_checklist_items": [200, { id: ITEM, title: "Call", task: { id: TASK, ...DUE } }],
+      "/rest/v1/dc_task_checklist_items": [200, { id: ITEM, title: "Call", task: { id: TASK, ...DUE } }],
       "/rest/v1": [200, []],
     };
     const form = { title: "Banner", priority: "high", ...DUE, assignee_ids: [ME] };
@@ -115,7 +115,7 @@ describe("the live message", () => {
   test("goes out when a project or a team member is deleted, because their tasks change", async () => {
     fakeSupabase({
       [PROFILES]: [200, { team_members: { id: ME, team_role: "admin" } }],
-      "GET /rest/v1/team_members": [200, [{ id: ME }]],
+      "GET /rest/v1/dc_team_members": [200, [{ id: ME }]],
       "/rest/v1": [200, [{ id: TASK }]],
     });
     for (const address of ["/projects/sm", "/projects/dev", "/projects/other", "/team-members"]) {

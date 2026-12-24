@@ -1,6 +1,6 @@
 import { providerError } from "../lib/providerError";
 import { getAllFromMeta, getFromMeta, INSTAGRAM_VERSION } from "./callMeta";
-import { getFollowerDays, getSyncDays, isInDays, startOfDay } from "./growthDates";
+import { getFollowerDays, getMoments, getSyncDays, isInDays, startOfDay } from "./growthDates";
 import { toFollowerDays, toPost } from "./instagramRows";
 import { replaceRows } from "./saveRows";
 
@@ -35,7 +35,7 @@ async function getPostNumbers(postId, signal) {
 // The posts and followers belong to the Instagram profile. An account that was connected without one gets it here
 async function saveProfile(supabase, account, { username, followers_count }) {
   const { data, error } = await supabase
-    .from("growth_organic_profiles")
+    .from("dc_growth_organic_profiles")
     .upsert(
       {
         organic_account_id: account.id,
@@ -95,10 +95,15 @@ export async function syncInstagram(supabase, account, { signal, onStep }) {
   // From here on it is finished, even when the user cancels
   signal.throwIfAborted();
   const owner = { account_id: await saveProfile(supabase, account, profile) };
-  await replaceRows(supabase, { table: "growth_organic_posts_metrics", key: "account_id,post_id", owner }, posts);
+  // Older posts were not loaded, so they stay
   await replaceRows(
     supabase,
-    { table: "growth_organic_daily_followers", key: "account_id,date", owner, days: followerDays, dayColumn: "date" },
+    { table: "dc_growth_organic_posts", key: "account_id,post_id", owner, days: getMoments(days), dayColumn: "created_at" },
+    posts,
+  );
+  await replaceRows(
+    supabase,
+    { table: "dc_growth_organic_daily_followers", key: "account_id,date", owner, days: followerDays, dayColumn: "date" },
     toFollowerDays(followers),
   );
   onStep(total, total, "All set — finishing up…");

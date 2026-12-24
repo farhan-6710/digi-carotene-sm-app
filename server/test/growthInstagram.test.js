@@ -8,9 +8,9 @@ const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const get = (path) => send("GET", `/growth/${path}`, { token });
 
-const PROFILES = "/rest/v1/growth_organic_profiles";
-const POSTS = "/rest/v1/growth_organic_posts_metrics";
-const FOLLOWERS = "/rest/v1/growth_organic_daily_followers";
+const PROFILES = "/rest/v1/dc_growth_organic_profiles";
+const POSTS = "/rest/v1/dc_growth_organic_posts";
+const FOLLOWERS = "/rest/v1/dc_growth_organic_daily_followers";
 const callsTo = (calls, start) => calls.filter((call) => call.path.startsWith(start));
 const profile = { username: "shop", organic_account_id: ACCOUNT };
 

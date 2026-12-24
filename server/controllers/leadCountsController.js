@@ -28,7 +28,7 @@ export async function getLeadCounts(_req, res) {
   // head: only the number, no rows
   const countLeads = () => {
     const query = res.locals.supabase
-      .from("leads")
+      .from("dc_leads")
       .select("id", { count: "exact", head: true })
       .is("deleted_at", null);
     return member.team_role === "sales_executive" ? query.eq("owner_id", member.id) : query;
@@ -59,8 +59,8 @@ export async function getOverdueFollowUpsCount(_req, res) {
   if (!teamMemberId) return res.json({ count: 0 });
 
   const { count } = await res.locals.supabase
-    .from("lead_follow_ups")
-    .select("id, lead:leads!inner(id)", { count: "exact", head: true })
+    .from("dc_lead_follow_ups")
+    .select("id, lead:dc_leads!inner(id)", { count: "exact", head: true })
     .eq("owner_id", teamMemberId)
     .eq("status", "pending")
     .lt("due_at", new Date().toISOString())

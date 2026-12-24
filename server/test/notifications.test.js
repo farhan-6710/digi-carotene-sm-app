@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send, USER_ID } from "./testApp";
 
-const NOTIFICATIONS = "/rest/v1/notifications";
-const PROFILES = "/rest/v1/profiles";
+const NOTIFICATIONS = "/rest/v1/dc_notifications";
+const PROFILES = "/rest/v1/dc_profiles";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const OTHER = "6f1c1d5e-0000-4000-8000-0000000000a2";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000b1";

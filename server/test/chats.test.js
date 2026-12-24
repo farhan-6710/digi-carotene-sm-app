@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const PROFILES = "/rest/v1/profiles";
-const TASKS = "/rest/v1/task_comments";
-const PROJECTS = "/rest/v1/project_messages";
+const PROFILES = "/rest/v1/dc_profiles";
+const TASKS = "/rest/v1/dc_task_comments";
+const PROJECTS = "/rest/v1/dc_project_messages";
 const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const CLIENT = "6f1c1d5e-0000-4000-8000-0000000000c1";
 

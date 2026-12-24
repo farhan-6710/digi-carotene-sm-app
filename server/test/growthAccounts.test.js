@@ -12,10 +12,7 @@ const ORGANIC = { platform: "instagram", account_name: " Shop ", account_id: " 1
 const META = { platform: "meta_ads", account_name: "Shop ads", ad_account_id: "123", client_id: CLIENT_ID };
 const GOOGLE = { ...META, platform: "google_ads", ad_account_id: "123-456-7890", manager_id: "987 654-3210" };
 
-const saved = {
-  "PATCH /rest/v1/growth_": [200, { id: ID }],
-  "/rest/v1/clients": [200, { client_name: "Acme" }],
-};
+const saved = { "PATCH /rest/v1/dc_growth_": [200, { id: ID }] };
 const putAd = (body) => send("PUT", `/growth/ad-accounts/${ID}`, { token, body });
 
 describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
@@ -30,28 +27,28 @@ describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
   });
 
   test("lists what the database lets this user see, oldest first", async () => {
-    const calls = fakeSupabase({ "/rest/v1/growth_": [200, [{ id: ID }]] });
-    expect((await send("GET", `/growth/${path}`, { token })).json()).toEqual([{ id: ID }]);
+    const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, [{ id: ID }]] });
+    expect((await send("GET", `/growth/${path}`, { token })).json()).toMatchObject([{ id: ID }]);
     expect(params(calls[0]).get("order")).toBe("created_at.asc,id.asc");
     expect(params(calls[0]).has("client_id")).toBe(false);
   });
 
   test("a client in the address only narrows the list", async () => {
-    const calls = fakeSupabase({ "/rest/v1/growth_": [200, []] });
+    const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, []] });
     await send("GET", `/growth/${path}?client_id=${CLIENT_ID}`, { token });
     expect(params(calls[0]).get("client_id")).toBe(`eq.${CLIENT_ID}`);
     expect((await send("GET", `/growth/${path}?client_id=mine`, { token })).statusCode).toBe(400);
   });
 
   test("changing or removing nothing is a 404, such as for a client", async () => {
-    fakeSupabase({ "PATCH /rest/v1/growth_": [200, []], "DELETE /rest/v1/growth_": [200, []], "/rest/v1/clients": [200, []] });
+    fakeSupabase({ "PATCH /rest/v1/dc_growth_": [200, []], "DELETE /rest/v1/dc_growth_": [200, []] });
     expect((await send("PUT", `/growth/${path}/${ID}`, { token, body })).statusCode).toBe(404);
     expect((await send("DELETE", `/growth/${path}/${ID}`, { token })).statusCode).toBe(404);
     expect((await send("DELETE", `/growth/${path}/broken`, { token })).statusCode).toBe(404);
   });
 
   test("removes an account", async () => {
-    const calls = fakeSupabase({ "DELETE /rest/v1/growth_": [200, [{ id: ID }]] });
+    const calls = fakeSupabase({ "DELETE /rest/v1/dc_growth_": [200, [{ id: ID }]] });
     expect((await send("DELETE", `/growth/${path}/${ID}`, { token })).json()).toEqual({ success: true });
     expect(params(calls[0]).get("id")).toBe(`eq.${ID}`);
   });
@@ -77,7 +74,7 @@ describe("changing an organic account", () => {
   });
 
   test("an id that is in use gets a clear message", async () => {
-    fakeSupabase({ "PATCH /rest/v1/growth_": [409, { code: "23505", message: "duplicate key" }] });
+    fakeSupabase({ "PATCH /rest/v1/dc_growth_": [409, { code: "23505", message: "duplicate key" }] });
     const answer = await put(ORGANIC);
     expect([answer.statusCode, answer.json().error]).toEqual([409, "This account is already connected."]);
   });
@@ -109,29 +106,19 @@ describe("changing an ad account", () => {
     expect(sentBody(calls).currency_code).toBe("INR");
   });
 
-  test("the client name follows the client, and is empty without one", async () => {
-    const calls = fakeSupabase(saved);
-    await putAd({ ...META, client_name: "Someone else" });
-    expect(sentBody(calls)).toMatchObject({ client_id: CLIENT_ID, client_name: "Acme" });
-
-    const callsWithout = fakeSupabase(saved);
-    await putAd({ ...META, client_id: "" });
-    expect(sentBody(callsWithout)).toMatchObject({ client_id: null, client_name: "" });
-  });
-
-  test("the same client keeps its stored name, also when the editor may not see that client", async () => {
-    const calls = fakeSupabase({
-      "GET /rest/v1/growth_ad_accounts": [200, { client_id: CLIENT_ID }],
-      "PATCH /rest/v1/growth_": [200, { id: ID }],
-      "/rest/v1/clients": [200, []],
-    });
-    expect((await putAd(META)).statusCode).toBe(200);
-    expect(sentBody(calls)).toMatchObject({ client_id: CLIENT_ID });
+  test("the client name in the answer is the one of the linked client, and is empty without one", async () => {
+    const calls = fakeSupabase({ "PATCH /rest/v1/dc_growth_": [200, { id: ID, client_id: CLIENT_ID, client: { client_name: "Acme" } }] });
+    const answer = await putAd({ ...META, client_name: "Someone else" });
+    expect(answer.json()).toEqual({ id: ID, client_id: CLIENT_ID, client_name: "Acme" });
     expect(sentBody(calls)).not.toHaveProperty("client_name");
+
+    fakeSupabase({ "GET /rest/v1/dc_growth_": [200, [{ id: ID, client_id: null, client: null }]] });
+    const list = await send("GET", "/growth/ad-accounts", { token });
+    expect(list.json()).toEqual([{ id: ID, client_id: null, client_name: "" }]);
   });
 
   test("an id that is in use gets the message of its platform", async () => {
-    fakeSupabase({ ...saved, "PATCH /rest/v1/growth_": [409, { code: "23505", message: "duplicate key" }] });
+    fakeSupabase({ ...saved, "PATCH /rest/v1/dc_growth_": [409, { code: "23505", message: "duplicate key" }] });
     expect((await putAd(META)).json().error).toBe("This ad account is already connected.");
     expect((await putAd(GOOGLE)).json().error).toBe("This Google ad account is already connected.");
   });

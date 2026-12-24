@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const PICKLISTS = "/rest/v1/crm_picklists";
+const PICKLISTS = "/rest/v1/dc_crm_picklists";
 const [A, B, C] = ["a", "b", "c"].map((letter) => `6f1c1d5e-0000-4000-8000-0000000000${letter}1`);
 
 const token = await makeToken();

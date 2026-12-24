@@ -4,7 +4,7 @@ import { saveAdminsOnPlan } from "../lib/planAdmins";
 import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/planColumns";
 import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/planContentColumns";
 
-const TABLE = "production_plans";
+const TABLE = "dc_production_plans";
 
 // How far each content is, for the progress in the list
 const PROGRESS_COLUMNS =

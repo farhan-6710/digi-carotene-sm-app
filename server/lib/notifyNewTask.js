@@ -16,8 +16,8 @@ function toMessage(task) {
 // The task is already saved, so a failure here is only logged: people would save the task again
 export async function notifyNewTask(supabase, taskId) {
   try {
-    const { data } = await supabase.from("tasks").select(TASK_COLUMNS).eq("id", taskId).single().throwOnError();
-    const { data: admins } = await supabase.from("team_members").select("id").eq("team_role", "admin").throwOnError();
+    const { data } = await supabase.from("dc_tasks").select(TASK_COLUMNS).eq("id", taskId).single().throwOnError();
+    const { data: admins } = await supabase.from("dc_team_members").select("id").eq("team_role", "admin").throwOnError();
     const task = toTask(data);
     const people = [
       ...task.assignees.map((assignee) => assignee.team_member_id),

@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeSupabase, makeToken, send } from "./testApp";
 
-const SETTINGS = "/rest/v1/crm_settings";
-const PICKLISTS = "/rest/v1/crm_picklists";
+const SETTINGS = "/rest/v1/dc_crm_settings";
+const PICKLISTS = "/rest/v1/dc_crm_picklists";
 const OWNER = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const KEYS = "new attempting contacted nurture qualified meeting proposal_sent negotiation won lost junk".split(" ");
 const STAGES = KEYS.map((key) => ({ key, label: ` ${key} `, visible: true, probability: 50 }));

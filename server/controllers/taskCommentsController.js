@@ -5,8 +5,8 @@ import { getClientId, getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const COLUMNS = `id, body, created_at, edited_at, deleted_at, parent_comment_id, author_team_member_id, author_client_id,
-  author:team_members!author_team_member_id ( member_name ),
-  author_client:clients!author_client_id ( client_name )`;
+  author:dc_team_members!author_team_member_id ( member_name ),
+  author_client:dc_clients!author_client_id ( client_name )`;
 const NOT_FOUND = { error: "Comment not found." };
 
 // The text of a deleted comment stays in the database, and never leaves the server
@@ -22,7 +22,7 @@ function findProblem({ body, mentioned_team_member_ids = [], mentioned_client_id
 // Get the comments of a task, oldest first. The database decides who may read them
 export async function getTaskComments(req, res) {
   const query = res.locals.supabase
-    .from("task_comments")
+    .from("dc_task_comments")
     .select(COLUMNS)
     .eq("task_id", req.params.id)
     .order("created_at")
@@ -45,13 +45,13 @@ export async function createTaskComment(req, res) {
 
   const { supabase } = res.locals;
   const task_id = req.params.id;
-  const { data: task } = await supabase.from("tasks").select("id").eq("id", task_id).maybeSingle().throwOnError();
+  const { data: task } = await supabase.from("dc_tasks").select("id").eq("id", task_id).maybeSingle().throwOnError();
   if (!task) return res.status(404).json({ error: "Task not found." });
 
   // Replies are one level deep: a reply belongs to a comment of this task that is not a reply itself
   if (parent_comment_id) {
     const { data: parent } = await supabase
-      .from("task_comments")
+      .from("dc_task_comments")
       .select("id")
       .eq("id", parent_comment_id)
       .eq("task_id", task_id)
@@ -62,7 +62,7 @@ export async function createTaskComment(req, res) {
   }
 
   const { data } = await supabase
-    .from("task_comments")
+    .from("dc_task_comments")
     .insert({
       task_id,
       author_team_member_id: teamMemberId,
@@ -86,7 +86,7 @@ export async function updateTaskComment(req, res) {
 
   const { body, mentioned_team_member_ids, mentioned_client_ids } = req.body;
   const { data } = await res.locals.supabase
-    .from("task_comments")
+    .from("dc_task_comments")
     .update({ body: body.trim(), mentioned_team_member_ids, mentioned_client_ids, edited_at: new Date().toISOString() })
     .eq("id", req.params.id)
     .is("deleted_at", null)
@@ -101,7 +101,7 @@ export async function updateTaskComment(req, res) {
 // Delete a comment. The row stays, so its replies keep their place. The same people as for a change may do it
 export async function deleteTaskComment(req, res) {
   const { data } = await res.locals.supabase
-    .from("task_comments")
+    .from("dc_task_comments")
     .update({ deleted_at: new Date().toISOString() })
     .eq("id", req.params.id)
     .is("deleted_at", null)

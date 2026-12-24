@@ -1,9 +1,9 @@
-const TEAM_TABLE = "production_plan_team_members";
+const TEAM_TABLE = "dc_production_plan_team_members";
 
 // Put every admin on the team of a plan. An admin who is its manager or shoot incharge is not on the team as well.
 // The rest of the team stays as it is. A row is active while ended_at is null
 export async function saveAdminsOnPlan(supabase, planId, { manager_id, shoot_incharge_id }) {
-  const { data: admins } = await supabase.from("team_members").select("id").eq("team_role", "admin").throwOnError();
+  const { data: admins } = await supabase.from("dc_team_members").select("id").eq("team_role", "admin").throwOnError();
   const adminIds = admins.map((admin) => admin.id);
   const { data: rows } = await supabase
     .from(TEAM_TABLE)

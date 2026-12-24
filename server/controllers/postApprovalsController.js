@@ -4,12 +4,12 @@ import { clearNotifications } from "../lib/postApprovalRequest";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
 
-const TABLE = "post_approval_requests";
+const TABLE = "dc_post_approval_requests";
 
 // !inner: a filter on the project also leaves out the requests of other projects
 const COLUMNS = `id, project_id, post_payload, created_at,
-  projects:sm_projects!inner ( project_name, manager_id, clients ( client_name ) ),
-  requester:team_members!requested_by_team_member_id ( member_name )`;
+  projects:dc_sm_projects!inner ( project_name, manager_id, clients:dc_clients ( client_name ) ),
+  requester:dc_team_members!requested_by_team_member_id ( member_name )`;
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_PENDING = { error: "Approval request is no longer pending." };
@@ -51,7 +51,7 @@ export async function getPostApprovalsCount(_req, res) {
   // head: only the number, no rows, so it is also right above 1,000
   const query = res.locals.supabase
     .from(TABLE)
-    .select("id, projects:sm_projects!inner ( manager_id )", { count: "exact", head: true })
+    .select("id, projects:dc_sm_projects!inner ( manager_id )", { count: "exact", head: true })
     .eq("status", "pending");
   const { count } = await onlyReviewable(query, member).throwOnError();
   res.json({ count: count ?? 0 });
@@ -87,7 +87,7 @@ export async function reviewPostApproval(req, res) {
   });
   if (!isSaved) {
     // Someone else reviewed it at the same moment, so this post is one too many
-    if (postId) await supabase.from("posts").delete().eq("id", postId).throwOnError();
+    if (postId) await supabase.from("dc_posts").delete().eq("id", postId).throwOnError();
     return res.status(409).json(NOT_PENDING);
   }
 
@@ -97,7 +97,7 @@ export async function reviewPostApproval(req, res) {
 
 // Create the post of an approved request, and return its id
 async function insertPost(supabase, post) {
-  const { data } = await supabase.from("posts").insert(toNewPostColumns(post)).select("id").single().throwOnError();
+  const { data } = await supabase.from("dc_posts").insert(toNewPostColumns(post)).select("id").single().throwOnError();
   return data.id;
 }
 

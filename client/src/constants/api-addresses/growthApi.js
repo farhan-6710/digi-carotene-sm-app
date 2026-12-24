@@ -31,7 +31,6 @@ export const GROWTH_API = {
   GET_CAMPAIGN_LEARNING: { url: `${BASE}/growth/campaigns`, type: REQUEST_TYPE.GET },
   GET_ADSET_LEARNING: { url: `${BASE}/growth/adsets`, type: REQUEST_TYPE.GET },
   GET_AD_LEARNING: { url: `${BASE}/growth/ads`, type: REQUEST_TYPE.GET },
-  CREATE_KPI_SETTINGS: { url: `${BASE}/growth/kpi-settings`, type: REQUEST_TYPE.POST },
   GET_ACTIVE_BENCHMARKS: { url: `${BASE}/growth/active-benchmarks`, type: REQUEST_TYPE.GET },
   GET_BENCHMARKS: { url: `${BASE}/growth/benchmarks`, type: REQUEST_TYPE.GET },
   CREATE_BENCHMARK: { url: `${BASE}/growth/benchmarks`, type: REQUEST_TYPE.POST },

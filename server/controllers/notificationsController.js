@@ -17,7 +17,7 @@ export async function getNotifications(_req, res) {
 
   const selectOwn = (status) =>
     res.locals.supabase
-      .from("notifications")
+      .from("dc_notifications")
       .select(COLUMNS)
       .eq("recipient_team_member_id", teamMemberId)
       .eq("status", status)
@@ -38,7 +38,7 @@ export async function getNotificationsCount(_req, res) {
 
   // head: only the number, no rows, so it is also right above 1,000
   const { count } = await res.locals.supabase
-    .from("notifications")
+    .from("dc_notifications")
     .select("id", { count: "exact", head: true })
     .eq("recipient_team_member_id", teamMemberId)
     .eq("status", "unread")
@@ -50,7 +50,7 @@ export async function getNotificationsCount(_req, res) {
 // Mark one notification as read. When it already was, nothing changes and that is fine
 export async function markNotificationRead(req, res) {
   await res.locals.supabase
-    .from("notifications")
+    .from("dc_notifications")
     .update({ status: "read", read_at: new Date().toISOString() })
     .eq("id", req.params.id)
     .eq("status", "unread")

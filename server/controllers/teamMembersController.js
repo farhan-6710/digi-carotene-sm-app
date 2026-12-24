@@ -39,7 +39,7 @@ function answerSaveError(error, res) {
 
 // Get all team members, or only those in ?ids=a,b
 export async function getTeamMembers(req, res) {
-  const query = res.locals.supabase.from("team_members").select(COLUMNS).order("member_name");
+  const query = res.locals.supabase.from("dc_team_members").select(COLUMNS).order("member_name");
 
   if (req.query.ids !== undefined) {
     const ids = String(req.query.ids).split(",");
@@ -54,7 +54,7 @@ export async function getTeamMembers(req, res) {
 // Get the names of the admins. Clients use this too, so it sends no emails or phone numbers
 export async function getAdminTeamMembers(_req, res) {
   const { data } = await res.locals.supabase
-    .from("team_members")
+    .from("dc_team_members")
     .select("id, member_name")
     .eq("team_role", "admin")
     .order("member_name")
@@ -65,7 +65,7 @@ export async function getAdminTeamMembers(_req, res) {
 // Get one team member
 export async function getTeamMember(req, res) {
   const { data } = await res.locals.supabase
-    .from("team_members")
+    .from("dc_team_members")
     .select(COLUMNS)
     .eq("id", req.params.id)
     .maybeSingle()
@@ -84,7 +84,7 @@ export async function createTeamMember(req, res) {
   const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
   if (emailProblem) return res.status(409).json({ error: emailProblem });
 
-  const { data, error } = await supabase.from("team_members").insert(columns).select(COLUMNS).single();
+  const { data, error } = await supabase.from("dc_team_members").insert(columns).select(COLUMNS).single();
   if (error) return answerSaveError(error, res);
 
   await linkLogin(supabase, data.email);
@@ -105,7 +105,7 @@ export async function updateTeamMember(req, res) {
   }
 
   const { data, error } = await supabase
-    .from("team_members")
+    .from("dc_team_members")
     .update(columns)
     .eq("id", req.params.id)
     .select(COLUMNS)

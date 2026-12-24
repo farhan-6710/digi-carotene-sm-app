@@ -5,10 +5,10 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const token = await makeToken();
 const makeId = (number) => `11111111-1111-4111-8111-${String(number).padStart(12, "0")}`;
 const [ONE, TWO] = [makeId(1), makeId(2)];
-const LEADS = "/rest/v1/leads";
-const BULK = "/rest/v1/rpc/crm_bulk_update_leads";
-const MERGE = "/rest/v1/rpc/crm_merge_leads";
-const DUPLICATES = "/rest/v1/rpc/crm_find_duplicates";
+const LEADS = "/rest/v1/dc_leads";
+const BULK = "/rest/v1/rpc/dc_crm_bulk_update_leads";
+const MERGE = "/rest/v1/rpc/dc_crm_merge_leads";
+const DUPLICATES = "/rest/v1/rpc/dc_crm_find_duplicates";
 
 describe("many leads at once", () => {
   const change = (body) => send("PUT", "/leads/bulk", { token, body });

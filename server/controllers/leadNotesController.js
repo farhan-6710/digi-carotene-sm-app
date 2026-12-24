@@ -7,7 +7,7 @@ export async function createLeadNote(req, res) {
   const { body } = req.body;
   if (!isFilled(body)) return res.status(400).json(EMPTY_NOTE);
 
-  await res.locals.supabase.from("lead_notes").insert({ lead_id: req.params.id, body: body.trim() }).throwOnError();
+  await res.locals.supabase.from("dc_lead_notes").insert({ lead_id: req.params.id, body: body.trim() }).throwOnError();
   res.status(201).json({ success: true });
 }
 
@@ -17,7 +17,7 @@ export async function updateLeadNote(req, res) {
   if (!isFilled(body)) return res.status(400).json(EMPTY_NOTE);
 
   const { data } = await res.locals.supabase
-    .from("lead_notes")
+    .from("dc_lead_notes")
     .update({ body: body.trim() })
     .eq("id", req.params.id)
     .select("id")
@@ -29,7 +29,7 @@ export async function updateLeadNote(req, res) {
 // Delete a note
 export async function deleteLeadNote(req, res) {
   const { data } = await res.locals.supabase
-    .from("lead_notes")
+    .from("dc_lead_notes")
     .delete()
     .eq("id", req.params.id)
     .select("id")

@@ -8,7 +8,7 @@ const token = await makeToken();
 const ACCOUNT = { id: ID, platform: "meta_ads", ad_account_id: "act_1" };
 const PAGE = { id: ID, platform: "facebook", account_id: "55", followers: 1200 };
 
-const saved = (account) => ({ "GET /rest/v1/growth_": [200, account] });
+const saved = (account) => ({ "GET /rest/v1/dc_growth_": [200, account] });
 const get = (path) => send("GET", `/growth${path}`, { token });
 const breakdown = (query, level = "campaigns") => get(`/${level}/77/breakdown?ad_account_id=${ID}&${query}`);
 const facebook = (query = "") => get(`/organic-accounts/${ID}/facebook-numbers${query}`);

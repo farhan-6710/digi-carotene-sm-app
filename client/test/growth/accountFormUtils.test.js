@@ -20,7 +20,6 @@ describe("edit forms", () => {
       account_name: "Page",
       account_id: "p1",
       followers: 0,
-      is_active: true,
       client_id: null,
       last_synced_at: null,
     });
