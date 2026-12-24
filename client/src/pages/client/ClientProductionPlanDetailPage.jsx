@@ -1,21 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { Clapperboard } from "lucide-react";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
-import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
-import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
+import { PlanView } from "@/components/production-plans/PlanView";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
 import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
-import { getShootText } from "@/utils/production-plans/shootDay";
 
 const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 
@@ -45,21 +40,9 @@ export function ClientProductionPlanDetailPage() {
   }
 
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={Clapperboard} />}
-        heading={plan.plan_name}
-        description={`${getShootText(plan)}. Open each content and read it. Approve it, or ask for a change.`}
-        back={back}
-      />
+    <PageContent className="space-y-5">
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <PlanWaitingCards contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0">
-          <ProductionPlanContentsList plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} />
-        </div>
-        <ProductionPlanDetailsCard plan={plan} />
-      </div>
+      <PlanView plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} back={back} eyebrow="Production plan" />
     </PageContent>
   );
 }

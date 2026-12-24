@@ -1,44 +1,41 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
-import { FolderKanban } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { DeleteProjectDialog } from "@/components/projects/DeleteProjectDialog";
 import { DevProjectFormSheet } from "@/components/projects/DevProjectFormSheet";
-import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
-import { ProjectTitleLine } from "@/components/projects/ProjectTitleLine";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { ProjectTaskNumbers } from "@/components/projects/ProjectTaskNumbers";
+import { ProjectTasksHero } from "@/components/projects/ProjectTasksHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordColumns } from "@/components/shared/RecordColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { deleteDevProject, fetchDevProject } from "@/services/projects/devProjectsService";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: DEVELOPMENT_PROJECTS_PATH, label: "Back to development projects" };
 
-// One development project: its numbers, tasks and details
+// One development project: when it is due and how its tasks go, the tasks, and its details
 export function DevProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { can } = usePermissions();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
-  // Fetch the project, then the people on its team
+  // Fetch the project and the tasks, then the people on its team
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.DEV_PROJECT(projectId),
     queryFn: () => fetchDevProject(projectId),
   });
+  const tasks = useAllTasks();
   const project = projectQuery.data;
   const teamIds = project?.team_member_ids ?? [];
   const team = useQuery({
@@ -52,7 +49,7 @@ export function DevProjectDetailPage() {
     void team.refetch();
   };
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
+  if (projectQuery.isPending || tasks.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project) {
     return (
@@ -64,28 +61,21 @@ export function DevProjectDetailPage() {
   }
 
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={FolderKanban} />}
-        heading={project.project_name}
-        description={<ProjectTitleLine project={project} />}
+    <PageContent className="space-y-5">
+      <ProjectTasksHero
+        project={project}
+        projectKind="dev"
+        tasks={tasks.data}
         back={back}
-        oneSmallAction
-        actions={
-          <ProjectActions
-            onEdit={can("projects.update") ? () => setIsFormOpen(true) : undefined}
-            onDelete={can("projects.delete") ? () => setIsDeleteOpen(true) : undefined}
-          />
-        }
+        onEdit={() => setIsFormOpen(true)}
+        onDelete={() => setIsDeleteOpen(true)}
       />
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <ProjectTaskNumbers projectId={project.id} projectKind="dev" />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
         <ProjectTasksSection projectId={project.id} projectKind="dev" />
-        <ProjectDetailsCard project={project} teamMembers={team.data} />
-      </div>
+      </RecordColumns>
 
       <AnimatePresence>
         {isFormOpen ? <DevProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

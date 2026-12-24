@@ -25,6 +25,15 @@ export function getPlanProgress(contents, access) {
   };
 }
 
+// The steps of a plan with how many contents are through each one, for StepsBar. What is shot was approved before
+export function getPlanStepNames(contents) {
+  const total = contents.length;
+  const shot = contents.filter((content) => !isOpenContent(content)).length;
+  const approved = shot + contents.filter((content) => isOpenContent(content) && isAllApproved(content)).length;
+  const inPosts = contents.filter((content) => content.moved_to_post_id).length;
+  return [`Approved ${approved} of ${total}`, `Shot ${shot} of ${total}`, `In Posts ${inPosts} of ${total}`];
+}
+
 // How many contents each choice of ?show= has: { manager, incharge, client, rejected, ready, changes, team }
 export const countWaiting = (contents) =>
   Object.fromEntries(CONTENTS_SHOW_VALUES.map((show) => [show, filterContents(contents, show).length]));

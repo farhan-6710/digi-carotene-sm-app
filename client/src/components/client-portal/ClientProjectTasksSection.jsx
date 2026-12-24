@@ -5,6 +5,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClientTasks } from "@/services/tasks/taskPageService";
 import { groupClientTasks } from "@/utils/client-portal/clientTasks";
+import { isTaskOfProject } from "@/utils/projects/isTaskOfProject";
 
 const NO_TASKS = [];
 
@@ -13,9 +14,7 @@ const NO_TASKS = [];
 export function ClientProjectTasksSection({ projectId }) {
   // Fetch the tasks of the client using the tasks API
   const tasksQuery = useQuery({ queryKey: QUERY_KEYS.CLIENT_TASKS, queryFn: fetchClientTasks });
-  const projectTasks = (tasksQuery.data ?? NO_TASKS).filter((task) =>
-    [task.sm_project_id, task.dev_project_id, task.other_project_id].includes(projectId),
-  );
+  const projectTasks = (tasksQuery.data ?? NO_TASKS).filter((task) => isTaskOfProject(task, projectId));
   const { open, closed } = groupClientTasks(projectTasks);
 
   return (

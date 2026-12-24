@@ -52,7 +52,7 @@ export function LeadDetailPage() {
   }
 
   return (
-    <PageContent>
+    <PageContent className="space-y-5">
       {error}
       {/* key: what was typed for one lead never shows on another */}
       <LeadPageContent key={leadId} data={leadQuery.data} back={back} />

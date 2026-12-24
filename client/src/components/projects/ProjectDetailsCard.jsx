@@ -1,29 +1,48 @@
 import { format, parseISO } from "date-fns";
-import { CalendarCheck, CalendarDays, CalendarPlus, Link2, UserRound, Users } from "lucide-react";
+import { CalendarDays, CalendarPlus, Link2, Users } from "lucide-react";
+import { Link } from "react-router";
 
-import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
-import { ProjectTeamAvatars } from "@/components/projects/ProjectTeamAvatars";
 import { DetailsCard } from "@/components/shared/DetailsCard";
+import { PersonName } from "@/components/shared/PersonName";
+import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFields";
+import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 
 const formatDay = (date) => format(date, "MMM d, yyyy");
 
-// The details of a project of any kind: its people, links and dates, then its description. What is not passed is left
-// out. The people open their pages for those who may see the team
+// The people of a project, one below the other. isLinked: each opens the page of that person
+function TeamNames({ members, isLinked }) {
+  return (
+    <ul className="space-y-2">
+      {members.map(({ id, member_name }) => (
+        <li key={id}>
+          {isLinked ? (
+            <Link to={buildTeamMemberDetailPath(id)} className="relative touch-area inline-flex hover:underline">
+              <PersonName name={member_name} />
+            </Link>
+          ) : (
+            <PersonName name={member_name} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The quiet facts of a project of any kind: its team, links and dates, then its description. What is empty is left out.
+// The status, manager and due date stand in the top card
 export function ProjectDetailsCard({ project, teamMembers }) {
   const { can } = usePermissions();
-  const hasLinks = "socials" in project || "repo_url" in project;
+  const links = [...Object.values(project.socials ?? {}), ...DEV_PROJECT_LINK_FIELDS.map(({ column }) => project[column])];
   const details = [
-    { label: "Manager", value: project.team_members?.member_name ?? "—", icon: UserRound },
-    teamMembers && {
+    teamMembers?.length > 0 && {
       label: "Team",
-      value: <ProjectTeamAvatars members={teamMembers} isLinked={can("team.read")} />,
+      value: <TeamNames members={teamMembers} isLinked={can("team.read")} />,
       icon: Users,
     },
-    hasLinks && { label: "Links", value: <ProjectLinks project={project} />, icon: Link2 },
-    { label: "Due", value: <ProjectDueDate project={project} />, icon: CalendarCheck },
-    { label: "Start", value: project.start_date ? formatDay(parseISO(project.start_date)) : "—", icon: CalendarDays },
+    links.some((link) => link?.trim()) && { label: "Links", value: <ProjectLinks project={project} />, icon: Link2 },
+    project.start_date && { label: "Start", value: formatDay(parseISO(project.start_date)), icon: CalendarDays },
     { label: "Added", value: formatDay(new Date(project.created_at)), icon: CalendarPlus },
   ].filter(Boolean);
 

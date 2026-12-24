@@ -1,29 +1,16 @@
-import { FadeIn } from "@/components/shared/FadeIn";
-import { summaryOrDash } from "@/utils/growth/shared/detailStatFormat";
+import { DetailsCard } from "@/components/shared/DetailsCard";
 import { formatCampaignObjective } from "@/utils/growth/shared/formatters";
 
-// Who sees the ads of a Meta ad set, and where
+// Who sees the ads of a Meta ad set, and where. What Meta did not tell us is left out
 export function AdsetAudienceCard({ adset }) {
-  const facts = [
-    { label: "Goal", value: formatCampaignObjective(adset.performance_goal) },
-    { label: "Age", value: summaryOrDash(adset.age_summary) },
-    { label: "Location", value: summaryOrDash(adset.location_summary) },
-    { label: "Placements", value: summaryOrDash(adset.placements_summary) },
-    { label: "Custom targeting", value: summaryOrDash(adset.custom_targeting_summary) },
-    { label: "Detailed targeting", value: summaryOrDash(adset.detailed_targeting_summary) },
-  ];
+  const details = [
+    { label: "Goal", value: adset.performance_goal ? formatCampaignObjective(adset.performance_goal) : null },
+    { label: "Age", value: adset.age_summary?.trim() },
+    { label: "Location", value: adset.location_summary?.trim() },
+    { label: "Placements", value: adset.placements_summary?.trim() },
+    { label: "Custom targeting", value: adset.custom_targeting_summary?.trim() },
+    { label: "Detailed targeting", value: adset.detailed_targeting_summary?.trim() },
+  ].filter(({ value }) => value);
 
-  return (
-    <FadeIn as="section" className="raised-card p-4 sm:p-5">
-      <h2 className="section-title">Who sees it</h2>
-      <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-        {facts.map(({ label, value }) => (
-          <div key={label} className="min-w-0">
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="mt-0.5 wrap-anywhere">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </FadeIn>
-  );
+  return details.length > 0 ? <DetailsCard title="Who sees it" details={details} /> : null;
 }

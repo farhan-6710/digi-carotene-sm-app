@@ -6,8 +6,8 @@ import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 
-// "Add post" of a social media project. It stands at the top of the page, on a phone next to the title of its posts
-export function AddProjectPostButton({ project, size, className }) {
+// "Add post" of a social media project, the main button of its page
+export function AddProjectPostButton({ project }) {
   if (!usePermissions().can("posts.create")) return null;
 
   const addPostPath = buildAddPostsPath({
@@ -18,7 +18,7 @@ export function AddProjectPostButton({ project, size, className }) {
   });
 
   return (
-    <Button variant="accent" size={size} className={className} asChild>
+    <Button variant="accent" asChild>
       <Link to={addPostPath}>
         <Plus aria-hidden="true" />
         Add post

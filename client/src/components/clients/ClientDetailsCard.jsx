@@ -1,56 +1,73 @@
-import { CalendarPlus, FileSignature, Funnel, LayoutGrid, UserRound, UsersRound } from "lucide-react";
-import { Link } from "react-router";
+import { useState } from "react";
+import { CalendarPlus, CircleDashed, FileSignature, Funnel, KeyRound, Mail, Pencil, Plus, UserRound, UsersRound, Wallet } from "lucide-react";
 
+import { InviteClientDialog } from "@/components/clients/InviteClientDialog";
 import { DetailsCard } from "@/components/shared/DetailsCard";
-import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { formatClientDate } from "@/utils/clients/clientAccountUtils";
+import { Button } from "@/components/ui/button";
+import { formatClientDate, getMissingFacts, getPortalAccess } from "@/utils/clients/clientAccountUtils";
+import { formatRupees } from "@/utils/settings/auditLogUtils";
 
-const LINK_CLASS = "text-primary hover:underline";
+// The quiet facts of a client: portal access with the button to invite them, contract and contacts.
+// What is not filled in stands together in one row, with a button for who may fill it in
+export function ClientDetailsCard({ client, canEdit, onEdit }) {
+  const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const portal = getPortalAccess(client);
+  const missing = getMissingFacts(client);
 
-// A name, and below it the number to call
-function Contact({ name, mobile }) {
-  return (
-    <>
-      {name ? <span className="block">{name}</span> : null}
-      {mobile ? (
-        <a href={`tel:${mobile}`} className={LINK_CLASS}>
-          {mobile}
-        </a>
-      ) : null}
-      {name || mobile ? null : "—"}
-    </>
-  );
-}
-
-// Who to call, the services and the contract of a client, and the lead they came from
-export function ClientDetailsCard({ client }) {
-  const { picklistLabel } = useCrmConfig();
-  const hasSecondContact = client.secondary_contact_name || client.secondary_mobile_number;
+  let portalAction = null;
+  if (canEdit && client.is_active) {
+    portalAction = client.email ? (
+      <Button type="button" variant="outline" size="sm" onClick={() => setIsInviteOpen(true)}>
+        <Mail className="max-sm:hidden" aria-hidden="true" />
+        Invite to portal
+      </Button>
+    ) : (
+      <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+        <Plus aria-hidden="true" />
+        Add email
+      </Button>
+    );
+  }
 
   const details = [
-    { label: "Contact", value: <Contact name={client.primary_contact_name} mobile={client.mobile_number} />, icon: UserRound },
-    hasSecondContact && {
+    { label: "Portal access", value: portal.label, hint: portal.hint, action: portalAction, icon: KeyRound },
+    client.retainer_monthly !== null && {
+      label: "Retainer",
+      value: `${formatRupees(client.retainer_monthly)} a month`,
+      icon: Wallet,
+    },
+    client.contract_start && { label: "Contract start", value: formatClientDate(client.contract_start), icon: FileSignature },
+    client.primary_contact_name && { label: "Contact", value: client.primary_contact_name, icon: UserRound },
+    (client.secondary_contact_name || client.secondary_mobile_number) && {
       label: "Second contact",
-      value: <Contact name={client.secondary_contact_name} mobile={client.secondary_mobile_number} />,
+      value: client.secondary_contact_name || "No name",
+      hint: client.secondary_mobile_number ? (
+        <a href={`tel:${client.secondary_mobile_number}`} className="text-primary hover:underline">
+          {client.secondary_mobile_number}
+        </a>
+      ) : null,
       icon: UsersRound,
     },
-    { label: "Services", value: client.services.map((key) => picklistLabel("service", key)).join(", ") || "—", icon: LayoutGrid },
-    { label: "Contract start", value: formatClientDate(client.contract_start), icon: FileSignature },
     { label: "Added", value: formatClientDate(client.created_at), icon: CalendarPlus },
-    client.source_lead_id && {
-      label: "Came from",
-      icon: Funnel,
-      // Without access to the CRM the server sends no name
-      value: client.source_lead ? (
-        <Link to={buildLeadDetailPath(client.source_lead.id)} className={LINK_CLASS}>
-          Lead {client.source_lead.name}
-        </Link>
-      ) : (
-        "A lead"
+    // With access to the CRM the lead has its own card, "Sales history"
+    client.source_lead_id && !client.source_lead && { label: "Came from", value: "A lead", icon: Funnel },
+    canEdit && missing.length > 0 && {
+      label: "Not filled in",
+      value: <span className="block text-muted-foreground first-letter:uppercase">{missing.join(", ")}</span>,
+      action: (
+        <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+          <Pencil aria-hidden="true" />
+          Fill in
+        </Button>
       ),
+      icon: CircleDashed,
     },
   ].filter(Boolean);
 
-  return <DetailsCard details={details} />;
+  return (
+    <>
+      <DetailsCard title="Account" details={details} />
+      <InviteClientDialog client={client} open={isInviteOpen} onOpenChange={setIsInviteOpen} />
+    </>
+  );
 }

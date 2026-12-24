@@ -172,7 +172,8 @@ A person opens such a page with three questions: what is this, how is it going, 
 
 - Every fact stands once. What is in the top card is not repeated in the details.
 - Leave out what is empty and nobody can fill in here. "0" and "None" never get a card of their own.
-- One orange button on the page: the next step.
+- One orange button on the page: the next step. For a post it moves the post to its next status, and `PostStatusMenu` with `hasSteps={false}` beside it has every other status.
+- A campaign, ad set and ad keep `PageHeader` with the tabs Overview and Learning, so nothing moves between the two. The top card (`AdItemHero`) starts with the result, not with the name.
 - Boxes of the same size side by side say that all is equally important. Give the work the room, and keep the facts small.
 - `DetailPageSkeleton` has the same shape. `hasPicture` for a page with a picture, `hasSide={false}` without the right column.
 - Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
@@ -207,7 +208,7 @@ A person opens such a page with three questions: what is this, how is it going, 
 - **The list of a `ComboBox`** opens on a click, on typing or with the arrow down, never by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`, which screen readers read as its name.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides (`PostDateTimePicker`).
 - **Work list** (Follow-ups): `StatsCards` that filter, links to leads to check, then one `DataTable`.
-- **Whose turn it is** (a production plan): `StatsCards` as filters, the own card first, orange only for the person looking.
+- **Whose turn it is** (a production plan): the steps and the next step in the top card, then one compact filter in the title row of the contents (`PlanContentsFilter`), the own choice first. Orange only for the person looking.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves. On a phone the actions stand beside the card title, Undo as an icon, and the text below.
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. The page numbers stay under the pointer, and on a phone they read "2 of 9". Never "Show more" or "Show all" with a number. "Select all" and the number in a title count all pages.
 - **A summary** shows a few rows and a link, or one row with the number and a button to the filtered list.

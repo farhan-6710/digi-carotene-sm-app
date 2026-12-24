@@ -15,7 +15,8 @@ import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
 import { fetchSubtasks } from "@/services/tasks/taskPageService";
 
 // The subtasks of an open task: add, tick and open them. Everyone on the team who can open the task can add one.
-// buildPath gets a subtask. onOpenForm: opens the form for a new one. readOnly: for the client portal
+// buildPath gets a subtask. onOpenForm: opens the form for a new one. readOnly: for the client portal, where it is
+// not shown without subtasks
 export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = false }) {
   const status = useChangeTaskStatus();
 
@@ -27,6 +28,8 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
   const subtasks = subtasksQuery.data;
   const counted = subtasks?.filter((subtask) => subtask.status !== "cancelled") ?? [];
   const doneCount = counted.filter((subtask) => subtask.status === "done").length;
+
+  if (readOnly && subtasks?.length === 0) return null;
 
   return (
     <SectionCard
@@ -49,7 +52,6 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
         <ErrorBanner message={subtasksQuery.error.message} onRetry={() => void subtasksQuery.refetch()} />
       ) : null}
       {subtasksQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-      {readOnly && subtasks?.length === 0 ? <p className="text-muted-foreground">No subtasks yet.</p> : null}
       {subtasks?.length > 0 ? (
         <PagedList
           rows={subtasks}

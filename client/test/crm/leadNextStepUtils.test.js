@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { isLeadLate, isLeadWaitingForMe } from "@/utils/crm/leadNextStepUtils";
+import { getClosedLeadText, isLeadLate, isLeadWaitingForMe } from "@/utils/crm/leadNextStepUtils";
 import { makeTestLead } from "./leadTestFixtures";
 
 const PAST = "2000-01-01T00:00:00.000Z";
@@ -29,5 +29,18 @@ describe("a lead that waits for me", () => {
     expect(waits({ stage: "lost" })).toBe(false);
     expect(waits({ stage: "new", owner_id: "other" })).toBe(false);
     expect(isLeadWaitingForMe(makeTestLead({ owner_id: null }), null)).toBe(false);
+  });
+});
+
+describe("the next step of a closed lead", () => {
+  const label = (_list, key) => (key ? "Too expensive" : "");
+
+  test("says why it was lost, when that is known", () => {
+    expect(getClosedLeadText(makeTestLead({ stage: "lost", lost_reason: "price" }), label)).toBe("This lead is closed: Too expensive.");
+    expect(getClosedLeadText(makeTestLead({ stage: "junk", lost_reason: null }), label)).toBe("This lead is closed.");
+  });
+
+  test("asks to make a won lead a client", () => {
+    expect(getClosedLeadText(makeTestLead({ stage: "won" }), label)).toMatch(/Make it a client/);
   });
 });

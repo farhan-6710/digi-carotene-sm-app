@@ -8,7 +8,7 @@ export function ProjectGrowthNavButtons({ socialMediaHref, adsHref }) {
   return (
     <>
       {socialMediaHref ? (
-        <Button asChild variant="ghost">
+        <Button asChild variant="outline">
           <Link to={socialMediaHref}>
             <BarChart3 aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">Social media posts</span>
@@ -16,7 +16,7 @@ export function ProjectGrowthNavButtons({ socialMediaHref, adsHref }) {
         </Button>
       ) : null}
       {adsHref ? (
-        <Button asChild variant="ghost">
+        <Button asChild variant="outline">
           <Link to={adsHref}>
             <Megaphone aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">Ads</span>

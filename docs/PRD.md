@@ -101,6 +101,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Numbers for Instagram, Facebook Pages, Meta Ads and Google Ads. **Update numbers** loads the last 90 days of an account again. Cancelling keeps the old numbers.
 - **Social media:** the overview compares the period with the same number of days before it, and shows one chart and the best posts. Posts shows which format works best, and every post with its numbers.
 - **Ads:** four numbers, the active campaigns that are far behind (Need attention), one chart and the campaigns. A campaign, an ad set and an ad have the same page with Overview and Learning.
+- **One post, one ad:** first in words if it did well, then the numbers. A post is compared with the middle of the other stored posts of its account (from 3 days after posting and with at least 3 others), an ad with its benchmark over the last 7 days.
 - **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
 - Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.

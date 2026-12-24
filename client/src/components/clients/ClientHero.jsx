@@ -1,0 +1,61 @@
+import { Link } from "react-router";
+
+import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
+import { ClientNextStep } from "@/components/clients/ClientNextStep";
+import { ContactButtons } from "@/components/shared/ContactButtons";
+import { PersonAvatar } from "@/components/shared/PersonAvatar";
+import { PersonName } from "@/components/shared/PersonName";
+import { RecordFact } from "@/components/shared/RecordFact";
+import { RecordHero } from "@/components/shared/RecordHero";
+import { RecordNumbers } from "@/components/shared/RecordNumbers";
+import { StatusLabel } from "@/components/shared/StatusLabel";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { getClientStatus } from "@/utils/clients/clientAccountUtils";
+import { buildClientNumbers } from "@/utils/clients/clientNumbers";
+
+// The top card of a client: who they are, how to reach them, how it goes this month and what to do next.
+// posts: undefined when they did not load. nextStep: made by getClientNextStep
+export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDeleted }) {
+  const { picklistLabel } = useCrmConfig();
+  const services = client.services.map((key) => picklistLabel("service", key)).join(", ");
+  const owner = client.account_owner?.member_name;
+
+  // A number that opens a page is a link
+  const numbers = buildClientNumbers(client, posts, plans).map(({ href, ...number }) => ({
+    ...number,
+    value: href ? (
+      <Link to={href} className="underline decoration-1 underline-offset-4 hover:decoration-2">
+        {number.value}
+      </Link>
+    ) : (
+      number.value
+    ),
+  }));
+
+  return (
+    <RecordHero
+      back={back}
+      picture={<PersonAvatar name={client.client_name} className="size-13 text-base" />}
+      eyebrow={services || "Client"}
+      title={client.client_name}
+      facts={
+        <>
+          <RecordFact label="Status">
+            <StatusLabel {...getClientStatus(client)} />
+          </RecordFact>
+          {owner ? (
+            <RecordFact label="Account owner">
+              <span className="text-muted-foreground">Looked after by</span>
+              <PersonName name={owner} />
+            </RecordFact>
+          ) : null}
+        </>
+      }
+      actions={<ClientDetailActions client={client} onEdit={onEdit} onDeleted={onDeleted} />}
+      nextStep={nextStep ? <ClientNextStep step={nextStep} onEdit={onEdit} /> : null}
+    >
+      <ContactButtons phone={client.mobile_number} email={client.email} website={client.website_name?.trim()} />
+      {numbers.length > 0 ? <RecordNumbers numbers={numbers} /> : null}
+    </RecordHero>
+  );
+}

@@ -1,57 +1,12 @@
-import { CalendarClock, CalendarDays, CalendarPlus, CircleCheck, FileText, Hourglass, ListTodo, Pencil, TriangleAlert } from "lucide-react";
+import { format, parseISO } from "date-fns";
+import { CalendarDays, CircleCheck, TriangleAlert } from "lucide-react";
 
-import { getDaysLeft, getMonthProgress, getProgressLabel } from "@/utils/projects/monthProgress";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { getDaysLeft } from "@/utils/projects/monthProgress";
+import { getProjectStatus } from "@/utils/projects/projectStatus";
+import { daysUntil, isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 
 const countStatus = (items, status) => items.filter((item) => item.status === status).length;
-
-// "2 reels, 1 story"
-const toPlural = (word) => (word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`);
-const formatMissing = (types) =>
-  types.map(({ one, missing }) => `${missing}\u00a0${missing === 1 ? one : toPlural(one)}`).join(", ");
-
-// The headline numbers of a social media project: how this month goes
-export function buildMonthCards(project, posts, today) {
-  const progress = getMonthProgress(project, posts, today);
-  const { monthPosts, promised, done } = progress;
-  const daysLeft = getDaysLeft(today);
-  const posted = countStatus(monthPosts, "posted");
-  const scheduled = countStatus(monthPosts, "scheduled");
-  const missingTypes = progress.types
-    .map((item) => ({ ...item, missing: Math.max(0, item.promised - item.planned) }))
-    .filter((item) => item.missing > 0);
-  const missing = missingTypes.reduce((total, item) => total + item.missing, 0);
-
-  // \u00a0 keeps "8 days left" on one line. A closed project is not late with anything
-  const progressText = project.is_active
-    ? `${getProgressLabel(progress)}, ${daysLeft}\u00a0${daysLeft === 1 ? "day" : "days"}\u00a0left`
-    : "This project is inactive";
-
-  return [
-    {
-      id: "done",
-      icon: CircleCheck,
-      label: promised > 0 ? "Promised posts done this month" : "Posted this month",
-      value: promised > 0 ? `${done} of ${promised}` : posted,
-      description: progressText,
-    },
-    { id: "scheduled", icon: CalendarClock, label: "Scheduled", value: scheduled, description: "Ready to go out this month" },
-    {
-      id: "in-progress",
-      icon: Hourglass,
-      label: "In progress",
-      value: monthPosts.length - posted - scheduled,
-      description: "Not scheduled yet",
-    },
-    {
-      id: "missing",
-      icon: CalendarPlus,
-      label: "Still to plan",
-      value: missing,
-      description: missing > 0 ? formatMissing(missingTypes) : "Every promised post has a date",
-    },
-  ];
-}
+const isOpenTask = (task) => task.status !== "done" && task.status !== "cancelled";
 
 // The headline numbers of all promised posts. rows: { project, progress }. Only active projects count
 export function buildPromisedPostsCards(rows, today) {
@@ -64,22 +19,47 @@ export function buildPromisedPostsCards(rows, today) {
   ];
 }
 
-// The headline numbers of a development or other project. Without tasks, while they load or fail, a number is "—"
-export function buildTaskCards(tasks, now) {
-  const open = tasks?.filter((task) => task.status !== "done" && task.status !== "cancelled");
-  return [
-    { id: "open", icon: ListTodo, label: "Open tasks", value: open?.length ?? "—" },
-    { id: "late", icon: CalendarClock, label: "Late tasks", value: open?.filter((task) => isTaskOverdue(task, now)).length ?? "—" },
-    { id: "done", icon: CircleCheck, label: "Done tasks", value: tasks ? countStatus(tasks, "done") : "—" },
-  ];
+// "in 19 days", "today" or "5 days late"
+function getDueHint(days) {
+  if (days === 0) return "today";
+  const count = Math.abs(days);
+  const text = `${count} ${count === 1 ? "day" : "days"}`;
+  return days > 0 ? `in ${text}` : `${text} late`;
 }
 
-// The headline numbers for a client or a guest: only the posts, not what is behind
-export function buildPostCards(posts) {
+// The day a project is due. Only a project that still runs says how many days are left or that it is late
+function getDueNumber(project, now) {
+  if (!project.eta_date) return { label: "Due", value: "No date" };
+  const value = format(parseISO(project.eta_date), "MMM d, yyyy");
+  if (getProjectStatus(project) !== "active") return { label: "Due", value };
+
+  const days = daysUntil(project.eta_date, now);
+  return { label: "Due", value, hint: getDueHint(days), isBad: days < 0 };
+}
+
+// The numbers of a development or other project for RecordNumbers. Tasks that did not load are "—", never 0
+export function buildTaskNumbers(project, tasks, now) {
+  const late = tasks?.filter((task) => isTaskOverdue(task, now)).length ?? 0;
   return [
-    { id: "total", icon: FileText, label: "Total posts", value: posts.length },
-    { id: "posted", icon: CircleCheck, label: "Posted", value: countStatus(posts, "posted") },
-    { id: "scheduled", icon: CalendarClock, label: "Scheduled", value: countStatus(posts, "scheduled") },
-    { id: "editing", icon: Pencil, label: "Editing", value: countStatus(posts, "editing") },
+    getDueNumber(project, now),
+    { label: "Open tasks", value: tasks?.filter(isOpenTask).length ?? "—" },
+    late > 0 && { label: "Late tasks", value: late, isBad: true },
+    { label: "Done tasks", value: tasks ? countStatus(tasks, "done") : "—" },
+  ].filter(Boolean);
+}
+
+// The same for a client, without the late tasks: those are up to the team
+export const buildClientTaskNumbers = (project, tasks, now) =>
+  buildTaskNumbers(project, tasks, now).filter(({ label }) => label !== "Late tasks");
+
+// How far the posts are, for a client or a guest: only the posts, not what is behind.
+// hint: one text below every number, such as "This month", instead of what each number means
+export function buildPostNumbers(posts, hint) {
+  const posted = countStatus(posts, "posted");
+  const scheduled = countStatus(posts, "scheduled");
+  return [
+    { label: "Posted", value: posted, hint: hint ?? "Online now" },
+    { label: "Scheduled", value: scheduled, hint: hint ?? "Ready to go out" },
+    { label: "In the making", value: posts.length - posted - scheduled, hint: hint ?? "Not scheduled yet" },
   ];
 }

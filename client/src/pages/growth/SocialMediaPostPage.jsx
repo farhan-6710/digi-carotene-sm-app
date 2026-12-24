@@ -1,8 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useLocation, useParams } from "react-router";
 
-import { mapDbMediaTypeToUi } from "@/utils/growth/content/instagramPostMetrics";
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
 import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
@@ -10,7 +8,6 @@ import { PostResults } from "@/components/growth/social-media/PostResults";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { fetchInstagramPost } from "@/services/growth/instagramService";
@@ -43,10 +40,13 @@ export function SocialMediaPostPage() {
   }
 
   return (
-    <PageContent>
-      <PageHeader
-        heading={`${mapDbMediaTypeToUi(page.post.media_type)} post`}
-        description={format(new Date(page.post.created_at), "EEEE, MMMM d, yyyy")}
+    <PageContent className="space-y-5">
+      {query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
+
+      <PostResults
+        key={page.post.id}
+        post={page.post}
+        username={page.profile?.username ?? "Unknown account"}
         back={back}
         actions={
           <>
@@ -59,10 +59,6 @@ export function SocialMediaPostPage() {
           </>
         }
       />
-
-      {query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
-
-      <PostResults key={page.post.id} post={page.post} username={page.profile?.username ?? "Unknown account"} />
     </PageContent>
   );
 }

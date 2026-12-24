@@ -1,4 +1,4 @@
-import { Combine, Ellipsis, History, Pencil, Trash2 } from "lucide-react";
+import { Combine, Ellipsis, History, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -10,10 +10,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 
-// "More" on the page of a lead. onOpen gets the name of the part to open. A converted lead can't be edited or merged
+// "More" on the page of a lead. onOpen gets the name of the part to open. A converted lead can't be merged
 export function LeadMoreMenu({ lead, onOpen }) {
   const { canCrm } = usePermissions();
-  const canEdit = !lead.converted_client_id;
 
   return (
     <DropdownMenu>
@@ -23,13 +22,8 @@ export function LeadMoreMenu({ lead, onOpen }) {
           <span className="sr-only sm:not-sr-only">More</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56">
-        {canEdit ? (
-          <DropdownMenuItem onSelect={() => onOpen("edit")}>
-            <Pencil aria-hidden="true" /> Edit details
-          </DropdownMenuItem>
-        ) : null}
-        {canEdit && canCrm("mergeLeads") ? (
+      <DropdownMenuContent align="end" className="w-56">
+        {!lead.converted_client_id && canCrm("mergeLeads") ? (
           <DropdownMenuItem onSelect={() => onOpen("merge")}>
             <Combine aria-hidden="true" /> Merge with another lead
           </DropdownMenuItem>

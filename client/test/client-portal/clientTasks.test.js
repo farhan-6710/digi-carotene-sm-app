@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { getClientTaskStatus, groupClientTasks, isWaitingForClient } from "@/utils/client-portal/clientTasks";
+import {
+  CLIENT_TASK_STEP_NAMES,
+  getClientNextStepText,
+  getClientTaskStatus,
+  groupClientTasks,
+  isWaitingForClient,
+} from "@/utils/client-portal/clientTasks";
 
 const task = (status) => ({ id: status, status });
 
@@ -19,5 +25,16 @@ describe("a task of a client", () => {
     const groups = groupClientTasks([task("todo"), task("done"), task("waiting_on_client"), task("cancelled")]);
     expect(groups.open.map(({ id }) => id)).toEqual(["waiting_on_client", "todo"]);
     expect(groups.closed.map(({ id }) => id)).toEqual(["done", "cancelled"]);
+  });
+
+  test("shows its steps in the words for a client", () => {
+    expect(CLIENT_TASK_STEP_NAMES).toEqual(["Not started", "In progress", "Team check", "Done"]);
+  });
+
+  test("says what the team asks or why it is on hold, when they wrote it", () => {
+    expect(getClientNextStepText({ status: "waiting_on_client", waiting_note: "Send the logo" })).toBe("Send the logo");
+    expect(getClientNextStepText({ status: "waiting_on_client", waiting_note: null })).toBe("The team needs an answer from you.");
+    expect(getClientNextStepText({ status: "blocked", blocked_reason: "No camera" })).toBe("On hold: No camera");
+    expect(getClientNextStepText({ status: "in_progress", waiting_note: "Old question" })).toMatch(/^Nothing for you to do/);
   });
 });

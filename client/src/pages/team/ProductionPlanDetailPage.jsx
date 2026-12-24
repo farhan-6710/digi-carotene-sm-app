@@ -1,22 +1,18 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
-import { Clapperboard } from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
+import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { PageContent } from "@/components/layout/PageContent";
 import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
-import { PlanTitleLine } from "@/components/production-plans/PlanTitleLine";
-import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
+import { PlanView } from "@/components/production-plans/PlanView";
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
-import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordPicture } from "@/components/shared/RecordPicture";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -30,7 +26,7 @@ import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
 const back = { to: PLANS_PATH, label: "Back to plans" };
 
-// A production plan: its facts, whose turn it is, and its contents
+// A production plan for the team: when the shoot is, what still needs an approval and from whom, and its contents
 export function ProductionPlanDetailPage() {
   const { planId } = useParams();
   const navigate = useNavigate();
@@ -65,13 +61,16 @@ export function ProductionPlanDetailPage() {
   const access = getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan);
 
   return (
-    <PageContent>
-      <PageHeader
-        picture={<RecordPicture icon={Clapperboard} />}
-        heading={plan.plan_name}
-        description={<PlanTitleLine plan={plan} />}
+    <PageContent className="space-y-5">
+      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
+      <PlanView
+        plan={plan}
+        contents={plan.contents}
+        access={access}
         back={back}
-        oneSmallAction
+        eyebrow={<ClientNameLink clientId={plan.client_id} name={plan.clients?.client_name} />}
+        hasMove={can("posts.create")}
+        onAddContent={() => setOpenForm("content")}
         actions={
           <ProductionPlanActions
             plan={plan}
@@ -82,28 +81,11 @@ export function ProductionPlanDetailPage() {
                 buildPath={buildSharedPlanPath}
               />
             }
-            onAddContent={() => setOpenForm("content")}
             onEdit={() => setOpenForm("plan")}
             onDeleted={() => goBack(navigate, location, PLANS_PATH)}
           />
         }
       />
-
-      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-
-      <PlanWaitingCards contents={plan.contents} access={access} />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0">
-          <ProductionPlanContentsList
-            plan={plan}
-            contents={plan.contents}
-            access={access}
-            hasMove={can("posts.create")}
-            onAddContent={() => setOpenForm("content")}
-          />
-        </div>
-        <ProductionPlanDetailsCard plan={plan} />
-      </div>
 
       <AnimatePresence>
         {openForm === "plan" ? <ProductionPlanFormSheet key="plan" plan={plan} onClose={closeForm} /> : null}

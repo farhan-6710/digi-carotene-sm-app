@@ -15,7 +15,7 @@ export function ClientComingUpRow({ item, today }) {
   const isPost = kind === "post";
 
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 sm:px-5">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
       <span className="w-24 shrink-0 text-muted-foreground">{formatDay(date, today)}</span>
       <span className="min-w-0 flex-1 basis-48">
         <Link

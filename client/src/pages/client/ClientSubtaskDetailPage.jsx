@@ -2,11 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 
 import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
-import { ClientTaskWaiting } from "@/components/client-portal/ClientTaskWaiting";
+import { ClientTaskHero } from "@/components/client-portal/ClientTaskHero";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RecordColumns } from "@/components/shared/RecordColumns";
+import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { Button } from "@/components/ui/button";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
@@ -33,25 +37,38 @@ export function ClientSubtaskDetailPage() {
     );
   }
 
+  const facts = <ClientTaskFacts task={subtask} />;
+
   return (
-    <PageContent>
-      <PageHeader
-        heading={subtask.title}
-        description={
+    <PageContent className="space-y-5">
+      <ClientTaskHero
+        task={subtask}
+        back={back}
+        eyebrow={
           <>
-            A part of the task{" "}
+            Subtask of{" "}
             <Link to={back.to} className="text-primary hover:underline">
               {subtask.parent.title}
             </Link>
           </>
         }
-        back={back}
+        answerButton={
+          // The comments are on the page of the task
+          <Button asChild variant="accent">
+            <Link to={back.to}>Answer on the task</Link>
+          </Button>
+        }
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <div className="max-w-2xl space-y-4">
-        <ClientTaskWaiting task={subtask}>Open the task above and write your answer in its comments.</ClientTaskWaiting>
-        <ClientTaskFacts task={subtask} />
-      </div>
+      {subtask.description ? (
+        <RecordColumns side={facts}>
+          <FadeIn>
+            <TaskDescription description={subtask.description} />
+          </FadeIn>
+        </RecordColumns>
+      ) : (
+        facts
+      )}
     </PageContent>
   );
 }
