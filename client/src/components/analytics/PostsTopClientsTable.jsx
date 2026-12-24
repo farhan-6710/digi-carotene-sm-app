@@ -5,6 +5,9 @@ import { POSTS_TOP_CLIENTS_TABLE } from "@/constants/analytics/postsTopClientsTa
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 
+// On a phone the three numbers share one row
+const PHONE_CELL_CLASS = "max-md:basis-[calc((100%-32px)/3)]!";
+
 // The clients with the most posts, with how many are posted and how many are not
 export function PostsTopClientsTable({ clients }) {
   return (
@@ -30,10 +33,10 @@ export function PostsTopClientsTable({ clients }) {
             index === 0 && "bg-primary/5",
           )}
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+          <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap! max-md:basis-full!">
             <span
               className={cn(
-                "inline-flex size-5 items-center justify-center rounded-full text-xs font-bold",
+                "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                 index === 0
                   ? "raised-icon [--face:var(--primary)] text-primary-foreground"
                   : "bg-muted text-muted-foreground",
@@ -45,16 +48,17 @@ export function PostsTopClientsTable({ clients }) {
           </div>
           <div
             className={cn(
+              PHONE_CELL_CLASS,
               "text-right text-sm",
               index === 0 ? "font-semibold text-primary" : "text-foreground",
             )}
           >
             {client.posts}
           </div>
-          <div className="text-right text-sm text-status-done">
+          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-status-done")}>
             {client.posted}
           </div>
-          <div className="text-right text-sm text-status-editing">
+          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-status-editing")}>
             {client.backlogs}
           </div>
         </div>

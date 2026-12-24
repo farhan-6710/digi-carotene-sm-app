@@ -15,12 +15,16 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
   ];
 
   return (
-    <>
-      <PeriodPicker
-        label="Days"
-        value={auditDaysToPeriod(filters)}
-        onChange={(period) => onChange(periodToAuditDays(period))}
-      />
+    // On a phone the bar is too wide for the row of the title, so it never moves when a choice changes its width
+    <div className="flex items-center gap-2 max-sm:min-w-64">
+      {/* On a small phone the text is smaller, so two long dates fit beside the Filter button */}
+      <div className="max-[374px]:*:px-2 max-[374px]:*:text-xs">
+        <PeriodPicker
+          label="Days"
+          value={auditDaysToPeriod(filters)}
+          onChange={(period) => onChange(periodToAuditDays(period))}
+        />
+      </div>
       <TableFilters activeCount={selects.filter(({ name }) => filters[name]).length}>
         {selects.map(({ name, label, options }) => (
           <FilterSelect
@@ -33,6 +37,6 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
           />
         ))}
       </TableFilters>
-    </>
+    </div>
   );
 }

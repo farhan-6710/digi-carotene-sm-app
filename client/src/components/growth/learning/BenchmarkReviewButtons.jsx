@@ -22,7 +22,7 @@ export function BenchmarkReviewButtons({ benchmark, adAccountId, level, itemId }
   });
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
       <Button type="button" size="sm" disabled={isSaving} onClick={() => review("active")}>
         {isSaving && status === "active" ? <LoadingSpinner size="sm" className="text-current" /> : null}
         Approve

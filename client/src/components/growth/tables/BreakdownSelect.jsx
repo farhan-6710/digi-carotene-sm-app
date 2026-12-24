@@ -46,7 +46,7 @@ export function BreakdownSelect({ value, onChange }) {
         {BREAKDOWN_OPTIONS.map((option) => (
           <label
             key={option.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-secondary"
+            className="flex cursor-pointer items-center gap-2.5 max-sm:min-h-10 rounded-md px-2.5 py-2 text-sm transition-colors hover:bg-secondary"
           >
             <Checkbox checked={value.includes(option.value)} onCheckedChange={() => toggle(option)} />
             {option.label}

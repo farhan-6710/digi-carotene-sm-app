@@ -66,8 +66,11 @@ export function AdsPage() {
 
       {activeAccount ? (
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <GrowthAdAccountSelect />
+          {/* On a phone the account and the period each have their own row, so nothing is cut */}
+          <div className="flex justify-between gap-2 max-sm:flex-col sm:items-center max-sm:[&>button]:justify-start max-sm:[&>button>svg:last-child]:ml-auto">
+            <div className="flex min-w-0 sm:flex-1">
+              <GrowthAdAccountSelect />
+            </div>
             <PeriodPicker {...periodProps} size="default" />
           </div>
           <GrowthStaleDataBanner

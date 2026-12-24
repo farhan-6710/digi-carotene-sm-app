@@ -13,8 +13,10 @@ export function PostsReportPage() {
       heading="Reports"
       description="How many posts go out, of which kind and with which status."
       tabs={<ReportsTabs activeId="posts" />}
-      actions={<PeriodPicker {...periodProps} size="default" />}
+      actions={<div className="max-sm:hidden"><PeriodPicker {...periodProps} size="default" /></div>}
     >
+      {/* On a phone the period stands below the tabs, as on Sales: long dates beside the title would push the tabs down */}
+      <div className="sm:hidden"><PeriodPicker {...periodProps} size="default" /></div>
       <AgencyAnalyticsSection report="posts" period={period} periodLabel={periodLabel} />
     </PageLayout>
   );

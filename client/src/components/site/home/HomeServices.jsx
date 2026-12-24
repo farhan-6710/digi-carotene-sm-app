@@ -16,7 +16,7 @@ export function HomeServices() {
               <Icon className="size-4.5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 section-title">{title}</h3>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">{text}</p>
+            <p className="mt-1.5 leading-relaxed max-sm:text-pretty text-muted-foreground">{text}</p>
             <ul className="mt-4 space-y-2 border-t pt-4">
               {items.map((item) => (
                 <li key={item} className="flex gap-2">
