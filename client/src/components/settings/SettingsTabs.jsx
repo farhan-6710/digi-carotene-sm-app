@@ -12,7 +12,7 @@ export function SettingsTabs({ activeId }) {
   const { can, canCrm } = usePermissions();
   const tabs = [
     { id: "general", label: "General", to: GENERAL_SETTINGS_PATH, isShown: true },
-    { id: "crm", label: "CRM", to: CRM_SETTINGS_PATH, isShown: can("crm.read") },
+    { id: "crm", label: "CRM", to: CRM_SETTINGS_PATH, isShown: canCrm("viewCrmSettings") },
     {
       id: "connected-accounts",
       label: "Connected accounts",

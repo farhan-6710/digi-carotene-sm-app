@@ -2,7 +2,6 @@ import { Router } from "express";
 
 import { getMyTasks, getNeedsAttention } from "../controllers/myTasksController";
 import { updateTasksInBulk } from "../controllers/taskBulkController";
-import { getTaskAttachments } from "../controllers/taskAttachmentsController";
 import { createChecklistItem, getChecklist } from "../controllers/taskChecklistController";
 import { createTaskComment, getTaskComments } from "../controllers/taskCommentsController";
 import { copyTask } from "../controllers/taskCopyController";
@@ -12,8 +11,7 @@ import {
 } from "../controllers/taskPageController";
 import { createSubtask, createTask, deleteTask, deleteTasks, updateTask } from "../controllers/taskSaveController";
 import { updateTaskDue, updateTaskStatus } from "../controllers/taskStatusController";
-import { getLastRead, getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadController";
-import { createTaskAttachment, createUploadLink } from "../controllers/taskUploadController";
+import { getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadController";
 import { getTasks } from "../controllers/tasksController";
 import { checkId } from "../lib/checkId";
 
@@ -42,11 +40,7 @@ router.post("/:id/subtasks", createSubtask);
 router.get("/:id/activity", getTaskActivity);
 router.get("/:id/comments", getTaskComments);
 router.post("/:id/comments", createTaskComment);
-router.get("/:id/last-read", getLastRead);
 router.put("/:id/last-read", markCommentsRead);
-router.get("/:id/attachments", getTaskAttachments);
-router.post("/:id/attachments", createTaskAttachment);
-router.post("/:id/upload-link", createUploadLink);
 router.get("/:id/checklist", getChecklist);
 router.post("/:id/checklist", createChecklistItem);
 router.get("/:id/dependencies", getTaskDependencies);

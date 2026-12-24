@@ -69,7 +69,6 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 ## Posts and approvals
 
 - **Two people review the same request at once.** Problem: the post would exist twice. Solution: only the first review counts. The second person hears that it is no longer pending, and their post is removed again.
-- **The notification of a request fails.** Problem: the request is already saved. Solution: it stays, and is on the approvals page.
 - **A request is approved much later.** Problem: its saved values may no longer be valid. Solution: they are checked again before the post is made.
 - **A posted post gets another status.** Problem: the posted date would be wrong. Solution: "posted" saves the date and time of that moment, and every other status clears them.
 - **Several posts get the status "Posted".** Problem: posts that were posted already would lose their real date. Solution: only posts with another status change, and the message says how many.
@@ -87,7 +86,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Two shoots follow each other.** Problem: the team has to travel. Solution: 30 minutes between shoots stay free.
 - **A client looks at the calendar.** Problem: it could show who else booked. Solution: taken times come without names.
 - **A booking names another client.** Problem: someone could book for others. Solution: the server takes the client from the login.
-- **A client asks for a change.** Problem: the plan has no place for the reason. Solution: the page links to the project, where they write it in the chat. Without a social media project, that hint is missing.
+- **A client asks for a change.** Problem: the plan has no place for the reason. Solution: open. They can only ask for a change, and the team has to ask what it is ([to do](./TASKS.md#later)).
 - **A content waits only for the team.** Problem: it looks forgotten to the client. Solution: it says "We are checking it" and counts under "With our team".
 - **The client and the team read different words.** Problem: "You asked for a change" and "Rejected by client" are one status. Solution: accepted. The saved value is `rejected` for both.
 
@@ -101,25 +100,19 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Chosen dates hide late tasks.** Problem: they would be forgotten. Solution: a notice counts them and shows all dates.
 - **A task has several people.** Problem: grouped by person, only the first seemed busy. Solution: it stands under each of them.
 - **A comment with replies is deleted.** Problem: the replies would lose their place. Solution: a marker without the text stays until no reply is left.
-- **One of several files fails.** Problem: it could stop the others. Solution: files go one by one, and each failure has its own message.
-- **A file is opened with an old link.** Problem: a link can be passed on. Solution: it works for ten minutes, and a new one needs access to the task.
 - **The live connection is lost.** Problem: changes would be missed. Solution: the tasks load once when it is back. Without it, the app works as usual.
 - **A live update reaches someone who may not see the task.** Problem: it could show its content. Solution: the message has no content. Each browser loads only what it may see.
 - **A form is opened while a comment is half written.** Problem: the text would be lost. Solution: it is kept for that person and task until the page is loaded again.
 
-## Chat, notifications and to-dos
+## Comments, Dashboard and to-dos
 
-- **Someone sends a message as another person.** Problem: the browser could name any author. Solution: the author comes from the login.
+- **Someone writes a comment as another person.** Problem: the browser could name any author. Solution: the author comes from the login.
 - **Two names start the same.** Problem: a mention could reach the wrong person. Solution: the longest full name wins.
-- **A person loses access to a project.** Problem: its messages would stay in their chat list. Solution: the list leaves out what they may no longer open.
-- **Several people can review one request.** Problem: the others would still see it in the bell. Solution: a review marks it as read for all of them.
 - **One part of the Dashboard does not load.** Problem: "nothing waits for you" would be wrong. Solution: the card names the missing part, with "Try again".
 - **Over a hundred posts are late.** Problem: a long list on the Dashboard hides the rest. Solution: more than three things of one kind are one row, and its button opens the list of exactly those.
 - **A task in review is past its due date.** Problem: the person who made it can do nothing. Solution: it stands with the reviewer.
 - **A post has no time.** Problem: it is not clear when it is late. Solution: it is late from the next day.
 - **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.
-- **A chat row leads to a deleted message.** Problem: there is nothing to scroll to. Solution: the chat opens without an error.
-- **A mention is read on another device.** Problem: what was read is kept in the browser. Solution: accepted, it stays unread there.
 
 ## CRM
 

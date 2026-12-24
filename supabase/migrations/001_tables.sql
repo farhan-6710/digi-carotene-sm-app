@@ -146,20 +146,6 @@ create table public.dc_other_project_team_members (
 );
 alter table public.dc_other_project_team_members enable row level security;
 
--- The chat of a social media project
-create table public.dc_project_messages (
-  id uuid primary key default gen_random_uuid(),
-  sm_project_id uuid not null references public.dc_sm_projects (id) on delete cascade,
-  author_team_member_id uuid references public.dc_team_members (id) on delete restrict,
-  author_client_id uuid references public.dc_clients (id) on delete restrict,
-  body text not null,
-  mentioned_team_member_ids uuid[] not null default '{}',
-  mentioned_client_ids uuid[] not null default '{}',
-  created_at timestamptz not null default now(),
-  check ((author_team_member_id is not null and author_client_id is null) or (author_team_member_id is null and author_client_id is not null))
-);
-alter table public.dc_project_messages enable row level security;
-
 -- Production plans, posts and shoots
 
 -- The plan for one shoot
@@ -384,21 +370,6 @@ create table public.dc_task_comment_reads (
   primary key (task_id, team_member_id)
 );
 alter table public.dc_task_comment_reads enable row level security;
-
--- Files of a task. The files are in the storage bucket task-attachments
-create table public.dc_task_attachments (
-  id uuid primary key default gen_random_uuid(),
-  task_id uuid not null references public.dc_tasks (id) on delete cascade,
-  comment_id uuid references public.dc_task_comments (id) on delete cascade,
-  storage_path text not null,
-  file_name text not null,
-  mime_type text,
-  size_bytes bigint not null check (size_bytes >= 0),
-  uploaded_by uuid references public.dc_team_members (id) on delete set null,
-  created_at timestamptz not null default now(),
-  deleted_at timestamptz
-);
-alter table public.dc_task_attachments enable row level security;
 
 -- The history of a task
 create table public.dc_task_activity (
@@ -644,7 +615,6 @@ alter table public.dc_crm_saved_views enable row level security;
 create table public.dc_crm_user_preferences (
   team_member_id uuid primary key references public.dc_team_members (id) on delete cascade,
   lead_columns text[] not null default '{}',
-  new_lead_assigned boolean not null default true,
   updated_at timestamptz not null default now()
 );
 alter table public.dc_crm_user_preferences enable row level security;
@@ -855,21 +825,7 @@ create table public.dc_growth_organic_daily_followers (
 );
 alter table public.dc_growth_organic_daily_followers enable row level security;
 
--- Notifications and history
-
--- The messages in the bell
-create table public.dc_notifications (
-  id uuid primary key default gen_random_uuid(),
-  recipient_team_member_id uuid not null references public.dc_team_members (id) on delete cascade,
-  notification_type text not null check (notification_type in ('task', 'lead_assigned', 'approval')),
-  title text not null,
-  message text not null,
-  status text not null default 'unread' check (status in ('unread', 'read')),
-  related_id uuid,
-  created_at timestamptz not null default now(),
-  read_at timestamptz
-);
-alter table public.dc_notifications enable row level security;
+-- History
 
 -- Who changed what on leads and clients
 create table public.dc_audit_log (
@@ -904,9 +860,6 @@ create index on public.dc_other_projects (client_id);
 create index on public.dc_other_projects (manager_id);
 create unique index on public.dc_other_project_team_members (project_id, member_id) where ended_at is null;
 create index on public.dc_other_project_team_members (member_id);
-create index on public.dc_project_messages (author_client_id);
-create index on public.dc_project_messages (author_team_member_id);
-create index on public.dc_project_messages (sm_project_id);
 create unique index on public.dc_production_plan_team_members (production_plan_id, member_id) where ended_at is null;
 create index on public.dc_production_plan_team_members (member_id);
 create index on public.dc_posts (source_production_plan_item_id);
@@ -928,8 +881,6 @@ create index on public.dc_task_comments (author_client_id);
 create index on public.dc_task_comments (author_team_member_id);
 create index on public.dc_task_comments (parent_comment_id);
 create index on public.dc_task_comments (task_id);
-create index on public.dc_task_attachments (comment_id);
-create index on public.dc_task_attachments (task_id, created_at);
 create index on public.dc_task_activity (task_id, created_at);
 create index on public.dc_task_saved_views (team_member_id);
 create index on public.dc_leads (created_at desc);
@@ -962,7 +913,6 @@ create index on public.dc_growth_benchmarks (ad_account_id, level, item_id, crea
 create index on public.dc_growth_organic_accounts (client_id);
 create unique index on public.dc_growth_organic_accounts (platform, account_id);
 create index on public.dc_growth_organic_posts (account_id, created_at desc);
-create index on public.dc_notifications (recipient_team_member_id, status, created_at desc);
 create index on public.dc_audit_log (actor_id, created_at desc);
 create index on public.dc_audit_log (created_at desc);
 create index on public.dc_audit_log (entity_type, entity_id, created_at desc);

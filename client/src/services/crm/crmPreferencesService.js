@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get the signed-in member's own CRM preferences: { lead_columns, new_lead_assigned }
+// Get the signed-in member's own CRM preferences: { lead_columns }
 export async function fetchCrmPreferences() {
   const res = await axios({ url: API_URL.GET_CRM_PREFERENCES.url, method: API_URL.GET_CRM_PREFERENCES.type });
   return res.data;

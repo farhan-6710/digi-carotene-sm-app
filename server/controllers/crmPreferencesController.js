@@ -2,10 +2,10 @@ import { isFilled } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
 const TABLE = "dc_crm_user_preferences";
-const COLUMNS = "lead_columns, new_lead_assigned";
+const COLUMNS = "lead_columns";
 
-// What someone has who never saved anything. The columns of the table start with the same values
-const DEFAULTS = { lead_columns: [], new_lead_assigned: true };
+// What someone has who never saved anything. The table starts with the same value
+const DEFAULTS = { lead_columns: [] };
 
 // Get the signed-in member's own CRM preferences
 export async function getCrmPreferences(_req, res) {
@@ -21,14 +21,11 @@ export async function getCrmPreferences(_req, res) {
   res.json(data ?? DEFAULTS);
 }
 
-// Save the signed-in member's own preferences, and answer all of them. What was not sent stays as it is
+// Save the signed-in member's own preferences, and answer them
 export async function updateCrmPreferences(req, res) {
-  const { lead_columns, new_lead_assigned } = req.body;
-  if (lead_columns !== undefined && !(Array.isArray(lead_columns) && lead_columns.every(isFilled))) {
+  const { lead_columns } = req.body;
+  if (!Array.isArray(lead_columns) || !lead_columns.every(isFilled)) {
     return res.status(400).json({ error: "Pick the columns from the list." });
-  }
-  if (new_lead_assigned !== undefined && typeof new_lead_assigned !== "boolean") {
-    return res.status(400).json({ error: "Pick on or off." });
   }
 
   const teamMemberId = await getTeamMemberId(res.locals);
@@ -36,7 +33,7 @@ export async function updateCrmPreferences(req, res) {
 
   const { data } = await res.locals.supabase
     .from(TABLE)
-    .upsert({ team_member_id: teamMemberId, lead_columns, new_lead_assigned }, { onConflict: "team_member_id" })
+    .upsert({ team_member_id: teamMemberId, lead_columns }, { onConflict: "team_member_id" })
     .select(COLUMNS)
     .single()
     .throwOnError();

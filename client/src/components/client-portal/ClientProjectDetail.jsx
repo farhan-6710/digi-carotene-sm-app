@@ -24,7 +24,7 @@ export function ClientProjectDetail({ queryKey, fetchProject }) {
   const error = projectQuery.error?.message;
   const reload = () => void projectQuery.refetch();
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (

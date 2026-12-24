@@ -27,7 +27,6 @@ const APPROVAL_REQUESTS = ["dc_post_approval_requests", "requested_by_team_membe
 const ROWS_TO_DELETE = [
   ["dc_task_assignees", "team_member_id"],
   ["dc_task_comments", "author_team_member_id"],
-  ["dc_project_messages", "author_team_member_id"],
   APPROVAL_REQUESTS,
 ];
 

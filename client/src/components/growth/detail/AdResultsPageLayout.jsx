@@ -46,7 +46,7 @@ export function AdResultsPageLayout({ level }) {
   const error = accounts.error ?? query.error?.message;
   const retry = accounts.error ? accounts.retry : () => void query.refetch();
 
-  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} hasFacts={false} hasNumbers />;
+  if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
   if (!view) {
     return (
       <GrowthDetailError

@@ -99,27 +99,6 @@ create policy "Managers manage other project team members" on public.dc_other_pr
   using ((select public.dc_current_team_role()) = 'admin'
     or ((select public.dc_current_team_role()) = 'manager' and project_id in (select public.dc_my_project_ids())));
 
--- dc_project_messages
-create policy "Read project messages" on public.dc_project_messages for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or sm_project_id in (select public.dc_my_project_ids())
-    or (sm_project_id in (select id from public.dc_sm_projects where dc_sm_projects.client_id = (select public.dc_current_profile_client_id()))));
-create policy "Portal users post project messages" on public.dc_project_messages for insert to authenticated
-  with check (author_client_id = (select public.dc_current_profile_client_id())
-    and author_team_member_id is null
-    and (sm_project_id in (select id from public.dc_sm_projects where dc_sm_projects.client_id = (select public.dc_current_profile_client_id()))));
-create policy "Team post project messages" on public.dc_project_messages for insert to authenticated
-  with check (author_team_member_id = (select public.dc_current_team_member_id())
-    and author_client_id is null
-    and ((select public.dc_current_team_role()) = 'admin' or sm_project_id in (select public.dc_my_project_ids())));
-create policy "Authors update project messages" on public.dc_project_messages for update to authenticated
-  using (author_team_member_id = (select public.dc_current_team_member_id())
-    or author_client_id = (select public.dc_current_profile_client_id()));
-create policy "Authors and admins delete project messages" on public.dc_project_messages for delete to authenticated
-  using (author_team_member_id = (select public.dc_current_team_member_id())
-    or author_client_id = (select public.dc_current_profile_client_id())
-    or (select public.dc_current_team_role()) = 'admin');
-
 -- dc_production_plans
 create policy "Portal users read own production plans" on public.dc_production_plans for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
@@ -280,17 +259,6 @@ create policy "Team manage own comment reads" on public.dc_task_comment_reads fo
   using ((select public.dc_is_team_profile())
     and team_member_id = (select public.dc_current_team_member_id()));
 
--- dc_task_attachments
-create policy "Portal users read task attachments" on public.dc_task_attachments for select to authenticated
-  using (deleted_at is null and public.dc_client_can_access_task(task_id));
-create policy "Team read task attachments" on public.dc_task_attachments for select to authenticated
-  using (public.dc_can_see_task(task_id));
-create policy "Team add task attachments" on public.dc_task_attachments for insert to authenticated
-  with check (uploaded_by = (select public.dc_current_team_member_id()) and public.dc_can_see_task(task_id));
-create policy "Team delete task attachments" on public.dc_task_attachments for update to authenticated
-  using (uploaded_by = (select public.dc_current_team_member_id()) or (select public.dc_is_task_manager()))
-  with check ((select public.dc_current_team_member_id()) is not null);
-
 -- dc_task_activity
 create policy "Team read task activity" on public.dc_task_activity for select to authenticated
   using (public.dc_can_see_task(task_id));
@@ -446,16 +414,6 @@ create policy "Growth organic posts metrics by profile" on public.dc_growth_orga
 create policy "Growth organic daily followers by profile" on public.dc_growth_organic_daily_followers for all to authenticated
   using (account_id in (select id from public.dc_growth_organic_profiles));
 
--- dc_notifications
-create policy "Team read own notifications" on public.dc_notifications for select to authenticated
-  using (recipient_team_member_id = (select public.dc_current_team_member_id())
-    or (notification_type = 'approval' and (select public.dc_current_team_role()) in ('admin', 'manager')));
-create policy "Team create notifications" on public.dc_notifications for insert to authenticated
-  with check ((select public.dc_is_team_profile()));
-create policy "Team update own notifications" on public.dc_notifications for update to authenticated
-  using (recipient_team_member_id = (select public.dc_current_team_member_id())
-    or (notification_type = 'approval' and (select public.dc_current_team_role()) in ('admin', 'manager')));
-
 -- dc_audit_log
 create policy "CRM read audit log" on public.dc_audit_log for select to authenticated
   using ((select public.dc_is_crm_admin())
@@ -465,15 +423,6 @@ create policy "CRM insert own audit rows" on public.dc_audit_log for insert to a
   with check ((select public.dc_is_crm_user())
     and actor_id = (select public.dc_current_team_member_id())
     and entity_type in ('lead_import', 'lead_export', 'lead_bulk'));
-
--- storage.objects
-create policy "dc Portal users read task files" on storage.objects for select to authenticated
-  using ((bucket_id = 'task-attachments')
-    and public.dc_client_can_access_task(public.dc_task_file_task_id(name)));
-create policy "dc Team read task files" on storage.objects for select to authenticated
-  using ((bucket_id = 'task-attachments') and public.dc_can_see_task(public.dc_task_file_task_id(name)));
-create policy "dc Team add task files" on storage.objects for insert to authenticated
-  with check ((bucket_id = 'task-attachments') and public.dc_can_see_task(public.dc_task_file_task_id(name)));
 
 -- The policies above decide per row. This lets a signed-in person reach the tables at all
 grant select, insert, update, delete on
@@ -486,7 +435,6 @@ grant select, insert, update, delete on
   public.dc_dev_project_team_members,
   public.dc_other_projects,
   public.dc_other_project_team_members,
-  public.dc_project_messages,
   public.dc_production_plans,
   public.dc_production_plan_team_members,
   public.dc_posts,
@@ -500,7 +448,6 @@ grant select, insert, update, delete on
   public.dc_task_checklist_items,
   public.dc_task_comments,
   public.dc_task_comment_reads,
-  public.dc_task_attachments,
   public.dc_task_activity,
   public.dc_task_saved_views,
   public.dc_team_todos,
@@ -527,7 +474,6 @@ grant select, insert, update, delete on
   public.dc_growth_organic_profiles,
   public.dc_growth_organic_posts,
   public.dc_growth_organic_daily_followers,
-  public.dc_notifications,
   public.dc_audit_log
 to authenticated;
 grant usage on sequence public.dc_task_key_seq to authenticated;
@@ -592,7 +538,6 @@ revoke execute on function
   public.submit_website_lead,
   public.dc_task_add_dependency,
   public.dc_task_bulk,
-  public.dc_task_file_task_id,
   public.dc_task_reschedule,
   public.dc_task_transition,
   public.dc_task_unread_counts,
@@ -637,7 +582,6 @@ grant execute on function
   public.submit_website_lead,
   public.dc_task_add_dependency,
   public.dc_task_bulk,
-  public.dc_task_file_task_id,
   public.dc_task_reschedule,
   public.dc_task_transition,
   public.dc_task_unread_counts,

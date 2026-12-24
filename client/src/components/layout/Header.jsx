@@ -1,7 +1,6 @@
 import { PanelLeft, Plus } from "lucide-react";
 import { Link } from "react-router";
 
-import { ChatHeaderButton } from "@/components/chat/ChatHeaderButton";
 import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
 import { NewMenu } from "@/components/layout/NewMenu";
 import { NotificationsHeaderButton } from "@/components/notifications/NotificationsHeaderButton";
@@ -11,7 +10,7 @@ import { HeaderSearch } from "@/components/search/HeaderSearch";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
 
-// The top of every page: search, New, light or dark, chat, notifications and your account. On a phone New is in the bar at the bottom.
+// The top of every page: search, New, light or dark, notifications and your account. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team
 export function Header({
   homePath,
@@ -51,7 +50,6 @@ export function Header({
           </NewMenu>
         ) : null}
         <ThemeModeToggle variant="outline" />
-        <ChatHeaderButton />
         {hasNotifications ? <NotificationsHeaderButton /> : null}
         <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
       </div>

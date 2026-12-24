@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Clapperboard } from "lucide-react";
 import { useParams } from "react-router";
 
-import { ClientPlanHelp } from "@/components/client-portal/ClientPlanHelp";
 import { PageContent } from "@/components/layout/PageContent";
 import { PlanWaitingCards } from "@/components/production-plans/PlanWaitingCards";
 import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
@@ -16,6 +15,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { getShootText } from "@/utils/production-plans/shootDay";
 
 const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 
@@ -33,7 +33,7 @@ export function ClientProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!plan || !clientId || plan.client_id !== clientId) {
     return (
@@ -49,7 +49,7 @@ export function ClientProductionPlanDetailPage() {
       <PageHeader
         picture={<RecordPicture icon={Clapperboard} />}
         heading={plan.plan_name}
-        description={<ClientPlanHelp plan={plan} />}
+        description={`${getShootText(plan)}. Open each content and read it. Approve it, or ask for a change.`}
         back={back}
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}

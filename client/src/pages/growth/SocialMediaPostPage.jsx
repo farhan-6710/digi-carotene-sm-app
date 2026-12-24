@@ -29,7 +29,7 @@ export function SocialMediaPostPage() {
 
   const back = { to: `${postsPath}${search}`, label: "Back to posts" };
 
-  if (query.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasNumbers />;
+  if (query.isPending) return <DetailPageSkeleton back={back} />;
 
   if (!page) {
     return (

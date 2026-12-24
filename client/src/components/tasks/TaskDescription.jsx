@@ -1,22 +1,29 @@
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { Plus } from "lucide-react";
+
+import { SectionCard } from "@/components/shared/SectionCard";
 import { Button } from "@/components/ui/button";
 
 // What the person who does the task needs to know. onEdit: opens the form, for who may write it
 export function TaskDescription({ description, canEdit, onEdit }) {
   if (!description && !canEdit) return null;
 
-  return (
-    <TaskPanel title="Description">
-      {description ? (
-        <p className="whitespace-pre-wrap wrap-anywhere">{description}</p>
-      ) : (
-        <p className="text-muted-foreground">
-          Nothing written yet.{" "}
-          <Button type="button" variant="link" size="inline" onClick={onEdit}>
-            Add a description
+  if (!description) {
+    return (
+      <SectionCard
+        title="Description"
+        description="Say what has to be done, so nobody has to ask."
+        aside={
+          <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={onEdit}>
+            <Plus aria-hidden="true" /> Add
           </Button>
-        </p>
-      )}
-    </TaskPanel>
+        }
+      />
+    );
+  }
+
+  return (
+    <SectionCard title="Description">
+      <p className="max-w-prose leading-relaxed whitespace-pre-wrap wrap-anywhere">{description}</p>
+    </SectionCard>
   );
 }

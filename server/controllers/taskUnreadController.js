@@ -12,18 +12,6 @@ export async function getUnreadCounts(req, res) {
   res.json(Object.fromEntries(rows.map((row) => [row.task_id, row.unread])));
 }
 
-// Get when the member last read the comments of a task: { last_read_at }, null when never.
-// The database shows everyone only their own row
-export async function getLastRead(req, res) {
-  const { data } = await res.locals.supabase
-    .from("dc_task_comment_reads")
-    .select("last_read_at")
-    .eq("task_id", req.params.id)
-    .maybeSingle()
-    .throwOnError();
-  res.json({ last_read_at: data?.last_read_at ?? null });
-}
-
 // Mark the comments of a task as read by the member, now
 export async function markCommentsRead(req, res) {
   const team_member_id = await getTeamMemberId(res.locals);

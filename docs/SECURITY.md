@@ -13,7 +13,6 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
 - Emails: a meeting invite goes only to addresses in `dc_team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`dc_is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
 - The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
-- Task files: the server gives a link for one upload, or one that opens a file for ten minutes, only when Supabase allows the caller. Whoever has such a link can use it until it ends. The login token is never sent to the storage address.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
 - Meta, Google and Gemini keys, and their raw errors, never leave the server. The Gemini key goes in a header, never in an address, and is taken out of what is logged.
 - What the browser sends to Pulse is checked: the length, and only the parts of a chat that we know. The model, the instructions and the tools come from the server. The history itself comes from the browser, so it can be made up; that shows its sender nothing they may not see.
@@ -58,7 +57,7 @@ The database enforces `dc_team_members.team_role` on every table (`supabase/migr
 | `editor` (Editor/Designer) | content of assigned plans | assigned projects, posts and plans, and their clients |
 | `sales_manager`, `sales_executive` | Sales CRM | Sales CRM; clients (to match leads) |
 
-Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Social media and Ads and reads shoot bookings.
+Everyone also has their tasks and own to-dos. Every role except sales uses Social media and Ads and reads shoot bookings.
 
 Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
 
@@ -101,7 +100,6 @@ Sales roles open only the addresses in `salesRoleAccess.js`; any other page of t
 - The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
 - Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
 - The edge functions `growth-proxy` and `gemini-proxy` of the old site still exist until the clean-up, with the same access ([DEPLOY](./DEPLOY.md#what-to-remove-of-the-old-site)).
-- Project chat: admins, the project's manager and active seats, and its client read and write. Everyone edits only their own messages; an admin may delete any.
 - Share links: for a guest, the server calls `dc_fetch_shared_project` / `dc_fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
 
 ## Secrets

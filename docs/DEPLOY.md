@@ -9,7 +9,7 @@
 | Client (`client/`) | Vercel, Hobby plan | **info@digicarotene.com** | project `digi-carotene-sm-app`, https://digicarotene.in |
 | Server (`server/`) | Render, Free plan | **info@digicarotene.com** | service `digi-carotene-sm-app`, https://digi-carotene-sm-app.onrender.com |
 | Pinger that keeps the server awake | UptimeRobot, free plan | **info@digicarotene.com** | one monitor on `/health` of the server |
-| Database, logins, files | Supabase | **Farhan's account** | project `zobqjcjljathvastszep`, Tokyo |
+| Database, logins | Supabase | **Farhan's account** | project `zobqjcjljathvastszep`, Tokyo |
 | Code | GitHub, public | **Farhan's account** (`farhan-6710`) | [digi-carotene-sm-app](https://github.com/farhan-6710/digi-carotene-sm-app) |
 | DNS of `digicarotene.in` | Hostinger | **info@digicarotene.com** | [records](#domain); the domain itself is registered at GoDaddy |
 
@@ -98,7 +98,7 @@ VITE_API_URL=https://digi-carotene-sm-app.onrender.com bun run tauri:build
 | Must match | Where |
 |------------|-------|
 | `tauri://localhost,http://tauri.localhost` | added to `CLIENT_ORIGIN` on Render and in `server/.env` |
-| The Render address (`https` and `wss`) and the Supabase address, for file uploads | `csp` in `tauri.conf.json` |
+| The Render address (`https` and `wss`) | `csp` in `tauri.conf.json` |
 | `https://digicarotene.in/auth/desktop-oauth-bridge` | Supabase → Authentication → URL Configuration. Google sign-in on the desktop returns through this page |
 
 The app is not signed, so macOS and Windows warn on the first open.
@@ -107,7 +107,7 @@ To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platfor
 
 - Share, task and email links are built from `https://digicarotene.in`, not from the window's own address.
 - Links that open a new tab must open in the normal browser.
-- CSV and PDF exports and attachment downloads may do nothing. Test each on macOS and Windows, and save through Tauri where needed.
+- CSV and PDF exports may do nothing. Test each on macOS and Windows, and save through Tauri where needed.
 
 ## Keys
 
@@ -115,14 +115,16 @@ Names, purpose and where to get each: [README](../README.md#keys).
 
 ## Database migrations
 
-Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an applied one; the next is `005`. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+
+During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
 ### The old tables
 
 Since 2026-12-24 the app uses the `dc_` tables. The 71 tables from before are still there, and nobody can save in them.
 
 - **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`. Everything saved since the switch is then lost, except leads from the website.
-- **Delete them** when the signed-in check is done: `supabase/switch/drop_old_tables.sql` ([command](./TASKS.md#next)). It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
+- **Delete them** when the owner says so: `supabase/switch/drop_old_tables.sql` ([command](./TASKS.md#owner)). It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
 - After that, the `supabase/switch` folder can go. Never delete the backup without asking the owner.
 
 Setup and commands: [README](../README.md#database).

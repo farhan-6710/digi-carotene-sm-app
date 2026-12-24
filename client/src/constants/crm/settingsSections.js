@@ -1,8 +1,8 @@
-import { Bell, Briefcase, Building2, Columns3, MapPin, Megaphone, Route, Upload, XCircle } from "lucide-react";
+import { Briefcase, Building2, CalendarClock, Columns3, MapPin, Megaphone, Route, Upload, XCircle } from "lucide-react";
 
 export const CRM_SETTINGS_SECTION_PARAM = "section";
 
-// `access: null` = every CRM user (personal notification toggles live there)
+// The sections of the CRM settings, and the permission to see each
 export const CRM_SETTINGS_SECTIONS = [
   { id: "pipeline", label: "Pipeline stages", Icon: Columns3, access: "viewCrmSettings" },
   { id: "source", label: "Lead sources", Icon: Megaphone, access: "viewCrmSettings" },
@@ -11,6 +11,6 @@ export const CRM_SETTINGS_SECTIONS = [
   { id: "industry", label: "Industries", Icon: Building2, access: "viewCrmSettings" },
   { id: "city", label: "Cities", Icon: MapPin, access: "viewCrmSettings" },
   { id: "assignment", label: "Assignment rules", Icon: Route, access: "viewCrmSettings" },
-  { id: "alerts", label: "Alerts and defaults", Icon: Bell, access: null },
+  { id: "alerts", label: "Follow-up defaults", Icon: CalendarClock, access: "viewCrmSettings" },
   { id: "import", label: "Import", Icon: Upload, access: "importExportLeads" },
 ];

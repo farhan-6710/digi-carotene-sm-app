@@ -53,8 +53,3 @@ insert into public.dc_crm_picklists (type, key, label, sort_order, category) val
   ('lost_reason', 'wrong_location', 'Wrong location or market', 13, 'junk'),
   ('lost_reason', 'not_real_requirement', 'Not a real requirement', 14, 'junk')
 on conflict (type, key) do nothing;
-
--- Where the files of the tasks are stored: private, at most 50 MB per file
-insert into storage.buckets (id, name, public, file_size_limit)
-values ('task-attachments', 'task-attachments', false, 52428800)
-on conflict (id) do nothing;

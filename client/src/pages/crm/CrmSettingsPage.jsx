@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 
 import { CrmSettingsContent } from "@/components/crm/settings/CrmSettingsContent";
 import { CrmSettingsMenu } from "@/components/crm/settings/CrmSettingsMenu";
@@ -7,11 +7,12 @@ import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
+import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermissions } from "@/hooks/shared/usePermissions";
 import { cn } from "@/lib/utils";
 
-// Settings → CRM. Admins edit, sales managers read, and everyone sets their own alerts
+// Settings → CRM. Admins edit and sales managers read
 export function CrmSettingsPage() {
   const { canCrm } = usePermissions();
   const { hasSettings, isLoading, error, reload } = useCrmConfig();
@@ -19,9 +20,12 @@ export function CrmSettingsPage() {
 
   // The address holds the open section. Without one, open the first that this role may see
   const [searchParams, setSearchParams] = useSearchParams();
-  const sections = CRM_SETTINGS_SECTIONS.filter((section) => !section.access || canCrm(section.access));
+  const sections = CRM_SETTINGS_SECTIONS.filter((section) => canCrm(section.access));
   const openSection =
     sections.find((section) => section.id === searchParams.get(CRM_SETTINGS_SECTION_PARAM)) ?? sections[0];
+
+  // A role that may see none of them, from an old link
+  if (!openSection) return <Navigate to={GENERAL_SETTINGS_PATH} replace />;
 
   return (
     <PageLayout
@@ -33,7 +37,7 @@ export function CrmSettingsPage() {
     >
       {isReadOnly ? (
         <FadeIn as="p" kind="heading" className="text-muted-foreground">
-          Only an admin can change these settings. You can choose your own alerts and import leads.
+          Only an admin can change these settings. You can import leads.
         </FadeIn>
       ) : null}
 

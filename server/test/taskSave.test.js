@@ -8,7 +8,6 @@ const [ME, ASHA, BINA, BOSS, ADMIN, TASK, PROJECT] = ["a1", "a2", "a3", "a4", "a
 const TASKS = "/rest/v1/dc_tasks";
 const ASSIGNEES = "/rest/v1/dc_task_assignees";
 const FOLLOWERS = "/rest/v1/dc_task_followers";
-const NOTIFICATIONS = "/rest/v1/dc_notifications";
 const PROFILES = "/rest/v1/dc_profiles";
 const MEMBERS = "/rest/v1/dc_team_members";
 
@@ -72,37 +71,6 @@ describe("a new task", () => {
     expect(find(calls, "POST", ASSIGNEES)[0].body).toEqual([{ task_id: TASK, team_member_id: ASHA }]);
   });
 
-  test("tells the assignees, the project manager and the admins, not the creator", async () => {
-    const calls = fakeSupabase(ANSWERS);
-    await send("POST", "/tasks", { token, body: FORM });
-    const [{ body }] = find(calls, "POST", NOTIFICATIONS);
-    expect(body.map((row) => row.recipient_team_member_id)).toEqual([ASHA, BOSS, ADMIN]);
-    expect(body[0]).toMatchObject({
-      notification_type: "task", title: "New task", related_id: TASK,
-      message: "Ravi raised “Banner” on Summer (High priority · due 20 Dec 2026, 7:00 PM).",
-    });
-  });
-
-  test("saves its notifications as unread, without reading them back", async () => {
-    const calls = fakeSupabase(ANSWERS);
-    await send("POST", "/tasks", { token, body: FORM });
-    const [call] = find(calls, "POST", NOTIFICATIONS);
-    expect(call.body.map((row) => row.status)).toEqual(["unread", "unread", "unread"]);
-    // The sender may not see the notifications of others, so asking for them would fail
-    expect(new URL(call.path, "http://supabase").searchParams.has("select")).toBe(false);
-  });
-
-  test("cuts a notification that is too long, because the task is already saved", async () => {
-    const calls = fakeSupabase({ ...ANSWERS, [`GET ${TASKS}`]: [200, { ...FULL_ROW, title: "a".repeat(5000) }] });
-    expect((await send("POST", "/tasks", { token, body: FORM })).statusCode).toBe(201);
-    expect(find(calls, "POST", NOTIFICATIONS)[0].body[0].message).toHaveLength(2000);
-  });
-
-  test("stays saved when the notifications fail", async () => {
-    fakeSupabase({ ...ANSWERS, [NOTIFICATIONS]: [500, { message: "down" }] });
-    expect((await send("POST", "/tasks", { token, body: FORM })).statusCode).toBe(201);
-  });
-
   test("goes away again when its people can't be saved", async () => {
     const calls = fakeSupabase({ ...ANSWERS, [`POST ${ASSIGNEES}`]: [403, { code: "42501", message: "rls" }] });
     expect((await send("POST", "/tasks", { token, body: FORM })).statusCode).toBe(403);
@@ -136,14 +104,13 @@ describe("a new task", () => {
 describe("a new subtask", () => {
   const body = { title: "Draft", priority: "medium", ...DUE, assignee_ids: [ASHA] };
 
-  test("goes under its task without a project of its own, and tells nobody", async () => {
+  test("goes under its task without a project of its own", async () => {
     const calls = fakeSupabase({ ...ANSWERS, [`GET ${TASKS}`]: [200, { id: TASK }] });
     expect((await send("POST", `/tasks/${TASK}/subtasks`, { token, body: { ...body, sm_project_id: PROJECT } })).statusCode).toBe(201);
     const [{ body: saved }] = find(calls, "POST", TASKS);
     expect(saved).toMatchObject({ parent_id: TASK, title: "Draft", status: "todo" });
     expect(find(calls, "POST", ASSIGNEES)[0].body).toEqual([{ task_id: TASK, team_member_id: ASHA }]);
     expect(saved).not.toHaveProperty("sm_project_id");
-    expect(find(calls, "POST", NOTIFICATIONS)).toHaveLength(0);
   });
 
   test("needs a teammate on it, and a task above it", async () => {
@@ -242,7 +209,6 @@ describe("copying a task", () => {
   };
   const subtask = { ...original, title: "Draft", task_assignees: [] };
   const COPY = {
-    // The first match counts, so this goes before the full task for the notifications
     [`GET ${TASKS}?select=id%2Ctitle`]: [200, original],
     ...ANSWERS,
   };

@@ -1,6 +1,5 @@
 import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
-import { clearNotifications } from "../lib/postApprovalRequest";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
 
@@ -91,7 +90,6 @@ export async function reviewPostApproval(req, res) {
     return res.status(409).json(NOT_PENDING);
   }
 
-  await clearNotifications(supabase, request.id);
   res.json({ success: true });
 }
 

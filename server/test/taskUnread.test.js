@@ -27,13 +27,6 @@ test("unread comments need a list of ids", async () => {
   expect(calls).toHaveLength(0);
 });
 
-test("the last read time of a task is null when the member never read it", async () => {
-  fakeSupabase({ [READS]: [200, []] });
-  expect((await send("GET", LAST_READ, { token })).json()).toEqual({ last_read_at: null });
-  fakeSupabase({ [READS]: [200, [{ last_read_at: "2026-12-01T10:00:00Z" }]] });
-  expect((await send("GET", LAST_READ, { token })).json()).toEqual({ last_read_at: "2026-12-01T10:00:00Z" });
-});
-
 test("the server sets the member and the time of a read mark", async () => {
   const calls = fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], [READS]: [201, null] });
   const body = { team_member_id: OTHER, last_read_at: "2030-01-01T00:00:00Z" };
@@ -52,7 +45,7 @@ test("a client has no read marks", async () => {
 });
 
 test("unread numbers need a login", async () => {
-  for (const [method, address] of [["POST", "/tasks/unread"], ["GET", LAST_READ], ["PUT", LAST_READ]]) {
+  for (const [method, address] of [["POST", "/tasks/unread"], ["PUT", LAST_READ]]) {
     expect((await send(method, address)).statusCode).toBe(401);
   }
 });

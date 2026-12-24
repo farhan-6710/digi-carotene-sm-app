@@ -1,4 +1,3 @@
-import { notifyNewTask } from "../lib/notifyNewTask";
 import { insertTask } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
@@ -11,7 +10,7 @@ const COLUMNS = `id, title, description, priority, type, client_visible, due_at,
 // The teammates on a task
 const findAssigneeIds = (task) => task.task_assignees.map((row) => row.team_member_id);
 
-// Copy a task with its subtasks. All start again as To do, without comments, files and history.
+// Copy a task with its subtasks. All start again as To do, without comments and history.
 // Answers { id, key, title, failed_subtasks }, where the last one counts the subtasks that could not be copied
 export async function copyTask(req, res) {
   const { supabase } = res.locals;
@@ -42,7 +41,6 @@ export async function copyTask(req, res) {
     created_by_team_member_id: teamMemberId,
   };
   const copy = await insertTask(supabase, columns, people);
-  await notifyNewTask(supabase, copy.id);
 
   // One after the other, so they keep their order. The copy is there already, so a failure does not stop the rest
   let failed_subtasks = 0;

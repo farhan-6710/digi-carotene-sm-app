@@ -6,7 +6,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { BlockerPicker } from "@/components/tasks/BlockerPicker";
 import { BlockerRow } from "@/components/tasks/BlockerRow";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTaskDependencies } from "@/services/tasks/taskDependenciesService";
@@ -44,31 +44,35 @@ export function TaskBlockers({ task, canEdit, buildPath }) {
   if (!canEdit && isEmpty) return null;
 
   return (
-    <TaskPanel
+    <SectionCard
       title="Blockers"
+      description={isEmpty ? "Nothing has to be finished first." : null}
       aside={
         canEdit && linksQuery.data ? (
-          <Button type="button" variant="outline" size="sm" className="shrink-0" aria-expanded={isAdding} onClick={() => setIsAdding(!isAdding)}>
+          <Button type="button" variant="outline" size="sm" className="shrink-0" aria-expanded={isAdding} aria-label={isAdding ? "Cancel" : "Add blocker"} onClick={() => setIsAdding(!isAdding)}>
             {isAdding ? null : <Plus aria-hidden="true" />}
-            {isAdding ? "Cancel" : "Add blocker"}
+            {isAdding ? "Cancel" : "Add"}
           </Button>
         ) : null
       }
     >
-      {linksQuery.isError ? (
-        <ErrorBanner message={linksQuery.error.message} onRetry={() => void linksQuery.refetch()} />
-      ) : null}
-      {isAdding ? (
-        <BlockerPicker
-          taskId={task.id}
-          excludeIds={[task.id, ...blockedBy.map((link) => link.task.id)]}
-          onAdded={() => setIsAdding(false)}
-        />
-      ) : null}
-      {linksQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-      {isEmpty ? <p className="text-muted-foreground">No other task has to be finished first.</p> : null}
-      <LinkList label="Finish these first" links={blockedBy} buildPath={buildPath} canRemove={canEdit} />
-      <LinkList label="These wait for this task" links={blocking} buildPath={buildPath} />
-    </TaskPanel>
+      {isEmpty && !isAdding ? null : (
+        <>
+          {linksQuery.isError ? (
+            <ErrorBanner message={linksQuery.error.message} onRetry={() => void linksQuery.refetch()} />
+          ) : null}
+          {isAdding ? (
+            <BlockerPicker
+              taskId={task.id}
+              excludeIds={[task.id, ...blockedBy.map((link) => link.task.id)]}
+              onAdded={() => setIsAdding(false)}
+            />
+          ) : null}
+          {linksQuery.isPending ? <RowsSkeleton rows={2} /> : null}
+          <LinkList label="Finish these first" links={blockedBy} buildPath={buildPath} canRemove={canEdit} />
+          <LinkList label="These wait for this task" links={blocking} buildPath={buildPath} />
+        </>
+      )}
+    </SectionCard>
   );
 }

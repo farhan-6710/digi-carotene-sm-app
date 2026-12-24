@@ -2,11 +2,11 @@
 
 ## Overview
 
-A React app and our Express server. The browser talks only to the server, except for task files, which go straight to Supabase Storage through a link from the server. Rules for new code: [RULES.md](./RULES.md). Where everything runs, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
+A React app and our Express server. The browser talks only to the server. Rules for new code: [RULES.md](./RULES.md). Where everything runs, keys and deploys: [DEPLOY.md](./DEPLOY.md). Who may do what: [SECURITY.md](./SECURITY.md).
 
 ```
 Browser (React, static files on Vercel)
-  └─► Express server on Render ─┬─► Supabase: logins, Postgres, files (as the signed-in user, so RLS applies)
+  └─► Express server on Render ─┬─► Supabase: logins, Postgres (as the signed-in user, so RLS applies)
                                 ├─► Meta and Google Ads
                                 └─► Gemini: Pulse
 ```
@@ -37,7 +37,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 |-------|--------|
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Recharts |
 | Language, build | JavaScript, Vite 8, Bun |
-| Backend | Supabase: Postgres, Auth, Storage |
+| Backend | Supabase: Postgres, Auth |
 | Server | Express 5 on Bun. No crons |
 
 ## Login
@@ -103,7 +103,7 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 | `GET /post-approvals`, `GET /post-approvals/count` | the requests that wait for the member's review: all for an admin, else those of the projects they manage |
 | `PUT /post-approvals/:id` | `{ status: "approved" }`, or `{ status: "rejected", rejection_reason }` |
 
-- **India time decides.** The server compares a new post with its own clock in Asia/Kolkata (`lib/indiaTime.js`). An SM executive's post in the past becomes a request, and the admins and the project manager get a notification. If that notification fails, the request stays.
+- **India time decides.** The server compares a new post with its own clock in Asia/Kolkata (`lib/indiaTime.js`). An SM executive's post in the past becomes a request, which the admins and the project manager find on the Notifications page.
 - Changing the status to posted saves the date and time of that moment; every other status clears them.
 - `post_payload` of a request keeps its old shape, with names such as `toBePostedOn`: live rows hold it. Approving checks those values again.
 - Approving first creates the post, then marks the request, but only while it is pending. When two people review at once, the second answer is 409 and its post is deleted again.
@@ -161,31 +161,23 @@ An admin, or the manager of a social media project or production plan, copies a 
 
 | Address | Does |
 |---------|------|
-| `GET /notifications` | the member's own notifications about tasks and new leads, newest first: all unread and the latest 30 read |
-| `GET /notifications/count` | how many of them are unread, for the bell |
-| `PUT /notifications/:id` | mark one as read |
 | `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
 
-- The bell shows the pending approvals plus `GET /notifications/count`. When either fails on the first load, it shows no number.
-- Everything the bell and the Notifications page load has a query key that starts with `notifications`, so one `invalidateQueries` refreshes both. The server sends the notifications of a new task itself.
-- Reviewing a post approval also marks its notifications as read, for every reviewer.
+The Notifications page shows the posts to approve, which are real, and below them **sample data** (`constants/notifications/sampleNotifications.js`). There is no table and no address for notifications yet. The number on the bell counts only the posts to approve.
 
-## Chat
+The server will send one row for each event, only to the people involved, in this shape. The sample data has it already:
 
-| Address | Does |
-|---------|------|
-| `GET /messages?project_id=` | the messages of a social media project, oldest first |
-| `POST /messages`, `PUT`, `DELETE /messages/:id` | write, edit and delete a message |
-| `GET /chats` | the chat window behind the header icon: `{ projects, tasks, mentions }` |
+| Field | Holds |
+|-------|-------|
+| `id`, `created_at` | which notification, and when |
+| `read_at` | when it was read. Null means unread |
+| `type` | `mention`, `reply`, `task_assigned`, `review_requested`, `changes_requested`, `task_blocked`, `task_unblocked` or `lead_assigned` |
+| `actor` | who did it: `{ id, name }`. Null when nobody did, such as `task_unblocked` |
+| `target` | what it is about: `{ type, id, label }`, for a task also its `key`. `type` is `task`, `lead`, or `leads` for many at once, then without `id` and `label` |
+| `text` | the comment or the reason, else null |
+| `count` | how many leads were given at once, else 1 |
 
-- The author of a message comes from the login: the team member, else the client. An edit changes only the text and the mentions.
-- `projects` and `tasks` have one row for each project or task where the person wrote, with the latest message of anybody, who wrote it, and its `message_id`. `mentions` has every message that mentions them. Each list is made from the latest 40 messages, and leaves out what the person may no longer open.
-- The number on the icon counts the unread mentions. The ids of read ones are kept in the browser, 500 at most (`utils/chat/readMessages.js`): opening a row or "Mark all as read" adds them.
-- A row links to `#chat-<message id>`. `useLinkedMessage` reads it, and the chat scrolls there.
-- A row that someone hides stays in the database: its id is kept in the browser (`utils/chat/hiddenChats.js`).
-- Project chat has no live updates, only the refresh button. Opening the window loads the lists again.
-- The chat of a [task](#comments-files-and-live-updates) looks the same and shares `TaskChat` and `useChatThread`.
-- A task key such as `DC-12` in a message is a link with the status of the task. All keys of a chat are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
+The row holds no finished sentence: the words, icon and tab of each type are in `constants/notifications/notificationTypes.js`.
 
 ## Client portal
 
@@ -292,7 +284,7 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 | `PUT /tasks/bulk` | change many. Answers for each task if it worked, with its old values for "Undo" |
 | `GET`, `POST /task-saved-views`, `DELETE /task-saved-views/:id` | the member's own saved views and those that teammates share |
 
-- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, with the unread numbers, comments and files. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
+- Every list of tasks and the open task have a query key that starts with `tasks`. After a change, call `refreshTasks(queryClient)`: it loads them again, with the unread numbers and comments. The checklist and the activity have their own keys: a change of a task does not change the checklist, and the key of the activity holds the version of the task.
 - `OpenTask` loads one task by id or key and shows it, on the page and in the drawer. A missing task and one the person may not open give the same "Task not found."
 - The title and the priority are saved at once with the new value on screen. A failed save puts the old value back.
 - The lists load everything once and filter in the browser. The filters live in the address (`useTaskListFilters`).
@@ -302,19 +294,18 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 - Due times are saved as one moment (`due_at`). 7:00 PM means the end of the day (`due_has_time` is false).
 - The shape of a task is made in one place, `server/lib/taskRow.js`.
 
-### Comments, files and live updates
+### Comments and live updates
 
 | Address | Does |
 |---------|------|
 | `GET`, `POST /tasks/:id/comments`, `PUT`, `DELETE /task-comments/:id` | read, write, edit and delete. A deleted comment stays in the list without its text, so its replies keep their place |
 | `POST /tasks/unread` | the number of unread comments of each task in a list: `{ task id: number }` |
-| `GET`, `PUT /tasks/:id/last-read` | when the member last read the comments of a task; mark them as read now |
-| `POST /tasks/:id/upload-link` | a link that takes one file: `{ url, storage_path }`. Checks the name and size |
-| `GET`, `POST /tasks/:id/attachments`, `DELETE /task-attachments/:id` | the files of a task and its comments; add an uploaded file; delete one |
-| `GET /task-attachments/:id/link` | a link to open the file, which works for ten minutes. `?download=true` gives one that saves it, for one minute |
+| `PUT /tasks/:id/last-read` | mark the comments of a task as read now |
 
-- **Unread:** comments of others after the last read time. Comments count as read one second after their tab is shown. The first unread one is decided when the task is opened, and the chat scrolls to it. Clients have no unread numbers.
-- **Files** go straight from the browser to Supabase Storage, so they never pass our server, and without the login token. They go one after another (`utils/tasks/uploadTaskFiles.js`); one that fails has its own message and does not stop the rest. Files of a comment are added after the comment is saved.
+- `TaskComments` shows them in both portals: the box to write, then the newest comment first, each with its replies. `CommentForm` is the same box for a new comment, a reply and a change.
+- The author comes from the login: the team member, else the client. The ids of the people named with @ are saved with the comment.
+- A task key such as `DC-12` in a comment is a link with the status of the task. All keys are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
+- **Unread:** comments of others after the last read time. Comments count as read one second after they are shown. Clients have no unread numbers.
 - **Live updates:** after a change of a task or comment the server sends `tasks-changed`, without any content, to every connected team member (`server/lib/socket.js`). The client then loads what is on the screen again, so row level security still decides what each person sees. Many messages within half a second cause one reload.
 - `listenForTaskChanges()` in `client/src/lib/socket.js` opens the connection with the first screen that shows tasks and closes it with the last. After a lost connection everything loads once. Without a connection the app works as usual.
 - A new endpoint that changes what a task list or the open task shows must call `io.emit("tasks-changed")`. Only changes through our server are seen live.
@@ -335,7 +326,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 | `providers/` | React contexts and their providers |
 | `lib/` | `cn` for class names, `axios`, `session`, `queryClient` and `socket` |
 
-- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics-reports`, `assistant` (Pulse), `auth`, `chat`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `analytics-reports`, `crm`, `growth` and `site` have subfolders.
+- An area has the same folder name everywhere, in `client/test/` too: `account`, `analytics-reports`, `assistant` (Pulse), `auth`, `client-portal`, `clients`, `crm`, `dashboard`, `growth`, `layout`, `leads`, `notifications`, `posts` (with post approvals), `production-plans`, `projects` (social media, development and other), `settings`, `share`, `shared`, `shoot-bookings`, `site` (the public website), `tasks`, `team`, `todos`. Only `analytics-reports`, `crm`, `growth` and `site` have subfolders.
 - One service function is one call to our API ([RULES](./RULES.md#client)).
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `dc_profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
@@ -367,11 +358,9 @@ UI components: [DESIGN.md](./DESIGN.md).
 | Period filter: All, quick periods or own dates | `hooks/shared/usePeriod` with `PeriodPicker` |
 | Back to the last page, or to a list | `utils/shared/goBack` |
 | SM, dev and other projects | `ProjectsList`, `ProjectDetailsCard`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
-| Draft, send, edit and delete in a chat (task or project) | `hooks/chat/useChatThread` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |
 | Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
-| Add files to a task or comment | `utils/tasks/uploadTaskFiles` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
 | Choose one team member | `components/team/TeamMemberSelect` |
 | A date of the CRM, in India time | `formatIstDate`, `formatIstDateTime` in `utils/crm/leadListFormatUtils` |
@@ -403,7 +392,7 @@ On the server, in `server/lib/`:
 | Check a date, or an exact time | `isDate` (`isCalendarDate` also refuses 31 February) and `isExactTime` from `dates` |
 | Read more than 1,000 rows | `getAllRows` |
 | The team of a project | `projectTeam`: `withTeamMemberIds`, `isOwnProject`, `saveProjectTeam`, `endProjectTeam` |
-| Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask`, `notifyNewTask` |
+| Read, check or save tasks | `taskRow` (`selectTasks`, `toTask`), `taskColumns`, `saveTask` |
 | Read the stored days of campaigns, ad sets or ads, as numbers | `getDays` from `growthDays` |
 | The columns and answers of a campaign's or ad set's benchmarks | `learningLevels`; `benchmarkRow` checks and fills a new one, `bestWindows` reads and writes its periods |
 | Make a benchmark the active one | `makeBenchmarkActive` |
@@ -538,7 +527,6 @@ leads → notes, calls, meetings, tasks, follow-ups, stage history
 | `dc_*_project_team_members`, `dc_production_plan_team_members` | A seat is active while `ended_at` is null. Every admin gets a seat on save |
 | `dc_tasks`, `dc_task_assignees` | The first assignee is the oldest row. Subtasks are rows with `parent_id`, so lists filter `parent_id is null`. `due_at` is the only due date; `eta_*` in the app are IST labels from it |
 | `dc_task_comments` | Author is a teammate or a client. `deleted_at` is a soft delete |
-| `dc_task_attachments` + bucket `task-attachments` | Private, 50 MB. Path `{task_id}/{uuid}-{name}` |
 | `dc_task_activity`, `dc_lead_stage_history`, `dc_audit_log` | Written by triggers; the app reads |
 | `dc_leads` | `source_detail` is the website form. The website writes only through the RPC `submit_website_lead` (checks fields, honeypot, rate limits) |
 | `dc_crm_picklists` | Stable `key`, so renaming a label keeps reports right |

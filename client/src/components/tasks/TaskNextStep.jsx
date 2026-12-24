@@ -6,13 +6,11 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
-import { cn } from "@/lib/utils";
-import { isReviewer } from "@/utils/dashboard/waitingTasks";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { getNextStepText } from "@/utils/tasks/taskNextStep";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
-// What has to happen next with a task, with one main button. Orange when it waits for the review of the person looking
+// What has to happen next with a task, with one main button. It is the last row of the top card
 export function TaskNextStep({ task, reviewerName }) {
   const { teamRole, teamMemberId } = useAuth();
   const status = useChangeTaskStatus();
@@ -27,10 +25,7 @@ export function TaskNextStep({ task, reviewerName }) {
   return (
     <section
       aria-label="Next step"
-      className={cn(
-        "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 raised-card p-4 sm:px-5",
-        isReviewer(task, teamMemberId) && "border-attention-line [--face:var(--attention-soft)]",
-      )}
+      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
     >
       <div className="min-w-0 flex-1 basis-60">
         <h2 className="text-xs text-muted-foreground">Next step</h2>

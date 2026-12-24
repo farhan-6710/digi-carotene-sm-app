@@ -50,15 +50,6 @@ export async function fetchUnreadCounts(taskIds) {
   return res.data;
 }
 
-// Get when the member last read the comments of a task: { last_read_at }, null when never
-export async function fetchLastRead(taskId) {
-  const res = await axios({
-    url: `${API_URL.GET_LAST_READ.url}/${taskId}/last-read`,
-    method: API_URL.GET_LAST_READ.type,
-  });
-  return res.data;
-}
-
 // Mark the comments of a task as read
 export async function markCommentsRead(taskId) {
   const res = await axios({

@@ -5,19 +5,14 @@ import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchNotificationsCount } from "@/services/notifications/notificationsService";
 import { fetchPostApprovalsCount } from "@/services/posts/postApprovalsService";
 
-// The bell in the header. Its number is the pending approvals plus the unread notifications
+// The bell in the header. Its number is the posts that wait for this member's approval
 export function NotificationsHeaderButton() {
-  // Fetch both numbers, and again when the person comes back: someone else may have reviewed a request.
-  // When one fails there is no number, so the bell never shows a wrong one
+  // Fetch the number, and again when the person comes back: someone else may have reviewed a request
   const { data: count = 0 } = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT,
-    queryFn: async () => {
-      const [approvals, notifications] = await Promise.all([fetchPostApprovalsCount(), fetchNotificationsCount()]);
-      return approvals + notifications;
-    },
+    queryKey: QUERY_KEYS.POST_APPROVALS_COUNT,
+    queryFn: fetchPostApprovalsCount,
     refetchOnWindowFocus: true,
   });
 
@@ -28,7 +23,7 @@ export function NotificationsHeaderButton() {
       variant="outline"
       size="icon"
       title="Notifications"
-      aria-label={count > 0 ? `Open notifications, ${count} unread` : "Open notifications"}
+      aria-label={count > 0 ? `Open notifications, ${count} to approve` : "Open notifications"}
     >
       <Link to={NOTIFICATIONS_PATH}>
         <Bell className="size-4" aria-hidden="true" />

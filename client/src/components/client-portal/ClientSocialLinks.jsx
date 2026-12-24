@@ -36,7 +36,7 @@ export function ClientSocialLinks({ projects }) {
         </li>
       )}
       emptyPicture="nothing-found"
-      empty="Your profiles are not linked yet. Send us the links in the chat."
+      empty="Your profiles are not linked yet. Send us the links and we add them."
     />
   );
 }

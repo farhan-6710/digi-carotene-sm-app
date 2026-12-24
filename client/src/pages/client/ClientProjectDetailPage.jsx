@@ -34,7 +34,7 @@ import { usePeriod } from "@/hooks/shared/usePeriod";
 const NO_POSTS = [];
 const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
-// One social media project of the client: its post counts, posts, tasks and chat, and its details
+// One social media project of the client: its post counts, posts and tasks, and its details
 export function ClientProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
@@ -60,7 +60,7 @@ export function ClientProjectDetailPage() {
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (detail.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
@@ -99,8 +99,6 @@ export function ClientProjectDetailPage() {
       <StatsCards cards={buildPostCards(dateFilteredPosts)} />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <ProjectTabs
-          project={project}
-          teamMembers={teamMembers}
           posts={<ClientPostsTable posts={groupClientPosts(dateFilteredPosts).all} emptyMessage="No posts in this period." />}
           tasks={<ClientProjectTasksSection projectId={project.id} />}
         />

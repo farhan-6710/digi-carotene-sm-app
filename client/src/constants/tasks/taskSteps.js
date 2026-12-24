@@ -8,3 +8,5 @@ export const TASK_STEPS = {
   done: { steps: 4, done: 4 },
   cancelled: {},
 };
+
+export const TASK_STEP_NAMES = ["To do", "In progress", "In review", "Done"];
