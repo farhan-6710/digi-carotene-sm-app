@@ -127,18 +127,34 @@ Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. Never edit an
 
 ### The switch to the `dc_` tables
 
-Once, in a quiet moment. Everything runs in one transaction: if a step fails or a row is missing, nothing changes. The old site can still show data afterwards, but save nothing, until the new one is live.
+Once, in a quiet moment, with the database password. Run everything in the project root.
 
 1. A fresh backup with `pg_dump`.
-2. In the project root, with the database password. `004` stays out, because the data is copied:
+2. Take the old migrations out of the history in Supabase. This changes only the list, no table:
 
 ```bash
-psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/001_tables.sql -f supabase/switch/copy_data.sql -f supabase/migrations/002_functions.sql -f supabase/migrations/003_access.sql -f supabase/switch/finish_switch.sql
+bunx supabase migration repair --remote --status reverted 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135
 ```
 
-3. Merge `dev` into `main`, wait for Render and Vercel, and check the live site with a login of each role.
-4. If the new site fails: run `supabase/switch/undo_switch.sql` the same way and put the old `main` back. What was saved in the new tables since the switch is not copied back, except leads from the website.
-5. When everything works: run `supabase/switch/put_old_tables_aside.sql` the same way. It renames the old tables to `old_*`. After that `undo_switch.sql` no longer works. Never delete the backup or the `old_*` tables as part of this.
+3. See that exactly `001` to `004` are waiting, then run them. They only add new tables next to the old ones, but leads from the website go to the new tables from here on, so do step 4 right after:
+
+```bash
+bunx supabase db push --remote --dry-run
+```
+
+```bash
+bunx supabase db push --remote
+```
+
+4. Copy the data. This is one transaction: if a row is missing, or a new table has rows already, nothing is copied. Afterwards the old site can show data but save nothing, until the new one is live:
+
+```bash
+psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/switch/copy_data.sql -f supabase/switch/finish_switch.sql
+```
+
+5. Merge `dev` into `main`, wait for Render and Vercel, and check the live site with a login of each role.
+6. If the new site fails: run `supabase/switch/undo_switch.sql` with the same `psql` command and put the old `main` back. What was saved in the new tables since the switch is not copied back, except leads from the website.
+7. When everything works: run `supabase/switch/put_old_tables_aside.sql` with the same `psql` command. It renames the old tables to `old_*`. After that `undo_switch.sql` no longer works. Never delete the backup or the `old_*` tables as part of this.
 
 Setup and commands: [README](../README.md#database).
 

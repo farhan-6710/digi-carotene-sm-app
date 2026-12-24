@@ -82,10 +82,5 @@ revoke execute on function
   public.task_transition(uuid, text, text, uuid, text)
 from public, anon, authenticated;
 
--- The four new files are the only migrations now
-delete from supabase_migrations.schema_migrations;
-insert into supabase_migrations.schema_migrations (version, name) values
-  ('001', 'tables'), ('002', 'functions'), ('003', 'access'), ('004', 'starting_data');
-
 -- Tell the API about the new tables
 notify pgrst, 'reload schema';

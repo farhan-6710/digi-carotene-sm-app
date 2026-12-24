@@ -1,5 +1,4 @@
--- Copy everything from the old tables into the new dc_ tables. Runs once, after 001 and before 002:
--- without the triggers, so no history lines or notifications are made and every date stays as it is.
+-- Copy everything from the old tables into the new dc_ tables. Runs once, after the migrations 001 to 004.
 -- The old tables are only read.
 
 -- Nobody can save in the old tables while the copy runs
@@ -77,6 +76,27 @@ lock table
   public.team_members,
   public.team_todos
 in share mode;
+
+-- The starting data of 004 makes room for the real settings and choices
+delete from public.dc_crm_picklists;
+delete from public.dc_crm_settings;
+
+-- Stop when someone saved in a new table already, for example a lead from the website.
+-- Triggers are off during the copy, so no history lines or notifications are made and every date stays as it is
+do $$
+declare
+  new_table text;
+  has_rows boolean;
+begin
+  for new_table in select tablename from pg_tables where schemaname = 'public' and tablename like 'dc\_%' loop
+    execute format('select exists (select 1 from public.%I)', new_table) into has_rows;
+    if has_rows then
+      raise exception 'There are rows in % already. Nothing was copied.', new_table;
+    end if;
+    execute format('alter table public.%I disable trigger user', new_table);
+  end loop;
+end;
+$$;
 
 insert into public.dc_team_members (
   id, member_name, email, mobile_number, team_role, created_at, updated_at, on_leave
@@ -626,5 +646,16 @@ begin
   if problem is not null then
     raise exception 'Not everything was copied: %', problem;
   end if;
+end;
+$$;
+
+-- The triggers work again from here on
+do $$
+declare
+  new_table text;
+begin
+  for new_table in select tablename from pg_tables where schemaname = 'public' and tablename like 'dc\_%' loop
+    execute format('alter table public.%I enable trigger user', new_table);
+  end loop;
 end;
 $$;
