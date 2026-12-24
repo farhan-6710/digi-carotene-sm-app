@@ -2,7 +2,6 @@ import { useEffect } from "react";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
-import { TaskAttachments } from "@/components/tasks/TaskAttachments";
 import { TaskChecklist } from "@/components/tasks/TaskChecklist";
 import { TaskBlockers } from "@/components/tasks/TaskBlockers";
 import { TaskDescription } from "@/components/tasks/TaskDescription";
@@ -51,9 +50,6 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
       </FadeIn>
       <FadeIn className="empty:hidden">
         <TaskChecklist task={task} canEdit={canEditParts} />
-      </FadeIn>
-      <FadeIn className="empty:hidden">
-        <TaskAttachments task={task} />
       </FadeIn>
       <FadeIn className="empty:hidden">
         <TaskBlockers task={task} canEdit={canEditParts} buildPath={buildPath} />

@@ -82,7 +82,7 @@ export async function getTaskActivity(req, res) {
 }
 
 // Get the title and status of the tasks with these keys: { keys }. Unknown and hidden ones are left out.
-// A POST, because the keys of a long chat do not fit in an address
+// A POST, because the keys of many comments do not fit in an address
 export async function findTasksByKey(req, res) {
   const { keys } = req.body;
   if (!Array.isArray(keys) || !keys.every((key) => TASK_KEY.test(key))) {

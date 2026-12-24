@@ -4,7 +4,7 @@ import { BellRing } from "lucide-react";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
 import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
-import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
+import { PostApprovalRow } from "@/components/posts/PostApprovalRow";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { countByArea } from "@/utils/dashboard/needsYou";
 

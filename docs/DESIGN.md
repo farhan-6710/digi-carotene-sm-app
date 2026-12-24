@@ -163,7 +163,7 @@ Every page of one record has the same order, so a person always knows where to l
 4. **The work** on the left, first what has to be done. **`DetailsCard`** on the right, or below the work on a small screen: the quiet facts, each with an icon. No wall of facts above the work.
 
 - `DetailPageSkeleton` needs `hasPicture` for these pages.
-- A social media project shows its posts, tasks and chat one at a time (`ProjectTabs`), in the address as `?tab=`. A link to a message opens the chat, and what was typed there stays when another part opens.
+- A social media project shows its posts and tasks one at a time (`ProjectTabs`), in the address as `?tab=`.
 - Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
@@ -234,8 +234,8 @@ The same as in DayFlow. A page opens at once, and its parts come in softly one a
 | Part | Rules |
 |------|-------|
 | Sidebar | Links sorted by job under small headings, no folding groups. Everyone sees only what they may open. A link and the title of its page say the same. The list is in `constants/layout/teamSidebar.js` and `clientSidebar.js`. Collapsed it shows icons with a tooltip. The signed-in person stands below the links with name and email, and does not scroll with them |
-| Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The numbers on Chat and Notifications in the header are teal |
-| Header | Search, New, then light or dark, Chat and Notifications as icons with a tooltip, then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
+| Number on a link | Only for work that is late: overdue follow-ups. Red, never orange. The number on Notifications in the header is teal |
+| Header | Search, New, then light or dark and Notifications as icons with a tooltip, then your picture with name and role. On a phone only the picture. It opens account, settings and sign out |
 | New | `NewMenu`: what this role may add, with the forms that exist. In the header on a computer, in the phone bar on a phone |
 | Phone bar | At most five: the most used pages, New in the middle as an orange circle that stands half above the bar, Menu at the end. Menu opens the sidebar |
 | Search | `HeaderSearch`, also with Ctrl or Cmd + K. Finds pages by their name and old name, and for the team tasks, people, projects, clients and leads. A new page that is not in the sidebar goes into `teamSearchPages.js` |

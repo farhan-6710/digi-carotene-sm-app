@@ -1,5 +1,4 @@
 import { isIdList } from "../lib/checkId";
-import { notifyNewTask } from "../lib/notifyNewTask";
 import { insertTask, saveTaskPeople } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
@@ -16,7 +15,7 @@ const REQUIRED = { title: null, priority: null, due_at: null, assignee_ids: [] }
 
 const PROJECT_COLUMNS = ["sm_project_id", "dev_project_id", "other_project_id"];
 
-// Create a task and tell its people. Answers { id, key, title }
+// Create a task. Answers { id, key, title }
 export async function createTask(req, res) {
   const task = { ...REQUIRED, ...req.body };
   const problem = findTaskProjectProblem(task) ?? findTaskProblem(task);
@@ -28,7 +27,6 @@ export async function createTask(req, res) {
 
   const columns = { ...toTaskColumns(task), ...toTaskProjectColumns(task), created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, task);
-  await notifyNewTask(supabase, saved.id);
   io.emit("tasks-changed");
   res.status(201).json(saved);
 }

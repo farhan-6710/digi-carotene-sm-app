@@ -34,10 +34,10 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, CRM, social media and ad accounts, changes in the CRM |
-| Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
+| Notifications | `notifications` | backdated posts to approve, then mentions, tasks and leads, newest first (sample data for now) |
 | Account | `account` | role, current work, sign-in, password |
 
-Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications.
+Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, and notifications.
 
 ## Client portal
 
@@ -49,10 +49,6 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 
 - Home and About say what the agency does, for whom, and how to get in touch. The contact form sends nothing itself: it opens the visitor's email app or WhatsApp with the message filled in.
 - Guests of a share link can only read.
-
-## Chats
-
-Three tabs: Mentions, Projects and Tasks. The last two show the newest message, from anybody, of each project or task where the person wrote. A row opens the chat at that message.
 
 ## Projects and posts
 
@@ -70,7 +66,7 @@ Three tabs: Mentions, Projects and Tasks. The last two show the newest message, 
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
-- **Detail** (sheet `?task=DC-142` or its own page): the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), files (50 MB), blockers, comments with mentions and one level of replies, activity.
+- **Detail** (sheet `?task=DC-142` or its own page): the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), blockers, comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
@@ -122,7 +118,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
-- Notification types: approvals, tasks, new leads.
+- Notifications: one for each event, only to the people involved. Mentions and replies, tasks (given to you, review asked, changes asked, blocked, not blocked any more) and leads, where many at once are one. Each can be marked as read, or all together. The page is designed with sample data; the real ones are [to do](./TASKS.md).
 
 ## Out of scope (V1)
 

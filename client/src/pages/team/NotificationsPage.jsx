@@ -1,30 +1,18 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { NotificationRow } from "@/components/notifications/NotificationRow";
-import { PostApprovalRow } from "@/components/notifications/PostApprovalRow";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { NotificationsList } from "@/components/notifications/NotificationsList";
+import { PostApprovalRow } from "@/components/posts/PostApprovalRow";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchNotifications } from "@/services/notifications/notificationsService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 
-const CARD_CLASS = "overflow-hidden raised-card";
-
-// The posts that wait for this member's approval, then all notifications, the newest first
+// The posts that wait for this member's approval, then the notifications, the newest first
 export function NotificationsPage() {
-  const queryClient = useQueryClient();
-
-  // Fetch the notifications, and the posts that wait for this member's approval
-  const notifications = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_LIST,
-    queryFn: fetchNotifications,
-    refetchOnWindowFocus: true,
-  });
+  // Fetch the posts that wait for this member's approval
   const approvals = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_APPROVALS,
+    queryKey: QUERY_KEYS.POST_APPROVALS_LIST,
     queryFn: fetchPostApprovals,
     refetchOnWindowFocus: true,
   });
@@ -32,16 +20,16 @@ export function NotificationsPage() {
   return (
     <PageLayout
       heading="Notifications"
-      description="What is new for you. Open one to see what it is about."
-      error={(notifications.error ?? approvals.error)?.message}
-      onRetry={() => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS })}
+      description="Who mentioned you, and what is new in your tasks and leads."
+      error={approvals.error?.message}
+      onRetry={() => void approvals.refetch()}
     >
       {approvals.data?.length > 0 ? (
         <FadeIn as="section" aria-labelledby="waiting-approvals" className="space-y-3">
           <h2 id="waiting-approvals" className="section-title">
             Waiting for your approval
           </h2>
-          <div className={CARD_CLASS}>
+          <div className="overflow-hidden raised-card">
             <PagedList
               className="divide-y px-4 sm:px-5"
               rows={approvals.data}
@@ -50,31 +38,9 @@ export function NotificationsPage() {
           </div>
         </FadeIn>
       ) : null}
-
-      {notifications.isLoadingError ? null : (
-        <FadeIn as="section" aria-labelledby="all-notifications" className="space-y-3">
-          <h2 id="all-notifications" className="section-title">
-            Latest
-          </h2>
-          {notifications.isPending ? (
-            <RowsSkeleton rows={5} className="raised-card px-4 sm:px-5" />
-          ) : notifications.data.length === 0 ? (
-            <div className="raised-card">
-              <DataTableEmpty
-                picture="all-caught-up"
-                message="No notifications yet. You hear here about new tasks, reviews and leads."
-              />
-            </div>
-          ) : (
-            <div className={CARD_CLASS}>
-              <PagedList
-                rows={notifications.data}
-                renderRow={(notification) => <NotificationRow key={notification.id} notification={notification} />}
-              />
-            </div>
-          )}
-        </FadeIn>
-      )}
+      <FadeIn>
+        <NotificationsList />
+      </FadeIn>
     </PageLayout>
   );
 }

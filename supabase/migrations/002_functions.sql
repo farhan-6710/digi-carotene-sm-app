@@ -253,20 +253,6 @@ as $$
   );
 $$;
 
--- The task id at the start of a file path. Null when there is none
-create or replace function public.dc_task_file_task_id(p_name text)
-returns uuid
-language plpgsql
-immutable
-set search_path = public
-as $$
-begin
-  return split_part(p_name, '/', 1)::uuid;
-exception when others then
-  return null;
-end;
-$$;
-
 -- Leads: who may do what
 
 -- Is it an admin?
@@ -649,7 +635,7 @@ $$;
 
 -- Tasks
 
--- Move a task to its next status: who may do it, what must be done first, and who hears about it
+-- Move a task to its next status: who may do it, and what must be done first
 create or replace function public.dc_task_transition(p_task_id uuid, p_action text, p_note text default null, p_reviewer_id uuid default null, p_override text default null)
 returns void
 language plpgsql
@@ -666,7 +652,6 @@ declare
   v_allowed boolean;
   v_from text[];
   v_to text;
-  v_recipients uuid[];
   v_role text := public.dc_current_team_role();
   v_blockers text;
   v_subtasks text;
@@ -791,46 +776,6 @@ begin
   if p_action = 'request_changes' then
     insert into public.dc_task_comments (task_id, author_team_member_id, body)
     values (coalesce(v_task.parent_id, v_task.id), v_actor, v_note);
-  end if;
-
-  v_recipients := case p_action
-    when 'send_for_review' then array[v_reviewer]
-    when 'block' then array[v_project_manager]
-    when 'request_changes' then array(
-      select team_member_id from public.dc_task_assignees
-      where task_id = p_task_id
-    )
-  end;
-
-  -- A subtask notification opens its parent task.
-  insert into public.dc_notifications (recipient_team_member_id, notification_type, title, message, related_id)
-  select person, 'task',
-    case p_action
-      when 'send_for_review' then 'Review requested'
-      when 'block' then 'Task blocked'
-      else 'Changes requested'
-    end,
-    '"' || v_task.title || '"' || coalesce(': ' || v_note, ''),
-    coalesce(v_task.parent_id, v_task.id)
-  from unnest(v_recipients) as person
-  where person is not null and person <> v_actor;
-
-  -- Tasks this one was blocking, with no other open blocker, tell their assignees.
-  if v_to in ('done', 'cancelled') then
-    insert into public.dc_notifications (recipient_team_member_id, notification_type, title, message, related_id)
-    select a.team_member_id, 'task', 'Task unblocked',
-      '"' || b.title || '" is no longer blocked by ' || coalesce(v_task.key, '"' || v_task.title || '"'),
-      coalesce(b.parent_id, b.id)
-    from public.dc_task_dependencies d
-    join public.dc_tasks b on b.id = d.task_id
-    join public.dc_task_assignees a on a.task_id = b.id
-    where d.depends_on_id = p_task_id
-      and b.status not in ('done', 'cancelled')
-      and not exists (
-        select 1 from public.dc_task_dependencies o
-        join public.dc_tasks ot on ot.id = o.depends_on_id
-        where o.task_id = b.id and ot.status not in ('done', 'cancelled')
-      );
   end if;
 end;
 $$;
@@ -1412,16 +1357,9 @@ begin
     if not public.dc_is_crm_manager() then
       raise exception 'Only admins and sales managers can reassign leads.';
     end if;
-    perform set_config('crm.skip_notify', 'on', true);
     update public.dc_leads set owner_id = p_value::uuid
     where id = any(p_ids) and deleted_at is null and owner_id is distinct from p_value::uuid;
     get diagnostics v_count = row_count;
-    perform set_config('crm.skip_notify', 'off', true);
-    if v_count > 0 and p_value::uuid is distinct from v_actor then
-      insert into public.dc_notifications (recipient_team_member_id, notification_type, title, message)
-      values (p_value::uuid, 'lead_assigned', 'Leads assigned',
-        'You''ve been assigned ' || v_count || ' lead' || case when v_count = 1 then '' else 's' end);
-    end if;
 
   elsif p_action = 'tag' then
     update public.dc_leads
@@ -1721,7 +1659,7 @@ begin
 end;
 $$;
 
--- History, stage history and the notification of a lead
+-- History and stage history of a lead
 create or replace function public.dc_leads_after_write()
 returns trigger
 language plpgsql
@@ -1730,7 +1668,6 @@ set search_path = public
 as $$
 declare
   v_actor uuid := public.dc_current_team_member_id();
-  v_wants_notice boolean;
 begin
   if tg_op = 'DELETE' then
     perform public.dc_crm_audit('lead', old.id, 'purged', old.name, null);
@@ -1773,20 +1710,6 @@ begin
     if new.deleted_at is distinct from old.deleted_at then
       perform public.dc_crm_audit('lead', new.id,
         case when new.deleted_at is null then 'restored' else 'deleted' end, null, new.name);
-    end if;
-  end if;
-
-  if (tg_op = 'INSERT' or new.owner_id is distinct from old.owner_id)
-    and new.owner_id is distinct from v_actor
-    and coalesce(current_setting('crm.skip_notify', true), '') <> 'on' then
-    select coalesce(
-      (select new_lead_assigned from public.dc_crm_user_preferences where team_member_id = new.owner_id),
-      true
-    ) into v_wants_notice;
-    if v_wants_notice then
-      insert into public.dc_notifications (recipient_team_member_id, notification_type, title, message, related_id)
-      values (new.owner_id, 'lead_assigned', 'New lead assigned',
-        'You''ve been assigned ' || new.name, new.id);
     end if;
   end if;
 

@@ -30,7 +30,7 @@ import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
 
-// One social media project: how the month goes, its posts, tasks and chat, and its details
+// One social media project: how the month goes, its posts and tasks, and its details
 export function ProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
@@ -91,8 +91,6 @@ export function ProjectDetailPage() {
       {canSeePosts ? <StatsCards cards={buildMonthCards(project, posts, new Date())} /> : null}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <ProjectTabs
-          project={project}
-          teamMembers={detail.data.teamMembers}
           posts={canSeePosts ? <ProjectPostsSection project={project} posts={posts} /> : null}
           tasks={can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
         />

@@ -7,7 +7,6 @@ const [POST, PROJECT, OTHER_PROJECT, MANAGER, ASHA, ADMIN, REQUEST] = ["e1", "f1
 
 const POSTS = "/rest/v1/dc_posts";
 const REQUESTS = "/rest/v1/dc_post_approval_requests";
-const NOTIFICATIONS = "/rest/v1/dc_notifications";
 const SAVED_POST = {
   projectId: PROJECT,
   postTitle: "Launch",
@@ -68,24 +67,20 @@ describe("the requests to review", () => {
 });
 
 describe("approving", () => {
-  const answers = { [`GET ${REQUESTS}`]: [200, [ROW]], [`POST ${POSTS}`]: [201, { id: POST }], [NOTIFICATIONS]: [200, null] };
+  const answers = { [`GET ${REQUESTS}`]: [200, [ROW]], [`POST ${POSTS}`]: [201, { id: POST }] };
 
-  test("creates the post, then saves the review, then clears the notifications of all reviewers", async () => {
+  test("creates the post, then saves the review", async () => {
     const calls = fakeSupabase({ ...signedInAs(MANAGER, "manager"), ...answers, [`PATCH ${REQUESTS}`]: [200, [{ id: REQUEST }]] });
     expect((await review({ status: "approved", reviewed_by_team_member_id: ADMIN })).statusCode).toBe(200);
-    expect(steps(calls)).toEqual([`POST ${POSTS}`, `PATCH ${REQUESTS}`, `PATCH ${NOTIFICATIONS}`]);
+    expect(steps(calls)).toEqual([`POST ${POSTS}`, `PATCH ${REQUESTS}`]);
 
-    const [post, request, notifications] = calls.slice(-3);
+    const [post, request] = calls.slice(-2);
     expect(post.body).toMatchObject({ project_id: PROJECT, post_title: "Launch", to_be_posted_time: "10:00 AM" });
     expect(params(request).get("status")).toBe("eq.pending");
     expect(request.body).toEqual({
       status: "approved", approved_post_id: POST, reviewed_by_team_member_id: MANAGER,
       reviewed_at: expect.any(String), rejection_reason: null,
     });
-    expect(params(notifications).get("related_id")).toBe(`eq.${REQUEST}`);
-    expect(params(notifications).get("status")).toBe("eq.unread");
-    expect(params(notifications).has("recipient_team_member_id")).toBe(false);
-    expect(notifications.body).toEqual({ status: "read", read_at: expect.any(String) });
   });
 
   test("at the same moment as someone else leaves one post: the second is removed again", async () => {
@@ -109,14 +104,6 @@ describe("approving", () => {
     await review({ status: "approved" });
     expect(calls.find((call) => call.method === "POST").body.project_id).toBe(PROJECT);
   });
-
-  test("stands when the notifications can't be cleared", async () => {
-    fakeSupabase({
-      ...signedInAs(ADMIN, "admin"), ...answers, [`PATCH ${REQUESTS}`]: [200, [{ id: REQUEST }]],
-      [NOTIFICATIONS]: [500, { code: "XX000", message: "boom" }],
-    });
-    expect((await review({ status: "approved" })).statusCode).toBe(200);
-  });
 });
 
 test("rejecting saves the reason without spaces, or null, and makes no post", async () => {
@@ -125,8 +112,8 @@ test("rejecting saves the reason without spaces, or null, and makes no post", as
       ...signedInAs(ADMIN, "admin"), [`GET ${REQUESTS}`]: [200, [ROW]], [`PATCH ${REQUESTS}`]: [200, [{ id: REQUEST }]],
     });
     expect((await review({ status: "rejected", rejection_reason: reason })).statusCode).toBe(200);
-    expect(steps(calls)).toEqual([`PATCH ${REQUESTS}`, `PATCH ${NOTIFICATIONS}`]);
-    expect(calls.at(-2).body).toMatchObject({ status: "rejected", rejection_reason: saved, reviewed_by_team_member_id: ADMIN });
+    expect(steps(calls)).toEqual([`PATCH ${REQUESTS}`]);
+    expect(calls.at(-1).body).toMatchObject({ status: "rejected", rejection_reason: saved, reviewed_by_team_member_id: ADMIN });
   }
 });
 

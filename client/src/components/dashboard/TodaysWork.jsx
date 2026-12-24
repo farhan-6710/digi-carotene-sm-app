@@ -29,7 +29,7 @@ export function TodaysWork() {
 
   // Fetch everything at the same time. The day is in the key, so tomorrow starts with new lists
   const approvals = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_APPROVALS,
+    queryKey: QUERY_KEYS.POST_APPROVALS_LIST,
     queryFn: fetchPostApprovals,
     ...AGAIN_ON_RETURN,
   });

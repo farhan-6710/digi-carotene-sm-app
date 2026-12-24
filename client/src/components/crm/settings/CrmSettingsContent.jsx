@@ -5,7 +5,6 @@ import { FollowUpDefaultsCard } from "@/components/crm/settings/FollowUpDefaults
 import { ImportSettingsCard } from "@/components/crm/settings/ImportSettingsCard";
 import { PicklistEditorCard } from "@/components/crm/settings/PicklistEditorCard";
 import { PipelineSettingsCard } from "@/components/crm/settings/PipelineSettingsCard";
-import { SalesNotificationsCard } from "@/components/crm/settings/SalesNotificationsCard";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
@@ -40,17 +39,12 @@ export function CrmSettingsContent({ sectionId }) {
     }
     if (sectionId === "alerts") {
       return (
-        <div className="space-y-4">
-          <SalesNotificationsCard />
-          {canCrm("viewCrmSettings") ? (
-            <FollowUpDefaultsCard
-              readOnly={readOnly}
-              draft={defaultsDraft}
-              hasUnsavedChanges={hasUnsavedDefaults}
-              onChange={setDefaultsDraft}
-            />
-          ) : null}
-        </div>
+        <FollowUpDefaultsCard
+          readOnly={readOnly}
+          draft={defaultsDraft}
+          hasUnsavedChanges={hasUnsavedDefaults}
+          onChange={setDefaultsDraft}
+        />
       );
     }
     // key: another picklist starts with an empty field

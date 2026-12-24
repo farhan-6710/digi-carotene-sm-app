@@ -10,7 +10,6 @@ const [POST, PROJECT, OTHER_PROJECT, CLIENT, MANAGER, ASHA, ADMIN, ITEM, REQUEST
 const POSTS = "/rest/v1/dc_posts";
 const PROJECTS = "/rest/v1/dc_sm_projects";
 const REQUESTS = "/rest/v1/dc_post_approval_requests";
-const NOTIFICATIONS = "/rest/v1/dc_notifications";
 
 // 22 December 2026, 11:50 at night in India. The server's own clock says 18:20 on that day
 const NOW = "2026-12-22T18:20:00Z";
@@ -148,31 +147,15 @@ describe("a new post", () => {
       ...signedInAs(ASHA, "sm_executive"),
       ...own,
       ...saved,
-      "/rest/v1/dc_team_members": [200, [{ id: ADMIN }, { id: ASHA }]],
-      [NOTIFICATIONS]: [201, null],
     });
     const answer = await create({ ...PAST, needs_approval: false });
     expect(answer.json()).toEqual({ needs_approval: true });
     expect(callsTo(calls, POSTS)).toEqual([]);
 
-    const [request, notifications] = writes(calls);
+    const [request] = writes(calls);
     expect(request.body).toEqual({
       status: "pending", project_id: PROJECT, requested_by_team_member_id: ASHA, post_payload: PAST,
     });
-    // The admins and the project manager, not the person who asks
-    expect(notifications.body.map((row) => row.recipient_team_member_id)).toEqual([ADMIN, MANAGER]);
-    expect(notifications.body[0]).toEqual({
-      recipient_team_member_id: ADMIN, notification_type: "approval", title: "Post approval requested",
-      message: "Asha requested approval for “Launch” on Acme · Skin.", related_id: REQUEST, status: "unread",
-    });
-  });
-
-  test("the request stands when its notifications fail", async () => {
-    fakeSupabase({
-      ...signedInAs(ASHA, "sm_executive"), ...own, ...saved,
-      "/rest/v1/dc_team_members": [500, { code: "XX000", message: "boom", details: "" }],
-    });
-    expect((await create(PAST)).statusCode).toBe(201);
   });
 
   test("with a time that is over is a normal post for a manager, an admin, and content of a plan", async () => {

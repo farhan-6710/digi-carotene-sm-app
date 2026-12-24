@@ -32,7 +32,7 @@ export const TEAM_SEARCH_PAGES = [
   { label: "Team report", to: TEAM_REPORT_PATH, Icon: FileChartColumn, needs: "projects.read", words: "analytics employees" },
   { label: "Sales report", to: SALES_REPORT_PATH, Icon: FileChartColumn, needs: "crm.read", words: "crm overview" },
   { label: "Client report (PDF)", to: CLIENT_REPORT_PDF_PATH, Icon: FileChartColumn, needs: "projects.read", words: "custom report builder" },
-  { label: "CRM settings", to: CRM_SETTINGS_PATH, Icon: Settings, needs: "crm.read" },
+  { label: "CRM settings", to: CRM_SETTINGS_PATH, Icon: Settings, needsCrm: "viewCrmSettings" },
   { label: "Connected accounts", to: CONNECTED_ACCOUNTS_PATH, Icon: Settings, needs: "projects.read", words: "manage accounts instagram facebook meta google" },
   { label: "Audit log", to: AUDIT_LOG_PATH, Icon: Settings, needsCrm: "viewAuditLog" },
   { label: "Notifications", to: NOTIFICATIONS_PATH, Icon: Bell, words: "approvals" },

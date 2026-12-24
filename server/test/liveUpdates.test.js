@@ -150,12 +150,11 @@ describe("the live message", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
-  test("does not go out after a checklist item, a read mark or a file", async () => {
+  test("does not go out after a checklist item or a read mark", async () => {
     fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], "/rest/v1": [200, [{ id: ITEM }]] });
     const quiet = [
       ["PUT", `/task-checklist-items/${ITEM}`, { is_done: true }],
       ["PUT", `/tasks/${TASK}/last-read`],
-      ["DELETE", `/task-attachments/${ITEM}`],
     ];
     for (const [method, address, body] of quiet) {
       expect((await send(method, address, { token, body })).statusCode).toBe(200);

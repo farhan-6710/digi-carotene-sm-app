@@ -199,7 +199,6 @@ describe("deleting a team member", () => {
       "POST dc_task_assignees on_conflict",
       "DELETE dc_task_assignees team_member_id",
       "DELETE dc_task_comments author_team_member_id",
-      "DELETE dc_project_messages author_team_member_id",
       "DELETE dc_post_approval_requests requested_by_team_member_id",
       "DELETE dc_team_members id",
     ]);

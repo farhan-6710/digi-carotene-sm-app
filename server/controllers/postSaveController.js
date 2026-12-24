@@ -34,7 +34,7 @@ export async function createPost(req, res) {
   // The database checks this rule too, and that the content is really from a plan
   const isBackdated = isPastInIndia(post.toBePostedOn);
   if (member.team_role === "sm_executive" && isBackdated && !post.sourceProductionPlanItemId) {
-    await createPostApproval(supabase, { post, project, requesterId: member.id });
+    await createPostApproval(supabase, { post, requesterId: member.id });
     return res.status(201).json({ needs_approval: true });
   }
 
