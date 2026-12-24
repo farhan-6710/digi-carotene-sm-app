@@ -327,7 +327,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 
 | Folder in `src/` | Holds |
 |------------------|-------|
-| `app/` | the router and `app/routes/`, one route table per portal |
+| `app/` | the router and `app/routes/`: `team-routes`, `client-routes` and `public-routes`, one route table each. A page is loaded on its own line with `lazyPage`. The social media and ads pages are in `teamRoutes`, and the client portal takes them from there |
 | `pages/` | one file per page: `team`, `client`, `user`, `site`, `auth`, `share`, and `crm` and `growth` for the two big areas |
 | `components/<area>/` | what the pages show. `shared/` is used by several areas, `layout/` is the frame around every page (sidebar, header, phone bar), `ui/` holds shadcn files only |
 | `hooks/<area>/`, `utils/<area>/`, `constants/<area>/` | the logic, helpers, options and texts of an area. Page addresses are in `constants/routes/` |
@@ -340,7 +340,7 @@ Every area: `page or component → useQuery / useMutation → service → our se
 - Imports across folders use `@/`.
 - `TeamRoute`, `ClientRoute` and `UserRoute` redirect by `profiles.role`. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
 - **Every address is built from `constants/routes/`,** never written by hand. The server knows only those that Pulse links to, in `assistantController`: change both together.
-- **An address never dies.** Emails, notifications and chats hold old ones. When an address changes, add the old one to `constants/routes/oldAddresses.js`: `OldAddressRedirect` opens the new one with the same id, filters and `#`. It runs only for addresses that no page has.
+- An address without a page shows "Page not found". There are no redirects from earlier addresses.
 - `client/brand_manifest.js` is the source of truth for the brand: name, contact, social links, logo files, SEO. Not for colours and fonts, which are in `index.css`. App code imports `BRAND` from `@/constants/shared/brand`. The server can't import it, because Render gives it only `server/`: it has the three values it needs in `server/lib/brand.js`, and `server/test/brand.test.js` fails when they differ.
 
 | Path | Portal | Pages |

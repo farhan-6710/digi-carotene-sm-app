@@ -37,7 +37,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Notifications | `notifications` | backdated posts to approve, then all notifications, newest first |
 | Account | `account` | role, current work, sign-in, password |
 
-Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications. Old addresses open the new pages.
+Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, chat and notifications.
 
 ## Client portal
 
