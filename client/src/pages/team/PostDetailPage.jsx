@@ -53,7 +53,7 @@ export function PostDetailPage() {
     },
   };
 
-  if (postQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
+  if (postQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!post) {
     return (

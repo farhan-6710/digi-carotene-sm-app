@@ -1,47 +1,44 @@
 import { PageContent } from "@/components/layout/PageContent";
-import { BackLink } from "@/components/shared/BackLink";
-import { KeyFacts } from "@/components/shared/KeyFacts";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { BackLink } from "@/components/shared/BackLink";
+import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordHero } from "@/components/shared/RecordHero";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { StatsCards } from "@/components/shared/StatsCards";
+import { StepsBar } from "@/components/shared/StepsBar";
 
 // Only their shape is seen, never the words
-const FACTS = ["Fact 1", "Fact 2", "Fact 3", "Fact 4"].map((label) => ({ label, value: "Its value", hint: "A short hint" }));
+const STEPS = ["Step 1", "Step 2", "Step 3", "Step 4"];
 
-// The page of one record while it loads. The link back works already.
-// hasPicture: a picture stands left of the name. hasNumbers: the page has a row of numbers above its lists
-export function DetailPageSkeleton({ back, hasFacts = true, hasNumbers = false, hasPicture = false }) {
-  const hasDetails = hasPicture || !hasNumbers;
+// The page of one record while it loads: the top card, the work and the facts. The link back works already.
+// hasPicture: a picture stands left of the name. hasSide: there is a column with facts on the right
+export function DetailPageSkeleton({ back, hasPicture = false, hasSide = true }) {
+  const work = (
+    <div className="raised-card px-4 sm:px-5">
+      <RowsSkeleton rows={6} />
+    </div>
+  );
+  const facts = (
+    <div className="raised-card px-4 sm:px-5">
+      <RowsSkeleton rows={4} />
+    </div>
+  );
 
   return (
-    <PageContent className="@container">
-      <div className="space-y-2">
+    <PageContent className="space-y-5">
+      <div className="space-y-3">
         {back ? <BackLink {...back} /> : null}
         <LoadingSkeleton>
-          <PageHeader
+          <RecordHero
             picture={hasPicture ? <span className="block size-13" /> : null}
-            heading="The name of the record"
-            description={hasNumbers && !hasPicture ? undefined : "A line below the name"}
-          />
+            eyebrow="Where it belongs"
+            title="The name of the record"
+            facts="A line with a few facts"
+          >
+            <StepsBar names={STEPS} done={1} />
+          </RecordHero>
         </LoadingSkeleton>
       </div>
-      {hasFacts ? (
-        <LoadingSkeleton>
-          <KeyFacts facts={FACTS} />
-        </LoadingSkeleton>
-      ) : null}
-      {hasNumbers ? <StatsCards cards={[]} isLoading /> : null}
-      <div className={hasDetails ? "grid items-start gap-6 @3xl:grid-cols-[minmax(0,1fr)_20rem]" : undefined}>
-        <div className="raised-card px-4 sm:px-5">
-          <RowsSkeleton rows={6} />
-        </div>
-        {hasDetails ? (
-          <div className="raised-card px-4 sm:px-5">
-            <RowsSkeleton rows={4} />
-          </div>
-        ) : null}
-      </div>
+      {hasSide ? <RecordColumns side={facts}>{work}</RecordColumns> : work}
     </PageContent>
   );
 }

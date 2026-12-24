@@ -1,15 +1,14 @@
 import { useEffect } from "react";
 
 import { FadeIn } from "@/components/shared/FadeIn";
+import { RecordColumns } from "@/components/shared/RecordColumns";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
-import { TaskChecklist } from "@/components/tasks/TaskChecklist";
 import { TaskBlockers } from "@/components/tasks/TaskBlockers";
+import { TaskChecklist } from "@/components/tasks/TaskChecklist";
 import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { TaskDetailsCard } from "@/components/tasks/TaskDetailsCard";
 import { TaskDetailTabs } from "@/components/tasks/TaskDetailTabs";
-import { TaskFacts } from "@/components/tasks/TaskFacts";
-import { TaskHeader } from "@/components/tasks/TaskHeader";
-import { TaskMoreDetails } from "@/components/tasks/TaskMoreDetails";
-import { TaskNextStep } from "@/components/tasks/TaskNextStep";
+import { TaskHero } from "@/components/tasks/TaskHero";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useIsWideScreen } from "@/hooks/tasks/useIsWideScreen";
 import { useMemberName } from "@/hooks/tasks/useMemberName";
@@ -17,8 +16,8 @@ import { useQuickTaskEdit } from "@/hooks/tasks/useQuickTaskEdit";
 import { listenForTaskChanges } from "@/lib/socket";
 import { canEditTaskAccess, canEditTaskChecklist } from "@/utils/tasks/taskAccessUtils";
 
-// An open task. The page on a wide screen shows the comments next to the details. In the drawer and on a phone the same
-// parts are in the tabs Details, Comments and Activity
+// An open task. The page on a wide screen shows the work and the comments on the left and the facts on the right.
+// In the drawer and on a phone the same parts are in the tabs Details, Comments and Activity
 export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
   const { teamRole, teamMemberId } = useAuth();
   const isWide = useIsWideScreen() && !isDrawer;
@@ -32,15 +31,7 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
   useEffect(listenForTaskChanges, []);
 
   // A part that shows nothing leaves no gap
-  const overview = (
-    <>
-      <TaskFacts task={task} canEdit={canEdit} quickEdit={quickEdit} />
-      <FadeIn className="empty:hidden">
-        <TaskNextStep task={task} reviewerName={reviewerName} />
-      </FadeIn>
-    </>
-  );
-  const parts = (
+  const work = (
     <>
       <FadeIn className="empty:hidden">
         <TaskDescription description={task.description} canEdit={canEdit} onEdit={openEditForm} />
@@ -48,47 +39,45 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
       <FadeIn className="empty:hidden">
         <SubtasksSection parentTask={task} buildPath={buildPath} onOpenForm={onOpenForm} />
       </FadeIn>
-      <FadeIn className="empty:hidden">
-        <TaskChecklist task={task} canEdit={canEditParts} />
-      </FadeIn>
+    </>
+  );
+  const facts = (
+    <>
+      <TaskDetailsCard task={task} reviewerName={reviewerName} />
       <FadeIn className="empty:hidden">
         <TaskBlockers task={task} canEdit={canEditParts} buildPath={buildPath} />
       </FadeIn>
       <FadeIn className="empty:hidden">
-        <TaskMoreDetails task={task} reviewerName={reviewerName} />
+        <TaskChecklist task={task} canEdit={canEditParts} />
       </FadeIn>
     </>
   );
 
   return (
     <div className="space-y-5">
-      <TaskHeader
+      <TaskHero
         task={task}
         isDrawer={isDrawer}
         canEdit={canEdit}
         quickEdit={quickEdit}
+        reviewerName={reviewerName}
         buildPath={buildPath}
         onEdit={openEditForm}
         onDeleted={onDeleted}
       />
       {isWide ? (
-        <>
-          {overview}
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <div className="min-w-0 space-y-5">{parts}</div>
-            <div className="sticky top-6">
-              <TaskDetailTabs task={task} />
-            </div>
-          </div>
-        </>
+        <RecordColumns side={facts}>
+          {work}
+          <TaskDetailTabs task={task} />
+        </RecordColumns>
       ) : (
         <TaskDetailTabs
           task={task}
           isDrawer={isDrawer}
           details={
             <div className="space-y-5">
-              {overview}
-              {parts}
+              {work}
+              {facts}
             </div>
           }
         />

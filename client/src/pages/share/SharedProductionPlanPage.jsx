@@ -30,7 +30,7 @@ export function SharedProductionPlanPage() {
   const reload = () => void shared.refetch();
   usePageInfo(shared.data?.plan.plan_name ?? "Shared production plan");
 
-  if (shared.isPending) return <DetailPageSkeleton hasFacts={false} hasPicture hasNumbers />;
+  if (shared.isPending) return <DetailPageSkeleton hasPicture />;
 
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {

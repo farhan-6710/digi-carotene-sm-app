@@ -1,0 +1,96 @@
+import { CalendarClock, Pencil } from "lucide-react";
+import { Link } from "react-router";
+
+import { PersonName } from "@/components/shared/PersonName";
+import { RecordFact } from "@/components/shared/RecordFact";
+import { RecordHero } from "@/components/shared/RecordHero";
+import { StepsBar } from "@/components/shared/StepsBar";
+import { TaskDueText } from "@/components/tasks/TaskDueText";
+import { TaskMenu } from "@/components/tasks/TaskMenu";
+import { TaskNextStep } from "@/components/tasks/TaskNextStep";
+import { TaskPriorityMenu } from "@/components/tasks/TaskPriorityMenu";
+import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
+import { TaskTitle } from "@/components/tasks/TaskTitle";
+import { Button } from "@/components/ui/button";
+import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
+import { TASK_STEP_NAMES, TASK_STEPS } from "@/constants/tasks/taskSteps";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { isReviewer } from "@/utils/dashboard/waitingTasks";
+
+// The top card of an open task or subtask: what it is, who does it until when, how far it is and what comes next.
+// quickEdit: what useQuickTaskEdit returns
+export function TaskHero({ task, isDrawer, canEdit, quickEdit, reviewerName, buildPath, onEdit, onDeleted }) {
+  const { teamMemberId } = useAuth();
+  const { saving, isSaving, save } = quickEdit;
+  const needsYou = isReviewer(task, teamMemberId);
+
+  return (
+    <RecordHero
+      eyebrow={
+        task.parent ? (
+          <>
+            {task.key} · Subtask of{" "}
+            <Link to={buildPath(task.parent)} className="text-primary hover:underline">
+              {task.parent.title}
+            </Link>
+          </>
+        ) : (
+          `${task.key} · ${task.projects?.project_name ?? "No project"}`
+        )
+      }
+      title={
+        <TaskTitle
+          isDrawer={isDrawer}
+          title={saving.title ?? task.title}
+          canEdit={canEdit && !isSaving}
+          isSaving={Boolean(saving.title)}
+          onSave={(title) => save({ title }, { title: task.title })}
+        />
+      }
+      facts={
+        <>
+          <RecordFact label="Who does it">
+            {task.assignees.length > 0 ? (
+              <span className="flex flex-wrap gap-x-4 gap-y-1.5">
+                {task.assignees.map((row) => (
+                  <PersonName key={row.team_member_id} name={row.team_member.member_name} />
+                ))}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">Nobody yet</span>
+            )}
+          </RecordFact>
+          <RecordFact icon={CalendarClock} label="Due">
+            <TaskDueText task={task} />
+          </RecordFact>
+          <RecordFact label="Priority">
+            {canEdit ? <TaskPriorityMenu task={task} quickEdit={quickEdit} /> : <TaskPriorityText priority={task.priority} />}
+          </RecordFact>
+        </>
+      }
+      actions={
+        <>
+          {canEdit ? (
+            <Button type="button" variant="outline" onClick={onEdit}>
+              <Pencil aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">Edit</span>
+            </Button>
+          ) : null}
+          <TaskMenu task={task} canDelete={canEdit} onDeleted={onDeleted} />
+        </>
+      }
+      needsYou={needsYou}
+      nextStep={<TaskNextStep task={task} reviewerName={reviewerName} />}
+    >
+      {task.status === "cancelled" ? null : (
+        <StepsBar
+          names={TASK_STEP_NAMES}
+          currentName={TASK_STATUS_LABELS[task.status]}
+          done={TASK_STEPS[task.status].done}
+          isWaiting={TASK_STEPS[task.status].isWaiting}
+          needsYou={needsYou}
+        />
+      )}
+    </RecordHero>
+  );
+}

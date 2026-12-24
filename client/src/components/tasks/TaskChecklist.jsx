@@ -6,7 +6,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { ChecklistItemRow } from "@/components/tasks/ChecklistItemRow";
 import { DeleteChecklistItemDialog } from "@/components/tasks/DeleteChecklistItemDialog";
 import { NewChecklistItemInput } from "@/components/tasks/NewChecklistItemInput";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { UPDATE_CHECKLIST_ITEM } from "@/constants/tasks/checklist";
 import { fetchChecklist, updateChecklistItem } from "@/services/tasks/taskChecklistService";
@@ -49,10 +49,10 @@ export function TaskChecklist({ task, canEdit }) {
   if (!canEdit && checklistQuery.isSuccess && items.length === 0) return null;
 
   return (
-    <TaskPanel
-      title="Private checklist"
+    <SectionCard
+      title="My checklist"
       count={progress.total > 0 ? `${progress.done} of ${progress.total} done` : undefined}
-      description="Small steps for yourself. Nobody else sees them."
+      description="Only you see it."
     >
       {checklistQuery.isError ? (
         <ErrorBanner message={checklistQuery.error.message} onRetry={() => void checklistQuery.refetch()} />
@@ -81,6 +81,6 @@ export function TaskChecklist({ task, canEdit }) {
         </ul>
       ) : null}
       <DeleteChecklistItemDialog item={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
-    </TaskPanel>
+    </SectionCard>
   );
 }

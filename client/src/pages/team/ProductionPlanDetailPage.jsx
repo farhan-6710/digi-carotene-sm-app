@@ -51,7 +51,7 @@ export function ProductionPlanDetailPage() {
   const error = planQuery.error?.message;
   const reload = () => void planQuery.refetch();
 
-  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (planQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!plan) {
     return (

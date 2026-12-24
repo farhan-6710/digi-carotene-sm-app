@@ -66,7 +66,7 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
-- **Detail** (sheet `?task=DC-142` or its own page): the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), blockers, comments with mentions and one level of replies, activity.
+- **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), blockers, comments with mentions and one level of replies, activity.
 - Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).

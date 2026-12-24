@@ -7,7 +7,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { QuickSubtaskInput } from "@/components/tasks/QuickSubtaskInput";
 import { SubtaskRow } from "@/components/tasks/SubtaskRow";
-import { TaskPanel } from "@/components/tasks/TaskPanel";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SUBTASKS_PAGE_SIZE } from "@/constants/tasks/taskDrawer";
@@ -29,10 +29,10 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
   const doneCount = counted.filter((subtask) => subtask.status === "done").length;
 
   return (
-    <TaskPanel
+    <SectionCard
       title="Subtasks"
       count={counted.length > 0 ? `${doneCount} of ${counted.length} done` : undefined}
-      description={readOnly ? "The parts of this task." : "For anyone on the team, each with a due date."}
+      description={readOnly ? "The parts of this task." : null}
       aside={
         readOnly ? null : (
           <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onOpenForm({ subtask: null, parentTask })}>
@@ -60,6 +60,6 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
         />
       ) : null}
       <ChangeTaskStatusDialogs status={status} />
-    </TaskPanel>
+    </SectionCard>
   );
 }

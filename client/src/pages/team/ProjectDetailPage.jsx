@@ -48,7 +48,7 @@ export function ProjectDetailPage() {
   const project = detail.data?.project;
   const error = detail.error?.message;
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (detail.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   // A task can make a project readable for someone who does not work on it. This page is only for its own people
   const canViewProject =

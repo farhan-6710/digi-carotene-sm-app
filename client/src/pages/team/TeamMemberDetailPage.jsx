@@ -58,7 +58,7 @@ export function TeamMemberDetailPage() {
   };
 
   if (memberQuery.isPending || projectsQuery.isPending || plansQuery.isPending)
-    return <DetailPageSkeleton back={back} hasFacts={false} hasPicture />;
+    return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!member || projectsQuery.isLoadingError || plansQuery.isLoadingError) {
     return (

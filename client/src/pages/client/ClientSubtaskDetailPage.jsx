@@ -22,7 +22,7 @@ export function ClientSubtaskDetailPage() {
   const error = subtaskQuery.error?.message;
   const reload = () => void subtaskQuery.refetch();
 
-  if (subtaskQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} />;
+  if (subtaskQuery.isPending) return <DetailPageSkeleton back={back} />;
 
   if (subtask?.parent?.id !== taskId) {
     return (

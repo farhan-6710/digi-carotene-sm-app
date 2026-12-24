@@ -29,7 +29,7 @@ export function SharedProjectPage() {
   const reload = () => void shared.refetch();
   usePageInfo(shared.data?.project.project_name ?? "Shared project");
 
-  if (shared.isPending) return <DetailPageSkeleton hasFacts={false} hasPicture hasNumbers />;
+  if (shared.isPending) return <DetailPageSkeleton hasPicture />;
 
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {

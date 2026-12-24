@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -63,7 +62,7 @@ export function TaskComments({ task, note }) {
             onTextChange={(text) => keepCommentDraft(draftKey, text)}
           />
           {threads.length === 0 ? (
-            <DataTableEmpty picture="no-messages" message="No comments yet. Write the first one." />
+            <p className="pt-1 text-muted-foreground">No comments yet. Write the first one.</p>
           ) : (
             <PagedList
               rows={threads}

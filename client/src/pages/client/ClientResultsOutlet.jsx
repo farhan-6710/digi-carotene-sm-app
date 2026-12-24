@@ -17,7 +17,7 @@ export function ClientResultsOutlet() {
   const { hasOrganic, hasAds, isLoading, error, retry } = useClientGrowthAccounts();
 
   if (isLoading) {
-    return <DetailPageSkeleton hasFacts={false} hasNumbers />;
+    return <DetailPageSkeleton />;
   }
 
   // Without the account list the checks below would guess, so stop here.

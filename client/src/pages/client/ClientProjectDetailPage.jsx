@@ -60,7 +60,7 @@ export function ClientProjectDetailPage() {
   const { range, periodProps } = usePeriod();
   const dateFilteredPosts = useMemo(() => (range ? filterPostsByDateRange(posts, range) : posts), [range, posts]);
 
-  if (detail.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (detail.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (

@@ -1,0 +1,40 @@
+import { BackLink } from "@/components/shared/BackLink";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { cn } from "@/lib/utils";
+
+// The top card of the page of one record. From top to bottom: what it is, how far it is, and what to do next.
+// back: { to, label }. picture: a RecordPicture or PersonAvatar. eyebrow: the small line above the title, such as where it belongs.
+// title: a text, or a heading of its own. facts: a line of RecordFact below the title. actions: Edit, Share and More.
+// children: how far it is, such as StepsBar or RecordNumbers. nextStep: the last row, which is orange when needsYou
+export function RecordHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
+  return (
+    <header className="space-y-3">
+      {back ? (
+        <FadeIn kind="heading">
+          <BackLink {...back} />
+        </FadeIn>
+      ) : null}
+      <FadeIn className="@container raised-card">
+        <div className="space-y-5 p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-x-4 gap-y-3">
+            <div className="flex min-w-0 items-start gap-4">
+              {picture ? <span className="shrink-0 max-sm:hidden">{picture}</span> : null}
+              <div className="min-w-0 space-y-1.5">
+                {eyebrow ? <p className="text-xs text-muted-foreground wrap-anywhere">{eyebrow}</p> : null}
+                {typeof title === "string" ? <h1 className="page-title wrap-anywhere">{title}</h1> : title}
+              </div>
+            </div>
+            {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+          </div>
+          {facts ? <div className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">{facts}</div> : null}
+          {children}
+        </div>
+        {nextStep ? (
+          <div className={cn("rounded-b-xl border-t px-4 py-3.5 sm:px-5", needsYou && "border-attention-line bg-attention-soft")}>
+            {nextStep}
+          </div>
+        ) : null}
+      </FadeIn>
+    </header>
+  );
+}

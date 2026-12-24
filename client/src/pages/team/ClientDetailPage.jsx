@@ -65,7 +65,7 @@ export function ClientDetailPage() {
   const error = queries.find((query) => query.isError)?.error;
   const reload = () => queries.forEach((query) => void query.refetch());
 
-  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (queries.some((query) => query.isPending)) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!client || queries.some((query) => query.isLoadingError)) {
     return (

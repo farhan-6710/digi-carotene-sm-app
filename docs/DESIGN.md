@@ -27,7 +27,7 @@ The source of truth is `client/brand/logo-source.png`. Every other file is made 
 | `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico` | browser tab |
 | `public/icons/apple-touch-icon.png` | iPhone and iPad home screen |
-| `public/illustrations/` | the 25 pictures of empty, waiting and error screens, one file each, see [Empty](#patterns). 272 × 272 px WebP, transparent, for light and dark |
+| `public/illustrations/` | the 24 pictures of empty, waiting and error screens, one file each, see [Empty](#patterns). 272 × 272 px WebP, transparent, for light and dark |
 | `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
 In the sidebar the name next to the symbol is text: Merriweather (`font-logo`), in `primary` and `attention`. This is the only other font. The logos are transparent and work in light and dark. In the app, take the path from `BRAND.logo`, never write it by hand.
@@ -155,15 +155,26 @@ Basic parts (shadcn) are in `client/src/components/ui/`, with only the parts we 
 
 ### Pages of one record
 
-Every page of one record has the same order, so a person always knows where to look:
+A person opens such a page with three questions: what is this, how is it going, and what do I do now? The first card answers all three without scrolling. The task page (`TaskView`) is the example to copy.
 
-1. **Who or what it is:** `PageHeader` with a `picture` (`PersonAvatar` for a person or client, `RecordPicture` with an icon for the rest, not on a phone), the name, and one line below it with the status and the client. Edit is a white button, Share stands beside it, and Delete is in "More". On a phone they are icons beside the name.
-2. **How to reach them** (leads, clients, team members): `ContactButtons`.
-3. **How it goes:** `StatsCards`, or for a post `PostProgressCard` with its four steps.
-4. **The work** on the left, first what has to be done. **`DetailsCard`** on the right, or below the work on a small screen: the quiet facts, each with an icon. No wall of facts above the work.
+1. **The top card, `RecordHero`:** where it belongs (`eyebrow`), the name, one line of `RecordFact` (who, until when), then how far it is, and as its last row the next step with the one orange button. Edit is a white button, Share stands beside it, and Delete is in "More". On a phone they are icons.
+2. **Two columns, `RecordColumns`:** the work on the left, first what has to be done, then the talk about it. The quiet facts on the right (`side`), on a phone below the work.
 
-- `DetailPageSkeleton` needs `hasPicture` for these pages.
-- A social media project shows its posts and tasks one at a time (`ProjectTabs`), in the address as `?tab=`.
+| Part | Use |
+|------|-----|
+| `RecordHero` | once, instead of `PageHeader`. `picture`: `PersonAvatar` for a person or client, `RecordPicture` for the rest. `needsYou` makes the next step orange |
+| `StepsBar` | how far it is, when it goes through steps with names: a task, a post, a deal |
+| `RecordNumbers` | how it is doing, when it has no steps: a client, a project. At most four, in the top card. No `StatsCards` on these pages, except as filters of the list below them |
+| `SectionCard` | one part of the work. Without `children` it is one low row: an empty part never takes a whole card or a picture |
+| `DetailsCard` | the facts on the right: label on the left, value beside it |
+| `PersonName` | every person in a fact: picture and name |
+| `ContactButtons` | how to reach a lead, client or team member, inside the top card |
+
+- Every fact stands once. What is in the top card is not repeated in the details.
+- Leave out what is empty and nobody can fill in here. "0" and "None" never get a card of their own.
+- One orange button on the page: the next step.
+- Boxes of the same size side by side say that all is equally important. Give the work the room, and keep the facts small.
+- `DetailPageSkeleton` has the same shape. `hasPicture` for a page with a picture, `hasSide={false}` without the right column.
 - Lists of projects use `ProjectsList`. `PromisedPostsBar` shows done against promised, with a line where today should be.
 
 ### FormSheet
@@ -207,7 +218,7 @@ Every page of one record has the same order, so a person always knows where to l
 
 ## Open task and results
 
-- **Open task:** the facts, the next step, then the parts, in the same order on the page and in the sheet. A form takes the place of the sheet, and closing it brings the task back.
+- **Open task:** the same top card on the page and in the sheet. The sheet and a phone show the rest in the tabs Details, Comments and Activity. A form takes the place of the sheet, and closing it brings the task back.
 - **Results:** Social media and Ads start with one row for the account on the left and the period on the right, then how new the numbers are.
 - **Ask Pulse** (`AskPulseButton`) is the first action in the title row of the results pages, Client report and Connected accounts, only an icon on a phone. In an answer, a table with more than three columns becomes a list on a phone.
 - **Levels of ads:** a campaign, an ad set and an ad share `AdResultsPageLayout` and `LearningPageLayout`. Wide tables of numbers use `MetricsTable`: five columns first, the rest behind Columns, and on a phone the name with its numbers below.
@@ -219,7 +230,7 @@ Every page of one record has the same order, so a person always knows where to l
 
 The same as in DayFlow. A page opens at once, and its parts come in softly one after another: the title, its actions, the text, then the cards.
 
-- **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `KeyFacts`, `DetailsCard`, `DashboardCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
+- **`FadeIn`** goes around a whole card or section, once. A card further down comes in when it is scrolled into view. `kind="heading"` is for the lines of a title that `PageHeader` does not show. `StatCard`, `DataTable`, `ChartCard`, `RecordHero`, `DetailsCard`, `DashboardCard`, `PageHeader`, the sidebar and the header have it already, so never put one around them.
 - **`TabFadeIn`** goes around what a choice shows, with `tab` as the choice: a tab, a day, a period, an account or a page of a list. The new content comes in softly, and the choice itself stands still. `PagedList` has it for its pages. `DataTable` and `ChartCard` have it too: give them the choice as `contentOf`.
 - **`FadeInOnce`** goes around parts that a skeleton replaces while they load. They come in softly the first time only, as the details of a task do.
 - **A part of a page that also stands in a sheet** keeps its `FadeIn`. The sheet puts `StandStillContext` around it, so there it stands still.

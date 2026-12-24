@@ -52,7 +52,7 @@ export function DevProjectDetailPage() {
     void team.refetch();
   };
 
-  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasFacts={false} hasPicture hasNumbers />;
+  if (projectQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project) {
     return (
