@@ -132,20 +132,7 @@ Commands: [README](../README.md#database).
 
 The site from before the refactor (last commit `86cd68ff`, in the same branch) does not work with the new tables, so nothing of it is needed any more:
 
-1. The three functions, and their secrets in Supabase → Edge Functions → Secrets:
-
-```bash
-bunx supabase functions delete gemini-proxy --project-ref zobqjcjljathvastszep
-```
-
-```bash
-bunx supabase functions delete growth-proxy --project-ref zobqjcjljathvastszep
-```
-
-```bash
-bunx supabase functions delete assistant --project-ref zobqjcjljathvastszep
-```
-
+1. The secrets in Supabase → Edge Functions → Secrets. The functions themselves are deleted.
 2. On Hostinger: everything in `public_html/`, with `php/config.php`, and the crons.
 3. On your computer, after a look at what is in them: `scripts/php/config.php`, `supabase/functions/.env` and `supabase/functions/assistant/.env`.
 4. In GitHub: the three `FTP_*` secrets.
