@@ -21,32 +21,47 @@ const socket = io(BASE, {
   },
 });
 
-const keysToReload = new Set();
+// What each message loads again
+const PROFILE = { queryKey: QUERY_KEYS.PROFILE };
+const TASKS = { queryKey: QUERY_KEYS.TASKS };
+const NOTIFICATIONS = { queryKey: QUERY_KEYS.NOTIFICATIONS };
+// Without the profile, which was loaded just before, and the chats with Pulse, which only this browser has
+const EVERYTHING_ELSE = {
+  predicate: ({ queryKey: [area] }) => area !== QUERY_KEYS.PROFILE[0] && area !== QUERY_KEYS.ASSISTANT_CHAT()[0],
+};
+
+const waitingReloads = new Set();
 let hasMissedChanges = false;
 let reloadTimer = null;
 let retryTimer = null;
 
-// Load what these keys stand for again, as far as it is on the screen
-function reloadSoon(...queryKeys) {
-  queryKeys.forEach((queryKey) => keysToReload.add(queryKey));
+// Load these again, as far as they are on the screen
+function reloadSoon(...reloads) {
+  reloads.forEach((reload) => waitingReloads.add(reload));
   reloadTimer ??= setTimeout(() => {
     reloadTimer = null;
-    for (const queryKey of keysToReload) void queryClient.invalidateQueries({ queryKey });
-    keysToReload.clear();
+    for (const reload of waitingReloads) void queryClient.invalidateQueries(reload);
+    waitingReloads.clear();
   }, RELOAD_DELAY_MS);
 }
 
 // A change of a task or comment can also bring someone a notification
-const reloadEverything = () => reloadSoon(QUERY_KEYS.TASKS, QUERY_KEYS.NOTIFICATIONS);
-socket.on("tasks-changed", reloadEverything);
-socket.on("notifications-changed", () => reloadSoon(QUERY_KEYS.NOTIFICATIONS));
+socket.on("tasks-changed", () => reloadSoon(TASKS, NOTIFICATIONS));
+socket.on("notifications-changed", () => reloadSoon(NOTIFICATIONS));
+
+// A role changed, or someone got another one. The profile comes first: it closes what the role no longer opens, so
+// that a closed page asks for nothing. Then the rest, because a role also decides which rows someone sees
+socket.on("roles-changed", async () => {
+  await queryClient.invalidateQueries(PROFILE);
+  reloadSoon(EVERYTHING_ELSE);
+});
 
 // Changes made while there was no connection were missed, so load once when it is back
 socket.on("disconnect", () => {
   hasMissedChanges = true;
 });
 socket.on("connect", () => {
-  if (hasMissedChanges) reloadEverything();
+  if (hasMissedChanges) reloadSoon(PROFILE, TASKS, NOTIFICATIONS);
   hasMissedChanges = false;
 });
 
@@ -66,7 +81,7 @@ export function listenForChanges() {
     clearTimeout(retryTimer);
     clearTimeout(reloadTimer);
     reloadTimer = null;
-    keysToReload.clear();
+    waitingReloads.clear();
     hasMissedChanges = false;
   };
 }
