@@ -19,7 +19,12 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
   const page = Math.min(list.page, pageCount);
   const pageLeads = matchingLeads.slice((page - 1) * TABLE_PAGE_SIZE, page * TABLE_PAGE_SIZE);
 
-  const selection = useLeadSelection(matchingLeads, pageLeads);
+  // Only leads that one of the actions for selected leads can take
+  const hasListAction = !showDeleted && (can("leads.assign") || can("leads.import"));
+  const canSelect = (lead) =>
+    hasListAction || can("leads.delete", lead) || (!showDeleted && can("leads.update", lead));
+  const selectableOnPage = pageLeads.filter(canSelect);
+  const selection = useLeadSelection(matchingLeads.filter(canSelect), selectableOnPage);
   const gridStyle = leadGridStyle(columns);
   const hasFilters = countActiveLeadFilters(list.filters) > 0 || Boolean(list.filters.q);
   const canCreate = can("leads.create");
@@ -34,7 +39,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
           checked={selection.isPageSelected}
           onCheckedChange={selection.togglePage}
           ariaLabel="Select all leads on this page"
-          disabled={pageLeads.length === 0}
+          disabled={selectableOnPage.length === 0}
         />
       ),
     },
@@ -80,6 +85,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
           gridStyle={gridStyle}
           isSelected={selection.selectedIds.has(lead.id)}
           onToggle={selection.toggleLead}
+          canSelect={canSelect(lead)}
           canEdit={canEdit(lead)}
           onEdit={onEdit}
         />

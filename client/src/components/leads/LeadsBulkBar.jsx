@@ -18,7 +18,7 @@ import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils"
 import { showToast } from "@/utils/shared/showToast";
 
 // Stands in the place of the search while leads are selected: how many, and what can be done with all of them
-export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
+export function LeadsBulkBar({ selection, showDeleted }) {
   const queryClient = useQueryClient();
   const { can } = usePermission();
   const { stages } = useCrmConfig();
@@ -73,7 +73,7 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
   return (
     // On a phone the number and Clear are one row, the actions two by two below it
     <div className="flex w-screen max-w-full flex-wrap items-center gap-2 sm:contents">
-      <LeadsSelectedCount selection={selection} matchingCount={matchingCount} changeableCount={changeable.length} />
+      <LeadsSelectedCount selection={selection} changeableCount={changeable.length} />
       <div className="order-1 grid w-full grid-cols-2 gap-2 sm:contents [&>:last-child:nth-child(odd)]:col-span-2">
         {showDeleted ? (
           <Button size="sm" disabled={isSaving || deletable.length === 0} onClick={() => changeLeads({ action: "restore" })}>

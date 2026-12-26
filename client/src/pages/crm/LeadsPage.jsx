@@ -49,7 +49,7 @@ export function LeadsPage() {
   // The search with the filters, or what to do with the selected leads
   function renderTools(selection) {
     if (selection.selectedLeads.length > 0) {
-      return <LeadsBulkBar selection={selection} matchingCount={matchingLeads.length} showDeleted={showDeleted} />;
+      return <LeadsBulkBar selection={selection} showDeleted={showDeleted} />;
     }
     if (showDeleted) return null;
     return (

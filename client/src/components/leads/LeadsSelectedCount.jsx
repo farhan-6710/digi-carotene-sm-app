@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 
 // How many leads are selected, how many of them this person may change, and "Select all" for the leads on other pages
-export function LeadsSelectedCount({ selection, matchingCount, changeableCount }) {
+export function LeadsSelectedCount({ selection, changeableCount }) {
   const count = selection.selectedLeads.length;
 
   return (
@@ -12,9 +12,9 @@ export function LeadsSelectedCount({ selection, matchingCount, changeableCount }
           You may change {changeableCount} of them
         </span>
       ) : null}
-      {selection.isPageSelected && matchingCount > count ? (
+      {selection.isPageSelected && selection.selectableCount > count ? (
         <Button size="inline" variant="link" onClick={selection.selectAll}>
-          Select all {matchingCount}
+          Select all {selection.selectableCount}
         </Button>
       ) : null}
     </>
