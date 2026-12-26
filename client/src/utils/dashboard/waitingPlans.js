@@ -9,7 +9,7 @@ const contentText = (count, words = "") => `${count} ${words}${count === 1 ? "co
 // True when all three have approved, so it can be shot
 export const isReadyToShoot = (content) => APPROVALS.every((name) => content[name] === "approved");
 
-// The contents whose approval waits for this person: the manager approval for admins and managers,
+// The contents whose approval waits for this person: the manager approval for who may give it,
 // the other one for the shoot incharge of the plan
 const getToApprove = (plan, { memberId, isApprover }) =>
   plan.contents.filter(
@@ -23,11 +23,12 @@ const isRejected = (content) => APPROVALS.some((name) => content[name] === "reje
 const byShootDate = (a, b) => (a.shoot_date ?? "").localeCompare(b.shoot_date ?? "");
 
 // The plans that wait for this person, the first shoot first: with contents to approve, and with rejected contents
-// for those who write them. The list of production plans shows the same ones
+// for those who write them and do not approve. person: from usePlanPerson. The list of production plans shows the same ones
 export function getWaitingPlans(plans, person) {
+  const changesRejected = person.canEditContents && !person.isApprover;
   return {
     approve: plans.filter((plan) => getToApprove(plan, person).length > 0).toSorted(byShootDate),
-    rejected: person.isApprover ? [] : plans.filter((plan) => plan.contents.some(isRejected)).toSorted(byShootDate),
+    rejected: changesRejected ? plans.filter((plan) => plan.contents.some(isRejected)).toSorted(byShootDate) : [],
   };
 }
 

@@ -9,14 +9,15 @@ import { DeleteCommentDialog } from "@/components/tasks/DeleteCommentDialog";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { updateTaskComment } from "@/services/tasks/taskCommentsService";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { skipFocusAfterClick } from "@/utils/shared/skipFocusAfterClick";
 
-// One comment or reply: who wrote it and when, and the text. Its author can edit and delete it, admins and managers
-// can delete every one
-export function Comment({ comment, taskId, people, tasksByKey }) {
-  const { teamMemberId, clientId, teamRole } = useAuth();
+// One comment or reply: who wrote it and when, and the text. Its author can edit and delete it, who manages the
+// task can delete every one
+export function Comment({ comment, task, people, tasksByKey }) {
+  const { teamMemberId, clientId } = useAuth();
+  const { managesTask } = useTaskAccess();
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const commentRef = useRef(null);
@@ -24,7 +25,7 @@ export function Comment({ comment, taskId, people, tasksByKey }) {
   const isMine = teamMemberId
     ? comment.author_team_member_id === teamMemberId
     : comment.author_client_id === clientId;
-  const canDelete = isMine || (Boolean(teamMemberId) && isAdminOrManagerRole(teamRole));
+  const canDelete = isMine || managesTask(task);
   const authorName = comment.author?.member_name ?? comment.author_client?.client_name ?? "Someone";
 
   // When the menu closes after Edit, the cursor goes to the text and not back to the menu button
@@ -67,7 +68,7 @@ export function Comment({ comment, taskId, people, tasksByKey }) {
         </div>
         {isEditing ? (
           <CommentForm
-            taskId={taskId}
+            taskId={task.id}
             people={people}
             label="Edit your comment"
             saveLabel="Save"
@@ -81,7 +82,7 @@ export function Comment({ comment, taskId, people, tasksByKey }) {
           <CommentText text={comment.body} names={people.map((person) => person.member_name)} tasksByKey={tasksByKey} />
         )}
       </div>
-      <DeleteCommentDialog commentId={comment.id} taskId={taskId} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} />
+      <DeleteCommentDialog commentId={comment.id} taskId={task.id} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
 
 // One open follow-up, meeting, task or call: what it is and when it is due. isNext: the one that comes first, larger.
-// On a phone the text goes on below the Done button
+// On a phone the text goes on below the Done button, which is there only with onDone
 export function LeadOpenItem({ item, isNext, onDone }) {
   const Icon = TIMELINE_ICONS[item.kind];
   const isLate = isPastDue(item.at);
@@ -27,9 +27,11 @@ export function LeadOpenItem({ item, isNext, onDone }) {
           </a>
         ) : null}
       </div>
-      <Button type="button" size="sm" variant="outline" className="max-sm:col-start-3 max-sm:row-start-1" aria-label={`Done: ${item.title}`} onClick={onDone}>
-        <Check aria-hidden="true" /> Done
-      </Button>
+      {onDone ? (
+        <Button type="button" size="sm" variant="outline" className="max-sm:col-start-3 max-sm:row-start-1" aria-label={`Done: ${item.title}`} onClick={onDone}>
+          <Check aria-hidden="true" /> Done
+        </Button>
+      ) : null}
     </div>
   );
 }

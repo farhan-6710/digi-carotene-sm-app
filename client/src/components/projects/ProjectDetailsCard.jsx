@@ -7,7 +7,7 @@ import { DetailsCard } from "@/components/shared/DetailsCard";
 import { PersonName } from "@/components/shared/PersonName";
 import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFields";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 const formatDay = (date) => format(date, "MMM d, yyyy");
 
@@ -33,7 +33,7 @@ function TeamNames({ members, isLinked }) {
 // The quiet facts of a project of any kind: its team, links and dates, then its description. What is empty is left out.
 // The status, manager and due date stand in the top card
 export function ProjectDetailsCard({ project, teamMembers }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const links = [...Object.values(project.socials ?? {}), ...DEV_PROJECT_LINK_FIELDS.map(({ column }) => project[column])];
   const details = [
     teamMembers?.length > 0 && {

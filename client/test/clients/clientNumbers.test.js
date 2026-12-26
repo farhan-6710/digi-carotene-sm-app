@@ -44,6 +44,10 @@ test("a client without posts, shoots and renewal has no numbers", () => {
   expect(buildClientNumbers({ ...client, renewal_date: null }, [], [], now)).toEqual([]);
 });
 
+test("posts that this person may not see are left out", () => {
+  expect(buildClientNumbers({ ...client, renewal_date: null }, null, [], now)).toEqual([]);
+});
+
 test("posts that did not load are a dash, never 0", () => {
   const numbers = buildClientNumbers(client, undefined, [], now);
   expect(numberOf(numbers, "Posted this month").value).toBe("—");

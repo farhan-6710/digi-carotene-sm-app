@@ -12,18 +12,18 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchLeads } from "@/services/crm/leadsService";
 
 const TAB_IDS = FOLLOW_UPS_TABS.map((item) => item.id);
 
-// The first page of the sales roles: who to contact today, and which leads go quiet
+// The first page of the CRM: who to contact today, and which leads go quiet
 export function FollowUpsPage() {
   const { teamMemberId } = useAuth();
   const { settings, isLoading: isLoadingSettings } = useCrmConfig();
   const { ownerOptions, memberName } = useCrmMembers();
-  const canViewAll = usePermissions().canCrm("viewAllLeads");
+  const canViewAll = usePermission().getScope("leads.read") === "all";
   const [tab] = useUrlParam(FOLLOW_UPS_TAB_PARAM, "todo", TAB_IDS);
   const [pickedScope, setScope] = useUrlParam(FOLLOW_UPS_OWNER_PARAM, ""); // me, all or the id of a member
 

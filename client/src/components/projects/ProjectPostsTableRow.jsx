@@ -7,8 +7,9 @@ import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { cn } from "@/lib/utils";
 import { formatPostDateTime } from "@/utils/projects/projectPostDisplayUtils";
 
-// One post of a project. With `to`, a click opens the post. Without onToggleSelect there is no check box
-export function ProjectPostsTableRow({ post, isSelected, onToggleSelect, to }) {
+// One post of a project. With `to`, a click opens the post. Without onToggleSelect there is no check box,
+// and without canSelect it can't be ticked
+export function ProjectPostsTableRow({ post, isSelected, canSelect, onToggleSelect, to }) {
   const title = post.post_title?.trim() || "Untitled post";
   const rowClassName = cn(
     "grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5",
@@ -18,7 +19,12 @@ export function ProjectPostsTableRow({ post, isSelected, onToggleSelect, to }) {
   const cells = (
     <>
       {onToggleSelect ? (
-        <RowCheckbox checked={isSelected} onCheckedChange={() => onToggleSelect(post.id)} ariaLabel={`Select ${title}`} />
+        <RowCheckbox
+          checked={isSelected}
+          disabled={!canSelect}
+          onCheckedChange={() => onToggleSelect(post.id)}
+          ariaLabel={`Select ${title}`}
+        />
       ) : null}
       <div className="font-semibold">{title}</div>
       <div>

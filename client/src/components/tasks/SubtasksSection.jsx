@@ -3,21 +3,23 @@ import { Plus } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { QuickSubtaskInput } from "@/components/tasks/QuickSubtaskInput";
 import { SubtaskRow } from "@/components/tasks/SubtaskRow";
 import { SectionCard } from "@/components/shared/SectionCard";
-import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SUBTASKS_PAGE_SIZE } from "@/constants/tasks/taskDrawer";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
 import { fetchSubtasks } from "@/services/tasks/taskPageService";
 
-// The subtasks of an open task: add, tick and open them. Everyone on the team who can open the task can add one.
+// The subtasks of an open task: add, tick and open them. Whoever may create tasks can add one.
 // buildPath gets a subtask. onOpenForm: opens the form for a new one. readOnly: for the client portal, where it is
 // not shown without subtasks
 export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = false }) {
+  const { can } = usePermission();
   const status = useChangeTaskStatus();
 
   // Fetch the subtasks using the tasks API
@@ -38,16 +40,16 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
       description={readOnly ? "The parts of this task." : null}
       aside={
         readOnly ? null : (
-          <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onOpenForm({ subtask: null, parentTask })}>
+          <PermissionButton permission="tasks.create" type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onOpenForm({ subtask: null, parentTask })}>
             <Plus aria-hidden="true" />
             <span>
               Add<span className="sr-only sm:not-sr-only"> subtask</span>
             </span>
-          </Button>
+          </PermissionButton>
         )
       }
     >
-      {readOnly ? null : <QuickSubtaskInput parentTask={parentTask} />}
+      {!readOnly && can("tasks.create") ? <QuickSubtaskInput parentTask={parentTask} /> : null}
       {subtasksQuery.isError ? (
         <ErrorBanner message={subtasksQuery.error.message} onRetry={() => void subtasksQuery.refetch()} />
       ) : null}

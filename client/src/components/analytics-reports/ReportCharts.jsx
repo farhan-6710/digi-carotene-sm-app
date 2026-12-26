@@ -17,11 +17,11 @@ import { getPeriodRange } from "@/utils/shared/periodUtils";
 
 // The charts and tables of one report: "posts", "clients" or "team". Everything loads once, so another period loads nothing
 export function ReportCharts({ report, period, periodLabel }) {
-  // Fetch every post, client, project and team member
+  // Fetch every post, and the clients, projects and team members for the report that shows them
   const posts = useQuery({ queryKey: QUERY_KEYS.ALL_POSTS, queryFn: fetchAllPosts });
-  const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
-  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
-  const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers });
+  const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients, enabled: report === "clients" });
+  const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects, enabled: report === "team" });
+  const teamMembers = useQuery({ queryKey: QUERY_KEYS.TEAM_MEMBERS, queryFn: fetchTeamMembers, enabled: report === "team" });
 
   // The posts planned in the chosen period, the same ones that the Dashboard counts
   const postsInPeriod = useMemo(() => {

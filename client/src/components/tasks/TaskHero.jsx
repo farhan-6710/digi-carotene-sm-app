@@ -14,13 +14,13 @@ import { TaskTitle } from "@/components/tasks/TaskTitle";
 import { Button } from "@/components/ui/button";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { TASK_STEP_NAMES, TASK_STEPS } from "@/constants/tasks/taskSteps";
-import { useAuth } from "@/hooks/auth/useAuth";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { isReviewer } from "@/utils/dashboard/waitingTasks";
 
 // The top card of an open task or subtask: what it is, who does it until when, how far it is and what comes next.
 // quickEdit: what useQuickTaskEdit returns
 export function TaskHero({ task, isDrawer, canEdit, quickEdit, reviewerName, buildPath, onEdit, onDeleted }) {
-  const { teamMemberId } = useAuth();
+  const { teamMemberId, canDeleteTask } = useTaskAccess();
   const { saving, isSaving, save } = quickEdit;
   const needsYou = isReviewer(task, teamMemberId);
 
@@ -76,7 +76,7 @@ export function TaskHero({ task, isDrawer, canEdit, quickEdit, reviewerName, bui
               <span className="sr-only sm:not-sr-only">Edit</span>
             </Button>
           ) : null}
-          <TaskMenu task={task} canDelete={canEdit} onDeleted={onDeleted} />
+          <TaskMenu task={task} canDelete={canDeleteTask(task)} onDeleted={onDeleted} />
         </>
       }
       needsYou={needsYou}

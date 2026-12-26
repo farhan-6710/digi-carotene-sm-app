@@ -20,7 +20,7 @@ import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } f
 export function ContentSheet({ content, plan, access, place, onPrevious, onNext, onEdit, onClose }) {
   const people = [plan.manager?.member_name, plan.shoot_incharge?.member_name, plan.clients?.client_name];
   const isRejectedNow = !access.isClient && isOpenContent(content) && isRejected(content);
-  const isAnswered = !access.isTeam && !getOwnWaitingApprovals(content, access).length;
+  const isAnswered = !access.canEditContents && !getOwnWaitingApprovals(content, access).length;
 
   return (
     <Sheet open onOpenChange={onClose}>
@@ -69,7 +69,7 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
                   <ContentShootButton content={content} clientId={plan.client_id} access={access} />
                   <ContentNotShotButton content={content} access={access} />
                 </div>
-                {content.moved_to_post_id ? (
+                {access.canOpenPosts && content.moved_to_post_id ? (
                   <Button asChild variant="outline" size="sm">
                     <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
                   </Button>
@@ -79,9 +79,9 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
           </section>
         </div>
 
-        {access.isTeam || access.ownApprovals.length > 0 ? (
+        {access.canEditContents || access.ownApprovals.length > 0 ? (
           <SheetFooter className="mt-0 min-h-17 flex-wrap items-center py-3">
-            {access.isTeam ? (
+            {access.canEditContents ? (
               <div className="mr-auto flex gap-2">
                 <Button type="button" variant="outline" onClick={onEdit}>
                   <Pencil aria-hidden="true" />

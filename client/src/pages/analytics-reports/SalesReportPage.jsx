@@ -16,11 +16,13 @@ import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useOverviewFilters } from "@/hooks/crm/useOverviewFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
 
 // Analytics & Reports → Sales: what needs action now, the results of a period, and the reasons behind them
 export function SalesReportPage() {
   const navigate = useNavigate();
+  const canAddLead = usePermission().can("leads.create");
   // The range is null for "All"
   const { range, periodLabel, periodProps } = usePeriod();
   const { filters, canViewTeam, setOwnerIds, setSources } = useOverviewFilters();
@@ -84,8 +86,8 @@ export function SalesReportPage() {
         <FadeIn as="section" className="raised-card">
           <DataTableEmpty
             picture="no-leads"
-            message="No leads yet. Add the first one to see sales numbers here."
-            action={{ label: "Add lead", onClick: () => navigate(LEADS_PATH) }}
+            message={`No leads yet.${canAddLead ? " Add the first one to see sales numbers here." : ""}`}
+            action={canAddLead ? { label: "Add lead", onClick: () => navigate(LEADS_PATH) } : undefined}
           />
         </FadeIn>
       ) : (

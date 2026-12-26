@@ -5,9 +5,10 @@ import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/util
 import { getPlanProgress } from "@/utils/production-plans/planProgress";
 
 const plan = { manager_id: "ben", shoot_incharge_id: "chitra" };
-const manager = getTeamPlanAccess({ role: "manager", memberId: "ben" }, plan);
-const incharge = getTeamPlanAccess({ role: "editor", memberId: "chitra" }, plan);
-const writer = getTeamPlanAccess({ role: "sm_executive", memberId: "dev" }, plan);
+const manager = getTeamPlanAccess({ memberId: "ben", isApprover: true, canEditContents: true, canAddPosts: true }, plan);
+const incharge = getTeamPlanAccess({ memberId: "chitra", isApprover: false, canEditContents: true, canAddPosts: false }, plan);
+const writer = getTeamPlanAccess({ memberId: "dev", isApprover: false, canEditContents: true, canAddPosts: true }, plan);
+const noRole = { isApprover: false, canEditContents: false, canAddPosts: false };
 
 const make = (managerAnswer, inchargeAnswer, clientAnswer, rest = {}) => ({
   id: "c1",
@@ -30,6 +31,12 @@ describe("who may give which approval", () => {
 
   test("a writer who is not on the plan as manager or shoot incharge can't complete the shoot", () => {
     expect([manager, incharge, writer].map((access) => access.canCompleteShoot)).toEqual([true, true, false]);
+  });
+
+  test("the shoot incharge and the manager of a plan keep their own part, also when their role allows nothing", () => {
+    const [asIncharge, asManager] = ["chitra", "ben"].map((memberId) => getTeamPlanAccess({ ...noRole, memberId }, plan));
+    expect(asIncharge).toMatchObject({ changeableApprovals: ["shoot_incharge_approval"], canCompleteShoot: true });
+    expect(asManager).toMatchObject({ changeableApprovals: [], canCompleteShoot: true, canEditContents: false });
   });
 
   test("an editor who is the shoot incharge can complete the shoot, but not put the content in the calendar", () => {

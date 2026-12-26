@@ -6,42 +6,41 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { PostsSchedule } from "@/components/posts/PostsSchedule";
 import { PostsTabs } from "@/components/posts/PostsTabs";
 import { WaitingPostsTable } from "@/components/posts/WaitingPostsTable";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { WAITING_POSTS } from "@/constants/posts/postsViews";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { POSTS_SHOW_PARAM } from "@/utils/posts/postsManagementUrlParams";
 
 // Posts: the schedule of a month, or the late posts and those with changes to make, of all dates
 export function PostsPage() {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [show] = useUrlParam(POSTS_SHOW_PARAM, "", WAITING_POSTS);
   const filters = usePostsFilterParams();
 
   // Fetch the projects for the filters
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
-  const listProps = { projects: projects.data ?? [], isLoadingProjects: projects.isPending, filters };
+  const canReadProjects = can("projects.read");
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects, enabled: canReadProjects });
+  const listProps = { projects: projects.data ?? [], isLoadingProjects: projects.isLoading, filters };
 
   return (
     <PageLayout
       heading="Posts"
       description="What goes out when, and what is left to do."
-      tabs={<PostsTabs activeId={show || "schedule"} projects={projects.data} filters={filters} />}
+      tabs={<PostsTabs activeId={show || "schedule"} projects={canReadProjects ? projects.data : []} filters={filters} />}
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
       actions={
-        can("posts.create") ? (
-          <Button variant="accent" asChild>
-            <Link to={ADD_POSTS_PATH}>
-              <Plus aria-hidden="true" />
-              Add posts
-            </Link>
-          </Button>
-        ) : null
+        <PermissionButton permission="posts.create" variant="accent" asChild>
+          <Link to={ADD_POSTS_PATH}>
+            <Plus aria-hidden="true" />
+            Add posts
+          </Link>
+        </PermissionButton>
       }
     >
       <div>

@@ -3,6 +3,7 @@ import { History, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 import { ClientHistorySheet } from "@/components/clients/ClientHistorySheet";
 import { DeleteClientDialog } from "@/components/clients/DeleteClientDialog";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,22 +11,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // The Edit button of the client page, and the "More" menu with History and Delete
 export function ClientDetailActions({ client, onEdit, onDeleted }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <>
-      {can("clients.update") ? (
-        <Button type="button" variant="outline" onClick={onEdit}>
-          <Pencil aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Edit</span>
-        </Button>
-      ) : null}
+      <PermissionButton permission="clients.update" record={client} type="button" variant="outline" onClick={onEdit}>
+        <Pencil aria-hidden="true" />
+        <span className="sr-only sm:not-sr-only">Edit</span>
+      </PermissionButton>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button type="button" variant="outline">
@@ -38,7 +37,7 @@ export function ClientDetailActions({ client, onEdit, onDeleted }) {
             <History className="size-4" aria-hidden="true" />
             History
           </DropdownMenuItem>
-          {can("clients.delete") ? (
+          {can("clients.delete", client) ? (
             <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
               <Trash2 className="size-4" aria-hidden="true" />
               Delete client

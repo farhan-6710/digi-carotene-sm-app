@@ -9,6 +9,7 @@ import { SectionCard } from "@/components/shared/SectionCard";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { buildProjectDetailPath, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 
@@ -16,6 +17,7 @@ const buildPath = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, 
 
 // The projects of a client, all three kinds, the running ones first. On the client page of the team portal
 export function ClientProjectsSection({ projects, devProjects, otherProjects }) {
+  const { can } = usePermission();
   const all = filterProjectsByStatus(
     [
       ...projects.map((project) => ({ ...project, kind: "sm" })),
@@ -31,9 +33,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
         <SectionCard
           title="Projects"
           description="No projects yet."
-          aside={
-            <DashboardCardLink to={PROJECTS_PATH}>Add a project</DashboardCardLink>
-          }
+          aside={can("projects.create") ? <DashboardCardLink to={PROJECTS_PATH}>Add a project</DashboardCardLink> : null}
         />
       </FadeIn>
     );

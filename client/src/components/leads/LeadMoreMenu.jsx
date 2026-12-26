@@ -8,11 +8,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // "More" on the page of a lead. onOpen gets the name of the part to open. A converted lead can't be merged
 export function LeadMoreMenu({ lead, onOpen }) {
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
 
   return (
     <DropdownMenu>
@@ -23,7 +23,7 @@ export function LeadMoreMenu({ lead, onOpen }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        {!lead.converted_client_id && canCrm("mergeLeads") ? (
+        {!lead.converted_client_id && can("leads.assign") ? (
           <DropdownMenuItem onSelect={() => onOpen("merge")}>
             <Combine aria-hidden="true" /> Merge with another lead
           </DropdownMenuItem>
@@ -31,7 +31,7 @@ export function LeadMoreMenu({ lead, onOpen }) {
         <DropdownMenuItem onSelect={() => onOpen("history")}>
           <History aria-hidden="true" /> History
         </DropdownMenuItem>
-        {canCrm("deleteLeads") ? (
+        {can("leads.delete", lead) ? (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive" onSelect={() => onOpen("delete")}>

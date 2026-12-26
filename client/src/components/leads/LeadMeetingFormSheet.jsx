@@ -10,6 +10,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { createLeadMeeting, updateLeadMeeting } from "@/services/crm/leadMeetingsService";
 import { fetchLeads } from "@/services/crm/leadsService";
 import { toMeetingFormValues, toMeetingRequest } from "@/utils/crm/meetingFormUtils";
@@ -20,6 +21,7 @@ import { showToast } from "@/utils/shared/showToast";
 export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
+  const { can } = usePermission();
   const { ownerOptions, memberOptions } = useCrmMembers();
   const [savedValues] = useState(() => toMeetingFormValues({ lead, meeting, teamMemberId }));
   const [values, setValues] = useState(savedValues);
@@ -28,7 +30,7 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
 
   // Fetch the leads to pick from
   const leadsQuery = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads, enabled: !lead });
-  const leads = (leadsQuery.data ?? []).filter((item) => !item.converted_client_id);
+  const leads = (leadsQuery.data ?? []).filter((item) => !item.converted_client_id && can("leads.update", item));
   const leadOptions = leads.map((item) => ({ value: item.id, label: [item.name, item.company].filter(Boolean).join(", ") }));
 
   // The owner of the picked lead leads the meeting, unless somebody else is chosen after that

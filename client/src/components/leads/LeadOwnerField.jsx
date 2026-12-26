@@ -4,14 +4,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { LEAD_UNASSIGNED_VALUE } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { updateLeadOwner } from "@/services/crm/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // The owner of a lead. Those who may reassign leads pick another one here, until the lead is converted
 export function LeadOwnerField({ lead }) {
   const queryClient = useQueryClient();
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const { ownerOptions } = useCrmMembers();
 
   // Save the owner using the leads API
@@ -24,7 +24,7 @@ export function LeadOwnerField({ lead }) {
     onError: (error) => showToast("error", error.message),
   });
 
-  if (!canCrm("reassignLeads") || lead.converted_client_id) {
+  if (!can("leads.assign") || lead.converted_client_id) {
     return <p>{lead.owner?.member_name ?? "Nobody"}</p>;
   }
 

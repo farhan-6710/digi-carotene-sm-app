@@ -9,8 +9,9 @@ import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { orderTeamMembersByIds } from "@/utils/team/teamMemberDisplayUtils";
 
 // One project of any kind in its list. members: everyone in the agency, or undefined while their names are missing.
-// Without onToggleSelect there is no check box, and without hasLinks no column for them
-export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, isSelected, onToggleSelect }) {
+// Without onToggleSelect there is no check box, without canSelect it can't be ticked, and without hasLinks there is no
+// column for them
+export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, isSelected, canSelect, onToggleSelect }) {
   const teamIds = project.team_member_ids;
 
   return (
@@ -18,6 +19,7 @@ export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, is
       {onToggleSelect ? (
         <RowCheckbox
           checked={isSelected}
+          disabled={!canSelect}
           onCheckedChange={() => onToggleSelect(project.id)}
           ariaLabel={`Select ${project.project_name}`}
         />

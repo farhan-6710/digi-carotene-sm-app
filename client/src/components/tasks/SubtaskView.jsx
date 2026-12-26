@@ -6,17 +6,15 @@ import { TaskActivityList } from "@/components/tasks/TaskActivityList";
 import { TaskDescription } from "@/components/tasks/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/TaskDetailsCard";
 import { TaskHero } from "@/components/tasks/TaskHero";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useMemberName } from "@/hooks/tasks/useMemberName";
 import { useQuickTaskEdit } from "@/hooks/tasks/useQuickTaskEdit";
-import { canEditTaskAccess } from "@/utils/tasks/taskAccessUtils";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 
 // An open subtask: the same parts as a task, without comments and lists of its own
 export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, onDeleted }) {
-  const { teamRole, teamMemberId } = useAuth();
   const quickEdit = useQuickTaskEdit(subtask);
   const reviewerName = useMemberName(subtask.reviewer_id);
-  const canEdit = canEditTaskAccess({ task: subtask, teamRole, teamMemberId });
+  const canEdit = useTaskAccess().canEditTask(subtask);
   const openEditForm = () => onOpenForm({ subtask, parentTask: subtask.parent });
 
   const work = (

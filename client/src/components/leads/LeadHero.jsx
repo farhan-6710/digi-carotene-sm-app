@@ -14,8 +14,8 @@ import { isLeadWaitingForMe } from "@/utils/crm/leadNextStepUtils";
 import { daysInStage } from "@/utils/crm/leadStageUtils";
 
 // The top card of a lead: who it is, how to reach them, the stage, and what to do next.
-// openItems: what is planned, soonest first. onOpen gets the name of the form to open, onCloseItem the item that is done
-export function LeadHero({ lead, openItems, back, onOpen, onCloseItem }) {
+// canEdit: may change this lead. openItems: what is planned, soonest first. onOpen gets the name of the form to open, onCloseItem the item that is done
+export function LeadHero({ lead, canEdit, openItems, back, onOpen, onCloseItem }) {
   const { teamMemberId } = useAuth();
   const { picklistLabel } = useCrmConfig();
   // A converted lead only takes notes
@@ -30,12 +30,12 @@ export function LeadHero({ lead, openItems, back, onOpen, onCloseItem }) {
       title={lead.name}
       actions={
         <>
-          {isConverted ? null : (
+          {canEdit ? (
             <Button type="button" variant="outline" onClick={() => onOpen("edit")}>
               <Pencil aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">Edit</span>
             </Button>
-          )}
+          ) : null}
           <LeadMoreMenu lead={lead} onOpen={onOpen} />
         </>
       }
@@ -44,7 +44,7 @@ export function LeadHero({ lead, openItems, back, onOpen, onCloseItem }) {
         isConverted ? (
           <ConvertedLeadNotice lead={lead} />
         ) : (
-          <LeadNextStep lead={lead} openItems={openItems} onOpen={onOpen} onCloseItem={onCloseItem} />
+          <LeadNextStep lead={lead} canEdit={canEdit} openItems={openItems} onOpen={onOpen} onCloseItem={onCloseItem} />
         )
       }
     >
@@ -56,7 +56,7 @@ export function LeadHero({ lead, openItems, back, onOpen, onCloseItem }) {
           <p className="text-xs text-muted-foreground">
             Stage, {days === 0 ? "since today" : `for ${days} day${days === 1 ? "" : "s"}`}
           </p>
-          <LeadStageField lead={lead} />
+          <LeadStageField lead={lead} canEdit={canEdit} />
         </div>
       </div>
     </RecordHero>

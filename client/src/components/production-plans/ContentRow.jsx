@@ -50,7 +50,7 @@ export function ContentRow({ content, plan, number, access, onOpen }) {
         <div className="relative z-10 flex w-fit shrink-0 empty:hidden">
           <ContentApprovalButtons content={content} access={access} size="sm" />
           <ContentShootButton content={content} clientId={plan.client_id} access={access} />
-          {access.isTeam && content.moved_to_post_id ? (
+          {access.canOpenPosts && content.moved_to_post_id ? (
             <Button asChild variant="outline" size="sm">
               <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>
             </Button>

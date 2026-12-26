@@ -9,6 +9,7 @@ import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
 import { dayText } from "@/utils/dashboard/dayText";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
@@ -49,6 +50,8 @@ function renderShoot(plan) {
 
 // The shoots of the next days, and if their content is ready
 export function NextShoots() {
+  const canOpenShoots = usePermission().can("shoots.read");
+
   // Fetch the production plans, the same ones as for "What needs you"
   const plans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans });
 
@@ -56,7 +59,7 @@ export function NextShoots() {
     <DashboardCard
       icon={Camera}
       title="Next shoots"
-      link={<DashboardCardLink to={SHOOTS_PATH}>All shoots</DashboardCardLink>}
+      link={canOpenShoots ? <DashboardCardLink to={SHOOTS_PATH}>All shoots</DashboardCardLink> : null}
       parts={[{ name: "production plans", query: plans }]}
       rows={getNextShoots(plans.data ?? [])}
       renderRow={renderShoot}

@@ -11,15 +11,14 @@ import { LeadsTabs } from "@/components/leads/LeadsTabs";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useLeadBoardMove } from "@/hooks/crm/useLeadBoardMove";
 import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
 import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchLeads } from "@/services/crm/leadsService";
 import { canLeaveStage } from "@/utils/crm/leadStageUtils";
 
@@ -27,8 +26,7 @@ const NO_LEADS = [];
 
 // The leads as cards, one column for each stage
 export function LeadsBoardPage() {
-  const { teamMemberId } = useAuth();
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const list = useLeadListFilters();
   const [isAddOpen, setIsAddOpen] = useState(false);
 
@@ -38,8 +36,6 @@ export function LeadsBoardPage() {
   const byHistory = useLeadHistoryFilter(movedLeads, list.filters);
   const matchingLeads = useMatchingLeads(byHistory.leads, list.filters);
   const isLoading = leadsQuery.isPending || byHistory.isLoading;
-
-  const canEditLead = (lead) => canCrm("viewAllLeads") || lead.owner_id === teamMemberId;
 
   return (
     <PageLayout
@@ -52,10 +48,10 @@ export function LeadsBoardPage() {
         byHistory.reload();
       }}
       actions={
-        <Button variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
+        <PermissionButton permission="leads.create" variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
           <Plus aria-hidden="true" />
           Add lead
-        </Button>
+        </PermissionButton>
       }
       dialog={
         <>
@@ -85,7 +81,7 @@ export function LeadsBoardPage() {
             leads={matchingLeads}
             isLoading={isLoading}
             list={list}
-            canMove={(lead) => canEditLead(lead) && canLeaveStage(lead)}
+            canMove={(lead) => can("leads.update", lead) && canLeaveStage(lead)}
             onMove={moveLead}
           />
         </div>

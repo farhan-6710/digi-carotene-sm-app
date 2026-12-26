@@ -14,7 +14,7 @@ import { getClientStatus } from "@/utils/clients/clientAccountUtils";
 import { buildClientNumbers } from "@/utils/clients/clientNumbers";
 
 // The top card of a client: who they are, how to reach them, how it goes this month and what to do next.
-// posts: undefined when they did not load. nextStep: made by getClientNextStep
+// posts: undefined when they did not load, null for a person who may not see them. nextStep: made by getClientNextStep
 export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDeleted }) {
   const { picklistLabel } = useCrmConfig();
   const services = client.services.map((key) => picklistLabel("service", key)).join(", ");
@@ -52,7 +52,7 @@ export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDel
         </>
       }
       actions={<ClientDetailActions client={client} onEdit={onEdit} onDeleted={onDeleted} />}
-      nextStep={nextStep ? <ClientNextStep step={nextStep} onEdit={onEdit} /> : null}
+      nextStep={nextStep ? <ClientNextStep client={client} step={nextStep} onEdit={onEdit} /> : null}
     >
       <ContactButtons phone={client.mobile_number} email={client.email} website={client.website_name?.trim()} />
       {numbers.length > 0 ? <RecordNumbers numbers={numbers} /> : null}

@@ -5,8 +5,9 @@ import { getPlanNextStep } from "@/utils/production-plans/planNextStep";
 import { getPlanStepNames } from "@/utils/production-plans/planProgress";
 
 const plan = { manager_id: "ben", shoot_incharge_id: "chitra" };
-const manager = getTeamPlanAccess({ role: "manager", memberId: "ben" }, plan);
-const writer = getTeamPlanAccess({ role: "sm_executive", memberId: "dev" }, plan);
+const manager = getTeamPlanAccess({ memberId: "ben", isApprover: true, canEditContents: true, canAddPosts: true }, plan);
+const writer = getTeamPlanAccess({ memberId: "dev", isApprover: false, canEditContents: true, canAddPosts: true }, plan);
+const reader = getTeamPlanAccess({ memberId: "eva", isApprover: false, canEditContents: false }, plan);
 
 const make = (managerAnswer, inchargeAnswer, clientAnswer, rest = {}) => ({
   manager_approval: managerAnswer,
@@ -52,9 +53,14 @@ test("after the approvals come the shoot, then Posts", () => {
   expect(textFor([moved])).toMatch("Nothing is left");
 });
 
-test("only the team is asked to add contents to an empty plan", () => {
+test("only who may edit the contents is asked to add contents to an empty plan", () => {
   expect(getPlanNextStep([], writer).action).toBe("add");
   expect(getPlanNextStep([], CLIENT_PLAN_ACCESS).action).toBeUndefined();
+});
+
+test("someone who may not edit the contents is not asked to add or change any", () => {
+  expect(getPlanNextStep([], reader)).toEqual({ text: "No contents yet." });
+  expect(getPlanNextStep([make("approved", "approved", "rejected")], reader).action).toBeUndefined();
 });
 
 test("each step counts what is through it, and what is shot counts as approved", () => {

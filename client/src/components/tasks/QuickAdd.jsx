@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { QuickAddDialog } from "@/components/tasks/QuickAddDialog";
 import { QUICK_ADD_HOTKEYS, QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { createTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
@@ -11,6 +12,7 @@ import { refreshTasks } from "@/utils/tasks/refreshTasks";
 // Adds a task from one line. Q or C opens it anywhere that is not a text field, and so does the line on the Tasks page
 export function QuickAdd() {
   const queryClient = useQueryClient();
+  const canCreate = usePermission().can("tasks.create");
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [projectKey, setProjectKey] = useState("");
@@ -48,7 +50,7 @@ export function QuickAdd() {
 
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (open || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!canCreate || open || event.metaKey || event.ctrlKey || event.altKey) return;
       if (!QUICK_ADD_HOTKEYS.includes(event.key.toLowerCase())) return;
       if (event.target instanceof Element && event.target.closest(TYPING_SELECTOR)) return;
       if (document.querySelector('[role="dialog"]')) return;
@@ -57,7 +59,7 @@ export function QuickAdd() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [canCreate, open]);
 
   return (
     <QuickAddDialog

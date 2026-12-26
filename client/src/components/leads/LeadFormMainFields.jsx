@@ -5,13 +5,13 @@ import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // The fields every lead needs: name, phone or email, source and owner. Says when someone with the same contact is there
 export function LeadFormMainFields({ values, onFieldChange, duplicates, onContactBlur, disabled }) {
   const { picklistOptions } = useCrmConfig();
   const { ownerOptions } = useCrmMembers();
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
 
   return (
     <>
@@ -66,7 +66,7 @@ export function LeadFormMainFields({ values, onFieldChange, duplicates, onContac
         value={values.ownerId}
         onChange={(ownerId) => onFieldChange("ownerId", ownerId)}
         options={ownerOptions}
-        disabled={disabled || !canCrm("reassignLeads")}
+        disabled={disabled || !can("leads.assign")}
       />
     </>
   );

@@ -56,13 +56,13 @@ describe("the plans that wait for a person", () => {
 
   test("the Dashboard, the choices above the list and the orange marks in it all count the same plans", () => {
     for (const person of [
-      { role: "manager", memberId: "ben" },
-      { role: "admin", memberId: "chitra" },
-      { role: "editor", memberId: "chitra" },
-      { role: "sm_executive", memberId: "dev" },
+      { memberId: "ben", isApprover: true, canEditContents: true },
+      { memberId: "chitra", isApprover: true, canEditContents: true },
+      { memberId: "chitra", isApprover: false, canEditContents: true },
+      { memberId: "chitra", isApprover: false, canEditContents: false },
+      { memberId: "dev", isApprover: false, canEditContents: true },
     ]) {
-      const isApprover = person.role === "manager" || person.role === "admin";
-      const groups = groupPlans(plans, { memberId: person.memberId, isApprover });
+      const groups = groupPlans(plans, person);
       const waiting = plans.filter((plan) =>
         plan.contents.some((content) => waitsForPerson(content, getTeamPlanAccess(person, plan))),
       );

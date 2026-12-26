@@ -15,13 +15,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useExportLeads } from "@/hooks/crm/useExportLeads";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { countLeads } from "@/utils/crm/leadListFormatUtils";
 
 // "More" above the list: the saved views, the columns, import, export and the deleted leads.
 // list: what useLeadListFilters gives. leads: all of them. matchingLeads: those that match the filters
 export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }) {
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const exportMutation = useExportLeads();
   // What is open: "views", "saveView", "columns", "import" or null
   const [openPart, setOpenPart] = useState(null);
@@ -46,7 +46,7 @@ export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }
           <DropdownMenuItem onSelect={() => setOpenPart("columns")}>
             <Columns3 aria-hidden="true" /> Choose columns
           </DropdownMenuItem>
-          {canCrm("importExportLeads") ? (
+          {can("leads.import") ? (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => setOpenPart("import")}>
@@ -60,7 +60,7 @@ export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }
               </DropdownMenuItem>
             </>
           ) : null}
-          {canCrm("deleteLeads") ? (
+          {can("leads.delete") ? (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => list.setShowDeleted(true)}>

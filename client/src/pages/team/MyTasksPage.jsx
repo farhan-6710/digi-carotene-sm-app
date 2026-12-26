@@ -9,25 +9,26 @@ import { MY_TASKS_EMPTY_MESSAGES } from "@/constants/tasks/quickViews";
 import { VIEW_AS_PARAM } from "@/constants/tasks/taskFilters";
 import { DEFAULT_TASK_STATUS_FILTER, TASK_STATUS_FILTER_PARAM } from "@/constants/tasks/taskStatusFilter";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { withUrlParams } from "@/utils/shared/urlParamUtils";
 import { matchTasks } from "@/utils/tasks/taskPageFilters";
 
 const NO_TASKS = [];
 
-// The tasks and subtasks of one person: your own, and for admins and managers also those of a teammate.
+// The tasks and subtasks of one person: your own, and for who may read all tasks also those of a teammate.
 // The buttons above the list (?show=) leave only those that wait for this person. The Dashboard links to them
 export function MyTasksPage() {
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId } = useAuth();
+  const { getScope } = usePermission();
   const [, setSearchParams] = useSearchParams();
   const [viewAs] = useUrlParam(VIEW_AS_PARAM, "");
   const [showParam] = useUrlParam(TASKS_SHOW_PARAM, "", Object.keys(WAITING_TASKS_LABELS));
   const list = useTaskListFilters();
-  const canViewAs = isAdminOrManagerRole(teamRole);
+  const canViewAs = getScope("tasks.read") === "all";
   const teammateId = canViewAs && viewAs && viewAs !== teamMemberId ? viewAs : undefined;
   const personId = teammateId ?? teamMemberId ?? "";
   // What a teammate only follows is not known here

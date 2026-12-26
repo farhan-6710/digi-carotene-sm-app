@@ -15,7 +15,7 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { RecordColumns } from "@/components/shared/RecordColumns";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchPost } from "@/services/posts/postsService";
 import { buildPostContentView } from "@/utils/posts/postContentViewUtils";
 import { listPostLinks } from "@/utils/posts/postDetailUtils";
@@ -27,7 +27,7 @@ export function PostDetailPage() {
   const { postId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const canUpdate = usePermissions().can("posts.update");
+  const { can } = usePermission();
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the post
@@ -67,7 +67,7 @@ export function PostDetailPage() {
 
   return (
     <PageContent className="space-y-5">
-      <PostHero post={post} back={back} canUpdate={canUpdate} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
+      <PostHero post={post} back={back} canUpdate={can("posts.update", post)} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       <RecordColumns side={<DetailsCard details={details} />}>
         <PostContent content={buildPostContentView(post, post.plan_content)} />

@@ -15,6 +15,7 @@ import { RecordColumns } from "@/components/shared/RecordColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { deleteOtherProject, fetchOtherProject } from "@/services/projects/otherProjectsService";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
@@ -27,6 +28,7 @@ export function OtherProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { can } = usePermission();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -49,7 +51,7 @@ export function OtherProjectDetailPage() {
     void team.refetch();
   };
 
-  if (projectQuery.isPending || tasks.isPending) return <DetailPageSkeleton back={back} hasPicture />;
+  if (projectQuery.isPending || tasks.isLoading) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project) {
     return (
@@ -74,7 +76,7 @@ export function OtherProjectDetailPage() {
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
       <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
-        <ProjectTasksSection projectId={project.id} projectKind="other" />
+        {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="other" /> : null}
       </RecordColumns>
 
       <AnimatePresence>

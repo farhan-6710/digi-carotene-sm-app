@@ -8,17 +8,19 @@ import { cn } from "@/lib/utils";
 import { formatClientDate, getClientStatus } from "@/utils/clients/clientAccountUtils";
 import { formatRupees } from "@/utils/settings/auditLogUtils";
 
-// One client in the list. A click opens the client
-export function ClientsTableRow({ client, gridClass, canDelete, isSelected, onToggleSelect }) {
+// One client in the list. A click opens the client. Without onToggleSelect there is no check box, and without
+// canSelect it can't be ticked
+export function ClientsTableRow({ client, gridClass, isSelected, canSelect, onToggleSelect }) {
   return (
     <DataTableRow
       to={buildClientDetailPath(client.id)}
       className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
     >
-      {canDelete ? (
+      {onToggleSelect ? (
         <RowCheckbox
           checked={isSelected}
-          onCheckedChange={onToggleSelect}
+          disabled={!canSelect}
+          onCheckedChange={() => onToggleSelect(client.id)}
           ariaLabel={`Select ${client.client_name}`}
         />
       ) : null}

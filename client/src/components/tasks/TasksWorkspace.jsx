@@ -19,7 +19,7 @@ import { TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
 import { TASK_STATUS_FILTER_LABELS } from "@/constants/tasks/taskStatusFilter";
 import { NO_MATCH_MESSAGE } from "@/constants/tasks/tasksTable";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
 import { useTaskListLayout } from "@/hooks/tasks/useTaskListLayout";
 import { useTasksWithUnread } from "@/hooks/tasks/useTasksWithUnread";
@@ -35,7 +35,7 @@ const VIEW_ITEMS = [
 // tasksQuery: the useQuery that `tasks` come from. list: what useTaskListFilters returns. quickViews: the buttons above
 // the list as { items, value, onChange }, the text for an empty list and how many filters the chosen button sets itself
 export function TasksWorkspace({ page, tasks, tasksQuery, list, quickViews, description, personPicker }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const { teamMemberId } = useAuth();
   const layout = useTaskListLayout();
   const changes = useTaskChanges();

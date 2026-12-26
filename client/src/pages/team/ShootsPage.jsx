@@ -14,10 +14,9 @@ import { ShootBookingActions } from "@/components/shoot-bookings/ShootBookingAct
 import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SHOOT_BOOKING_STATUS_PARAM, SHOOTS_SHOW_OPTIONS } from "@/constants/shoot-bookings/shootBookings";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingListUtils";
 
@@ -25,8 +24,9 @@ const SHOW_VALUES = SHOOTS_SHOW_OPTIONS.map((option) => option.value);
 
 // The shoots of every client, for the team
 export function ShootsPage() {
-  const { role } = usePermissions();
-  const canManage = isAdminOrManagerRole(role);
+  const { can } = usePermission();
+  const canUpdate = can("shoots.update");
+  const canDelete = can("shoots.delete");
 
   // What is shown (also in the address), the search, and the shoot of each dialog
   const [show, setShow] = useUrlParam(SHOOT_BOOKING_STATUS_PARAM, "booked", SHOW_VALUES);
@@ -76,12 +76,14 @@ export function ShootsPage() {
             emptyPicture={searchQuery.trim() ? "nothing-found" : show === "to-complete" ? "all-caught-up" : "no-shoots"}
             emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
             isTeamView
-            canComplete={canManage}
+            canComplete={canUpdate}
             renderActions={
-              canManage
+              canUpdate || canDelete
                 ? (booking) => (
                     <ShootBookingActions
                       booking={booking}
+                      canUpdate={canUpdate}
+                      canDelete={canDelete}
                       onEdit={setEditingBooking}
                       onDelete={setDeletingBooking}
                       onStatusChange={setStatusChange}

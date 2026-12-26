@@ -3,9 +3,12 @@ import { AlertTriangle } from "lucide-react";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { usePermission } from "@/hooks/shared/usePermission";
 
-// "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab
+// "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab. A client is only a name for who
+// may not open clients
 export function LeadDuplicateWarning({ duplicates }) {
+  const { can } = usePermission();
   const { stageLabel } = useCrmConfig();
   if (duplicates.length === 0) return null;
 
@@ -19,9 +22,13 @@ export function LeadDuplicateWarning({ duplicates }) {
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             <span>
               Possible duplicate:{" "}
-              <a href={to} target="_blank" rel="noreferrer" className="font-semibold underline">
-                {dup.name}
-              </a>{" "}
+              {dup.kind === "lead" || can("clients.read") ? (
+                <a href={to} target="_blank" rel="noreferrer" className="font-semibold underline">
+                  {dup.name}
+                </a>
+              ) : (
+                <strong>{dup.name}</strong>
+              )}{" "}
               ({where}, {dup.owner_name ?? "No owner"})
             </span>
           </p>

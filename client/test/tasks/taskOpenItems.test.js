@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 
 import { completionOverrides, parseOpenItems } from "@/utils/tasks/taskOpenItems";
 
-const admin = { isAdmin: true, isAdminOrManager: true };
-const manager = { isAdmin: false, isAdminOrManager: true };
-const member = { isAdmin: false, isAdminOrManager: false };
+const admin = { isAdmin: true, isManager: true };
+const manager = { isAdmin: false, isManager: true };
+const member = { isAdmin: false, isManager: false };
 
 describe("parseOpenItems", () => {
   test("returns null for other errors", () => {

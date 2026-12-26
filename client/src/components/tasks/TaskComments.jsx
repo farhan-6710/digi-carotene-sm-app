@@ -70,7 +70,7 @@ export function TaskComments({ task, note }) {
                 <CommentThread
                   key={thread.root.id}
                   thread={thread}
-                  taskId={task.id}
+                  task={task}
                   people={people}
                   tasksByKey={teamMemberId ? tasksByKey : undefined}
                 />

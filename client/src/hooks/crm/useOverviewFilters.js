@@ -3,18 +3,18 @@ import { useSearchParams } from "react-router";
 
 import { SALES_FILTER_PARAM } from "@/constants/crm/salesOverview";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 function readList(params, key) {
   return (params.get(key) ?? "").split(",").filter(Boolean);
 }
 
 // The owner and source filters of the CRM overview, kept in the address.
-// A sales executive always gets their own numbers, whatever the address says
+// Who may only read their own leads always gets their own numbers, whatever the address says
 export function useOverviewFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { teamMemberId } = useAuth();
-  const canViewTeam = usePermissions().canCrm("viewTeamSalesNumbers");
+  const canViewTeam = usePermission().getScope("leads.read") === "all";
 
   // The numbers are counted from these, so they stay the same until the address changes
   const filters = useMemo(

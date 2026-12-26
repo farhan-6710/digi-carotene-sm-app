@@ -6,11 +6,11 @@ import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { ClientsTable } from "@/components/clients/ClientsTable";
 import { ClientsTableFilters } from "@/components/clients/ClientsTableFilters";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { RENEWAL_FILTER_PARAM, RENEWAL_FILTER_VALUE } from "@/constants/clients/clientAccount";
 import { CLIENTS_TABLE_TITLES } from "@/constants/clients/clientsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientAccountUtils";
@@ -25,8 +25,7 @@ const isRenewalDue = (client) => {
 
 // The list of clients
 export function ClientsPage() {
-  const { can } = usePermissions();
-  const canCreate = can("clients.create");
+  const canCreate = usePermission().can("clients.create");
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // The filters. The renewal filter is also in the address, as ?renewal=30
@@ -58,12 +57,10 @@ export function ClientsPage() {
       error={clients.error?.message}
       onRetry={() => void clients.refetch()}
       actions={
-        canCreate ? (
-          <Button variant="accent" onClick={() => setIsFormOpen(true)}>
-            <Plus aria-hidden="true" />
-            Add client
-          </Button>
-        ) : null
+        <PermissionButton permission="clients.create" variant="accent" onClick={() => setIsFormOpen(true)}>
+          <Plus aria-hidden="true" />
+          Add client
+        </PermissionButton>
       }
       dialog={isFormOpen ? <ClientFormSheet client={null} onClose={() => setIsFormOpen(false)} /> : null}
     >
@@ -73,7 +70,6 @@ export function ClientsPage() {
           clients={shownClients}
           isLoading={clients.isPending}
           isFiltered={searchQuery.trim() !== "" || renewalOnly || statusFilter === "inactive"}
-          canDelete={can("clients.delete")}
           emptyAction={canCreate ? { label: "Add client", onClick: () => setIsFormOpen(true) } : undefined}
           filters={
             <ClientsTableFilters

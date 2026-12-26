@@ -61,10 +61,10 @@ function toFollowUpRow(followUp, now) {
   };
 }
 
-// The late posts and those with changes to make. Admins and managers suggest the changes, the others make them
+// The late posts and those with changes to make. Who approves posts suggests the changes, the others make them
 function getPostRows(posts, person, now) {
-  const changes = person.isApprover ? [] : posts.filter((post) => post.status === "changes_suggested");
-  const late = person.canUpdatePosts ? posts.filter((post) => isPostLate(post, now)) : [];
+  const changes = person.canApprovePosts ? [] : posts.filter((post) => post.status === "changes_suggested");
+  const late = posts.filter((post) => person.canUpdatePost(post) && isPostLate(post, now));
 
   const lateGroup = { id: "late-posts", kind: "post", title: "late posts", to: LATE_POSTS_PATH, action: "Open late posts", isLate: true };
   const lateRows = groupRows(late.map((post) => toLatePostRow(post, now)), lateGroup, now);
@@ -77,7 +77,8 @@ function getPostRows(posts, person, now) {
 }
 
 // The rows of "What needs you", the most urgent first: what others wait for, then what is late, then the rest.
-// More than three of one kind are one row. person: { memberId, isApprover, canUpdatePosts }. A list that did not load is empty
+// More than three of one kind are one row. person: { canApprovePosts, canUpdatePost } and what
+// getWaitingPlans needs. A list that did not load is empty
 export function buildNeedsYou({ approvals = [], tasks = [], posts = [], plans = [], followUps = [] }, person, now = new Date()) {
   const taskRows = getWaitingTaskRows(tasks, person.memberId, now);
   const planRows = getWaitingPlanRows(plans, person, now);

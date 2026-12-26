@@ -42,9 +42,8 @@ function getTeamText(contents, access) {
 // action: "add", "approve" or "change", only when the person looking has to act. contents: those to approve or change
 export function getPlanNextStep(contents, access) {
   if (!contents.length) {
-    return access.isTeam
-      ? { text: "No contents yet. Add what you want to shoot.", action: "add" }
-      : { text: "No contents yet. We add them before the shoot." };
+    if (access.canEditContents) return { text: "No contents yet. Add what you want to shoot.", action: "add" };
+    return { text: access.isTeam ? "No contents yet." : "No contents yet. We add them before the shoot." };
   }
 
   const toApprove = contents.filter((content) => getOwnWaitingApprovals(content, access).length > 0);

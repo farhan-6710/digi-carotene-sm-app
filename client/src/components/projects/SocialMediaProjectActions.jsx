@@ -5,7 +5,7 @@ import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { createProjectShareLink } from "@/services/share/shareService";
 import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectGrowthPaths";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
@@ -13,9 +13,10 @@ import { canGenerateShareLink } from "@/utils/share/shareAccess";
 // The quiet buttons at the top of the page of a social media project: edit, share, and the results of its client.
 // On a phone they are only icons
 export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
-  const { teamRole, teamMemberId } = useAuth();
-  const { can, canFullyEditProject, canEditProjectSocials } = usePermissions();
-  const { organic, ads, hasOrganic, hasAds } = useGrowthAccountsByClientId(project.client_id);
+  const { teamMemberId } = useAuth();
+  const { can, isAdmin } = usePermission();
+  const canUpdate = can("projects.update", project);
+  const { organic, ads, hasOrganic, hasAds } = useGrowthAccountsByClientId(can("results.read") ? project.client_id : null);
 
   const links = [
     hasOrganic && {
@@ -28,17 +29,17 @@ export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
 
   return (
     <ProjectActions
-      editLabel={canFullyEditProject ? "Edit" : "Edit social links"}
-      onEdit={canEditProjectSocials ? onEdit : undefined}
+      editLabel={canUpdate ? "Edit" : "Edit social links"}
+      onEdit={canUpdate || can("projects.socials") ? onEdit : undefined}
       shareButton={
         <ShareLinkButton
-          canShare={canGenerateShareLink(teamRole, teamMemberId, project.manager_id)}
+          canShare={canGenerateShareLink(isAdmin, teamMemberId, project.manager_id)}
           createShareLink={() => createProjectShareLink(project.id)}
           buildPath={buildSharedProjectPath}
         />
       }
       links={links}
-      onDelete={can("projects.delete") ? onDelete : undefined}
+      onDelete={can("projects.delete", project) ? onDelete : undefined}
     />
   );
 }

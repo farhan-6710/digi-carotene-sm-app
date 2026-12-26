@@ -1,5 +1,3 @@
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
-
 // The tasks of a tab: all, raised by me, or raised for me
 export function filterTasksByTab(tasks, tab, teamMemberId) {
   if (!teamMemberId || tab === "all") return tasks;
@@ -20,31 +18,34 @@ export function filterTasksByTab(tasks, tab, teamMemberId) {
   );
 }
 
-// Full oversight edit: admin, team-role manager, or this project's manager_id. Used for tasks and subtasks
-function hasTaskOversightEdit(input) {
-  const { task, teamRole, teamMemberId } = input;
-  if (isAdminOrManagerRole(teamRole)) return true;
-  return Boolean(teamMemberId && task.projects?.manager_id === teamMemberId);
+// Whose a task is (docs: "Whose is it"). person: { memberId, updateScope, deleteScope }, the scopes from getScope:
+// "all", "own" or null. Components ask useTaskAccess
+
+const isRaiser = (task, memberId) => Boolean(memberId) && task.created_by_team_member_id === memberId;
+
+const managesProject = (task, memberId) => Boolean(memberId) && task.projects?.manager_id === memberId;
+
+const doesTask = (task, memberId) =>
+  Boolean(memberId) &&
+  (task.assigned_to_team_member_id === memberId || task.assignees.some((row) => row.team_member_id === memberId));
+
+// May act for everyone on the task: change every status, complete it anyway, delete comments of others
+export function managesTask(task, { memberId, updateScope }) {
+  if (updateScope === "all") return true;
+  return updateScope === "own" && managesProject(task, memberId);
 }
 
-// Full edit: admin, team-role manager, project manager, or raiser
-export function canEditTaskAccess(input) {
-  const { task, teamRole, teamMemberId } = input;
-  if (hasTaskOversightEdit({ task, teamRole, teamMemberId })) return true;
-  return Boolean(
-    teamMemberId && task.created_by_team_member_id === teamMemberId,
+// "own": raised it, does it, or manages its project
+export function canEditTask(task, { memberId, updateScope }) {
+  if (updateScope === "all") return true;
+  return (
+    updateScope === "own" && (isRaiser(task, memberId) || doesTask(task, memberId) || managesProject(task, memberId))
   );
 }
 
-function isTaskTeamAssignee(task, teamMemberId) {
-  if (task.assigned_to_team_member_id === teamMemberId) return true;
-  return task.assignees.some(
-    (assignee) => assignee.team_member_id === teamMemberId,
-  );
-}
-
-// Checklist writes match the database: full edit, or an assignee
-export function canEditTaskChecklist(input) {
-  if (canEditTaskAccess(input)) return true;
-  return Boolean(input.teamMemberId && isTaskTeamAssignee(input.task, input.teamMemberId));
+// "own": manages its project, or raised it and nobody has started yet
+export function canDeleteTask(task, { memberId, deleteScope }) {
+  if (deleteScope === "all") return true;
+  if (deleteScope !== "own") return false;
+  return managesProject(task, memberId) || (isRaiser(task, memberId) && task.status === "todo");
 }

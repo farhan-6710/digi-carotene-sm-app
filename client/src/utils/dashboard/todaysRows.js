@@ -28,14 +28,14 @@ const toPostRow = (post, now) => ({
   post,
 });
 
-const toShootRow = (shoot) => ({
+const toShootRow = (shoot, person) => ({
   id: shoot.id,
   kind: "shoot",
   time: toTimeText(shoot.start_time),
   title: `Shoot for ${shoot.client_name || "a client"}`,
   detail: join(`Until ${toTimeText(shoot.end_time)}`, shoot.plan_name, shoot.notes),
   status: shoot.status === "completed" ? "Completed" : null,
-  to: shoot.plan_name ? buildProductionPlanDetailPath(shoot.production_plan_id) : SHOOTS_PATH,
+  to: shoot.plan_name && person.canOpenPlans ? buildProductionPlanDetailPath(shoot.production_plan_id) : SHOOTS_PATH,
 });
 
 const toMeetingRow = (meeting) => ({
@@ -61,7 +61,7 @@ const toTaskRow = (task) => ({
 export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks = [] }, person, now = new Date()) {
   const today = serializeUrlDate(now);
   const isInNeedsYou = (post) =>
-    (person.canUpdatePosts && isPostLate(post, now)) || (!person.isApprover && post.status === "changes_suggested");
+    (person.canUpdatePost(post) && isPostLate(post, now)) || (!person.canApprovePosts && post.status === "changes_suggested");
   const isMyTaskToday = (task) =>
     task.eta_date === today &&
     isAssigned(task, person.memberId) &&
@@ -70,7 +70,7 @@ export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks 
   const startOf = (row) => parseDateTime(today, row.time ?? "")?.getTime() ?? Number.MAX_SAFE_INTEGER;
 
   return [
-    ...shoots.map(toShootRow),
+    ...shoots.map((shoot) => toShootRow(shoot, person)),
     ...meetings.map(toMeetingRow),
     ...posts
       .filter((post) => post.to_be_posted_date === today && !isInNeedsYou(post))

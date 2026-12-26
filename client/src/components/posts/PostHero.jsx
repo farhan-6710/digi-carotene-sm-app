@@ -1,8 +1,8 @@
 import { CalendarClock, FileText, Pencil, Share2 } from "lucide-react";
-import { Link } from "react-router";
 
 import { PostMoreMenu } from "@/components/posts/PostMoreMenu";
 import { PostNextStep } from "@/components/posts/PostNextStep";
+import { PermissionLink } from "@/components/shared/PermissionLink";
 import { RecordFact } from "@/components/shared/RecordFact";
 import { RecordHero } from "@/components/shared/RecordHero";
 import { RecordPicture } from "@/components/shared/RecordPicture";
@@ -31,9 +31,9 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
       eyebrow={
         <>
           {postTypeLabels[post.post_type]} ·{" "}
-          <Link to={buildProjectDetailPath(post.project_id)} className="text-primary hover:underline">
+          <PermissionLink permission="projects.read" to={buildProjectDetailPath(post.project_id)}>
             {post.project_name?.trim() || "Project"}
-          </Link>
+          </PermissionLink>
         </>
       }
       title={getPostTitle(post)}

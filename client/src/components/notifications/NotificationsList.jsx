@@ -12,7 +12,7 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchNotifications, markAllNotificationsRead } from "@/services/notifications/notificationsService";
 import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationUtils";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ const NONE = [];
 // Mentions, tasks, plans, shoots and leads that are new for this member, by day
 export function NotificationsList() {
   const queryClient = useQueryClient();
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [tab, setTab] = useState("all");
 
   // Fetch the notifications, and again when the person comes back: there may have been no live connection

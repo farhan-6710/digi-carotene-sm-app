@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { buildTodaysRows, toTimeText } from "@/utils/dashboard/todaysRows";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
-const EXECUTIVE = { memberId: "me", isApprover: false, canUpdatePosts: true };
+const EXECUTIVE = { memberId: "me", canApprovePosts: false, canUpdatePost: () => true };
 const ME = [{ team_member_id: "me" }];
 const post = (id, values) => ({
   id, post_title: id, status: "scheduled", to_be_posted_date: "2026-12-23", to_be_posted_time: "6:00 PM", ...values,

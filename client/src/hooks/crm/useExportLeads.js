@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { LEAD_COLUMN_IDS } from "@/constants/crm/leadColumns";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { exportLeads } from "@/services/crm/leadFilesService";
 import { downloadCsv } from "@/utils/crm/csvUtils";
 import { buildLeadExportRows, stageDatesByLead } from "@/utils/crm/leadExportUtils";
@@ -10,9 +10,9 @@ import { countLeads } from "@/utils/crm/leadListFormatUtils";
 import { showToast } from "@/utils/shared/showToast";
 
 // Downloads leads as a CSV file with every column and the date they entered each stage: exportMutation.mutate(leads).
-// For the menu of the list and the one of the selected leads. Only admins and sales managers may use it
+// For the menu of the list and the one of the selected leads. Who may not read every lead gets the phone numbers without their middle
 export function useExportLeads() {
-  const { role } = usePermissions();
+  const { getScope } = usePermission();
   const labels = useCrmConfig();
 
   // Fetch the stage dates using the leads API, then make the file here.
@@ -21,7 +21,7 @@ export function useExportLeads() {
     mutationFn: (chosenLeads) => exportLeads(chosenLeads.map((lead) => lead.id)),
     onSuccess: (history, chosenLeads) => {
       const stageDates = stageDatesByLead(history);
-      const rows = buildLeadExportRows(chosenLeads, LEAD_COLUMN_IDS, labels, stageDates, role === "sales_executive");
+      const rows = buildLeadExportRows(chosenLeads, LEAD_COLUMN_IDS, labels, stageDates, getScope("leads.read") !== "all");
       downloadCsv(`leads-${new Date().toISOString().slice(0, 10)}.csv`, rows);
       showToast("success", `Exported ${countLeads(chosenLeads.length)}.`);
     },

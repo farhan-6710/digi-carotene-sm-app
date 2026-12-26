@@ -5,11 +5,14 @@ import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchUnreadNotificationsCount } from "@/services/notifications/notificationsService";
 import { fetchPostApprovalsCount } from "@/services/posts/postApprovalsService";
 
 // The bell in the header. Its number is the unread notifications and the posts that wait for this member's approval
 export function NotificationsHeaderButton() {
+  const canApprovePosts = usePermission().can("posts.approve");
+
   // Fetch the unread notifications, and again when the person comes back: there may have been no live connection
   const { data: unreadCount = 0 } = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT,
@@ -20,6 +23,7 @@ export function NotificationsHeaderButton() {
   const { data: approvalsCount = 0 } = useQuery({
     queryKey: QUERY_KEYS.POST_APPROVALS_COUNT,
     queryFn: fetchPostApprovalsCount,
+    enabled: canApprovePosts,
     refetchOnWindowFocus: true,
   });
 

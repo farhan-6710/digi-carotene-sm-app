@@ -11,17 +11,19 @@ import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
 // The posts of a project. getPostPath: gives the address of a post, when a click on a row should open it.
+// canDelete: says for one post if this person may delete it. Without it there are no check boxes.
 // periodProps: from usePeriod, when the table has its own period
-export function ProjectPostsTable({ posts, canDelete = false, getPostPath, periodProps }) {
+export function ProjectPostsTable({ posts, canDelete, getPostPath, periodProps }) {
   const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
   const isFiltered = statusFilter !== POST_STATUS_SELECT_ALL;
-  const selection = useBulkSelection(canDelete ? filteredPosts.map((post) => post.id) : []);
+  const deletableIds = canDelete ? filteredPosts.filter(canDelete).map((post) => post.id) : [];
+  const selection = useBulkSelection(deletableIds);
   const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {
-    enabled: canDelete,
+    enabled: Boolean(canDelete),
     allVisibleSelected: selection.allVisibleSelected,
     onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all posts",
-    disabled: filteredPosts.length === 0,
+    disabled: deletableIds.length === 0,
   });
 
   return (
@@ -49,6 +51,7 @@ export function ProjectPostsTable({ posts, canDelete = false, getPostPath, perio
           key={post.id}
           post={post}
           isSelected={selection.isSelected(post.id)}
+          canSelect={deletableIds.includes(post.id)}
           onToggleSelect={canDelete ? selection.toggle : undefined}
           to={getPostPath?.(post.id)}
         />

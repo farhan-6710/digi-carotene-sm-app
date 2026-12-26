@@ -11,10 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
-import { canEditTaskAccess, canEditTaskChecklist } from "@/utils/tasks/taskAccessUtils";
 import { getQuickDays } from "@/utils/tasks/taskListDrop";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
@@ -22,16 +20,14 @@ import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 // finger, where dragging does not. While the task saves the button turns, and stays so the keyboard keeps its place.
 // Nothing when this person may not change the task
 export function TaskQuickMenu({ task, changes, onEdit }) {
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId, managesTask, canEditTask } = useTaskAccess();
   const [isOpen, setIsOpen] = useState(false);
   const isSaving = changes.savingId === task.id;
-  const isManager = isAdminOrManagerRole(teamRole) || task.projects?.manager_id === teamMemberId;
-  const actions = availableTaskActions(task, { teamMemberId, isManager });
+  const actions = availableTaskActions(task, { teamMemberId, isManager: managesTask(task) });
   const isClosed = task.status === "done" || task.status === "cancelled";
-  // The people on a task may move its due date, like its checklist
-  const canMove = !isClosed && canEditTaskChecklist({ task, teamRole, teamMemberId });
-  const canEdit = canEditTaskAccess({ task, teamRole, teamMemberId });
-  if (!actions.length && !canMove && !canEdit) return null;
+  const canEdit = canEditTask(task);
+  const canMove = canEdit && !isClosed;
+  if (!actions.length && !canEdit) return null;
 
   return (
     // A click or key in the menu must not open the task

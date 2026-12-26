@@ -1,14 +1,12 @@
-import { can, isAdminOrManagerRole } from "@/utils/shared/rbac";
-
 // What a person may do on the page of a plan.
 // ownApprovals: the approvals that wait for this person. changeableApprovals: all that they may give or take back.
 // isClient: the client of the plan, who reads other words for the same answers.
-// changesRejected: rejected contents wait for this person, who writes them. isTeam: may edit, copy and delete contents.
-// canAddPosts: may put a shot content in the calendar
+// changesRejected: rejected contents wait for this person, who writes them. isTeam: reads the words of the team.
+// canEditContents: may add, edit, copy and delete contents. canAddPosts: may put a shot content in the calendar.
+// canOpenPosts: may open the post that a content became
 
-// Someone of the team. Whoever may open the plan may edit its contents
-export function getTeamPlanAccess({ role, memberId }, plan) {
-  const isApprover = isAdminOrManagerRole(role);
+// Someone of the team. person: from usePlanPerson. The shoot incharge and the manager of the plan may do more in it
+export function getTeamPlanAccess({ memberId, isApprover, canEditContents, canAddPosts, canOpenPosts }, plan) {
   const isShootIncharge = Boolean(memberId) && memberId === plan.shoot_incharge_id;
   const isPlanManager = Boolean(memberId) && memberId === plan.manager_id;
   const ownApprovals = [isApprover && "manager_approval", isShootIncharge && "shoot_incharge_approval"].filter(Boolean);
@@ -19,9 +17,11 @@ export function getTeamPlanAccess({ role, memberId }, plan) {
     changeableApprovals: isApprover
       ? ["manager_approval", "shoot_incharge_approval", "client_approval"]
       : ownApprovals,
-    changesRejected: !isApprover,
+    changesRejected: canEditContents && !isApprover,
     canCompleteShoot: isApprover || isPlanManager || isShootIncharge,
-    canAddPosts: can(role, "posts.create"),
+    canEditContents,
+    canAddPosts,
+    canOpenPosts,
   };
 }
 
@@ -33,7 +33,9 @@ export const CLIENT_PLAN_ACCESS = {
   changeableApprovals: ["client_approval"],
   changesRejected: false,
   canCompleteShoot: false,
+  canEditContents: false,
   canAddPosts: false,
+  canOpenPosts: false,
 };
 
 // A guest with a share link, who only looks
@@ -43,5 +45,7 @@ export const GUEST_PLAN_ACCESS = {
   changeableApprovals: [],
   changesRejected: false,
   canCompleteShoot: false,
+  canEditContents: false,
   canAddPosts: false,
+  canOpenPosts: false,
 };

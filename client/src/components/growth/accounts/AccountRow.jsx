@@ -16,6 +16,8 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
   const Icon = ACCOUNT_ICON[platform];
   const problemId = getAccountProblem(account);
   const problem = ACCOUNT_PROBLEMS[problemId];
+  // Without onEdit there is no button to choose a client
+  const solveProblem = problemId === "no-client" ? onEdit : problem && onUpdateNumbers;
 
   return (
     <div className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", ACCOUNTS_GRID_CLASS)}>
@@ -49,12 +51,12 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
               </p>
             ) : null}
           </div>
-          {problem ? (
+          {solveProblem ? (
             <Button
               type="button"
               variant="outline"
               size="sm"
-              onClick={problemId === "no-client" ? onEdit : onUpdateNumbers}
+              onClick={solveProblem}
             >
               {problem.button}
             </Button>

@@ -31,6 +31,16 @@ export function getTargetPath({ type, target }) {
   return NOTIFICATION_TYPES[type].tab === "mentions" ? buildTaskCommentsPath(target.key) : buildTaskDetailPath(target.key);
 }
 
+const TARGET_PERMISSIONS = {
+  leads: "leads.read",
+  lead: "leads.read",
+  plan: "productionPlans.read",
+  shoot: "shoots.read",
+};
+
+// The permission that opens that page
+export const getTargetPermission = ({ target }) => TARGET_PERMISSIONS[target.type] ?? "tasks.read";
+
 // The notifications of a tab
 export function filterByTab(notifications, tab) {
   if (tab === "all") return notifications;

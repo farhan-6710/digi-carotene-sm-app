@@ -8,11 +8,11 @@ import { PostsFilters } from "@/components/posts/PostsFilters";
 import { PostsTable } from "@/components/posts/PostsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { buildAddPostsPath, buildPostsPath, parsePostsDayDateParam } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchPosts } from "@/services/posts/postsService";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
@@ -22,7 +22,8 @@ export function PostsDayPage() {
   const { date } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const canCreate = usePermissions().can("posts.create");
+  const { can } = usePermission();
+  const canCreate = can("posts.create");
   const filters = usePostsFilterParams();
   const day = parsePostsDayDateParam(date);
 
@@ -32,7 +33,7 @@ export function PostsDayPage() {
     queryFn: () => fetchPosts({ from: date, to: date }),
     enabled: day !== null,
   });
-  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects });
+  const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects, enabled: can("projects.read") });
   const error = posts.error ?? projects.error;
 
   const back = { to: buildPostsPath(day ?? undefined, searchParams), label: "Back to posts" };
@@ -56,19 +57,17 @@ export function PostsDayPage() {
         back={back}
         oneSmallAction
         actions={
-          canCreate ? (
-            <Button variant="accent" asChild>
-              <Link to={addPath}>
-                <Plus aria-hidden="true" />
-                Add posts
-              </Link>
-            </Button>
-          ) : null
+          <PermissionButton permission="posts.create" variant="accent" asChild>
+            <Link to={addPath}>
+              <Plus aria-hidden="true" />
+              Add posts
+            </Link>
+          </PermissionButton>
         }
       />
 
       {error ? (
-        <ErrorBanner message={error.message} onRetry={() => void Promise.all([posts.refetch(), projects.refetch()])} />
+        <ErrorBanner message={error.message} onRetry={() => [posts, projects].forEach((query) => query.isError && void query.refetch())} />
       ) : null}
 
       {posts.isLoadingError || projects.isLoadingError ? null : (
@@ -78,7 +77,7 @@ export function PostsDayPage() {
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : "Nothing is planned for this day."}
           emptyAction={canCreate ? { label: "Add posts", onClick: () => navigate(addPath) } : undefined}
           posts={filterPostsByScope(posts.data ?? [], projects.data ?? [], filters)}
-          isLoading={posts.isPending || projects.isPending}
+          isLoading={posts.isPending || projects.isLoading}
           isOneDay
           actions={<PostsFilters projects={projects.data ?? []} filters={filters} />}
         />

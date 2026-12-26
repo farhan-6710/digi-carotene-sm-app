@@ -9,18 +9,18 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 
-// Settings → CRM. Admins edit and sales managers read
+// Settings → CRM. Who may only read them sees the same without buttons to save
 export function CrmSettingsPage() {
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const { hasSettings, isLoading, error, reload } = useCrmConfig();
-  const isReadOnly = canCrm("viewCrmSettings") && !canCrm("editCrmSettings");
+  const isReadOnly = can("crmSettings.read") && !can("crmSettings.update");
 
   // The address holds the open section. Without one, open the first that this role may see
   const [searchParams, setSearchParams] = useSearchParams();
-  const sections = CRM_SETTINGS_SECTIONS.filter((section) => canCrm(section.access));
+  const sections = CRM_SETTINGS_SECTIONS.filter((section) => can(section.permission));
   const openSection =
     sections.find((section) => section.id === searchParams.get(CRM_SETTINGS_SECTION_PARAM)) ?? sections[0];
 
@@ -37,7 +37,7 @@ export function CrmSettingsPage() {
     >
       {isReadOnly ? (
         <FadeIn as="p" kind="heading" className="text-muted-foreground">
-          Only an admin can change these settings. You can import leads.
+          You can look at these settings, but not change them.
         </FadeIn>
       ) : null}
 

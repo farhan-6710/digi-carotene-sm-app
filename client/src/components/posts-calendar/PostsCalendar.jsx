@@ -6,7 +6,7 @@ import { PostsMonthView } from "@/components/posts-calendar/PostsMonthView";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { buildWeekDays, getCalendarTitle } from "@/utils/posts/calendarUtils";
 import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
 import { getMonthSummary } from "@/utils/posts/monthSummary";
@@ -15,7 +15,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 // The posts by month, week or day, with the chosen day beside it, or below it on a small screen.
 // view: "month", "week" or "day"
 export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, posts, isLoading }) {
-  const canCreate = usePermissions().can("posts.create");
+  const canCreate = usePermission().can("posts.create");
   const postsByDate = groupPostsByDate(posts);
 
   const postsView =

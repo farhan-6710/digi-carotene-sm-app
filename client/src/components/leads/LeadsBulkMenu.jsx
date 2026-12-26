@@ -8,8 +8,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// A button for the selected leads that opens a list to pick from
+// A button for the selected leads that opens a list to pick from. Without anything to pick it is not there
 export function LeadsBulkMenu({ label, options, disabled, onPick }) {
+  if (options.length === 0) return null;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
