@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
@@ -12,7 +11,6 @@ import { DEFAULT_TASK_STATUS_FILTER, TASK_STATUS_FILTER_PARAM } from "@/constant
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
-import { listenForTaskChanges } from "@/lib/socket";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
 import { isAdminOrManagerRole } from "@/utils/shared/rbac";
@@ -36,12 +34,11 @@ export function MyTasksPage() {
   const shows = Object.keys(WAITING_TASKS_LABELS).filter((id) => !teammateId || id !== "followed");
   const show = shows.includes(showParam) ? showParam : "";
 
-  // Fetch the tasks using the tasks API, and again when a task changes somewhere else
+  // Fetch the tasks using the tasks API
   const myTasks = useQuery({
     queryKey: QUERY_KEYS.MY_TASKS(personId),
     queryFn: () => fetchMyTasks({ member_id: teammateId }),
   });
-  useEffect(listenForTaskChanges, []);
 
   // Fetch the same tasks as the Dashboard, so the numbers are the same
   const needsAttention = useQuery({

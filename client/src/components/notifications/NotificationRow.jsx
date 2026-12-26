@@ -1,19 +1,31 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 import { Link } from "react-router";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TYPES } from "@/constants/notifications/notificationTypes";
-import { LEADS_PATH } from "@/constants/routes/crmRoutes";
-import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { getSentText, getTargetName } from "@/utils/notifications/notificationUtils";
+import { markNotificationRead } from "@/services/notifications/notificationsService";
+import { getSentText, getTargetName, getTargetPath } from "@/utils/notifications/notificationUtils";
+import { showToast } from "@/utils/shared/showToast";
 
-// One notification: who did what, the comment or note, and when. A click opens the list with the task or lead and
-// marks it as read. The check only marks it as read
-export function NotificationRow({ notification, onRead }) {
-  const { type, actor, target, text, read_at, created_at } = notification;
-  const { Icon, words } = NOTIFICATION_TYPES[type];
+// One notification: who did what, the comment or note, and when. A click opens the task or lead and marks it as
+// read. The check only marks it as read
+export function NotificationRow({ notification }) {
+  const queryClient = useQueryClient();
+  const { id, type, actor, target, text, read_at, created_at } = notification;
+  const { Icon, words, wordsWithoutPerson } = NOTIFICATION_TYPES[type];
   const isUnread = !read_at;
+
+  // Mark it as read, then load the list and the number on the bell again
+  const readMutation = useMutation({
+    mutationFn: () => markNotificationRead(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS }),
+    onError: (error) => showToast("error", error.message),
+  });
+
   const targetName = (
     <span className="font-semibold">
       {target.key ? <span className="whitespace-nowrap">{target.key} </span> : null}
@@ -28,8 +40,8 @@ export function NotificationRow({ notification, onRead }) {
       </span>
       <div className="min-w-0 flex-1 wrap-anywhere">
         <Link
-          to={target.type === "task" ? TASKS_PATH : LEADS_PATH}
-          onClick={onRead}
+          to={getTargetPath(notification)}
+          onClick={() => (isUnread ? readMutation.mutate() : null)}
           className={cn("after:absolute after:inset-0", !isUnread && "text-muted-foreground")}
         >
           {isUnread ? <span className="sr-only">Unread: </span> : null}
@@ -39,16 +51,25 @@ export function NotificationRow({ notification, onRead }) {
             </>
           ) : (
             <>
-              {targetName} {words}
+              {targetName} {wordsWithoutPerson}
             </>
           )}
         </Link>
-        {text ? <p className="mt-1.5 border-l-2 pl-3 text-muted-foreground">{text}</p> : null}
+        {text ? <p className="mt-1.5 line-clamp-3 border-l-2 pl-3 text-muted-foreground">{text}</p> : null}
         <p className="mt-1 text-xs text-muted-foreground">{getSentText(created_at)}</p>
       </div>
       {isUnread ? (
-        <Button type="button" size="icon-sm" variant="ghost" className="touch-area relative z-10" aria-label="Mark as read" title="Mark as read" onClick={onRead}>
-          <Check aria-hidden="true" />
+        <Button
+          type="button"
+          size="icon-sm"
+          variant="ghost"
+          className="touch-area relative z-10"
+          aria-label="Mark as read"
+          title="Mark as read"
+          disabled={readMutation.isPending}
+          onClick={() => readMutation.mutate()}
+        >
+          {readMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Check aria-hidden="true" />}
         </Button>
       ) : null}
     </li>

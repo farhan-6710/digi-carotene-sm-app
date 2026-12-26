@@ -1,6 +1,7 @@
 import { getAllRows } from "../lib/getAllRows";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
 import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { io } from "../lib/socket";
 
 const TABLE = "dc_shoot_bookings";
 const COLUMNS = `id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at,
@@ -68,6 +69,7 @@ export async function updateShootBookingStatus(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(409).json({ error: "This shoot is already completed or cancelled." });
+  io.emit("notifications-changed");
   res.json({ success: true });
 }
 

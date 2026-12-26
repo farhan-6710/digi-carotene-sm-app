@@ -2,6 +2,7 @@ import { isFilled } from "../lib/isFilled";
 import { findLeadProblem, toLeadColumns } from "../lib/leadColumns";
 import { isOpenStage } from "../lib/leadStages";
 import { saveNextFollowUp } from "../lib/saveNextFollowUp";
+import { io } from "../lib/socket";
 
 // Save what belongs to a lead that is already saved, and give the names of what failed.
 // This must not fail the whole request: people would save again, and a new lead would be there twice
@@ -40,6 +41,7 @@ export async function createLead(req, res) {
     .select("id, name")
     .single()
     .throwOnError();
+  io.emit("notifications-changed");
   const not_saved = await saveRest(supabase, lead.id, req.body);
   res.status(201).json({ ...lead, not_saved });
 }
@@ -59,6 +61,7 @@ export async function updateLead(req, res) {
   if (!data.length) return res.status(404).json({ error: "This lead was not found, or you can't change it." });
 
   const [lead] = data;
+  io.emit("notifications-changed");
   const not_saved = await saveRest(supabase, lead.id, { ...req.body, first_note: undefined });
   res.json({ ...lead, not_saved });
 }

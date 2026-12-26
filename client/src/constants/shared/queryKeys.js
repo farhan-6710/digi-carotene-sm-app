@@ -63,7 +63,12 @@ export const QUERY_KEYS = {
   SHARED_PROJECT: (token) => ["shared", "project", token],
   SHARED_PLAN: (token) => ["shared", "plan", token],
 
-  // The posts that wait for the member's approval. The count is the number on the bell
+  // The member's notifications. The bell shows both counts, this one and the one of the approvals, as one number
+  NOTIFICATIONS: ["notifications"],
+  NOTIFICATIONS_LIST: ["notifications", "list"],
+  NOTIFICATIONS_COUNT: ["notifications", "count"],
+
+  // The posts that wait for the member's approval
   POST_APPROVALS: ["post-approvals"],
   POST_APPROVALS_LIST: ["post-approvals", "list"],
   POST_APPROVALS_COUNT: ["post-approvals", "count"],

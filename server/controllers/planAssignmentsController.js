@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
 import { PLAN_NOT_FOUND } from "../lib/planColumns";
+import { io } from "../lib/socket";
 
 // An assignment is one team member on one plan. It is active while ended_at is null
 const TABLE = "dc_production_plan_team_members";
@@ -62,6 +63,7 @@ export async function createPlanAssignment(req, res) {
   const { data, error } = await supabase.from(TABLE).insert({ production_plan_id, member_id }).select("id").single();
   if (error?.code === "23505") return res.status(409).json(ALREADY_ASSIGNED);
   if (error) throw error;
+  io.emit("notifications-changed");
   res.status(201).json(data);
 }
 

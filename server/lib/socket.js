@@ -5,8 +5,9 @@ import { getTeamMemberId } from "./signedInUser";
 import { createUserClient } from "./supabase";
 import { verifyLogin } from "./verifyLogin";
 
-// Live updates. After a change of a task or comment, a controller sends "tasks-changed" to every connected browser.
-// The message has no content: each browser loads what it may see again, through the API
+// Live updates. After a change of a task or comment, a controller sends "tasks-changed" to every connected browser, and
+// "notifications-changed" after a lead got an owner and after a change of a plan or shoot. The messages have no content: each browser loads what it may see
+// again, through the API
 export const io = new Server({ cors: { origin: CLIENT_ORIGINS }, maxHttpBufferSize: 10_000 });
 
 // Lets only signed-in team members connect

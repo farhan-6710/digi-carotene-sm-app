@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router";
 
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
@@ -11,6 +12,7 @@ import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { useOverdueFollowUpsCount } from "@/hooks/crm/useOverdueFollowUpsCount";
 import { usePermissions } from "@/hooks/shared/usePermissions";
+import { listenForChanges } from "@/lib/socket";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
 import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
 import { GrowthPortalContext } from "@/providers/growthPortalContext";
@@ -24,6 +26,9 @@ export function TeamLayout() {
   const overdue = useOverdueFollowUpsCount();
   const { pathname } = useLocation();
   const isSales = isSalesRole(permissions.role);
+
+  // Keep tasks and notifications up to date on every page
+  useEffect(listenForChanges, []);
 
   if (isSales && !isPathAllowedForSalesRole(pathname)) return <Navigate to={FOLLOW_UPS_PATH} replace />;
 

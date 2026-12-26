@@ -938,8 +938,12 @@ begin
         v_old := coalesce(v_old, '{}'::jsonb) || jsonb_build_object('team_member_ids', (
           select coalesce(jsonb_agg(team_member_id), '[]'::jsonb) from public.dc_task_assignees
           where task_id = v_id));
+        -- Who stays on the task is not taken off, so nobody hears again that they got it
         if p_action = 'restore' or p_payload->>'mode' = 'replace' then
-          delete from public.dc_task_assignees where task_id = v_id;
+          delete from public.dc_task_assignees
+          where task_id = v_id
+            and not case when p_action = 'restore' then v_new->'team_member_ids'
+                         else jsonb_build_array(p_payload->>'team_member_id') end ? team_member_id::text;
         end if;
         for v_person in
           select value::uuid from jsonb_array_elements_text(
@@ -1857,6 +1861,358 @@ begin
 end;
 $$;
 
+-- Notifications
+
+-- Each of these writes rows only for the people involved, and never for the person who did it. Who may not open the
+-- task, lead, plan or shoot does not see the row (file 3). A notification that fails is logged and never stops what
+-- people save
+
+-- A comment: the people named in it, and the author of the comment it answers. A change tells only people who were
+-- added. A deleted comment takes its notifications with it
+create or replace function public.dc_notify_comment()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.deleted_at is not null then
+    delete from public.dc_notifications where comment_id = new.id;
+    return null;
+  end if;
+
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, task_id, comment_id)
+  select m.id, 'mention', new.author_team_member_id, new.author_client_id, new.task_id, new.id
+  from public.dc_team_members m
+  where m.id = any (new.mentioned_team_member_ids)
+    and (tg_op = 'INSERT' or not m.id = any (old.mentioned_team_member_ids))
+    and m.id is distinct from new.author_team_member_id
+    and m.id is distinct from public.dc_current_team_member_id()
+  on conflict do nothing;
+
+  -- Who is already told that they are mentioned gets no second row: the table allows one for each comment and person
+  if tg_op = 'INSERT' then
+    insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, task_id, comment_id)
+    select p.author_team_member_id, 'reply', new.author_team_member_id, new.author_client_id, new.task_id, new.id
+    from public.dc_task_comments p
+    where p.id = new.parent_comment_id
+      and p.author_team_member_id is not null
+      and p.author_team_member_id is distinct from new.author_team_member_id
+    on conflict do nothing;
+  end if;
+  return null;
+exception when others then
+  raise warning 'A notification about a comment failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- A new person on an open task
+create or replace function public.dc_notify_assignee()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+begin
+  if v_actor is null or new.team_member_id = v_actor then
+    return null;
+  end if;
+
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, task_id)
+  select new.team_member_id, 'task_assigned', v_actor, t.id
+  from public.dc_tasks t
+  where t.id = new.task_id and t.status not in ('done', 'cancelled')
+  on conflict do nothing;
+  return null;
+exception when others then
+  raise warning 'A notification about a new assignee failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- A task that goes to review, is blocked, or was the last one that others waited for
+create or replace function public.dc_notify_task_status()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+begin
+  if v_actor is null then
+    return null;
+  end if;
+
+  -- The reviewer, also a new one while the task is in review
+  if new.status = 'in_review'
+    and (old.status, old.reviewer_id) is distinct from (new.status, new.reviewer_id)
+    and new.reviewer_id is distinct from v_actor then
+    insert into public.dc_notifications (recipient_id, type, actor_team_member_id, task_id)
+    select new.reviewer_id, 'review_requested', v_actor, new.id
+    where new.reviewer_id is not null
+    on conflict do nothing;
+  end if;
+
+  -- Those who can help: who raised the task, its reviewer and the manager of its project
+  if new.status = 'blocked' and old.status <> 'blocked' then
+    insert into public.dc_notifications (recipient_id, type, actor_team_member_id, task_id, text)
+    select helper.id, 'task_blocked', v_actor, new.id, new.blocked_reason
+    from (
+      select new.created_by_team_member_id as id
+      union select new.reviewer_id
+      union select manager_id from public.dc_sm_projects where id = new.sm_project_id
+      union select manager_id from public.dc_dev_projects where id = new.dev_project_id
+      union select manager_id from public.dc_other_projects where id = new.other_project_id
+    ) helper
+    where helper.id is not null and helper.id <> v_actor
+    on conflict do nothing;
+  end if;
+
+  -- The people of each open task that waited only for this one
+  if new.status in ('done', 'cancelled') and old.status not in ('done', 'cancelled') then
+    insert into public.dc_notifications (recipient_id, type, task_id)
+    select a.team_member_id, 'task_unblocked', t.id
+    from public.dc_task_dependencies d
+    join public.dc_tasks t on t.id = d.task_id and t.status not in ('done', 'cancelled')
+    join public.dc_task_assignees a on a.task_id = t.id and a.team_member_id <> v_actor
+    where d.depends_on_id = new.id
+      and not exists (
+        select 1
+        from public.dc_task_dependencies other
+        join public.dc_tasks blocker on blocker.id = other.depends_on_id
+        where other.task_id = t.id and blocker.status not in ('done', 'cancelled')
+      )
+    on conflict do nothing;
+  end if;
+  return null;
+exception when others then
+  raise warning 'A notification about a task failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- A reviewer asks for changes. The reason is only in the history of the task, so this reads it there
+create or replace function public.dc_notify_changes_requested()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, task_id, text)
+  select a.team_member_id, 'changes_requested', new.actor_id, new.task_id, new.new_value
+  from public.dc_task_assignees a
+  where a.task_id = new.task_id and a.team_member_id is distinct from new.actor_id
+  on conflict do nothing;
+  return null;
+exception when others then
+  raise warning 'A notification about asked changes failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- Leads with a new owner. Many leads from the same person are one row that counts them. A long import comes in
+-- several requests, so leads of the next minutes join the row as long as it is not read
+create or replace function public.dc_notify_lead_owners()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+  v_lead_ids uuid[];
+  v_given record;
+begin
+  if tg_op = 'INSERT' then
+    select array_agg(id) into v_lead_ids from new_rows;
+  else
+    select array_agg(n.id) into v_lead_ids
+    from new_rows n
+    join old_rows o on o.id = n.id
+    where n.owner_id is distinct from o.owner_id;
+  end if;
+
+  for v_given in
+    select owner_id, count(*)::int as leads, min(id::text)::uuid as first_id
+    from new_rows
+    where id = any (v_lead_ids) and owner_id is distinct from v_actor and owner_id is not null and deleted_at is null
+    group by owner_id
+  loop
+    -- One at a time, so two requests at the same moment do not both start a row
+    perform pg_advisory_xact_lock(hashtext('dc_notify_lead_owners'));
+
+    update public.dc_notifications n
+    set count = n.count + v_given.leads, lead_id = null, created_at = now()
+    where n.id = (
+      select id from public.dc_notifications
+      where recipient_id = v_given.owner_id
+        and type = 'lead_assigned'
+        and actor_team_member_id is not distinct from v_actor
+        and read_at is null
+        and created_at > now() - interval '10 minutes'
+      order by created_at desc
+      limit 1
+    );
+    if not found then
+      insert into public.dc_notifications (recipient_id, type, actor_team_member_id, lead_id, count)
+      values (v_given.owner_id, 'lead_assigned', v_actor, case when v_given.leads = 1 then v_given.first_id end, v_given.leads);
+    end if;
+  end loop;
+  return null;
+exception when others then
+  raise warning 'A notification about leads failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- Tasks that are due today, for the people who do them. Runs each morning (see the end of this file)
+create or replace function public.dc_notify_due_tasks()
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.dc_notifications (recipient_id, type, task_id)
+  select a.team_member_id, 'task_due', t.id
+  from public.dc_tasks t
+  join public.dc_task_assignees a on a.task_id = t.id
+  where (t.due_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date
+    and t.status not in ('in_review', 'done', 'cancelled');
+$$;
+
+-- A new manager or shoot incharge of a production plan
+create or replace function public.dc_notify_plan_role()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+begin
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, production_plan_id)
+  select person.id, 'plan_assigned', v_actor, new.id
+  from (select new.manager_id as id union select new.shoot_incharge_id) person
+  where person.id <> v_actor
+    and person.id is distinct from old.manager_id
+    and person.id is distinct from old.shoot_incharge_id;
+  return null;
+exception when others then
+  raise warning 'A notification about a plan failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- A new person on the team of a production plan. Every admin is put on every plan, so they are not told
+create or replace function public.dc_notify_plan_member()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+begin
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, production_plan_id)
+  select m.id, 'plan_assigned', v_actor, new.production_plan_id
+  from public.dc_team_members m
+  where m.id = new.member_id and m.id <> v_actor and m.team_role <> 'admin';
+  return null;
+exception when others then
+  raise warning 'A notification about a plan failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- Content of a production plan that was rejected, or the last approval that the whole plan waited for.
+-- For the manager, the shoot incharge and the team of the plan, without the admins who are on every plan
+create or replace function public.dc_notify_plan_approvals()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+  v_client uuid := public.dc_current_profile_client_id();
+  v_old text[] := array[old.manager_approval, old.shoot_incharge_approval, old.client_approval];
+  v_new text[] := array[new.manager_approval, new.shoot_incharge_approval, new.client_approval];
+  v_type text;
+begin
+  if cardinality(array_positions(v_new, 'rejected')) > cardinality(array_positions(v_old, 'rejected')) then
+    v_type := 'content_rejected';
+  elsif 'approved' = all (v_new) and not 'approved' = all (v_old) and not exists (
+    select 1
+    from public.dc_production_plan_items i
+    where i.production_plan_id = new.production_plan_id
+      and not 'approved' = all (array[i.manager_approval, i.shoot_incharge_approval, i.client_approval])
+  ) then
+    v_type := 'plan_approved';
+  end if;
+  if v_type is null or coalesce(v_actor, v_client) is null then
+    return null;
+  end if;
+
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, production_plan_id, text)
+  select person.id, v_type, v_actor, v_client, new.production_plan_id, case when v_type = 'content_rejected' then new.item_name end
+  from (
+    select manager_id as id from public.dc_production_plans where id = new.production_plan_id
+    union select shoot_incharge_id from public.dc_production_plans where id = new.production_plan_id
+    union
+    select s.member_id
+    from public.dc_production_plan_team_members s
+    join public.dc_team_members m on m.id = s.member_id and m.team_role <> 'admin'
+    where s.production_plan_id = new.production_plan_id and s.ended_at is null
+  ) person
+  where person.id is not null and person.id is distinct from v_actor;
+  return null;
+exception when others then
+  raise warning 'A notification about plan content failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
+-- A shoot that is booked, moved or cancelled: the admins and managers, and the shoot incharge of its plan
+create or replace function public.dc_notify_shoot()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+  v_client uuid := public.dc_current_profile_client_id();
+  v_type text;
+begin
+  if tg_op = 'INSERT' then
+    v_type := 'shoot_booked';
+  elsif new.status = 'cancelled' and old.status <> 'cancelled' then
+    v_type := 'shoot_cancelled';
+  elsif (new.shoot_date, new.start_time, new.end_time) is distinct from (old.shoot_date, old.start_time, old.end_time) then
+    v_type := 'shoot_moved';
+  end if;
+  if v_type is null or coalesce(v_actor, v_client) is null then
+    return null;
+  end if;
+
+  insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, shoot_booking_id)
+  select m.id, v_type, v_actor, v_client, new.id
+  from public.dc_team_members m
+  where m.id is distinct from v_actor
+    and (m.team_role in ('admin', 'manager')
+      or m.id = (select shoot_incharge_id from public.dc_production_plans where id = new.production_plan_id));
+  return null;
+exception when others then
+  raise warning 'A notification about a shoot failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
 -- Every table
 
 -- Keep updated_at current
@@ -1911,16 +2267,26 @@ create trigger guard_assigned_work before update on public.dc_production_plans
   for each row execute function public.dc_guard_assigned_work();
 create trigger set_updated_at before update on public.dc_production_plans
   for each row execute function public.dc_handle_updated_at();
+create trigger notify_plan_role after insert or update of manager_id, shoot_incharge_id on public.dc_production_plans
+  for each row execute function public.dc_notify_plan_role();
 create trigger set_updated_at before update on public.dc_production_plan_team_members
   for each row execute function public.dc_handle_updated_at();
+create trigger notify_plan_member after insert on public.dc_production_plan_team_members
+  for each row execute function public.dc_notify_plan_member();
 create trigger set_updated_at before update on public.dc_posts
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_plan_item_approvals before insert or update on public.dc_production_plan_items
   for each row execute function public.dc_guard_plan_item_approvals();
 create trigger set_updated_at before update on public.dc_production_plan_items
   for each row execute function public.dc_handle_updated_at();
+create trigger notify_plan_approvals
+  after update of manager_approval, shoot_incharge_approval, client_approval on public.dc_production_plan_items
+  for each row execute function public.dc_notify_plan_approvals();
 create trigger set_updated_at before update on public.dc_shoot_bookings
   for each row execute function public.dc_handle_updated_at();
+create trigger notify_shoot
+  after insert or update of status, shoot_date, start_time, end_time on public.dc_shoot_bookings
+  for each row execute function public.dc_notify_shoot();
 create trigger guard_task_workflow before update on public.dc_tasks
   for each row execute function public.dc_guard_task_workflow();
 create trigger inherit_task_project before insert on public.dc_tasks
@@ -1936,12 +2302,27 @@ create trigger set_task_completed_at before insert or update of status on public
   for each row execute function public.dc_set_task_completed_at();
 create trigger set_updated_at before update on public.dc_tasks
   for each row execute function public.dc_handle_updated_at();
+create trigger notify_task_status after update of status, reviewer_id on public.dc_tasks
+  for each row execute function public.dc_notify_task_status();
+create trigger notify_assignee after insert on public.dc_task_assignees
+  for each row execute function public.dc_notify_assignee();
+create trigger notify_comment after insert or update of mentioned_team_member_ids, deleted_at on public.dc_task_comments
+  for each row execute function public.dc_notify_comment();
+create trigger notify_changes_requested after insert on public.dc_task_activity
+  for each row when (new.action = 'request_changes' and new.field = 'note')
+  execute function public.dc_notify_changes_requested();
 create trigger set_updated_at before update on public.dc_team_todos
   for each row execute function public.dc_handle_updated_at();
 create trigger leads_after_write after insert or delete or update on public.dc_leads
   for each row execute function public.dc_leads_after_write();
 create trigger leads_before_write before insert or update on public.dc_leads
   for each row execute function public.dc_leads_before_write();
+create trigger notify_new_leads after insert on public.dc_leads
+  referencing new table as new_rows
+  for each statement execute function public.dc_notify_lead_owners();
+create trigger notify_lead_owners after update on public.dc_leads
+  referencing old table as old_rows new table as new_rows
+  for each statement execute function public.dc_notify_lead_owners();
 create trigger set_updated_at before update on public.dc_leads
   for each row execute function public.dc_handle_updated_at();
 create trigger lead_notes_after_write after insert or update on public.dc_lead_notes
@@ -2000,3 +2381,9 @@ create trigger set_updated_at before update on public.dc_growth_organic_accounts
   for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_growth_organic_profiles
   for each row execute function public.dc_handle_updated_at();
+
+-- Timed jobs
+
+-- Every day at 09:00 in India, which is 03:30 UTC: tell people what is due today
+create extension if not exists pg_cron with schema pg_catalog;
+select cron.schedule('dc_notify_due_tasks', '30 3 * * *', 'select public.dc_notify_due_tasks()');

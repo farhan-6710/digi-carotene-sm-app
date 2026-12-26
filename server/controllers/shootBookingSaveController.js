@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { findSlotProblem, getBusySlots, hasShootStarted, isSlotTaken, SLOT_TAKEN, toClock } from "../lib/shootSlots";
 import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { io } from "../lib/socket";
 
 const TABLE = "dc_shoot_bookings";
 
@@ -45,6 +46,7 @@ export async function createShootBooking(req, res) {
   });
   if (isSlotTaken(error)) return res.status(409).json(SLOT_TAKEN);
   if (error) throw error;
+  io.emit("notifications-changed");
   res.status(201).json({ success: true });
 }
 
@@ -85,5 +87,6 @@ export async function updateShootBooking(req, res) {
   if (isSlotTaken(error)) return res.status(409).json(SLOT_TAKEN);
   if (error) throw error;
   if (!data.length) return res.status(404).json(NOT_FOUND);
+  io.emit("notifications-changed");
   res.json({ success: true });
 }

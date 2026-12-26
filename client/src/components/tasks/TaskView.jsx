@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RecordColumns } from "@/components/shared/RecordColumns";
 import { SubtasksSection } from "@/components/tasks/SubtasksSection";
@@ -13,7 +11,6 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useIsWideScreen } from "@/hooks/tasks/useIsWideScreen";
 import { useMemberName } from "@/hooks/tasks/useMemberName";
 import { useQuickTaskEdit } from "@/hooks/tasks/useQuickTaskEdit";
-import { listenForTaskChanges } from "@/lib/socket";
 import { canEditTaskAccess, canEditTaskChecklist } from "@/utils/tasks/taskAccessUtils";
 
 // An open task. The page on a wide screen shows the work and the comments on the left and the facts on the right.
@@ -26,9 +23,6 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
   const canEdit = canEditTaskAccess({ task, teamRole, teamMemberId });
   const canEditParts = canEditTaskChecklist({ task, teamRole, teamMemberId });
   const openEditForm = () => onOpenForm({ task });
-
-  // Load the task and its comments again when someone else changes them
-  useEffect(listenForTaskChanges, []);
 
   // A part that shows nothing leaves no gap
   const work = (

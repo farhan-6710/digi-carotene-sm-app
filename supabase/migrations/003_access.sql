@@ -414,6 +414,20 @@ create policy "Growth organic posts metrics by profile" on public.dc_growth_orga
 create policy "Growth organic daily followers by profile" on public.dc_growth_organic_daily_followers for all to authenticated
   using (account_id in (select id from public.dc_growth_organic_profiles));
 
+-- dc_notifications
+create policy "Team read own notifications" on public.dc_notifications for select to authenticated
+  using (recipient_id = (select public.dc_current_team_member_id())
+    and case
+      when task_id is not null then public.dc_can_see_task(task_id)
+      when lead_id is not null then public.dc_crm_can_view_lead(lead_id)
+      when production_plan_id is not null then
+        (select public.dc_current_team_role()) = 'admin' or production_plan_id in (select public.dc_my_plan_ids())
+      when shoot_booking_id is not null then (select public.dc_is_delivery_team())
+      else (select public.dc_is_crm_user())
+    end);
+create policy "Team mark own notifications as read" on public.dc_notifications for update to authenticated
+  using (recipient_id = (select public.dc_current_team_member_id()));
+
 -- dc_audit_log
 create policy "CRM read audit log" on public.dc_audit_log for select to authenticated
   using ((select public.dc_is_crm_admin())
@@ -476,6 +490,9 @@ grant select, insert, update, delete on
   public.dc_growth_organic_daily_followers,
   public.dc_audit_log
 to authenticated;
+-- Only triggers and the morning job write notifications. A person can change nothing but the time they read one
+revoke all on public.dc_notifications from anon, authenticated;
+grant select, update (read_at) on public.dc_notifications to authenticated;
 grant usage on sequence public.dc_task_key_seq to authenticated;
 
 -- Which functions may be called from outside. Without this, everyone could call every function
@@ -534,6 +551,16 @@ revoke execute on function
   public.dc_move_child_tasks,
   public.dc_my_plan_ids,
   public.dc_my_project_ids,
+  public.dc_notify_assignee,
+  public.dc_notify_changes_requested,
+  public.dc_notify_comment,
+  public.dc_notify_due_tasks,
+  public.dc_notify_lead_owners,
+  public.dc_notify_plan_approvals,
+  public.dc_notify_plan_member,
+  public.dc_notify_plan_role,
+  public.dc_notify_shoot,
+  public.dc_notify_task_status,
   public.dc_set_task_completed_at,
   public.submit_website_lead,
   public.dc_task_add_dependency,

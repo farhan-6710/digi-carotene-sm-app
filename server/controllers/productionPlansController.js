@@ -3,6 +3,7 @@ import { getAllRows } from "../lib/getAllRows";
 import { saveAdminsOnPlan } from "../lib/planAdmins";
 import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/planColumns";
 import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/planContentColumns";
+import { io } from "../lib/socket";
 
 const TABLE = "dc_production_plans";
 
@@ -47,6 +48,7 @@ export async function createProductionPlan(req, res) {
   const { supabase } = res.locals;
   const { data } = await supabase.from(TABLE).insert(toPlanColumns(req.body)).select("id").single().throwOnError();
   await saveAdminsOnPlan(supabase, data.id, req.body);
+  io.emit("notifications-changed");
   res.status(201).json(data);
 }
 
@@ -65,6 +67,7 @@ export async function updateProductionPlan(req, res) {
     .throwOnError();
   if (!data.length) return res.status(404).json(PLAN_NOT_FOUND);
   await saveAdminsOnPlan(supabase, id, req.body);
+  io.emit("notifications-changed");
   res.json({ success: true });
 }
 

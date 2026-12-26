@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { countUnread, filterByTab, getSentText, getTargetName, groupByDay } from "@/utils/notifications/notificationUtils";
+import { countUnread, filterByTab, getSentText, getTargetName, getTargetPath, groupByDay } from "@/utils/notifications/notificationUtils";
 
 const NOW = new Date(2026, 11, 24, 10, 0);
 const at = (id, type, day, hour, read_at = null) => ({ id, type, read_at, created_at: new Date(2026, 11, day, hour).toISOString() });
@@ -23,6 +23,22 @@ test("each tab shows its own kinds, and All shows every one", () => {
 test("many leads at once are one notification with their number", () => {
   expect(getTargetName({ target: { type: "leads" }, count: 12 })).toBe("12 leads");
   expect(getTargetName({ target: { type: "task", key: "DC-12", label: "Reel" }, count: 1 })).toBe("Reel");
+});
+
+test("a shoot is named after its client, day and time", () => {
+  const target = { type: "shoot", label: "Acme", shoot_date: `${new Date().getFullYear()}-12-28`, start_time: "10:00" };
+  expect(getTargetName({ target, count: 1 })).toMatch(/^Acme, \w{3}, Dec 28, 10:00 AM$/);
+});
+
+test("a notification opens its task, at the comments for a mention or reply, its lead or plan, or the list of shoots or leads", () => {
+  const task = { type: "task", id: "t1", key: "DC-12" };
+  expect(getTargetPath({ type: "task_blocked", target: task })).toBe("/team-portal/tasks/DC-12");
+  expect(getTargetPath({ type: "mention", target: task })).toBe("/team-portal/tasks/DC-12#comments");
+  expect(getTargetPath({ type: "reply", target: task })).toBe("/team-portal/tasks/DC-12#comments");
+  expect(getTargetPath({ type: "lead_assigned", target: { type: "lead", id: "l1" } })).toBe("/team-portal/leads/l1");
+  expect(getTargetPath({ type: "lead_assigned", target: { type: "leads" } })).toBe("/team-portal/leads");
+  expect(getTargetPath({ type: "plan_approved", target: { type: "plan", id: "p1" } })).toBe("/team-portal/plans/p1");
+  expect(getTargetPath({ type: "shoot_booked", target: { type: "shoot", id: "s1" } })).toBe("/team-portal/shoots");
 });
 
 test("the time is relative, and after a week the day", () => {
