@@ -1,5 +1,7 @@
 import { cleanText } from "../lib/cleanText";
+import { sendInBackground } from "../lib/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
+import { emailCancelledMeeting } from "../lib/sendMeetingInvites";
 
 // The table of each kind of activity, and the status that means done
 const KINDS = {
@@ -80,14 +82,17 @@ export async function updateLeadActivityStatus(req, res) {
   res.json({ success: true });
 }
 
-// Delete an activity
+// Delete an activity. The attendees of a meeting that is still to come get an email
 export async function deleteLeadActivity(req, res) {
-  const { data } = await res.locals.supabase
+  const { supabase } = res.locals;
+  const isMeeting = req.params.kind === "meeting";
+  const { data } = await supabase
     .from(KINDS[req.params.kind].table)
     .delete()
     .eq("id", req.params.id)
-    .select("id")
+    .select(isMeeting ? "title, status, from_date, from_time, to_date, to_time, attendee_ids" : "id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
+  if (isMeeting) sendInBackground(() => emailCancelledMeeting(supabase, data[0]));
   res.json({ success: true });
 }

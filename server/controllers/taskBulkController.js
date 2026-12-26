@@ -1,5 +1,6 @@
 import { isIdList } from "../lib/checkId";
 import { io } from "../lib/socket";
+import { emailChangesRequested, emailNewAssignees, emailReviewers } from "../lib/taskEmails";
 
 // What each action needs. "restore" puts back the values that an earlier change answered as `previous`
 const VALUES = {
@@ -24,6 +25,21 @@ const isObject = (value) => value !== null && typeof value === "object" && !Arra
 const pick = (values, names) =>
   Object.fromEntries(names.filter((name) => values[name] !== undefined).map((name) => [name, values[name]]));
 
+// Email the people that a change of many tasks is for. An undo ("restore") emails nobody
+function emailBulkChange(locals, action, values, savedResults) {
+  const findIds = (results) => results.map((result) => result.task_id);
+  if (action === "status" && values.action === "send_for_review") emailReviewers(locals, findIds(savedResults));
+  if (action === "status" && values.action === "request_changes") emailChangesRequested(locals, findIds(savedResults));
+  if (action === "reviewer") {
+    const isNew = ({ previous }) => previous.reviewer_id !== values.reviewer_id;
+    emailReviewers(locals, findIds(savedResults.filter(isNew)));
+  }
+  if (action === "assignee") {
+    const isNew = ({ previous }) => !previous.team_member_ids.includes(values.team_member_id);
+    emailNewAssignees(locals, findIds(savedResults.filter(isNew)), [values.team_member_id]);
+  }
+}
+
 // Change many tasks at once: { ids, action, values }. The database checks every task as if it were changed alone.
 // Answers one { task_id, ok, error, previous } per task
 export async function updateTasksInBulk(req, res) {
@@ -45,6 +61,7 @@ export async function updateTasksInBulk(req, res) {
     .rpc("dc_task_bulk", { p_task_ids: ids, p_action: action, p_payload: newValues })
     .throwOnError();
   if (data.some((result) => result.ok)) io.emit("tasks-changed");
+  emailBulkChange(res.locals, action, newValues, data.filter((result) => result.ok));
 
   // Log a raw database text, and send one that people understand
   const results = data.map((result) => {

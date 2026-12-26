@@ -1,6 +1,7 @@
 import { buildCalendarFile } from "./calendarFile";
 import { cleanEmail } from "./cleanText";
 import { formatDay } from "./dates";
+import { isPastInIndia } from "./indiaTime";
 import { escapeHtml, sendEmail } from "./sendEmail";
 
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
@@ -60,4 +61,26 @@ export async function sendMeetingInvites(supabase, meeting, { isChanged = false 
     invite_error = "Something went wrong.";
   }
   return { invites_sent, invites_failed: emails.length - invites_sent, invite_error };
+}
+
+// Email the attendees that a meeting was deleted, unless it was done or is over. Call it inside sendInBackground
+export async function emailCancelledMeeting(supabase, meeting) {
+  const { title, status, from_date, from_time, to_date, to_time, attendee_ids } = meeting;
+  if (status === "completed" || isPastInIndia({ date: to_date, time: to_time }) || !attendee_ids.length) return;
+
+  const subject = `Meeting cancelled: ${title}`;
+  const html = `<p>This meeting will not take place.</p>
+<p><strong>${escapeHtml(title)}</strong></p>
+<p>From: ${formatDay(from_date)}, ${from_time} (India time)<br>
+To: ${formatDay(to_date)}, ${to_time} (India time)</p>
+<p>Please remove it from your calendar.</p>`;
+
+  // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
+  for (const to of await getEmails(supabase, attendee_ids)) {
+    try {
+      await sendEmail({ to, subject, html });
+    } catch (error) {
+      if (error.isNoConnection) return; // sendEmail has logged why
+    }
+  }
 }

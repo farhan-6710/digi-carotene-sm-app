@@ -38,17 +38,17 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | Health Check Path | `/health` |
 | Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
-| Instances | 1. Live connections, and which Growth account is being loaded, are kept in memory |
+| Instances | 1. Live connections, which Growth account is being loaded, and who got a lead email in the last 10 minutes are kept in memory |
 | Environment | the values below ([where to get them](../README.md#keys)). Do not set `PORT`: Render does that |
 
 | Value on Render | Without it |
 |-----------------|------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | the server does not start |
-| `CLIENT_ORIGIN=https://digicarotene.in` | the browser blocks every request, and nobody can sign in |
+| `CLIENT_ORIGIN=https://digicarotene.in` | the browser blocks every request, and nobody can sign in. The buttons in emails open the first address |
 | `BUN_VERSION` (the local `bun --version`) | Render picks its own version |
 | `META_SYSTEM_USER_TOKEN` | no new Instagram, Facebook and Meta Ads numbers |
 | `GEMINI_API_KEY` | Pulse does not answer |
-| `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites and no reports by email |
+| `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites, email alerts and reports by email |
 | `GOOGLE_SERVICE_ACCOUNT_KEY` | no Google Ads |
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. So add no second free service to this workspace.

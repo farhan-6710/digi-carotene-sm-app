@@ -121,6 +121,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 - An admin or the manager of the project or plan copies a view-only link.
 - Notifications: one for each event, only to the people involved, live. Clients get none. Which ones, and who gets them: [ARCHITECTURE](./ARCHITECTURE.md#notifications).
+- Email alerts for the most important ones: tasks, reviews, mentions, new leads and approvals ([which ones](./ARCHITECTURE.md#emails)).
 
 ## Out of scope (V1)
 

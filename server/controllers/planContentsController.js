@@ -1,4 +1,6 @@
+import { emailPlanApprovals } from "../lib/approvalEmails";
 import { isId, isIdList } from "../lib/checkId";
+import { sendInBackground } from "../lib/emailTeam";
 import { PLAN_NOT_FOUND } from "../lib/planColumns";
 import {
   CONTENT_COLUMNS,
@@ -58,6 +60,7 @@ export async function updatePlanContent(req, res) {
     .throwOnError();
   if (!data) return res.status(404).json(CONTENT_NOT_FOUND);
   io.emit("notifications-changed");
+  sendInBackground(() => emailPlanApprovals(res.locals, saved, data));
   res.json(data);
 }
 

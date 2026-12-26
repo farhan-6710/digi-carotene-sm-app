@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { io } from "../lib/socket";
 import { findDueProblem } from "../lib/taskColumns";
+import { emailChangesRequested, emailReviewers } from "../lib/taskEmails";
 
 const ACTIONS = [
   "start", "send_for_review", "approve", "request_changes", "complete", "resume",
@@ -33,6 +34,8 @@ export async function updateTaskStatus(req, res) {
   }
   if (error) throw error;
   io.emit("tasks-changed");
+  if (action === "send_for_review") emailReviewers(res.locals, [req.params.id]);
+  if (action === "request_changes") emailChangesRequested(res.locals, [req.params.id]);
   res.json({ success: true });
 }
 

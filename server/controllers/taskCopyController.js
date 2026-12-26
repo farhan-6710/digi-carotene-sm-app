@@ -2,6 +2,7 @@ import { insertTask } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 import { toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
+import { emailNewAssignees } from "../lib/taskEmails";
 
 const COLUMNS = `id, title, description, priority, type, client_visible, due_at, due_has_time,
   sm_project_id, dev_project_id, other_project_id,
@@ -44,6 +45,7 @@ export async function copyTask(req, res) {
 
   // One after the other, so they keep their order. The copy is there already, so a failure does not stop the rest
   let failed_subtasks = 0;
+  let copiedAssigneeIds = assignee_ids;
   for (const subtask of subtasks) {
     // A subtask without a teammate goes to the person who makes the copy. The database copies client_visible
     const ids = findAssigneeIds(subtask);
@@ -55,11 +57,13 @@ export async function copyTask(req, res) {
     };
     try {
       await insertTask(supabase, subtaskColumns, subtaskPeople);
+      copiedAssigneeIds = [...copiedAssigneeIds, ...subtaskPeople.assignee_ids];
     } catch (error) {
       console.error(`Copying a subtask failed: ${error.message}`);
       failed_subtasks += 1;
     }
   }
   io.emit("tasks-changed");
+  emailNewAssignees(res.locals, [copy.id], copiedAssigneeIds); // one email each, also for who is on several
   res.status(201).json({ ...copy, failed_subtasks });
 }

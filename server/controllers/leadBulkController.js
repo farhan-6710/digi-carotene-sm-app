@@ -1,6 +1,7 @@
 import { isId, isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
+import { emailNewOwners } from "../lib/leadEmails";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
 import { io } from "../lib/socket";
 
@@ -55,6 +56,9 @@ export async function updateLeadsInBulk(req, res) {
       p_lost_reason: lost_reason ?? null,
     })
     .throwOnError();
-  if (action === "owner") io.emit("notifications-changed");
+  if (action === "owner") {
+    io.emit("notifications-changed");
+    if (data > 0) emailNewOwners(res.locals, [value], `gave you ${data} ${data === 1 ? "lead" : "leads"}`);
+  }
   res.json({ changed: data });
 }

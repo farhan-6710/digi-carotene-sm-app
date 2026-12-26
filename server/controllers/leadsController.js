@@ -3,6 +3,7 @@ import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
+import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
 import { io } from "../lib/socket";
 
@@ -60,7 +61,9 @@ export async function updateLeadOwner(req, res) {
   const { owner_id } = req.body;
   if (!isId(owner_id)) return res.status(400).json({ error: "Pick an owner from the list." });
 
-  const { data } = await res.locals.supabase
+  const { supabase } = res.locals;
+  const before = await getLeadBefore(supabase, req.params.id);
+  const { data } = await supabase
     .from("dc_leads")
     .update({ owner_id })
     .eq("id", req.params.id)
@@ -68,5 +71,6 @@ export async function updateLeadOwner(req, res) {
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
   io.emit("notifications-changed");
+  if (before && before.owner_id !== owner_id) emailNewOwner(res.locals, owner_id, before);
   res.json({ success: true });
 }

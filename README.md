@@ -52,7 +52,7 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
 | `BUN_VERSION` | Render | the Bun version Render installs | `bun --version` on your computer |
 | `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
-| `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
+| `RESEND_API_KEY` | `server/.env` | meeting invites, email alerts and Growth reports | Resend → API Keys, with sending access |
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
@@ -82,6 +82,7 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 | `client/` | `bun run dev` | the app at http://localhost:5173 |
 | `client/` | `bun run build` | build to `client/dist/` |
 | `server/` | `bun run dev` | the server at http://localhost:4000, with `server/.env`; restarts after a change |
+| `server/` | `bun run test-email you@example.com` | sends one test alert, with `server/.env` |
 | `server/` | `bun run start` | the server as on the host, which sets the values itself |
 | both | `bun run lint`, `bun run test` | checks. They need no `.env` |
 

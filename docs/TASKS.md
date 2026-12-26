@@ -39,8 +39,9 @@ Ideas that are not decided: make a plan a group of posts, and let a client write
 ## 3. Email alerts
 
 - [x] Meeting invites and changes, the growth report, client portal invites
-- [ ] Email when a meeting is deleted
-- [ ] Emails for tasks, mentions, leads and approvals
+- [x] Email when a meeting is deleted
+- [x] Emails for tasks, mentions, leads and approvals ([which ones](./ARCHITECTURE.md#emails))
+- [ ] Deploy, then check one alert on the live site
 - [ ] Daily summary or reminders. The owner decides first how: a timed email runs without a signed-in user, and [RULES](./RULES.md#server) forbid the service role key
 
 ## 4. Notifications

@@ -1,5 +1,6 @@
 import { isFilled } from "../lib/isFilled";
 import { findLeadProblem, toLeadColumns } from "../lib/leadColumns";
+import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
 import { isOpenStage } from "../lib/leadStages";
 import { saveNextFollowUp } from "../lib/saveNextFollowUp";
 import { io } from "../lib/socket";
@@ -42,6 +43,7 @@ export async function createLead(req, res) {
     .single()
     .throwOnError();
   io.emit("notifications-changed");
+  emailNewOwner(res.locals, req.body.owner_id, lead);
   const not_saved = await saveRest(supabase, lead.id, req.body);
   res.status(201).json({ ...lead, not_saved });
 }
@@ -52,6 +54,8 @@ export async function updateLead(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
+  const { owner_id } = req.body; // the form sends it only when it changed
+  const before = owner_id ? await getLeadBefore(supabase, req.params.id) : null;
   const { data } = await supabase
     .from("dc_leads")
     .update(toLeadColumns(req.body))
@@ -62,6 +66,7 @@ export async function updateLead(req, res) {
 
   const [lead] = data;
   io.emit("notifications-changed");
+  if (before && before.owner_id !== owner_id) emailNewOwner(res.locals, owner_id, lead);
   const not_saved = await saveRest(supabase, lead.id, { ...req.body, first_note: undefined });
   res.json({ ...lead, not_saved });
 }

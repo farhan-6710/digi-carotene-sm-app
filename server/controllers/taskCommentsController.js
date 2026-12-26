@@ -1,4 +1,5 @@
 import { isId, isIdList } from "../lib/checkId";
+import { emailAboutComment, emailNewMentions, getMentions } from "../lib/commentEmails";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { getClientId, getTeamMemberId } from "../lib/signedInUser";
@@ -49,16 +50,18 @@ export async function createTaskComment(req, res) {
   if (!task) return res.status(404).json({ error: "Task not found." });
 
   // Replies are one level deep: a reply belongs to a comment of this task that is not a reply itself
+  let repliedToId = null;
   if (parent_comment_id) {
     const { data: parent } = await supabase
       .from("dc_task_comments")
-      .select("id")
+      .select("id, author_team_member_id")
       .eq("id", parent_comment_id)
       .eq("task_id", task_id)
       .is("parent_comment_id", null)
       .maybeSingle()
       .throwOnError();
     if (!parent) return res.status(404).json(NOT_FOUND);
+    repliedToId = parent.author_team_member_id;
   }
 
   const { data } = await supabase
@@ -76,6 +79,7 @@ export async function createTaskComment(req, res) {
     .single()
     .throwOnError();
   io.emit("tasks-changed");
+  emailAboutComment(res.locals, task_id, mentioned_team_member_ids, repliedToId);
   res.status(201).json(data);
 }
 
@@ -85,6 +89,7 @@ export async function updateTaskComment(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { body, mentioned_team_member_ids, mentioned_client_ids } = req.body;
+  const before = await getMentions(res.locals.supabase, req.params.id);
   const { data } = await res.locals.supabase
     .from("dc_task_comments")
     .update({ body: body.trim(), mentioned_team_member_ids, mentioned_client_ids, edited_at: new Date().toISOString() })
@@ -95,6 +100,7 @@ export async function updateTaskComment(req, res) {
     .throwOnError();
   if (!data) return res.status(404).json(NOT_FOUND);
   io.emit("tasks-changed");
+  emailNewMentions(res.locals, before, mentioned_team_member_ids);
   res.json(data);
 }
 

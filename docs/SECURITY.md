@@ -105,6 +105,7 @@ All policies are in `supabase/migrations/003_access.sql`.
 - **Keys** never reach the browser, a log or an error text. The Meta and Google keys can read every client's account, so the server first finds the account with the person's own login and takes its id from that row, never from the browser.
 - **Pulse** only reads, always as the signed-in user, so it tells nobody more than the pages do. The model, the instructions and the tools come from the server.
 - **Emails:** a portal invite goes to the email in the client's row and a meeting invite to addresses in `dc_team_members`, never to an address from the browser. A client report goes to any address, so it needs `reports.read`, and only a real PDF is sent. Typed text is escaped.
+- **Email alerts** go only to addresses in `dc_team_members`, and only when the role of that person has the permission. A mention can reach someone who may not see the task, so emails about comments name only its key. No alert holds the text of a comment or a reason. After something a client did, the roles are not checked, because a client can't read them; those emails go only to the people of that task or plan.
 - **Share links:** the token is made once and opens only the fields of that page. Only an admin or the manager of the project or plan gets it.
 - **The live connection** (Socket.IO) takes only team members. Its messages have no content, and nobody can send through it.
 

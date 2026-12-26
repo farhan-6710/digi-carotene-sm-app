@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "bun --env-file=.env --watch index.js",
     "start": "bun index.js",
+    "test-email": "bun --env-file=.env test-email.js",
     "lint": "eslint .",
     "test": "vitest run"
   },

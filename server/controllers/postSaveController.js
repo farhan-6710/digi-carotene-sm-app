@@ -1,4 +1,6 @@
+import { emailPostApprovers } from "../lib/approvalEmails";
 import { isIdList } from "../lib/checkId";
+import { sendInBackground } from "../lib/emailTeam";
 import { dateInIndia, isPastInIndia, timeInIndia } from "../lib/indiaTime";
 import { findPostProject } from "../lib/ownProjects";
 import { createPostApproval } from "../lib/postApprovalRequest";
@@ -35,6 +37,7 @@ export async function createPost(req, res) {
   const isBackdated = isPastInIndia(post.toBePostedOn);
   if (!can(member, "posts.approve") && isBackdated && !post.sourceProductionPlanItemId) {
     await createPostApproval(supabase, { post, requesterId: member.id });
+    sendInBackground(() => emailPostApprovers(res.locals, post));
     return res.status(201).json({ needs_approval: true });
   }
 

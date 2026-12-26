@@ -180,3 +180,68 @@ test("after 20 meetings with attendees in 15 minutes the next one waits, but one
   expect(saves(calls)).toHaveLength(before);
   expect((await plan({ attendee_ids: [] })).statusCode).toBe(201);
 });
+
+describe("deleting a meeting", () => {
+  const COMING = { ...SAVED, status: "pending", from_date: "2099-12-31", to_date: "2099-12-31" };
+  const remove = (kind = "meeting") => send("DELETE", `/lead-activities/${kind}/${SAVED.id}`, { token });
+  const fakeDelete = (meeting) =>
+    fakeSupabase({ ...database(), "DELETE /rest/v1/dc_lead_meetings": [200, [meeting]], "DELETE /rest/v1/dc_lead_calls": [200, [meeting]] });
+  // Long enough for an email that should not be there
+  const waitABit = () => new Promise((resolve) => setTimeout(resolve, 50));
+
+  test("tells each attendee that it will not take place, with escaped text and no calendar file", async () => {
+    const emails = fakeEmail();
+    fakeDelete(COMING);
+    expect((await remove()).json()).toEqual({ success: true });
+    await vi.waitFor(() => expect(emails).toHaveLength(2));
+    expect(emails.map((email) => email.to[0].address)).toEqual(["asha@example.com", "ravi@example.com"]);
+    const [{ subject, html, attachments }] = emails;
+    expect(subject).toBe("Meeting cancelled: Pitch <b>& plan</b>");
+    expect(html).toContain("This meeting will not take place.");
+    expect(html).toContain("Pitch &lt;b&gt;&amp; plan&lt;/b&gt;");
+    expect(html).toContain("From: 31 Dec 2099, 11:00 AM (India time)");
+    expect(html).toContain("To: 31 Dec 2099, 11:30 AM (India time)");
+    expect(html).toContain("Please remove it from your calendar.");
+    expect(attachments).toBeUndefined();
+  });
+
+  test.each([
+    ["is completed", { status: "completed" }],
+    ["is over", { from_date: "2020-01-01", to_date: "2020-01-01" }],
+    ["has no attendees", { attendee_ids: [] }],
+  ])("sends nothing when it %s", async (_when, change) => {
+    const emails = fakeEmail();
+    const calls = fakeDelete({ ...COMING, ...change });
+    expect((await remove()).statusCode).toBe(200);
+    await waitABit();
+    expect(calls).toHaveLength(1);
+    expect(emails).toEqual([]);
+  });
+
+  test("sends nothing for a call, or for a meeting that was not deleted", async () => {
+    const emails = fakeEmail();
+    const calls = fakeDelete(COMING);
+    expect((await remove("call")).statusCode).toBe(200);
+    expect(new URL(calls[0].path, "http://supabase").searchParams.get("select")).toBe("id");
+    fakeSupabase({ "DELETE /rest/v1/dc_lead_meetings": [200, []] });
+    expect((await remove()).statusCode).toBe(404);
+    await waitABit();
+    expect(emails).toEqual([]);
+  });
+
+  test("one email that fails stops nothing, but without a connection only one is tried", async () => {
+    let emails = fakeEmail(() => {
+      throw emailError("EENVELOPE", "550 no such user");
+    });
+    fakeDelete(COMING);
+    expect((await remove()).json()).toEqual({ success: true });
+    await vi.waitFor(() => expect(emails).toHaveLength(2));
+
+    emails = fakeEmail(() => {
+      throw emailError("ETIMEDOUT");
+    });
+    expect((await remove()).json()).toEqual({ success: true });
+    await waitABit();
+    expect(emails).toHaveLength(1);
+  });
+});

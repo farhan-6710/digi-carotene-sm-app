@@ -3,6 +3,7 @@ import { insertTask, saveTaskPeople } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
+import { emailNewAssignees, getAssigneeIds } from "../lib/taskEmails";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";
 const DELETE_DENIED = "You can delete only tasks you raised that are still To do.";
@@ -28,6 +29,7 @@ export async function createTask(req, res) {
   const columns = { ...toTaskColumns(task), ...toTaskProjectColumns(task), created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, task);
   io.emit("tasks-changed");
+  emailNewAssignees(res.locals, [saved.id], task.assignee_ids);
   res.status(201).json(saved);
 }
 
@@ -48,6 +50,7 @@ export async function createSubtask(req, res) {
   const columns = { ...toTaskColumns(subtask), parent_id: parent.id, created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, subtask);
   io.emit("tasks-changed");
+  emailNewAssignees(res.locals, [saved.id], assignee_ids);
   res.status(201).json(saved);
 }
 
@@ -60,8 +63,11 @@ export async function updateTask(req, res) {
   if (problem) return res.status(400).json({ error: problem });
   if (version !== undefined && !Number.isInteger(version)) return res.status(400).json({ error: CHANGED_BY_OTHERS });
 
-  // The task goes before its people, so an old version changes nothing
   const { supabase } = res.locals;
+  const { assignee_ids = [] } = req.body;
+  const oldAssigneeIds = assignee_ids.length ? await getAssigneeIds(supabase, id) : [];
+
+  // The task goes before its people, so an old version changes nothing
   const columns = { ...toTaskColumns(req.body), ...(hasProject && toTaskProjectColumns(req.body)) };
   if (Object.values(columns).some((value) => value !== undefined)) {
     const query = supabase.from("dc_tasks").update(columns).eq("id", id);
@@ -72,6 +78,7 @@ export async function updateTask(req, res) {
 
   const isEveryoneSaved = await saveTaskPeople(supabase, id, req.body);
   io.emit("tasks-changed"); // also when someone could not be taken off: the rest is saved
+  emailNewAssignees(res.locals, [id], assignee_ids.filter((memberId) => !oldAssigneeIds.includes(memberId)));
   if (!isEveryoneSaved) {
     return res.status(409).json({ error: "Not everyone could be taken off this task. Reload the page and try again." });
   }

@@ -75,6 +75,8 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **A client approves a plan content by content:** only the last approval sends one.
 - **A task gets today as its date after 9 in the morning:** nothing is sent. A new assignee is told at once.
 - **A notification can't be saved:** the change itself is saved.
+- **An email alert can't be sent:** the change is saved, and the person sees it in Notifications. Nobody is asked to try again.
+- **Many tasks or leads change at once:** one email per person, not one for each.
 - **A client is mentioned:** clients have no Notifications page. They find the comment in the task.
 
 ## CRM
