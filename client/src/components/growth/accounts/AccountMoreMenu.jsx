@@ -9,7 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 import { ADS_PATH, SOCIAL_MEDIA_PATH } from "@/constants/routes/socialMediaRoutes";
 
-// "More" of one connected account: its results, new numbers, edit and remove. row: see toAccountRows
+// "More" of one connected account: its results, new numbers, and with onEdit edit and remove. row: see toAccountRows
 export function AccountMoreMenu({ row, onEdit, onUpdateNumbers }) {
   const { kind, account, name, platform } = row;
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
@@ -38,12 +38,16 @@ export function AccountMoreMenu({ row, onEdit, onUpdateNumbers }) {
               <RefreshCw className="size-4" aria-hidden="true" /> Update numbers
             </DropdownMenuItem>
           )}
-          <DropdownMenuItem onSelect={onEdit}>
-            <Pencil className="size-4" aria-hidden="true" /> Edit
-          </DropdownMenuItem>
-          <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
-            <Trash2 className="size-4" aria-hidden="true" /> Remove
-          </DropdownMenuItem>
+          {onEdit ? (
+            <>
+              <DropdownMenuItem onSelect={onEdit}>
+                <Pencil className="size-4" aria-hidden="true" /> Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
+                <Trash2 className="size-4" aria-hidden="true" /> Remove
+              </DropdownMenuItem>
+            </>
+          ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
 

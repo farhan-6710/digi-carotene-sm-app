@@ -15,6 +15,7 @@ import { StatsCards } from "@/components/shared/StatsCards";
 import { CONNECTED_ACCOUNTS_PATH } from "@/constants/routes/settingsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
@@ -31,6 +32,7 @@ const CARDS = [
 // Which accounts are connected for which client, and which of them have a problem
 export function ConnectedAccountsPage() {
   const [show] = useUrlParam("show", "all", CARDS.map((card) => card.id));
+  const canConnect = usePermission().can("results.create");
   // The open form: { kind, account, clientName }. No account connects a new one
   const [openForm, setOpenForm] = useState(null);
   const { refetchOrganic, refetchAd, modalProps } = useAccountRefetch();
@@ -66,7 +68,7 @@ export function ConnectedAccountsPage() {
       actions={
         <>
           <AskPulseButton />
-          <ConnectAccountMenu onChoose={(kind) => setOpenForm({ kind, account: null })} />
+          {canConnect ? <ConnectAccountMenu onChoose={(kind) => setOpenForm({ kind, account: null })} /> : null}
         </>
       }
       error={failed[0]?.error.message}
@@ -90,7 +92,7 @@ export function ConnectedAccountsPage() {
             rows={filterAccountRows(rows, show)}
             isLoading={isLoading}
             isFiltered={show !== "all"}
-            onEdit={setOpenForm}
+            onEdit={canConnect ? setOpenForm : undefined}
             onUpdateNumbers={({ kind, account }) => (kind === "ads" ? refetchAd(account) : refetchOrganic(account))}
           />
         </div>

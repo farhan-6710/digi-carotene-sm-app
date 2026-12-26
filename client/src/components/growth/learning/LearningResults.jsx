@@ -11,16 +11,14 @@ import { PendingBenchmarkNotice } from "@/components/growth/learning/PendingBenc
 import { FadeIn } from "@/components/shared/FadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learning";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // What is good and what is not in the chosen days, compared with what, then every number and its chart.
 // item: { adAccountId, level, itemId }. An ad has no benchmarks of its own
 export function LearningResults({ view, days, item, rangeDays, onRangeDaysChange, chartKpi, onChartKpiChange }) {
-  const { teamRole } = useAuth();
   // "form", "history" or null
   const [openSheet, setOpenSheet] = useState(null);
-  const canApprove = isAdminOrManagerRole(teamRole);
+  const canApprove = usePermission().can("results.update");
   const hasBenchmarks = item.level !== "ad";
   const { currencyCode, kpiKeys } = view;
 

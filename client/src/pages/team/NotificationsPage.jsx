@@ -6,14 +6,18 @@ import { PostApprovalRow } from "@/components/posts/PostApprovalRow";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 
 // The posts that wait for this member's approval, then the notifications, the newest first
 export function NotificationsPage() {
+  const canApprovePosts = usePermission().can("posts.approve");
+
   // Fetch the posts that wait for this member's approval
   const approvals = useQuery({
     queryKey: QUERY_KEYS.POST_APPROVALS_LIST,
     queryFn: fetchPostApprovals,
+    enabled: canApprovePosts,
     refetchOnWindowFocus: true,
   });
 

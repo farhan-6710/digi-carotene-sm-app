@@ -10,9 +10,9 @@ import { DASHBOARD_ICONS } from "@/constants/dashboard/dashboard";
 import { cn } from "@/lib/utils";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
-// The status at the end of a row. For a post it is a menu, when this role may change it
-function DayRowStatus({ row, canUpdatePosts }) {
-  if (row.post && canUpdatePosts) return <PostStatusMenu post={row.post} />;
+// The status at the end of a row. For a post it is a menu, when this person may change it
+function DayRowStatus({ row, canUpdatePost }) {
+  if (row.post && canUpdatePost(row.post)) return <PostStatusMenu post={row.post} />;
   if (row.post) {
     return (
       <StatusLabel label={statusLabels[row.post.status]} {...POST_STEPS[row.post.status]} className="max-sm:text-xs" />
@@ -22,7 +22,7 @@ function DayRowStatus({ row, canUpdatePosts }) {
 }
 
 // One thing of today: the time, what it is, and its status
-function DayRow({ row, canUpdatePosts }) {
+function DayRow({ row, canUpdatePost }) {
   const Icon = DASHBOARD_ICONS[row.kind];
 
   return (
@@ -40,7 +40,7 @@ function DayRow({ row, canUpdatePosts }) {
           <span className="line-clamp-2 min-w-0">{keepTimeTogether(row.detail)}</span>
         </p>
         <div className="mt-1.5 text-xs empty:hidden">
-          <DayRowStatus row={row} canUpdatePosts={canUpdatePosts} />
+          <DayRowStatus row={row} canUpdatePost={canUpdatePost} />
         </div>
       </div>
     </li>
@@ -48,7 +48,7 @@ function DayRow({ row, canUpdatePosts }) {
 }
 
 // What happens today by time: posts, shoots, meetings and tasks
-export function TodayCard({ rows, parts, canUpdatePosts }) {
+export function TodayCard({ rows, parts, canUpdatePost }) {
   return (
     <DashboardCard
       icon={CalendarDays}
@@ -56,7 +56,7 @@ export function TodayCard({ rows, parts, canUpdatePosts }) {
       count={rows.length}
       parts={parts}
       rows={rows}
-      renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePosts={canUpdatePosts} />}
+      renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePost={canUpdatePost} />}
       emptyPicture="free-day"
       empty="Nothing more is planned for today."
     />

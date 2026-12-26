@@ -6,7 +6,8 @@ import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ACCOUNTS_COLUMNS, ACCOUNTS_GRID_CLASS } from "@/constants/growth/accounts/accounts";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
-// The connected accounts, by client. title: what the chosen card shows. isFiltered: a card above it is chosen
+// The connected accounts, by client. title: what the chosen card shows. isFiltered: a card above it is chosen.
+// Without onEdit the accounts can only be looked at and updated
 export function AccountsTable({ title, rows, isLoading, isFiltered, onEdit, onUpdateNumbers }) {
   const [search, setSearch] = useState("");
   const shown = rows.filter((row) => matchesTableSearch(search, [row.name, row.clientName, row.externalId]));
@@ -24,7 +25,7 @@ export function AccountsTable({ title, rows, isLoading, isFiltered, onEdit, onUp
       emptyMessage={
         isEmptyFilter
           ? "No account matches. Change the search or choose All accounts."
-          : "No account connected yet. Connect the first one to see its results."
+          : `No account connected yet.${onEdit ? " Connect the first one to see its results." : ""}`
       }
       actions={<TableSearchInput value={search} onChange={setSearch} placeholder="Search accounts" />}
     >
@@ -32,7 +33,7 @@ export function AccountsTable({ title, rows, isLoading, isFiltered, onEdit, onUp
         <AccountRow
           key={row.id}
           row={row}
-          onEdit={() => onEdit(row)}
+          onEdit={onEdit && (() => onEdit(row))}
           onUpdateNumbers={() => onUpdateNumbers(row)}
         />
       ))}

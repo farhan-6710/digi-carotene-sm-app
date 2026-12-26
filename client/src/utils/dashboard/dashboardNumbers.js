@@ -56,7 +56,23 @@ function describeOpenTasks(tasks, today) {
   return late ? { change: { text: `${late} late`, isGood: false } } : { description: "Given to you" };
 }
 
-// Every number card the Dashboard can show. The role decides which four of them. chosen: { period, range } from
+const MAX_CARDS = 4;
+
+// The names of the number cards for a role: the first four whose pages it may open. can: from usePermission
+export function chooseNumberCards(can) {
+  return [
+    can("team.read") && "teamMembers",
+    can("clients.read") && "clients",
+    can("leads.read") && "newLeads",
+    can("leads.read") && "lateFollowUps",
+    can("tasks.read") && "openTasks",
+    can("tasks.read") && "dueToday",
+    can("tasks.read") && "toReview",
+    can("productionPlans.read") && can("shoots.read") && "shoots",
+  ].filter(Boolean).slice(0, MAX_CARDS);
+}
+
+// Every number card the Dashboard can show, by its name in chooseNumberCards. chosen: { period, range } from
 // usePeriod. People and late work are counted as they are now, and the text beside them is about the period
 export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, chosen, now = new Date()) {
   const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
@@ -64,26 +80,22 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
   const activeClients = clients?.filter((client) => client.is_active);
 
   return {
-    people: [
-      card(
-        "team-members", Users, "Team members",
-        teamMembers?.length, describeAdded(teamMembers, chosen, "On the team now"), TEAM_PATH,
-      ),
-      card(
-        "clients", Building2, "Active clients",
-        activeClients?.length, describeAdded(activeClients, chosen, "Marked active"), CLIENTS_PATH,
-      ),
-    ],
-    leads: [
-      card(
-        "new-leads", UserPlus, "New leads",
-        leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), FOLLOW_UPS_PATH,
-      ),
-      card(
-        "late-follow-ups", CalendarClock, "Late follow-ups",
-        leadCounts?.overdue, describeLate(leadCounts, chosen), FOLLOW_UPS_PATH,
-      ),
-    ],
+    teamMembers: card(
+      "team-members", Users, "Team members",
+      teamMembers?.length, describeAdded(teamMembers, chosen, "On the team now"), TEAM_PATH,
+    ),
+    clients: card(
+      "clients", Building2, "Active clients",
+      activeClients?.length, describeAdded(activeClients, chosen, "Marked active"), CLIENTS_PATH,
+    ),
+    newLeads: card(
+      "new-leads", UserPlus, "New leads",
+      leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), FOLLOW_UPS_PATH,
+    ),
+    lateFollowUps: card(
+      "late-follow-ups", CalendarClock, "Late follow-ups",
+      leadCounts?.overdue, describeLate(leadCounts, chosen), FOLLOW_UPS_PATH,
+    ),
     openTasks: card("open-tasks", ListTodo, "Open tasks", ownTasks?.length, describeOpenTasks(ownTasks, today), TASKS_PATH),
     dueToday: card(
       "due-today", Sun, "Due today",

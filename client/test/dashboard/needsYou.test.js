@@ -4,8 +4,8 @@ import { buildNeedsYou, countByArea } from "@/utils/dashboard/needsYou";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
-const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canUpdatePosts: true };
-const EDITOR = { memberId: "me", isApprover: false, canEditContents: true, canUpdatePosts: false };
+const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canApprovePosts: true, canUpdatePost: () => true };
+const EDITOR = { memberId: "me", isApprover: false, canEditContents: true, canApprovePosts: false, canUpdatePost: () => false };
 const ids = (lists, person) => buildNeedsYou(lists, person, NOW).map((row) => row.id);
 
 const task = (id, values) => ({
@@ -76,7 +76,7 @@ describe("What needs you", () => {
   });
 
   test("a row for many has the number of the list that it opens", () => {
-    const EXECUTIVE = { memberId: "me", isApprover: false, canUpdatePosts: true };
+    const EXECUTIVE = { memberId: "me", isApprover: false, canApprovePosts: false, canUpdatePost: () => true };
     const posts = [0, 1, 2, 3].map((i) => post(`p${i}`, { status: i ? "scheduled" : "changes_suggested" }));
     const rows = buildNeedsYou({ posts }, EXECUTIVE, NOW);
     expect(rows.map((row) => row.id)).toEqual(["p0", "late-posts"]);
@@ -101,6 +101,11 @@ describe("What needs you", () => {
     expect(ids({ posts }, MANAGER)).toEqual(["late"]);
     expect(ids({ posts }, EDITOR)).toEqual(["changes"]);
   });
+
+  test("a role that may change only its own posts sees only its own late posts", () => {
+    const OWN = { ...EDITOR, canApprovePosts: true, canUpdatePost: (one) => one.created_by === "me" };
+    expect(ids({ posts: [post("mine", { created_by: "me" }), post("theirs", { created_by: "other" })] }, OWN)).toEqual(["mine"]);
+  });
 });
 
 describe("production plans in What needs you", () => {
@@ -115,7 +120,7 @@ describe("production plans in What needs you", () => {
     const plans = [plan("p", "2026-12-28", [content({ client_approval: "rejected" })])];
     expect(buildNeedsYou({ plans }, EDITOR, NOW)[0].title).toBe("Change 1 rejected content");
     expect(ids({ plans }, MANAGER)).toEqual([]);
-    expect(ids({ plans }, { memberId: "me", isApprover: false, canEditContents: false })).toEqual([]);
+    expect(ids({ plans }, { ...EDITOR, canEditContents: false })).toEqual([]);
   });
 
   test("more than three plans to approve are one row, first when a shoot is close", () => {

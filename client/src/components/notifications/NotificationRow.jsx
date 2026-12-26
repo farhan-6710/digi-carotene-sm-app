@@ -7,17 +7,19 @@ import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TYPES } from "@/constants/notifications/notificationTypes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { markNotificationRead } from "@/services/notifications/notificationsService";
-import { getSentText, getTargetName, getTargetPath } from "@/utils/notifications/notificationUtils";
+import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationUtils";
 import { showToast } from "@/utils/shared/showToast";
 
 // One notification: who did what, the comment or note, and when. A click opens the task or lead and marks it as
-// read. The check only marks it as read
+// read, but it is only text when the role does not open that page. The check only marks it as read
 export function NotificationRow({ notification }) {
   const queryClient = useQueryClient();
   const { id, type, actor, target, text, read_at, created_at } = notification;
   const { Icon, words, wordsWithoutPerson } = NOTIFICATION_TYPES[type];
   const isUnread = !read_at;
+  const canOpen = usePermission().can(getTargetPermission(notification));
 
   // Mark it as read, then load the list and the number on the bell again
   const readMutation = useMutation({
@@ -33,28 +35,38 @@ export function NotificationRow({ notification }) {
     </span>
   );
 
+  const sentence = (
+    <>
+      {isUnread ? <span className="sr-only">Unread: </span> : null}
+      {actor ? (
+        <>
+          <span className="font-semibold">{actor.name}</span> {words} {targetName}
+        </>
+      ) : (
+        <>
+          {targetName} {wordsWithoutPerson}
+        </>
+      )}
+    </>
+  );
+
   return (
     <li className="relative flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-primary">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 wrap-anywhere">
-        <Link
-          to={getTargetPath(notification)}
-          onClick={() => (isUnread ? readMutation.mutate() : null)}
-          className={cn("after:absolute after:inset-0", !isUnread && "text-muted-foreground")}
-        >
-          {isUnread ? <span className="sr-only">Unread: </span> : null}
-          {actor ? (
-            <>
-              <span className="font-semibold">{actor.name}</span> {words} {targetName}
-            </>
-          ) : (
-            <>
-              {targetName} {wordsWithoutPerson}
-            </>
-          )}
-        </Link>
+        {canOpen ? (
+          <Link
+            to={getTargetPath(notification)}
+            onClick={() => (isUnread ? readMutation.mutate() : null)}
+            className={cn("after:absolute after:inset-0", !isUnread && "text-muted-foreground")}
+          >
+            {sentence}
+          </Link>
+        ) : (
+          <span className={cn(!isUnread && "text-muted-foreground")}>{sentence}</span>
+        )}
         {text ? <p className="mt-1.5 line-clamp-3 border-l-2 pl-3 text-muted-foreground">{text}</p> : null}
         <p className="mt-1 text-xs text-muted-foreground">{getSentText(created_at)}</p>
       </div>

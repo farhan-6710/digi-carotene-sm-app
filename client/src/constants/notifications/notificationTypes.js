@@ -19,7 +19,7 @@ export const NOTIFICATION_TABS = [
   { id: "mentions", label: "Mentions" },
   { id: "tasks", label: "Tasks" },
   { id: "plans", label: "Plans and shoots", needs: "productionPlans.read" },
-  { id: "leads", label: "Leads", needs: "crm.read" },
+  { id: "leads", label: "Leads", needs: "leads.read" },
 ];
 
 // For each type: its tab, its icon and the words between the person and what it is about,

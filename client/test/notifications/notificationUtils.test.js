@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { countUnread, filterByTab, getSentText, getTargetName, getTargetPath, groupByDay } from "@/utils/notifications/notificationUtils";
+import { countUnread, filterByTab, getSentText, getTargetName, getTargetPath, getTargetPermission, groupByDay } from "@/utils/notifications/notificationUtils";
 
 const NOW = new Date(2026, 11, 24, 10, 0);
 const at = (id, type, day, hour, read_at = null) => ({ id, type, read_at, created_at: new Date(2026, 11, day, hour).toISOString() });
@@ -44,4 +44,11 @@ test("a notification opens its task, at the comments for a mention or reply, its
 test("the time is relative, and after a week the day", () => {
   expect(getSentText(new Date(2026, 11, 24, 9, 55).toISOString(), NOW)).toBe("5 minutes ago");
   expect(getSentText(new Date(2026, 11, 10).toISOString(), NOW)).toBe("Dec 10");
+});
+
+test("a notification needs the permission of the page it opens", () => {
+  const permissionsOf = (types) => types.map((type) => getTargetPermission({ target: { type } }));
+  expect(permissionsOf(["task", "plan", "shoot", "lead", "leads"])).toEqual([
+    "tasks.read", "productionPlans.read", "shoots.read", "leads.read", "leads.read",
+  ]);
 });
