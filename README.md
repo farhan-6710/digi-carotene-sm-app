@@ -56,8 +56,8 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
-| `GOOGLE_SERVICE_ACCOUNT_KEY` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
+| `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Set up Meta](docs/CONNECTED_ACCOUNTS.md#set-up-meta-once) |
+| `GOOGLE_SERVICE_ACCOUNT_KEY` | `server/.env` | Google Ads data | [Set up Google Ads](docs/CONNECTED_ACCOUNTS.md#set-up-google-ads-once) |
 
 Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
 
@@ -97,7 +97,8 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 | [DESIGN](docs/DESIGN.md) | UI components and patterns |
 | [SECURITY](docs/SECURITY.md) | login, roles, access rules |
 | [EDGE_CASES](docs/EDGE_CASES.md) | what can go wrong, and how the app deals with it |
-| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations, connecting Meta and Google |
+| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations |
+| [CONNECTED_ACCOUNTS](docs/CONNECTED_ACCOUNTS.md) | Instagram, Facebook, Meta Ads and Google Ads: setup, loading, errors |
 | [TASKS](docs/TASKS.md) | status and to-dos |
 
 This repository is public: never commit secrets.

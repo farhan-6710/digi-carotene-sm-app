@@ -32,8 +32,9 @@ Ideas that are not decided: make a plan a group of posts, and let a client write
 
 - [x] Connect form, sync of the last 90 days, "Update numbers", results pages
 - [x] Google Cloud project with API access, and sign-in as a service account
-- [ ] Owner: store the key of the service account ([how](./DEPLOY.md#connect-google-ads))
-- [ ] Connect the first account and compare its numbers with Google
+- [x] First account connected on the live site on 2026-12-26, and its numbers match Google
+- [ ] Owner: link the other client accounts to the manager account, then connect them ([how](./CONNECTED_ACCOUNTS.md#connect-a-client))
+- [ ] Owner: delete the two old OAuth clients in the Google Cloud project, nothing uses them
 
 ## 3. Email alerts
 

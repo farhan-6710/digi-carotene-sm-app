@@ -140,14 +140,9 @@ Triggers in the database write them (`dc_notify_*` in `002_functions.sql`), so n
 
 ## Social media and Ads
 
-"Connect" and "Update numbers" make our server load the data and store it; the pages read the stored rows. Posts and ads cover 90 days, Instagram followers 30 days (Meta's limit). Facebook Pages and the numbers by age, gender and placement are live from Meta and never stored.
+"Connect" and "Update numbers" make our server load the data and store it; the pages read the stored rows. The setup, the loading and its errors: [CONNECTED_ACCOUNTS](./CONNECTED_ACCOUNTS.md).
 
-- Google ad groups and ads are stored as ad sets and ads, so both platforms share the screens. Google has no reach or frequency.
-- A field has the name of its database column everywhere. `growthDays` is the only place that turns text into numbers. An unknown Google share stays null, which is not 0.
-- **A long job answers in parts:** one line of JSON per step, then a last line with `result` or `error`. An answer without a last line is an error. An empty line every 15 seconds keeps a quiet connection open.
-- **Cancel**, a closed tab and a lost connection stop the calls to Meta and Google. Everything is loaded before anything is saved. New rows are written over the old ones first, and then what is left over is deleted.
-- Which account is being loaded is kept in memory, so the server must run as one instance.
-- `freshToken()` renews a login with less than 15 minutes left before a load, so it stays valid until the save.
+- A field has the name of its database column everywhere. `growthDays` is the only place that turns text into numbers.
 - A benchmark is always saved as waiting. For who may decide, the server then activates it the same way as "Approve". An ad has none of its own: it uses the goal of its ad set and a default from its own history.
 - A report is built in the browser from the numbers in its preview.
 
@@ -242,7 +237,7 @@ In `server/lib/`:
 | Roles are rows that admins edit, not names in the code | A new role needs no developer and no deploy |
 | The database enforces roles; the UI only hides | Anyone can call the API directly |
 | Keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
-| One agency token set for Social media and Ads | One Meta system user and one Google manager account reach every client, so there is one token to renew |
+| One agency key each for Meta and Google | One Meta system user and one Google service account reach every client, so no client gives a password or a token |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
 | Plain SQL and flat tables, except tasks and the CRM | Easier to read; those two need database functions and triggers for their workflow |
 | Task keys are `DC-<n>` for every client | A key per client breaks when a task moves |
@@ -254,7 +249,6 @@ In `server/lib/`:
 - `client/bunfig.toml` and `server/bunfig.toml` set `env = false`. Only Vite reads `client/.env`; `bun run dev` in `server/` names its file itself, so lint, tests and `bun run start` need none.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
 - Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
-- Meta Page Insights reject the system user token (`#190`), so `facebookPage.js` first asks for a token of the Page and uses that one.
 - Recharts children must be direct children of the chart.
 - `cn` lets a later class win, so pass overrides last.
 - Post times must come from `constants/posts/postSchedule.js`, in tests too.

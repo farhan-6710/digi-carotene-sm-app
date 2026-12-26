@@ -90,12 +90,10 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 
 ## Social media, Ads and Pulse
 
-- **An update of the numbers fails, or is cancelled:** everything is loaded before anything is saved, so the old numbers stay. A second update of the same account waits until the first is done.
-- **Meta refuses numbers:** an error for the whole account stops the update. Only a number that Meta does not have for one post counts as 0.
-- **The numbers of a new account fail to load:** the account stays, with "Load numbers" in Connected accounts.
+Loading the numbers: [CONNECTED_ACCOUNTS](./CONNECTED_ACCOUNTS.md#when-it-fails).
+
 - **A new benchmark can't be saved:** it is first saved as waiting, so the active one stays. When two people approve at once, only one becomes active.
 - **A period has just begun:** it is compared with as many days as it has numbers for.
-- **Instagram followers of older days** show a dash: Instagram gives only the last 30 days.
 - **A click rate target** is typed in percent and saved as a part of 1. Older saved values of 1 and more are read as percent.
 - **One account of a report fails:** download and email stay off until it loads or is left out.
 - **An answer of Pulse is cut off or stopped:** only an answer with its last line counts. The chat can go on.

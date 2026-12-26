@@ -143,26 +143,3 @@ select 'Your name', 'you@example.com', id from dc_roles where is_admin;
 ```
 
 Then in the app: Team → Clients → Projects → Posts.
-
-## Connect Meta
-
-**Agency, once.** One Business Portfolio, one Meta app (Marketing API, Page management, Instagram), one **system user** with full control, one long-lived token stored as `META_SYSTEM_USER_TOKEN` ([where](../README.md#keys)). Never create an app or token per client.
-
-**Each client.**
-
-1. Add the client in the app.
-2. The client gives Digi Carotene's portfolio **partner access** to the Page, Instagram and ad account.
-3. Assign those assets to the **system user** (full control).
-4. Settings → Connected accounts → connect with the account ID.
-
-Error `(#10) Application does not have permission` means step 2 or 3 was missed. A new token does not fix it.
-
-## Connect Google Ads
-
-**Agency, once.** Our server signs in as a [service account](https://developers.google.com/google-ads/api/docs/oauth/service-accounts), a login for a server that belongs to no person. Everything is in the Google Cloud project "Digi Carotene Google Ads".
-
-1. The [Google Ads API](https://console.cloud.google.com/apis/library/googleads.googleapis.com) is enabled, and its access level is Explorer or higher. "Test" can't open real accounts. Google needs no developer token since September 2026.
-2. The service account `digi-carotene-app` has no roles in the project. In the Manager account (MCC) it is a user with read only access: Admin → Access and security.
-3. Its key file: Google Cloud → Service accounts → `digi-carotene-app` → Keys → Add key → JSON. Turn it into one line with `base64 -i key.json`, store it as `GOOGLE_SERVICE_ACCOUNT_KEY` ([where](../README.md#keys)), and delete the file.
-
-**Each client.** Link their account under the MCC, then Settings → Connected accounts → Connect account → Google Ads with the Customer ID and the Manager ID.
