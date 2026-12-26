@@ -4,8 +4,8 @@ import { buildNeedsYou, countByArea } from "@/utils/dashboard/needsYou";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
-const MANAGER = { memberId: "me", isApprover: true, canUpdatePosts: true };
-const EDITOR = { memberId: "me", isApprover: false, canUpdatePosts: false };
+const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canUpdatePosts: true };
+const EDITOR = { memberId: "me", isApprover: false, canEditContents: true, canUpdatePosts: false };
 const ids = (lists, person) => buildNeedsYou(lists, person, NOW).map((row) => row.id);
 
 const task = (id, values) => ({
@@ -111,10 +111,11 @@ describe("production plans in What needs you", () => {
     expect(ids({ plans: [plan("p", "2026-12-28", contents)] }, EDITOR)).toEqual([]);
   });
 
-  test("rejected contents wait for those who write them, not for admins and managers", () => {
+  test("rejected contents wait for those who write them, not for those who approve or only look", () => {
     const plans = [plan("p", "2026-12-28", [content({ client_approval: "rejected" })])];
     expect(buildNeedsYou({ plans }, EDITOR, NOW)[0].title).toBe("Change 1 rejected content");
     expect(ids({ plans }, MANAGER)).toEqual([]);
+    expect(ids({ plans }, { memberId: "me", isApprover: false, canEditContents: false })).toEqual([]);
   });
 
   test("more than three plans to approve are one row, first when a shoot is close", () => {

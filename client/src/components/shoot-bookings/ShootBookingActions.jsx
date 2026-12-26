@@ -9,15 +9,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { isShootToComplete } from "@/utils/shoot-bookings/shootBookingListUtils";
 
-// The buttons of one shoot for admins and managers: "Complete" once it has started, the rest in a "More" menu
-export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange }) {
+// The buttons of one shoot, for who may change or delete shoots: "Complete" once it has started, the rest in a "More" menu
+export function ShootBookingActions({ booking, canUpdate, canDelete, onEdit, onDelete, onStatusChange }) {
   const complete = () => onStatusChange({ booking, status: "completed" });
   const isToComplete = isShootToComplete(booking);
 
   return (
     // No gap on a phone, so that both buttons fit beside the name of the client
     <div className="flex items-center justify-end sm:gap-2">
-      {isToComplete ? (
+      {canUpdate && isToComplete ? (
         <Button type="button" variant="outline" size="sm" onClick={complete}>
           Complete
         </Button>
@@ -29,26 +29,30 @@ export function ShootBookingActions({ booking, onEdit, onDelete, onStatusChange 
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => onEdit(booking)}>
-            <Pencil aria-hidden="true" />
-            Edit
-          </DropdownMenuItem>
-          {booking.status === "booked" && !isToComplete ? (
+          {canUpdate ? (
+            <DropdownMenuItem onSelect={() => onEdit(booking)}>
+              <Pencil aria-hidden="true" />
+              Edit
+            </DropdownMenuItem>
+          ) : null}
+          {canUpdate && booking.status === "booked" && !isToComplete ? (
             <DropdownMenuItem onSelect={complete}>
               <CheckCircle2 aria-hidden="true" />
               Mark completed
             </DropdownMenuItem>
           ) : null}
-          {booking.status === "booked" ? (
+          {canUpdate && booking.status === "booked" ? (
             <DropdownMenuItem onSelect={() => onStatusChange({ booking, status: "cancelled" })}>
               <XCircle aria-hidden="true" />
               Cancel shoot
             </DropdownMenuItem>
           ) : null}
-          <DropdownMenuItem className="text-destructive" onSelect={() => onDelete(booking)}>
-            <Trash2 aria-hidden="true" />
-            Delete shoot
-          </DropdownMenuItem>
+          {canDelete ? (
+            <DropdownMenuItem className="text-destructive" onSelect={() => onDelete(booking)}>
+              <Trash2 aria-hidden="true" />
+              Delete shoot
+            </DropdownMenuItem>
+          ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

@@ -6,7 +6,7 @@ import { PagedList } from "@/components/shared/PagedList";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
-import { useAuth } from "@/hooks/auth/useAuth";
+import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
 import { sortPlansByShoot } from "@/utils/production-plans/planList";
 import { getPlanProgress } from "@/utils/production-plans/planProgress";
@@ -14,8 +14,7 @@ import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay"
 
 // The production plans of a client, on the client page of the team portal
 export function ClientProductionPlansSection({ plans }) {
-  const { teamRole, teamMemberId } = useAuth();
-  const person = { role: teamRole, memberId: teamMemberId };
+  const person = usePlanPerson();
 
   if (plans.length === 0) {
     return (

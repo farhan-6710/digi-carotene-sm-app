@@ -17,6 +17,8 @@ import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { createPlanShareLink } from "@/services/share/shareService";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
@@ -30,7 +32,9 @@ export function ProductionPlanDetailPage() {
   const { planId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId } = useAuth();
+  const { isAdmin } = usePermission();
+  const person = usePlanPerson();
 
   // The open form: "plan", "content" (a new one) or null
   const [openForm, setOpenForm] = useState(null);
@@ -56,7 +60,7 @@ export function ProductionPlanDetailPage() {
     );
   }
 
-  const access = getTeamPlanAccess({ role: teamRole, memberId: teamMemberId }, plan);
+  const access = getTeamPlanAccess(person, plan);
 
   return (
     <PageContent className="space-y-5">
@@ -68,13 +72,13 @@ export function ProductionPlanDetailPage() {
         error={error}
         onRetry={reload}
         eyebrow={<ClientNameLink clientId={plan.client_id} name={plan.clients?.client_name} />}
-        onAddContent={() => setOpenForm("content")}
+        onAddContent={access.canEditContents ? () => setOpenForm("content") : undefined}
         actions={
           <ProductionPlanActions
             plan={plan}
             shareButton={
               <ShareLinkButton
-                canShare={canGenerateShareLink(teamRole, teamMemberId, plan.manager_id)}
+                canShare={canGenerateShareLink(isAdmin, teamMemberId, plan.manager_id)}
                 createShareLink={() => createPlanShareLink(plan.id)}
                 buildPath={buildSharedPlanPath}
               />

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 import { DeleteProductionPlanDialog } from "@/components/production-plans/DeleteProductionPlanDialog";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,24 +10,22 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // The buttons at the top of a production plan: edit, the link for a guest, and a "More" menu with Delete.
 // On a phone they are only icons beside the title
 export function ProductionPlanActions({ plan, shareButton, onEdit, onDeleted }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <>
-      {can("productionPlans.update") ? (
-        <Button type="button" variant="outline" onClick={onEdit}>
-          <Pencil aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Edit</span>
-        </Button>
-      ) : null}
+      <PermissionButton permission="productionPlans.update" record={plan} type="button" variant="outline" onClick={onEdit}>
+        <Pencil aria-hidden="true" />
+        <span className="sr-only sm:not-sr-only">Edit</span>
+      </PermissionButton>
       {shareButton}
-      {can("productionPlans.delete") ? (
+      {can("productionPlans.delete", plan) ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="outline">

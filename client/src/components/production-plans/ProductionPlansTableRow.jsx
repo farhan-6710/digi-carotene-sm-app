@@ -11,9 +11,9 @@ import { getPlanProgress } from "@/utils/production-plans/planProgress";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
-// One production plan in the list. A click opens its page. person: { role, memberId } of whoever is looking.
-// Without onToggleSelect there is no check box
-export function ProductionPlansTableRow({ plan, person, isSelected, onToggleSelect }) {
+// One production plan in the list. A click opens its page. person: from usePlanPerson.
+// Without onToggleSelect there is no check box, and without canSelect it can't be ticked
+export function ProductionPlansTableRow({ plan, person, isSelected, canSelect, onToggleSelect }) {
   const access = getTeamPlanAccess(person, plan);
 
   return (
@@ -27,6 +27,7 @@ export function ProductionPlansTableRow({ plan, person, isSelected, onToggleSele
       {onToggleSelect ? (
         <RowCheckbox
           checked={isSelected}
+          disabled={!canSelect}
           onCheckedChange={() => onToggleSelect(plan.id)}
           ariaLabel={`Select ${plan.plan_name}`}
         />

@@ -1,6 +1,5 @@
-import { Link } from "react-router";
-
 import { EmptyCell } from "@/components/shared/EmptyCell";
+import { PermissionLink } from "@/components/shared/PermissionLink";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { cn } from "@/lib/utils";
@@ -27,9 +26,9 @@ export function ShootBookingsTableRow({ booking, gridClass, isTeamView, canCompl
       <div>
         {!booking.plan_name && !booking.notes ? <EmptyCell /> : null}
         {booking.plan_name && isTeamView ? (
-          <Link to={buildProductionPlanDetailPath(booking.production_plan_id)} className="text-primary hover:underline">
+          <PermissionLink permission="productionPlans.read" to={buildProductionPlanDetailPath(booking.production_plan_id)}>
             {booking.plan_name}
-          </Link>
+          </PermissionLink>
         ) : (
           <p>{booking.plan_name}</p>
         )}
