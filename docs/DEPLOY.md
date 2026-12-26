@@ -84,7 +84,7 @@ All other records are for email and Resend. Leave them alone.
 
 ## Desktop app
 
-The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Building it needs Rust, on the system you build for (macOS or Windows).
+The client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Building it needs Rust, on the system you build for (macOS or Windows). Nothing of it is in the repository yet: `tauri icon` makes the icons from a square picture of the logo.
 
 - Local: `bun run tauri:dev` in `client/`, with the server running.
 - Release: set the new version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` in `client/src-tauri/`, then run this in `client/`. The address must be given, because without it the client calls `http://localhost:4000`:

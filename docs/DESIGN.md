@@ -20,12 +20,11 @@ The source is `client/brand/logo-source.png`. When the logo changes, replace it 
 
 | File | Use |
 |------|-----|
-| `brand/` | the logo source, and the two sheets the pictures were cut from, as the style reference for new ones. Not part of the website |
+| `brand/` | the logo source. Not part of the website |
 | `public/brand/logo-horizontal.png` | website header and footer |
 | `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
 | `public/favicon.ico`, `public/icons/apple-touch-icon.png` | browser tab, iPhone and iPad home screen |
 | `public/illustrations/` | pictures of empty, waiting and error screens. 272 × 272 px WebP, transparent |
-| `src-tauri/icons/` | the desktop app. Tauri expects exactly these names |
 
 In the sidebar the name next to the symbol is text in Merriweather (`font-logo`), the only other font. In the app, take the path from `BRAND.logo`.
 

@@ -21,7 +21,5 @@
     "lib": "@/lib",
     "hooks": "@/hooks/shared"
   },
-  "registries": {
-    "@shadcn-space": "https://shadcnspace.com/r/{name}.json"
-  }
+  "registries": {}
 }
