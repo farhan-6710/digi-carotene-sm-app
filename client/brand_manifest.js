@@ -1,11 +1,9 @@
-// Every brand value in one place. Plain data, no secrets; unknown values are "TBD".
+// Every brand value in one place. Plain data, no secrets.
 // Colours and fonts are not here: they are tokens in src/index.css.
 // The server can't read this file on Render. Its copy is server/lib/brand.js, and a server test compares the two
 export const BRAND = {
   name: "Digi Carotene",
   tagline: "Digital marketing agency in Hyderabad",
-  audience: "TBD",
-  voice: "TBD",
   assistant: { name: "Pulse" },
   siteUrl: "https://digicarotene.in",
   domain: "digicarotene.in",

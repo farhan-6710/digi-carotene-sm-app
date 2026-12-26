@@ -17,7 +17,7 @@ Last updated: 2026-12-26 IST.
 
 - [x] Plan, contents and three approvals
 - [x] "Shoot completed" asks for the posting day and time, and puts the content in the calendar
-- [ ] Commit and deploy
+- [x] Live
 
 Ideas that are not decided: make a plan a group of posts, and let a client write why they ask for a change.
 
