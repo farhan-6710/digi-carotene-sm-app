@@ -52,40 +52,37 @@ export function AuditLogPanel() {
     <>
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       {log.isLoadingError ? null : (
-        // At least as high as the screen: a short list must not scroll the page back and move the filters
-        <div>
-          <DataTable
-            title="Audit log"
-            count={log.data?.total}
-            actions={
-              <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
-            }
-            gridClass={AUDIT_LOG_TABLE.gridClass}
-            columns={AUDIT_LOG_TABLE.columns}
-            isLoading={isLoading}
-            isEmpty={log.data?.rows.length === 0}
-            emptyPicture={isFiltered ? "nothing-found" : "no-history"}
-            emptyMessage={
-              isFiltered
-                ? "Nothing matches. Change the days or the filters."
-                : "Nothing yet. Changes to leads and clients will appear here."
-            }
-            paginated={false}
-            footer={
-              log.data?.page_count > 1 ? (
-                <TablePagination
-                  page={log.data.page + 1}
-                  pageCount={log.data.page_count}
-                  onPageChange={(newPage) => changePage(newPage - 1)}
-                />
-              ) : undefined
-            }
-          >
-            {(log.data?.rows ?? []).map((entry) => (
-              <AuditLogTableRow key={entry.id} entry={entry} lookups={lookups} />
-            ))}
-          </DataTable>
-        </div>
+        <DataTable
+          title="Audit log"
+          count={log.data?.total}
+          actions={
+            <AuditLogFiltersBar filters={filters} memberOptions={members.memberOptions} onChange={changeFilters} />
+          }
+          gridClass={AUDIT_LOG_TABLE.gridClass}
+          columns={AUDIT_LOG_TABLE.columns}
+          isLoading={isLoading}
+          isEmpty={log.data?.rows.length === 0}
+          emptyPicture={isFiltered ? "nothing-found" : "no-history"}
+          emptyMessage={
+            isFiltered
+              ? "Nothing matches. Change the days or the filters."
+              : "Nothing yet. Changes to leads and clients will appear here."
+          }
+          paginated={false}
+          footer={
+            log.data?.page_count > 1 ? (
+              <TablePagination
+                page={log.data.page + 1}
+                pageCount={log.data.page_count}
+                onPageChange={(newPage) => changePage(newPage - 1)}
+              />
+            ) : undefined
+          }
+        >
+          {(log.data?.rows ?? []).map((entry) => (
+            <AuditLogTableRow key={entry.id} entry={entry} lookups={lookups} />
+          ))}
+        </DataTable>
       )}
     </>
   );

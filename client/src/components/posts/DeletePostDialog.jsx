@@ -26,7 +26,7 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }) {
       open={open}
       onOpenChange={onOpenChange}
       title="Delete post?"
-      description="This cannot be undone. If it came from a production plan, its content can be moved to Posts again."
+      description="This cannot be undone. If it came from a production plan, its content can be added to the calendar again."
       confirmLabel="Delete post"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}

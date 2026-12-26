@@ -31,6 +31,11 @@ describe("who may give which approval", () => {
   test("a writer who is not on the plan as manager or shoot incharge can't complete the shoot", () => {
     expect([manager, incharge, writer].map((access) => access.canCompleteShoot)).toEqual([true, true, false]);
   });
+
+  test("an editor who is the shoot incharge can complete the shoot, but not put the content in the calendar", () => {
+    expect([manager, incharge, writer].map((access) => access.canAddPosts)).toEqual([true, false, true]);
+    expect([CLIENT_PLAN_ACCESS, GUEST_PLAN_ACCESS].map((access) => access.canAddPosts)).toEqual([false, false]);
+  });
 });
 
 describe("whose turn it is", () => {

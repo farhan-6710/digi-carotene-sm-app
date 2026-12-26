@@ -1,6 +1,7 @@
 import { Eye, Heart, UserPlus, Users } from "lucide-react";
 
 import { ChangeText } from "@/components/growth/social-media/ChangeText";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
 
@@ -27,11 +28,11 @@ export function OverviewNumbers({ followers, now, before, periodBefore, reachLab
   return (
     <div className="space-y-2.5">
       <StatsCards cards={cards} isLoading={isLoading} />
-      <p className="text-xs text-muted-foreground">
+      <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
         {periodBefore
           ? `Compared with the ${periodBefore.days === 1 ? "day" : `${periodBefore.days} days`} before: ${dayLabel(periodBefore.from)} – ${dayLabel(periodBefore.to)}.`
           : "Nothing to compare with: the numbers go back about 90 days. Choose a shorter or newer period."}
-      </p>
+      </FadeIn>
     </div>
   );
 }

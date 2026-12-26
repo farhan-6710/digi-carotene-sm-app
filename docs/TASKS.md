@@ -6,9 +6,9 @@ Last updated: 2026-12-26 IST.
 
 ## 1. Production plans change
 
-- [x] The flow of today: plan, contents, three approvals, "Shoot completed", move to Posts
-- [ ] The owner describes the change
-- [ ] Build it
+- [x] Plan, contents and three approvals
+- [x] "Shoot completed" asks for the posting day and time, and puts the content in the calendar
+- [ ] Commit and deploy
 
 Ideas that are not decided: make a plan a group of posts, and let a client write why they ask for a change.
 
@@ -30,9 +30,8 @@ Ideas that are not decided: make a plan a group of posts, and let a client write
 - [x] Bell, page, live updates, mark as read
 - [x] Mentions, replies, tasks, leads and post approvals
 - [x] Production plans, shoots and tasks due today
-- [ ] Owner: run the SQL on the live database
-- [ ] Then deploy to the live site
-- [ ] Owner decides: notifications for clients, and in the browser when the app is closed
+- [x] SQL run on the live database
+- [x] Live since 2026-12-26
 
 ## 5. Real-time chat
 

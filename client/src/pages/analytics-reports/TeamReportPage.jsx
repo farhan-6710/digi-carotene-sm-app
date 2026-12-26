@@ -13,10 +13,8 @@ export function TeamReportPage() {
       heading="Analytics & Reports"
       description="How the work is spread over the team."
       tabs={<AnalyticsReportsTabs activeId="team" />}
-      actions={<div className="max-sm:hidden"><PeriodPicker {...periodProps} size="default" /></div>}
+      wideAction={<PeriodPicker {...periodProps} size="default" />}
     >
-      {/* On a phone the period stands below the tabs, as on Sales: long dates beside the title would push the tabs down */}
-      <div className="sm:hidden"><PeriodPicker {...periodProps} size="default" /></div>
       <ReportCharts report="team" period={period} periodLabel={periodLabel} />
     </PageLayout>
   );

@@ -51,10 +51,10 @@ export function PostDetailPage() {
 
   if (!post) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Post" back={back} />
         <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
-      </section>
+      </PageContent>
     );
   }
 
@@ -67,9 +67,8 @@ export function PostDetailPage() {
 
   return (
     <PageContent className="space-y-5">
-      {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-
       <PostHero post={post} back={back} canUpdate={canUpdate} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
+      {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       <RecordColumns side={<DetailsCard details={details} />}>
         <PostContent content={buildPostContentView(post, post.plan_content)} />
       </RecordColumns>

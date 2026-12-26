@@ -46,7 +46,7 @@ export function PromisedPostsPage() {
   return (
     <PageLayout
       heading="Projects"
-      description="What we promised clients for this month, and what is done. The projects that are behind are on top."
+      description="What we promised clients for this month."
       tabs={<ProjectsTabs activeId="promised-posts" />}
       error={projects.error?.message ?? posts.error?.message}
       onRetry={reload}

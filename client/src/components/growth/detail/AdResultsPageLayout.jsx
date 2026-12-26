@@ -9,6 +9,7 @@ import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager"
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
@@ -63,7 +64,7 @@ export function AdResultsPageLayout({ level }) {
     <PageContent className="space-y-5">
       <AdItemHeader name={view.name} itemPaths={itemPaths} activeTab="overview" account={activeAccount} />
 
-      <div className="flex items-center justify-between gap-2">
+      <FadeIn kind="heading" className="flex items-center justify-between gap-2">
         <PeriodPicker {...periodProps} size="default" />
         <div className="flex gap-2">
           <GrowthDetailPager
@@ -72,7 +73,7 @@ export function AdResultsPageLayout({ level }) {
             nextHref={page.next_id ? itemPaths.buildSiblingPath(page.next_id) : null}
           />
         </div>
-      </div>
+      </FadeIn>
 
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
 

@@ -27,7 +27,6 @@ export function PostsBreakdownTable({
           className={cn(
             "grid items-center gap-4 px-4 py-3 sm:px-5",
             POSTS_BREAKDOWN_GRID_CLASS,
-            index === 0 && "bg-primary/5",
           )}
         >
           <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap!">

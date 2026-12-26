@@ -33,10 +33,10 @@ export function ClientProjectDetail({ eyebrow, queryKey, fetchProject }) {
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -31,9 +32,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
           title="Projects"
           description="No projects yet."
           aside={
-            <Link to={PROJECTS_PATH} className="shrink-0 font-semibold text-primary hover:underline">
-              Add a project
-            </Link>
+            <DashboardCardLink to={PROJECTS_PATH}>Add a project</DashboardCardLink>
           }
         />
       </FadeIn>

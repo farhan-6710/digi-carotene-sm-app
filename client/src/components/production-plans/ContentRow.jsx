@@ -4,7 +4,6 @@ import { ContentApprovalButtons } from "@/components/production-plans/ContentApp
 import { ContentShootButton } from "@/components/production-plans/ContentShootButton";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
@@ -24,23 +23,14 @@ function getSummary(content, plan) {
 }
 
 // One content in the list of a plan: what it is, what is still missing and the one action for the person looking.
-// A click opens all its details. Without onToggleSelect there is no check box
-export function ContentRow({ content, plan, number, access, onOpen, isSelected, onToggleSelect }) {
+// A click opens all its details
+export function ContentRow({ content, plan, number, access, onOpen }) {
   const isOpen = isOpenContent(content);
   const isRejectedNow = !access.isClient && isOpen && isRejected(content);
 
   return (
     <li className="relative flex gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">
-      {onToggleSelect ? (
-        <Checkbox
-          checked={isSelected}
-          onCheckedChange={onToggleSelect}
-          aria-label={`Select ${content.item_name}`}
-          className="relative z-10 mt-0.5"
-        />
-      ) : (
-        <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{number}</span>
-      )}
+      <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{number}</span>
       <div className="flex min-w-0 flex-1 flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           {/* The button covers the whole row. What can be clicked by itself stands above it */}
@@ -59,7 +49,7 @@ export function ContentRow({ content, plan, number, access, onOpen, isSelected, 
         </div>
         <div className="relative z-10 flex w-fit shrink-0 empty:hidden">
           <ContentApprovalButtons content={content} access={access} size="sm" />
-          {isOpen ? <ContentShootButton content={content} access={access} /> : null}
+          <ContentShootButton content={content} clientId={plan.client_id} access={access} />
           {access.isTeam && content.moved_to_post_id ? (
             <Button asChild variant="outline" size="sm">
               <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>

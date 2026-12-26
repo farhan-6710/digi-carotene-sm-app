@@ -15,7 +15,7 @@ export function OtherProjectsPage() {
     <ProjectsList
       activeTab="other"
       title="Other projects"
-      description="All other work for clients, such as a photo shoot or a brand book."
+      description="Photo shoots, brand books and other work."
       projects={projects}
       AddSheet={OtherProjectFormSheet}
       buildPath={buildOtherProjectDetailPath}

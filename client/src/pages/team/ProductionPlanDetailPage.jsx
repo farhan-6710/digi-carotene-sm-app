@@ -17,7 +17,6 @@ import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { createPlanShareLink } from "@/services/share/shareService";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
@@ -31,7 +30,6 @@ export function ProductionPlanDetailPage() {
   const { planId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { can } = usePermissions();
   const { teamRole, teamMemberId } = useAuth();
 
   // The open form: "plan", "content" (a new one) or null
@@ -51,10 +49,10 @@ export function ProductionPlanDetailPage() {
 
   if (!plan) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Production plan" back={back} />
         <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 
@@ -62,14 +60,14 @@ export function ProductionPlanDetailPage() {
 
   return (
     <PageContent className="space-y-5">
-      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       <PlanView
         plan={plan}
         contents={plan.contents}
         access={access}
         back={back}
+        error={error}
+        onRetry={reload}
         eyebrow={<ClientNameLink clientId={plan.client_id} name={plan.clients?.client_name} />}
-        hasMove={can("posts.create")}
         onAddContent={() => setOpenForm("content")}
         actions={
           <ProductionPlanActions

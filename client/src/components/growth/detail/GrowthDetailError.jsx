@@ -1,4 +1,5 @@
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
+import { PageContent } from "@/components/layout/PageContent";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -6,9 +7,9 @@ import { PageHeader } from "@/components/shared/PageHeader";
 // onRetry: only when it did not load
 export function GrowthDetailError({ back, entity, message, onRetry }) {
   return (
-    <section className="space-y-4">
+    <PageContent>
       <PageHeader heading={entity} back={back} actions={<AskPulseButton />} />
       <ErrorBanner message={message} onRetry={onRetry} />
-    </section>
+    </PageContent>
   );
 }

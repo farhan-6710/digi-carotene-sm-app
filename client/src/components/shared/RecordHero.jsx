@@ -1,5 +1,6 @@
 import { BackLink } from "@/components/shared/BackLink";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 import { cn } from "@/lib/utils";
 
 // The top card of the page of one record. From top to bottom: what it is, how far it is, and what to do next.
@@ -7,10 +8,13 @@ import { cn } from "@/lib/utils";
 // title: a text, or a heading of its own. facts: a line of RecordFact below the title. actions: Edit, Share and More.
 // children: how far it is, such as StepsBar or RecordNumbers. nextStep: the last row, which is orange when needsYou
 export function RecordHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
+  // The link back is there already while the record loads
+  const isSameBackLink = useIsSamePage(back?.label);
+
   return (
     <header className="space-y-3">
       {back ? (
-        <FadeIn kind="heading">
+        <FadeIn kind="heading" isStill={isSameBackLink}>
           <BackLink {...back} />
         </FadeIn>
       ) : null}

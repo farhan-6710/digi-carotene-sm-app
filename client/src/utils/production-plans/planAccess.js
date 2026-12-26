@@ -1,9 +1,10 @@
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { can, isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 // What a person may do on the page of a plan.
 // ownApprovals: the approvals that wait for this person. changeableApprovals: all that they may give or take back.
 // isClient: the client of the plan, who reads other words for the same answers.
-// changesRejected: rejected contents wait for this person, who writes them. isTeam: may edit, copy and delete contents
+// changesRejected: rejected contents wait for this person, who writes them. isTeam: may edit, copy and delete contents.
+// canAddPosts: may put a shot content in the calendar
 
 // Someone of the team. Whoever may open the plan may edit its contents
 export function getTeamPlanAccess({ role, memberId }, plan) {
@@ -20,6 +21,7 @@ export function getTeamPlanAccess({ role, memberId }, plan) {
       : ownApprovals,
     changesRejected: !isApprover,
     canCompleteShoot: isApprover || isPlanManager || isShootIncharge,
+    canAddPosts: can(role, "posts.create"),
   };
 }
 
@@ -31,6 +33,7 @@ export const CLIENT_PLAN_ACCESS = {
   changeableApprovals: ["client_approval"],
   changesRejected: false,
   canCompleteShoot: false,
+  canAddPosts: false,
 };
 
 // A guest with a share link, who only looks
@@ -40,4 +43,5 @@ export const GUEST_PLAN_ACCESS = {
   changeableApprovals: [],
   changesRejected: false,
   canCompleteShoot: false,
+  canAddPosts: false,
 };

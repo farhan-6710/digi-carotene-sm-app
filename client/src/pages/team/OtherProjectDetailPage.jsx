@@ -53,10 +53,10 @@ export function OtherProjectDetailPage() {
 
   if (!project) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 

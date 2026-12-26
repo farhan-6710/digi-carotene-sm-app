@@ -43,24 +43,24 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
       error={accounts.error}
       onRetry={accounts.retry}
       dialog={<GrowthRefetchModal {...modalProps} footnote={FOLLOWER_DAYS_NOTE} />}
+      controls={
+        hasAccounts ? (
+          <div className="space-y-3">
+            <SocialMediaControls periodProps={periodProps} />
+            {isInstagram ? (
+              <GrowthStaleDataBanner
+                lastSyncedAt={activeAccount.last_synced_at}
+                isStale={isSyncStale(activeAccount.last_synced_at)}
+              />
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Straight from Facebook, always up to yesterday. The numbers go back 90 days.
+              </p>
+            )}
+          </div>
+        ) : null
+      }
     >
-      {hasAccounts ? (
-        <div className="space-y-3">
-          <SocialMediaControls periodProps={periodProps} />
-          {isInstagram ? (
-            <GrowthStaleDataBanner
-              lastSyncedAt={activeAccount.last_synced_at}
-              isStale={isSyncStale(activeAccount.last_synced_at)}
-            />
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              Straight from Facebook, always up to yesterday. The numbers go back 90 days.
-            </p>
-          )}
-        </div>
-      ) : null}
-
-      {/* As high as the screen, so a short list does not move the tabs and the row above */}
       <div className="space-y-6">
         {accounts.isLoading ? (
           <>

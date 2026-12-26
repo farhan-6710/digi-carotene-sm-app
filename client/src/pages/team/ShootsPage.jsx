@@ -65,46 +65,44 @@ export function ShootsPage() {
           <ChangeShootStatusDialog change={statusChange} onClose={() => setStatusChange(null)} />
         </>
       }
+      controls={bookings.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {bookings.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          <TabFadeIn tab={show}>
-            <ShootBookingsTable
-              title="Shoots"
-              bookings={groups[show]}
-              isLoading={bookings.isPending}
-              emptyPicture={searchQuery.trim() ? "nothing-found" : show === "to-complete" ? "all-caught-up" : "no-shoots"}
-              emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
-              isTeamView
-              canComplete={canManage}
-              renderActions={
-                canManage
-                  ? (booking) => (
-                      <ShootBookingActions
-                        booking={booking}
-                        onEdit={setEditingBooking}
-                        onDelete={setDeletingBooking}
-                        onStatusChange={setStatusChange}
-                      />
-                    )
-                  : undefined
-              }
-              filters={
-                <TableFilters
-                  search={
-                    <TableSearchInput
-                      value={searchQuery}
-                      onChange={setSearchQuery}
-                      placeholder="Search shoots"
-                      disabled={bookings.isPending}
+        <TabFadeIn tab={show}>
+          <ShootBookingsTable
+            title="Shoots"
+            bookings={groups[show]}
+            isLoading={bookings.isPending}
+            emptyPicture={searchQuery.trim() ? "nothing-found" : show === "to-complete" ? "all-caught-up" : "no-shoots"}
+            emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
+            isTeamView
+            canComplete={canManage}
+            renderActions={
+              canManage
+                ? (booking) => (
+                    <ShootBookingActions
+                      booking={booking}
+                      onEdit={setEditingBooking}
+                      onDelete={setDeletingBooking}
+                      onStatusChange={setStatusChange}
                     />
-                  }
-                />
-              }
-            />
-          </TabFadeIn>
-        </>
+                  )
+                : undefined
+            }
+            filters={
+              <TableFilters
+                search={
+                  <TableSearchInput
+                    value={searchQuery}
+                    onChange={setSearchQuery}
+                    placeholder="Search shoots"
+                    disabled={bookings.isPending}
+                  />
+                }
+              />
+            }
+          />
+        </TabFadeIn>
       )}
     </PageLayout>
   );

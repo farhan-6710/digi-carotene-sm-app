@@ -1,5 +1,4 @@
-import { Link } from "react-router";
-
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
 import { UNSPECIFIED_LOST_REASON } from "@/constants/crm/salesOverview";
 import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
@@ -22,12 +21,9 @@ export function SalesLostReasonsChart({ metrics, scope }) {
       color="var(--destructive)"
       emptyMessage="No leads lost in this period."
       action={
-        <Link
-          to={buildSalesLeadsLink(scope, { stages: ["lost"], becameInPeriod: ["lost"] })}
-          className="text-xs font-medium text-primary hover:underline"
-        >
-          View lost leads
-        </Link>
+        <DashboardCardLink to={buildSalesLeadsLink(scope, { stages: ["lost"], becameInPeriod: ["lost"] })}>
+          Lost leads
+        </DashboardCardLink>
       }
     />
   );

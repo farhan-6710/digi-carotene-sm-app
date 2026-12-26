@@ -52,7 +52,7 @@ export function ClientReportPdfPage() {
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="The results of one client as a PDF, to download or to send by email."
+      description="The results of one client, as a PDF."
       tabs={<AnalyticsReportsTabs activeId="client-report" />}
       actions={<AskPulseButton />}
       error={failed[0]?.error.message}

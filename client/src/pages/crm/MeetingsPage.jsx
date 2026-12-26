@@ -74,43 +74,41 @@ export function MeetingsPage() {
         </Button>
       }
       dialog={<MeetingForms opened={opened} onClose={() => setOpened(null)} />}
+      controls={meetingsQuery.isLoadingError ? null : <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />}
     >
       {meetingsQuery.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />
-          <TabFadeIn tab={when}>
-            <DataTable
-              title={MEETINGS_TEXTS[when].title}
-              count={meetingsQuery.isPending ? undefined : meetings.length}
-              actions={
-                <TableFilters
-                  activeCount={person === "all" ? 0 : 1}
-                  search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
-                >
-                  <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
-                </TableFilters>
-              }
-              gridClass={MEETINGS_TABLE.gridClass}
-              columns={MEETINGS_TABLE.columns}
-              isLoading={meetingsQuery.isPending}
-              isEmpty={meetings.length === 0}
-              emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
-              emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
-              emptyAction={
-                isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
-              }
-            >
-              {meetings.map((meeting) => (
-                <MeetingsTableRow
-                  key={meeting.id}
-                  meeting={meeting}
-                  leaderName={memberName(meeting.owner_id)}
-                  onOpen={setOpened}
-                />
-              ))}
-            </DataTable>
-          </TabFadeIn>
-        </>
+        <TabFadeIn tab={when}>
+          <DataTable
+            title={MEETINGS_TEXTS[when].title}
+            count={meetingsQuery.isPending ? undefined : meetings.length}
+            actions={
+              <TableFilters
+                activeCount={person === "all" ? 0 : 1}
+                search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
+              >
+                <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
+              </TableFilters>
+            }
+            gridClass={MEETINGS_TABLE.gridClass}
+            columns={MEETINGS_TABLE.columns}
+            isLoading={meetingsQuery.isPending}
+            isEmpty={meetings.length === 0}
+            emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
+            emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
+            emptyAction={
+              isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
+            }
+          >
+            {meetings.map((meeting) => (
+              <MeetingsTableRow
+                key={meeting.id}
+                meeting={meeting}
+                leaderName={memberName(meeting.owner_id)}
+                onOpen={setOpened}
+              />
+            ))}
+          </DataTable>
+        </TabFadeIn>
       )}
     </PageLayout>
   );

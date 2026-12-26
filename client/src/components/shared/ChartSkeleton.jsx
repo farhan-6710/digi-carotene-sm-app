@@ -7,8 +7,8 @@ export function ChartSkeleton({ count = 1, chartClassName = "h-64" }) {
     <LoadingSkeleton>
       <div className={cn("grid gap-6", count > 1 && "lg:grid-cols-2")}>
         {Array.from({ length: count }, (_, index) => (
-          <div key={index} className="raised-card p-6">
-            <h3 className="mb-4 text-sm font-semibold">Chart title here</h3>
+          <div key={index} className="raised-card p-4 sm:p-5">
+            <h3 className="mb-4 section-title">Chart title here</h3>
             <div className={cn("rounded-lg", chartClassName)} />
           </div>
         ))}

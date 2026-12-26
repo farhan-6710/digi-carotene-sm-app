@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CLIENT_LIST_PARAM, CLIENT_POSTS_CHOICES } from "@/constants/client-portal/listChoices";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -40,21 +41,18 @@ export function ClientPostsPage() {
       description="What we post for you, and when. You only look here: we make, check and post everything."
       error={problem ?? posts.error?.message}
       onRetry={problem ? undefined : () => void posts.refetch()}
+      controls={problem || posts.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {problem || posts.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          {/* Tall enough that a short list does not move the switch on a scrolled page. key: each choice starts unfiltered */}
-          <div>
-            <ClientPostsTable
-              key={show}
-              posts={groups[show]}
-              isLoading={posts.isPending}
-              emptyMessage={EMPTY_MESSAGES[show]}
-              hasStatusFilter={show !== "posted"}
-            />
-          </div>
-        </>
+        <TabFadeIn tab={show}>
+          <ClientPostsTable
+            choice={show}
+            posts={groups[show]}
+            isLoading={posts.isPending}
+            emptyMessage={EMPTY_MESSAGES[show]}
+            hasStatusFilter={show !== "posted"}
+          />
+        </TabFadeIn>
       )}
     </PageLayout>
   );

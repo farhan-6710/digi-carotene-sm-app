@@ -54,10 +54,10 @@ export function ProjectDetailPage() {
 
   if (!canViewProject) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
-      </section>
+      </PageContent>
     );
   }
 

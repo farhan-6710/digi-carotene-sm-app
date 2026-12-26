@@ -9,6 +9,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ClientsReportTable } from "@/components/analytics-reports/ClientsReportTable";
 import { AnalyticsReportsTabs } from "@/components/analytics-reports/AnalyticsReportsTabs";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -58,19 +59,15 @@ export function ClientsReportPage() {
   const shownPosts = posts.data?.filter((post) => statuses.length === 0 || statuses.includes(post.status));
   const summaries = shownPosts && buildClientReportSummaries(shownPosts);
 
-  const periodPicker = (
-    <PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />
-  );
-
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="View client post activity for any date range. Results are sorted by clients with the most posted content first."
+      description="The posts of each client, most posted first."
       tabs={<AnalyticsReportsTabs activeId="clients" />}
-      actions={<div className="max-sm:hidden">{periodPicker}</div>}
+      wideAction={
+        <PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />
+      }
     >
-      {/* On a phone the period stands below the tabs, as on Sales: long dates beside the title would push the tabs down */}
-      <div className="sm:hidden">{periodPicker}</div>
       <StatsCards cards={buildReportStatCards(summaries, formatReportRange(range))} isLoading={posts.isLoading} />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
@@ -86,7 +83,9 @@ export function ClientsReportPage() {
         />
       )}
 
-      <SectionHeading heading="Clients in numbers" actions={<PeriodPicker {...charts.periodProps} />} />
+      <FadeIn>
+        <SectionHeading heading="Clients in numbers" actions={<PeriodPicker {...charts.periodProps} />} />
+      </FadeIn>
       <ReportCharts report="clients" period={charts.period} periodLabel={charts.periodLabel} />
     </PageLayout>
   );

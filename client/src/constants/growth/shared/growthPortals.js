@@ -24,7 +24,7 @@ export const CLIENT_GROWTH_PORTAL = {
   paths: CLIENT_GROWTH_PATHS,
   headings: { social: "Results", ads: "Results" },
   descriptions: {
-    social: "How your social media accounts are doing: followers, reach and posts.",
+    social: "Followers, reach and posts of your accounts.",
     ads: "What your ads cost, and what they bring in.",
   },
   tabs: [

@@ -49,32 +49,29 @@ export function ClientProductionPlansPage() {
       description="What we want to shoot for you. Open a plan to approve each content, or to ask for a change."
       error={problem ?? plans.error?.message}
       onRetry={problem ? undefined : () => void plans.refetch()}
+      controls={problem || plans.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {problem || plans.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <TabFadeIn tab={show}>
-            <ClientProductionPlansTable
-              plans={groups[show]}
-              isLoading={plans.isPending}
-              emptyPicture={isSearching ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
-              emptyMessage={isSearching ? "No plans match this search." : emptyMessage}
-              filters={
-                <TableFilters
-                  search={
-                    <TableSearchInput
-                      value={searchQuery}
-                      onChange={setSearchQuery}
-                      placeholder="Search plans"
-                      disabled={plans.isPending}
-                    />
-                  }
-                />
-              }
-            />
-          </TabFadeIn>
-        </>
+        <TabFadeIn tab={show}>
+          <ClientProductionPlansTable
+            plans={groups[show]}
+            isLoading={plans.isPending}
+            emptyPicture={isSearching ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
+            emptyMessage={isSearching ? "No plans match this search." : emptyMessage}
+            filters={
+              <TableFilters
+                search={
+                  <TableSearchInput
+                    value={searchQuery}
+                    onChange={setSearchQuery}
+                    placeholder="Search plans"
+                    disabled={plans.isPending}
+                  />
+                }
+              />
+            }
+          />
+        </TabFadeIn>
       )}
     </PageLayout>
   );

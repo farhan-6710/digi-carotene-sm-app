@@ -41,8 +41,7 @@ export function CrmSettingsPage() {
         </FadeIn>
       ) : null}
 
-      {/* Without the real settings, show no form: saving the defaults would overwrite the real ones.
-          At least as high as the screen: a short section must not scroll the page back and move the menu */}
+      {/* Without the real settings, show no form: saving the defaults would overwrite the real ones */}
       {isLoading || hasSettings ? (
         <div className={cn("grid min-w-0 content-start gap-4", sections.length > 1 && "lg:grid-cols-[13rem_minmax(0,1fr)]")}>
           {sections.length > 1 ? (

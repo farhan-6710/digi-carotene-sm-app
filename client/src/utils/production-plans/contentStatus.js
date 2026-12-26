@@ -8,7 +8,7 @@ export const isAllApproved = (content) => APPROVALS.every(({ name }) => content[
 export const isRejected = (content) => APPROVALS.some(({ name }) => content[name] === "rejected");
 
 // Content whose shoot is completed and that is not a post yet
-export const canMoveToPosts = (content) => content.shoot_completed && !content.moved_to_post_id;
+export const isShotContent = (content) => content.shoot_completed && !content.moved_to_post_id;
 
 // The approvals of open content that wait for the person looking
 export const getOwnWaitingApprovals = (content, access) =>

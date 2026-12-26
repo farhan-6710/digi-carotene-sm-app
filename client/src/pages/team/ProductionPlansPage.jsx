@@ -80,32 +80,30 @@ export function ProductionPlansPage() {
         ) : null
       }
       dialog={isFormOpen ? <ProductionPlanFormSheet plan={null} onClose={() => setIsFormOpen(false)} /> : null}
+      controls={plans.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {plans.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          <TabFadeIn tab={show}>
-            <ProductionPlansTable
-              plans={groups[show]}
-              person={{ role, memberId: teamMemberId }}
-              isLoading={plans.isPending}
-              canDelete={can("productionPlans.delete")}
-              emptyPicture={isFiltered ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
-              emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
-              emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
-              filters={
-                <ProductionPlansFilters
-                  searchQuery={searchQuery}
-                  onSearchQueryChange={setSearchQuery}
-                  clients={clients.data ?? []}
-                  clientId={clientId}
-                  onClientChange={setClientId}
-                  disabled={plans.isPending}
-                />
-              }
-            />
-          </TabFadeIn>
-        </>
+        <TabFadeIn tab={show}>
+          <ProductionPlansTable
+            plans={groups[show]}
+            person={{ role, memberId: teamMemberId }}
+            isLoading={plans.isPending}
+            canDelete={can("productionPlans.delete")}
+            emptyPicture={isFiltered ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
+            emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
+            emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
+            filters={
+              <ProductionPlansFilters
+                searchQuery={searchQuery}
+                onSearchQueryChange={setSearchQuery}
+                clients={clients.data ?? []}
+                clientId={clientId}
+                onClientChange={setClientId}
+                disabled={plans.isPending}
+              />
+            }
+          />
+        </TabFadeIn>
       )}
     </PageLayout>
   );

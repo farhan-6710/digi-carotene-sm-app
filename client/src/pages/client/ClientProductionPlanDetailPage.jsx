@@ -32,17 +32,24 @@ export function ClientProductionPlanDetailPage() {
 
   if (!plan || !clientId || plan.client_id !== clientId) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Production plan" back={back} />
         <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 
   return (
     <PageContent className="space-y-5">
-      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <PlanView plan={plan} contents={plan.contents} access={CLIENT_PLAN_ACCESS} back={back} eyebrow="Production plan" />
+      <PlanView
+        plan={plan}
+        contents={plan.contents}
+        access={CLIENT_PLAN_ACCESS}
+        back={back}
+        eyebrow="Production plan"
+        error={error}
+        onRetry={reload}
+      />
     </PageContent>
   );
 }

@@ -14,6 +14,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { RecordColumns } from "@/components/shared/RecordColumns";
+import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -56,17 +57,17 @@ export function ClientProjectDetailPage() {
   const adsHref = hasAds
     ? buildProjectAdsPath("client", ads[0].id)
     : undefined;
-  const { range, periodProps } = usePeriod();
+  const { range, periodLabel, periodProps } = usePeriod();
   const shownPosts = range ? filterPostsByDateRange(posts, range) : posts;
 
   if (detail.isPending || tasksQuery.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   if (!project || !clientId || project.client_id !== clientId) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Project" back={back} />
         <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
-      </section>
+      </PageContent>
     );
   }
 
@@ -89,7 +90,11 @@ export function ClientProjectDetailPage() {
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
       <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={teamMembers} />}>
         <ProjectTabs
-          posts={<ClientPostsTable posts={nextPostsFirst(shownPosts)} emptyMessage="No posts in this period." />}
+          posts={
+            <TabFadeIn tab={periodLabel}>
+              <ClientPostsTable posts={nextPostsFirst(shownPosts)} emptyMessage="No posts in this period." />
+            </TabFadeIn>
+          }
           tasks={<ClientProjectTasksSection projectId={project.id} />}
           postsPeriod={<PeriodPicker {...periodProps} size="default" />}
         />

@@ -16,10 +16,16 @@ const STATUS_OPTIONS = [
 ];
 
 // Posts of the client, view only, with a search and a status filter.
-// hasStatusFilter: not when all posts have the same status
-export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilter = true }) {
+// hasStatusFilter: not when all posts have the same status. choice: which posts these are. Another choice starts unfiltered
+export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilter = true, choice }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [status, setStatus] = useState(ALL);
+  const [lastChoice, setLastChoice] = useState(choice);
+  if (choice !== lastChoice) {
+    setLastChoice(choice);
+    setSearchQuery("");
+    setStatus(ALL);
+  }
 
   const shown = posts.filter(
     (post) =>

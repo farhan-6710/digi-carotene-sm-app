@@ -63,10 +63,8 @@ export function FollowUpsPage() {
       tabs={<PageTabs label="Follow-ups" items={tabs} activeId={tab} />}
       error={tab === "all" ? null : leadsQuery.error?.message}
       onRetry={() => void leadsQuery.refetch()}
-      actions={ownerPicker ? <div className="max-sm:hidden">{ownerPicker}</div> : null}
+      wideAction={ownerPicker}
     >
-      {/* On a phone the picker has its own row below the tabs, so they stand at the same place on all three */}
-      {ownerPicker ? <div className="*:w-full *:max-w-none *:text-sm sm:hidden">{ownerPicker}</div> : null}
       <div className="space-y-6">
         {tab === "todo" ? (
           <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!isLoadingSettings} />

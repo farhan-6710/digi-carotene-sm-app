@@ -48,7 +48,7 @@ test("a client never reads the word rejected", () => {
 test("after the approvals come the shoot, then Posts", () => {
   const textFor = (contents) => getPlanNextStep(contents, manager).text;
   expect(textFor([ready, shot])).toMatch("After the shoot");
-  expect(textFor([shot, moved])).toMatch("move to Posts");
+  expect(textFor([shot, moved])).toMatch("pick when the contents are posted");
   expect(textFor([moved])).toMatch("Nothing is left");
 });
 

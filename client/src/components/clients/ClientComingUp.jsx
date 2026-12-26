@@ -1,6 +1,5 @@
-import { Link } from "react-router";
-
 import { ClientComingUpRow } from "@/components/clients/ClientComingUpRow";
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionCard } from "@/components/shared/SectionCard";
@@ -23,12 +22,7 @@ export function ClientComingUp({ clientId, postsQuery, plans }) {
         title="Coming up"
         description={postsQuery.data && items.length === 0 ? "No posts or shoots are planned." : null}
         aside={
-          <Link
-            to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}
-            className="shrink-0 font-semibold text-primary hover:underline"
-          >
-            All posts
-          </Link>
+          <DashboardCardLink to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}>All posts</DashboardCardLink>
         }
       >
         {postsQuery.isError || items.length > 0 ? (

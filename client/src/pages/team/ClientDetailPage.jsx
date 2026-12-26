@@ -67,10 +67,10 @@ export function ClientDetailPage() {
 
   if (!client || queries.some((query) => query.isLoadingError)) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Client" back={back} />
         <ErrorBanner message={error?.message ?? "Client not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 

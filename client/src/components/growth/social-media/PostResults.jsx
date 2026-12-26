@@ -12,7 +12,7 @@ import { toPostRow } from "@/utils/growth/content/instagramPostMetrics";
 import { getPostVerdict, getUsualPost } from "@/utils/growth/social-media/usualPost";
 
 // One Instagram post: how it did next to the other posts of the account, then every number and the caption
-export function PostResults({ post: storedPost, username, back, actions }) {
+export function PostResults({ post: storedPost, username, back, actions, errorBanner }) {
   const post = toPostRow(storedPost);
 
   // Fetch every stored post of the account, to compare this one with them
@@ -26,6 +26,7 @@ export function PostResults({ post: storedPost, username, back, actions }) {
   return (
     <>
       <PostResultsHero post={post} username={username} usual={usual} verdict={verdict} back={back} actions={actions} />
+      {errorBanner}
       {postsQuery.isError ? (
         <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
       ) : null}

@@ -23,7 +23,7 @@ export function SalesNumbers({ overview, scope, members }) {
     <>
       <SalesAttentionBanner metrics={metrics} scope={scope} />
       <SalesKpiCards metrics={metrics} scope={scope} />
-      <div className="grid items-start gap-5 lg:grid-cols-5">
+      <div className="grid items-start gap-6 lg:grid-cols-5">
         <div className="min-w-0 lg:col-span-3">
           <SalesFunnelCard metrics={metrics} scope={scope} />
         </div>
@@ -31,7 +31,7 @@ export function SalesNumbers({ overview, scope, members }) {
           <SalesLostReasonsChart metrics={metrics} scope={scope} />
         </div>
       </div>
-      <div className="grid items-start gap-5 2xl:grid-cols-2">
+      <div className="grid items-start gap-6 2xl:grid-cols-2">
         <SalesSourceTable metrics={metrics} scope={scope} />
         {/* Without the members there are no owners to list */}
         {members.isLoadingError ? null : (

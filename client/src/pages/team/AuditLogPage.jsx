@@ -14,7 +14,7 @@ export function AuditLogPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="Who changed what on leads and clients, also with an import, export or bulk action. Kept for 2 years."
+      description="Who changed what. Kept for 2 years."
       tabs={<SettingsTabs activeId="audit-log" />}
     >
       <AuditLogPanel />

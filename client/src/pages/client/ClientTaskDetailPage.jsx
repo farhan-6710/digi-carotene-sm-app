@@ -42,10 +42,10 @@ export function ClientTaskDetailPage() {
   // A subtask has its own page
   if (!task || task.parent) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Task" back={back} />
         <ErrorBanner message={error ?? "Task not found."} onRetry={error ? reload : undefined} />
-      </section>
+      </PageContent>
     );
   }
 

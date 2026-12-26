@@ -15,8 +15,8 @@ import { openTimelineItems } from "@/utils/crm/leadTimelineDayUtils";
 import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
 
 // The page of a lead once it has loaded: who it is and the next step, then what happened, with the facts on the right.
-// data is the lead with everything on its timeline
-export function LeadPageContent({ data, back }) {
+// data is the lead with everything on its timeline. errorBanner: shown when it did not load again
+export function LeadPageContent({ data, back, errorBanner }) {
   const { lead } = data;
   const { stageLabel } = useCrmConfig();
   const { memberName } = useCrmMembers();
@@ -41,7 +41,7 @@ export function LeadPageContent({ data, back }) {
   return (
     <>
       <LeadHero lead={lead} openItems={openItems} back={back} onOpen={setOpenPart} onCloseItem={closeItem} />
-
+      {errorBanner}
       <RecordColumns
         side={
           <>

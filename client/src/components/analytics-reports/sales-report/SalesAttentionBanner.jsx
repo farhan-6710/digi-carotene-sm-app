@@ -15,14 +15,14 @@ export function SalesAttentionBanner({ metrics, scope }) {
 
   if (items.length === 0) {
     return (
-      <FadeIn className="flex items-center gap-2.5 rounded-xl border border-status-done/30 bg-status-done/5 px-4 py-3 text-sm">
+      <FadeIn className="flex items-center gap-2.5 raised-card px-4 py-3 sm:px-5">
         <CheckCircle2 className="size-4 shrink-0 text-status-done" aria-hidden="true" />
         <span>Follow-ups are on track. Every open lead has a next step.</span>
       </FadeIn>
     );
   }
   return (
-    <FadeIn className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm">
+    <FadeIn className="flex flex-wrap items-center gap-x-3 gap-y-2 raised-card px-4 py-3 sm:px-5">
       <span className="flex items-center gap-2 font-medium text-foreground">
         <AlertTriangle className="size-4 shrink-0 text-destructive" aria-hidden="true" />
         Needs attention now
@@ -31,7 +31,7 @@ export function SalesAttentionBanner({ metrics, scope }) {
         <Link
           key={item.label}
           to={item.href}
-          className="rounded-full border border-destructive/30 bg-card px-3 py-1 text-xs font-medium hover:border-destructive/60"
+          className="rounded-full border bg-background px-3 py-1 text-xs font-medium hover:border-primary"
         >
           <span className="font-semibold text-destructive tabular-nums">{item.count}</span> {item.label}
         </Link>

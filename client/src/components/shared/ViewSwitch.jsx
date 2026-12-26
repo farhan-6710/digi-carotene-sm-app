@@ -13,7 +13,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
     <div
       role="group"
       aria-label={label}
-      className="inline-flex min-h-10 max-w-full flex-wrap gap-y-1 rounded-[12px] border border-border bg-card p-1 sm:gap-1"
+      className="flex min-h-10 w-fit max-w-full flex-wrap gap-y-1 rounded-[12px] border border-border bg-card p-1 sm:gap-1"
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;

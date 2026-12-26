@@ -61,7 +61,7 @@ export function ConnectedAccountsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="The social media and ad accounts of your clients. Their numbers fill Social media, Ads and the reports."
+      description="The accounts behind the results and reports."
       tabs={<SettingsTabs activeId="connected-accounts" />}
       actions={
         <>

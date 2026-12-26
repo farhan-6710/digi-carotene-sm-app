@@ -45,36 +45,33 @@ export function ClientTasksPage() {
       description="Tasks that are “Waiting for you” need your answer. We do all the others: you see them so that you know what happens."
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}
+      controls={tasksQuery.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {tasksQuery.isLoadingError ? null : (
-        <>
-          <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />
-          {/* Tall enough that a short list does not move the switch on a scrolled page */}
-          <TabFadeIn tab={show}>
-            <ClientTasksTable
-              title="Tasks"
-              tasks={groups[show]}
-              isLoading={tasksQuery.isPending}
-              emptyPicture={isSearching ? "nothing-found" : show === "closed" ? "no-tasks" : "all-caught-up"}
-              emptyMessage={isSearching ? "No tasks match this search." : EMPTY_MESSAGES[show]}
-              filters={
-                <TableFilters
-                  activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1}
-                  search={
-                    <TableSearchInput
-                      value={searchQuery}
-                      onChange={setSearchQuery}
-                      placeholder="Search tasks"
-                      disabled={tasksQuery.isPending}
-                    />
-                  }
-                >
-                  <TaskSortSelect value={sort} onChange={setSort} disabled={tasksQuery.isPending} />
-                </TableFilters>
-              }
-            />
-          </TabFadeIn>
-        </>
+        <TabFadeIn tab={show}>
+          <ClientTasksTable
+            title="Tasks"
+            tasks={groups[show]}
+            isLoading={tasksQuery.isPending}
+            emptyPicture={isSearching ? "nothing-found" : show === "closed" ? "no-tasks" : "all-caught-up"}
+            emptyMessage={isSearching ? "No tasks match this search." : EMPTY_MESSAGES[show]}
+            filters={
+              <TableFilters
+                activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1}
+                search={
+                  <TableSearchInput
+                    value={searchQuery}
+                    onChange={setSearchQuery}
+                    placeholder="Search tasks"
+                    disabled={tasksQuery.isPending}
+                  />
+                }
+              >
+                <TaskSortSelect value={sort} onChange={setSort} disabled={tasksQuery.isPending} />
+              </TableFilters>
+            }
+          />
+        </TabFadeIn>
       )}
     </PageLayout>
   );

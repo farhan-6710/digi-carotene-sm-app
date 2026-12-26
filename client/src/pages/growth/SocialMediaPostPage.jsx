@@ -41,13 +41,12 @@ export function SocialMediaPostPage() {
 
   return (
     <PageContent className="space-y-5">
-      {query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
-
       <PostResults
         key={page.post.id}
         post={page.post}
         username={page.profile?.username ?? "Unknown account"}
         back={back}
+        errorBanner={query.isError ? <ErrorBanner message={query.error.message} onRetry={retry} /> : null}
         actions={
           <>
             <AskPulseButton />

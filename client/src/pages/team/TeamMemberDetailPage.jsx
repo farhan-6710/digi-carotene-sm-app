@@ -65,10 +65,10 @@ export function TeamMemberDetailPage() {
 
   if (!member || queries.some((query) => query.isLoadingError)) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Team member" back={back} />
         <ErrorBanner message={error?.message ?? "Team member not found."} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 

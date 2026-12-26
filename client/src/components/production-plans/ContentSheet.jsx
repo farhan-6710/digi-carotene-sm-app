@@ -5,6 +5,7 @@ import { ContentApprovalButtons } from "@/components/production-plans/ContentApp
 import { ContentApprovalRow } from "@/components/production-plans/ContentApprovalRow";
 import { ContentDetails } from "@/components/production-plans/ContentDetails";
 import { ContentMoreMenu } from "@/components/production-plans/ContentMoreMenu";
+import { ContentNotShotButton } from "@/components/production-plans/ContentNotShotButton";
 import { ContentShootButton } from "@/components/production-plans/ContentShootButton";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,10 @@ export function ContentSheet({ content, plan, access, place, onPrevious, onNext,
                     Ask what has to change and edit the content. Whoever rejected it then approves it above.
                   </p>
                 ) : null}
-                <ContentShootButton content={content} access={access} />
+                <div className="flex flex-wrap gap-2">
+                  <ContentShootButton content={content} clientId={plan.client_id} access={access} />
+                  <ContentNotShotButton content={content} access={access} />
+                </div>
                 {content.moved_to_post_id ? (
                   <Button asChild variant="outline" size="sm">
                     <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>

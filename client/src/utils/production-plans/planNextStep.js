@@ -1,5 +1,5 @@
 import { APPROVALS } from "@/constants/production-plans/approvals";
-import { canMoveToPosts, getOwnWaitingApprovals, isAllApproved, isOpenContent, isRejected } from "@/utils/production-plans/contentStatus";
+import { getOwnWaitingApprovals, isAllApproved, isOpenContent, isRejected, isShotContent } from "@/utils/production-plans/contentStatus";
 import { countWaiting } from "@/utils/production-plans/planProgress";
 
 const contentsText = (count) => (count === 1 ? "1 content" : `${count} contents`);
@@ -31,10 +31,10 @@ function getTeamText(contents, access) {
   if (!open.every(isAllApproved)) return getMissingText(contents);
   if (open.length) {
     return access.canCompleteShoot
-      ? "Everything is approved. After the shoot, mark each content as completed."
+      ? "Everything is approved. After the shoot, mark each content as completed and pick when it is posted."
       : "Everything is approved and ready to shoot.";
   }
-  if (contents.some(canMoveToPosts)) return "Everything is shot. Next, the contents move to Posts.";
+  if (contents.some(isShotContent)) return "Everything is shot. Next, pick when the contents are posted.";
   return "Everything is shot and in Posts. Nothing is left to do here.";
 }
 

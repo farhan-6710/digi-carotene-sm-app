@@ -8,6 +8,7 @@ import { LearningKpiCards } from "@/components/growth/learning/LearningKpiCards"
 import { LearningPerformanceChart } from "@/components/growth/learning/LearningPerformanceChart";
 import { LearningVerdictCard } from "@/components/growth/learning/LearningVerdictCard";
 import { PendingBenchmarkNotice } from "@/components/growth/learning/PendingBenchmarkNotice";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { LEARNING_RANGE_OPTIONS } from "@/constants/growth/learning/learning";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -25,10 +26,10 @@ export function LearningResults({ view, days, item, rangeDays, onRangeDaysChange
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <FadeIn kind="heading" className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ViewSwitch label="Days" items={LEARNING_RANGE_OPTIONS} value={rangeDays} onChange={onRangeDaysChange} />
         <p className="text-sm text-muted-foreground">{view.rangeNote}</p>
-      </div>
+      </FadeIn>
 
       {view.pendingBenchmark ? (
         <PendingBenchmarkNotice

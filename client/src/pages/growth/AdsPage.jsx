@@ -10,9 +10,8 @@ import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchBut
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
 import { GrowthTabs } from "@/components/growth/shared/GrowthTabs";
-import { PageContent } from "@/components/layout/PageContent";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
@@ -50,42 +49,41 @@ export function AdsPage() {
   const showNoAccounts = !hasAccounts && !accounts.isLoading;
 
   return (
-    <PageContent>
-      <PageHeader
-        heading={headings.ads}
-        description={descriptions.ads}
-        actions={
-          <>
-            <AskPulseButton />
-            {activeAccount ? (
-              <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
-            ) : null}
-          </>
-        }
-        tabs={<GrowthTabs activeId="ads" />}
-      />
-
-      {activeAccount ? (
-        <div className="space-y-3">
-          {/* On a phone the account and the period each have their own row, so nothing is cut */}
-          <div className="flex justify-between gap-2 max-sm:flex-col sm:items-center max-sm:[&>button]:justify-start max-sm:[&>button>svg:last-child]:ml-auto">
-            <div className="flex min-w-0 sm:flex-1">
-              <GrowthAdAccountSelect />
+    <PageLayout
+      heading={headings.ads}
+      description={descriptions.ads}
+      actions={
+        <>
+          <AskPulseButton />
+          {activeAccount ? (
+            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+          ) : null}
+        </>
+      }
+      tabs={<GrowthTabs activeId="ads" />}
+      controls={
+        activeAccount ? (
+          <div className="space-y-3">
+            {/* On a phone the account and the period each have their own row, so nothing is cut */}
+            <div className="flex justify-between gap-2 max-sm:flex-col sm:items-center max-sm:[&>button]:justify-start max-sm:[&>button>svg:last-child]:ml-auto">
+              <div className="flex min-w-0 sm:flex-1">
+                <GrowthAdAccountSelect />
+              </div>
+              <PeriodPicker {...periodProps} size="default" />
             </div>
-            <PeriodPicker {...periodProps} size="default" />
+            <GrowthStaleDataBanner
+              lastSyncedAt={activeAccount.last_synced_at}
+              isStale={isSyncStale(activeAccount.last_synced_at)}
+              onRefetch={() => refetchAd(activeAccount)}
+              refetchDisabled={modalProps.open}
+            />
           </div>
-          <GrowthStaleDataBanner
-            lastSyncedAt={activeAccount.last_synced_at}
-            isStale={isSyncStale(activeAccount.last_synced_at)}
-            onRefetch={() => refetchAd(activeAccount)}
-            refetchDisabled={modalProps.open}
-          />
-        </div>
-      ) : null}
-
-      <GrowthRefetchModal {...modalProps} />
-
-      {accounts.error ? <ErrorBanner message={accounts.error} onRetry={accounts.retry} /> : null}
+        ) : null
+      }
+      error={accounts.error}
+      onRetry={accounts.retry}
+      dialog={<GrowthRefetchModal {...modalProps} />}
+    >
       {campaigns.isError ? (
         <ErrorBanner message={campaigns.error.message} onRetry={() => void campaigns.refetch()} />
       ) : null}
@@ -105,6 +103,6 @@ export function AdsPage() {
           isLoading={campaigns.isPending}
         />
       )}
-    </PageContent>
+    </PageLayout>
   );
 }

@@ -31,12 +31,12 @@ export async function deletePlanContent(id) {
   return res.data;
 }
 
-// Create a post in Posts from a content whose shoot is completed
-export async function movePlanContentToPost(id, projectId) {
+// Mark content as shot and create its post: { project_id, planned_for: { date, time } }
+export async function movePlanContentToPost(id, data) {
   const res = await axios({
     url: `${API_URL.MOVE_PLAN_CONTENT_TO_POST.url}/${id}/post`,
     method: API_URL.MOVE_PLAN_CONTENT_TO_POST.type,
-    data: { project_id: projectId },
+    data,
   });
   return res.data;
 }

@@ -2,15 +2,18 @@ import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
 import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
 import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PageTabs } from "@/components/shared/PageTabs";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
+import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 // The top of a campaign, ad set or ad. It is the same on both tabs, so nothing moves when the other one opens.
 // itemPaths: from useAdItemPaths
 export function AdItemHeader({ name, itemPaths, activeTab, account }) {
   const { refetchAd, modalProps } = useAccountRefetch();
+  const isSamePage = useIsSamePage(name);
   const refetch = () => refetchAd(account);
 
   return (
@@ -37,12 +40,14 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           />
         }
       />
-      <GrowthStaleDataBanner
-        lastSyncedAt={account.last_synced_at}
-        isStale={isSyncStale(account.last_synced_at)}
-        onRefetch={refetch}
-        refetchDisabled={modalProps.open}
-      />
+      <FadeIn kind="heading" isStill={isSamePage}>
+        <GrowthStaleDataBanner
+          lastSyncedAt={account.last_synced_at}
+          isStale={isSyncStale(account.last_synced_at)}
+          onRefetch={refetch}
+          refetchDisabled={modalProps.open}
+        />
+      </FadeIn>
       <GrowthRefetchModal {...modalProps} />
     </>
   );

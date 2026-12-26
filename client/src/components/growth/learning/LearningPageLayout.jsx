@@ -50,7 +50,7 @@ export function LearningPageLayout({ level }) {
   }
 
   return (
-    <PageContent>
+    <PageContent className="space-y-5">
       <AdItemHeader name={view.name} itemPaths={itemPaths} activeTab="learning" account={activeAccount} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       <LearningResults

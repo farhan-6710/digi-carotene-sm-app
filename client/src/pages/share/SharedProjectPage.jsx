@@ -39,10 +39,10 @@ export function SharedProjectPage() {
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Shared project" />
         <ErrorBanner message={error} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 

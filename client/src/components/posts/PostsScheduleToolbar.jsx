@@ -1,4 +1,5 @@
 import { PostsListPeriod } from "@/components/posts/PostsListPeriod";
+import { FadeIn } from "@/components/shared/FadeIn";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { POSTS_VIEWS } from "@/constants/posts/postsViews";
 
@@ -6,7 +7,7 @@ import { POSTS_VIEWS } from "@/constants/posts/postsViews";
 // the calendar has its own arrows. On a phone they are in the second row
 export function PostsScheduleToolbar({ isList, onIsListChange, filters, ...period }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <FadeIn kind="heading" className="flex flex-wrap items-center gap-x-4 gap-y-3">
       <ViewSwitch
         label="View"
         items={POSTS_VIEWS}
@@ -15,6 +16,6 @@ export function PostsScheduleToolbar({ isList, onIsListChange, filters, ...perio
       />
       {isList ? <PostsListPeriod {...period} /> : null}
       <div className="ml-auto">{filters}</div>
-    </div>
+    </FadeIn>
   );
 }

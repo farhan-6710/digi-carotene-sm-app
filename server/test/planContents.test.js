@@ -107,10 +107,9 @@ describe("moving content to Posts", () => {
     post_type: "reel",
     socials: ["Instagram"],
     script: "Hello",
-    shoot_date: null,
-    shoot_completed: true,
-    moved_to_post_id: null,
-    plan: { client_id: CLIENT, shoot_date: "2026-07-10" },
+    ...SAVED,
+    shoot_date: "2026-07-10",
+    plan: { client_id: CLIENT },
   };
   const project = { id: PROJECT, client_id: CLIENT, manager_id: MANAGER, team: [] };
   const answers = (row = {}, changes = {}) => ({
@@ -121,9 +120,11 @@ describe("moving content to Posts", () => {
     [`PATCH ${ITEMS}`]: [200, [{ id: ITEM }]],
     ...changes,
   });
-  const move = (project_id = PROJECT) => send("POST", `${CONTENT}/post`, { token, body: { project_id } });
+  const planned_for = { date: "2026-07-19", time: "6:30 PM" };
+  const move = (changes) =>
+    send("POST", `${CONTENT}/post`, { token, body: { project_id: PROJECT, planned_for, ...changes } });
 
-  test("creates the post on the plan's shoot date and marks the content", async () => {
+  test("creates the post on the picked day and time, and marks the content as shot and moved", async () => {
     const calls = fakeSupabase(answers());
     const res = await move();
     expect([res.statusCode, res.json()]).toEqual([201, { post_id: POST }]);
@@ -133,23 +134,32 @@ describe("moving content to Posts", () => {
       project_id: PROJECT,
       post_title: "Hook",
       post_type: "reel",
-      to_be_posted_date: "2026-07-10",
-      to_be_posted_time: "10:00 AM",
+      to_be_posted_date: "2026-07-19",
+      to_be_posted_time: "6:30 PM",
+      shoot_date: "2026-07-10",
       status: "editing",
       source_production_plan_item_id: ITEM,
     });
-    expect(mark.body).toEqual({ moved_to_post_id: POST });
+    expect(mark.body).toEqual({ shoot_completed: true, moved_to_post_id: POST });
     expect(params(mark).get("moved_to_post_id")).toBe("is.null");
   });
 
-  test("not before the shoot is completed, not twice, and not without a date", async () => {
+  test("not before all three approvals, unless it is already shot, and not twice", async () => {
     for (const [row, status] of [
-      [{ shoot_completed: false }, 400],
-      [{ moved_to_post_id: POST }, 409],
-      [{ plan: { client_id: CLIENT, shoot_date: null } }, 400],
+      [{ client_approval: "pending" }, 400],
+      [{ client_approval: "pending", shoot_completed: true }, 201],
+      [{ shoot_completed: true, moved_to_post_id: POST }, 409],
     ]) {
       const calls = fakeSupabase(answers(row));
       expect((await move()).statusCode).toBe(status);
+      if (status !== 201) expect(writes(calls)).toEqual([]);
+    }
+  });
+
+  test("not without a day and a time", async () => {
+    for (const wrong of [undefined, null, { date: "2026-07-19" }, { time: "6:30 PM" }, { date: "soon", time: "6:30 PM" }]) {
+      const calls = fakeSupabase(answers());
+      expect((await move({ planned_for: wrong })).statusCode).toBe(400);
       expect(writes(calls)).toEqual([]);
     }
   });
@@ -175,6 +185,7 @@ describe("moving content to Posts", () => {
     for (const [answer, status] of [
       [[200, []], 409],
       [[500, { message: "down" }], 500],
+      [[400, { code: "P0001", message: "Only the plan manager or shoot incharge can mark the shoot completed." }], 400],
     ]) {
       const calls = fakeSupabase(answers({}, { [`PATCH ${ITEMS}`]: answer }));
       expect((await move()).statusCode).toBe(status);

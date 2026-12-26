@@ -15,7 +15,8 @@ const KINDS = {
 };
 
 // Brings a part of the page in softly, once, after the part before it. A card waits until it is scrolled into view.
-// Around whole cards and sections, never around a row of a list or around tabs and switches: those stand still.
+// Around whole cards and sections, never around a row of a list. Tabs and switches come in with the page (PageLayout), and
+// stand still when another one is chosen.
 // as: the element it becomes, such as "section" or "li". isStill: shows it at once
 export function FadeIn({ kind = "card", as = "div", isStill = false, ...props }) {
   const mustStandStill = useContext(StandStillContext);

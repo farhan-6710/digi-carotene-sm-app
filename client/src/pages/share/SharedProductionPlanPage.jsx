@@ -30,10 +30,10 @@ export function SharedProductionPlanPage() {
   if (!shared.data && !error) return <ShareLinkNotValid />;
   if (!shared.data) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Shared production plan" />
         <ErrorBanner message={error} onRetry={reload} />
-      </section>
+      </PageContent>
     );
   }
 
@@ -41,8 +41,14 @@ export function SharedProductionPlanPage() {
 
   return (
     <PageContent className="space-y-5">
-      {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <PlanView plan={plan} contents={contents} access={GUEST_PLAN_ACCESS} eyebrow="Production plan" />
+      <PlanView
+        plan={plan}
+        contents={contents}
+        access={GUEST_PLAN_ACCESS}
+        eyebrow="Production plan"
+        error={error}
+        onRetry={reload}
+      />
     </PageContent>
   );
 }

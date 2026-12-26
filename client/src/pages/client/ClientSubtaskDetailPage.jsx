@@ -30,10 +30,10 @@ export function ClientSubtaskDetailPage() {
 
   if (subtask?.parent?.id !== taskId) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Subtask" back={back} />
         <ErrorBanner message={error ?? "Subtask not found."} onRetry={error ? reload : undefined} />
-      </section>
+      </PageContent>
     );
   }
 

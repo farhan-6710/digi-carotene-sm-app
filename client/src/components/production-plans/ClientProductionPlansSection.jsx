@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { SectionCard } from "@/components/shared/SectionCard";
@@ -23,9 +24,7 @@ export function ClientProductionPlansSection({ plans }) {
           title="Production plans"
           description="No plans yet."
           aside={
-            <Link to={PLANS_PATH} className="shrink-0 font-semibold text-primary hover:underline">
-              All plans
-            </Link>
+            <DashboardCardLink to={PLANS_PATH}>All plans</DashboardCardLink>
           }
         />
       </FadeIn>

@@ -25,7 +25,6 @@ export function PostsTopClientsTable({ clients }) {
           className={cn(
             "grid items-center gap-4 px-4 py-3 sm:px-5",
             POSTS_TOP_CLIENTS_TABLE.gridClass,
-            index === 0 && "bg-primary/5",
           )}
         >
           <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap! max-md:basis-full!">

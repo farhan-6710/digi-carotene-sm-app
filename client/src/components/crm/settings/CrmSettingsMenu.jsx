@@ -1,5 +1,6 @@
 import { useId } from "react";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
@@ -10,15 +11,16 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
 
   return (
     <>
-      <div className="lg:hidden *:w-full *:max-w-none">
+      <FadeIn className="lg:hidden *:w-full *:max-w-none">
         <FilterSelect
           label="Section"
           value={activeId}
           options={sections.map(({ id, label }) => ({ value: id, label }))}
           onChange={onSelect}
         />
-      </div>
-      <nav
+      </FadeIn>
+      <FadeIn
+        as="nav"
         aria-label="CRM settings sections"
         className="sticky top-6 hidden flex-col gap-0.5 self-start raised-card p-2 lg:flex"
       >
@@ -38,7 +40,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
             {label}
           </button>
         ))}
-      </nav>
+      </FadeIn>
     </>
   );
 }

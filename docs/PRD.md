@@ -112,7 +112,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Production plans and shoots
 
 - Item: shoot date, context, content pillar, script, reference link, approvals by Manager/Admin, Client and Shoot incharge.
-- "Shoot completed" unlocks after all three approvals.
+- "Shoot completed" unlocks after all three approvals. It asks for the day and time of the post, and puts the content in the calendar of Posts there, in the status Editing.
 - Clients book slots: 08:00–22:00 in 30-minute steps, at least 30 minutes, up to 60 days ahead. Others' times are hidden; 30 minutes are reserved after each booking for travel.
 - Admins and managers edit any booking (time only while it is upcoming, notes always), complete or cancel a booked one, and delete any.
 

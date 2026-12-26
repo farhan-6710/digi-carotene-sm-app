@@ -120,13 +120,13 @@ There are three kinds, each with its own tables, controller and service: `sm` (s
 | `POST /production-plans`, `GET`, `PUT`, `DELETE /production-plans/:id` | add, read (with its contents), change and delete a plan |
 | `DELETE /production-plans` | delete several: `{ ids }` |
 | `POST /production-plans/:id/contents`, `PUT`, `DELETE /production-plans/contents/:id` | add, change and delete one piece of content. The content form never sends approvals |
-| `POST /production-plans/contents/:id/post` | move content to Posts: `{ project_id }` |
+| `POST /production-plans/contents/:id/post` | mark content as shot and put it in the calendar of Posts: `{ project_id, planned_for: { date, time } }` |
 | `POST /production-plans/assignments`, `DELETE /production-plans/assignments/:id` | put a member on a plan, and end that |
 | `GET /team-members/:id/production-plans` | the plans a member works on, manages or shoots |
 
 - An update of content changes only what was sent. The client portal sends only the client approval.
-- "Shoot completed" can be switched on only when all three approvals are approved. Taking back an approval later leaves it on.
-- Moving content first creates the post, then marks the content, but only while it is not moved yet. When the mark fails, the post is deleted again. The page moves the selected contents one by one, and those that were moved leave the selection.
+- "Shoot completed" can be switched on only when all three approvals are approved. Taking back an approval later leaves it on. It asks for the day and time of the post, and one request marks the content as shot and creates the post. A shoot incharge who may not add posts (an editor) only marks it as shot; then someone who may add posts uses "Add to calendar". The same button comes back when the post is deleted.
+- Moving content first creates the post, then marks the content, but only while it is not moved yet. When the mark fails, the post is deleted again.
 - After any change, call `refreshProductionPlans(queryClient)`: it refreshes the plan pages, and the client and team member pages that show plans.
 
 ## Shoot bookings

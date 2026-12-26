@@ -39,10 +39,10 @@ export function PostsDayPage() {
 
   if (!day) {
     return (
-      <section className="space-y-4">
+      <PageContent>
         <PageHeader heading="Posts" back={back} />
         <ErrorBanner message="This day does not exist. Pick one in the calendar of Posts." />
-      </section>
+      </PageContent>
     );
   }
 

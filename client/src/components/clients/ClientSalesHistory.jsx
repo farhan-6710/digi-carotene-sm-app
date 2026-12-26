@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router";
-
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
+import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -29,9 +28,7 @@ export function ClientSalesHistory({ lead }) {
         title="Sales history"
         description={isEmpty ? "No stage changes or notes on the lead they came from." : null}
         aside={
-          <Link to={buildLeadDetailPath(lead.id)} className="shrink-0 font-semibold text-primary hover:underline">
-            Open lead
-          </Link>
+          <DashboardCardLink to={buildLeadDetailPath(lead.id)}>Open lead</DashboardCardLink>
         }
       >
         {isEmpty ? null : (

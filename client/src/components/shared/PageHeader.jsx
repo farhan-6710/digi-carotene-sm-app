@@ -8,13 +8,15 @@ import { cn } from "@/lib/utils";
 // oneSmallAction: the actions are only icons on a phone, so they stay beside the first line of a long title
 export function PageHeader({ heading, description, back, actions, tabs, oneSmallAction = false }) {
   // With another tab of the same page the title is already there, so it stands still
+  // The link back stays where the page of one record had it while it was loading
+  const isSameBackLink = useIsSamePage(back?.label);
   const isSamePage = useIsSamePage(heading);
 
   // Only a title that is too long for a phone puts the actions below it
   return (
-    <header className="space-y-3">
+    <header className="flex flex-col gap-3">
       {back ? (
-        <FadeIn kind="heading" isStill={isSamePage}>
+        <FadeIn kind="heading" isStill={isSamePage || isSameBackLink}>
           <BackLink {...back} />
         </FadeIn>
       ) : null}
@@ -42,7 +44,11 @@ export function PageHeader({ heading, description, back, actions, tabs, oneSmall
           {description}
         </FadeIn>
       ) : null}
-      {tabs}
+      {tabs ? (
+        <FadeIn kind="heading" isStill={isSamePage} className="empty:hidden">
+          {tabs}
+        </FadeIn>
+      ) : null}
     </header>
   );
 }

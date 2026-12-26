@@ -33,7 +33,7 @@ export function AdminSecurityNotice({ members }) {
 
   return (
     <FadeIn as="section" className="space-y-3 raised-card px-4 py-4 sm:px-5">
-      <h2 className="font-semibold">Admin security</h2>
+      <h2 className="section-title">Admin security</h2>
       <ul className="space-y-2">
         <SecurityLine isFine={flagged.length === 0}>
           {flagged.length === 0
