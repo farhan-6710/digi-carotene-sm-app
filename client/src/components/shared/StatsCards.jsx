@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { Circle } from "lucide-react";
 
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
@@ -21,7 +20,6 @@ const MAX_IN_ONE_ROW = 5;
 // and isActive marks the one whose filter is set.
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {
-  const indicatorId = useId();
   const shown = isLoading && cards.length === 0 ? SKELETON_CARDS : cards;
   const grid = (
     <div
@@ -38,7 +36,6 @@ export function StatsCards({ cards, isLoading = false }) {
           key={card.id}
           card={isLoading ? { ...card, value: "000", href: null, isActive: false } : card}
           color={STAT_CARD_COLORS[index % STAT_CARD_COLORS.length]}
-          indicatorId={indicatorId}
         />
       ))}
     </div>

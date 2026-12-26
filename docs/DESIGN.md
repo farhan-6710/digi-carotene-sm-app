@@ -11,7 +11,7 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 - **Teal** is for actions, progress and what is chosen. **Orange** is for the one main action of a page (`variant="accent"`), New, and what waits for the person looking. Never for icons of a list or a card, except the number cards. **Red** is for late, errors and delete.
 - **The cut bar:** progress is a bar cut into blocks (`StatusLabel`; `CutProgressBar` while numbers load), with the status written next to it.
 - **A little above the page:** cards, buttons and the chosen item of a switch are raised. All of it is in `styles/raised.css`; never write another shadow. Only people are round.
-- **Smooth moves:** the background or line of the chosen item slides to the next one with `SlidingTabIndicator`. A new row of choices uses `PageTabs`, `ViewSwitch` or this part. A bar that stays in place while a click scrolls the page is `fixed` with `layoutScroll`, as in `PublicHeader`, or the mark flies in from down the page.
+- **Smooth moves:** the background or line of the chosen item slides to the next one with `SlidingTabIndicator`. A new row of choices uses `PageTabs`, `ViewSwitch` or this part. A bar that stays in place while a click scrolls the page is `fixed` with `layoutScroll`, as in `PublicHeader`, or the mark flies in from down the page. Not in number cards (`StatsCards`, `LearningKpiCards`): there the mark changes at once.
 - **A button with only an icon** shows its name on hover and focus: `Button` does it with its `title` or `aria-label`. An icon that is no `Button` goes into `ButtonTooltip`.
 
 ## Logo and pictures

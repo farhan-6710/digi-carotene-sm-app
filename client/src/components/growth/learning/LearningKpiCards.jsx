@@ -1,8 +1,5 @@
-import { useId } from "react";
-
 import { GapLabel } from "@/components/growth/learning/GapLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { STAT_CARD_COLORS } from "@/constants/shared/statCardColors";
 import { cn } from "@/lib/utils";
@@ -11,7 +8,6 @@ import { targetText } from "@/utils/growth/learning/learningWords";
 
 // A card for each number: its value, what it should be and how far it is from that. The chosen one fills the chart
 export function LearningKpiCards({ view, selectedKey, onSelect }) {
-  const indicatorId = useId();
   const targetName = view.benchmarkIsDefault ? "Usual" : "Benchmark";
 
   return (
@@ -32,7 +28,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
             )}
           >
             {isSelected ? (
-              <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-primary bg-secondary" />
+              <span aria-hidden="true" className="pointer-events-none absolute -inset-px -z-10 rounded-2xl border border-primary bg-secondary" />
             ) : null}
             <span className="text-sm text-muted-foreground">
               {kpi.label}

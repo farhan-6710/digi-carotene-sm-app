@@ -2,7 +2,6 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
-import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 const CARD_CLASS = "relative isolate block h-full raised-card p-3 sm:p-4";
@@ -29,14 +28,14 @@ function StatChange({ text, isGood, direction }) {
 // One headline number: the label and an icon, then the number with its explanation next to it.
 // color: the line at the top and the icon, one of STAT_CARD_COLORS.
 // card.change: { text, isGood, direction }, see StatChange.
-// indicatorId: the same for all cards of a row, so the mark of the chosen card slides.
-export function StatCard({ card, color, indicatorId }) {
+// The mark of the chosen card changes at once. It does not slide, unlike in tabs.
+export function StatCard({ card, color }) {
   const Icon = card.icon;
   const cardClass = cn(CARD_CLASS, color.line);
   const content = (
     <>
       {card.isActive ? (
-        <SlidingTabIndicator id={indicatorId} radius={16} className="-inset-px border border-primary bg-secondary" />
+        <span aria-hidden="true" className="pointer-events-none absolute -inset-px -z-10 rounded-2xl border border-primary bg-secondary" />
       ) : null}
       <span className="flex items-start justify-between gap-2">
         <span className="min-w-0 pt-1 text-sm leading-tight text-muted-foreground">{card.label}</span>
