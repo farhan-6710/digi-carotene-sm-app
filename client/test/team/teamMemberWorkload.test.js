@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { buildWorkloadNumbers, getMemberNextStep, getOpenTasks } from "@/utils/team/teamMemberWorkload";
 
 const now = new Date("2026-12-23T06:30:00Z");
-const member = { id: "m1", on_leave: false };
+const member = { id: "m1", on_leave: false, role: { id: "r1", name: "Designer" } };
 const assignees = [{ team_member_id: "m1" }];
 const late = { id: "late", status: "todo", priority: "high", eta_date: "2026-12-20", eta_time: "7:00 PM", assignees };
 const later = { ...late, id: "later", eta_date: "2026-12-30" };
@@ -53,4 +53,9 @@ test("someone without work gets projects, and that step opens the sheet", () => 
   const step = getMemberNextStep({ member, projectCount: 0, planCount: 0, tasks: [] }, now);
   expect(step.action).toBe("Assign projects");
   expect(step.to).toBeUndefined();
+});
+
+test("without a role the first step is to give one, also when the tasks did not load", () => {
+  const step = getMemberNextStep({ ...work, member: { ...member, role: null }, tasks: undefined }, now);
+  expect(step).toEqual({ text: "They have no role, so they can open almost nothing.", action: "Give a role" });
 });

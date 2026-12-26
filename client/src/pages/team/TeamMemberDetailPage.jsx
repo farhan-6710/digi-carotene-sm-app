@@ -16,7 +16,7 @@ import { TeamMemberTasks } from "@/components/team/TeamMemberTasks";
 import { TeamMemberWork } from "@/components/team/TeamMemberWork";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
 import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsService";
 import { fetchMyTasks } from "@/services/tasks/tasksService";
@@ -33,7 +33,7 @@ export function TeamMemberDetailPage() {
   const { memberId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { can } = usePermissions();
+  const { isAdmin } = usePermission();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [openSheet, setOpenSheet] = useState(null);
 
@@ -85,7 +85,7 @@ export function TeamMemberDetailPage() {
         plans={plans}
         tasks={tasksQuery.data}
         back={back}
-        canManage={can("team.update")}
+        canManage={isAdmin}
         onAssignProjects={() => setOpenSheet("projects")}
         onEdit={() => setIsFormOpen(true)}
         onDeleted={() => goBack(navigate, location, TEAM_PATH)}
@@ -99,7 +99,7 @@ export function TeamMemberDetailPage() {
           member={member}
           projects={projects}
           plans={plans}
-          canManage={can("team.update")}
+          canManage={isAdmin}
           openSheet={openSheet}
           onOpenSheet={setOpenSheet}
         />

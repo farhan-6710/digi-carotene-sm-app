@@ -8,14 +8,14 @@ import { SignOutButton } from "@/components/account/SignOutButton";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
-import { TEAM_MEMBER_ROLE_HINTS } from "@/constants/team/teamMemberRoles";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
+import { describeRole } from "@/utils/roles/rolePermissions";
 
 // The account of a team member: who they are, what they work on now and how they sign in
 export function AccountPage() {
-  const { teamRole, teamMemberId } = useAuth();
-  const { can } = usePermissions();
+  const { access, teamMemberId } = useAuth();
+  const { can } = usePermission();
 
   return (
     <PageLayout
@@ -23,7 +23,7 @@ export function AccountPage() {
       description="Your role, your work and how you sign in."
       actions={<SignOutButton />}
     >
-      <AccountPersonCard about={TEAM_MEMBER_ROLE_HINTS[teamRole]}>
+      <AccountPersonCard about={access?.role_id ? describeRole(access) : null}>
         {can("team.read") ? (
           <Button asChild variant="outline">
             <Link to={buildTeamMemberDetailPath(teamMemberId)}>
@@ -35,8 +35,8 @@ export function AccountPage() {
       </AccountPersonCard>
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        {/* Sales works on no projects or plans */}
-        {can("projects.read") ? (
+        {/* A role may leave out projects and plans */}
+        {can("projects.read") || can("productionPlans.read") ? (
           <div className="min-w-0 space-y-6">
             <AccountWork />
           </div>

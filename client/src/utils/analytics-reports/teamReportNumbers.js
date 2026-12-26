@@ -1,13 +1,11 @@
-import {
-  TEAM_MEMBER_ROLES,
-  TEAM_MEMBER_ROLE_LABELS,
-} from "@/constants/team/teamMemberRoles";
+import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
 
+// How many members have each role, the most common first. Members without a role count as "No role"
 export function buildRoleDistribution(members) {
-  return TEAM_MEMBER_ROLES.map((role) => ({
-    label: TEAM_MEMBER_ROLE_LABELS[role],
-    value: members.filter((member) => member.team_role === role).length,
-  })).filter((entry) => entry.value > 0);
+  const labels = [...new Set(members.map((member) => getRoleName(member.role)))];
+  return labels
+    .map((label) => ({ label, value: members.filter((member) => getRoleName(member.role) === label).length }))
+    .toSorted((a, b) => b.value - a.value || a.label.localeCompare(b.label));
 }
 
 export function buildManagerWorkload(posts, projects, members) {
