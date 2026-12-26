@@ -20,7 +20,6 @@ export function ProjectMultiSelect({
   onChange,
   disabled = false,
   excludeProjectIds = [],
-  placeholder = "Select projects",
 }) {
   const smProjects = usePickerOptions(QUERY_KEYS.SM_PROJECTS, fetchProjects);
   const devProjects = usePickerOptions(QUERY_KEYS.DEV_PROJECTS, fetchDevProjects);
@@ -39,7 +38,7 @@ export function ProjectMultiSelect({
       options={options}
       isLoading={smProjects.isLoading || devProjects.isLoading || otherProjects.isLoading}
       disabled={disabled}
-      placeholder={placeholder}
+      placeholder="Select projects"
       emptyMessage="No projects left to assign."
       excludeValues={excludeProjectIds}
       onOpenChange={(isOpen) => {

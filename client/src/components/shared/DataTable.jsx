@@ -12,8 +12,8 @@ import { TABLE_HORIZONTAL_SCROLL_CLASS, TABLE_MIN_WIDTH_PX } from "@/constants/s
 import { useDataTableRows } from "@/hooks/shared/useDataTableRows";
 import { getPhoneTableStyles } from "@/utils/shared/phoneTableStyles";
 
-// The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns;
-// mobileContent replaces those cards. Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
+// The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns.
+// Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
 // contentMinWidthPx: for a wide table that scrolls sideways on a computer. onColumnMove: columns marked `reorderable` get
 // a menu to move them. footer: another pager than its own.
 // contentOf: what the rows are of, such as the period. They come in softly when it changes, when they are loaded and on
@@ -36,7 +36,6 @@ export function DataTable({
   onColumnMove,
   count,
   footer,
-  mobileContent,
   contentOf,
 }) {
   const paginationEnabled = paginated && !isLoading && !isEmpty;
@@ -56,7 +55,7 @@ export function DataTable({
       />
 
       <style>{getPhoneTableStyles(tableId, columns)}</style>
-      <div data-table={tableId} className={cn(TABLE_HORIZONTAL_SCROLL_CLASS, mobileContent && "hidden md:block")}>
+      <div data-table={tableId} className={TABLE_HORIZONTAL_SCROLL_CLASS}>
         {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
         <div
           className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
@@ -81,8 +80,6 @@ export function DataTable({
           </TabFadeIn>
         </div>
       </div>
-
-      {mobileContent ? <TabFadeIn tab={tab} className="md:hidden">{mobileContent}</TabFadeIn> : null}
 
       {footer || showPagination ? (
         <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">

@@ -12,8 +12,8 @@ import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 const STEPS = ["Step 1", "Step 2", "Step 3", "Step 4"];
 
 // The page of one record while it loads: the top card, the work and the facts. The link back works already.
-// hasPicture: a picture stands left of the name. hasSide: there is a column with facts on the right
-export function DetailPageSkeleton({ back, hasPicture = false, hasSide = true }) {
+// hasPicture: a picture stands left of the name
+export function DetailPageSkeleton({ back, hasPicture = false }) {
   // From one record to the next the link back stays
   const isSameBackLink = useIsSamePage(back?.label);
   const work = (
@@ -46,7 +46,7 @@ export function DetailPageSkeleton({ back, hasPicture = false, hasSide = true })
           </RecordHero>
         </LoadingSkeleton>
       </div>
-      {hasSide ? <RecordColumns side={facts}>{work}</RecordColumns> : work}
+      <RecordColumns side={facts}>{work}</RecordColumns>
     </PageContent>
   );
 }

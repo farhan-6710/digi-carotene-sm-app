@@ -1,4 +1,4 @@
-export function mapDbMediaTypeToUi(mediaType) {
+function mapDbMediaTypeToUi(mediaType) {
   if (mediaType === "REEL" || mediaType === "VIDEO") return "Reel";
   if (mediaType === "CAROUSEL") return "Carousel";
   return "Image";

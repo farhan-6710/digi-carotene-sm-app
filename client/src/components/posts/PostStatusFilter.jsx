@@ -4,7 +4,7 @@ import { POST_STATUS_SELECT_ALL, POST_STATUS_SELECT_LABELS, POST_STATUS_SELECT_O
 const OPTIONS = POST_STATUS_SELECT_OPTIONS.map((status) => ({ value: status, label: POST_STATUS_SELECT_LABELS[status] }));
 
 // Shows only the posts of one status, above a list of posts
-export function PostStatusFilter({ value, onChange, disabled = false }) {
+export function PostStatusFilter({ value, onChange }) {
   return (
     <FilterSelect
       label="Status"
@@ -12,7 +12,6 @@ export function PostStatusFilter({ value, onChange, disabled = false }) {
       onChange={onChange}
       options={OPTIONS}
       isActive={value !== POST_STATUS_SELECT_ALL}
-      disabled={disabled}
     />
   );
 }

@@ -2,14 +2,14 @@ import { MAX_SINGLE_ROWS } from "@/constants/dashboard/dashboard";
 import { dayText } from "@/utils/dashboard/dayText";
 
 // The first two names "and 5 more". A name that comes twice counts once
-export function namesText(names) {
+function namesText(names) {
   const unique = [...new Set(names.filter(Boolean))];
   const more = unique.length > 2 ? ` and ${unique.length - 2} more` : "";
   return unique.slice(0, 2).join(", ") + more;
 }
 
 // "Oldest from Jul 1", from the earliest day of the rows
-export function oldestText(rows, now, words = "Oldest from") {
+function oldestText(rows, now, words = "Oldest from") {
   const days = rows.map((row) => row.day).filter(Boolean).sort();
   return days.length ? `${words} ${dayText(days[0], now)}` : "";
 }

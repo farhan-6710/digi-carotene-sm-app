@@ -13,7 +13,6 @@ export function ProductionPlanMultiSelect({
   onChange,
   disabled = false,
   excludePlanIds = [],
-  placeholder = "Select plans",
 }) {
   const { items: plans, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.PRODUCTION_PLANS, fetchProductionPlans);
 
@@ -34,7 +33,7 @@ export function ProductionPlanMultiSelect({
       options={options}
       isLoading={isLoading}
       disabled={disabled}
-      placeholder={placeholder}
+      placeholder="Select plans"
       emptyMessage="No plans left to assign."
       excludeValues={excludePlanIds}
       onOpenChange={onOpenChange}

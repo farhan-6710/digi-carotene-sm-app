@@ -2,7 +2,7 @@ import { readBestWindow } from "./bestWindows";
 import { ADSET_DAYS, CAMPAIGN_DAYS } from "./growthDays";
 
 // Where the days of a campaign and of an ad set are stored
-export const LEVELS = {
+const LEVELS = {
   campaign: { idColumn: "campaign_id", daysTable: CAMPAIGN_DAYS.table },
   adset: { idColumn: "adset_id", daysTable: ADSET_DAYS.table },
 };

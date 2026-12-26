@@ -38,7 +38,7 @@ export function buildAdNumberCards({ spend, impressions, clicks, conversions }, 
 }
 
 // An active campaign that is far behind its benchmark
-export const needsAttention = (campaign) => campaign.status === "Active" && campaign.gapStatus === "off_track";
+const needsAttention = (campaign) => campaign.status === "Active" && campaign.gapStatus === "off_track";
 
 // The card that shows only the campaigns that need attention, and all of them after a second click
 export function buildAttentionCard(campaigns, href, isActive) {

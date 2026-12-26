@@ -9,13 +9,12 @@ import { PERIOD_PRESETS } from "@/constants/shared/periods";
 import { formatPeriod, isSamePreset } from "@/utils/shared/periodUtils";
 
 // One button with the chosen period. It opens the quick choices, the months of a year and a calendar for own dates.
-// value: see constants/shared/periods, null when nothing is chosen. A page without quick choices, months or dates
-// turns them off. size: "default" in the header of a page
+// value: see constants/shared/periods, null when nothing is chosen. A page without quick choices or dates turns
+// them off. size: "default" in the header of a page
 export function PeriodPicker({
   value,
   onChange,
   presets = PERIOD_PRESETS,
-  hasMonths = true,
   hasDates = true,
   label = "Period",
   size = "sm",
@@ -68,7 +67,7 @@ export function PeriodPicker({
                 })}
               </div>
             ) : null}
-            {hasMonths ? <PeriodMonths value={value} onChoose={choose} /> : null}
+            <PeriodMonths value={value} onChoose={choose} />
             {hasDates ? (
               <Button type="button" variant="outline" size="sm" onClick={() => setShowDates(true)}>
                 Choose dates

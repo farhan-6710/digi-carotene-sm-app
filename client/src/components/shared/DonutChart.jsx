@@ -10,7 +10,6 @@ export function DonutChart({
   description,
   data,
   centerLabel = "Total",
-  formatValue = String,
 }) {
   const total = useMemo(
     () => data.reduce((sum, entry) => sum + entry.value, 0),
@@ -57,7 +56,7 @@ export function DonutChart({
                         y={viewBox.cy}
                         className="fill-foreground text-2xl font-semibold"
                       >
-                        {formatValue(total)}
+                        {total}
                       </tspan>
                       <tspan
                         x={viewBox.cx}
@@ -73,13 +72,13 @@ export function DonutChart({
             </Pie>
           </PieChart>
         </ChartContainer>
-        <LegendDots data={data} formatValue={formatValue} />
+        <LegendDots data={data} />
       </div>
     </ChartCard>
   );
 }
 
-function LegendDots({ data, formatValue }) {
+function LegendDots({ data }) {
   return (
     <div className="flex flex-col gap-2">
       {data.map((entry) => (
@@ -89,7 +88,7 @@ function LegendDots({ data, formatValue }) {
             style={{ backgroundColor: entry.color }}
           />
           <span className="text-muted-foreground">{entry.label}</span>
-          <span className="ml-auto pl-4 font-medium text-foreground tabular-nums">{formatValue(entry.value)}</span>
+          <span className="ml-auto pl-4 font-medium text-foreground tabular-nums">{entry.value}</span>
         </div>
       ))}
     </div>

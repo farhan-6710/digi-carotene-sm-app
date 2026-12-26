@@ -14,7 +14,7 @@ const formatDay = (value) => format(new Date(value), "MMM d, yyyy").replaceAll("
 const joinText = (...parts) => parts.filter(Boolean).join(" · ");
 
 // "Since Dec 3, 2026", or "Dec 3, 2026 – Dec 20, 2026" once it has ended
-export function formatAssignmentPeriod(startedAt, endedAt) {
+function formatAssignmentPeriod(startedAt, endedAt) {
   return endedAt ? `${formatDay(startedAt)} – ${formatDay(endedAt)}` : `Since\u00a0${formatDay(startedAt)}`;
 }
 
