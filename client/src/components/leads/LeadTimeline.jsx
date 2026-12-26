@@ -11,15 +11,16 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { groupTimelineByDay } from "@/utils/crm/leadTimelineDayUtils";
 import { filterTimeline } from "@/utils/crm/leadTimelineUtils";
 
-// Everything that happened with a lead, newest first, by day and in pages, with a field for a new note
-export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
+// Everything that happened with a lead, newest first, by day and in pages, with a field for a new note.
+// canEdit: may also close and delete what is planned
+export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntry }) {
   const { teamMemberId } = useAuth();
-  const { canCrm } = usePermissions();
+  const { getScope } = usePermission();
   const { memberName } = useCrmMembers();
   const [filter, setFilter] = useState("all");
   const [deletingEntry, setDeletingEntry] = useState(null);
@@ -28,9 +29,9 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
   const days = groupTimelineByDay(shown.slice(start, end));
   const filters = TIMELINE_FILTERS.map((item) => ({ ...item, count: filterTimeline(entries, item.id).length }));
 
-  // Only the author and admins may change a note
+  // Only the author, and who may delete every lead, may change a note
   const canEditNote = (entry) =>
-    entry.kind === "note" && (canCrm("deleteLeads") || (teamMemberId && entry.authorId === teamMemberId));
+    entry.kind === "note" && (getScope("leads.delete") === "all" || (teamMemberId && entry.authorId === teamMemberId));
   const canDelete = (entry) =>
     entry.kind === "note" ? canEditNote(entry) : canEdit && entry.group === "activities";
 
@@ -41,9 +42,11 @@ export function LeadTimeline({ leadId, entries, canEdit, onCloseEntry }) {
         <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} />
       </div>
 
-      <div className="border-b p-4 sm:px-5">
-        <LeadNoteForm leadId={leadId} />
-      </div>
+      {canAddNote ? (
+        <div className="border-b p-4 sm:px-5">
+          <LeadNoteForm leadId={leadId} />
+        </div>
+      ) : null}
 
       <TabFadeIn tab={filter}>
         {days.length === 0 ? (

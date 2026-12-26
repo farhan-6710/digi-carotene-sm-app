@@ -7,11 +7,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 import { isOpenStage } from "@/utils/crm/leadStageUtils";
 
-// Call or message the lead of a row, then log what happened. onOpen gets the form to open: log, done or reschedule
+// Call or message the lead of a row, then log what happened. onOpen gets the form to open: log, done or reschedule.
+// Who may not change the lead can only call or message
 export function FollowUpActions({ row, onOpen }) {
+  const canUpdate = usePermission().can("leads.update", row.lead);
   const { phone_e164: phone, stage } = row.lead;
   const { name } = row.lead;
   const isFollowUp = row.kind === "late" || row.kind === "today";
@@ -35,17 +38,19 @@ export function FollowUpActions({ row, onOpen }) {
           </Button>
         </>
       ) : null}
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        className="max-md:flex-1"
-        aria-label={`${canLog ? "Log what happened" : doneLabel}: ${name}`}
-        onClick={() => onOpen(canLog ? "log" : "done")}
-      >
-        {canLog ? "Log" : doneLabel}
-      </Button>
-      {isFollowUp ? (
+      {canUpdate ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="max-md:flex-1"
+          aria-label={`${canLog ? "Log what happened" : doneLabel}: ${name}`}
+          onClick={() => onOpen(canLog ? "log" : "done")}
+        >
+          {canLog ? "Log" : doneLabel}
+        </Button>
+      ) : null}
+      {canUpdate && isFollowUp ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button type="button" size="icon-sm" variant="ghost" aria-label={`More for ${name}`}>

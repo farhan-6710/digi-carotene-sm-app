@@ -9,14 +9,14 @@ import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { hasChangedDefaults } from "@/utils/crm/crmSettingsUtils";
 
 // The section that is open. Every section without its own card is a picklist.
 // What is typed but not saved lives here, so it is still there after a look at another section
 export function CrmSettingsContent({ sectionId }) {
-  const { canCrm } = usePermissions();
-  const readOnly = !canCrm("editCrmSettings");
+  const { can } = usePermission();
+  const readOnly = !can("crmSettings.update");
   const { settings, stages } = useCrmConfig();
   const [stagesDraft, setStagesDraft] = useState(null); // null means that nothing was changed
   const [defaultsDraft, setDefaultsDraft] = useState({}); // only the changed fields, as they were typed

@@ -4,14 +4,14 @@ import { useLocation } from "react-router";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchOverdueFollowUpsCount } from "@/services/crm/leadCountsService";
 
 // The number on the CRM and the Dashboard links: the member's own follow-ups that are past due.
 // The badge is only a hint, so a failed count shows no error and keeps the last number
 export function useOverdueFollowUpsCount() {
   const { teamMemberId } = useAuth();
-  const enabled = usePermissions().can("crm.read") && Boolean(teamMemberId);
+  const enabled = usePermission().can("leads.read") && Boolean(teamMemberId);
   const { pathname } = useLocation();
 
   // Count them using the leads API

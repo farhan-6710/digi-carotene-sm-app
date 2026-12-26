@@ -11,8 +11,8 @@ import { missingStageFields } from "@/utils/crm/leadStageUtils";
 import { showToast } from "@/utils/shared/showToast";
 
 // The stage of a lead. Picking another one saves it, after asking for the reason or value that the stage needs.
-// A converted lead stays Won
-export function LeadStageField({ lead }) {
+// Without canEdit, such as for a converted lead, it is only text
+export function LeadStageField({ lead, canEdit }) {
   const queryClient = useQueryClient();
   const { stages, stageLabel } = useCrmConfig();
   const [askingStage, setAskingStage] = useState(null); // the stage that needs a reason or a value first
@@ -28,7 +28,7 @@ export function LeadStageField({ lead }) {
     onError: (error) => showToast("error", error.message),
   });
 
-  if (lead.converted_client_id) return <LeadStageLabel stage={lead.stage} />;
+  if (!canEdit) return <LeadStageLabel stage={lead.stage} />;
 
   function changeStage(stage) {
     const { lostReason, expectedValue } = missingStageFields(lead, stage);

@@ -8,20 +8,19 @@ import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { convertLead, fetchMatchingClients } from "@/services/crm/leadConvertService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { leadToConvertValues, toConvertData } from "@/utils/crm/leadConvertUtils";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
-import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 import { showToast } from "@/utils/shared/showToast";
 
 // Makes a client of a won lead, or links it to a client that is already there. Show it only while it is open
 export function LeadConvertSheet({ lead, onClose }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { teamRole } = useAuth();
+  const { can } = usePermission();
   const { memberOptions } = useCrmMembers();
   const [savedValues] = useState(() => leadToConvertValues(lead));
   const [values, setValues] = useState(savedValues);
@@ -49,8 +48,8 @@ export function LeadConvertSheet({ lead, onClose }) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
       refreshProjects(queryClient);
       onClose();
-      // Sales roles can't open clients, so they stay on the lead
-      if (!isSalesRole(teamRole)) navigate(buildClientDetailPath(client_id));
+      // Who may not open clients stays on the lead
+      if (can("clients.read")) navigate(buildClientDetailPath(client_id));
     },
     onError: (error) => showToast("error", error.message),
   });

@@ -4,13 +4,14 @@ import { RotateCcw } from "lucide-react";
 
 import { LeadsBulkDialogs } from "@/components/leads/LeadsBulkDialogs";
 import { LeadsBulkMenu } from "@/components/leads/LeadsBulkMenu";
+import { LeadsSelectedCount } from "@/components/leads/LeadsSelectedCount";
 import { Button } from "@/components/ui/button";
 import { BULK_ACTION_VERBS } from "@/constants/crm/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { useExportLeads } from "@/hooks/crm/useExportLeads";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { updateLeadsInBulk } from "@/services/crm/leadsService";
 import { countLeads } from "@/utils/crm/leadListFormatUtils";
 import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
@@ -19,16 +20,21 @@ import { showToast } from "@/utils/shared/showToast";
 // Stands in the place of the search while leads are selected: how many, and what can be done with all of them
 export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
   const queryClient = useQueryClient();
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const { stages } = useCrmConfig();
   const { ownerOptions } = useCrmMembers();
   const exportMutation = useExportLeads();
   // The action that asks something first: { action, value }
   const [asking, setAsking] = useState(null);
 
+  // Each action takes only the leads that this person may change that way
   const { selectedLeads } = selection;
   const count = selectedLeads.length;
-  const lacksValue = selectedLeads.some((lead) => lead.expected_value_monthly === null);
+  const updatable = selectedLeads.filter((lead) => can("leads.update", lead));
+  const deletable = selectedLeads.filter((lead) => can("leads.delete", lead));
+  const changeable = showDeleted ? deletable : updatable;
+  const leadsFor = { stage: updatable, tag: updatable, owner: selectedLeads, delete: deletable, restore: deletable };
+  const lacksValue = updatable.some((lead) => lead.expected_value_monthly === null);
 
   // Change all selected leads using the leads API. Leads that can't be changed are skipped
   const bulkMutation = useMutation({
@@ -49,7 +55,7 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEADS }),
   });
   const isSaving = bulkMutation.isPending;
-  const changeLeads = (change) => bulkMutation.mutate({ ids: selectedLeads.map((lead) => lead.id), ...change });
+  const changeLeads = (change) => bulkMutation.mutate({ ids: leadsFor[change.action].map((lead) => lead.id), ...change });
 
   // Some stages need a reason or a value first
   function changeStage(stage) {
@@ -59,41 +65,34 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
   }
 
   const moreOptions = [
-    { value: "tag", label: "Add a tag" },
-    ...(canCrm("importExportLeads") ? [{ value: "export", label: `Export ${countLeads(count)}` }] : []),
-    ...(canCrm("deleteLeads") ? [{ value: "delete", label: `Delete ${countLeads(count)}` }] : []),
-  ];
+    updatable.length > 0 && { value: "tag", label: "Add a tag" },
+    can("leads.import") && { value: "export", label: `Export ${countLeads(count)}` },
+    deletable.length > 0 && { value: "delete", label: `Delete ${countLeads(deletable.length)}` },
+  ].filter(Boolean);
 
   return (
     // On a phone the number and Clear are one row, the actions two by two below it
     <div className="flex w-screen max-w-full flex-wrap items-center gap-2 sm:contents">
-      <span className="font-semibold">{count} selected</span>
-      {selection.isPageSelected && matchingCount > count ? (
-        <Button size="inline" variant="link" onClick={selection.selectAll}>
-          Select all {matchingCount}
-        </Button>
-      ) : null}
+      <LeadsSelectedCount selection={selection} matchingCount={matchingCount} changeableCount={changeable.length} />
       <div className="order-1 grid w-full grid-cols-2 gap-2 sm:contents [&>:last-child:nth-child(odd)]:col-span-2">
         {showDeleted ? (
-          <Button size="sm" disabled={isSaving} onClick={() => changeLeads({ action: "restore" })}>
+          <Button size="sm" disabled={isSaving || deletable.length === 0} onClick={() => changeLeads({ action: "restore" })}>
             <RotateCcw aria-hidden="true" /> Restore
           </Button>
         ) : (
           <>
             <LeadsBulkMenu
               label="Change stage"
-              options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}
+              options={updatable.length > 0 ? stages.map((stage) => ({ value: stage.key, label: stage.label })) : []}
               disabled={isSaving}
               onPick={changeStage}
             />
-            {canCrm("reassignLeads") ? (
-              <LeadsBulkMenu
-                label="Assign owner"
-                options={ownerOptions}
-                disabled={isSaving}
-                onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
-              />
-            ) : null}
+            <LeadsBulkMenu
+              label="Assign owner"
+              options={can("leads.assign") ? ownerOptions : []}
+              disabled={isSaving}
+              onPick={(ownerId) => setAsking({ action: "owner", value: ownerId })}
+            />
             <LeadsBulkMenu
               label="More"
               options={moreOptions}
@@ -108,7 +107,7 @@ export function LeadsBulkBar({ selection, matchingCount, showDeleted }) {
       </Button>
       <LeadsBulkDialogs
         asking={asking}
-        count={count}
+        count={leadsFor[asking?.action]?.length ?? count}
         lacksValue={lacksValue}
         isSaving={isSaving}
         onClose={() => setAsking(null)}

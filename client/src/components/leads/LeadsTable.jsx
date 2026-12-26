@@ -5,16 +5,14 @@ import { TablePagination } from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
 import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/constants/crm/leadColumns";
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useLeadSelection } from "@/hooks/crm/useLeadSelection";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { leadGridStyle } from "@/utils/crm/leadColumnUtils";
 import { countActiveLeadFilters } from "@/utils/crm/leadListParams";
 
 // The leads that match the filters, one page at a time. renderTools: the search, or what to do with the selected leads
 export function LeadsTable({ matchingLeads, list, columns, isLoading, showDeleted, renderTools, onAdd, onEdit }) {
-  const { teamMemberId } = useAuth();
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
 
   // An old link can ask for a page that is not there any more
   const pageCount = Math.max(1, Math.ceil(matchingLeads.length / TABLE_PAGE_SIZE));
@@ -24,7 +22,8 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
   const selection = useLeadSelection(matchingLeads, pageLeads);
   const gridStyle = leadGridStyle(columns);
   const hasFilters = countActiveLeadFilters(list.filters) > 0 || Boolean(list.filters.q);
-  const canEdit = (lead) => !showDeleted && (canCrm("viewAllLeads") || lead.owner_id === teamMemberId);
+  const canCreate = can("leads.create");
+  const canEdit = (lead) => !showDeleted && can("leads.update", lead);
 
   const headers = [
     {
@@ -53,7 +52,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
   ) : showDeleted ? (
     "No deleted leads."
   ) : (
-    "No leads yet. Add the first one."
+    `No leads yet.${canCreate ? " Add the first one." : ""}`
   );
 
   return (
@@ -68,7 +67,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
       isEmpty={matchingLeads.length === 0}
       emptyPicture={hasFilters ? "nothing-found" : "no-leads"}
       emptyMessage={emptyMessage}
-      emptyAction={hasFilters || showDeleted ? undefined : { label: "Add lead", onClick: onAdd }}
+      emptyAction={hasFilters || showDeleted || !canCreate ? undefined : { label: "Add lead", onClick: onAdd }}
       paginated={false}
       contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
       footer={pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={list.setPage} /> : undefined}

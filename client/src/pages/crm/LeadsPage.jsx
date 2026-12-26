@@ -11,23 +11,23 @@ import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
 import { LeadsListMenu } from "@/components/leads/LeadsListMenu";
 import { LeadsTable } from "@/components/leads/LeadsTable";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
 import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchCrmPreferences } from "@/services/crm/crmPreferencesService";
 import { fetchDeletedLeads, fetchLeads } from "@/services/crm/leadsService";
 import { toLeadColumnIds } from "@/utils/crm/leadColumnUtils";
 
 const NO_LEADS = [];
 
-// The list of leads. Admins can also see the deleted ones
+// The list of leads. Who may delete leads can also see the deleted ones
 export function LeadsPage() {
-  const { canCrm } = usePermissions();
+  const { can } = usePermission();
   const list = useLeadListFilters();
-  const showDeleted = list.showDeleted && canCrm("deleteLeads");
+  const showDeleted = list.showDeleted && can("leads.delete");
   const [form, setForm] = useState(null); // { lead } while the form is open, lead: null adds one
 
   // Fetch the leads using the leads API, or only the deleted ones
@@ -78,10 +78,10 @@ export function LeadsPage() {
       }}
       actions={
         showDeleted ? null : (
-          <Button variant="accent" type="button" onClick={() => setForm({ lead: null })}>
+          <PermissionButton permission="leads.create" variant="accent" type="button" onClick={() => setForm({ lead: null })}>
             <Plus aria-hidden="true" />
             Add lead
-          </Button>
+          </PermissionButton>
         )
       }
       dialog={form ? <LeadFormSheet lead={form.lead} onClose={() => setForm(null)} /> : null}

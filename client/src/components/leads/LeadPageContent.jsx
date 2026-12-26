@@ -10,6 +10,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { RecordColumns } from "@/components/shared/RecordColumns";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { isOpenStage } from "@/utils/crm/leadStageUtils";
 import { openTimelineItems } from "@/utils/crm/leadTimelineDayUtils";
 import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
@@ -25,7 +26,9 @@ export function LeadPageContent({ data, back, errorBanner }) {
   const [closingItem, setClosingItem] = useState(null);
 
   // A converted lead only takes notes
+  const canUpdate = usePermission().can("leads.update", lead);
   const isConverted = Boolean(lead.converted_client_id);
+  const canEdit = canUpdate && !isConverted;
   const entries = buildLeadTimeline(data, { stageLabel, memberName });
   const openItems = openTimelineItems(entries);
   // The top card shows the first item of an open lead as its next step
@@ -40,22 +43,22 @@ export function LeadPageContent({ data, back, errorBanner }) {
 
   return (
     <>
-      <LeadHero lead={lead} openItems={openItems} back={back} onOpen={setOpenPart} onCloseItem={closeItem} />
+      <LeadHero lead={lead} canEdit={canEdit} openItems={openItems} back={back} onOpen={setOpenPart} onCloseItem={closeItem} />
       {errorBanner}
       <RecordColumns
         side={
           <>
-            <LeadDealCard lead={lead} onEdit={isConverted ? undefined : () => setOpenPart("edit")} />
+            <LeadDealCard lead={lead} onEdit={canEdit ? () => setOpenPart("edit") : undefined} />
             <LeadDetailsCard lead={lead} />
           </>
         }
       >
         {otherItems.length > 0 && !isConverted ? (
           <FadeIn>
-            <LeadOpenItems items={otherItems} onCloseItem={closeItem} />
+            <LeadOpenItems items={otherItems} onCloseItem={canEdit ? closeItem : undefined} />
           </FadeIn>
         ) : null}
-        <LeadTimeline leadId={lead.id} entries={entries} canEdit={!isConverted} onCloseEntry={closeItem} />
+        <LeadTimeline leadId={lead.id} entries={entries} canAddNote={canUpdate} canEdit={canEdit} onCloseEntry={closeItem} />
       </RecordColumns>
 
       <LeadPageForms

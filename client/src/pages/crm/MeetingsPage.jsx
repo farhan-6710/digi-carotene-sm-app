@@ -11,7 +11,7 @@ import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { Button } from "@/components/ui/button";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import {
   MEETINGS_PERSON_PARAM,
   MEETINGS_TABLE,
@@ -22,6 +22,7 @@ import {
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchLeadMeetings } from "@/services/crm/leadMeetingsService";
 import { istDateString } from "@/utils/crm/istDateUtils";
@@ -33,6 +34,7 @@ const VIEWS = MEETINGS_WHEN_OPTIONS.map((item) => item.id);
 // Every meeting with a lead: what comes next, which ones still need a result, and what is done
 export function MeetingsPage() {
   const { teamMemberId } = useAuth();
+  const canPlan = usePermission().can("leads.update");
   const { memberOptions, memberName } = useCrmMembers();
   const [when, setWhen] = useUrlParam(MEETINGS_WHEN_PARAM, "upcoming", VIEWS);
   const [person, setPerson] = useUrlParam(MEETINGS_PERSON_PARAM, "all"); // all, me or the id of a member
@@ -68,10 +70,10 @@ export function MeetingsPage() {
       error={meetingsQuery.error?.message}
       onRetry={() => void meetingsQuery.refetch()}
       actions={
-        <Button variant="accent" type="button" onClick={() => setOpened({ form: "add" })}>
+        <PermissionButton permission="leads.update" variant="accent" type="button" onClick={() => setOpened({ form: "add" })}>
           <Plus aria-hidden="true" />
           Add meeting
-        </Button>
+        </PermissionButton>
       }
       dialog={<MeetingForms opened={opened} onClose={() => setOpened(null)} />}
       controls={meetingsQuery.isLoadingError ? null : <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />}
@@ -96,7 +98,7 @@ export function MeetingsPage() {
             emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
             emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
             emptyAction={
-              isFiltered || when !== "upcoming" ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
+              isFiltered || when !== "upcoming" || !canPlan ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
             }
           >
             {meetings.map((meeting) => (
