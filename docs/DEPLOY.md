@@ -23,16 +23,6 @@ Work happens on `dev`. Only `main` goes live.
 | Client | Vercel deploys it by itself. `git.deploymentEnabled` in `vercel.json` keeps `dev` from deploying |
 | Database | Nothing. Run migrations by hand, **before** pushing app code that needs them |
 
-## This release: the roles
-
-In this order, because the old app needs what the second script removes:
-
-1. Paste `supabase/switch/roles_1_add.sql` into the Supabase SQL Editor and run it. The app that is live keeps working.
-2. Push `dev` to `main`, wait for Render and Vercel, and check the app with a few roles.
-3. Run `supabase/switch/roles_2_remove_old.sql` the same way. After it the old version of the app no longer works with this database, so do it only when the new one is fine.
-
-Both scripts do all of it or nothing, and can run twice. Delete them when all three steps are done: `migrations/` already holds the result.
-
 ## The server
 
 Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `server/` ([README](../README.md#setup)). A missing Supabase value stops it at startup with the name of the value.
