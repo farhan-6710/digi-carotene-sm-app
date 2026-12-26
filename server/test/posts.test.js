@@ -81,7 +81,7 @@ describe("the list of posts", () => {
       const answer = await fakeFetch(input, options);
       return String(input).includes("offset=2000") ? Response.json([ROW]) : answer;
     });
-    expect((await send("GET", "/posts?all=true", { token })).json()).toHaveLength(2001);
+    expect((await send("GET", "/posts", { token })).json()).toHaveLength(2001);
     expect(calls.map((call) => params(call).get("offset"))).toEqual(["0", "1000", "2000"]);
   });
 

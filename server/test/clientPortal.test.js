@@ -57,7 +57,7 @@ describe("a client login", () => {
 
   test("never gets more than its own work when it names no client", async () => {
     fakeClientLogin();
-    for (const url of [...LISTS, "/projects/sm?all=true", "/posts?all=true"]) {
+    for (const url of [...LISTS, "/projects/sm?all=true"]) {
       const answer = await get(url);
       expect(answer.statusCode).toBe(200);
       expect(answer.json().map((item) => item.id)).not.toContain(OTHER);

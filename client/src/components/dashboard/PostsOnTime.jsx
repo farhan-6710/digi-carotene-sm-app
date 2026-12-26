@@ -18,7 +18,7 @@ import { getMonthDays } from "@/utils/posts/monthDays";
 // Fetch all posts planned in a month. "Projects behind" and the clients report use the same ones
 function postsOfMonthQuery({ year, month }) {
   const { from, to } = getMonthDays(year, month);
-  return { queryKey: QUERY_KEYS.REPORT_POSTS(from, to), queryFn: () => fetchPosts({ all: true, from, to }) };
+  return { queryKey: QUERY_KEYS.REPORT_POSTS(from, to), queryFn: () => fetchPosts({ from, to }) };
 }
 
 // One number below the chart. dot: the colour of its line in the chart

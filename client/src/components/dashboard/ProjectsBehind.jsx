@@ -41,7 +41,7 @@ export function ProjectsBehind() {
   const projects = useQuery({ queryKey: QUERY_KEYS.ALL_SM_PROJECTS, queryFn: fetchAllProjects });
   const posts = useQuery({
     queryKey: QUERY_KEYS.REPORT_POSTS(from, to),
-    queryFn: () => fetchPosts({ all: true, from, to }),
+    queryFn: () => fetchPosts({ from, to }),
   });
 
   // Without both lists nobody can say who is behind

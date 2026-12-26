@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get posts, earliest first: the user's own, or with `all`, `project_id` or `client_id` every one they may open.
+// Get the posts the user may open, earliest first. `project_id` or `client_id` gives those of one project or client.
 // `from` and `to` (days such as "2026-12-31") and `status` narrow the list
 export async function fetchPosts(params) {
   const res = await axios({ url: API_URL.GET_POSTS.url, method: API_URL.GET_POSTS.type, params });
@@ -10,7 +10,7 @@ export async function fetchPosts(params) {
 }
 
 // Get every post, such as for the numbers on the Dashboard
-export const fetchAllPosts = () => fetchPosts({ all: true });
+export const fetchAllPosts = () => fetchPosts();
 
 // Get the posts of a project
 export const fetchPostsByProjectId = (projectId) => fetchPosts({ project_id: projectId });

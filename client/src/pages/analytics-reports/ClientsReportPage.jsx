@@ -40,7 +40,7 @@ export function ClientsReportPage() {
   // Fetch every post of these days using the posts API. Without a range there is nothing to load
   const posts = useQuery({
     queryKey: QUERY_KEYS.REPORT_POSTS(from, to),
-    queryFn: () => fetchPosts({ all: true, from, to }),
+    queryFn: () => fetchPosts({ from, to }),
     enabled: Boolean(range),
   });
 
