@@ -22,6 +22,9 @@ export const QUERY_KEYS = {
   TEAM_MEMBER_PROJECTS: (memberId) => ["team-members", "work", memberId, "projects"],
   TEAM_MEMBER_PLANS: (memberId) => ["team-members", "work", memberId, "plans"],
 
+  // Every role, with what it may do and how many people have it
+  ROLES: ["roles"],
+
   // PROJECTS is all three kinds. SM_PROJECTS is the user's own list, ALL_SM_PROJECTS every one they may open.
   // SM_PROJECT also holds the posts and team members of its page. TASK_PROJECT is the project of an open task, any kind
   PROJECTS: ["projects"],

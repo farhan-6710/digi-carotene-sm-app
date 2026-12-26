@@ -1,6 +1,6 @@
 import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
 
-// Addresses for clients and team members
+// Addresses for clients, team members and their roles
 export const PEOPLE_API = {
   // Clients
   GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
@@ -18,4 +18,10 @@ export const PEOPLE_API = {
   CREATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.POST },
   UPDATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.PUT },
   DELETE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.DELETE },
+
+  // Roles
+  GET_ROLES: { url: `${BASE}/roles`, type: REQUEST_TYPE.GET },
+  CREATE_ROLE: { url: `${BASE}/roles`, type: REQUEST_TYPE.POST },
+  UPDATE_ROLE: { url: `${BASE}/roles`, type: REQUEST_TYPE.PUT },
+  DELETE_ROLE: { url: `${BASE}/roles`, type: REQUEST_TYPE.DELETE },
 };
