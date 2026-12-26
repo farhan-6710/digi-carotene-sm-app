@@ -1,22 +1,18 @@
 import { describe, expect, test } from "vitest";
 
-import { SALES_PHONE_BAR, TEAM_PHONE_BAR } from "@/constants/layout/teamSidebar";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { isLinkOpen } from "@/utils/layout/openLink";
-import { getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
-import { can, canCrm } from "@/utils/shared/rbac";
+import { getPhoneBar, getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
+import { can } from "@/utils/shared/permissions";
 
-const permissionsOf = (role) => ({
-  role,
-  can: (permission) => can(role, permission),
-  canCrm: (permission) => canCrm(role, permission),
-});
-const linksOf = (role) => getTeamSidebar(permissionsOf(role), 3).flatMap((group) => group.links);
+import { ROLES } from "../auth/sampleRoles";
+
+const permissionOf = (role) => ({ isAdmin: ROLES[role].is_admin, can: (permission) => can(ROLES[role], permission) });
+const sidebarOf = (role) => getTeamSidebar(permissionOf(role), 3);
+const linksOf = (role) => sidebarOf(role).flatMap((group) => group.links);
 const labelsOf = (role) => linksOf(role).map((link) => link.label);
-const pagesOf = (role) => getTeamSearchPages(permissionsOf(role)).map((page) => page.to);
-
-const DELIVERY = ["Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Analytics & Reports", "Settings"];
-const SALES = ["Tasks", "Follow-ups", "Leads", "Meetings", "Analytics & Reports", "Settings"];
+const phoneBarOf = (role) => getPhoneBar(sidebarOf(role)).map((path) => path.replace("/team-portal/", ""));
+const pagesOf = (role) => getTeamSearchPages(permissionOf(role)).map((page) => page.to.replace("/team-portal/", ""));
 
 describe("the sidebar", () => {
   test("an admin sees 15 links under six headings", () => {
@@ -24,32 +20,36 @@ describe("the sidebar", () => {
       "Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Clients", "Projects", "Follow-ups", "Leads", "Meetings",
       "Social media", "Ads", "Analytics & Reports", "Team", "Settings",
     ]);
-    const headings = getTeamSidebar(permissionsOf("admin"), 0).map((group) => group.heading);
-    expect(headings).toEqual(["", "Content", "Clients", "Sales", "Results", "Agency"]);
+    expect(sidebarOf("admin").map((group) => group.heading)).toEqual(["", "Content", "Clients", "Sales", "Results", "Agency"]);
   });
 
-  test.each(["editor", "sm_executive"])("%s sees the work, but no clients, sales or team", (role) => {
-    expect(labelsOf(role)).toEqual(DELIVERY);
+  test("a role sees only the screens that it opens", () => {
+    expect(labelsOf("designer")).toEqual([
+      "Dashboard", "Tasks", "Posts", "Production plans", "Shoots", "Projects", "Social media", "Ads", "Analytics & Reports", "Settings",
+    ]);
+    expect(labelsOf("sales")).toEqual(["Tasks", "Follow-ups", "Leads", "Meetings", "Analytics & Reports", "Settings"]);
   });
 
-  test.each(["sales_manager", "sales_executive"])("%s sees tasks, sales and the sales report", (role) => {
-    expect(labelsOf(role)).toEqual(SALES);
-    expect(linksOf(role).find((link) => link.label === "Analytics & Reports").to).toBe("/team-portal/analytics-reports/sales");
+  test("without any screen only the settings are left", () => {
+    for (const role of ["empty", "noRole", "createWithoutRead"]) expect(labelsOf(role), role).toEqual(["Settings"]);
+  });
+
+  test("Analytics & Reports opens the sales report for who may read leads, but no other report", () => {
+    const reportOf = (role) => linksOf(role).find((link) => link.label === "Analytics & Reports").to;
+    expect(reportOf("sales")).toBe("/team-portal/analytics-reports/sales");
+    expect(reportOf("admin")).toBe("/team-portal/analytics-reports/posts");
   });
 
   test("the overdue follow-ups are counted on their link only", () => {
     const withNumber = linksOf("admin").filter((link) => link.badge);
     expect(withNumber.map((link) => [link.to, link.badge])).toEqual([[FOLLOW_UPS_PATH, 3]]);
   });
+});
 
-  test("every role finds the links of its phone bar in the sidebar", () => {
-    for (const role of ["admin", "manager", "sm_executive", "editor"]) {
-      expect(linksOf(role).map((link) => link.to), role).toEqual(expect.arrayContaining(TEAM_PHONE_BAR));
-    }
-    for (const role of ["sales_manager", "sales_executive"]) {
-      expect(linksOf(role).map((link) => link.to), role).toEqual(expect.arrayContaining(SALES_PHONE_BAR));
-    }
-  });
+test("the phone bar has the first links that the role opens, with Dashboard, Tasks and Posts first", () => {
+  expect(phoneBarOf("admin")).toEqual(["dashboard", "tasks", "posts"]);
+  expect(phoneBarOf("sales")).toEqual(["tasks", "follow-ups", "leads"]);
+  expect(phoneBarOf("noRole")).toEqual(["settings/general"]);
 });
 
 test("a link is open for all pages below it, and Analytics & Reports for each report", () => {
@@ -59,10 +59,17 @@ test("a link is open for all pages below it, and Analytics & Reports for each re
   expect(isLinkOpen({ to: "/team-portal/tasks" }, "/team-portal/tasksx")).toBe(false);
 });
 
-test("the search finds only pages that the role may open", () => {
-  expect(pagesOf("admin")).toContain("/team-portal/settings/audit-log");
-  expect(pagesOf("editor")).not.toContain("/team-portal/leads/board");
-  expect(pagesOf("sales_executive")).not.toContain("/team-portal/projects/commitments");
-  expect(pagesOf("sales_executive")).toContain("/team-portal/tasks/to-dos");
-  expect(new Set(pagesOf("sales_executive")).size).toBe(pagesOf("sales_executive").length);
+describe("the search", () => {
+  test("finds only pages that the role may open", () => {
+    expect(pagesOf("admin")).toEqual(expect.arrayContaining(["settings/audit-log", "settings/roles", "posts/add"]));
+    expect(pagesOf("designer")).not.toContain("leads/board");
+    expect(pagesOf("designer")).not.toContain("posts/add");
+    expect(pagesOf("sales")).not.toContain("projects/commitments");
+    expect(pagesOf("sales")).not.toContain("settings/roles");
+    expect(pagesOf("noRole")).toEqual(["settings/general", "tasks/to-dos", "notifications", "account"]);
+  });
+
+  test("finds each page once", () => {
+    for (const role of Object.keys(ROLES)) expect(new Set(pagesOf(role)).size, role).toBe(pagesOf(role).length);
+  });
 });

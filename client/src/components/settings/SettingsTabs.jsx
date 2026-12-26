@@ -4,22 +4,24 @@ import {
   CONNECTED_ACCOUNTS_PATH,
   CRM_SETTINGS_PATH,
   GENERAL_SETTINGS_PATH,
+  ROLES_SETTINGS_PATH,
 } from "@/constants/routes/settingsRoutes";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 
 // The tabs above the settings, only those that this role may open
 export function SettingsTabs({ activeId }) {
-  const { can, canCrm } = usePermissions();
+  const { isAdmin, can } = usePermission();
   const tabs = [
     { id: "general", label: "General", to: GENERAL_SETTINGS_PATH, isShown: true },
-    { id: "crm", label: "CRM", to: CRM_SETTINGS_PATH, isShown: canCrm("viewCrmSettings") },
+    { id: "roles", label: "Roles", to: ROLES_SETTINGS_PATH, isShown: isAdmin },
+    { id: "crm", label: "CRM", to: CRM_SETTINGS_PATH, isShown: can("crmSettings.read") },
     {
       id: "connected-accounts",
       label: "Connected accounts",
       to: CONNECTED_ACCOUNTS_PATH,
-      isShown: can("projects.read"),
+      isShown: can("results.read"),
     },
-    { id: "audit-log", label: "Audit log", to: AUDIT_LOG_PATH, isShown: canCrm("viewAuditLog") },
+    { id: "audit-log", label: "Audit log", to: AUDIT_LOG_PATH, isShown: can("auditLog.read") },
   ].filter((tab) => tab.isShown);
 
   return <PageTabs label="Settings" items={tabs} activeId={activeId} />;

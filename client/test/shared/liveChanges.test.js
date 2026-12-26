@@ -43,6 +43,7 @@ afterEach(() => {
 });
 
 const TASKS = { queryKey: QUERY_KEYS.TASKS };
+const PROFILE = { queryKey: QUERY_KEYS.PROFILE };
 const NOTIFICATIONS = { queryKey: QUERY_KEYS.NOTIFICATIONS };
 const reloads = () => reload.mock.calls.map(([filter]) => filter);
 
@@ -70,6 +71,24 @@ test("leads that got an owner load only the notifications again", () => {
   expect(reloads()).toEqual([NOTIFICATIONS]);
 });
 
+test("a changed role loads the profile first, and everything else only when that is there", async () => {
+  let finishProfile;
+  reload.mockReturnValueOnce(new Promise((resolve) => (finishProfile = resolve)));
+  open();
+  socket.receive("roles-changed");
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(reloads()).toEqual([PROFILE]);
+
+  finishProfile();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(reload).toHaveBeenCalledTimes(2);
+  const { predicate } = reloads()[1];
+  const isLoadedAgain = (queryKey) => predicate({ queryKey });
+  for (const key of [QUERY_KEYS.TASKS, QUERY_KEYS.CLIENTS, QUERY_KEYS.LEADS]) expect(isLoadedAgain(key)).toBe(true);
+  expect(isLoadedAgain(QUERY_KEYS.PROFILE)).toBe(false);
+  expect(isLoadedAgain(QUERY_KEYS.ASSISTANT_CHAT("a-chat"))).toBe(false); // an answer may be on its way
+});
+
 test("everything loads again once after a lost connection, and not after the first one", () => {
   open();
   socket.receive("connect");
@@ -78,7 +97,7 @@ test("everything loads again once after a lost connection, and not after the fir
   socket.receive("disconnect");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
+  expect(reloads()).toEqual([PROFILE, TASKS, NOTIFICATIONS]);
 });
 
 test("everything loads again once when the first connection only worked after a failure", () => {
@@ -87,7 +106,7 @@ test("everything loads again once when the first connection only worked after a 
   socket.receive("connect_error");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
+  expect(reloads()).toEqual([PROFILE, TASKS, NOTIFICATIONS]);
 });
 
 test("nothing loads after the team portal is closed", () => {

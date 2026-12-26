@@ -28,11 +28,11 @@ test("a page is found by any words of its name or its old name", () => {
 });
 
 test("the task with exactly the typed key comes first", () => {
-  expect(addresses([])[0]).toBe("/team-portal/tasks?task=DC-1");
+  expect(addresses(["tasks.read"])[0]).toBe("/team-portal/tasks?task=DC-1");
 });
 
 test("each result opens its own page", () => {
-  expect(addresses(["projects.read", "clients.read", "crm.read"]).slice(2)).toEqual([
+  expect(addresses(["tasks.read", "projects.read", "clients.read", "leads.read"]).slice(2)).toEqual([
     "/team-portal/tasks/all?assignee=m",
     "/team-portal/projects/development/p",
     "/team-portal/clients/c",
@@ -41,7 +41,12 @@ test("each result opens its own page", () => {
 });
 
 test("without the permission a project opens its tasks, and clients and leads are left out", () => {
-  expect(addresses([]).slice(2)).toEqual(["/team-portal/tasks/all?assignee=m", "/team-portal/tasks/all?project=dev%3Ap"]);
+  expect(addresses(["tasks.read"]).slice(2)).toEqual(["/team-portal/tasks/all?assignee=m", "/team-portal/tasks/all?project=dev%3Ap"]);
+});
+
+test("a result never opens a closed page: without tasks only the project is left, without both nothing", () => {
+  expect(addresses(["projects.read"])).toEqual(["/team-portal/projects/development/p"]);
+  expect(addresses([])).toEqual([]);
 });
 
 test("characters with a meaning in the database are taken out of the text", () => {

@@ -1,9 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 
-import {
-  CLIENT_HOME,
-  DASHBOARD_PATH,
-} from "@/constants/routes/authRoutes";
+import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
@@ -11,7 +8,7 @@ import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
 // Opens the waiting page only for people who have no access yet
 export function UserRoute() {
-  const { loading, user, profile, isTeam, isClient, hasProfileError } = useAuth();
+  const { loading, user, profile, isTeam, isClient, homePath, hasProfileError } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -29,7 +26,7 @@ export function UserRoute() {
   }
 
   if (isTeam) {
-    return <Navigate to={DASHBOARD_PATH} replace />;
+    return <Navigate to={homePath} replace />;
   }
 
   if (isClient) {

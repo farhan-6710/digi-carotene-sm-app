@@ -16,13 +16,14 @@ import { ADS_PATH, SOCIAL_MEDIA_PATH } from "@/constants/routes/socialMediaRoute
 import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 
-// The sidebar of the team portal, sorted by job. needs: the permission to see a link. area: the address that all pages
-// of the link start with, when that is not `to`. words: what the search finds it by too, such as its old name
+// The sidebar of the team portal, sorted by job. needs: the permission to open the page, the same as in teamRoutes.
+// onlyWithout: with that permission another link stands in its place. area: the address that all pages of the link
+// start with, when that is not `to`. words: what the search finds it by too, such as its old name
 export const TEAM_SIDEBAR = [
   {
     heading: "",
     links: [
-      { label: "Dashboard", to: DASHBOARD_PATH, Icon: LayoutDashboard, words: "home today" },
+      { label: "Dashboard", to: DASHBOARD_PATH, Icon: LayoutDashboard, needs: "dashboard.read", words: "home today" },
       { label: "Tasks", to: TASKS_PATH, Icon: ListTodo, needs: "tasks.read", words: "my tasks" },
     ],
   },
@@ -31,7 +32,7 @@ export const TEAM_SIDEBAR = [
     links: [
       { label: "Posts", to: POSTS_PATH, Icon: CalendarDays, needs: "posts.read", words: "postings calendar" },
       { label: "Production plans", to: PLANS_PATH, Icon: Clapperboard, needs: "productionPlans.read", words: "planner" },
-      { label: "Shoots", to: SHOOTS_PATH, Icon: Camera, needs: "productionPlans.read", words: "bookings" },
+      { label: "Shoots", to: SHOOTS_PATH, Icon: Camera, needs: "shoots.read", words: "bookings" },
     ],
   },
   {
@@ -44,18 +45,18 @@ export const TEAM_SIDEBAR = [
   {
     heading: "Sales",
     links: [
-      { label: "Follow-ups", to: FOLLOW_UPS_PATH, Icon: PhoneCall, needs: "crm.read", words: "crm today followups" },
-      { label: "Leads", to: LEADS_PATH, Icon: Funnel, needs: "crm.read", words: "crm" },
-      { label: "Meetings", to: MEETINGS_PATH, Icon: Handshake, needs: "crm.read", words: "crm" },
+      { label: "Follow-ups", to: FOLLOW_UPS_PATH, Icon: PhoneCall, needs: "leads.read", words: "crm today followups" },
+      { label: "Leads", to: LEADS_PATH, Icon: Funnel, needs: "leads.read", words: "crm" },
+      { label: "Meetings", to: MEETINGS_PATH, Icon: Handshake, needs: "leads.read", words: "crm" },
     ],
   },
   {
     heading: "Results",
     links: [
-      { label: "Social media", to: SOCIAL_MEDIA_PATH, Icon: ChartColumn, needs: "projects.read", words: "growth overview" },
-      { label: "Ads", to: ADS_PATH, Icon: Megaphone, needs: "projects.read", words: "campaign analytics growth" },
-      { label: "Analytics & Reports", to: POSTS_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, needs: "projects.read", words: "posts report" },
-      { label: "Analytics & Reports", to: SALES_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, onlySales: true, words: "sales crm overview" },
+      { label: "Social media", to: SOCIAL_MEDIA_PATH, Icon: ChartColumn, needs: "results.read", words: "growth overview" },
+      { label: "Ads", to: ADS_PATH, Icon: Megaphone, needs: "results.read", words: "campaign analytics growth" },
+      { label: "Analytics & Reports", to: POSTS_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, needs: "reports.read", words: "posts report" },
+      { label: "Analytics & Reports", to: SALES_REPORT_PATH, area: ANALYTICS_REPORTS_PATH, Icon: FileChartColumn, needs: "leads.read", onlyWithout: "reports.read", words: "sales crm overview" },
     ],
   },
   {
@@ -67,6 +68,5 @@ export const TEAM_SIDEBAR = [
   },
 ];
 
-// The links in the bar at the bottom of a phone. "New" comes in the middle, "Menu" at the end
-export const TEAM_PHONE_BAR = [DASHBOARD_PATH, TASKS_PATH, POSTS_PATH];
-export const SALES_PHONE_BAR = [FOLLOW_UPS_PATH, LEADS_PATH, TASKS_PATH];
+// How many links the bar at the bottom of a phone has, next to New and Menu
+export const PHONE_BAR_LINKS = 3;

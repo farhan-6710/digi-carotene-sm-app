@@ -12,19 +12,25 @@ import { resolveOrganicAccount, writeStoredOrganicAccountId } from "@/utils/grow
 const NO_ACCOUNTS = [];
 
 // Gives the Growth pages the Instagram and Facebook accounts and the chosen one.
-// The choice is in the address, as ?account=, and in the browser session
-export function GrowthSelectedOrganicAccountProvider({ children, clientId = null }) {
+// The choice is in the address, as ?account=, and in the browser session.
+// isEnabled: false loads nothing, for a role that opens none of these pages
+export function GrowthSelectedOrganicAccountProvider({ children, clientId = null, isEnabled = true }) {
   const [accountParam, setAccountParam] = useUrlParam(GROWTH_ORGANIC_ACCOUNT_PARAM, "");
 
   // Fetch the accounts using the Growth API: all of them, or those of one client
   const accountsQuery = useQuery({
     queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(clientId),
     queryFn: () => fetchOrganicAccounts(clientId),
+    enabled: isEnabled,
   });
   const accounts = accountsQuery.data ?? NO_ACCOUNTS;
 
   // Fetch the Instagram profiles behind the accounts. They hold the posts and the followers
-  const profilesQuery = useQuery({ queryKey: QUERY_KEYS.INSTAGRAM_PROFILES, queryFn: fetchInstagramProfiles });
+  const profilesQuery = useQuery({
+    queryKey: QUERY_KEYS.INSTAGRAM_PROFILES,
+    queryFn: fetchInstagramProfiles,
+    enabled: isEnabled,
+  });
 
   const activeAccount = resolveOrganicAccount(accounts, accountParam);
   const activeAccountId = activeAccount?.id ?? "";
