@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -17,7 +18,7 @@ const row = (values) => ({
   dev_project: null, other_project: null,
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
-const as = (team_role) => ({ [PROFILES]: [200, { team_members: { id: ME, team_role } }] });
+const as = (role) => ({ [PROFILES]: [200, { team_members: memberWith(ME, role) }] });
 const asClient = { [PROFILES]: [200, { client_id: CLIENT, team_members: null, clients: { is_active: true } }] };
 const oneTask = (values) => ({ [`${TASKS}?select`]: [200, [row(values)]] });
 
@@ -50,78 +51,63 @@ test("every address needs a login", async () => {
 });
 
 describe("opening a task", () => {
-  test("by its id", async () => {
-    const calls = fakeSupabase({ ...as("admin"), ...oneTask() });
+  test("by its id, for anyone the database shows it to", async () => {
+    const calls = fakeSupabase({ ...as("SM Executive"), ...oneTask() });
     const task = (await send("GET", `/tasks/${TASK}`, { token })).json();
     expect(task).toMatchObject({ id: TASK, key: "DC-12", version: 4, blocked_reason: "Budget", parent: null });
     expect(params(callsTo(calls, TASKS)[0]).get("id")).toBe(`eq.${TASK}`);
   });
 
   test.each(["DC-12", "dc-12"])("by its key, written as %s", async (key) => {
-    const calls = fakeSupabase({ ...as("admin"), ...oneTask() });
+    const calls = fakeSupabase({ ...as("Admin"), ...oneTask() });
     expect((await send("GET", `/tasks/${key}`, { token })).json().id).toBe(TASK);
     expect(params(callsTo(calls, TASKS)[0]).get("key")).toBe("eq.DC-12");
   });
 
   test("a missing or hidden task is a 404", async () => {
-    fakeSupabase({ ...as("admin"), [TASKS]: [200, []] });
+    fakeSupabase({ ...as("Admin"), [TASKS]: [200, []] });
     const res = await send("GET", "/tasks/DC-99", { token });
     expect([res.statusCode, res.json()]).toEqual([404, NOT_FOUND]);
   });
 
   test.each(["nonsense", "DC-", "12", "DC-1x"])("the broken address %s is a 404 without a query", async (address) => {
-    const calls = fakeSupabase(as("admin"));
+    const calls = fakeSupabase(as("Admin"));
     const res = await send("GET", `/tasks/${address}`, { token });
     expect([res.statusCode, res.json()]).toEqual([404, NOT_FOUND]);
     expect(callsTo(calls, TASKS)).toHaveLength(0);
   });
 
   test("a failed query is an error, not a 404", async () => {
-    fakeSupabase({ ...as("admin"), [TASKS]: [500, { message: "down", code: "XX000", details: null }] });
+    fakeSupabase({ ...as("Admin"), [TASKS]: [500, { message: "down", code: "XX000", details: null }] });
     expect((await send("GET", `/tasks/${TASK}`, { token })).statusCode).toBe(500);
   });
 });
 
-describe("who may open a task that the database shows", () => {
-  const open = async (role, values) => {
-    fakeSupabase({ ...as(role), ...oneTask(values) });
-    return (await send("GET", `/tasks/${TASK}`, { token })).statusCode;
-  };
-  const person = { team_member_id: ME, created_at: "2026-12-01T00:00:00Z", team_members: null };
-
-  test.each(["admin", "manager"])("%s may open any", async (role) => expect(await open(role)).toBe(200));
-
-  test("someone who only works on the project may not", async () => {
-    expect(await open("social_media_executive")).toBe(404);
-  });
-
-  test.each([
-    ["the raiser", { created_by_team_member_id: ME }],
-    ["the reviewer", { reviewer_id: ME }],
-    ["an assignee", { task_assignees: [person] }],
-    ["a follower", { task_followers: [person] }],
-    ["the project manager", { sm_project: { id: PROJECT, manager_id: ME, manager: null, clients: null } }],
-  ])("%s may", async (_who, values) => expect(await open("social_media_executive", values)).toBe(200));
-});
-
 describe("opening a subtask", () => {
   test("comes with the id, key and title of the task above it", async () => {
-    fakeSubtask(as("admin"));
+    fakeSubtask(as("Admin"));
     const subtask = (await send("GET", `/tasks/${SUBTASK}`, { token })).json();
     expect(subtask).toMatchObject({ id: SUBTASK, parent_id: TASK, parent: { id: TASK, key: "DC-12", title: "Banner" } });
   });
 
   test("needs access to the task above it", async () => {
-    fakeSubtask(as("social_media_executive"));
+    fakeSupabase({
+      ...as("SM Executive"),
+      [`${TASKS}?select`]: [200, [row({ id: SUBTASK, parent_id: TASK })]],
+    });
+    const answerSubtask = globalThis.fetch;
+    vi.stubGlobal("fetch", (input, options) =>
+      decodeURIComponent(String(input)).includes(`&id=eq.${TASK}`)
+        ? Promise.resolve(Response.json([]))
+        : answerSubtask(input, options),
+    );
     const res = await send("GET", `/tasks/${SUBTASK}`, { token });
     expect([res.statusCode, res.json()]).toEqual([404, NOT_FOUND]);
-    fakeSubtask(as("social_media_executive"), { reviewer_id: ME });
-    expect((await send("GET", `/tasks/${SUBTASK}`, { token })).statusCode).toBe(200);
   });
 });
 
 test("subtasks come oldest first", async () => {
-  const calls = fakeSupabase({ ...as("admin"), ...oneTask({ id: SUBTASK, parent_id: TASK }) });
+  const calls = fakeSupabase({ ...as("Admin"), ...oneTask({ id: SUBTASK, parent_id: TASK }) });
   expect((await send("GET", `/tasks/${TASK}/subtasks`, { token })).json()).toMatchObject([{ id: SUBTASK, version: 4 }]);
   const query = params(callsTo(calls, TASKS)[0]);
   expect([query.get("parent_id"), query.get("order")]).toEqual([`eq.${TASK}`, "created_at.asc,id.asc"]);

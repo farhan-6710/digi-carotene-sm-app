@@ -108,14 +108,14 @@ describe("notes", () => {
     expect((await send("DELETE", `/lead-notes/${NOTE_ID}`, { token })).statusCode).toBe(200);
   });
 
-  test("says who may change the note of someone else", async () => {
+  test("of someone else can't be changed, and the message says so", async () => {
     fakeSupabase({ [NOTES]: [200, []] });
     const edit = await send("PUT", `/lead-notes/${NOTE_ID}`, { token, body: { body: "New" } });
     expect(edit.statusCode).toBe(404);
-    expect(edit.json()).toEqual({ error: "Only the author or an admin can edit this note." });
+    expect(edit.json()).toEqual({ error: "You don't have permission to edit this note." });
     const remove = await send("DELETE", `/lead-notes/${NOTE_ID}`, { token });
     expect(remove.statusCode).toBe(404);
-    expect(remove.json()).toEqual({ error: "Only the author or an admin can delete this note." });
+    expect(remove.json()).toEqual({ error: "You don't have permission to delete this note." });
   });
 });
 

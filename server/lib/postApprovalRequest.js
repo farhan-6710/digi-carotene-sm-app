@@ -3,7 +3,7 @@ function toSavedPost({ projectId, postTitle, postType, socials, postLinks, toBeP
   return { projectId, postTitle, postType, socials, postLinks, toBePostedOn, posted, status };
 }
 
-// Save a post as a request that an admin or the project manager has to approve
+// Save a post as a request that someone with that permission has to approve
 export async function createPostApproval(supabase, { post, requesterId }) {
   await supabase
     .from("dc_post_approval_requests")

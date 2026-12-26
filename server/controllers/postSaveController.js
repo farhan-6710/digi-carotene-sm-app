@@ -1,5 +1,6 @@
 import { isIdList } from "../lib/checkId";
 import { dateInIndia, isPastInIndia, timeInIndia } from "../lib/indiaTime";
+import { findPostProject } from "../lib/ownProjects";
 import { createPostApproval } from "../lib/postApprovalRequest";
 import {
   findPostProblem,
@@ -10,7 +11,7 @@ import {
   toPost,
   toPostColumns,
 } from "../lib/postColumns";
-import { findPostProject } from "../lib/postProjects";
+import { can } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
@@ -18,8 +19,8 @@ const PICK_A_STATUS = { error: "Pick a status from the list." };
 const NONE_CHANGED = { error: "These posts already have this status, or they are gone." };
 const WRONG_PROJECT = { error: "Please select a valid project or create one first." };
 
-// Create a post. When an SM executive picks a time that is over, it becomes an approval request instead,
-// and the answer is { needs_approval: true }. Content moved from a production plan needs no approval
+// Create a post. When someone who can't approve posts picks a time that is over, it becomes an approval request
+// instead, and the answer is { needs_approval: true }. Content moved from a production plan needs no approval
 export async function createPost(req, res) {
   const post = req.body;
   const problem = findPostProblem(post);
@@ -27,13 +28,12 @@ export async function createPost(req, res) {
 
   const { supabase } = res.locals;
   const member = await getTeamMember(res.locals);
-  if (!member) return res.status(403).json(NOT_ALLOWED);
-  const project = await findPostProject(post.projectId, member, supabase);
-  if (!project) return res.status(400).json(WRONG_PROJECT);
+  if (!can(member, "posts.create")) return res.status(403).json(NOT_ALLOWED);
+  if (!(await findPostProject(post.projectId, member, supabase))) return res.status(400).json(WRONG_PROJECT);
 
   // The database checks this rule too, and that the content is really from a plan
   const isBackdated = isPastInIndia(post.toBePostedOn);
-  if (member.team_role === "sm_executive" && isBackdated && !post.sourceProductionPlanItemId) {
+  if (!can(member, "posts.approve") && isBackdated && !post.sourceProductionPlanItemId) {
     await createPostApproval(supabase, { post, requesterId: member.id });
     return res.status(201).json({ needs_approval: true });
   }
@@ -47,15 +47,10 @@ export async function createPost(req, res) {
   res.status(201).json(toPost(data));
 }
 
-// Change a post. Its content from a production plan stays as it is
+// Change a post. Its content from a production plan stays as it is. The database checks the project it moves to
 export async function updatePost(req, res) {
   const problem = findPostProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
-
-  const { supabase } = res.locals;
-  const member = await getTeamMember(res.locals);
-  if (!member) return res.status(403).json(NOT_ALLOWED);
-  if (!(await findPostProject(req.body.projectId, member, supabase))) return res.status(400).json(WRONG_PROJECT);
 
   await savePost(res, req.params.id, toPostColumns(req.body));
 }

@@ -4,7 +4,7 @@ import { getAllRows } from "../lib/getAllRows";
 const LEAD_COLUMNS = `id, stage, owner_id, source, created_at, first_contacted_at, next_follow_up_at,
   expected_value_monthly, deal_type, lost_reason`;
 
-// Every lead the user may see. Row level security gives a sales executive their own and those without an owner
+// Every lead the user may see. Row level security gives those with "own" their own and the ones without an owner
 const getLeads = (supabase) =>
   getAllRows(supabase.from("dc_leads").select(LEAD_COLUMNS).is("deleted_at", null).order("id"));
 

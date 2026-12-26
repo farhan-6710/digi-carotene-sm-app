@@ -1,6 +1,7 @@
 import { getAllRows } from "../lib/getAllRows";
+import { can } from "../lib/permissions";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
-import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const TABLE = "dc_shoot_bookings";
@@ -20,7 +21,7 @@ function toShootBooking({ clients, production_plans, ...row }) {
   };
 }
 
-// Get the shoots, latest first. Row level security picks them: all for the delivery team, for a client their own
+// Get the shoots, latest first. Row level security picks them: all for who may read shoots, for a client their own
 export async function getShootBookings(_req, res) {
   const query = res.locals.supabase
     .from(TABLE)
@@ -46,7 +47,7 @@ export async function updateShootBookingStatus(req, res) {
   const { supabase } = res.locals;
   const { id } = req.params;
   const member = await getTeamMember(res.locals);
-  const isEditor = isAdminOrManager(member);
+  const isEditor = can(member, "shoots.update");
   if (!isEditor && (member || status !== "cancelled")) return res.status(403).json(NOT_ALLOWED);
 
   const { data: booking } = await supabase
@@ -73,7 +74,7 @@ export async function updateShootBookingStatus(req, res) {
   res.json({ success: true });
 }
 
-// Delete a shoot. Row level security lets only admins and managers do this
+// Delete a shoot. Row level security lets only those with that permission do this
 export async function deleteShootBooking(req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)

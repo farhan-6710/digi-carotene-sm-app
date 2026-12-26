@@ -14,7 +14,7 @@ const getLeadRows = (supabase, leadId, { table, columns, order, ascending = fals
   getAllRows(supabase.from(table).select(columns).eq("lead_id", leadId).order(order, { ascending }).order("id"));
 
 // Get one lead with everything on its page: { lead, notes, follow_ups, tasks, meetings, calls, stage_history,
-// audit }. Only admins get a deleted lead
+// audit }. Only those who may delete it get a deleted lead
 export async function getLead(req, res) {
   const { supabase } = res.locals;
   const { id } = req.params;

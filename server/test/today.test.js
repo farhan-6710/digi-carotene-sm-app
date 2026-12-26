@@ -1,13 +1,17 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const load = async (part) => send("GET", `/today/${part}`, { token: await makeToken() });
 
-// What Supabase answers about the signed-in member and the projects they may open
-const signedInAs = (team_role, projects = []) => ({
-  "/rest/v1/dc_profiles": [200, [{ team_members: { id: "me", team_role } }]],
+const MY_PROJECTS = "/rest/v1/rpc/dc_my_project_ids";
+
+// What Supabase answers about the signed-in member and their own projects
+const signedInAs = (role, projects = []) => ({
+  "/rest/v1/dc_profiles": [200, [{ team_members: memberWith("me", role) }]],
+  [MY_PROJECTS]: [200, projects.map((project) => project.id)],
   "/rest/v1/dc_sm_projects": [200, projects],
 });
 
@@ -17,35 +21,16 @@ afterEach(() => vi.useRealTimers());
 
 test("the posts are those of today in India, older ones that are not posted, and those with changes", async () => {
   const row = { id: "p1", projects: { project_name: "Lotus social", clients: { client_name: "Lotus" } } };
-  const calls = fakeSupabase({ ...signedInAs("admin"), "/rest/v1/dc_posts": [200, [row]] });
+  const calls = fakeSupabase({ "/rest/v1/dc_posts": [200, [row]] });
   expect((await load("posts")).json()).toEqual([{ id: "p1", project_name: "Lotus social", client_name: "Lotus" }]);
-  const query = params(calls.find((call) => call.path.startsWith("/rest/v1/dc_posts")));
+  expect(calls).toHaveLength(1);
+  const query = params(calls[0]);
   expect(query.get("or")).toBe(
     "(to_be_posted_date.eq.2026-12-23,and(to_be_posted_date.lt.2026-12-23,status.neq.posted),status.eq.changes_suggested)",
   );
-  // An admin sees the posts of every project
+  // Row level security picks whose posts they are, and the buttons need to know who created them
   expect(query.get("project_id")).toBeNull();
-});
-
-test("a manager gets only the posts of the projects they manage or work on", async () => {
-  const projects = [
-    { id: "managed", manager_id: "me", team: [] },
-    { id: "worked-on", manager_id: "other", team: [{ member_id: "me" }] },
-    { id: "of-others", manager_id: "other", team: [{ member_id: "other" }] },
-  ];
-  const calls = fakeSupabase({ ...signedInAs("manager", projects), "/rest/v1/dc_posts": [200, []] });
-  expect((await load("posts")).statusCode).toBe(200);
-  const query = params(calls.find((call) => call.path.startsWith("/rest/v1/dc_posts")));
-  expect(query.get("project_id")).toBe("in.(managed,worked-on)");
-});
-
-test("someone without projects gets no posts, not all posts", async () => {
-  const calls = fakeSupabase({
-    ...signedInAs("editor", [{ id: "of-others", manager_id: "other", team: [] }]),
-    "/rest/v1/dc_posts": [200, [{ id: "p1", projects: null }]],
-  });
-  expect((await load("posts")).json()).toEqual([]);
-  expect(calls.some((call) => call.path.startsWith("/rest/v1/dc_posts"))).toBe(false);
+  expect(query.get("select")).toContain("created_by");
 });
 
 test("the plans have open contents or a shoot that is still to come", async () => {
@@ -63,7 +48,7 @@ test("the plans have open contents or a shoot that is still to come", async () =
 
 test("the shoots are those of today in India, without cancelled ones", async () => {
   const row = { id: "s1", start_time: "10:00:00", end_time: "12:30:00", clients: { client_name: "Lotus" }, production_plans: null };
-  const calls = fakeSupabase({ ...signedInAs("admin"), "/rest/v1/dc_shoot_bookings": [200, [row]] });
+  const calls = fakeSupabase({ ...signedInAs("Admin"), "/rest/v1/dc_shoot_bookings": [200, [row]] });
   expect((await load("shoots")).json()).toEqual([
     { id: "s1", start_time: "10:00", end_time: "12:30", client_name: "Lotus", plan_name: null },
   ]);
@@ -78,7 +63,7 @@ const shoot = (id, client_id, plan_name) => ({
 test("a member gets only the shoots of their plans and of the clients of their projects", async () => {
   const shoots = [shoot("my-plan", "c9", "January"), shoot("my-client", "c1"), shoot("of-others", "c2")];
   const calls = fakeSupabase({
-    ...signedInAs("editor", [{ id: "p1", client_id: "c1", manager_id: "other", team: [{ member_id: "me" }] }]),
+    ...signedInAs("Editor/Designer", [{ id: "p1", client_id: "c1" }]),
     "/rest/v1/dc_shoot_bookings": [200, shoots],
   });
   expect((await load("shoots")).json().map((row) => row.id)).toEqual(["my-plan", "my-client"]);
@@ -88,17 +73,16 @@ test("a member gets only the shoots of their plans and of the clients of their p
 
 test("someone without projects gets only the shoots of their plans, an admin every shoot", async () => {
   const shoots = [shoot("my-plan", "c1", "January"), shoot("of-others", "c1")];
-  const others = [{ id: "p1", client_id: "c1", manager_id: "other", team: [] }];
-  fakeSupabase({ ...signedInAs("editor", others), "/rest/v1/dc_shoot_bookings": [200, shoots] });
+  fakeSupabase({ ...signedInAs("Editor/Designer"), "/rest/v1/dc_shoot_bookings": [200, shoots] });
   expect((await load("shoots")).json().map((row) => row.id)).toEqual(["my-plan"]);
 
-  fakeSupabase({ ...signedInAs("admin", others), "/rest/v1/dc_shoot_bookings": [200, shoots] });
+  fakeSupabase({ ...signedInAs("Admin"), "/rest/v1/dc_shoot_bookings": [200, shoots] });
   expect((await load("shoots")).json()).toHaveLength(2);
 });
 
 test("asks the database as the signed-in user, and a role without access gets empty lists", async () => {
   fakeSupabase({
-    ...signedInAs("admin"),
+    ...signedInAs("Admin"),
     "/rest/v1/dc_posts": [200, []],
     "/rest/v1/dc_production_plans": [200, []],
     "/rest/v1/dc_shoot_bookings": [200, []],

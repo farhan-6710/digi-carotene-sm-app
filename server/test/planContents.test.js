@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -20,7 +21,7 @@ const SAVED = { ...APPROVED, shoot_completed: false, moved_to_post_id: null };
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const callsTo = (calls, path) => calls.filter((call) => call.path.split("?")[0] === path);
-const writes = (calls) => calls.filter((call) => call.method !== "GET");
+const writes = (calls) => calls.filter((call) => call.method !== "GET" && !call.path.includes("/rpc/"));
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
@@ -111,10 +112,11 @@ describe("moving content to Posts", () => {
     shoot_date: "2026-07-10",
     plan: { client_id: CLIENT },
   };
-  const project = { id: PROJECT, client_id: CLIENT, manager_id: MANAGER, team: [] };
+  const project = { id: PROJECT, client_id: CLIENT };
   const answers = (row = {}, changes = {}) => ({
-    [PROFILES]: [200, [{ team_members: { id: MANAGER, team_role: "manager" } }]],
+    [PROFILES]: [200, [{ team_members: memberWith(MANAGER, "Manager") }]],
     [`GET ${ITEMS}`]: [200, [{ ...content, ...row }]],
+    "/rest/v1/rpc/dc_my_project_ids": [200, [PROJECT]],
     [PROJECTS]: [200, [project]],
     [`POST ${POSTS}`]: [201, { id: POST }],
     [`PATCH ${ITEMS}`]: [200, [{ id: ITEM }]],
@@ -165,8 +167,12 @@ describe("moving content to Posts", () => {
   });
 
   test("only to a project of the same client that they work on", async () => {
-    for (const rows of [[], [{ ...project, client_id: OTHER_CLIENT }], [{ ...project, manager_id: CLIENT }]]) {
-      const calls = fakeSupabase(answers({}, { [PROJECTS]: [200, rows] }));
+    for (const change of [
+      { [PROJECTS]: [200, []] },
+      { [PROJECTS]: [200, [{ ...project, client_id: OTHER_CLIENT }]] },
+      { "/rest/v1/rpc/dc_my_project_ids": [200, [CLIENT]] },
+    ]) {
+      const calls = fakeSupabase(answers({}, change));
       const res = await move();
       expect([res.statusCode, res.json().error]).toEqual([
         400,

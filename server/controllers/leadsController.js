@@ -14,7 +14,7 @@ const COLUMNS = `id, name, company, email, phone, phone_e164, website, industry,
 
 const NOT_FOUND = { error: "This lead was not found, or you can't change it." };
 
-// Get every lead the user may see, newest first. ?deleted=1 gives the deleted ones, which only admins may see
+// Get every lead the user may see, newest first. ?deleted=1 gives the deleted ones, which only those who may delete leads see
 export async function getLeads(req, res) {
   const query = res.locals.supabase
     .from("dc_leads")
@@ -55,7 +55,7 @@ export async function updateLeadStage(req, res) {
   res.json(data[0]);
 }
 
-// Give a lead another owner. The database lets only admins and sales managers do this
+// Give a lead another owner. The database lets only those who may assign leads do this
 export async function updateLeadOwner(req, res) {
   const { owner_id } = req.body;
   if (!isId(owner_id)) return res.status(400).json({ error: "Pick an owner from the list." });

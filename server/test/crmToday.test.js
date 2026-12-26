@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const MEMBER_ID = "22222222-2222-4222-8222-222222222222";
@@ -10,9 +11,9 @@ const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const callTo = (calls, table) => calls.find((call) => call.path.startsWith(`/rest/v1/${table}?`));
 
 // Supabase for a member with this role
-const fakeRole = (team_role, answers = {}) =>
+const fakeRole = (role, answers = {}) =>
   fakeSupabase({
-    [PROFILES]: [200, [{ team_members: { id: MEMBER_ID, team_role } }]],
+    [PROFILES]: [200, [{ team_members: memberWith(MEMBER_ID, role) }]],
     ...answers,
     "/rest/v1/": [200, []],
   });
@@ -24,7 +25,7 @@ afterEach(() => vi.useRealTimers());
 describe("whose work", () => {
   test("a sales executive only gets their own, whoever they ask for", async () => {
     for (const query of ["", `?owner_id=${OTHER_ID}`]) {
-      const calls = fakeRole("sales_executive");
+      const calls = fakeRole("Sales Executive");
       expect((await load(query)).statusCode).toBe(200);
       expect(params(callTo(calls, "dc_lead_follow_ups")).get("owner_id")).toBe(`eq.${MEMBER_ID}`);
       expect(params(callTo(calls, "dc_leads")).get("owner_id")).toBe(`eq.${MEMBER_ID}`);
@@ -32,7 +33,7 @@ describe("whose work", () => {
   });
 
   test("an admin and a sales manager get everyone, or one person", async () => {
-    for (const role of ["admin", "sales_manager"]) {
+    for (const role of ["Admin", "Sales Manager"]) {
       const everyone = fakeRole(role);
       await load();
       expect(params(callTo(everyone, "dc_lead_follow_ups")).has("owner_id")).toBe(false);
@@ -48,7 +49,7 @@ describe("whose work", () => {
   });
 
   test("an id that is no id never reaches a filter, and clients get nothing", async () => {
-    const calls = fakeRole("admin");
+    const calls = fakeRole("Admin");
     expect((await load("?owner_id=x,id.not.is.null")).statusCode).toBe(400);
     expect(calls).toHaveLength(0);
     fakeSupabase({ [PROFILES]: [200, [{ team_members: null }]] });
@@ -62,7 +63,7 @@ describe("which day", () => {
     vi.useFakeTimers({ now: new Date("2026-12-21T20:00:00Z"), toFake: ["Date"] });
     const past = { id: "past", due_at: "2026-12-21T19:59:00+00:00" };
     const next = { id: "next", due_at: "2026-12-21T20:01:00+00:00" };
-    const calls = fakeRole("admin", { [FOLLOW_UPS]: [200, [past, next]], "/rest/v1/dc_leads": [200, [{ id: "new" }]] });
+    const calls = fakeRole("Admin", { [FOLLOW_UPS]: [200, [past, next]], "/rest/v1/dc_leads": [200, [{ id: "new" }]] });
 
     expect((await load()).json()).toEqual({ overdue: [past], due_today: [next], new_leads: [{ id: "new" }], meetings: [] });
     expect(params(callTo(calls, "dc_lead_follow_ups")).getAll("due_at")).toEqual(["lte.2026-12-22T23:59:59.999+05:30"]);
@@ -71,7 +72,7 @@ describe("which day", () => {
 
   test("a picked day shows only that day: nothing overdue and no new leads", async () => {
     const row = { id: "f1", due_at: "2026-01-05T05:30:00+00:00" };
-    const calls = fakeRole("admin", { [FOLLOW_UPS]: [200, [row]] });
+    const calls = fakeRole("Admin", { [FOLLOW_UPS]: [200, [row]] });
     expect((await load("?date=2026-01-05")).json()).toEqual({ overdue: [], due_today: [row], new_leads: [], meetings: [] });
     expect(params(callTo(calls, "dc_lead_follow_ups")).getAll("due_at")).toEqual([
       "lte.2026-01-05T23:59:59.999+05:30",
@@ -82,7 +83,7 @@ describe("which day", () => {
   });
 
   test("leaves out deleted leads, and leads that someone called", async () => {
-    const calls = fakeRole("admin");
+    const calls = fakeRole("Admin");
     await load();
     expect(params(callTo(calls, "dc_lead_follow_ups")).get("lead.deleted_at")).toBe("is.null");
     expect(params(callTo(calls, "dc_lead_meetings")).get("lead.deleted_at")).toBe("is.null");
@@ -91,7 +92,7 @@ describe("which day", () => {
   });
 
   test("one part that fails is an error, never an empty day", async () => {
-    fakeRole("admin", { "/rest/v1/dc_lead_meetings": [500, { code: "XX000", message: "down", details: null }] });
+    fakeRole("Admin", { "/rest/v1/dc_lead_meetings": [500, { code: "XX000", message: "down", details: null }] });
     expect((await load()).statusCode).toBe(500);
   });
 });

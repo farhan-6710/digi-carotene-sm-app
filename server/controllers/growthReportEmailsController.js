@@ -2,9 +2,10 @@ import { BRAND_NAME } from "../lib/brand";
 import { cleanEmail } from "../lib/cleanText";
 import { formatDay, isCalendarDate } from "../lib/dates";
 import { isEmail } from "../lib/leadContact";
+import { can } from "../lib/permissions";
 import { buildReportEmailHtml } from "../lib/reportEmailHtml";
 import { sendEmail } from "../lib/sendEmail";
-import { isDeliveryTeam } from "../lib/signedInUser";
+import { getTeamMember } from "../lib/signedInUser";
 
 const MAX_RECIPIENTS = 10;
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
@@ -30,9 +31,9 @@ const readForm = (req) =>
   new Response(req.body, { headers: { "content-type": req.headers["content-type"] ?? "" } }).formData().catch(() => null);
 
 // Email a Growth report that the browser made. A form with: to (once for each address), from_date, to_date,
-// account_count and the file pdf. Only for the team that uses Growth. Everyone in `to` sees the other addresses
+// account_count and the file pdf. Only for who may open Reports. Everyone in `to` sees the other addresses
 export async function emailReport(req, res) {
-  if (!(await isDeliveryTeam(res.locals.supabase))) {
+  if (!can(await getTeamMember(res.locals), "reports.read")) {
     return res.status(403).json({ error: "You don't have permission to do that." });
   }
   const form = await readForm(req);

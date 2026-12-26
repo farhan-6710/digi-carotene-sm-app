@@ -2,6 +2,7 @@ import { generateKeyPair } from "jose";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { checkConnection, io } from "../lib/socket";
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -114,8 +115,8 @@ describe("the live message", () => {
 
   test("goes out when a project or a team member is deleted, because their tasks change", async () => {
     fakeSupabase({
-      [PROFILES]: [200, { team_members: { id: ME, team_role: "admin" } }],
-      "GET /rest/v1/dc_team_members": [200, [{ id: ME }]],
+      [PROFILES]: [200, { team_members: memberWith(ME, "Admin") }],
+      "/rest/v1/rpc/dc_fetch_admins": [200, [{ id: ME }]],
       "/rest/v1": [200, [{ id: TASK }]],
     });
     for (const address of ["/projects/sm", "/projects/dev", "/projects/other", "/team-members"]) {
@@ -133,10 +134,11 @@ describe("the live message", () => {
 
   test("does not go out after a change that was refused or failed", async () => {
     fakeSupabase({
-      [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME, team_role: "admin" } }],
+      [PROFILES]: [200, { team_member_id: ME, team_members: memberWith(ME, "Admin") }],
       [TASKS]: [200, []],
       [COMMENTS]: [200, []],
       [BULK]: [200, [{ task_id: TASK, ok: false, error: "No." }]],
+      "/rest/v1/rpc/dc_fetch_admins": [200, []],
       "/rest/v1/rpc": [400, { code: "P0001", message: "Not allowed.", details: null }],
       "/rest/v1": [200, []],
     });
@@ -165,7 +167,7 @@ describe("the live message", () => {
     for (const [method, address, body, saved, times] of changesOfLeads) {
       sent.mockClear();
       fakeSupabase({
-        [PROFILES]: [200, { team_members: { id: ME, team_role: "admin" } }],
+        [PROFILES]: [200, { team_members: memberWith(ME, "Admin") }],
         "POST /rest/v1/dc_leads": [201, lead],
         "/rest/v1": [200, saved],
       });
@@ -196,11 +198,11 @@ describe("the live message", () => {
       const isClient = method === "POST" && address === "/shoot-bookings";
       const login = isClient
         ? { client_id: ITEM, team_members: null, clients: { is_active: true } }
-        : { team_members: { id: ME, team_role: "admin" } };
+        : { team_members: memberWith(ME, "Admin") };
       fakeSupabase({
         [PROFILES]: [200, [login]],
         "/rest/v1/rpc/dc_fetch_shoot_busy_slots": [200, []],
-        "GET /rest/v1/dc_team_members": [200, []],
+        "/rest/v1/rpc/dc_fetch_admins": [200, []],
         "/rest/v1": [200, [saved]],
       });
       const answer = await send(method, address, { token: lasting, body });

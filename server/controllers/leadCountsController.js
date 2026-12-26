@@ -1,4 +1,5 @@
 import { isExactTime } from "../lib/dates";
+import { getScope } from "../lib/permissions";
 import { getTeamMember, getTeamMemberId } from "../lib/signedInUser";
 
 const CLOSED_STAGES = "(won,lost,junk)";
@@ -6,7 +7,7 @@ const CLOSED_STAGES = "(won,lost,junk)";
 // Get the numbers of the two CRM cards on the dashboard: the leads added in a period and in the days before it, and the
 // open leads whose next step is past due now, with how many of them became late in the period.
 // ?from=, ?to=, ?before_from= and ?before_to= are exact times, because a period starts in the time zone of the browser.
-// A sales executive counts only their own leads
+// Who may read only their own leads counts only those
 export async function getLeadCounts(req, res) {
   const { from, to, before_from, before_to } = req.query;
   if ([from, to, before_from, before_to].some((time) => time !== undefined && !isExactTime(time))) {
@@ -14,7 +15,8 @@ export async function getLeadCounts(req, res) {
   }
 
   const member = await getTeamMember(res.locals);
-  if (!member) return res.status(403).json({ error: "Only team members can see the leads." });
+  const scope = getScope(member, "leads.read");
+  if (!scope) return res.status(403).json({ error: "You don't have permission to see the leads." });
 
   // head: only the number, no rows
   const countLeads = () => {
@@ -22,7 +24,7 @@ export async function getLeadCounts(req, res) {
       .from("dc_leads")
       .select("id", { count: "exact", head: true })
       .is("deleted_at", null);
-    return member.team_role === "sales_executive" ? query.eq("owner_id", member.id) : query;
+    return scope === "own" ? query.eq("owner_id", member.id) : query;
   };
 
   const countAdded = (start, end) => {

@@ -52,7 +52,7 @@ export async function getLeadMeetings(_req, res) {
     .from("dc_lead_meetings")
     .select(
       `id, lead_id, title, description, status, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id,
-      attendee_ids, lead:dc_leads!inner ( name, stage )`,
+      attendee_ids, lead:dc_leads!inner ( name, stage, owner_id )`,
     )
     .is("lead.deleted_at", null)
     .order("from_date", { ascending: false })

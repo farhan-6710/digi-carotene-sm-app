@@ -88,7 +88,7 @@ describe("saving the CRM settings", () => {
     fakeSupabase({ [SETTINGS]: [200, []] });
     const answer = await save({ cold_after_days: 20 });
     expect(answer.statusCode).toBe(404);
-    expect(answer.json()).toEqual({ error: "Only admins can change the CRM settings." });
+    expect(answer.json()).toEqual({ error: "You don't have permission to change the CRM settings." });
   });
 });
 

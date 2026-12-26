@@ -4,7 +4,7 @@ import { isDate } from "./dates";
 import { isFilled } from "./isFilled";
 
 export const PLAN_COLUMNS = `id, client_id, plan_name, plan_description, shoot_date, reels_count, images_count,
-  carousels_count, manager_id, shoot_incharge_id, created_at, updated_at, clients:dc_clients ( id, client_name ),
+  carousels_count, manager_id, shoot_incharge_id, created_by, created_at, updated_at, clients:dc_clients ( id, client_name ),
   manager:dc_team_members!manager_id ( id, member_name ),
   shoot_incharge:dc_team_members!shoot_incharge_id ( id, member_name )`;
 

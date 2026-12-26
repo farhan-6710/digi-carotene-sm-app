@@ -1,6 +1,7 @@
 import { isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { canImportLeads, getTeamMember } from "../lib/signedInUser";
+import { can } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 
 // The ids of a read go into its address, so they go in groups
 const GROUP_SIZE = 200;
@@ -13,8 +14,8 @@ export async function exportLeads(req, res) {
     return res.status(400).json({ error: "There are no leads to export." });
   }
   const member = await getTeamMember(res.locals);
-  if (!canImportLeads(member)) {
-    return res.status(403).json({ error: "Only admins and sales managers can export leads." });
+  if (!can(member, "leads.import")) {
+    return res.status(403).json({ error: "You don't have permission to export leads." });
   }
 
   const { supabase } = res.locals;

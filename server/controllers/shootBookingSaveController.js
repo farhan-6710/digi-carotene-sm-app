@@ -1,7 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { can } from "../lib/permissions";
 import { findSlotProblem, getBusySlots, hasShootStarted, isSlotTaken, SLOT_TAKEN, toClock } from "../lib/shootSlots";
-import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { getClientId, getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const TABLE = "dc_shoot_bookings";
@@ -54,7 +55,7 @@ export async function createShootBooking(req, res) {
 export async function updateShootBooking(req, res) {
   const { shoot_date, start_time, end_time, notes } = req.body;
   if (!shoot_date || !start_time || !end_time) return res.status(400).json(NO_SLOT);
-  if (!isAdminOrManager(await getTeamMember(res.locals))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "shoots.update")) return res.status(403).json(NOT_ALLOWED);
 
   const { supabase } = res.locals;
   const { id } = req.params;

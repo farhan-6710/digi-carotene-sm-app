@@ -22,7 +22,7 @@ export async function updateLeadNote(req, res) {
     .eq("id", req.params.id)
     .select("id")
     .throwOnError();
-  if (!data.length) return res.status(404).json({ error: "Only the author or an admin can edit this note." });
+  if (!data.length) return res.status(404).json({ error: "You don't have permission to edit this note." });
   res.json({ success: true });
 }
 
@@ -34,6 +34,6 @@ export async function deleteLeadNote(req, res) {
     .eq("id", req.params.id)
     .select("id")
     .throwOnError();
-  if (!data.length) return res.status(404).json({ error: "Only the author or an admin can delete this note." });
+  if (!data.length) return res.status(404).json({ error: "You don't have permission to delete this note." });
   res.json({ success: true });
 }

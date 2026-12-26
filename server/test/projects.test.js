@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -20,12 +21,13 @@ const FORM = {
   eta_date: "2026-12-31",
   socials: {},
 };
-const ADMINS = { "/rest/v1/dc_team_members": [200, [{ id: ADMIN }]] };
+const ADMINS = { "/rest/v1/rpc/dc_fetch_admins": [200, [{ id: ADMIN, member_name: "Zoya" }]] };
+const MY_PROJECTS = "/rest/v1/rpc/dc_my_project_ids";
 
 const token = await makeToken();
-const isWrite = (call) => call.method !== "GET";
+const isWrite = (call) => call.method !== "GET" && !call.path.includes("/rpc/");
 const toStep = ({ method, path }) => `${method} ${path.match(/v1\/(\w+)/)[1]}`;
-const signedInAs = (id, team_role) => ({ "/rest/v1/dc_profiles": [200, [{ team_members: { id, team_role } }]] });
+const signedInAs = (id, role) => ({ "/rest/v1/dc_profiles": [200, [{ team_members: memberWith(id, role) }]] });
 const row = (name, manager_id, memberIds) => ({
   id: name,
   project_name: name,
@@ -38,12 +40,12 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 describe.each(KINDS)("$kind projects", ({ kind, table, team, open, closed }) => {
   const url = `/projects/${kind}`;
   const rest = `/rest/v1/${table}`;
-  const rows = [row("Managed", ASHA, []), row("On the team", MANAGER, [RAVI, ASHA]), row("Only a task", MANAGER, [RAVI])];
+  const rows = [row("Managed", ASHA, []), row("On the team", MANAGER, [RAVI, ASHA])];
   const save = (body, method = "PUT") =>
     send(method, method === "PUT" ? `${url}/${PROJECT}` : url, { token, body: { ...FORM, ...open, ...body } });
 
-  test("a member gets the ones they manage or work on, by name", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ASHA, "manager"), [rest]: [200, rows] });
+  test("with \"own\" a member gets the ones they manage, work on or created, by name", async () => {
+    const calls = fakeSupabase({ ...signedInAs(ASHA, "Manager"), [MY_PROJECTS]: [200, [PROJECT, RAVI]], [rest]: [200, rows] });
     const projects = (await send("GET", url, { token })).json();
     expect(projects.map((project) => project.project_name)).toEqual(["Managed", "On the team"]);
     expect(projects[1].team_member_ids).toEqual([RAVI, ASHA]);
@@ -52,23 +54,36 @@ describe.each(KINDS)("$kind projects", ({ kind, table, team, open, closed }) => 
     const { path } = calls.find((call) => call.path.startsWith(rest));
     expect(path).toContain("order=project_name.asc");
     expect(path).toContain("team.ended_at=is.null");
+    expect(new URL(path, "http://supabase").searchParams.get("id")).toBe(`in.(${PROJECT},${RAVI})`);
   });
 
   test("an admin gets every project", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ADMIN, "admin"), [rest]: [200, rows] });
-    expect((await send("GET", url, { token })).json()).toHaveLength(3);
-    const order = kind === "sm" ? "order=project_name.asc" : "order=updated_at.desc";
-    expect(calls.find((call) => call.path.startsWith(rest)).path).toContain(order);
+    const calls = fakeSupabase({ ...signedInAs(ADMIN, "Admin"), [rest]: [200, rows] });
+    expect((await send("GET", url, { token })).json()).toHaveLength(2);
+    const { path } = calls.find((call) => call.path.startsWith(rest));
+    expect(path).toContain(kind === "sm" ? "order=project_name.asc" : "order=updated_at.desc");
+    expect(path).not.toContain("&id=");
   });
 
-  test("someone who is not in the team gets an empty list", async () => {
-    fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: null }]], [rest]: [200, rows] });
-    expect((await send("GET", url, { token })).json()).toEqual([]);
+  test("a role that may not read projects, no role and no seat in the team ask for no project at all", async () => {
+    for (const member of [memberWith(ASHA, "Sales Manager"), memberWith(ASHA), null]) {
+      const calls = fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: member }]], [rest]: [200, []] });
+      expect((await send("GET", url, { token })).json()).toEqual([]);
+      expect(calls.find((call) => call.path.startsWith(rest)).path).toContain("&id=in.%28%29");
+    }
+  });
+
+  test("a new project that the database refuses is a 403, and gets no team", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const calls = fakeSupabase({ [`POST ${rest}`]: [403, { code: "42501", message: "row-level security", details: null }] });
+    const answer = await save({}, "POST");
+    expect([answer.statusCode, answer.json().error]).toEqual([403, "You don't have permission to do that."]);
+    expect(calls).toHaveLength(1);
   });
 
   test("the projects of a client come as row level security allows, by name", async () => {
     const calls = fakeSupabase({ [rest]: [200, rows] });
-    expect((await send("GET", `${url}?client_id=${CLIENT}`, { token })).json()).toHaveLength(3);
+    expect((await send("GET", `${url}?client_id=${CLIENT}`, { token })).json()).toHaveLength(2);
     expect(calls).toHaveLength(1);
     expect(calls[0].path).toContain(`client_id=eq.${CLIENT}`);
     expect(calls[0].path).toContain("order=project_name.asc");

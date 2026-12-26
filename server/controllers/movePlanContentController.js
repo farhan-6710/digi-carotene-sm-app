@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
+import { findPostProject } from "../lib/ownProjects";
 import { CONTENT_COLUMNS, CONTENT_NOT_FOUND, CONTENT_TABLE, findShootCompletedProblem } from "../lib/planContentColumns";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
-import { findPostProject } from "../lib/postProjects";
 import { getTeamMember } from "../lib/signedInUser";
 
 const DEFAULT_POST_TYPE = "single_post";

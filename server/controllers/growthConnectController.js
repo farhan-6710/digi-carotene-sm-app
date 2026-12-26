@@ -3,10 +3,11 @@ import { cleanGoogleId, cleanMetaId, getGoogleIds, isMetaAdAccountId, isOrganicI
 import { connectAd, connectOrganic, findConnected } from "../growth/connectAccount";
 import { isId } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
+import { can } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
-import { isDeliveryTeam } from "../lib/signedInUser";
+import { getTeamMember } from "../lib/signedInUser";
 
-// Connecting can read any account our keys may read, so only the team may do it
+// Connecting can read any account our keys may read, so only those with that permission may do it
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Why this ad account can't be connected, or null when it can
@@ -33,7 +34,7 @@ function findOrganicProblem({ platform, account_id, client_id }) {
 // Connect a Meta or Google ad account and load its last 90 days
 export async function connectAdAccount(req, res) {
   const { supabase } = res.locals;
-  if (!(await isDeliveryTeam(supabase))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "results.create")) return res.status(403).json(NOT_ALLOWED);
   const problem = findAdProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -50,7 +51,7 @@ export async function connectAdAccount(req, res) {
 // Connect an Instagram account and load its last 90 days, or connect a Facebook Page
 export async function connectOrganicAccount(req, res) {
   const { supabase } = res.locals;
-  if (!(await isDeliveryTeam(supabase))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "results.create")) return res.status(403).json(NOT_ALLOWED);
   const problem = findOrganicProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 

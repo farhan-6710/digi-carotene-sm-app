@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -7,10 +8,6 @@ const [ME, ASHA, TASK, TASK_2, PROJECT] = ["a1", "a2", "b1", "b2", "c1"].map(id)
 
 const TASKS = "/rest/v1/dc_tasks";
 const PROFILES = "/rest/v1/dc_profiles";
-const SM = "/rest/v1/dc_sm_projects";
-const DEV = "/rest/v1/dc_dev_projects";
-const OTHER = "/rest/v1/dc_other_projects";
-const NO_PROJECTS = { [SM]: [200, []], [DEV]: [200, []], [OTHER]: [200, []] };
 
 const row = (values) => ({
   id: TASK, title: "Banner", status: "todo", parent_id: null, reviewer_id: null, updated_at: "2026-12-01T00:00:00Z",
@@ -18,7 +15,7 @@ const row = (values) => ({
   task_followers: [], task_assignees: [], blocked_by: [], ...values,
 });
 const assignedTo = (memberId) => [{ team_member_id: memberId, created_at: "2026-12-01T00:00:00Z", team_members: null }];
-const as = (team_role) => ({ [PROFILES]: [200, { team_members: { id: ME, team_role } }] });
+const as = (role) => ({ [PROFILES]: [200, { team_members: memberWith(ME, role) }] });
 
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
@@ -39,19 +36,19 @@ describe("all tasks", () => {
     }
   });
 
-  test("an admin gets every task without subtasks, the newest change first", async () => {
-    const calls = fakeSupabase({ ...as("admin"), [TASKS]: [200, [row()]] });
+  test.each(["Admin", "Manager", "SM Executive"])("%s gets what row level security allows, without subtasks, the newest change first", async (role) => {
+    const calls = fakeSupabase({ ...as(role), [TASKS]: [200, [row()]] });
     const [task] = (await send("GET", "/tasks", { token })).json();
     expect(task).toMatchObject({ id: TASK, eta_date: "2026-12-20", eta_time: "7:00 PM" });
 
     const [query] = callsTo(calls, TASKS).map(params);
     expect([query.get("parent_id"), query.get("order")]).toEqual(["is.null", "updated_at.desc,id.asc"]);
-    expect(callsTo(calls, SM)).toHaveLength(0);
+    expect(callsTo(calls, TASKS)).toHaveLength(1);
   });
 
   test("more than 1,000 tasks are read page by page", async () => {
     const pages = [Array.from({ length: 1000 }, () => row()), [row({ id: TASK_2 })]];
-    fakeSupabase({ ...as("admin"), [TASKS]: [200, pages[0]] });
+    fakeSupabase({ ...as("Admin"), [TASKS]: [200, pages[0]] });
     const fetchFirst = globalThis.fetch;
     vi.stubGlobal("fetch", (input, options) => {
       const isSecond = String(input).includes("offset=1000");
@@ -60,54 +57,14 @@ describe("all tasks", () => {
     expect((await send("GET", "/tasks", { token })).json()).toHaveLength(1001);
   });
 
-  test("a manager gets the tasks of projects they manage or work on, and nothing else", async () => {
-    const projects = [
-      { id: PROJECT, manager_id: ASHA, team: [{ member_id: ME }] },
-      { id: id("c2"), manager_id: ME, team: [] },
-      { id: id("c3"), manager_id: ASHA, team: [] },
-    ];
-    const calls = fakeSupabase({ ...as("manager"), ...NO_PROJECTS, [SM]: [200, projects], [TASKS]: [200, [row()]] });
-    expect((await send("GET", "/tasks", { token })).json()).toHaveLength(1);
-
-    const queries = callsTo(calls, TASKS).map(params);
-    expect(queries).toHaveLength(1);
-    expect(queries[0].get("sm_project_id")).toBe(`in.(${PROJECT},${id("c2")})`);
-  });
-
-  test.each(["social_media_executive", "sales_manager"])(
-    "%s gets what they raised, are on, follow or manage, each task once",
-    async (role) => {
-      const projects = [
-        { id: PROJECT, manager_id: ASHA, team: [{ member_id: ME }] },
-        { id: id("c2"), manager_id: ME, team: [] },
-      ];
-      const calls = fakeSupabase({ ...as(role), ...NO_PROJECTS, [SM]: [200, projects], [TASKS]: [200, [row()]] });
-      expect((await send("GET", "/tasks", { token })).json()).toHaveLength(1);
-
-      const queries = callsTo(calls, TASKS).map(params);
-      expect(queries.map((query) => query.get("created_by_team_member_id")).filter(Boolean)).toEqual([`eq.${ME}`]);
-      expect(queries.filter((query) => query.get("mine.team_member_id") === `eq.${ME}`)).toHaveLength(2);
-      // Working on a project is not enough
-      expect(queries.map((query) => query.get("sm_project_id")).filter(Boolean)).toEqual([`in.(${id("c2")})`]);
-    },
-  );
-
-  test("many projects are asked for in groups, so the address stays short", async () => {
-    const projects = Array.from({ length: 250 }, (_, i) => ({
-      id: `6f1c1d5e-0000-4000-8000-${String(i).padStart(12, "0")}`, manager_id: ME, team: [],
-    }));
-    const calls = fakeSupabase({ ...as("manager"), ...NO_PROJECTS, [SM]: [200, projects], [TASKS]: [200, []] });
-    await send("GET", "/tasks", { token });
-    expect(callsTo(calls, TASKS)).toHaveLength(2);
-  });
-
-  test("someone outside the team gets an empty list", async () => {
-    fakeSupabase({ [PROFILES]: [200, { team_members: null }] });
+  test("someone outside the team gets an empty list, and no task is read", async () => {
+    const calls = fakeSupabase({ [PROFILES]: [200, { team_members: null }] });
     expect((await send("GET", "/tasks", { token })).json()).toEqual([]);
+    expect(callsTo(calls, TASKS)).toHaveLength(0);
   });
 
   test("a database error is an error, not an empty list", async () => {
-    fakeSupabase({ ...as("admin"), [TASKS]: [500, { message: "secret detail" }] });
+    fakeSupabase({ ...as("Admin"), [TASKS]: [500, { message: "secret detail" }] });
     const res = await send("GET", "/tasks", { token });
     expect([res.statusCode, res.json().error]).toEqual([500, "Something went wrong. Please try again."]);
   });
@@ -115,7 +72,7 @@ describe("all tasks", () => {
 
 describe("the shape of a task", () => {
   const load = async (values) => {
-    fakeSupabase({ ...as("admin"), [TASKS]: [200, [row(values)]] });
+    fakeSupabase({ ...as("Admin"), [TASKS]: [200, [row(values)]] });
     return (await send("GET", "/tasks", { token })).json()[0];
   };
 
@@ -133,7 +90,7 @@ describe("the shape of a task", () => {
 
 describe("my tasks", () => {
   test("holds what the person is assigned, plus what waits on their review, each task once", async () => {
-    const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, [row({ task_assignees: assignedTo(ME) })]] });
+    const calls = fakeSupabase({ ...as("SM Executive"), [TASKS]: [200, [row({ task_assignees: assignedTo(ME) })]] });
     expect((await send("GET", "/tasks/mine", { token })).json()).toHaveLength(1);
 
     const [assigned, review, ...others] = callsTo(calls, TASKS).map(params);
@@ -144,31 +101,31 @@ describe("my tasks", () => {
   });
 
   test("keeps a done task of the person", async () => {
-    const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, []] });
+    const calls = fakeSupabase({ ...as("SM Executive"), [TASKS]: [200, []] });
     await send("GET", "/tasks/mine", { token });
     expect(params(callsTo(calls, TASKS)[0]).has("status")).toBe(false);
   });
 
-  test.each(["admin", "manager"])("%s can view a teammate's tasks", async (role) => {
+  test.each(["Admin", "Manager"])("%s can view a teammate's tasks", async (role) => {
     const calls = fakeSupabase({ ...as(role), [TASKS]: [200, [row({ task_assignees: assignedTo(ASHA) })]] });
     expect((await send("GET", `/tasks/mine?member_id=${ASHA}`, { token })).json()).toHaveLength(1);
     expect(params(callsTo(calls, TASKS)[0]).get("mine.team_member_id")).toBe(`eq.${ASHA}`);
   });
 
   test("nobody else can, also not by typing the address", async () => {
-    const calls = fakeSupabase(as("social_media_executive"));
+    const calls = fakeSupabase(as("SM Executive"));
     expect((await send("GET", `/tasks/mine?member_id=${ASHA}`, { token })).statusCode).toBe(403);
     expect(callsTo(calls, TASKS)).toHaveLength(0);
   });
 
   test("a broken member id is a 400", async () => {
-    fakeSupabase(as("admin"));
+    fakeSupabase(as("Admin"));
     expect((await send("GET", "/tasks/mine?member_id=x", { token })).statusCode).toBe(400);
   });
 });
 
 test("Today asks for open work: tasks and subtasks assigned or to review, and only tasks followed", async () => {
-  const calls = fakeSupabase({ ...as("social_media_executive"), [TASKS]: [200, [row()]] });
+  const calls = fakeSupabase({ ...as("SM Executive"), [TASKS]: [200, [row()]] });
   expect((await send("GET", "/tasks/needs-attention", { token })).json()).toHaveLength(1);
 
   const queries = callsTo(calls, TASKS).map(params);

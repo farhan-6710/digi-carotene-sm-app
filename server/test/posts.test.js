@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -10,6 +11,7 @@ const [POST, PROJECT, OTHER_PROJECT, CLIENT, MANAGER, ASHA, ADMIN, ITEM, REQUEST
 const POSTS = "/rest/v1/dc_posts";
 const PROJECTS = "/rest/v1/dc_sm_projects";
 const REQUESTS = "/rest/v1/dc_post_approval_requests";
+const MY_PROJECTS = "/rest/v1/rpc/dc_my_project_ids";
 
 // 22 December 2026, 11:50 at night in India. The server's own clock says 18:20 on that day
 const NOW = "2026-12-22T18:20:00Z";
@@ -27,19 +29,12 @@ const PAST = { ...FORM, toBePostedOn: { date: "2026-12-22", time: "7:00 PM" } };
 const ROW = { id: POST, project_id: PROJECT, projects: { project_name: "Skin", clients: { client_name: "Acme" } } };
 
 const token = await makeToken({ expires: "10 years" }); // the tests change the clock
-const signedInAs = (memberId, team_role) => ({
-  "/rest/v1/dc_profiles": [200, [{ team_members: { id: memberId, team_role } }]],
-});
-const project = (projectId, manager_id, memberIds = []) => ({
-  id: projectId,
-  project_name: "Skin",
-  manager_id,
-  clients: { client_name: "Acme" },
-  team: memberIds.map((member_id) => ({ member_id })),
+const signedInAs = (memberId, role) => ({
+  "/rest/v1/dc_profiles": [200, [{ team_members: memberWith(memberId, role) }]],
 });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const callsTo = (calls, path) => calls.filter((call) => call.path.startsWith(path));
-const writes = (calls) => calls.filter((call) => call.method !== "GET");
+const writes = (calls) => calls.filter((call) => call.method !== "GET" && !call.path.includes("/rpc/"));
 
 beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -48,58 +43,34 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("the list of posts", () => {
-  const projects = [project(PROJECT, MANAGER, [ASHA]), project(OTHER_PROJECT, MANAGER)];
-
-  test("an admin sees the posts of every project, with the names of project and client", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ADMIN, "admin"), [POSTS]: [200, [ROW]] });
+  test("is what row level security allows, with the names of project and client", async () => {
+    const calls = fakeSupabase({ [POSTS]: [200, [{ ...ROW, created_by: ASHA }]] });
     const posts = (await send("GET", "/posts?from=2026-12-01&to=2026-12-31", { token })).json();
-    expect(posts).toEqual([{ id: POST, project_id: PROJECT, project_name: "Skin", client_name: "Acme" }]);
+    expect(posts).toEqual([{ id: POST, project_id: PROJECT, created_by: ASHA, project_name: "Skin", client_name: "Acme" }]);
 
-    const query = params(callsTo(calls, POSTS)[0]);
+    expect(calls).toHaveLength(1);
+    const query = params(calls[0]);
     expect(query.has("project_id")).toBe(false);
+    expect(query.get("select")).toContain("created_by");
     expect(query.getAll("to_be_posted_date")).toEqual(["gte.2026-12-01", "lte.2026-12-31"]);
     expect(query.get("order")).toBe("to_be_posted_date.asc,to_be_posted_time.asc,id.asc");
   });
 
-  test("other members see the posts of the projects they manage or work on", async () => {
-    for (const [memberId, role, ids] of [
-      [ASHA, "sm_executive", [PROJECT]],
-      [MANAGER, "manager", [PROJECT, OTHER_PROJECT]],
-    ]) {
-      const calls = fakeSupabase({ ...signedInAs(memberId, role), [PROJECTS]: [200, projects], [POSTS]: [200, []] });
-      await send("GET", "/posts", { token });
-      expect(params(callsTo(calls, PROJECTS)[0]).get("team.ended_at")).toBe("is.null");
-      expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe(`in.(${ids})`);
-    }
-  });
-
-  test("without projects, or outside the team, it is empty and not all posts", async () => {
-    for (const answers of [
-      { ...signedInAs(ASHA, "sm_executive"), [PROJECTS]: [200, [project(PROJECT, MANAGER)]] },
-      { "/rest/v1/dc_profiles": [200, [{ team_members: null }]] },
-    ]) {
-      const calls = fakeSupabase({ ...answers, [POSTS]: [200, [ROW]] });
-      expect((await send("GET", "/posts", { token })).json()).toEqual([]);
-      expect(callsTo(calls, POSTS)).toEqual([]);
-    }
-  });
-
-  test("all, by project and by client come as row level security allows, also for a client login", async () => {
-    const answers = { [PROJECTS]: [200, [{ id: PROJECT }, { id: OTHER_PROJECT }]], [POSTS]: [200, []] };
+  test("can be that of one project or one client", async () => {
     for (const [address, wanted] of [
-      ["/posts?all=true&status=posted", null],
-      ["/posts?all=true&from=2026-12-01&to=2026-12-31", null],
-      [`/posts?project_id=${PROJECT}`, `in.(${PROJECT})`],
+      [`/posts?project_id=${PROJECT}`, `eq.${PROJECT}`],
       [`/posts?client_id=${CLIENT}`, `in.(${PROJECT},${OTHER_PROJECT})`],
     ]) {
-      const calls = fakeSupabase(answers);
+      const calls = fakeSupabase({ [PROJECTS]: [200, [{ id: PROJECT }, { id: OTHER_PROJECT }]], [POSTS]: [200, []] });
       expect((await send("GET", address, { token })).statusCode).toBe(200);
-      expect(callsTo(calls, "/rest/v1/dc_profiles")).toEqual([]);
       expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe(wanted);
     }
-    const calls = fakeSupabase({ [PROJECTS]: [200, []] });
+  });
+
+  test("of a client without projects asks for no project, not for all posts", async () => {
+    const calls = fakeSupabase({ [PROJECTS]: [200, []], [POSTS]: [200, []] });
     expect((await send("GET", `/posts?client_id=${CLIENT}`, { token })).json()).toEqual([]);
-    expect(callsTo(calls, POSTS)).toEqual([]);
+    expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe("in.()");
   });
 
   test("goes on past 1,000 rows", async () => {
@@ -124,12 +95,12 @@ describe("the list of posts", () => {
 });
 
 describe("a new post", () => {
-  const own = { [PROJECTS]: [200, [project(PROJECT, MANAGER, [ASHA])]] };
+  const own = { [MY_PROJECTS]: [200, [PROJECT]], [PROJECTS]: [200, [{ id: PROJECT, client_id: CLIENT }]] };
   const saved = { [`POST ${POSTS}`]: [201, ROW], [`POST ${REQUESTS}`]: [201, { id: REQUEST, requester: { member_name: "Asha" } }] };
   const create = (body) => send("POST", "/posts", { token, body });
 
   test("saves only the known columns, and empty content as null", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), ...own, ...saved });
+    const calls = fakeSupabase({ ...signedInAs(ASHA, "SM Executive"), ...own, ...saved });
     const answer = await create({ ...FORM, postTitle: "  ", script: "", referenceLink: "https://a.in", id: "x", created_at: "x" });
     expect(answer.statusCode).toBe(201);
     expect(answer.json()).toMatchObject({ id: POST, project_name: "Skin", client_name: "Acme" });
@@ -142,9 +113,9 @@ describe("a new post", () => {
     });
   });
 
-  test("of an SM executive with a time that is over becomes an approval request, never a post", async () => {
+  test("of someone who can't approve posts with a time that is over becomes an approval request, never a post", async () => {
     const calls = fakeSupabase({
-      ...signedInAs(ASHA, "sm_executive"),
+      ...signedInAs(ASHA, "SM Executive"),
       ...own,
       ...saved,
     });
@@ -160,9 +131,9 @@ describe("a new post", () => {
 
   test("with a time that is over is a normal post for a manager, an admin, and content of a plan", async () => {
     for (const [memberId, role, body] of [
-      [MANAGER, "manager", PAST],
-      [ADMIN, "admin", PAST],
-      [ASHA, "sm_executive", { ...PAST, sourceProductionPlanItemId: ITEM }],
+      [MANAGER, "Manager", PAST],
+      [ADMIN, "Admin", PAST],
+      [ASHA, "SM Executive", { ...PAST, sourceProductionPlanItemId: ITEM }],
     ]) {
       const calls = fakeSupabase({ ...signedInAs(memberId, role), ...own, ...saved });
       expect((await create(body)).json().id).toBe(POST);
@@ -173,7 +144,7 @@ describe("a new post", () => {
   test("is over by the clock in India, around midnight too", async () => {
     const needsApproval = async (now, date, time) => {
       vi.setSystemTime(new Date(now));
-      fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), ...own, ...saved, "/rest/v1/dc_team_members": [200, []] });
+      fakeSupabase({ ...signedInAs(ASHA, "SM Executive"), ...own, ...saved });
       return (await create({ ...FORM, toBePostedOn: { date, time } })).json().needs_approval === true;
     };
     // 23:50 on the 22nd in India
@@ -185,12 +156,20 @@ describe("a new post", () => {
     expect(await needsApproval("2026-12-22T18:40:00Z", "2026-12-23", "12:30 AM")).toBe(false);
   });
 
-  test("needs a project that the member manages or works on", async () => {
-    for (const rows of [[], [project(PROJECT, MANAGER)]]) {
-      const calls = fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), [PROJECTS]: [200, rows] });
+  test("needs a project of their own when the role reads only its own posts", async () => {
+    for (const answers of [{ ...own, [MY_PROJECTS]: [200, [OTHER_PROJECT]] }, { ...own, [PROJECTS]: [200, []] }]) {
+      const calls = fakeSupabase({ ...signedInAs(ASHA, "SM Executive"), ...answers });
       const answer = await create(FORM);
       expect(answer.statusCode).toBe(400);
       expect(answer.json().error).toBe("Please select a valid project or create one first.");
+      expect(writes(calls)).toEqual([]);
+    }
+  });
+
+  test("is refused for a role that may not create posts, also for a day that is over", async () => {
+    for (const member of [memberWith(ASHA, "Editor/Designer"), memberWith(ASHA, "Sales Manager"), memberWith(ASHA), null]) {
+      const calls = fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: member }]], ...own, ...saved });
+      for (const body of [FORM, PAST]) expect((await create(body)).statusCode).toBe(403);
       expect(writes(calls)).toEqual([]);
     }
   });
@@ -223,10 +202,8 @@ describe("a new post", () => {
 });
 
 describe("changing a post", () => {
-  const own = { [PROJECTS]: [200, [project(PROJECT, MANAGER, [ASHA])]] };
-
   test("saves only the base columns, and an edit with a time that is over needs no approval", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ASHA, "sm_executive"), ...own, [POSTS]: [200, [ROW]] });
+    const calls = fakeSupabase({ [POSTS]: [200, [ROW]] });
     const body = { ...PAST, script: "New", status: "posted", posted: { date: "2026-12-22", time: "7:30 PM" } };
     expect((await send("PUT", `/posts/${POST}`, { token, body })).json().id).toBe(POST);
     expect(callsTo(calls, REQUESTS)).toEqual([]);
@@ -236,8 +213,15 @@ describe("changing a post", () => {
     expect(update.body).toMatchObject({ status: "posted", posted_date: "2026-12-22", posted_time: "7:30 PM" });
   });
 
+  test("can't move to a project of others: the database says so", async () => {
+    const refusal = { code: "P0001", message: "You cannot move a post to this project.", details: null };
+    fakeSupabase({ [POSTS]: [400, refusal] });
+    const answer = await send("PUT", `/posts/${POST}`, { token, body: FORM });
+    expect([answer.statusCode, answer.json().error]).toEqual([400, refusal.message]);
+  });
+
   test("clears the posted date for any status but posted", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ADMIN, "admin"), ...own, [POSTS]: [200, [ROW]] });
+    const calls = fakeSupabase({ [POSTS]: [200, [ROW]] });
     const body = { ...FORM, status: "scheduled", posted: { date: "2026-12-22", time: "7:30 PM" } };
     await send("PUT", `/posts/${POST}`, { token, body });
     expect(writes(calls)[0].body).toMatchObject({ posted_date: null, posted_time: null });
@@ -284,7 +268,7 @@ describe("changing the status of several posts", () => {
 });
 
 test("a post that is missing or not allowed is a 404, and so is a broken id", async () => {
-  fakeSupabase({ ...signedInAs(ADMIN, "admin"), [PROJECTS]: [200, [project(PROJECT, MANAGER)]], [POSTS]: [200, []] });
+  fakeSupabase({ [POSTS]: [200, []] });
   for (const [method, address, body] of [
     ["GET", POST], ["PUT", POST, FORM], ["PUT", `${POST}/status`, { status: "posted" }], ["DELETE", POST],
   ]) {

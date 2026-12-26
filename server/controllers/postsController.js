@@ -3,7 +3,6 @@ import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
 import { findContentOfPost } from "../lib/planContentColumns";
 import { isPostStatus, POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postColumns";
-import { getWantedProjectIds } from "../lib/postProjects";
 
 // True when the filters in the address can be used
 function areValidFilters({ from, to, project_id, client_id, status }) {
@@ -16,24 +15,28 @@ function areValidFilters({ from, to, project_id, client_id, status }) {
   );
 }
 
-// Get the user's own posts, earliest first: all for an admin, else those of the projects they manage or work on.
-// ?project_id= and ?client_id= get those of one project or client, and ?all=true every post the user may open.
+// The ids of the projects of a client
+async function getProjectIds(supabase, clientId) {
+  const { data } = await supabase.from("dc_sm_projects").select("id").eq("client_id", clientId).throwOnError();
+  return data.map((project) => project.id);
+}
+
+// Get the user's own posts, earliest first. Row level security picks them: every post, or those of their projects and
+// those they created. ?project_id= and ?client_id= get those of one project or client.
 // ?from= and ?to= (days to be posted) and ?status= narrow the list
 export async function getPosts(req, res) {
   if (!areValidFilters(req.query)) return res.status(400).json({ error: "The request is not valid." });
-  const { from, to, status } = req.query;
+  const { from, to, status, project_id, client_id } = req.query;
+  const { supabase } = res.locals;
 
-  // No projects means no posts, not all posts
-  const projectIds = await getWantedProjectIds(req.query, res.locals);
-  if (projectIds?.length === 0) return res.json([]);
-
-  const query = res.locals.supabase
+  const query = supabase
     .from("dc_posts")
     .select(POST_COLUMNS)
     .order("to_be_posted_date")
     .order("to_be_posted_time")
     .order("id");
-  if (projectIds) query.in("project_id", projectIds);
+  if (project_id) query.eq("project_id", project_id);
+  else if (client_id) query.in("project_id", await getProjectIds(supabase, client_id));
   if (from) query.gte("to_be_posted_date", from);
   if (to) query.lte("to_be_posted_date", to);
   if (status) query.eq("status", status);

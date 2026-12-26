@@ -1,14 +1,15 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { getReachableProjectIds } from "../lib/ownProjects";
 import { findProjectProblem, isCodeLink, toProjectColumns } from "../lib/projectColumns";
-import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const TEAM_TABLE = "dc_dev_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, repo_url, staging_url, production_url,
-  start_date, eta_date, status, created_at, updated_at, clients:dc_clients ( id, client_name ),
-  team_members:manager_id ( id, member_name, team_role ), team:${TEAM_TABLE} ( member_id )`;
+  start_date, eta_date, status, created_by, created_at, updated_at, clients:dc_clients ( id, client_name ),
+  team_members:manager_id ( id, member_name ), team:${TEAM_TABLE} ( member_id )`;
 
 const STATUSES = ["active", "inactive", "completed"];
 const NOT_FOUND = { error: "Project not found." };
@@ -37,11 +38,13 @@ const toColumns = (body) => ({
   status: body.status,
 });
 
-// Get the user's own projects: all for an admin, the last changed on top, else those they manage or work on.
+// Get the user's own projects: every one for who may read all, the last changed on top, else those they manage,
+// work on or created, by name.
 // ?client_id= gets the projects of one client
 export async function getDevProjects(req, res) {
   const { client_id } = req.query;
-  const query = selectProjects(res.locals.supabase);
+  const { supabase } = res.locals;
+  const query = selectProjects(supabase);
 
   if (client_id !== undefined) {
     if (!isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
@@ -49,16 +52,11 @@ export async function getDevProjects(req, res) {
     return res.json(data.map(toProject));
   }
 
-  const member = await getTeamMember(res.locals);
-  if (!member) return res.json([]);
-
-  if (member.team_role === "admin") {
-    const { data } = await query.order("updated_at", { ascending: false }).throwOnError();
-    return res.json(data.map(toProject));
-  }
-
-  const { data } = await query.order("project_name").throwOnError();
-  res.json(data.map(toProject).filter((project) => isOwnProject(project, member.id)));
+  const ids = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
+  if (ids) query.in("id", ids).order("project_name");
+  else query.order("updated_at", { ascending: false });
+  const { data } = await query.throwOnError();
+  res.json(data.map(toProject));
 }
 
 // Get one project

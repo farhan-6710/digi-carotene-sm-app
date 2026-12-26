@@ -1,9 +1,10 @@
 import { getAllRows } from "../lib/getAllRows";
 import { dateInIndia } from "../lib/indiaTime";
-import { getOwnProjectIds } from "../lib/postProjects";
+import { getReachableProjectIds } from "../lib/ownProjects";
 import { toClock } from "../lib/shootSlots";
+import { getTeamMember } from "../lib/signedInUser";
 
-const POST_COLUMNS = `id, project_id, post_title, status, to_be_posted_date, to_be_posted_time,
+const POST_COLUMNS = `id, project_id, post_title, status, to_be_posted_date, to_be_posted_time, created_by,
   projects:dc_sm_projects ( project_name, clients:dc_clients ( client_name ) )`;
 
 // Only the contents that are still open: the shoot is not completed yet
@@ -14,12 +15,9 @@ const SHOOT_COLUMNS = `id, client_id, start_time, end_time, notes, status, produ
   clients:dc_clients ( client_name ), production_plans:dc_production_plans ( plan_name )`;
 
 // Get the user's own posts for the Dashboard: those planned for today, the older ones that are still not posted,
-// and those with suggested changes. All for an admin, else those of the projects they manage or work on
+// and those with suggested changes. Row level security picks them: every post, or those of their projects and those
+// they created
 export async function getTodaysPosts(_req, res) {
-  // No projects means no posts, not all posts
-  const projectIds = await getOwnProjectIds(res.locals);
-  if (projectIds?.length === 0) return res.json([]);
-
   const today = dateInIndia();
   const query = res.locals.supabase
     .from("dc_posts")
@@ -29,7 +27,6 @@ export async function getTodaysPosts(_req, res) {
     )
     .order("to_be_posted_date")
     .order("id");
-  if (projectIds) query.in("project_id", projectIds);
   const rows = await getAllRows(query);
   res.json(
     rows.map(({ projects, ...post }) => ({
@@ -41,7 +38,7 @@ export async function getTodaysPosts(_req, res) {
 }
 
 // Get the production plans for the Dashboard: those with open contents, and those whose shoot is still to come.
-// Row level security picks the user's own: all for an admin, else those they manage, shoot or work on
+// Row level security picks them: every plan, or those they manage, shoot, work on or created
 export async function getTodaysPlans(_req, res) {
   const query = res.locals.supabase
     .from("dc_production_plans")
@@ -65,7 +62,7 @@ async function getClientIds(supabase, projectIds) {
   return data.map((project) => project.client_id);
 }
 
-// Get the user's own shoots of today that are not cancelled, the earliest first: all for an admin,
+// Get the user's own shoots of today that are not cancelled, the earliest first: every one for who may read all projects,
 // else those of their plans and of the clients of their projects
 export async function getTodaysShoots(_req, res) {
   const { supabase } = res.locals;
@@ -77,9 +74,9 @@ export async function getTodaysShoots(_req, res) {
     .order("start_time")
     .throwOnError();
 
-  // Everyone in the delivery team may read every shoot, but row level security gives only the user's own plans:
+  // Who may read shoots may read every shoot, but row level security gives only the user's own plans:
   // a shoot that comes with its plan is theirs
-  const projectIds = await getOwnProjectIds(res.locals);
+  const projectIds = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
   const clientIds = projectIds?.length ? await getClientIds(supabase, projectIds) : [];
   const shoots = projectIds
     ? data.filter((shoot) => shoot.production_plans || clientIds.includes(shoot.client_id))

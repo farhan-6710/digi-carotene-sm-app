@@ -1,6 +1,6 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getClientId, getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { getClientId, getTeamMember } from "../lib/signedInUser";
 import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/taskRow";
 
 // The same answer for a task that is missing and one that is hidden
@@ -11,28 +11,14 @@ const TASK_KEY = /^[a-z]+-\d+$/i;
 // The keys go into the address of the query, so they go in groups
 const GROUP_SIZE = 200;
 
-// The database shows a task to everyone on its project. The page is only for admins, managers, the project manager,
-// and the people of the task: who raised, reviews, does or follows it
-function mayOpenTask(task, member) {
-  if (isAdminOrManager(member)) return true;
-  const people = [
-    task.projects?.manager_id,
-    task.created_by_team_member_id,
-    task.reviewer_id,
-    ...task.assignees.map((assignee) => assignee.team_member_id),
-    ...task.followers.map((follower) => follower.id),
-  ];
-  return people.includes(member.id);
-}
-
 // One task by its id or key. Null when it does not exist or the database hides it from the user
 async function findTask(supabase, column, value) {
   const { data } = await selectTasks(supabase).eq(column, value).maybeSingle().throwOnError();
   return data && toTask(data);
 }
 
-// Get one task or subtask, by its id or by a key such as DC-12. A subtask comes with the id, key and title of its parent,
-// and only those who may open the parent may open it. A client gets only what the client portal shows
+// Get one task or subtask, by its id or by a key such as DC-12. Row level security picks who may open it. A subtask comes
+// with the id, key and title of its parent, and only those who may open the parent may open it. A client gets only what the client portal shows
 export async function getTask(req, res) {
   const { idOrKey } = req.params;
   const isKey = TASK_KEY.test(idOrKey);
@@ -46,7 +32,6 @@ export async function getTask(req, res) {
   if (!task) return res.status(404).json(NOT_FOUND);
   const parent = task.parent_id ? await findTask(supabase, "id", task.parent_id) : null;
   if (task.parent_id && !parent) return res.status(404).json(NOT_FOUND);
-  if (member && !mayOpenTask(parent ?? task, member)) return res.status(404).json(NOT_FOUND);
   const { id, title, key } = parent ?? {};
   res.json(
     member

@@ -1,3 +1,5 @@
+import { getAdmins } from "./admins";
+
 // The team of a project is in its own table, one for each kind of project. A row is active while ended_at is null.
 // `teamTable` below is the name of that table
 
@@ -6,14 +8,9 @@ export function withTeamMemberIds({ team, ...project }) {
   return { ...project, team_member_ids: team.map((row) => row.member_id) };
 }
 
-// True when this team member manages the project or works on it
-export function isOwnProject(project, teamMemberId) {
-  return project.manager_id === teamMemberId || project.team_member_ids.includes(teamMemberId);
-}
-
 // Who should be on the team: the chosen people and every admin, once each. The manager is not a part of it
 async function findWantedIds(supabase, { manager_id, team_member_ids }) {
-  const { data: admins } = await supabase.from("dc_team_members").select("id").eq("team_role", "admin").throwOnError();
+  const admins = await getAdmins(supabase);
   const ids = new Set([...team_member_ids, ...admins.map((admin) => admin.id)]);
   return [...ids].filter((id) => id && id !== manager_id);
 }

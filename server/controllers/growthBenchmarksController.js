@@ -4,7 +4,8 @@ import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { BENCHMARK_COLUMNS, BENCHMARKS, getCampaignId, isLevel, toBenchmark } from "../lib/learningLevels";
 import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
-import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { can } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 
 const NOT_VALID = { error: "The request is not valid." };
 
@@ -26,7 +27,7 @@ export async function getActiveBenchmarks(req, res) {
   res.json(await getAllRows(query.order("id")));
 }
 
-// Save a new benchmark. It waits for approval, unless an admin or a manager saves it: then it becomes active at once.
+// Save a new benchmark. It waits for approval, unless someone who may approve it saves it: then it becomes active at once.
 // The login decides that, never the browser. Answers with the status it got
 export async function createBenchmark(req, res) {
   const { ad_account_id, level, item_id } = req.body;
@@ -44,7 +45,7 @@ export async function createBenchmark(req, res) {
   if (!account) return res.status(404).json({ error: "Ad account not found." });
   const campaign_id = await getCampaignId(supabase, level, ad_account_id, item_id);
   if (!campaign_id) return res.status(404).json({ error: "There are no daily numbers yet." });
-  const canApprove = isAdminOrManager(await getTeamMember(res.locals));
+  const canApprove = can(await getTeamMember(res.locals), "results.update");
 
   // Everyone's benchmark is first saved as waiting. So when the database refuses it, the active one is still there
   const { data: benchmark } = await supabase

@@ -4,7 +4,7 @@ import { linkLogin } from "../lib/linkLogin";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
   secondary_mobile_number, website_name, is_active, account_owner_id, source_lead_id, services, retainer_monthly,
-  contract_start, renewal_date, lifecycle, created_at, updated_at,
+  contract_start, renewal_date, lifecycle, created_by, created_at, updated_at,
   account_owner:dc_team_members!account_owner_id ( id, member_name ), source_lead:dc_leads!source_lead_id ( id, name )`;
 
 const HISTORY_COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,

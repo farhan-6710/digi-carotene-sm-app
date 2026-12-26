@@ -1,40 +1,44 @@
+import { getAdmins, LAST_ADMIN } from "../lib/admins";
 import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { findEmailProblem } from "../lib/findEmailProblem";
 import { isFilled } from "../lib/isFilled";
-import { isLastAdmin } from "../lib/isLastAdmin";
 import { linkLogin } from "../lib/linkLogin";
+import { isAdmin } from "../lib/signedInUser";
+import { io } from "../lib/socket";
 
-const COLUMNS = "id, member_name, email, mobile_number, team_role, on_leave, created_at, updated_at";
-const ROLES = ["sm_executive", "editor", "manager", "admin", "sales_manager", "sales_executive"];
+const COLUMNS = `id, member_name, email, mobile_number, on_leave, created_at, updated_at,
+  role:dc_roles ( id, name, is_admin, permissions )`;
 
-// Old rows may still say "executive", which is now called "sm_executive"
-const toTeamMember = (row) => ({ ...row, team_role: ROLES.includes(row.team_role) ? row.team_role : "sm_executive" });
+const NOT_ALLOWED = { error: "Only an admin can add or change team members." };
+const PICK_A_ROLE = "Pick a role from the list.";
 
 // Why this team member can't be saved, or null when they can. The form shows this text in a toast
-function findProblem({ member_name, email, team_role, on_leave }) {
+function findProblem({ member_name, email, role_id, on_leave }) {
   if (!isFilled(member_name)) return "Name is required.";
   if (!isFilled(email)) return "Email is required.";
-  if (!ROLES.includes(team_role)) return "Pick a role from the list.";
+  if (!isId(role_id)) return PICK_A_ROLE;
   if (on_leave !== undefined && typeof on_leave !== "boolean") return "Pick on leave or not.";
   return null;
 }
 
 // The columns to save. When the form does not send on_leave, the database keeps what it has
-function toColumns({ member_name, email, mobile_number, team_role, on_leave }) {
+function toColumns({ member_name, email, mobile_number, role_id, on_leave }) {
   return {
     member_name: member_name.trim(),
     email: cleanEmail(email),
     mobile_number: cleanText(mobile_number),
-    team_role,
+    role_id,
     on_leave,
   };
 }
 
-// Say what is wrong when saving failed. Only the email must be unique
+// Say what is wrong when saving failed. The database makes sure that there is always an admin
 function answerSaveError(error, res) {
-  if (error.code !== "23505") throw error;
-  res.status(409).json({ error: "A team member with this email already exists." });
+  if (error.code === "23505") return res.status(409).json({ error: "A team member with this email already exists." });
+  if (error.code === "23503") return res.status(400).json({ error: PICK_A_ROLE });
+  if (error.message === LAST_ADMIN) return res.status(409).json({ error: LAST_ADMIN });
+  throw error;
 }
 
 // Get all team members, or only those in ?ids=a,b
@@ -48,18 +52,12 @@ export async function getTeamMembers(req, res) {
   }
 
   const { data } = await query.throwOnError();
-  res.json(data.map(toTeamMember));
+  res.json(data);
 }
 
 // Get the names of the admins. Clients use this too, so it sends no emails or phone numbers
 export async function getAdminTeamMembers(_req, res) {
-  const { data } = await res.locals.supabase
-    .from("dc_team_members")
-    .select("id, member_name")
-    .eq("team_role", "admin")
-    .order("member_name")
-    .throwOnError();
-  res.json(data);
+  res.json(await getAdmins(res.locals.supabase));
 }
 
 // Get one team member
@@ -71,11 +69,12 @@ export async function getTeamMember(req, res) {
     .maybeSingle()
     .throwOnError();
   if (!data) return res.status(404).json({ error: "Team member not found." });
-  res.json(toTeamMember(data));
+  res.json(data);
 }
 
 // Create a team member, and link the login with the same email
 export async function createTeamMember(req, res) {
+  if (!(await isAdmin(res.locals))) return res.status(403).json(NOT_ALLOWED);
   const problem = findProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -88,11 +87,13 @@ export async function createTeamMember(req, res) {
   if (error) return answerSaveError(error, res);
 
   await linkLogin(supabase, data.email);
-  res.status(201).json(toTeamMember(data));
+  io.emit("roles-changed");
+  res.status(201).json(data);
 }
 
 // Update a team member, and link the login with the same email
 export async function updateTeamMember(req, res) {
+  if (!(await isAdmin(res.locals))) return res.status(403).json(NOT_ALLOWED);
   const problem = findProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
@@ -100,9 +101,6 @@ export async function updateTeamMember(req, res) {
   const columns = toColumns(req.body);
   const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
   if (emailProblem) return res.status(409).json({ error: emailProblem });
-  if (columns.team_role !== "admin" && (await isLastAdmin(supabase, req.params.id))) {
-    return res.status(409).json({ error: "This is the only admin. Make someone else an admin first." });
-  }
 
   const { data, error } = await supabase
     .from("dc_team_members")
@@ -114,5 +112,6 @@ export async function updateTeamMember(req, res) {
   if (!data) return res.status(404).json({ error: "Team member not found." });
 
   await linkLogin(supabase, data.email);
-  res.json(toTeamMember(data));
+  io.emit("roles-changed");
+  res.json(data);
 }

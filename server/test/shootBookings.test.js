@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -12,7 +13,7 @@ const BUSY = "/rest/v1/rpc/dc_fetch_shoot_busy_slots";
 const SHOOT_ADDRESS = `/shoot-bookings/${SHOOT}`;
 
 const token = await makeToken({ expires: "10 years" }); // the tests change the clock
-const member = (team_role) => ({ [PROFILES]: [200, [{ team_members: { id: MEMBER, team_role } }]] });
+const member = (role) => ({ [PROFILES]: [200, [{ team_members: memberWith(MEMBER, role) }]] });
 const client = { [PROFILES]: [200, [{ client_id: CLIENT, team_members: null, clients: { is_active: true } }]] };
 const taken = (shoot_date, start_time, end_time) => ({ shoot_date, start_time, end_time });
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
@@ -99,14 +100,14 @@ describe("booking a shoot", () => {
 describe("changing a shoot", () => {
   const change = (body = {}) => send("PUT", SHOOT_ADDRESS, { token, body: { ...FORM, ...body } });
   const answers = (saved = {}) => ({
-    ...member("manager"),
+    ...member("Manager"),
     [BUSY]: [200, [taken("2026-03-11", "10:00:00", "11:00:00")]],
     [`GET ${SHOOTS}`]: [200, [{ ...SAVED, ...saved }]],
     [SHOOTS]: [200, [{ id: SHOOT }]],
   });
 
   test("only admins and managers", async () => {
-    for (const who of [client, member("editor")]) {
+    for (const who of [client, member("Editor/Designer")]) {
       fakeSupabase(who);
       expect((await change()).statusCode).toBe(403);
     }
@@ -140,13 +141,13 @@ describe("the status of a shoot", () => {
 
   test("a manager completes or cancels, a client only cancels before it starts", async () => {
     for (const [answers, status, wanted] of [
-      [{ ...member("manager"), ...started }, "completed", 200],
-      [{ ...member("admin"), ...started }, "cancelled", 200],
-      [{ ...member("editor"), ...booked }, "cancelled", 403],
+      [{ ...member("Manager"), ...started }, "completed", 200],
+      [{ ...member("Admin"), ...started }, "cancelled", 200],
+      [{ ...member("Editor/Designer"), ...booked }, "cancelled", 403],
       [{ ...client, ...booked }, "cancelled", 200],
       [{ ...client, ...booked }, "completed", 403],
       [{ ...client, ...started }, "cancelled", 409],
-      [{ ...member("admin"), ...booked }, "booked", 400],
+      [{ ...member("Admin"), ...booked }, "booked", 400],
     ]) {
       fakeSupabase(answers);
       expect((await mark(status)).statusCode).toBe(wanted);
@@ -154,7 +155,7 @@ describe("the status of a shoot", () => {
   });
 
   test("only a booked shoot changes", async () => {
-    const calls = fakeSupabase({ ...member("admin"), [`GET ${SHOOTS}`]: [200, [SAVED]], [SHOOTS]: [200, []] });
+    const calls = fakeSupabase({ ...member("Admin"), [`GET ${SHOOTS}`]: [200, [SAVED]], [SHOOTS]: [200, []] });
     expect((await mark("completed")).statusCode).toBe(409);
     expect(params(writes(calls)[0]).get("status")).toBe("eq.booked");
   });
