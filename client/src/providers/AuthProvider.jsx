@@ -73,7 +73,6 @@ export function AuthProvider({ children }) {
       user,
       profile,
       role: profile?.role ?? null,
-      teamRole: profile?.team_role ?? null, // only for the old role files, goes with them
       access: profile?.access ?? null,
       clientId: profile?.client_id ?? null,
       teamMemberId: profile?.team_member_id ?? null,
