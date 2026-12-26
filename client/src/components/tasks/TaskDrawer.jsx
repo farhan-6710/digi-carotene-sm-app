@@ -4,6 +4,7 @@ import { OpenTask } from "@/components/tasks/OpenTask";
 import { OpenTaskForm } from "@/components/tasks/OpenTaskForm";
 import { TaskDrawerBar } from "@/components/tasks/TaskDrawerBar";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { DRAGGED_ROW_SELECTOR } from "@/constants/shared/sortableList";
 import { TASK_DRAWER_PARAM, TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { StandStillContext } from "@/lib/standStillContext";
@@ -40,8 +41,11 @@ export function TaskDrawer({ keys }) {
           event.preventDefault();
           event.currentTarget.focus();
         }}
-        // Escape in a field cancels what is typed there, not the drawer
-        onEscapeKeyDown={(event) => (event.target.closest("input, textarea") ? event.preventDefault() : undefined)}
+        // Escape in a field cancels what is typed there, and while a row is moved it cancels the move, not the drawer
+        onEscapeKeyDown={(event) => {
+          const isMovingRow = document.querySelector(DRAGGED_ROW_SELECTOR) !== null;
+          if (isMovingRow || event.target.closest("input, textarea")) event.preventDefault();
+        }}
         className="data-[side=right]:sm:max-w-[720px]"
       >
         <SheetTitle className="sr-only">Task {openKey}</SheetTitle>

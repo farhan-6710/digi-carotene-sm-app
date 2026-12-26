@@ -14,3 +14,6 @@ const announcements = {
     canceled ? `${operation.source.data.label} is back in its place.` : `Dropped ${placeText(operation.source)}`,
 };
 export const DRAG_PLUGINS = (defaults) => [...defaults, Accessibility.configure({ announcements })];
+
+// Matches the row that is being moved
+export const DRAGGED_ROW_SELECTOR = "[data-dnd-dragging]";
