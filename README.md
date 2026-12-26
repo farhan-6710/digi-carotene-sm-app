@@ -50,7 +50,6 @@ Open http://localhost:5173. Google sign-in works only on that port.
 |------|-------|---------|-------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
 | `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
-| `VITE_APP_ENV` | `client/.env`, never on Vercel | `development` shows the one-click test logins | [Test accounts](docs/TEST_ACCOUNTS.md#sign-in-with-one-click) |
 | `BUN_VERSION` | Render | the Bun version Render installs | `bun --version` on your computer |
 | `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
 | `RESEND_API_KEY` | `server/.env` | meeting invites and Growth reports by email | Resend → API Keys, with sending access |
@@ -60,7 +59,7 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
 | `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 
-Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)). The old site has its own copies until it is [removed](docs/DEPLOY.md#what-to-remove-of-the-old-site).
+Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
 
 ## Database
 
@@ -86,27 +85,9 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 | `server/` | `bun run start` | the server as on the host, which sets the values itself |
 | both | `bun run lint`, `bun run test` | checks. They need no `.env` |
 
-## Layout
-
-```
-client/               the app, with its own package.json
-  brand_manifest.js   name, contact, social links, logo files, SEO
-  brand/              the logo all other logo files are made from
-  public/             logos, icons and the pictures of empty screens, copied into the build as is
-  src-tauri/icons/    icons for the later desktop app
-  src/                app, pages, components, services, hooks, utils, constants, providers, lib
-  test/               Vitest tests, one folder per area
-server/               the Express server, with its own package.json
-  index.js, app.js    opens the port; the server itself, with its routes
-  routes/ controllers/ lib/ growth/ assistant/ test/
-supabase/             migrations, and two scripts for the tables from before December 2026
-vercel.json           how Vercel builds the client
-docs/                 documentation
-```
-
 ## Docs
 
-Brand values: [client/brand_manifest.js](client/brand_manifest.js).
+`client/` is the app, `server/` the Express server and `supabase/` the database scripts, each explained in [ARCHITECTURE](docs/ARCHITECTURE.md#code-layout).
 
 | File | Read it for |
 |------|-------------|

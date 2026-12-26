@@ -19,7 +19,6 @@ In `server/`: `bun run dev` · `bun run lint` · `bun run test`
 - How it works, code layout, data, decisions, gotchas: docs/ARCHITECTURE.md
 - UI work: docs/DESIGN.md
 - Login, roles, RLS: docs/SECURITY.md
-- A test login for each role: docs/TEST_ACCOUNTS.md
 - Edge cases and how they are solved: docs/EDGE_CASES.md
 - Keys, setup, commands: README.md
 - Hosting, deploys, migrations, Meta and Google setup: docs/DEPLOY.md

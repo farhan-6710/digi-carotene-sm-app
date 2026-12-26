@@ -1,8 +1,16 @@
 # Tasks
 
-What is done and what is left of the six open features, in order of priority. Update after every change. History is in `git log`.
+What is done and what is left: first the roles that wait to go live, then the six open features in order of priority. Update after every change. History is in `git log`.
 
 Last updated: 2026-12-26 IST.
+
+## Roles that admins make
+
+- [x] Settings → Roles, and a role for every team member
+- [x] The database, the server and the app ask the role for every screen and action
+- [x] Old role code and test logins removed
+- [ ] Owner: run `roles_1_add.sql`, deploy, then run `roles_2_remove_old.sql` ([order](./DEPLOY.md#this-release-the-roles))
+- [ ] Owner: delete the test accounts from the live database
 
 ## 1. Production plans change
 
@@ -19,6 +27,8 @@ Ideas that are not decided: make a plan a group of posts, and let a client write
 - [ ] Connect the first account and compare its numbers with Google
 
 ## 3. Email alerts
+
+Waits until the roles are live.
 
 - [x] Meeting invites and changes, the growth report, client portal invites
 - [ ] Email when a meeting is deleted

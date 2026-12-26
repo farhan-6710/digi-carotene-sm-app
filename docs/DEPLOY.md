@@ -13,8 +13,6 @@
 | Code | GitHub, public | **Farhan's account** (`farhan-6710`) | [digi-carotene-sm-app](https://github.com/farhan-6710/digi-carotene-sm-app) |
 | DNS of `digicarotene.in` | Hostinger | **info@digicarotene.com** | [records](#domain); the domain itself is registered at GoDaddy |
 
-Vercel, Render, UptimeRobot and Hostinger are on the company account, info@digicarotene.com. **Supabase and the GitHub repository are still on Farhan's account.**
-
 ## Deploys
 
 Work happens on `dev`. Only `main` goes live.
@@ -24,6 +22,16 @@ Work happens on `dev`. Only `main` goes live.
 | Server | Render deploys it by itself when something in `server/` changed |
 | Client | Vercel deploys it by itself. `git.deploymentEnabled` in `vercel.json` keeps `dev` from deploying |
 | Database | Nothing. Run migrations by hand, **before** pushing app code that needs them |
+
+## This release: the roles
+
+In this order, because the old app needs what the second script removes:
+
+1. Paste `supabase/switch/roles_1_add.sql` into the Supabase SQL Editor and run it. The app that is live keeps working.
+2. Push `dev` to `main`, wait for Render and Vercel, and check the app with a few roles.
+3. Run `supabase/switch/roles_2_remove_old.sql` the same way. After it the old version of the app no longer works with this database, so do it only when the new one is fine.
+
+Both scripts do all of it or nothing, and can run twice. Delete them when all three steps are done: `migrations/` already holds the result.
 
 ## The server
 
@@ -41,7 +49,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
 | Instances | 1. Live connections, and which Growth account is being loaded, are kept in memory |
-| Environment | the values below. Do not set `PORT`: Render does that |
+| Environment | the values below ([where to get them](../README.md#keys)). Do not set `PORT`: Render does that |
 
 | Value on Render | Without it |
 |-----------------|------------|
@@ -109,34 +117,30 @@ To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platfor
 - Links that open a new tab must open in the normal browser.
 - CSV and PDF exports may do nothing. Test each on macOS and Windows, and save through Tauri where needed.
 
-## Keys
-
-Names, purpose and where to get each: [README](../README.md#keys).
-
 ## Database migrations
 
-Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+The four files in `supabase/migrations/` build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
 
-During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
 ### The old tables
 
 Since 2026-12-24 the app uses the `dc_` tables. The 71 tables from before are still there, and nobody can save in them.
 
-- **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`. Everything saved since the switch is then lost, except leads from the website.
+- **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`, the last commit for the old tables. Only the branch `archive/2026-12` still has that commit, so keep the branch as long as the old tables. Everything saved since the switch is then lost, except leads from the website.
 - **Delete them** when the owner says so: `supabase/switch/drop_old_tables.sql`, with the command below in the project root. It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
 
   ```bash
   psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/switch/drop_old_tables.sql
   ```
 
-- After that, the `supabase/switch` folder can go. Never delete the backup without asking the owner.
+- After that, both scripts can go. Never delete the backup without asking the owner.
 
-Setup and commands: [README](../README.md#database).
+Commands: [README](../README.md#database).
 
 ## What to remove of the old site
 
-The site from before the refactor (last commit `86cd68ff`) does not work with the new tables, so nothing of it is needed any more:
+The site from before the refactor (last commit `86cd68ff`, in the same branch) does not work with the new tables, so nothing of it is needed any more:
 
 1. The three functions, and their secrets in Supabase → Edge Functions → Secrets:
 
@@ -165,7 +169,14 @@ bunx supabase functions delete assistant --project-ref zobqjcjljathvastszep
 
 ## New database, first data
 
-Sign up → add that email as a team member (the login links itself) → Clients → Team → Projects → Posts.
+Sign up, then add yourself as the first admin in the SQL Editor, with your own name and email. The login links itself:
+
+```sql
+insert into dc_team_members (member_name, email, role_id)
+select 'Your name', 'you@example.com', id from dc_roles where is_admin;
+```
+
+Then in the app: Team → Clients → Projects → Posts.
 
 ## Connect Meta
 

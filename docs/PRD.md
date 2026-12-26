@@ -20,9 +20,9 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work (tasks, posts, plans, leads), own to-dos, projects behind, next shoots. The numbers depend on the role: people and leads for an admin, people, own tasks and shoots for a manager, only own tasks, reviews and shoots for everyone else. Admins and managers choose the period of the numbers, this month at first. It sets the number of new leads, and what is new beside the others; team members, clients and late follow-ups are always counted as they are now. Green or red says what is new or changed: new team members and clients, new leads against the days before, follow-ups that became late, own late tasks |
+| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work, own to-dos, projects behind, next shoots. The numbers are the first four that the role may see of: team, clients, new leads, late follow-ups, own tasks, due today, to review, shoots. The period sets what is new; everything else is counted as it is now |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos, with quick add for today |
-| Posts | `posts` | a calendar by month, week or day with the chosen day beside it, or a list; tabs for late posts and changes to make, of all dates; status or delete for several at once; filters in the URL |
+| Posts | `posts` | a calendar by month, week or day, or a list; tabs for late posts and changes to make; status or delete for several at once |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
 | Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
@@ -33,11 +33,13 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
-| Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, CRM, social media and ad accounts, changes in the CRM |
-| Notifications | `notifications` | backdated posts to approve, then mentions, tasks, plans, shoots and leads, newest first |
+| Settings | `settings/general`, `/roles`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, the roles of the team, CRM, social media and ad accounts, changes in the CRM |
+| Notifications | `notifications` | posts for a past day to approve, then mentions, tasks, plans, shoots and leads |
 | Account | `account` | role, current work, sign-in, password |
 
-Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, and notifications.
+Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, and notifications. Everyone sees only the areas and buttons that their role allows.
+
+**Roles:** admins make them, with a name and what the role may do on each screen: everything, only their own work, or nothing. Every team member has one role.
 
 ## Client portal
 
@@ -55,23 +57,22 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 - One SM project is one social engagement; another set of social accounts means another project. Dev and Other are separate engagements.
 - Marking a project inactive (or a dev project completed) ends active seats. Reopening does not restore them.
 - Post statuses: Editing, Sent for approval, Changes suggested, Approved, Scheduled, Posted.
-- An SM executive's backdated post waits for approval by the project manager or an admin.
+- A post for a past day waits for approval, unless the role may add those itself.
 
 ## Tasks
 
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
-- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status; delete is admin only). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
+- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
-- **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Admins and managers can view as a teammate.
+- **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Who may view all tasks can look at the list of a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), blockers, comments with mentions and one level of replies, activity.
-- Status changes only through action buttons, limited by role. Completing with open blockers or subtasks is refused; admins and managers can override.
+- Status changes only through action buttons. Completing with open blockers or subtasks is refused; who may edit all tasks can do it anyway.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
-- Long lists come in pages. The preview of a lead import shows every row of the file.
-- Search: Ctrl/Cmd+K. Shortcuts: `?` in the app (`constants/tasks/taskShortcuts.js`).
+- Shortcuts: `?` in the app.
 
 ## Sales CRM
 
@@ -87,13 +88,12 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
 | Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
-- 11 fixed stage keys (Meeting is one). Admins rename, reorder, hide and set win %.
-- Win chance comes from the stage.
+- 11 fixed stage keys (Meeting is one). They can be renamed, reordered and hidden, each with a win %.
 - Fallback owner: the one in settings, else the oldest admin.
 - A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
 - Picklist values are switched off, never deleted. Deleted leads can be restored.
 - Follow-up quick picks default to 11 AM (10 AM–7 PM IST). Each follow-up can carry an optional note, shown on Follow-ups, in Up next and on the timeline.
-- Setup: admins assign sales roles in Team Management, then set the fallback owner, stages and picklists.
+- Setup: give the sales people a role that may view leads, then set the fallback owner, stages and picklists.
 - Not built: inbox, booking pages, intake forms or API, qualification scorecard, starred leads.
 
 ## Social media and Ads
@@ -105,7 +105,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
 - Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
-- An SM executive's, editor's or client's benchmark waits for an admin or manager.
+- A new benchmark waits for approval, unless the role may decide on benchmarks.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything. An answer can be stopped and asked again.
 - **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.
 
@@ -114,12 +114,12 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Item: shoot date, context, content pillar, script, reference link, approvals by Manager/Admin, Client and Shoot incharge.
 - "Shoot completed" unlocks after all three approvals. It asks for the day and time of the post, and puts the content in the calendar of Posts there, in the status Editing.
 - Clients book slots: 08:00–22:00 in 30-minute steps, at least 30 minutes, up to 60 days ahead. Others' times are hidden; 30 minutes are reserved after each booking for travel.
-- Admins and managers edit any booking (time only while it is upcoming, notes always), complete or cancel a booked one, and delete any.
+- The team can change a booking (the time only while it is upcoming), and complete, cancel or delete it.
 
 ## Share links and notifications
 
-- Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
-- Notifications: one for each event, only to the people involved. Mentions and replies, tasks (given to you, review asked, changes asked, blocked, not blocked any more, due today), production plans (put on it, content rejected, everything approved), shoots (booked, moved, cancelled) and leads, where many at once are one. Each can be marked as read, or all together. The page and the bell update live. Clients get none. Who gets which: [ARCHITECTURE](./ARCHITECTURE.md#notifications-and-to-dos).
+- An admin or the manager of the project or plan copies a view-only link.
+- Notifications: one for each event, only to the people involved, live. Clients get none. Which ones, and who gets them: [ARCHITECTURE](./ARCHITECTURE.md#notifications).
 
 ## Out of scope (V1)
 
