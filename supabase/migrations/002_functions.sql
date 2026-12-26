@@ -18,17 +18,59 @@ as $$
   where id = auth.uid() and role = 'team';
 $$;
 
--- The role of the team member who is signed in
-create or replace function public.dc_current_team_role()
+-- What a team member may do: 'all', 'own' or null. Without read on a screen, nothing else on it counts
+create or replace function public.dc_member_permission(p_member_id uuid, p_screen text, p_action text)
 returns text
 language sql
 stable security definer
 set search_path = public
 as $$
-  select t.team_role
-  from public.dc_profiles p
-  join public.dc_team_members t on t.id = p.team_member_id
-  where p.id = auth.uid() and p.role = 'team';
+  select case
+    when r.is_admin then 'all'
+    when r.permissions -> p_screen ->> 'read' in ('all', 'own') then r.permissions -> p_screen ->> p_action
+  end
+  from public.dc_team_members t
+  join public.dc_roles r on r.id = t.role_id
+  where t.id = p_member_id;
+$$;
+
+-- What the person who is signed in may do: 'all', 'own' or null
+create or replace function public.dc_permission(p_screen text, p_action text)
+returns text
+language sql
+stable security definer
+set search_path = public
+as $$
+  select public.dc_member_permission(public.dc_current_team_member_id(), p_screen, p_action);
+$$;
+
+-- Is an admin signed in?
+create or replace function public.dc_is_admin()
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.dc_team_members t
+    join public.dc_roles r on r.id = t.role_id
+    where t.id = public.dc_current_team_member_id() and r.is_admin
+  );
+$$;
+
+-- The names of the admins, for the team and for clients. Clients cannot read the roles themselves
+create or replace function public.dc_fetch_admins()
+returns table(id uuid, member_name text)
+language sql
+stable security definer
+set search_path = public
+as $$
+  select t.id, t.member_name
+  from public.dc_team_members t
+  join public.dc_roles r on r.id = t.role_id and r.is_admin
+  where public.dc_is_team_profile() or public.dc_current_profile_client_id() is not null
+  order by t.member_name, t.id;
 $$;
 
 -- The client who is signed in. Null when the client is switched off
@@ -58,33 +100,7 @@ as $$
   );
 $$;
 
--- Is it someone who works on projects, so not from sales?
-create or replace function public.dc_is_delivery_team()
-returns boolean
-language sql
-stable security definer
-set search_path = public
-as $$
-  select coalesce(public.dc_current_team_role() in ('admin', 'manager', 'sm_executive', 'editor'), false);
-$$;
-
--- May this person change shoot bookings?
-create or replace function public.dc_is_shoot_booking_editor()
-returns boolean
-language sql
-stable security definer
-set search_path = public
-as $$
-  select exists (
-    select 1
-    from public.dc_profiles p
-    join public.dc_team_members t on t.id = p.team_member_id
-    where p.id = auth.uid()
-      and t.team_role in ('admin', 'manager')
-  );
-$$;
-
--- All projects this person manages or works on
+-- All projects this person manages, works on or created
 create or replace function public.dc_my_project_ids()
 returns setof uuid
 language sql
@@ -99,10 +115,13 @@ as $$
   union select project_id from public.dc_dev_project_team_members
     where member_id = public.dc_current_team_member_id() and ended_at is null
   union select project_id from public.dc_other_project_team_members
-    where member_id = public.dc_current_team_member_id() and ended_at is null;
+    where member_id = public.dc_current_team_member_id() and ended_at is null
+  union select id from public.dc_sm_projects where created_by = public.dc_current_team_member_id()
+  union select id from public.dc_dev_projects where created_by = public.dc_current_team_member_id()
+  union select id from public.dc_other_projects where created_by = public.dc_current_team_member_id();
 $$;
 
--- All production plans this person manages or works on
+-- All production plans this person manages, works on or created
 create or replace function public.dc_my_plan_ids()
 returns setof uuid
 language sql
@@ -110,22 +129,25 @@ stable security definer
 set search_path = public
 as $$
   select id from public.dc_production_plans
-    where public.dc_current_team_member_id() in (manager_id, shoot_incharge_id)
+    where public.dc_current_team_member_id() in (manager_id, shoot_incharge_id, created_by)
   union select production_plan_id from public.dc_production_plan_team_members
     where member_id = public.dc_current_team_member_id() and ended_at is null;
 $$;
 
--- Tasks: who may do what
-
--- Is it an admin or manager?
-create or replace function public.dc_is_task_manager()
-returns boolean
+-- The clients of the projects and plans this person may see. Without security definer, so the policies decide which
+create or replace function public.dc_my_client_ids()
+returns setof uuid
 language sql
-stable security definer
+stable
 set search_path = public
 as $$
-  select coalesce(public.dc_current_team_role() in ('admin', 'manager'), false);
+  select client_id from public.dc_sm_projects
+  union select client_id from public.dc_dev_projects
+  union select client_id from public.dc_other_projects
+  union select client_id from public.dc_production_plans;
 $$;
+
+-- Tasks: who may do what
 
 -- Does this person do the task?
 create or replace function public.dc_is_task_assignee(p_task_id uuid)
@@ -194,14 +216,16 @@ stable security definer
 set search_path = public
 as $$
   select exists (select 1 from public.dc_tasks t where t.id = p_task_id and (
-    public.dc_is_task_manager()
-    or public.dc_current_team_member_id() in (t.created_by_team_member_id, t.reviewer_id)
-    or public.dc_works_on_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)
-    or public.dc_is_linked_to_task(t.id, t.parent_id)
+    public.dc_permission('tasks', 'read') = 'all'
+    or (public.dc_permission('tasks', 'read') = 'own' and (
+      public.dc_current_team_member_id() in (t.created_by_team_member_id, t.reviewer_id)
+      or public.dc_works_on_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)
+      or public.dc_is_linked_to_task(t.id, t.parent_id)
+    ))
   ));
 $$;
 
--- May this person change who does the task?
+-- May this person change who does the task? The one who raises a task also picks its people
 create or replace function public.dc_can_manage_task_people(p_task_id uuid)
 returns boolean
 language sql
@@ -209,13 +233,15 @@ stable security definer
 set search_path = public
 as $$
   select exists (select 1 from public.dc_tasks t where t.id = p_task_id and (
-    public.dc_is_task_manager()
-    or t.created_by_team_member_id = public.dc_current_team_member_id()
-    or public.dc_works_on_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)
+    (public.dc_permission('tasks', 'update') = 'all' and public.dc_can_see_task(t.id))
+    or (coalesce(public.dc_permission('tasks', 'update'), public.dc_permission('tasks', 'create')) is not null
+      and t.created_by_team_member_id = public.dc_current_team_member_id())
+    or (public.dc_permission('tasks', 'update') is not null
+      and public.dc_works_on_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id))
   ));
 $$;
 
--- May this person change what belongs to the task?
+-- May this person change the task and what belongs to it?
 create or replace function public.dc_can_edit_task_checklist(p_task_id uuid)
 returns boolean
 language sql
@@ -223,10 +249,12 @@ stable security definer
 set search_path = public
 as $$
   select exists (select 1 from public.dc_tasks t where t.id = p_task_id and (
-    public.dc_is_task_manager()
-    or public.dc_manages_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)
-    or t.created_by_team_member_id = public.dc_current_team_member_id()
-    or public.dc_is_task_assignee(t.id)
+    (public.dc_permission('tasks', 'update') = 'all' and public.dc_can_see_task(t.id))
+    or (public.dc_permission('tasks', 'update') is not null and (
+      public.dc_manages_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)
+      or t.created_by_team_member_id = public.dc_current_team_member_id()
+      or public.dc_is_task_assignee(t.id)
+    ))
   ));
 $$;
 
@@ -255,34 +283,25 @@ $$;
 
 -- Leads: who may do what
 
--- Is it an admin?
-create or replace function public.dc_is_crm_admin()
-returns boolean
+-- The leads this person sees when they may read only their own: theirs, and those without an owner
+create or replace function public.dc_my_lead_ids()
+returns setof uuid
 language sql
 stable security definer
 set search_path = public
 as $$
-  select coalesce(public.dc_current_team_role() = 'admin', false);
+  select id from public.dc_leads where owner_id = public.dc_current_team_member_id() or owner_id is null;
 $$;
 
--- Is it an admin or sales manager?
-create or replace function public.dc_is_crm_manager()
+-- Does a permission for leads reach a lead of this owner? 'all' reaches every lead, 'own' the ones they own
+create or replace function public.dc_crm_reaches_lead(p_action text, p_owner_id uuid)
 returns boolean
 language sql
 stable security definer
 set search_path = public
 as $$
-  select coalesce(public.dc_current_team_role() in ('admin', 'sales_manager'), false);
-$$;
-
--- Does this person work with leads?
-create or replace function public.dc_is_crm_user()
-returns boolean
-language sql
-stable security definer
-set search_path = public
-as $$
-  select coalesce(public.dc_current_team_role() in ('admin', 'sales_manager', 'sales_executive'), false);
+  select coalesce(public.dc_permission('leads', p_action) = 'all'
+    or (public.dc_permission('leads', p_action) = 'own' and p_owner_id = public.dc_current_team_member_id()), false);
 $$;
 
 -- May this person see the lead?
@@ -295,14 +314,9 @@ as $$
   select exists (
     select 1 from public.dc_leads l
     where l.id = p_lead_id
-      and (
-        public.dc_is_crm_admin()
-        or (l.deleted_at is null and public.dc_is_crm_manager())
-        or (
-          l.deleted_at is null and public.dc_is_crm_user()
-          and (l.owner_id = public.dc_current_team_member_id() or l.owner_id is null)
-        )
-      )
+      and (l.deleted_at is null or public.dc_crm_reaches_lead('delete', l.owner_id))
+      and (public.dc_crm_reaches_lead('read', l.owner_id)
+        or (public.dc_permission('leads', 'read') = 'own' and l.owner_id is null))
   );
 $$;
 
@@ -317,10 +331,8 @@ as $$
     select 1 from public.dc_leads l
     where l.id = p_lead_id
       and l.deleted_at is null
-      and (
-        public.dc_is_crm_manager()
-        or (public.dc_is_crm_user() and l.owner_id = public.dc_current_team_member_id())
-      )
+      and public.dc_crm_can_view_lead(l.id)
+      and public.dc_crm_reaches_lead('update', l.owner_id)
   );
 $$;
 
@@ -481,6 +493,29 @@ begin
 end;
 $$;
 
+-- The agency always keeps an admin. One request at a time, so two admins cannot take each other's role at once
+create or replace function public.dc_keep_one_admin()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if exists (select 1 from public.dc_roles where id = old.role_id and is_admin) then
+    perform pg_advisory_xact_lock(hashtext('dc_keep_one_admin'));
+    if not exists (
+      select 1
+      from public.dc_team_members t
+      join public.dc_roles r on r.id = t.role_id
+      where r.is_admin
+    ) then
+      raise exception 'This is the only admin. Make someone else an admin first.';
+    end if;
+  end if;
+  return null;
+end;
+$$;
+
 -- Projects, plans and shoots
 
 -- What a share link of a project shows. Only the fields of the page
@@ -557,24 +592,58 @@ as $$
   order by b.shoot_date, b.start_time;
 $$;
 
--- Who may change which fields of a project or plan
+-- Remember who created a row. Only the login counts, never a value that was sent
+create or replace function public.dc_set_created_by()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := public.dc_current_team_member_id();
+  elsif current_user = 'authenticated' then
+    new.created_by := old.created_by;
+  end if;
+  return new;
+end;
+$$;
+
+-- A post moves only to a project whose posts this person may see
+create or replace function public.dc_check_post_project()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if current_user = 'authenticated' and new.project_id <> old.project_id
+    and public.dc_permission('posts', 'read') is distinct from 'all'
+    and new.project_id not in (select public.dc_my_project_ids()) then
+    raise exception 'You cannot move a post to this project.';
+  end if;
+  return new;
+end;
+$$;
+
+-- Who may change which fields of a project or plan. Who may not edit it can still change the social links with that
+-- permission, and share it as its manager
 create or replace function public.dc_guard_assigned_work()
 returns trigger
 language plpgsql
 set search_path = public
 as $$
 declare
-  v_role text := public.dc_current_team_role();
+  v_me uuid := public.dc_current_team_member_id();
+  v_screen text := case when tg_table_name = 'dc_production_plans' then 'productionPlans' else 'projects' end;
+  v_update text := public.dc_permission(v_screen, 'update');
   v_allowed text[] := array['updated_at'];
 begin
-  if current_user <> 'authenticated' or v_role = 'admin'
-    or (v_role = 'manager' and tg_table_name <> 'dc_production_plans') then
+  if current_user <> 'authenticated' or v_update = 'all' or (v_update = 'own' and old.created_by = v_me) then
     return new;
   end if;
-  if v_role = 'sm_executive' then
+  if public.dc_permission(v_screen, 'socials') is not null then
     v_allowed := v_allowed || 'socials'::text;
   end if;
-  if old.manager_id = public.dc_current_team_member_id() then
+  if old.manager_id = v_me then
     v_allowed := v_allowed || 'share_token'::text;
   end if;
   if to_jsonb(new) - v_allowed is distinct from to_jsonb(old) - v_allowed then
@@ -584,7 +653,7 @@ begin
 end;
 $$;
 
--- Who may give which approval on the contents of a plan
+-- Who may change the contents of a plan, and who may give which approval
 create or replace function public.dc_guard_plan_item_approvals()
 returns trigger
 language plpgsql
@@ -592,11 +661,12 @@ set search_path = public
 as $$
 declare
   v_me uuid := public.dc_current_team_member_id();
-  v_role text := public.dc_current_team_role();
+  v_approvals text[] := array[
+    'manager_approval', 'shoot_incharge_approval', 'client_approval', 'shoot_completed', 'updated_at'];
   v_plan public.dc_production_plans%rowtype;
   v_old public.dc_production_plan_items%rowtype;
 begin
-  if current_user <> 'authenticated' or v_role in ('admin', 'manager') then
+  if current_user <> 'authenticated' then
     return new;
   end if;
 
@@ -605,6 +675,14 @@ begin
       is distinct from to_jsonb(old) - array['client_approval', 'updated_at'] then
       raise exception 'You can only change the client approval.';
     end if;
+    return new;
+  end if;
+
+  if tg_op = 'UPDATE' and public.dc_permission('productionPlans', 'contents') is null
+    and to_jsonb(new) - v_approvals is distinct from to_jsonb(old) - v_approvals then
+    raise exception 'Your role cannot change the contents of a plan.';
+  end if;
+  if public.dc_permission('productionPlans', 'approve') is not null then
     return new;
   end if;
 
@@ -619,7 +697,7 @@ begin
   select * into v_plan from public.dc_production_plans where id = new.production_plan_id;
 
   if (new.manager_approval, new.client_approval) is distinct from (v_old.manager_approval, v_old.client_approval) then
-    raise exception 'Only an admin or manager can change this approval.';
+    raise exception 'Your role cannot change this approval.';
   end if;
   if new.shoot_incharge_approval is distinct from v_old.shoot_incharge_approval
     and v_plan.shoot_incharge_id is distinct from v_me then
@@ -652,7 +730,7 @@ declare
   v_allowed boolean;
   v_from text[];
   v_to text;
-  v_role text := public.dc_current_team_role();
+  v_update text := public.dc_permission('tasks', 'update');
   v_blockers text;
   v_subtasks text;
 begin
@@ -661,7 +739,7 @@ begin
   end if;
 
   select * into v_task from public.dc_tasks where id = p_task_id for update;
-  if not found then
+  if not found or not public.dc_can_see_task(p_task_id) then
     raise exception 'Task not found.';
   end if;
 
@@ -671,15 +749,14 @@ begin
     (select manager_id from public.dc_other_projects where id = v_task.other_project_id)
   ) into v_project_manager;
 
-  v_is_manager := coalesce(public.dc_current_team_role() in ('admin', 'manager'), false)
-    or coalesce(v_project_manager = v_actor, false);
+  v_is_manager := coalesce(v_update = 'all' or (v_update = 'own' and v_project_manager = v_actor), false);
   v_reviewer := coalesce(p_reviewer_id, v_task.reviewer_id);
 
   select r.from_statuses, r.to_status,
     v_is_manager or case r.who
       when 'reviewer' then coalesce(v_task.reviewer_id = v_actor, false)
-      when 'raiser' then coalesce(v_task.created_by_team_member_id = v_actor, false)
-      else exists (
+      when 'raiser' then v_update is not null and coalesce(v_task.created_by_team_member_id = v_actor, false)
+      else v_update is not null and exists (
         select 1 from public.dc_task_assignees a
         where a.task_id = p_task_id and a.team_member_id = v_actor
       )
@@ -715,10 +792,10 @@ begin
     if p_override is not null and p_override not in ('complete_anyway', 'leave_open') then
       raise exception 'Unknown override.';
     end if;
-    if p_override = 'complete_anyway' and coalesce(v_role not in ('admin', 'manager'), true) then
-      raise exception 'Only a manager or admin can complete with open items.';
+    if p_override = 'complete_anyway' and v_update is distinct from 'all' then
+      raise exception 'Your role cannot complete a task with open items.';
     end if;
-    if p_override = 'leave_open' and coalesce(v_role <> 'admin', true) then
+    if p_override = 'leave_open' and not public.dc_is_admin() then
       raise exception 'Only an admin can leave subtasks open.';
     end if;
 
@@ -796,13 +873,7 @@ begin
     raise exception 'Task not found.';
   end if;
 
-  if public.dc_current_team_member_id() is null or not coalesce(
-    public.dc_is_task_manager()
-    or public.dc_manages_task_project(v_task.sm_project_id, v_task.dev_project_id, v_task.other_project_id)
-    or v_task.created_by_team_member_id = public.dc_current_team_member_id()
-    or public.dc_is_task_assignee(p_task_id),
-    false
-  ) then
+  if not public.dc_can_edit_task_checklist(p_task_id) then
     raise exception 'You are not allowed to change this due date.';
   end if;
   if v_task.status in ('done', 'cancelled') then
@@ -1041,7 +1112,7 @@ language plpgsql
 set search_path = public
 as $$
 begin
-  if current_user = 'authenticated' and not public.dc_is_task_manager() and (
+  if current_user = 'authenticated' and public.dc_permission('tasks', 'update') is distinct from 'all' and (
     (old.status, old.reviewer_id, old.reopened_count, old.completed_at, old.cancelled_at,
       old.created_by_team_member_id)
     is distinct from
@@ -1184,7 +1255,8 @@ set search_path = public
 as $$
   select coalesce(
     (select fallback_owner_id from public.dc_crm_settings where id),
-    (select id from public.dc_team_members where team_role = 'admin' order by created_at limit 1)
+    (select t.id from public.dc_team_members t join public.dc_roles r on r.id = t.role_id and r.is_admin
+      order by t.created_at limit 1)
   );
 $$;
 
@@ -1250,7 +1322,7 @@ as $$
   select 'lead', l.id, l.name, l.stage, t.member_name
   from public.dc_leads l
   left join public.dc_team_members t on t.id = l.owner_id
-  where public.dc_is_crm_user()
+  where public.dc_permission('leads', 'read') is not null
     and l.deleted_at is null
     and (p_exclude_lead_id is null or l.id <> p_exclude_lead_id)
     and (
@@ -1261,7 +1333,7 @@ as $$
   select 'client', c.id, c.client_name, null, t.member_name
   from public.dc_clients c
   left join public.dc_team_members t on t.id = c.account_owner_id
-  where public.dc_is_crm_user()
+  where public.dc_permission('leads', 'read') is not null
     and (
       (length(public.dc_crm_phone_digits(p_phone_e164)) = 10
         and public.dc_crm_phone_digits(c.mobile_number) = public.dc_crm_phone_digits(p_phone_e164))
@@ -1280,14 +1352,17 @@ as $$
 declare
   r public.dc_leads%rowtype;
 begin
-  if not public.dc_is_crm_manager() then
-    raise exception 'Only admins and sales managers can merge leads.';
+  if public.dc_permission('leads', 'assign') is null then
+    raise exception 'Your role cannot merge leads.';
+  end if;
+  if not public.dc_crm_can_edit_lead(p_survivor_id) or not public.dc_crm_can_edit_lead(p_other_id) then
+    raise exception 'One of these leads is missing, deleted or not yours to change.';
   end if;
   if p_survivor_id = p_other_id then
     raise exception 'Pick a different lead to merge with.';
   end if;
-  if not exists (select 1 from public.dc_leads where id = p_other_id and deleted_at is null and converted_client_id is null) then
-    raise exception 'The other lead is missing, deleted or already converted.';
+  if exists (select 1 from public.dc_leads where id = p_other_id and converted_client_id is not null) then
+    raise exception 'The other lead is already converted.';
   end if;
 
   r := jsonb_populate_record(null::public.dc_leads, coalesce(p_fields, '{}'));
@@ -1323,10 +1398,8 @@ begin
   update public.dc_lead_follow_ups set lead_id = p_survivor_id where lead_id = p_other_id;
   update public.dc_lead_stage_history set lead_id = p_survivor_id where lead_id = p_other_id;
 
-  perform set_config('crm.merging', 'on', true);
   update public.dc_leads set deleted_at = now(), deleted_by = public.dc_current_team_member_id()
   where id = p_other_id;
-  perform set_config('crm.merging', 'off', true);
 
   perform public.dc_crm_audit('lead', p_survivor_id, 'merged', p_other_id::text, p_survivor_id::text);
 end;
@@ -1342,8 +1415,8 @@ declare
   v_count integer := 0;
   v_actor uuid := public.dc_current_team_member_id();
 begin
-  if not public.dc_is_crm_user() then
-    raise exception 'No CRM access.';
+  if public.dc_permission('leads', 'read') is null then
+    raise exception 'Your role cannot open leads.';
   end if;
 
   if p_action = 'stage' then
@@ -1358,8 +1431,8 @@ begin
     get diagnostics v_count = row_count;
 
   elsif p_action = 'owner' then
-    if not public.dc_is_crm_manager() then
-      raise exception 'Only admins and sales managers can reassign leads.';
+    if public.dc_permission('leads', 'assign') is null then
+      raise exception 'Your role cannot give leads to someone else.';
     end if;
     update public.dc_leads set owner_id = p_value::uuid
     where id = any(p_ids) and deleted_at is null and owner_id is distinct from p_value::uuid;
@@ -1372,8 +1445,8 @@ begin
     get diagnostics v_count = row_count;
 
   elsif p_action in ('delete', 'restore') then
-    if not public.dc_is_crm_admin() then
-      raise exception 'Only admins can delete or restore leads.';
+    if public.dc_permission('leads', 'delete') is null then
+      raise exception 'Your role cannot delete or restore leads.';
     end if;
     update public.dc_leads
     set deleted_at = case when p_action = 'delete' then now() end,
@@ -1461,19 +1534,19 @@ begin
       values (trim(p_project ->> 'project_name'), v_client_id, v_manager)
       returning id into v_project_id;
       insert into public.dc_sm_project_team_members (project_id, member_id)
-      select v_project_id, id from public.dc_team_members where team_role = 'admin' and id <> v_manager;
+      select v_project_id, id from public.dc_fetch_admins() where id <> v_manager;
     elsif v_type = 'website' then
       insert into public.dc_dev_projects (project_name, client_id, manager_id, status)
       values (trim(p_project ->> 'project_name'), v_client_id, v_manager, 'active')
       returning id into v_project_id;
       insert into public.dc_dev_project_team_members (project_id, member_id)
-      select v_project_id, id from public.dc_team_members where team_role = 'admin' and id <> v_manager;
+      select v_project_id, id from public.dc_fetch_admins() where id <> v_manager;
     elsif v_type = 'ads' then
       insert into public.dc_other_projects (project_name, client_id, manager_id)
       values (trim(p_project ->> 'project_name'), v_client_id, v_manager)
       returning id into v_project_id;
       insert into public.dc_other_project_team_members (project_id, member_id)
-      select v_project_id, id from public.dc_team_members where team_role = 'admin' and id <> v_manager;
+      select v_project_id, id from public.dc_fetch_admins() where id <> v_manager;
     else
       raise exception 'Unknown project type: %', v_type;
     end if;
@@ -1604,7 +1677,7 @@ begin
 end;
 $$;
 
--- Rules for a lead: owner, lost reason, deal value
+-- Rules for a lead: who may change the owner or delete it, lost reason, deal value
 create or replace function public.dc_leads_before_write()
 returns trigger
 language plpgsql
@@ -1612,8 +1685,8 @@ set search_path = public
 as $$
 declare
   v_actor uuid := public.dc_current_team_member_id();
-  v_role text := public.dc_current_team_role();
   v_stage_changed boolean := true;
+  v_delete_fields text[] := array['deleted_at', 'deleted_by', 'updated_at'];
 begin
   if tg_op = 'UPDATE' then
     v_stage_changed := new.stage is distinct from old.stage;
@@ -1630,13 +1703,17 @@ begin
       );
     end if;
   else
-    if v_role = 'sales_executive' and new.owner_id is distinct from old.owner_id then
-      raise exception 'Only admins and sales managers can reassign a lead.';
-    end if;
-    if coalesce(v_role, 'admin') <> 'admin'
-      and new.deleted_at is distinct from old.deleted_at
-      and coalesce(current_setting('crm.merging', true), '') <> 'on' then
-      raise exception 'Only admins can delete or restore leads.';
+    if current_user = 'authenticated' then
+      if new.owner_id is distinct from old.owner_id and public.dc_permission('leads', 'assign') is null then
+        raise exception 'Your role cannot give a lead to someone else.';
+      end if;
+      if new.deleted_at is distinct from old.deleted_at and not public.dc_crm_reaches_lead('delete', old.owner_id) then
+        raise exception 'Your role cannot delete or restore this lead.';
+      end if;
+      if to_jsonb(new) - v_delete_fields is distinct from to_jsonb(old) - v_delete_fields
+        and not public.dc_crm_reaches_lead('update', old.owner_id) then
+        raise exception 'Your role cannot change this lead.';
+      end if;
     end if;
     if v_stage_changed then
       new.stage_changed_at := now();
@@ -2121,7 +2198,8 @@ begin
   insert into public.dc_notifications (recipient_id, type, actor_team_member_id, production_plan_id)
   select m.id, 'plan_assigned', v_actor, new.production_plan_id
   from public.dc_team_members m
-  where m.id = new.member_id and m.id <> v_actor and m.team_role <> 'admin';
+  where m.id = new.member_id and m.id <> v_actor
+    and m.role_id is distinct from (select id from public.dc_roles where is_admin);
   return null;
 exception when others then
   raise warning 'A notification about a plan failed: %', sqlerrm;
@@ -2166,7 +2244,8 @@ begin
     union
     select s.member_id
     from public.dc_production_plan_team_members s
-    join public.dc_team_members m on m.id = s.member_id and m.team_role <> 'admin'
+    join public.dc_team_members m on m.id = s.member_id
+      and m.role_id is distinct from (select id from public.dc_roles where is_admin)
     where s.production_plan_id = new.production_plan_id and s.ended_at is null
   ) person
   where person.id is not null and person.id is distinct from v_actor;
@@ -2177,7 +2256,7 @@ exception when others then
 end;
 $$;
 
--- A shoot that is booked, moved or cancelled: the admins and managers, and the shoot incharge of its plan
+-- A shoot that is booked, moved or cancelled: everyone who may change shoots, and the shoot incharge of its plan
 create or replace function public.dc_notify_shoot()
 returns trigger
 language plpgsql
@@ -2204,7 +2283,7 @@ begin
   select m.id, v_type, v_actor, v_client, new.id
   from public.dc_team_members m
   where m.id is distinct from v_actor
-    and (m.team_role in ('admin', 'manager')
+    and (public.dc_member_permission(m.id, 'shoots', 'update') is not null
       or m.id = (select shoot_incharge_id from public.dc_production_plans where id = new.production_plan_id));
   return null;
 exception when others then
@@ -2231,6 +2310,12 @@ $$;
 
 create trigger dc_on_auth_user_created after insert on auth.users
   for each row execute function public.dc_handle_new_user();
+create trigger set_updated_at before update on public.dc_roles
+  for each row execute function public.dc_handle_updated_at();
+create trigger keep_one_admin_on_change after update on public.dc_team_members
+  for each row when (old.role_id is distinct from new.role_id) execute function public.dc_keep_one_admin();
+create trigger keep_one_admin_on_delete after delete on public.dc_team_members
+  for each row execute function public.dc_keep_one_admin();
 create trigger on_team_member_deleted before delete on public.dc_team_members
   for each row execute function public.dc_handle_team_member_deleted();
 create trigger on_team_member_portal_link after insert or update of email on public.dc_team_members
@@ -2243,28 +2328,38 @@ create trigger on_client_deleted before delete on public.dc_clients
   for each row execute function public.dc_handle_client_deleted();
 create trigger on_client_portal_link after insert or update of email on public.dc_clients
   for each row execute function public.dc_handle_client_portal_link();
+create trigger set_created_by before insert or update on public.dc_clients
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_clients
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_assigned_work before update on public.dc_sm_projects
   for each row execute function public.dc_guard_assigned_work();
+create trigger set_created_by before insert or update on public.dc_sm_projects
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_sm_projects
   for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_sm_project_team_members
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_assigned_work before update on public.dc_dev_projects
   for each row execute function public.dc_guard_assigned_work();
+create trigger set_created_by before insert or update on public.dc_dev_projects
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_dev_projects
   for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_dev_project_team_members
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_assigned_work before update on public.dc_other_projects
   for each row execute function public.dc_guard_assigned_work();
+create trigger set_created_by before insert or update on public.dc_other_projects
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_other_projects
   for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_other_project_team_members
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_assigned_work before update on public.dc_production_plans
   for each row execute function public.dc_guard_assigned_work();
+create trigger set_created_by before insert or update on public.dc_production_plans
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_production_plans
   for each row execute function public.dc_handle_updated_at();
 create trigger notify_plan_role after insert or update of manager_id, shoot_incharge_id on public.dc_production_plans
@@ -2273,6 +2368,10 @@ create trigger set_updated_at before update on public.dc_production_plan_team_me
   for each row execute function public.dc_handle_updated_at();
 create trigger notify_plan_member after insert on public.dc_production_plan_team_members
   for each row execute function public.dc_notify_plan_member();
+create trigger check_post_project before update of project_id on public.dc_posts
+  for each row execute function public.dc_check_post_project();
+create trigger set_created_by before insert or update on public.dc_posts
+  for each row execute function public.dc_set_created_by();
 create trigger set_updated_at before update on public.dc_posts
   for each row execute function public.dc_handle_updated_at();
 create trigger guard_plan_item_approvals before insert or update on public.dc_production_plan_items

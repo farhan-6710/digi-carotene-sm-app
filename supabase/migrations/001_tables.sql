@@ -5,17 +5,28 @@ create sequence public.dc_task_key_seq;
 
 -- People and clients
 
--- Everyone who works at the agency
+-- The roles that admins make in Settings. permissions says what a role may do, such as {"tasks": {"read": "own"}}.
+-- The one role with is_admin may do everything
+create table public.dc_roles (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (btrim(name) <> ''),
+  is_admin boolean not null default false,
+  permissions jsonb not null default '{}' check (jsonb_typeof(permissions) = 'object'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.dc_roles enable row level security;
+
+-- Everyone who works at the agency. Without a role a person may do nothing yet
 create table public.dc_team_members (
   id uuid primary key default gen_random_uuid(),
   member_name text not null,
   email text not null,
   mobile_number text,
-  team_role text not null default 'sm_executive'
-    check (team_role in ('sm_executive', 'editor', 'manager', 'admin', 'sales_manager', 'sales_executive')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  on_leave boolean not null default false
+  on_leave boolean not null default false,
+  role_id uuid references public.dc_roles (id) on delete restrict
 );
 alter table public.dc_team_members enable row level security;
 
@@ -39,7 +50,8 @@ create table public.dc_clients (
   contract_start date,
   renewal_date date,
   lifecycle text not null default 'active'
-    check (lifecycle in ('onboarding', 'active', 'at_risk', 'paused', 'churned'))
+    check (lifecycle in ('onboarding', 'active', 'at_risk', 'paused', 'churned')),
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_clients enable row level security;
 
@@ -73,7 +85,8 @@ create table public.dc_sm_projects (
   committed_carousels integer not null default 0 check (committed_carousels >= 0),
   committed_reels integer not null default 0 check (committed_reels >= 0),
   committed_stories integer not null default 0 check (committed_stories >= 0),
-  committed_videos integer not null default 0 check (committed_videos >= 0)
+  committed_videos integer not null default 0 check (committed_videos >= 0),
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_sm_projects enable row level security;
 
@@ -103,7 +116,8 @@ create table public.dc_dev_projects (
   eta_date date,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  status text not null default 'active' check (status in ('active', 'inactive', 'completed'))
+  status text not null default 'active' check (status in ('active', 'inactive', 'completed')),
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_dev_projects enable row level security;
 
@@ -130,7 +144,8 @@ create table public.dc_other_projects (
   eta_date date,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_other_projects enable row level security;
 
@@ -162,7 +177,8 @@ create table public.dc_production_plans (
   updated_at timestamptz not null default now(),
   manager_id uuid references public.dc_team_members (id) on delete restrict,
   shoot_incharge_id uuid references public.dc_team_members (id) on delete restrict,
-  share_token text unique
+  share_token text unique,
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_production_plans enable row level security;
 
@@ -201,7 +217,8 @@ create table public.dc_posts (
   reference_link text,
   shoot_date date,
   shoot_notes text,
-  source_production_plan_item_id uuid
+  source_production_plan_item_id uuid,
+  created_by uuid references public.dc_team_members (id) on delete set null
 );
 alter table public.dc_posts enable row level security;
 
@@ -877,18 +894,24 @@ alter table public.dc_posts add foreign key (source_production_plan_item_id) ref
 
 -- Indexes: only for lookups that the app or the access rules really do
 
+create unique index on public.dc_roles (lower(trim(name)));
+create unique index on public.dc_roles (is_admin) where (is_admin);
 create unique index on public.dc_team_members (lower(trim(email)));
+create index on public.dc_team_members (role_id);
 create unique index on public.dc_clients (lower(trim(email))) where (email is not null);
 create index on public.dc_sm_projects (client_id);
 create index on public.dc_sm_projects (manager_id);
+create index on public.dc_sm_projects (created_by);
 create unique index on public.dc_sm_project_team_members (project_id, member_id) where ended_at is null;
 create index on public.dc_sm_project_team_members (member_id);
 create index on public.dc_dev_projects (client_id);
 create index on public.dc_dev_projects (manager_id);
+create index on public.dc_dev_projects (created_by);
 create unique index on public.dc_dev_project_team_members (project_id, member_id) where ended_at is null;
 create index on public.dc_dev_project_team_members (member_id);
 create index on public.dc_other_projects (client_id);
 create index on public.dc_other_projects (manager_id);
+create index on public.dc_other_projects (created_by);
 create unique index on public.dc_other_project_team_members (project_id, member_id) where ended_at is null;
 create index on public.dc_other_project_team_members (member_id);
 create unique index on public.dc_production_plan_team_members (production_plan_id, member_id) where ended_at is null;
