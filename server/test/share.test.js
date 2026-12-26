@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -14,7 +15,7 @@ const NOBODY = { id: null, member_name: null };
 const SHARED_PROJECT = {
   project: { id: PROJECT, project_name: "Launch", client_id: CLIENT, share_token: "secret", committed_reels: 4 },
   client: CLIENT_ROW,
-  manager: { id: MANAGER, member_name: "Mia", team_role: "manager" },
+  manager: { id: MANAGER, member_name: "Mia" },
   posts: [
     { id: "late", post_title: "Late", status: "posted", script: "private", source_production_plan_item_id: "x" },
     { id: "early", post_title: "Early", status: "editing" },
@@ -115,8 +116,8 @@ describe.each([
   { url: `/projects/sm/${PROJECT}/share-link`, rows: "/rest/v1/dc_sm_projects", missing: "Project not found." },
   { url: `/production-plans/${PLAN}/share-link`, rows: "/rest/v1/dc_production_plans", missing: "Production plan not found." },
 ])("the link of $rows", ({ url, rows, missing }) => {
-  const signedInAs = (memberId, team_role) => ({
-    [PROFILES]: [200, [{ team_members: memberId && { id: memberId, team_role } }]],
+  const signedInAs = (memberId, role) => ({
+    [PROFILES]: [200, [{ team_members: memberId && memberWith(memberId, role) }]],
   });
   const writes = (calls) => calls.filter((call) => call.method === "PATCH");
 
@@ -133,7 +134,7 @@ describe.each([
   }
 
   test("a token that is already there stays the same", async () => {
-    for (const member of [signedInAs(ASHA, "admin"), signedInAs(MANAGER, "manager")]) {
+    for (const member of [signedInAs(ASHA, "Admin"), signedInAs(MANAGER, "Manager")]) {
       const calls = answerRows(member, ["old"]);
       expect((await send("POST", url, { token })).json()).toEqual({ share_token: "old" });
       expect(writes(calls)).toEqual([]);
@@ -142,7 +143,7 @@ describe.each([
 
   test("the first time, it saves a token only while there is none, and gives the one that was saved", async () => {
     // Someone else was faster, so the saved token is theirs
-    const calls = answerRows(signedInAs(MANAGER, "manager"), [null, "theirs"]);
+    const calls = answerRows(signedInAs(MANAGER, "Manager"), [null, "theirs"]);
     const res = await send("POST", url, { token });
     expect([res.statusCode, res.json()]).toEqual([200, { share_token: "theirs" }]);
     const [write] = writes(calls);
@@ -151,13 +152,13 @@ describe.each([
   });
 
   test("a token that could not be saved is an error, not a link", async () => {
-    answerRows(signedInAs(MANAGER, "editor"), [null, null]);
+    answerRows(signedInAs(MANAGER, "Editor/Designer"), [null, null]);
     const res = await send("POST", url, { token });
     expect([res.statusCode, res.json().error]).toEqual([403, "You don't have permission to do that."]);
   });
 
   test("only an admin or the manager of it gets the token, also when there is one", async () => {
-    for (const member of [signedInAs(ASHA, "manager"), signedInAs(null)]) {
+    for (const member of [signedInAs(ASHA, "Manager"), signedInAs(null)]) {
       const calls = answerRows(member, ["old"]);
       const res = await send("POST", url, { token });
       expect([res.statusCode, res.body.includes("old")]).toEqual([403, false]);

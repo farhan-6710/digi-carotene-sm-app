@@ -82,6 +82,6 @@ export async function updateCrmSettings(req, res) {
     .select(COLUMNS)
     .maybeSingle()
     .throwOnError();
-  if (!data) return res.status(404).json({ error: "Only admins can change the CRM settings." });
+  if (!data) return res.status(404).json({ error: "You don't have permission to change the CRM settings." });
   res.json(data);
 }

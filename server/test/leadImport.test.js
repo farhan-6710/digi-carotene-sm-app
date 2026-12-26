@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const token = await makeToken();
@@ -8,7 +9,7 @@ const makeId = (number) => `11111111-1111-4111-8111-${String(number).padStart(12
 const LEADS = "/rest/v1/dc_leads";
 const AUDIT = "/rest/v1/dc_audit_log";
 const HISTORY = "/rest/v1/dc_lead_stage_history";
-const memberIs = (team_role) => ({ "/rest/v1/dc_profiles": [200, { team_members: { id: MEMBER_ID, team_role } }] });
+const memberIs = (role) => ({ "/rest/v1/dc_profiles": [200, { team_members: memberWith(MEMBER_ID, role) }] });
 const isWrite = (call) => call.method !== "GET";
 
 const makeRow = (number, changes = {}) => ({
@@ -28,7 +29,7 @@ const importRows = (rows) => send("POST", "/leads/import", { token, body: { rows
 
 describe("importing leads", () => {
   test("adds new leads together, without an owner", async () => {
-    const calls = fakeSupabase({ ...memberIs("sales_manager"), [LEADS]: [201, null] });
+    const calls = fakeSupabase({ ...memberIs("Sales Manager"), [LEADS]: [201, null] });
     const rows = [makeRow(2, { owner_id: MEMBER_ID, stage: "won" }), makeRow(3)];
     expect((await importRows(rows)).json()).toEqual({ created: 2, updated: 0, failed: [] });
 
@@ -39,7 +40,7 @@ describe("importing leads", () => {
   });
 
   test("when the database refuses a group, only the bad rows are reported, without its raw text", async () => {
-    fakeSupabase(memberIs("admin"));
+    fakeSupabase(memberIs("Admin"));
     const fakeFetch = globalThis.fetch;
     const refusal = { code: "23514", message: "violates check constraint leads_x", details: null };
     globalThis.fetch = (input, options) => {
@@ -55,7 +56,7 @@ describe("importing leads", () => {
   });
 
   test("never sends a group twice when it may already be saved", async () => {
-    const calls = fakeSupabase({ ...memberIs("admin"), [LEADS]: [503, { message: "upstream" }] });
+    const calls = fakeSupabase({ ...memberIs("Admin"), [LEADS]: [503, { message: "upstream" }] });
     const answer = (await importRows([makeRow(2), makeRow(3)])).json();
     expect(answer.created).toBe(0);
     expect(answer.failed.map((row) => row.row_number)).toEqual([2, 3]);
@@ -64,7 +65,7 @@ describe("importing leads", () => {
   });
 
   test("fills a lead that is there with only the values of the file", async () => {
-    const calls = fakeSupabase({ ...memberIs("admin"), [LEADS]: [200, [{ id: makeId(1) }]] });
+    const calls = fakeSupabase({ ...memberIs("Admin"), [LEADS]: [200, [{ id: makeId(1) }]] });
     const row = makeRow(2, { lead_id: makeId(1), phone: null, email: "A@b.in", source: null });
     expect((await importRows([row])).json()).toEqual({ created: 0, updated: 1, failed: [] });
     const [update] = calls.filter(isWrite);
@@ -73,7 +74,7 @@ describe("importing leads", () => {
   });
 
   test("two rows for the same lead stay in order, and a lead that is gone is reported", async () => {
-    const calls = fakeSupabase({ ...memberIs("admin"), [`PATCH ${LEADS}?id=eq.${makeId(2)}`]: [200, []], [LEADS]: [200, [{}]] });
+    const calls = fakeSupabase({ ...memberIs("Admin"), [`PATCH ${LEADS}?id=eq.${makeId(2)}`]: [200, []], [LEADS]: [200, [{}]] });
     const rows = [
       makeRow(2, { lead_id: makeId(1) }),
       makeRow(3, { lead_id: makeId(2) }),
@@ -87,7 +88,7 @@ describe("importing leads", () => {
   });
 
   test("checks every row again", async () => {
-    const calls = fakeSupabase({ ...memberIs("admin"), [LEADS]: [201, null] });
+    const calls = fakeSupabase({ ...memberIs("Admin"), [LEADS]: [201, null] });
     const rows = [
       makeRow(2, { name: " ", phone: "12" }),
       makeRow(3, { phone: null }),
@@ -107,7 +108,7 @@ describe("importing leads", () => {
     const tooMany = Array.from({ length: 201 }, (_, index) => makeRow(index + 2));
     for (const rows of [[], tooMany, "all", [{}]]) expect((await importRows(rows)).statusCode).toBe(400);
 
-    for (const role of ["sales_executive", "manager"]) {
+    for (const role of ["Sales Executive", "Manager"]) {
       const calls = fakeSupabase(memberIs(role));
       expect((await importRows([makeRow(2)])).statusCode).toBe(403);
       expect(calls.filter(isWrite)).toHaveLength(0);
@@ -120,7 +121,7 @@ describe("the audit log", () => {
   const saveLog = (body) => send("POST", "/leads/import/log", { token, body });
 
   test("gets one row for a finished import, with the member from the login", async () => {
-    const calls = fakeSupabase({ ...memberIs("admin"), [AUDIT]: [201, null] });
+    const calls = fakeSupabase({ ...memberIs("Admin"), [AUDIT]: [201, null] });
     expect((await saveLog({ ...COUNTS, actor_id: "someone else" })).statusCode).toBe(201);
     expect(calls.at(-1).body).toEqual({
       entity_type: "lead_import",
@@ -132,7 +133,7 @@ describe("the audit log", () => {
 
   test("refuses wrong numbers and other roles", async () => {
     expect((await saveLog({ ...COUNTS, created: "3" })).statusCode).toBe(400);
-    fakeSupabase(memberIs("sales_executive"));
+    fakeSupabase(memberIs("Sales Executive"));
     expect((await saveLog(COUNTS)).statusCode).toBe(403);
   });
 });
@@ -142,7 +143,7 @@ describe("exporting leads", () => {
 
   test("gives the stage dates in groups, and writes one row in the audit log", async () => {
     const row = { lead_id: makeId(1), to_stage: "won", changed_at: "2026-12-01T00:00:00Z" };
-    const calls = fakeSupabase({ ...memberIs("sales_manager"), [HISTORY]: [200, [row]], [AUDIT]: [201, null] });
+    const calls = fakeSupabase({ ...memberIs("Sales Manager"), [HISTORY]: [200, [row]], [AUDIT]: [201, null] });
     const ids = Array.from({ length: 201 }, (_, index) => makeId(index));
     expect((await exportLeads(ids)).json()).toEqual([row, row]);
     expect(calls.at(-1).body).toEqual({
@@ -156,7 +157,7 @@ describe("exporting leads", () => {
   test("only for admins and sales managers, and only with leads", async () => {
     expect((await exportLeads([])).statusCode).toBe(400);
     expect((await exportLeads(["all"])).statusCode).toBe(400);
-    const calls = fakeSupabase(memberIs("sales_executive"));
+    const calls = fakeSupabase(memberIs("Sales Executive"));
     expect((await exportLeads([makeId(1)])).statusCode).toBe(403);
     expect(calls).toHaveLength(1);
   });

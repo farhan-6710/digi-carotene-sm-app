@@ -1,6 +1,7 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { getScope } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
 
 const OPEN_STATUSES = ["todo", "in_progress", "in_review", "waiting_on_client", "blocked"];
@@ -10,7 +11,7 @@ const ASSIGNED = `${TASK_COLUMNS}, mine:dc_task_assignees!inner ( team_member_id
 const FOLLOWED = `${TASK_COLUMNS}, mine:dc_task_followers!inner ( team_member_id )`;
 
 // Get the tasks and subtasks of the signed-in member: what they are assigned, plus what waits on their review.
-// ?member_id= gets those of a teammate, for admins and managers
+// ?member_id= gets those of a teammate, for who may read all tasks
 export async function getMyTasks(req, res) {
   const { member_id } = req.query;
   if (member_id !== undefined && !isId(member_id)) {
@@ -21,7 +22,7 @@ export async function getMyTasks(req, res) {
   const member = await getTeamMember(res.locals);
   if (!member) return res.json([]);
   const personId = member_id ?? member.id;
-  if (personId !== member.id && !isAdminOrManager(member)) {
+  if (personId !== member.id && getScope(member, "tasks.read") !== "all") {
     return res.status(403).json({ error: "You can see only your own tasks." });
   }
 

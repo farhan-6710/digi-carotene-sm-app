@@ -1,5 +1,53 @@
 -- 4 of 4: what an empty app needs before the first person signs in.
 
+-- The roles to begin with. Admins can change all of them but Admin in the app, so they are added only when there are none
+insert into public.dc_roles (name, is_admin, permissions)
+select name, is_admin, permissions::jsonb
+from (values
+  ('Admin', true, '{}'),
+  ('Manager', false, '{
+    "dashboard": {"read": "all"},
+    "tasks": {"read": "all", "create": "all", "update": "all", "delete": "all"},
+    "posts": {"read": "own", "create": "all", "update": "all", "delete": "all", "approve": "all"},
+    "productionPlans": {"read": "own", "contents": "all", "approve": "all"},
+    "shoots": {"read": "all", "update": "all", "delete": "all"},
+    "clients": {"read": "all", "create": "all", "update": "all", "delete": "all"},
+    "projects": {"read": "own", "create": "all", "update": "all", "delete": "all", "socials": "all"},
+    "results": {"read": "all", "create": "all", "update": "all"},
+    "reports": {"read": "all"}
+  }'),
+  ('SM Executive', false, '{
+    "dashboard": {"read": "all"},
+    "tasks": {"read": "own", "create": "all", "update": "own", "delete": "own"},
+    "posts": {"read": "own", "create": "all", "update": "all", "delete": "all"},
+    "productionPlans": {"read": "own", "contents": "all"},
+    "shoots": {"read": "all"},
+    "projects": {"read": "own", "socials": "all"},
+    "results": {"read": "all", "create": "all"},
+    "reports": {"read": "all"}
+  }'),
+  ('Editor/Designer', false, '{
+    "dashboard": {"read": "all"},
+    "tasks": {"read": "own", "create": "all", "update": "own", "delete": "own"},
+    "posts": {"read": "own"},
+    "productionPlans": {"read": "own", "contents": "all"},
+    "shoots": {"read": "all"},
+    "projects": {"read": "own"},
+    "results": {"read": "all", "create": "all"},
+    "reports": {"read": "all"}
+  }'),
+  ('Sales Manager', false, '{
+    "tasks": {"read": "own", "create": "all", "update": "own", "delete": "own"},
+    "leads": {"read": "all", "create": "all", "update": "all", "assign": "all", "import": "all"},
+    "crmSettings": {"read": "all"}
+  }'),
+  ('Sales Executive', false, '{
+    "tasks": {"read": "own", "create": "all", "update": "own", "delete": "own"},
+    "leads": {"read": "own", "create": "all", "update": "own"}
+  }')
+) as first_role (name, is_admin, permissions)
+where not exists (select 1 from public.dc_roles);
+
 -- The one row with the settings of the CRM
 insert into public.dc_crm_settings (id) values (true) on conflict (id) do nothing;
 

@@ -2,13 +2,14 @@ import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { EMAIL_KEY, emailError, fakeEmail } from "./fakeEmail";
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
 
 const ADDRESS = "/growth/report-emails";
-const TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, true] };
-const NOT_TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false] };
+const TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Editor/Designer") }] };
+const NOT_TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Sales Manager") }] };
 const MB = 1024 * 1024;
 const REPORT = {
   to: ["asha@example.com"],

@@ -1,12 +1,13 @@
 import { BENCHMARKS, isLevel } from "../lib/learningLevels";
 import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
-import { getTeamMember, isAdminOrManager } from "../lib/signedInUser";
+import { can } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 
 const DISMISS_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const NOT_VALID = { error: "The request is not valid." };
-const NOT_ALLOWED = { error: "Only an admin or a manager can do that." };
+const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_FOUND = { error: "Benchmark not found." };
 const NOT_WAITING = { error: "This benchmark is no longer waiting for approval." };
 
@@ -14,7 +15,7 @@ const NOT_WAITING = { error: "This benchmark is no longer waiting for approval."
 export async function updateBenchmarkStatus(req, res) {
   const { level, status } = req.body;
   if (!isLevel(level) || !["active", "rejected"].includes(status)) return res.status(400).json(NOT_VALID);
-  if (!isAdminOrManager(await getTeamMember(res.locals))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "results.update")) return res.status(403).json(NOT_ALLOWED);
 
   const { supabase } = res.locals;
   const { data: benchmark } = await supabase
@@ -43,7 +44,7 @@ export async function updateBenchmarkStatus(req, res) {
 export async function dismissNewBest(req, res) {
   const { level } = req.body;
   if (!isLevel(level)) return res.status(400).json(NOT_VALID);
-  if (!isAdminOrManager(await getTeamMember(res.locals))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "results.update")) return res.status(403).json(NOT_ALLOWED);
 
   const until = new Date(Date.now() + DISMISS_DAYS * DAY_MS).toISOString().slice(0, 10);
   const { data } = await res.locals.supabase

@@ -5,7 +5,7 @@ const TABLE = "dc_assignment_rules";
 const COLUMNS = "id, name, conditions, strategy, member_ids, active, priority";
 const STRATEGIES = ["round_robin", "fixed"];
 
-const NOT_FOUND = { error: "This rule was not found, or only admins can change it." };
+const NOT_FOUND = { error: "This rule was not found, or you don't have permission to change it." };
 
 const isTextList = (value) => Array.isArray(value) && value.every(isFilled);
 

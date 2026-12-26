@@ -27,7 +27,7 @@ async function createShareLink(table, notFound, req, res) {
 
   // The same rule as the button (client/src/utils/share/shareAccess.js)
   const member = await getTeamMember(res.locals);
-  const canShare = member && (member.team_role === "admin" || member.id === row.manager_id);
+  const canShare = member && (member.is_admin || member.id === row.manager_id);
   if (!canShare) return res.status(403).json(NOT_ALLOWED);
   if (row.share_token) return res.json({ share_token: row.share_token });
 

@@ -1,6 +1,6 @@
+import { getAdmins, isLastAdmin, LAST_ADMIN } from "../lib/admins";
 import { handOverTasks } from "../lib/handOverTasks";
-import { isLastAdmin } from "../lib/isLastAdmin";
-import { getTeamMember } from "../lib/signedInUser";
+import { isAdmin } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 // Seats on projects and plans. A seat is active while ended_at is null
@@ -32,12 +32,17 @@ const ROWS_TO_DELETE = [
 
 // Who takes over: another admin, else the first other member by name
 async function findNewOwnerId(supabase, memberId) {
-  const others = () => supabase.from("dc_team_members").select("id").neq("id", memberId).order("member_name").limit(1);
+  const admins = await getAdmins(supabase);
+  const otherAdmin = admins.find((admin) => admin.id !== memberId);
+  if (otherAdmin) return otherAdmin.id;
 
-  const { data: admins } = await others().eq("team_role", "admin").throwOnError();
-  if (admins.length) return admins[0].id;
-
-  const { data: members } = await others().throwOnError();
+  const { data: members } = await supabase
+    .from("dc_team_members")
+    .select("id")
+    .neq("id", memberId)
+    .order("member_name")
+    .limit(1)
+    .throwOnError();
   return members[0]?.id;
 }
 
@@ -63,10 +68,9 @@ export async function deleteTeamMember(req, res) {
   const { id } = req.params;
 
   // Both checks come before anything changes
-  const member = await getTeamMember(res.locals);
-  if (member?.team_role !== "admin") return res.status(403).json({ error: "Only an admin can delete a team member." });
+  if (!(await isAdmin(res.locals))) return res.status(403).json({ error: "Only an admin can delete a team member." });
   if (await isLastAdmin(supabase, id)) {
-    return res.status(409).json({ error: "This is the only admin. Make someone else an admin first." });
+    return res.status(409).json({ error: LAST_ADMIN });
   }
 
   if (req.query.force === "true") {

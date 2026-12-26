@@ -6,6 +6,8 @@ const PROFILES = "/rest/v1/dc_profiles";
 const TEAM = { id: USER_ID, role: "team", client_id: null, team_member_id: "m1" };
 const CLIENT = { id: USER_ID, role: "client", client_id: "c1", team_member_id: null };
 
+const ROLE = { id: "r1", name: "Writer", is_admin: false, permissions: { posts: { read: "own" } } };
+
 const token = await makeToken();
 
 describe("the profile", () => {
@@ -15,16 +17,26 @@ describe("the profile", () => {
     expect(calls).toHaveLength(0);
   });
 
-  test("is the signed-in user's own, with their team role", async () => {
-    const calls = fakeSupabase({ [PROFILES]: [200, [{ ...TEAM, team_members: { team_role: "manager" } }]] });
+  test("is the signed-in user's own, with what their role may do", async () => {
+    const calls = fakeSupabase({ [PROFILES]: [200, [{ ...TEAM, team_members: { role: ROLE } }]] });
     const answer = await send("GET", "/profile", { token });
-    expect(answer.json()).toEqual({ ...TEAM, team_role: "manager" });
+    expect(answer.json()).toEqual({
+      ...TEAM,
+      access: { role_id: "r1", role_name: "Writer", is_admin: false, permissions: { posts: { read: "own" } } },
+    });
     expect(new URL(calls[0].path, "http://supabase").searchParams.get("id")).toBe(`eq.${USER_ID}`);
   });
 
-  test("of a client has no team role", async () => {
+  test("of a team member without a role allows nothing", async () => {
+    fakeSupabase({ [PROFILES]: [200, [{ ...TEAM, team_members: { role: null } }]] });
+    expect((await send("GET", "/profile", { token })).json().access).toEqual({
+      role_id: null, role_name: null, is_admin: false, permissions: {},
+    });
+  });
+
+  test("of a client has no access of the team", async () => {
     fakeSupabase({ [PROFILES]: [200, [{ ...CLIENT, team_members: null, clients: { is_active: true } }]] });
-    expect((await send("GET", "/profile", { token })).json()).toEqual({ ...CLIENT, team_role: null });
+    expect((await send("GET", "/profile", { token })).json()).toEqual({ ...CLIENT, access: null });
   });
 
   test.each([
@@ -33,7 +45,7 @@ describe("the profile", () => {
   ])("opens no portal when %s", async (_case, clients) => {
     fakeSupabase({ [PROFILES]: [200, [{ ...CLIENT, team_members: null, clients }]] });
     const answer = await send("GET", "/profile", { token });
-    expect(answer.json()).toEqual({ id: USER_ID, role: "user", client_id: null, team_member_id: null, team_role: null });
+    expect(answer.json()).toEqual({ id: USER_ID, role: "user", client_id: null, team_member_id: null, access: null });
   });
 
   test("that does not exist is a 404", async () => {

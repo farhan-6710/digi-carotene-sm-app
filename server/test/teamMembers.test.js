@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { io } from "../lib/socket";
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const MEMBERS = "/rest/v1/dc_team_members";
+const ADMINS = "/rest/v1/rpc/dc_fetch_admins";
 const CLIENTS = "/rest/v1/dc_clients";
 const ASSIGNEES = "/rest/v1/dc_task_assignees";
 const LAST_ADMIN = "This is the only admin. Make someone else an admin first.";
@@ -12,14 +15,15 @@ const CALLER_ID = "6f1c1d5e-0000-4000-8000-0000000000a3";
 const TASK = "6f1c1d5e-0000-4000-8000-0000000000b1";
 const SHARED_TASK = "6f1c1d5e-0000-4000-8000-0000000000b2";
 const SINCE = "2026-01-01T00:00:00Z";
-const ASHA = { member_name: " Asha ", email: " Asha@Agency.CO ", mobile_number: "", team_role: "editor" };
+const ROLE = "6f1c1d5e-0000-4000-8000-0000000000d1";
+const ASHA = { member_name: " Asha ", email: " Asha@Agency.CO ", mobile_number: "", role_id: ROLE };
 const LINKED = [409, { code: "23503", message: "violates foreign key constraint" }];
 
 const token = await makeToken();
-// Signed in with this role. `admins`: the ids of the first two admins
-const signedInAs = (team_role, admins = [CALLER_ID, OTHER_ID]) => ({
-  "/rest/v1/dc_profiles": [200, { team_members: { id: CALLER_ID, team_role } }],
-  [`GET ${MEMBERS}?select=id&team_role=eq.admin&limit=2`]: [200, admins.map((id) => ({ id }))],
+// Signed in with this role. `admins`: the ids of the admins, by name
+const signedInAs = (role, admins = [CALLER_ID, OTHER_ID]) => ({
+  "/rest/v1/dc_profiles": [200, { team_members: memberWith(CALLER_ID, role) }],
+  [ADMINS]: [200, admins.map((id) => ({ id, member_name: id }))],
 });
 // A row of the member on a task. `ids`: everyone on the task, the first assignee first
 const assignee = (task_id, ids) => ({
@@ -27,7 +31,7 @@ const assignee = (task_id, ids) => ({
   created_at: SINCE,
   task: { assignees: ids.map((team_member_id) => ({ team_member_id })) },
 });
-const isWrite = (call) => call.method !== "GET";
+const isWrite = (call) => call.method !== "GET" && !call.path.startsWith(ADMINS);
 // Such as "PATCH dc_leads owner_id"
 const toStep = ({ method, path }) => {
   const [, table, column] = path.match(/v1\/(\w+)\?(\w+)=/);
@@ -37,10 +41,13 @@ const toStep = ({ method, path }) => {
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 describe("reading team members", () => {
-  test("the old role executive becomes sm_executive", async () => {
-    fakeSupabase({ [MEMBERS]: [200, [{ id: ID, team_role: "executive" }, { id: OTHER_ID, team_role: "admin" }]] });
+  test("come with their role, and with null for a role that is missing or hidden", async () => {
+    const role = { id: ROLE, name: "Writer", is_admin: false, permissions: {} };
+    const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: ID, role }, { id: OTHER_ID, role: null }]] });
     const members = (await send("GET", "/team-members", { token })).json();
-    expect(members.map((member) => member.team_role)).toEqual(["sm_executive", "admin"]);
+    expect(members.map((member) => member.role)).toEqual([role, null]);
+    const select = new URL(calls[0].path, "http://supabase").searchParams.get("select");
+    expect(select).toContain("role:dc_roles(id,name,is_admin,permissions)");
   });
 
   test("can be limited to some ids, which must be ids", async () => {
@@ -52,16 +59,17 @@ describe("reading team members", () => {
   });
 
   test("the admins come with their name only", async () => {
-    const calls = fakeSupabase({ [MEMBERS]: [200, []] });
-    await send("GET", "/team-members/admins", { token });
-    expect(decodeURIComponent(calls[0].path)).toContain("select=id,member_name&team_role=eq.admin");
+    const admins = [{ id: ID, member_name: "Asha" }];
+    fakeSupabase({ [ADMINS]: [200, admins] });
+    expect((await send("GET", "/team-members/admins", { token })).json()).toEqual(admins);
   });
 });
 
 describe("saving a team member", () => {
   test("cleans the values and links the login, also when that fails", async () => {
     const calls = fakeSupabase({
-      [MEMBERS]: [201, { id: ID, email: "asha@agency.co", team_role: "editor" }],
+      ...signedInAs("Admin"),
+      [MEMBERS]: [201, { id: ID, email: "asha@agency.co" }],
       "/rest/v1/rpc/dc_link_profile_by_email": [500, { message: "boom" }],
     });
     const answer = await send("POST", "/team-members", { token, body: ASHA });
@@ -71,28 +79,54 @@ describe("saving a team member", () => {
       member_name: "Asha",
       email: "asha@agency.co",
       mobile_number: null,
-      team_role: "editor",
+      role_id: ROLE,
     });
     expect(linked.body).toEqual({ lookup_email: "asha@agency.co" });
   });
 
   test("refuses a missing name or email and an unknown role", async () => {
-    const calls = fakeSupabase();
-    for (const values of [{ member_name: "" }, { email: " " }, { team_role: "owner" }, { on_leave: "no" }]) {
+    const calls = fakeSupabase(signedInAs("Admin"));
+    for (const values of [{ member_name: "" }, { email: " " }, { role_id: "owner" }, { role_id: undefined }, { on_leave: "no" }]) {
       const answer = await send("PUT", `/team-members/${ID}`, { token, body: { ...ASHA, ...values } });
       expect(answer.statusCode).toBe(400);
     }
-    expect(calls).toHaveLength(0);
+    expect(calls.filter(isWrite)).toHaveLength(0);
+  });
+
+  test("is only for admins, also for their own row", async () => {
+    for (const role of ["Manager", "Sales Manager", undefined]) {
+      const calls = fakeSupabase(signedInAs(role));
+      for (const [method, address] of [["POST", "/team-members"], ["PUT", `/team-members/${ID}`], ["PUT", `/team-members/${CALLER_ID}`]]) {
+        expect((await send(method, address, { token, body: ASHA })).statusCode).toBe(403);
+      }
+      expect(calls.filter(isWrite)).toHaveLength(0);
+    }
+  });
+
+  test("a role that does not exist is a 400", async () => {
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: LINKED });
+    const answer = await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
+    expect([answer.statusCode, answer.json().error]).toEqual([400, "Pick a role from the list."]);
+  });
+
+  test("tells open pages that roles changed, but not when nothing was saved", async () => {
+    const sent = vi.spyOn(io, "emit").mockClear();
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, []] });
+    await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
+    expect(sent).not.toHaveBeenCalled();
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, [{ id: ID, email: "asha@agency.co" }]] });
+    await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
+    expect(sent.mock.calls).toEqual([["roles-changed"]]);
   });
 
   test("a change that reached no row is a 404", async () => {
-    fakeSupabase({ [MEMBERS]: [200, []] });
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, []] });
     expect((await send("PUT", `/team-members/${ID}`, { token, body: ASHA })).statusCode).toBe(404);
   });
 
   test("refuses the email of a client, before anything is saved", async () => {
     for (const [method, address] of [["POST", "/team-members"], ["PUT", `/team-members/${ID}`]]) {
-      const calls = fakeSupabase({ [CLIENTS]: [200, [{ id: "c1" }]] });
+      const calls = fakeSupabase({ ...signedInAs("Admin"), [CLIENTS]: [200, [{ id: "c1" }]] });
       const answer = await send(method, address, { token, body: ASHA });
       expect(answer.statusCode).toBe(409);
       expect(answer.json().error).toContain("belongs to a client");
@@ -100,26 +134,15 @@ describe("saving a team member", () => {
     }
   });
 
-  test("the only admin keeps that role, and can still change the rest", async () => {
-    const answers = { ...signedInAs("admin", [ID]), [MEMBERS]: [200, [{ id: ID, email: "asha@agency.co" }]] };
-    const calls = fakeSupabase(answers);
-    const refused = await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
-    expect(refused.statusCode).toBe(409);
-    expect(refused.json()).toEqual({ error: LAST_ADMIN });
-    expect(calls.filter(isWrite)).toHaveLength(0);
-
-    const saved = await send("PUT", `/team-members/${ID}`, { token, body: { ...ASHA, team_role: "admin" } });
-    expect(saved.statusCode).toBe(200);
-  });
-
-  test("an admin can get another role while there is a second admin", async () => {
-    fakeSupabase({ ...signedInAs("admin", [ID, OTHER_ID]), [MEMBERS]: [200, [{ id: ID, email: "asha@agency.co" }]] });
-    expect((await send("PUT", `/team-members/${ID}`, { token, body: ASHA })).statusCode).toBe(200);
+  test("the only admin keeps that role: the database refuses the change", async () => {
+    fakeSupabase({ ...signedInAs("Admin", [ID]), [MEMBERS]: [400, { code: "P0001", message: LAST_ADMIN, details: null }] });
+    const answer = await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
+    expect([answer.statusCode, answer.json()]).toEqual([409, { error: LAST_ADMIN }]);
   });
 
   test("shows our own database rules and hides raw errors", async () => {
     const save = async (error) => {
-      fakeSupabase({ [MEMBERS]: [400, { details: null, ...error }] });
+      fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [400, { details: null, ...error }] });
       const answer = await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
       return [answer.statusCode, answer.json().error];
     };
@@ -141,7 +164,7 @@ describe("saving a team member", () => {
 describe("deleting a team member", () => {
   test("only an admin may, and nothing changes for anyone else, also with force", async () => {
     for (const address of [`/team-members/${ID}`, `/team-members/${ID}?force=true`]) {
-      const calls = fakeSupabase({ ...signedInAs("manager"), [MEMBERS]: [200, [{ id: OTHER_ID }]] });
+      const calls = fakeSupabase({ ...signedInAs("Manager"), [MEMBERS]: [200, [{ id: OTHER_ID }]] });
       expect((await send("DELETE", address, { token })).statusCode).toBe(403);
       expect(calls.filter(isWrite)).toHaveLength(0);
     }
@@ -149,7 +172,7 @@ describe("deleting a team member", () => {
 
   test("the only admin stays, also with force", async () => {
     for (const address of [`/team-members/${ID}`, `/team-members/${ID}?force=true`]) {
-      const calls = fakeSupabase({ ...signedInAs("admin", [ID]), [MEMBERS]: [200, [{ id: OTHER_ID }]] });
+      const calls = fakeSupabase({ ...signedInAs("Admin", [ID]), [MEMBERS]: [200, [{ id: OTHER_ID }]] });
       const answer = await send("DELETE", address, { token });
       expect(answer.statusCode).toBe(409);
       expect(answer.json()).toEqual({ error: LAST_ADMIN });
@@ -158,7 +181,7 @@ describe("deleting a team member", () => {
   });
 
   test("removes their approval requests first, then the member", async () => {
-    const calls = fakeSupabase({ ...signedInAs("admin"), [MEMBERS]: [200, [{ id: ID }]] });
+    const calls = fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, [{ id: ID }]] });
     expect((await send("DELETE", `/team-members/${ID}`, { token })).statusCode).toBe(200);
     expect(calls.filter(isWrite).map(toStep)).toEqual([
       "DELETE dc_post_approval_requests requested_by_team_member_id",
@@ -167,7 +190,7 @@ describe("deleting a team member", () => {
   });
 
   test("says when they are still linked, with a code for the second question", async () => {
-    fakeSupabase({ ...signedInAs("admin"), [MEMBERS]: LINKED });
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: LINKED });
     const answer = await send("DELETE", `/team-members/${ID}`, { token });
     expect(answer.statusCode).toBe(409);
     expect(answer.json().code).toBe("TEAM_MEMBER_STILL_LINKED");
@@ -175,8 +198,8 @@ describe("deleting a team member", () => {
 
   test("force ends the seats, hands over the work and deletes, in this order", async () => {
     const calls = fakeSupabase({
-      ...signedInAs("admin"),
-      [MEMBERS]: [200, [{ id: OTHER_ID }]],
+      ...signedInAs("Admin", [ID, OTHER_ID]),
+      [MEMBERS]: [200, [{ id: ID }]],
       [`GET ${ASSIGNEES}`]: [200, [assignee(TASK, [ID, CALLER_ID])]],
     });
     const answer = await send("DELETE", `/team-members/${ID}?force=true`, { token });
@@ -220,8 +243,8 @@ describe("deleting a team member", () => {
 
   test("only tasks they are the first assignee of go to the new owner, who may be on one already", async () => {
     const calls = fakeSupabase({
-      ...signedInAs("admin"),
-      [MEMBERS]: [200, [{ id: OTHER_ID }]],
+      ...signedInAs("Admin", [ID, OTHER_ID]),
+      [MEMBERS]: [200, [{ id: ID }]],
       [`GET ${ASSIGNEES}`]: [200, [assignee(TASK, [ID, OTHER_ID]), assignee(SHARED_TASK, [CALLER_ID, ID])]],
     });
     const fetchSpy = vi.spyOn(globalThis, "fetch");
@@ -242,8 +265,7 @@ describe("deleting a team member", () => {
 
   test("without another admin the first other member takes over", async () => {
     const calls = fakeSupabase({
-      ...signedInAs("admin"),
-      [`GET ${MEMBERS}?select=id&id=neq.${ID}&order=member_name.asc&limit=1&team_role=eq.admin`]: [200, []],
+      ...signedInAs("Admin", []),
       [MEMBERS]: [200, [{ id: OTHER_ID }]],
     });
     await send("DELETE", `/team-members/${ID}?force=true`, { token });
@@ -251,14 +273,14 @@ describe("deleting a team member", () => {
   });
 
   test("force changes nothing when there is nobody to take over", async () => {
-    const calls = fakeSupabase({ ...signedInAs("admin"), [MEMBERS]: [200, []] });
+    const calls = fakeSupabase({ ...signedInAs("Admin", []), [MEMBERS]: [200, []] });
     const answer = await send("DELETE", `/team-members/${ID}?force=true`, { token });
     expect(answer.statusCode).toBe(409);
     expect(calls.filter(isWrite)).toHaveLength(0);
   });
 
   test("a delete that reached no row is a 404", async () => {
-    fakeSupabase({ ...signedInAs("admin"), [MEMBERS]: [200, []] });
+    fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, []] });
     expect((await send("DELETE", `/team-members/${ID}`, { token })).statusCode).toBe(404);
   });
 });

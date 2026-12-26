@@ -34,7 +34,7 @@ export async function createTaskSavedView(req, res) {
   res.status(201).json({ success: true });
 }
 
-// Delete a saved view. The database lets only its owner, an admin or a manager do it
+// Delete a saved view. The database lets only its owner, or who may update all tasks, do it
 export async function deleteTaskSavedView(req, res) {
   const { data } = await res.locals.supabase.from(TABLE).delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json({ error: "This view was not found, or you can't delete it." });

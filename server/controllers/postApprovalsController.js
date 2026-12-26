@@ -1,23 +1,25 @@
 import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
+import { getReachableProjectIds } from "../lib/ownProjects";
+import { can } from "../lib/permissions";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
 
 const TABLE = "dc_post_approval_requests";
 
-// !inner: a filter on the project also leaves out the requests of other projects
+// !inner leaves out the requests of a project that this user may not see
 const COLUMNS = `id, project_id, post_payload, created_at,
-  projects:dc_sm_projects!inner ( project_name, manager_id, clients:dc_clients ( client_name ) ),
+  projects:dc_sm_projects!inner ( project_name, clients:dc_clients ( client_name ) ),
   requester:dc_team_members!requested_by_team_member_id ( member_name )`;
 
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_PENDING = { error: "Approval request is no longer pending." };
 
-const selectPending = (supabase) => supabase.from(TABLE).select(COLUMNS).eq("status", "pending");
-
-// Only the requests this member may review: all for an admin, else those of the projects they manage
-function onlyReviewable(query, member) {
-  return member.team_role === "admin" ? query : query.eq("projects.manager_id", member.id);
+// Keep only the requests that wait for a review, on these projects. Null means every project. Row level security also
+// gives people the requests they made themselves, and those are not always theirs to answer
+function onlyReviewable(query, projectIds) {
+  query.eq("status", "pending");
+  return projectIds ? query.in("project_id", projectIds) : query;
 }
 
 // A request with the names it is shown with, instead of their rows
@@ -34,25 +36,28 @@ function toApproval({ id, post_payload, created_at, projects, requester }) {
 
 // Get the requests that wait for this member's review, oldest first
 export async function getPostApprovals(_req, res) {
+  const { supabase } = res.locals;
   const member = await getTeamMember(res.locals);
-  if (!member) return res.json([]);
+  if (!can(member, "posts.approve")) return res.json([]);
 
-  const query = selectPending(res.locals.supabase).order("created_at").order("id");
-  const requests = await getAllRows(onlyReviewable(query, member));
+  const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
+  const query = supabase.from(TABLE).select(COLUMNS).order("created_at").order("id");
+  const requests = await getAllRows(onlyReviewable(query, projectIds));
   res.json(requests.map(toApproval));
 }
 
 // Count the requests that wait for this member's review, for the bell
 export async function getPostApprovalsCount(_req, res) {
+  const { supabase } = res.locals;
   const member = await getTeamMember(res.locals);
-  if (!member) return res.json({ count: 0 });
+  if (!can(member, "posts.approve")) return res.json({ count: 0 });
 
   // head: only the number, no rows, so it is also right above 1,000
-  const query = res.locals.supabase
+  const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
+  const query = supabase
     .from(TABLE)
-    .select("id, projects:dc_sm_projects!inner ( manager_id )", { count: "exact", head: true })
-    .eq("status", "pending");
-  const { count } = await onlyReviewable(query, member).throwOnError();
+    .select("id, projects:dc_sm_projects!inner ( id )", { count: "exact", head: true });
+  const { count } = await onlyReviewable(query, projectIds).throwOnError();
   res.json({ count: count ?? 0 });
 }
 
@@ -63,11 +68,12 @@ export async function reviewPostApproval(req, res) {
 
   const { supabase } = res.locals;
   const member = await getTeamMember(res.locals);
-  if (!member) return res.status(403).json(NOT_ALLOWED);
-  const { data: request } = await selectPending(supabase).eq("id", req.params.id).maybeSingle().throwOnError();
+  if (!can(member, "posts.approve")) return res.status(403).json(NOT_ALLOWED);
+
+  const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
+  const query = supabase.from(TABLE).select(COLUMNS).eq("id", req.params.id);
+  const { data: request } = await onlyReviewable(query, projectIds).maybeSingle().throwOnError();
   if (!request) return res.status(409).json(NOT_PENDING);
-  const isReviewer = member.team_role === "admin" || request.projects.manager_id === member.id;
-  if (!isReviewer) return res.status(403).json(NOT_ALLOWED);
 
   // The post goes on the project of the request, which is the one the reviewer sees
   const post = { ...request.post_payload, projectId: request.project_id };

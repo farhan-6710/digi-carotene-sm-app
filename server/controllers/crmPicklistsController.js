@@ -10,7 +10,7 @@ const CATEGORIES = {
   lost_reason: ["both", "lost", "junk"],
 };
 
-const NOT_FOUND = { error: "This value was not found, or only admins can change it." };
+const NOT_FOUND = { error: "This value was not found, or you don't have permission to change it." };
 const PICK_LIST = { error: "Pick a list to change." };
 
 // "Chose Competitor!" becomes "chose_competitor". Leads hold the key, so it never changes

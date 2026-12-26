@@ -3,8 +3,9 @@ import { decodeJwt } from "jose";
 import { answerQuestion } from "../assistant/answerQuestion";
 import { buildInstructions } from "../assistant/buildInstructions";
 import { findQuestionProblem, toContents } from "../assistant/readQuestion";
+import { can } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
-import { getClientId, isDeliveryTeam } from "../lib/signedInUser";
+import { getClientId, getTeamMember } from "../lib/signedInUser";
 
 // The pages of each portal that Pulse may link to. The same addresses are in the client, in constants/routes/
 const TEAM_PATHS = {
@@ -19,10 +20,11 @@ const CLIENT_PATHS = {
 };
 
 // Ask Pulse a question, with the chat so far and the page that is open. The answer comes while Gemini writes it.
-// Only the team except sales and the clients use Growth, so only they may ask
+// It answers from the results, so only who may read those and the clients may ask
 export async function askAssistant(req, res) {
   const { supabase, token } = res.locals;
-  const [isTeam, clientId] = await Promise.all([isDeliveryTeam(supabase), getClientId(res.locals)]);
+  const [member, clientId] = await Promise.all([getTeamMember(res.locals), getClientId(res.locals)]);
+  const isTeam = can(member, "results.read");
   if (!isTeam && !clientId) return res.status(403).json({ error: "You don't have permission to do that." });
 
   const problem = findQuestionProblem(req.body);

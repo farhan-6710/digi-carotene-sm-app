@@ -1,12 +1,13 @@
 import { cleanText } from "../lib/cleanText";
 import { toDatabaseAnswer } from "../lib/handleErrors";
 import { findRowProblem, toLeadChanges, toNewLead } from "../lib/leadImportRow";
-import { canImportLeads, getTeamMember } from "../lib/signedInUser";
+import { can } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
 const MAX_ROWS = 200;
 const UPDATES_AT_ONCE = 10;
-const NOT_ALLOWED = { error: "Only admins and sales managers can import leads." };
+const NOT_ALLOWED = { error: "You don't have permission to import leads." };
 const UNKNOWN_REASON = "This row may not be saved. Look for it before you import it again.";
 
 // Why a row was not saved, without the database's own text
@@ -77,7 +78,7 @@ export async function importLeads(req, res) {
   if (!isValid || !rows.every((row) => Number.isInteger(row?.row_number))) {
     return res.status(400).json({ error: `Send 1 to ${MAX_ROWS} rows at a time.` });
   }
-  if (!canImportLeads(await getTeamMember(res.locals))) return res.status(403).json(NOT_ALLOWED);
+  if (!can(await getTeamMember(res.locals), "leads.import")) return res.status(403).json(NOT_ALLOWED);
 
   // Check every row again: the browser is not the only one that can call this address
   const checkedRows = rows.map((row) => ({ ...row, problem: findRowProblem(row) }));
@@ -102,7 +103,7 @@ export async function saveImportLog(req, res) {
     return res.status(400).json({ error: "The numbers of this import are not valid." });
   }
   const member = await getTeamMember(res.locals);
-  if (!canImportLeads(member)) return res.status(403).json(NOT_ALLOWED);
+  if (!can(member, "leads.import")) return res.status(403).json(NOT_ALLOWED);
 
   const numbers = `${created} created, ${updated} updated, ${skipped} skipped, ${failed} failed`;
   await res.locals.supabase

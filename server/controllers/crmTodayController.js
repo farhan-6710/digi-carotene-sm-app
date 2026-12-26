@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
 import { dateInIndia } from "../lib/indiaTime";
+import { getScope } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
 // The open follow-ups that are due until the end of this day in India. With `isPicked`, only those of the day itself
@@ -9,7 +10,7 @@ function getFollowUps(supabase, { ownerId, day, isPicked }) {
   const query = supabase
     .from("dc_lead_follow_ups")
     .select(
-      "id, lead_id, follow_up_date, follow_up_time, note, due_at, owner_id, lead:dc_leads!inner ( name, phone_e164, stage )",
+      "id, lead_id, follow_up_date, follow_up_time, note, due_at, owner_id, lead:dc_leads!inner ( name, phone_e164, stage, owner_id )",
     )
     .is("lead.deleted_at", null)
     .eq("status", "pending")
@@ -35,7 +36,7 @@ function getNewLeads(supabase, ownerId) {
 function getMeetings(supabase, { ownerId, day }) {
   const query = supabase
     .from("dc_lead_meetings")
-    .select("id, lead_id, title, description, from_time, owner_id, lead:dc_leads!inner ( name, phone_e164, stage )")
+    .select("id, lead_id, title, description, from_time, owner_id, lead:dc_leads!inner ( name, phone_e164, stage, owner_id )")
     .is("lead.deleted_at", null)
     .eq("from_date", day)
     .neq("status", "completed");
@@ -44,7 +45,8 @@ function getMeetings(supabase, { ownerId, day }) {
 }
 
 // Get the work of one day: { overdue, due_today, new_leads, meetings }.
-// ?owner_id= gives the work of one member, and without it that of everyone. A sales executive only gets their own.
+// ?owner_id= gives the work of one member, and without it that of everyone. Who may read only their own leads
+// gets only their own work.
 // ?date= gives only what falls on that day. Without it the day is today, with everything overdue and the new leads
 export async function getToday(req, res) {
   const { owner_id, date } = req.query;
@@ -52,10 +54,11 @@ export async function getToday(req, res) {
   if (date && !isDate(date)) return res.status(400).json({ error: "Pick a valid date." });
 
   const member = await getTeamMember(res.locals);
-  if (!member) return res.status(403).json({ error: "Only team members can see the leads." });
+  const scope = getScope(member, "leads.read");
+  if (!scope) return res.status(403).json({ error: "You don't have permission to see the leads." });
 
   const { supabase } = res.locals;
-  const ownerId = member.team_role === "sales_executive" ? member.id : owner_id;
+  const ownerId = scope === "own" ? member.id : owner_id;
   const day = date || dateInIndia();
   const [followUps, new_leads, meetings] = await Promise.all([
     getFollowUps(supabase, { ownerId, day, isPicked: Boolean(date) }),

@@ -1,13 +1,14 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { fakeProviders, GOOGLE_SECRETS, lastLine, META_KEY, PAGE_KEY, writes } from "./fakeProviders";
+import { memberWith } from "./roles";
 import { makeToken, send } from "./testApp";
 
 const ID = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const CLIENT_ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const token = await makeToken();
-const TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, true] };
-const NOT_TEAM = { "POST /rest/v1/rpc/dc_is_delivery_team": [200, false] };
+const TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Editor/Designer") }] };
+const NOT_TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Sales Manager") }] };
 
 const META = { platform: "meta_ads", account_name: " Shop ads ", ad_account_id: " 123 ", currency_code: "", client_id: CLIENT_ID };
 const GOOGLE = { ...META, platform: "google_ads", ad_account_id: "123-456-7890", manager_id: "987 654-3210" };

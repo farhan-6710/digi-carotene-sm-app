@@ -1,24 +1,38 @@
 -- 3 of 4: who may see and change what.
 -- Every query runs with the login of the person who asks. No policy for something means: nobody may do it.
+-- dc_permission answers 'all', 'own' or null for the role of the person who asks. "all" never reaches further than what
+-- they may read, so the rules to change and delete repeat the rule to read.
 
+-- dc_roles
+create policy "Team read roles" on public.dc_roles for select to authenticated
+  using ((select public.dc_is_team_profile()));
+create policy "Admins manage roles except the admin role" on public.dc_roles for all to authenticated
+  using ((select public.dc_is_admin()) and not is_admin);
 
 -- dc_team_members
 create policy "Team and clients read team members" on public.dc_team_members for select to authenticated
   using ((select public.dc_is_team_profile()) or (select public.dc_current_profile_client_id()) is not null);
 create policy "Admins manage team members" on public.dc_team_members for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin');
+  using ((select public.dc_is_admin()));
 
 -- dc_clients
 create policy "Portal users read own client" on public.dc_clients for select to authenticated
   using (id = (select public.dc_current_profile_client_id()));
 create policy "Team read clients" on public.dc_clients for select to authenticated
-  using ((select public.dc_current_team_role()) in ('admin', 'manager', 'sales_manager', 'sales_executive')
-    or id in (select client_id from public.dc_sm_projects)
-    or id in (select client_id from public.dc_dev_projects)
-    or id in (select client_id from public.dc_other_projects)
-    or id in (select client_id from public.dc_production_plans));
-create policy "Managers manage clients" on public.dc_clients for all to authenticated
-  using ((select public.dc_current_team_role()) in ('admin', 'manager'));
+  using ((select public.dc_permission('clients', 'read')) = 'all'
+    or ((select public.dc_permission('clients', 'read')) = 'own' and created_by = (select public.dc_current_team_member_id()))
+    or (select public.dc_permission('leads', 'read')) is not null
+    or id in (select public.dc_my_client_ids()));
+create policy "Team create clients" on public.dc_clients for insert to authenticated
+  with check ((select public.dc_permission('clients', 'create')) is not null);
+create policy "Team update clients" on public.dc_clients for update to authenticated
+  using (((select public.dc_permission('clients', 'update')) = 'all'
+      and ((select public.dc_permission('clients', 'read')) = 'all' or created_by = (select public.dc_current_team_member_id()) or id in (select public.dc_my_client_ids())))
+    or ((select public.dc_permission('clients', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id())));
+create policy "Team delete clients" on public.dc_clients for delete to authenticated
+  using (((select public.dc_permission('clients', 'delete')) = 'all'
+      and ((select public.dc_permission('clients', 'read')) = 'all' or created_by = (select public.dc_current_team_member_id()) or id in (select public.dc_my_client_ids())))
+    or ((select public.dc_permission('clients', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_profiles
 create policy "Users read own profile" on public.dc_profiles for select to authenticated
@@ -28,139 +42,195 @@ create policy "Users read own profile" on public.dc_profiles for select to authe
 create policy "Portal users read own sm projects" on public.dc_sm_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read sm projects" on public.dc_sm_projects for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or manager_id = (select public.dc_current_team_member_id())
-    or id in (select public.dc_my_project_ids())
+  using ((select public.dc_permission('projects', 'read')) = 'all'
+    or ((select public.dc_permission('projects', 'read')) = 'own' and (
+      (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
     or (exists (select 1 from public.dc_tasks t where t.sm_project_id = dc_sm_projects.id)));
 create policy "Team create sm projects" on public.dc_sm_projects for insert to authenticated
-  with check ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and manager_id = (select public.dc_current_team_member_id())));
+  with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update sm projects" on public.dc_sm_projects for update to authenticated
-  using ((select public.dc_current_team_role()) = 'admin' or id in (select public.dc_my_project_ids()))
+  using ((((select public.dc_permission('projects', 'update')) = 'all' or (select public.dc_permission('projects', 'socials')) is not null)
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id()))
+    or ((select public.dc_permission('projects', 'read')) is not null and manager_id = (select public.dc_current_team_member_id())))
   with check ((select public.dc_is_team_profile()));
 create policy "Team delete sm projects" on public.dc_sm_projects for delete to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and id in (select public.dc_my_project_ids())));
+  using (((select public.dc_permission('projects', 'delete')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_sm_project_team_members
 create policy "Read sm project team members" on public.dc_sm_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_sm_projects));
-create policy "Managers manage sm project team members" on public.dc_sm_project_team_members for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and project_id in (select public.dc_my_project_ids())));
+create policy "Team manage sm project team members" on public.dc_sm_project_team_members for all to authenticated
+  using (((select public.dc_permission('projects', 'update')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or project_id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own'
+      and project_id in (select id from public.dc_sm_projects where created_by = (select public.dc_current_team_member_id()))));
+create policy "Creators add sm project team members" on public.dc_sm_project_team_members for insert to authenticated
+  with check ((select public.dc_permission('projects', 'create')) is not null
+    and project_id in (select id from public.dc_sm_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_dev_projects
 create policy "Portal users read own dev projects" on public.dc_dev_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read dev projects" on public.dc_dev_projects for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or manager_id = (select public.dc_current_team_member_id())
-    or id in (select public.dc_my_project_ids())
+  using ((select public.dc_permission('projects', 'read')) = 'all'
+    or ((select public.dc_permission('projects', 'read')) = 'own' and (
+      (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
     or (exists (select 1 from public.dc_tasks t where t.dev_project_id = dc_dev_projects.id)));
 create policy "Team create dev projects" on public.dc_dev_projects for insert to authenticated
-  with check ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and manager_id = (select public.dc_current_team_member_id())));
+  with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update dev projects" on public.dc_dev_projects for update to authenticated
-  using ((select public.dc_current_team_role()) = 'admin' or id in (select public.dc_my_project_ids()))
+  using ((((select public.dc_permission('projects', 'update')) = 'all' or (select public.dc_permission('projects', 'socials')) is not null)
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id()))
+    or ((select public.dc_permission('projects', 'read')) is not null and manager_id = (select public.dc_current_team_member_id())))
   with check ((select public.dc_is_team_profile()));
 create policy "Team delete dev projects" on public.dc_dev_projects for delete to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and id in (select public.dc_my_project_ids())));
+  using (((select public.dc_permission('projects', 'delete')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_dev_project_team_members
 create policy "Read dev project team members" on public.dc_dev_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_dev_projects));
-create policy "Managers manage dev project team members" on public.dc_dev_project_team_members for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and project_id in (select public.dc_my_project_ids())));
+create policy "Team manage dev project team members" on public.dc_dev_project_team_members for all to authenticated
+  using (((select public.dc_permission('projects', 'update')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or project_id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own'
+      and project_id in (select id from public.dc_dev_projects where created_by = (select public.dc_current_team_member_id()))));
+create policy "Creators add dev project team members" on public.dc_dev_project_team_members for insert to authenticated
+  with check ((select public.dc_permission('projects', 'create')) is not null
+    and project_id in (select id from public.dc_dev_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_other_projects
 create policy "Portal users read own other projects" on public.dc_other_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read other projects" on public.dc_other_projects for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or manager_id = (select public.dc_current_team_member_id())
-    or id in (select public.dc_my_project_ids())
+  using ((select public.dc_permission('projects', 'read')) = 'all'
+    or ((select public.dc_permission('projects', 'read')) = 'own' and (
+      (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
     or (exists (select 1 from public.dc_tasks t where t.other_project_id = dc_other_projects.id)));
 create policy "Team create other projects" on public.dc_other_projects for insert to authenticated
-  with check ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and manager_id = (select public.dc_current_team_member_id())));
+  with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update other projects" on public.dc_other_projects for update to authenticated
-  using ((select public.dc_current_team_role()) = 'admin' or id in (select public.dc_my_project_ids()))
+  using ((((select public.dc_permission('projects', 'update')) = 'all' or (select public.dc_permission('projects', 'socials')) is not null)
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id()))
+    or ((select public.dc_permission('projects', 'read')) is not null and manager_id = (select public.dc_current_team_member_id())))
   with check ((select public.dc_is_team_profile()));
 create policy "Team delete other projects" on public.dc_other_projects for delete to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and id in (select public.dc_my_project_ids())));
+  using (((select public.dc_permission('projects', 'delete')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_other_project_team_members
 create policy "Read other project team members" on public.dc_other_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_other_projects));
-create policy "Managers manage other project team members" on public.dc_other_project_team_members for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) = 'manager' and project_id in (select public.dc_my_project_ids())));
+create policy "Team manage other project team members" on public.dc_other_project_team_members for all to authenticated
+  using (((select public.dc_permission('projects', 'update')) = 'all'
+      and ((select public.dc_permission('projects', 'read')) = 'all' or project_id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('projects', 'update')) = 'own'
+      and project_id in (select id from public.dc_other_projects where created_by = (select public.dc_current_team_member_id()))));
+create policy "Creators add other project team members" on public.dc_other_project_team_members for insert to authenticated
+  with check ((select public.dc_permission('projects', 'create')) is not null
+    and project_id in (select id from public.dc_other_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_production_plans
 create policy "Portal users read own production plans" on public.dc_production_plans for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read production plans" on public.dc_production_plans for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin' or id in (select public.dc_my_plan_ids()));
-create policy "Plan managers share production plans" on public.dc_production_plans for update to authenticated
-  using (manager_id = (select public.dc_current_team_member_id()));
-create policy "Admins manage production plans" on public.dc_production_plans for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin');
+  using ((select public.dc_permission('productionPlans', 'read')) = 'all'
+    or ((select public.dc_permission('productionPlans', 'read')) = 'own' and (
+      (select public.dc_current_team_member_id()) in (manager_id, shoot_incharge_id, created_by) or id in (select public.dc_my_plan_ids()))));
+create policy "Team create production plans" on public.dc_production_plans for insert to authenticated
+  with check ((select public.dc_permission('productionPlans', 'create')) is not null);
+create policy "Team update production plans" on public.dc_production_plans for update to authenticated
+  using (((select public.dc_permission('productionPlans', 'update')) = 'all'
+      and ((select public.dc_permission('productionPlans', 'read')) = 'all' or id in (select public.dc_my_plan_ids())))
+    or ((select public.dc_permission('productionPlans', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id()))
+    or ((select public.dc_permission('productionPlans', 'read')) is not null and manager_id = (select public.dc_current_team_member_id())))
+  with check ((select public.dc_is_team_profile()));
+create policy "Team delete production plans" on public.dc_production_plans for delete to authenticated
+  using (((select public.dc_permission('productionPlans', 'delete')) = 'all'
+      and ((select public.dc_permission('productionPlans', 'read')) = 'all' or id in (select public.dc_my_plan_ids())))
+    or ((select public.dc_permission('productionPlans', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_production_plan_team_members
 create policy "Read production plan team members" on public.dc_production_plan_team_members for select to authenticated
   using (production_plan_id in (select id from public.dc_production_plans));
-create policy "Admins manage production plan team members" on public.dc_production_plan_team_members for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin');
+create policy "Team manage production plan team members" on public.dc_production_plan_team_members for all to authenticated
+  using (((select public.dc_permission('productionPlans', 'update')) = 'all'
+      and ((select public.dc_permission('productionPlans', 'read')) = 'all' or production_plan_id in (select public.dc_my_plan_ids())))
+    or ((select public.dc_permission('productionPlans', 'update')) = 'own'
+      and production_plan_id in (select id from public.dc_production_plans where created_by = (select public.dc_current_team_member_id()))));
+create policy "Creators add production plan team members" on public.dc_production_plan_team_members for insert to authenticated
+  with check ((select public.dc_permission('productionPlans', 'create')) is not null
+    and production_plan_id in (select id from public.dc_production_plans where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_posts
 create policy "Portal users read own posts" on public.dc_posts for select to authenticated
   using (project_id in (select id from public.dc_sm_projects where dc_sm_projects.client_id = (select public.dc_current_profile_client_id())));
 create policy "Team read posts" on public.dc_posts for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or project_id in (select public.dc_my_project_ids()));
+  using ((select public.dc_permission('posts', 'read')) = 'all'
+    or ((select public.dc_permission('posts', 'read')) = 'own' and (
+      created_by = (select public.dc_current_team_member_id()) or project_id in (select public.dc_my_project_ids()))));
+-- Who approves a request also adds its post. A post for a past day needs that permission too, unless it comes from a plan
 create policy "Team create posts" on public.dc_posts for insert to authenticated
-  with check ((select public.dc_current_team_role()) = 'admin'
-    or (project_id in (select public.dc_my_project_ids()) and ((select public.dc_current_team_role()) = 'manager' or ((select public.dc_current_team_role()) = 'sm_executive' and (((to_be_posted_date + to_be_posted_time::time) >= ((now() at time zone 'Asia/Kolkata') - interval '5 minutes')) or source_production_plan_item_id in (select id from public.dc_production_plan_items))))));
+  with check (((select public.dc_permission('posts', 'read')) = 'all' or project_id in (select public.dc_my_project_ids()))
+    and ((select public.dc_permission('posts', 'approve')) is not null
+      or ((select public.dc_permission('posts', 'create')) is not null
+        and ((to_be_posted_date + to_be_posted_time::time) >= ((now() at time zone 'Asia/Kolkata') - interval '5 minutes')
+          or source_production_plan_item_id in (select id from public.dc_production_plan_items)))));
 create policy "Team update posts" on public.dc_posts for update to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) in ('manager', 'sm_executive') and project_id in (select public.dc_my_project_ids())));
+  using (((select public.dc_permission('posts', 'update')) = 'all'
+      and ((select public.dc_permission('posts', 'read')) = 'all' or created_by = (select public.dc_current_team_member_id()) or project_id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('posts', 'update')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 create policy "Team delete posts" on public.dc_posts for delete to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or ((select public.dc_current_team_role()) in ('manager', 'sm_executive') and project_id in (select public.dc_my_project_ids())));
+  using (((select public.dc_permission('posts', 'delete')) = 'all'
+      and ((select public.dc_permission('posts', 'read')) = 'all' or created_by = (select public.dc_current_team_member_id()) or project_id in (select public.dc_my_project_ids())))
+    or ((select public.dc_permission('posts', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_production_plan_items
 create policy "Portal users read own production plan items" on public.dc_production_plan_items for select to authenticated
   using (exists (select 1 from public.dc_production_plans p where (p.id = dc_production_plan_items.production_plan_id and p.client_id = (select public.dc_current_profile_client_id()))));
 create policy "Portal users update own production plan items" on public.dc_production_plan_items for update to authenticated
   using (exists (select 1 from public.dc_production_plans p where (p.id = dc_production_plan_items.production_plan_id and p.client_id = (select public.dc_current_profile_client_id()))));
-create policy "Team manage production plan items" on public.dc_production_plan_items for all to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or production_plan_id in (select public.dc_my_plan_ids()));
+create policy "Team read production plan items" on public.dc_production_plan_items for select to authenticated
+  using ((select public.dc_is_team_profile()) and production_plan_id in (select id from public.dc_production_plans));
+create policy "Team add production plan items" on public.dc_production_plan_items for insert to authenticated
+  with check ((select public.dc_permission('productionPlans', 'contents')) is not null
+    and production_plan_id in (select id from public.dc_production_plans));
+-- Everyone on the plan, because its manager and shoot incharge give approvals. A trigger checks which fields (file 2)
+create policy "Team update production plan items" on public.dc_production_plan_items for update to authenticated
+  using ((select public.dc_is_team_profile()) and production_plan_id in (select id from public.dc_production_plans));
+create policy "Team delete production plan items" on public.dc_production_plan_items for delete to authenticated
+  using ((select public.dc_permission('productionPlans', 'contents')) is not null
+    and production_plan_id in (select id from public.dc_production_plans));
 
 -- dc_post_approval_requests
 create policy "Team read post approval requests" on public.dc_post_approval_requests for select to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or requested_by_team_member_id = (select public.dc_current_team_member_id())
-    or (project_id in (select id from public.dc_sm_projects where dc_sm_projects.manager_id = (select public.dc_current_team_member_id()))));
+  using (requested_by_team_member_id = (select public.dc_current_team_member_id())
+    or ((select public.dc_permission('posts', 'approve')) is not null
+      and ((select public.dc_permission('posts', 'read')) = 'all' or project_id in (select public.dc_my_project_ids()))));
 create policy "Team raise post approval requests" on public.dc_post_approval_requests for insert to authenticated
   with check (requested_by_team_member_id = (select public.dc_current_team_member_id())
     and status = 'pending'
     and reviewed_by_team_member_id is null
-    and ((select public.dc_current_team_role()) = 'admin' or project_id in (select public.dc_my_project_ids())));
+    and (select public.dc_permission('posts', 'create')) is not null
+    and ((select public.dc_permission('posts', 'read')) = 'all' or project_id in (select public.dc_my_project_ids())));
 create policy "Reviewers update post approval requests" on public.dc_post_approval_requests for update to authenticated
-  using ((select public.dc_current_team_role()) = 'admin'
-    or (project_id in (select id from public.dc_sm_projects where dc_sm_projects.manager_id = (select public.dc_current_team_member_id()))));
+  using ((select public.dc_permission('posts', 'approve')) is not null
+    and ((select public.dc_permission('posts', 'read')) = 'all' or project_id in (select public.dc_my_project_ids())));
 create policy "Admins delete post approval requests" on public.dc_post_approval_requests for delete to authenticated
-  using ((select public.dc_current_team_role()) = 'admin');
+  using ((select public.dc_is_admin()));
 
 -- dc_shoot_bookings
 create policy "Portal users read own shoot bookings" on public.dc_shoot_bookings for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read shoot bookings" on public.dc_shoot_bookings for select to authenticated
-  using ((select public.dc_is_delivery_team()));
+  using ((select public.dc_permission('shoots', 'read')) is not null);
 create policy "Portal users create own shoot bookings" on public.dc_shoot_bookings for insert to authenticated
   with check (client_id = (select public.dc_current_profile_client_id())
     and status = 'booked'
@@ -169,31 +239,33 @@ create policy "Portal users cancel own shoot bookings" on public.dc_shoot_bookin
   using (client_id = (select public.dc_current_profile_client_id()) and status = 'booked')
   with check (client_id = (select public.dc_current_profile_client_id()) and status in ('booked', 'cancelled'));
 create policy "Team edit shoot bookings" on public.dc_shoot_bookings for update to authenticated
-  using ((select public.dc_is_shoot_booking_editor()));
+  using ((select public.dc_permission('shoots', 'update')) is not null);
 create policy "Team delete shoot bookings" on public.dc_shoot_bookings for delete to authenticated
-  using ((select public.dc_is_shoot_booking_editor()));
+  using ((select public.dc_permission('shoots', 'delete')) is not null);
 
 -- dc_tasks
 create policy "Portal users read accessible tasks" on public.dc_tasks for select to authenticated
   using (public.dc_client_can_access_task(id));
 create policy "Team read tasks" on public.dc_tasks for select to authenticated
-  using ((select public.dc_is_task_manager())
-    or (((select public.dc_current_team_member_id()) = created_by_team_member_id) or ((select public.dc_current_team_member_id()) = reviewer_id))
-    or public.dc_works_on_task_project(sm_project_id, dev_project_id, other_project_id)
-    or public.dc_is_linked_to_task(id, parent_id));
+  using ((select public.dc_permission('tasks', 'read')) = 'all'
+    or ((select public.dc_permission('tasks', 'read')) = 'own' and (
+      (select public.dc_current_team_member_id()) in (created_by_team_member_id, reviewer_id)
+      or public.dc_works_on_task_project(sm_project_id, dev_project_id, other_project_id)
+      or public.dc_is_linked_to_task(id, parent_id))));
 create policy "Team create tasks" on public.dc_tasks for insert to authenticated
   with check (created_by_team_member_id = (select public.dc_current_team_member_id())
-    and ((select public.dc_is_task_manager()) or (parent_id is null and public.dc_works_on_task_project(sm_project_id, dev_project_id, other_project_id)) or (parent_id is not null and public.dc_can_see_task(parent_id))));
+    and (select public.dc_permission('tasks', 'create')) is not null
+    and ((select public.dc_permission('tasks', 'read')) = 'all'
+      or (parent_id is null and public.dc_works_on_task_project(sm_project_id, dev_project_id, other_project_id))
+      or (parent_id is not null and public.dc_can_see_task(parent_id))));
 create policy "Team update tasks" on public.dc_tasks for update to authenticated
-  using ((select public.dc_is_task_manager())
-    or public.dc_manages_task_project(sm_project_id, dev_project_id, other_project_id)
-    or created_by_team_member_id = (select public.dc_current_team_member_id())
-    or public.dc_is_task_assignee(id))
+  using (public.dc_can_edit_task_checklist(id))
   with check ((select public.dc_current_team_member_id()) is not null);
 create policy "Team delete tasks" on public.dc_tasks for delete to authenticated
-  using ((select public.dc_is_task_manager())
-    or public.dc_manages_task_project(sm_project_id, dev_project_id, other_project_id)
-    or (created_by_team_member_id = (select public.dc_current_team_member_id()) and status = 'todo'));
+  using (((select public.dc_permission('tasks', 'delete')) = 'all' and public.dc_can_see_task(id))
+    or ((select public.dc_permission('tasks', 'delete')) = 'own' and (
+      public.dc_manages_task_project(sm_project_id, dev_project_id, other_project_id)
+      or (created_by_team_member_id = (select public.dc_current_team_member_id()) and status = 'todo'))));
 
 -- dc_task_assignees
 create policy "Portal users read accessible task assignees" on public.dc_task_assignees for select to authenticated
@@ -245,14 +317,14 @@ create policy "Team post task comments" on public.dc_task_comments for insert to
 create policy "Portal users update own task messages" on public.dc_task_comments for update to authenticated
   using (author_client_id = (select public.dc_current_profile_client_id()));
 create policy "Team update task comments" on public.dc_task_comments for update to authenticated
-  using (author_team_member_id = (select public.dc_current_team_member_id())
-    or (select public.dc_is_task_manager()))
+  using (public.dc_can_see_task(task_id)
+    and (author_team_member_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('tasks', 'update')) = 'all'))
   with check ((select public.dc_current_team_member_id()) is not null);
 create policy "Portal users delete own task messages" on public.dc_task_comments for delete to authenticated
   using (author_client_id = (select public.dc_current_profile_client_id()));
 create policy "Team delete task comments" on public.dc_task_comments for delete to authenticated
-  using (author_team_member_id = (select public.dc_current_team_member_id())
-    or (select public.dc_is_task_manager()));
+  using (public.dc_can_see_task(task_id)
+    and (author_team_member_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('tasks', 'delete')) = 'all'));
 
 -- dc_task_comment_reads
 create policy "Team manage own comment reads" on public.dc_task_comment_reads for all to authenticated
@@ -265,93 +337,99 @@ create policy "Team read task activity" on public.dc_task_activity for select to
 
 -- dc_task_saved_views
 create policy "Team read own and shared task views" on public.dc_task_saved_views for select to authenticated
-  using ((select public.dc_current_team_member_id()) is not null
-    and (team_member_id = (select public.dc_current_team_member_id()) or shared));
+  using ((select public.dc_permission('tasks', 'read')) is not null and (team_member_id = (select public.dc_current_team_member_id()) or shared));
 create policy "Team create own task views" on public.dc_task_saved_views for insert to authenticated
-  with check (team_member_id = (select public.dc_current_team_member_id()));
-create policy "Owner or manager delete task views" on public.dc_task_saved_views for delete to authenticated
-  using ((select public.dc_current_team_member_id()) is not null
-    and (team_member_id = (select public.dc_current_team_member_id()) or (select public.dc_is_task_manager())));
+  with check ((select public.dc_permission('tasks', 'read')) is not null and team_member_id = (select public.dc_current_team_member_id()));
+create policy "Delete own and shared task views" on public.dc_task_saved_views for delete to authenticated
+  using ((select public.dc_permission('tasks', 'read')) is not null
+    and (team_member_id = (select public.dc_current_team_member_id())
+      or (shared and (select public.dc_permission('tasks', 'update')) = 'all')));
 
 -- dc_team_todos
 create policy "Team manage own todos" on public.dc_team_todos for all to authenticated
   using (team_member_id = (select public.dc_current_team_member_id()));
 
 -- dc_leads
-create policy "CRM read leads" on public.dc_leads for select to authenticated
-  using ((select public.dc_is_crm_admin())
-    or (deleted_at is null and (select public.dc_is_crm_manager()))
-    or (deleted_at is null and (select public.dc_is_crm_user()) and (owner_id = (select public.dc_current_team_member_id()) or owner_id is null)));
-create policy "CRM insert leads" on public.dc_leads for insert to authenticated
-  with check ((select public.dc_is_crm_manager())
-    or ((select public.dc_is_crm_user()) and owner_id = (select public.dc_current_team_member_id())));
-create policy "CRM update leads" on public.dc_leads for update to authenticated
-  using ((select public.dc_is_crm_admin())
-    or (deleted_at is null and (select public.dc_is_crm_manager()))
-    or (deleted_at is null and (select public.dc_is_crm_user()) and owner_id = (select public.dc_current_team_member_id())))
-  with check ((select public.dc_is_crm_manager())
-    or ((select public.dc_is_crm_user()) and owner_id = (select public.dc_current_team_member_id())));
-create policy "CRM admins hard delete leads" on public.dc_leads for delete to authenticated
-  using ((select public.dc_is_crm_admin()));
+-- The last line lets a person with only their own leads give one away: the row they had when they began still counts
+create policy "Team read leads" on public.dc_leads for select to authenticated
+  using ((deleted_at is null or (select public.dc_permission('leads', 'delete')) = 'all'
+      or ((select public.dc_permission('leads', 'delete')) = 'own' and owner_id = (select public.dc_current_team_member_id())))
+    and ((select public.dc_permission('leads', 'read')) = 'all'
+      or ((select public.dc_permission('leads', 'read')) = 'own' and (owner_id = (select public.dc_current_team_member_id()) or owner_id is null
+        or id in (select public.dc_my_lead_ids())))));
+create policy "Team create leads" on public.dc_leads for insert to authenticated
+  with check ((select public.dc_permission('leads', 'import')) is not null
+    or ((select public.dc_permission('leads', 'create')) is not null
+      and (owner_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('leads', 'assign')) is not null)));
+-- A trigger checks what changes: the owner, the delete mark or the rest (file 2)
+create policy "Team update leads" on public.dc_leads for update to authenticated
+  using (((select public.dc_permission('leads', 'read')) = 'all' or owner_id = (select public.dc_current_team_member_id()) or owner_id is null)
+    and ((deleted_at is null and ((select public.dc_permission('leads', 'update')) = 'all'
+        or ((select public.dc_permission('leads', 'update')) = 'own' and owner_id = (select public.dc_current_team_member_id()))))
+      or (select public.dc_permission('leads', 'delete')) = 'all'
+      or ((select public.dc_permission('leads', 'delete')) = 'own' and owner_id = (select public.dc_current_team_member_id()))))
+  with check ((select public.dc_permission('leads', 'read')) is not null);
+create policy "Admins hard delete leads" on public.dc_leads for delete to authenticated
+  using ((select public.dc_is_admin()));
 
 -- dc_lead_notes
-create policy "CRM read lead notes" on public.dc_lead_notes for select to authenticated
+create policy "Team read lead notes" on public.dc_lead_notes for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM add lead notes" on public.dc_lead_notes for insert to authenticated
+create policy "Team add lead notes" on public.dc_lead_notes for insert to authenticated
   with check (public.dc_crm_can_edit_lead(lead_id));
-create policy "CRM edit own lead notes" on public.dc_lead_notes for update to authenticated
+create policy "Team edit own lead notes" on public.dc_lead_notes for update to authenticated
   using (public.dc_crm_can_view_lead(lead_id)
-    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_is_crm_admin())))
+    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('leads', 'delete')) = 'all'))
   with check (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM delete own lead notes" on public.dc_lead_notes for delete to authenticated
+create policy "Team delete own lead notes" on public.dc_lead_notes for delete to authenticated
   using (public.dc_crm_can_view_lead(lead_id)
-    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_is_crm_admin())));
+    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('leads', 'delete')) = 'all'));
 
 -- dc_lead_follow_ups
-create policy "CRM read lead follow ups" on public.dc_lead_follow_ups for select to authenticated
+create policy "Team read lead follow ups" on public.dc_lead_follow_ups for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM write lead follow ups" on public.dc_lead_follow_ups for all to authenticated
+create policy "Team write lead follow ups" on public.dc_lead_follow_ups for all to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_tasks
-create policy "CRM read lead tasks" on public.dc_lead_tasks for select to authenticated
+create policy "Team read lead tasks" on public.dc_lead_tasks for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM write lead tasks" on public.dc_lead_tasks for all to authenticated
+create policy "Team write lead tasks" on public.dc_lead_tasks for all to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_meetings
-create policy "CRM read lead meetings" on public.dc_lead_meetings for select to authenticated
+create policy "Team read lead meetings" on public.dc_lead_meetings for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM write lead meetings" on public.dc_lead_meetings for all to authenticated
+create policy "Team write lead meetings" on public.dc_lead_meetings for all to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_calls
-create policy "CRM read lead calls" on public.dc_lead_calls for select to authenticated
+create policy "Team read lead calls" on public.dc_lead_calls for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
-create policy "CRM write lead calls" on public.dc_lead_calls for all to authenticated
+create policy "Team write lead calls" on public.dc_lead_calls for all to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_stage_history
-create policy "CRM read stage history" on public.dc_lead_stage_history for select to authenticated
+create policy "Team read stage history" on public.dc_lead_stage_history for select to authenticated
   using (public.dc_crm_can_view_lead(lead_id));
 
 -- dc_assignment_rules
-create policy "CRM managers read assignment rules" on public.dc_assignment_rules for select to authenticated
-  using ((select public.dc_is_crm_manager()));
-create policy "Admins manage assignment rules" on public.dc_assignment_rules for all to authenticated
-  using ((select public.dc_is_crm_admin()));
+create policy "Team read assignment rules" on public.dc_assignment_rules for select to authenticated
+  using ((select public.dc_permission('crmSettings', 'read')) is not null);
+create policy "Team change assignment rules" on public.dc_assignment_rules for all to authenticated
+  using ((select public.dc_permission('crmSettings', 'update')) is not null);
 
 -- dc_crm_picklists
 create policy "Team read crm picklists" on public.dc_crm_picklists for select to authenticated
   using ((select public.dc_is_team_profile()));
-create policy "Admins manage crm picklists" on public.dc_crm_picklists for all to authenticated
-  using ((select public.dc_is_crm_admin()));
+create policy "Team change crm picklists" on public.dc_crm_picklists for all to authenticated
+  using ((select public.dc_permission('crmSettings', 'update')) is not null);
 
 -- dc_crm_settings
 create policy "Team read crm settings" on public.dc_crm_settings for select to authenticated
   using ((select public.dc_is_team_profile()));
-create policy "Admins update crm settings" on public.dc_crm_settings for update to authenticated
-  using ((select public.dc_is_crm_admin()));
+create policy "Team update crm settings" on public.dc_crm_settings for update to authenticated
+  using ((select public.dc_permission('crmSettings', 'update')) is not null);
 
 -- dc_crm_saved_views
 create policy "Users manage own saved views" on public.dc_crm_saved_views for all to authenticated
@@ -364,8 +442,10 @@ create policy "Users manage own crm preferences" on public.dc_crm_user_preferenc
 -- dc_growth_ad_accounts
 create policy "Growth ad accounts client read" on public.dc_growth_ad_accounts for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
-create policy "Growth ad accounts team all" on public.dc_growth_ad_accounts for all to authenticated
-  using ((select public.dc_is_delivery_team()));
+create policy "Growth ad accounts team read" on public.dc_growth_ad_accounts for select to authenticated
+  using ((select public.dc_permission('results', 'read')) is not null);
+create policy "Growth ad accounts team connect" on public.dc_growth_ad_accounts for all to authenticated
+  using ((select public.dc_permission('results', 'create')) is not null);
 
 -- dc_growth_adsets
 create policy "Growth ad adsets by account" on public.dc_growth_adsets for all to authenticated
@@ -392,15 +472,17 @@ create policy "Read benchmarks" on public.dc_growth_benchmarks for select to aut
   using (ad_account_id in (select id from public.dc_growth_ad_accounts));
 create policy "Propose benchmarks" on public.dc_growth_benchmarks for insert to authenticated
   with check (ad_account_id in (select id from public.dc_growth_ad_accounts)
-    and (status = 'pending' or (select public.dc_current_team_role()) in ('admin', 'manager')));
-create policy "Managers change benchmarks" on public.dc_growth_benchmarks for update to authenticated
-  using ((select public.dc_current_team_role()) in ('admin', 'manager'));
+    and (status = 'pending' or (select public.dc_permission('results', 'update')) is not null));
+create policy "Team decide on benchmarks" on public.dc_growth_benchmarks for update to authenticated
+  using ((select public.dc_permission('results', 'update')) is not null);
 
 -- dc_growth_organic_accounts
 create policy "Growth organic accounts client read" on public.dc_growth_organic_accounts for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
-create policy "Growth organic accounts team all" on public.dc_growth_organic_accounts for all to authenticated
-  using ((select public.dc_is_delivery_team()));
+create policy "Growth organic accounts team read" on public.dc_growth_organic_accounts for select to authenticated
+  using ((select public.dc_permission('results', 'read')) is not null);
+create policy "Growth organic accounts team connect" on public.dc_growth_organic_accounts for all to authenticated
+  using ((select public.dc_permission('results', 'create')) is not null);
 
 -- dc_growth_organic_profiles
 create policy "Growth organic profiles by account" on public.dc_growth_organic_profiles for all to authenticated
@@ -420,26 +502,27 @@ create policy "Team read own notifications" on public.dc_notifications for selec
     and case
       when task_id is not null then public.dc_can_see_task(task_id)
       when lead_id is not null then public.dc_crm_can_view_lead(lead_id)
-      when production_plan_id is not null then
-        (select public.dc_current_team_role()) = 'admin' or production_plan_id in (select public.dc_my_plan_ids())
-      when shoot_booking_id is not null then (select public.dc_is_delivery_team())
-      else (select public.dc_is_crm_user())
+      when production_plan_id is not null then production_plan_id in (select id from public.dc_production_plans)
+      when shoot_booking_id is not null then (select public.dc_permission('shoots', 'read')) is not null
+      else (select public.dc_permission('leads', 'read')) is not null
     end);
 create policy "Team mark own notifications as read" on public.dc_notifications for update to authenticated
   using (recipient_id = (select public.dc_current_team_member_id()));
 
 -- dc_audit_log
-create policy "CRM read audit log" on public.dc_audit_log for select to authenticated
-  using ((select public.dc_is_crm_admin())
+create policy "Team read audit log" on public.dc_audit_log for select to authenticated
+  using ((select public.dc_permission('auditLog', 'read')) is not null
     or (entity_type = 'lead' and public.dc_crm_can_view_lead(entity_id))
-    or (entity_type = 'client' and (select public.dc_current_team_role()) in ('manager', 'sales_manager')));
-create policy "CRM insert own audit rows" on public.dc_audit_log for insert to authenticated
-  with check ((select public.dc_is_crm_user())
+    or (entity_type = 'client' and ((select public.dc_permission('clients', 'read')) = 'all' or (select public.dc_permission('leads', 'read')) = 'all'
+      or ((select public.dc_permission('clients', 'read')) = 'own' and entity_id in (select id from public.dc_clients)))));
+create policy "Team insert own audit rows" on public.dc_audit_log for insert to authenticated
+  with check ((select public.dc_permission('leads', 'read')) is not null
     and actor_id = (select public.dc_current_team_member_id())
     and entity_type in ('lead_import', 'lead_export', 'lead_bulk'));
 
 -- The policies above decide per row. This lets a signed-in person reach the tables at all
 grant select, insert, update, delete on
+  public.dc_roles,
   public.dc_team_members,
   public.dc_clients,
   public.dc_profiles,
@@ -501,6 +584,7 @@ revoke execute on function
   public.dc_can_edit_task_checklist,
   public.dc_can_manage_task_people,
   public.dc_can_see_task,
+  public.dc_check_post_project,
   public.dc_client_can_access_task,
   public.dc_clients_audit,
   public.dc_convert_lead_to_client,
@@ -514,9 +598,10 @@ revoke execute on function
   public.dc_crm_merge_leads,
   public.dc_crm_phone_digits,
   public.dc_crm_pick_owner,
+  public.dc_crm_reaches_lead,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
-  public.dc_current_team_role,
+  public.dc_fetch_admins,
   public.dc_fetch_shared_production_plan,
   public.dc_fetch_shared_project,
   public.dc_fetch_shoot_busy_slots,
@@ -530,15 +615,11 @@ revoke execute on function
   public.dc_handle_team_member_portal_link,
   public.dc_handle_updated_at,
   public.dc_inherit_task_project,
-  public.dc_is_crm_admin,
-  public.dc_is_crm_manager,
-  public.dc_is_crm_user,
-  public.dc_is_delivery_team,
+  public.dc_is_admin,
   public.dc_is_linked_to_task,
-  public.dc_is_shoot_booking_editor,
   public.dc_is_task_assignee,
-  public.dc_is_task_manager,
   public.dc_is_team_profile,
+  public.dc_keep_one_admin,
   public.dc_lead_activity_after_write,
   public.dc_lead_activity_before_write,
   public.dc_lead_follow_ups_before_write,
@@ -548,7 +629,10 @@ revoke execute on function
   public.dc_link_profile_by_email,
   public.dc_log_task_field_changes,
   public.dc_manages_task_project,
+  public.dc_member_permission,
   public.dc_move_child_tasks,
+  public.dc_my_client_ids,
+  public.dc_my_lead_ids,
   public.dc_my_plan_ids,
   public.dc_my_project_ids,
   public.dc_notify_assignee,
@@ -561,6 +645,8 @@ revoke execute on function
   public.dc_notify_plan_role,
   public.dc_notify_shoot,
   public.dc_notify_task_status,
+  public.dc_permission,
+  public.dc_set_created_by,
   public.dc_set_task_completed_at,
   public.submit_website_lead,
   public.dc_task_add_dependency,
@@ -587,25 +673,24 @@ grant execute on function
   public.dc_crm_merge_leads,
   public.dc_crm_phone_digits,
   public.dc_crm_pick_owner,
+  public.dc_crm_reaches_lead,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
-  public.dc_current_team_role,
+  public.dc_fetch_admins,
   public.dc_fetch_shared_production_plan,
   public.dc_fetch_shared_project,
   public.dc_fetch_shoot_busy_slots,
-  public.dc_is_crm_admin,
-  public.dc_is_crm_manager,
-  public.dc_is_crm_user,
-  public.dc_is_delivery_team,
+  public.dc_is_admin,
   public.dc_is_linked_to_task,
-  public.dc_is_shoot_booking_editor,
   public.dc_is_task_assignee,
-  public.dc_is_task_manager,
   public.dc_is_team_profile,
   public.dc_link_profile_by_email,
   public.dc_manages_task_project,
+  public.dc_my_client_ids,
+  public.dc_my_lead_ids,
   public.dc_my_plan_ids,
   public.dc_my_project_ids,
+  public.dc_permission,
   public.submit_website_lead,
   public.dc_task_add_dependency,
   public.dc_task_bulk,

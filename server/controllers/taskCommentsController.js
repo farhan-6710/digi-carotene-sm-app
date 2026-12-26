@@ -79,7 +79,7 @@ export async function createTaskComment(req, res) {
   res.status(201).json(data);
 }
 
-// Update the text and the mentions of a comment. Row level security allows one's own, and any for admins and managers
+// Update the text and the mentions of a comment. Row level security allows one's own, and any for who may update all tasks
 export async function updateTaskComment(req, res) {
   const problem = findProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });

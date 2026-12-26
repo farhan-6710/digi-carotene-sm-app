@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
+import { can } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
 const COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,
@@ -25,7 +26,7 @@ async function getNames(supabase, rows, { type, table, column }) {
   return data.map((record) => [record.id, record[column]]);
 }
 
-// Get one page of who changed what, newest first. Admins only.
+// Get one page of who changed what, newest first, for who has that permission.
 // Filters: ?actor=, ?entity=, ?action=, ?from= and ?to=. The first page is ?page=0
 export async function getAuditLog(req, res) {
   const { actor, from, to } = req.query;
@@ -33,7 +34,9 @@ export async function getAuditLog(req, res) {
   if ((from && !isDate(from)) || (to && !isDate(to))) return res.status(400).json({ error: "Pick a valid date." });
 
   const member = await getTeamMember(res.locals);
-  if (member?.team_role !== "admin") return res.status(403).json({ error: "Only admins can open the audit log." });
+  if (!can(member, "auditLog.read")) {
+    return res.status(403).json({ error: "You don't have permission to open the audit log." });
+  }
 
   // Count first: Supabase answers a page past the end with an error, so show the last page instead.
   // It asks for one row too, because a count without rows would hide why a filter was refused

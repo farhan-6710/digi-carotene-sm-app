@@ -12,7 +12,7 @@ const PROGRESS_COLUMNS =
   "id, manager_approval, shoot_incharge_approval, client_approval, shoot_completed, moved_to_post_id";
 
 // Get the user's own plans with how far their contents are, latest shoot first. ?client_id= gets those of one client.
-// Row level security picks them: all for an admin, for others those they manage, shoot or work on,
+// Row level security picks them: every one, or those they manage, shoot, work on or created,
 // and for a client their own
 export async function getProductionPlans(req, res) {
   const { client_id } = req.query;

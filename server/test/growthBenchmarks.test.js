@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000a1";
@@ -13,7 +14,7 @@ const ACTIVATE = `PATCH ${TABLE}?id`;
 const callsTo = (calls, start) => calls.filter((call) => `${call.method} ${call.path}`.startsWith(start));
 const writesOf = (calls) => calls.filter((call) => call.method !== "GET").map((call) => call.body.status);
 
-const asRole = (team_role) => ({ "/rest/v1/dc_profiles": [200, { team_members: team_role ? { id: "m1", team_role } : null }] });
+const asRole = (role) => ({ "/rest/v1/dc_profiles": [200, { team_members: role ? memberWith("m1", role) : null }] });
 const saved = {
   "/rest/v1/dc_growth_ad_accounts": [200, { id: ACCOUNT }],
   "/rest/v1/dc_growth_campaign_daily_metrics": [200, { campaign_id: "c1" }],
@@ -66,7 +67,7 @@ describe("reading benchmarks", () => {
 });
 
 describe("saving a benchmark", () => {
-  test.each(["sm_executive", null])("of a %s waits for approval, whatever the browser says", async (role) => {
+  test.each(["SM Executive", null])("of a %s waits for approval, whatever the browser says", async (role) => {
     const calls = fakeSupabase({ ...asRole(role), ...saved });
     const answer = await create({ ...manual, status: "active" });
     expect(answer.json()).toEqual({ status: "pending" });
@@ -74,7 +75,7 @@ describe("saving a benchmark", () => {
     expect(callsTo(calls, "PATCH")).toHaveLength(0);
   });
 
-  test.each(["admin", "manager"])("of a %s retires the old one and becomes active", async (role) => {
+  test.each(["Admin", "Manager"])("of a %s retires the old one and becomes active", async (role) => {
     const calls = fakeSupabase({ ...asRole(role), ...saved });
     expect((await create(manual)).json()).toEqual({ status: "active" });
     expect(writesOf(calls)).toEqual(["pending", "superseded", "active"]);
@@ -84,7 +85,7 @@ describe("saving a benchmark", () => {
   });
 
   test("fills in the empty values, and takes the campaign from the database", async () => {
-    const calls = fakeSupabase({ ...asRole("sm_executive"), ...saved });
+    const calls = fakeSupabase({ ...asRole("SM Executive"), ...saved });
     await create({ ...manual, campaign_id: "other" });
     expect(callsTo(calls, "POST")[0].body).toMatchObject({
       ad_account_id: ACCOUNT, level: "campaign", item_id: "c1", campaign_id: "c1", method: null, locked_kpis: [],
@@ -93,7 +94,7 @@ describe("saving a benchmark", () => {
   });
 
   test("an automatic one stores its periods as ranges", async () => {
-    const calls = fakeSupabase({ ...asRole("sm_executive"), ...saved });
+    const calls = fakeSupabase({ ...asRole("SM Executive"), ...saved });
     await create(auto);
     expect(callsTo(calls, "POST")[0].body).toMatchObject({
       method: "top3", window_days: 7, best_windows: ["[2026-10-12,2026-10-19)"], auto_advance: true,
@@ -101,7 +102,7 @@ describe("saving a benchmark", () => {
   });
 
   test("an ad set keeps the campaign it belongs to", async () => {
-    const calls = fakeSupabase({ ...asRole("sm_executive"), ...saved });
+    const calls = fakeSupabase({ ...asRole("SM Executive"), ...saved });
     await create({ ...manual, level: "adset", item_id: "s1" });
     expect(callsTo(calls, "POST")[0].body).toMatchObject({ level: "adset", item_id: "s1", campaign_id: "c9" });
   });
@@ -115,7 +116,7 @@ describe("saving a benchmark", () => {
   });
 
   test("wrong values are refused before the old benchmark is touched", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved });
     const wrong = [
       { ...manual, ad_account_id: "mine" }, { ...manual, level: "ad" }, { ...manual, item_id: " " }, { ...manual, mode: "magic" },
       { ...manual, reason: " " }, { ...manual, method: "top3" }, { ...manual, values: {} }, { ...manual, values: null },
@@ -132,13 +133,13 @@ describe("saving a benchmark", () => {
   });
 
   test("when the database refuses the new one, the old one stays active", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved, [`POST ${TABLE}`]: [403, { code: "42501", message: "no" }] });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved, [`POST ${TABLE}`]: [403, { code: "42501", message: "no" }] });
     expect((await create(manual)).statusCode).toBeGreaterThanOrEqual(400);
     expect(callsTo(calls, "PATCH")).toHaveLength(0);
   });
 
   test("when the last step fails, the message says what is active now", async () => {
-    fakeSupabase({ ...asRole("admin"), ...saved, [ACTIVATE]: [500, { code: "XX000", message: "secret" }] });
+    fakeSupabase({ ...asRole("Admin"), ...saved, [ACTIVATE]: [500, { code: "XX000", message: "secret" }] });
     const answer = await create(manual);
     expect(answer.statusCode).toBe(409);
     expect(answer.json().error).toBe(
@@ -147,13 +148,13 @@ describe("saving a benchmark", () => {
   });
 
   test("when the old one can't be retired, the new one is not made active", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved, [RETIRE]: [500, { code: "XX000", message: "secret" }] });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved, [RETIRE]: [500, { code: "XX000", message: "secret" }] });
     expect((await create(manual)).json().error).toContain("The old benchmark could not be retired");
     expect(callsTo(calls, ACTIVATE)).toHaveLength(0);
   });
 
   test("two at once: only one becomes active, and the other hears why", async () => {
-    fakeSupabase({ ...asRole("admin"), ...saved, [RETIRE]: [200, []], [ACTIVATE]: [409, { code: "23505", message: "duplicate" }] });
+    fakeSupabase({ ...asRole("Admin"), ...saved, [RETIRE]: [200, []], [ACTIVATE]: [409, { code: "23505", message: "duplicate" }] });
     expect((await create(manual)).json().error).toContain("Someone else activated another benchmark");
   });
 });
@@ -162,7 +163,7 @@ describe("approving and rejecting", () => {
   const review = (status, level = "campaign") => send("PUT", `/growth/benchmarks/${ID}/status`, { token, body: { level, status } });
   const waiting = { [`GET ${TABLE}`]: [200, { id: ID, status: "pending", ad_account_id: ACCOUNT, level: "campaign", item_id: "c1" }] };
 
-  test.each(["sm_executive", null])("a %s may not do it", async (role) => {
+  test.each(["SM Executive", null])("a %s may not do it", async (role) => {
     const calls = fakeSupabase({ ...asRole(role), ...saved, ...waiting });
     expect((await review("active")).statusCode).toBe(403);
     expect((await review("rejected")).statusCode).toBe(403);
@@ -170,7 +171,7 @@ describe("approving and rejecting", () => {
   });
 
   test("approving retires the active one of the same campaign", async () => {
-    const calls = fakeSupabase({ ...asRole("manager"), ...saved, ...waiting });
+    const calls = fakeSupabase({ ...asRole("Manager"), ...saved, ...waiting });
     expect((await review("active")).json()).toEqual({ status: "active" });
     expect(writesOf(calls)).toEqual(["superseded", "active"]);
     expect(params(callsTo(calls, RETIRE)[0]).get("item_id")).toBe("eq.c1");
@@ -178,14 +179,14 @@ describe("approving and rejecting", () => {
   });
 
   test("rejecting leaves the active one alone", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved, ...waiting });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved, ...waiting });
     expect((await review("rejected")).json()).toEqual({ status: "rejected" });
     expect(writesOf(calls)).toEqual(["rejected"]);
     expect(params(callsTo(calls, ACTIVATE)[0]).get("status")).toBe("eq.pending");
   });
 
   test("one that no longer waits is not changed, and the message says so", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved, [`GET ${TABLE}`]: [200, { id: ID, status: "active" }] });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved, [`GET ${TABLE}`]: [200, { id: ID, status: "active" }] });
     for (const status of ["active", "rejected"]) {
       const answer = await review(status);
       expect([answer.statusCode, answer.json().error]).toEqual([409, "This benchmark is no longer waiting for approval."]);
@@ -193,13 +194,13 @@ describe("approving and rejecting", () => {
     expect(callsTo(calls, "PATCH")).toHaveLength(0);
 
     // Someone else was a moment faster
-    fakeSupabase({ ...asRole("admin"), ...saved, ...waiting, [RETIRE]: [200, []], [ACTIVATE]: [200, []] });
+    fakeSupabase({ ...asRole("Admin"), ...saved, ...waiting, [RETIRE]: [200, []], [ACTIVATE]: [200, []] });
     expect((await review("active")).statusCode).toBe(409);
     expect((await review("rejected")).statusCode).toBe(409);
   });
 
   test("a missing one is a 404, and another status is refused", async () => {
-    fakeSupabase({ ...asRole("admin"), [`GET ${TABLE}`]: [200, []] });
+    fakeSupabase({ ...asRole("Admin"), [`GET ${TABLE}`]: [200, []] });
     expect((await review("active")).statusCode).toBe(404);
     expect((await review("superseded")).statusCode).toBe(400);
     expect((await review("active", "ad")).statusCode).toBe(400);
@@ -210,7 +211,7 @@ describe("dismissing 'New best'", () => {
   const dismiss = () => send("PUT", `/growth/benchmarks/${ID}/new-best-dismissal`, { token, body: { level: "campaign" } });
 
   test("hides it for 14 days, only on the active benchmark", async () => {
-    const calls = fakeSupabase({ ...asRole("admin"), ...saved });
+    const calls = fakeSupabase({ ...asRole("Admin"), ...saved });
     expect((await dismiss()).statusCode).toBe(200);
     const [call] = callsTo(calls, "PATCH");
     const inTwoWeeks = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -219,10 +220,10 @@ describe("dismissing 'New best'", () => {
   });
 
   test("only an admin or a manager may do it, and a retired benchmark is a 404", async () => {
-    const calls = fakeSupabase({ ...asRole("sm_executive"), ...saved });
+    const calls = fakeSupabase({ ...asRole("SM Executive"), ...saved });
     expect((await dismiss()).statusCode).toBe(403);
     expect(callsTo(calls, "PATCH")).toHaveLength(0);
-    fakeSupabase({ ...asRole("admin"), [ACTIVATE]: [200, []] });
+    fakeSupabase({ ...asRole("Admin"), [ACTIVATE]: [200, []] });
     expect((await dismiss()).statusCode).toBe(404);
   });
 });

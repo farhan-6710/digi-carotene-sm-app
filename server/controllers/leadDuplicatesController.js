@@ -25,7 +25,7 @@ export async function findLeadDuplicates(req, res) {
 
 // Merge another lead into this one: { survivor_id, other_id, fields }. The other lead is deleted, and its notes,
 // calls and history move over. An empty field keeps what the surviving lead has.
-// The database lets only admins and sales managers do this
+// The database lets only those who may assign leads do this
 export async function mergeLeads(req, res) {
   const { survivor_id, other_id, fields } = req.body;
   if (!isId(survivor_id) || !isId(other_id)) return res.status(400).json({ error: "Pick a lead to merge with." });

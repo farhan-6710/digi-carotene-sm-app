@@ -9,7 +9,7 @@ const [PLAN, OTHER_PLAN, CLIENT, MANAGER, INCHARGE, ASHA, ADMIN, BOSS] = [
 
 const PLANS = "/rest/v1/dc_production_plans";
 const TEAM = "/rest/v1/dc_production_plan_team_members";
-const MEMBERS = "/rest/v1/dc_team_members";
+const ADMINS = "/rest/v1/rpc/dc_fetch_admins";
 
 const FORM = {
   client_id: CLIENT,
@@ -26,7 +26,7 @@ const FORM = {
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const callsTo = (calls, path) => calls.filter((call) => call.path.startsWith(path));
-const writes = (calls) => calls.filter((call) => call.method !== "GET");
+const writes = (calls) => calls.filter((call) => call.method !== "GET" && !call.path.startsWith(ADMINS));
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
@@ -70,7 +70,7 @@ describe("reading plans", () => {
 
 describe("saving a plan", () => {
   test("saves the cleaned values", async () => {
-    const calls = fakeSupabase({ [`POST ${PLANS}`]: [201, { id: PLAN }], [MEMBERS]: [200, []], [TEAM]: [200, []] });
+    const calls = fakeSupabase({ [`POST ${PLANS}`]: [201, { id: PLAN }], [ADMINS]: [200, []], [TEAM]: [200, []] });
     const res = await send("POST", "/production-plans", { token, body: { ...FORM, share_token: "x" } });
     expect([res.statusCode, res.json()]).toEqual([201, { id: PLAN }]);
     expect(writes(calls)[0].body).toEqual({ ...FORM, plan_name: "July shoot", plan_description: null });
@@ -99,7 +99,7 @@ describe("saving a plan", () => {
   test("puts every admin on the team, brings back one who left, and ends the seat of one with another role", async () => {
     const calls = fakeSupabase({
       [`PATCH ${PLANS}`]: [200, [{ id: PLAN }]],
-      [MEMBERS]: [200, [{ id: ADMIN }, { id: BOSS }, { id: MANAGER }]],
+      [ADMINS]: [200, [{ id: ADMIN }, { id: BOSS }, { id: MANAGER }]],
       [`GET ${TEAM}`]: [
         200,
         [
@@ -120,7 +120,7 @@ describe("saving a plan", () => {
   test("changes nobody when the admins are already right", async () => {
     const calls = fakeSupabase({
       [`PATCH ${PLANS}`]: [200, [{ id: PLAN }]],
-      [MEMBERS]: [200, [{ id: ADMIN }, { id: MANAGER }]],
+      [ADMINS]: [200, [{ id: ADMIN }, { id: MANAGER }]],
       [TEAM]: [200, [{ id: "seat", member_id: ADMIN, ended_at: null }]],
     });
     await send("PUT", `/production-plans/${PLAN}`, { token, body: FORM });

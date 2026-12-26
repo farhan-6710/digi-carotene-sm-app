@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
-import { endProjectTeam, isOwnProject, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { getReachableProjectIds } from "../lib/ownProjects";
+import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/smProjectColumns";
 import { io } from "../lib/socket";
@@ -7,7 +8,7 @@ import { io } from "../lib/socket";
 const TEAM_TABLE = "dc_sm_project_team_members";
 const COLUMNS = `id, project_name, client_id, socials, manager_id, start_date, eta_date, is_active,
   committed_single_posts, committed_carousels, committed_reels, committed_stories, committed_videos,
-  created_at, updated_at, clients:dc_clients ( id, client_name ), team_members:manager_id ( id, member_name, team_role ),
+  created_by, created_at, updated_at, clients:dc_clients ( id, client_name ), team_members:manager_id ( id, member_name ),
   team:${TEAM_TABLE} ( member_id )`;
 
 const NOT_FOUND = { error: "Project not found." };
@@ -15,21 +16,21 @@ const NOT_FOUND = { error: "Project not found." };
 // Projects with their active team
 const selectProjects = (supabase) => supabase.from("dc_sm_projects").select(COLUMNS).is("team.ended_at", null);
 
-// Get the user's own projects: all for an admin, else those they manage or work on.
+// Get the user's own projects: every one for who may read all, else those they manage, work on or created.
 // ?client_id= gets the projects of one client, and ?all=true every project the user may open
 export async function getProjects(req, res) {
   const { client_id, all } = req.query;
   if (client_id !== undefined && !isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
 
-  const query = selectProjects(res.locals.supabase).order("project_name");
+  const { supabase } = res.locals;
+  const query = selectProjects(supabase).order("project_name");
   if (client_id) query.eq("client_id", client_id);
+  if (!client_id && all !== "true") {
+    const ids = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
+    if (ids) query.in("id", ids);
+  }
   const { data } = await query.throwOnError();
-  const projects = data.map(withTeamMemberIds);
-  if (client_id || all === "true") return res.json(projects);
-
-  const member = await getTeamMember(res.locals);
-  if (!member) return res.json([]);
-  res.json(member.team_role === "admin" ? projects : projects.filter((project) => isOwnProject(project, member.id)));
+  res.json(data.map(withTeamMemberIds));
 }
 
 // Get one project
@@ -79,7 +80,7 @@ export async function updateProject(req, res) {
   res.json({ success: true });
 }
 
-// Update only the social links. An SM executive may change nothing else
+// Update only the social links, for who has the permission for these but not for the rest of a project
 export async function updateProjectSocials(req, res) {
   const { socials } = req.body;
   const problem = findSocialsProblem(socials);
