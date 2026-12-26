@@ -8,7 +8,7 @@ const [ME, TASK, SUBTASK, ITEM] = ["a1", "b1", "b2", "c1"].map(id);
 const ITEMS = "/rest/v1/dc_task_checklist_items";
 const PROFILES = "/rest/v1/dc_profiles";
 const me = { [PROFILES]: [200, { team_member_id: ME }] };
-const saved = { ...me, [ITEMS]: [200, [{ id: ITEM }]] };
+const saved = { ...me, [ITEMS]: [200, [{ id: ITEM, sort_order: 3 }]] };
 const nothingChanged = { ...me, [ITEMS]: [200, []] };
 
 const token = await makeToken();
@@ -31,35 +31,34 @@ test("every address needs a login", async () => {
 test("the items of a task come in their order", async () => {
   const calls = fakeSupabase({ [ITEMS]: [200, [{ id: ITEM }]] });
   expect((await send("GET", `/tasks/${TASK}/checklist`, { token })).json()).toEqual([{ id: ITEM }]);
-  expect(calls.at(-1).path).toContain(`task_id=eq.${TASK}&order=sort_order.asc`);
+  expect(calls.at(-1).path).toContain(`task_id=eq.${TASK}&order=sort_order.asc%2Ccreated_at.asc`);
 });
 
 describe("adding an item", () => {
-  test("belongs to the signed-in member, whatever the request says", async () => {
+  test("is the last one and belongs to the signed-in member, whatever the request says", async () => {
     const calls = fakeSupabase(saved);
     const body = { title: "  Call  ", sort_order: 1024, created_by: SUBTASK, done_by: SUBTASK, is_done: true };
     expect((await add(body)).statusCode).toBe(201);
     expect(find(calls, "POST", ITEMS)[0].body).toEqual({
-      task_id: TASK, title: "Call", sort_order: 1024, created_by: ME,
+      task_id: TASK, title: "Call", sort_order: 4, created_by: ME,
     });
   });
 
   test("only a teammate can", async () => {
     fakeSupabase({ [PROFILES]: [200, { team_member_id: null }] });
-    expect((await add({ title: "Call", sort_order: 1 })).statusCode).toBe(403);
+    expect((await add({ title: "Call" })).statusCode).toBe(403);
   });
 
   test("when the database refuses, the answer says so in plain words", async () => {
     fakeSupabase({ ...me, [ITEMS]: [403, { code: "42501", message: "row-level security", details: null }] });
-    const res = await add({ title: "Call", sort_order: 1 });
+    const res = await add({ title: "Call" });
     expect([res.statusCode, res.json().error]).toEqual([403, "You don't have permission to do that."]);
   });
 
   test.each([
-    [{ sort_order: 1 }, "Enter a title."],
+    [{}, "Enter a title."],
     [{ title: "   " }, "Enter a title."],
     [{ title: "x".repeat(301) }, "An item can have at most 300 characters."],
-    [{ title: "Call", sort_order: "1" }, "The request is not valid."],
   ])("refuses %j", async (body, error) => {
     const calls = fakeSupabase(saved);
     const res = await add(body);
@@ -83,14 +82,13 @@ describe("changing an item", () => {
     expect(unticked).toEqual({ is_done: false, done_by: null, done_at: null });
   });
 
-  test("renaming and moving change nothing else", async () => {
+  test("renaming changes nothing else", async () => {
     const calls = fakeSupabase(saved);
     await change({ title: " New " });
-    await change({ sort_order: 12.5 });
-    expect(find(calls, "PATCH", ITEMS).map((call) => call.body)).toEqual([{ title: "New" }, { sort_order: 12.5 }]);
+    expect(find(calls, "PATCH", ITEMS).map((call) => call.body)).toEqual([{ title: "New" }]);
   });
 
-  test.each([[{}], [{ title: "" }], [{ is_done: "yes" }], [{ sort_order: null }]])("refuses %j", async (body) => {
+  test.each([[{}], [{ title: "" }], [{ is_done: "yes" }], [{ sort_order: 1 }]])("refuses %j", async (body) => {
     fakeSupabase(saved);
     expect((await change(body)).statusCode).toBe(400);
   });

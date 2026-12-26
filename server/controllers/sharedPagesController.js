@@ -37,7 +37,7 @@ export async function getSharedProject(req, res) {
   });
 }
 
-// Get the production plan of a share link with its contents, oldest first
+// Get the production plan of a share link with its contents, in their order
 export async function getSharedPlan(req, res) {
   const { data } = await guestSupabase
     .rpc("dc_fetch_shared_production_plan", { p_token: req.params.token })

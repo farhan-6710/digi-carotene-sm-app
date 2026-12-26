@@ -1,5 +1,6 @@
 import { isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
+import { saveOrder } from "../lib/sortOrder";
 
 const TABLE = "dc_crm_picklists";
 const TYPES = ["source", "industry", "service", "city", "lost_reason"];
@@ -78,21 +79,7 @@ export async function updatePicklistOrder(req, res) {
   if (!TYPES.includes(type)) return res.status(400).json(PICK_LIST);
   if (!isIdList(ids)) return res.status(400).json({ error: "The request is not valid." });
 
-  const { supabase } = res.locals;
-  const { data: items } = await supabase.from(TABLE).select("id, sort_order").eq("type", type).throwOnError();
-  if (items.length !== ids.length || !items.every((item) => ids.includes(item.id))) {
-    return res.status(409).json({ error: "This list has changed. Reload the page and try again." });
-  }
-
-  // Save only the values that got another place
-  const moved = items
-    .map(({ id, sort_order }) => ({ id, old_order: sort_order, sort_order: ids.indexOf(id) + 1 }))
-    .filter((item) => item.old_order !== item.sort_order);
-  const answers = await Promise.all(
-    moved.map(({ id, sort_order }) =>
-      supabase.from(TABLE).update({ sort_order }).eq("id", id).select("id").throwOnError(),
-    ),
-  );
-  if (answers.some(({ data }) => !data.length)) return res.status(404).json(NOT_FOUND);
+  const problem = await saveOrder(res.locals.supabase, TABLE, { type }, ids);
+  if (problem) return res.status(problem.status).json({ error: problem.error });
   res.json({ success: true });
 }

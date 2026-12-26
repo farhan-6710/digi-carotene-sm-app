@@ -69,7 +69,7 @@ describe("saving the CRM settings", () => {
       ["Every stage needs a label.", { stage_config: withStage(2, { label: " " }) }],
       [probability, { stage_config: withStage(2, { probability: 101 }) }],
       [probability, { stage_config: withStage(2, { probability: 1.5 }) }],
-      ["Pick for every stage if it is on the board.", { stage_config: withStage(2, { visible: "yes" }) }],
+      ["Pick for every stage if it shows on the Leads board.", { stage_config: withStage(2, { visible: "yes" }) }],
       ["Default next-step offset must be 0–30 days.", { follow_up_offset_days: 31 }],
       ["Default next-step offset must be 0–30 days.", { follow_up_offset_days: null }],
       ["No-answer attempts must be 1–10.", { no_answer_nudge_attempts: 0 }],

@@ -26,12 +26,17 @@ const writes = (calls) => calls.filter((call) => call.method !== "GET" && !call.
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 describe("creating content", () => {
-  test("saves the cleaned values, and never as completed or moved", async () => {
-    const calls = fakeSupabase({ [ITEMS]: [201, { id: ITEM }], [PLANS]: [200, [{ id: PLAN }]] });
+  test("saves the cleaned values at the end of the plan, and never as completed or moved", async () => {
+    const calls = fakeSupabase({
+      [`GET ${ITEMS}`]: [200, [{ sort_order: 2 }]],
+      [ITEMS]: [201, { id: ITEM }],
+      [PLANS]: [200, [{ id: PLAN }]],
+    });
     const body = { item_name: " Hook ", script: "", socials: [], shoot_completed: true, moved_to_post_id: POST };
     expect((await send("POST", `/production-plans/${PLAN}/contents`, { token, body })).statusCode).toBe(201);
     expect(writes(calls)[0].body).toEqual({
       production_plan_id: PLAN,
+      sort_order: 3,
       item_name: "Hook",
       script: null,
       socials: null,

@@ -1,3 +1,4 @@
+import { isId, isIdList } from "../lib/checkId";
 import { PLAN_NOT_FOUND } from "../lib/planColumns";
 import {
   CONTENT_COLUMNS,
@@ -8,8 +9,9 @@ import {
   toContentColumns,
 } from "../lib/planContentColumns";
 import { io } from "../lib/socket";
+import { getNextPlace, saveOrder } from "../lib/sortOrder";
 
-// Add content to a plan. New content is never completed or moved to a post yet
+// Add content at the end of a plan. New content is never completed or moved to a post yet
 export async function createPlanContent(req, res) {
   const problem = findContentProblem({ ...req.body, item_name: req.body.item_name ?? "" });
   if (problem) return res.status(400).json({ error: problem });
@@ -19,9 +21,10 @@ export async function createPlanContent(req, res) {
   const { data: plan } = await supabase.from("dc_production_plans").select("id").eq("id", id).maybeSingle().throwOnError();
   if (!plan) return res.status(404).json(PLAN_NOT_FOUND);
 
+  const sort_order = await getNextPlace(supabase, CONTENT_TABLE, { production_plan_id: id });
   const { data } = await supabase
     .from(CONTENT_TABLE)
-    .insert({ production_plan_id: id, ...toContentColumns(req.body) })
+    .insert({ production_plan_id: id, sort_order, ...toContentColumns(req.body) })
     .select(CONTENT_COLUMNS)
     .single()
     .throwOnError();
@@ -56,6 +59,17 @@ export async function updatePlanContent(req, res) {
   if (!data) return res.status(404).json(CONTENT_NOT_FOUND);
   io.emit("notifications-changed");
   res.json(data);
+}
+
+// Save the order of the contents of a plan: { plan_id, ids }, with the id of every content in its new place.
+// The database checks who may change the contents
+export async function updatePlanContentOrder(req, res) {
+  const { plan_id, ids } = req.body;
+  if (!isId(plan_id) || !isIdList(ids)) return res.status(400).json({ error: "The request is not valid." });
+
+  const problem = await saveOrder(res.locals.supabase, CONTENT_TABLE, { production_plan_id: plan_id }, ids);
+  if (problem) return res.status(problem.status).json({ error: problem.error });
+  res.json({ success: true });
 }
 
 // Delete content. A post that was made from it stays

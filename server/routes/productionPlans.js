@@ -2,7 +2,12 @@ import { Router } from "express";
 
 import { movePlanContentToPost } from "../controllers/movePlanContentController";
 import { createPlanAssignment, endPlanAssignment } from "../controllers/planAssignmentsController";
-import { createPlanContent, deletePlanContent, updatePlanContent } from "../controllers/planContentsController";
+import {
+  createPlanContent,
+  deletePlanContent,
+  updatePlanContent,
+  updatePlanContentOrder,
+} from "../controllers/planContentsController";
 import {
   createProductionPlan,
   deleteProductionPlan,
@@ -27,8 +32,9 @@ router.post("/:id/share-link", createPlanShareLink);
 router.delete("/:id", deleteProductionPlan);
 router.delete("/", deleteProductionPlans);
 
-// The contents of a plan
+// The contents of a plan. "order" is a fixed word, so it comes before :id
 router.post("/:id/contents", createPlanContent);
+router.put("/contents/order", updatePlanContentOrder);
 router.put("/contents/:id", updatePlanContent);
 router.delete("/contents/:id", deletePlanContent);
 router.post("/contents/:id/post", movePlanContentToPost);

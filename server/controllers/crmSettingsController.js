@@ -18,7 +18,7 @@ function findStagesProblem(stages) {
   if (!stages.every((stage) => isBetween(stage.probability, 0, 100))) {
     return "Win % must be a whole number from 0 to 100.";
   }
-  if (!stages.every((stage) => typeof stage.visible === "boolean")) return "Pick for every stage if it is on the board.";
+  if (!stages.every((stage) => typeof stage.visible === "boolean")) return "Pick for every stage if it shows on the Leads board.";
   return null;
 }
 

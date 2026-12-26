@@ -55,10 +55,10 @@ describe("reading plans", () => {
     expect((await send("GET", "/production-plans?client_id=x", { token })).statusCode).toBe(400);
   });
 
-  test("one plan comes with its contents, oldest first", async () => {
+  test("one plan comes with its contents, in their order", async () => {
     const calls = fakeSupabase({ [PLANS]: [200, [{ id: PLAN, contents: [] }]] });
     expect((await send("GET", `/production-plans/${PLAN}`, { token })).json()).toEqual({ id: PLAN, contents: [] });
-    expect(params(callsTo(calls, PLANS)[0]).get("contents.order")).toBe("created_at.asc");
+    expect(params(callsTo(calls, PLANS)[0]).get("contents.order")).toBe("sort_order.asc,created_at.asc");
   });
 
   test("a plan that is gone or not theirs is a 404", async () => {

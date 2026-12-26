@@ -3,12 +3,11 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const PICKLISTS = "/rest/v1/dc_crm_picklists";
-const [A, B, C] = ["a", "b", "c"].map((letter) => `6f1c1d5e-0000-4000-8000-0000000000${letter}1`);
+const A = "6f1c1d5e-0000-4000-8000-0000000000a1";
 
 const token = await makeToken();
 const add = (body) => send("POST", "/crm-picklists", { token, body });
 const update = (body) => send("PUT", `/crm-picklists/${A}`, { token, body });
-const saveOrder = (body) => send("PUT", "/crm-picklists/order", { token, body });
 const writes = (calls) => calls.filter((call) => call.method !== "GET");
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
@@ -92,31 +91,5 @@ describe("changing a value", () => {
     fakeSupabase({ [PICKLISTS]: [200, []] });
     expect((await update({ active: true })).statusCode).toBe(404);
     expect((await update({ category: "inbound" })).statusCode).toBe(404);
-  });
-});
-
-describe("the order of a list", () => {
-  const items = [{ id: A, sort_order: 1 }, { id: B, sort_order: 2 }, { id: C, sort_order: 3 }];
-
-  test("is saved in one request, only for the values that moved", async () => {
-    const calls = fakeSupabase({ [`GET ${PICKLISTS}`]: [200, items], [`PATCH ${PICKLISTS}`]: [200, [{ id: A }]] });
-    expect((await saveOrder({ type: "city", ids: [A, C, B] })).statusCode).toBe(200);
-    const saved = writes(calls).map(({ path, body }) => [new URL(path, "http://x").searchParams.get("id"), body]);
-    expect(saved).toEqual([[`eq.${B}`, { sort_order: 3 }], [`eq.${C}`, { sort_order: 2 }]]);
-  });
-
-  test("must have every value of the list once", async () => {
-    const calls = fakeSupabase({ [`GET ${PICKLISTS}`]: [200, items] });
-    for (const ids of [[A, B], [A, B, B], [A, B, C, C]]) {
-      expect((await saveOrder({ type: "city", ids })).statusCode).toBe(409);
-    }
-    expect((await saveOrder({ type: "city", ids: ["a"] })).statusCode).toBe(400);
-    expect((await saveOrder({ type: "x", ids: [A] })).statusCode).toBe(400);
-    expect(writes(calls)).toHaveLength(0);
-  });
-
-  test("is an error for someone who may not change it", async () => {
-    fakeSupabase({ [`GET ${PICKLISTS}`]: [200, items], [`PATCH ${PICKLISTS}`]: [200, []] });
-    expect((await saveOrder({ type: "city", ids: [B, A, C] })).statusCode).toBe(404);
   });
 });

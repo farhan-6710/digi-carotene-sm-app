@@ -27,12 +27,13 @@ export async function getProductionPlans(req, res) {
   res.json(await getAllRows(query));
 }
 
-// Get one plan with its contents, oldest first
+// Get one plan with its contents, in their order
 export async function getProductionPlan(req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)
     .select(`${PLAN_COLUMNS}, contents:${CONTENT_TABLE} ( ${CONTENT_COLUMNS} )`)
     .eq("id", req.params.id)
+    .order("sort_order", { referencedTable: "contents" })
     .order("created_at", { referencedTable: "contents" })
     .maybeSingle()
     .throwOnError();

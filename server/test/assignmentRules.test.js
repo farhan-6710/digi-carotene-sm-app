@@ -10,7 +10,6 @@ const RULE = {
   conditions: { sources: ["meta_ads"], campaign: " diwali ", cities: [], services: [] },
   strategy: "round_robin",
   member_ids: [RAVI, SITA],
-  priority: 2,
   active: true,
 };
 const SAVED = { ...RULE, name: "Meta Ads", conditions: { ...RULE.conditions, campaign: "diwali" } };
@@ -22,15 +21,16 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 test("the rules come in the order in which the database checks them", async () => {
   const calls = fakeSupabase({ [RULES]: [200, []] });
   await send("GET", "/assignment-rules", { token });
-  expect(new URL(calls[0].path, "http://x").searchParams.get("order")).toBe("priority.asc,created_at.asc");
+  expect(new URL(calls[0].path, "http://x").searchParams.get("order")).toBe("sort_order.asc,created_at.asc");
 });
 
-test("saving a rule never writes whose turn it is", async () => {
-  const calls = fakeSupabase({ [RULES]: [200, [{ id: ID }]] });
-  const body = { ...RULE, id: RAVI, rr_pointer: 0 };
+test("a new rule is the last one, and saving a rule never writes whose turn it is or its place", async () => {
+  const calls = fakeSupabase({ [RULES]: [200, [{ id: ID, sort_order: 4 }]] });
+  const body = { ...RULE, id: RAVI, rr_pointer: 0, sort_order: 1 };
   expect((await send("POST", "/assignment-rules", { token, body })).statusCode).toBe(201);
   expect((await send("PUT", `/assignment-rules/${ID}`, { token, body })).statusCode).toBe(200);
-  expect(calls.map((call) => call.body)).toEqual([SAVED, SAVED]);
+  const saved = calls.filter((call) => call.method !== "GET").map((call) => call.body);
+  expect(saved).toEqual([{ ...SAVED, sort_order: 5 }, SAVED]);
 });
 
 test("the switch changes only whether the rule is on", async () => {
@@ -50,8 +50,6 @@ test("a rule with values that are not valid is refused before asking the databas
     ["Pick at least one member.", { member_ids: [] }],
     ["Pick at least one member.", { member_ids: ["ravi"] }],
     ["A fixed rule assigns to exactly one member.", { strategy: "fixed" }],
-    ["Priority must be a whole number.", { priority: 1.5 }],
-    ["Priority must be a whole number.", { priority: null }],
     ["Pick active or not.", { active: "yes" }],
   ];
   for (const [error, values] of problems) {
