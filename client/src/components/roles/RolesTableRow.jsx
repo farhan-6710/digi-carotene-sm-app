@@ -21,7 +21,7 @@ export function RolesTableRow({ role, gridClass, onEdit, onDelete }) {
           </Link>
         )}
       </div>
-      <div className="text-muted-foreground">
+      <div className="text-muted-foreground max-md:basis-full!">
         {describeRole(role)}
         {role.is_admin ? " This role always stays as it is." : null}
       </div>

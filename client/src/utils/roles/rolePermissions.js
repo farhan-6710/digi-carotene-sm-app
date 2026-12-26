@@ -22,6 +22,9 @@ export function cleanPermissions(permissions) {
   );
 }
 
+// Between two screens. The first space never breaks, so no line starts with a dot
+const DOT = "\u00a0· ";
+
 // What a role opens, in one or two short sentences: "Opens Dashboard · Shoots. Own work only: Tasks · Projects."
 export function describeRole({ is_admin, permissions }) {
   if (is_admin) return "May see and change everything.";
@@ -33,7 +36,7 @@ export function describeRole({ is_admin, permissions }) {
 
   if (all.length === SCREENS.length) return "Opens every screen.";
   if (all.length + own.length === 0) return "Opens nothing yet.";
-  return [all.length > 0 && `Opens ${all.join(" · ")}.`, own.length > 0 && `Own work only: ${own.join(" · ")}.`]
+  return [all.length > 0 && `Opens ${all.join(DOT)}.`, own.length > 0 && `Own work only: ${own.join(DOT)}.`]
     .filter(Boolean)
     .join(" ");
 }

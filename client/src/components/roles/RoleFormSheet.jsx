@@ -39,7 +39,11 @@ export function RoleFormSheet({ role, onClose }) {
   return (
     <FormSheet
       title={role ? "Edit role" : "Add role"}
-      description={role ? "A change applies at once to everyone with this role." : "Everything is on. Turn off what this role should not see."}
+      description={
+        role
+          ? "A change applies at once to everyone with this role."
+          : "A new role starts with everything on. Turn off what it should not see."
+      }
       hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
       isSaving={isSaving}
       canSave={Boolean(form.name.trim())}

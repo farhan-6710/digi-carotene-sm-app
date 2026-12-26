@@ -25,7 +25,7 @@ export function RoleScreenFields({ screen, allowed, onChange }) {
           ) : null}
           {otherActions.map((action) => (
             <div key={action.id}>
-              <label className="flex min-h-9 cursor-pointer items-center gap-2.5">
+              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 sm:min-h-9">
                 <Checkbox
                   checked={Boolean(allowed[action.id])}
                   onCheckedChange={(isOn) => changeAction(action.id, isOn ? "all" : undefined)}

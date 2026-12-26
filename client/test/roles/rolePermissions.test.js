@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { SCREENS } from "@/constants/shared/permissions";
 import { allowAllScreens, allowEverything, cleanPermissions, describeRole } from "@/utils/roles/rolePermissions";
 
-const describe = (permissions) => describeRole({ is_admin: false, permissions });
+const describe = (permissions) => describeRole({ is_admin: false, permissions }).replaceAll("\u00a0", " ");
 
 test("a new role may do everything on every screen", () => {
   const permissions = allowAllScreens();
