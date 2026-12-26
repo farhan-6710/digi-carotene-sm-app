@@ -18,8 +18,8 @@ import { updateAssignmentRuleStatus } from "@/services/crm/assignmentRulesServic
 import { describeRuleConditions } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// One assignment rule: its priority, conditions, members and the on/off switch
-export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete }) {
+// One assignment rule: its place, conditions, members and the on/off switch. number: 1 is checked first
+export function AssignmentRuleRow({ rule, number, readOnly, members, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const { picklistLabel } = useCrmConfig();
   const memberNames = rule.member_ids.map(
@@ -37,10 +37,10 @@ export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete })
   });
 
   return (
-    <li className="flex items-start justify-between gap-3 py-3">
+    <div className="flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]">
         <p className="font-medium">
-          <span className="mr-2 text-muted-foreground tabular-nums">{rule.priority}.</span>
+          <span className="mr-2 text-muted-foreground tabular-nums">{number}.</span>
           {rule.name}
         </p>
         <p className="text-xs text-muted-foreground">{describeRuleConditions(rule, picklistLabel)}</p>
@@ -76,6 +76,6 @@ export function AssignmentRuleRow({ rule, readOnly, members, onEdit, onDelete })
           </DropdownMenu>
         </div>
       )}
-    </li>
+    </div>
   );
 }

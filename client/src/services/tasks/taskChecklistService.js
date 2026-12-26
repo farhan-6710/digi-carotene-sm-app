@@ -11,7 +11,7 @@ export async function fetchChecklist(taskId) {
   return res.data;
 }
 
-// Add an item. data: { title, sort_order }
+// Add an item at the end. data: { title }
 export async function createChecklistItem(taskId, data) {
   const res = await axios({
     url: `${API_URL.CREATE_CHECKLIST_ITEM.url}/${taskId}/checklist`,
@@ -21,11 +21,21 @@ export async function createChecklistItem(taskId, data) {
   return res.data;
 }
 
-// Rename, tick or move an item. data: { title, is_done, sort_order }. Only what is in data changes
+// Rename or tick an item. data: { title, is_done }. Only what is in data changes
 export async function updateChecklistItem(id, data) {
   const res = await axios({
     url: `${API_URL.UPDATE_CHECKLIST_ITEM.url}/${id}`,
     method: API_URL.UPDATE_CHECKLIST_ITEM.type,
+    data,
+  });
+  return res.data;
+}
+
+// Save the order of the member's own items of a task: { task_id, ids }
+export async function updateChecklistOrder(data) {
+  const res = await axios({
+    url: API_URL.UPDATE_CHECKLIST_ORDER.url,
+    method: API_URL.UPDATE_CHECKLIST_ORDER.type,
     data,
   });
   return res.data;

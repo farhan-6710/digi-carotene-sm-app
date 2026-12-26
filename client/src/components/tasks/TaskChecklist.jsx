@@ -7,16 +7,16 @@ import { ChecklistItemRow } from "@/components/tasks/ChecklistItemRow";
 import { DeleteChecklistItemDialog } from "@/components/tasks/DeleteChecklistItemDialog";
 import { NewChecklistItemInput } from "@/components/tasks/NewChecklistItemInput";
 import { SectionCard } from "@/components/shared/SectionCard";
+import { SortableList } from "@/components/shared/SortableList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { UPDATE_CHECKLIST_ITEM } from "@/constants/tasks/checklist";
-import { fetchChecklist, updateChecklistItem } from "@/services/tasks/taskChecklistService";
+import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
+import { fetchChecklist, updateChecklistItem, updateChecklistOrder } from "@/services/tasks/taskChecklistService";
 import { showToast } from "@/utils/shared/showToast";
-import { checklistProgress, nextSortOrder, orderForDrop, sortChecklist } from "@/utils/tasks/checklistOrder";
 
 // The private checklist of one person on a task: add, tick, rename, drag to another place, delete, turn into a subtask
 export function TaskChecklist({ task, canEdit }) {
   const queryClient = useQueryClient();
-  const [dragId, setDragId] = useState(null);
   const [toDelete, setToDelete] = useState(null);
 
   // Fetch the items using the tasks API
@@ -24,8 +24,13 @@ export function TaskChecklist({ task, canEdit }) {
     queryKey: QUERY_KEYS.TASK_CHECKLIST(task.id),
     queryFn: () => fetchChecklist(task.id),
   });
-  const items = sortChecklist(checklistQuery.data ?? []);
-  const progress = checklistProgress(items);
+  const items = checklistQuery.data ?? [];
+  const doneCount = items.filter((item) => item.is_done).length;
+  const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
+    items,
+    saveIds: (ids) => updateChecklistOrder({ task_id: task.id, ids }),
+    queryKey: QUERY_KEYS.TASK_CHECKLIST(task.id),
+  });
 
   // Save an item. Several can save at the same time, and each of their rows shows a spinner
   const updateMutation = useMutation({
@@ -39,46 +44,40 @@ export function TaskChecklist({ task, canEdit }) {
     select: (mutation) => mutation.state.variables.id,
   });
 
-  // The dragged item takes the place of the one it was dropped on
-  function dropOn(targetId) {
-    const sort_order = orderForDrop(items, dragId, targetId);
-    if (sort_order !== null) updateMutation.mutate({ id: dragId, data: { sort_order } });
-    setDragId(null);
-  }
-
   if (!canEdit && checklistQuery.isSuccess && items.length === 0) return null;
 
   return (
     <SectionCard
       title="My checklist"
-      count={progress.total > 0 ? `${progress.done} of ${progress.total} done` : undefined}
+      count={items.length > 0 ? `${doneCount} of ${items.length} done` : undefined}
       description="Only you see it."
     >
       {checklistQuery.isError ? (
         <ErrorBanner message={checklistQuery.error.message} onRetry={() => void checklistQuery.refetch()} />
       ) : null}
       {canEdit && checklistQuery.data ? (
-        <NewChecklistItemInput taskId={task.id} sortOrder={nextSortOrder(items)} />
+        <NewChecklistItemInput taskId={task.id} />
       ) : null}
       {checklistQuery.isPending ? <RowsSkeleton rows={2} /> : null}
       {items.length > 0 ? (
-        <ul className="divide-y">
-          {items.map((item) => (
+        <SortableList
+          items={sortedItems}
+          getLabel={(item) => item.title}
+          canSort={canEdit}
+          disabled={isSavingOrder}
+          onSort={saveOrder}
+          rowClassName="py-1.5"
+          renderRow={(item) => (
             <ChecklistItemRow
-              key={item.id}
               item={item}
               taskId={task.id}
               canEdit={canEdit}
-              isDragging={dragId === item.id}
               isSaving={savingIds.includes(item.id)}
               onChange={(data) => updateMutation.mutate({ id: item.id, data })}
               onDelete={() => setToDelete(item)}
-              onDragStart={() => setDragId(item.id)}
-              onDragEnd={() => setDragId(null)}
-              onDropOn={() => dropOn(item.id)}
             />
-          ))}
-        </ul>
+          )}
+        />
       ) : null}
       <DeleteChecklistItemDialog item={toDelete} taskId={task.id} onClose={() => setToDelete(null)} />
     </SectionCard>

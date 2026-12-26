@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Add content to a production plan
+// Add content at the end of a production plan
 export async function createPlanContent(planId, data) {
   const res = await axios({
     url: `${API_URL.CREATE_PLAN_CONTENT.url}/${planId}/contents`,
@@ -17,6 +17,16 @@ export async function updatePlanContent(id, data) {
   const res = await axios({
     url: `${API_URL.UPDATE_PLAN_CONTENT.url}/${id}`,
     method: API_URL.UPDATE_PLAN_CONTENT.type,
+    data,
+  });
+  return res.data;
+}
+
+// Save the order of the contents of a plan: { plan_id, ids }
+export async function updatePlanContentOrder(data) {
+  const res = await axios({
+    url: API_URL.UPDATE_PLAN_CONTENT_ORDER.url,
+    method: API_URL.UPDATE_PLAN_CONTENT_ORDER.type,
     data,
   });
   return res.data;

@@ -5,19 +5,28 @@ import { PlanContentsFilter } from "@/components/production-plans/PlanContentsFi
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { PagedList } from "@/components/shared/PagedList";
+import { SortableList } from "@/components/shared/SortableList";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
+import { updatePlanContentOrder } from "@/services/production-plans/planContentsService";
 import { filterContents } from "@/utils/production-plans/contentStatus";
 
 // The contents of a plan, for the team, the client and a guest, filtered by whose turn it is.
+// Who may edit the contents can drag them into another order.
 // onAddContent: adds a content, for the team.
 // onOpen: gets the clicked content and the contents that are in the list
 export function ProductionPlanContentsList({ plan, contents, access, onAddContent, onOpen }) {
   const [show, setShow] = useUrlParam(CONTENTS_SHOW_PARAM, "all", CONTENTS_SHOW_VALUES);
-  const shown = filterContents(contents, show);
+  const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
+    items: contents,
+    saveIds: (ids) => updatePlanContentOrder({ plan_id: plan.id, ids }),
+    queryKey: QUERY_KEYS.PRODUCTION_PLAN(plan.id),
+  });
+  const shown = filterContents(sortedItems, show);
 
   return (
     <FadeIn as="section" className="overflow-hidden raised-card">
@@ -42,16 +51,20 @@ export function ProductionPlanContentsList({ plan, contents, access, onAddConten
             action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
           />
         ) : (
-          <PagedList
+          <SortableList
             as="ol"
-            rows={shown}
-            resetKey={show}
+            items={shown}
+            getLabel={(content) => content.item_name}
+            // With a filter, the neighbours in the whole list are not on the screen
+            canSort={access.canEditContents && show === "all"}
+            disabled={isSavingOrder}
+            onSort={saveOrder}
+            rowClassName="px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5"
             renderRow={(content) => (
               <ContentRow
-                key={content.id}
                 content={content}
                 plan={plan}
-                number={contents.indexOf(content) + 1}
+                number={sortedItems.indexOf(content) + 1}
                 access={access}
                 onOpen={() => onOpen(content, shown)}
               />

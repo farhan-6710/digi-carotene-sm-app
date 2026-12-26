@@ -9,12 +9,13 @@ import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm/settings/DeleteAssignmentRuleDialog";
 import { FallbackOwnerField } from "@/components/crm/settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { SortableList } from "@/components/shared/SortableList";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { fetchAssignmentRules } from "@/services/crm/assignmentRulesService";
+import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
+import { fetchAssignmentRules, updateAssignmentRuleOrder } from "@/services/crm/assignmentRulesService";
 
 // Who gets a new lead: the rules in the order they are checked, and the owner when none matches
 export function AssignmentRulesCard({ readOnly }) {
@@ -26,6 +27,11 @@ export function AssignmentRulesCard({ readOnly }) {
   // Fetch the rules using the assignment rules API
   const rulesQuery = useQuery({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES, queryFn: fetchAssignmentRules });
   const rules = rulesQuery.data ?? [];
+  const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
+    items: rules,
+    saveIds: (ids) => updateAssignmentRuleOrder({ ids }),
+    queryKey: QUERY_KEYS.ASSIGNMENT_RULES,
+  });
   const isLoading = rulesQuery.isPending || members.isLoading;
   const error = rulesQuery.error?.message ?? members.error;
 
@@ -47,7 +53,7 @@ export function AssignmentRulesCard({ readOnly }) {
   return (
     <CrmSettingsCard
       title="Assignment rules"
-      description="Who gets a new lead without an owner, for example from an import. The first rule that fits decides."
+      description="Who gets a new lead without an owner, for example from an import. The rules are checked from top to bottom, and the first that fits decides."
       actions={
         readOnly ? null : (
           <Button type="button" size="sm" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
@@ -69,12 +75,16 @@ export function AssignmentRulesCard({ readOnly }) {
           {readOnly ? "" : " Add a rule to share leads by source, campaign, city or service."}
         </p>
       ) : (
-        <PagedList
-          rows={rules}
-          renderRow={(rule) => (
+        <SortableList
+          items={sortedItems}
+          getLabel={(rule) => rule.name}
+          canSort={!readOnly}
+          disabled={isSavingOrder}
+          onSort={saveOrder}
+          renderRow={(rule, index) => (
             <AssignmentRuleRow
-              key={rule.id}
               rule={rule}
+              number={index + 1}
               readOnly={readOnly}
               members={members.members}
               onEdit={() => openForm(rule)}
@@ -88,7 +98,6 @@ export function AssignmentRulesCard({ readOnly }) {
         {isFormOpen ? (
           <AssignmentRuleFormSheet
             rule={editingRule}
-            newPriority={Math.max(0, ...rules.map((rule) => rule.priority)) + 1}
             memberOptions={ownerOptions}
             onClose={() => setIsFormOpen(false)}
           />

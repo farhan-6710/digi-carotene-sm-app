@@ -3,12 +3,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
 import { PipelineStageRow } from "@/components/crm/settings/PipelineStageRow";
 import { SaveSettingsButtons } from "@/components/crm/settings/SaveSettingsButtons";
+import { SortableList } from "@/components/shared/SortableList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateCrmSettings } from "@/services/crm/crmSettingsService";
-import { moveItem } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The stages of the pipeline: their name, order, win chance and whether they are on the board.
+// The stages of the pipeline: their name, order, win chance and whether they are columns of the Leads board.
 // stages: with the changes that are not saved yet. onChange(null) goes back to the saved ones
 export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onChange }) {
   const queryClient = useQueryClient();
@@ -32,7 +32,7 @@ export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onCh
   return (
     <CrmSettingsCard
       title="Pipeline stages"
-      description="The win chance decides the likely value of open leads. A stage that is off the board keeps its leads: you still see them in the list."
+      description="The win chance decides the likely value of open leads. Every stage with “Show on Leads board” is a column there. Switched off, its leads stay in the Leads list."
       actions={
         readOnly ? null : (
           <SaveSettingsButtons
@@ -44,20 +44,22 @@ export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onCh
         )
       }
     >
-      <ul className="divide-y">
-        {stages.map((stage, index) => (
+      <SortableList
+        items={stages}
+        getId={(stage) => stage.key}
+        getLabel={(stage) => stage.label}
+        canSort={!readOnly}
+        disabled={saveMutation.isPending}
+        onSort={onChange}
+        renderRow={(stage) => (
           <PipelineStageRow
-            key={stage.key}
             stage={stage}
-            isFirst={index === 0}
-            isLast={index === stages.length - 1}
             readOnly={readOnly}
             disabled={saveMutation.isPending}
             onChange={(change) => changeStage(stage.key, change)}
-            onMove={(direction) => onChange(moveItem(stages, index, direction))}
           />
-        ))}
-      </ul>
+        )}
+      />
     </CrmSettingsCard>
   );
 }

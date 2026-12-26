@@ -29,7 +29,7 @@ export function ContentRow({ content, plan, number, access, onOpen }) {
   const isRejectedNow = !access.isClient && isOpen && isRejected(content);
 
   return (
-    <li className="relative flex gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">
+    <div className="relative flex gap-3">
       <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{number}</span>
       <div className="flex min-w-0 flex-1 flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -57,6 +57,6 @@ export function ContentRow({ content, plan, number, access, onOpen }) {
           ) : null}
         </div>
       </div>
-    </li>
+    </div>
   );
 }

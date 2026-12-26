@@ -8,7 +8,7 @@ export async function fetchAssignmentRules() {
   return res.data;
 }
 
-// Add a rule
+// Add a rule. It is checked last
 export async function createAssignmentRule(data) {
   const res = await axios({
     url: API_URL.CREATE_ASSIGNMENT_RULE.url,
@@ -23,6 +23,16 @@ export async function updateAssignmentRule(id, data) {
   const res = await axios({
     url: `${API_URL.UPDATE_ASSIGNMENT_RULE.url}/${id}`,
     method: API_URL.UPDATE_ASSIGNMENT_RULE.type,
+    data,
+  });
+  return res.data;
+}
+
+// Save the order in which the rules are checked: { ids }
+export async function updateAssignmentRuleOrder(data) {
+  const res = await axios({
+    url: API_URL.UPDATE_ASSIGNMENT_RULE_ORDER.url,
+    method: API_URL.UPDATE_ASSIGNMENT_RULE_ORDER.type,
     data,
   });
   return res.data;

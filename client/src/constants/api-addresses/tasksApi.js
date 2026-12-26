@@ -18,6 +18,7 @@ export const TASKS_API = {
   GET_CHECKLIST: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
   CREATE_CHECKLIST_ITEM: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
   UPDATE_CHECKLIST_ITEM: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.PUT },
+  UPDATE_CHECKLIST_ORDER: { url: `${BASE}/task-checklist-items/order`, type: REQUEST_TYPE.PUT },
   DELETE_CHECKLIST_ITEM: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.DELETE },
   TURN_ITEM_INTO_SUBTASK: { url: `${BASE}/task-checklist-items`, type: REQUEST_TYPE.POST },
 

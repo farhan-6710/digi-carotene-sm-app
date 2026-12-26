@@ -4,23 +4,9 @@ import {
   describeRuleConditions,
   emptyRuleFormValues,
   formValuesToRule,
-  moveItem,
   ruleToFormValues,
   toFollowUpDefaults,
 } from "@/utils/crm/crmSettingsUtils";
-
-describe("moveItem", () => {
-  it("moves one item and leaves the first list alone", () => {
-    const list = ["a", "b", "c"];
-    expect(moveItem(list, 1, -1)).toEqual(["b", "a", "c"]);
-    expect(list).toEqual(["a", "b", "c"]);
-  });
-
-  it("changes nothing past the first or last place", () => {
-    expect(moveItem(["a", "b"], 0, -1)).toEqual(["a", "b"]);
-    expect(moveItem(["a", "b"], 1, 1)).toEqual(["a", "b"]);
-  });
-});
 
 describe("toFollowUpDefaults", () => {
   it("sends only the changed numbers, so nobody else's change is overwritten", () => {
@@ -39,7 +25,6 @@ describe("the form of an assignment rule", () => {
     conditions: { sources: ["meta"], campaign: "diwali", cities: [], services: [] },
     strategy: "fixed",
     member_ids: ["1"],
-    priority: 2,
     active: false,
   };
 
@@ -51,9 +36,9 @@ describe("the form of an assignment rule", () => {
     expect(ruleToFormValues({ ...rule, conditions: {} })).toMatchObject({ sources: [], campaign: "", cities: [] });
   });
 
-  it("sends an empty priority as null, and every picked member, so the server can refuse them", () => {
-    const values = { ...emptyRuleFormValues(3), strategy: "fixed", memberIds: ["1", "2"], priority: "" };
-    expect(formValuesToRule(values)).toMatchObject({ priority: null, member_ids: ["1", "2"] });
+  it("sends every picked member, so the server can refuse them", () => {
+    const values = { ...emptyRuleFormValues(), strategy: "fixed", memberIds: ["1", "2"] };
+    expect(formValuesToRule(values)).toMatchObject({ member_ids: ["1", "2"] });
   });
 });
 

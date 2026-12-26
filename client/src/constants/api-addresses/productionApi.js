@@ -10,6 +10,7 @@ export const PRODUCTION_API = {
   DELETE_PRODUCTION_PLAN: { url: `${BASE}/production-plans`, type: REQUEST_TYPE.DELETE },
   CREATE_PLAN_CONTENT: { url: `${BASE}/production-plans`, type: REQUEST_TYPE.POST },
   UPDATE_PLAN_CONTENT: { url: `${BASE}/production-plans/contents`, type: REQUEST_TYPE.PUT },
+  UPDATE_PLAN_CONTENT_ORDER: { url: `${BASE}/production-plans/contents/order`, type: REQUEST_TYPE.PUT },
   DELETE_PLAN_CONTENT: { url: `${BASE}/production-plans/contents`, type: REQUEST_TYPE.DELETE },
   MOVE_PLAN_CONTENT_TO_POST: { url: `${BASE}/production-plans/contents`, type: REQUEST_TYPE.POST },
   GET_TEAM_MEMBER_PLANS: { url: `${BASE}/team-members`, type: REQUEST_TYPE.GET },

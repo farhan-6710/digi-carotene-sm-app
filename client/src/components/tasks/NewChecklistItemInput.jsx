@@ -9,14 +9,14 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createChecklistItem } from "@/services/tasks/taskChecklistService";
 import { showToast } from "@/utils/shared/showToast";
 
-// Adds an item at the end of the checklist. sortOrder: the place after the last item
-export function NewChecklistItemInput({ taskId, sortOrder }) {
+// Adds an item at the end of the checklist
+export function NewChecklistItemInput({ taskId }) {
   const queryClient = useQueryClient();
   const [title, setTitle] = useState("");
 
   // Add the item using the tasks API. A failure keeps the text
   const addMutation = useMutation({
-    mutationFn: () => createChecklistItem(taskId, { title: title.trim(), sort_order: sortOrder }),
+    mutationFn: () => createChecklistItem(taskId, { title: title.trim() }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASK_CHECKLIST(taskId) });
       setTitle("");

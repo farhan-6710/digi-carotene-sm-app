@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Ellipsis, GripVertical, ListTree, Trash2 } from "lucide-react";
+import { Ellipsis, ListTree, Trash2 } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
@@ -8,16 +8,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { CHECKLIST_DRAG_TYPE } from "@/constants/tasks/checklist";
 import { cn } from "@/lib/utils";
 import { turnItemIntoSubtask } from "@/services/tasks/taskChecklistService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
-// One item of the checklist. Click the text to rename it, drag the row to move it. onChange: saves { title } or { is_done }
-export function ChecklistItemRow({
-  item, taskId, canEdit, isDragging, isSaving, onChange, onDelete, onDragStart, onDragEnd, onDropOn,
-}) {
+// One item of the checklist. Click the text to rename it. onChange: saves { title } or { is_done }
+export function ChecklistItemRow({ item, taskId, canEdit, isSaving, onChange, onDelete }) {
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState(null);
 
@@ -44,23 +41,7 @@ export function ChecklistItemRow({
   }
 
   return (
-    <li
-      draggable={canChange && draft === null}
-      onDragStart={(event) => {
-        event.dataTransfer.setData(CHECKLIST_DRAG_TYPE, item.id);
-        event.dataTransfer.effectAllowed = "move";
-        onDragStart();
-      }}
-      onDragEnd={onDragEnd}
-      onDragOver={(event) => (canChange ? event.preventDefault() : undefined)}
-      onDrop={(event) => {
-        event.preventDefault();
-        onDropOn();
-      }}
-      aria-busy={isBusy}
-      className={cn("flex items-center gap-3 py-1.5", (isDragging || isBusy) && "opacity-60")}
-    >
-      {canEdit ? <GripVertical className="-mr-1 hidden size-4 shrink-0 cursor-grab text-muted-foreground sm:block" aria-hidden /> : null}
+    <div aria-busy={isBusy} className={cn("flex items-center gap-3", isBusy && "opacity-60")}>
       {isBusy ? (
         <span role="status" aria-label="Saving" className="flex size-4 shrink-0 items-center justify-center"><LoadingSpinner size="sm" /></span>
       ) : (
@@ -103,6 +84,6 @@ export function ChecklistItemRow({
           </DropdownMenuContent>
         </DropdownMenu>
       ) : null}
-    </li>
+    </div>
   );
 }

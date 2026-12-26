@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@aejkatappaja/phantom-ui": "1.6.1",
+    "@dnd-kit/dom": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
     "@fontsource/merriweather": "^5.3.1",
     "@fontsource/ovo": "^5.3.1",
     "@react-pdf/renderer": "^4.9.0",

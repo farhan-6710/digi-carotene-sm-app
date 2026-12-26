@@ -13,6 +13,7 @@ export const CRM_API = {
   GET_ASSIGNMENT_RULES: { url: `${BASE}/assignment-rules`, type: REQUEST_TYPE.GET },
   CREATE_ASSIGNMENT_RULE: { url: `${BASE}/assignment-rules`, type: REQUEST_TYPE.POST },
   UPDATE_ASSIGNMENT_RULE: { url: `${BASE}/assignment-rules`, type: REQUEST_TYPE.PUT },
+  UPDATE_ASSIGNMENT_RULE_ORDER: { url: `${BASE}/assignment-rules/order`, type: REQUEST_TYPE.PUT },
   UPDATE_ASSIGNMENT_RULE_STATUS: { url: `${BASE}/assignment-rules`, type: REQUEST_TYPE.PUT },
   DELETE_ASSIGNMENT_RULE: { url: `${BASE}/assignment-rules`, type: REQUEST_TYPE.DELETE },
 

@@ -1,14 +1,5 @@
-// A copy of the list with one item moved one step up (-1) or down (+1)
-export function moveItem(items, index, direction) {
-  const target = index + direction;
-  if (target < 0 || target >= items.length) return items;
-  const next = [...items];
-  [next[index], next[target]] = [next[target], next[index]];
-  return next;
-}
-
 // The fields of the form for a new rule
-export function emptyRuleFormValues(priority) {
+export function emptyRuleFormValues() {
   return {
     name: "",
     sources: [],
@@ -17,7 +8,6 @@ export function emptyRuleFormValues(priority) {
     services: [],
     strategy: "round_robin",
     memberIds: [],
-    priority: String(priority),
     active: true,
   };
 }
@@ -32,13 +22,9 @@ export function ruleToFormValues(rule) {
     services: rule.conditions.services ?? [],
     strategy: rule.strategy,
     memberIds: rule.member_ids,
-    priority: String(rule.priority),
     active: rule.active,
   };
 }
-
-// An empty number field is null, never 0, so the server asks for a number
-const toNumber = (text) => (text.trim() === "" ? null : Number(text));
 
 // The rule as the server saves it
 export function formValuesToRule(values) {
@@ -52,7 +38,6 @@ export function formValuesToRule(values) {
     },
     strategy: values.strategy,
     member_ids: values.memberIds,
-    priority: toNumber(values.priority),
     active: values.active,
   };
 }
@@ -74,6 +59,9 @@ export function describeRuleConditions(rule, picklistLabel) {
 // Whether a typed number differs from the saved one
 export const hasChangedDefaults = (draft, settings) =>
   Object.entries(draft).some(([name, text]) => text !== String(settings[name]));
+
+// An empty number field is null, never 0, so the server asks for a number
+const toNumber = (text) => (text.trim() === "" ? null : Number(text));
 
 // The follow-up numbers that were changed, as the server saves them
 export function toFollowUpDefaults(draft) {
