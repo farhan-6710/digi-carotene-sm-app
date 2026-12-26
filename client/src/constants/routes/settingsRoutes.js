@@ -5,3 +5,4 @@ export const GENERAL_SETTINGS_PATH = `${SETTINGS_PATH}/general`;
 export const CRM_SETTINGS_PATH = `${SETTINGS_PATH}/crm`;
 export const CONNECTED_ACCOUNTS_PATH = `${SETTINGS_PATH}/connected-accounts`;
 export const AUDIT_LOG_PATH = `${SETTINGS_PATH}/audit-log`;
+export const ROLES_SETTINGS_PATH = `${SETTINGS_PATH}/roles`;

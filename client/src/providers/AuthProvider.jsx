@@ -78,6 +78,7 @@ export function AuthProvider({ children }) {
       profile,
       role: profile?.role ?? null,
       teamRole,
+      access: profile?.access ?? null,
       clientId: profile?.client_id ?? null,
       teamMemberId: profile?.team_member_id ?? null,
       isTeam: hasTeamPortalAccess(profile),
