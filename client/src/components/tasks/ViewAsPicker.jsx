@@ -3,7 +3,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 
-// Admins and managers: whose tasks My Tasks shows
+// For who may read all tasks: whose tasks My Tasks shows
 export function ViewAsPicker({ value, selfId, onChange }) {
   const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
   const names = new Map(members.items.map((member) => [member.id, member.member_name]));

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermission } from "@/hooks/shared/usePermission";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { updateTaskStatus } from "@/services/tasks/tasksService";
-import { isAdminOrManagerRole, isAdminRole } from "@/utils/shared/rbac";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 import { dropOnColumn } from "@/utils/tasks/taskBoard";
@@ -14,7 +14,8 @@ import { completionOverrides, parseOpenItems } from "@/utils/tasks/taskOpenItems
 // ChangeTaskStatusDialogs shows its questions
 export function useChangeTaskStatus() {
   const queryClient = useQueryClient();
-  const { teamRole, teamMemberId } = useAuth();
+  const { isAdmin } = usePermission();
+  const { teamMemberId, managesTask } = useTaskAccess();
   const [asking, setAsking] = useState(null); // { task, action } that needs a reviewer, a reason or a yes first
   const [stopped, setStopped] = useState(null); // { change, message, overrides } stopped by open items
 
@@ -33,7 +34,7 @@ export function useChangeTaskStatus() {
       if (!openItems) return showToast("error", error.message);
 
       // Blockers or subtasks are still open: say so, with the ways this person may go on
-      const viewer = { isAdmin: isAdminRole(teamRole), isAdminOrManager: isAdminOrManagerRole(teamRole) };
+      const viewer = { isAdmin, isManager: managesTask(change.task) };
       setAsking(null);
       setStopped({ change, message: error.message, overrides: completionOverrides(openItems, viewer) });
     },
@@ -48,8 +49,7 @@ export function useChangeTaskStatus() {
 
   // A card or row dropped on a status does the action that leads there
   function moveToStatus(task, status) {
-    const isManager = isAdminOrManagerRole(teamRole) || task.projects?.manager_id === teamMemberId;
-    const drop = dropOnColumn(task, status, { teamMemberId, isManager });
+    const drop = dropOnColumn(task, status, { teamMemberId, isManager: managesTask(task) });
     if (drop.kind === "action") changeStatus(task, drop.action);
     if (drop.kind === "blocked") {
       showToast("error", `You can't move "${task.title}" to ${TASK_STATUS_LABELS[status]}.`);

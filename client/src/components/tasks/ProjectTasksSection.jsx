@@ -3,16 +3,15 @@ import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { PermissionButton } from "@/components/shared/PermissionButton";
 import { TaskChangeDialogs } from "@/components/tasks/TaskChangeDialogs";
 import { TaskDrawer } from "@/components/tasks/TaskDrawer";
 import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
 import { TaskListFilters } from "@/components/tasks/TaskListFilters";
 import { TasksTable } from "@/components/tasks/TasksTable";
-import { Button } from "@/components/ui/button";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
 import { NO_MATCH_MESSAGE, PROJECT_TASK_COLUMNS } from "@/constants/tasks/tasksTable";
-import { usePermissions } from "@/hooks/shared/usePermissions";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
@@ -20,9 +19,8 @@ import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
 
 const NO_TASKS = [];
 
-// The tasks of one project on its page, from the tasks this member works with
+// The tasks of one project on its page, from the tasks this member works with. Show it only to who may read tasks
 export function ProjectTasksSection({ projectId, projectKind }) {
-  const { can } = usePermissions();
   const tasksQuery = useAllTasks();
   const tasks = tasksQuery.data ?? NO_TASKS;
   const changes = useTaskChanges();
@@ -35,8 +33,6 @@ export function ProjectTasksSection({ projectId, projectKind }) {
     () => filterProjectTasks(tasks, { projectKind, projectId, statusFilter, searchQuery, sort }),
     [tasks, projectKind, projectId, statusFilter, searchQuery, sort],
   );
-
-  if (!can("tasks.read")) return null;
 
   const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
 
@@ -51,14 +47,12 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         sort={sort}
         onSortChange={setSort}
       />
-      {can("tasks.create") ? (
-        <Button type="button" size="sm" onClick={() => setForm({ task: null })}>
-          <Plus aria-hidden="true" />
-          <span>
-            Add<span className="sr-only sm:not-sr-only"> task</span>
-          </span>
-        </Button>
-      ) : null}
+      <PermissionButton permission="tasks.create" type="button" size="sm" onClick={() => setForm({ task: null })}>
+        <Plus aria-hidden="true" />
+        <span>
+          Add<span className="sr-only sm:not-sr-only"> task</span>
+        </span>
+      </PermissionButton>
     </>
   );
 

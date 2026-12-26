@@ -19,7 +19,7 @@ const task = (id, status, assigneeId = "me") =>
     assignees: [{ team_member_id: assigneeId, team_member: null }],
   });
 
-const viewer = { teamMemberId: "me", isAdminOrManager: false };
+const viewer = { teamMemberId: "me", managesTask: () => false };
 const ids = (tasks, v = viewer) => commonStatusActions(tasks, v).map((action) => action.id);
 
 describe("commonStatusActions", () => {
@@ -35,8 +35,8 @@ describe("commonStatusActions", () => {
     expect(ids([task("a", "todo"), task("b", "todo", "other")])).toEqual([]);
   });
 
-  test("gives managers every action the statuses share", () => {
-    expect(ids([task("a", "todo"), task("b", "todo", "other")], { teamMemberId: "me", isAdminOrManager: true })).toEqual([
+  test("gives who manages the tasks every action the statuses share", () => {
+    expect(ids([task("a", "todo"), task("b", "todo", "other")], { teamMemberId: "me", managesTask: () => true })).toEqual([
       "start", "complete", "wait_on_client", "block", "cancel",
     ]);
   });

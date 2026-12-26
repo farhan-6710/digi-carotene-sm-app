@@ -10,16 +10,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { commonStatusActions } from "@/utils/tasks/taskBulk";
 
-// What can be changed for the selected tasks: people, due date and status, and the rest under "More"
+// What can be changed for the selected tasks: people, due date and status, and the rest under "More".
+// What this person may not do with every one of them is not offered, and "More" says so
 export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, onDelete }) {
-  const { teamMemberId, teamRole } = useAuth();
-  const { can } = usePermissions();
-  const statusActions = commonStatusActions(tasks, { teamMemberId, isAdminOrManager: isAdminOrManagerRole(teamRole) });
+  const { teamMemberId, managesTask, canEditTask, canDeleteTask } = useTaskAccess();
+  const canEditAll = tasks.every(canEditTask);
+  const canDeleteAll = tasks.every(canDeleteTask);
+  const statusActions = commonStatusActions(tasks, { teamMemberId, managesTask });
 
   const menuButton = (label) => (
     <DropdownMenuTrigger asChild>
@@ -31,10 +31,10 @@ export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, o
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("assignee")}>
+      <Button type="button" variant="outline" size="sm" disabled={disabled || !canEditAll} onClick={() => onPick("assignee")}>
         <UserPlus aria-hidden="true" /> <span className="sr-only md:not-sr-only">Assign</span>
       </Button>
-      <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onPick("due")}>
+      <Button type="button" variant="outline" size="sm" disabled={disabled || !canEditAll} onClick={() => onPick("due")}>
         <CalendarClock aria-hidden="true" /> <span className="sr-only md:not-sr-only">Due date</span>
       </Button>
       <DropdownMenu>
@@ -53,23 +53,29 @@ export function TaskBulkMenus({ tasks, disabled, onStatus, onPriority, onPick, o
       <DropdownMenu>
         {menuButton("More")}
         <DropdownMenuContent align="end" className="w-52">
-          <DropdownMenuLabel>Priority</DropdownMenuLabel>
-          {TASK_PRIORITIES.map((priority) => (
-            <DropdownMenuItem key={priority} onSelect={() => onPriority(priority)}>
-              {TASK_PRIORITY_LABELS[priority]}
-            </DropdownMenuItem>
-          ))}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => onPick("reviewer")}>Set the reviewer</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => onPick("project")}>Move to a project</DropdownMenuItem>
-          {can("tasks.delete") ? (
+          {canEditAll ? (
             <>
+              <DropdownMenuLabel>Priority</DropdownMenuLabel>
+              {TASK_PRIORITIES.map((priority) => (
+                <DropdownMenuItem key={priority} onSelect={() => onPriority(priority)}>
+                  {TASK_PRIORITY_LABELS[priority]}
+                </DropdownMenuItem>
+              ))}
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={onDelete}>
-                <Trash2 aria-hidden="true" /> Delete
-              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => onPick("reviewer")}>Set the reviewer</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => onPick("project")}>Move to a project</DropdownMenuItem>
             </>
-          ) : null}
+          ) : (
+            <p className="px-2 py-1.5 text-muted-foreground">You may not edit all of these tasks.</p>
+          )}
+          <DropdownMenuSeparator />
+          {canDeleteAll ? (
+            <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={onDelete}>
+              <Trash2 aria-hidden="true" /> Delete
+            </DropdownMenuItem>
+          ) : (
+            <p className="px-2 py-1.5 text-muted-foreground">You may not delete all of these tasks.</p>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </>

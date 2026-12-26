@@ -2,13 +2,14 @@ import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 const MAX_DUE_SHIFT_DAYS = 365;
 
-// Lifecycle actions valid for every selected task, in lifecycle order
+// Lifecycle actions valid for every selected task, in lifecycle order.
+// viewer: { teamMemberId, managesTask }, from useTaskAccess
 export function commonStatusActions(tasks, viewer) {
   if (tasks.length === 0) return [];
   const lists = tasks.map((task) =>
     availableTaskActions(task, {
       teamMemberId: viewer.teamMemberId,
-      isManager: viewer.isAdminOrManager || Boolean(viewer.teamMemberId && task.projects?.manager_id === viewer.teamMemberId),
+      isManager: viewer.managesTask(task),
     }),
   );
   return lists[0].filter((action) => lists.every((list) => list.some((item) => item.id === action.id)));

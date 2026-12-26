@@ -6,19 +6,18 @@ import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";
-import { useAuth } from "@/hooks/auth/useAuth";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // One subtask: a tick box that completes it, then what, who, until when and its status. A click opens it.
 // status: what useChangeTaskStatus returns, null for a client, who has no tick boxes and their own words for a status
 export function SubtaskRow({ subtask, path, status }) {
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId, managesTask } = useTaskAccess();
   const isDone = subtask.status === "done";
-  const isManager = isAdminOrManagerRole(teamRole) || subtask.projects?.manager_id === teamMemberId;
+  const isManager = managesTask(subtask);
   const complete = availableTaskActions(subtask, { teamMemberId, isManager }).find((action) => action.id === "complete");
   const people = formatAssigneeLabel(subtask.assignees, { empty: "Nobody" });
 

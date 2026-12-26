@@ -4,21 +4,19 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { getNextStepText } from "@/utils/tasks/taskNextStep";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // What has to happen next with a task, with one main button. It is the last row of the top card
 export function TaskNextStep({ task, reviewerName }) {
-  const { teamRole, teamMemberId } = useAuth();
+  const { teamMemberId, managesTask } = useTaskAccess();
   const status = useChangeTaskStatus();
   const { isSaving } = status;
-  const isManager = isAdminOrManagerRole(teamRole) || task.projects?.manager_id === teamMemberId;
 
   // The first two steps are buttons. The others, and always "Cancel task", are in the menu
-  const actions = availableTaskActions(task, { teamMemberId, isManager });
+  const actions = availableTaskActions(task, { teamMemberId, isManager: managesTask(task) });
   const [mainStep, secondStep] = actions.filter((action) => action.id !== "cancel");
   const otherSteps = actions.filter((action) => action !== mainStep && action !== secondStep);
 

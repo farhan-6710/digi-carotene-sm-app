@@ -11,14 +11,15 @@ import { ALL_TASKS_PATH, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { READY_MADE_TASK_VIEWS } from "@/constants/tasks/taskViews";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTaskSavedViews } from "@/services/tasks/taskSavedViewsService";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 import { fromViewQuery } from "@/utils/tasks/taskViewQuery";
 
 // The ready-made views of the tasks, the member's own ones and those of the team. A click opens the tasks of that view.
 // page: where the person is now, "my" or "all"
 export function TaskSavedViewsSheet({ page: currentPage, onClose }) {
-  const { teamMemberId, teamRole } = useAuth();
+  const { teamMemberId } = useAuth();
+  const { getScope } = usePermission();
   const navigate = useNavigate();
   const [viewToDelete, setViewToDelete] = useState(null);
 
@@ -62,7 +63,7 @@ export function TaskSavedViewsSheet({ page: currentPage, onClose }) {
                 title="Shared by the team"
                 views={sharedViews}
                 onOpen={openSaved}
-                onDelete={isAdminOrManagerRole(teamRole) ? setViewToDelete : undefined}
+                onDelete={getScope("tasks.update") === "all" ? setViewToDelete : undefined}
               />
             ) : null}
           </div>
