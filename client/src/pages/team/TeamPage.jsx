@@ -22,8 +22,6 @@ import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
 
-const TEST_ACCOUNT_EMAIL_START = "claudetestaccount";
-
 // The list of team members
 export function TeamPage() {
   const { isAdmin } = usePermission();
@@ -42,13 +40,10 @@ export function TeamPage() {
     { value: WITHOUT_ROLE, label: "No role" },
   ];
 
-  // The test accounts are not real team members, so the list leaves them out. With a role chosen they are there: they
-  // count as people of the role, and it can only be deleted when nobody has it
+  // Only the members that match the role and the search
   const shownMembers = (members.data ?? []).filter(
     (member) =>
-      (roleFilter === ALL_ROLES
-        ? !member.email?.toLowerCase().startsWith(TEST_ACCOUNT_EMAIL_START)
-        : (member.role?.id ?? WITHOUT_ROLE) === roleFilter) &&
+      (roleFilter === ALL_ROLES || (member.role?.id ?? WITHOUT_ROLE) === roleFilter) &&
       matchesTableSearch(searchQuery, [member.member_name, member.email, member.mobile_number, getRoleName(member.role)]),
   );
 

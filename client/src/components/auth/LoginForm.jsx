@@ -6,7 +6,6 @@ import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
 import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
-import { TestAccountsDialog } from "@/components/auth/TestAccountsDialog";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -67,7 +66,6 @@ export function LoginForm() {
         </AuthSubmitButton>
       </form>
       <AuthOAuthSignIn disabled={isSubmitting} onError={setError} onBeforeSignIn={() => setError(null)} />
-      {import.meta.env.DEV && import.meta.env.VITE_APP_ENV === "development" ? <TestAccountsDialog /> : null}
       <AuthSwitchLink question="First time here?" label="Create your account" to={AUTH_FORM_TYPES.signup} />
     </>
   );
