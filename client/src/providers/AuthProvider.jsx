@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { getHomePathForProfile } from "@/constants/routes/authRoutes";
-import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { normalizeTeamMemberRole } from "@/constants/team/teamMemberRoles";
 import { forgetAccountData } from "@/lib/queryClient";
 import { clearSession, getSession, onSessionChange } from "@/lib/session";
 import { AuthContext } from "@/providers/authContext";
 import { fetchProfile } from "@/services/account/accountService";
 import { logout } from "@/services/auth/authService";
 import { finishAuthLink, hasAuthLink } from "@/utils/auth/finishAuthLink";
+import { getHomePath } from "@/utils/auth/homePath";
 import { hasClientPortalAccess, hasTeamPortalAccess, isPendingAccess } from "@/utils/auth/profile";
-import { isSalesRole } from "@/utils/shared/salesRoleAccess";
 
 // Sign out on every device, then forget the login here, also when the server cannot be reached
 async function signOut() {
@@ -67,7 +64,6 @@ export function AuthProvider({ children }) {
   }, [followSession]);
 
   const profile = (user && profileQuery.data) || null;
-  const teamRole = normalizeTeamMemberRole(profile?.team_role);
   const loading = isOpeningLink || (Boolean(user) && profileQuery.isPending);
   const hasProfileError = Boolean(user) && profileQuery.isLoadingError;
   const refreshProfile = profileQuery.refetch;
@@ -77,14 +73,14 @@ export function AuthProvider({ children }) {
       user,
       profile,
       role: profile?.role ?? null,
-      teamRole,
+      teamRole: profile?.team_role ?? null, // only for the old role files, goes with them
       access: profile?.access ?? null,
       clientId: profile?.client_id ?? null,
       teamMemberId: profile?.team_member_id ?? null,
       isTeam: hasTeamPortalAccess(profile),
       isClient: hasClientPortalAccess(profile),
       isPending: isPendingAccess(profile),
-      homePath: isSalesRole(teamRole) ? FOLLOW_UPS_PATH : getHomePathForProfile(profile),
+      homePath: getHomePath(profile),
       loading,
       isOpeningLink,
       hasProfileError,
@@ -95,7 +91,7 @@ export function AuthProvider({ children }) {
       signOut,
     }),
     [
-      user, profile, teamRole, loading, isOpeningLink, hasProfileError,
+      user, profile, loading, isOpeningLink, hasProfileError,
       isPasswordRecovery, linkError, clearPasswordRecovery, refreshProfile,
     ],
   );

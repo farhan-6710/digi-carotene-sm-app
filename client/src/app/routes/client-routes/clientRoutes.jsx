@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 
 import { lazyPage } from "@/app/lazyPage";
-import { adsRoutes, socialMediaRoutes } from "@/app/routes/team-routes/teamRoutes";
+import { adsRoutes, socialMediaRoutes } from "@/app/routes/growthRoutes";
 import { ClientRoute } from "@/components/auth/ClientRoute";
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";

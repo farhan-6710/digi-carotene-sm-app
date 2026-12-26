@@ -8,14 +8,16 @@ import { fetchAdAccounts } from "@/services/growth/growthAccountsService";
 
 const NO_ACCOUNTS = [];
 
-// Gives the Growth pages the ad accounts and the chosen one. The choice is in the address, as ?adAccount=
-export function GrowthSelectedAdAccountProvider({ children, clientId = null }) {
+// Gives the Growth pages the ad accounts and the chosen one. The choice is in the address, as ?adAccount=.
+// isEnabled: false loads nothing, for a role that opens none of these pages
+export function GrowthSelectedAdAccountProvider({ children, clientId = null, isEnabled = true }) {
   const [accountParam, setAccountId] = useUrlParam(GROWTH_AD_ACCOUNT_PARAM, "");
 
   // Fetch the ad accounts using the Growth API: all of them, or those of one client
   const query = useQuery({
     queryKey: QUERY_KEYS.AD_ACCOUNTS(clientId),
     queryFn: () => fetchAdAccounts(clientId),
+    enabled: isEnabled,
   });
   const accounts = query.data ?? NO_ACCOUNTS;
 
