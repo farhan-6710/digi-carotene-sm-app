@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { SEARCH_DEBOUNCE_MS, SEARCH_MIN_CHARS } from "@/constants/search/search";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchSearchResults } from "@/services/search/searchService";
 import { cleanSearchTerm, findPages, toSearchResults } from "@/utils/search/searchResults";
 
@@ -11,7 +11,7 @@ const NO_RESULTS = [];
 
 // Finds pages at once, and with findsRecords also tasks, people, projects, clients and leads after a short pause
 export function useSearch(text, pages, findsRecords) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const term = cleanSearchTerm(text);
   const isSearchable = findsRecords && term.length >= SEARCH_MIN_CHARS;
   const [searchedTerm, setSearchedTerm] = useState("");
