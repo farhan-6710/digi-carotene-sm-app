@@ -4,16 +4,15 @@ import { PostFormFields } from "@/components/posts/PostFormFields";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { isPlannedInPast } from "@/utils/posts/postFormUtils";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
 
 // The open post of the Add posts page, with the buttons to add another one and to save all of them. count: how many
 export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, isSaving, onAdd, onSave }) {
-  const { role } = usePermissions();
+  const { can } = usePermission();
 
   // The server decides it, this only tells it before saving
-  const needsApproval = !isAdminOrManagerRole(role) && isPlannedInPast(form);
+  const needsApproval = !can("posts.approve") && isPlannedInPast(form);
 
   return (
     <FadeIn as="section" className="raised-card">
@@ -21,7 +20,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
         <PostFormFields form={form} setForm={setForm} disabled={isSaving} lockProject={isProjectLocked} />
         {needsApproval ? (
           <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground">
-            This time is over. The project manager or an admin has to approve the post first.
+            This time is over. Someone who may approve posts has to say yes first.
           </p>
         ) : null}
       </div>

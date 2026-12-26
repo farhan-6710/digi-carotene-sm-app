@@ -9,7 +9,7 @@ import { RemoveDraftDialog } from "@/components/posts/RemoveDraftDialog";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 import { createPost } from "@/services/posts/postsService";
 import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
@@ -22,7 +22,7 @@ export function AddPostsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
-  const canCreate = usePermissions().can("posts.create");
+  const canCreate = usePermission().can("posts.create");
   const { date, time, project, isProjectLocked, backPath, backLabel } = readAddPostsAddress(searchParams);
 
   // The posts to add, and the one that is open in the form

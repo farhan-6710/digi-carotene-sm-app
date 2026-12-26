@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { buildPostsDayPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
 
 // "More" on the page of a post: its day, its production plan and Delete. onDeleted: runs after a delete
 export function PostMoreMenu({ post, onDeleted }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
@@ -30,14 +30,14 @@ export function PostMoreMenu({ post, onDeleted }) {
               <CalendarDays aria-hidden="true" /> All posts of this day
             </Link>
           </DropdownMenuItem>
-          {post.plan_content ? (
+          {post.plan_content && can("productionPlans.read") ? (
             <DropdownMenuItem asChild>
               <Link to={buildProductionPlanDetailPath(post.plan_content.production_plan_id)}>
                 <Clapperboard aria-hidden="true" /> Production plan
               </Link>
             </DropdownMenuItem>
           ) : null}
-          {can("posts.delete") ? (
+          {can("posts.delete", post) ? (
             <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
               <Trash2 aria-hidden="true" /> Delete post
             </DropdownMenuItem>

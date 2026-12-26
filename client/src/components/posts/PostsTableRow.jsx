@@ -11,8 +11,9 @@ import { toDayAndTimeText } from "@/utils/posts/plannedText";
 import { getPostPlace, getPostTitle } from "@/utils/posts/postNames";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
-// One post of PostsTable. A click opens the post. Without onToggleSelect there is no check box
-export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected, onToggleSelect }) {
+// One post of PostsTable. A click opens the post. Without onToggleSelect there is no check box, and without
+// canSelect it can't be ticked
+export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected, canSelect, onToggleSelect }) {
   const title = getPostTitle(post);
   const lateNote = getLateNote(post);
 
@@ -22,7 +23,12 @@ export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected
       className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
     >
       {onToggleSelect ? (
-        <RowCheckbox checked={isSelected} onCheckedChange={() => onToggleSelect(post.id)} ariaLabel={`Select ${title}`} />
+        <RowCheckbox
+          checked={isSelected}
+          disabled={!canSelect}
+          onCheckedChange={() => onToggleSelect(post.id)}
+          ariaLabel={`Select ${title}`}
+        />
       ) : null}
       <div className="font-semibold">
         <p className="wrap-anywhere">{title}</p>
