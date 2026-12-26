@@ -1,5 +1,6 @@
 -- 1 of 4: all tables with their links and rules, then the indexes.
 -- Every table starts with dc_. Row level security is on everywhere; file 3 says who may see and change what.
+-- A list that people put in order themselves has a sort_order: the lowest number comes first.
 
 create sequence public.dc_task_key_seq;
 
@@ -245,7 +246,8 @@ create table public.dc_production_plan_items (
   post_type text not null default 'single_post'
     check (post_type in ('single_post', 'carousel', 'reel', 'story', 'video')),
   socials text[],
-  moved_to_post_id uuid references public.dc_posts (id) on delete set null
+  moved_to_post_id uuid references public.dc_posts (id) on delete set null,
+  sort_order integer not null default 0
 );
 alter table public.dc_production_plan_items enable row level security;
 
@@ -574,7 +576,7 @@ create table public.dc_lead_stage_history (
 );
 alter table public.dc_lead_stage_history enable row level security;
 
--- Who gets a new lead
+-- Who gets a new lead. The first active rule that fits decides
 create table public.dc_assignment_rules (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -583,9 +585,9 @@ create table public.dc_assignment_rules (
   member_ids uuid[] not null default '{}',
   rr_pointer integer not null default 0,
   active boolean not null default true,
-  priority integer not null default 0,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  sort_order integer not null default 0
 );
 alter table public.dc_assignment_rules enable row level security;
 

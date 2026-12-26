@@ -565,7 +565,7 @@ as $$
         'context_description', i.context_description, 'content_pillar', i.content_pillar, 'script', i.script,
         'reference_link', i.reference_link, 'manager_approval', i.manager_approval, 'shoot_incharge_approval', i.shoot_incharge_approval,
         'client_approval', i.client_approval, 'shoot_completed', i.shoot_completed, 'shoot_notes', i.shoot_notes,
-        'post_type', i.post_type, 'socials', i.socials, 'moved_to_post_id', i.moved_to_post_id) order by i.created_at)
+        'post_type', i.post_type, 'socials', i.socials, 'moved_to_post_id', i.moved_to_post_id) order by i.sort_order, i.created_at)
       from public.dc_production_plan_items i
       where i.production_plan_id = pl.id
     ), '[]'::json)
@@ -1273,7 +1273,7 @@ declare
   v_pick uuid;
 begin
   for r in
-    select * from public.dc_assignment_rules where active order by priority, created_at
+    select * from public.dc_assignment_rules where active order by sort_order, created_at
   loop
     continue when jsonb_array_length(coalesce(r.conditions -> 'sources', '[]')) > 0
       and not (r.conditions -> 'sources') ? coalesce(p_source, '');
