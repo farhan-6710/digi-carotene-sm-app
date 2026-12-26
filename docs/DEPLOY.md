@@ -113,13 +113,6 @@ The four files in `supabase/migrations/` build the whole database: `001` tables,
 
 During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
-**Waiting now:** the order of assignment rules and of the contents of a plan. The live app keeps working between the steps.
-
-1. Run [`sort_order_1_before_deploy.sql`](../supabase/switch/sort_order_1_before_deploy.sql).
-2. Push to `main`, and wait until Render and Vercel are both live. In the minutes when only one of them is new, saving an order can fail: try again later.
-3. Reload the pages that are still open, then run [`sort_order_2_after_deploy.sql`](../supabase/switch/sort_order_2_after_deploy.sql).
-4. Delete both files and this part.
-
 The tables from before the `dc_` tables were deleted on 2026-12-26. Their data is only in the owner's backup: never delete it without asking the owner.
 
 Commands: [README](../README.md#database).

@@ -16,8 +16,9 @@ Last updated: 2026-12-26 IST.
 ## Drag and drop for lists with an order
 
 - [x] Pipeline stages, picklists, assignment rules, contents of a plan, checklist of a task
-- [ ] Owner: run the first SQL file, deploy, then run the second ([steps](./DEPLOY.md#database-migrations))
-- [ ] Try it on a real phone, then delete both SQL files
+- [x] SQL run on the live database
+- [x] Live since 2026-12-26
+- [ ] Try it on a real phone, and save a new order
 
 ## 1. Production plans change
 
