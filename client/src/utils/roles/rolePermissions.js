@@ -10,16 +10,22 @@ export function allowAllScreens() {
   return Object.fromEntries(SCREENS.map((screen) => [screen.id, allowEverything(screen)]));
 }
 
-// The permissions as the form shows and saves them: only screens and actions that exist, always in the same order.
-// A screen that can't be opened is left out, and "own" stands only where there is a choice
-export function cleanPermissions(permissions) {
+// The actions of one screen that are on. "own" stands only where there is a choice
+function cleanActions(screen, allowed) {
+  const actions = screen.actions.filter((action) => allowed[action.id]);
   return Object.fromEntries(
-    SCREENS.filter((screen) => permissions[screen.id]?.read).map((screen) => {
-      const allowed = permissions[screen.id];
-      const actions = screen.actions.filter((action) => allowed[action.id]);
-      return [screen.id, Object.fromEntries(actions.map(({ id, own }) => [id, own && allowed[id] === "own" ? "own" : "all"]))];
+    actions.map((action) => {
+      const isOwn = action.own && allowed[action.id] === "own";
+      return [action.id, isOwn ? "own" : "all"];
     }),
   );
+}
+
+// The permissions as the form shows and saves them: only screens and actions that exist, always in the same order.
+// A screen that can't be opened is left out
+export function cleanPermissions(permissions) {
+  const openScreens = SCREENS.filter((screen) => permissions[screen.id]?.read);
+  return Object.fromEntries(openScreens.map((screen) => [screen.id, cleanActions(screen, permissions[screen.id])]));
 }
 
 // Between two screens. The first space never breaks, so no line starts with a dot

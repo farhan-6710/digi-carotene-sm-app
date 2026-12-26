@@ -66,14 +66,12 @@ export async function updateChecklistItem(req, res) {
   const problem = isEmpty ? "The request is not valid." : findProblem({ title, is_done });
   if (problem) return res.status(400).json({ error: problem });
 
-  const values = { title: title?.trim(), is_done };
-  if (is_done !== undefined) {
-    values.done_by = is_done ? await getTeamMemberId(res.locals) : null;
-    values.done_at = is_done ? new Date().toISOString() : null;
-  }
+  // Ticking also saves who did it and when, and unticking clears both
+  const ticked = is_done && { done_by: await getTeamMemberId(res.locals), done_at: new Date().toISOString() };
+  const unticked = is_done === false && { done_by: null, done_at: null };
   const { data } = await res.locals.supabase
     .from(TABLE)
-    .update(values)
+    .update({ title: title?.trim(), is_done, ...ticked, ...unticked })
     .eq("id", req.params.id)
     .select("id")
     .throwOnError();

@@ -10,7 +10,14 @@ export function SortableRow({ id, index, label, hasHandle, disabled, className, 
   const { ref, handleRef, isDragging } = useSortable({ id, index, data: { label }, disabled: !hasHandle || disabled });
 
   return (
-    <li ref={ref} className={cn("flex items-start gap-2 py-2.5", isDragging && "rounded-md bg-popover shadow-floating dark:bg-muted ring-1 ring-border", className)}>
+    <li
+      ref={ref}
+      className={cn(
+        "flex items-start gap-2 py-2.5",
+        isDragging && "rounded-md bg-popover shadow-floating ring-1 ring-border dark:bg-muted",
+        className,
+      )}
+    >
       {hasHandle ? (
         <ButtonTooltip label="Drag to move, or press Space and then the arrow keys">
           <Button

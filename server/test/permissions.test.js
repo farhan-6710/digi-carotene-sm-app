@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { findRoleProblem } from "../controllers/rolesController";
 import { can, getScope } from "../lib/permissions";
-import { findRoleProblem } from "../lib/roleColumns";
 import { memberWith, ROLES } from "./roles";
 
 const member = { id: "me", is_admin: false, permissions: { posts: { read: "own", update: "own", create: "all" }, leads: { read: "all", update: "own" }, clients: { update: "all" } } };
