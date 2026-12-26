@@ -1,5 +1,6 @@
-import { Navigate, Outlet } from "react-router";
+import { Link, Navigate, Outlet } from "react-router";
 
+import { FadeIn } from "@/components/shared/FadeIn";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 
@@ -9,6 +10,18 @@ export function PermissionRoute({ permission, onlyAdmin = false }) {
   const { homePath } = useAuth();
   const { isAdmin, can } = usePermission();
   const mayOpen = onlyAdmin ? isAdmin : can(permission);
+  if (mayOpen) return <Outlet />;
 
-  return mayOpen ? <Outlet /> : <Navigate to={homePath} replace />;
+  return (
+    <>
+      <Navigate to={homePath} replace />
+      {/* Only seen by who has typed something in a form and chose "Keep editing" instead of leaving */}
+      <FadeIn as="p">
+        Your role does not open this page any more.{" "}
+        <Link to={homePath} className="font-semibold text-primary hover:underline">
+          Go to your start page
+        </Link>
+      </FadeIn>
+    </>
+  );
 }
