@@ -12,8 +12,6 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { describeRole } from "@/utils/roles/rolePermissions";
 
-const NO_ROLE_HELP = "An admin still has to give you a role. Until then you see only your account, notifications and to-dos.";
-
 // The account of a team member: who they are, what they work on now and how they sign in
 export function AccountPage() {
   const { access, teamMemberId } = useAuth();
@@ -25,7 +23,7 @@ export function AccountPage() {
       description="Your role, your work and how you sign in."
       actions={<SignOutButton />}
     >
-      <AccountPersonCard about={access?.role_id ? describeRole(access) : NO_ROLE_HELP}>
+      <AccountPersonCard about={access?.role_id ? describeRole(access) : null}>
         {can("team.read") ? (
           <Button asChild variant="outline">
             <Link to={buildTeamMemberDetailPath(teamMemberId)}>
