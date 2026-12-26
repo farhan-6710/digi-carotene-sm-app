@@ -10,7 +10,7 @@ Last updated: 2026-12-26 IST.
 - [x] The database, the server and the app ask the role for every screen and action
 - [x] Old role code and test logins removed
 - [ ] Owner: run `roles_1_add.sql`, deploy, then run `roles_2_remove_old.sql` ([order](./DEPLOY.md#this-release-the-roles))
-- [ ] Owner: delete the test accounts from the live database
+- [x] Test accounts deleted from the live database
 
 ## 1. Production plans change
 
