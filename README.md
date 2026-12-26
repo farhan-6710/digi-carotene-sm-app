@@ -57,7 +57,7 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
 | `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Connect Meta](docs/DEPLOY.md#connect-meta) |
-| `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
+| `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` | `server/.env` (not set yet) | Google Ads data | [Connect Google Ads](docs/DEPLOY.md#connect-google-ads) |
 
 Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
 

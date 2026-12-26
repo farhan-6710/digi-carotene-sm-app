@@ -38,7 +38,6 @@ export async function signInToGoogle(signal) {
 export async function searchGoogle({ token, customerId, managerId, signal }, query) {
   const headers = {
     Authorization: `Bearer ${token}`,
-    "developer-token": getGoogleKey("GOOGLE_ADS_DEVELOPER_TOKEN"),
     "login-customer-id": managerId,
     "Content-Type": "application/json",
   };
