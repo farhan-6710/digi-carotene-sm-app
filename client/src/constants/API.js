@@ -2,6 +2,7 @@ import { ACCOUNT_API } from "@/constants/api-addresses/accountApi";
 import { ASSISTANT_API } from "@/constants/api-addresses/assistantApi";
 import { CRM_API } from "@/constants/api-addresses/crmApi";
 import { GROWTH_API } from "@/constants/api-addresses/growthApi";
+import { NOTIFICATIONS_API } from "@/constants/api-addresses/notificationsApi";
 import { PEOPLE_API } from "@/constants/api-addresses/peopleApi";
 import { POSTS_API } from "@/constants/api-addresses/postsApi";
 import { PRODUCTION_API } from "@/constants/api-addresses/productionApi";
@@ -19,6 +20,7 @@ export const API_URL = {
   ...POSTS_API,
   ...PRODUCTION_API,
   ...TODOS_API,
+  ...NOTIFICATIONS_API,
   ...CRM_API,
   ...SEARCH_API,
   ...TASKS_API,

@@ -4,6 +4,7 @@ import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
+import { io } from "../lib/socket";
 
 // What the list, the board and the edit form show
 const COLUMNS = `id, name, company, email, phone, phone_e164, website, industry, city, source, campaign, tags,
@@ -66,5 +67,6 @@ export async function updateLeadOwner(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
+  io.emit("notifications-changed");
   res.json({ success: true });
 }

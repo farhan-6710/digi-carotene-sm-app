@@ -86,7 +86,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Two shoots follow each other.** Problem: the team has to travel. Solution: 30 minutes between shoots stay free.
 - **A client looks at the calendar.** Problem: it could show who else booked. Solution: taken times come without names.
 - **A booking names another client.** Problem: someone could book for others. Solution: the server takes the client from the login.
-- **A client asks for a change.** Problem: the plan has no place for the reason. Solution: open. They can only ask for a change, and the team has to ask what it is ([to do](./TASKS.md#later)).
+- **A client asks for a change.** Problem: the plan has no place for the reason. Solution: open. They can only ask for a change, and the team has to ask what it is ([to do](./TASKS.md#1-production-plans-change)).
 - **A content waits only for the team.** Problem: it looks forgotten to the client. Solution: it says "We are checking it" and counts under "With our team".
 - **The client and the team read different words.** Problem: "You asked for a change" and "Rejected by client" are one status. Solution: accepted. The saved value is `rejected` for both.
 
@@ -100,7 +100,7 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **Chosen dates hide late tasks.** Problem: they would be forgotten. Solution: a notice counts them and shows all dates.
 - **A task has several people.** Problem: grouped by person, only the first seemed busy. Solution: it stands under each of them.
 - **A comment with replies is deleted.** Problem: the replies would lose their place. Solution: a marker without the text stays until no reply is left.
-- **The live connection is lost.** Problem: changes would be missed. Solution: the tasks load once when it is back. Without it, the app works as usual.
+- **The live connection is lost.** Problem: changes would be missed. Solution: tasks and notifications load once when it is back. Without it, the app works as usual.
 - **A live update reaches someone who may not see the task.** Problem: it could show its content. Solution: the message has no content. Each browser loads only what it may see.
 - **A form is opened while a comment is half written.** Problem: the text would be lost. Solution: it is kept for that person and task until the page is loaded again.
 
@@ -113,6 +113,20 @@ What can go wrong, and how the app deals with it. One bullet per case: the probl
 - **A task in review is past its due date.** Problem: the person who made it can do nothing. Solution: it stands with the reviewer.
 - **A post has no time.** Problem: it is not clear when it is late. Solution: it is late from the next day.
 - **Someone opens the to-do of another person.** Problem: to-dos are private. Solution: only the owner can read, change or delete them.
+
+## Notifications
+
+- **Someone is mentioned in a reply to their own comment.** Problem: two notifications for one comment. Solution: only the mention counts.
+- **A mention is removed and added again.** Problem: the person would hear twice. Solution: one row for each comment and person.
+- **Someone may not open the task, plan or lead.** Problem: the notification would show its name. Solution: the database hides the row until they may.
+- **An import brings hundreds of leads.** Problem: hundreds of rows, and the import comes in several parts. Solution: leads from one person within 10 minutes are one row with a number.
+- **A task waits for several others.** Problem: "not blocked any more" would come too early. Solution: only the last one that is finished sends it.
+- **A bulk change gives a task to someone who has it already.** Problem: they would hear about nothing new. Solution: who stays on the task is not taken off first.
+- **A client approves a whole plan, one content after another.** Problem: one notification for each. Solution: only the last approval that the plan waited for sends one.
+- **Every admin is put on every plan.** Problem: each save would tell them. Solution: a place on the team tells everyone but admins. An admin who is the manager or shoot incharge is told.
+- **A task gets today as its date after 9 in the morning.** Problem: "due today" was already sent. Solution: accepted. A new assignee is told at once, and the Dashboard shows what is due.
+- **A notification can't be saved.** Problem: the comment or task would fail with it. Solution: the change is saved, and only the notification is missing.
+- **A client is mentioned.** Problem: clients have no Notifications page. Solution: accepted. They find the comment in the task.
 
 ## CRM
 

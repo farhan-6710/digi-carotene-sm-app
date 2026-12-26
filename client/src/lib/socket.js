@@ -21,27 +21,32 @@ const socket = io(BASE, {
   },
 });
 
-let openScreens = 0;
+const keysToReload = new Set();
 let hasMissedChanges = false;
 let reloadTimer = null;
 let retryTimer = null;
 
-// Load everything about tasks that is on the screen again
-function reloadTasksSoon() {
+// Load what these keys stand for again, as far as it is on the screen
+function reloadSoon(...queryKeys) {
+  queryKeys.forEach((queryKey) => keysToReload.add(queryKey));
   reloadTimer ??= setTimeout(() => {
     reloadTimer = null;
-    if (openScreens > 0) void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
+    for (const queryKey of keysToReload) void queryClient.invalidateQueries({ queryKey });
+    keysToReload.clear();
   }, RELOAD_DELAY_MS);
 }
 
-socket.on("tasks-changed", reloadTasksSoon);
+// A change of a task or comment can also bring someone a notification
+const reloadEverything = () => reloadSoon(QUERY_KEYS.TASKS, QUERY_KEYS.NOTIFICATIONS);
+socket.on("tasks-changed", reloadEverything);
+socket.on("notifications-changed", () => reloadSoon(QUERY_KEYS.NOTIFICATIONS));
 
 // Changes made while there was no connection were missed, so load once when it is back
 socket.on("disconnect", () => {
   hasMissedChanges = true;
 });
 socket.on("connect", () => {
-  if (hasMissedChanges) reloadTasksSoon();
+  if (hasMissedChanges) reloadEverything();
   hasMissedChanges = false;
 });
 
@@ -50,20 +55,18 @@ socket.on("connect_error", () => {
   hasMissedChanges = true;
   if (socket.active) return;
   clearTimeout(retryTimer);
-  retryTimer = setTimeout(() => {
-    if (openScreens > 0) socket.connect();
-  }, RETRY_DELAY_MS);
+  retryTimer = setTimeout(() => socket.connect(), RETRY_DELAY_MS);
 });
 
-// For useEffect: keeps tasks up to date while a screen shows them. Returns the function that stops it.
-// Several screens share the connection, and the last one closes it
-export function listenForTaskChanges() {
-  openScreens += 1;
+// For useEffect in the frame of the team portal: opens the connection. Returns the function that closes it
+export function listenForChanges() {
   socket.connect();
   return () => {
-    openScreens -= 1;
-    if (openScreens > 0) return;
     socket.disconnect();
+    clearTimeout(retryTimer);
+    clearTimeout(reloadTimer);
+    reloadTimer = null;
+    keysToReload.clear();
     hasMissedChanges = false;
   };
 }

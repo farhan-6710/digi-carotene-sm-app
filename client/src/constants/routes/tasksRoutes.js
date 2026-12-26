@@ -13,6 +13,10 @@ export function buildTaskDetailPath(taskId) {
   return `${TASKS_PATH}/${taskId}`;
 }
 
+// The same page, opened at its comments
+export const TASK_COMMENTS_HASH = "#comments";
+export const buildTaskCommentsPath = (taskId) => `${buildTaskDetailPath(taskId)}${TASK_COMMENTS_HASH}`;
+
 export function buildSubtaskDetailPath(taskId, subtaskId) {
   return `${TASKS_PATH}/${taskId}/subtasks/${subtaskId}`;
 }

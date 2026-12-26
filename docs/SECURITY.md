@@ -12,7 +12,7 @@ The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace 
 - Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
 - Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
 - Emails: a meeting invite goes only to addresses in `dc_team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`dc_is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
-- The live connection (Socket.IO) checks the login token too, and only takes team members. Its one message, "tasks changed", has no content. It cannot be used to send anything to others.
+- The live connection (Socket.IO) checks the login token too, and only takes team members. Its two messages, "tasks changed" and "notifications changed", have no content. It cannot be used to send anything to others.
 - Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
 - Meta, Google and Gemini keys, and their raw errors, never leave the server. The Gemini key goes in a header, never in an address, and is taken out of what is logged.
 - What the browser sends to Pulse is checked: the length, and only the parts of a chat that we know. The model, the instructions and the tools come from the server. The history itself comes from the browser, so it can be made up; that shows its sender nothing they may not see.
@@ -57,10 +57,11 @@ The database enforces `dc_team_members.team_role` on every table (`supabase/migr
 | `editor` (Editor/Designer) | content of assigned plans | assigned projects, posts and plans, and their clients |
 | `sales_manager`, `sales_executive` | Sales CRM | Sales CRM; clients (to match leads) |
 
-Everyone also has their tasks and own to-dos. Every role except sales uses Social media and Ads and reads shoot bookings.
+Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Social media and Ads and reads shoot bookings.
 
 Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
 
+- Notifications: a member reads only their own, and only while they may open the task, plan or lead; those about shoots only while they are in the delivery team. They can change nothing but `read_at`; only the triggers and the morning job add and delete rows.
 - Assigned project: its `manager_id` or an active seat (`ended_at IS NULL`). Assigned plan: manager, shoot incharge or active seat.
 - A project is also readable (name and details, not its posts) by anyone who can see one of its tasks.
 - A manager creates only projects they manage; an admin creates any. A manager may hand a project over.

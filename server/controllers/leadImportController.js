@@ -2,6 +2,7 @@ import { cleanText } from "../lib/cleanText";
 import { toDatabaseAnswer } from "../lib/handleErrors";
 import { findRowProblem, toLeadChanges, toNewLead } from "../lib/leadImportRow";
 import { canImportLeads, getTeamMember } from "../lib/signedInUser";
+import { io } from "../lib/socket";
 
 const MAX_ROWS = 200;
 const UPDATES_AT_ONCE = 10;
@@ -80,20 +81,17 @@ export async function importLeads(req, res) {
 
   // Check every row again: the browser is not the only one that can call this address
   const checkedRows = rows.map((row) => ({ ...row, problem: findRowProblem(row) }));
-  const badRows = checkedRows.filter((row) => row.problem);
+  const badRows = checkedRows.filter((row) => row.problem).map(({ row_number, problem }) => ({ row_number, error: problem }));
   const newRows = checkedRows.filter((row) => !row.problem && !row.lead_id);
   const knownRows = checkedRows.filter((row) => !row.problem && row.lead_id);
 
   const failedCreates = await createRows(res.locals.supabase, newRows);
+  io.emit("notifications-changed"); // the assignment rules gave the new leads an owner
   const failedUpdates = await updateRows(res.locals.supabase, knownRows);
   res.json({
     created: newRows.length - failedCreates.length,
     updated: knownRows.length - failedUpdates.length,
-    failed: [
-      ...badRows.map((row) => ({ row_number: row.row_number, error: row.problem })),
-      ...failedCreates,
-      ...failedUpdates,
-    ],
+    failed: [...badRows, ...failedCreates, ...failedUpdates],
   });
 }
 

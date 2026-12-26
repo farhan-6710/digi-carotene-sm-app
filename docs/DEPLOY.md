@@ -117,14 +117,19 @@ Names, purpose and where to get each: [README](../README.md#keys).
 
 Files are `supabase/migrations/NNN_<name>.sql`, numbered in order. The four files build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
 
-During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+During the refactor there are only these four files (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
 ### The old tables
 
 Since 2026-12-24 the app uses the `dc_` tables. The 71 tables from before are still there, and nobody can save in them.
 
 - **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`. Everything saved since the switch is then lost, except leads from the website.
-- **Delete them** when the owner says so: `supabase/switch/drop_old_tables.sql` ([command](./TASKS.md#owner)). It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
+- **Delete them** when the owner says so: `supabase/switch/drop_old_tables.sql`, with the command below in the project root. It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
+
+  ```bash
+  psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/switch/drop_old_tables.sql
+  ```
+
 - After that, the `supabase/switch` folder can go. Never delete the backup without asking the owner.
 
 Setup and commands: [README](../README.md#database).

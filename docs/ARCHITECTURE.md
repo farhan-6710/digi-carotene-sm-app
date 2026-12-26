@@ -38,7 +38,7 @@ Local addresses: client `http://localhost:5173`, server `http://localhost:4000`.
 | UI | React 19, React Router 7, Tailwind 4, shadcn/ui, Recharts |
 | Language, build | JavaScript, Vite 8, Bun |
 | Backend | Supabase: Postgres, Auth |
-| Server | Express 5 on Bun. No crons |
+| Server | Express 5 on Bun. No crons: the one timed job runs in the database ([due today](#notifications-and-to-dos)) |
 
 ## Login
 
@@ -163,18 +163,48 @@ An admin, or the manager of a social media project or production plan, copies a 
 |---------|------|
 | `GET`, `POST /todos`, `PUT`, `DELETE /todos/:id` | the member's own to-dos |
 
-The Notifications page shows the posts to approve, which are real, and below them **sample data** (`constants/notifications/sampleNotifications.js`). There is no table and no address for notifications yet. The number on the bell counts only the posts to approve.
+| `GET /notifications` | the member's own: all unread ones and the 50 newest that were read |
+| `GET /notifications/unread/count` | the number of unread ones: `{ count }` |
+| `PUT /notifications`, `PUT /notifications/:id` | mark all, or one, as read |
 
-The server will send one row for each event, only to the people involved, in this shape. The sample data has it already:
+The Notifications page shows the posts to approve, and below them the notifications. The number on the bell is both together.
+
+**Triggers in the database write them** (`dc_notify_*` in `002_functions.sql`), so no controller has to. One event makes one row for each person involved, never for the one who did it:
+
+| `type` | When | Who gets it |
+|--------|------|-------------|
+| `mention` | a comment names someone. After an edit: only the names that are new | the people named |
+| `reply` | a comment is answered | who wrote it, unless the answer mentions them |
+| `task_assigned` | someone is put on an open task | that person |
+| `review_requested` | a task goes to review, or a task in review gets another reviewer | the reviewer |
+| `changes_requested` | the reviewer asks for changes | the assignees |
+| `task_blocked` | a task becomes blocked | who made the task, its reviewer and the manager of its project |
+| `task_unblocked` | the last task it waited for is done or cancelled | the assignees |
+| `task_due` | at 09:00 in India on the day an open task is due, but not when it is in review | the assignees |
+| `plan_assigned` | someone becomes manager or shoot incharge of a plan, or joins its team | that person. Not the admins on the team, who are on every plan |
+| `plan_approved` | the last approval of the last content of a plan | its manager, shoot incharge and team, without those admins |
+| `content_rejected` | one of the three approvals of a content is rejected | the same people |
+| `shoot_booked`, `shoot_moved`, `shoot_cancelled` | a shoot is booked, gets another time, or is cancelled | the admins and managers, and the shoot incharge of its plan |
+| `lead_assigned` | leads get an owner: a new lead, a change, a bulk change, an import or the website | the new owner |
+
+- **Many leads are one row.** Leads from the same person within 10 minutes join the unread row and raise its `count`.
+- **Clients** have no Notifications page, so a mention of a client reaches nobody. A client can be the one who did it.
+- A notification that fails never stops the change itself: the trigger only writes a warning.
+- **`task_due` comes from a timed job,** not a trigger: `pg_cron` runs `dc_notify_due_tasks` at 03:30 UTC. It does not go through our server, so an open page shows it when the person comes back to the window. Did it run? `select * from cron.job_run_details order by start_time desc limit 5;` in the Supabase SQL Editor.
+- A deleted plan or shoot takes its notifications with it.
+- A deleted comment takes its notifications with it. The text of a comment is read from the comment, so an edit shows here too.
+- Which rows a member sees: [SECURITY](./SECURITY.md#team-roles). Live updates: [Comments](#comments-and-live-updates).
+
+A notification reaches the client in this shape:
 
 | Field | Holds |
 |-------|-------|
 | `id`, `created_at` | which notification, and when |
 | `read_at` | when it was read. Null means unread |
-| `type` | `mention`, `reply`, `task_assigned`, `review_requested`, `changes_requested`, `task_blocked`, `task_unblocked` or `lead_assigned` |
+| `type` | `mention`, `reply`, `task_assigned`, `review_requested`, `changes_requested`, `task_blocked`, `task_unblocked`, `task_due`, `plan_assigned`, `plan_approved`, `content_rejected`, `shoot_booked`, `shoot_moved`, `shoot_cancelled` or `lead_assigned` |
 | `actor` | who did it: `{ id, name }`. Null when nobody did, such as `task_unblocked` |
-| `target` | what it is about: `{ type, id, label }`, for a task also its `key`. `type` is `task`, `lead`, or `leads` for many at once, then without `id` and `label` |
-| `text` | the comment or the reason, else null |
+| `target` | what it is about: `{ type, id, label }`, for a task also its `key`, for a shoot its `shoot_date` and `start_time`, with the client as `label`. `type` is `task`, `plan`, `shoot`, `lead`, or `leads` for many at once, then without `id` and `label` |
+| `text` | the comment, the reason or the title of the rejected content, else null |
 | `count` | how many leads were given at once, else 1 |
 
 The row holds no finished sentence: the words, icon and tab of each type are in `constants/notifications/notificationTypes.js`.
@@ -306,9 +336,9 @@ A subtask is a task with a parent, so changing, deleting and moving one to anoth
 - The author comes from the login: the team member, else the client. The ids of the people named with @ are saved with the comment.
 - A task key such as `DC-12` in a comment is a link with the status of the task. All keys are one question (`POST /tasks/by-key`); when it fails, they stay plain links.
 - **Unread:** comments of others after the last read time. Comments count as read one second after they are shown. Clients have no unread numbers.
-- **Live updates:** after a change of a task or comment the server sends `tasks-changed`, without any content, to every connected team member (`server/lib/socket.js`). The client then loads what is on the screen again, so row level security still decides what each person sees. Many messages within half a second cause one reload.
-- `listenForTaskChanges()` in `client/src/lib/socket.js` opens the connection with the first screen that shows tasks and closes it with the last. After a lost connection everything loads once. Without a connection the app works as usual.
-- A new endpoint that changes what a task list or the open task shows must call `io.emit("tasks-changed")`. Only changes through our server are seen live.
+- **Live updates:** after a change of a task or comment the server sends `tasks-changed`, and when leads get an owner or a plan, its content or a shoot changes `notifications-changed`, both without any content, to every connected team member (`server/lib/socket.js`). The client then loads what is on the screen again, so row level security still decides what each person sees. Many messages within half a second cause one reload.
+- `listenForChanges()` in `client/src/lib/socket.js` opens the connection with the team portal (`TeamLayout`) and closes it with it. `tasks-changed` loads tasks and notifications again, `notifications-changed` only notifications. After a lost connection everything loads once. Without a connection the app works as usual.
+- A new endpoint that changes what a task list or the open task shows must call `io.emit("tasks-changed")`; one that gives leads an owner or changes a plan or shoot, `io.emit("notifications-changed")`. Only changes through our server are seen live: a lead from the website shows when the person comes back to the window.
 
 ## Code layers
 
@@ -360,7 +390,7 @@ UI components: [DESIGN.md](./DESIGN.md).
 | SM, dev and other projects | `ProjectsList`, `ProjectDetailsCard`, `DeleteProjectDialog` and the `Project…Field` parts in `components/projects/`; `refreshProjects` |
 | Task status change | `hooks/tasks/useChangeTaskStatus` with `ChangeTaskStatusDialogs` |
 | After any change of a task | `utils/tasks/refreshTasks` |
-| Live updates on a screen with tasks | `useEffect(listenForTaskChanges, [])` from `lib/socket`. `useAllTasks` has it already |
+| Live updates of tasks and notifications | Nothing to do: `TeamLayout` listens for every page. Use query keys that start with `TASKS` or `NOTIFICATIONS` |
 | All tasks the member works with; the projects a task can have | `hooks/tasks/`: `useAllTasks`, `useTaskProjects` |
 | Choose one team member | `components/team/TeamMemberSelect` |
 | A date of the CRM, in India time | `formatIstDate`, `formatIstDateTime` in `utils/crm/leadListFormatUtils` |
@@ -404,7 +434,7 @@ On the server, in `server/lib/`:
 | Send an email | `sendEmail`. Put text that someone typed through `escapeHtml`, from the same file |
 | An error of Meta, Google, Gemini or the email service, and their keys | `providerError` with a text for people, and `getKey` |
 | A day as people read it, or the exact moment of a day and time in India | `formatDay` from `dates`, `toExactTime` from `indiaTime` |
-| Tell open screens that tasks changed | `io.emit("tasks-changed")` from `socket` |
+| Tell open screens that tasks, or only notifications, changed | `io.emit("tasks-changed")`, `io.emit("notifications-changed")` from `socket` |
 | Test an endpoint without the database, Meta, Google, Gemini or Resend | `fakeSupabase`, `fakeProviders` and `fakeEmail` in `server/test/` |
 
 ## Growth data
@@ -520,6 +550,8 @@ clients
   └── growth_organic_accounts, growth_ad_accounts → metrics, benchmarks
 
 leads → notes, calls, meetings, tasks, follow-ups, stage history
+
+notifications → one team member, and a task (with its comment), a plan, a shoot or a lead
 ```
 
 | Table | Know this |
@@ -528,6 +560,7 @@ leads → notes, calls, meetings, tasks, follow-ups, stage history
 | `dc_tasks`, `dc_task_assignees` | The first assignee is the oldest row. Subtasks are rows with `parent_id`, so lists filter `parent_id is null`. `due_at` is the only due date; `eta_*` in the app are IST labels from it |
 | `dc_task_comments` | Author is a teammate or a client. `deleted_at` is a soft delete |
 | `dc_task_activity`, `dc_lead_stage_history`, `dc_audit_log` | Written by triggers; the app reads |
+| `dc_notifications` | Written by triggers and the morning job; the app reads, and changes only `read_at` |
 | `dc_leads` | `source_detail` is the website form. The website writes only through the RPC `submit_website_lead` (checks fields, honeypot, rate limits) |
 | `dc_crm_picklists` | Stable `key`, so renaming a label keeps reports right |
 | `dc_shoot_bookings` | An exclusion constraint stops overlaps and reserves 30 minutes for travel |

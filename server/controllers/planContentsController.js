@@ -7,6 +7,7 @@ import {
   findShootCompletedProblem,
   toContentColumns,
 } from "../lib/planContentColumns";
+import { io } from "../lib/socket";
 
 // Add content to a plan. New content is never completed or moved to a post yet
 export async function createPlanContent(req, res) {
@@ -53,6 +54,7 @@ export async function updatePlanContent(req, res) {
     .maybeSingle()
     .throwOnError();
   if (!data) return res.status(404).json(CONTENT_NOT_FOUND);
+  io.emit("notifications-changed");
   res.json(data);
 }
 

@@ -34,7 +34,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
 | Settings | `settings/general`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, CRM, social media and ad accounts, changes in the CRM |
-| Notifications | `notifications` | backdated posts to approve, then mentions, tasks and leads, newest first (sample data for now) |
+| Notifications | `notifications` | backdated posts to approve, then mentions, tasks, plans, shoots and leads, newest first |
 | Account | `account` | role, current work, sign-in, password |
 
 Everywhere: one search (Ctrl or Cmd + K), "New" for what the person may add, and notifications.
@@ -119,8 +119,8 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - Admin or the project or plan manager copies a view-only link. The token is not rotated (V1).
-- Notifications: one for each event, only to the people involved. Mentions and replies, tasks (given to you, review asked, changes asked, blocked, not blocked any more) and leads, where many at once are one. Each can be marked as read, or all together. The page is designed with sample data; the real ones are [to do](./TASKS.md).
+- Notifications: one for each event, only to the people involved. Mentions and replies, tasks (given to you, review asked, changes asked, blocked, not blocked any more, due today), production plans (put on it, content rejected, everything approved), shoots (booked, moved, cancelled) and leads, where many at once are one. Each can be marked as read, or all together. The page and the bell update live. Clients get none. Who gets which: [ARCHITECTURE](./ARCHITECTURE.md#notifications-and-to-dos).
 
 ## Out of scope (V1)
 
-Facebook login, scheduled emails and reminders, share-token rotation, Sales CRM R2.
+Facebook login, scheduled emails, share-token rotation, Sales CRM R2.

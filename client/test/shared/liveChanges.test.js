@@ -25,11 +25,11 @@ const freshToken = vi.fn();
 vi.mock("@/lib/axios", () => ({ freshToken: () => freshToken() }));
 
 const { queryClient } = await import("@/lib/queryClient");
-const { listenForTaskChanges } = await import("@/lib/socket");
+const { listenForChanges } = await import("@/lib/socket");
 
 const reload = vi.spyOn(queryClient, "invalidateQueries").mockResolvedValue();
 const stops = [];
-const open = () => stops.push(listenForTaskChanges());
+const open = () => stops.push(listenForChanges());
 const close = () => stops.pop()();
 
 beforeEach(() => {
@@ -42,27 +42,35 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-test("the connection opens with the first screen and closes only with the last one", () => {
+const TASKS = { queryKey: QUERY_KEYS.TASKS };
+const NOTIFICATIONS = { queryKey: QUERY_KEYS.NOTIFICATIONS };
+const reloads = () => reload.mock.calls.map(([filter]) => filter);
+
+test("the connection opens with the team portal and closes with it", () => {
   expect(options.autoConnect).toBe(false);
   open();
-  open();
-  expect(socket.connect).toHaveBeenCalled();
-  close();
-  expect(socket.disconnect).not.toHaveBeenCalled();
+  expect(socket.connect).toHaveBeenCalledOnce();
   close();
   expect(socket.disconnect).toHaveBeenCalledOnce();
 });
 
-test("many changes at once load the tasks again once, also when several screens listen", () => {
-  open();
+test("many changes at once load the tasks and the notifications again once", () => {
   open();
   for (let i = 0; i < 5; i += 1) socket.receive("tasks-changed");
+  socket.receive("notifications-changed");
   expect(reload).not.toHaveBeenCalled();
   vi.advanceTimersByTime(500);
-  expect(reload).toHaveBeenCalledExactlyOnceWith({ queryKey: QUERY_KEYS.TASKS });
+  expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
 });
 
-test("tasks load again once after a lost connection, and not after the first one", () => {
+test("leads that got an owner load only the notifications again", () => {
+  open();
+  socket.receive("notifications-changed");
+  vi.advanceTimersByTime(500);
+  expect(reloads()).toEqual([NOTIFICATIONS]);
+});
+
+test("everything loads again once after a lost connection, and not after the first one", () => {
   open();
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
@@ -70,19 +78,19 @@ test("tasks load again once after a lost connection, and not after the first one
   socket.receive("disconnect");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reload).toHaveBeenCalledOnce();
+  expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
 });
 
-test("tasks load again once when the first connection only worked after a failure", () => {
+test("everything loads again once when the first connection only worked after a failure", () => {
   open();
   socket.receive("connect_error");
   socket.receive("connect_error");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reload).toHaveBeenCalledOnce();
+  expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
 });
 
-test("nothing loads after the last screen is closed", () => {
+test("nothing loads after the team portal is closed", () => {
   open();
   socket.receive("tasks-changed");
   close();
@@ -90,7 +98,7 @@ test("nothing loads after the last screen is closed", () => {
   expect(reload).not.toHaveBeenCalled();
 });
 
-test("a refused connection is tried again while a screen is open; a lost one is left to the library", () => {
+test("a refused connection is tried again while the portal is open; a lost one is left to the library", () => {
   open();
   socket.connect.mockClear();
   socket.receive("connect_error");

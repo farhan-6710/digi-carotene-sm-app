@@ -150,6 +150,66 @@ describe("the live message", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
+  test("tells open pages about new notifications after leads got an owner, but not after other bulk changes", async () => {
+    const lead = { id: ITEM, name: "Asha" };
+    const form = { name: "Asha", phone: "9876543210", owner_id: OTHER, source: "event", stage: "junk", lost_reason: "other" };
+    const owner = { ids: [ITEM], action: "owner", value: OTHER };
+    const changesOfLeads = [
+      ["POST", "/leads", form, [lead], 1],
+      ["PUT", `/leads/${ITEM}`, form, [lead], 1],
+      ["PUT", `/leads/${ITEM}/owner`, { owner_id: OTHER }, [lead], 1],
+      ["PUT", "/leads/bulk", owner, 1, 1],
+      ["PUT", "/leads/bulk", { ids: [ITEM], action: "tag", value: "vip" }, 1, 0],
+      ["POST", "/leads/import", { rows: [{ row_number: 1, name: "Asha", phone: "9876543210", service_interest: [] }] }, [lead], 1],
+    ];
+    for (const [method, address, body, saved, times] of changesOfLeads) {
+      sent.mockClear();
+      fakeSupabase({
+        [PROFILES]: [200, { team_members: { id: ME, team_role: "admin" } }],
+        "POST /rest/v1/dc_leads": [201, lead],
+        "/rest/v1": [200, saved],
+      });
+      const answer = await send(method, address, { token, body });
+      expect(answer.statusCode, `${address} ${answer.body}`).toBeLessThan(300);
+      expect(sent.mock.calls, address).toEqual(Array(times).fill(["notifications-changed"]));
+    }
+  });
+
+  test("tells open pages about new notifications after a change of a plan, its content or a shoot", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-03-10T03:40:00Z") });
+    const slot = { shoot_date: "2026-03-11", start_time: "10:00", end_time: "11:00" };
+    const saved = { id: ITEM, ...slot, status: "booked", manager_id: ME, shoot_incharge_id: ME, team: [] };
+    const plan = { client_id: ITEM, plan_name: "July", shoot_date: "2026-07-10", manager_id: ME, shoot_incharge_id: ME,
+      reels_count: 1, images_count: 0, carousels_count: 0 };
+    const lasting = await makeToken({ expires: "10 years" }); // the test changes the clock
+    const changesOfPlans = [
+      ["POST", "/production-plans", plan],
+      ["PUT", `/production-plans/${ITEM}`, plan],
+      ["PUT", `/production-plans/contents/${ITEM}`, { client_approval: "rejected" }],
+      ["POST", "/production-plans/assignments", { production_plan_id: ITEM, member_id: OTHER }],
+      ["POST", "/shoot-bookings", slot],
+      ["PUT", `/shoot-bookings/${ITEM}`, { ...slot, notes: "Lights" }],
+      ["PUT", `/shoot-bookings/${ITEM}/status`, { status: "cancelled" }],
+    ];
+    for (const [method, address, body] of changesOfPlans) {
+      sent.mockClear();
+      const isClient = method === "POST" && address === "/shoot-bookings";
+      const login = isClient
+        ? { client_id: ITEM, team_members: null, clients: { is_active: true } }
+        : { team_members: { id: ME, team_role: "admin" } };
+      fakeSupabase({
+        [PROFILES]: [200, [login]],
+        "/rest/v1/rpc/dc_fetch_shoot_busy_slots": [200, []],
+        "GET /rest/v1/dc_team_members": [200, []],
+        "/rest/v1": [200, [saved]],
+      });
+      const answer = await send(method, address, { token: lasting, body });
+      expect(answer.statusCode, `${address} ${answer.body}`).toBeLessThan(300);
+      expect(sent.mock.calls, address).toEqual([["notifications-changed"]]);
+    }
+    vi.useRealTimers();
+  });
+
   test("does not go out after a checklist item or a read mark", async () => {
     fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], "/rest/v1": [200, [{ id: ITEM }]] });
     const quiet = [
