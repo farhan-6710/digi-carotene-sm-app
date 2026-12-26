@@ -163,7 +163,7 @@ The server sends meeting invites, changes of a meeting and Growth reports with N
 
 ## Database
 
-Postgres on Supabase, project `zobqjcjljathvastszep`. Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out. Tables without it are from before December 2026: nothing reads them, and they will be [deleted](./DEPLOY.md#the-old-tables).
+Postgres on Supabase, project `zobqjcjljathvastszep`. Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out.
 
 ```
 auth.users → profiles → team_members → roles (team portal), or clients (client portal)

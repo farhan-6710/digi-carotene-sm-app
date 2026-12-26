@@ -113,24 +113,13 @@ The four files in `supabase/migrations/` build the whole database: `001` tables,
 
 During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
 
-### The old tables
-
-Since 2026-12-24 the app uses the `dc_` tables. The 71 tables from before are still there, and nobody can save in them.
-
-- **The way back,** as long as they exist: run `supabase/switch/undo_switch.sql` with `psql`, and put `main` back to `00d4909a`, the last commit for the old tables. Only the branch `archive/2026-12` still has that commit, so keep the branch as long as the old tables. Everything saved since the switch is then lost, except leads from the website.
-- **Delete them** when the owner says so: `supabase/switch/drop_old_tables.sql`, with the command below in the project root. It also deletes their functions, and stops without deleting anything when something still needs them. It can't be undone, and some old data, such as the CRM import backups, is then only in the owner's backup. Put a copy of that backup in a second private place first.
-
-  ```bash
-  psql -h aws-1-ap-northeast-1.pooler.supabase.com -p 5432 -U postgres.zobqjcjljathvastszep -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/switch/drop_old_tables.sql
-  ```
-
-- After that, both scripts can go. Never delete the backup without asking the owner.
+The tables from before the `dc_` tables were deleted on 2026-12-26. Their data is only in the owner's backup: never delete it without asking the owner.
 
 Commands: [README](../README.md#database).
 
 ## What to remove of the old site
 
-The site from before the refactor (last commit `86cd68ff`, in the same branch) does not work with the new tables, so nothing of it is needed any more:
+The site from before the refactor (last commit `86cd68ff`, in the branch `archive/2026-12`) does not work with the new tables, so nothing of it is needed any more:
 
 1. The secrets in Supabase → Edge Functions → Secrets. The functions themselves are deleted.
 2. On Hostinger: everything in `public_html/`, with `php/config.php`, and the crons.
