@@ -25,7 +25,8 @@ export function findPages(pages, text) {
     .map(({ label, to }) => ({ id: to, kind: "page", label, hint: "", to }));
 }
 
-// What the server found, as rows with the page they open. The exact task key comes first. can: from usePermissions
+// What the server found, as rows with the page they open. The exact task key comes first. can: from usePermission.
+// A result whose page this role may not open is left out
 export function toSearchResults(found, term, can) {
   const wanted = term.trim().toUpperCase();
   const isExactKey = (key) => key.toUpperCase() === wanted;
@@ -46,7 +47,7 @@ export function toSearchResults(found, term, can) {
     hint: "Tasks assigned to them",
     to: `${ALL_TASKS_PATH}?${TASK_FILTER_PARAMS.assignee}=${id}`,
   }));
-  // Who may not open project pages gets the tasks of the project
+  // Who may not open project pages gets the tasks of the project, if they may open those
   const projects = found.projects.map(({ id, kind, project_name }) => ({
     id,
     kind: "project",
@@ -71,11 +72,12 @@ export function toSearchResults(found, term, can) {
     to: buildLeadDetailPath(id),
   }));
 
+  const canOpenTasks = can("tasks.read");
+
   return [
-    ...tasks,
-    ...people,
-    ...projects,
+    ...(canOpenTasks ? [...tasks, ...people] : []),
+    ...(canOpenTasks || can("projects.read") ? projects : []),
     ...(can("clients.read") ? clients : []),
-    ...(can("crm.read") ? leads : []),
+    ...(can("leads.read") ? leads : []),
   ];
 }
