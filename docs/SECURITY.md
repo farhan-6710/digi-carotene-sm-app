@@ -2,107 +2,112 @@
 
 Change anything here only with the owner's approval.
 
-## The server
+## The rule
 
-The [Express server](./ARCHITECTURE.md#login) adds a check; it does not replace the ones below. The browser has no Supabase address or key.
+**The database decides.** The server and the database read the person's role again for each request. The server also checks, to answer with a clear message, and the app only shows or hides.
 
-- `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
-- The server queries Supabase with the caller's token, so every role and RLS rule on this page stays in force. It has no service role key.
-- Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
-- Per address and 15 minutes: 100 sign-in requests, and 1,000 login renewals and 300 opened share links, each counted apart because a whole office shares one address. Per user and 15 minutes: 100 questions to Pulse, and 20 emails sent (meetings with attendees, portal invites and reports together).
-- Portal invites: from the client page only an admin or manager, and the email comes from the client's row, never from the browser. The other invite goes out when a lead is converted, after the database allowed that.
-- Emails: a meeting invite goes only to addresses in `dc_team_members`, read as the person who saves the meeting. A client report goes to any address, so only the team except sales may send one (`dc_is_delivery_team()`), and only a real PDF. Typed text is escaped. The key, the addresses, the content and the raw errors of the mail server are never logged or sent.
-- The live connection (Socket.IO) checks the login token too, and only takes team members. Its two messages, "tasks changed" and "notifications changed", have no content. It cannot be used to send anything to others.
-- Supabase's own login messages (such as "Invalid login credentials") and the messages our own database functions raise are passed on. Other raw errors are logged and never sent; tokens, passwords and request bodies are never logged.
-- Meta, Google and Gemini keys, and their raw errors, never leave the server. The Gemini key goes in a header, never in an address, and is taken out of what is logged.
-- What the browser sends to Pulse is checked: the length, and only the parts of a chat that we know. The model, the instructions and the tools come from the server. The history itself comes from the browser, so it can be made up; that shows its sender nothing they may not see.
-- `anon` keeps its RPC `submit_website_lead`: the public website calls it directly.
+- The browser has no Supabase address or key. It talks only to our server.
+- The server queries Supabase with the login of the person who asks, so row level security is always on. It has no service role key.
+- No policy for something means: nobody may do it. A new table needs its own policies.
 
 ## Login
 
-Supabase Auth, through the server's `/auth` routes: email and password, or Google. The browser keeps the session in `localStorage`. Everyone signs in on the same page, and the email decides which portal opens. What can go wrong: [EDGE_CASES](./EDGE_CASES.md#portal-management).
+Supabase Auth, through the server's `/auth` routes: email and password, or Google. Everyone signs in on the same page, and **the email decides which portal opens**. What can go wrong: [EDGE_CASES](./EDGE_CASES.md#login-and-portals).
 
 1. Sign up or sign in at `/auth`, or open an invite. A trigger creates `dc_profiles` with `role = user`.
 2. `dc_link_profile_by_email` looks for the email in `dc_team_members`, then in `dc_clients`, and links the login. It runs for a new login, and each time a team member or client is added or saved.
-3. The user lands in the right portal. Someone who was waiting refreshes, or clicks "Refresh access".
+3. The right portal opens. Someone who was waiting refreshes, or clicks "Refresh access".
 
 | `dc_profiles.role` | Needs | Lands on |
 |-----------------|-------|----------|
-| `user` | — | `/user-portal`, "Access pending" |
-| `team` | `team_member_id` | `/team-portal` |
+| `user` | nothing | `/user-portal`, "Access pending" |
+| `team` | `team_member_id` | the first page of the sidebar that their role opens, else Account |
 | `client` | `client_id`, and the client is active | `/client-portal` |
 
 | To do | How | Who |
 |-------|-----|-----|
-| Let a team member in | Add them on the Team page. They sign up with that email, or use Google | admin |
-| Let a client in | Add a portal email, then "Invite to portal" on the client page. They can also sign up themselves | admin, manager |
+| Let a team member in | Add them on the Team page and choose a role. They sign up with that email, or use Google | admin |
+| Let a client in | Add a portal email, then "Invite to portal" on the client page. They can also sign up themselves | who may edit the client |
 | Move access to another email | Change the email of the team member or client | as above |
-| Pause a client's portal | Make the client inactive | admin, manager |
+| Pause a client's portal | Make the client inactive | as above |
 | Take access away | Delete the team member, or clear the client's portal email | as above |
 
-- Email confirmation is on (2026-12-17). Keep it on: the email gives the access, so it must be proven.
-- Google login uses its own consumer OAuth app.
-- The Account page sets or changes a password. Reset uses the Supabase email.
+- **Confirm email** stays on in Supabase: the email gives the access, so it must be proven.
 - Left out on purpose: one login for both portals, a portal switcher, separate sign-in pages, several logins for one client, invites for team members, and a "send again" button for the confirmation email.
 
 ## Team roles
 
-The database enforces `dc_team_members.team_role` on every table (`supabase/migrations/003_access.sql`). The UI mirrors the same rules in `constants/shared/roleAccess.js` (sales: `salesRoleAccess.js`) only to show or hide actions. Change both together.
+Admins make the roles in Settings → Roles. `dc_team_members.role_id` names the role of a person.
 
-| Role | Can change | Can read |
-|------|------------|----------|
-| `admin` | everything | everything |
-| `manager` | clients; their projects (create, seats, delete) and those projects' posts; approvals on their plans; benchmarks | clients; assigned projects, posts and plans; all tasks |
-| `sm_executive` (SM Executive) | posts and social links on assigned projects; content of assigned plans | assigned projects, posts and plans, and their clients |
-| `editor` (Editor/Designer) | content of assigned plans | assigned projects, posts and plans, and their clients |
-| `sales_manager`, `sales_executive` | Sales CRM | Sales CRM; clients (to match leads) |
+- `dc_roles.permissions` looks like `{ "projects": { "read": "own", "create": "all" } }`: a screen, an action, and `"all"` or `"own"`. An action that is only on or off uses `"all"`. The list of screens and actions: `client/src/constants/shared/permissions.js`.
+- **What is missing is not allowed.** Without `read` on a screen, nothing else on it is allowed. Without a role, nothing is.
+- Always open for the team, also without a role: Account, General settings, Notifications and own to-dos.
+- **The Admin role** (`is_admin`) may do everything, and nobody can edit or delete it. Several people can have it. The last admin can't be deleted or get another role.
+- **Only admins** manage roles and team members, because changing an email gives someone else the login. So the screen Team has only `read`.
+- A role that people still have can't be deleted.
 
-Everyone also has their tasks, own to-dos and own notifications. Every role except sales uses Social media and Ads and reads shoot bookings.
+### Whose is it
 
-Sales roles open only the addresses in `salesRoleAccess.js`; any other page of the team portal leads them to Follow-ups. The search in the header asks as the signed-in user, so it finds nothing that they may not read.
+What "own" means. Update and delete "all" mean every row that their `read` allows, never more.
 
-- Notifications: a member reads only their own, and only while they may open the task, plan or lead; those about shoots only while they are in the delivery team. They can change nothing but `read_at`; only the triggers and the morning job add and delete rows.
-- Assigned project: its `manager_id` or an active seat (`ended_at IS NULL`). Assigned plan: manager, shoot incharge or active seat.
-- A project is also readable (name and details, not its posts) by anyone who can see one of its tasks.
-- A manager creates only projects they manage; an admin creates any. A manager may hand a project over.
-- An SM executive's backdated post needs an approval request; only an admin or the project manager approves it.
-- Admin and manager can do whatever an SM executive or a person-role (such as shoot incharge) can: use `isAdminOrManagerRole`.
-- Plan item approvals: Manager/Admin needs admin or manager; Client needs admin or manager, or the linked client; Shoot incharge needs admin, manager or that person.
+| Screen | Read | Update | Delete |
+|--------|------|--------|--------|
+| `projects` | they manage it, work on it (an active seat) or created it. Its name also through a task they see | created | created |
+| `posts` | in a project of theirs, or created | created | created |
+| `productionPlans` | they manage it, are its shoot incharge, work on it or created it | created | created |
+| `clients` | the client of a project or plan they can read, or created | created | created |
+| `leads` | they own it, or nobody does | own it | own it |
+| `tasks` | raised it, reviews, does or follows it, its parent or a subtask, or works on its project | raised it, does it, or manages its project | manages its project, or raised it while it is To do |
+
+A trigger writes `created_by` from the login. Rows from before the roles have none, so nobody "created" them.
+
+### What the table does not say
+
+- **Some rights belong to a person, not to a role:** the shoot incharge of a plan gives their own approval and completes the shoot, its manager completes the shoot, and the manager of a project or plan may share it. The manager approval, and answering for others, needs `productionPlans.approve`.
+- A post for a past day needs `posts.approve`, else it becomes a request, but not when it comes from a plan. Requests are answered by whoever has `posts.approve` and can see the project.
+- `leads.read` also reads the client rows, to match a lead with a client. The Clients screen stays closed.
+- A report needs `reports.read` and the `read` of what it counts: posts, leads or results.
+- A project manager needs a role with `projects.update`, a lead owner one with `leads.read`.
+- A new benchmark waits for approval unless the person has `results.update`.
+- A checklist item of a task belongs to who added it. Nobody else sees it, admins included.
+- Clients can't read roles. `dc_fetch_admins()` gives them only the names of the admins.
+
+### In the code
+
+- **Database:** `(select dc_permission('projects', 'update'))` answers `'all'`, `'own'` or null, and `dc_is_admin()` says who is an admin. Call them inside `(select …)`, so they run once per query. No policy or function names a role.
+- **Server:** `can(member, "projects.update", project)` from `lib/permissions.js`.
+- **Client:** `usePermission()` is the only way to ask: `can("projects.create")`, `can("projects.update", project)`, `getScope("leads.read")`, `isAdmin`. `PermissionRoute` opens a page, `PermissionButton` and `PermissionLink` show a button or link.
+
+**Add a screen or an action:**
+
+1. Name it in `SCREENS` (`client/src/constants/shared/permissions.js`) and in `server/lib/permissionList.js`.
+2. Write the policies with `dc_permission`, and the check in the controller.
+3. For a page: `withPermission` in `teamRoutes.jsx`, and the same permission as `needs` in `teamSidebar.js` or `teamSearchPages.js`. `teamPages.test.js` compares them.
+4. Existing roles do not have it yet. An admin switches it on.
 
 ## Row level security
 
-**Team tasks:**
+All policies are in `supabase/migrations/003_access.sql`.
 
-- See: admins, managers, raiser, reviewer, project manager, project teammates, assignees, followers.
-- Edit: admins, managers, project manager, raiser, assignees.
-- Delete: admins, managers, project manager, or the raiser while To do.
-- Status changes go through `dc_task_transition`.
-- Checklist items: private to the person who added them. Only that person sees, ticks, edits or deletes them; adding needs the task's edit right.
+- **RLS picks rows, not columns.** The triggers `dc_guard_assigned_work` (projects, plans) and `dc_guard_plan_item_approvals` limit which columns a person may change.
+- **Clients** read their own client row, projects, posts, plans, shoots and connected accounts, and tasks with "Visible to client". They may change only the client approval of a content, write comments on those tasks, book a shoot, cancel their own before it starts, and update the numbers of their own accounts. Every one of these rules goes through `dc_current_profile_client_id()`, which is null while the client is inactive.
+- **Task status** changes only through `dc_task_transition`.
+- **Notifications:** a member reads only their own, and only while they may open what it is about. They can change only `read_at`.
+- **Profiles:** nobody writes them from outside, only the triggers and `dc_link_profile_by_email`.
+- **Guests** reach no table. They can only call the two share functions, and the public website `submit_website_lead`.
 
-**Clients:**
+## The server
 
-- Read their own `dc_clients` row, projects, SM posts and production plans.
-- Change only the client approval on plan items.
-- See tasks only when `client_visible` is on; read and write those comments; view subtasks without changing them.
-- Read and create future shoot bookings, and cancel their own.
-- Read their own social media and ad accounts.
-
-**Other:**
-
-- Helpers: `dc_current_team_role()`, `dc_is_delivery_team()` (all but sales), `dc_my_project_ids()`, `dc_my_plan_ids()`.
-- RLS picks rows, not columns. Triggers `dc_guard_assigned_work` (projects, plans) and `dc_guard_plan_item_approvals` limit the columns a role, or a client, may change.
-- Every client rule goes through `dc_current_profile_client_id()`, which is null while the client is inactive.
-- `dc_team_members`: only admins write, and the server keeps at least one admin. `dc_profiles`: nobody writes from the browser; `dc_link_profile_by_email` and the triggers on `dc_team_members` and `dc_clients` do.
-- Shoot bookings: only admin and manager update or delete. A client can cancel their own. The server adds: a client only before the shoot starts, and a finished or cancelled shoot keeps its status.
-- Plan content moves to posts only through a team member, into one of their own projects of the same client. The server checks this.
-- Growth: rows follow their account. Team except sales: all accounts; a client: only their own, including saving metrics, because Refetch saves as the signed-in user. Only admins and managers activate, approve, reject or dismiss benchmarks; the server reads the role from the login and RLS checks it again. Anyone who sees the account may propose one.
-- Growth account rows hold no tokens. No table is open to `anon`: a guest can only call the share functions and `submit_website_lead`.
-- The Meta and Google keys can read every client's account, so the server decides before each call. Connecting: the team except sales (`dc_is_delivery_team()`). Refetch and live numbers: an account the user can see through RLS; the id for Meta or Google comes from that row, never from the browser. A campaign, ad set or ad must belong to that account.
-- The keys never reach the browser, a log or an error text. Meta wants its key in the address and repeats it in answers, so `callMeta` logs no address and takes the key out of every answer. The token of a Page stays on the server too.
-- Pulse: the team except sales, and linked clients. The server checks this before it asks Gemini. Pulse only reads, and always as the signed-in user, so it can tell nobody more than the pages show them.
-- The edge functions `growth-proxy` and `gemini-proxy` of the old site still exist until the clean-up, with the same access ([DEPLOY](./DEPLOY.md#what-to-remove-of-the-old-site)).
-- Share links: for a guest, the server calls `dc_fetch_shared_project` / `dc_fetch_shared_production_plan` with the token and the public key; no table access. Only an admin or the manager of the project or plan gets the token.
+- `requireUser` checks the login token against Supabase's public keys. Every route needs it, except `/health`, the sign-in routes and `/share`.
+- Only the addresses in `CLIENT_ORIGIN` may call it from a browser, and email links and Google may return only there.
+- Limits for sign-in, renewals, share links, Pulse and emails: `lib/rateLimits.js`.
+- **Errors:** raw errors of the database, Meta, Google, Gemini and the mail server are logged and never sent. Tokens, passwords and request bodies are never logged. Supabase's login messages and the texts that our own database functions raise are passed on.
+- **Keys** never reach the browser, a log or an error text. The Meta and Google keys can read every client's account, so the server first finds the account with the person's own login and takes its id from that row, never from the browser.
+- **Pulse** only reads, always as the signed-in user, so it tells nobody more than the pages do. The model, the instructions and the tools come from the server.
+- **Emails:** a portal invite goes to the email in the client's row and a meeting invite to addresses in `dc_team_members`, never to an address from the browser. A client report goes to any address, so it needs `reports.read`, and only a real PDF is sent. Typed text is escaped.
+- **Share links:** the token is made once and opens only the fields of that page. Only an admin or the manager of the project or plan gets it.
+- **The live connection** (Socket.IO) takes only team members. Its messages have no content, and nobody can send through it.
 
 ## Secrets
 
-Every key and where it lives: [README](../README.md#keys). Never commit `.env*`, `config.php` or unfixed vulnerability details (use `*.private.md`, gitignored). Admins use a company email with 2FA.
+Every key and where it lives: [README](../README.md#keys). Never commit `.env*`, `config.php` or details of a weakness that is not fixed (use `*.private.md`, which Git ignores). Admins use a company email with 2FA.
