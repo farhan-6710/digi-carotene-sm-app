@@ -36,9 +36,10 @@ export function buildWorkloadNumbers({ memberId, projectCount, managedCount, pla
   ].filter(Boolean);
 }
 
-// What to do next for a member, the most urgent first: { text, action, to }. Without `to` the action opens the sheet to
-// assign projects. Null when nothing needs attention, or when the tasks did not load
+// What to do next for a member, the most urgent first: { text, action, to }. Without `to` the action opens a sheet: the
+// form to give a role, or the one to assign projects. Null when nothing needs attention, or when the tasks did not load
 export function getMemberNextStep({ member, projectCount, planCount, tasks }, now = new Date()) {
+  if (!member.role) return { text: "They have no role, so they can open almost nothing.", action: "Give a role" };
   if (!tasks) return null;
   const open = getOpenTasks(tasks).length;
   const { late, reviews } = getWaitingTasks(tasks, member.id, now);

@@ -11,7 +11,7 @@ const BASE_MEMBER = {
   member_name: "Asha",
   email: "asha@example.com",
   mobile_number: null,
-  team_role: "manager",
+  role: { id: "r1", name: "Manager" },
   on_leave: false,
   created_at: "2026-01-01",
   updated_at: "2026-01-01",
@@ -65,13 +65,18 @@ const project = (patch) => ({ ...BASE_PROJECT, ...patch });
 const post = (patch) => ({ ...BASE_POST, ...patch });
 
 describe("buildRoleDistribution", () => {
-  test("counts members per role and drops empty roles", () => {
-    const members = [member({ id: "a" }), member({ id: "b" }), member({ id: "c", team_role: "editor" })];
+  test("counts the members of each role that exists, the most common first", () => {
+    const members = [member({ id: "c", role: { id: "r2", name: "Content writer" } }), member({ id: "a" }), member({ id: "b" })];
     const result = buildRoleDistribution(members);
     expect(result.map((row) => [row.label, row.value])).toEqual([
-      ["Editor/Designer", 1],
       ["Manager", 2],
+      ["Content writer", 1],
     ]);
+  });
+
+  test("members without a role are counted together", () => {
+    const members = [member({ id: "a", role: null }), member({ id: "b", role: null })];
+    expect(buildRoleDistribution(members)).toEqual([{ label: "No role", value: 2 }]);
   });
 
   test("returns nothing for no members", () => {

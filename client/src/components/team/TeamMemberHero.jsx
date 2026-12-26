@@ -8,7 +8,7 @@ import { RecordNumbers } from "@/components/shared/RecordNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TeamMemberDetailActions } from "@/components/team/TeamMemberDetailActions";
 import { TeamMemberNextStep } from "@/components/team/TeamMemberNextStep";
-import { teamMemberRoleLabel } from "@/constants/team/teamMemberRoles";
+import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
 import { buildWorkloadNumbers, getMemberNextStep } from "@/utils/team/teamMemberWorkload";
 
 // The top card of a team member: who they are, how to reach them, how much they work on and what to do next.
@@ -37,7 +37,7 @@ export function TeamMemberHero({ member, projects, plans, tasks, back, canManage
     <RecordHero
       back={back}
       picture={<PersonAvatar name={member.member_name} className="size-13 text-base" />}
-      eyebrow={teamMemberRoleLabel(member.team_role)}
+      eyebrow={getRoleName(member.role)}
       title={member.member_name}
       facts={
         <RecordFact label="Status">
@@ -45,7 +45,11 @@ export function TeamMemberHero({ member, projects, plans, tasks, back, canManage
         </RecordFact>
       }
       actions={<TeamMemberDetailActions member={member} onEdit={onEdit} onDeleted={onDeleted} />}
-      nextStep={step ? <TeamMemberNextStep step={step} canManage={canManage} onAssignProjects={onAssignProjects} /> : null}
+      nextStep={
+        step ? (
+          <TeamMemberNextStep step={step} canManage={canManage} onAct={member.role ? onAssignProjects : onEdit} />
+        ) : null
+      }
     >
       <ContactButtons phone={member.mobile_number} email={member.email} />
       {numbers.length > 0 ? <RecordNumbers numbers={numbers} /> : null}

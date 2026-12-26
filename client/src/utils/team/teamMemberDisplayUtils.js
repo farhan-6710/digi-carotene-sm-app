@@ -16,3 +16,8 @@ export function orderTeamMembersByIds(members, memberIds) {
     return member ? [member] : [];
   });
 }
+
+// role: { name } of a team member, or null while an admin has not given them one
+export function getRoleName(role) {
+  return role?.name ?? "No role";
+}

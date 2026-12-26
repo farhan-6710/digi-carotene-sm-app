@@ -10,16 +10,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { usePermissions } from "@/hooks/shared/usePermissions";
-import { isAdminOrManagerRole } from "@/utils/shared/rbac";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { buildMemberTasksPath } from "@/utils/team/teamMemberWorkload";
 
 // The buttons at the top of the team member page: their tasks, Edit, and the "More" menu with Delete.
 // On a phone the tasks are in the "More" menu, so a long name keeps its room
 export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
-  const { role, can } = usePermissions();
-  const canSeeTasks = isAdminOrManagerRole(role);
-  const canDelete = can("team.delete");
+  const { isAdmin, getScope } = usePermission();
+  const canSeeTasks = getScope("tasks.read") === "all";
   const tasksPath = buildMemberTasksPath(member.id);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -33,17 +31,17 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
           </Link>
         </Button>
       ) : null}
-      {can("team.update") ? (
+      {isAdmin ? (
         <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil aria-hidden="true" />
           <span className="sr-only sm:not-sr-only">Edit</span>
         </Button>
       ) : null}
-      {canSeeTasks || canDelete ? (
+      {canSeeTasks || isAdmin ? (
         <>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline" className={canDelete ? undefined : "sm:hidden"}>
+              <Button type="button" variant="outline" className={isAdmin ? undefined : "sm:hidden"}>
                 <MoreHorizontal aria-hidden="true" />
                 <span className="sr-only sm:not-sr-only">More</span>
               </Button>
@@ -57,7 +55,7 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
                   </Link>
                 </DropdownMenuItem>
               ) : null}
-              {canDelete ? (
+              {isAdmin ? (
                 <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
                   <Trash2 className="size-4" aria-hidden="true" />
                   Delete team member

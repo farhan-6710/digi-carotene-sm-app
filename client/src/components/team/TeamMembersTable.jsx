@@ -5,17 +5,17 @@ import { TEAM_TABLE_BULK_GRID_CLASS, TEAM_TABLE_COLUMNS, TEAM_TABLE_GRID_CLASS }
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
-// The list of team members, with a checkbox per row for those who may delete. filters: the search and filter above it
-export function TeamMembersTable({ members, isLoading, isFiltered, canDelete, filters, emptyAction }) {
+// The list of team members, with a checkbox per row for admins, who may delete. filters: the search and filter above it
+export function TeamMembersTable({ members, isLoading, isFiltered, isAdmin, filters, emptyAction }) {
   const selection = useBulkSelection(members.map((member) => member.id));
   const columns = useBulkSelectColumns(TEAM_TABLE_COLUMNS, {
-    enabled: canDelete,
+    enabled: isAdmin,
     allVisibleSelected: selection.allVisibleSelected,
     onToggleAllVisible: selection.toggleAllVisible,
     ariaLabel: "Select all team members",
     disabled: isLoading || members.length === 0,
   });
-  const gridClass = canDelete ? TEAM_TABLE_BULK_GRID_CLASS : TEAM_TABLE_GRID_CLASS;
+  const gridClass = isAdmin ? TEAM_TABLE_BULK_GRID_CLASS : TEAM_TABLE_GRID_CLASS;
 
   return (
     <DataTable
@@ -32,7 +32,7 @@ export function TeamMembersTable({ members, isLoading, isFiltered, canDelete, fi
       isEmpty={members.length === 0}
       actions={
         <>
-          {canDelete ? (
+          {isAdmin ? (
             <DeleteTeamMembersBar
               selectedMembers={members.filter((member) => selection.isSelected(member.id))}
               onClear={selection.clear}
@@ -47,7 +47,7 @@ export function TeamMembersTable({ members, isLoading, isFiltered, canDelete, fi
           key={member.id}
           member={member}
           gridClass={gridClass}
-          canDelete={canDelete}
+          isAdmin={isAdmin}
           isSelected={selection.isSelected(member.id)}
           onToggleSelect={() => selection.toggle(member.id)}
         />

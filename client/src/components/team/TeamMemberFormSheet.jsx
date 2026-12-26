@@ -1,34 +1,32 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ComboBox } from "@/components/shared/ComboBox";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { FormSheet } from "@/components/shared/FormSheet";
+import { TeamMemberRoleField } from "@/components/team/TeamMemberRoleField";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import {
-  DEFAULT_TEAM_MEMBER_ROLE,
-  TEAM_MEMBER_ROLE_HINTS,
-  TEAM_MEMBER_ROLE_LABELS,
-  TEAM_MEMBER_ROLES,
-} from "@/constants/team/teamMemberRoles";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { createTeamMember, updateTeamMember } from "@/services/team/teamMembersService";
 import { showToast } from "@/utils/shared/showToast";
 
 const LABEL_CLASS = "block space-y-2 text-xs font-semibold text-muted-foreground";
-const ROLE_OPTIONS = TEAM_MEMBER_ROLES.map((role) => ({ value: role, label: TEAM_MEMBER_ROLE_LABELS[role] }));
 
-// Adds or edits a team member. member: null adds a new one
+// Adds or edits a team member. member: null adds a new one. Asks first when an admin gives themself another role
 export function TeamMemberFormSheet({ member, onClose }) {
   const queryClient = useQueryClient();
+  const { teamMemberId } = useAuth();
+  const [isAskingOwnRole, setIsAskingOwnRole] = useState(false);
   const [savedForm] = useState({
     member_name: member?.member_name ?? "",
     email: member?.email ?? "",
     mobile_number: member?.mobile_number ?? "",
-    team_role: member?.team_role ?? DEFAULT_TEAM_MEMBER_ROLE,
+    role_id: member?.role?.id ?? "",
     on_leave: member?.on_leave ?? false,
   });
   const [form, setForm] = useState(savedForm);
+  const isChangingOwnRole = Boolean(member) && member.id === teamMemberId && form.role_id !== savedForm.role_id;
   const changeField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
   // Update the team member, or add a new one. The server trims and checks the values
@@ -39,9 +37,16 @@ export function TeamMemberFormSheet({ member, onClose }) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TEAM_MEMBERS });
       // Clients show the name of their account owner
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      // Each role shows how many people have it
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ROLES });
+      // What the admin may do themself has changed
+      if (isChangingOwnRole) queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROFILE });
       onClose();
     },
-    onError: (error) => showToast("error", error.message),
+    onError: (error) => {
+      setIsAskingOwnRole(false);
+      showToast("error", error.message);
+    },
   });
   const isSaving = saveMutation.isPending;
 
@@ -53,55 +58,59 @@ export function TeamMemberFormSheet({ member, onClose }) {
   });
 
   return (
-    <FormSheet
-      title={member ? "Edit team member" : "Add team member"}
-      hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
-      isSaving={isSaving}
-      canSave={Boolean(form.member_name.trim() && form.email.trim())}
-      saveLabel={member ? "Save team member" : "Add team member"}
-      onSave={() => saveMutation.mutate()}
-      onClose={onClose}
-    >
-      <label className={LABEL_CLASS}>
-        <span>Name *</span>
-        <Input {...fieldProps("member_name")} placeholder="e.g. Jane Smith" required />
-      </label>
-      <label className={LABEL_CLASS}>
-        <span>Email *</span>
-        <Input {...fieldProps("email")} type="email" placeholder="e.g. jane@agency.com" required />
-        <span className="block font-normal">They sign in with this email. There is no invite: tell them to sign up.</span>
-      </label>
-      <label className={LABEL_CLASS}>
-        <span>Mobile number</span>
-        <Input {...fieldProps("mobile_number")} type="tel" placeholder="e.g. 98765 43210" />
-      </label>
-
-      <div className={`${LABEL_CLASS} border-t pt-5`}>
-        <label htmlFor="team-role">Role</label>
-        <ComboBox
-          id="team-role"
-          value={form.team_role}
-          onChange={(role) => role && changeField("team_role", role)}
-          options={ROLE_OPTIONS}
-          disabled={isSaving}
-          listTitle="Select role"
-        />
-        <p className="font-normal">{TEAM_MEMBER_ROLE_HINTS[form.team_role]}</p>
-      </div>
-
-      {member ? (
-        <label className="flex items-start justify-between gap-4 border-t pt-5">
-          <span>
-            <span className="block font-semibold">On leave</span>
-            <span className="block text-xs text-muted-foreground">New leads are not given to them automatically.</span>
-          </span>
-          <Switch
-            checked={form.on_leave}
-            onCheckedChange={(onLeave) => changeField("on_leave", onLeave)}
-            disabled={isSaving}
-          />
+    <>
+      <FormSheet
+        title={member ? "Edit team member" : "Add team member"}
+        hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
+        isSaving={isSaving}
+        canSave={Boolean(form.member_name.trim() && form.email.trim() && form.role_id)}
+        saveLabel={member ? "Save team member" : "Add team member"}
+        onSave={() => (isChangingOwnRole ? setIsAskingOwnRole(true) : saveMutation.mutate())}
+        onClose={onClose}
+      >
+        <label className={LABEL_CLASS}>
+          <span>Name *</span>
+          <Input {...fieldProps("member_name")} placeholder="e.g. Jane Smith" required />
         </label>
-      ) : null}
-    </FormSheet>
+        <label className={LABEL_CLASS}>
+          <span>Email *</span>
+          <Input {...fieldProps("email")} type="email" placeholder="e.g. jane@agency.com" required />
+          <span className="block font-normal">They sign in with this email. There is no invite: tell them to sign up.</span>
+        </label>
+        <label className={LABEL_CLASS}>
+          <span>Mobile number</span>
+          <Input {...fieldProps("mobile_number")} type="tel" placeholder="e.g. 98765 43210" />
+        </label>
+
+        <TeamMemberRoleField
+          value={form.role_id}
+          onChange={(roleId) => changeField("role_id", roleId)}
+          disabled={isSaving}
+        />
+
+        {member ? (
+          <label className="flex items-start justify-between gap-4 border-t pt-5">
+            <span>
+              <span className="block font-semibold">On leave</span>
+              <span className="block text-xs text-muted-foreground">New leads are not given to them automatically.</span>
+            </span>
+            <Switch
+              checked={form.on_leave}
+              onCheckedChange={(onLeave) => changeField("on_leave", onLeave)}
+              disabled={isSaving}
+            />
+          </label>
+        ) : null}
+      </FormSheet>
+      <ConfirmDialog
+        open={isAskingOwnRole}
+        onOpenChange={setIsAskingOwnRole}
+        title="Change your own role?"
+        description="You may lose access at once, also to this page. Then only another admin can give it back."
+        confirmLabel="Change my role"
+        loading={isSaving}
+        onConfirm={() => saveMutation.mutate()}
+      />
+    </>
   );
 }
