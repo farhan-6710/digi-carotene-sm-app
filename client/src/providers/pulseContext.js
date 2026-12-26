@@ -1,4 +1,4 @@
 import { createContext } from "react";
 
-// { isBusy, open } for AskPulseButton on the pages with numbers. Everywhere else null: Pulse cannot be asked there
+// { isBusy, open } for AskPulseButton on the pages with numbers. Null where Pulse cannot be asked
 export const PulseContext = createContext(null);
