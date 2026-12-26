@@ -1,3 +1,4 @@
+import { decodeJwt } from "jose";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { ADS_VERSION, getAllFromMeta, getFromMeta, getPageKey, PAGES_VERSION } from "../growth/callMeta";
@@ -110,10 +111,25 @@ describe("calling Google", () => {
     await expect(searchGoogle(IDS, "SELECT")).rejects.toMatchObject({ publicMessage: "The caller does not have permission" });
   });
 
-  test("without one of our keys it says which one an admin must set", async () => {
-    fakeProviders();
-    vi.stubEnv("GOOGLE_OAUTH_REFRESH_TOKEN", "");
-    await expect(signInToGoogle()).rejects.toThrow("An admin needs to set GOOGLE_OAUTH_REFRESH_TOKEN.");
+  test("signs in as the service account, for Google Ads only", async () => {
+    const calls = fakeProviders();
+    await signInToGoogle();
+    const note = decodeJwt(calls.googleSignIn[0].get("assertion"));
+    expect(note).toMatchObject({
+      iss: "app@example.iam.gserviceaccount.com",
+      scope: "https://www.googleapis.com/auth/adwords",
+      aud: "https://oauth2.googleapis.com/token",
+    });
+    expect(note.exp - note.iat).toBe(3600);
+  });
+
+  test("without our key, or with a broken one, it says what an admin must set", async () => {
+    const calls = fakeProviders();
+    vi.stubEnv("GOOGLE_SERVICE_ACCOUNT_KEY", "");
+    await expect(signInToGoogle()).rejects.toThrow("An admin needs to set GOOGLE_SERVICE_ACCOUNT_KEY.");
+    vi.stubEnv("GOOGLE_SERVICE_ACCOUNT_KEY", "not a key file");
+    await expect(signInToGoogle()).rejects.toThrow("is not valid");
+    expect(calls.googleSignIn).toHaveLength(0);
   });
 });
 

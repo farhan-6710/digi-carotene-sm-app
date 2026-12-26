@@ -1,10 +1,11 @@
+import { importPKCS8, SignJWT } from "jose";
+
 import { getKey, providerError } from "../lib/providerError";
 
 const SEARCH_ADDRESS = "https://googleads.googleapis.com/v25/customers";
 const SIGN_IN_ADDRESS = "https://oauth2.googleapis.com/token";
+const ADS_SCOPE = "https://www.googleapis.com/auth/adwords";
 const TIMEOUT_MS = 60_000;
-
-const getGoogleKey = (name) => getKey("Google Ads", name);
 
 // Sends one request to Google. Gives { ok, status, answer }
 async function callGoogle(address, options, signal) {
@@ -19,19 +20,38 @@ async function callGoogle(address, options, signal) {
   }
 }
 
-// Signs in to Google with the agency's keys. The answer works for an hour
+// Writes the note that proves to Google who we are, signed with the key file of our service account
+async function signNote() {
+  const keyFile = getKey("Google Ads", "GOOGLE_SERVICE_ACCOUNT_KEY");
+  try {
+    // The key file is saved as base64, so it fits on one line
+    const { client_email, private_key } = JSON.parse(Buffer.from(keyFile, "base64").toString());
+    const privateKey = await importPKCS8(private_key, "RS256");
+    return await new SignJWT({ scope: ADS_SCOPE })
+      .setProtectedHeader({ alg: "RS256" })
+      .setIssuer(client_email)
+      .setAudience(SIGN_IN_ADDRESS)
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(privateKey);
+  } catch {
+    // The error itself is not logged: it can hold a part of the key
+    console.error("GOOGLE_SERVICE_ACCOUNT_KEY could not be read.");
+    throw providerError("The Google Ads key on the server is not valid. An admin needs to set GOOGLE_SERVICE_ACCOUNT_KEY again.");
+  }
+}
+
+// Signs in to Google as our service account. The answer works for an hour
 export async function signInToGoogle(signal) {
   const body = new URLSearchParams({
-    client_id: getGoogleKey("GOOGLE_OAUTH_CLIENT_ID"),
-    client_secret: getGoogleKey("GOOGLE_OAUTH_CLIENT_SECRET"),
-    refresh_token: getGoogleKey("GOOGLE_OAUTH_REFRESH_TOKEN"),
-    grant_type: "refresh_token",
+    grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    assertion: await signNote(),
   });
   const { answer } = await callGoogle(SIGN_IN_ADDRESS, { body }, signal);
   if (answer.access_token) return answer.access_token;
 
   console.error(`Google sign-in failed: ${answer.error}`);
-  throw providerError(answer.error_description || answer.error || "Google sign-in failed. Check the OAuth secrets.");
+  throw providerError(answer.error_description || answer.error || "Google sign-in failed. Check GOOGLE_SERVICE_ACCOUNT_KEY.");
 }
 
 // Runs a Google Ads query and follows its pages until the end. The ids are checked in accountIds

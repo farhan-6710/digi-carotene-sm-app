@@ -49,7 +49,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | `META_SYSTEM_USER_TOKEN` | no new Instagram, Facebook and Meta Ads numbers |
 | `GEMINI_API_KEY` | Pulse does not answer |
 | `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites and no reports by email |
-| the three `GOOGLE_*` values | no Google Ads |
+| `GOOGLE_SERVICE_ACCOUNT_KEY` | no Google Ads |
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. So add no second free service to this workspace.
 
@@ -166,13 +166,10 @@ Error `(#10) Application does not have permission` means step 2 or 3 was missed.
 
 ## Connect Google Ads
 
-**Agency, once.** Everything is in the Google Cloud project "Digi Carotene Google Ads", with the login of the agency. Google needs no developer token since September 2026: the project itself has the access.
+**Agency, once.** Our server signs in as a [service account](https://developers.google.com/google-ads/api/docs/oauth/service-accounts), a login for a server that belongs to no person. Everything is in the Google Cloud project "Digi Carotene Google Ads".
 
-1. The [Google Ads API](https://console.cloud.google.com/apis/library/googleads.googleapis.com) is enabled, and its access level is Explorer or higher. "Test" can't open real accounts.
-2. The [consent screen](https://console.cloud.google.com/auth/audience) is Internal. With External and "Testing", the refresh token stops after 7 days.
-3. The client "Digi Carotene Ads Web" gives the client ID and the secret. Its redirect address is `https://developers.google.com/oauthplayground`.
-4. The [OAuth Playground](https://developers.google.com/oauthplayground) gives the refresh token: use your own credentials, and the scope `https://www.googleapis.com/auth/adwords`. Sign in with a login that can open the Manager account.
-
-Store the three `GOOGLE_*` values ([where](../README.md#keys)).
+1. The [Google Ads API](https://console.cloud.google.com/apis/library/googleads.googleapis.com) is enabled, and its access level is Explorer or higher. "Test" can't open real accounts. Google needs no developer token since September 2026.
+2. The service account `digi-carotene-app` has no roles in the project. In the Manager account (MCC) it is a user with read only access: Admin → Access and security.
+3. Its key file: Google Cloud → Service accounts → `digi-carotene-app` → Keys → Add key → JSON. Turn it into one line with `base64 -i key.json`, store it as `GOOGLE_SERVICE_ACCOUNT_KEY` ([where](../README.md#keys)), and delete the file.
 
 **Each client.** Link their account under the MCC, then Settings → Connected accounts → Connect account → Google Ads with the Customer ID and the Manager ID.

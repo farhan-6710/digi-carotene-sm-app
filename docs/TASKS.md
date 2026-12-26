@@ -30,8 +30,8 @@ Ideas that are not decided: make a plan a group of posts, and let a client write
 ## 2. Google Ads
 
 - [x] Connect form, sync of the last 90 days, "Update numbers", results pages
-- [x] Google Cloud project with API access, and no developer token in the code
-- [ ] Owner: get the three Google keys ([how](./DEPLOY.md#connect-google-ads))
+- [x] Google Cloud project with API access, and sign-in as a service account
+- [ ] Owner: store the key of the service account ([how](./DEPLOY.md#connect-google-ads))
 - [ ] Connect the first account and compare its numbers with Google
 
 ## 3. Email alerts
