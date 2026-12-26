@@ -92,6 +92,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`, and a par
 | A period | `PeriodPicker` with `usePeriod()` |
 | A list of records | `DataTable`, below |
 | A list in a card or sheet | `PagedList`; `VirtualizedList` for very long ones |
+| A list that people put in order themselves | `SortableList` with `useSaveOrder`, [below](#sortablelist) |
 | Headline numbers | `StatsCards`. A card with `href` can filter the list below it |
 | A status | `StatusLabel`, below |
 | A person | `PersonName`, `PersonAvatar` |
@@ -106,6 +107,31 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`, and a par
 - A row is one `grid` element with one cell for every column, in the same order, and `px-4 py-3 sm:px-5`. Use `DataTableRow` when the row opens a page, else `RowEditButton`.
 - On a phone each row becomes a card by itself. So a cell never writes its own column name, and a pill stands inside a cell, it is not the cell.
 - The column of the buttons is called "Actions" or has an empty label.
+
+### SortableList
+
+```jsx
+const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
+  items: rules,
+  saveIds: (ids) => updateAssignmentRuleOrder({ ids }),
+  queryKey: QUERY_KEYS.ASSIGNMENT_RULES,
+});
+
+<SortableList
+  items={sortedItems}
+  getLabel={(rule) => rule.name}
+  canSort={canEdit}
+  disabled={isSavingOrder}
+  onSort={saveOrder}
+  renderRow={(rule, index) => <AssignmentRuleRow rule={rule} number={index + 1} … />}
+/>
+```
+
+- Only the handle on the left moves a row: with the mouse, a finger, or Space and the arrow keys. Never add arrow buttons or a number field for the order.
+- The new order shows and is saved at once. In a card with its own Save, such as Pipeline stages, it waits for Save.
+- `canSort` is false for people who may not edit, and while a search or filter hides rows: the place between hidden rows is not clear.
+- Use it only where the order means something and nothing else decides it. A list by date, name or status keeps that order.
+- Example: `components/crm/settings/AssignmentRulesCard.jsx`.
 
 ### StatusLabel
 
@@ -153,7 +179,7 @@ A person opens such a page with three questions: what is this, how is it going, 
 | Saved | a toast, then the new data, then the sheet closes |
 | Failed | a toast with the message of the server. The sheet stays open |
 
-- **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. Never "Show more". "Select all" and the number in a title count all pages. A summary shows a few rows and a link.
+- **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. Never "Show more". "Select all" and the number in a title count all pages. A summary shows a few rows and a link. Only a `SortableList` shows all rows, so that every place can be reached.
 - **A `ComboBox`** never opens by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.

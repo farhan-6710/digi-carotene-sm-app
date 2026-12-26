@@ -78,6 +78,15 @@ The server sends a message without content to every connected team member (`serv
 - Shoot times are decided by the server (`lib/shootSlots.js`). The calendar shows free times with the same numbers from `constants/shoot-bookings/shootBookings.js`: change both together.
 - When a component on a shared page starts to use another field, add it in `sharedPagesController.js` too.
 
+## Lists in an order of their own
+
+People drag these lists into order: assignment rules, picklists, the contents of a plan and the checklist of a task.
+
+- Each table has the column `sort_order`: the lowest number comes first. Another table that needs an order gets the same column.
+- `PUT …/order` gets all ids of one list in their new order. `saveOrder` in `server/lib/sortOrder.js` checks them and writes only the rows that got another place. A new row goes last (`getNextPlace`).
+- The pipeline stages have no column: their order is the order of the list in `dc_crm_settings.stage_config`.
+- The first assignment rule that fits a lead decides, so there the order changes who gets it. The contents of a plan have the same order in the client portal and on the shared page.
+
 ## Dashboard and reports
 
 - They count in the browser what the other areas load. Each part of the Dashboard loads and fails on its own.
@@ -195,6 +204,7 @@ UI components: [DESIGN](./DESIGN.md#components). In `client/src/`:
 | What the role may do | `usePermission`, `PermissionButton`, `PermissionLink` ([how](./SECURITY.md#in-the-code)) |
 | Filter, tab or sort in the address | `useUrlParam` |
 | Period filter | `usePeriod` with `PeriodPicker` |
+| Save the order of a list that people drag | `useSaveOrder` with `SortableList` |
 | Bulk select and delete in a table | `useBulkSelection`, `useBulkSelectColumns` |
 | A list to pick from in a form or filter | `usePickerOptions`: a failed load gives one message, and opening the picker tries again |
 | Toast; back to the last page; a link typed without `https://` | `showToast`, `goBack`, `toExternalUrl` |
@@ -212,6 +222,7 @@ In `server/lib/`:
 |------|-----|
 | Who is signed in, and what they may do | `getTeamMember`, `getTeamMemberId`, `getClientId` from `signedInUser`; `can`, `getScope` from `permissions` |
 | An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value, `isIdList` a list |
+| The order of a list | `saveOrder`, `getNextPlace` |
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers. Catch it only for a text of your own |
 | Read more than 1,000 rows | `getAllRows` |
 | Trim text, save empty text as null | `cleanText`, `cleanEmail` |

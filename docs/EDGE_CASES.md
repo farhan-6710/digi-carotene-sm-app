@@ -30,6 +30,10 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **Just after midnight:** "today" and "too late" are decided in India time, on the server too.
 - **Text in a picker, but nothing picked:** typing only searches. The saved value stays.
 - **Unsaved changes:** a question comes before a sheet, a page or the tab closes.
+- **A list is put in order while someone else adds or deletes a row:** nothing is saved, the old order comes back, and the message asks to reload the page.
+- **A new order can't be saved:** the row goes back to its old place, with a message.
+- **A list is searched or filtered:** its rows can't be moved, because the place between hidden rows is not clear.
+- **Escape while a row is moved** puts the row back. It does not close the task behind it.
 - **A link holds code instead of a web address:** the server refuses it.
 
 ## Projects and posts

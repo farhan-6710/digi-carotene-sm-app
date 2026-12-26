@@ -68,7 +68,7 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Who may view all tasks can look at the list of a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
-- **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it), blockers, comments with mentions and one level of replies, activity.
+- **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it, who can drag them into order), blockers, comments with mentions and one level of replies, activity.
 - Status changes only through action buttons. Completing with open blockers or subtasks is refused; who may edit all tasks can do it anyway.
 - Comments and task changes update live; rows show unread counts.
 - Clients see a task, its subtasks and comments only when "Visible to client" is on (off for new tasks).
@@ -88,9 +88,10 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
 | Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
 
-- 11 fixed stage keys (Meeting is one). They can be renamed, reordered and hidden, each with a win %.
+- 11 fixed stage keys (Meeting is one). They can be renamed, dragged into another order and hidden on the Leads board, each with a win %.
 - Fallback owner: the one in settings, else the oldest admin.
 - A deal is a monthly retainer or a one-time project; totals keep them apart. Only a retainer prefills the client retainer on convert.
+- Assignment rules are checked from top to bottom, and the first that fits decides. Rules and picklist values are dragged into order.
 - Picklist values are switched off, never deleted. Deleted leads can be restored.
 - Follow-up quick picks default to 11 AM (10 AM–7 PM IST). Each follow-up can carry an optional note, shown on Follow-ups, in Up next and on the timeline.
 - Setup: give the sales people a role that may view leads, then set the fallback owner, stages and picklists.

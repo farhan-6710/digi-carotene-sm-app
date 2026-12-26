@@ -1,6 +1,6 @@
 # Tasks
 
-What is done and what is left: first the roles, then the six open features in order of priority. Update after every change. History is in `git log`.
+What is done and what is left: first the roles and the lists with an order, then the six open features in order of priority. Update after every change. History is in `git log`.
 
 Last updated: 2026-12-26 IST.
 
@@ -12,6 +12,12 @@ Last updated: 2026-12-26 IST.
 - [x] Test accounts deleted from the live database
 - [x] Live since 2026-12-26
 - [ ] Check the live app with someone who is not an admin, and save a change
+
+## Drag and drop for lists with an order
+
+- [x] Pipeline stages, picklists, assignment rules, contents of a plan, checklist of a task
+- [ ] Owner: run the first SQL file, deploy, then run the second ([steps](./DEPLOY.md#database-migrations))
+- [ ] Try it on a real phone, then delete both SQL files
 
 ## 1. Production plans change
 
