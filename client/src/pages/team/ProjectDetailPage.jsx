@@ -19,7 +19,7 @@ import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { deleteProject } from "@/services/projects/projectsService";
 import { goBack } from "@/utils/shared/goBack";
@@ -32,7 +32,7 @@ export function ProjectDetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { teamMemberId } = useAuth();
-  const { can, canFullyEditProject, seesAllProjects } = usePermissions();
+  const { can, getScope } = usePermission();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -49,8 +49,8 @@ export function ProjectDetailPage() {
   // A task can make a project readable for someone who does not work on it. This page is only for its own people
   const canViewProject =
     project &&
-    (seesAllProjects ||
-      (teamMemberId && (project.manager_id === teamMemberId || project.team_member_ids.includes(teamMemberId))));
+    (getScope("projects.read") === "all" ||
+      (teamMemberId && [project.manager_id, project.created_by, ...project.team_member_ids].includes(teamMemberId)));
 
   if (!canViewProject) {
     return (
@@ -62,7 +62,7 @@ export function ProjectDetailPage() {
   }
 
   const { posts } = detail.data;
-  const EditSheet = canFullyEditProject ? SocialMediaProjectFormSheet : ProjectSocialsFormSheet;
+  const EditSheet = can("projects.update", project) ? SocialMediaProjectFormSheet : ProjectSocialsFormSheet;
   const canSeePosts = can("posts.read");
 
   return (

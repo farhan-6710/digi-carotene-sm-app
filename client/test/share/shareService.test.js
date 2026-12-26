@@ -58,8 +58,8 @@ describe("opening a share link", () => {
 });
 
 test("only an admin or the manager of it sees the copy button", () => {
-  expect(canGenerateShareLink("admin", "m1", "m2")).toBe(true);
-  expect(canGenerateShareLink("editor", "m1", "m1")).toBe(true);
-  expect(canGenerateShareLink("manager", "m1", "m2")).toBe(false);
-  expect(canGenerateShareLink("manager", null, null)).toBe(false);
+  expect(canGenerateShareLink(true, "m1", "m2")).toBe(true);
+  expect(canGenerateShareLink(false, "m1", "m1")).toBe(true);
+  expect(canGenerateShareLink(false, "m1", "m2")).toBe(false);
+  expect(canGenerateShareLink(false, null, null)).toBe(false);
 });

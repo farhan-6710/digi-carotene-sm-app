@@ -18,7 +18,8 @@ export const countLatePosts = (posts, now) =>
   posts?.filter((post) => post.to_be_posted_date && isPostLate(post, now)).length;
 
 // The numbers in the top card of a client: the posts of this month, the late ones, the next shoot and the renewal.
-// What does not exist is left out. Posts that did not load are "—". href: the page the number opens
+// What does not exist is left out. Posts that did not load are "—",
+// and null, for a person who may not see them, leaves them out. href: the page the number opens
 export function buildClientNumbers(client, posts, plans, now = new Date()) {
   const today = serializeUrlDate(now);
   const monthPosts = posts?.filter((post) => post.to_be_posted_date?.startsWith(today.slice(0, 7))) ?? [];
@@ -28,13 +29,13 @@ export function buildClientNumbers(client, posts, plans, now = new Date()) {
   const renewal = getRenewal(client, now);
 
   return [
-    !posts && { label: "Posted this month", value: "—" },
+    posts === undefined && { label: "Posted this month", value: "—" },
     monthPosts.length > 0 && {
       label: "Posted this month",
       value: `${monthPosts.length - open} of ${monthPosts.length}`,
       hint: open ? `${open} still to go out` : "All are out",
     },
-    !posts && { label: "Late posts", value: "—" },
+    posts === undefined && { label: "Late posts", value: "—" },
     posts?.length > 0 && {
       label: "Late posts",
       value: late,

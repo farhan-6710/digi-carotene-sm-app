@@ -4,6 +4,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsManagementUrlParams";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
@@ -11,6 +12,7 @@ import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 // "Coming up" on the client page: the next posts and shoots. postsQuery: the posts of the client.
 // A client who never had a post or shoot does not see it
 export function ClientComingUp({ clientId, postsQuery, plans }) {
+  const { can } = usePermission();
   const today = serializeUrlDate(new Date());
   const posts = postsQuery.data ?? [];
   const items = getComingUp(posts, plans, today);
@@ -22,7 +24,9 @@ export function ClientComingUp({ clientId, postsQuery, plans }) {
         title="Coming up"
         description={postsQuery.data && items.length === 0 ? "No posts or shoots are planned." : null}
         aside={
-          <DashboardCardLink to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}>All posts</DashboardCardLink>
+          can("posts.read") ? (
+            <DashboardCardLink to={buildPostsPath(null, { [POSTS_CLIENTS_PARAM]: clientId })}>All posts</DashboardCardLink>
+          ) : null
         }
       >
         {postsQuery.isError || items.length > 0 ? (

@@ -5,8 +5,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectsTable } from "@/components/projects/ProjectsTable";
 import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
-import { Button } from "@/components/ui/button";
-import { usePermissions } from "@/hooks/shared/usePermissions";
+import { PermissionButton } from "@/components/shared/PermissionButton";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
@@ -23,7 +23,7 @@ export function ProjectsList({
   buildPath,
   deleteByIds,
 }) {
-  const { can } = usePermissions();
+  const { can } = usePermission();
   const [status, setStatus] = useState("active");
   const [searchQuery, setSearchQuery] = useState("");
   const [isAdding, setIsAdding] = useState(false);
@@ -49,12 +49,10 @@ export function ProjectsList({
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
       actions={
-        canAdd ? (
-          <Button variant="accent" type="button" onClick={() => setIsAdding(true)}>
-            <Plus aria-hidden="true" />
-            Add project
-          </Button>
-        ) : null
+        <PermissionButton permission="projects.create" variant="accent" type="button" onClick={() => setIsAdding(true)}>
+          <Plus aria-hidden="true" />
+          Add project
+        </PermissionButton>
       }
       dialog={isAdding ? <AddSheet project={null} onClose={() => setIsAdding(false)} /> : null}
     >
