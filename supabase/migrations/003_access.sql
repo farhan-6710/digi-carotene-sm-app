@@ -379,11 +379,11 @@ create policy "Team add lead notes" on public.dc_lead_notes for insert to authen
   with check (public.dc_crm_can_edit_lead(lead_id));
 create policy "Team edit own lead notes" on public.dc_lead_notes for update to authenticated
   using (public.dc_crm_can_view_lead(lead_id)
-    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_is_admin())))
+    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('leads', 'delete')) = 'all'))
   with check (public.dc_crm_can_view_lead(lead_id));
 create policy "Team delete own lead notes" on public.dc_lead_notes for delete to authenticated
   using (public.dc_crm_can_view_lead(lead_id)
-    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_is_admin())));
+    and (author_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('leads', 'delete')) = 'all'));
 
 -- dc_lead_follow_ups
 create policy "Team read lead follow ups" on public.dc_lead_follow_ups for select to authenticated
