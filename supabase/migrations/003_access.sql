@@ -2,20 +2,40 @@
 -- Every query runs with the login of the person who asks. No policy for something means: nobody may do it.
 -- dc_permission answers 'all', 'own' or null for the role of the person who asks. "all" never reaches further than what
 -- they may read, so the rules to change and delete repeat the rule to read.
+-- "Only own organisation" is restrictive: it counts on top of all other rules of a table, for reading, adding, changing and
+-- deleting. A table without it belongs to a row of such a table, and its rules go through that row.
+
+-- dc_organisations. The grants below say which columns an admin may change
+create policy "Team and clients read their organisation" on public.dc_organisations for select to authenticated
+  using (id = (select public.dc_current_organisation_id()));
+create policy "Admins change their organisation" on public.dc_organisations for update to authenticated
+  using (id = (select public.dc_current_organisation_id()) and (select public.dc_is_admin()));
+
+-- dc_organisation_keys. Clients read them too, because they may update their own numbers. The keys are encrypted
+create policy "Team and clients read the keys of their organisation" on public.dc_organisation_keys for select to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
+create policy "Admins manage the keys of their organisation" on public.dc_organisation_keys for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()) and (select public.dc_is_admin()));
 
 -- dc_roles
+create policy "Only own organisation" on public.dc_roles as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read roles" on public.dc_roles for select to authenticated
   using ((select public.dc_is_team_profile()));
 create policy "Admins manage roles except the admin role" on public.dc_roles for all to authenticated
   using ((select public.dc_is_admin()) and not is_admin);
 
 -- dc_team_members
+create policy "Only own organisation" on public.dc_team_members as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team and clients read team members" on public.dc_team_members for select to authenticated
   using ((select public.dc_is_team_profile()) or (select public.dc_current_profile_client_id()) is not null);
 create policy "Admins manage team members" on public.dc_team_members for all to authenticated
   using ((select public.dc_is_admin()));
 
 -- dc_clients
+create policy "Only own organisation" on public.dc_clients as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own client" on public.dc_clients for select to authenticated
   using (id = (select public.dc_current_profile_client_id()));
 create policy "Team read clients" on public.dc_clients for select to authenticated
@@ -39,6 +59,8 @@ create policy "Users read own profile" on public.dc_profiles for select to authe
   using (id = auth.uid());
 
 -- dc_sm_projects
+create policy "Only own organisation" on public.dc_sm_projects as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own sm projects" on public.dc_sm_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read sm projects" on public.dc_sm_projects for select to authenticated
@@ -60,6 +82,10 @@ create policy "Team delete sm projects" on public.dc_sm_projects for delete to a
     or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_sm_project_team_members
+create policy "Only own organisation" on public.dc_sm_project_team_members as restrictive for all to authenticated
+  using (project_id in (select id from public.dc_sm_projects))
+  with check (project_id in (select id from public.dc_sm_projects)
+    and member_id in (select id from public.dc_team_members));
 create policy "Read sm project team members" on public.dc_sm_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_sm_projects));
 create policy "Team manage sm project team members" on public.dc_sm_project_team_members for all to authenticated
@@ -72,6 +98,8 @@ create policy "Creators add sm project team members" on public.dc_sm_project_tea
     and project_id in (select id from public.dc_sm_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_dev_projects
+create policy "Only own organisation" on public.dc_dev_projects as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own dev projects" on public.dc_dev_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read dev projects" on public.dc_dev_projects for select to authenticated
@@ -93,6 +121,10 @@ create policy "Team delete dev projects" on public.dc_dev_projects for delete to
     or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_dev_project_team_members
+create policy "Only own organisation" on public.dc_dev_project_team_members as restrictive for all to authenticated
+  using (project_id in (select id from public.dc_dev_projects))
+  with check (project_id in (select id from public.dc_dev_projects)
+    and member_id in (select id from public.dc_team_members));
 create policy "Read dev project team members" on public.dc_dev_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_dev_projects));
 create policy "Team manage dev project team members" on public.dc_dev_project_team_members for all to authenticated
@@ -105,6 +137,8 @@ create policy "Creators add dev project team members" on public.dc_dev_project_t
     and project_id in (select id from public.dc_dev_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_other_projects
+create policy "Only own organisation" on public.dc_other_projects as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own other projects" on public.dc_other_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read other projects" on public.dc_other_projects for select to authenticated
@@ -126,6 +160,10 @@ create policy "Team delete other projects" on public.dc_other_projects for delet
     or ((select public.dc_permission('projects', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_other_project_team_members
+create policy "Only own organisation" on public.dc_other_project_team_members as restrictive for all to authenticated
+  using (project_id in (select id from public.dc_other_projects))
+  with check (project_id in (select id from public.dc_other_projects)
+    and member_id in (select id from public.dc_team_members));
 create policy "Read other project team members" on public.dc_other_project_team_members for select to authenticated
   using (project_id in (select id from public.dc_other_projects));
 create policy "Team manage other project team members" on public.dc_other_project_team_members for all to authenticated
@@ -138,6 +176,8 @@ create policy "Creators add other project team members" on public.dc_other_proje
     and project_id in (select id from public.dc_other_projects where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_production_plans
+create policy "Only own organisation" on public.dc_production_plans as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own production plans" on public.dc_production_plans for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read production plans" on public.dc_production_plans for select to authenticated
@@ -158,6 +198,10 @@ create policy "Team delete production plans" on public.dc_production_plans for d
     or ((select public.dc_permission('productionPlans', 'delete')) = 'own' and created_by = (select public.dc_current_team_member_id())));
 
 -- dc_production_plan_team_members
+create policy "Only own organisation" on public.dc_production_plan_team_members as restrictive for all to authenticated
+  using (production_plan_id in (select id from public.dc_production_plans))
+  with check (production_plan_id in (select id from public.dc_production_plans)
+    and member_id in (select id from public.dc_team_members));
 create policy "Read production plan team members" on public.dc_production_plan_team_members for select to authenticated
   using (production_plan_id in (select id from public.dc_production_plans));
 create policy "Team manage production plan team members" on public.dc_production_plan_team_members for all to authenticated
@@ -170,6 +214,8 @@ create policy "Creators add production plan team members" on public.dc_productio
     and production_plan_id in (select id from public.dc_production_plans where created_by = (select public.dc_current_team_member_id())));
 
 -- dc_posts
+create policy "Only own organisation" on public.dc_posts as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own posts" on public.dc_posts for select to authenticated
   using (project_id in (select id from public.dc_sm_projects where dc_sm_projects.client_id = (select public.dc_current_profile_client_id())));
 create policy "Team read posts" on public.dc_posts for select to authenticated
@@ -210,6 +256,8 @@ create policy "Team delete production plan items" on public.dc_production_plan_i
     and production_plan_id in (select id from public.dc_production_plans));
 
 -- dc_post_approval_requests
+create policy "Only own organisation" on public.dc_post_approval_requests as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read post approval requests" on public.dc_post_approval_requests for select to authenticated
   using (requested_by_team_member_id = (select public.dc_current_team_member_id())
     or ((select public.dc_permission('posts', 'approve')) is not null
@@ -227,6 +275,8 @@ create policy "Admins delete post approval requests" on public.dc_post_approval_
   using ((select public.dc_is_admin()));
 
 -- dc_shoot_bookings
+create policy "Only own organisation" on public.dc_shoot_bookings as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own shoot bookings" on public.dc_shoot_bookings for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read shoot bookings" on public.dc_shoot_bookings for select to authenticated
@@ -244,6 +294,8 @@ create policy "Team delete shoot bookings" on public.dc_shoot_bookings for delet
   using ((select public.dc_permission('shoots', 'delete')) is not null);
 
 -- dc_tasks
+create policy "Only own organisation" on public.dc_tasks as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read accessible tasks" on public.dc_tasks for select to authenticated
   using (public.dc_client_can_access_task(id));
 create policy "Team read tasks" on public.dc_tasks for select to authenticated
@@ -298,8 +350,7 @@ create policy "Add own task checklist items" on public.dc_task_checklist_items f
   with check (created_by = (select public.dc_current_team_member_id())
     and public.dc_can_edit_task_checklist(task_id));
 create policy "Change own task checklist items" on public.dc_task_checklist_items for update to authenticated
-  using (created_by = (select public.dc_current_team_member_id()) and public.dc_can_see_task(task_id))
-  with check (created_by = (select public.dc_current_team_member_id()));
+  using (created_by = (select public.dc_current_team_member_id()) and public.dc_can_see_task(task_id));
 create policy "Delete own task checklist items" on public.dc_task_checklist_items for delete to authenticated
   using (created_by = (select public.dc_current_team_member_id()) and public.dc_can_see_task(task_id));
 
@@ -315,11 +366,12 @@ create policy "Team post task comments" on public.dc_task_comments for insert to
   with check (author_team_member_id = (select public.dc_current_team_member_id())
     and public.dc_can_see_task(task_id));
 create policy "Portal users update own task messages" on public.dc_task_comments for update to authenticated
-  using (author_client_id = (select public.dc_current_profile_client_id()));
+  using (author_client_id = (select public.dc_current_profile_client_id())
+    and public.dc_client_can_access_task(task_id));
 create policy "Team update task comments" on public.dc_task_comments for update to authenticated
   using (public.dc_can_see_task(task_id)
     and (author_team_member_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('tasks', 'update')) = 'all'))
-  with check ((select public.dc_current_team_member_id()) is not null);
+  with check (public.dc_can_see_task(task_id));
 create policy "Portal users delete own task messages" on public.dc_task_comments for delete to authenticated
   using (author_client_id = (select public.dc_current_profile_client_id()));
 create policy "Team delete task comments" on public.dc_task_comments for delete to authenticated
@@ -336,6 +388,8 @@ create policy "Team read task activity" on public.dc_task_activity for select to
   using (public.dc_can_see_task(task_id));
 
 -- dc_task_saved_views
+create policy "Only own organisation" on public.dc_task_saved_views as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read own and shared task views" on public.dc_task_saved_views for select to authenticated
   using ((select public.dc_permission('tasks', 'read')) is not null and (team_member_id = (select public.dc_current_team_member_id()) or shared));
 create policy "Team create own task views" on public.dc_task_saved_views for insert to authenticated
@@ -350,6 +404,8 @@ create policy "Team manage own todos" on public.dc_team_todos for all to authent
   using (team_member_id = (select public.dc_current_team_member_id()));
 
 -- dc_leads
+create policy "Only own organisation" on public.dc_leads as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 -- The last line lets a person with only their own leads give one away: the row they had when they began still counts
 create policy "Team read leads" on public.dc_leads for select to authenticated
   using ((deleted_at is null or (select public.dc_permission('leads', 'delete')) = 'all'
@@ -414,18 +470,24 @@ create policy "Team read stage history" on public.dc_lead_stage_history for sele
   using (public.dc_crm_can_view_lead(lead_id));
 
 -- dc_assignment_rules
+create policy "Only own organisation" on public.dc_assignment_rules as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read assignment rules" on public.dc_assignment_rules for select to authenticated
   using ((select public.dc_permission('crmSettings', 'read')) is not null);
 create policy "Team change assignment rules" on public.dc_assignment_rules for all to authenticated
   using ((select public.dc_permission('crmSettings', 'update')) is not null);
 
 -- dc_crm_picklists
+create policy "Only own organisation" on public.dc_crm_picklists as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read crm picklists" on public.dc_crm_picklists for select to authenticated
   using ((select public.dc_is_team_profile()));
 create policy "Team change crm picklists" on public.dc_crm_picklists for all to authenticated
   using ((select public.dc_permission('crmSettings', 'update')) is not null);
 
 -- dc_crm_settings
+create policy "Only own organisation" on public.dc_crm_settings as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read crm settings" on public.dc_crm_settings for select to authenticated
   using ((select public.dc_is_team_profile()));
 create policy "Team update crm settings" on public.dc_crm_settings for update to authenticated
@@ -440,6 +502,8 @@ create policy "Users manage own crm preferences" on public.dc_crm_user_preferenc
   using (team_member_id = (select public.dc_current_team_member_id()));
 
 -- dc_growth_ad_accounts
+create policy "Only own organisation" on public.dc_growth_ad_accounts as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Growth ad accounts client read" on public.dc_growth_ad_accounts for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Growth ad accounts team read" on public.dc_growth_ad_accounts for select to authenticated
@@ -474,9 +538,12 @@ create policy "Propose benchmarks" on public.dc_growth_benchmarks for insert to 
   with check (ad_account_id in (select id from public.dc_growth_ad_accounts)
     and (status = 'pending' or (select public.dc_permission('results', 'update')) is not null));
 create policy "Team decide on benchmarks" on public.dc_growth_benchmarks for update to authenticated
-  using ((select public.dc_permission('results', 'update')) is not null);
+  using ((select public.dc_permission('results', 'update')) is not null
+    and ad_account_id in (select id from public.dc_growth_ad_accounts));
 
 -- dc_growth_organic_accounts
+create policy "Only own organisation" on public.dc_growth_organic_accounts as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Growth organic accounts client read" on public.dc_growth_organic_accounts for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Growth organic accounts team read" on public.dc_growth_organic_accounts for select to authenticated
@@ -510,6 +577,8 @@ create policy "Team mark own notifications as read" on public.dc_notifications f
   using (recipient_id = (select public.dc_current_team_member_id()));
 
 -- dc_audit_log
+create policy "Only own organisation" on public.dc_audit_log as restrictive for all to authenticated
+  using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Team read audit log" on public.dc_audit_log for select to authenticated
   using ((select public.dc_permission('auditLog', 'read')) is not null
     or (entity_type = 'lead' and public.dc_crm_can_view_lead(entity_id))
@@ -576,7 +645,11 @@ to authenticated;
 -- Only triggers and the morning job write notifications. A person can change nothing but the time they read one
 revoke all on public.dc_notifications from anon, authenticated;
 grant select, update (read_at) on public.dc_notifications to authenticated;
-grant usage on sequence public.dc_task_key_seq to authenticated;
+-- Admins change the details of their organisation, never its task numbers or if it is paused
+revoke all on public.dc_organisations, public.dc_organisation_keys from anon, authenticated;
+grant select, update (organisation_name, email, phone, whatsapp, address, working_hours, logo_url)
+  on public.dc_organisations to authenticated;
+grant select, insert, update, delete on public.dc_organisation_keys to authenticated;
 
 -- Which functions may be called from outside. Without this, everyone could call every function
 
@@ -584,10 +657,13 @@ revoke execute on function
   public.dc_can_edit_task_checklist,
   public.dc_can_manage_task_people,
   public.dc_can_see_task,
+  public.dc_check_email_is_free,
   public.dc_check_post_project,
+  public.dc_check_same_organisation,
   public.dc_client_can_access_task,
   public.dc_clients_audit,
   public.dc_convert_lead_to_client,
+  public.dc_create_organisation,
   public.dc_crm_audit,
   public.dc_crm_bulk_update_leads,
   public.dc_crm_can_edit_lead,
@@ -599,6 +675,7 @@ revoke execute on function
   public.dc_crm_phone_digits,
   public.dc_crm_pick_owner,
   public.dc_crm_reaches_lead,
+  public.dc_current_organisation_id,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
   public.dc_fetch_admins,
@@ -617,6 +694,7 @@ revoke execute on function
   public.dc_inherit_task_project,
   public.dc_is_admin,
   public.dc_is_linked_to_task,
+  public.dc_is_organisation_paused,
   public.dc_is_task_assignee,
   public.dc_is_team_profile,
   public.dc_keep_one_admin,
@@ -648,6 +726,7 @@ revoke execute on function
   public.dc_permission,
   public.dc_set_created_by,
   public.dc_set_task_completed_at,
+  public.dc_set_task_key,
   public.submit_website_lead,
   public.dc_task_add_dependency,
   public.dc_task_bulk,
@@ -664,6 +743,7 @@ grant execute on function
   public.dc_can_see_task,
   public.dc_client_can_access_task,
   public.dc_convert_lead_to_client,
+  public.dc_create_organisation,
   public.dc_crm_bulk_update_leads,
   public.dc_crm_can_edit_lead,
   public.dc_crm_can_view_lead,
@@ -674,6 +754,7 @@ grant execute on function
   public.dc_crm_phone_digits,
   public.dc_crm_pick_owner,
   public.dc_crm_reaches_lead,
+  public.dc_current_organisation_id,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
   public.dc_fetch_admins,
@@ -682,6 +763,7 @@ grant execute on function
   public.dc_fetch_shoot_busy_slots,
   public.dc_is_admin,
   public.dc_is_linked_to_task,
+  public.dc_is_organisation_paused,
   public.dc_is_task_assignee,
   public.dc_is_team_profile,
   public.dc_link_profile_by_email,

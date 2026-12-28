@@ -1,21 +1,41 @@
 -- 2 of 4: all functions, then the triggers that call them.
--- "security definer" means: the function runs with full rights, so it checks itself who is asking.
+-- "security definer" means: the function runs with full rights, so it checks itself who is asking, and for which
+-- organisation. Rows that belong to each other are of one organisation: dc_check_same_organisation makes sure of that.
 
 -- The functions name each other in any order, so Postgres looks inside them only when they run
 set check_function_bodies = off;
 
 -- Who is signed in
 
--- The team member who is signed in
+-- The team member who is signed in. Null while the organisation is paused
 create or replace function public.dc_current_team_member_id()
 returns uuid
 language sql
 stable security definer
 set search_path = public
 as $$
-  select team_member_id
-  from public.dc_profiles
-  where id = auth.uid() and role = 'team';
+  select t.id
+  from public.dc_profiles p
+  join public.dc_team_members t on t.id = p.team_member_id
+  join public.dc_organisations o on o.id = t.organisation_id and o.is_active
+  where p.id = auth.uid();
+$$;
+
+-- Is the organisation of the person who is signed in paused? The app says so, because everything else is hidden then
+create or replace function public.dc_is_organisation_paused()
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.dc_profiles p
+    left join public.dc_team_members t on t.id = p.team_member_id
+    left join public.dc_clients c on c.id = p.client_id
+    join public.dc_organisations o on o.id = coalesce(t.organisation_id, c.organisation_id)
+    where p.id = auth.uid() and not o.is_active
+  );
 $$;
 
 -- What a team member may do: 'all', 'own' or null. Without read on a screen, nothing else on it counts
@@ -69,11 +89,11 @@ as $$
   select t.id, t.member_name
   from public.dc_team_members t
   join public.dc_roles r on r.id = t.role_id and r.is_admin
-  where public.dc_is_team_profile() or public.dc_current_profile_client_id() is not null
+  where t.organisation_id = public.dc_current_organisation_id()
   order by t.member_name, t.id;
 $$;
 
--- The client who is signed in. Null when the client is switched off
+-- The client who is signed in. Null when the client is switched off, and while the organisation is paused
 create or replace function public.dc_current_profile_client_id()
 returns uuid
 language sql
@@ -83,6 +103,7 @@ as $$
   select p.client_id
   from public.dc_profiles p
   join public.dc_clients c on c.id = p.client_id
+  join public.dc_organisations o on o.id = c.organisation_id and o.is_active
   where p.id = auth.uid()
     and c.is_active;
 $$;
@@ -94,10 +115,7 @@ language sql
 stable security definer
 set search_path = public
 as $$
-  select exists (
-    select 1 from public.dc_profiles
-    where id = auth.uid() and role = 'team'
-  );
+  select public.dc_current_team_member_id() is not null;
 $$;
 
 -- All projects this person manages, works on or created
@@ -215,7 +233,8 @@ language sql
 stable security definer
 set search_path = public
 as $$
-  select exists (select 1 from public.dc_tasks t where t.id = p_task_id and (
+  select exists (select 1 from public.dc_tasks t where t.id = p_task_id
+    and t.organisation_id = public.dc_current_organisation_id() and (
     public.dc_permission('tasks', 'read') = 'all'
     or (public.dc_permission('tasks', 'read') = 'own' and (
       public.dc_current_team_member_id() in (t.created_by_team_member_id, t.reviewer_id)
@@ -290,7 +309,9 @@ language sql
 stable security definer
 set search_path = public
 as $$
-  select id from public.dc_leads where owner_id = public.dc_current_team_member_id() or owner_id is null;
+  select id from public.dc_leads
+  where organisation_id = public.dc_current_organisation_id()
+    and (owner_id = public.dc_current_team_member_id() or owner_id is null);
 $$;
 
 -- Does a permission for leads reach a lead of this owner? 'all' reaches every lead, 'own' the ones they own
@@ -314,6 +335,7 @@ as $$
   select exists (
     select 1 from public.dc_leads l
     where l.id = p_lead_id
+      and l.organisation_id = public.dc_current_organisation_id()
       and (l.deleted_at is null or public.dc_crm_reaches_lead('delete', l.owner_id))
       and (public.dc_crm_reaches_lead('read', l.owner_id)
         or (public.dc_permission('leads', 'read') = 'own' and l.owner_id is null))
@@ -338,7 +360,8 @@ $$;
 
 -- Logins
 
--- Link a login to the team member or client with the same email
+-- Link a login to the team member or client with the same email. It only repeats what is true already: that email is in
+-- one list of one organisation, so nobody gets another access by calling it
 create or replace function public.dc_link_profile_by_email(lookup_email text)
 returns void
 language plpgsql
@@ -493,7 +516,7 @@ begin
 end;
 $$;
 
--- The agency always keeps an admin. One request at a time, so two admins cannot take each other's role at once
+-- Every organisation keeps an admin. One request at a time, so two admins cannot take each other's role at once
 create or replace function public.dc_keep_one_admin()
 returns trigger
 language plpgsql
@@ -502,12 +525,12 @@ set search_path = public
 as $$
 begin
   if exists (select 1 from public.dc_roles where id = old.role_id and is_admin) then
-    perform pg_advisory_xact_lock(hashtext('dc_keep_one_admin'));
+    perform pg_advisory_xact_lock(hashtext('dc_keep_one_admin' || old.organisation_id));
     if not exists (
       select 1
       from public.dc_team_members t
       join public.dc_roles r on r.id = t.role_id
-      where r.is_admin
+      where r.is_admin and t.organisation_id = old.organisation_id
     ) then
       raise exception 'This is the only admin. Make someone else an admin first.';
     end if;
@@ -516,9 +539,122 @@ begin
 end;
 $$;
 
+-- Organisations
+
+-- An email opens one portal, so it is in one list of one organisation. One request at a time for each email, so two
+-- people cannot add it at the same moment
+create or replace function public.dc_check_email_is_free()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := lower(trim(new.email));
+begin
+  if v_email is null or (tg_op = 'UPDATE' and v_email = lower(trim(old.email))) then
+    return new;
+  end if;
+
+  perform pg_advisory_xact_lock(hashtext('dc_check_email_is_free' || v_email));
+  if exists (select 1 from public.dc_team_members where lower(trim(email)) = v_email)
+    or exists (select 1 from public.dc_clients where lower(trim(email)) = v_email) then
+    raise exception 'This email is already in use. Use another one.';
+  end if;
+  return new;
+end;
+$$;
+
+-- A new agency: the organisation, what it starts with, and the person who is signed in as its admin
+create or replace function public.dc_create_organisation(p_organisation_name text, p_member_name text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text;
+  v_organisation_id uuid;
+begin
+  select lower(trim(email)) into v_email
+  from auth.users where id = auth.uid() and email_confirmed_at is not null;
+  if v_email is null then
+    raise exception 'Confirm your email first.';
+  end if;
+  if coalesce(btrim(p_organisation_name), '') = '' then
+    raise exception 'Organisation name is required.';
+  end if;
+  if coalesce(btrim(p_member_name), '') = '' then
+    raise exception 'Your name is required.';
+  end if;
+
+  -- The same lock as in dc_check_email_is_free: a double click waits here, and then has an organisation already.
+  -- Someone may also have added this email to a list since the person signed in
+  perform pg_advisory_xact_lock(hashtext('dc_check_email_is_free' || v_email));
+  perform public.dc_link_profile_by_email(v_email);
+  if exists (select 1 from public.dc_profiles where id = auth.uid() and role <> 'user') then
+    raise exception 'You already belong to an organisation.';
+  end if;
+
+  insert into public.dc_organisations (organisation_name) values (btrim(p_organisation_name))
+  returning id into v_organisation_id;
+  perform public.dc_add_starting_data(v_organisation_id);
+
+  -- A trigger links the login to this team member
+  insert into public.dc_team_members (organisation_id, member_name, email, role_id)
+  select v_organisation_id, btrim(p_member_name), v_email, id
+  from public.dc_roles where organisation_id = v_organisation_id and is_admin;
+  return v_organisation_id;
+end;
+$$;
+
+-- What a row names (a client, a person, a project) must be of the same organisation as the row. Each trigger gives pairs:
+-- a column and the table it points to. A row without organisation_id belongs to what its first column names.
+-- The error is the one for an id that does not exist, so nobody learns that it does
+create or replace function public.dc_check_same_organisation()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_row jsonb := to_jsonb(new);
+  v_organisation_id uuid := (v_row ->> 'organisation_id')::uuid;
+  v_value jsonb;
+  v_rows text;
+  v_found uuid[];
+begin
+  for i in 0 .. tg_nargs - 1 by 2 loop
+    -- One id, or a list of them such as attendee_ids
+    v_value := v_row -> tg_argv[i];
+    if jsonb_typeof(v_value) <> 'array' then
+      v_value := jsonb_build_array(v_value);
+    end if;
+
+    -- A comment and the content of a plan have no organisation_id, so their task and plan say it
+    v_rows := case tg_argv[i + 1]
+      when 'dc_task_comments' then
+        'dc_task_comments r join dc_tasks o on o.id = r.task_id'
+      when 'dc_production_plan_items' then
+        'dc_production_plan_items r join dc_production_plans o on o.id = r.production_plan_id'
+      else format('%1$I r join %1$I o on o.id = r.id', tg_argv[i + 1])
+    end;
+    execute 'select array_agg(distinct o.organisation_id) from ' || v_rows
+      || ' where r.id in (select value::uuid from jsonb_array_elements_text($1))'
+    into v_found using v_value;
+
+    v_organisation_id := coalesce(v_organisation_id, v_found[1]);
+    if not v_found <@ array[v_organisation_id] then
+      raise exception 'Not found.' using errcode = 'foreign_key_violation';
+    end if;
+  end loop;
+  return null;
+end;
+$$;
+
 -- Projects, plans and shoots
 
--- What a share link of a project shows. Only the fields of the page
+-- What a share link of a project shows. Only the fields of the page, and nothing while the organisation is paused
 create or replace function public.dc_fetch_shared_project(p_token text)
 returns json
 language sql
@@ -536,16 +672,18 @@ as $$
         'posted_date', po.posted_date, 'posted_time', po.posted_time) order by po.to_be_posted_date desc)
       from public.dc_posts po
       where po.project_id = p.id
-    ), '[]'::json)
+    ), '[]'::json),
+    'organisation', json_build_object('organisation_name', o.organisation_name, 'email', o.email, 'logo_url', o.logo_url)
   )
   from public.dc_sm_projects p
+  join public.dc_organisations o on o.id = p.organisation_id and o.is_active
   left join public.dc_clients c on c.id = p.client_id
   left join public.dc_team_members m on m.id = p.manager_id
   where p.share_token = p_token
   limit 1;
 $$;
 
--- What a share link of a plan shows. Only the fields of the page
+-- What a share link of a plan shows. Only the fields of the page, and nothing while the organisation is paused
 create or replace function public.dc_fetch_shared_production_plan(p_token text)
 returns json
 language sql
@@ -568,9 +706,11 @@ as $$
         'post_type', i.post_type, 'socials', i.socials, 'moved_to_post_id', i.moved_to_post_id) order by i.sort_order, i.created_at)
       from public.dc_production_plan_items i
       where i.production_plan_id = pl.id
-    ), '[]'::json)
+    ), '[]'::json),
+    'organisation', json_build_object('organisation_name', o.organisation_name, 'email', o.email, 'logo_url', o.logo_url)
   )
   from public.dc_production_plans pl
+  join public.dc_organisations o on o.id = pl.organisation_id and o.is_active
   left join public.dc_clients c on c.id = pl.client_id
   left join public.dc_team_members mgr on mgr.id = pl.manager_id
   left join public.dc_team_members si on si.id = pl.shoot_incharge_id
@@ -578,7 +718,7 @@ as $$
   limit 1;
 $$;
 
--- When shoots are booked, without saying for whom
+-- When the shoots of the organisation are booked, without saying for whom
 create or replace function public.dc_fetch_shoot_busy_slots(p_from date, p_to date)
 returns table(shoot_date date, start_time time, end_time time)
 language sql
@@ -587,7 +727,8 @@ set search_path = public
 as $$
   select b.shoot_date, b.start_time, b.end_time
   from public.dc_shoot_bookings b
-  where b.status <> 'cancelled'
+  where b.organisation_id = public.dc_current_organisation_id()
+    and b.status <> 'cancelled'
     and b.shoot_date between p_from and p_to
   order by b.shoot_date, b.start_time;
 $$;
@@ -712,6 +853,27 @@ end;
 $$;
 
 -- Tasks
+
+-- A task gets the next number of its organisation, and keeps it. A key that was sent never counts
+create or replace function public.dc_set_task_key()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'UPDATE' then
+    new.key := old.key;
+    return new;
+  end if;
+
+  update public.dc_organisations
+  set last_task_number = last_task_number + 1
+  where id = new.organisation_id
+  returning task_prefix || '-' || last_task_number into new.key;
+  return new;
+end;
+$$;
 
 -- Move a task to its next status: who may do it, and what must be done first
 create or replace function public.dc_task_transition(p_task_id uuid, p_action text, p_note text default null, p_reviewer_id uuid default null, p_override text default null)
@@ -869,7 +1031,7 @@ declare
   v_reason text := nullif(btrim(p_reason), '');
 begin
   select * into v_task from public.dc_tasks where id = p_task_id for update;
-  if not found then
+  if not found or not public.dc_can_see_task(p_task_id) then
     raise exception 'Task not found.';
   end if;
 
@@ -1210,15 +1372,15 @@ $$;
 
 -- Leads
 
--- Write one line into the history
-create or replace function public.dc_crm_audit(p_entity_type text, p_entity_id uuid, p_field text, p_old text, p_new text)
+-- Write one line into the history of an organisation
+create or replace function public.dc_crm_audit(p_organisation_id uuid, p_entity_type text, p_entity_id uuid, p_field text, p_old text, p_new text)
 returns void
 language sql
 security definer
 set search_path = public
 as $$
-  insert into public.dc_audit_log (entity_type, entity_id, field, old_value, new_value, actor_id)
-  values (p_entity_type, p_entity_id, p_field, p_old, p_new, public.dc_current_team_member_id());
+  insert into public.dc_audit_log (organisation_id, entity_type, entity_id, field, old_value, new_value, actor_id)
+  values (p_organisation_id, p_entity_type, p_entity_id, p_field, p_old, p_new, public.dc_current_team_member_id());
 $$;
 
 -- The last digits of a phone number, to compare numbers
@@ -1246,22 +1408,24 @@ as $$
   end;
 $$;
 
--- Who gets a lead when no rule fits
-create or replace function public.dc_crm_fallback_owner()
+-- Who gets a lead when no rule fits. Who is signed in can ask it only about their own organisation
+create or replace function public.dc_crm_fallback_owner(p_organisation_id uuid)
 returns uuid
 language sql
 stable security definer
 set search_path = public
 as $$
   select coalesce(
-    (select fallback_owner_id from public.dc_crm_settings where id),
+    (select fallback_owner_id from public.dc_crm_settings where organisation_id = p_organisation_id),
     (select t.id from public.dc_team_members t join public.dc_roles r on r.id = t.role_id and r.is_admin
+      where t.organisation_id = p_organisation_id
       order by t.created_at limit 1)
-  );
+  )
+  where auth.uid() is null or p_organisation_id = public.dc_current_organisation_id();
 $$;
 
--- Who gets a new lead, by the assignment rules
-create or replace function public.dc_crm_pick_owner(p_source text, p_campaign text, p_city text, p_services text[])
+-- Who gets a new lead, by the assignment rules. Who is signed in can ask it only about their own organisation
+create or replace function public.dc_crm_pick_owner(p_organisation_id uuid, p_source text, p_campaign text, p_city text, p_services text[])
 returns uuid
 language plpgsql
 security definer
@@ -1272,8 +1436,14 @@ declare
   v_eligible uuid[];
   v_pick uuid;
 begin
+  if auth.uid() is not null and p_organisation_id is distinct from public.dc_current_organisation_id() then
+    return null;
+  end if;
+
   for r in
-    select * from public.dc_assignment_rules where active order by sort_order, created_at
+    select * from public.dc_assignment_rules
+    where organisation_id = p_organisation_id and active
+    order by sort_order, created_at
   loop
     continue when jsonb_array_length(coalesce(r.conditions -> 'sources', '[]')) > 0
       and not (r.conditions -> 'sources') ? coalesce(p_source, '');
@@ -1322,7 +1492,8 @@ as $$
   select 'lead', l.id, l.name, l.stage, t.member_name
   from public.dc_leads l
   left join public.dc_team_members t on t.id = l.owner_id
-  where public.dc_permission('leads', 'read') is not null
+  where l.organisation_id = public.dc_current_organisation_id()
+    and public.dc_permission('leads', 'read') is not null
     and l.deleted_at is null
     and (p_exclude_lead_id is null or l.id <> p_exclude_lead_id)
     and (
@@ -1333,7 +1504,8 @@ as $$
   select 'client', c.id, c.client_name, null, t.member_name
   from public.dc_clients c
   left join public.dc_team_members t on t.id = c.account_owner_id
-  where public.dc_permission('leads', 'read') is not null
+  where c.organisation_id = public.dc_current_organisation_id()
+    and public.dc_permission('leads', 'read') is not null
     and (
       (length(public.dc_crm_phone_digits(p_phone_e164)) = 10
         and public.dc_crm_phone_digits(c.mobile_number) = public.dc_crm_phone_digits(p_phone_e164))
@@ -1401,7 +1573,7 @@ begin
   update public.dc_leads set deleted_at = now(), deleted_by = public.dc_current_team_member_id()
   where id = p_other_id;
 
-  perform public.dc_crm_audit('lead', p_survivor_id, 'merged', p_other_id::text, p_survivor_id::text);
+  perform public.dc_crm_audit(public.dc_current_organisation_id(), 'lead', p_survivor_id, 'merged', p_other_id::text, p_survivor_id::text);
 end;
 $$;
 
@@ -1495,7 +1667,7 @@ begin
     update public.dc_clients
     set source_lead_id = coalesce(source_lead_id, p_lead_id),
         account_owner_id = coalesce(account_owner_id, v_lead.owner_id)
-    where id = p_existing_client_id
+    where id = p_existing_client_id and organisation_id = v_lead.organisation_id
     returning id into v_client_id;
     if v_client_id is null then
       raise exception 'Client not found.';
@@ -1553,12 +1725,12 @@ begin
   end if;
 
   update public.dc_leads set converted_client_id = v_client_id, converted_at = now() where id = p_lead_id;
-  perform public.dc_crm_audit('lead', p_lead_id, 'converted', null, v_client_id::text);
+  perform public.dc_crm_audit(v_lead.organisation_id, 'lead', p_lead_id, 'converted', null, v_client_id::text);
   return v_client_id;
 end;
 $$;
 
--- A form of the website becomes a lead. The website calls this name, so it has no dc_
+-- A form of the website of Digi Carotene becomes a lead there. The website calls this name, so it has no dc_
 create or replace function public.submit_website_lead(p_form text, p_name text, p_email text default null, p_phone text default null, p_company text default null, p_website text default null, p_city text default null, p_campaign text default null, p_page_url text default null, p_details jsonb default '{}', p_honeypot text default null)
 returns text
 language plpgsql
@@ -1566,6 +1738,7 @@ security definer
 set search_path = public
 as $$
 declare
+  v_organisation_id uuid;
   v_name text := trim(coalesce(p_name, ''));
   v_email text := nullif(lower(trim(coalesce(p_email, ''))), '');
   v_phone text := nullif(trim(coalesce(p_phone, '')), '');
@@ -1577,6 +1750,9 @@ declare
   v_value text;
   v_page_url text := nullif(left(trim(coalesce(p_page_url, '')), 500), '');
 begin
+  -- Who fills in the form is a visitor. A login in the same browser may be of another organisation, so it does not count
+  perform set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
+
   if p_form is null or p_form not in (
     'website_contact_page', 'website_contact_popup', 'website_enquiry_popup',
     'website_growth_audit_page', 'website_growth_audit_popup',
@@ -1620,10 +1796,16 @@ begin
     raise exception 'invalid_details' using errcode = '22023';
   end if;
 
+  select id into v_organisation_id from public.dc_organisations where task_prefix = 'DC';
+  if v_organisation_id is null then
+    raise exception 'not_available' using errcode = '22023';
+  end if;
+
   -- Same person again within 10 minutes (double click, resend): keep the first lead.
   if exists (
     select 1 from public.dc_leads
-    where source_detail is not null
+    where organisation_id = v_organisation_id
+      and source_detail is not null
       and created_at > now() - interval '10 minutes'
       and ((v_email is not null and lower(email) = v_email)
         or (v_e164 is not null and phone_e164 = v_e164))
@@ -1633,16 +1815,19 @@ begin
 
   if (
     select count(*) from public.dc_leads
-    where source_detail is not null and created_at > now() - interval '10 minutes'
+    where organisation_id = v_organisation_id
+      and source_detail is not null
+      and created_at > now() - interval '10 minutes'
   ) >= 20 then
     raise exception 'rate_limited' using errcode = '54000';
   end if;
 
   insert into public.dc_leads (
-    name, email, phone, phone_e164, company, website, city,
+    organisation_id, name, email, phone, phone_e164, company, website, city,
     source, source_detail, source_url, campaign
   )
   values (
+    v_organisation_id,
     v_name,
     v_email,
     v_phone,
@@ -1697,8 +1882,8 @@ begin
     new.stage_changed_at := now();
     if new.owner_id is null then
       new.owner_id := coalesce(
-        public.dc_crm_pick_owner(new.source, new.campaign, new.city, new.service_interest),
-        public.dc_crm_fallback_owner(),
+        public.dc_crm_pick_owner(new.organisation_id, new.source, new.campaign, new.city, new.service_interest),
+        public.dc_crm_fallback_owner(new.organisation_id),
         v_actor
       );
     end if;
@@ -1751,7 +1936,7 @@ declare
   v_actor uuid := public.dc_current_team_member_id();
 begin
   if tg_op = 'DELETE' then
-    perform public.dc_crm_audit('lead', old.id, 'purged', old.name, null);
+    perform public.dc_crm_audit(old.organisation_id, 'lead', old.id, 'purged', old.name, null);
     return old;
   end if;
 
@@ -1761,35 +1946,35 @@ begin
   end if;
 
   if tg_op = 'INSERT' then
-    perform public.dc_crm_audit('lead', new.id, 'created', null, new.name);
+    perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'created', null, new.name);
   else
     if new.stage is distinct from old.stage then
-      perform public.dc_crm_audit('lead', new.id, 'stage', old.stage, new.stage);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'stage', old.stage, new.stage);
     end if;
     if new.owner_id is distinct from old.owner_id then
-      perform public.dc_crm_audit('lead', new.id, 'owner', old.owner_id::text, new.owner_id::text);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'owner', old.owner_id::text, new.owner_id::text);
     end if;
     if new.source is distinct from old.source then
-      perform public.dc_crm_audit('lead', new.id, 'source', old.source, new.source);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'source', old.source, new.source);
     end if;
     if new.expected_value_monthly is distinct from old.expected_value_monthly then
-      perform public.dc_crm_audit('lead', new.id, 'expected_value_monthly',
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'expected_value_monthly',
         old.expected_value_monthly::text, new.expected_value_monthly::text);
     end if;
     if new.deal_type is distinct from old.deal_type then
-      perform public.dc_crm_audit('lead', new.id, 'deal_type', old.deal_type, new.deal_type);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'deal_type', old.deal_type, new.deal_type);
     end if;
     if new.website is distinct from old.website then
-      perform public.dc_crm_audit('lead', new.id, 'website', old.website, new.website);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'website', old.website, new.website);
     end if;
     if new.phone is distinct from old.phone then
-      perform public.dc_crm_audit('lead', new.id, 'phone', old.phone, new.phone);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'phone', old.phone, new.phone);
     end if;
     if new.email is distinct from old.email then
-      perform public.dc_crm_audit('lead', new.id, 'email', old.email, new.email);
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id, 'email', old.email, new.email);
     end if;
     if new.deleted_at is distinct from old.deleted_at then
-      perform public.dc_crm_audit('lead', new.id,
+      perform public.dc_crm_audit(new.organisation_id, 'lead', new.id,
         case when new.deleted_at is null then 'restored' else 'deleted' end, null, new.name);
     end if;
   end if;
@@ -1840,7 +2025,7 @@ as $$
 declare
   v_contact boolean := false;
 begin
-  if tg_table_name in ('lead_calls', 'lead_meetings') then
+  if tg_table_name in ('dc_lead_calls', 'dc_lead_meetings') then
     if new.status = 'completed' then
       if tg_op = 'INSERT' then
         v_contact := true;
@@ -1912,26 +2097,26 @@ set search_path = public
 as $$
 begin
   if tg_op = 'INSERT' then
-    perform public.dc_crm_audit('client', new.id, 'created', null, new.client_name);
+    perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'created', null, new.client_name);
   elsif tg_op = 'DELETE' then
-    perform public.dc_crm_audit('client', old.id, 'deleted', old.client_name, null);
+    perform public.dc_crm_audit(old.organisation_id, 'client', old.id, 'deleted', old.client_name, null);
     return old;
   else
     if new.account_owner_id is distinct from old.account_owner_id then
-      perform public.dc_crm_audit('client', new.id, 'owner', old.account_owner_id::text, new.account_owner_id::text);
+      perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'owner', old.account_owner_id::text, new.account_owner_id::text);
     end if;
     if new.lifecycle is distinct from old.lifecycle then
-      perform public.dc_crm_audit('client', new.id, 'lifecycle', old.lifecycle, new.lifecycle);
+      perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'lifecycle', old.lifecycle, new.lifecycle);
     end if;
     if new.retainer_monthly is distinct from old.retainer_monthly then
-      perform public.dc_crm_audit('client', new.id, 'retainer_monthly',
+      perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'retainer_monthly',
         old.retainer_monthly::text, new.retainer_monthly::text);
     end if;
     if new.mobile_number is distinct from old.mobile_number then
-      perform public.dc_crm_audit('client', new.id, 'phone', old.mobile_number, new.mobile_number);
+      perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'phone', old.mobile_number, new.mobile_number);
     end if;
     if new.email is distinct from old.email then
-      perform public.dc_crm_audit('client', new.id, 'email', old.email, new.email);
+      perform public.dc_crm_audit(new.organisation_id, 'client', new.id, 'email', old.email, new.email);
     end if;
   end if;
   return new;
@@ -1961,6 +2146,7 @@ begin
   insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, task_id, comment_id)
   select m.id, 'mention', new.author_team_member_id, new.author_client_id, new.task_id, new.id
   from public.dc_team_members m
+  join public.dc_tasks t on t.id = new.task_id and t.organisation_id = m.organisation_id
   where m.id = any (new.mentioned_team_member_ids)
     and (tg_op = 'INSERT' or not m.id = any (old.mentioned_team_member_ids))
     and m.id is distinct from new.author_team_member_id
@@ -2157,6 +2343,7 @@ as $$
   insert into public.dc_notifications (recipient_id, type, task_id)
   select a.team_member_id, 'task_due', t.id
   from public.dc_tasks t
+  join public.dc_organisations o on o.id = t.organisation_id and o.is_active
   join public.dc_task_assignees a on a.task_id = t.id
   where (t.due_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date
     and t.status not in ('in_review', 'done', 'cancelled');
@@ -2199,7 +2386,7 @@ begin
   select m.id, 'plan_assigned', v_actor, new.production_plan_id
   from public.dc_team_members m
   where m.id = new.member_id and m.id <> v_actor
-    and m.role_id is distinct from (select id from public.dc_roles where is_admin);
+    and not exists (select 1 from public.dc_roles r where r.id = m.role_id and r.is_admin);
   return null;
 exception when others then
   raise warning 'A notification about a plan failed: %', sqlerrm;
@@ -2245,7 +2432,7 @@ begin
     select s.member_id
     from public.dc_production_plan_team_members s
     join public.dc_team_members m on m.id = s.member_id
-      and m.role_id is distinct from (select id from public.dc_roles where is_admin)
+      and not exists (select 1 from public.dc_roles r where r.id = m.role_id and r.is_admin)
     where s.production_plan_id = new.production_plan_id and s.ended_at is null
   ) person
   where person.id is not null and person.id is distinct from v_actor;
@@ -2256,7 +2443,8 @@ exception when others then
 end;
 $$;
 
--- A shoot that is booked, moved or cancelled: everyone who may change shoots, and the shoot incharge of its plan
+-- A shoot that is booked, moved or cancelled: everyone in the organisation who may change shoots, and the shoot
+-- incharge of its plan
 create or replace function public.dc_notify_shoot()
 returns trigger
 language plpgsql
@@ -2282,7 +2470,8 @@ begin
   insert into public.dc_notifications (recipient_id, type, actor_team_member_id, actor_client_id, shoot_booking_id)
   select m.id, v_type, v_actor, v_client, new.id
   from public.dc_team_members m
-  where m.id is distinct from v_actor
+  where m.organisation_id = new.organisation_id
+    and m.id is distinct from v_actor
     and (public.dc_member_permission(m.id, 'shoots', 'update') is not null
       or m.id = (select shoot_incharge_id from public.dc_production_plans where id = new.production_plan_id));
   return null;
@@ -2310,8 +2499,14 @@ $$;
 
 create trigger dc_on_auth_user_created after insert on auth.users
   for each row execute function public.dc_handle_new_user();
+create trigger set_updated_at before update on public.dc_organisations
+  for each row execute function public.dc_handle_updated_at();
+create trigger set_updated_at before update on public.dc_organisation_keys
+  for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_roles
   for each row execute function public.dc_handle_updated_at();
+create trigger check_email_is_free before insert or update of email on public.dc_team_members
+  for each row execute function public.dc_check_email_is_free();
 create trigger keep_one_admin_on_change after update on public.dc_team_members
   for each row when (old.role_id is distinct from new.role_id) execute function public.dc_keep_one_admin();
 create trigger keep_one_admin_on_delete after delete on public.dc_team_members
@@ -2322,6 +2517,8 @@ create trigger on_team_member_portal_link after insert or update of email on pub
   for each row execute function public.dc_handle_team_member_portal_link();
 create trigger set_updated_at before update on public.dc_team_members
   for each row execute function public.dc_handle_updated_at();
+create trigger check_email_is_free before insert or update of email on public.dc_clients
+  for each row execute function public.dc_check_email_is_free();
 create trigger clients_audit after insert or delete or update on public.dc_clients
   for each row execute function public.dc_clients_audit();
 create trigger on_client_deleted before delete on public.dc_clients
@@ -2397,6 +2594,8 @@ create trigger move_child_tasks after update of sm_project_id, dev_project_id, o
     (old.sm_project_id, old.dev_project_id, old.other_project_id, old.client_visible)
     is distinct from (new.sm_project_id, new.dev_project_id, new.other_project_id, new.client_visible)
   ) execute function public.dc_move_child_tasks();
+create trigger set_task_key before insert or update on public.dc_tasks
+  for each row execute function public.dc_set_task_key();
 create trigger set_task_completed_at before insert or update of status on public.dc_tasks
   for each row execute function public.dc_set_task_completed_at();
 create trigger set_updated_at before update on public.dc_tasks
@@ -2480,6 +2679,127 @@ create trigger set_updated_at before update on public.dc_growth_organic_accounts
   for each row execute function public.dc_handle_updated_at();
 create trigger set_updated_at before update on public.dc_growth_organic_profiles
   for each row execute function public.dc_handle_updated_at();
+
+-- What a row names is of its own organisation. Tables without this trigger name only the person who is signed in, are
+-- written only by functions, or have an access rule for it (the teams of projects and plans)
+create trigger check_same_organisation after insert or update on public.dc_team_members
+  for each row execute function public.dc_check_same_organisation('role_id', 'dc_roles');
+create trigger check_same_organisation after insert or update on public.dc_clients
+  for each row execute function public.dc_check_same_organisation(
+    'account_owner_id', 'dc_team_members',
+    'created_by', 'dc_team_members',
+    'source_lead_id', 'dc_leads');
+create trigger check_same_organisation after insert or update on public.dc_sm_projects
+  for each row execute function public.dc_check_same_organisation(
+    'client_id', 'dc_clients',
+    'manager_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_dev_projects
+  for each row execute function public.dc_check_same_organisation(
+    'client_id', 'dc_clients',
+    'manager_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_other_projects
+  for each row execute function public.dc_check_same_organisation(
+    'client_id', 'dc_clients',
+    'manager_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_production_plans
+  for each row execute function public.dc_check_same_organisation(
+    'client_id', 'dc_clients',
+    'manager_id', 'dc_team_members',
+    'shoot_incharge_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_posts
+  for each row execute function public.dc_check_same_organisation(
+    'project_id', 'dc_sm_projects',
+    'created_by', 'dc_team_members',
+    'source_production_plan_item_id', 'dc_production_plan_items');
+create trigger check_same_organisation after insert or update on public.dc_production_plan_items
+  for each row execute function public.dc_check_same_organisation(
+    'production_plan_id', 'dc_production_plans',
+    'moved_to_post_id', 'dc_posts');
+create trigger check_same_organisation after insert or update on public.dc_post_approval_requests
+  for each row execute function public.dc_check_same_organisation(
+    'project_id', 'dc_sm_projects',
+    'requested_by_team_member_id', 'dc_team_members',
+    'reviewed_by_team_member_id', 'dc_team_members',
+    'approved_post_id', 'dc_posts');
+create trigger check_same_organisation after insert or update on public.dc_shoot_bookings
+  for each row execute function public.dc_check_same_organisation(
+    'client_id', 'dc_clients',
+    'production_plan_id', 'dc_production_plans');
+create trigger check_same_organisation after insert or update on public.dc_tasks
+  for each row execute function public.dc_check_same_organisation(
+    'sm_project_id', 'dc_sm_projects',
+    'dev_project_id', 'dc_dev_projects',
+    'other_project_id', 'dc_other_projects',
+    'parent_id', 'dc_tasks',
+    'created_by_team_member_id', 'dc_team_members',
+    'reviewer_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_task_assignees
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'team_member_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_task_followers
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'team_member_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_task_checklist_items
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'created_by', 'dc_team_members',
+    'done_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_task_comments
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'author_team_member_id', 'dc_team_members',
+    'mentioned_team_member_ids', 'dc_team_members',
+    'author_client_id', 'dc_clients',
+    'mentioned_client_ids', 'dc_clients',
+    'parent_comment_id', 'dc_task_comments');
+create trigger check_same_organisation after insert or update on public.dc_task_comment_reads
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'team_member_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_leads
+  for each row execute function public.dc_check_same_organisation(
+    'owner_id', 'dc_team_members',
+    'created_by', 'dc_team_members',
+    'deleted_by', 'dc_team_members',
+    'converted_client_id', 'dc_clients');
+create trigger check_same_organisation after insert or update on public.dc_lead_notes
+  for each row execute function public.dc_check_same_organisation(
+    'lead_id', 'dc_leads',
+    'author_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_lead_follow_ups
+  for each row execute function public.dc_check_same_organisation(
+    'lead_id', 'dc_leads',
+    'owner_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_lead_tasks
+  for each row execute function public.dc_check_same_organisation(
+    'lead_id', 'dc_leads',
+    'owner_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_lead_meetings
+  for each row execute function public.dc_check_same_organisation(
+    'lead_id', 'dc_leads',
+    'owner_id', 'dc_team_members',
+    'created_by', 'dc_team_members',
+    'attendee_ids', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_lead_calls
+  for each row execute function public.dc_check_same_organisation(
+    'lead_id', 'dc_leads',
+    'owner_id', 'dc_team_members',
+    'created_by', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_assignment_rules
+  for each row execute function public.dc_check_same_organisation('member_ids', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_crm_settings
+  for each row execute function public.dc_check_same_organisation('fallback_owner_id', 'dc_team_members');
+create trigger check_same_organisation after insert or update on public.dc_growth_ad_accounts
+  for each row execute function public.dc_check_same_organisation('client_id', 'dc_clients');
+create trigger check_same_organisation after insert or update on public.dc_growth_organic_accounts
+  for each row execute function public.dc_check_same_organisation('client_id', 'dc_clients');
 
 -- Timed jobs
 
