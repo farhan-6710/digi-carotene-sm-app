@@ -4,7 +4,7 @@ export const DEFAULT_TASK_GROUP = "due";
 
 export const TASK_GROUP_LABELS = {
   status: "Status",
-  assignee: "Person",
+  assignee: "Assignee",
   project: "Project",
   priority: "Priority",
   due: "Due date",

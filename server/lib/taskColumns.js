@@ -34,7 +34,7 @@ function findPeopleProblem(body) {
 // Why this task or subtask can't be saved, or null when it can. A value that was not sent stays as it is
 export function findTaskProblem(body) {
   const { title, description, priority, type, client_visible, due_at, due_has_time } = body;
-  if (title !== undefined && !isFilled(title)) return "Enter a title.";
+  if (title !== undefined && !isFilled(title)) return "Enter a task name.";
   if (description != null && typeof description !== "string") return "The description is not valid.";
   if (priority !== undefined && !PRIORITIES.includes(priority)) return "Pick a priority from the list.";
   if (type !== undefined && !TYPES.includes(type)) return "Pick a type from the list.";

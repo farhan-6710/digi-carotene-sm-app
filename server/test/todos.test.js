@@ -48,8 +48,8 @@ describe("adding a to-do", () => {
   test("needs a title, a date, a time and a known status", async () => {
     const calls = fakeSupabase();
     const problems = [
-      ["To-do title is required.", { title: "  " }],
-      ["To-do title is required.", { title: undefined }],
+      ["To-do name is required.", { title: "  " }],
+      ["To-do name is required.", { title: undefined }],
       ["Pick a due date.", { eta_date: "soon" }],
       ["Pick a due date.", { eta_date: undefined }],
       ["Pick a due time.", { eta_time: "noon" }],

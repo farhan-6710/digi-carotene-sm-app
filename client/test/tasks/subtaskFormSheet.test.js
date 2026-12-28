@@ -28,5 +28,5 @@ const formHtml = (subtask) =>
 test("the form says whether it adds or edits a subtask, and asks for a due date", () => {
   expect(formHtml(makeSubtask())).toContain("Edit subtask|Save");
   expect(formHtml(null)).toContain("Add subtask|Add subtask");
-  expect(formHtml(null)).toContain("Due *");
+  expect(formHtml(null)).toContain("Due date *");
 });

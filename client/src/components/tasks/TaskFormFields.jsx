@@ -19,7 +19,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
   return (
     <>
       <label className={TASK_FIELD_LABEL_CLASS}>
-        What needs to be done? *
+        Task name *
         <input
           value={values.title}
           onChange={(event) => onFieldChange("title", event.target.value)}
@@ -33,7 +33,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
         <textarea
           value={values.description}
           onChange={(event) => onFieldChange("description", event.target.value)}
-          placeholder="What the person needs to know"
+          placeholder="Add details about this task"
           disabled={disabled}
           className={cn(formFieldClassName, "min-h-20 resize-y")}
         />
@@ -48,7 +48,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
       </div>
       <div className="space-y-2">
         <TaskPeopleSelect
-          label="Who does it? *"
+          label="Assign to *"
           value={values.assigneeKeys}
           onChange={(keys) => onFieldChange("assigneeKeys", keys)}
           allowedMemberIds={projectMemberIds}
@@ -67,7 +67,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
         ) : null}
       </div>
       <PostDateTimePicker
-        label="Due *"
+        label="Due date *"
         value={values.eta}
         onChange={(due) => onFieldChange("eta", due)}
         required

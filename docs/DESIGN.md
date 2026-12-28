@@ -164,6 +164,7 @@ A person opens such a page with three questions: what is this, how is it going, 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet`. It is on the page only while it is open, so it starts fresh every time.
 - `AnimatePresence` lets it slide out. Two or more in one `AnimatePresence` each get a `key`. The `dialog` of `PageLayout` already has it.
 - Call `onClose` in `onSuccess` only: a failed save keeps the sheet and what was typed.
+- **A label is a short, standard name:** one to three words, never a question or a sentence. What needs explaining goes into the placeholder or a hint. The same thing has the same name in the form, table, filter, details and messages. Only the field for people is `Assign to` in a form and `Assignee` everywhere else.
 - Enter in a field saves, so every other button inside it needs `type="button"`.
 - `MoreDetails` keeps the seldom needed fields closed at first.
 - Example: `components/crm/settings/AssignmentRuleFormSheet.jsx`.

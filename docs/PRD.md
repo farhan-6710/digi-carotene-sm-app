@@ -63,7 +63,7 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
-- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
+- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due date (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
 - Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Who may view all tasks can look at the list of a teammate.

@@ -69,8 +69,8 @@ export function TaskBlockers({ task, canEdit, buildPath }) {
             />
           ) : null}
           {linksQuery.isPending ? <RowsSkeleton rows={2} /> : null}
-          <LinkList label="Finish these first" links={blockedBy} buildPath={buildPath} canRemove={canEdit} />
-          <LinkList label="These wait for this task" links={blocking} buildPath={buildPath} />
+          <LinkList label="Blocked by" links={blockedBy} buildPath={buildPath} canRemove={canEdit} />
+          <LinkList label="Blocking" links={blocking} buildPath={buildPath} />
         </>
       )}
     </SectionCard>

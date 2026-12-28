@@ -18,7 +18,7 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
   function confirm() {
     if (!day && !date) return showToast("error", "Pick a date.");
     if (!day && daysUntil(date, new Date()) < 0) return showToast("error", "Pick today or a later day.");
-    if (isLate && !reason.trim()) return showToast("error", "Enter a reason.");
+    if (isLate && !reason.trim()) return showToast("error", "Enter the reason for the delay.");
     onConfirm({ day: day ?? { label: format(parseISO(date), "MMM d"), days: daysUntil(date, new Date()) }, reason });
   }
 
@@ -35,7 +35,7 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
       {day ? null : <DatePicker value={date} onChange={setDate} disabled={isSaving} />}
       {isLate ? (
         <label className={TASK_FIELD_LABEL_CLASS}>
-          Why is this task late? *
+          Reason for delay *
           <Input
             className="mt-2 font-normal text-foreground"
             value={reason}

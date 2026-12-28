@@ -9,7 +9,7 @@ export function TaskFormMoreFields({ values, projectMemberIds, onFieldChange, di
   return (
     <MoreDetails isOpen={isEditing}>
       <TaskPeopleSelect
-        label="Followers, who only watch it"
+        label="Followers"
         value={values.followerKeys}
         onChange={(keys) => onFieldChange("followerKeys", keys)}
         allowedMemberIds={projectMemberIds}

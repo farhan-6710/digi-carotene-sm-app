@@ -57,7 +57,7 @@ export function QuickAddDialog({ open, onOpenChange, text, onTextChange, project
           autoFocus
           aria-label="Task"
           value={text}
-          placeholder="What needs doing?"
+          placeholder="Task name, @person, due date"
           onChange={(event) => onTextChange(event.target.value)}
           onKeyDown={(event) => event.key === "Enter" && submit()}
         />

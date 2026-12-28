@@ -17,7 +17,7 @@ export function TaskTitle({ title, isDrawer, canEdit, isSaving = false, onSave }
     return (
       <Input
         autoFocus
-        aria-label="Task title"
+        aria-label="Task name"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         onBlur={finish}
@@ -42,7 +42,7 @@ export function TaskTitle({ title, isDrawer, canEdit, isSaving = false, onSave }
       ) : (
         title
       )}
-      {isSaving ? <span role="status" aria-label="Saving title"><LoadingSpinner size="sm" /></span> : null}
+      {isSaving ? <span role="status" aria-label="Saving name"><LoadingSpinner size="sm" /></span> : null}
     </Heading>
   );
 }

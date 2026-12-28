@@ -47,7 +47,7 @@ export function SubtaskFormSheet({ subtask, parentTask, onClose }) {
       onClose={onClose}
     >
       <label className={TASK_FIELD_LABEL_CLASS}>
-        What needs to be done? *
+        Subtask name *
         <input
           value={values.title}
           onChange={(event) => change("title", event.target.value)}
@@ -61,7 +61,7 @@ export function SubtaskFormSheet({ subtask, parentTask, onClose }) {
         <textarea
           value={values.description}
           onChange={(event) => change("description", event.target.value)}
-          placeholder="What the person needs to know"
+          placeholder="Add details about this subtask"
           disabled={isSaving}
           className={cn(formFieldClassName, "min-h-20 resize-y")}
         />
@@ -73,7 +73,7 @@ export function SubtaskFormSheet({ subtask, parentTask, onClose }) {
         onChange={(keys) => change("assigneeKeys", keys)}
         disabled={isSaving}
       />
-      <PostDateTimePicker label="Due *" value={values.eta} onChange={(due) => change("eta", due)} required disabled={isSaving} />
+      <PostDateTimePicker label="Due date *" value={values.eta} onChange={(due) => change("eta", due)} required disabled={isSaving} />
       <div className="space-y-2">
         <p className={TASK_FIELD_LABEL_CLASS}>Priority</p>
         <TaskPrioritySelect value={values.priority} onChange={(priority) => change("priority", priority)} disabled={isSaving} />

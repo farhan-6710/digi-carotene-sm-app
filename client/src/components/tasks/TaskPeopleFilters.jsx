@@ -20,7 +20,7 @@ export function TaskPeopleFilters({ filters, onChange, hasAssignee }) {
     <>
       {hasAssignee ? (
         <FilterMenu
-          label="Who does it"
+          label="Assignee"
           options={people}
           value={filters.assignees}
           onChange={(assignees) => onChange({ ...filters, assignees })}
@@ -35,7 +35,7 @@ export function TaskPeopleFilters({ filters, onChange, hasAssignee }) {
         onOpenChange={members.onOpenChange}
       />
       <FilterMenu
-        label="Raised by"
+        label="Created by"
         options={people}
         value={filters.raisedBy}
         onChange={(raisedBy) => onChange({ ...filters, raisedBy })}

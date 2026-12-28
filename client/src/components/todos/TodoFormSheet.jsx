@@ -43,7 +43,7 @@ export function TodoFormSheet({ todo, onClose }) {
       onClose={onClose}
     >
       <label className="block text-xs font-semibold text-muted-foreground">
-        What do you want to do? *
+        To-do name *
         <input
           value={values.title}
           onChange={(event) => changeField("title", event.target.value)}
@@ -61,7 +61,7 @@ export function TodoFormSheet({ todo, onClose }) {
         />
       </label>
       <PostDateTimePicker
-        label="Due"
+        label="Due date *"
         value={values.due}
         onChange={(due) => changeField("due", due)}
         required
