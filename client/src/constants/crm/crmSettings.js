@@ -8,14 +8,12 @@ export const DEFAULT_CRM_SETTINGS = {
   stage_config: DEFAULT_STAGE_CONFIG,
   fallback_owner_id: null,
   follow_up_offset_days: 1,
-  no_answer_nudge_attempts: 3,
   cold_after_days: 14,
 };
 
 // The fields of the follow-up defaults card. The names are the columns, the server checks the limits
 export const FOLLOW_UP_DEFAULT_FIELDS = [
   { name: "follow_up_offset_days", label: "Next follow-up", hint: "How long after a call or a new lead to follow up, as a suggestion. 0 to 30", unit: "days", min: 0, max: 30 },
-  { name: "no_answer_nudge_attempts", label: "Unanswered calls", hint: "Saved, but not used anywhere yet. 1 to 10", unit: "calls", min: 1, max: 10 },
   { name: "cold_after_days", label: "Cold after", hint: "How long without contact until a lead counts as cold. 1 to 90", unit: "days", min: 1, max: 90 },
 ];
 
