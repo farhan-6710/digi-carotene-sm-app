@@ -1,21 +1,22 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
+import { AccessChoices } from "@/components/organisation/AccessChoices";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LogoPage } from "@/components/site/LogoPage";
 import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
-import { BRAND } from "@/constants/shared/brand";
 import { companyContact } from "@/constants/shared/companyContact";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { isPendingAccess } from "@/utils/auth/profile";
 import { showToast } from "@/utils/shared/showToast";
 
-// Shown to a signed-in user who is not linked to the team or a client yet
+// Shown to a signed-in user without a portal: nobody added their email yet, or their organisation is paused
 export function UserPortalPage() {
-  const { loading, user, signOut, refreshProfile } = useAuth();
-  usePageInfo("Access pending");
+  const { user, profile, signOut, refreshProfile } = useAuth();
+  const isPaused = profile.is_organisation_paused;
+  const title = isPaused ? "Your organisation is paused" : "Access pending";
+  usePageInfo(title);
 
   // Load the profile again. UserRoute then opens the portal once there is access
   const checkAccess = useMutation({
@@ -26,25 +27,35 @@ export function UserPortalPage() {
     onError: (error) => showToast("error", error.message),
   });
 
-  if (loading) return <FullPageSpinner />;
+  const email = <span className="font-semibold wrap-anywhere text-foreground">{user?.email}</span>;
+  const checkButton = (
+    <Button
+      type="button"
+      variant="outline"
+      className="w-full"
+      disabled={checkAccess.isPending}
+      onClick={() => checkAccess.mutate()}
+    >
+      {checkAccess.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
+      Check again
+    </Button>
+  );
 
   return (
     <LogoPage>
       <MessageCard
         picture="access-pending"
-        title="Access pending"
+        title={title}
         text={
-          <>
-            You are signed in as <span className="font-semibold wrap-anywhere text-foreground">{user?.email}</span>, but no
-            portal is open for this email yet. Ask your contact at {BRAND.name} to add it.
-          </>
+          isPaused ? (
+            <>You are signed in as {email}. Nobody can open the portal for now. Nothing is lost. Write to us to open it again.</>
+          ) : (
+            <>You are signed in as {email}, but no portal is open for this email yet.</>
+          )
         }
       >
-        <Button type="button" disabled={checkAccess.isPending} onClick={() => checkAccess.mutate()}>
-          {checkAccess.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
-          Check again
-        </Button>
-        <Button type="button" variant="outline" onClick={() => void signOut()}>
+        {isPaused ? checkButton : <AccessChoices checkButton={checkButton} />}
+        <Button type="button" variant={isPaused ? "outline" : "ghost"} onClick={() => void signOut()}>
           Sign out
         </Button>
       </MessageCard>

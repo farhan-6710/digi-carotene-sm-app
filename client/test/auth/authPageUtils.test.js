@@ -27,6 +27,13 @@ describe("resolveAuthRedirectPath", () => {
     expect(resolveAuthRedirectPath({ ...base, requestedPath, isClient: true })).toBe("/home");
   });
 
+  test("only someone without a portal may create an organisation", () => {
+    const requestedPath = "/create-organisation";
+    expect(resolveAuthRedirectPath({ ...base, requestedPath })).toBe(requestedPath);
+    expect(resolveAuthRedirectPath({ ...base, requestedPath, isTeam: true })).toBe("/home");
+    expect(resolveAuthRedirectPath({ ...base, requestedPath, isClient: true })).toBe("/home");
+  });
+
   test("returns a client path for client users only", () => {
     const requestedPath = "/client-portal/posts";
     expect(resolveAuthRedirectPath({ ...base, requestedPath, isClient: true })).toBe(requestedPath);

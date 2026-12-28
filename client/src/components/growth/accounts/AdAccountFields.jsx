@@ -3,10 +3,11 @@ import { AccountTextField } from "@/components/growth/accounts/AccountTextField"
 import { GrowthAdsPlatformToggle } from "@/components/growth/accounts/GrowthAdsPlatformToggle";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { currencyOptions } from "@/constants/growth/accounts/accounts";
-import { BRAND } from "@/constants/shared/brand";
+import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 
 // The fields of a Meta or Google ad account. The platform of a saved one can't change
 export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) {
+  const { organisation_name } = useOrganisation();
   const isGoogle = values.platform === "google_ads";
 
   return (
@@ -44,7 +45,7 @@ export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) 
       {isGoogle ? (
         <AccountTextField
           label="Manager ID"
-          hint={`The ID of the ${BRAND.name} manager account in Google Ads.`}
+          hint={`The ID of the ${organisation_name} manager account in Google Ads.`}
           value={values.manager_id}
           onChange={(id) => onFieldChange("manager_id", id)}
           placeholder="e.g. 987-654-3210"

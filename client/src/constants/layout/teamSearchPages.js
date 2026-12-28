@@ -13,7 +13,13 @@ import {
   SALES_REPORT_PATH,
   TEAM_REPORT_PATH,
 } from "@/constants/routes/analyticsReportsRoutes";
-import { AUDIT_LOG_PATH, CONNECTED_ACCOUNTS_PATH, CRM_SETTINGS_PATH, ROLES_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
+import {
+  AUDIT_LOG_PATH,
+  CONNECTED_ACCOUNTS_PATH,
+  CRM_SETTINGS_PATH,
+  ORGANISATION_SETTINGS_PATH,
+  ROLES_SETTINGS_PATH,
+} from "@/constants/routes/settingsRoutes";
 import { SOCIAL_MEDIA_POSTS_PATH } from "@/constants/routes/socialMediaRoutes";
 import { ALL_TASKS_PATH, TODOS_PATH } from "@/constants/routes/tasksRoutes";
 
@@ -32,6 +38,7 @@ export const TEAM_SEARCH_PAGES = [
   { label: "Team report", to: TEAM_REPORT_PATH, Icon: FileChartColumn, needs: "reports.read", words: "analytics employees" },
   { label: "Sales report", to: SALES_REPORT_PATH, Icon: FileChartColumn, needs: "leads.read", words: "crm overview" },
   { label: "Client report (PDF)", to: CLIENT_REPORT_PDF_PATH, Icon: FileChartColumn, needs: "reports.read", words: "custom report builder" },
+  { label: "Organisation", to: ORGANISATION_SETTINGS_PATH, Icon: Settings, onlyAdmin: true, words: "agency company contact details" },
   { label: "Roles", to: ROLES_SETTINGS_PATH, Icon: Settings, onlyAdmin: true, words: "permissions access rights" },
   { label: "CRM settings", to: CRM_SETTINGS_PATH, Icon: Settings, needs: "crmSettings.read" },
   { label: "Connected accounts", to: CONNECTED_ACCOUNTS_PATH, Icon: Settings, needs: "results.read", words: "manage accounts instagram facebook meta google" },

@@ -6,6 +6,7 @@ import {
 export const DASHBOARD_PATH = `${TEAM_PORTAL_BASE_PATH}/dashboard`;
 export const CLIENT_HOME = `${CLIENT_PORTAL_BASE_PATH}/home`;
 export const USER_HOME = "/user-portal";
+export const CREATE_ORGANISATION_PATH = "/create-organisation";
 export const AUTH_PATH = "/auth";
 
 export function isTeamPath(pathname) {

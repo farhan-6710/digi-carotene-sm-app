@@ -1,9 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
 
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { openGooglePopup, signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 
 // The Google button under the sign-in and sign-up forms
@@ -13,9 +15,12 @@ export function AuthOAuthSignIn({
   onError,
   onBeforeSignIn,
 }) {
+  const [searchParams] = useSearchParams();
+  const authUrl = buildAuthUrl(isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login, searchParams.get("next"));
+
   // Sign in with Google in the popup. AuthPage then opens the right portal
   const googleMutation = useMutation({
-    mutationFn: (popup) => signInWithGoogle(popup, isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login),
+    mutationFn: (popup) => signInWithGoogle(popup, authUrl),
     onSuccess: ({ ok, cancelled, message }) => {
       if (!ok && !cancelled) onError(message ?? "Signing in with Google did not work. Try again.");
     },

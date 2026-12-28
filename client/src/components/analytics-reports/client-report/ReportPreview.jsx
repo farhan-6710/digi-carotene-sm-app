@@ -24,7 +24,7 @@ function findProblem(parts) {
 }
 
 // What will be in the PDF, with the buttons to download or send it. The PDF holds exactly the numbers on the screen
-export function ReportPreview({ client, accounts, from, to }) {
+export function ReportPreview({ organisation, client, accounts, from, to }) {
   const [isSendOpen, setIsSendOpen] = useState(false);
 
   // Load the numbers of each account
@@ -35,7 +35,7 @@ export function ReportPreview({ client, accounts, from, to }) {
     })),
   });
   const problem = findProblem(parts);
-  const report = { clientName: client.name, from, to, sections: parts.map((part) => part.data) };
+  const report = { organisation, clientName: client.name, from, to, sections: parts.map((part) => part.data) };
 
   // Make the PDF and save it on the computer
   const download = useMutation({

@@ -1,10 +1,10 @@
 import { lazyPage } from "@/app/lazyPage";
 import { UserRoute } from "@/components/auth/UserRoute";
-import { AUTH_PATH, USER_HOME } from "@/constants/routes/authRoutes";
+import { AUTH_PATH, CREATE_ORGANISATION_PATH, USER_HOME } from "@/constants/routes/authRoutes";
 import { OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
-// Public site, auth, share links and the pending-user page.
+// Public site, auth, share links and the pages of people without a portal
 export const publicRoutes = [
   {
     path: "/",
@@ -19,7 +19,6 @@ export const publicRoutes = [
   { path: OAUTH_CALLBACK_PATH, element: lazyPage(() => import("@/pages/auth/OAuthCallbackPage"), "OAuthCallbackPage") },
   {
     path: "/share",
-    element: lazyPage(() => import("@/components/share/ShareLayout"), "ShareLayout"),
     errorElement: <RouteErrorPage />,
     children: [
       { path: "project/:token", element: lazyPage(() => import("@/pages/share/SharedProjectPage"), "SharedProjectPage") },
@@ -27,8 +26,10 @@ export const publicRoutes = [
     ],
   },
   {
-    path: USER_HOME,
     element: <UserRoute />,
-    children: [{ index: true, element: lazyPage(() => import("@/pages/user/UserPortalPage"), "UserPortalPage") }],
+    children: [
+      { path: USER_HOME, element: lazyPage(() => import("@/pages/user/UserPortalPage"), "UserPortalPage") },
+      { path: CREATE_ORGANISATION_PATH, element: lazyPage(() => import("@/pages/user/CreateOrganisationPage"), "CreateOrganisationPage") },
+    ],
   },
 ];

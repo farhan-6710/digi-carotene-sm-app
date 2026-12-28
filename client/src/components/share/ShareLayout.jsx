@@ -1,23 +1,46 @@
 import { Eye } from "lucide-react";
-import { Outlet } from "react-router";
 
+import { PageContent } from "@/components/layout/PageContent";
+import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
+import { OrganisationName } from "@/components/organisation/OrganisationName";
+import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
+import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
-import { LogoLink } from "@/components/site/LogoLink";
 import { Button } from "@/components/ui/button";
-import { BRAND } from "@/constants/shared/brand";
-import { companyContact } from "@/constants/shared/companyContact";
 
-// The frame around a shared page, for a guest without an account: who shares it, and how to reach them
-export function ShareLayout() {
+// What stands in the middle of a shared page: its content, or why there is none
+function SharedContent({ shared, heading, children }) {
+  if (shared.isPending) return <DetailPageSkeleton hasPicture />;
+  if (shared.data) return children;
+  if (!shared.isError) return <ShareLinkNotValid />;
+
+  return (
+    <PageContent>
+      <PageHeader heading={heading} />
+      <ErrorBanner message={shared.error.message} onRetry={() => void shared.refetch()} />
+    </PageContent>
+  );
+}
+
+// The frame around a shared page, for a guest without an account: which organisation shares it, and how to reach it.
+// shared: the query with the shared page. Its data is null when the link is not valid, and then no organisation shows
+export function ShareLayout({ shared, heading, children }) {
+  const organisation = shared.data?.organisation;
+
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="border-b">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <FadeIn kind="header" className="mr-auto">
-            <LogoLink />
-          </FadeIn>
-          <span className="flex items-center gap-1.5 text-muted-foreground">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+          {organisation ? (
+            <FadeIn kind="header" className="flex min-w-0 items-center gap-2.5">
+              <OrganisationLogo organisation={organisation} />
+              <OrganisationName name={organisation.organisation_name} />
+            </FadeIn>
+          ) : null}
+          <span className="ml-auto flex shrink-0 items-center gap-1.5 text-muted-foreground">
             <Eye className="size-4" aria-hidden="true" />
             View only
           </span>
@@ -25,14 +48,24 @@ export function ShareLayout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        <Outlet />
+        <SharedContent shared={shared} heading={heading}>
+          {children}
+        </SharedContent>
       </main>
-      <footer className="border-t px-4 py-5 text-center text-muted-foreground">
-        Shared with you by {BRAND.name}. Questions?{" "}
-        <Button asChild variant="link" size="inline">
-          <a href={companyContact.emailHref}>{companyContact.email}</a>
-        </Button>
-      </footer>
+      {organisation ? (
+        <footer className="border-t px-4 py-5 text-center wrap-anywhere text-muted-foreground">
+          Shared with you by {organisation.organisation_name}.
+          {organisation.email ? (
+            <>
+              {" "}
+              Questions?{" "}
+              <Button asChild variant="link" size="inline">
+                <a href={`mailto:${organisation.email}`}>{organisation.email}</a>
+              </Button>
+            </>
+          ) : null}
+        </footer>
+      ) : null}
     </div>
   );
 }

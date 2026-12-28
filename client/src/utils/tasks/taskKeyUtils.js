@@ -1,4 +1,5 @@
-const TASK_KEY_PATTERN = /\bDC-\d+\b/g;
+// Digi Carotene has DC-142, every other organisation TASK-142. Other prefixes stay text, such as COVID-19
+const TASK_KEY_PATTERN = /\b(?:DC|TASK)-\d+\b/g;
 
 // Unique task keys (DC-142) written in the given texts
 export function extractTaskKeys(texts) {

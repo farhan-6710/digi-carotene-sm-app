@@ -76,7 +76,10 @@ const screenRoutes = [
   withPermission("auditLog.read", [{ path: "settings/audit-log", element: lazyPage(() => import("@/pages/team/AuditLogPage"), "AuditLogPage") }]),
   {
     element: <PermissionRoute onlyAdmin />,
-    children: [{ path: "settings/roles", element: lazyPage(() => import("@/pages/team/RolesPage"), "RolesPage") }],
+    children: [
+      { path: "settings/organisation", element: lazyPage(() => import("@/pages/team/OrganisationSettingsPage"), "OrganisationSettingsPage") },
+      { path: "settings/roles", element: lazyPage(() => import("@/pages/team/RolesPage"), "RolesPage") },
+    ],
   },
 ];
 

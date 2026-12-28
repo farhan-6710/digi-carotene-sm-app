@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
 
 import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
@@ -7,12 +8,16 @@ import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
 import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { CheckYourInbox } from "@/components/auth/CheckYourInbox";
 import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
+import { NEW_ORGANISATION_TEXT } from "@/constants/auth/authPageCopy";
+import { CREATE_ORGANISATION_PATH } from "@/constants/routes/authRoutes";
 import { saveSession } from "@/lib/session";
 import { signup } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // The form to create an account with email and password
 export function SignupForm() {
+  const [searchParams] = useSearchParams();
+  const next = searchParams.get("next");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,7 +35,8 @@ export function SignupForm() {
         full_name: name.trim(),
         email: email.trim(),
         password,
-        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
+        // The link may open on another device, so the next page is in its address
+        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login, next)}`,
       });
     },
     onSuccess: ({ session }) => (session ? saveSession(session) : setIsEmailSent(true)),
@@ -59,7 +65,7 @@ export function SignupForm() {
 
   return (
     <>
-      <AuthFormHeading view={AUTH_FORM_TYPES.signup} />
+      <AuthFormHeading view={AUTH_FORM_TYPES.signup} text={next === CREATE_ORGANISATION_PATH ? NEW_ORGANISATION_TEXT : undefined} />
       <form onSubmit={onSubmit} className="space-y-5">
         <AuthField id="signup-name" label="Name" autoComplete="name" value={name} onChange={setName} disabled={isSubmitting} />
         <AuthField

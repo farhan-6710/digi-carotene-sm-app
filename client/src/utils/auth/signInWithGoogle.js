@@ -1,7 +1,6 @@
 import { OAUTH_CALLBACK_MESSAGE_TYPE, OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
 import { getSession, onSessionChange, saveCodeVerifier } from "@/lib/session";
 import { startGoogleLogin } from "@/services/auth/authService";
-import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 const POPUP_NAME = "digi-carotene-oauth";
 const POPUP_FEATURES = "popup=yes,width=500,height=700,left=100,top=80,scrollbars=yes,resizable=yes";
@@ -39,10 +38,11 @@ function waitForPopup(popup) {
   });
 }
 
-// Shows Google's sign-in page in the popup. Google returns to the callback page, then to `formType`
-export async function signInWithGoogle(popup, formType) {
+// Shows Google's sign-in page in the popup. Google returns to the callback page, then to `authUrl`,
+// the address of the form
+export async function signInWithGoogle(popup, authUrl) {
   try {
-    const next = new URLSearchParams({ next: buildAuthUrl(formType) });
+    const next = new URLSearchParams({ next: authUrl });
     const { url, code_verifier } = await startGoogleLogin({
       redirect_to: `${window.location.origin}${OAUTH_CALLBACK_PATH}?${next}`,
     });

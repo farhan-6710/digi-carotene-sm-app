@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { buildLoginRedirect } from "@/utils/auth/authUrlParams";
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 
-// Opens the waiting page only for people who have no access yet
+// Opens the waiting page and "Create organisation" only for people who have no access yet
 export function UserRoute() {
   const { loading, user, profile, isTeam, isClient, homePath, hasProfileError } = useAuth();
   const location = useLocation();

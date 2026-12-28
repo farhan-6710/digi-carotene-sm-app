@@ -1,0 +1,39 @@
+import { useQuery } from "@tanstack/react-query";
+
+import { PageLayout } from "@/components/layout/PageLayout";
+import { OrganisationForm } from "@/components/organisation/OrganisationForm";
+import { SettingsTabs } from "@/components/settings/SettingsTabs";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { fetchOrganisation } from "@/services/organisation/organisationService";
+
+// Settings → Organisation: the name and contact details of the agency. Only for admins
+export function OrganisationSettingsPage() {
+  // Fetch the organisation using the organisation API
+  const organisationQuery = useQuery({ queryKey: QUERY_KEYS.ORGANISATION, queryFn: fetchOrganisation });
+
+  return (
+    <PageLayout
+      heading="Settings"
+      description="The name and contact details of your organisation."
+      tabs={<SettingsTabs activeId="organisation" />}
+      error={organisationQuery.error?.message}
+      onRetry={() => void organisationQuery.refetch()}
+    >
+      <div className="max-w-2xl space-y-6">
+        {organisationQuery.isPending ? (
+          <div className="raised-card px-4 py-2 sm:px-5">
+            <RowsSkeleton rows={6} />
+          </div>
+        ) : null}
+        {organisationQuery.data ? (
+          <FadeIn>
+            <OrganisationForm organisation={organisationQuery.data} />
+          </FadeIn>
+        ) : null}
+        {/* The card with the keys of Meta and Google Ads comes here */}
+      </div>
+    </PageLayout>
+  );
+}

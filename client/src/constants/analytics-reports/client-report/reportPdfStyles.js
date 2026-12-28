@@ -14,7 +14,12 @@ export const reportPdfStyles = StyleSheet.create({
     fontFamily: ["Ovo", "Merriweather"],
   },
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  logo: { width: 129, height: 28 },
+  organisation: { flexDirection: "row", alignItems: "center", maxWidth: 400 },
+  logo: { height: 28, maxWidth: 60, marginRight: 8, objectFit: "contain" },
+  // The first letter of an organisation without a logo
+  letter: { width: 28, height: 28, marginRight: 8, borderRadius: 6, backgroundColor: COLORS.brand },
+  letterText: { marginTop: 5, fontSize: 15, textAlign: "center", color: "#ffffff" },
+  organisationName: { flexShrink: 1, fontSize: 14 },
   topText: { fontSize: 9, color: COLORS.muted },
   title: { marginTop: 28, fontSize: 24, lineHeight: 1.2 },
   period: { marginTop: 4, fontSize: 12, color: COLORS.brand },
@@ -42,6 +47,6 @@ export const reportPdfStyles = StyleSheet.create({
   numberCell: { width: 54, paddingLeft: 4, textAlign: "right", fontSize: 9 },
   cellRupee: { marginTop: -1 },
 
-  footer: { position: "absolute", bottom: 24, left: 40, fontSize: 8, color: COLORS.muted },
+  footer: { position: "absolute", bottom: 24, left: 40, width: 400, fontSize: 8, color: COLORS.muted },
   pageNumber: { position: "absolute", bottom: 24, right: 40, width: 100, textAlign: "right", fontSize: 8, color: COLORS.muted },
 });

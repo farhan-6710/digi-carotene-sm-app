@@ -7,7 +7,6 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { AdminSecurityNotice } from "@/components/team/AdminSecurityNotice";
 import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
 import { TeamMembersTable } from "@/components/team/TeamMembersTable";
 import { Button } from "@/components/ui/button";
@@ -103,8 +102,6 @@ export function TeamPage() {
           }
         />
       )}
-
-      {isAdmin && members.isSuccess ? <AdminSecurityNotice members={members.data} /> : null}
     </PageLayout>
   );
 }

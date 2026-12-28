@@ -7,6 +7,14 @@ describe("extractTaskKeys", () => {
     expect(extractTaskKeys(["see DC-142 and DC-7", "DC-142 again"])).toEqual(["DC-142", "DC-7"]);
   });
 
+  test("finds the keys of Digi Carotene and of every other organisation", () => {
+    expect(extractTaskKeys(["DC-1, TASK-12."])).toEqual(["DC-1", "TASK-12"]);
+  });
+
+  test("leaves other words with a number alone", () => {
+    expect(extractTaskKeys(["COVID-19 SUBTASK-3 MYTASK-4 TASK- 5 task-6"])).toEqual([]);
+  });
+
   test("ignores lookalikes", () => {
     expect(extractTaskKeys(["XDC-1 DC-x ADC-22 dc-5"])).toEqual([]);
   });

@@ -12,7 +12,7 @@ import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
 // The account of a client: their brand, how to reach the agency and how they sign in.
-// Signing out, the contact and the password also work when nothing else loads
+// Signing out, the contact and the password do not wait for the brand
 export function ClientAccountPage() {
   const { clientId, clientQuery, problem } = useOwnClient();
   const client = clientQuery.data;

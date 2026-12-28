@@ -4,7 +4,6 @@ import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
 import { cn } from "@/lib/utils";
-import { isFlaggedAdmin } from "@/utils/team/adminSecurityUtils";
 import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
 
 // One team member in the list. A click opens the team member. isAdmin: the person looking may change the team
@@ -34,9 +33,6 @@ export function TeamMembersTableRow({ member, gridClass, isAdmin, isSelected, on
         <span className="block">{getRoleName(member.role)}</span>
         {!member.role && isAdmin ? <span className="block text-xs text-attention-text">Give them a role</span> : null}
         {member.on_leave ? <span className="block text-xs text-muted-foreground">On leave</span> : null}
-        {isFlaggedAdmin(member) ? (
-          <span className="block text-xs text-attention-text">No company email</span>
-        ) : null}
       </div>
       <div>{member.mobile_number || <EmptyCell />}</div>
     </DataTableRow>
