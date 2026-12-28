@@ -22,7 +22,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 - **What it starts with:** six roles, the CRM settings and the choices in the lead form. Admins change them in Settings. All else is empty.
 - **What is its own:** team, clients, roles, settings, keys, all data and live updates. Nobody sees anything of another organisation.
 - **One email belongs to one organisation,** as a team member or as a client. Someone who works with two agencies uses two emails.
-- **Settings → Organisation** (admins): name, email, phone, WhatsApp, address and working hours, which clients see in their portal, and the keys for [Meta and Google Ads](./CONNECTED_ACCOUNTS.md#the-keys).
+- **Settings → Organisation** (admins): name, email, phone, WhatsApp, address and working hours, which clients see in their portal, and the keys for [Meta and Google Ads](./CONNECT_META_AND_GOOGLE.md).
 - **The name on the screen:** "Digi Carotene" with its logo on the website, the sign-in page and at the top of both portals, for every organisation. The small line under it in the sidebar is the name of the organisation; at Digi Carotene itself it says "Team portal" or "Client portal". The browser tab, shared pages, the client report, emails and the contact card for clients have the name of the organisation. Where its logo stands, on shared pages and in the report, the first letter of its name replaces a missing one.
 - **Pausing:** only the owner of the app can pause an organisation. Its team and clients then see "Your organisation is paused", and its share links stop. No data is lost.
 - Made for agencies in India: India time, rupees and Indian phone numbers.

@@ -14,7 +14,7 @@ Last updated: 2026-12-28 IST.
 
 - [x] Connect form, sync of the last 90 days, "Update numbers", results pages
 - [x] Live, with the first account connected
-- [ ] Owner: connect the other client accounts ([how](./CONNECTED_ACCOUNTS.md#connect-a-client))
+- [ ] Owner: connect the other client accounts ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Owner: delete the two old OAuth clients in the Google Cloud project
 
 ## 3. Email alerts
@@ -37,7 +37,7 @@ Last updated: 2026-12-28 IST.
 - [x] Live, with Digi Carotene's data complete and its own Meta and Google Ads keys
 - [ ] Test with a second organisation on the live site
 - [ ] Test in the running app: client portal, shoots, rights of a team member, posts and production plans
-- [ ] Owner: remove the two old Meta and Google Ads keys from Render
+- [x] The two old Meta and Google Ads keys are gone from Render
 
 ## 6. Real-time chat
 
