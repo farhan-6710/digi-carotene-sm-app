@@ -1,6 +1,6 @@
 # Deploy and setup
 
-**Live since 2026-12-23** at [digicarotene.in](https://digicarotene.in). The client runs on Vercel, the Express server on Render, and the data is in Supabase. Organisations are not live yet ([status](./TASKS.md)).
+**Live since 2026-12-23** at [digicarotene.in](https://digicarotene.in). The client runs on Vercel, the Express server on Render, and the data is in Supabase.
 
 ## Where everything runs
 
@@ -50,7 +50,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites, email alerts and reports by email |
 | `ORGANISATION_KEYS_SECRET` | organisations can't save their Meta and Google Ads keys, and no numbers load |
 
-`ORGANISATION_KEYS_SECRET` is made with `openssl rand -hex 32`, another one for each environment. Keep a copy in a safe place: when it is lost or changed, every organisation has to enter its keys again.
+`ORGANISATION_KEYS_SECRET` is made with `openssl rand -hex 32`. Keep a copy in a safe place: when it is lost or changed, every organisation has to enter its keys again. It belongs to the database: a local server that uses the live database needs the same one as Render. With another one it can't read the saved keys, and the live site can't read a key saved from there. A [test project](#test-project) has a different one.
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. So add no second free service to this workspace.
 
@@ -112,13 +112,11 @@ To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platfor
 
 The four files in `supabase/migrations/` build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` what a new organisation starts with. **They are only for an empty database.** The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
 
-During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `001` also turns on the extension `btree_gist` for the shoot times, and `002` `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `001` also turns on the extension `btree_gist` for the shoot times, and `002` `pg_cron` for the morning job.
 
-**Organisations** come to the live database with a script of its own. It is not in the repository (Git ignores `*.private.sql`). `server/test/database/liveScript.test.js` compares its result with the four files, and is skipped where the script is missing.
+The script that brought organisations to the live database is not in the repository (Git ignores `*.private.sql`). `server/test/database/liveScript.test.js` compares its result with the four files, and is skipped where the script is missing.
 
 The tables from before the `dc_` tables were deleted on 2026-12-26. Their data is only in the owner's backup: never delete it without asking the owner.
-
-Commands: [README](../README.md#database).
 
 ## What to remove of the old site
 
@@ -126,8 +124,7 @@ The site from before the refactor (last commit `86cd68ff`, in the branch `archiv
 
 1. The secrets in Supabase → Edge Functions → Secrets. The functions themselves are deleted.
 2. On Hostinger: everything in `public_html/`, with `php/config.php`, and the crons.
-3. On your computer, after a look at what is in them: `scripts/php/config.php`, `supabase/functions/.env` and `supabase/functions/assistant/.env`.
-4. In GitHub: the three `FTP_*` secrets.
+3. In GitHub: the three `FTP_*` secrets.
 
 ## Supabase dashboard
 
