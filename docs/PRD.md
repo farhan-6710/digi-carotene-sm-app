@@ -20,11 +20,11 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work, own to-dos, projects behind, next shoots. The numbers are the first four that the role may see of: team, clients, new leads, late follow-ups, own tasks, due today, to review, shoots. The period sets what is new; everything else is counted as it is now |
+| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs attention with a switch by kind of work, own to-dos, projects behind, next shoots. The numbers are the first four that the role may see of: team, clients, new leads, late follow-ups, own tasks, due today, to review, shoots. The period sets what is new; everything else is counted as it is now |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos, with quick add for today |
 | Posts | `posts` | a calendar by month, week or day, or a list; tabs for late posts and changes to make; status or delete for several at once |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
-| Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
+| Shoots | `shoots` | every client booking: upcoming, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
 | Promised posts | `projects/commitments` | promised posts per month, what is done, who is behind |
@@ -65,7 +65,7 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due date (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
-- Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
+- Buttons above the list show what waits: My tasks has Open, To review, Late and Late, following; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Who may view all tasks can look at the list of a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it, who can drag them into order), blockers, comments with mentions and one level of replies, activity.

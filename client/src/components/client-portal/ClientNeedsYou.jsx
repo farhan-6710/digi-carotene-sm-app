@@ -9,7 +9,7 @@ export function ClientNeedsYou({ plans, tasks }) {
   return (
     <DashboardCard
       icon={BellRing}
-      title="What needs you"
+      title="Needs attention"
       parts={[
         { name: "plans", query: plans },
         { name: "tasks", query: tasks },

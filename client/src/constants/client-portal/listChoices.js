@@ -6,7 +6,7 @@ import { SHOOT_BOOKING_STATUS_PARAM } from "@/constants/shoot-bookings/shootBook
 export const CLIENT_LIST_PARAM = "show";
 
 export const CLIENT_POSTS_CHOICES = [
-  { id: "coming", label: "Coming up" },
+  { id: "coming", label: "Upcoming" },
   { id: "posted", label: "Posted" },
   { id: "all", label: "All" },
 ];
