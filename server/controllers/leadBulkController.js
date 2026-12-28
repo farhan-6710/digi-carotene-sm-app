@@ -3,7 +3,7 @@ import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
 import { emailNewOwners } from "../lib/leadEmails";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const ACTIONS = ["stage", "owner", "tag", "delete", "restore"];
 
@@ -57,7 +57,7 @@ export async function updateLeadsInBulk(req, res) {
     })
     .throwOnError();
   if (action === "owner") {
-    io.emit("notifications-changed");
+    tellOrganisation(res.locals, "notifications-changed");
     if (data > 0) emailNewOwners(res.locals, [value], `gave you ${data} ${data === 1 ? "lead" : "leads"}`);
   }
   res.json({ changed: data });

@@ -1,9 +1,9 @@
 import { isIdList } from "../lib/checkId";
 import { insertTask, saveTaskPeople } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
-import { io } from "../lib/socket";
 import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 import { emailNewAssignees, getAssigneeIds } from "../lib/taskEmails";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";
 const DELETE_DENIED = "You can delete only tasks you created that are still To do.";
@@ -28,7 +28,7 @@ export async function createTask(req, res) {
 
   const columns = { ...toTaskColumns(task), ...toTaskProjectColumns(task), created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, task);
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   emailNewAssignees(res.locals, [saved.id], task.assignee_ids);
   res.status(201).json(saved);
 }
@@ -49,7 +49,7 @@ export async function createSubtask(req, res) {
 
   const columns = { ...toTaskColumns(subtask), parent_id: parent.id, created_by_team_member_id: teamMemberId };
   const saved = await insertTask(supabase, columns, subtask);
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   emailNewAssignees(res.locals, [saved.id], assignee_ids);
   res.status(201).json(saved);
 }
@@ -77,7 +77,7 @@ export async function updateTask(req, res) {
   }
 
   const isEveryoneSaved = await saveTaskPeople(supabase, id, req.body);
-  io.emit("tasks-changed"); // also when someone could not be taken off: the rest is saved
+  tellOrganisation(res.locals, "tasks-changed"); // also when someone could not be taken off: the rest is saved
   if (oldAssigneeIds) {
     emailNewAssignees(res.locals, [id], assignee_ids.filter((memberId) => !oldAssigneeIds.includes(memberId)));
   }
@@ -91,7 +91,7 @@ export async function updateTask(req, res) {
 export async function deleteTask(req, res) {
   const { data } = await res.locals.supabase.from("dc_tasks").delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json({ error: DELETE_DENIED });
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   res.json({ success: true });
 }
 
@@ -108,7 +108,7 @@ export async function deleteTasks(req, res) {
     const { data } = await res.locals.supabase.from("dc_tasks").delete().in("id", group).select("id").throwOnError();
     deleted += data.length;
   }
-  if (deleted) io.emit("tasks-changed");
+  if (deleted) tellOrganisation(res.locals, "tasks-changed");
   if (deleted < ids.length) return res.status(404).json({ error: DELETE_DENIED });
   res.json({ success: true });
 }

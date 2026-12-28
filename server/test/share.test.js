@@ -11,8 +11,10 @@ const PLAN_RPC = "/rest/v1/rpc/dc_fetch_shared_production_plan";
 const PROFILES = "/rest/v1/dc_profiles";
 
 const CLIENT_ROW = { id: CLIENT, client_name: "Acme", email: "owner@acme.in", phone: "99999", notes: "private" };
+const ORGANISATION = { organisation_name: "Sunrise Media", email: "hello@sunrise.in", logo_url: null };
 const NOBODY = { id: null, member_name: null };
 const SHARED_PROJECT = {
+  organisation: { ...ORGANISATION, task_prefix: "private" },
   project: { id: PROJECT, project_name: "Launch", client_id: CLIENT, share_token: "secret", committed_reels: 4 },
   client: CLIENT_ROW,
   manager: { id: MANAGER, member_name: "Mia" },
@@ -22,6 +24,7 @@ const SHARED_PROJECT = {
   ],
 };
 const SHARED_PLAN = {
+  organisation: { ...ORGANISATION, task_prefix: "private" },
   plan: { id: PLAN, plan_name: "July shoot", reels_count: 2, client_id: CLIENT, share_token: "secret" },
   client: CLIENT_ROW,
   manager: { id: MANAGER, member_name: "Mia" },
@@ -37,7 +40,8 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 describe("opening a share link", () => {
   test("a guest gets the project with its posts in the order of the database", async () => {
     const calls = fakeSupabase({ [PROJECT_RPC]: [200, SHARED_PROJECT] });
-    const { project, posts } = (await send("GET", "/share/projects/abc")).json();
+    const { organisation, project, posts } = (await send("GET", "/share/projects/abc")).json();
+    expect(organisation).toEqual(ORGANISATION);
     expect(project).toEqual({
       id: PROJECT,
       project_name: "Launch",
@@ -53,7 +57,8 @@ describe("opening a share link", () => {
 
   test("a guest gets the plan with its contents in the order of the database", async () => {
     fakeSupabase({ [PLAN_RPC]: [200, SHARED_PLAN] });
-    const { plan, contents } = (await send("GET", "/share/plans/abc")).json();
+    const { organisation, plan, contents } = (await send("GET", "/share/plans/abc")).json();
+    expect(organisation).toEqual(ORGANISATION);
     expect(plan).toEqual({
       id: PLAN,
       plan_name: "July shoot",
@@ -76,10 +81,14 @@ describe("opening a share link", () => {
   });
 
   test("a project without a client, manager and posts still opens", async () => {
-    const empty = { project: { id: PROJECT }, client: null, manager: NOBODY, posts: [] };
+    const empty = { organisation: ORGANISATION, project: { id: PROJECT }, client: null, manager: NOBODY, posts: [] };
     fakeSupabase({ [PROJECT_RPC]: [200, empty] });
     const res = await send("GET", "/share/projects/abc");
-    expect(res.json()).toEqual({ project: { id: PROJECT, clients: null, team_members: null }, posts: [] });
+    expect(res.json()).toEqual({
+      organisation: ORGANISATION,
+      project: { id: PROJECT, clients: null, team_members: null },
+      posts: [],
+    });
   });
 
   test("an unknown link is a 404, and a database fault is not", async () => {

@@ -1,9 +1,10 @@
 import { generateKeyPair } from "jose";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { checkConnection, io } from "../lib/socket";
+import { checkConnection } from "../lib/socket";
+import { catchMessages } from "./catchMessages";
 import { memberWith } from "./roles";
-import { fakeSupabase, makeToken, send } from "./testApp";
+import { fakeSupabase, makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
 const [ME, OTHER, TASK, ITEM] = ["a1", "a2", "b1", "c1"].map(id);
@@ -11,26 +12,38 @@ const PROFILES = "/rest/v1/dc_profiles";
 const TASKS = "/rest/v1/dc_tasks";
 const COMMENTS = "/rest/v1/dc_task_comments";
 const BULK = "/rest/v1/rpc/dc_task_bulk";
+const CURRENT = "/rest/v1/rpc/dc_current_organisation_id";
+const TASKS_CHANGED = [[ORGANISATION_ID, "tasks-changed"]];
+const NOTIFICATIONS_CHANGED = [[ORGANISATION_ID, "notifications-changed"]];
 const token = await makeToken();
 
 // The error a browser gets when it connects, or undefined when it may
-async function connectWith(auth) {
+async function connectWith(auth, join = vi.fn()) {
   const next = vi.fn();
-  await checkConnection({ handshake: { auth } }, next);
+  await checkConnection({ handshake: { auth }, join }, next);
   expect(next).toHaveBeenCalledOnce();
   return next.mock.calls[0][0]?.message;
 }
 
-let sent;
+let readMessages;
 beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
-  sent = vi.spyOn(io, "emit").mockClear();
+  readMessages = catchMessages();
 });
 
 describe("a live connection", () => {
-  test("is for signed-in team members", async () => {
+  test("is for signed-in team members, each in the room of their organisation", async () => {
     fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }] });
-    expect(await connectWith({ token })).toBeUndefined();
+    const join = vi.fn();
+    expect(await connectWith({ token }, join)).toBeUndefined();
+    expect(join.mock.calls).toEqual([[ORGANISATION_ID]]);
+  });
+
+  test("is refused without an organisation, and while it is paused", async () => {
+    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], [CURRENT]: [200, null] });
+    const join = vi.fn();
+    expect(await connectWith({ token }, join)).toBe("Live updates are only for the team.");
+    expect(join).not.toHaveBeenCalled();
   });
 
   test("is refused without a login, and with one that is false or has ended", async () => {
@@ -76,7 +89,7 @@ describe("the live message", () => {
   test.each(changes)("goes out once, without any content, after %s %s", async (method, address, body) => {
     fakeSupabase(OK);
     expect((await send(method, address, { token, body })).statusCode).toBeLessThan(300);
-    expect(sent.mock.calls).toEqual([["tasks-changed"]]);
+    expect(await readMessages()).toEqual(TASKS_CHANGED);
   });
 
   test("goes out after a new task, subtask and copy, and a checklist item that becomes a subtask", async () => {
@@ -101,7 +114,6 @@ describe("the live message", () => {
       [`/tasks/${TASK}/copy`, undefined],
     ];
     for (const [address, body] of requests) {
-      sent.mockClear();
       fakeSupabase(answers);
       // The task to copy has no subtasks
       const answer = globalThis.fetch;
@@ -109,7 +121,7 @@ describe("the live message", () => {
         String(input).includes("parent_id=eq.") ? Response.json([]) : answer(input, options),
       );
       expect((await send("POST", address, { token, body })).statusCode, address).toBe(201);
-      expect(sent.mock.calls, address).toEqual([["tasks-changed"]]);
+      expect(await readMessages(), address).toEqual(TASKS_CHANGED);
     }
   });
 
@@ -120,16 +132,15 @@ describe("the live message", () => {
       "/rest/v1": [200, [{ id: TASK }]],
     });
     for (const address of ["/projects/sm", "/projects/dev", "/projects/other", "/team-members"]) {
-      sent.mockClear();
       expect((await send("DELETE", `${address}/${TASK}`, { token })).statusCode, address).toBe(200);
-      expect(sent.mock.calls, address).toEqual([["tasks-changed"]]);
+      expect(await readMessages(), address).toEqual(TASKS_CHANGED);
     }
   });
 
   test("goes out when only some of the tasks could be deleted", async () => {
     fakeSupabase(OK);
     expect((await send("DELETE", "/tasks", { token, body: { ids: [TASK, OTHER] } })).statusCode).toBe(404);
-    expect(sent).toHaveBeenCalledOnce();
+    expect(await readMessages()).toEqual(TASKS_CHANGED);
   });
 
   test("does not go out after a change that was refused or failed", async () => {
@@ -149,7 +160,7 @@ describe("the live message", () => {
     for (const address of ["/projects/sm", "/projects/dev", "/projects/other", "/team-members"]) {
       expect((await send("DELETE", `${address}/${TASK}`, { token })).statusCode).toBe(404);
     }
-    expect(sent).not.toHaveBeenCalled();
+    expect(await readMessages()).toEqual([]);
   });
 
   test("tells open pages about new notifications after leads got an owner, but not after other bulk changes", async () => {
@@ -165,7 +176,6 @@ describe("the live message", () => {
       ["POST", "/leads/import", { rows: [{ row_number: 1, name: "Asha", phone: "9876543210", service_interest: [] }] }, [lead], 1],
     ];
     for (const [method, address, body, saved, times] of changesOfLeads) {
-      sent.mockClear();
       fakeSupabase({
         [PROFILES]: [200, { team_members: memberWith(ME, "Admin") }],
         "POST /rest/v1/dc_leads": [201, lead],
@@ -173,7 +183,7 @@ describe("the live message", () => {
       });
       const answer = await send(method, address, { token, body });
       expect(answer.statusCode, `${address} ${answer.body}`).toBeLessThan(300);
-      expect(sent.mock.calls, address).toEqual(Array(times).fill(["notifications-changed"]));
+      expect(await readMessages(), address).toEqual(times ? NOTIFICATIONS_CHANGED : []);
     }
   });
 
@@ -194,7 +204,6 @@ describe("the live message", () => {
       ["PUT", `/shoot-bookings/${ITEM}/status`, { status: "cancelled" }],
     ];
     for (const [method, address, body] of changesOfPlans) {
-      sent.mockClear();
       const isClient = method === "POST" && address === "/shoot-bookings";
       const login = isClient
         ? { client_id: ITEM, team_members: null, clients: { is_active: true } }
@@ -207,7 +216,7 @@ describe("the live message", () => {
       });
       const answer = await send(method, address, { token: lasting, body });
       expect(answer.statusCode, `${address} ${answer.body}`).toBeLessThan(300);
-      expect(sent.mock.calls, address).toEqual([["notifications-changed"]]);
+      expect(await readMessages(), address).toEqual(NOTIFICATIONS_CHANGED);
     }
     vi.useRealTimers();
   });
@@ -221,6 +230,6 @@ describe("the live message", () => {
     for (const [method, address, body] of quiet) {
       expect((await send(method, address, { token, body })).statusCode).toBe(200);
     }
-    expect(sent).not.toHaveBeenCalled();
+    expect(await readMessages()).toEqual([]);
   });
 });

@@ -1,11 +1,11 @@
 import { getAdmins, LAST_ADMIN } from "../lib/admins";
 import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
-import { findEmailProblem } from "../lib/findEmailProblem";
 import { isFilled } from "../lib/isFilled";
 import { linkLogin } from "../lib/linkLogin";
 import { isAdmin } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { getOrganisationId } from "../lib/organisation";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const COLUMNS = `id, member_name, email, mobile_number, on_leave, created_at, updated_at,
   role:dc_roles ( id, name, is_admin, permissions )`;
@@ -35,7 +35,7 @@ function toColumns({ member_name, email, mobile_number, role_id, on_leave }) {
 
 // Say what is wrong when saving failed. The database makes sure that there is always an admin
 function answerSaveError(error, res) {
-  if (error.code === "23505") return res.status(409).json({ error: "A team member with this email already exists." });
+  if (error.code === "23505") return res.status(409).json({ error: "This email is already in use. Use another one." });
   if (error.code === "23503") return res.status(400).json({ error: PICK_A_ROLE });
   if (error.message === LAST_ADMIN) return res.status(409).json({ error: LAST_ADMIN });
   throw error;
@@ -80,14 +80,12 @@ export async function createTeamMember(req, res) {
 
   const { supabase } = res.locals;
   const columns = toColumns(req.body);
-  const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
-  if (emailProblem) return res.status(409).json({ error: emailProblem });
 
   const { data, error } = await supabase.from("dc_team_members").insert(columns).select(COLUMNS).single();
   if (error) return answerSaveError(error, res);
 
   await linkLogin(supabase, data.email);
-  io.emit("roles-changed");
+  tellOrganisation(res.locals, "roles-changed");
   res.status(201).json(data);
 }
 
@@ -99,9 +97,9 @@ export async function updateTeamMember(req, res) {
 
   const { supabase } = res.locals;
   const columns = toColumns(req.body);
-  const emailProblem = await findEmailProblem(supabase, columns.email, "clients");
-  if (emailProblem) return res.status(409).json({ error: emailProblem });
 
+  // Read now: an admin who changes their own email has no organisation afterwards
+  res.locals.organisationId = await getOrganisationId(supabase);
   const { data, error } = await supabase
     .from("dc_team_members")
     .update(columns)
@@ -112,6 +110,6 @@ export async function updateTeamMember(req, res) {
   if (!data) return res.status(404).json({ error: "Team member not found." });
 
   await linkLogin(supabase, data.email);
-  io.emit("roles-changed");
+  tellOrganisation(res.locals, "roles-changed");
   res.json(data);
 }

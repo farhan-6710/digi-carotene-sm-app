@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { io } from "../lib/socket";
+import { catchMessages } from "./catchMessages";
 import { memberWith } from "./roles";
-import { fakeSupabase, makeToken, send } from "./testApp";
+import { fakeSupabase, makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const ROLES = "/rest/v1/dc_roles";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000d1";
@@ -15,10 +15,10 @@ const signedInAs = (role) => ({ "/rest/v1/dc_profiles": [200, [{ team_members: m
 const isWrite = (call) => call.method !== "GET";
 const WRITES = [["POST", "/roles", FORM], ["PUT", `/roles/${ID}`, FORM], ["DELETE", `/roles/${ID}`]];
 
-let sent;
+let readMessages;
 beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
-  sent = vi.spyOn(io, "emit").mockClear();
+  readMessages = catchMessages();
 });
 
 test("roles need a login", async () => {
@@ -46,19 +46,18 @@ test("only an admin may create, change or delete a role", async () => {
     }
     expect(calls.every((call) => call.path.startsWith("/rest/v1/dc_profiles"))).toBe(true);
   }
-  expect(sent).not.toHaveBeenCalled();
+  expect(await readMessages()).toEqual([]);
 });
 
 describe("saving a role", () => {
   test("saves only the name and the permissions, answers the role and tells open pages", async () => {
     for (const [method, url, status] of [["POST", "/roles", 201], ["PUT", `/roles/${ID}`, 200]]) {
-      sent.mockClear();
       const calls = fakeSupabase({ ...signedInAs("Admin"), [`POST ${ROLES}`]: [201, row({ members: people(3) })], [ROLES]: [200, [row({ members: people(3) })]] });
       const answer = await send(method, url, { token, body: { ...FORM, is_admin: true, id: "x" } });
       expect(answer.statusCode).toBe(status);
       expect(answer.json()).toEqual({ id: ID, name: "Writer", is_admin: false, permissions: FORM.permissions, member_count: 3 });
       expect(calls.filter(isWrite).map((call) => call.body)).toEqual([{ name: "Writer", permissions: FORM.permissions }]);
-      expect(sent.mock.calls).toEqual([["roles-changed"]]);
+      expect(await readMessages()).toEqual([[ORGANISATION_ID, "roles-changed"]]);
     }
   });
 
@@ -88,7 +87,7 @@ describe("saving a role", () => {
       const answer = await send(method, url, { token, body: FORM });
       expect([answer.statusCode, answer.json().error]).toEqual([409, "A role with this name already exists."]);
     }
-    expect(sent).not.toHaveBeenCalled();
+    expect(await readMessages()).toEqual([]);
   });
 });
 
@@ -105,7 +104,7 @@ describe("deleting a role", () => {
   test("works when nobody has it, and tells open pages", async () => {
     fakeSupabase({ ...signedInAs("Admin"), [ROLES]: [200, [row()]] });
     expect((await send("DELETE", `/roles/${ID}`, { token })).json()).toEqual({ success: true });
-    expect(sent.mock.calls).toEqual([["roles-changed"]]);
+    expect(await readMessages()).toEqual([[ORGANISATION_ID, "roles-changed"]]);
   });
 
   test("is refused while people have it, and says how many", async () => {

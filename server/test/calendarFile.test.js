@@ -11,6 +11,7 @@ const MEETING = {
   to_time: "11:30 AM",
   venue: "Online",
   meeting_link: "https://meet.google.com/abc",
+  organisation_name: "Sunrise Media",
 };
 const linesOf = (change) => buildCalendarFile({ ...MEETING, ...change }).split("\r\n");
 // The lines as a calendar reads them, with the long ones put together again
@@ -23,7 +24,7 @@ test("the whole file, with the meeting's own start and end in India as UTC", () 
   expect(linesOf()).toEqual([
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Digi Carotene//CRM//EN",
+    "PRODID:-//Sunrise Media//CRM//EN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     "UID:33333333-3333-4333-8333-333333333333@digicarotene.in",
@@ -51,9 +52,10 @@ test("an end that is not after the start is left out", () => {
   expect(linesOf({ to_time: "11:00 AM" }).join()).not.toContain("DTEND");
 });
 
-test("commas, semicolons, backslashes and line breaks are escaped, so a title can't add a line", () => {
+test("commas, semicolons, backslashes and line breaks are escaped, so nothing that is typed can add a line", () => {
   const lines = linesOf({ title: "A, b; c\\d\r\nATTENDEE:x\ny" });
   expect(lines).toContain("SUMMARY:A\\, b\\; c\\\\d\\nATTENDEE:x\\ny");
+  expect(linesOf({ organisation_name: "A; B\nEND:VEVENT" })).toContain("PRODID:-//A\\; B\\nEND:VEVENT//CRM//EN");
   expect(linesOf({ meeting_link: "https://a.co/\nEND:VEVENT" })).toHaveLength(15);
 });
 

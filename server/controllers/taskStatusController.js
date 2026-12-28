@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { io } from "../lib/socket";
 import { findDueProblem } from "../lib/taskColumns";
 import { emailChangesRequested, emailReviewers } from "../lib/taskEmails";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const ACTIONS = [
   "start", "send_for_review", "approve", "request_changes", "complete", "resume",
@@ -33,7 +33,7 @@ export async function updateTaskStatus(req, res) {
     return res.status(409).json({ error: error.message, code: error.details });
   }
   if (error) throw error;
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   if (action === "send_for_review") emailReviewers(res.locals, [req.params.id]);
   if (action === "request_changes") emailChangesRequested(res.locals, [req.params.id]);
   res.json({ success: true });
@@ -53,6 +53,6 @@ export async function updateTaskDue(req, res) {
       p_reason: cleanText(reason),
     })
     .throwOnError();
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   res.json({ success: true });
 }

@@ -37,6 +37,8 @@ test("everyone gets an email of their own, with who did what and a button to ope
   expect(addresses(emails)).toEqual(["asha@example.com", "ravi@example.com"]);
   expect(emails[0].subject).toBe("Me <b> did it");
   expect(emails[0].html).toContain("Me &lt;b&gt; did it");
+  expect(emails[0].html).toContain("Sent by the Sunrise &amp; Co Media team portal.");
+  expect(emails[0].html).not.toContain("Digi Carotene");
   expect(emails[0].html).toContain('href="http://localhost:5173/team-portal/tasks"');
 });
 

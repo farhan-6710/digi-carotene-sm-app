@@ -72,11 +72,13 @@ test("the report goes out as one email, with the PDF under our own name and type
   expect(answer.json()).toEqual({ success: true });
   expect(emails).toHaveLength(1);
   expect(emails[0].to.map(({ address }) => address)).toEqual(["asha@example.com", "ravi@example.com"]);
-  expect(emails[0].subject).toBe("Digi Carotene Growth Report — 1 Mar 2026 – 31 Mar 2026");
+  expect(emails[0].subject).toBe("Sunrise & Co Media Growth Report — 1 Mar 2026 – 31 Mar 2026");
+  expect(emails[0].html).toContain("Sent by Sunrise &amp; Co Media Team Portal.");
+  expect(emails[0].html).not.toContain("Digi Carotene");
   expect(emails[0].html).toContain("<strong>Period:</strong> 1 Mar 2026 – 31 Mar 2026");
   expect(emails[0].html).toContain("<strong>Accounts:</strong> 2");
   expect(emails[0].attachments).toEqual([
-    { filename: "digi-carotene-growth-report.pdf", content: Buffer.from("%PDF-1.3 report"), contentType: "application/pdf" },
+    { filename: "growth-report.pdf", content: Buffer.from("%PDF-1.3 report"), contentType: "application/pdf" },
   ]);
 });
 

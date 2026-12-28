@@ -4,7 +4,7 @@ import { getReachableProjectIds } from "../lib/ownProjects";
 import { findProjectProblem, isCodeLink, toProjectColumns } from "../lib/projectColumns";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_dev_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, repo_url, staging_url, production_url,
@@ -111,6 +111,6 @@ export async function deleteDevProject(req, res) {
   const { id } = req.params;
   const { data } = await res.locals.supabase.from("dc_dev_projects").delete().eq("id", id).select("id").throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  io.emit("tasks-changed"); // the tasks of the project go with it
+  tellOrganisation(res.locals, "tasks-changed"); // the tasks of the project go with it
   res.json({ success: true });
 }

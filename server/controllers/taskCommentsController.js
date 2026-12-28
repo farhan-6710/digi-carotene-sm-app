@@ -3,7 +3,7 @@ import { emailAboutComment, emailNewMentions, getMentions } from "../lib/comment
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { getClientId, getTeamMemberId } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const COLUMNS = `id, body, created_at, edited_at, deleted_at, parent_comment_id, author_team_member_id, author_client_id,
   author:dc_team_members!author_team_member_id ( member_name ),
@@ -78,7 +78,7 @@ export async function createTaskComment(req, res) {
     .select(COLUMNS)
     .single()
     .throwOnError();
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   emailAboutComment(res.locals, { commentId: data.id, task_id, mentioned_team_member_ids, repliedToId });
   res.status(201).json(data);
 }
@@ -99,7 +99,7 @@ export async function updateTaskComment(req, res) {
     .maybeSingle()
     .throwOnError();
   if (!data) return res.status(404).json(NOT_FOUND);
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   emailNewMentions(res.locals, data.id, before, mentioned_team_member_ids);
   res.json(data);
 }
@@ -114,6 +114,6 @@ export async function deleteTaskComment(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   res.json({ success: true });
 }

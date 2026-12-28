@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const CLIENTS = "/rest/v1/dc_clients";
-const MEMBERS = "/rest/v1/dc_team_members";
 const LINK_LOGIN = "/rest/v1/rpc/dc_link_profile_by_email";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const BLOOM = { client_name: " Bloom ", email: " Hello@Bloom.CO ", mobile_number: "  " };
@@ -72,22 +71,20 @@ describe("saving a client", () => {
     expect(calls).toHaveLength(0);
   });
 
-  test("refuses the email of a team member, before anything is saved", async () => {
+  test("says that an email is taken, without saying where", async () => {
+    const error = "This email is already in use. Use another one.";
+    // The check of the database refuses it, or, when two people save it at once, its unique index
+    const refusals = [
+      [400, { code: "P0001", message: error, details: null }],
+      [409, { code: "23505", message: "duplicate key value", details: "Key (email)" }],
+    ];
     for (const [method, address] of [["POST", "/clients"], ["PUT", `/clients/${ID}`]]) {
-      const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: "m1" }]] });
-      const answer = await send(method, address, { token, body: { ...BLOOM, email: "A_B@bloom.co" } });
-      expect(answer.statusCode).toBe(409);
-      expect(answer.json().error).toContain("belongs to a team member");
-      expect(new URL(calls[0].path, "http://supabase").searchParams.get("email")).toBe("ilike.a\\_b@bloom.co");
-      expect(saved(calls)).toBeUndefined();
+      for (const [status, refusal] of refusals) {
+        fakeSupabase({ [CLIENTS]: [400, refusal] });
+        const answer = await send(method, address, { token, body: BLOOM });
+        expect([answer.statusCode, answer.json()]).toEqual([status, { error }]);
+      }
     }
-  });
-
-  test("says when the email is taken", async () => {
-    fakeSupabase({ [CLIENTS]: [409, { code: "23505", message: "duplicate key value", details: "Key (email)" }] });
-    const answer = await send("POST", "/clients", { token, body: BLOOM });
-    expect(answer.statusCode).toBe(409);
-    expect(answer.json()).toEqual({ error: "A client with this portal email already exists." });
   });
 });
 

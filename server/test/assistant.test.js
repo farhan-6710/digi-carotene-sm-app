@@ -90,7 +90,8 @@ describe("what goes to Gemini", () => {
     const calls = fakeProviders({ supabase: TEAM });
     await ask({}, { token: freshToken });
     const { text } = calls.gemini[0].body.systemInstruction.parts[0];
-    expect(text).toContain("You are Pulse, Digi Carotene's growth analyst");
+    expect(text).toContain("You are Pulse, Sunrise & Co Media's growth analyst");
+    expect(text).not.toContain("Digi Carotene");
     expect(text).toContain("The user is asha. Today is Wed Dec 23 2026.");
     expect(text).toContain("a campaign detail/learning view (campaign c1) open (/x/campaigns/c1)");
     expect(text).toContain("No ad account is selected in the URL.");

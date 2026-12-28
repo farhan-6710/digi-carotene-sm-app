@@ -3,6 +3,7 @@ import { decodeJwt } from "jose";
 import { answerQuestion } from "../assistant/answerQuestion";
 import { buildInstructions } from "../assistant/buildInstructions";
 import { findQuestionProblem, toContents } from "../assistant/readQuestion";
+import { getOrganisationName } from "../lib/organisation";
 import { can } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
 import { getClientId, getTeamMember } from "../lib/signedInUser";
@@ -33,6 +34,6 @@ export async function askAssistant(req, res) {
   const paths = isTeam ? TEAM_PATHS : CLIENT_PATHS;
   const caller = { supabase, paths };
   const userName = decodeJwt(token).email?.split("@")[0];
-  const instructions = buildInstructions(req.body.page, userName, paths);
+  const instructions = buildInstructions(req.body.page, userName, paths, await getOrganisationName(supabase));
   await sendSteps(res, (reply) => answerQuestion({ caller, instructions, contents: toContents(req.body) }, reply));
 }

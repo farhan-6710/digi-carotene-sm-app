@@ -1,7 +1,6 @@
 import { isId } from "../lib/checkId";
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { isOwnAddress } from "../lib/clientOrigins";
-import { findEmailProblem } from "../lib/findEmailProblem";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/leadContact";
 import { sendInvite } from "../lib/sendInvite";
@@ -64,10 +63,6 @@ export async function convertLead(req, res) {
   const { supabase } = res.locals;
   const client = toClientColumns(req.body.client);
 
-  // A client that exists keeps its own email
-  const emailProblem = existing_client_id ? null : await findEmailProblem(supabase, client.email, "team_members");
-  if (emailProblem) return res.status(409).json({ error: emailProblem });
-
   const { data: client_id, error } = await supabase.rpc("dc_convert_lead_to_client", {
     p_lead_id: req.params.id,
     p_client: client,
@@ -77,7 +72,7 @@ export async function convertLead(req, res) {
     p_existing_client_id: existing_client_id ?? null,
   });
   if (error?.code === "23505") {
-    return res.status(409).json({ error: "A client with this portal email already exists." });
+    return res.status(409).json({ error: "This email is already in use. Use another one." });
   }
   if (error) throw error;
 

@@ -2,12 +2,13 @@ import { buildCalendarFile } from "./calendarFile";
 import { cleanEmail } from "./cleanText";
 import { formatDay } from "./dates";
 import { isPastInIndia } from "./indiaTime";
+import { getOrganisationName } from "./organisation";
 import { escapeHtml, sendEmail } from "./sendEmail";
 
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
 
 // The email about a new or a changed meeting, with its calendar file
-function buildInvite(meeting, isChanged) {
+function buildInvite(meeting, isChanged, organisation_name) {
   const { title, from_date, from_time, to_date, to_time, meeting_link } = meeting;
   const venue = VENUE_LABELS[meeting.venue];
   const link = meeting_link && escapeHtml(meeting_link);
@@ -21,7 +22,7 @@ Venue: ${venue}${link ? `<br>\nMeeting link: <a href="${link}">${link}</a>` : ""
     attachments: [
       {
         filename: "meeting.ics",
-        content: buildCalendarFile({ ...meeting, venue }),
+        content: buildCalendarFile({ ...meeting, venue, organisation_name }),
         contentType: "text/calendar; charset=utf-8; method=PUBLISH",
       },
     ],
@@ -44,7 +45,7 @@ export async function sendMeetingInvites(supabase, meeting, { isChanged = false 
   let invite_error = null;
   try {
     emails = await getEmails(supabase, meeting.attendee_ids);
-    const invite = buildInvite(meeting, isChanged);
+    const invite = buildInvite(meeting, isChanged, await getOrganisationName(supabase));
 
     // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
     for (const to of emails) {

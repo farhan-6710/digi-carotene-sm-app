@@ -1,8 +1,8 @@
 import { insertTask } from "../lib/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
-import { io } from "../lib/socket";
 import { toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
 import { emailNewAssignees } from "../lib/taskEmails";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const COLUMNS = `id, title, description, priority, type, client_visible, due_at, due_has_time,
   sm_project_id, dev_project_id, other_project_id,
@@ -63,7 +63,7 @@ export async function copyTask(req, res) {
       failed_subtasks += 1;
     }
   }
-  io.emit("tasks-changed");
+  tellOrganisation(res.locals, "tasks-changed");
   emailNewAssignees(res.locals, [copy.id], copiedAssigneeIds); // one email each, also for who is on several
   res.status(201).json({ ...copy, failed_subtasks });
 }

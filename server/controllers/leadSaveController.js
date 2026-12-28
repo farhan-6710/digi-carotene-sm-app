@@ -3,7 +3,7 @@ import { findLeadProblem, toLeadColumns } from "../lib/leadColumns";
 import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
 import { isOpenStage } from "../lib/leadStages";
 import { saveNextFollowUp } from "../lib/saveNextFollowUp";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 // Save what belongs to a lead that is already saved, and give the names of what failed.
 // This must not fail the whole request: people would save again, and a new lead would be there twice
@@ -42,7 +42,7 @@ export async function createLead(req, res) {
     .select("id, name")
     .single()
     .throwOnError();
-  io.emit("notifications-changed");
+  tellOrganisation(res.locals, "notifications-changed");
   emailNewOwner(res.locals, req.body.owner_id, lead);
   const not_saved = await saveRest(supabase, lead.id, req.body);
   res.status(201).json({ ...lead, not_saved });
@@ -65,7 +65,7 @@ export async function updateLead(req, res) {
   if (!data.length) return res.status(404).json({ error: "This lead was not found, or you can't change it." });
 
   const [lead] = data;
-  io.emit("notifications-changed");
+  tellOrganisation(res.locals, "notifications-changed");
   if (before && before.owner_id !== owner_id) emailNewOwner(res.locals, owner_id, lead);
   const not_saved = await saveRest(supabase, lead.id, { ...req.body, first_note: undefined });
   res.json({ ...lead, not_saved });

@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { LEAD_STAGES } from "../lib/leadStages";
+import { getOrganisationId } from "../lib/organisation";
 
 const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, no_answer_nudge_attempts, cold_after_days";
 const PICKLIST_COLUMNS = "id, type, key, label, sort_order, active, category";
@@ -75,10 +76,11 @@ export async function updateCrmSettings(req, res) {
   const problem = findProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
-  const { data } = await res.locals.supabase
+  const { supabase } = res.locals;
+  const { data } = await supabase
     .from("dc_crm_settings")
     .update(toColumns(req.body))
-    .eq("id", true)
+    .eq("organisation_id", await getOrganisationId(supabase))
     .select(COLUMNS)
     .maybeSingle()
     .throwOnError();

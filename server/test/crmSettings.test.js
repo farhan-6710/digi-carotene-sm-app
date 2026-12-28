@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { fakeSupabase, makeToken, send } from "./testApp";
+import { fakeSupabase, makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const SETTINGS = "/rest/v1/dc_crm_settings";
 const PICKLISTS = "/rest/v1/dc_crm_picklists";
@@ -52,7 +52,7 @@ describe("saving the CRM settings", () => {
       const answer = await save(body);
       expect(answer.json()).toEqual(SAVED);
       expect(calls[0].body).toEqual(saved);
-      expect(calls[0].path).toContain("id=eq.true");
+      expect(calls[0].path).toContain(`organisation_id=eq.${ORGANISATION_ID}`);
     }
   });
 
