@@ -54,7 +54,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **Content goes to Posts** only into a project of the same client, and only once.
 - **Two clients book the same time:** the database accepts one. The other gets a message, and the free times load again. Taken times come without names.
 - **A shoot is over, but nobody closed it:** it stays under To complete.
-- **A client asks for a change:** the plan has no place for the reason yet ([to do](./TASKS.md#1-production-plans-change)). The client reads "You asked for a change" and the team "Rejected by client": the saved value is `rejected` for both.
+- **A client asks for a change:** the plan has no place for the reason yet. The client reads "You asked for a change" and the team "Rejected by client": the saved value is `rejected` for both.
 
 ## Tasks
 
@@ -75,7 +75,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **A client approves a plan content by content:** only the last approval sends one.
 - **A task gets today as its date after 9 in the morning:** nothing is sent. A new assignee is told at once.
 - **A notification can't be saved:** the change itself is saved.
-- **An email alert can't be sent:** the change is saved, and the person sees it in Notifications. Nobody is asked to try again.
+- **An email alert can't be sent:** the change is saved, and Notifications shows it, except the answer to a post request and a deleted meeting. Nobody is asked to try again.
 - **Many tasks or leads change at once:** one email per person, not one for each.
 - **A client is mentioned:** clients have no Notifications page. They find the comment in the task.
 
