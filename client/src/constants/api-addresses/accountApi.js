@@ -9,7 +9,6 @@ export const ACCOUNT_API = {
   EXCHANGE_CODE: { url: `${BASE}/auth/exchange`, type: REQUEST_TYPE.POST },
   REFRESH_SESSION: { url: `${BASE}/auth/refresh`, type: REQUEST_TYPE.POST },
   LOGOUT: { url: `${BASE}/auth/logout`, type: REQUEST_TYPE.POST },
-  GET_USER: { url: `${BASE}/auth/user`, type: REQUEST_TYPE.GET },
 
   // Password
   REQUEST_PASSWORD_RESET: { url: `${BASE}/auth/password-reset`, type: REQUEST_TYPE.POST },

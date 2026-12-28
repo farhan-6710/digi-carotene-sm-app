@@ -1,9 +1,9 @@
 import { AUTH_PAGE_COPY } from "@/constants/auth/authPageCopy";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 
-// The title and text above a form of the sign-in page. view: one of AUTH_FORM_TYPES
-export function AuthFormHeading({ view }) {
-  const { title, text } = AUTH_PAGE_COPY[view];
+// The title and text above a form of the sign-in page. view: one of AUTH_FORM_TYPES. text: in place of its usual text
+export function AuthFormHeading({ view, text = AUTH_PAGE_COPY[view].text }) {
+  const { title } = AUTH_PAGE_COPY[view];
   usePageInfo(title);
 
   return (

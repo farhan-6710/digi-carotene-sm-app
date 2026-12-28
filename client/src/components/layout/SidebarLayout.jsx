@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 import { Outlet } from "react-router";
 
 import { Header } from "@/components/layout/Header";
 import { PhoneBar } from "@/components/layout/PhoneBar";
 import { MobileSidebar, Sidebar } from "@/components/layout/Sidebar";
+import { BRAND } from "@/constants/shared/brand";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
+import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
@@ -14,7 +16,16 @@ export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollPosition = useScrollPosition();
+  const { organisation_name } = useOrganisation();
   const sidebarProps = { homePath, portalName, accountPath: header.accountPath, sidebar };
+
+  // In a portal the browser tab has the name of the organisation
+  useEffect(() => {
+    if (organisation_name) document.title = organisation_name;
+    return () => {
+      document.title = BRAND.name;
+    };
+  }, [organisation_name]);
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-foreground">

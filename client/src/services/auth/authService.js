@@ -46,9 +46,3 @@ export async function logout() {
   const res = await axios({ url: API_URL.LOGOUT.url, method: API_URL.LOGOUT.type, timeout: LOGOUT_TIMEOUT_MS });
   return res.data;
 }
-
-// Get the signed-in user as Supabase knows them now
-export async function fetchUser() {
-  const res = await axios({ url: API_URL.GET_USER.url, method: API_URL.GET_USER.type });
-  return res.data;
-}

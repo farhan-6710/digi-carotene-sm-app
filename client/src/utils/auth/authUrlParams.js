@@ -1,9 +1,11 @@
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { AUTH_PATH } from "@/constants/routes/authRoutes";
 
-export function buildAuthUrl(formType = AUTH_FORM_TYPES.login) {
+// next: the page to open after signing in
+export function buildAuthUrl(formType = AUTH_FORM_TYPES.login, next = null) {
   const params = new URLSearchParams();
   params.set(AUTH_FORM_TYPE_PARAM, formType);
+  if (next) params.set("next", next);
   return `${AUTH_PATH}?${params.toString()}`;
 }
 

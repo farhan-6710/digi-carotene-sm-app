@@ -1,5 +1,6 @@
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { BRAND } from "@/constants/shared/brand";
+
+export const NEW_ORGANISATION_TEXT = "First your account, then your organisation.";
 
 // The title and text above each form of `/auth`
 export const AUTH_PAGE_COPY = {
@@ -9,7 +10,7 @@ export const AUTH_PAGE_COPY = {
   },
   [AUTH_FORM_TYPES.signup]: {
     title: "Create your account",
-    text: `Use the email address that ${BRAND.name} has from you. Then your portal opens by itself.`,
+    text: "Use the email address that your agency has from you. Then your portal opens by itself.",
   },
   [AUTH_FORM_TYPES.forgotPassword]: {
     title: "Choose a new password",

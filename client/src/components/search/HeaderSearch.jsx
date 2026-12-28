@@ -77,7 +77,7 @@ export function HeaderSearch({ pages, findsRecords = false }) {
             aria-controls="search-results"
             aria-activedescendant={results[activeIndex] ? `search-result-${activeIndex}` : undefined}
             aria-label="Search"
-            placeholder={findsRecords ? "Type a name, a page or a task key like DC-142" : "Type the name of a page"}
+            placeholder={findsRecords ? "Type a name, a page or a task key" : "Type the name of a page"}
             value={text}
             onChange={(event) => changeText(event.target.value)}
             onKeyDown={onKeyDown}

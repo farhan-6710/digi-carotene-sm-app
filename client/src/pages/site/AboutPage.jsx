@@ -11,7 +11,7 @@ import { usePageInfo } from "@/hooks/site/usePageInfo";
 
 // The About page of the public website: who the agency is, whom it helps, how it works and what it stands for
 export function AboutPage() {
-  usePageInfo("About", ABOUT_INTRO.text);
+  usePageInfo("About", { description: ABOUT_INTRO.text });
 
   return (
     <>

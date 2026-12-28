@@ -15,6 +15,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchOrganisation } from "@/services/organisation/organisationService";
 import { buildReportClients } from "@/utils/analytics-reports/client-report/reportClients";
 import { findPeriodProblem } from "@/utils/analytics-reports/client-report/reportPeriod";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
@@ -28,11 +29,12 @@ export function ClientReportPdfPage() {
   const from = serializeUrlDate(range.from);
   const to = serializeUrlDate(range.to);
 
-  // Fetch the clients and all connected accounts
+  // Fetch the clients, all connected accounts and the organisation, whose name and email are in the PDF
   const clientsQuery = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
   const organicQuery = useQuery({ queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(), queryFn: () => fetchOrganicAccounts() });
   const adsQuery = useQuery({ queryKey: QUERY_KEYS.AD_ACCOUNTS(), queryFn: () => fetchAdAccounts() });
-  const queries = [clientsQuery, organicQuery, adsQuery];
+  const organisationQuery = useQuery({ queryKey: QUERY_KEYS.ORGANISATION, queryFn: fetchOrganisation });
+  const queries = [clientsQuery, organicQuery, adsQuery, organisationQuery];
   const failed = queries.filter((query) => query.isError);
   const isLoaded = queries.every((query) => query.data);
 
@@ -76,7 +78,7 @@ export function ClientReportPdfPage() {
               <RowsSkeleton rows={6} />
             </div>
           ) : client?.accounts.length > 0 ? (
-            <ReportPreview client={client} accounts={accounts} from={from} to={to} />
+            <ReportPreview organisation={organisationQuery.data} client={client} accounts={accounts} from={from} to={to} />
           ) : (
             <ReportEmpty client={client} />
           )}

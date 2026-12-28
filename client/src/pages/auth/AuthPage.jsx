@@ -1,10 +1,12 @@
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
 import { LogoPage } from "@/components/site/LogoPage";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { CREATE_ORGANISATION_PATH } from "@/constants/routes/authRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
 import { buildAuthUrl, safeNextPath } from "@/utils/auth/authUrlParams";
@@ -33,11 +35,7 @@ export function AuthPage() {
   const nextParam = searchParams.get("next");
 
   if (!isAuthFormType(rawFormType)) {
-    const canonicalPath = buildAuthUrl(formType);
-    const target = nextParam
-      ? `${canonicalPath}&next=${encodeURIComponent(nextParam)}`
-      : canonicalPath;
-    return <Navigate to={target} replace />;
+    return <Navigate to={buildAuthUrl(formType, nextParam)} replace />;
   }
 
   // A link from an email is being opened: wait for what it was for
@@ -79,6 +77,14 @@ export function AuthPage() {
   return (
     <LogoPage>
       <AuthFormCard view={showResetPassword ? AUTH_FORM_TYPES.resetPassword : formType} />
+      {nextParam === CREATE_ORGANISATION_PATH || showResetPassword ? null : (
+        <AuthSwitchLink
+          question="New agency?"
+          label="Create your organisation"
+          to={AUTH_FORM_TYPES.signup}
+          next={CREATE_ORGANISATION_PATH}
+        />
+      )}
       <p className="text-center text-muted-foreground">
         Not a client yet?{" "}
         <Button asChild variant="link" size="inline">

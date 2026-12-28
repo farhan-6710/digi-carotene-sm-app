@@ -3,7 +3,7 @@ import ovo from "@fontsource/ovo/files/ovo-latin-400-normal.woff?url";
 import merriweather from "@fontsource/merriweather/files/merriweather-latin-ext-400-normal.woff?url";
 
 import { ReportPdf } from "@/components/analytics-reports/client-report/ReportPdf";
-import { REPORT_FILE_PREFIX } from "@/constants/analytics-reports/client-report/clientReport";
+import { loadLogo } from "@/utils/analytics-reports/client-report/loadLogo";
 
 const LONG_WORD = 16;
 
@@ -13,13 +13,18 @@ Font.register({ family: "Merriweather", src: merriweather });
 // Words stay whole. Only a very long one, such as the technical name of a campaign, may break
 Font.registerHyphenationCallback((word) => (word.length > LONG_WORD ? word.match(/.{1,4}/g) : [word]));
 
-// Make the PDF in the browser. report: { clientName, from, to, sections }
-export const makeReportPdf = (report) => pdf(<ReportPdf report={report} />).toBlob();
+// Make the PDF in the browser. report: { organisation, clientName, from, to, sections }
+export async function makeReportPdf(report) {
+  const logo = await loadLogo(report.organisation.logo_url);
+  return pdf(<ReportPdf report={report} logo={logo} />).toBlob();
+}
+
+const toFileName = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // "digi-carotene-growth-report-lotus-clinic-2026-11-01-to-2026-11-30.pdf"
-export function getReportFileName({ clientName, from, to }) {
-  const name = clientName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `${[REPORT_FILE_PREFIX, name, from, "to", to].filter(Boolean).join("-")}.pdf`;
+export function getReportFileName({ organisation, clientName, from, to }) {
+  const names = [toFileName(organisation.organisation_name), "growth-report", toFileName(clientName)];
+  return `${[...names, from, "to", to].filter(Boolean).join("-")}.pdf`;
 }
 
 export function downloadFile(blob, fileName) {

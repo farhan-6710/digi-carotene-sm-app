@@ -64,10 +64,10 @@ describe("the pages of the team portal", () => {
     expect(neededFor(`/team-portal/${page}`)).toEqual({ permission });
   });
 
-  test("Roles is only for admins", () => {
-    expect(neededFor("/team-portal/settings/roles")).toEqual({ onlyAdmin: true });
-    expect(opens(ROLES.admin, "/team-portal/settings/roles")).toBe(true);
-    expect(opens(ROLES.sales, "/team-portal/settings/roles")).toBe(false);
+  test.each(["settings/roles", "settings/organisation"])("%s is only for admins", (page) => {
+    expect(neededFor(`/team-portal/${page}`)).toEqual({ onlyAdmin: true });
+    expect(opens(ROLES.admin, `/team-portal/${page}`)).toBe(true);
+    expect(opens(ROLES.sales, `/team-portal/${page}`)).toBe(false);
   });
 
   test("the sidebar and the search ask for the same permission as the page they open", () => {
@@ -102,5 +102,10 @@ describe("the home page", () => {
     expect(getHomePath({ role: "client", client_id: "c", team_member_id: null, access: null })).toBe("/client-portal/home");
     expect(getHomePath({ role: "user", client_id: null, team_member_id: null, access: null })).toBe("/user-portal");
     expect(getHomePath(null)).toBe("/user-portal");
+  });
+
+  test("nobody of a paused organisation has a portal", () => {
+    const paused = { role: "user", client_id: null, team_member_id: null, access: null, organisation: null, is_organisation_paused: true };
+    expect(getHomePath(paused)).toBe("/user-portal");
   });
 });

@@ -7,8 +7,6 @@ export const BRAND = {
   assistant: { name: "Pulse" },
   siteUrl: "https://digicarotene.in",
   domain: "digicarotene.in",
-  // An admin of the team portal needs an email address of one of these
-  emailDomains: ["digicarotene.com", "digicarotene.in"],
   contact: {
     phone: "+91 99598 20874",
     whatsApp: "+91 93986 82206",

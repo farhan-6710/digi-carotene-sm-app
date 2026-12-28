@@ -6,7 +6,9 @@ import { TASK_QUERY_KEYS } from "@/constants/shared/taskQueryKeys";
 // Keys need no user id: AuthProvider clears everything when another person signs in.
 export const QUERY_KEYS = {
   PROFILE: ["profile"],
-  USER: ["user"],
+
+  // The own organisation with its contact details. Its name and logo also come with the profile
+  ORGANISATION: ["organisation"],
 
   CLIENTS: ["clients"],
   CLIENT: (clientId) => ["clients", "one", clientId],

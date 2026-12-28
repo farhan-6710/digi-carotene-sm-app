@@ -3,10 +3,7 @@ import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { PlanView } from "@/components/production-plans/PlanView";
-import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { ShareLayout } from "@/components/share/ShareLayout";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedPlan } from "@/services/share/shareService";
@@ -16,39 +13,27 @@ import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 export function SharedProductionPlanPage() {
   const { token } = useParams();
 
-  // Fetch the plan with its contents
+  // Fetch the plan with its contents and the organisation that shares it
   const shared = useQuery({
     queryKey: QUERY_KEYS.SHARED_PLAN(token),
     queryFn: () => fetchSharedPlan(token),
   });
-  const error = shared.error?.message;
-  const reload = () => void shared.refetch();
-  usePageInfo(shared.data?.plan.plan_name ?? "Shared production plan");
-
-  if (shared.isPending) return <DetailPageSkeleton hasPicture />;
-
-  if (!shared.data && !error) return <ShareLinkNotValid />;
-  if (!shared.data) {
-    return (
-      <PageContent>
-        <PageHeader heading="Shared production plan" />
-        <ErrorBanner message={error} onRetry={reload} />
-      </PageContent>
-    );
-  }
-
-  const { plan, contents } = shared.data;
+  usePageInfo(shared.data?.plan.plan_name ?? "Shared production plan", { siteName: shared.data?.organisation?.organisation_name ?? "" });
 
   return (
-    <PageContent className="space-y-5">
-      <PlanView
-        plan={plan}
-        contents={contents}
-        access={GUEST_PLAN_ACCESS}
-        eyebrow="Production plan"
-        error={error}
-        onRetry={reload}
-      />
-    </PageContent>
+    <ShareLayout shared={shared} heading="Shared production plan">
+      {shared.data ? (
+        <PageContent className="space-y-5">
+          <PlanView
+            plan={shared.data.plan}
+            contents={shared.data.contents}
+            access={GUEST_PLAN_ACCESS}
+            eyebrow="Production plan"
+            error={shared.error?.message}
+            onRetry={() => void shared.refetch()}
+          />
+        </PageContent>
+      ) : null}
+    </ShareLayout>
   );
 }
