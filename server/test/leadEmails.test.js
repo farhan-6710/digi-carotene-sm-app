@@ -131,6 +131,19 @@ describe("nobody gets an email", () => {
     expect(emails).toEqual([]);
   });
 
+  test("when the role of the new owner can't open leads", async () => {
+    const emails = fakeEmail();
+    fakeDatabase();
+    const answer = globalThis.fetch;
+    const manager = { ...memberWith(ASHA, "Manager"), email: TEAM[ASHA] };
+    vi.stubGlobal("fetch", (input, options) =>
+      String(input).includes("/dc_team_members") ? Promise.resolve(Response.json([manager])) : answer(input, options),
+    );
+    expect((await giveTo(ASHA)).statusCode).toBe(200);
+    await waitABit();
+    expect(emails).toEqual([]);
+  });
+
   test("when no lead changed", async () => {
     const emails = fakeEmail();
     fakeDatabase({ [BULK]: [200, 0], [`PATCH ${LEADS}`]: [200, []] });

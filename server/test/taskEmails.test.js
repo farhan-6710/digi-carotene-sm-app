@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { emailError, fakeEmail } from "./fakeEmail";
-import { memberWith } from "./roles";
+import { memberWith, memberWithout } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
@@ -141,6 +141,17 @@ describe("someone who is put on a task gets an email", () => {
       ['bina: Ravi put you on the task "Copy of Banner"', `/${TASK_2}`],
     ]);
   });
+});
+
+test("someone whose role can't open tasks gets no email", async () => {
+  const team = [{ ...memberWithout(ASHA, "tasks"), email: "asha@example.com" }, TEAM[2]];
+  fakeDatabase({ [`POST ${TASKS}`]: [201, task()], [`GET ${TASKS}`]: [200, [task()]] });
+  const answer = globalThis.fetch;
+  vi.stubGlobal("fetch", (input, options) =>
+    String(input).includes("/dc_team_members") ? Promise.resolve(Response.json(team)) : answer(input, options),
+  );
+  await request("POST", "/tasks", { ...FORM, assignee_ids: [ASHA, BINA] });
+  await expectEmails([['bina: Ravi put you on the task "Banner"', `/${TASK}`]]);
 });
 
 describe("a review", () => {

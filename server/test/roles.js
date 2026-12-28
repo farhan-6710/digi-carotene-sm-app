@@ -12,3 +12,8 @@ export function memberWith(id, roleName) {
   if (roleName && !ROLES[roleName]) throw new Error(`There is no role ${roleName}`);
   return { id, role: ROLES[roleName] ?? null };
 }
+
+// A Manager whose role has everything of a Manager but this screen
+export function memberWithout(id, screen) {
+  return { id, role: { is_admin: false, permissions: { ...ROLES.Manager.permissions, [screen]: undefined } } };
+}

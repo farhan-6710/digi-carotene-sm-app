@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { emailError, fakeEmail } from "./fakeEmail";
-import { memberWith, ROLES } from "./roles";
+import { memberWith, memberWithout, ROLES } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
@@ -187,6 +187,15 @@ describe("the answer to a post request", () => {
     expect(emails).toEqual([]);
   });
 
+  test("sends nothing when the role of that person can't open posts any more", async () => {
+    const emails = fakeEmail();
+    const calls = fakeSupabase({ ...database(), [TEAM]: [200, [withEmail(memberWithout(ASHA, "posts"), "asha@example.com")]] });
+    await review({ status: "approved" });
+    await vi.waitFor(() => expect(mailedIds(calls)).toEqual([[ASHA]]));
+    await waitABit();
+    expect(emails).toEqual([]);
+  });
+
   test("is saved also when the email fails", async () => {
     const emails = fakeEmail(() => {
       throw emailError("EENVELOPE", "550 no such user");
@@ -230,6 +239,16 @@ describe("the approvals of plan content", () => {
     expect(emails[0].html).toContain(`href="http://localhost:5173/team-portal/plans/${PLAN}"`);
     expect(mailedIds(calls)).toEqual([[ASHA, RAVI, SARA]]);
     expect(params(calls.find((call) => call.path.startsWith(`${PLANS}?`))).get("team.ended_at")).toBe("is.null");
+  });
+
+  test("someone whose role can't open plans gets none", async () => {
+    const emails = fakeEmail();
+    const team = [withEmail(memberWithout(RAVI, "productionPlans"), "ravi@example.com"), ...people];
+    fakeSupabase(database(WAITS, REJECTED, { [TEAM]: [200, team] }));
+    await save({ client_approval: "rejected" });
+    await vi.waitFor(() => expect(emails).toHaveLength(1));
+    await waitABit();
+    expect(emails.map((email) => email.to[0].address)).toEqual(["asha@example.com"]);
   });
 
   test("an admin who is the manager of the plan does get it", async () => {
