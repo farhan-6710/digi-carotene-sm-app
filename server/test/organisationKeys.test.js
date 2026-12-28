@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { decryptText } from "../lib/secretText";
 import { fakeProviders, GOOGLE_KEY, GOOGLE_SECRETS, saveKeys, SAVED_KEYS, writes } from "./fakeProviders";
 import { memberWith } from "./roles";
-import { makeToken, send } from "./testApp";
+import { makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const KEY = "EAABsecretMetaKeyOfTheAgency123";
 const SAVE = "POST /rest/v1/dc_organisation_keys";
@@ -66,7 +66,15 @@ describe("saving a key", () => {
     const [change] = writes(calls);
     expect(decodeURIComponent(change.path)).toContain("on_conflict=organisation_id");
     expect(Object.keys(change.body)).toEqual(["meta_key"]);
-    expect(decryptText(change.body.meta_key)).toBe(KEY);
+    expect(decryptText(change.body.meta_key, ORGANISATION_ID)).toBe(KEY);
+  });
+
+  test("encrypts for the organisation of the login, whatever the request says", async () => {
+    const calls = fakeProviders({ supabase: saved });
+    await put({ meta_key: KEY, organisation_id: "6f1c1d5e-0000-4000-8000-0000000000f1" });
+    const [{ body }] = writes(calls);
+    expect(Object.keys(body)).toEqual(["meta_key"]);
+    expect(decryptText(body.meta_key, ORGANISATION_ID)).toBe(KEY);
   });
 
   test("keeps only the two parts of a Google key file that we use", async () => {
@@ -75,7 +83,7 @@ describe("saving a key", () => {
     const [{ body }] = writes(calls);
     expect(Object.keys(body)).toEqual(["google_ads_key"]);
     const { client_email, private_key } = JSON.parse(GOOGLE_KEY);
-    expect(JSON.parse(decryptText(body.google_ads_key))).toEqual({ client_email, private_key });
+    expect(JSON.parse(decryptText(body.google_ads_key, ORGANISATION_ID))).toEqual({ client_email, private_key });
   });
 
   test("null removes one", async () => {

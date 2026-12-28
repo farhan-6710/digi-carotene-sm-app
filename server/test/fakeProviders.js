@@ -3,7 +3,7 @@ import { generateKeyPairSync } from "node:crypto";
 import { vi } from "vitest";
 
 import { encryptText } from "../lib/secretText";
-import { fakeSupabase } from "./fakeSupabase";
+import { fakeSupabase, ORGANISATION_ID } from "./fakeSupabase";
 
 export const META_KEY = "META-SECRET";
 export const GEMINI_KEY = "GEMINI-SECRET";
@@ -26,9 +26,13 @@ const KEYS = {
 
 // The address of the saved keys, and the answer of the database for these two
 export const SAVED_KEYS = "GET /rest/v1/dc_organisation_keys";
-export const saveKeys = (metaKey, googleKey) => [
+export const saveKeys = (metaKey, googleKey, organisationId = ORGANISATION_ID) => [
   200,
-  { meta_key: metaKey && encryptText(metaKey), google_ads_key: googleKey && encryptText(googleKey) },
+  {
+    organisation_id: organisationId,
+    meta_key: metaKey && encryptText(metaKey, organisationId),
+    google_ads_key: googleKey && encryptText(googleKey, organisationId),
+  },
 ];
 
 // A reply of Gemini that is sent in these parts
