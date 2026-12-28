@@ -114,6 +114,52 @@ describe("emails", () => {
   });
 });
 
+describe("the login of a person", () => {
+  const changeLoginEmail = (login, email) => db.query("update auth.users set email = $2 where id = $1", [login, email]);
+  const getLink = (login) => getOne(db, "select role, team_member_id, client_id from public.dc_profiles where id = $1", [login]);
+  const add = (org, table, name, email) =>
+    runAs(db, org.admin, (tx) => insert(tx, table, { [name]: "N", email, ...(name === "member_name" && { role_id: org.role.id }) }));
+  const LISTS = [["dc_team_members", "member_name"], ["dc_clients", "client_name"]];
+
+  test.each(LISTS)("stays in its organisation when another one adds its new email to %s", async (table, name) => {
+    // The admin is the only one of A
+    for (const who of ["admin", "memberLogin", "clientLogin"]) {
+      const before = await getLink(a[who]);
+      const email = `new-${who}-${number}@test.test`;
+      await changeLoginEmail(a[who], email);
+      await add(b, table, name, email);
+      await runAs(db, b.admin, (tx) => tx.query("select public.dc_link_profile_by_email($1)", [email]));
+      expect(await getLink(a[who])).toEqual(before);
+    }
+    expect(await as(a.admin, "select public.dc_is_admin() as is_admin, public.dc_current_organisation_id() as id")).toEqual({ is_admin: true, id: a.id });
+  });
+
+  test("moves inside its own organisation as before", async () => {
+    const email = `moved${number}@test.test`;
+    await changeLoginEmail(a.clientLogin, email);
+    const { id } = await add(a, ...LISTS[0], email);
+    expect(await getLink(a.clientLogin)).toEqual({ role: "team", team_member_id: id, client_id: null });
+  });
+
+  test.each(LISTS)("of someone without an organisation is linked by adding the email to %s, before or after signing up", async (table, name) => {
+    const getId = ({ team_member_id, client_id }) => team_member_id ?? client_id;
+    const first = await signUp(db, `first${number}@test.test`);
+    expect(getId(await getLink(first))).toBeNull();
+    const firstRow = await add(a, table, name, `first${number}@test.test`);
+    expect(getId(await getLink(first))).toBe(firstRow.id);
+
+    const laterRow = await add(a, table, name, `later${number}@test.test`);
+    expect(getId(await getLink(await signUp(db, `later${number}@test.test`)))).toBe(laterRow.id);
+  });
+
+  test("can join another organisation after it left the first", async () => {
+    const email = b.member.email;
+    await runAs(db, b.admin, (tx) => tx.query("update public.dc_team_members set email = $2 where id = $1", [b.member.id, `other${number}@test.test`]));
+    const { id } = await add(a, ...LISTS[1], email);
+    expect(await getLink(b.memberLogin)).toEqual({ role: "client", team_member_id: null, client_id: id });
+  });
+});
+
 describe("the organisation itself", () => {
   test("only admins change its details, and nobody its task numbers or pause", async () => {
     const change = (login, column, value) =>
@@ -208,6 +254,13 @@ describe("a paused organisation", () => {
 });
 
 describe("two organisations side by side", () => {
+  test("each opens its own task with the same key", async () => {
+    for (const org of [a, b]) {
+      const { rows } = await runAs(db, org.admin, (tx) => tx.query("select id from public.dc_tasks where key = 'TASK-1'"));
+      expect(rows).toEqual([{ id: org.task.id }]);
+    }
+  });
+
   test("each counts its own tasks, and a key that was sent never counts", async () => {
     expect([a.task.key, a.devTask.key, b.task.key]).toEqual(["TASK-1", "TASK-2", "TASK-1"]);
     const add = (values) =>

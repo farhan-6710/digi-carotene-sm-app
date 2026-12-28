@@ -360,8 +360,8 @@ $$;
 
 -- Logins
 
--- Link a login to the team member or client with the same email. It only repeats what is true already: that email is in
--- one list of one organisation, so nobody gets another access by calling it
+-- Link a login to the team member or client with the same email. Who belongs to an organisation stays in it: only that
+-- organisation can change the link, or end it by deleting the person or changing their email
 create or replace function public.dc_link_profile_by_email(lookup_email text)
 returns void
 language plpgsql
@@ -372,6 +372,7 @@ declare
   user_id uuid;
   tm_id uuid;
   cl_id uuid;
+  current_organisation_id uuid;
 begin
   if lookup_email is null or trim(lookup_email) = '' then
     return;
@@ -389,9 +390,16 @@ begin
   values (user_id, 'user', null, null)
   on conflict (id) do nothing;
 
+  select coalesce(t.organisation_id, c.organisation_id) into current_organisation_id
+  from public.dc_profiles p
+  left join public.dc_team_members t on t.id = p.team_member_id
+  left join public.dc_clients c on c.id = p.client_id
+  where p.id = user_id;
+
   select id into tm_id
   from public.dc_team_members
   where lower(trim(email)) = lower(trim(lookup_email))
+    and (current_organisation_id is null or organisation_id = current_organisation_id)
   limit 1;
 
   if tm_id is not null then
@@ -407,6 +415,7 @@ begin
   from public.dc_clients
   where email is not null
     and lower(trim(email)) = lower(trim(lookup_email))
+    and (current_organisation_id is null or organisation_id = current_organisation_id)
   limit 1;
 
   if cl_id is not null then
@@ -610,7 +619,7 @@ $$;
 
 -- What a row names (a client, a person, a project) must be of the same organisation as the row. Each trigger gives pairs:
 -- a column and the table it points to. A row without organisation_id belongs to what its first column names.
--- The error is the one for an id that does not exist, so nobody learns that it does
+-- The error has the code of an id that does not exist, but its own text
 create or replace function public.dc_check_same_organisation()
 returns trigger
 language plpgsql
